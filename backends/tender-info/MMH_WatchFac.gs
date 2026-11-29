@@ -54,8 +54,8 @@ function wtfFac_(me, p) {
 /* chỉ mục Thông tin thầu MANI theo chủ đầu tư (khoá wtNorm_), đệm 20 phút, xoá khi file được ghi lại (wtfBookBust_ ở wtbkBuild_) */
 const WTF_BK = {
   win: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Số lượng', 'Đơn vị tính', 'Đơn giá trúng (VND)', 'Nhà thầu trúng', 'NPP của MMH',
-    'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?', 'Trang gói', 'Ngày phê duyệt kết quả'],
-  npp: ['Số TBMT', 'Tên gói thầu', 'Tên phần/lô', 'NPP của MMH', 'Giá dự thầu (VND)', 'Kết quả', 'Nhà thầu trúng phần này', 'Lý do không đáp ứng', 'Ngày phê duyệt kết quả', 'Trang gói'],
+    'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?', 'Trang gói', 'Ngày phê duyệt kết quả', 'SL quy đổi (cái)', 'Doanh số MMH ước tính (USD)'],
+  npp: ['Số TBMT', 'Tên gói thầu', 'Tên phần/lô', 'NPP của MMH', 'Giá dự thầu (VND)', 'Kết quả', 'Nhà thầu trúng phần này', 'Lý do không đáp ứng', 'Ngày phê duyệt kết quả', 'Trang gói', 'Doanh số MMH nếu NPP trúng (USD, ước tính)'],
   open: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Giá gói thầu (VND)', 'Đóng thầu', 'Còn (ngày)', 'Đoạn trích HSMT / tên hàng', 'NPP của MMH đã dự', 'Trang gói']
 };
 function wtfBookIx_() {

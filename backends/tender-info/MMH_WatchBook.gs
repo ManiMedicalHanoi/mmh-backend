@@ -19,7 +19,7 @@
    Chạy: trigger wtbkTick 30 phút (wtEnsureTrig_), chỉ dựng lại khi nguồn đổi. Lệnh: botBook {key, op: status|run|dry|base} · wBook (app, phiên email).
    ════════════════════════════════════════════════════════════════════ */
 const WTBK = {
-  VER: '1.1', PROP: 'WTBK_ID', FROM: '2026-09-01',
+  VER: '1.2', PROP: 'WTBK_ID', FROM: '2026-09-01', FMT: '2',   // v1.2 (29/11/2026): cột Doanh số MMH ước tính (MMH_WatchPrice.gs)
   NAME: 'Thông tin thầu MANI — gói thầu có sản phẩm MANI (tổng hợp tự động)',
   TABS: { win: 'Trúng thầu MANI', npp: 'NPP của MMH dự thầu', oth: 'Hãng khác trúng (cùng nhóm SP)', open: 'Đang mời thầu · có hàng MANI', info: 'Cách đọc sổ' },
   MAX: { win: 20000, npp: 20000, oth: 30000, open: 5000 },
@@ -31,9 +31,9 @@ const WTBK = {
   ITEM: ['Hình thức LCNT', 'Nguồn vốn', 'Loại hợp đồng', 'Giá gói thầu (VND)', 'Ngày đăng TBMT', 'Ngày phê duyệt kết quả', 'Số quyết định',
     'Mã phần/lô', 'Tên phần/lô', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Nhãn hiệu', 'Hãng sản xuất', 'Xuất xứ', 'Đơn vị tính', 'Số lượng', 'Đơn giá trúng (VND)', 'Thành tiền (VND)',
     'Nhà thầu trúng', 'NPP của MMH', 'Hàng MANI?', 'Thời gian thực hiện (tháng)', 'Hiệu lực HĐ từ (ước tính)', 'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?',
-    'Tài liệu', 'Trang gói', 'Ghi chú (bạn điền)', 'Lần đầu thấy', 'Khoá dòng'],
+    'Tài liệu', 'Trang gói', 'SL quy đổi (cái)', 'Doanh số MMH ước tính (USD)', 'Ghi chú (bạn điền)', 'Lần đầu thấy', 'Khoá dòng'],
   NPP: ['Mã phần/lô', 'Tên phần/lô', 'NPP của MMH', 'Giá dự thầu (VND)', 'Giá sau hiệu chỉnh / giảm giá (VND)', 'Kết quả', 'Giá trúng (VND)', 'Nhà thầu trúng phần này',
-    'Lý do không đáp ứng', 'Thời gian thực hiện', 'Ngày phê duyệt kết quả', 'Mặt hàng nhóm SP MMH trong phần', 'Trang gói', 'Ghi chú (bạn điền)', 'Lần đầu thấy', 'Khoá dòng'],
+    'Lý do không đáp ứng', 'Thời gian thực hiện', 'Ngày phê duyệt kết quả', 'Mặt hàng nhóm SP MMH trong phần', 'Trang gói', 'Doanh số MMH nếu NPP trúng (USD, ước tính)', 'Ghi chú (bạn điền)', 'Lần đầu thấy', 'Khoá dòng'],
   OPEN: ['Hình thức LCNT', 'Giá gói thầu (VND)', 'Ngày đăng TBMT', 'Đóng thầu', 'Còn (ngày)', 'Căn cứ', 'Đoạn trích HSMT / tên hàng', 'HSMT đã đọc?',
     'NPP của MMH đã dự', 'Tài liệu', 'Trang gói', 'Dự / Không dự (bạn chọn)', 'Ghi chú (bạn điền)', 'Lần đầu thấy', 'Khoá dòng'],
   KEEP: { win: ['Ghi chú (bạn điền)'], oth: ['Ghi chú (bạn điền)'], npp: ['Ghi chú (bạn điền)'], open: ['Dự / Không dự (bạn chọn)', 'Ghi chú (bạn điền)'] },
@@ -83,9 +83,10 @@ function wtbkTab_(book, k) {
 }
 /** giữ cột "bạn điền" + "Lần đầu thấy" + kết quả cũ (② báo khi đổi) theo khoá dòng */
 function wtbkOld_(sh, head) {
-  const out = {}, last = sh.getLastRow(), W = head.length;
-  if (last < 2 || wtS_(sh.getRange(1, W).getValue()) !== 'Khoá dòng') return { rows: out, n: 0 };
+  const out = {}, last = sh.getLastRow(), W = sh.getLastColumn();   // v1.2: đọc theo tiêu đề THẬT của sheet (đổi / thêm cột không làm mất cột bạn điền)
+  if (last < 2 || !W) return { rows: out, n: 0 };
   const H = sh.getRange(1, 1, 1, W).getValues()[0].map(wtS_);
+  if (H.indexOf('Khoá dòng') < 0) return { rows: out, n: 0 };
   sh.getRange(2, 1, last - 1, W).getValues().forEach(function (r) {
     const o = {}; H.forEach(function (h, i) { o[h] = r[i] instanceof Date ? Utilities.formatDate(r[i], 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm') : r[i]; });
     const k = wtS_(o['Khoá dòng']); if (k) out[k] = o;
@@ -148,13 +149,15 @@ function wtbkBuild_(opt) {
   opt = opt || {};
   const t0 = Date.now(), P = PropertiesService.getScriptProperties(), from = wtbkFrom_(), today = wtbkToday_(), now = wtNow_();
   const hh = wtmBook_('hh'), Pk = wtbkPkgs_();
+  let PT = null; try { PT = wtpTable_(); } catch (e) {}   // MMH_WatchPrice.gs — giá TB MMH → NPP (5Y Sales Plan)
+  const lotUsd = {}, pkgUsd = {};
   const inRange = function (b) { const g = Pk[b]; return !!(g && g.date && g.date >= from); };
   /* ── ① ③: từ 2 tab SP liên quan ── */
   const QH = WTQ.HEAD, qi = function (n) { return QH.indexOf(n); };
   const Q = { reg: qi('Khu vực'), prov: qi('Tỉnh thành'), inv: qi('Chủ đầu tư'), pkg: qi('Tên gói thầu'), no: qi('Số TBMT'), lot: qi('Mã phần/lô'), lotN: qi('Tên phần/lô'),
     win: qi('Nhà thầu trúng thầu'), item: qi('Danh mục hàng hóa'), code: qi('Ký mã hiệu'), brand: qi('Nhãn hiệu'), maker: qi('Hãng sản xuất'), origin: qi('Xuất xứ'),
     unit: qi('Đơn vị tính'), qty: qi('Khối lượng'), price: qi('Đơn giá trúng thầu'), amt: qi('Thành tiền'), rule: qi('Cùng nhóm SP MMH (khớp quy tắc)'),
-    grpKw: qi('Nhóm sản phẩm MMH (theo từ khoá)'), mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), key: qi('Khoá dòng') };
+    grpKw: qi('Nhóm sản phẩm MMH (theo từ khoá)'), mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), key: qi('Khoá dòng'), cfg: qi('Cấu hình, tính năng kỹ thuật (trích)') };
   const rows = { win: [], oth: [], npp: [], open: [] }, lotGrp = {}, lotSG = {}, seenWin = {}, stat = { goods: 0, skipDate: 0, wrong: 0 };
   ['dent', 'surg'].forEach(function (t) {
     const sh = hh.book.getSheetByName(WTQ.TABS[t]); if (!sh || sh.getLastRow() < 2) return;
@@ -177,12 +180,14 @@ function wtbkBuild_(opt) {
       if (seenWin[k]) return; seenWin[k] = 1;                               // 1 mặt hàng có thể nằm ở cả 2 tab SP liên quan
       const g = Pk[b] || {}, start = g.appr || g.kqDate || '', end = wtbkAddM_(start, +g.dur || 0);
       const tab = (mani || npp) ? 'win' : 'oth';
+      const est = PT ? wtpEst_(PT, rule || grp, r[Q.item], r[Q.code], r[Q.unit], r[Q.qty], Q.cfg >= 0 ? r[Q.cfg] : '') : { pcs: 0, usd: 0, l2: '' };
+      if (est.usd) { lotUsd[lk] = (lotUsd[lk] || 0) + est.usd; pkgUsd[b] = (pkgUsd[b] || 0) + est.usd; stat.est = (stat.est || 0) + 1; } else if (est.l2) stat.noEst = (stat.noEst || 0) + 1;
       rows[tab].push({ key: k, spec: spec, grp: wtbkGrpName_(grp) || (mani ? 'Hàng MANI' : ''), reg: wtS_(r[Q.reg]), prov: wtS_(r[Q.prov]),
         pic: wtbkPic_(spec, wtS_(r[Q.prov]) || g.prov, wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg]), rule), inv: wtS_(r[Q.inv]) || g.inv, pkg: wtS_(r[Q.pkg]) || g.name, no: wtS_(r[Q.no]) || b, b: b,
         v: [g.form || '', g.nv || '', g.lhd || '', g.price || '', wtbkVn_(g.tbDate), wtbkVn_(g.appr || g.kqDate), g.dec || '',
           r[Q.lot], r[Q.lotN], r[Q.item], r[Q.code], r[Q.brand], r[Q.maker], r[Q.origin], r[Q.unit], r[Q.qty], r[Q.price], r[Q.amt],
           r[Q.win], npp, mani ? 'Có' : '', g.dur || '', wtbkVn_(start), wtbkVn_(end), end ? (end >= today ? 'Còn' : 'Hết') : 'Chưa rõ',
-          g.docTxt || '', g.url || ''] });
+          g.docTxt || '', g.url || '', est.pcs || (est.l2 && wtpNum_(r[Q.qty]) > 0 ? 'chưa quy đổi (' + (wtS_(r[Q.unit]) || '?') + ')' : ''), est.usd || ''], est: est });
     });
   });
   /* ── ②: NPP của MMH trong danh sách nhà thầu ── */
@@ -224,7 +229,8 @@ function wtbkBuild_(opt) {
           pic: wtbkPic_(spec, prov, inv + ' ' + pkg, grp), inv: inv, pkg: pkg, no: wtS_(gv(r, J.no)) || m.b, b: m.b, npp: m.npp,
           v: [gv(r, J.lot), gv(r, J.lotN), m.npp, gv(r, J.bid), gv(r, J.adj), res, gv(r, J.win), wn ? m.npp : others.join('; '),
             wtS_(gv(r, J.why)) || (res === 'Fail' ? kqTxt : ''), wtS_(gv(r, J.dur)) || wtS_(gv(r, J.dur2)) || (g.dur ? g.dur + ' tháng' : ''),
-            wtbkVn_(g.appr || g.kqDate), (lotGrp[m.lk] || []).slice(0, 4).join('\n'), g.url || ''] });
+            wtbkVn_(g.appr || g.kqDate), (lotGrp[m.lk] || []).slice(0, 4).join('\n'), g.url || '',
+            lotUsd[m.lk] ? Math.round(lotUsd[m.lk] * 100) / 100 : (!wtS_(gv(r, J.lot)) && pkgUsd[m.b] ? Math.round(pkgUsd[m.b] * 100) / 100 : '')] });
       });
     }
   }
@@ -258,6 +264,7 @@ function wtbkBuild_(opt) {
   ['win', 'oth', 'npp', 'open'].forEach(function (k) { rows[k].forEach(function (x) { if (!x.reg || !x.prov) { const pr = wtrProv_(x.prov, x.inv, x.pkg); x.prov = x.prov || pr[0]; x.reg = x.reg || pr[1]; } }); });
   const res = { from: from, n: { win: rows.win.length, npp: rows.npp.length, oth: rows.oth.length, open: rows.open.length }, stat: stat, pkgs: Object.keys(Pk).length };
   if (opt.dry) { res.ms = Date.now() - t0; res.sample = { win: rows.win.slice(0, 3).map(function (x) { return [x.spec, x.grp, x.inv, x.no, x.v[9], x.v[12], x.v[15], x.v[17], x.v[18]]; }),
+    est: rows.win.concat(rows.oth).filter(function (x) { return x.est && x.est.l2; }).slice(0, 25).map(function (x) { return [x.spec, x.grp, String(x.v[9]).slice(0, 50), x.v[14], x.v[15], x.est.l2, x.est.how, x.est.pcs, x.est.usd, x.est.yr]; }),
     npp: rows.npp.slice(0, 5).map(function (x) { return [x.spec, x.inv, x.no, x.npp, x.res, x.v[3]]; }), open: rows.open.slice(0, 5).map(function (x) { return [x.spec, x.inv, x.no, x.v[3], x.v[5]]; }) }; return res; }
   /* ── ghi + phát hiện dòng mới ── */
   const book = wtbkBook_(), base = !P.getProperty('WTBK_BASE') || opt.base, events = [];
@@ -286,12 +293,13 @@ function wtbkBuild_(opt) {
     if (sh.getMaxRows() < V.length + 1) sh.insertRowsAfter(sh.getMaxRows(), V.length + 1 - sh.getMaxRows());
     if (V.length) sh.getRange(2, 1, V.length, W).setValues(V);
     const extra = sh.getMaxRows() - (V.length + 1); if (extra > 200) { try { sh.deleteRows(V.length + 202, extra - 200); } catch (e) {} }
-    if (!P.getProperty('WTBK_FMT_' + k)) {
+    if (P.getProperty('WTBK_FMT_' + k) !== WTBK.FMT) {
+      try { sh.showColumns(1, sh.getMaxColumns()); } catch (e) {}   // v1.2: thêm cột ⇒ cột ẩn cũ không còn là Khoá dòng
       sh.setFrozenRows(1); sh.setFrozenColumns(3);
       head.forEach(function (h, i) { sh.setColumnWidth(i + 1, /Tên gói|Danh mục|Đoạn trích|Chủ đầu tư|Tài liệu|Ghi chú|Mặt hàng/.test(h) ? 240 : /Khoá dòng/.test(h) ? 10 : 110); });
-      head.forEach(function (h, i) { if (/\(VND\)|Số lượng/.test(h)) sh.getRange(2, i + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setNumberFormat('#,##0.##'); });
+      head.forEach(function (h, i) { if (/\(VND\)|Số lượng|\(USD|SL quy đổi/.test(h)) sh.getRange(2, i + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setNumberFormat('#,##0.##'); });
       try { sh.hideColumns(W); } catch (e) {}
-      P.setProperty('WTBK_FMT_' + k, '1');
+      P.setProperty('WTBK_FMT_' + k, WTBK.FMT);
     }
     if (k === 'open') { try { sh.getRange(2, head.indexOf('Dự / Không dự (bạn chọn)') + 1, Math.max(V.length, 1), 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(WTBK.DECIDE, true).setAllowInvalid(true).build()); } catch (e) {} }
     try { sh.getRange(1, 1, Math.max(V.length, 1) + 1, W).createFilter(); } catch (e) {}
@@ -320,6 +328,7 @@ function wtbkInfo_(book, res) {
     [WTBK.TABS.open, 'Gói đang mời thầu có hàng nhóm SP MMH (đọc HSMT hoặc tên gói), hạn đóng thầu. Cột vàng: bạn chọn Dự / Không dự. Số gói: ' + res.n.open],
     ['', ''],
     ['Lưu ý', 'Hiệu lực hợp đồng là ƯỚC TÍNH = ngày phê duyệt kết quả + thời gian thực hiện (muasamcong thường không đăng ngày ký hợp đồng).'],
+    ['', 'Doanh số MMH ước tính (USD) = số lượng quy đổi ra cái (theo quy cách ghi trong hồ sơ hoặc catalogue MANI) × giá bán trung bình MMH → NPP của nhóm sản phẩm (file 5Y Sales Plan, ưu tiên FY68 Forecast). Đơn vị không quy đổi được ⇒ để trống.'],
     ['', 'Cột nền vàng là cột bạn điền — hệ thống giữ nguyên khi cập nhật. Các cột khác hệ thống ghi lại mỗi lượt, không sửa tay.'],
     ['', 'Mặt hàng sai nhóm: đánh dấu "Không liên quan" ở cột Đánh giá của tab "SP liên quan" (file Kết quả trúng thầu - Tổng hợp danh mục hàng hóa) ⇒ lượt sau tự bỏ khỏi sổ.'],
     ['', 'Nhóm sản phẩm + từ khoá: tab "Từ khoá sản phẩm MMH" của file tổng hàng hóa (sửa trên app Theo dõi gói thầu ▸ Từ khoá).']
@@ -398,6 +407,7 @@ function wtbkBackfill_(p) {
 function wtbkAction_(p) {
   const P = PropertiesService.getScriptProperties(), op = wtS_(p.op) || 'status';
   if (op === 'backfill') return wtbkBackfill_(p);
+  if (op === 'price') return wtpAction_(p);   // MMH_WatchPrice.gs: bảng giá TB đang dùng + thử quy đổi
   if (op === 'dry') return Object.assign({ ok: true }, wtbkBuild_({ dry: true }));
   if (op === 'run' || op === 'base') { P.deleteProperty('WTBK_SIG'); return Object.assign({ ok: true }, wtbkBuild_({ base: op === 'base' })); }
   let url = null; try { url = JSON.parse(P.getProperty('WTBK_URL') || 'null'); } catch (e) {}
