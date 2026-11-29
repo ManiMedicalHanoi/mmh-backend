@@ -583,6 +583,9 @@ function wtNotifyNew_(news) {
     if (kq.length) { try { wtqPend_(kq, x.w); } catch (e) { Logger.log('wtqPend_: ' + e.message); } }
     list = list.filter(function (h) { return h.type !== 'kqdt'; });
     if (!list.length) return;
+    // v1.13 (29/11/2026, người dùng: email thầu chỉ gửi từ mmh.notify): máy chủ (mmh.product) KHÔNG email nữa — dòng RH_Notify ở trên vào
+    // email sáng "Cập nhật thầu" (Training Hub RH_NotifyMail.gs ⇒ workflow tender-digest.yml, hộp thư mmh.notify). Mở lại: Script Property WT_MAIL_PRODUCT = 1.
+    if (PropertiesService.getScriptProperties().getProperty('WT_MAIL_PRODUCT') !== '1') return;
     try {
       const td = '<td style="padding:5px 8px;border-bottom:1px solid #E6EAEF;vertical-align:top">';
       const rows = list.map(function (h) {

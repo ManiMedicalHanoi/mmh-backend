@@ -179,16 +179,19 @@ function wtzRun_(opt) {
     const to = wtzTo_(), feed = [];
     const subj = '[Theo dõi gói thầu] Báo cáo ngày ' + day + ': ' + D.list.length + ' gói đã tải · ' + n[2] + ' gói có sản phẩm cùng nhóm MMH';
     const body = wtzHtml_(D, day, false);
+    // v1.1 (29/11/2026, người dùng: email thầu chỉ gửi từ mmh.notify): mặc định KHÔNG email từ máy chủ — chỉ dòng RH_Notify (link PDF) ⇒ email sáng
+    // "Cập nhật thầu" (Training Hub RH_NotifyMail.gs ⇒ workflow tender-digest.yml, mmh.notify). Mở lại email cũ: Script Property WTZ_MAIL_PRODUCT = 1.
+    const mailOn = P.getProperty('WTZ_MAIL_PRODUCT') === '1';
     to.forEach(function (r) {
       try {
-        mmhMail_({ to: r.mail, subject: subj, name: CFG.EMAIL_FROM_NAME, attachments: [pdf.blob],
+        if (mailOn) mmhMail_({ to: r.mail, subject: subj, name: CFG.EMAIL_FROM_NAME, attachments: [pdf.blob],
           htmlBody: '<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937">Dear ' + wtH_(r.pic || 'anh/chị') + ',<br><br>Báo cáo các gói thầu đã tải hôm nay, gói có sản phẩm liên quan nhóm sản phẩm MMH ở đầu. ' +
             'Bản đầy đủ: file PDF đính kèm (<a href="' + pdf.url + '">mở trên Drive</a>).<br><br>' + body + '<br>Best regards,<br>MMH Product Team</div>' });
         if (r.pic) feed.push(wtFeedRow_(r.pic, 'digest', 'Báo cáo gói thầu ' + day + ': ' + n[2] + ' gói có sản phẩm cùng nhóm MMH', D.list.slice(0, 8).map(function (x) { return '• ' + x.inv + ' · ' + String(x.name).slice(0, 80); }).join('\n'), pdf.url));
       } catch (e) { Logger.log('wtz mail ' + r.mail + ': ' + e.message); res.mailErr = e.message; }
     });
     wtFeed_(feed);
-    res.sent = to.length;
+    res.sent = mailOn ? to.length : 0; res.feed = feed.length;
     P.setProperty('WTZ_LAST_AT', String(now));
     P.setProperty('WTZ_DAY', wtzDay_(new Date(now)));
     P.setProperty('WTZ_CARRY', JSON.stringify(D.carry).slice(0, 8000));

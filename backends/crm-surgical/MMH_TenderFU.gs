@@ -22,7 +22,7 @@
    · NHẮC VIỆC — trigger hằng ngày fuDaily (~08:00, tự cài khi có người mở Theo dõi thầu: fuTick_): gói đang theo dõi (giai đoạn 1–6)
      có mốc dự kiến trong 3 ngày tới / đã quá mốc mà chưa cập nhật ⇒ 1 dòng sheet RH_Notify (Training Master) cho PIC — hiện ở nút "Nhắc tôi" của
      Report Hub / CRM, bấm mở Tender Map đúng cơ sở; gói ≥ 30 ngày chưa cập nhật ⇒ nhắc PIC + trưởng nhóm (ORDER_APPROVERS.surgical), nhắc lại mỗi tuần.
-     Đã nhắc ghi ở Script Property FU_REMIND_LOG (không nhắc trùng). Thứ Hai: email tóm tắt (mmhMail_) cho từng PIC có gói đang theo dõi + 1 email tổng cho trưởng nhóm.
+     Đã nhắc ghi ở Script Property FU_REMIND_LOG (không nhắc trùng). Thứ Hai: tổng hợp tuần (v1.13: RH_Notify, gửi trong email sáng mmh.notify) cho từng PIC có gói đang theo dõi + trưởng nhóm.
    v1.3.1 (05/11/2026): sửa v1.2 từ chối nhầm MỌI phiên (phiên chỉ có phần trước @ ⇒ không khớp mẫu miền) ⇒ đăng nhập xong vẫn quay lại ô nhập email.
    v1.4 (05/11/2026): bản đồ hoạt động Sales — fuVisits / fuVisitLog / fuLocSave ở MMH_VisitMap.gs; fuCrm nhận fid (cơ sở đã gắn mã KH trên Tender Map), trả 30 lượt gần nhất kèm bước tiếp theo.
    v1.5 (05/11/2026, người dùng yêu cầu): cơ sở TƯ NHÂN theo dõi mua sắm theo giai đoạn riêng 11 Giới thiệu · 12 Demo · 13 Đề xuất từ chuyên môn · 14 Ký hợp đồng ·
@@ -47,11 +47,13 @@
      (fuDupOf_); app hỏi "Gộp vào gói có sẵn" (gửi lại với case) hoặc "Vẫn tạo gói mới" (force=1).
    v1.12 (29/11/2026): máy chủ này KHÔNG có quyền tạo lịch ⇒ fuDaily / faSyncTrig chưa từng chạy (Follow up by Account đứng từ 11/11). Training Hub (RH_FuKick.gs,
      trigger hwWarm) gọi fuFcSync mỗi giờ 07–22h + fuRemind op=daily 1 lần / ngày ~08:00; fuDaily chống chạy 2 lần / ngày (Script Property FU_DAY).
+   v1.13 (29/11/2026, người dùng: email thầu chỉ gửi từ mmh.notify): tổng hợp thứ Hai KHÔNG email từ máy chủ — ghi RH_Notify (kind week) ⇒
+     email sáng "Cập nhật thầu" (Training Hub RH_NotifyMail.gs + workflow tender-digest.yml, hộp thư mmh.notify) và nút "Nhắc tôi".
    · fuCrm — chi tiết cơ sở trên Tender Map hiện dữ liệu CRM Surgical: mã / PIC địa bàn, lượt gặp 12 tháng, người liên hệ (CBC, không SĐT), đơn hàng 12 tháng.
      Cần phiên email công ty như fuList.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FU = {
-  VER: '1.12',
+  VER: '1.13',
   KINDS: ['dao', 'chi', 'ghim', 'hook', 'forcep'],      /* v1.8 — loại sản phẩm của 1 dòng: dao · chỉ khâu · ghim da · Hook · Micro Forceps */
   MAP_URL: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
   SOON_DAYS: 3, STALE_DAYS: 30, TRIG_V: 'fu1',
@@ -349,39 +351,37 @@ function fuMailOf_(){
   }catch(e){}
   return m;
 }
-/* thứ Hai: mỗi PIC 1 email các gói đang theo dõi của mình + 1 email tổng cho trưởng nhóm (thư thường, như email hệ thống khác) */
+/* thứ Hai: tổng hợp tuần các gói đang theo dõi ⇒ RH_Notify (kind week) cho từng PIC phụ trách địa bàn + trưởng nhóm.
+   v1.13 (29/11/2026, người dùng: email thầu chỉ gửi từ mmh.notify): KHÔNG email từ máy chủ nữa — nội dung vào email sáng "Cập nhật thầu"
+   (Training Hub RH_NotifyMail.gs ⇒ workflow tender-digest.yml gửi bằng mmh.notify) và nút "Nhắc tôi". */
 function fuWeekly_(dry){
   var t = fuToday_(), open = fuCases_().filter(function(c){ return fuOpen_(c.stage) && !/^TEST/i.test(c.pic); });
   if(!open.length) return { sent:0, pics:0 };
-  var M = fuMailOf_(), by = {}, sent = 0, miss = [];
+  var by = {}, rows = [], now = new Date(), url = FU.MAP_URL + '?v=fu';
   open.forEach(function(c){ var o = fuOwner_(c); (by[o] = by[o] || []).push(c); });          /* v1.6: theo PIC phụ trách địa bàn */
-  function row(c){ var at = String(c.at).slice(0, 10), age = fuDays_(at, t);
-    return '<tr><td style="padding:4px 8px;border-top:1px solid #E6EAEF"><a href="' + fuH_(fuLink_(c)) + '">' + fuH_(c.hosp) + '</a><br><span style="color:#55667D">' + fuH_(c.pkg || c.id) + '</span></td>' +
-      '<td style="padding:4px 8px;border-top:1px solid #E6EAEF">' + fuH_(c.stageName) + '</td><td style="padding:4px 8px;border-top:1px solid #E6EAEF">' + (c.due ? fuD2_(c.due) : '—') + '</td>' +
-      '<td style="padding:4px 8px;border-top:1px solid #E6EAEF;' + (age >= FU.STALE_DAYS ? 'color:#B42318;font-weight:600' : '') + '">' + fuD2_(at) + (age >= FU.STALE_DAYS ? ' (' + age + ' ngày)' : '') + '</td></tr>'; }
-  function table(L){ return '<table style="border-collapse:collapse;font-size:13px"><tr style="background:#F0F7FF;text-align:left"><th style="padding:4px 8px">Cơ sở · gói</th><th style="padding:4px 8px">Giai đoạn</th><th style="padding:4px 8px">Mốc dự kiến</th><th style="padding:4px 8px">Cập nhật cuối</th></tr>' + L.map(row).join('') + '</table>'; }
   var sortL = function(L){ return L.sort(function(a, b){ return String(a.due || '9999').localeCompare(String(b.due || '9999')) || a.stage - b.stage; }); };
-  var foot = '<p>Mở Tender Map ▸ <b>Theo dõi thầu</b> để cập nhật: <a href="' + FU.MAP_URL + '?v=fu">' + FU.MAP_URL + '</a></p><p>Best regards,<br>MMH Tender Map</p>' +
-    '<p style="color:#8C9AAD;font-size:12px">Email tự động mỗi thứ Hai — vui lòng không trả lời.</p>';
+  var isStale = function(c){ return fuDays_(String(c.at).slice(0, 10), t) >= FU.STALE_DAYS; };
+  var line = function(c){ var at = String(c.at).slice(0, 10), age = fuDays_(at, t);
+    return '• ' + c.hosp + ' · ' + c.stageName + (c.due ? ' · mốc ' + fuD2_(c.due) : '') + ' · cập nhật ' + fuD2_(at) + (age >= FU.STALE_DAYS ? ' (' + age + ' ngày)' : ''); };
+  var row = function(to, title, text){ rows.push(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, to, 'Theo dõi thầu', 'week', title.slice(0, 300), text.slice(0, 900), url, 'Tender Map', '', '', '']); };
   Object.keys(by).forEach(function(pic){
-    var em = M[pic.toLowerCase()]; if(!em){ miss.push(pic); return; }
-    var L = sortL(by[pic]), stale = L.filter(function(c){ return fuDays_(c.at, t) >= FU.STALE_DAYS; }).length;
-    var html = '<p>Dear ' + fuH_(pic) + ',</p><p>Tuần này bạn đang theo dõi <b>' + L.length + '</b> gói thầu / mua sắm' + (stale ? ', trong đó <b>' + stale + '</b> gói đã ≥ ' + FU.STALE_DAYS + ' ngày chưa cập nhật' : '') + ':</p>' + table(L) + foot;
-    if(!dry){ try{ mmhMail_({ to:em, subject:'[Tender Map] Gói thầu đang theo dõi tuần ' + fuD2_(t) + ' · ' + L.length + ' gói', htmlBody:html, body:'Mở Tender Map ▸ Theo dõi thầu: ' + FU.MAP_URL }); sent++; }catch(e){ miss.push(pic + ' (' + e.message + ')'); } }
-    else sent++;
+    var L = sortL(by[pic]), st = L.filter(isStale).length;
+    row(pic, 'Tuần ' + fuD2_(t) + ': ' + L.length + ' gói đang theo dõi' + (st ? ' · ' + st + ' gói ≥ ' + FU.STALE_DAYS + ' ngày chưa cập nhật' : ''),
+      L.slice(0, 14).map(line).join('\n') + (L.length > 14 ? '\n… và ' + (L.length - 14) + ' gói khác' : ''));
   });
-  var mg = fuMgrs_().map(function(m){ return M[String(m).toLowerCase()]; }).filter(Boolean);
+  var mg = fuMgrs_().filter(function(m){ return !by[m]; });
   if(mg.length){
-    var stale = open.filter(function(c){ return fuDays_(c.at, t) >= FU.STALE_DAYS; }).length;
-    var hon = fuMgrs_().map(function(m){ return (typeof NA_HONOR !== 'undefined' && NA_HONOR[m]) || ('anh/chị ' + m); }).join(', ');
-    var html = '<p>Dear ' + fuH_(hon) + ',</p><p>Tổng hợp theo dõi thầu / mua sắm tuần ' + fuD2_(t) + ': <b>' + open.length + '</b> gói đang theo dõi, <b>' + stale + '</b> gói ≥ ' + FU.STALE_DAYS + ' ngày chưa cập nhật.</p>' +
-      Object.keys(by).sort().map(function(pic){ return '<p style="margin:12px 0 4px"><b>' + fuH_(pic) + '</b> · ' + by[pic].length + ' gói</p>' + table(sortL(by[pic])); }).join('') + foot;
-    if(!dry){ try{ mmhMail_({ to:mg.join(','), subject:'[Tender Map] Tổng hợp theo dõi thầu tuần ' + fuD2_(t), htmlBody:html, body:'Mở Tender Map ▸ Theo dõi thầu: ' + FU.MAP_URL }); sent++; }catch(e){ miss.push('trưởng nhóm (' + e.message + ')'); } }
-    else sent++;
+    var st = open.filter(isStale).length;
+    var txt = Object.keys(by).sort().map(function(pic){ var L = by[pic], s2 = L.filter(isStale).length; return '• ' + pic + ': ' + L.length + ' gói' + (s2 ? ' · ' + s2 + ' gói ≥ ' + FU.STALE_DAYS + ' ngày chưa cập nhật' : ''); }).join('\n');
+    mg.forEach(function(m){ row(m, 'Tổng hợp theo dõi thầu tuần ' + fuD2_(t) + ': ' + open.length + ' gói · ' + st + ' gói ≥ ' + FU.STALE_DAYS + ' ngày chưa cập nhật', txt); });
   }
-  return { sent:sent, pics:Object.keys(by).length, miss:miss };
+  if(!dry && rows.length){
+    var sh = SpreadsheetApp.openById(TF.MASTER_ID).getSheetByName('RH_Notify');
+    if(sh) sh.getRange(sh.getLastRow() + 1, 1, rows.length, 12).setValues(rows);
+  }
+  return { sent:rows.length, pics:Object.keys(by).length, via:'RH_Notify' };
 }
-/* trigger hằng ngày (~08:00): nhắc vào RH_Notify; thứ Hai thêm email tóm tắt */
+/* trigger hằng ngày (~07:00, Training Hub RH_FuKick.gs): nhắc vào RH_Notify; thứ Hai thêm tổng hợp tuần (RH_Notify) */
 function fuDaily(){
   var lock = LockService.getScriptLock(); if(!lock.tryLock(20000)) return { busy:true };
   try{

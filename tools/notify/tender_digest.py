@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Email sáng "Cập nhật thầu" (29/11/2026, người dùng: email thầu chỉ gửi từ mmh.notify).
+
+1 email / người = mọi thông báo thầu MỚI trong hộp RH_Notify kể từ email trước (Training Hub ▸ RH_NotifyMail.gs, action rhNotifyMail):
+Theo dõi thầu (tự cập nhật tiến độ, kết quả, nhắc mốc, gói mới, tổng hợp tuần) · Thông tin thầu MANI · chủ đầu tư đăng ký theo dõi.
+Không có mục mới ⇒ không gửi. Gửi bằng hộp thư mmh.notify (tools/npp/notify_mail.py, secret NOTIFY_SMTP_PASS) — thiếu ⇒ không gửi, báo đỏ.
+
+Biến môi trường:
+  TD_MODE   live (gửi thật + đánh dấu đã gửi) · test (gửi THỬ cho TD_TEST_TO, không đánh dấu) · dry (chỉ dựng file HTML, artifact)
+  TD_TEST_TO  test: tên PIC nhận thư thử (mặc định Giang)
+  TD_PIC    chỉ dựng cho 1 người · TD_HOURS  test / dry: lấy n giờ gần nhất · TD_FORCE=1 gửi lại dù hôm nay đã gửi
+"""
+import os, sys, json, html, time, pathlib, datetime, urllib.request, urllib.parse
+
+HERE = pathlib.Path(__file__).resolve()
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE.parents[1] / 'npp'))
+import notify_mail  # noqa: E402
+
+TH = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['training']
+URL, KEY = TH['url'], TH['scriptId'][-8:]
+MODE = (os.environ.get('TD_MODE') or 'live').strip()
+TEST_TO = (os.environ.get('TD_TEST_TO') or 'Giang').strip()
+ONLY = (os.environ.get('TD_PIC') or '').strip()
+HOURS = (os.environ.get('TD_HOURS') or '').strip()
+FORCE = os.environ.get('TD_FORCE') == '1'
+OUT = ROOT / 'digest-out'
+MAP = 'https://manimedicalhanoi.github.io/Tender-Result/map/?v=fu'
+
+SEC = [  # thứ tự mục trong email
+    ('Theo dõi thầu', 'GÓI THẦU BẠN ĐANG THEO DÕI'),
+    ('Thông tin thầu MANI', 'THÔNG TIN THẦU MANI · ĐỊA BÀN CỦA BẠN'),
+    ('Theo dõi gói thầu', 'CHỦ ĐẦU TƯ BẠN ĐĂNG KÝ THEO DÕI'),
+]
+KIND = {'auto': 'Hệ thống tự cập nhật', 'result': 'Có kết quả', 'remind': 'Nhắc mốc', 'news': 'Gói mới',
+        'week': 'Tổng hợp tuần', 'new': 'Tin mới', 'digest': 'Gói đã tải'}
+
+
+def call(q, tries=3):
+    u = URL + '?' + urllib.parse.urlencode(dict(q, key=KEY))
+    err = None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(u, timeout=180) as r:
+                j = json.loads(r.read().decode('utf-8'))
+            if not j.get('ok'):
+                raise RuntimeError(j.get('error') or j.get('code') or 'lỗi máy chủ')
+            return j
+        except Exception as e:  # Apps Script đôi khi trả trang lỗi / hết giờ ⇒ thử lại
+            err = e
+            time.sleep(15 * (i + 1))
+    raise err
+
+
+def vn_now():
+    return datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
+
+
+def esc(s):
+    return html.escape(str(s or ''), quote=True)
+
+
+def addr(e):
+    return str(e or '').strip().lower().replace('@manimedicalhanoi.com', '@mani.inc')
+
+
+def item_html(it):
+    kind = KIND.get(it.get('kind') or '', '')
+    at = str(it.get('at') or '')[:16].replace('T', ' ')
+    when = at[8:10] + '/' + at[5:7] + ' ' + at[11:16] if len(at) >= 16 else ''
+    lines = [x for x in str(it.get('text') or '').split('\n') if x.strip()]
+    body = '<br>'.join(esc(x) for x in lines[:10]) + ('<br>…' if len(lines) > 10 else '')
+    link = ' · <a href="%s" style="color:#3A5CAA;text-decoration:none">Mở trên app</a>' % esc(it['url']) if it.get('url') else ''
+    meta = ' · '.join(x for x in (kind, when) if x)
+    return ('<div style="margin:0 0 12px;padding:8px 12px;border:1px solid #BCD4E6;border-radius:8px">'
+            '<div style="font-weight:600;color:#1F2937">%s</div>'
+            '<div style="font-size:12px;color:#5A84A6;margin:2px 0 4px">%s%s</div>'
+            '<div style="font-size:13px;color:#374151;line-height:1.5">%s</div></div>') % (esc(it.get('title')), esc(meta), link, body)
+
+
+def build(p, day):
+    items = p.get('items') or []
+    parts = []
+    for app, head in SEC:
+        L = [x for x in items if x.get('app') == app]
+        if not L:
+            continue
+        parts.append('<div style="margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#2C4A5E;'
+                     'border-bottom:1px solid #BCD4E6;padding-bottom:4px">%s · %d</div>' % (esc(head), len(L)))
+        parts.extend(item_html(x) for x in L)
+    more = '<p style="color:#6B7280;font-size:12px">… và %d thông báo khác — xem đủ ở nút Nhắc tôi.</p>' % p['more'] if p.get('more') else ''
+    n = len(items) + int(p.get('more') or 0)
+    body = ('<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:760px">'
+            '<p>Dear %s,</p><p>Hệ thống Theo dõi thầu thông báo <b>%d</b> cập nhật mới kể từ email trước:</p>%s%s'
+            '<p style="margin-top:18px">Cập nhật tiến độ gói thầu / mua sắm: <a href="%s" style="color:#3A5CAA">Tender Map ▸ Theo dõi thầu</a>. '
+            'Các thông báo này cũng có ở nút <b>Nhắc tôi</b> của Report Hub / CRM.</p>'
+            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p>'
+            '<p style="color:#8C9AAD;font-size:12px">Email tự động, gửi mỗi sáng ngày làm việc khi có cập nhật — vui lòng không trả lời.</p></div>'
+            ) % (esc(p['pic']), n, ''.join(parts), more, MAP)
+    subj = '[Theo dõi thầu] Cập nhật ngày %s · %d mục' % (day, n)
+    text = 'Dear %s,\n\nHệ thống Theo dõi thầu thông báo %d cập nhật mới. Xem email ở chế độ HTML hoặc mở %s' % (p['pic'], n, MAP)
+    return subj, body, text
+
+
+def main():
+    day = vn_now().strftime('%d/%m/%Y')
+    q = {'action': 'rhNotifyMail', 'op': 'list'}
+    if ONLY: q['pic'] = ONLY
+    if HOURS and MODE != 'live': q['hours'] = HOURS
+    if FORCE or MODE != 'live': q['force'] = '1'
+    if MODE == 'test': q['testTo'] = TEST_TO
+    L = call(q)
+    people = L.get('people') or []
+    print('Máy chủ:', L.get('skip') or '%d người có cập nhật' % len(people), '· chưa có email:', ', '.join(L.get('miss') or []) or '—')
+    if L.get('skip'):
+        return 0
+    OUT.mkdir(exist_ok=True)
+    if MODE == 'dry':
+        for p in people:
+            subj, body, _ = build(p, day)
+            (OUT / ('%s.html' % p['pic'].replace(' ', '_'))).write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
+            print('·', p['pic'], '·', len(p['items']), 'mục ·', subj)
+        (OUT / 'list.json').write_text(json.dumps(L, ensure_ascii=False, indent=1), encoding='utf-8')
+        return 0
+    if not notify_mail.ready():
+        print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.')
+        return 1
+    if MODE == 'test':
+        t = L.get('test') or {}
+        if not t.get('email'):
+            print('::error::Không tìm thấy email của', TEST_TO)
+            return 1
+        for p in people[:6]:
+            subj, body, text = build(p, day)
+            notify_mail.send([addr(t['email'])], [], '[Thử] ' + subj + ' (' + p['pic'] + ')', body, text)
+            print('Đã gửi thử', p['pic'], '⇒', t['pic'])
+        return 0
+    sent, fail = [], []
+    for p in people:
+        em = addr(p.get('email'))
+        if not em:
+            fail.append(p['pic']); continue
+        subj, body, text = build(p, day)
+        try:
+            notify_mail.send([em], [], subj, body, text)
+            sent.append(p['pic'])
+            print('Đã gửi', p['pic'], '·', len(p['items']), 'mục')
+        except Exception as e:
+            fail.append(p['pic'])
+            print('::warning::Không gửi được', p['pic'], ':', str(e)[:200])
+            if 'Authentication' in type(e).__name__:
+                break
+    if people and not sent:
+        print('::error::Không gửi được email nào — chưa đánh dấu, lượt sau gửi lại.')
+        return 1
+    call({'action': 'rhNotifyMail', 'op': 'mark', 'pics': ','.join(sent), 'at': L['at'], 'fail': ','.join(fail)})
+    print('Đã đánh dấu:', len(sent), 'người' + (' · lỗi: ' + ', '.join(fail) if fail else ''))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

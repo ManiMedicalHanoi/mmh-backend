@@ -4,7 +4,7 @@
    (kiểm tra 29/11/2026: Follow up by Account đồng bộ lần cuối 11/11, nhắc việc / email thứ Hai / báo "gói theo dõi có kết quả" chưa chạy lần nào).
    Trigger hwWarm (5 phút / lần, đã chạy ổn định) gọi fkTick_:
      · 07:00–21:59 giờ VN, ≤ 1 lần / 55 phút: crm-surgical ?action=fuFcSync&key=… (đọc file thầu Hùng Vĩ · iCare · KQTT ⇒ Follow up by Account + sổ gói mới + thông báo)
-     · 08:00–10:59, 1 lần / ngày (trừ Chủ nhật): crm-surgical ?action=fuRemind&op=daily&key=… (= fuDaily: nhắc việc RH_Notify, tóm tắt gói mới, email thứ Hai)
+     · 07:00–10:59 (v3.56, trước 08:00), 1 lần / ngày (trừ Chủ nhật): crm-surgical ?action=fuRemind&op=daily&key=… (= fuDaily: nhắc việc RH_Notify, tóm tắt gói mới, email thứ Hai)
      · v3.55: sau mỗi lượt đồng bộ ⇒ crm-surgical + crm-dental ?action=tauRun&key=… (MMH_TenderAuto.gs — Theo dõi thầu / cơ hội thầu tự cập nhật tiến độ từ Thông tin thầu MANI)
    Không thêm quyền mới (Training Hub đã dùng UrlFetchApp). Lượt cuối: Script Property FK_LAST.
    Chạy tay / xem: action fuKick (key = 8 ký tự cuối Script ID, như rhUsersDiag) &op=status|sync|daily.
@@ -35,7 +35,7 @@ function fkTick_(force) {
     try { out.autoD = fkCall_('action=tauRun', FK.DENT_URL, FK.DENT_KEY); } catch (e) { out.autoD = { err: String(e.message || e).slice(0, 200) }; }
     did = true;
   }
-  if (force === 'daily' || (!force && h >= 8 && h < 11 && dow !== 7 && P.getProperty('FK_DAY') !== day)) {
+  if (force === 'daily' || (!force && h >= 7 && h < 11 && dow !== 7 && P.getProperty('FK_DAY') !== day)) {
     P.setProperty('FK_DAY', day);
     try { out.daily = fkCall_('action=fuRemind&op=daily'); } catch (e) { out.daily = { err: String(e.message || e).slice(0, 200) }; }
     did = true;

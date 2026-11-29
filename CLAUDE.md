@@ -930,3 +930,10 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   không đụng 7 / 8 / 9 / 10 / tư nhân. Ghi = 1 dòng mới người "Hệ thống", nguồn "Hệ thống · tự cập nhật", ghi chú "Tự động dd/mm/yyyy: …" + ghi chú cũ của Sales (dòng tự động cũ bỏ). Gói NPP ĐANG dự thầu chưa có ⇒ tự tạo
   (Surgical: mã + SL từ file NPP, không tháng bắt đầu ⇒ không cộng trùng doanh số Follow up by Account; Dental: PIC theo miền, chưa có sản phẩm). Chống ghi lặp: Script Property `TAU_LOG` (id ⇒ dấu trạng thái); lượt cuối `TAU_LAST`.
   Thông báo: 1 RH_Notify / người (App "Theo dõi thầu", kind `auto`). Chưa làm: "Không tham dự" (NPP không có tên trong danh sách nhà thầu) — chưa đủ chắc dữ liệu. Thử: harness Node giả lập Sheet (scratchpad).
+- **29/11/2026 — Email thầu CHỈ gửi từ mmh.notify: 1 email sáng "Cập nhật thầu" / người (người dùng chốt)**: máy chủ (mmh.product) KHÔNG còn email thầu —
+  tổng hợp thứ Hai của Theo dõi thầu (crm-surgical `MMH_TenderFU.gs` v1.13 `fuWeekly_` ⇒ RH_Notify kind `week`), tin mới của chủ đầu tư đăng ký theo dõi (tender-info `wtNotifyNew_`,
+  mở lại: Script Property `WT_MAIL_PRODUCT = 1`), báo cáo gói đã tải 17:30 (`MMH_WatchDigest.gs` v1.1, mở lại: `WTZ_MAIL_PRODUCT = 1`) chỉ ghi RH_Notify. Training Hub v3.56 `RH_NotifyMail.gs`
+  ▸ action `rhNotifyMail` (key = 8 ký tự cuối Script ID): `op=list` = thông báo MỚI của 3 app thầu (Theo dõi thầu · Thông tin thầu MANI · Theo dõi gói thầu) kể từ lần gửi trước của từng người
+  (lần đầu 24 giờ, tối đa 96 giờ, ≤ 40 mục) + email (RH_Users ⇒ @mani.inc) · `op=mark` (pics, at) · `op=status`. `rhnmTick_` (hwWarm): T2–T7 07:20–10:30, sau nhắc việc sáng (`FK_DAY`; fkTick daily nay từ 07:00)
+  ⇒ workflow_dispatch **Theo dõi thầu — email sáng** (`tender-digest.yml` ▸ `tools/notify/tender_digest.py`, SMTP mmh.notify, không có mục mới ⇒ không gửi), cron 08:47 / 10:17 dự phòng.
+  Chạy tay: `mode=dry` (artifact HTML) · `test` (gửi thử cho `to`, mặc định Giang, không đánh dấu) · `live`. Thư NPP mở thầu / kết quả / tổng hợp tuần (mmh.notify) giữ riêng. Còn gửi từ mmh.product (TẮT sẵn): `MMH_WatchRoute.gs` (`WTR_ON`), `MMH_WatchSuspect.gs` (`WTQ_INSTANT`).
