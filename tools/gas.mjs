@@ -109,6 +109,7 @@ async function token() {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_id: c.client_id, client_secret: c.client_secret || '', refresh_token: c.refresh_token, grant_type: 'refresh_token' }),
+    signal: AbortSignal.timeout(60000),
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.access_token) stop(`Chìa khoá không dùng được (${j.error || r.status}${j.error_description ? ': ' + j.error_description : ''}). Có thể đã bị thu hồi — đăng nhập clasp lại và cập nhật secret CLASPRC_JSON.`);
@@ -119,12 +120,22 @@ async function token() {
 async function api(method, url, body) {
   const t = await token();
   for (let i = 0; ; i++) {
-    const r = await fetch(url, {
-      method,
-      headers: { authorization: 'Bearer ' + t, ...(body ? { 'content-type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    const txt = await r.text();
+    // Có giới hạn thời gian (29/11/2026: 1 lệnh GET treo > 10 phút ⇒ bước status của Kiểm tra không xong, bước ping không chạy).
+    // GET treo ⇒ thử lại; lệnh ghi treo ⇒ báo lỗi, không gửi lại (tránh tạo trùng phiên bản).
+    let r, txt;
+    try {
+      r = await fetch(url, {
+        method,
+        headers: { authorization: 'Bearer ' + t, ...(body ? { 'content-type': 'application/json' } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(method === 'GET' ? 90000 : 300000),
+      });
+      txt = await r.text();
+    } catch (e) {
+      if (!/abort|timeout/i.test(String(e?.name) + ' ' + String(e?.message))) throw e;
+      if (method === 'GET' && i < 3) { await sleep(2000 * (i + 1)); continue; }
+      throw new Error(`${method} ${url.replace(/\?.*/, '')} → quá thời gian chờ Apps Script API`);
+    }
     let j; try { j = txt ? JSON.parse(txt) : {}; } catch (_) { j = { raw: txt }; }
     if (r.ok) return j;
     // 429 / 5xx / 400 "Precondition check failed" (Apps Script API trả lúc có lúc không khi gọi dồn) ⇒ thử lại
