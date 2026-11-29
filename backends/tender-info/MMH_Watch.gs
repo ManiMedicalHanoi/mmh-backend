@@ -15,9 +15,11 @@
      botAgentList / botAgentPut (máy tính có Agent tự tải file đính kèm, MMH_WatchAgent.gs) ·
      botPeek {key} (đếm, không giữ chỗ) · botNext {key, n} · botFile {key, hit, name, mime, b64} · botDone {key, hit, status: done|nofile|error, note, info}
    Lần đầu theo dõi 1 chủ đầu tư: hiện gói trong WT.BASE_DAYS ngày gần nhất (không báo), tự tải gói trong WT.DL_BASE_DAYS ngày.
+   v1.12 (29/11/2026): ô thời gian của GÓI TÌM THẤY bị Google Sheet đổi sang kiểu ngày giờ ⇒ đọc qua wtTs_ / wtDay_ (trước: hết hạn giữ chỗ không bao giờ tới ⇒
+     287 gói kẹt "Đang tải", bot "0 gói" mà vẫn tự gọi lại ~9 lượt / giờ). botPeek = số việc botNext THẬT lấy được (wtBotTakeable_); botNext bận ⇒ {busy:true}.
    ════════════════════════════════════════════════════════════════════ */
 const WT = {
-  VER: '1.11',
+  VER: '1.12',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',   // Training Master (RH_Users, RH_Secret, RH_Notify)
   APP_URL: 'https://manimedicalhanoi.github.io/Tender-Result/theo-doi/',
   SH_W: 'THEO DÕI · DANH SÁCH',
@@ -76,7 +78,7 @@ function wtDo_(a, p) {
       if (a === 'botTargets') return wttSave_(p);
       return a === 'botGrabInv' ? wtbGrabInv_(p) : a === 'botGoodsScan' ? wtbGoodsScan_(p) : wtbGoodsWrite_(p);
     }
-    if (a === 'botPeek') { wtBotSeen_(p.bot); return { ok: true, n: wtBotEligible_(wtHits_(wtBook_()), !p._ext).length }; }
+    if (a === 'botPeek') { wtBotSeen_(p.bot); return { ok: true, n: wtBotTakeable_(wtHits_(wtBook_()), !p._ext).length }; }
     if (a === 'botNext') return wtBotNext_(p);
     if (a === 'botFile') return wtBotFile_(p);
     if (a === 'botDone') return wtBotDone_(p);
@@ -94,6 +96,7 @@ function wtDo_(a, p) {
     if (a === 'botText') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wteAction_(p); }   // MMH_WatchText.gs
     if (a === 'botTT57') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wt57Action_(p); }   // MMH_WatchTT57.gs (chỉ đọc + ưu tiên tải Agent)
     if (a === 'botSuspect') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtqAction_(p); }   // MMH_WatchSuspect.gs
+    if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Sổ thầu MANI
     if (a === 'botMerge') return Object.assign({ ok: true }, wtmMerge_({ force: wtTrue_(p.force) }));
     if (a === 'botPing') { wtBotSeen_(p.bot); return { ok: true, v: WT.VER }; }
     if (a === 'botAgentList') return wtaList_(p);
@@ -115,6 +118,7 @@ function wtDo_(a, p) {
   if (a === 'wBotKey') return wtBotKey_(me, p);
   if (a === 'wQuick') return wtQuick_(me, p);
   if (a === 'wPkg') return wtrPkg_(p, me);   // MMH_WatchRoute.gs: phân tích 1 gói theo số TBMT (thiếu phần nào ⇒ tự đặt tải)
+  if (a === 'wBook') return wtbkApp_();   // MMH_WatchBook.gs: link Sổ thầu MANI + số dòng
   if (a === 'wKw') return wtkList_();   // MMH_WatchKw.gs: từ khoá sản phẩm MMH đang dùng
   if (a === 'wKwSave') return wtkSave_(me, p);
   if (a === 'wAgentReq') return wtaReq_(me, p);
@@ -194,6 +198,11 @@ function wtNorm_(s) {
     .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 function wtNow_() { return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss'); }
+/* 29/11/2026 — Google Sheet tự đổi chuỗi "yyyy-MM-dd HH:mm:ss" (wtNow_) thành ô NGÀY GIỜ ⇒ getValues trả Date ⇒ wtS_ ra "Sun Nov 29 2026 …"
+   ⇒ tính tuổi = NaN ⇒ gói "Đang tải" không bao giờ hết hạn giữ chỗ (287 gói kẹt), gói Lỗi không được thử lại, bot lượt nào cũng "0 gói" mà vẫn gọi lượt kế.
+   Mọi cột thời gian của GÓI TÌM THẤY đọc qua 2 hàm này (Date ⇒ chuỗi giờ VN; chuỗi giữ nguyên). */
+function wtTs_(v) { return v instanceof Date ? (isNaN(v) ? '' : Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss')) : wtS_(v); }
+function wtDay_(v) { return v instanceof Date ? (isNaN(v) ? '' : Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd')) : wtS_(v); }
 function wtJson_(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
 
 function wtWatches_(ss) {
@@ -470,10 +479,10 @@ function wtHits_(ss) {
   return wtRows_(sh, WT.HH.length).map(function (r, i) {
     return {
       row: i + 2, key: wtS_(r[0]), type: wtS_(r[1]), no: wtS_(r[2]), investor: wtS_(r[3]), invKey: wtS_(r[4]), name: wtS_(r[5]),
-      info: wtJson_(wtS_(r[6]), {}), date: wtS_(r[7]), found: wtS_(r[8]),
+      info: wtJson_(wtS_(r[6]), {}), date: wtDay_(r[7]), found: wtTs_(r[8]),
       watchers: wtS_(r[9]).split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(String),
-      status: wtS_(r[10]), files: wtJson_(wtS_(r[11]), []), tries: parseInt(r[12], 10) || 0, last: wtS_(r[13]), note: wtS_(r[14]),
-      done: wtS_(r[15]), src: wtS_(r[16])
+      status: wtS_(r[10]), files: wtJson_(wtS_(r[11]), []), tries: parseInt(r[12], 10) || 0, last: wtTs_(r[13]), note: wtS_(r[14]),
+      done: wtTs_(r[15]), src: wtS_(r[16])
     };
   }).filter(function (h) { return h.key; });
 }
@@ -605,12 +614,13 @@ function wtEnsureTrig_() {
   const P = PropertiesService.getScriptProperties();
   // cờ đã cài + lần quét cuối < 2 giờ ⇒ tin; quá lâu chưa quét ⇒ kiểm trigger thật (bài học Tender Map 11/11/2026: cờ có mà trigger không chạy)
   const last = (P.getProperty('WT_LAST_SCAN') || '').slice(0, 19), age = last ? (Date.now() - new Date(last.replace(' ', 'T') + '+07:00').getTime()) / 6e4 : 1e9;
-  if (P.getProperty('WT_TRIG') === '2' && age < 120) return;
+  if (P.getProperty('WT_TRIG') === '3' && age < 120) return;
   try {
     const T = ScriptApp.getProjectTriggers();
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtTick'; })) ScriptApp.newTrigger('wtTick').timeBased().everyMinutes(30).create();
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtmTick'; })) ScriptApp.newTrigger('wtmTick').timeBased().everyMinutes(15).create();   // gộp 2 file tổng (MMH_WatchMerge.gs)
-    P.setProperty('WT_TRIG', '2');
+    if (!T.some(function (t) { return t.getHandlerFunction() === 'wtbkTick'; })) ScriptApp.newTrigger('wtbkTick').timeBased().everyMinutes(30).create();   // Sổ thầu MANI (MMH_WatchBook.gs, 29/11/2026)
+    P.setProperty('WT_TRIG', '3');
   } catch (e) { Logger.log('wtEnsureTrig_: ' + e.message); }
 }
 /** Chạy tay trong trình soạn: cài trigger + quét ngay */
@@ -646,12 +656,19 @@ function wtBotEligible_(H, cloud) {
     return false;
   });
 }
+/* 29/11/2026 — botPeek đếm ĐÚNG số việc botNext lấy được: bỏ gói cùng số với 1 dòng đang "Đang tải" (còn hạn giữ chỗ).
+   Trước đây botPeek đếm cả các dòng đó ⇒ "còn 9 gói" nhưng botNext trả 0 ⇒ workflow tự gọi lại mãi. */
+function wtBotTakeable_(H, cloud) {
+  const E = wtBotEligible_(H, cloud), taken = {};
+  H.forEach(function (h) { if (h.status === WT.ST.WORK && E.indexOf(h) < 0) taken[wtBare_(h.no)] = 1; });
+  return E.filter(function (h) { return !taken[wtBare_(h.no)]; });
+}
 /** Lấy tối đa n việc: Chờ tải · Lỗi (chưa quá số lần, thử lại sau ≥ 1 giờ) · Đang tải quá hạn giữ chỗ */
 function wtBotNext_(p) {
   wtBotSeen_(p.bot);
   const n = Math.min(10, Math.max(1, parseInt(p.n, 10) || 3)), ss = wtBook_();
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: true, jobs: [] };
+  if (!lock.tryLock(45000)) return { ok: true, jobs: [], busy: true };   // 29/11/2026: bận ≠ hết việc (bot chờ rồi hỏi lại, không dừng)
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHits_(ss), jobs = [], E = wtBotEligible_(H, !p._ext), taken = {};
     // cùng 1 số gói có thể có 2 dòng (TBMT + Kết quả) ⇒ chỉ 1 lượt tải; số đang có dòng "Đang tải" (chưa hết hạn) ⇒ bỏ qua

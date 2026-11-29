@@ -18,6 +18,7 @@ URL = B['tender-info']['url']
 KEY = os.environ.get('WT_BOT_KEY', '')
 MODE = os.environ.get('NPP_MODE', 'plan')
 ONLY = [re.sub(r'-\d+$', '', x) for x in re.split(r'[,\s]+', (os.environ.get('NPP_NO') or '').strip().upper()) if x]
+VN_HOUR = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).hour   # 29/11/2026: giờ Việt Nam (kiểm kết quả 1 lần / ngày lượt 18h)
 TEST_TO = (os.environ.get('NPP_TEST_TO') or 'Giang').strip()
 FORCE = os.environ.get('NPP_FORCE') == '1'
 RATE = 26000
@@ -939,8 +940,11 @@ def main():
                 if has_ky: todo.append((no, 'ky'))
                 else: QUEUE.append((no, ['hsmt'], 6))
         if tgt in ('live', 'test') and 'mo' in s and not (FORCE and ONLY) and 'kq' not in s:
-            todo.append((no, 'kq'))
-            if not any(re.search(r'danh sách nhà thầu', f.get('kind', '') + ' ' + f.get('name', ''), re.I) for f in files):
+            has_kq = any(re.search(r'danh sách nhà thầu', f.get('kind', '') + ' ' + f.get('name', ''), re.I) for f in files)
+            # 29/11/2026: chỉ kiểm kết quả khi đã tải Danh sách nhà thầu, hoặc 1 lần / ngày lượt 18h (sau bản tin 17h) / khi chọn tay số TBMT —
+            # trước đây lượt nào cũng kiểm lại mọi gói chưa có kết quả (~30 giây / gói, cài cả bộ công cụ PDF) dù không có dữ liệu mới
+            if has_kq or ONLY or VN_HOUR == 18: todo.append((no, 'kq'))
+            if not has_kq:
                 QUEUE.append((no, ['kq', 'nt', 'hh'], 12))     # kết quả chưa đăng thì 12 giờ mới thử lại
     need = sum(1 for _, t in todo if t in ('mo', 'kq', 'ky'))
     if (MODE == 'live' or os.environ.get('NPP_TARGET') == 'live') and not st.get('on'):
