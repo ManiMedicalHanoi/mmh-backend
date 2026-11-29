@@ -46,25 +46,28 @@ jobs:
           if [ -z "$WT_BOT_KEY" ]; then echo "Chưa có secret WT_BOT_KEY — bỏ qua."; echo "n=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           N=$(curl -sSL --max-time 90 -H 'Content-Type: application/json' -d "{\"action\":\"botPeek\",\"key\":\"$WT_BOT_KEY\",\"bot\":\"github-actions\"}" "$URL" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);console.log(j.ok?j.n:0); if(!j.ok) console.error(j.error||s.slice(0,200));}catch(e){console.log(0);console.error(s.slice(0,200));}})")
           echo "Gói cần tải: $N"; echo "n=$N" >> "$GITHUB_OUTPUT"
-          # gộp ngay 2 file tổng (Danh sách hàng hóa / nhà thầu đã tải) — không chờ hết lượt
-          curl -sSL --max-time 330 -H 'Content-Type: application/json' -d "{\"action\":\"botMerge\",\"key\":\"$WT_BOT_KEY\"}" "$URL" | head -c 800; echo
+          # 29/11/2026: bỏ lệnh gộp 2 file tổng ở đầu lượt (4 phút / lần, chạy cả khi không có gì mới) — máy chủ tự gộp 15 phút / lần (wtmTick) + gộp cuối lượt khi có tải
       - name: Cài trình duyệt
         if: steps.peek.outputs.n != '0'
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
       - name: Tải hồ sơ từ muasamcong
+        id: dl
         if: steps.peek.outputs.n != '0'
         env: { WT_OUT: /tmp/pw/wt-out, WT_PAR: '3', WT_N: '400', WT_MIN: '40' }
         run: cp tools/msc/bot.mjs /tmp/pw/ && cd /tmp/pw && node bot.mjs
       - name: Còn gói ⇒ gọi lượt kế
         if: always() && steps.peek.outputs.n != '0'
-        env: { GH_TOKEN: '${{ github.token }}' }
+        env: { GH_TOKEN: '${{ github.token }}', GOT: '${{ steps.dl.outputs.got }}' }
         run: |
+          # 29/11/2026: lượt này không lấy được gói nào (máy chủ bận / gói đang giữ chỗ) ⇒ DỪNG, không gọi lại ngay — Training Hub (5 phút) hoặc lịch sẽ gọi lượt sau.
+          # Trước đây "Xong: 0 gói · còn 9 gói" vẫn gọi lượt kế + báo cáo NPP ⇒ vòng lặp ~9 lượt / giờ cả ngày.
+          if [ "${GOT:-0}" = "0" ]; then echo "Lượt này không tải được gói nào ⇒ dừng."; exit 0; fi
           # gộp Danh sách hàng hóa / nhà thầu vừa tải vào 2 file tổng (MMH_WatchMerge.gs)
           curl -sSL --max-time 330 -H 'Content-Type: application/json' -d "{\"action\":\"botMerge\",\"key\":\"$WT_BOT_KEY\"}" "$WT_URL" | head -c 600; echo
           N=$(curl -sSL --max-time 90 -H 'Content-Type: application/json' -d "{\"action\":\"botPeek\",\"key\":\"$WT_BOT_KEY\",\"bot\":\"github-actions\"}" "$WT_URL" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);console.log(j.ok?j.n:0);}catch(e){console.log(0);}})")
-          echo "Còn $N gói"
+          echo "Đã tải $GOT gói · còn $N gói"
           if [ "$N" != "0" ]; then gh workflow run tender-dl.yml --ref main -R "$GITHUB_REPOSITORY" && echo "Đã gọi lượt kế"; fi
           # gói NPP vừa có biên bản mở thầu / kết quả ⇒ báo cáo ngay (tools/npp/npp_report.py)
           gh workflow run tender-npp.yml --ref main -R "$GITHUB_REPOSITORY" -f mode=live >/dev/null 2>&1 && echo "Đã gọi báo cáo gói NPP" || true

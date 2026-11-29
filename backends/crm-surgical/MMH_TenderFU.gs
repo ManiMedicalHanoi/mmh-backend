@@ -45,11 +45,13 @@
      Tender Map v25 + CRM v36.7 cùng luật.
    v1.10 (11/11/2026, người dùng: chống lưu trùng): fuSave gói MỚI ở cơ sở đã có gói cùng số TBMT / gói đang theo dõi cùng loại sản phẩm ⇒ { code:'DUP', case }
      (fuDupOf_); app hỏi "Gộp vào gói có sẵn" (gửi lại với case) hoặc "Vẫn tạo gói mới" (force=1).
+   v1.12 (29/11/2026): máy chủ này KHÔNG có quyền tạo lịch ⇒ fuDaily / faSyncTrig chưa từng chạy (Follow up by Account đứng từ 11/11). Training Hub (RH_FuKick.gs,
+     trigger hwWarm) gọi fuFcSync mỗi giờ 07–22h + fuRemind op=daily 1 lần / ngày ~08:00; fuDaily chống chạy 2 lần / ngày (Script Property FU_DAY).
    · fuCrm — chi tiết cơ sở trên Tender Map hiện dữ liệu CRM Surgical: mã / PIC địa bàn, lượt gặp 12 tháng, người liên hệ (CBC, không SĐT), đơn hàng 12 tháng.
      Cần phiên email công ty như fuList.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FU = {
-  VER: '1.11',
+  VER: '1.12',
   KINDS: ['dao', 'chi', 'ghim', 'hook', 'forcep'],      /* v1.8 — loại sản phẩm của 1 dòng: dao · chỉ khâu · ghim da · Hook · Micro Forceps */
   MAP_URL: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
   SOON_DAYS: 3, STALE_DAYS: 30, TRIG_V: 'fu1',
@@ -381,9 +383,11 @@ function fuWeekly_(dry){
 }
 /* trigger hằng ngày (~08:00): nhắc vào RH_Notify; thứ Hai thêm email tóm tắt */
 function fuDaily(){
-  var lock = LockService.getScriptLock(); if(!lock.tryLock(5000)) return;
+  var lock = LockService.getScriptLock(); if(!lock.tryLock(20000)) return { busy:true };
   try{
-    var t = fuToday_(); if(new Date(t + 'T00:00:00').getDay() === 0) return;          /* Chủ nhật nghỉ */
+    var t = fuToday_(); if(new Date(t + 'T00:00:00').getDay() === 0) return { skip:'Chủ nhật' };          /* Chủ nhật nghỉ */
+    var P0 = PropertiesService.getScriptProperties(); if(P0.getProperty('FU_DAY') === t) return { skip:'đã chạy hôm nay' };   /* v1.12: trigger + Training Hub không chạy trùng */
+    P0.setProperty('FU_DAY', t);
     var plan = fuPlan_(t), log = fuLogGet_(), n = 0;
     try{ n = fuNotify_(plan); plan.forEach(function(x){ log[x.key] = t; }); fuLogPut_(log); }catch(e){ Logger.log('fuDaily notify: ' + e.message); }
     var dg = null; try{ if(typeof faNewsDigest_ === 'function') dg = faNewsDigest_(); }catch(e){ Logger.log('fuDaily news: ' + e.message); }   /* MMH_FcNews.gs — tóm tắt gói mới theo địa bàn */
@@ -391,7 +395,9 @@ function fuDaily(){
     if(new Date(t + 'T00:00:00').getDay() === 1 && PropertiesService.getScriptProperties().getProperty('FU_WEEK') !== t){
       w = fuWeekly_(false); PropertiesService.getScriptProperties().setProperty('FU_WEEK', t);
     }
-    PropertiesService.getScriptProperties().setProperty('FU_LAST', JSON.stringify({ at:new Date().toISOString(), notify:n, weekly:w, news:dg }));
+    var res = { at:new Date().toISOString(), notify:n, weekly:w, news:dg };
+    PropertiesService.getScriptProperties().setProperty('FU_LAST', JSON.stringify(res));
+    return res;
   } finally { lock.releaseLock(); }
 }
 /* tự cài trigger fuDaily (1 lần / phiên bản TRIG_V) — gọi khi có người mở Theo dõi thầu */
@@ -412,6 +418,8 @@ function fuRemindApi_(p){
   if(op === 'dry') return { ok:true, v:FU.VER, op:op, info:info, plan:plan.map(function(x){ return { to:x.to, title:x.title }; }), weekly:fuWeekly_(true) };
   if(op === 'tick'){ PropertiesService.getScriptProperties().deleteProperty('FU_TRIG'); fuTick_(); return { ok:true, trigger:PropertiesService.getScriptProperties().getProperty('FU_TRIG') }; }
   if(op === 'week') return { ok:true, weekly:fuWeekly_(tfS_(p.mail) === '0') };
+  /* v1.12 (29/11/2026) — máy chủ này không có quyền tạo lịch ⇒ Training Hub (RH_FuKick.gs, trigger hwWarm) gọi op=daily 1 lần / ngày ~08:00 thay cho trigger fuDaily */
+  if(op === 'daily'){ var r0 = fuDaily(); return { ok:true, op:op, daily:r0 || null, last:PropertiesService.getScriptProperties().getProperty('FU_LAST') || '' }; }
   var n = fuNotify_(plan), log = fuLogGet_(), t = fuToday_(); plan.forEach(function(x){ log[x.key] = t; }); fuLogPut_(log);
   return { ok:true, op:op, notified:n };
 }

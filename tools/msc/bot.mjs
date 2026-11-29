@@ -479,8 +479,12 @@ async function worker() {
     const m = route.request().url().match(/fileId=([\w-]+)/); if (m) cap.push(m[1]);
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });   // bot tự gọi Agent (nếu có) ⇒ trang không tải lần 2
   });
+  let busy = 0;
   for (;;) {
     const q = await api('botNext', { n: 1 });
+    // 29/11/2026: máy chủ bận (khoá ghi đang giữ) ≠ hết việc ⇒ chờ rồi hỏi lại (tối đa 6 lần liền)
+    if (q.ok && q.busy && busy < 6) { busy++; say('  · máy chủ bận — chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); continue; }
+    busy = 0;
     if (!q.ok || !q.jobs || !q.jobs.length) break;
     const job = q.jobs[0]; total++;
     try { await doJob(pg, job, cap); }
@@ -496,3 +500,5 @@ async function worker() {
 await Promise.all(Array.from({ length: PAR }, (_, i) => new Promise(r => setTimeout(r, i * 4000)).then(worker)));   // lệch nhau 4 giây — không tranh mã reCAPTCHA
 await b.close();
 say(`Xong: ${total} gói.`);
+// 29/11/2026: workflow chỉ gọi lượt kế / báo cáo NPP khi lượt này thật sự lấy được gói (trước đây "0 gói" vẫn gọi lại mãi)
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `got=${total}\n`);
