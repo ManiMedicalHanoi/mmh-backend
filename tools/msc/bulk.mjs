@@ -85,7 +85,7 @@ if (MODE === 'knife' || MODE === 'knife-dry' || MODE === 'targets' || MODE === '
   fs.writeFileSync('bulk-report.json', JSON.stringify({ how, pick: [...pick], ask, none, r }, null, 1));
   process.exit(0);
 }
-if (MODE === 'route' || MODE === 'text' || MODE === 'book') {   // MMH_WatchRoute.gs / MMH_WatchText.gs / MMH_WatchBook.gs (Sổ thầu MANI) — BULK_RE = tham số dạng "op=find&min=3" / "op=backfill&run=1"
+if (MODE === 'route' || MODE === 'text' || MODE === 'book') {   // MMH_WatchRoute.gs / MMH_WatchText.gs / MMH_WatchBook.gs (Thông tin thầu MANI) — BULK_RE = tham số dạng "op=find&min=3" / "op=backfill&run=1"
   const q = Object.fromEntries(new URLSearchParams(RE === 'mắt' ? 'op=status' : RE));
   const r = await post(Object.assign({ action: MODE === 'route' ? 'botRoute' : MODE === 'book' ? 'botBook' : 'botText' }, q));
   const out = JSON.stringify(r, null, 1);

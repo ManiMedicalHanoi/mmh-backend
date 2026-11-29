@@ -481,6 +481,8 @@ function handle(e, method){
       if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, out);
       return reply(out, callback);
     }
+    /* ⭐ 29/11/2026 — MMH_TenderAuto.gs: Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (khoá file, Training Hub gọi mỗi giờ) */
+    if (String(action) === 'tauRun' && typeof tauRun_ === 'function') return reply(tauRun_(p), callback);
     /* ⭐ 11/11/2026 — MMH_Opp.gs: cơ hội thầu / mua sắm cho Working Map (oppList / oppSave, phiên tk) */
     if (/^opp[A-Z]/.test(String(action)) && typeof oppRoute_ === 'function'){ out = oppRoute_(String(action), p) || { ok:false, error:'Unknown action: ' + action }; return reply(out, callback); }
     if (/^kr[A-Z]/.test(String(action))) return reply(krRoute_(String(action), user, p), callback);

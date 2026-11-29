@@ -96,7 +96,7 @@ function wtDo_(a, p) {
     if (a === 'botText') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wteAction_(p); }   // MMH_WatchText.gs
     if (a === 'botTT57') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wt57Action_(p); }   // MMH_WatchTT57.gs (chỉ đọc + ưu tiên tải Agent)
     if (a === 'botSuspect') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtqAction_(p); }   // MMH_WatchSuspect.gs
-    if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Sổ thầu MANI
+    if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Thông tin thầu MANI
     if (a === 'botMerge') return Object.assign({ ok: true }, wtmMerge_({ force: wtTrue_(p.force) }));
     if (a === 'botPing') { wtBotSeen_(p.bot); return { ok: true, v: WT.VER }; }
     if (a === 'botAgentList') return wtaList_(p);
@@ -118,7 +118,7 @@ function wtDo_(a, p) {
   if (a === 'wBotKey') return wtBotKey_(me, p);
   if (a === 'wQuick') return wtQuick_(me, p);
   if (a === 'wPkg') return wtrPkg_(p, me);   // MMH_WatchRoute.gs: phân tích 1 gói theo số TBMT (thiếu phần nào ⇒ tự đặt tải)
-  if (a === 'wBook') return wtbkApp_();   // MMH_WatchBook.gs: link Sổ thầu MANI + số dòng
+  if (a === 'wBook') return wtbkApp_();   // MMH_WatchBook.gs: link Thông tin thầu MANI + số dòng
   if (a === 'wKw') return wtkList_();   // MMH_WatchKw.gs: từ khoá sản phẩm MMH đang dùng
   if (a === 'wKwSave') return wtkSave_(me, p);
   if (a === 'wAgentReq') return wtaReq_(me, p);
@@ -619,7 +619,7 @@ function wtEnsureTrig_() {
     const T = ScriptApp.getProjectTriggers();
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtTick'; })) ScriptApp.newTrigger('wtTick').timeBased().everyMinutes(30).create();
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtmTick'; })) ScriptApp.newTrigger('wtmTick').timeBased().everyMinutes(15).create();   // gộp 2 file tổng (MMH_WatchMerge.gs)
-    if (!T.some(function (t) { return t.getHandlerFunction() === 'wtbkTick'; })) ScriptApp.newTrigger('wtbkTick').timeBased().everyMinutes(30).create();   // Sổ thầu MANI (MMH_WatchBook.gs, 29/11/2026)
+    if (!T.some(function (t) { return t.getHandlerFunction() === 'wtbkTick'; })) ScriptApp.newTrigger('wtbkTick').timeBased().everyMinutes(30).create();   // Thông tin thầu MANI (MMH_WatchBook.gs, 29/11/2026)
     P.setProperty('WT_TRIG', '3');
   } catch (e) { Logger.log('wtEnsureTrig_: ' + e.message); }
 }

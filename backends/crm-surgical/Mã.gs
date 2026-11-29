@@ -474,6 +474,8 @@ function handle(e, method){
       var _hit = idemBegin_(_rid);
       if (_hit) return reply(_hit, callback);
     }
+    /* ⭐ 29/11/2026 — MMH_TenderAuto.gs: Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (khoá file, Training Hub gọi mỗi giờ) */
+    if (String(action) === 'tauRun' && typeof tauRun_ === 'function') return reply(tauRun_(p), callback);
     /* ⭐ 04/11/2026 — MMH_TenderFU.gs: theo dõi gói thầu dao / chỉ khâu (web Tender Map) — sheet ẩn FOLLOW UP TENDER, ghi nối tiếp */
     if (/^fu[A-Z]/.test(String(action)) && typeof fuRoute_ === 'function'){
       out = fuRoute_(String(action), p);

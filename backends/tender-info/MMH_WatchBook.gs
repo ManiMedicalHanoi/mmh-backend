@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchBook.gs v1.0 (29/11/2026, người dùng yêu cầu) — SỔ THẦU MANI: 1 file Google Sheet tổng hợp MỌI gói thầu có sản phẩm MANI / MMG
+   MMH_WatchBook.gs v1.1 (29/11/2026, người dùng yêu cầu; v1.1 đổi tên "Sổ thầu" ⇒ "Thông tin thầu") — THÔNG TIN THẦU MANI: 1 file Google Sheet tổng hợp MỌI gói thầu có sản phẩm MANI / MMG
    (Nha khoa · Nhãn khoa · Ngoại khoa), giống file thầu của Hùng Vĩ / iCare nhưng hệ thống TỰ điền, từ 01/09/2026 (Script Property WTBK_FROM).
 
    Nguồn (đều đã có, KHÔNG quét lại file tổng ~250 nghìn dòng):
@@ -13,14 +13,14 @@
      ③ Hãng khác trúng (cùng nhóm SP) — đối thủ trúng mặt hàng khớp QUY TẮC nhóm SP MMH (so giá, hãng)
      ④ Đang mời thầu · có hàng MANI — TBMT có hàng nhóm SP MMH (HSMT đã đọc hoặc tên gói), hạn đóng thầu, cột Dự / Không dự
    Hiệu lực hợp đồng: muasamcong thường không đăng ngày ký ⇒ ƯỚC TÍNH = ngày phê duyệt kết quả (không có ⇒ ngày tin kết quả) + thời gian thực hiện.
-   Thông báo (v1.0): dòng MỚI ở ①②④ (② cả khi đổi kết quả) ⇒ RH_Notify (nút "Nhắc tôi" của Report Hub / CRM, App "Sổ thầu MANI") tới
+   Thông báo (v1.0): dòng MỚI ở ①②④ (② cả khi đổi kết quả) ⇒ RH_Notify (nút "Nhắc tôi" của Report Hub / CRM, App "Thông tin thầu MANI") tới
      PIC theo chuyên khoa + địa bàn (WTR.PEOPLE: Nha khoa Viet · Vinh · Phuong theo miền; Nhãn / Ngoại khoa Viet Ha · Khang, Khang thêm Manipler Đà Nẵng cũ)
-     + mọi người đang theo dõi chủ đầu tư đó trên app Theo dõi gói thầu. Lượt đầu = gốc, không báo. Email: chưa (gửi từ mmh.notify — bước sau).
+     + mọi người đang theo dõi chủ đầu tư đó trên app Theo dõi gói thầu. Lượt đầu = gốc, không báo. Theo dõi thầu (crm-surgical) / cơ hội thầu (crm-dental) đọc 2 tab ② ④ của file này để tự cập nhật tiến độ (MMH_TenderAuto.gs). Email: chưa (mmh.notify — bước sau).
    Chạy: trigger wtbkTick 30 phút (wtEnsureTrig_), chỉ dựng lại khi nguồn đổi. Lệnh: botBook {key, op: status|run|dry|base} · wBook (app, phiên email).
    ════════════════════════════════════════════════════════════════════ */
 const WTBK = {
-  VER: '1.0', PROP: 'WTBK_ID', FROM: '2026-09-01',
-  NAME: 'Sổ thầu MANI — gói thầu có sản phẩm MANI (tổng hợp tự động)',
+  VER: '1.1', PROP: 'WTBK_ID', FROM: '2026-09-01',
+  NAME: 'Thông tin thầu MANI — gói thầu có sản phẩm MANI (tổng hợp tự động)',
   TABS: { win: 'Trúng thầu MANI', npp: 'NPP của MMH dự thầu', oth: 'Hãng khác trúng (cùng nhóm SP)', open: 'Đang mời thầu · có hàng MANI', info: 'Cách đọc sổ' },
   MAX: { win: 20000, npp: 20000, oth: 30000, open: 5000 },
   OPEN_GRACE_D: 2,          // gói đã đóng thầu ≤ 2 ngày vẫn giữ ở tab ④ (chờ mở thầu)
@@ -69,6 +69,7 @@ function wtbkBook_() {
     else { book = SpreadsheetApp.create(WTBK.NAME); DriveApp.getFileById(book.getId()).moveTo(root); }
     P.setProperty(WTBK.PROP, book.getId());
   }
+  try { if (book.getName() !== WTBK.NAME) book.rename(WTBK.NAME); } catch (e) {}   // v1.1 (29/11/2026): đổi tên "Sổ thầu MANI" ⇒ "Thông tin thầu MANI" (người dùng yêu cầu)
   return book;
 }
 function wtbkTab_(book, k) {
@@ -308,7 +309,7 @@ function wtbkBuild_(opt) {
 function wtbkInfo_(book, res) {
   const sh = wtbkTab_(book, 'info');
   const L = [
-    ['SỔ THẦU MANI — TỔNG HỢP TỰ ĐỘNG', ''],
+    ['THÔNG TIN THẦU MANI — TỔNG HỢP TỰ ĐỘNG', ''],
     ['Cập nhật lúc', wtNow_()], ['Tính từ ngày', wtbkVn_(res.from)],
     ['', ''],
     ['Tab', 'Nội dung'],
@@ -347,9 +348,9 @@ function wtbkNotify_(events, url) {
   const feed = [];
   Object.keys(byPic).forEach(function (pic) {
     const L = byPic[pic], c = { win: 0, npp: 0, open: 0 }; L.forEach(function (x) { c[x.k]++; });
-    const title = 'Sổ thầu MANI: ' + [c.win ? c.win + ' mặt hàng MANI trúng' : '', c.npp ? c.npp + ' cập nhật NPP dự thầu' : '', c.open ? c.open + ' gói mời thầu có hàng MANI' : ''].filter(String).join(' · ');
+    const title = 'Thông tin thầu MANI: ' + [c.win ? c.win + ' mặt hàng MANI trúng' : '', c.npp ? c.npp + ' cập nhật NPP dự thầu' : '', c.open ? c.open + ' gói mời thầu có hàng MANI' : ''].filter(String).join(' · ');
     const k0 = c.open ? 'open' : c.npp ? 'npp' : 'win';
-    feed.push(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), new Date(), pic, 'Sổ thầu MANI', 'book', title.slice(0, 300),
+    feed.push(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), new Date(), pic, 'Thông tin thầu MANI', 'book', title.slice(0, 300),
       L.slice(0, WTBK.NOTE_MAX).map(function (x) { return '• ' + x.t; }).join('\n').slice(0, 900) + (L.length > WTBK.NOTE_MAX ? '\n… và ' + (L.length - WTBK.NOTE_MAX) + ' mục khác' : ''),
       (url && url[k0]) || '', 'Hệ thống', '', '', '']);
   });
@@ -387,7 +388,7 @@ function wtbkBackfill_(p) {
   if (!wtTrue_(p.run)) { out.sample = T.concat(V).slice(-12).map(function (r) { return [r.no, r.date, r.inv, wtS_(r.name).slice(0, 80)]; }); return out; }
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
-  try { out.res = wtbQueue_(wtBook_(), T.concat(V), { want: ['kq', 'nt', 'hh'], pri: 3, by: 'Tải bù Sổ thầu MANI (từ ' + wtbkVn_(from) + ')' }); }
+  try { out.res = wtbQueue_(wtBook_(), T.concat(V), { want: ['kq', 'nt', 'hh'], pri: 3, by: 'Tải bù Thông tin thầu MANI (từ ' + wtbkVn_(from) + ')' }); }
   finally { lock.releaseLock(); }
   try { CacheService.getScriptCache().remove('wt_q'); } catch (e) {}
   return out;
