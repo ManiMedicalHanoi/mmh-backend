@@ -71,6 +71,7 @@ function svHandle_(p, body) {
       return svOut_({ ok: true, notes: notes, info: svShareInfo_(fm) });
     }
     if (a === 'formDump' || a === 'formEdit') return svOut_(svEdRoute_(a, p, body));
+    if (a === 'formPeek') return svOut_(svPeek_(p, body));  // đọc Google Form công khai bằng link forms.gle (MMH_SurveyPeek.gs, chỉ đọc)
     if (a === 'scopes') return svOut_(svScopes_());
     if (a === 'pqDiag') return svOut_(pqDiag_(p.b || (body || {}).b || '', p.sum || (body || {}).sum, p.out || (body || {}).out));
     if (a === 'trainerSessions') return svOut_(svTmSessions_(p.email || (body || {}).email, Number(p.back || (body || {}).back || 120), Number(p.ahead || (body || {}).ahead || 60)));
