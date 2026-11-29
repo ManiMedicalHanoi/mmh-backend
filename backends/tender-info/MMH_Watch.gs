@@ -134,6 +134,8 @@ function wtDo_(a, p) {
   if (a === 'wGoods') return wtgGoods_(me, p);
   if (a === 'wAcct') return wnAcct_(me, p);
   if (a === 'wName') return wnName_(me, p);
+  if (a === 'wFac') return wtfFac_(me, p);       // MMH_WatchFac.gs (29/11/2026): Tender Map ▸ chi tiết cơ sở — gói muasamcong, hồ sơ, Thông tin thầu MANI, đăng ký theo dõi
+  if (a === 'wWatch') return wtfWatch_(me, p);
   return { ok: false, error: 'Không có lệnh ' + a };
 }
 

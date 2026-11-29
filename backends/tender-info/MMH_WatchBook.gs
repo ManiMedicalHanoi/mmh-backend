@@ -298,6 +298,7 @@ function wtbkBuild_(opt) {
     res.url[k] = book.getUrl() + '#gid=' + sh.getSheetId();
   });
   wtbkInfo_(book, res);
+  try { wtfBookBust_(); } catch (e) {}   // MMH_WatchFac.gs: chỉ mục theo chủ đầu tư cho Tender Map đọc lại
   P.setProperty('WTBK_BASE', P.getProperty('WTBK_BASE') || now);
   res.events = events.length;
   try { res.notified = wtbkNotify_(events, res.url); } catch (e) { res.notifyErr = String(e.message || e).slice(0, 200); }
