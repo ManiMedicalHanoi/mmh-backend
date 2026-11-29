@@ -1,0 +1,103 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_WatchFac.gs v1.0 (29/11/2026, người dùng chốt: Tender Map là app DUY NHẤT của Sales cho thầu + mua sắm) — 1 CƠ SỞ trên Tender Map:
+   chủ đầu tư muasamcong (bảng TÊN CHUNG · ĐỐI CHIẾU, MMH_WatchNames.gs) · gói thầu gần đây (đệm wp2: của wtdPkgs_) · hồ sơ đã tải (đệm wt_docs của wtdDocs_)
+   · dòng Thông tin thầu MANI của chủ đầu tư đó (① trúng MANI · ② NPP của MMH dự · ④ đang mời thầu có hàng MANI) · người xem đã đăng ký theo dõi chưa.
+   Sales không cần mở app Theo dõi gói thầu (app đó còn là công cụ của quản lý / Admin).
+   API (phiên email công ty, như mọi lệnh w…):
+     wFac   {src: csyt | crm-surgical | crm-dental | crm-eyeless, code, name, prov, alt}
+            ⇒ { st: auto|ok|ask|no|none, inv, also, cands (khi ask), n {open, kq, kh, tbmt, all}, cols, pkgs, docs, book {win, npp, open}, watch, app }
+     wWatch {inv, on: 1|0}  ⇒ đăng ký / bỏ theo dõi chủ đầu tư cho chính người bấm (đủ 3 loại tin, tự tải hồ sơ) — tin mới vào nút "Nhắc tôi" + email sáng "Cập nhật thầu"
+   ════════════════════════════════════════════════════════════════════ */
+const WTF = { VER: '1.0', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bk' };
+
+function wtfFac_(me, p) {
+  const a = wnAcct_(me, p);
+  const out = { ok: true, v: WTF.VER, st: a.st, inv: '', also: [], score: a.score, how: a.how, id: a.id, app: WT.APP_URL };
+  if (a.st === 'ask') out.cands = (a.cands || []).slice(0, 4);
+  if (!a.inv) return out;
+  out.inv = a.inv; out.also = a.also || [];
+  const names = [a.inv].concat(out.also).slice(0, 5), keys = {};
+  names.forEach(function (nm) { const k = wtNorm_(nm); if (k) keys[k] = 1; });
+  if (a.pk) out.n = a.pk.n;
+  // gói thầu (đủ cột, mới nhất trước) — đệm wp2:, không mở file Sheet khi trúng đệm
+  let cols = null, L = [];
+  names.forEach(function (nm) { const x = wtdPkgs_(me, { inv: nm }); if (!x.ok) return; cols = cols || x.cols; L = L.concat(x.list || []); });
+  if (cols) {
+    const C = {}; cols.forEach(function (k, i) { C[k] = i; });
+    const dOf = function (s) { s = wtS_(s); let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (m) return m[0]; m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; };
+    const seen = {};
+    L = L.filter(function (x) { const k = x[C.type] + ':' + wtS_(x[C.no]); if (seen[k]) return false; seen[k] = 1; return true; })
+      .sort(function (x, y) { return dOf(y[C.date]).localeCompare(dOf(x[C.date])); });
+    const pick = ['type', 'no', 'name', 'date', 'price', 'win', 'winner', 'form', 'close', 'n'];
+    out.cols = pick;
+    out.pkgs = L.slice(0, WTF.PKG_N).map(function (x) { return pick.map(function (k) { const v = x[C[k]]; return k === 'date' || k === 'close' ? (dOf(v) || wtS_(v)) : v; }); });
+    out.more = Math.max(0, L.length - WTF.PKG_N);
+  }
+  // hồ sơ đã tải của các gói thuộc chủ đầu tư này (mọi người tải, không riêng người xem)
+  try {
+    const D = wtdDocs_(me, { all: 1 }).rows || [];
+    out.docs = D.filter(function (r) { return keys[wtNorm_(r.inv)]; }).slice(0, WTF.DOC_N)
+      .map(function (r) { return { k: r.k, t: r.t, no: r.no, nm: r.nm, done: r.done, url: r.url, ag: r.ag, f: (r.f || []).slice(0, 12).map(function (f) { return { n: f.n, u: f.u, d: f.d, s: f.s }; }) }; });
+  } catch (e) { out.docsErr = String(e.message || e).slice(0, 160); }
+  // Thông tin thầu MANI
+  try { const B = wtfBookIx_(), bk = { win: [], npp: [], open: [] };
+    Object.keys(keys).forEach(function (k) { (B.ix[k] || []).forEach(function (r) { bk[r[0]].push(r.slice(1)); }); });
+    out.book = { cols: B.cols, win: bk.win.slice(0, 40), npp: bk.npp.slice(0, 40), open: bk.open.slice(0, 20), url: B.url };
+  } catch (e) { out.bookErr = String(e.message || e).slice(0, 160); }
+  // người xem đã theo dõi chủ đầu tư này chưa
+  try { const W = wtWatches_(wtBook_()).filter(function (w) { return keys[w.invKey] && (w.mail === me.mail || wtLocal_(w.mail) === me.local); })[0];
+    out.watch = W ? { id: W.id, active: W.active, types: W.types, email: W.email } : null;
+  } catch (e) { out.watch = null; }
+  return out;
+}
+
+/* chỉ mục Thông tin thầu MANI theo chủ đầu tư (khoá wtNorm_), đệm 20 phút, xoá khi file được ghi lại (wtfBookBust_ ở wtbkBuild_) */
+const WTF_BK = {
+  win: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Số lượng', 'Đơn vị tính', 'Đơn giá trúng (VND)', 'Nhà thầu trúng', 'NPP của MMH',
+    'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?', 'Trang gói', 'Ngày phê duyệt kết quả'],
+  npp: ['Số TBMT', 'Tên gói thầu', 'Tên phần/lô', 'NPP của MMH', 'Giá dự thầu (VND)', 'Kết quả', 'Nhà thầu trúng phần này', 'Lý do không đáp ứng', 'Ngày phê duyệt kết quả', 'Trang gói'],
+  open: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Giá gói thầu (VND)', 'Đóng thầu', 'Còn (ngày)', 'Đoạn trích HSMT / tên hàng', 'NPP của MMH đã dự', 'Trang gói']
+};
+function wtfBookIx_() {
+  const c = CacheService.getScriptCache();
+  try { const s = wtBigGet_(c, WTF.CK_BOOK); if (s) return JSON.parse(s); } catch (e) {}
+  const book = wtbkBook_(), ix = {}, out = { cols: WTF_BK, ix: ix, url: book.getUrl(), at: wtNow_() };
+  ['win', 'npp', 'open'].forEach(function (k) {
+    const sh = book.getSheetByName(WTBK.TABS[k]); if (!sh || sh.getLastRow() < 2) return;
+    const W = sh.getLastColumn(), V = sh.getRange(1, 1, sh.getLastRow(), W).getValues(), H = V[0].map(wtS_);
+    const ci = H.indexOf('Chủ đầu tư'), pick = WTF_BK[k].map(function (h) { return H.indexOf(h); });
+    if (ci < 0) return;
+    for (let i = 1; i < V.length; i++) {
+      const key = wtNorm_(V[i][ci]); if (!key) continue;
+      (ix[key] = ix[key] || []).push([k].concat(pick.map(function (j) { const v = j >= 0 ? V[i][j] : ''; return v instanceof Date ? wtDay_(v) : (typeof v === 'number' ? v : wtS_(v).slice(0, 220)); })));
+    }
+  });
+  try { wtBigPut_(c, WTF.CK_BOOK, JSON.stringify(out), WTF.BOOK_TTL); } catch (e) {}
+  return out;
+}
+function wtfBookBust_() { try { CacheService.getScriptCache().remove(WTF.CK_BOOK); } catch (e) {} }
+
+/* đăng ký / bỏ theo dõi 1 chủ đầu tư cho chính người bấm */
+function wtfWatch_(me, p) {
+  const inv = wtS_(p.inv).slice(0, 300), on = wtS_(p.on) !== '0';
+  if (!inv) return { ok: false, error: 'Chưa có tên chủ đầu tư.' };
+  const key = wtNorm_(_normalizeInvestor(inv));
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
+  let id = '', made = false;
+  try {
+    const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_W, WT.HW), now = wtNow_();
+    const cur = wtWatches_(ss).filter(function (x) { return x.invKey === key && (x.mail === me.mail || wtLocal_(x.mail) === me.local); })[0];
+    if (!on) { if (cur) sh.deleteRow(cur.row); return { ok: true, watch: null }; }
+    if (cur) {
+      id = cur.id;
+      if (!cur.active) sh.getRange(cur.row, 10, 1, 3).setValues([['Có', cur.at, now]]);
+    } else {
+      id = 'W' + Utilities.getUuid().replace(/-/g, '').slice(0, 10); made = true;
+      sh.appendRow([id, me.mail, me.pic, _normalizeInvestor(inv), key, Object.keys(WT.TYPES).join(','), '', 'Có', 'Có', 'Có', now, now, '']);
+    }
+  } finally { lock.releaseLock(); }
+  let scan = null;
+  if (made) { try { scan = wtScan_({ only: id }); } catch (e) { scan = { error: String(e.message || e).slice(0, 160) }; } }
+  return { ok: true, watch: { id: id, active: true, types: Object.keys(WT.TYPES), email: true }, scan: scan ? { added: scan.added, error: scan.error } : null };
+}
