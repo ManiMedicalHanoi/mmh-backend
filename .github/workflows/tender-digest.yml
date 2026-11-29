@@ -1,0 +1,38 @@
+name: Theo dõi thầu — email sáng
+# 29/11/2026 (người dùng: email thầu chỉ gửi từ mmh.notify): mỗi sáng ngày làm việc, 1 email / người = thông báo thầu mới trong hộp RH_Notify
+# (Theo dõi thầu tự cập nhật / kết quả / nhắc mốc / tổng hợp tuần · Thông tin thầu MANI · chủ đầu tư đăng ký theo dõi). Không có mục mới ⇒ không gửi.
+# Training Hub (RH_NotifyMail.gs, trigger hwWarm) gọi workflow này ~07:20 sau lượt nhắc việc sáng; lịch cron dưới đây là dự phòng (đã gửi hôm nay ⇒ bỏ qua).
+on:
+  schedule:
+    - cron: '47 1 * * 1-6'   # 08:47 giờ Việt Nam, T2–T7 (dự phòng)
+    - cron: '17 3 * * 1-6'   # 10:17
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'live = gửi thật · test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file HTML', default: 'test', type: choice, options: [live, test, dry] }
+      to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
+      pic: { description: 'Chỉ dựng email của 1 người (để trống = mọi người)', default: '' }
+      hours: { description: 'test / dry: lấy thông báo n giờ gần nhất (để trống = từ email trước)', default: '' }
+      force: { description: 'live: gửi lại dù hôm nay đã gửi', type: boolean, default: false }
+concurrency: { group: tender-digest, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      TD_MODE: ${{ inputs.mode || 'live' }}
+      TD_TEST_TO: ${{ inputs.to || 'Giang' }}
+      TD_PIC: ${{ inputs.pic || '' }}
+      TD_HOURS: ${{ inputs.hours || '' }}
+      TD_FORCE: ${{ inputs.force && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Gửi email sáng
+        run: python3 tools/notify/tender_digest.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tender-digest, path: digest-out/, retention-days: 14, if-no-files-found: ignore }
