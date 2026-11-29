@@ -12,10 +12,11 @@
      KQLCNT: NPP trúng ⇒ 7 Đã trúng thầu · NPP không trúng ⇒ 8 Trượt thầu (nhà thầu trúng + lý do).
    Ghi = 1 DÒNG MỚI người cập nhật "Hệ thống" (sheet ghi nối tiếp — dòng của Sales giữ nguyên, Sales vẫn sửa được; dòng mới nhất được dùng).
    Gói NPP của MMH ĐANG dự thầu chưa có trong Theo dõi thầu ⇒ TỰ TẠO gói (Sales không phải nhập lại). Mỗi thay đổi ⇒ 1 thông báo RH_Notify / người (App "Theo dõi thầu", kind auto).
+   v1.1 (29/11/2026): gắn theo cơ sở CHỈ với gói có ngày ≥ ngày tạo gói theo dõi − 45 ngày (chạy thử thật: 2 gói Sales đang xây cấu hình bị gắn nhầm vào gói 2024 / 2025 đã trúng).
    Chạy: Training Hub (RH_FuKick.gs, trigger hwWarm) gọi mỗi giờ sau lượt đồng bộ ⇒ action tauRun {key = 8 ký tự cuối ID Sheet CRM, dry=1 xem trước}. Lượt cuối: Script Property TAU_LAST.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var TAU = {
-  VER: '1.0',
+  VER: '1.1',
   BOOK_ID: '1_g48VJyZRDvOoXVSNH5zt2pwZyok1RRcLEhb5lQY6m0',      // tender-info ▸ "Thông tin thầu MANI" (Script Property WTBK_ID của tender-info)
   TAB_NPP: 'NPP của MMH dự thầu', TAB_OPEN: 'Đang mời thầu · có hàng MANI',
   NPP: { surg: ['Hùng Vĩ', 'I-Care'], dent: ['Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái'] },
@@ -41,6 +42,7 @@ function tauSameFac_(a, pa, b, pb){
   var short = x.length < y.length ? x : y, long = x.length < y.length ? y : x;
   return short.length >= 14 && long.indexOf(short) >= 0 && !!tauPk_(pa) && tauPk_(pa) === tauPk_(pb);
 }
+function tauAddDays_(iso, n){ var d = new Date(iso + 'T00:00:00+07:00'); if(isNaN(d)) return ''; d.setDate(d.getDate() + n); return Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
 function tauToday_(){ return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy'); }
 function tauIso_(s){ var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(s || '')); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; }
 function tauMoney_(v){ var n = typeof v === 'number' ? v : Number(String(v || '').replace(/[^\d]/g, '')); return n ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' đ' : ''; }
@@ -64,7 +66,8 @@ function tauBook_(){
 /** gói thầu theo số TBMT: thông tin gói + NPP của MMH dự từng phần (+ file thầu NPP với crm-surgical) */
 function tauPkgs_(team, B, filePk){
   var P = {};
-  var get = function(b){ return P[b] = P[b] || { b:b, inv:'', prov:'', addr:'', spec:'', grp:'', name:'', url:'', close:'', bids:[], file:{}, items:[], kinds:{}, pic:'', src:{} }; };
+  var get = function(b){ return P[b] = P[b] || { b:b, inv:'', prov:'', addr:'', spec:'', grp:'', name:'', url:'', close:'', dt:'', bids:[], file:{}, items:[], kinds:{}, pic:'', src:{} }; };
+  var bump = function(g, d){ if(d && d > g.dt) g.dt = d; };   // ngày mới nhất biết được của gói (đăng TBMT · phê duyệt KQ · tháng trong file NPP)
   var fill = function(g, o){
     g.inv = g.inv || tauS_(o['Chủ đầu tư']); g.prov = g.prov || tauS_(o['Tỉnh thành']); g.spec = g.spec || tauS_(o['Chuyên khoa']);
     g.grp = g.grp || tauS_(o['Nhóm sản phẩm MMH']); g.name = g.name || tauS_(o['Tên gói thầu']); g.url = g.url || tauS_(o['Trang gói']); g.pic = g.pic || tauS_(o['PIC phụ trách']);
@@ -72,11 +75,11 @@ function tauPkgs_(team, B, filePk){
   };
   B.open.forEach(function(o){
     var b = tauBare_(o['Số TBMT']); if(!b || !TAU.SPEC[team].test(tauS_(o['Chuyên khoa']))) return;
-    var g = get(b); fill(g, o); g.close = tauS_(o['Đóng thầu']); g.src.open = 1;
+    var g = get(b); fill(g, o); g.close = tauS_(o['Đóng thầu']); g.src.open = 1; bump(g, tauIso_(tauS_(o['Ngày đăng TBMT'])));
   });
   B.npp.forEach(function(o){
     var npp = tauS_(o['NPP của MMH']), b = tauBare_(o['Số TBMT']); if(!b || TAU.NPP[team].indexOf(npp) < 0) return;
-    var g = get(b); fill(g, o); g.src.book = 1;
+    var g = get(b); fill(g, o); g.src.book = 1; bump(g, tauIso_(tauS_(o['Ngày phê duyệt kết quả'])));
     g.bids.push({ npp:npp, lot:tauS_(o['Mã phần/lô']), bid:o['Giá dự thầu (VND)'], res:tauS_(o['Kết quả']) || 'Pending', win:o['Giá trúng (VND)'],
       winner:tauS_(o['Nhà thầu trúng phần này']), why:tauS_(o['Lý do không đáp ứng']), appr:tauS_(o['Ngày phê duyệt kết quả']) });
   });
@@ -84,6 +87,7 @@ function tauPkgs_(team, B, filePk){
     var b = tauBare_(p.tbmt); if(!b) return;
     var g = get(b); g.inv = g.inv || p.hosp; g.prov = g.prov || p.prov; g.addr = g.addr || p.addr || ''; g.src.file = 1;
     g.file[p.res || 'Pending'] = p.npp;
+    if(p.start && typeof fcMs_ === 'function'){ var ms = fcMs_(p.start).split('/'); if(ms.length === 2) bump(g, ms[1] + '-' + ms[0] + '-01'); }
     (p.items || []).forEach(function(it){ g.items.push(it); var k = typeof fcKind_ === 'function' ? fcKind_(it.type) : ''; if(k) g.kinds[k] = 1; });
   });
   return P;
@@ -117,14 +121,14 @@ function tauMergeNote_(auto, prev){ var keep = String(prev || '').split(' | ').f
 function tauItems_(team){
   if(team === 'surg'){
     return fuCases_().filter(function(c){ return !/^TEST/i.test(c.pic); }).map(function(c){
-      return { id:c.id, name:c.hosp, prov:c.prov, addr:c.addr, stage:c.stage, tbmt:tauBare_(c.tbmt), kinds:fuKindsOf_(c), note:c.note, due:c.due, owner:fuOwner_(c),
+      return { id:c.id, name:c.hosp, prov:c.prov, addr:c.addr, stage:c.stage, tbmt:tauBare_(c.tbmt), kinds:fuKindsOf_(c), note:c.note, due:c.due, owner:fuOwner_(c), first:String(c.first || '').slice(0, 10),
         open:c.stage >= 1 && c.stage <= 5, link:FU.MAP_URL + '?v=fu#' + encodeURIComponent(c.prov) + '/' + encodeURIComponent(c.hosp) };
     });
   }
   var rows = oppRows_(), first = {};
   rows.forEach(function(r){ if(!first[r.id] || r.at < first[r.id]) first[r.id] = r.at; });
   return oppLatest_(rows).filter(function(r){ return !r.del; }).map(function(r){
-    return { id:r.id, name:r.acc, prov:r.prov, stage:r.stage, tbmt:tauBare_(r.note), kinds:[], note:r.note, due:r.due, owner:r.pic, r:r,
+    return { id:r.id, name:r.acc, prov:r.prov, stage:r.stage, tbmt:tauBare_(r.note), kinds:[], note:r.note, due:r.due, owner:r.pic, r:r, first:String(first[r.id] || '').slice(0, 10),
       open:r.kind === 'pub' && r.stage >= 1 && r.stage <= 5, link:TAU.CRM_URL };
   });
 }
@@ -145,6 +149,9 @@ function tauRun_(p){
     if(!b){
       var cand = Object.keys(P).filter(function(k){
         var g = P[k]; if(linked[k] || !tauSameFac_(it.name, it.prov, g.inv, g.prov)) return false;
+        /* v1.1 (29/11/2026, chạy thử trên dữ liệu thật): gói CŨ hơn ngày Sales tạo gói theo dõi (vd. TBMT 2024 / 2025 đã trúng) không phải gói đang theo dõi ⇒ chỉ gắn gói có ngày ≥ ngày tạo − 45 ngày; không rõ ngày ⇒ không gắn */
+        var cut = /^\d{4}-\d{2}-\d{2}$/.test(it.first) ? tauAddDays_(it.first, -45) : '';
+        if(!g.dt || !cut || g.dt < cut) return false;
         var gk = Object.keys(g.kinds); return !it.kinds.length || !gk.length || gk.some(function(x){ return it.kinds.indexOf(x) >= 0; });
       });
       if(cand.length > 1) amb.push({ id:it.id, name:it.name, tbmt:cand.slice(0, 5) });
