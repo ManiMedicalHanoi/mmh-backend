@@ -5,16 +5,19 @@
    Trigger hwWarm (5 phút / lần, đã chạy ổn định) gọi fkTick_:
      · 07:00–21:59 giờ VN, ≤ 1 lần / 55 phút: crm-surgical ?action=fuFcSync&key=… (đọc file thầu Hùng Vĩ · iCare · KQTT ⇒ Follow up by Account + sổ gói mới + thông báo)
      · 08:00–10:59, 1 lần / ngày (trừ Chủ nhật): crm-surgical ?action=fuRemind&op=daily&key=… (= fuDaily: nhắc việc RH_Notify, tóm tắt gói mới, email thứ Hai)
+     · v3.55: sau mỗi lượt đồng bộ ⇒ crm-surgical + crm-dental ?action=tauRun&key=… (MMH_TenderAuto.gs — Theo dõi thầu / cơ hội thầu tự cập nhật tiến độ từ Thông tin thầu MANI)
    Không thêm quyền mới (Training Hub đã dùng UrlFetchApp). Lượt cuối: Script Property FK_LAST.
    Chạy tay / xem: action fuKick (key = 8 ký tự cuối Script ID, như rhUsersDiag) &op=status|sync|daily.
    ════════════════════════════════════════════════════════════════════ */
 var FK = {
   URL: 'https://script.google.com/macros/s/AKfycbxxckrqwkfhE0fszm1XVdpYyEHU_PCKQWMKE_2wBnMTgoJCZ-1nRZ_fhOCPXXsVfEE/exec',   // backends.json ▸ crm-surgical
   KEY: 'Lo5LoauM',                    // 8 ký tự cuối ID Sheet CRM Surgical (faKeyOk_ / fuRemindApi_)
+  DENT_URL: 'https://script.google.com/macros/s/AKfycbyzmhECZZfbOZUyXOK5O70ukwTgQ9DHp70MN-HUAL0wMpOptdTTbaGcvMEmcnCrCji6/exec',   // backends.json ▸ crm-dental
+  DENT_KEY: 'A0BJJJj0',               // 8 ký tự cuối ID Sheet CRM Dental
   SYNC_GAP_S: 55 * 60
 };
-function fkCall_(q) {
-  var t0 = Date.now(), r = UrlFetchApp.fetch(FK.URL + '?key=' + FK.KEY + '&' + q, { muteHttpExceptions: true, followRedirects: true }), j = null;
+function fkCall_(q, url, key) {
+  var t0 = Date.now(), r = UrlFetchApp.fetch((url || FK.URL) + '?key=' + (key || FK.KEY) + '&' + q, { muteHttpExceptions: true, followRedirects: true }), j = null;
   try { j = JSON.parse(r.getContentText()); } catch (e) {}
   return { code: r.getResponseCode(), ok: !!(j && j.ok), ms: Date.now() - t0, n: j && j.n, err: j && !j.ok ? String(j.error || '').slice(0, 200) : (j ? '' : String(r.getContentText()).slice(0, 120)),
     notified: j && (j.notified != null ? j.notified : (j.news && j.news.notified)) };
@@ -27,6 +30,9 @@ function fkTick_(force) {
   if (force === 'sync' || (!force && h >= 7 && h < 22 && !sc.get('fk:sync'))) {
     sc.put('fk:sync', '1', FK.SYNC_GAP_S);
     try { out.sync = fkCall_('action=fuFcSync'); } catch (e) { out.sync = { err: String(e.message || e).slice(0, 200) }; }
+    // v3.55 (29/11/2026) — Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (MMH_TenderAuto.gs): Surgical (gói Theo dõi thầu) + Dental (cơ hội thầu)
+    try { out.auto = fkCall_('action=tauRun'); } catch (e) { out.auto = { err: String(e.message || e).slice(0, 200) }; }
+    try { out.autoD = fkCall_('action=tauRun', FK.DENT_URL, FK.DENT_KEY); } catch (e) { out.autoD = { err: String(e.message || e).slice(0, 200) }; }
     did = true;
   }
   if (force === 'daily' || (!force && h >= 8 && h < 11 && dow !== 7 && P.getProperty('FK_DAY') !== day)) {
