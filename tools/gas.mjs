@@ -587,7 +587,7 @@ async function cmdPing(arg) {
         if (loc && r.status >= 300 && r.status < 400) { u = new URL(loc, u).href; continue; }
         const raw = await r.text(), ms = Date.now() - t0;
         const t = raw.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        say(`- ${b.name}${q ? ' ' + q.slice(0, 60) : ''}: ${hops.join(' → ')} · ${r.headers.get('content-type') || ''} · ${ms} ms · ${Math.round(raw.length / 1024)} KB · «${t.slice(0, /[?&]full=1/.test(q) ? 6000 : 300)}»`);
+        say(`- ${b.name}${q ? ' ' + q.slice(0, 60) : ''}: ${hops.join(' → ')} · ${r.headers.get('content-type') || ''} · ${ms} ms · ${Math.round(raw.length / 1024)} KB · «${t.slice(0, /[?&]full=2/.test(q) ? 60000 : /[?&]full=1/.test(q) ? 6000 : 300)}»`);
         if (grep) say(grepPic(raw, grep));
         break;
       }
