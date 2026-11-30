@@ -1,5 +1,5 @@
 /*************************************************************************************************
- * MMH REPORT HUB — MKT_SheetAuto.gs   (v1.4 · 29/10/2026 · v1.4: bỏ bắt buộc Email · v1.3: người tham dự không cần đồng ý dữ liệu, không xét Speciality · v1.2: rule KPI người tham dự mới (4 trường + đồng ý dữ liệu) · v1.1: file Ads nhiều cấp ⇒ chỉ cộng dòng chiến dịch · thư mục Ads Manager: MKT_AdsImport.gs)
+ * MMH REPORT HUB — MKT_SheetAuto.gs   (v1.5 · 30/11/2026 · v1.5: Xác nhận tham dự "Zoom" ⇒ "Online" · v1.4: bỏ bắt buộc Email · v1.3: người tham dự không cần đồng ý dữ liệu, không xét Speciality · v1.2: rule KPI người tham dự mới (4 trường + đồng ý dữ liệu) · v1.1: file Ads nhiều cấp ⇒ chỉ cộng dòng chiến dịch · thư mục Ads Manager: MKT_AdsImport.gs)
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  * TỰ ĐỘNG HOÁ 2 FILE MARKETING — chạy trong project marketing (có quyền Drive / Sheets của mọi file).
  * Gọi từ: evsOnChange (trigger onChange 2 file MKT) · evsSyncTick (10 phút/lần) · action=mktAuto.
@@ -24,14 +24,16 @@
  *  ④ REPORT_EVENT / PLAN_EVENT: Month = CÔNG THỨC theo Date ("20261026-29" ⇒ 202610) — chỉ dòng có Date.
  *     REPORT_EVENT thêm cột "Hình thức" (Trực tiếp / Webinar) + "Bằng chứng tham dự (scan ký tên / báo cáo Zoom)".
  *     "Actual Participant" = số SĐT KHÁC NHAU ở CUSTOMER LIST cùng sự kiện + tháng (mỗi người 1 lần / sự kiện), đủ 4 trường bắt buộc
- *     Họ tên (Name) · SĐT (Tel) · Nơi công tác (Workplace) (v1.4: Email KHÔNG bắt buộc), và "Xác nhận tham dự" = Ký tay (trực tiếp) hoặc Zoom (webinar).
+ *     Họ tên (Name) · SĐT (Tel) · Nơi công tác (Workplace) (v1.4: Email KHÔNG bắt buộc), và "Xác nhận tham dự" = Ký tay (trực tiếp) hoặc Online (webinar).
+ *     v1.5 (30/11/2026 — nhóm Marketing yêu cầu): lựa chọn "Zoom" đổi thành "Online" (Zoom, Google Meet, Teams…). Ô "Zoom" đã nhập
+ *     tự đổi sang "Online" 1 lần (Script Property MKTA_CONF_ONLINE); công thức vẫn nhận "Zoom" để không mất số nếu còn sót.
  *     Chưa có bằng chứng tham dự ⇒ 0 (không tính KPI).
  *     v1.2 (23/10/2026 — rule KPI mới của chị Tuyên): bỏ điều kiện Province / Tittle, thêm Email; trực tiếp phải có đồng ý dữ liệu / hình ảnh.
  *     v1.3 (29/10/2026 — người dùng yêu cầu): "Đồng ý sử dụng dữ liệu" (kể cả "Không" / "Chưa" / trống) và Speciality (kể cả
  *     "Không có thông tin") KHÔNG ảnh hưởng KPI — vẫn đếm. Công thức v1.2 trong file tự được ghi lại theo v1.3.
  *     v1.4 (29/10/2026 — người dùng yêu cầu): chỉ cần Họ tên · SĐT · Nơi công tác — bỏ bắt buộc Email (công thức v1.3 tự được ghi lại).
  *     Chỉ áp cho sự kiện bắt đầu từ MKTA.RULE_FROM (14/10/2026) — sự kiện cũ giữ công thức cũ (KPI quá khứ không đổi).
- *  ⑤ CUSTOMER LIST: thêm "Xác nhận tham dự" (Ký tay / Zoom / Chưa xác nhận) + "Đồng ý sử dụng dữ liệu" + "Email" (nếu tab chưa có cột Email).
+ *  ⑤ CUSTOMER LIST: thêm "Xác nhận tham dự" (Ký tay / Online / Chưa xác nhận) + "Đồng ý sử dụng dữ liệu" + "Email" (nếu tab chưa có cột Email).
  *  ⑥ action=evProof — tải bằng chứng tham dự vào folder sự kiện (op=list | upload).
  * Chuyển đổi bố cục 1 lần (thêm cột, danh sách chọn, công thức): Script Property MKT_AUTO_V = MKTA_VER.
  *************************************************************************************************/
@@ -47,9 +49,9 @@ var MKTA = {
   H_CONSENT: 'Đồng ý sử dụng dữ liệu',
   H_EMAIL: 'Email',
   FORM_LIST: ['Trực tiếp', 'Webinar'],
-  CONF_LIST: ['Ký tay', 'Zoom', 'Chưa xác nhận'],
+  CONF_LIST: ['Ký tay', 'Online', 'Chưa xác nhận'],
   CONSENT_LIST: ['Đã đồng ý (form online)', 'Đã đồng ý (ký tay)', 'Không', 'Chưa'],
-  NOTE_V: '1.4',           // đổi ⇒ ghi lại ghi chú (note) tiêu đề cột Xác nhận tham dự / Đồng ý sử dụng dữ liệu của tab CUSTOMER LIST
+  NOTE_V: '1.5',           // đổi ⇒ ghi lại ghi chú (note) tiêu đề cột Xác nhận tham dự / Đồng ý sử dụng dữ liệu của tab CUSTOMER LIST
   ADS_PER_RUN: 6,
   RULE_FROM: '20261014',   // sự kiện bắt đầu từ ngày này mới áp quy định xác nhận tham dự (sự kiện cũ giữ công thức cũ ⇒ KPI quá khứ không đổi)
   PROOF_MAX_MB: 25,
@@ -57,15 +59,15 @@ var MKTA = {
                xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', csv:'text/csv' },
   NOTE_CONF: 'QUY ĐỊNH XÁC NHẬN THAM DỰ (theo quản lý):\n' +
     '• Sự kiện trực tiếp: phải có danh sách check-in KÝ TÊN — chữ ký xác nhận người đó đã tham dự.\n' +
-    '• Webinar: phải có báo cáo người tham dự xuất từ Zoom (người THỰC SỰ vào phòng, không phải danh sách đăng ký).\n' +
+    '• Sự kiện online (webinar): phải có báo cáo người tham dự xuất từ nền tảng online — Zoom, Google Meet, Teams… (người THỰC SỰ vào phòng, không phải danh sách đăng ký).\n' +
     '• Mỗi người chỉ tính 1 lần / sự kiện (bỏ trùng theo SĐT) và phải đủ 3 thông tin bắt buộc: Họ tên (Name), SĐT (Tel), Nơi công tác (Workplace). Email không bắt buộc.\n' +
     '• Cột "Đồng ý sử dụng dữ liệu" và Speciality KHÔNG ảnh hưởng KPI (ghi "Không" / "Không có thông tin" vẫn được tính).\n' +
-    'Chọn "Ký tay" / "Zoom" khi đã đối chiếu; chưa đối chiếu ⇒ "Chưa xác nhận" (không tính).',
+    'Chọn "Ký tay" (trực tiếp) / "Online" (webinar) khi đã đối chiếu; chưa đối chiếu ⇒ "Chưa xác nhận" (không tính).',
   NOTE_EMAIL: 'Email của khách (không bắt buộc để tính KPI người tham dự — chỉ cần Họ tên, SĐT, Nơi công tác).',
   NOTE_CONSENT: 'Khách đã đồng ý cho MMH sử dụng dữ liệu cá nhân chưa: "Đã đồng ý (form online)" (tick trên form đăng ký), ' +
     '"Đã đồng ý (ký tay)" (ký trên tờ check-in / phiếu đồng ý), "Không", "Chưa". Chỉ để theo dõi — KHÔNG ảnh hưởng KPI người tham dự (ghi "Không" vẫn được tính).',
-  NOTE_FORM: 'Trực tiếp ⇒ bằng chứng = scan danh sách ký tên · Webinar ⇒ bằng chứng = báo cáo người tham dự xuất từ Zoom.',
-  NOTE_PROOF: 'Link file bằng chứng tham dự (scan danh sách ký tên / báo cáo Zoom) — nằm trong folder sự kiện (cột Detail event folder link). ' +
+  NOTE_FORM: 'Trực tiếp ⇒ bằng chứng = scan danh sách ký tên · Webinar ⇒ bằng chứng = báo cáo người tham dự online (Zoom, Google Meet, Teams…).',
+  NOTE_PROOF: 'Link file bằng chứng tham dự (scan danh sách ký tên / báo cáo người tham dự online) — nằm trong folder sự kiện (cột Detail event folder link). ' +
     'Tải lên từ Report Hub (tự ghi link vào đây) hoặc dán link tay, mỗi link 1 dòng.\n' +
     'Ô này TRỐNG ⇒ "Actual Participant" = 0 (sự kiện chưa được tính KPI).',
   NOTE_FILE: 'Dán link Google Drive của file xuất từ Facebook Ads Manager (.xlsx, .csv hoặc Google Sheet). Hệ thống tự điền Tiếp cận, ' +
@@ -564,9 +566,9 @@ function mktaEvDay_(v){
   if (mktaIsDate_(v)) return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
   var m = /^(\d{8})/.exec(mktaS_(v).replace(/\s+/g, '')); return m ? m[1] : '';
 }
-/* Actual Participant (v1.4): SĐT khác nhau (9 số cuối) của khách cùng sự kiện + tháng, đủ Họ tên · SĐT · Nơi công tác,
-   Xác nhận tham dự = Ký tay hoặc Zoom; chưa có bằng chứng ⇒ 0. KHÔNG xét Email (v1.4), "Đồng ý sử dụng dữ liệu" / Speciality (v1.3). */
-var MKTA_PART_MARK = '"^(Ký tay|Zoom)$"';   /* dấu riêng công thức v1.3+ (công thức v1.2 không có ⇒ tự được ghi lại) */
+/* Actual Participant (v1.5): SĐT khác nhau (9 số cuối) của khách cùng sự kiện + tháng, đủ Họ tên · SĐT · Nơi công tác,
+   Xác nhận tham dự = Ký tay hoặc Online (v1.5; "Zoom" cũ vẫn nhận); chưa có bằng chứng ⇒ 0. KHÔNG xét Email (v1.4), "Đồng ý sử dụng dữ liệu" / Speciality (v1.3). */
+var MKTA_PART_MARK = '"^(Ký tay|Online|Zoom)$"';   /* dấu riêng công thức v1.5 (công thức cũ không có ⇒ tự được ghi lại) */
 /* công thức Actual Participant hiện hành? (v1.4: không còn điều kiện Email — công thức còn "@" là v1.3 ⇒ ghi lại) */
 function mktaPartOurs_(f, L, r){
   return mktaOurs_(f, ['COUNTUNIQUE(FILTER(', '$' + L.proof + r, "'CUSTOMER LIST'!$" + L.conf + '$', MKTA_PART_MARK]) && mktaFx_(f).indexOf('@') < 0;
@@ -578,6 +580,25 @@ function mktaPartF_(L, r){
     'TRIM(' + rg(L.ev) + ')=TRIM($' + L.evR + r + '),' + rg(L.mo) + '=$' + L.moR + r + ',' +
     'LEN(TRIM(' + rg(L.name) + '))>0,LEN(' + tel + ')>=9,LEN(TRIM(' + rg(L.work) + '))>0,' +
     'REGEXMATCH(TRIM(TO_TEXT(' + rg(L.conf) + ')),' + MKTA_PART_MARK + '))),0))';
+}
+/* v1.5: đổi ô "Zoom" ở cột Xác nhận tham dự sang "Online" — 1 lần (Script Property MKTA_CONF_ONLINE = số ô đã đổi + giờ) */
+function mktaConfOnline_(sh, conf, first, rep){
+  try {
+    var pr = PropertiesService.getScriptProperties();
+    if (pr.getProperty('MKTA_CONF_ONLINE')) return;
+    var lr = sh.getLastRow(), n = 0;
+    if (lr >= first){
+      var rg = sh.getRange(first, conf, lr - first + 1, 1), V = rg.getValues(), F = rg.getFormulas(), A = [], cl = mktaA1_(conf);
+      for (var i = 0; i < V.length; i++){
+        if (F[i][0] || !/^zoom$/i.test(mktaS_(V[i][0]))) continue;
+        A.push(cl + (first + i));
+      }
+      n = A.length;
+      for (var k = 0; k < A.length; k += 400) sh.getRangeList(A.slice(k, k + 400)).setValue('Online');   /* chỉ ghi đúng ô "Zoom" */
+    }
+    pr.setProperty('MKTA_CONF_ONLINE', n + ' | ' + new Date().toISOString());
+    rep.parts.push('CUSTOMER LIST: đổi ' + n + ' ô Xác nhận tham dự "Zoom" ⇒ "Online"');
+  } catch(e){ rep.errors.push('CUSTOMER LIST đổi Zoom ⇒ Online: ' + (e.message || e)); }
 }
 function mktaCust_(ss, rep, mig){
   var sh = ss.getSheetByName('CUSTOMER LIST');
@@ -592,7 +613,8 @@ function mktaCust_(ss, rep, mig){
     if (!conf){ conf = mktaAddHeader_(sh, H, MKTA.H_CONF, MKTA.NOTE_CONF, 140, hintIsHelp ? hint : 0, 'Select'); rep.parts.push('CUSTOMER LIST: thêm cột "' + MKTA.H_CONF + '" (' + mktaA1_(conf) + ')'); }
     if (!cons){ cons = mktaAddHeader_(sh, H, MKTA.H_CONSENT, MKTA.NOTE_CONSENT, 190, hintIsHelp ? hint : 0, 'Select'); rep.parts.push('CUSTOMER LIST: thêm cột "' + MKTA.H_CONSENT + '" (' + mktaA1_(cons) + ')'); }
   }
-  mktaEnsureDv_(sh, conf, first, MKTA.CONF_LIST, 'CONF', mig);
+  mktaConfOnline_(sh, conf, first, rep);   /* v1.5: "Zoom" ⇒ "Online" (1 lần) — TRƯỚC khi đặt lại danh sách chọn */
+  mktaEnsureDv_(sh, conf, first, MKTA.CONF_LIST, 'CONF_ON', mig);   /* v1.5: khoá mới ⇒ áp danh sách Ký tay / Online / Chưa xác nhận 1 lần */
   mktaEnsureDv_(sh, cons, first, MKTA.CONSENT_LIST, 'CONSENT2', mig);   /* v1.3: thêm "Không" (khoá mới ⇒ áp lại 1 lần) */
   try {   /* v1.3: ghi lại ghi chú tiêu đề 1 lần (rule mới) */
     var npr = PropertiesService.getScriptProperties();

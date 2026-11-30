@@ -2,7 +2,7 @@
  * MMH — EVENT CUSTOMER BACKEND  (v2.4 · 13/10/2026)
  * ───────────────────────────────────────────────────────────────────────────────────────────────
  * ⭐ v2.4 — NGUỒN THỨ 3: file "2. Vietnam - Marketing Offline FY68" ▸ tab CUSTOMER LIST (đọc thẳng bằng openById —
- *   quyền Sheets sẵn có, không thêm dịch vụ mới). Chỉ lấy khách ĐÃ XÁC NHẬN THAM DỰ ("Xác nhận tham dự" = Ký tay / Zoom)
+ *   quyền Sheets sẵn có, không thêm dịch vụ mới). Chỉ lấy khách ĐÃ XÁC NHẬN THAM DỰ ("Xác nhận tham dự" = Ký tay / Online — "Zoom" cũ vẫn nhận)
  *   và đủ Name · Tel · Province · Tittle · Workplace; trùng SĐT chỉ lấy 1. Nhóm: Target Product / tên sự kiện có
  *   "Ophthalmic / Nhãn khoa / Surgical" ⇒ Nhãn khoa (CRM Surgical), còn lại ⇒ Nha khoa (CRM Dental).
  *   Gộp với 2 sheet nguồn cũ (vẫn giữ) trước khi chống trùng ⇒ khách đã có trong CRM chỉ được bổ sung ghi chú event.
@@ -374,7 +374,7 @@ function mktOffRead_(){
   var g = function(v, c){ return c < 0 ? '' : S_(v[c]); };
   for (var i = 0; i < V.length; i++){
     var v = V[i], name = g(v, X.name), phone = g(v, X.tel);
-    if (!/^(ky tay|zoom)$/.test(norm_(g(v, X.conf)))) continue;
+    if (!/^(ky tay|online|zoom)$/.test(norm_(g(v, X.conf)))) continue;
     if (!name || !phoneKey_(phone) || !g(v, X.province) || !g(v, X.title) || !g(v, X.work)) continue;
     var pk = phoneKey_(phone); if (seen[pk]) continue; seen[pk] = 1;
     var ev = g(v, X.ev), team = /ophthal|nhan ?khoa|surg|eye/i.test(norm_(g(v, X.prod) + ' ' + ev)) ? 'ophthalmic' : 'dental';
@@ -800,7 +800,7 @@ function onOpen(){
 function menuCheck(){
   var ui = SpreadsheetApp.getUi(), L = [];
   L.push('APP: ' + APP_NAME + ' v2.4');
-  try { L.push('MKT Offline ▸ CUSTOMER LIST: ' + mktOffRead_().length + ' khách đã xác nhận tham dự (Ký tay / Zoom, đủ thông tin)'); }
+  try { L.push('MKT Offline ▸ CUSTOMER LIST: ' + mktOffRead_().length + ' khách đã xác nhận tham dự (Ký tay / Online, đủ thông tin)'); }
   catch(e){ L.push('MKT Offline ▸ CUSTOMER LIST: lỗi — ' + (e.message || e)); }
   L.push('');
   L.push('── SHEET NGUỒN ──');
