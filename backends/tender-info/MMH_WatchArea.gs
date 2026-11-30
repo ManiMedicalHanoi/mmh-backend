@@ -1,0 +1,162 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_WatchArea.gs v1.0 (30/11/2026, người dùng: "Tender Map và Theo dõi gói thầu chưa thực sự gộp — Sales muốn nhận tin thầu ở 1 hoặc nhiều
+   địa bàn mình phụ trách thì làm thế nào, có xem được lịch sử thầu ở các địa bàn này không?")
+
+   ① TIN THẦU THEO ĐỊA BÀN, TỰ ĐỘNG, KHÔNG CẦN BẤM (wtaFeed_): mỗi sáng T2–T7 (05:50–10:00, lượt wtmTick 15 phút, 1 lần / ngày — WTA_FEED_DAY)
+      tin mới trên Báo Đấu Thầu (kế hoạch · mời thầu · mở thầu · kết quả) ở ĐỊA BÀN của từng Sales (WTR.PEOPLE: Nha khoa theo miền, Ngoại / Nhãn khoa
+      theo tỉnh cũ) + tỉnh / chủ đầu tư người đó theo dõi thêm, CHỈ gói có sản phẩm liên quan nhóm SP của người đó (người dùng chốt 30/11/2026:
+      khuyến nghị "chỉ gói liên quan") ⇒ 1 dòng RH_Notify / gói (App "Theo dõi gói thầu", kind `area`, ≤ WTA_F.MAX / người / ngày, liên quan cao trước)
+      ⇒ nút chuông Tender Map / Report Hub / CRM + email sáng "Cập nhật thầu" (mmh.notify, Training Hub RH_NotifyMail.gs). Máy chủ KHÔNG email.
+      Tắt: Script Property WTA_FEED = 0. Xem trước: botRoute op=feed&dry=1[&days=3&pic=Viet Ha].
+   ② THEO DÕI THÊM 1 TỈNH: wWatch {prov, alias (tên tỉnh cũ, cách ;)} (MMH_WatchFac.gs) ⇒ dòng THEO DÕI · DANH SÁCH khoá 'tinh:<tỉnh>' — không quét theo
+      chủ đầu tư (wtScan_ bỏ qua), chỉ dùng cho ① (wtrPeople_ ▸ addProv). Người không thuộc WTR.PEOPLE (quản lý…) theo dõi tỉnh ⇒ nhận tin mọi nhóm SP.
+   ③ LỊCH SỬ GÓI THẦU THEO TỈNH (wProv) cho tab "Gói thầu" của Tender Map: sheet ẩn THEO DÕI · GÓI THEO CĐT (mọi gói Báo Đấu Thầu) lọc theo tỉnh
+      (tên mới + tên cũ), từ ngày `from` ⇒ ≤ WTA_F.PROV_N gói mới nhất: loại tin, số, tên, ngày, giá gói, giá trúng, nhà thầu trúng, chủ đầu tư,
+      đóng thầu, nhóm SP liên quan (d = Nha khoa · s = Ngoại & Nhãn khoa), NPP của MMH trúng, đã tải hồ sơ (link thư mục). Đệm 6 giờ / tỉnh + kỳ.
+   ④ wArea: tỉnh / chủ đầu tư người xem đang theo dõi thêm (kể cả thao tác còn trong hàng chờ MMH_WatchPend.gs).
+   ════════════════════════════════════════════════════════════════════ */
+const WTA_F = { VER: '1.0', MAX: 25, H0: 5 * 60 + 50, H1: 10 * 60, PROV_N: 1500, TTL: 21600,
+  MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
+  STAGE: { kh: 'Kế hoạch', tb: 'Mời thầu', mo: 'Mở thầu', kq: 'Kết quả' } };
+
+/* ══════════ ① TIN THẦU THEO ĐỊA BÀN ══════════ */
+function wtaFeedTick_() {
+  const P = PropertiesService.getScriptProperties();
+  if (P.getProperty('WTA_FEED') === '0') return null;
+  const d = new Date(), today = wtrDay_(d);
+  if (P.getProperty('WTA_FEED_DAY') === today) return null;
+  if (+Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'u') === 7) return null;
+  const hm = +Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'H') * 60 + +Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'm');
+  if (hm < WTA_F.H0 || hm > WTA_F.H1) return null;
+  return wtaFeed_({ send: true });
+}
+/** độ liên quan cho 1 người: line dent | surg | all (all = gộp 2 nhóm) */
+function wtaRel_(it, line, B) {
+  if (line !== 'all') return wtrRelOf_(it, line, B);
+  const a = wtrRelOf_(it, 'dent', B), b = wtrRelOf_(it, 'surg', B);
+  const m = function (k) { return (a[k] || []).concat(b[k] || []); };
+  return { kw: m('kw'), rule: m('rule'), doc: m('doc'), goods: m('goods'), target: m('target'), hit: a.hit || b.hit, high: a.high || b.high };
+}
+function wtaRelText_(rel) {
+  const t = [];
+  if (rel.goods.length) t.push(rel.goods.slice(0, 2).map(function (g) { return wtS_(g.name).slice(0, 70) + (g.brand ? ' (' + wtS_(g.brand).slice(0, 30) + ')' : ''); }).join('; ') + (rel.goods.length > 2 ? ' … +' + (rel.goods.length - 2) + ' mặt hàng' : ''));
+  if (rel.rule.length) t.push('nhóm ' + rel.rule.filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 3).join(', '));
+  if (!rel.goods.length && rel.doc.length) t.push('HSMT có: ' + rel.doc.slice(0, 3).map(function (d) { return d.kw; }).join(', '));
+  if (!t.length && rel.kw.length) t.push('từ khoá: ' + rel.kw.slice(0, 4).join(', '));
+  return t.join(' · ');
+}
+function wtaFeed_(opt) {
+  opt = opt || {};
+  const P = PropertiesService.getScriptProperties(), now = new Date(), today = wtrDay_(now), yest = wtrDay_(new Date(now.getTime() - 864e5));
+  const days = Math.max(1, +opt.days || 0);
+  const fromDay = opt.days ? wtrDay_(new Date(now.getTime() - (days + 1) * 864e5)) : (P.getProperty('WTA_LAST_DAY') || wtrDay_(new Date(now.getTime() - 2 * 864e5)));
+  const toDay = opt.days ? today : yest;
+  const fromAt = opt.days ? now.getTime() - days * 864e5 : (+(P.getProperty('WTA_LAST_AT') || 0) || now.getTime() - 864e5);
+  WTR_T = { _: Date.now() }; WTR_T0 = Date.now();
+  const G = wtrGather_(fromDay, toDay, fromAt);
+  const people = wtrPeople_({ extra: true }).filter(function (p) { return !opt.pic || p.pic.toLowerCase() === wtS_(opt.pic).toLowerCase(); });
+  const ORD = { kq: 0, mo: 1, tb: 2, kh: 3 }, rows = [], res = { ok: true, from: fromDay, to: toDay, total: { kh: G.kh.length, tb: G.tb.length, mo: G.mo.length, kq: G.kq.length }, people: [] };
+  people.forEach(function (p) {
+    const L = [];
+    ['kq', 'mo', 'tb', 'kh'].forEach(function (st) {
+      G[st].forEach(function (it) {
+        const sc = wtrScope_(p, it); if (!sc) return;
+        const rel = wtaRel_(it, p.line, G.B); if (!rel.hit) return;
+        L.push({ it: it, sc: sc, rel: rel });
+      });
+    });
+    const seen = {};
+    const pick = L.filter(function (x) { const k = x.it.stage + ':' + x.it.bare; if (seen[k]) return false; seen[k] = 1; return true; })
+      .sort(function (a, b) { return (b.rel.high ? 1 : 0) - (a.rel.high ? 1 : 0) || ORD[a.it.stage] - ORD[b.it.stage] || String(b.it.day).localeCompare(String(a.it.day)); });
+    const row = { pic: p.pic, line: p.line, n: pick.length, high: pick.filter(function (x) { return x.rel.high; }).length, extraProv: Object.keys(p.addProv || {}).length };
+    pick.slice(0, WTA_F.MAX).forEach(function (x) {
+      const it = x.it, money = it.price ? Math.round(it.price / 1e6).toLocaleString('vi-VN') + ' triệu đ' : '';
+      const title = '[' + WTA_F.STAGE[it.stage] + '] ' + wtS_(it.inv).slice(0, 90) + ' — ' + wtS_(it.name).slice(0, 150);
+      const text = [
+        [it.prov, x.sc === 'addon' ? 'bạn theo dõi thêm' : '', it.no].filter(String).join(' · '),
+        [money ? 'Giá gói ' + money : '', it.stage === 'tb' && it.open ? 'đóng thầu ' + wtrVn_(it.open) : '', it.stage === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 80) : ''].filter(String).join(' · '),
+        'Liên quan: ' + wtaRelText_(x.rel)
+      ].filter(function (s) { return s && s !== 'Liên quan: '; }).join('\n');
+      rows.push(wtFeedRow_(p.pic, 'area', title, text, WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '')));
+    });
+    if (opt.dry) row.sample = pick.slice(0, 5).map(function (x) { return WTA_F.STAGE[x.it.stage] + ' · ' + x.it.inv + ' · ' + wtS_(x.it.name).slice(0, 80) + ' · ' + wtaRelText_(x.rel); });
+    res.people.push(row);
+  });
+  res.rows = rows.length; res.ms = Date.now() - WTR_T0; res.t = WTR_T;
+  if (opt.send && !opt.pic && !opt.days) {
+    wtFeed_(rows);
+    P.setProperty('WTA_LAST_DAY', yest); P.setProperty('WTA_LAST_AT', String(now.getTime())); P.setProperty('WTA_FEED_DAY', today);
+    P.setProperty('WTA_FEED_LAST', JSON.stringify({ at: wtNow_(), rows: rows.length, people: res.people.map(function (x) { return [x.pic, x.n, x.high]; }) }));
+  }
+  return res;
+}
+
+/* ══════════ ③ LỊCH SỬ GÓI THẦU THEO TỈNH ══════════ */
+function wtaProv_(me, p) {
+  const keys = {}, names = [wtS_(p.prov)].concat(wtS_(p.alias).split(/[;,]/)).map(function (x) { return wtS_(x); }).filter(String);
+  names.forEach(function (x) { const k = wtrPk_(x); if (k) keys[k] = 1; });
+  if (!Object.keys(keys).length) return { ok: false, error: 'Chưa chọn tỉnh.' };
+  const from = /^\d{4}-\d\d-\d\d$/.test(wtS_(p.from)) ? wtS_(p.from) : wtrDay_(new Date(Date.now() - 365 * 864e5));
+  const P = PropertiesService.getScriptProperties(), c = CacheService.getScriptCache();
+  const ck = 'wpv:' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, Object.keys(keys).sort().join(',') + '|' + from + '|' + (P.getProperty('WT_PKG_SIG') || '') + '|' + WTA_F.VER)).slice(0, 22);
+  const cols = ['type', 'no', 'name', 'date', 'price', 'win', 'winner', 'form', 'inv', 'close', 'rel', 'npp', 'doc'];
+  let hit = null; try { hit = wtBigGet_(c, ck); } catch (e) {}
+  let out = hit ? JSON.parse(hit) : null;
+  if (!out) {
+    const ss = wtBook_(); let sh = ss.getSheetByName(WTD_PKG_SHEET);
+    if (!sh || sh.getLastRow() < 2) { wtdPkgBuild_(wtLoad_(ss), true); sh = ss.getSheetByName(WTD_PKG_SHEET); }
+    if (!sh || sh.getLastRow() < 2) return { ok: false, error: 'Chưa dựng xong danh sách gói thầu — thử lại sau ít phút.' };
+    const V = sh.getRange(2, 1, sh.getLastRow() - 1, WTD_PKG_HEAD.length).getValues();
+    const memo = {}, pkOf = function (prov, inv, name) {
+      const k0 = 'p|' + prov; if (prov && memo[k0] !== undefined) return memo[k0];
+      let pk = prov ? wtrPk_(wtdProvince_(prov)[0] || prov) : '';
+      if (prov) { memo[k0] = pk; return pk; }
+      const k1 = 'i|' + inv; if (memo[k1] === undefined) memo[k1] = wtrPk_(wtdProvince_(inv)[0] || wtdProvince_(name)[0] || '');
+      return memo[k1];
+    };
+    const dOf = function (v) { if (v instanceof Date) return wtrDay_(v); const s = wtS_(v); let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (m) return m[0]; m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; };
+    let L = [];
+    V.forEach(function (r) {
+      const d = dOf(r[4]); if (d && d < from) return;
+      if (!keys[pkOf(wtS_(r[9]), wtS_(r[12]), wtS_(r[3]))]) return;
+      L.push({ r: r, d: d });
+    });
+    const total = L.length;
+    L.sort(function (a, b) { return b.d.localeCompare(a.d); });
+    L = L.slice(0, WTA_F.PROV_N);
+    let docs = {}; try { (wtdDocs_(me, { all: 1 }).rows || []).forEach(function (x) { if (x.no) docs[wtBare_(x.no)] = x.url || '1'; }); } catch (e) {}
+    const rows = L.map(function (x) {
+      const r = x.r, name = wtS_(r[3]), R = wtrRel_(name + ' ' + wtS_(r[13]));
+      const rel = (R.dent.rule.length || R.dent.kw.length ? 'd' : '') + (R.surg.rule.length || R.surg.kw.length ? 's' : '');
+      return [wtS_(r[1]), wtS_(r[2]), name.slice(0, 220), x.d, +wtdMoney_(r[5]) || 0, +wtdMoney_(r[6]) || 0, wtS_(r[7]).slice(0, 140), wtS_(r[8]).slice(0, 60),
+        wtS_(r[12]).slice(0, 160), dOf(r[14]), rel, wtrNpp_(r[7]), docs[wtBare_(r[2])] || ''];
+    });
+    out = { ok: true, v: WTA_F.VER, prov: names[0], from: from, cols: cols, rows: rows, total: total, at: wtNow_() };
+    try { wtBigPut_(c, ck, JSON.stringify(out), WTA_F.TTL); } catch (e) {}
+  }
+  out.watch = wtaMine_(me).provs.some(function (x) { return keys[wtrPk_(x.prov)]; });
+  return out;
+}
+
+/* ══════════ ④ TỈNH / CHỦ ĐẦU TƯ NGƯỜI XEM ĐANG THEO DÕI ══════════ */
+function wtaMine_(me) {
+  const out = { provs: [], invs: [] }, seen = {};
+  wtWatches_(wtBook_()).forEach(function (w) {
+    if (!w.active || (w.mail !== me.mail && wtLocal_(w.mail) !== me.local)) return;
+    if (/^tinh:/.test(w.invKey)) { seen[w.invKey] = 1; out.provs.push({ prov: w.investor.replace(/^Tỉnh:\s*/, ''), alias: w.keywords.slice(1), id: w.id }); }
+    else out.invs.push({ inv: w.investor, id: w.id });
+  });
+  wtpAll_('watch').forEach(function (x) {   // thao tác vừa bấm còn trong hàng chờ
+    if (wtLocal_(x.me.mail) !== me.local || !x.p.prov) return;
+    const k = 'tinh:' + wtrPk_(x.p.prov);
+    if (x.p.on === '0') { out.provs = out.provs.filter(function (y) { return 'tinh:' + wtrPk_(y.prov) !== k; }); return; }
+    if (!seen[k]) { seen[k] = 1; out.provs.push({ prov: x.p.prov, alias: wtS_(x.p.alias).split(/[;,]/).filter(String), id: '', pending: true }); }
+  });
+  return out;
+}
+function wtaArea_(me) {
+  const P = PropertiesService.getScriptProperties(), m = wtaMine_(me);
+  const who = WTR.PEOPLE.filter(function (p) { return p.pic.toLowerCase() === wtS_(me.pic).toLowerCase(); })[0] || null;
+  return { ok: true, v: WTA_F.VER, me: who ? { pic: who.pic, line: who.line, lineName: WTR.LINE[who.line], area: who.area } : null,
+    provs: m.provs, invs: m.invs, feedOn: P.getProperty('WTA_FEED') !== '0', last: wtJson_(P.getProperty('WTA_FEED_LAST'), null) };
+}
