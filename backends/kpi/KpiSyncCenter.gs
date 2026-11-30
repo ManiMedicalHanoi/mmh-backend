@@ -1716,13 +1716,14 @@ function kscWriteExplainMap_(ss, ctx) {
      MMH/Part · PIC · FY · Month (yyyymm) · Minus · Detail minus · Pluses · Detail pluses · Total point by month
    Điểm tháng của 1 PIC = ô "Total point by month" (công thức của file KBI: 100 + Σ Minus + Σ Pluses của PIC trong tháng).
    Ô Total còn trống (file KBI chỉ điền công thức ở dòng có điểm trừ) ⇒ code tính đúng công thức đó.
-   Ghi vào mã L3-xx của PIC (cột Members involved), chỉ khi Detail report CÓ dòng của PIC trong tháng đó. */
+   Ghi vào mã L3-xx của PIC (cột Members involved). 30/11/2026 (người dùng yêu cầu): tháng đã tới mà Detail report KHÔNG có dòng của PIC
+   (người mới, file KBI chưa thêm tên — vd. Miew, Yong, Man) ⇒ mặc định 100 điểm; có dòng thì lấy điểm của dòng. */
 var KSC_KBI = {
   ID      : '1yDE8NJrs70ri0m5hJVYIPf82z0rYXGMgo3rpfmWXzBg',
   SHEET   : 'Detail report',
   CODE_RE : /^L3-\d+[a-z]?$/,
   BASE    : 100,
-  RULE    : 'Điểm hành vi tháng = cột "Total point by month" của sheet Detail report (100 + điểm cộng + điểm trừ của PIC trong tháng). Lý do trừ / cộng điểm lấy ở cột Detail minus / Detail pluses.'
+  RULE    : 'Điểm hành vi tháng = cột "Total point by month" của sheet Detail report (100 + điểm cộng + điểm trừ của PIC trong tháng); tháng không có dòng của PIC ⇒ 100. Lý do trừ / cộng điểm lấy ở cột Detail minus / Detail pluses.'
 };
 function kscKbiRead_(kss) {
   var sh = kss.getSheetByName(KSC_KBI.SHEET);
@@ -1786,6 +1787,7 @@ function kscKbi_(ctx, why) {
       if (m > ctx.curYm) return;
       var s = kscKbiScore_(K.rows, t.key, m);
       if (s) { data[t.code][m] = s.score; any = true; }
+      else data[t.code][m] = KSC_KBI.BASE;                             /* 30/11/2026 (người dùng yêu cầu): tháng không có dòng của PIC ⇒ mặc định 100 (không vi phạm) */
     });
     if (!any) noRow.push(t.code + ' ' + t.pic);
     out.rules[t.code] = KSC_KBI.RULE;
@@ -1794,7 +1796,7 @@ function kscKbi_(ctx, why) {
   var st = kscWrite_(ctx, 'kbi', data, { why: why });
   var nMinus = K.rows.filter(function (x) { return L.months.indexOf(x.ym) >= 0 && x.ym <= ctx.curYm && (x.minus || x.dMinus); }).length;
   return kscResult_(out, st, K.rows.length + ' dòng Detail report · ' + targets.length + ' mã L3 · ' + nMinus + ' dòng có điểm trừ trong ' + L.fy +
-    (noRow.length ? ' · chưa có dòng trong Detail report: ' + noRow.join(', ') : ''));
+    (noRow.length ? ' · chưa có dòng trong Detail report (mặc định 100): ' + noRow.join(', ') : ''));
 }
 
 /* ════════════════ DỮ LIỆU GỐC CỦA CRM CHO BÁO CÁO PDF ════════════════
