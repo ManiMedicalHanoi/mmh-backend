@@ -3,6 +3,7 @@ name: Gói thầu NPP — báo cáo mở thầu / kết quả
 # ⇒ email (tender-info ▸ botNpp, MMH_WatchNpp.gs): To PIC địa bàn, CC Tuyen · Nguyen Ha · Giang; khi có kết quả ⇒ trả lời trong cùng luồng thư.
 # tools/npp/npp_report.py. Gửi thật chỉ khi máy chủ đã bật (chạy tay mode=on hoặc botNpp op=on); chưa bật ⇒ chỉ đặt tải hồ sơ còn thiếu.
 # Gói Pending thiếu TBMT / HSMT / biên bản mở thầu / kết quả ⇒ botNpp op=queue: lên ĐẦU hàng đợi bot tải (v1.4) rồi gọi ngay workflow tải hồ sơ.
+# 30/11/2026: + gói Sales tự tích "Theo dõi gói này" trên Tender Map (botNpp op=follows) — email CHỈ người tích, mở đầu bằng câu NPP / đại lý MMH có dự không.
 # Từ 28/11/2026 (v1.3) CHỈ gửi bằng hộp thư mmh.notify@gmail.com (secret NOTIFY_SMTP_PASS) — không bao giờ gửi bằng mmh.product.
 on:
   schedule:

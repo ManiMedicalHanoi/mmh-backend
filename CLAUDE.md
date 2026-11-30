@@ -979,4 +979,12 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **30/11/2026 (2, người dùng chốt)**: KpiThaiEvents v1.5 — C17-07 = MỌI loại bài (SCOPE 'all', 6 bài / tháng như 27/11); **C11-03 (Man) chuyển hẳn sang file sự kiện**: T&E REPORT cột "Product test · reps tested / reps passed" (Σ đạt ÷ Σ làm, lũy kế từ đầu FY; tháng chưa có test ⇒ để trống),
   crm-thai-dental C11-03 key `event_hub` (nhận số từ file KPI, không tính từ sheet PRODUCT TEST nữa); `kscEditMatters_` th_dent theo dõi T&E REPORT / T&E Participant / ONLINE REPORT.
   **C2-01 (Yong)**: case NEW ACCOUNT & SKU Approved (Owen duyệt) có Account type chứa Clinic / DSO / Universit / Hospital (SUMPRODUCT + REGEXMATCH, mỗi case 1 lần) — phòng khám tư nhân đơn lẻ được tính, không cần chuỗi; `K68_LAYOUT = 'k68v6d6'`. KpiThdFix: chữ 3B / 4. Rule mới cho C2-01 · C11-02 · C11-03 · C14-00 · C16-00 · C17-07.
-
+- **30/11/2026 — Theo dõi 1 gói đến khi có kết quả + tin thầu chỉ khi ĐỌC được sản phẩm trong hồ sơ (tender-info `MMH_WatchFollow.gs`, MMH_WatchArea v1.1, MMH_WatchNpp v1.7, `tools/npp/npp_report.py`, người dùng chốt)**:
+  ① tin thầu theo địa bàn / tỉnh / chủ đầu tư theo dõi (`wtaFeed_`) CHỈ báo gói có bằng chứng TRONG TÀI LIỆU: dòng HSMT đã đọc chữ (`MMH_WatchText.gs`) hoặc dòng Danh sách hàng hóa khớp QUY TẮC nhóm SP MMH (`wtaEvid_`) —
+  tên gói / từ khoá chung không đủ; bỏ tin Kế hoạch LCNT; TBMT đăng trước mà HSMT vừa đọc xong ⇒ báo lúc đó (`wtrGather_` lateTb, cột "Đọc lúc"). Nội dung: "Sản phẩm liên quan: <nhóm>" + đoạn trích HSMT, link `?pk=&pv=&fl=1`.
+  Thông báo thô "n tin thầu mới" theo chủ đầu tư (`wtNotifyNew_`) TẮT (mở lại `WT_RAW_NEW = 1`); người chỉ theo dõi chủ đầu tư cũng vào `wtrPeople_({extra})`.
+  ② Tender Map v31 ▸ Gói thầu ▸ gói mời thầu ▸ **Theo dõi gói này** ⇒ `wFollow {no, on, name, inv, prov, grp}` (sheet ẩn **THEO DÕI · GÓI ĐẾN KẾT QUẢ**, tải ưu tiên TBMT · HSMT · biên bản) · `wFollows` (gói tôi theo dõi + bước đã gửi).
+  ③ workflow **Gói thầu NPP — báo cáo mở thầu / kết quả** gửi thêm gói được tích (`botNpp op=follows`), email CHỈ người tích (`fw` = phần trước @, trạng thái `NPPF_<số>_<fw>`, không CC), từ mmh.notify:
+  mở thầu = câu MỞ ĐẦU (cả email NPP): "Gói thầu này các nhà phân phối và đại lý của MMH không tham dự." hoặc "Gói thầu này <NPP> tham dự n phần, tổng giá dự thầu …; doanh số MMH ước tính trung bình …/tháng (tính đến hết FYxx phát sinh …)"
+  (NPP / đại lý MMH = Hùng Vĩ · iCare · Meci · S.P.I · Nam Dũng · Việt Thái; doanh số chưa có mã chào ⇒ SL HSMT × giá bán TB MMH → NPP theo nhóm SP `botNpp op=est`, không quy đổi được ⇒ "chưa đủ dữ liệu");
+  kết quả = trả lời cùng luồng: nhà thầu trúng, NPP MMH trúng / trượt + lý do, doanh số MMH thực tế (= ước tính lúc mở thầu của các phần trúng, lưu `mo.lots`).

@@ -136,6 +136,8 @@ function wtDo_(a, p) {
   if (a === 'wName') return wnName_(me, p);
   if (a === 'wFac') return wtfFac_(me, p);       // MMH_WatchFac.gs (29/11/2026): Tender Map ▸ chi tiết cơ sở — gói muasamcong, hồ sơ, Thông tin thầu MANI, đăng ký theo dõi
   if (a === 'wWatch') return wtfWatch_(me, p);
+  if (a === 'wFollow') return wtffFollow_(me, p);   // MMH_WatchFollow.gs (30/11/2026): Theo dõi gói này đến khi có kết quả (chỉ người tích nhận email)
+  if (a === 'wFollows') return wtffMine_(me);
   if (a === 'wArea') return wtaArea_(me);         // MMH_WatchArea.gs (30/11/2026): tỉnh / chủ đầu tư đang theo dõi thêm + địa bàn của người xem
   if (a === 'wProv') return wtaProv_(me, p);
   if (a === 'wNotifyNow') return wtnNow_(me, p);   // MMH_WatchNow.gs (30/11/2026): soát tình hình thầu 1 cơ sở / tỉnh ⇒ RH_Notify ⇒ email ngay (mmh.notify)
@@ -581,6 +583,9 @@ function wtNotifyNew_(news) {
     if (!list.length) return;
     const lines = list.map(function (h) { return '• ' + WT.TYPES[h.type] + ' · ' + h.investor + ' · ' + h.name + (h.no ? ' (' + h.no + ')' : ''); });
     let title = list.length + ' tin thầu mới — ' + (list.length === 1 ? list[0].investor : 'các chủ đầu tư bạn theo dõi');
+    // 30/11/2026 (người dùng: chỉ báo gói có sản phẩm liên quan, đọc từ HSMT): thông báo thô theo chủ đầu tư TẮT — tin vào wtaFeed_ (MMH_WatchArea.gs) sau khi
+    // đọc HSMT / danh sách hàng hóa. Mở lại: Script Property WT_RAW_NEW = 1.
+    if (PropertiesService.getScriptProperties().getProperty('WT_RAW_NEW') === '1')
     feed.push(wtFeedRow_(x.w.pic, 'new', title, lines.slice(0, 12).join('\n'), WT.APP_URL + (list.length === 1 ? '#g=' + encodeURIComponent(list[0].key) : '#moi')));
     n++;
     if (!x.w.email) return;
