@@ -11,9 +11,14 @@
       (kiểm tra thật 30/11: 1.234 tài liệu chờ, lượt cuối 29/11, tuần 21–27/11 đọc được 0/348 HSMT). Nay: trigger RIÊNG wteTick 10 phút / lần (≤ 4,5 phút / lượt,
       cờ CacheService wte_run chống chạy chồng với wtmTick), tài liệu gói MỜI THẦU còn hạn đọc trước, file lỗi thử lại tối đa 3 lần (cách ≥ 3 giờ, đếm ở cột "Cách đọc").
       botText op=errs ⇒ nhóm lỗi + số tài liệu chờ.
+   ⭐ v1.3 (30/11/2026): Drive OCR chỉ xuất ~1.000 ký tự đầu (botTT57 blob) và 85 PDF lỗi xuất chữ ⇒ HSMT dài bị đọc THIẾU. PDF / .doc / .rtf / .odt / .rar / .7z / .zip
+      nay do GitHub đọc (tools/msc/doc_text.py, workflow "Thầu — đọc chữ hồ sơ"): pdftotext đủ mọi trang, trang ảnh quét ⇒ OCR Tesseract tiếng Việt, giải nén .rar.
+      botText op=xq {n} ⇒ tài liệu cần đọc ngoài (chưa đọc + dòng Lỗi + file nén / lớn + OCR cũ < 1.500 ký tự), giữ chỗ 2 giờ (cache wteX:<id>) ·
+      op=xput {id, bare, sec, kind, name, url, text, how | err} ⇒ quét từ khoá + ghi / thay dòng. Apps Script (wteTick) chỉ còn đọc .docx / Google Sheet / Google Docs
+      (Script Property WTE_GAS_PDF = 1 ⇒ đọc cả PDF như cũ).
    ════════════════════════════════════════════════════════════════════ */
 const WTE = {
-  VER: '1.2', TRY_MAX: 3, TRY_GAP_H: 3,
+  VER: '1.3', EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
   SH: 'THEO DÕI · TỪ KHOÁ TÀI LIỆU',
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Đọc lúc', 'Trạng thái', 'Số ký tự', 'Từ khoá (JSON)', 'Link', 'Cách đọc'],
   DOC_RE: /hồ sơ mời thầu|hsmt|yêu cầu.{0,12}kỹ thuật|chương\s*v\b|phạm vi cung cấp|danh mục hàng|quyết định phê duyệt khlcnt|kế hoạch lựa chọn|báo cáo đánh giá|biên bản mở thầu/i,
@@ -145,7 +150,9 @@ function wteRunDo_(opt) {
     else if (/^Lỗi/.test(st) && n < WTE.TRY_MAX && Date.now() - at > gap) { redo[id] = i + 2; tries[id] = n; }
     else done[id] = 1;
   });
-  const todo = wteTodo_(wtHits_(ss), done), res = { todo: todo.length, read: 0, skip: 0, err: 0, hits: 0, retry: Object.keys(tries).length };
+  const gasPdf = PropertiesService.getScriptProperties().getProperty('WTE_GAS_PDF') === '1', CC = CacheService.getScriptCache();
+  const todo = wteTodo_(wtHits_(ss), done).filter(function (d) { return (gasPdf || !WTE.EXT.test(d.name)) && !CC.get('wteX:' + d.id); });
+  const res = { todo: todo.length, read: 0, skip: 0, err: 0, hits: 0, retry: Object.keys(tries).length };
   const add = [];
   for (let i = 0; i < todo.length; i++) {
     if (Date.now() - t0 > budget) break;
@@ -186,6 +193,8 @@ function wteAction_(p) {
     return { ok: true, v: WTE.VER, last: wtJson_(PropertiesService.getScriptProperties().getProperty('WTE_LAST'), null), status: st };
   }
   if (op === 'run') return Object.assign({ ok: true }, wteRun_({ budget: Math.min(240000, (+p.sec || 120) * 1000) }));
+  if (op === 'xq') return wteXq_(p);
+  if (op === 'xput') return wteXput_(p);
   if (op === 'errs') {   // v1.2: nhóm lỗi + tài liệu chờ đọc
     const V = wtRows_(wteSheet_(), WTE.HEAD.length), g = {}, done = {};
     V.forEach(function (r) { done[wtS_(r[0])] = 1; const st = wtS_(r[6]); if (!/^Lỗi/.test(st)) return; const k = st.replace(/[0-9a-zA-Z_-]{20,}/g, '…').slice(0, 110); (g[k] = g[k] || { n: 0, ex: [] }).n++; if (g[k].ex.length < 2) g[k].ex.push([wtS_(r[1]), wtS_(r[4]).slice(0, 80), wtS_(r[10])]); });
@@ -205,4 +214,40 @@ function wteAction_(p) {
     } catch (e) { return { ok: false, id: id, error: String(e.message || e), ms: Date.now() - t0 }; }
   }
   return { ok: false, error: 'op = status | run | one' };
+}
+
+/* ══════════ v1.3 — ĐỌC NGOÀI (GitHub) ══════════ */
+function wteXq_(p) {
+  const n = Math.max(1, Math.min(200, +p.n || 40)), ss = wtBook_(), V = wtRows_(wteSheet_(ss), WTE.HEAD.length), done = {}, again = [];
+  V.forEach(function (r) {
+    const id = wtS_(r[0]); if (!id) return;
+    const st = wtS_(r[6]), how = wtS_(r[10]), chars = +r[7] || 0;
+    const redo = /^Lỗi/.test(st) || /file nén|file lớn|zip không có/.test(st) || (/^ocr\+/.test(how) && chars < WTE.OCR_SHORT);
+    if (redo && !/^github/.test(how)) again.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), url: wtS_(r[9]), at: wtTs_(r[5]), redo: st.slice(0, 60), tb: wtS_(r[2]) === 'tbmt' && /hsmt|hồ sơ mời thầu|chương|yêu cầu|phạm vi|danh mục/i.test(wtS_(r[3]) + ' ' + wtS_(r[4])) });
+    else done[id] = 1;
+  });
+  again.forEach(function (x) { done[x.id] = 1; });
+  const C = CacheService.getScriptCache();
+  const fresh = wteTodo_(wtHits_(ss), done).filter(function (d) { return WTE.EXT.test(d.name); });
+  const L = fresh.concat(again).filter(function (d) { return !C.get('wteX:' + d.id); });
+  L.sort(function (a, b) { return (a.tb ? 0 : 1) - (b.tb ? 0 : 1) || String(b.at).localeCompare(String(a.at)); });
+  if (wtTrue_(p.peek)) return { ok: true, v: WTE.VER, total: L.length, fresh: fresh.length, again: again.length, items: [] };   // chỉ đếm, không giữ chỗ
+  const out = L.slice(0, n);
+  out.forEach(function (d) { C.put('wteX:' + d.id, '1', 7200); });
+  return { ok: true, v: WTE.VER, total: L.length, fresh: fresh.length, again: again.length, items: out };
+}
+function wteXput_(p) {
+  const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
+  const text = String(p.text || ''), how = 'github:' + (wtS_(p.how) || 'text');
+  let row;
+  if (wtS_(p.err)) row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), 'Lỗi: ' + wtS_(p.err).slice(0, 200), 0, '', wtS_(p.url), how];
+  else {
+    const s = wteScan_(text);
+    row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', text.length, JSON.stringify({ h: s.hits, c: s.cnt }).slice(0, 45000), wtS_(p.url), how];
+  }
+  const sh = wteSheet_();
+  const f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
+  if (f && f.getRow() > 1) sh.getRange(f.getRow(), 1, 1, WTE.HEAD.length).setValues([row]); else sh.appendRow(row);
+  CacheService.getScriptCache().remove('wteX:' + id);
+  return { ok: true, id: id, status: row[6], chars: row[7] };
 }

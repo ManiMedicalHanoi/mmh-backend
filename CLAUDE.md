@@ -996,3 +996,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **v1.1 (30/11/2026, chạy thử thật tuần 21–27/11)**: tên gói bỏ tên chủ đầu tư + cụm không phải sản phẩm (`WTW.STOP`: phục hồi chức năng, chỉ định, chỉ thị, dao mổ điện / siêu âm, "Bệnh viện Răng Hàm Mặt / Mắt …") trước khi so;
   gói chỉ trùng từ khoá phải qua bộ lọc tên gói vật tư `WTB.VT` + không phải gói xét nghiệm. **Đọc chữ HSMT (`MMH_WatchText.gs` v1.2)**: trước chỉ chạy bằng thời gian thừa cuối wtmTick ⇒ 1.234 tài liệu tồn, 0/348 HSMT tuần đó đọc được;
   nay trigger riêng `wteTick` 10 phút (WT_TRIG = 4), HSMT gói mời thầu trước, lỗi thử lại ≤ 3 lần; `botText op=errs` = nhóm lỗi + tồn đọng.
+  **Đọc chữ hồ sơ trên GitHub (`MMH_WatchText.gs` v1.3, `tools/msc/doc_text.py`, workflow **Thầu — đọc chữ hồ sơ**, 2 giờ / lần 07:41–21:41)**: Drive OCR chỉ xuất ~1.000 ký tự đầu + hay lỗi ⇒ PDF / .doc / .rtf / .odt / .rar / .7z / .zip
+  do GitHub đọc đủ mọi trang (pdftotext; trang quét ⇒ Tesseract `vie`; LibreOffice; giải nén) ⇒ `botText op=xq` (hàng chờ: HSMT gói mời thầu trước, gồm dòng Lỗi / file nén / OCR cũ < 1.500 ký tự; `peek=1` chỉ đếm) ⇒ `op=xput` (quét + ghi dòng).
+  Apps Script `wteTick` chỉ còn đọc .docx / Google Sheet / Docs (`WTE_GAS_PDF = 1` ⇒ đọc PDF như cũ). Thử 1 file: chạy tay ô id.

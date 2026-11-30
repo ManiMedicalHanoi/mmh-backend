@@ -1,0 +1,37 @@
+name: Thầu — đọc chữ hồ sơ (HSMT, biên bản, quyết định)
+# 30/11/2026 (người dùng: "đảm bảo đọc đúng, đủ, không bị miss thông tin"): Drive OCR của Apps Script chỉ lấy ~1.000 ký tự đầu và hay lỗi ⇒
+# máy GitHub đọc PDF đủ mọi trang (pdftotext; trang ảnh quét ⇒ OCR Tesseract tiếng Việt), .doc / .rtf / .odt (LibreOffice), .rar / .7z / .zip (giải nén)
+# ⇒ tender-info botText op=xput ⇒ quét từ khoá + quy tắc nhóm SP MMH (MMH_WatchText.gs v1.3). tools/msc/doc_text.py
+on:
+  schedule:
+    - cron: '41 0-14/2 * * *'   # 07:41 → 21:41 giờ Việt Nam, 2 giờ / lần
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'Số phút đọc tối đa lượt này', default: '35' }
+      id: { description: 'Thử 1 file (Drive file id) — trống = theo hàng chờ', default: '' }
+      dry: { description: 'Không ghi kết quả lên máy chủ', type: boolean, default: false }
+concurrency: { group: tender-doctext, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      DT_MIN: ${{ inputs.minutes || '35' }}
+      DT_ONLY: ${{ inputs.id }}
+      DT_DRY: ${{ inputs.dry && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Còn tài liệu chờ đọc?
+        id: chk
+        env: { DT_CHECK: '1' }
+        run: python3 tools/msc/doc_text.py
+      - name: Công cụ đọc chữ (poppler, Tesseract tiếng Việt, LibreOffice, 7zip)
+        if: ${{ steps.chk.outputs.n != '0' || inputs.id != '' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-vie libreoffice-writer-nogui 7zip unar >/dev/null
+          pip install -q openpyxl
+      - name: Đọc chữ + gửi về máy chủ
+        if: ${{ steps.chk.outputs.n != '0' || inputs.id != '' }}
+        run: python3 tools/msc/doc_text.py
