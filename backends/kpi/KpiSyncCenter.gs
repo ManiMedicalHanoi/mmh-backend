@@ -457,7 +457,8 @@ function kscEditMatters_(src, sheet) {
   if (src === 'kbi') return n === kscNorm_(KSC_KBI.SHEET);
   if (src === 'moff') return KSC_MOFF.WATCH.map(kscNorm_).indexOf(n) >= 0;
   if (src === 'bo') return n !== kscNorm_(KSC_BO.TAB);
-  if (src === 'th_surg' || src === 'th_dent') return n === kscNorm_(KSC_THEV.SHEET);              // mọi sheet dữ liệu Back office (trừ tab KPI do code ghi)
+  if (src === 'th_surg') return n === kscNorm_(KSC_THEV.SHEET);
+  if (src === 'th_dent') return ['report_event', 't&e report', 't&e participant', 'online report', 'online content'].indexOf(n) >= 0;   // 30/11/2026 — bố cục mới file Dental Thái              // mọi sheet dữ liệu Back office (trừ tab KPI do code ghi)
   if (/^crm:/.test(src)) return /^(1|3|6|7|9)\./.test(n) || /kpi/.test(n);
   return true;
 }
@@ -530,7 +531,7 @@ function kscPlan() {
     steps.push({ id: 'crm:' + l.team, title: kscLabel_('crm:' + l.team), file: l.link ? 'File CRM (_CRM_LINKS)' : '(chưa có link ở _CRM_LINKS)', sheet: l.tab, codes: 'Các mã trong tab KPI của CRM' });
   });
   steps.push({ id: 'th_surg', title: kscLabel_('th_surg'), file: '4. Thailand - Surgical - Marketing Offline', sheet: KSC_THEV.SHEET, codes: 'C13-00 · C11-01 · C11-01a' });
-  steps.push({ id: 'th_dent', title: kscLabel_('th_dent'), file: '2. Thailand - Marketing Online and offline report FY68 + CRM Dental Thái (PRODUCT PRESENTATION)', sheet: 'T&E REPORT · ONLINE REPORT', codes: 'C14-00 · C11-02 · C16-00' + (KSC_THEV.CONTENT.ON ? ' · C17-07' : '') });
+  steps.push({ id: 'th_dent', title: kscLabel_('th_dent'), file: '2. Thailand - Marketing Online and offline report FY68 + CRM Dental Thái (PRODUCT PRESENTATION)', sheet: 'T&E REPORT · ONLINE REPORT', codes: 'C14-00 · C11-02 · C11-03 · C16-00' + (KSC_THEV.CONTENT.ON ? ' · C17-07' : '') });
   steps.push({ id: 'status', title: 'Ghi trạng thái nguồn dữ liệu', file: ss.getName(), sheet: KSC.STATUS, codes: 'Toàn bộ mã KPI' });
   return steps;
 }

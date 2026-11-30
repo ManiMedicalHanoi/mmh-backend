@@ -36,28 +36,28 @@ var KTD = {
                 t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20], fy: 240 },
     /* 27/11/2026 — Sui (email 26/11, đã thống nhất với Owen san), người dùng chốt: mọi nội dung online, 6 bài / tháng */
     'C17-07': { name: 'Number of Online Content Items Published – Dental Thailand',
-               ref: 'Thailand Dental online content (counting source to be agreed)', t: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], fy: 72 }
+               ref: '2. Thailand - Marketing Online and offline report FY68 ▸ ONLINE REPORT', t: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], fy: 72 }
   },
   /* 3B. KPI Source Map — [Actual Source, Calculation Method / Status] */
   SRC: {
-    'C2-01': ['CRM Thailand Dental · NEW ACCOUNT & SKU', 'Cases of key accounts (DSO, dental university, hospital) by PIC + month of the first order. Required information fixed (4 Nov 2026), evidence = distributor confirmation by email, no approval request to Owen san.'],
+    'C2-01': ['CRM Thailand Dental · NEW ACCOUNT & SKU', 'Approved cases (approved by Owen san in the CRM) of private dental clinics, DSO, dental universities and hospitals by PIC + month of the first order. A private clinic counts on its own (no clinic chain required — 30 Nov 2026). Evidence = distributor order confirmation.'],
     'C2-02': ['CRM Thailand Dental · CUSTOMER TASK + ACCOUNT TRACKING', 'Visits of Yong (Visiting / Co-visiting / Event/Co-visiting, not Cancel / Not Started) to the accounts with Key account = Yes in ACCOUNT TRACKING (list defined by Yong). Detailed counting rule to be confirmed.'],
     'C4-01': ['CRM Thailand Dental · CUSTOMER TASK', 'Visits of Yong with visit type "Co-visiting with distributor" or "Event/Co-visiting with distributor", not Cancel / Not Started, date ≤ today.'],
     'C4-03': ['CRM Thailand Dental · CUSTOMER TASK', 'Days of Man with at least 5 visits of type "Co-visiting with distributor" (a day with fewer than 5 visits does not count).'],
-    'C11-02': ['Event Dental Thailand (REPORT_EVENT) + CRM Thailand Dental · PRODUCT PRESENTATION', 'MMH-led events of the event file + PRODUCT PRESENTATION sessions (Actual > 0) not on the date of an event of the event file — counted once.'],
-    'C11-03': ['CRM Thailand Dental · PRODUCT TEST', 'Pass ÷ tests with a result, from the start of the FY (one row = one test of one distributor sales rep, Google Form result link as evidence). Target 60%.'],
-    'C14-00': ['Event Dental Thailand (REPORT_EVENT) + CRM Thailand Dental · PRODUCT PRESENTATION', 'Events led by KOLs, MMH members and exhibitions (Action Status As planned / Additional / Change schedule) + PRODUCT PRESENTATION sessions not in the event file.'],
-    'C16-00': ['Event Dental Thailand (REPORT_EVENT ▸ Actual Participant)', 'Sum of Actual Participant of the counted events, by Month. Working rule until the detailed rule is confirmed.'],
-    'C17-07': ['Thailand Dental online content (source to be agreed — typed in the KPI file for now)', 'Every type of content published online counts, not only product content (agreed 26 Nov 2026 by Sui and Owen san). Target 6 items per month. Counting source and detailed rule to be confirmed.']
+    'C11-02': ['Event Dental Thailand (T&E REPORT) + CRM Thailand Dental · PRODUCT PRESENTATION', 'Events with KPI Event Type "T&E by MMH …" + every event with KOL/PIC = Man (exhibitions included: Man presents the products) + PRODUCT PRESENTATION sessions (Actual > 0) not on the date of an event of the event file — counted once.'],
+    'C11-03': ['Event Dental Thailand (T&E REPORT ▸ Product test columns)', 'Σ reps passed ÷ Σ reps tested of the T&E REPORT rows, from the start of the FY to the end of the month (cumulative). Target 60%.'],
+    'C14-00': ['Event Dental Thailand (T&E REPORT) + CRM Thailand Dental · PRODUCT PRESENTATION', 'Events led by KOLs, MMH members and exhibitions (Action Status As planned / Additional / Change schedule; the same event on two rows counted once) + PRODUCT PRESENTATION sessions not in the event file.'],
+    'C16-00': ['Event Dental Thailand (T&E REPORT ▸ Actual Participant = T&E Participant list)', 'Sum of Actual Participant of the counted events, by Month (participants listed in sheet T&E Participant with Checked customer).'],
+    'C17-07': ['Event Dental Thailand (ONLINE REPORT)', 'Every post with an Actual on-air date (date ≤ today), every type of content (Event, Product, Seasonal…), by the month of Actual on-air (agreed 26–27 Nov 2026). Target 6 items per month.']
   },
   MARK: 'agreed 4 Nov 2026'
 };
 /* khối DENTAL THAILAND của 4. Rule (cột E, tiếng Anh) */
 KTD.RULE = {
-  C2: 'DENTAL THAILAND  ·  C2-01 Key Accounts (Yong)\n1. Explanation\n• Key account = DSO, dental university or hospital (private / public).\n' +
-      '• New key account = opened by DDI, Promptdent or VRP in FY68 with Yong\'s support.\n2. Conditions\n' +
-      '• Required information is fixed (agreed 4 Nov 2026). No approval request to Owen san.\n' +
-      '• Evidence: data exported monthly and confirmed by the distributor via email.\n• Counted by PIC and month of the first order. Max 130% (month, quarter, FY).\n\n' +
+  C2: 'DENTAL THAILAND  ·  C2-01 New Accounts (Yong)\n1. Explanation\n• Counted account = private dental clinic, DSO, dental university or hospital (private / public). A single private clinic counts — a clinic chain is no longer required (30 Nov 2026).\n' +
+      '• New account = opened by DDI, Promptdent or VRP in FY68 with Yong\'s support.\n2. Conditions\n' +
+      '• Case recorded in the CRM (New accounts & SKU) and approved by Owen san.\n' +
+      '• Evidence: distributor order confirmation.\n• Counted by PIC and month of the first order. Max 130% (month, quarter, FY).\n\n' +
       'DENTAL THAILAND  ·  C2-02 Visits to Distributor Key Accounts (Yong)\n1. Explanation\n' +
       '• Replaces "Key Account Profiling Coverage Rate – Top 20% Distributor Key Accounts" (agreed 4 Nov 2026).\n' +
       '• Counts visits to the distributor key accounts. The key account list is defined by Yong (CRM ▸ ACCOUNT TRACKING ▸ Key account = Yes).\n' +
@@ -74,14 +74,14 @@ KTD.RULE = {
       '• Recorded in the Sale Action Report, visit type "Co-visiting with distributor".\n• Counted in DAYS, not visits. Max 130% (month, quarter, FY).',
   C11: 'DENTAL THAILAND  ·  C11-02 · C11-03 (Man) · C14-00 (Sui)\n' +
       '• C11-02 = T&E events led by MMH members: product presentation, product demonstration or case demonstration. Log them in PRODUCT PRESENTATION (CRM); ' +
-      'training for internal staff, distributors or dealers goes to the MMH Training file. MMH-led events of the Dental Event Report also count; a session in both places on the same date is counted once.\n' +
-      '• C11-03 = Pass ÷ tests with a result (PRODUCT TEST: one row = one test of one distributor sales rep, Result Pass / Fail, Google Form result as evidence), from the start of the FY. Target 60%.\n' +
+      'training for internal staff, distributors or dealers goes to the MMH Training file. MMH-led events of the event file (T&E REPORT, KPI Event Type "T&E by MMH") also count, and every event with KOL/PIC = Man (exhibitions included); a session in both places on the same date is counted once.\n' +
+      '• C11-03 = reps passed ÷ reps tested (T&E REPORT ▸ Product test columns), from the start of the FY, cumulative. Target 60%.\n' +
       '• C14-00 = T&E events led by KOLs, MMH members and exhibitions (Dental Event Report) + the C11-02 sessions. Each event has ONE main type and is counted ONCE. Target fixed at 30 first, adjusted from Q2 (agreed 4 Nov 2026).\n' +
       'Max 130% (month, quarter, FY).',
   C16: 'DENTAL THAILAND  ·  C16-00 Participants in T&E events (Sui)\n1. Explanation\n' +
       '• Replaces "Number of New Product Categories Launched" (agreed 4 Nov 2026). Weight unchanged (30%).\n' +
       '• Counts participants in the T&E events of Dental Thailand.\n2. Conditions\n' +
-      '• Working rule until the detailed rule is confirmed: sum of "Actual Participant" of the counted events in REPORT_EVENT of the Dental Event Report (Action Status As planned / Additional / Change schedule), by Month.\n' +
+      '• Sum of "Actual Participant" (= participants listed in sheet T&E Participant) of the counted events in T&E REPORT (Action Status As planned / Additional / Change schedule), by Month.\n' +
       '• Max 130% (month, quarter, FY).',
   C17: 'DENTAL THAILAND  ·  C17-07 Online content items published (Sui)\n' +
       '• Every type of content published online counts, not only product content (agreed 26 Nov 2026 by Sui and Owen san).\n' +

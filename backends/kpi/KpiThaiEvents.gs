@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH KPI FY68  ·  KpiThaiEvents.gs                              v1.4 (30/11/2026)
+   MMH KPI FY68  ·  KpiThaiEvents.gs                              v1.5 (30/11/2026)
    NGUỒN 9 · SỰ KIỆN THÁI LAN — đọc thẳng sheet REPORT_EVENT của 2 file sự kiện nhóm Thái
    (thay "KPI Hub" cũ: code đếm sự kiện Thái không còn trong project ⇒ C11 / C13 trống từ đầu FY68).
    ────────────────────────────────────────────────────────────────────
@@ -36,6 +36,11 @@
      · C17-07: sheet "ONLINE REPORT" (tiêu đề dòng 5, dữ liệu từ dòng 7) — dòng có Actual on-air (ngày ≤ hôm nay), Content Type = Product
        (đúng logic "PRODUCT POSTS PUBLISHED (KPI C17-07)" của file), theo tháng của Actual on-air. Đổi phạm vi: Script Property
        KSC_THD_C1707 = all (mọi loại bài) | product. Bật lại đếm tự động (CONTENT.ON = true). Sheet ONLINE CONTENT cũ vẫn đọc được.
+   v1.5 (30/11/2026 — người dùng chốt):
+     · C17-07 = MỌI loại bài đăng (như chốt 27/11: 6 bài / tháng) ⇒ SCOPE 'all' (ONLINE REPORT, có Actual on-air).
+     · C11-03 (Man) chuyển hẳn sang file sự kiện: T&E REPORT cột "Product test · reps tested" (AG) / "reps passed" (AH) —
+       Σ passed ÷ Σ tested của các dòng FY từ tháng 09 đến hết tháng (lũy kế, Agg LAST); tháng chưa có bài test ⇒ để trống.
+       CRM Dental Thái không tự tính nữa (dòng C11-03 của tab KPI CRM nhận số từ file KPI).
    ════════════════════════════════════════════════════════════════════ */
 var KSC_THEV = {
   SHEET     : 'REPORT_EVENT',
@@ -58,7 +63,8 @@ var KSC_THEV = {
     'C14-00' : ['th_dent', function (e) { return true; }, { pres: true }],
     'C11-02' : ['th_dent', function (e) { return e.kind === 'mmh' || e.man; }, { pres: true }],
     'C16-00' : ['th_dent', function (e) { return true; }, { sum: 'pp' }],
-    'C17-07' : ['th_dent', null, { content: true }]
+    'C17-07' : ['th_dent', null, { content: true }],
+    'C11-03' : ['th_dent', null, { test: true }]
   },
   RULES: {
     'C13-00' : 'Số sự kiện Surgical Thái do KOL dẫn (cột KOL/PIC không phải "MMH …") cộng triển lãm (Exhibition, Booth activity) · REPORT_EVENT theo Month · Action Status = As planned / Additional / Change schedule.',
@@ -67,10 +73,11 @@ var KSC_THEV = {
     'C14-00' : 'Số sự kiện Dental Thái (KOL dẫn, MMH dẫn và triển lãm) · REPORT_EVENT theo Month · Action Status = As planned / Additional / Change schedule · cộng các buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0) không trùng ngày với sự kiện nào của file sự kiện.',
     'C11-02' : 'Buổi giới thiệu sản phẩm / demo / case demo do thành viên MMH dẫn: sự kiện T&E REPORT có KPI Event Type = "T&E by MMH …" (hoặc KOL/PIC là thành viên MMH) + mọi sự kiện có KOL/PIC là Man (kể cả triển lãm — Man giới thiệu sản phẩm) · Action Status = As planned / Additional / Change schedule · cộng buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0, ngày ≤ hôm nay) không trùng ngày với sự kiện của file sự kiện · theo Month.',
     'C16-00' : 'Số người tham dự sự kiện T&E Dental Thái = tổng cột Actual Participant (T&E REPORT — số khách ở sheet T&E Participant đã có Checked customer) của các sự kiện được tính (theo Month, Action Status = As planned / Additional / Change schedule).',
-    'C17-07' : 'Số bài đăng online của Dental Thái = số dòng ở sheet ONLINE REPORT có Actual on-air (ngày ≤ hôm nay) và Content Type = Product, theo tháng của Actual on-air (logic "PRODUCT POSTS PUBLISHED (KPI C17-07)" của file).'
+    'C17-07' : 'Số bài đăng online của Dental Thái = số dòng ở sheet ONLINE REPORT có Actual on-air (ngày ≤ hôm nay), MỌI loại nội dung (Event · Product · Seasonal…), theo tháng của Actual on-air · mục tiêu 6 bài / tháng (chốt 27/11/2026).',
+    'C11-03' : 'Tỉ lệ đạt bài kiểm tra kiến thức sản phẩm của sales NPP = Σ số người đạt (Product test · reps passed) ÷ Σ số người làm bài (reps tested) ở T&E REPORT, các dòng từ đầu FY đến hết tháng (lũy kế) · tháng chưa có bài test để trống.'
   },
   /* v1.2 — sheet ONLINE CONTENT của file sự kiện Dental (EV_Content.gs của thai-dental-mkt) */
-  CONTENT: { sheet: 'ONLINE CONTENT', SHEETS: ['ONLINE REPORT', 'ONLINE CONTENT'], SCOPE: 'product', ON: true },   /* v1.4 — ONLINE REPORT, Product (Script Property KSC_THD_C1707 đổi phạm vi) */
+  CONTENT: { sheet: 'ONLINE CONTENT', SHEETS: ['ONLINE REPORT', 'ONLINE CONTENT'], SCOPE: 'all', ON: true },   /* v1.5 — ONLINE REPORT, mọi loại bài (Script Property KSC_THD_C1707 = product ⇒ chỉ Product) */
   /* v1.1 — buổi PRODUCT PRESENTATION của CRM Dental Thái (cột cố định B…M: No · Account · PIC · Province · Area · FY · Month · Day · Folder · Review · Target · Actual) */
   PRES: { team: 'thaid', sheet: 'PRODUCT PRESENTATION', row0: 4, col0: 2, n: 12 }
 };
@@ -191,7 +198,8 @@ function kscThevRead_(ss) {
   if (hr < 0) return { err: 'Sheet ' + KSC_THEV.SHEET + ' không có dòng tiêu đề (Month, Type of event)' };
   function col(re) { var k = null; Object.keys(C).forEach(function (x) { if (k == null && re.test(x)) k = C[x]; }); return k; }
   var cM = C['month'], cD = col(/^date$/), cN = col(/^event name/), cT = col(/^type of event/), cP = col(/^target product/),
-      cK = col(/^kol/), cS = col(/^action status/), cL = col(/^detail event folder/), cPp = col(/^actual participant/), cE = col(/^kpi event type/);
+      cK = col(/^kol/), cS = col(/^action status/), cL = col(/^detail event folder/), cPp = col(/^actual participant/), cE = col(/^kpi event type/),
+      cTt = col(/reps tested/), cTp = col(/reps passed/);
   if ([cM, cT, cK, cS].some(function (x) { return x == null; })) return { err: 'Sheet ' + KSC_THEV.SHEET + ' thiếu cột (Month, Type of event, KOL/ PIC, Action Status)' };
   var rows = [];
   for (var r = hr + 1; r < lr; r++) {
@@ -202,7 +210,8 @@ function kscThevRead_(ss) {
     rows.push({ row: r + 1, ym: ym, date: cD == null ? '' : x[cD], name: name, type: type, kol: kol, status: st,
       prodKey: cP == null ? '' : kscNorm_(x[cP]), link: cL == null ? '' : String(x[cL] || '').trim(), pp: cPp == null ? 0 : (kscNum_(x[cPp]) || 0),
       kind: kscThevKind_(typeKey, kolKey, kpiKey), kpiType: cE == null ? '' : String(x[cE] || '').trim(),
-      man: KSC_THEV.MAN_RE.test(kolKey), counted: KSC_THEV.OK_STATUS.indexOf(kscNorm_(st)) >= 0 });
+      man: KSC_THEV.MAN_RE.test(kolKey),
+      tested: cTt == null ? 0 : (kscNum_(x[cTt]) || 0), passed: cTp == null ? 0 : (kscNum_(x[cTp]) || 0), counted: KSC_THEV.OK_STATUS.indexOf(kscNorm_(st)) >= 0 });
   }
   /* v1.4 — cùng 1 sự kiện nhập 2 dòng (cùng ô Date + KPI Event Type / Type of event + Target product) ⇒ chỉ tính 1 lần,
      giữ dòng có Actual Participant lớn hơn (vd. triển lãm Lào 20261106-07: No 65 "Man" và No 72 "MMH Man") */
@@ -245,6 +254,15 @@ function kscThev_(ctx, src, why) {
   }
   codes.forEach(function (c) {
     var fn = KSC_THEV.CODES[c][1], o = KSC_THEV.CODES[c][2] || {}; data[c] = {};
+    if (o.test) {   /* v1.5 — C11-03: lũy kế từ đầu FY */
+      out.rules[c] = KSC_THEV.RULES[c]; out.codeUrls[c] = out.url || '';
+      months.forEach(function (m) {
+        var t = 0, p = 0;
+        X.rows.forEach(function (e) { if (L.months.indexOf(e.ym) >= 0 && e.ym <= m && e.tested > 0) { t += e.tested; p += Math.min(e.passed, e.tested); } });
+        data[c][m] = t > 0 ? p / t : KSC_CLEAR;
+      });
+      return;
+    }
     if (o.content) {
       out.rules[c] = KSC_THEV.RULES[c];
       try { out.codeUrls[c] = CT && CT.sheet ? kscUrl_(ss, CT.sheet) : (out.url || ''); } catch (eU) { out.codeUrls[c] = out.url || ''; }
@@ -284,6 +302,13 @@ function kscThevExplain_(code, X, R, reach, A) {
   if (Y.err) return ['Chưa đọc được file sự kiện (' + Y.err + ').'];
   try { X.url = kscUrl_(ss, Y.sheet); } catch (eu) {}
   var fn = KSC_THEV.CODES[code][1], o = KSC_THEV.CODES[code][2] || {}, KIND = { kol: 'KOL', mmh: 'MMH', exh: 'triển lãm' };
+  if (o.test) {
+    var tr = Y.rows.filter(function (e) { return R.eff.indexOf(e.ym) >= 0 && e.tested > 0; });
+    var tt = tr.reduce(function (a, e) { return a + e.tested; }, 0), pp = tr.reduce(function (a, e) { return a + Math.min(e.passed, e.tested); }, 0);
+    var ln = [tt ? pp + ' / ' + tt + ' sales NPP đạt bài kiểm tra sản phẩm' + reach + ':' : 'Chưa có bài kiểm tra sản phẩm nào' + reach + '.'];
+    tr.slice(0, 12).forEach(function (e) { ln.push('• ' + kscMoffDate_(e.date, e.ym) + ': ' + (String(e.name || '').replace(/^\s*\d{8}(-\d{1,2})?\s*/, '') || '(chưa ghi tên)') + ' · ' + Math.min(e.passed, e.tested) + ' / ' + e.tested + ' đạt'); });
+    return ln;
+  }
   if (o.content) {
     var CT2; try { CT2 = kscThevContent_(ss); } catch (eC) { CT2 = { err: String(eC && eC.message || eC), rows: [] }; }
     if (CT2.err) return ['Chưa đọc được bài đăng online (' + CT2.err + ').'];

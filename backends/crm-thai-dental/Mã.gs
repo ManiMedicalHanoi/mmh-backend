@@ -1923,14 +1923,14 @@ var K68_SPEC = {"thai":{"title":"THAILAND SURGICAL SALES TEAM","lang":"en","pics
 K68_SPEC.thaid = {"title":"THAILAND DENTAL SALES TEAM","lang":"en","pics":[
  {"pic":"Yong","role":"Thailand Dental - Commercial Lead","rows":[
   {"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.4,"t":null},
-  {"code":"C2-01","key":"newacct_key","name":"New key accounts (DSO, dental university, hospital) – Dental Thailand","unit":"Accounts","agg":"SUM","w":0.2,"t":null},
+  {"code":"C2-01","key":"newacct_key","name":"New accounts approved by Owen san (private clinic, DSO, dental university, hospital) – Dental Thailand","unit":"Accounts","agg":"SUM","w":0.2,"t":null},
   {"code":"C2-02","key":"kavisit","name":"Visits to distributor key accounts (ACCOUNT TRACKING ▸ Key account = Yes)","unit":"Times","agg":"SUM","w":0.1,"t":null},
   {"code":"C4-01","key":"covisit","name":"Co-visits with distributor sales reps – commercial support (incl. Event/Co-visiting)","unit":"Times","agg":"SUM","w":0.2,"t":null}]},
  {"pic":"Man","role":"Thailand Dental - Training & Education Lead","rows":[
   {"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.25,"t":null},
   {"code":"C4-03","key":"covisit_day","name":"Co-visiting days with distributor sales reps – field training (≥ 5 visits / day)","unit":"Days","agg":"SUM","w":0.15,"t":null},
   {"code":"C11-02","key":"event_hub","name":"T&E events led by MMH members – product presentation / case demo (PRODUCT PRESENTATION + event file)","unit":"Times","agg":"SUM","w":0.25,"t":null},
-  {"code":"C11-03","key":"test_rate","name":"Product knowledge test pass rate – distributor sales reps (sheet PRODUCT TEST)","unit":"%","agg":"LAST","w":0.25,"t":null}]},
+  {"code":"C11-03","key":"event_hub","name":"Product knowledge test pass rate – distributor sales reps (T&E REPORT, event file)","unit":"%","agg":"LAST","w":0.25,"t":null}]},
  {"pic":"Sui","role":"Thailand Dental - Marketing Lead","rows":[
   {"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.2,"t":null},
   {"code":"C14-00","key":"event_hub","name":"T&E events led by KOLs, MMH members & exhibitions – Dental Thailand","unit":"Times","agg":"SUM","w":0.2,"t":null},
@@ -1951,7 +1951,7 @@ var K68 = { tag: 1, code: 2, pic: 3, name: 4, unit: 5, w: 6, agg: 7, tFY: 8, t0:
 var K68_SET = { fy: 'C4', rate: 'D5', photo: 'D6', comp1: 'D7', comp2: 'E7', jz1: 'D8', jz2: 'E8', link: 'D9', cur: 'D10', sync: 'D11' };
 var K68_MANUAL = { turnover: 1, manual: 1, event_hub: 1 };   /* v1.4 — event counts come from the KPI Hub (Marketing Offline file) */
 /* ⭐ phiên bản bố cục tab KPI — tab dựng bằng code cũ (khác nhãn này) sẽ TỰ dựng lại khi đồng bộ, giữ ô nhập tay */
-var K68_LAYOUT = 'k68v6d5';   /* 27/11/2026: C17-07 = online content (every type), target 6 a month ⇒ tab rebuilds once */   /* 11/11/2026: KPI file of 4 Nov 2026 (C2-02 key-account visits · C16-00 participants · C4-01 both types · C4-03 ≥ 5 visits) ⇒ tab rebuilds once */   /* was 'k68v6d3' —    /* 02/11/2026: C2-02 = sheet ADP (profiles completed ÷ customers of the PIC) · sheet CUSTOMER TASK ⇒ tab rebuilds once */   /* was 'k68v6d2' —   /* Dental Thái 30/10/2026: C4-03 = số ngày có co-visit (không cần xác nhận ≥ 5 lượt) · C11-03 = sheet PRODUCT TEST ⇒ tab tự dựng lại 1 lần, giữ ô nhập tay */   /* v1.9 — C2-03 counts approved cases of sheet 23 ⇒ the tab rebuilds itself once, typed cells kept */   /* v1.4 — event codes now pulled from the KPI Hub: the tab rebuilds itself once, typed cells kept */
+var K68_LAYOUT = 'k68v6d6';   /* 30/11/2026: C2-01 counts private clinics (approved by Owen) · C11-03 from the event file (T&E REPORT) ⇒ tab rebuilds once */   /* 27/11/2026: C17-07 = online content (every type), target 6 a month ⇒ tab rebuilds once */   /* 11/11/2026: KPI file of 4 Nov 2026 (C2-02 key-account visits · C16-00 participants · C4-01 both types · C4-03 ≥ 5 visits) ⇒ tab rebuilds once */   /* was 'k68v6d3' —    /* 02/11/2026: C2-02 = sheet ADP (profiles completed ÷ customers of the PIC) · sheet CUSTOMER TASK ⇒ tab rebuilds once */   /* was 'k68v6d2' —   /* Dental Thái 30/10/2026: C4-03 = số ngày có co-visit (không cần xác nhận ≥ 5 lượt) · C11-03 = sheet PRODUCT TEST ⇒ tab tự dựng lại 1 lần, giữ ô nhập tay */   /* v1.9 — C2-03 counts approved cases of sheet 23 ⇒ the tab rebuilds itself once, typed cells kept */   /* v1.4 — event codes now pulled from the KPI Hub: the tab rebuilds itself once, typed cells kept */
 
 var K68_TXT = {
   vi: {
@@ -2041,7 +2041,7 @@ var K68_TXT = {
       covisit_day: 'CUSTOMER TASK · number of DAYS (Start date) in the month on which the PIC has at least 5 visits of Type action = Co-visiting with distributor (not Cancel / Not Started, date ≤ today) — a day with fewer than 5 visits does not count',
       kavisit: 'CUSTOMER TASK · visits of the PIC (Type action = Visiting, Co-visiting with distributor or Event/Co-visiting with distributor, not Cancel / Not Started, date ≤ today) to the accounts marked Key account = Yes in sheet ACCOUNT TRACKING (distributor key accounts defined by Yong) · detailed rule to be confirmed',
       test_rate: 'PRODUCT TEST · Result = Pass ÷ tests with a result (Sales PIC), from the start of the FY to the end of the month — cumulative',
-      newacct_key: 'NEW ACCOUNT & SKU · approved cases by PIC + Month · Account type = DSO / University / Hospital (key accounts) · evidence = distributor confirmation',
+      newacct_key: 'NEW ACCOUNT & SKU · cases approved (Owen san) by PIC + Month · Account type = Clinic (private clinic, no chain needed) / DSO / University / Hospital · evidence = distributor confirmation',
       supp_amt: '3. SALE ORDER · Amount ÷ exchange rate (D5)', supp_comp: '3. SALE ORDER · Composite quantity', supp_jizai: '3. SALE ORDER · JIZAI quantity'
     },
     msgNoLink: 'No link to the MMH KPI FY68 file in cell D9 of the KPI tab.',
@@ -2081,7 +2081,7 @@ var K68_GROUPS = {
     ['C2',  'New accounts & new SKU listings', ['C2-03']]],
   thaid: [
     ['F4',     'Turnover – Dental & MMG Thailand (shared by the team)', ['F4-00'], 'avg'],
-    ['C2-01',  'New key accounts (DSO · university · hospital)', ['C2-01']],
+    ['C2-01',  'New accounts (private clinic · DSO · university · hospital)', ['C2-01']],
     ['C2-02',  'Visits to distributor key accounts', ['C2-02']],
     ['C4-01',  'Co-visits with distributor sales reps', ['C4-01']],
     ['C4-03',  'Co-visiting days – field training', ['C4-03']],
@@ -2092,7 +2092,7 @@ var K68_GROUPS = {
     ['C17-07', 'Online content items published', ['C17-07']]]
 };
 /* Dental: source text of the event codes / typed codes */
-K68_TXT.en.src.event_hub = 'Counted by the KPI Sync Center, this row shows the number of the KPI file · C14-00 = events of 2. Thailand - Dental Event Report (REPORT_EVENT, KOL / MMH member / exhibition) + PRODUCT PRESENTATION sessions not in the event file · C11-02 = MMH-led events + PRODUCT PRESENTATION sessions (Actual > 0) · C16-00 = sum of Actual Participant of the counted events';
+K68_TXT.en.src.event_hub = 'Counted by the KPI Sync Center, this row shows the number of the KPI file · source = 2. Thailand - Marketing Online and offline report FY68 · C14-00 = counted events of T&E REPORT (KOL / MMH / exhibition, duplicate rows once) + PRODUCT PRESENTATION sessions not in the event file · C11-02 = events led by MMH (KPI Event Type "T&E by MMH") + every event with KOL/PIC = Man + PRODUCT PRESENTATION sessions · C11-03 = reps passed ÷ reps tested (T&E REPORT, cumulative from September) · C16-00 = sum of Actual Participant (T&E Participant) · C17-07 = posts of ONLINE REPORT with Actual on-air (every type)';
 K68_TXT.en.src.manual = 'Typed in the MMH KPI FY68 file (or here when the KPI file is still empty) — C17-07 online content published, every type of content, target 6 a month (counting source to be agreed)';
 
 /* ── tiện ích ── */
@@ -2247,7 +2247,8 @@ function k68Build_(sh, team, keep){
     }
     /* C2-01: approved new-account cases of KEY accounts (DSO · dental university · hospital) */
     if(key === 'newacct_key')
-      return '=' + ['DSO*', '*Universit*', '*Hospital*'].map(function(t){ return 'COUNTIFS(' + rg('na', 'D') + ',' + pic + ',' + rg('na', 'G') + ',' + mc + ',' + rg('na', 'AA') + ',"Approved",' + rg('na', 'L') + ',"' + t + '")'; }).join('+');
+      /* 30/11/2026 (user): a single private clinic counts — clinic chain (DSO) no longer required. Type matched once (no double count). */
+      return '=SUMPRODUCT((' + rg('na', 'D') + '=' + pic + ')*(' + rg('na', 'G') + '&""=' + mc + '&"")*(' + rg('na', 'AA') + '="Approved")*REGEXMATCH(LOWER(' + rg('na', 'L') + '&""),"dso|clinic|universit|hospital"))';
     /* v1.9 — approved cases of sheet NEW ACCOUNT & SKU (D = PIC · G = Month · L = Account type · AA = Status) */
     if(key === 'newacct_dealer' || key === 'newacct_all')
       return '=COUNTIFS(' + rg('na', 'D') + ',' + pic + ',' + rg('na', 'G') + ',' + mc + ',' + rg('na', 'AA') + ',"Approved"' + (key === 'newacct_dealer' ? ',' + rg('na', 'L') + ',"Dealer"' : '') + ')';
