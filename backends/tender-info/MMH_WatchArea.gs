@@ -14,8 +14,15 @@
       (tên mới + tên cũ), từ ngày `from` ⇒ ≤ WTA_F.PROV_N gói mới nhất: loại tin, số, tên, ngày, giá gói, giá trúng, nhà thầu trúng, chủ đầu tư,
       đóng thầu, nhóm SP liên quan (d = Nha khoa · s = Ngoại & Nhãn khoa), NPP của MMH trúng, đã tải hồ sơ (link thư mục). Đệm 6 giờ / tỉnh + kỳ.
    ④ wArea: tỉnh / chủ đầu tư người xem đang theo dõi thêm (kể cả thao tác còn trong hàng chờ MMH_WatchPend.gs).
+   ⭐ v1.1 (30/11/2026, người dùng: "sản phẩm liên quan phải đọc trong NỘI DUNG hồ sơ mời thầu, chỉ tên gói thì không biết được — phải đọc thì mới gửi"):
+      ① chỉ báo gói có bằng chứng TRONG TÀI LIỆU: dòng HSMT đã đọc chữ (MMH_WatchText.gs) khớp QUY TẮC nhóm SP MMH, hoặc dòng Danh sách hàng hóa
+      (kết quả) khớp quy tắc. Tên gói / từ khoá chung KHÔNG đủ. Bỏ tin Kế hoạch LCNT (chưa có hồ sơ để đọc). TBMT đăng trước nhưng HSMT vừa đọc xong
+      ⇒ báo lúc đó (wtrGather_ lateTb: theo giờ ĐỌC XONG HSMT, nên mỗi gói · bước chỉ vào 1 lượt).
+      Nội dung: nhóm sản phẩm đọc được (vd. "Dao phẫu thuật nhãn khoa · Chỉ khâu nhãn khoa") + 1 đoạn trích HSMT ⇒ Sales quyết định bấm
+      "Theo dõi gói này đến khi có kết quả" (MMH_WatchFollow.gs) — link ?pk=&pv=&fl=1 mở thẳng nút đó trên Tender Map.
+      Chủ đầu tư theo dõi thêm (wWatch inv) cũng theo luật này — bỏ thông báo thô "n tin thầu mới" của wtNotifyNew_ (mở lại: WT_RAW_NEW = 1).
    ════════════════════════════════════════════════════════════════════ */
-const WTA_F = { VER: '1.0', MAX: 25, H0: 5 * 60 + 50, H1: 10 * 60, PROV_N: 1500, TTL: 21600,
+const WTA_F = { VER: '1.1', MAX: 25, H0: 5 * 60 + 50, H1: 10 * 60, PROV_N: 1500, TTL: 21600,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
   STAGE: { kh: 'Kế hoạch', tb: 'Mời thầu', mo: 'Mở thầu', kq: 'Kết quả' } };
 
@@ -37,13 +44,19 @@ function wtaRel_(it, line, B) {
   const m = function (k) { return (a[k] || []).concat(b[k] || []); };
   return { kw: m('kw'), rule: m('rule'), doc: m('doc'), goods: m('goods'), target: m('target'), hit: a.hit || b.hit, high: a.high || b.high };
 }
+/** v1.1: nhóm sản phẩm + bằng chứng ĐỌC TỪ TÀI LIỆU (HSMT đã đọc chữ / Danh sách hàng hóa) — không dựa tên gói */
+function wtaEvid_(rel) {
+  const doc = (rel.doc || []).filter(function (d) { return d.high; }), goods = (rel.goods || []).filter(function (g) { return g.high; });
+  const grp = [];
+  doc.concat(goods).forEach(function (x) { const g = wtS_(x.grp); if (g && grp.indexOf(g) < 0) grp.push(g); });
+  return { ok: !!(doc.length || goods.length), doc: doc, goods: goods, grp: grp };
+}
 function wtaRelText_(rel) {
-  const t = [];
-  if (rel.goods.length) t.push(rel.goods.slice(0, 2).map(function (g) { return wtS_(g.name).slice(0, 70) + (g.brand ? ' (' + wtS_(g.brand).slice(0, 30) + ')' : ''); }).join('; ') + (rel.goods.length > 2 ? ' … +' + (rel.goods.length - 2) + ' mặt hàng' : ''));
-  if (rel.rule.length) t.push('nhóm ' + rel.rule.filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 3).join(', '));
-  if (!rel.goods.length && rel.doc.length) t.push('HSMT có: ' + rel.doc.slice(0, 3).map(function (d) { return d.kw; }).join(', '));
-  if (!t.length && rel.kw.length) t.push('từ khoá: ' + rel.kw.slice(0, 4).join(', '));
-  return t.join(' · ');
+  const E = wtaEvid_(rel), t = [];
+  if (E.grp.length) t.push('Sản phẩm liên quan: ' + E.grp.slice(0, 4).join(' · ') + (E.grp.length > 4 ? ' …' : ''));
+  if (E.goods.length) t.push((E.doc.length ? '' : 'Theo danh sách hàng hóa: ') + E.goods.slice(0, 2).map(function (g) { return wtS_(g.name).slice(0, 70) + (g.brand ? ' (' + wtS_(g.brand).slice(0, 30) + ')' : ''); }).join('; ') + (E.goods.length > 2 ? ' … +' + (E.goods.length - 2) + ' mặt hàng' : ''));
+  else if (E.doc.length) t.push('Trong HSMT: «' + wtS_(E.doc[0].snip).replace(/\s+/g, ' ').slice(0, 160) + '»' + (E.doc.length > 1 ? ' + ' + (E.doc.length - 1) + ' dòng khác' : ''));
+  return t.join('\n');
 }
 function wtaFeed_(opt) {
   opt = opt || {};
@@ -58,12 +71,12 @@ function wtaFeed_(opt) {
   const ORD = { kq: 0, mo: 1, tb: 2, kh: 3 }, rows = [], res = { ok: true, from: fromDay, to: toDay, total: { kh: G.kh.length, tb: G.tb.length, mo: G.mo.length, kq: G.kq.length }, people: [] };
   people.forEach(function (p) {
     const L = [];
-    ['kq', 'mo', 'tb', 'kh'].forEach(function (st) {
+    ['kq', 'mo', 'tb'].forEach(function (st) {   // v1.1: bỏ Kế hoạch LCNT — chưa có hồ sơ để đọc sản phẩm
       G[st].forEach(function (it) {
         const sc = wtrScope_(p, it); if (!sc) return;
         const rel = wtaRel_(it, p.line, G.B); if (!rel.hit) return;
-        // chạy thử 30/11/2026: chỉ trùng từ khoá chung ("phục hồi", "răng", "chỉ"…) ⇒ nhiễu (chất kiểm chứng xét nghiệm, bàn chải đánh răng) ⇒ chỉ báo gói khớp QUY TẮC nhóm SP MMH
-        if (!opt.loose && !(rel.high || rel.rule.length)) return;
+        // v1.1 (30/11/2026, người dùng): CHỈ gói có bằng chứng trong NỘI DUNG tài liệu (HSMT đã đọc / danh sách hàng hóa) khớp quy tắc nhóm SP MMH
+        if (!opt.loose && !wtaEvid_(rel).ok) return;
         L.push({ it: it, sc: sc, rel: rel });
       });
     });
@@ -77,9 +90,10 @@ function wtaFeed_(opt) {
       const text = [
         [it.prov, x.sc === 'addon' ? 'bạn theo dõi thêm' : '', it.no].filter(String).join(' · '),
         [money ? 'Giá gói ' + money : '', it.stage === 'tb' && it.open ? 'đóng thầu ' + wtrVn_(it.open) : '', it.stage === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 80) : ''].filter(String).join(' · '),
-        'Liên quan: ' + wtaRelText_(x.rel)
-      ].filter(function (s) { return s && s !== 'Liên quan: '; }).join('\n');
-      rows.push(wtFeedRow_(p.pic, 'area', title, text, WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '')));
+        wtaRelText_(x.rel),
+        it.stage === 'kq' ? '' : 'Muốn nhận phân tích khi mở thầu + kết quả: bấm "Theo dõi gói này" trên Tender Map.'
+      ].filter(String).join('\n');
+      rows.push(wtFeedRow_(p.pic, 'area', title, text, WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '') + (it.stage === 'kq' ? '' : '&fl=1')));
     });
     if (opt.dry) row.sample = pick.slice(0, 5).map(function (x) { return WTA_F.STAGE[x.it.stage] + ' · ' + x.it.inv + ' · ' + wtS_(x.it.name).slice(0, 80) + ' · ' + wtaRelText_(x.rel); });
     res.people.push(row);

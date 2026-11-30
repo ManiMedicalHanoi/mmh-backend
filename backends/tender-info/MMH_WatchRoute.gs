@@ -78,9 +78,10 @@ function wtrPeople_(opt) {
     return Object.assign({}, p, { mail: mail, addon: add, addProv: prov });
   };
   const out = WTR.PEOPLE.map(function (p) { return mk(p, wtS_(over[p.pic]) || byPic[p.pic.toLowerCase()] || ''); });
-  if (opt && opt.extra) {   // người khác (quản lý…) chỉ theo dõi tỉnh ⇒ nhận tin của tỉnh đó, mọi nhóm sản phẩm
+  if (opt && opt.extra) {   // người khác (quản lý…) theo dõi tỉnh / chủ đầu tư ⇒ nhận tin của tỉnh / chủ đầu tư đó, mọi nhóm sản phẩm
+    // (30/11/2026 MMH_WatchArea v1.1: thêm người CHỈ theo dõi chủ đầu tư — tin của họ nay cũng phải qua lọc sản phẩm đọc từ HSMT)
     const have = {}; out.forEach(function (x) { if (x.mail) have[x.mail.toLowerCase()] = 1; });
-    W.forEach(function (w) { if (!w.active || !/^tinh:/.test(w.invKey) || !w.mail || have[w.mail]) return; have[w.mail] = 1; out.push(mk({ pic: w.pic || wtLocal_(w.mail), line: 'all', area: '' }, w.mail)); });
+    W.forEach(function (w) { if (!w.active || !w.mail || have[w.mail]) return; have[w.mail] = 1; out.push(mk({ pic: w.pic || wtLocal_(w.mail), line: 'all', area: '' }, w.mail)); });
   }
   return out;
 }
@@ -260,7 +261,10 @@ function wtrGather_(fromDay, toDay, fromAt) {
   };
   const out = { kh: [], tb: [], mo: [], kq: [], B: B, L: L, ctx: { ss: ss, H: H, data: data, B: B, L: L, DOC: DOC } };
   data.khmt.forEach(function (r) { if (inDay(r.upd || r.date)) out.kh.push(mk('kh', r)); });
-  data.tbmt.forEach(function (r) { if (inDay(r.upd || r.date)) out.tb.push(mk('tb', r, { open: r.open })); });
+  // 30/11/2026 (MMH_WatchArea v1.1, người dùng: "sản phẩm liên quan phải đọc trong HSMT mới gửi"): TBMT đăng trước cửa sổ nhưng HSMT vừa ĐỌC XONG trong cửa sổ
+  // ⇒ cũng vào danh sách (lateTb) để tin thầu theo địa bàn gửi đúng lúc biết được sản phẩm trong HSMT
+  const lateTb = {}; Object.keys(DOC).forEach(function (b) { if ((DOC[b] || []).some(function (d) { return d.at >= fromTs && (d.hits || []).length; })) lateTb[b] = 1; });
+  data.tbmt.forEach(function (r) { if (inDay(r.upd || r.date) || lateTb[wtBare_(r.no)]) out.tb.push(mk('tb', r, { open: r.open, late: !inDay(r.upd || r.date) })); });
   const kqSeen = {};
   data.kqdt.forEach(function (r) { if (inDay(r.upd || r.date)) { const it = mk('kq', r, { win: wtrNum_(r.win), winner: r.winner }); out.kq.push(it); kqSeen[it.bare] = 1; } });
   // kết quả có danh sách hàng hóa mới gộp trong cửa sổ (dù tin Báo Đấu Thầu cũ hơn)

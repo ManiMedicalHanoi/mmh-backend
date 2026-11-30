@@ -27,9 +27,12 @@
  *   botNpp {key, op:'send', stage:'wk', wk:'yyyy-mm-dd', …, seen} ⇒ email tổng hợp tuần: To Viet Ha + Khang · CC như trên; live ⇒ lưu `seen`
  *   botNpp {key, op:'prep', …như send, không có nội dung}  ⇒ {to, cc, me, reply:{msgId, subject}} — v1.2: thư gửi bằng mmh.notify (SMTP, GitHub) thay mmh.product
  *   botNpp {key, op:'mark', …, msgId, subject}             ⇒ ghi đã gửi (như send)
+ * ⭐ v1.7 (30/11/2026, người dùng yêu cầu): gói Sales tự tích "Theo dõi gói này đến khi có kết quả" (MMH_WatchFollow.gs) dùng cùng bộ máy —
+ *   op=follows ⇒ danh sách gói đang theo dõi; prep / mark có `fw` = phần trước @ của người tích ⇒ To CHỈ người đó (không CC), trạng thái riêng NPPF_<số>_<fw>
+ *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.6', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576 };
+const NPPM = { VER: '1.7', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576 };
 
 function nppmAction_(p) {
   const op = wtS_(p.op) || 'state', P = PropertiesService.getScriptProperties();
@@ -37,8 +40,13 @@ function nppmAction_(p) {
   if (op === 'off') { P.deleteProperty('NPPM_ON'); return { ok: true, on: false }; }
   if (op === 'state') {
     const all = P.getProperties(), st = {};
-    Object.keys(all).forEach(function (k) { if (/^NPPM_IB/.test(k)) st[k.slice(5)] = wtJson_(all[k], {}); });
-    return { ok: true, v: NPPM.VER, on: all.NPPM_ON === '1', state: st };
+    const fst = {};
+    Object.keys(all).forEach(function (k) {
+      if (/^NPPM_IB/.test(k)) st[k.slice(5)] = wtJson_(all[k], {});
+      const m = /^NPPF(T?)_(IB\d+)_(.+)$/.exec(k);
+      if (m) { const o = fst[(m[1] ? 'T:' : '') + m[2]] = fst[(m[1] ? 'T:' : '') + m[2]] || {}; o[m[3]] = wtJson_(all[k], {}); }
+    });
+    return { ok: true, v: NPPM.VER, on: all.NPPM_ON === '1', state: st, fstate: fst };
   }
   if (op === 'who') return Object.assign({ ok: true }, nppmWho_(p));
   if (op === 'quota') { let q = -1; try { q = MailApp.getRemainingDailyQuota(); } catch (e) {} return { ok: true, quota: q }; }
@@ -47,6 +55,8 @@ function nppmAction_(p) {
   if (op === 'prep') return nppmPrep_(p);
   if (op === 'mark') return nppmMark_(p);
   if (op === 'queue') return nppmQueue_(p);
+  if (op === 'follows') return wtffAll_();
+  if (op === 'est') return nppmEst_(p);
   if (op === 'wkstate') {
     const wk = wtS_(p.wk); if (!/^\d{4}-\d{2}-\d{2}$/.test(wk)) return { ok: false, error: 'thiếu wk' };
     const st = wtJson_(P.getProperty((wtS_(p.test) ? 'NPPMT_W' : 'NPPM_W') + wk), {}) || {};
@@ -171,17 +181,23 @@ function nppmCtx_(p) {
   if (wtS_(p.stage) === 'wk' && !/^\d{4}-\d{2}-\d{2}$/.test(wk)) return { err: 'thiếu wk' };
   const b = wk ? 'W' + wk : wtBare_(String(p.no || '').toUpperCase()), stage = wk ? 'wk' : wtS_(p.stage) === 'kq' ? 'kq' : wtS_(p.stage) === 'ky' ? 'ky' : 'mo';   // ky = thư bổ sung phân tích HSMT (v1.6)
   if (!b) return { err: 'thiếu no' };
-  const testTo = wtS_(p.testTo), P = PropertiesService.getScriptProperties(), key = (testTo ? 'NPPMT_' : 'NPPM_') + b;
-  return { b: b, stage: stage, testTo: testTo, P: P, key: key, st: wtJson_(P.getProperty(key), {}) || {}, preview: !testTo && wtS_(p.mode) !== 'live' };
+  const testTo = wtS_(p.testTo), P = PropertiesService.getScriptProperties(), fw = wtS_(p.fw).toLowerCase();
+  const key = fw ? (testTo ? 'NPPFT_' : 'NPPF_') + b + '_' + fw : (testTo ? 'NPPMT_' : 'NPPM_') + b;
+  return { b: b, stage: stage, testTo: testTo, fw: fw, P: P, key: key, st: wtJson_(P.getProperty(key), {}) || {}, preview: !testTo && wtS_(p.mode) !== 'live' };
 }
 function nppmPrep_(p) {
   const c = nppmCtx_(p); if (c.err) return { ok: false, error: c.err };
   if (!c.preview && !c.testTo && c.P.getProperty('NPPM_ON') !== '1') return { ok: false, code: 'OFF', error: 'Chưa bật gửi thật (botNpp op=on).' };
   if (!c.preview && c.st[c.stage] && !wtTrue_(p.force)) return { ok: true, skip: 'đã gửi lúc ' + c.st[c.stage].at };
   if (!c.preview && (c.stage === 'kq' || c.stage === 'ky') && !(c.st.mo && c.st.mo.at)) return { ok: false, error: 'Chưa gửi thư mở thầu.' };
-  const who = nppmWho_(p);
+  let who = nppmWho_(p), fwMail = '';
+  if (c.fw) {   // v1.7: gói Sales tự theo dõi ⇒ chỉ người tích
+    const F = wtffWho_(c.b, c.fw);
+    if (!F && !c.preview && !c.testTo) return { ok: true, skip: 'người này đã bỏ theo dõi gói' };
+    who = { terr: '', to: [F ? F.pic || c.fw : c.fw], cc: [] }; fwMail = F ? F.mail : '';
+  }
   let me = ''; try { me = Session.getEffectiveUser().getEmail(); } catch (e) {}
-  let to = c.preview ? [me] : c.testTo ? nppmMails_([c.testTo]) : nppmMails_(who.to);
+  let to = c.preview ? [me] : c.testTo ? nppmMails_([c.testTo]) : fwMail ? [fwMail] : nppmMails_(who.to);
   let cc = c.preview || c.testTo ? [] : nppmMails_(who.cc).filter(function (m) { return to.indexOf(m) < 0; });
   to = nppmBoth_(mmhAddr_(to.filter(Boolean))); cc = nppmBoth_(mmhAddr_(cc));
   if (!to.length) return { ok: false, error: 'Không tra được email người nhận ' + who.to.join(', ') };
@@ -192,9 +208,11 @@ function nppmPrep_(p) {
 function nppmMark_(p) {
   const c = nppmCtx_(p); if (c.err) return { ok: false, error: c.err };
   if (c.preview) return { ok: true, preview: true };
-  const who = nppmWho_(p);
+  let who = nppmWho_(p);
+  if (c.fw) { const F = wtffWho_(c.b, c.fw); who = { to: [F ? F.pic || c.fw : c.fw], cc: [] }; }
   if (c.stage === 'mo' && c.st.mo && wtTrue_(p.force)) { delete c.st.kq; delete c.st.ky; }
-  c.st[c.stage] = { at: wtNow_(), msgId: wtS_(p.msgId), subject: (c.testTo ? '[Thử] ' : '') + wtS_(p.subject), to: c.testTo || who.to.join(', '), cc: c.testTo ? '' : who.cc.join(', '), via: 'notify', replied: !!wtS_(p.replied), noKy: !!wtS_(p.noKy) };
+  c.st[c.stage] = { at: wtNow_(), msgId: wtS_(p.msgId), subject: (c.testTo ? '[Thử] ' : '') + wtS_(p.subject), to: c.testTo || who.to.join(', '), cc: c.testTo ? '' : who.cc.join(', '), via: 'notify', replied: !!wtS_(p.replied), noKy: !!wtS_(p.noKy), none: !!wtS_(p.none),
+    lots: c.stage === 'mo' ? ((typeof p.lots === 'string' ? wtJson_(p.lots, []) : p.lots) || []).slice(0, 40) : undefined };
   c.P.setProperty(c.key, JSON.stringify(c.st));
   if (c.stage === 'wk' && !c.testTo && typeof p.seen === 'string') nppmSeenSet_(c.P, p.seen);
   return { ok: true, stage: c.stage, rec: c.st[c.stage] };
@@ -207,13 +225,13 @@ function nppmQueue_(p) {
   const pri = Math.max(-9, Math.min(-1, Math.round(Number(p.pri)) || -1));   // -1 mặc định; số nhỏ hơn = tải trước nữa (gói chọn tay)
   const c = CacheService.getScriptCache(), ck = 'nppmQ:' + b + ':' + want.join(',');
   if (c.get(ck) && !wtTrue_(p.force)) return { ok: true, no: b, queued: false, why: 'đã đặt tải lúc ' + c.get(ck) };
-  const lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return { ok: false, error: 'busy' };
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(Math.max(1000, Math.min(30000, +p.waitMs || 30000)))) return { ok: false, error: 'busy' };
   let why = '';
   try {
     const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_H, WT.HH);
     const H = wtHits_(ss).filter(function (h) { return wtBare_(h.no) === b; });
     const h = H.filter(function (x) { return x.type === 'tbmt'; })[0] || H[0];
-    const me = { mail: '', pic: 'Gói thầu NPP' };
+    const me = { mail: '', pic: wtS_(p.by) || 'Gói thầu NPP' };
     if (!h) {
       sh.appendRow(['n:' + b, 'tbmt', b, '(đang tra)', '', b, wtInfoWant_({ quick: 1, by: me.pic, pri: pri, agPri: pri, npp: 1 }, want), '', wtNow_(), '', WT.ST.WAIT, '[]', 0, '', '', '', 'gói thầu NPP']);
       why = 'thêm mới';
@@ -241,4 +259,17 @@ function nppmBoth_(a) {
     if (NPPM_BOTH.indexOf(loc) >= 0) { const g = loc + '@manimedicalhanoi.com'; if (out.indexOf(g) < 0) out.push(g); }
   });
   return out;
+}
+
+/* v1.7 — doanh số MMH ước tính (USD) cho dòng hàng hóa: nhóm SP theo quy tắc MMH (wtqClassify_) ⇒ giá bán TB MMH → NPP (MMH_WatchPrice.gs).
+   rows = [[tên hàng (+ thông số), đơn vị, SL]] ⇒ [{grp, l2, pcs, usd, how}] — không quy đổi được / không có giá ⇒ usd 0 (không đoán). */
+function nppmEst_(p) {
+  const rows = typeof p.rows === 'string' ? wtJson_(p.rows, []) : (p.rows || []);
+  if (!Array.isArray(rows)) return { ok: false, error: 'rows' };
+  const T = wtpTable_(false), G = wtqGroups_();
+  return { ok: true, items: rows.slice(0, 200).map(function (r) {
+    const text = wtS_(r[0]), codes = wtqClassify_(text.slice(0, 240), text), grp = codes[0] || '';
+    const e = grp ? wtpEst_(T, grp, text, '', wtS_(r[1]), r[2], '') : { l2: '', pcs: 0, usd: 0, how: '' };
+    return { grp: grp, grpName: grp ? (G[grp] || {}).name || grp : '', l2: e.l2, pcs: e.pcs, usd: e.usd, how: e.how };
+  }) };
 }

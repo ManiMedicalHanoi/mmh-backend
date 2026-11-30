@@ -7,6 +7,10 @@
 #     (mức chi tiết, xuất xứ), mã MANI đáp ứng, nhà thầu + giá + xếp hạng từng lô, khả năng trúng, giá trị ước tính USD (tỷ giá 26.000) + phần trong FY hiện tại.
 #  4. Ảnh bằng chứng cắt từ biên bản / HSMT (khung đỏ) ⇒ email (ảnh nhúng) + PDF đính kèm ⇒ botNpp op=send (stage mo).
 #  5. Gói đã gửi lần 1 có kết quả ⇒ botNpp op=kq ⇒ email trả lời trong cùng luồng (stage kq): nhà thầu trúng / không trúng + lý do.
+# ⭐ 30/11/2026 (người dùng yêu cầu): + gói Sales tự tích "Theo dõi gói này đến khi có kết quả" (tender-info MMH_WatchFollow.gs ▸ botNpp op=follows):
+#    cùng phân tích, email CHỈ người tích (fw), mở đầu bằng 1 câu: "Gói thầu này các NPP / đại lý của MMH không tham dự" hoặc
+#    "Gói thầu này <NPP> tham dự n phần, tổng giá dự thầu …; doanh số MMH ước tính trung bình …/tháng (tính đến hết FYxx …)" — câu này dùng cho cả email NPP.
+#    Doanh số khi chưa có mã chào: SL HSMT × giá bán TB MMH → NPP theo nhóm SP (botNpp op=est, MMH_WatchPrice.gs) — không quy đổi được thì ghi "chưa đủ dữ liệu".
 # Biến môi trường: WT_BOT_KEY · NPP_MODE = plan | dry | preview | live · NPP_NO = 1 số TBMT (tuỳ chọn) · NPP_FROM = yyyymm (mặc định 6 tháng trước)
 import notify_mail as NM
 import json, os, re, sys, base64, subprocess, unicodedata, datetime, html, time, urllib.request, csv, glob, shutil
@@ -108,9 +112,14 @@ def lot_type(name):
     if re.search(r'ghim (da|khau)|dap ghim|manipler|skin stapler', t): return 'ghim'
     if re.search(r'(kim|kep|panh) (vi phau|boc mang)|micro ?forcep', t): return 'kim'
     if re.search(r'moc mo (vung )?be|trabecul', t): return 'moc'
+    # 30/11/2026: nhóm nha khoa (gói Sales tự theo dõi) — chỉ để gom nhóm / lọc phần liên quan, không đối chiếu mã
+    if re.search(r'\btram\b.*(noi nha|ong tuy|tay|may|file)|\b[khr] ?-?files?\b|reamer|broach|tram gai|niti', t): return 'tram'
+    if re.search(r'mui khoan|\bburs?\b|dia ?-?bur', t): return 'khoan'
+    if re.search(r'composite|\bbond\b|keo dan (nha|rang)|tay trang rang|bleach', t): return 'mmg'
     return ''
 
-GROUP = {'dao': 'Dao phẫu thuật nhãn khoa', 'chi': 'Chỉ khâu nhãn khoa', 'ghim': 'Ghim da (Manipler)', 'kim': 'Kìm vi phẫu', 'moc': 'Móc mở vùng bè'}
+GROUP = {'dao': 'Dao phẫu thuật nhãn khoa', 'chi': 'Chỉ khâu nhãn khoa', 'ghim': 'Ghim da (Manipler)', 'kim': 'Kìm vi phẫu', 'moc': 'Móc mở vùng bè',
+         'tram': 'Trâm nội nha', 'khoan': 'Mũi khoan nha khoa', 'mmg': 'Composite, keo dán, tẩy trắng'}
 GORDER = list(GROUP.values()) + ['Khác']
 
 def why_not(l):
@@ -149,7 +158,7 @@ def eye_rel(lt, name, inv=''):
     if lt == 'chi':
         sz = re.findall(r'\b(\d{1,2})\s?[-/]\s?0\b', raw)
         return bool(re.search(r'\bmat\b|nhan khoa|spatula|hinh thang|giac mac', t)) or any(int(x) >= 7 for x in sz)
-    return lt in ('ghim', 'kim', 'moc')
+    return lt in ('ghim', 'kim', 'moc', 'tram', 'khoan', 'mmg')
 
 # ───────────── mã MANI ĐÁP ỨNG theo yêu cầu kỹ thuật đọc được trong HSMT (v1.5, 28/11/2026 — người dùng: "không phỏng đoán")
 # Mỗi thông số HSMT nêu ra phải khớp với dữ liệu catalogue (chỉ: mani_sutures.csv · dao: tên mã trong MMH_Prices.gs);
@@ -285,6 +294,12 @@ def month_back(n):
     while m <= 0: m += 12; y -= 1
     return y * 100 + m
 NPPRE = {'Hùng Vĩ': r'hung vi', 'iCare': r'\bi ?-? ?care\b'}
+# 30/11/2026: mọi NPP / đại lý của MMH (giống WTR.NPP ở MMH_WatchRoute.gs) — gói Sales tự theo dõi: ai trong số này dự?
+NPP_ALL = [('Hùng Vĩ', r'hung vi'), ('iCare', r'\bi ?-? ?care\b'), ('Meci', r'\bmeci\b'), ('S.P.I', r'\bs ?\.? ?p ?\.? ?i\b'), ('Nam Dũng', r'nam dung'), ('Việt Thái', r'viet thai')]
+NPP_ANY = '|'.join('(?:%s)' % r for _, r in NPP_ALL)
+def npp_of(name):
+    t = nk(name)
+    return next((n for n, r in NPP_ALL if re.search(r, t)), '')
 def load_npp():
     frm = os.environ.get('NPP_FROM') or str(month_back(8))
     out = {}
@@ -599,6 +614,37 @@ def tbl(head, rows, me=None):
     b = ''.join('<tr%s>%s</tr>' % (' class="me"' if me and me(r) else '', ''.join(cell(c) for c in r)) for r in rows)
     return f'<table class="t"><tr>{h}</tr>{b}</table>'
 
+def est_fill(V):
+    """phần MMH NPP dự mà chưa ước tính được (không có mã chào): hỏi máy chủ giá bán TB MMH → NPP theo nhóm SP (botNpp op=est)"""
+    need = [v for v in V if not v['mmh'] and v.get('qty')]
+    if not need: return
+    rows = [[(v['lot']['name'] + ' ' + (v['lot'].get('spec') or ''))[:400], v['lot'].get('unit') or '', v['qty']] for v in need]
+    r = post({'action': 'botNpp', 'op': 'est', 'rows': rows}, tries=2)
+    for v, e in zip(need, (r.get('items') or []) if r.get('ok') else []):
+        if e.get('usd'):
+            v['mmh'] = e['usd'] * RATE; v['how'] = 'SL HSMT × giá bán TB MMH→NPP nhóm ' + (e.get('grpName') or e.get('l2') or '')
+            fy, rem, cw, fy2, nw = fy_split(v['mmh'], v['start'], v['dur']) if v.get('start') else (0, 0, 0, 0, 0)
+            v['cm'] = cw; v['nm'] = nw
+
+def lead(R):
+    """câu MỞ ĐẦU email (người dùng 30/11/2026): NPP / đại lý MMH có dự không, dự mấy phần, tổng giá, doanh số MMH TB / tháng + đến hết FY"""
+    V = R['val']
+    if not V:
+        rl = [l for l in R['rel'] if l['bids']]
+        tail = (f" {len(rl)} phần có sản phẩm liên quan MMH, {max(len(l['bids']) for l in rl)} nhà thầu dự ở phần đông nhất." if rl else '')
+        return f"<p class=\"big\"><b>Gói thầu này các nhà phân phối và đại lý của MMH không tham dự.</b>{H(tail)}</p>"
+    out = []
+    dur = R['dur'] or 12
+    for who in (R['whos'] or [R['pk']['npp']]):
+        vv = [v for v in V if (v['lot'].get('who') or R['pk']['npp']) == who] or V
+        bid = sum(v['bid'] for v in vv); mm = sum(v['mmh'] for v in vv); cm = sum(v['cm'] for v in vv)
+        fyn = vv[0]['fy']
+        t = f"Gói thầu này <b>{H(who)}</b> tham dự <b>{len(vv)} phần</b>, tổng giá dự thầu <b>{ty(bid)}</b> ({usd(bid)})"
+        if mm: t += f"; doanh số MMH ước tính trung bình <b>{usd(mm / dur)}/tháng</b> (tính đến hết FY{fyn} phát sinh <b>{usd(cm)}</b>)"
+        else: t += '; chưa đủ dữ liệu để ước tính doanh số MMH (cần số lượng và nhóm sản phẩm trong HSMT)'
+        out.append(t + '.')
+    return '<p class="big">' + '<br>'.join(out) + '</p>'
+
 def build_mo(pk, hits):
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
     files = [f for h in hits for f in h.get('files', []) if f.get('id')]
@@ -626,13 +672,15 @@ def build_mo(pk, hits):
     multi = re.search(r'\bco\b', nk(F['Gói thầu có nhiều phần/lô'])) or len(lots) > 1
     ktxt = pdftext(p_ky) if p_ky else ''
     byPart = multi or re.search(r'tung phan|tung lo|theo phan', nk(ktxt))
-    npre = NPPRE[pk['npp']]
+    fol = bool(pk.get('follow'))                     # 30/11/2026: gói Sales tự theo dõi ⇒ xét MỌI NPP / đại lý của MMH
+    npre = NPP_ANY if fol else NPPRE[pk['npp']]
     # lô liên quan: NPP tham dự + lô thuộc nhóm sản phẩm MMH
     rel = []
     for l in lots:
         mine = [i for i, b in enumerate(l['bids']) if re.search(npre, nk(b['name']))]
         lt = lot_type(l['name'])
-        if mine or (lt and eye_rel(lt, l['name'], inv)): rel.append(dict(l, mine=mine[0] if mine else -1, lt=lt))
+        if mine or (lt and eye_rel(lt, l['name'], inv)):
+            rel.append(dict(l, mine=mine[0] if mine else -1, lt=lt, who=(npp_of(l['bids'][mine[0]]['name']) if fol else pk['npp']) if mine else ''))
     # mã NPP chào: SL × đơn giá trong file NPP = giá dự thầu của lô
     used = set()
     for l in rel:
@@ -687,8 +735,8 @@ def build_mo(pk, hits):
         bid = l['bids'][l['mine']]['price']
         its = [l['item']] if l.get('item') else l.get('items') or []
         cs = [(str(it.get('code') or '').upper().strip(), it.get('qty') or 0) for it in its]
-        if not its: diff.append(f"Phần {l['code']}: biên bản có {pk['npp']} dự (giá {vnd(bid)} đ) nhưng file thầu của NPP không có dòng khớp")
-        elif not l.get('item'):
+        if not its and not fol: diff.append(f"Phần {l['code']}: biên bản có {pk['npp']} dự (giá {vnd(bid)} đ) nhưng file thầu của NPP không có dòng khớp")
+        elif its and not l.get('item'):
             fq = sum(q for _, q in cs); fv = sum((it.get('qty') or 0) * (it.get('price') or 0) for it in its)
             diff.append(f"Phần {l['code']}: file NPP ghi {', '.join(c for c, _ in cs)} SL {vnd(fq)} = {vnd(fv)} đ, biên bản {vnd(bid)} đ")
         hq = l.get('qty_h') or 0
@@ -697,14 +745,18 @@ def build_mo(pk, hits):
             cs = [(cs[0][0], hq)]
         if not cs and l.get('codes') and hq: cs = []          # chưa biết mã NPP chào ⇒ không ước tính doanh số MMH
         mmh = sum(unit_price(c) * q for c, q in cs if q)
+        how = 'mã NPP chào × giá MANI→NPP' if mmh else ''
         code = ', '.join(c for c, _ in cs); qty = sum(q for _, q in cs) or hq
         fy, rem, cw, fy2, nw = fy_split(bid, start, dur)
         _, _, cm, _, nm = fy_split(mmh, start, dur) if mmh else (0, 0, 0, 0, 0)
-        val.append({'lot': l, 'code': code or '—', 'qty': qty, 'bid': bid, 'mmh': mmh, 'fy': fy, 'rem': rem, 'cw': cw, 'cm': cm, 'fy2': fy2, 'nw': nw, 'nm': nm})
+        val.append({'lot': l, 'code': code or '—', 'qty': qty, 'bid': bid, 'mmh': mmh, 'how': how, 'start': start, 'dur': dur, 'fy': fy, 'rem': rem, 'cw': cw, 'cm': cm, 'fy2': fy2, 'nw': nw, 'nm': nm})
+    est_fill(val)   # 30/11/2026: phần chưa có mã chào ⇒ SL HSMT × giá bán TB MMH → NPP theo nhóm SP (không đoán khi thiếu SL / nhóm)
     left = [it for k, it in enumerate(pk['items']) if k not in used and not any(it is x for l in rel for x in (l.get('items') or []))]
     for it in left:
         if it.get('qty'): diff.append(f"File NPP có {it.get('code') or '(không mã)'} SL {vnd(it['qty'])} × {vnd(it.get('price') or 0)} đ — không khớp phần nào {pk['npp']} dự trong biên bản")
-    return dict(pk=pk, I=I, F=F, name=name, inv=inv, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, ev=ev, val=val, diff=diff,
+    whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
+    nppl = pk['npp'] or ', '.join(whos) or 'NPP của MMH'
+    return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, ev=ev, val=val, diff=diff,
                 links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt)), ''
 
 def ty(v):
@@ -738,9 +790,10 @@ def html_mo(R, for_pdf=False):
     s = []
     # ── TÓM TẮT
     s.append('<div class="sum">')
-    s.append(f"<p class=\"big\"><b>{H(R['inv'])}</b> · {H(name_or(R['name']))} · {H(pk['no'])}</p>")
+    s.append(lead(R))      # 30/11/2026: câu mở đầu — NPP / đại lý MMH có dự không, giá trị, doanh số TB / tháng
+    s.append(f"<p><b>{H(R['inv'])}</b> · {H(name_or(R['name']))} · {H(pk['no'])}</p>")
     s.append(f"<p>Giá gói <b>{ty(R['price'])}</b> · <b>{len(R['lots'])} phần</b>, chọn nhà thầu <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b> · "
-             f"<b>{H(pk['npp'])} dự {len(mine)} phần</b> · hợp đồng <b>{H(dur)}</b> · mở thầu {H((F['Thời điểm hoàn thành mở thầu'] or R['opened'].strftime('%d/%m/%Y'))[:10])}, {H(nb)} nhà thầu</p>")
+             f"<b>{H(R['nppl'])} dự {len(mine)} phần</b> · hợp đồng <b>{H(dur)}</b> · mở thầu {H((F['Thời điểm hoàn thành mở thầu'] or R['opened'].strftime('%d/%m/%Y'))[:10])}, {H(nb)} nhà thầu</p>")
     if V:   # số lượng NPP chào theo nhóm hàng (người dùng 28/11/2026)
         qg = {}
         for v in V:
@@ -750,7 +803,7 @@ def html_mo(R, for_pdf=False):
         if qg: s.append('<p>SL NPP chào: ' + ' · '.join(f'{H(g)} <b>{vnd(q)}</b> {H(u)}' for (g, u), q in qg.items()) + '</p>')
     rem = V[0]['rem'] if V else 0
     fyl = f'Doanh số MMH ước tính FY{fyn} theo hiệu lực HĐ (09/{fyn + 1958} – 08/{fyn + 1959}) · {rem} tháng từ {R["start"].strftime("%m/%Y")}'
-    s.append(tbl(['Giá trị NPP chào (nếu trúng)', 'Doanh số MMH ước tính cả HĐ (nếu trúng)', fyl], [[f'<b>{usd(tw)}</b>', f'<b>{usd(tm)}</b>' if tm else '—', f'<b>{usd(cm)}</b>' if tm else '—']]))
+    if V: s.append(tbl(['Giá trị NPP chào (nếu trúng)', 'Doanh số MMH ước tính cả HĐ (nếu trúng)', fyl], [[f'<b>{usd(tw)}</b>', f'<b>{usd(tm)}</b>' if tm else '—', f'<b>{usd(cm)}</b>' if tm else '—']]))
     if V:   # v1.5 (người dùng 28/11/2026): ước tính doanh số từng phần + cách tính đặt ngay đầu email
         dmo = R['dur']
         rows = []
@@ -761,23 +814,31 @@ def html_mo(R, for_pdf=False):
         rows.append(['<b>Tổng</b>', '', '', '', f'<b>{usd(tw)}</b>', f'<b>{usd(tm)}</b>' if tm else '—', f'<b>{usd(tm / dmo)}</b>' if tm else '—', '', f'<b>{usd(cm)}</b>' if tm else '—'])
         s.append('<p><b>Doanh số ước tính (nếu trúng)</b></p>')
         s.append(tbl(['Phần', 'Mã', 'SL', 'Giá MANI→NPP', 'NPP chào', 'MMH cả HĐ', '/ tháng', f'Tháng FY{fyn}', f'FY{fyn}'], rows))
-        s.append(f'<p class="m">Cách tính: SL × giá MANI→NPP ÷ {dmo} tháng HĐ × số tháng trong FY{fyn} (HĐ từ {R["start"].strftime("%m/%Y")}). Tỷ giá {vnd(RATE)} đ/USD.</p>')
+        hw = sorted({v.get('how') for v in V if v.get('how')})
+        s.append(f'<p class="m">Cách tính: {H(" · ".join(hw) or "SL × giá MANI→NPP")} ÷ {dmo} tháng HĐ × số tháng trong FY{fyn} (HĐ từ {R["start"].strftime("%m/%Y")}). Tỷ giá {vnd(RATE)} đ/USD.</p>')
     if mine:
         rows = [[l['code'], H(l['name'][:60]), ', '.join(H(c) for c in l.get('npp_codes', [])) or '—', rank_cell(l), chance(l)] for l in mine]
         s.append('<p><b>Khả năng trúng</b> — ' + (f'giá thấp nhất <b>{len(w1)}/{len(mine)}</b> phần' if mine else '') + (f', cao hơn đối thủ {len(wl)} phần' if wl else '') + '</p>')
         s.append(tbl(['Phần', 'Mặt hàng', 'Mã NPP chào', 'Hạng giá', 'Nhận định'], rows, me=lambda r: 'thấp nhất' in r[4] or 'Duy nhất' in r[4]))
     note = []
     for d in R.get('diff', []): note.append('Lệch dữ liệu: ' + H(d))
-    if others: note.append(f'{len(others)} phần MANI đáp ứng, {H(pk["npp"])} không dự' + (f' ({sum(1 for l in others if "cạnh tranh" in why_not(l))} phần cạnh tranh được giá)' if any("cạnh tranh" in why_not(l) for l in others) else ''))
+    if others: note.append(f'{len(others)} phần MANI đáp ứng, {H(R["nppl"])} không dự' + (f' ({sum(1 for l in others if "cạnh tranh" in why_not(l))} phần cạnh tranh được giá)' if any("cạnh tranh" in why_not(l) for l in others) else ''))
     if R['allorig']: note.append(f"Xuất xứ / tiêu chuẩn: {H(', '.join(R['allorig']))} — MANI đáp ứng")
     if not R['kytxt']: note.append('Chưa có HSMT: chỉ ghi mã NPP chào. Có HSMT sẽ gửi bổ sung mã MANI đáp ứng.')
+    if R.get('fol'):
+        nl = [l for l in R['rel'] if l['mine'] < 0 and l['bids']]
+        if nl:
+            s.append(f'<p><b>Phần có sản phẩm liên quan MMH mà NPP / đại lý MMH không dự</b> · {len(nl)} phần</p>')
+            s.append(tbl(['Phần', 'Mặt hàng', 'Số nhà thầu', 'Giá thấp nhất · nhà thầu'], [[l['code'], H(l['name'][:80]), str(len(l['bids'])),
+                     f"{vnd(l['bids'][0]['price'])} đ · {H(l['bids'][0]['name'][:50])}"] for l in nl[:30]]))
+            if len(nl) > 30: s.append(f'<p class="m">+{len(nl) - 30} phần khác.</p>')
     if note: s.append('<p><b>Cần lưu ý</b></p><ul>' + ''.join(f'<li>{x}</li>' for x in note) + '</ul>')
     s.append('</div>')
     # ── CHI TIẾT
     s.append('<h3>1. Thông tin gói thầu</h3>')
     s.append(tbl(['Mục', 'Nội dung'], [
         ['Giá gói thầu', f"<b>{vnd(R['price'])} đ</b>" if R['price'] else 'Không rõ'],
-        ['Số phần / cách chọn', f"<b>{len(R['lots'])} phần</b> · <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b> · {H(pk['npp'])} dự <b>{len(mine)}</b> phần"],
+        ['Số phần / cách chọn', f"<b>{len(R['lots'])} phần</b> · <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b> · {H(R['nppl'])} dự <b>{len(mine)}</b> phần"],
         ['Thời gian thực hiện hợp đồng', f'<b>{H(dur)}</b>'],
         ['Hình thức', H(' · '.join(x for x in [F['Hình thức lựa chọn nhà thầu'], F['Phương thức lựa chọn nhà thầu']] if x) or 'Không rõ')],
         ['Nguồn vốn · loại hợp đồng', H(' · '.join(x for x in [F['Nguồn vốn'], F['Loại hợp đồng']] if x) or 'Không rõ')],
@@ -790,7 +851,7 @@ def html_mo(R, for_pdf=False):
         rows.append([l['code'], H(l['name'][:80]), bs + (f'<br><span class="m">+{len(l["bids"]) - 6} nhà thầu</span>' if len(l['bids']) > 6 else '')])
     s.append(tbl(['Phần', 'Mặt hàng', 'Nhà thầu · giá dự thầu (thấp ⇒ cao)'], rows) if rows else '<p>NPP không dự phần nào.</p>')
     for cid, f, cap in [e for e in R['ev'] if e[0].startswith('bb')]:
-        s.append(f'<p class="m">{H(cap)} · khung đỏ = {H(pk["npp"])}</p>' + img(cid, f))
+        s.append(f'<p class="m">{H(cap)} · khung đỏ = {H(R["nppl"])}</p>' + img(cid, f))
     s.append('<h3>3. Yêu cầu kỹ thuật · mã MANI đáp ứng</h3>' if R['kytxt'] else '<h3>3. Mã NPP chào (chưa có HSMT để đối chiếu)</h3>')
     shown = mine + others[:25]
     for g in GORDER:
@@ -850,65 +911,99 @@ def notify_send(body, inl, att):
     r = {'ok': True, 'via': 'mmh.notify', 'stage': pr.get('stage'), 'to': ', '.join(pr.get('toNames') or []), 'cc': ', '.join(pr.get('ccNames') or []), 'replied': bool(rep.get('msgId')), 'mark': mk.get('ok')}
     log('  gửi:', json.dumps(r, ensure_ascii=False)); return r
 
-def send(no, stage, subject, html_body, inl, att, R, noKy=False):
+def send(no, stage, subject, html_body, inl, att, R, noKy=False, fw='', extra=None):
     b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
     body = {'action': 'botNpp', 'op': 'send', 'no': no, 'stage': stage, 'subject': subject, 'html': f'<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;color:#1F2A33"><style>{CSS}</style>{html_body}</div>',
             'inl': [{'cid': c, 'name': os.path.basename(f), 'mime': 'image/jpeg', 'b64': b64(f)} for c, f, _ in inl],
             'att': [{'name': os.path.basename(a), 'mime': 'application/pdf', 'b64': b64(a)} for a in att],
             'prov': R['pk']['city'] or R['I'].get('prov', ''), 'text': R['inv'] + ' ' + R['pk']['hospital'], 'mode': 'live' if MODE in ('live', 'test') else 'preview', 'hosp': R['pk']['hospital'] or R['inv']}
+    if fw: body['fw'] = fw              # 30/11/2026: gói Sales tự theo dõi ⇒ chỉ gửi người tích (trạng thái NPPF_<số>_<fw>)
+    if extra: body.update(extra)
     if MODE == 'test': body['testTo'] = TEST_TO
     if noKy and stage == 'mo': body['noKy'] = 1
     if FORCE and ONLY: body['force'] = 1
-    if MODE == 'dry': log('  (dry) không gửi:', subject); return {'ok': True, 'dry': True}
+    if MODE == 'dry': log('  (dry) không gửi:', subject, '· người tích ' + fw if fw else ''); return {'ok': True, 'dry': True}
     if not NM.ready():                               # v1.3: chỉ mmh.notify — thiếu secret NOTIFY_SMTP_PASS ⇒ không gửi
         log('  KHÔNG gửi: thiếu NOTIFY_SMTP_USER / NOTIFY_SMTP_PASS (hộp thư mmh.notify).'); FAIL.append(no); return {'ok': False, 'error': 'thiếu mmh.notify'}
     return notify_send(body, [(c, f) for c, f, _ in inl], att)
 
-def run_mo(pk, hits, stage='mo'):
+def lots_key(code): return re.sub(r'[^a-z0-9]', '', nk(code))
+
+def run_mo(pk, hits, stage='mo', fws=None):
+    """fws = [(fw, pic)] người tích (gói Sales tự theo dõi) — mỗi người 1 email riêng, cùng nội dung"""
     R, why = build_mo(pk, hits)
     if not R: log('  bỏ qua:', why); return False
     if stage == 'ky' and not R['kytxt']: log('  HSMT chưa đọc được ⇒ chưa gửi thư bổ sung'); return False
-    who = to_name(R)
     subj = f"[Thầu] Mở thầu gói thầu – {R['inv'][:80]} – {pk['no']}"
-    intro = (f"<p>Dear {H(who)},</p><p>Kết quả mở thầu gói {H(pk['npp'])} tham dự. Chi tiết trong PDF đính kèm.</p>" if stage == 'mo' else
-             f"<p>Dear {H(who)},</p><p>Bổ sung theo HSMT vừa tải: mã MANI đáp ứng từng phần, đối chiếu mã NPP chào. Chi tiết trong PDF đính kèm.</p>")
-    sig = '<p>Trân trọng.</p>'
-    bodyE = intro + html_mo(R) + sig
+    body_html = html_mo(R)
     pdf = make_pdf(f"Mở thầu · {R['inv']} · {pk['no']}", html_mo(R, True), os.path.join(WORK, pk['no'], f"{pk['no']} - Phan tich mo thau.pdf"))
     shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))
-    open(os.path.join(OUTD, pk['no'] + ' - email.html'), 'w', encoding='utf-8').write(bodyE)
-    r = send(pk['no'], stage, subj, bodyE, R['ev'], [pdf], R, noKy=not R['kytxt'])
-    return bool(r.get('ok'))
+    # phần liên quan + doanh số MMH ước tính từng phần (thư kết quả dùng lại để tính doanh số thực tế)
+    lots = [[lots_key(v['lot']['code']), round(v['mmh']), v['lot'].get('who') or ''] for v in R['val']][:30]
+    lots += [[lots_key(l['code']), 0, ''] for l in R['rel'] if l['mine'] < 0][:max(0, 40 - len(lots))]
+    extra = {'lots': json.dumps(lots, ensure_ascii=False), 'none': '' if R['val'] else 1}
+    ok = False
+    for fw, pic in (fws or [('', '')]):
+        who = pic or to_name(R)
+        if stage == 'mo':
+            intro = (f"<p>Dear {H(who)},</p>" + ("<p>Gói thầu bạn đang theo dõi đã mở thầu. Chi tiết trong PDF đính kèm.</p>" if fw else
+                     f"<p>Kết quả mở thầu gói {H(pk['npp'])} tham dự. Chi tiết trong PDF đính kèm.</p>"))
+        else:
+            intro = f"<p>Dear {H(who)},</p><p>Bổ sung theo HSMT vừa tải: mã MANI đáp ứng từng phần, đối chiếu mã NPP chào. Chi tiết trong PDF đính kèm.</p>"
+        bodyE = intro + body_html + '<p>Trân trọng.</p>'
+        open(os.path.join(OUTD, pk['no'] + (f' - {fw}' if fw else '') + ' - email.html'), 'w', encoding='utf-8').write(bodyE)
+        r = send(pk['no'], stage, subj, bodyE, R['ev'], [pdf], R, noKy=not R['kytxt'], fw=fw, extra=extra if stage == 'mo' else None)
+        ok = ok or bool(r.get('ok'))
+    return ok
 
-def run_kq(pk, hits, st):
+def run_kq(pk, hits, st, fws=None):
+    """NPP: phần NPP dự · trúng / không trúng + lý do. Gói Sales tự theo dõi (fws): phần MMH NPP dự + phần liên quan đã lưu lúc mở thầu,
+    nhà thầu trúng, lý do NPP / đại lý MMH trượt, doanh số MMH thực tế (= ước tính lúc mở thầu của các phần NPP MMH trúng)."""
     k = post({'action': 'botNpp', 'op': 'kq', 'no': pk['no']})
     if not k.get('ok') or not k.get('hasKq') or not k.get('lots'): log('  chưa có kết quả'); return False
-    npre = NPPRE[pk['npp']]; rows = []; won = []
+    fol = bool(fws)
+    npre = NPP_ANY if fol else NPPRE[pk['npp']]
+    saved = {}
+    for x in ((st.get('mo') or {}).get('lots') or []):
+        if isinstance(x, list) and x: saved[x[0]] = x
+    rows = []; won = []; mmh = 0
     for lot, ents in k['lots'].items():
         if lot.startswith('n:'): continue
-        if not any(re.search(npre, nk(e[0])) for e in ents): continue
+        mine_e = [e for e in ents if re.search(npre, nk(e[0]))]
+        if not mine_e and not (fol and lots_key(lot) in saved): continue
         w = [e for e in ents if e[3]]
-        me = [e for e in ents if re.search(npre, nk(e[0]))][0]
-        if me[3]: won.append((lot, me))
-        rows.append([lot.upper(), '<br>'.join(H(e[0][:50]) + f' — {vnd(e[1])} đ' for e in w) or 'Không rõ', '<span class="ok">TRÚNG</span>' if me[3] else '<span class="no">Không trúng</span>', H(me[2]) if not me[3] else ''])
-    if not rows: log('  kết quả chưa có phần của NPP'); return False
+        me = mine_e[0] if mine_e else None
+        if me and me[3]:
+            won.append((lot, me)); mmh += (saved.get(lots_key(lot)) or [0, 0])[1] or 0
+        res = ('<span class="ok">TRÚNG</span>' if me[3] else '<span class="no">Không trúng</span>') if me else '<span class="m">Không dự</span>'
+        who_l = (npp_of(me[0]) if fol else pk['npp']) if me else ''
+        rows.append([lot.upper(), '<br>'.join(H(e[0][:50]) + f' — {vnd(e[1])} đ' for e in w) or 'Không rõ', (H(who_l) + '<br>' if fol and who_l else '') + res, H(me[2]) if me and not me[3] else ''])
+    if not rows: log('  kết quả chưa có phần liên quan'); return False
     R = {'pk': pk, 'I': {}, 'inv': pk['hospital'], 'name': pk['tender']}
-    who = to_name(R)
     kd = dparse(k.get('kqDate')) or datetime.date.today()
     dur = months(str(pk.get('dur') or ''), 12); start = add_month(kd, 1)
     tw = sum(e[1] for _, e in won); fy, rem, cw, fy2, nw = fy_split(tw, start, dur) if tw else (0, 0, 0, 0, 0)
-    head = (f"<b>{H(pk['npp'])} trúng {len(won)}/{len(rows)} phần · giá trị {usd(tw)} · trong FY{fy}: {usd(cw)}</b>" if won else f"<b>{H(pk['npp'])} không trúng phần nào.</b>")
-    b = (f"<p>Dear {H(who)},</p><p>Gói <b>{H(pk['tender'] or pk['no'])}</b> · <b>{H(pk['hospital'])}</b> · {pk['no']} đã có kết quả lựa chọn nhà thầu"
-         + (f" ngày {kd.strftime('%d/%m/%Y')}" if k.get('kqDate') else '') + f".</p><p>{head}</p>"
-         + tbl(['Phần', 'Nhà thầu trúng · giá trúng', pk['npp'], 'Lý do không trúng'], rows))
+    _, _, cm, _, _ = fy_split(mmh, start, dur) if mmh else (0, 0, 0, 0, 0)
+    nlab = (', '.join(sorted({npp_of(e[0]) for _, e in won})) if fol else pk['npp'])
+    anyme = any('Không dự' not in r[2] for r in rows)
+    if won:
+        head = f"<b>{H(nlab)} trúng {len(won)}/{len(rows)} phần · giá trị {usd(tw)} · trong FY{fy}: {usd(cw)}</b>"
+        if fol or mmh: head += (f"<br>Doanh số MMH ước tính thực tế: <b>{usd(mmh / dur)}/tháng</b> (tính đến hết FY{fy} phát sinh <b>{usd(cm)}</b>)" if mmh else '<br>Chưa đủ dữ liệu để ước tính doanh số MMH.')
+    elif fol and not anyme: head = '<b>Các nhà phân phối và đại lý của MMH không tham dự gói thầu này.</b>'
+    else: head = f"<b>{H(nlab or 'NPP của MMH')} không trúng phần nào.</b>"
+    tb = tbl(['Phần', 'Nhà thầu trúng · giá trúng', 'NPP / đại lý MMH' if fol else pk['npp'], 'Lý do không trúng'], rows)
     links = ' · '.join(f'<a href="{H(f["url"])}">{H(f["kind"] or f["name"])}</a>' for f in k.get('files', []) if f.get('url') and re.search(r'kết quả|danh sách', f.get('kind', '') + f.get('name', ''), re.I))
-    if links: b += f'<p class="m">Tài liệu: {links}</p>'
-    b += '<p>Trân trọng.</p>'
+    core = (f"<p>Gói <b>{H(pk['tender'] or pk['no'])}</b> · <b>{H(pk['hospital'])}</b> · {pk['no']} đã có kết quả lựa chọn nhà thầu"
+            + (f" ngày {kd.strftime('%d/%m/%Y')}" if k.get('kqDate') else '') + f".</p><p>{head}</p>" + tb + (f'<p class="m">Tài liệu: {links}</p>' if links else '') + '<p>Trân trọng.</p>')
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
-    pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}", b, os.path.join(d, f"{pk['no']} - Ket qua.pdf"))
+    pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}", core, os.path.join(d, f"{pk['no']} - Ket qua.pdf"))
     shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))
-    r = send(pk['no'], 'kq', f"[Thầu] Kết quả gói thầu – {pk['hospital'][:80]} – {pk['no']}", b, [], [pdf], R)
-    return bool(r.get('ok'))
+    ok = False
+    for fw, pic in (fws or [('', '')]):
+        b = f"<p>Dear {H(pic or to_name(R))},</p>" + core
+        r = send(pk['no'], 'kq', f"[Thầu] Kết quả gói thầu – {pk['hospital'][:80]} – {pk['no']}", b, [], [pdf], R, fw=fw)
+        ok = ok or bool(r.get('ok'))
+    return ok
 
 OUTD = os.path.join(REPO, 'npp-out'); os.makedirs(OUTD, exist_ok=True)
 
@@ -921,7 +1016,17 @@ def main():
         r = post({'action': 'botNpp', 'op': sw}); log(f'Gửi thật: {"BẬT" if r.get("on") else "TẮT"}', '' if r.get('ok') else r.get('error'))
     st = post({'action': 'botNpp', 'op': 'state'}); S = st.get('state') or {}
     log(f'Gói NPP Pending: {len(P)} · đã gửi: {len(S)} · gửi thật: {"bật" if st.get("on") else "tắt"}')
-    H = load_hits(set(P))
+    # 30/11/2026: gói Sales tự tích "Theo dõi gói này đến khi có kết quả" (MMH_WatchFollow.gs)
+    fr = post({'action': 'botNpp', 'op': 'follows'}, tries=2)
+    FP = {}
+    for x in (fr.get('items') or []) if fr.get('ok') else []:
+        no = bare(x.get('no'))
+        if not re.match(r'^IB\d{8,12}$', no) or (ONLY and no not in ONLY) or not x.get('who'): continue
+        FP[no] = {'no': no, 'npp': '', 'hospital': x.get('inv') or '', 'city': x.get('prov') or '', 'tender': x.get('name') or '', 'items': [], 'pending': True,
+                  'dur': None, 'follow': True, 'who': [(w['fw'], w.get('pic') or w['fw']) for w in x['who']]}
+    FS = st.get('fstate') or {}
+    log(f'Gói Sales tự theo dõi: {len(FP)} · người tích: {sum(len(v["who"]) for v in FP.values())}')
+    H = load_hits(set(P) | set(FP))
     todo = []
     for no, pk in sorted(P.items()):
         tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
@@ -946,11 +1051,34 @@ def main():
             if has_kq or ONLY or VN_HOUR == 18: todo.append((no, 'kq'))
             if not has_kq:
                 QUEUE.append((no, ['kq', 'nt', 'hh'], 12))     # kết quả chưa đăng thì 12 giờ mới thử lại
-    need = sum(1 for _, t in todo if t in ('mo', 'kq', 'ky'))
+    todo = [(no, t, None) for no, t in todo]
+    tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
+    for no, pk in sorted(FP.items()):                  # gói Sales tự theo dõi: mỗi người tích 1 trạng thái riêng
+        fst = FS.get(('T:' if tgt == 'test' else '') + no) or {}
+        files = [f for h in H.get(no, []) for f in h.get('files', [])]
+        has_bb = bool(pick(files, r'biên bản mở thầu') and pick(files, r'nhà thầu tham dự'))
+        has_ky = bool(pick(files, r'yêu cầu về kỹ thuật|chương v\b|chuong v|yeu cau ky thuat'))
+        has_tb = bool(pick(files, r'thông báo mời thầu'))
+        has_kq = any(re.search(r'danh sách nhà thầu', f.get('kind', '') + ' ' + f.get('name', ''), re.I) for f in files)
+        live = tgt in ('live', 'test')
+        w_mo = [w for w in pk['who'] if not live or 'mo' not in (fst.get(w[0]) or {}) or (FORCE and ONLY)]
+        w_ky = [w for w in pk['who'] if live and w not in w_mo and ((fst.get(w[0]) or {}).get('mo') or {}).get('noKy') and 'ky' not in (fst.get(w[0]) or {})]
+        w_kq = [w for w in pk['who'] if live and w not in w_mo and 'kq' not in (fst.get(w[0]) or {})]
+        if w_mo:
+            todo.append((no, 'mo' if has_bb else 'queue', w_mo))
+            miss = [x for x, ok in (('tbmt', has_tb), ('hsmt', has_ky), ('mo', has_bb)) if not ok]
+            if miss: QUEUE.append((no, miss, 6))
+        if w_ky:
+            if has_ky: todo.append((no, 'ky', w_ky))
+            else: QUEUE.append((no, ['hsmt'], 6))
+        if w_kq:
+            if has_kq or ONLY or VN_HOUR == 18: todo.append((no, 'kq', w_kq))
+            if not has_kq: QUEUE.append((no, ['kq', 'nt', 'hh'], 12))
+    need = sum(1 for _, t, _ in todo if t in ('mo', 'kq', 'ky'))
     if (MODE == 'live' or os.environ.get('NPP_TARGET') == 'live') and not st.get('on'):
         log('Gửi thật đang TẮT (botNpp op=on để bật) ⇒ chỉ đặt tải hồ sơ còn thiếu.'); need = 0
         if MODE == 'live': todo = [x for x in todo if x[1] == 'queue']
-    log('Việc:', ', '.join(f'{n}:{t}' for n, t in todo) or '(không có)')
+    log('Việc:', ', '.join(f'{n}:{t}' + (f'[theo dõi: {",".join(w[1] for w in fw)}]' if fw else '') for n, t, fw in todo) or '(không có)')
     if MODE == 'plan':
         go = os.environ.get('GITHUB_OUTPUT')
         if go: open(go, 'a').write(f'need={1 if need else 0}\n')
@@ -966,14 +1094,19 @@ def main():
     if MODE in ('live', 'test', 'preview') and not NM.ready():
         log('LỖI: thiếu hộp thư mmh.notify (NOTIFY_SMTP_USER / secret NOTIFY_SMTP_PASS) ⇒ không gửi email nào.'); sys.exit(1)
     MAXN = int(os.environ.get('NPP_MAX') or (99 if MODE in ('live', 'test') or ONLY else 1)); done = 0
-    for no, t in todo:
+    for no, t, fws in todo:
         if t == 'queue': continue   # bước plan đã đặt tải
         if done >= MAXN: continue
         done += 1
-        log(f'== {no} ({P[no]["npp"]}, {P[no]["hospital"]}) · {t}')
+        pk = FP[no] if fws else P[no]
+        log(f'== {no} ({"theo dõi: " + ", ".join(w[1] for w in fws) if fws else pk["npp"]}, {pk["hospital"]}) · {t}')
         try:
-            if t in ('mo', 'ky'): run_mo(P[no], H.get(no, []), t)
-            else: run_kq(P[no], H.get(no, []), (S.get('_test', {}) if MODE == 'test' else S).get(no, {}))
+            if t in ('mo', 'ky'): run_mo(pk, H.get(no, []), t, fws=fws)
+            elif fws:
+                fst = FS.get(('T:' if MODE == 'test' else '') + no) or {}
+                st0 = next((fst[w[0]] for w in fws if (fst.get(w[0]) or {}).get('mo')), {})
+                run_kq(pk, H.get(no, []), st0, fws=fws)
+            else: run_kq(pk, H.get(no, []), (S.get('_test', {}) if MODE == 'test' else S).get(no, {}))
         except Exception as e:
             import traceback; log('  LỖI:', e); traceback.print_exc()
     open(os.path.join(OUTD, 'log.txt'), 'w', encoding='utf-8').write('\n'.join(LOG))
