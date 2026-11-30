@@ -340,6 +340,8 @@
     "name": "NiTi Rotary — Competitor Benchmark (giá bán lẻ + thị phần trâm máy NiTi)",
     "apps": [],
     "scriptId": "1IABzhFYap6NCtUXNIEUe9nuNWeW4ouXI4umUSt7XhgYTtiTxtJvQPj9G",
-    "sheetId": "1Qxp25kwM23JyJgovo9KtoOs6lpelf4akTanFjdUJ0dg"
+    "sheetId": "1Qxp25kwM23JyJgovo9KtoOs6lpelf4akTanFjdUJ0dg",
+    "newWebapp": true,
+    "smoke": false
   }
 }
