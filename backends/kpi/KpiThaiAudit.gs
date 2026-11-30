@@ -261,6 +261,19 @@ function kscThAudit_(p) {
     return out;
   }
 
+
+  if (part === 'sheets') {                                           /* danh sách sheet + 4 dòng đầu của 1 file (id) — chỉ đọc */
+    var fs = SpreadsheetApp.openById(String(p.id || kscThevId_('th_dent')));
+    out.file = fs.getName(); out.url = fs.getUrl();
+    out.sheets = fs.getSheets().map(function (s) {
+      var lr = Math.min(s.getLastRow(), Number(p.n || 4)), lc = Math.min(s.getLastColumn(), 30);
+      return { name: s.getName(), gid: s.getSheetId(), rows: s.getLastRow(), cols: s.getLastColumn(), hidden: s.isSheetHidden(),
+        head: lr && lc ? s.getRange(1, 1, lr, lc).getValues().map(function (x) { return x.map(function (y) { return String(y == null ? '' : y).replace(/\s+/g, ' ').trim().slice(0, 30); }).join(' | ').replace(/( \| )+$/, ''); }) : [] };
+    });
+    try { var ev = kscThevSheet_(fs); out.eventSheet = ev ? ev.getName() : ''; } catch (e) {}
+    return out;
+  }
+
   if (part === 'crm') {
     var team = String(p.team || 'thaid'), link = null;
     kscLinks_(ss).forEach(function (l) { if (l.team === team) link = l; });
