@@ -195,7 +195,18 @@ def main():
     (OUT / 'weekly.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
     (OUT / 'data.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
     xl = excel(d, str(OUT / f"Tong_hop_thau_{d['from']}_{d['to']}.xlsx"))
-    if MODE == 'dry': print('dry:', subj); return 0
+    if MODE == 'dry':
+        import collections
+        print('dry:', subj)
+        print('HSMT (gói mời thầu có khớp):', dict(collections.Counter(x.get('hsmt') for x in d['pkgs'] if x['type'] == 'tbmt')),
+              '· nhóm CĐT:', dict(collections.Counter(x['tag'] for x in d['pkgs'])), '· mức:', dict(collections.Counter(x['lv'] for x in d['pkgs'])))
+        for x in d['pkgs'][:60]:
+            print(' -', TAG[x['tag']], '|', x['stage'], '|', x['lv'], '|', x['inv'][:45], '|', x['name'][:110], '|', '; '.join(f"{h['spec']}/{h['grp']}/{h.get('kw','')}" for h in x['hits'][:3]))
+        print('Vật tư KH MANI chưa đọc HSMT:', dict(collections.Counter(x.get('hsmt') for x in d.get('vt') or [])))
+        for x in (d.get('vt') or [])[:15]: print(' *', x['inv'][:45], '|', x['name'][:100], '|', x.get('hsmt'))
+        try: print('Đọc chữ tài liệu (botText):', json.dumps(post({'action': 'botText', 'op': 'status'}), ensure_ascii=False)[:600])
+        except Exception as e: print('botText lỗi', e)
+        return 0
     if not d['pkgs'] and not d.get('vt'): print('Không có gói nào trong tuần — không gửi.'); return 0
     if not notify_mail.ready(): print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
     to = [str(x).lower() for x in d.get('toMails') or []]; cc = [str(x).lower() for x in d.get('ccMails') or []]
