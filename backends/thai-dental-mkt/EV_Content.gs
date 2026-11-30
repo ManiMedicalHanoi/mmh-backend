@@ -27,6 +27,8 @@ var EVCT = {
 function evContent_(p){
   if(evStr_(p.key) !== EV_CFG.SHEET_ID.slice(-8)) return { ok:false, code:'KEY' };
   var op = evStr_(p.op) || 'status';
+  /* v1.1 (30/11/2026): the file now has sheet "ONLINE REPORT" (header row 5, data from row 7) — the KPI reads it ⇒ never create ONLINE CONTENT */
+  if(op === 'setup' && evSS_().getSheetByName('ONLINE REPORT')) return { ok:true, skipped:true, msg:'Sheet ONLINE REPORT exists — KPI C17-07 reads it, ONLINE CONTENT is not created.' };
   if(op === 'setup'){
     var lock = LockService.getScriptLock();
     try{ lock.waitLock(25000); }catch(e){ return { ok:false, error:'busy' }; }

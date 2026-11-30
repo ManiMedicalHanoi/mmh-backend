@@ -10,8 +10,8 @@ function evKpiDiag_(p){
   var from = parseInt(p.from, 10) || 202609, ss = evSS_(), s = evSheet_(EV_CFG.EVENT);
   var norm = function(x){ return evStr_(x).toLowerCase().replace(/\s+/g, ' ').trim(); };
   var c = ss.getSheetByName(EV_CFG.CUST), F = EV_CFG.CUST_FIRST, cl = c ? c.getLastRow() : 0;
-  var hdr = c ? c.getRange(2, 3, 1, 12).getDisplayValues()[0] : [];
-  var K = (c && cl >= F) ? c.getRange(F, 4, cl - F + 1, 8).getValues() : [];   // D name … K event
+  var hdr = c ? c.getRange(2, EVP.base, 1, 12).getDisplayValues()[0] : [];
+  var K = (c && cl >= F) ? c.getRange(F, EVP.base + 1, cl - F + 1, 8).getValues() : [];   // Name … Event name
   var exact = {}, loose = {}, used = {};
   K.forEach(function(r){ var nm = evStr_(r[0]), ev = evStr_(r[7]); if(!nm || !ev) return;
     exact[ev] = (exact[ev] || 0) + 1; loose[norm(ev)] = (loose[norm(ev)] || 0) + 1; });
@@ -27,6 +27,6 @@ function evKpiDiag_(p){
   });
   var orphan = {};
   Object.keys(loose).forEach(function(k){ if(!used[k]) orphan[k.slice(0, 70)] = loose[k]; });
-  return { ok:true, from:from, custHeader:hdr, custRows:K.filter(function(r){ return evStr_(r[0]); }).length, byMonth:byM,
+  return { ok:true, from:from, eventSheet:EV_CFG.EVENT, custSheet:EV_CFG.CUST, custHeader:hdr, custRows:K.filter(function(r){ return evStr_(r[0]); }).length, byMonth:byM,
     cols:['row','month','picKpi','action','S','S formula','list exact','list loose','name'], events:out, orphanEventNames:orphan };
 }
