@@ -371,6 +371,7 @@ function wtbkNotify_(events, url) {
 /* ══════════ CHẠY ══════════ */
 /** trigger 30 phút: chỉ dựng lại khi nguồn đổi (tab SP liên quan · file nhà thầu · GÓI TÌM THẤY · chữ tài liệu) hoặc sang ngày mới */
 function wtbkTick() {
+  try { wtpTry_(5000); } catch (e) { Logger.log('wtpTry_: ' + e.message); }   // MMH_WatchPend.gs
   const P = PropertiesService.getScriptProperties(), c = CacheService.getScriptCache();
   if (c.get('wtbk:run')) return;
   c.put('wtbk:run', '1', 340);

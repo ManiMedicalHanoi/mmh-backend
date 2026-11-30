@@ -293,7 +293,13 @@ function wnAcct_(me, p) {
   const M = wnMaps_(), m = code ? M.map[id] : null;
   let inv = '', st = '', score = 0, how = '', cands = [], by = '', also = [];
   if (m) { inv = m[0]; st = m[1]; score = m[2]; how = m[3]; cands = m[4] || []; by = m[6] || ''; also = m[7] || []; }
-  if (!m || st === WN.ST.NONE) {
+  const pq = code ? wtpOf_('name', id) : null;   // lựa chọn vừa bấm còn trong hàng chờ (MMH_WatchPend.gs)
+  if (pq) {
+    if (wtS_(pq.p.st) === 'no') { inv = ''; st = WN.ST.NO; score = 0; how = 'người dùng: không phải'; also = []; }
+    else { inv = wtS_(pq.p.inv); st = WN.ST.OK; score = 100; how = 'người dùng chọn'; also = []; }
+    by = pq.me.pic || pq.me.local;
+  }
+  if (!pq && (!m || st === WN.ST.NONE)) {
     // khách mới / chưa có mã / chưa đối chiếu ⇒ so ngay với danh sách chủ đầu tư
     const r = wnMatch_(wnInvIx_().ix, { name: p.name, alt: wtS_(p.alt) ? [wtS_(p.alt)] : [], prov: p.prov, type: p.type });
     if (r.st !== 'none' || !m) { inv = r.inv; st = wnStOf_(r.st); score = r.score; how = r.how; cands = r.cands; also = r.also || []; }
@@ -317,21 +323,12 @@ function wnName_(me, p) {
     if (st === WN.ST.OK && !inv) return { ok: false, error: 'Chưa chọn chủ đầu tư.' };
     const src = wtS_(p.src), code = wtS_(p.code);
     if (!WN.SRC[src] || !code) return { ok: false, error: 'Thiếu nguồn / mã khách.' };
+    const q = { st: wtS_(p.st), inv: inv, src: src, code: code, name: wtS_(p.name).slice(0, 300), prov: wtS_(p.prov).slice(0, 80), pic: wtS_(p.pic).slice(0, 60) };
     const lock = LockService.getScriptLock();
-    if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
+    // v1.1 (30/11/2026): khoá chung bận > 8 giây ⇒ xếp hàng chờ (MMH_WatchPend.gs), app thấy ngay lựa chọn — không còn "Máy chủ đang bận"
+    if (!lock.tryLock(WTP_Q.WAIT_MS)) { wtpPut_('name', src + '|' + code, me, q); return Object.assign(wnAcct_(me, { src: src, code: code, name: p.name, prov: p.prov }), { saved: true, pending: true }); }
     let R;
-    try {
-      const ss = wtBook_(); R = wnRead_(ss);
-      const id = src + '|' + code, now = wtNow_();
-      let x = R.rows.filter(function (r) { return r.id === id; })[0];
-      if (!x) { x = { id: id, src: src, code: code, name: wtS_(p.name).slice(0, 300), prov: wtS_(p.prov).slice(0, 80), type: '', pic: wtS_(p.pic).slice(0, 60), csyt: '', csytName: '', cands: [], how: '' }; R.rows.push(x); }
-      if (st === WN.ST.NO) { const c = (x.cands || []).slice(); if (x.inv && !c.some(function (k) { return k[0] === x.inv; })) c.unshift([x.inv, x.score, '', 0]); x.cands = c.slice(0, 4); x.inv = ''; x.also = []; x.score = 0; }
-      else { x.inv = inv; x.score = 100; const kk = wnKey_(inv); x.also = (wnInvIx_().ix.byKey[kk] || []).map(function (y) { return y.name; }).filter(function (n) { return n !== inv; }).slice(0, 6); }
-      Object.assign(x, { st: st, how: st === WN.ST.OK ? 'người dùng chọn' : 'người dùng: không phải', by: me.pic || me.local, byAt: now, at: now });
-      const row = wnRowOut_(x);
-      if (x.row) R.sh.getRange(x.row, 1, 1, row.length).setNumberFormat('@').setValues([row.map(String)]);
-      else R.sh.appendRow(row);
-    } finally { lock.releaseLock(); }
+    try { try { wtpApplyLocked_(); } catch (e) {} R = wnSetDo_(me, q); } finally { lock.releaseLock(); }
     wnCache_(R);
     return Object.assign(wnAcct_(me, { src: src, code: code, name: p.name, prov: p.prov }), { saved: true });
   }
@@ -347,4 +344,20 @@ function wnName_(me, p) {
     return { id: x.id, src: x.src, code: x.code, name: x.name, prov: x.prov, type: x.type, pic: x.pic, inv: x.inv, score: x.score, how: x.how, st: x.st,
       cands: (x.cands || []).map(function (c) { return { name: c[0], score: c[1], prov: c[2], n: c[3] }; }), by: x.by, byAt: x.byAt };
   }) };
+}
+
+/** ghi 1 lựa chọn tên chủ đầu tư vào TÊN CHUNG · ĐỐI CHIẾU — người gọi ĐANG GIỮ ScriptLock */
+function wnSetDo_(me, q) {
+  const st = wtS_(q.st) === 'no' ? WN.ST.NO : WN.ST.OK, inv = wtS_(q.inv), src = wtS_(q.src), code = wtS_(q.code);
+  const ss = wtBook_(), R = wnRead_(ss);
+  const id = src + '|' + code, now = wtNow_();
+  let x = R.rows.filter(function (r) { return r.id === id; })[0];
+  if (!x) { x = { id: id, src: src, code: code, name: wtS_(q.name).slice(0, 300), prov: wtS_(q.prov).slice(0, 80), type: '', pic: wtS_(q.pic).slice(0, 60), csyt: '', csytName: '', cands: [], how: '' }; R.rows.push(x); }
+  if (st === WN.ST.NO) { const c = (x.cands || []).slice(); if (x.inv && !c.some(function (k) { return k[0] === x.inv; })) c.unshift([x.inv, x.score, '', 0]); x.cands = c.slice(0, 4); x.inv = ''; x.also = []; x.score = 0; }
+  else { x.inv = inv; x.score = 100; const kk = wnKey_(inv); x.also = (wnInvIx_().ix.byKey[kk] || []).map(function (y) { return y.name; }).filter(function (n) { return n !== inv; }).slice(0, 6); }
+  Object.assign(x, { st: st, how: st === WN.ST.OK ? 'người dùng chọn' : 'người dùng: không phải', by: me.pic || me.local, byAt: now, at: now });
+  const row = wnRowOut_(x);
+  if (x.row) R.sh.getRange(x.row, 1, 1, row.length).setNumberFormat('@').setValues([row.map(String)]);
+  else R.sh.appendRow(row);
+  return R;
 }

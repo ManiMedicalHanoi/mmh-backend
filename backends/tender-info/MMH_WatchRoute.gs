@@ -59,7 +59,7 @@ function wtrTerr_(prov, text) {
   return WTR._tn[k] ? 'N' : 'S';
 }
 /** người nhận + email (RH_Users theo PIC; WTR_TO ghi đè) + mục theo dõi thêm (add-on) */
-function wtrPeople_() {
+function wtrPeople_(opt) {
   const over = wtJson_(PropertiesService.getScriptProperties().getProperty('WTR_TO'), {}) || {}, byPic = {};
   try {
     const us = SpreadsheetApp.openById(WT.MASTER_ID).getSheetByName('RH_Users');
@@ -70,11 +70,19 @@ function wtrPeople_() {
     });
   } catch (e) { Logger.log('wtrPeople_: ' + e.message); }
   const W = wtWatches_(wtBook_());
-  return WTR.PEOPLE.map(function (p) {
-    const mail = wtS_(over[p.pic]) || byPic[p.pic.toLowerCase()] || '';
-    const add = {}; W.forEach(function (w) { if (w.active && mail && w.mail === mail.toLowerCase()) add[w.invKey] = w.investor; });
-    return Object.assign({}, p, { mail: mail, addon: add });
-  });
+  // 30/11/2026 (MMH_WatchArea.gs): mục theo dõi 'tinh:' = theo dõi thêm cả 1 tỉnh ⇒ addProv (khoá wtrPk_ của tên tỉnh + tên tỉnh cũ ở cột Từ khoá)
+  const provsOf = function (w) { const o = {}; [w.investor.replace(/^Tỉnh:\s*/, '')].concat(w.keywords).forEach(function (x) { const k = wtrPk_(x); if (k) o[k] = x; }); return o; };
+  const mk = function (p, mail) {
+    const add = {}, prov = {};
+    W.forEach(function (w) { if (!w.active || !mail || w.mail !== mail.toLowerCase()) return; if (/^tinh:/.test(w.invKey)) Object.assign(prov, provsOf(w)); else add[w.invKey] = w.investor; });
+    return Object.assign({}, p, { mail: mail, addon: add, addProv: prov });
+  };
+  const out = WTR.PEOPLE.map(function (p) { return mk(p, wtS_(over[p.pic]) || byPic[p.pic.toLowerCase()] || ''); });
+  if (opt && opt.extra) {   // người khác (quản lý…) chỉ theo dõi tỉnh ⇒ nhận tin của tỉnh đó, mọi nhóm sản phẩm
+    const have = {}; out.forEach(function (x) { if (x.mail) have[x.mail.toLowerCase()] = 1; });
+    W.forEach(function (w) { if (!w.active || !/^tinh:/.test(w.invKey) || !w.mail || have[w.mail]) return; have[w.mail] = 1; out.push(mk({ pic: w.pic || wtLocal_(w.mail), line: 'all', area: '' }, w.mail)); });
+  }
+  return out;
 }
 function wtrMailOf_(pic) {
   const P = wtrPeople_().filter(function (x) { return x.pic.toLowerCase() === wtS_(pic).toLowerCase(); })[0];
@@ -89,6 +97,8 @@ function wtrMailOf_(pic) {
 /** tin này thuộc phạm vi của người p? 'area' · 'addon' · '' */
 function wtrScope_(p, it) {
   if (p.addon[it.invKey]) return 'addon';
+  if (p.addProv && p.addProv[wtrPk_(it.prov)]) return 'addon';
+  if (!p.line || p.line === 'all') return '';
   if (p.line === 'dent') return it.region === p.region ? 'area' : '';
   return it.terr === p.terr ? 'area' : '';
 }
@@ -851,6 +861,8 @@ function wtrAction_(p) {
     wttTargets_(); m('targets'); T.total = Date.now() - t0;
     return { ok: true, t: T };
   }
+  if (op === 'feed') return wtS_(p.dry) === '1' || wtS_(p.pic) || +p.days ? wtaFeed_({ dry: true, days: +p.days || 0, pic: wtS_(p.pic) }) : wtaFeed_({ send: true });   // MMH_WatchArea.gs
+  if (op === 'feedstat') { return { ok: true, on: P.getProperty('WTA_FEED') !== '0', day: P.getProperty('WTA_FEED_DAY') || '', last: wtJson_(P.getProperty('WTA_FEED_LAST'), null), pend: wtpAll_().length, pendLast: wtJson_(P.getProperty('WTPQ_LAST'), null) }; }
   if (op === 'moq') return Object.assign({ ok: true }, wtrMoQueue_());
   if (op === 'on') { P.setProperty('WTR_ON', '1'); return { ok: true, on: true }; }
   if (op === 'off') { P.deleteProperty('WTR_ON'); return { ok: true, on: false }; }

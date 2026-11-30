@@ -47,6 +47,8 @@ function wtfFac_(me, p) {
   // người xem đã theo dõi chủ đầu tư này chưa
   try { const W = wtWatches_(wtBook_()).filter(function (w) { return keys[w.invKey] && (w.mail === me.mail || wtLocal_(w.mail) === me.local); })[0];
     out.watch = W ? { id: W.id, active: W.active, types: W.types, email: W.email } : null;
+    // thao tác vừa bấm còn trong hàng chờ (MMH_WatchPend.gs) ⇒ hiện đúng trạng thái vừa bấm
+    Object.keys(keys).forEach(function (k) { const q = wtpOf_('watch', k + '|' + me.local); if (q) out.watch = q.p.on === '0' ? null : { id: '', active: true, types: Object.keys(WT.TYPES), email: true, pending: true }; });
   } catch (e) { out.watch = null; }
   return out;
 }
@@ -77,27 +79,44 @@ function wtfBookIx_() {
 }
 function wtfBookBust_() { try { CacheService.getScriptCache().remove(WTF.CK_BOOK); } catch (e) {} }
 
-/* đăng ký / bỏ theo dõi 1 chủ đầu tư cho chính người bấm */
+/* đăng ký / bỏ theo dõi 1 chủ đầu tư — hoặc 1 TỈNH (p.prov, 30/11/2026) — cho chính người bấm.
+   v1.1 (30/11/2026): khoá chung bận > 8 giây ⇒ xếp hàng chờ (MMH_WatchPend.gs), trả kết quả ngay — không còn báo "Máy chủ đang bận". */
+function wtfWatchKey_(p) {
+  const prov = wtS_(p.prov).slice(0, 80);
+  if (prov) return { prov: prov, inv: 'Tỉnh: ' + prov, key: 'tinh:' + wtrPk_(prov) };
+  const inv = wtS_(p.inv).slice(0, 300);
+  return inv ? { inv: _normalizeInvestor(inv), key: wtNorm_(_normalizeInvestor(inv)) } : null;
+}
 function wtfWatch_(me, p) {
-  const inv = wtS_(p.inv).slice(0, 300), on = wtS_(p.on) !== '0';
-  if (!inv) return { ok: false, error: 'Chưa có tên chủ đầu tư.' };
-  const key = wtNorm_(_normalizeInvestor(inv));
+  const K = wtfWatchKey_(p), on = wtS_(p.on) !== '0';
+  if (!K) return { ok: false, error: 'Chưa có tên chủ đầu tư / tỉnh.' };
+  const q = { inv: K.prov ? '' : K.inv, prov: K.prov || '', alias: wtS_(p.alias).slice(0, 300), on: on ? '1' : '0' };
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
-  let id = '', made = false;
-  try {
-    const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_W, WT.HW), now = wtNow_();
-    const cur = wtWatches_(ss).filter(function (x) { return x.invKey === key && (x.mail === me.mail || wtLocal_(x.mail) === me.local); })[0];
-    if (!on) { if (cur) sh.deleteRow(cur.row); return { ok: true, watch: null }; }
-    if (cur) {
-      id = cur.id;
-      if (!cur.active) sh.getRange(cur.row, 10, 1, 3).setValues([['Có', cur.at, now]]);
-    } else {
-      id = 'W' + Utilities.getUuid().replace(/-/g, '').slice(0, 10); made = true;
-      sh.appendRow([id, me.mail, me.pic, _normalizeInvestor(inv), key, Object.keys(WT.TYPES).join(','), '', 'Có', 'Có', 'Có', now, now, '']);
-    }
-  } finally { lock.releaseLock(); }
+  if (!lock.tryLock(WTP_Q.WAIT_MS)) {
+    wtpPut_('watch', K.key + '|' + me.local, me, q);
+    return { ok: true, pending: true, watch: on ? { id: '', active: true, types: Object.keys(WT.TYPES), email: true, prov: K.prov || '' } : null };
+  }
+  let r;
+  try { try { wtpApplyLocked_(); } catch (e) {} r = wtfWatchDo_(me, q); } finally { lock.releaseLock(); }
   let scan = null;
-  if (made) { try { scan = wtScan_({ only: id }); } catch (e) { scan = { error: String(e.message || e).slice(0, 160) }; } }
-  return { ok: true, watch: { id: id, active: true, types: Object.keys(WT.TYPES), email: true }, scan: scan ? { added: scan.added, error: scan.error } : null };
+  if (r.made && !K.prov) { try { scan = wtScan_({ only: r.id }); } catch (e) { scan = { error: String(e.message || e).slice(0, 160) }; } }
+  if (!on) return { ok: true, watch: null };
+  return { ok: true, watch: { id: r.id, active: true, types: Object.keys(WT.TYPES), email: true, prov: K.prov || '' }, scan: scan ? { added: scan.added, error: scan.error } : null };
+}
+/** ghi Sheet THEO DÕI · DANH SÁCH — người gọi ĐANG GIỮ ScriptLock. Tỉnh: Từ khoá = tên tỉnh + tên tỉnh cũ (để khớp tin ghi tên tỉnh cũ), không tự tải hồ sơ */
+function wtfWatchDo_(me, q) {
+  const K = wtfWatchKey_(q), on = wtS_(q.on) !== '0';
+  if (!K) return { id: '', made: false };
+  const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_W, WT.HW), now = wtNow_();
+  const cur = wtWatches_(ss).filter(function (x) { return x.invKey === K.key && (x.mail === me.mail || wtLocal_(x.mail) === me.local); })[0];
+  if (!on) { if (cur) sh.deleteRow(cur.row); return { id: '', made: false }; }
+  const kw = K.prov ? [K.prov].concat(wtS_(q.alias).split(/[;,]/).map(function (x) { return x.trim(); }).filter(String)).filter(function (x, i, a) { return a.indexOf(x) === i; }).join('; ') : '';
+  if (cur) {
+    if (!cur.active) sh.getRange(cur.row, 10, 1, 3).setValues([['Có', cur.at, now]]);
+    if (K.prov && kw) sh.getRange(cur.row, 7).setValue(kw);
+    return { id: cur.id, made: false };
+  }
+  const id = 'W' + Utilities.getUuid().replace(/-/g, '').slice(0, 10);
+  sh.appendRow([id, me.mail, me.pic, K.inv, K.key, Object.keys(WT.TYPES).join(','), kw, K.prov ? 'Không' : 'Có', 'Có', 'Có', now, now, K.prov ? now : '']);
+  return { id: id, made: true };
 }

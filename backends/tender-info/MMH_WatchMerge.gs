@@ -258,6 +258,8 @@ function wtmReg_(B, reg, bare, s, n, note) {
 /** trigger 15 phút (tự cài ở wtEnsureTrig_) */
 function wtmTick() {
   const t0 = Date.now();
+  try { wtpTry_(5000); } catch (e) { Logger.log('wtpTry_: ' + e.message); }   // MMH_WatchPend.gs
+  try { wtaFeedTick_(); } catch (e) { Logger.log('wtaFeedTick_: ' + e.message); }   // MMH_WatchArea.gs: tin thầu theo địa bàn mỗi sáng
   try { wtmMerge_({}); } catch (e) { Logger.log('wtmTick: ' + e.message); }
   // mặt hàng nghi ngờ trùng nhóm SP MMH + email Kết quả chờ danh sách hàng hóa (MMH_WatchSuspect.gs) — chỉ khi có dữ liệu mới / đổi từ khoá
   if (Date.now() - t0 < 200000) { try { wtqTick_({}); } catch (e) { Logger.log('wtqTick_: ' + e.message); } }

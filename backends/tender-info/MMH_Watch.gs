@@ -136,6 +136,8 @@ function wtDo_(a, p) {
   if (a === 'wName') return wnName_(me, p);
   if (a === 'wFac') return wtfFac_(me, p);       // MMH_WatchFac.gs (29/11/2026): Tender Map ▸ chi tiết cơ sở — gói muasamcong, hồ sơ, Thông tin thầu MANI, đăng ký theo dõi
   if (a === 'wWatch') return wtfWatch_(me, p);
+  if (a === 'wArea') return wtaArea_(me);         // MMH_WatchArea.gs (30/11/2026): tỉnh / chủ đầu tư đang theo dõi thêm + địa bàn của người xem
+  if (a === 'wProv') return wtaProv_(me, p);      // lịch sử gói thầu theo tỉnh (tab Gói thầu của Tender Map)
   return { ok: false, error: 'Không có lệnh ' + a };
 }
 
@@ -492,7 +494,7 @@ function wtHits_(ss) {
 /** Quét: gói của chủ đầu tư đang theo dõi ⇒ thêm vào GÓI TÌM THẤY; gói mới (không phải lượt đầu) ⇒ thông báo */
 function wtScan_(opt) {
   opt = opt || {};
-  const ss = wtBook_(), all = wtWatches_(ss).filter(function (w) { return w.active && w.types.length && (!opt.only || w.id === opt.only); });
+  const ss = wtBook_(), all = wtWatches_(ss).filter(function (w) { return w.active && w.types.length && !/^tinh:/.test(w.invKey) && (!opt.only || w.id === opt.only); });   // 'tinh:' = theo dõi cả tỉnh (MMH_WatchArea.gs), không quét theo chủ đầu tư
   const P = PropertiesService.getScriptProperties();
   if (!all.length) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · 0 mục theo dõi'); return { watches: 0, added: 0 }; }
   const data = opt.data || wtLoad_(ss), today = new Date();
@@ -612,7 +614,8 @@ function wtNotifyNew_(news) {
 
 /* ══════════ TRIGGER ══════════ */
 function wtTick() {
-  try { wtEnsureTrig_(); } catch (e) {}   // tự cài trigger gộp 15 phút (wtmTick) dù chưa ai mở app
+  try { wtEnsureTrig_(); } catch (e) {}
+  try { wtpTry_(5000); } catch (e) { Logger.log('wtpTry_: ' + e.message); }   // MMH_WatchPend.gs: thao tác Theo dõi / chọn tên đang chờ khoá   // tự cài trigger gộp 15 phút (wtmTick) dù chưa ai mở app
   try { const data = wtLoad_(wtBook_()); try { wtdInvBuild_(data); } catch (e) { Logger.log('wtdInvBuild_: ' + e.message); } try { wtdPkgBuild_(data); } catch (e) { Logger.log('wtdPkgBuild_: ' + e.message); } try { wtdRecentBuild_(data); } catch (e) { Logger.log('wtdRecentBuild_: ' + e.message); } try { wtdAllBuild_(data); } catch (e) { Logger.log('wtdAllBuild_: ' + e.message); } wtScan_({ data: data }); try { wtbAuto_(data); } catch (e) { Logger.log('wtbAuto_: ' + e.message); } try { wtzTick_(); } catch (e) { Logger.log('wtzTick_: ' + e.message); } try { wtrTick_(); } catch (e) { Logger.log('wtrTick_: ' + e.message); } } catch (e) { Logger.log('wtTick: ' + e.message); PropertiesService.getScriptProperties().setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); }
 }
 function wtEnsureTrig_() {
