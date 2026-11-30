@@ -8,7 +8,13 @@
      · kbi  — file Key Behavioral Indicators Report: các sheet, dòng tiêu đề, PIC có trong Detail report theo tháng, danh sách chọn PIC,
               ô có tên nhân sự Thái ở các sheet khác
      · crm&team=thai|thaid — tab KPI của CRM Thái: mã · key · PIC · Target / Actual 12 tháng · nguồn
-   Không ghi gì. */
+     · why  — dữ liệu gốc của các mã = 0 / bất thường (CUSTOMER TASK theo PIC × loại, ngày co-visit, NEW ACCOUNT & SKU, PRODUCT TEST,
+              REPORT_EVENT 2 file sự kiện, PRODUCT PRESENTATION, dòng SUM TURNOVER của Thái / Hook / Forceps)
+   Không ghi gì — TRỪ part=kbiadd&op=run (người dùng yêu cầu 30/11/2026: thêm Yong · Man vào luồng KBI):
+     · kbiadd[&op=dry] — PIC có mã L3 ở 3. Detail KPI mà file KBI ▸ Detail report chưa có dòng nào (Yong, Man, Miew…) + dòng mẫu (ref=Sui)
+     · kbiadd&op=run[&pics=Yong,Man][&ref=Sui][&eval=1] — mỗi tháng FY: chèn dòng ngay dưới dòng của PIC mẫu (chép định dạng + công thức
+       Total point by month, PIC mới, điểm trừ / cộng trống) · thêm tên vào cột D sheet Master · eval=1: chèn dòng ở KPI FY67- Evaluation
+       (chép công thức dòng PIC mẫu) · rồi chạy lại nguồn KBI ⇒ L3 của PIC mới = 100 (không vi phạm). */
 var KTA = {
   NAMES: ['Dao', 'Miew', 'Yong', 'Man', 'Sui', 'Owen'],
   PER  : ['202609', '202610', '202611', '202612', 'Q1', 'FY68']
@@ -132,6 +138,129 @@ function kscThAudit_(p) {
     return out;
   }
 
+
+  if (part === 'why') {                                              /* dữ liệu gốc giải thích các mã = 0 / bất thường */
+    var ctx3 = kscCtx_(ss), m0 = Number(p.from || 202609), m1 = ctx3.curYm, inM = function (ym) { return ym >= m0 && ym <= m1; };
+    var today = new Date();
+    var crm = function (team) {
+      var o = kscCrmEvOpen_(ctx3, team); if (o.err) return { err: o.err };
+      var r = { file: o.file }, T = o.tab(KSC_CRMEV.WEEKLY), W = KSC_CRMEV.WK;
+      if (T) {
+        var by = {}, day = {};
+        T.V.forEach(function (x) {
+          var d = kscCell_(x, W.start); if (!kscIsDate_(d)) return; var ym = kscYm_(d); if (!inM(ym)) return;
+          var pic = String(kscCell_(x, W.pic)).trim(), ty = String(kscCell_(x, W.action)).trim() || '(trống)', st = String(kscCell_(x, W.status)).trim() || '(trống)';
+          var k = ym + '|' + pic + '|' + ty + '|' + (d > today ? 'future' : st); by[k] = (by[k] || 0) + 1;
+          if (/^co-visit/i.test(ty) && d <= today && !/^(not started|cancel)/i.test(st)) { var dk = pic + '|' + Utilities.formatDate(d, KSC.TZ, 'yyyy-MM-dd'); day[dk] = (day[dk] || 0) + 1; }
+        });
+        r.tasks = by; r.covisitDays = day; r.taskSheet = T.name; r.taskUrl = T.url;
+      }
+      var link = null; kscLinks_(ss).forEach(function (l) { if (l.team === team) link = l; });
+      var css = SpreadsheetApp.openById(link.id);
+      ['NEW ACCOUNT & SKU', '23. NEW ACCOUNT & SKU'].forEach(function (n) {
+        var sh = css.getSheetByName(n); if (!sh || r.na) return;
+        var lr = sh.getLastRow(); r.naSheet = n; r.naUrl = kscUrl_(css, sh); r.na = [];
+        if (lr < 4) return;
+        sh.getRange(4, 1, lr - 3, Math.min(sh.getLastColumn(), 30)).getValues().forEach(function (x, i) {
+          var pic = String(x[3] || '').trim(); if (!pic) return;
+          r.na.push([i + 4, pic, String(x[6] || ''), String(x[11] || '').slice(0, 30), String(x[26] || ''), String(x[2] || '').slice(0, 40)]);
+        });
+        r.na = r.na.slice(-40);
+      });
+      var pt = css.getSheetByName('PRODUCT TEST');
+      if (pt) { r.ptUrl = kscUrl_(css, pt); r.ptRows = Math.max(0, pt.getLastRow() - 3);
+        r.pt = pt.getLastRow() < 4 ? [] : pt.getRange(4, 1, pt.getLastRow() - 3, 12).getValues().filter(function (x) { return String(x[3] || '').trim(); })
+          .slice(-30).map(function (x) { return [kscIsDate_(x[2]) ? Utilities.formatDate(x[2], KSC.TZ, 'yyyy-MM-dd') : String(x[2]), String(x[3]), String(x[9])]; }); }
+      var at = css.getSheetByName('ACCOUNT TRACKING');
+      if (at && at.getLastRow() > 1) { r.atUrl = kscUrl_(css, at); r.keyAcc = at.getRange(2, 13, at.getLastRow() - 1, 1).getValues().filter(function (x) { return /^yes$/i.test(String(x[0]).trim()); }).length; }
+      return r;
+    };
+    out.thaid = crm('thaid'); out.thai = crm('thai');
+    ['th_surg', 'th_dent'].forEach(function (src) {
+      var es = SpreadsheetApp.openById(kscThevId_(src)), X = kscThevRead_(es);
+      out[src] = X.err ? { err: X.err } : { file: es.getName(), url: kscUrl_(es, X.sheet), rows: X.rows.filter(function (e) { return inM(e.ym); })
+        .map(function (e) { return [e.row, e.ym, kscThevDay_(e.date), String(e.name).slice(0, 60), String(e.type).slice(0, 30), String(e.kol).slice(0, 30), e.status, e.kind, e.counted ? 1 : 0, e.pp, e.prodKey.slice(0, 30)]; }) };
+    });
+    try { var PR = kscThevPres_(ctx3); out.pres = { url: PR.url, err: PR.err, rows: (PR.rows || []).filter(function (x) { return inM(x.ym); }).map(function (x) { return [x.row, x.ym, x.day, x.acc.slice(0, 40), x.pic, x.actual]; }) }; } catch (eP) { out.pres = { err: String(eP) }; }
+    try {
+      var tss = SpreadsheetApp.openById(KSC.TURNOVER_ID), tsh = tss.getSheetByName(KSC.TURNOVER_SUM), V = tsh.getRange(1, 1, tsh.getLastRow(), Math.min(tsh.getLastColumn(), 30)).getValues(), hr = -1, C = {};
+      for (var i = 0; i < 10 && hr < 0; i++) { var h = V[i].map(kscNorm_); if (h.indexOf('type') >= 0 && h.indexOf('month') >= 0) { hr = i; h.forEach(function (x, k) { if (x && C[x] == null) C[x] = k; }); } }
+      var cA = null; Object.keys(C).forEach(function (x) { if (cA == null && /^actual usd/.test(x)) cA = C[x]; });
+      var prods = {}, th = {};
+      for (var r = hr + 1; r < V.length; r++) {
+        var x = V[r], m = Number(String(x[C['month']]).replace(/\.0+$/, '')) || 0; if (!inM(m)) continue;
+        var t = kscNorm_(x[C['type']]), pr = String(x[C['products']] || '').trim(), c = kscNorm_(x[C['country']]), a = Number(x[cA]) || 0;
+        if (t === '1 turnover') prods[pr] = (prods[pr] || 0) + 1;
+        if (/thai|myanmar/.test(c) || /forcep|hook/i.test(pr)) { var k = t + '|' + m + '|' + c + '|' + kscNorm_(x[C['segment report']]) + '|' + String(x[C['distributor']]).trim() + '|' + pr; th[k] = Math.round(((th[k] || 0) + a) * 100) / 100; }
+      }
+      out.turnover = { url: kscUrl_(tss, tsh), products: prods, th: th };
+    } catch (eT) { out.turnover = { err: String(eT) }; }
+    return out;
+  }
+
+  if (part === 'kbiadd') {                                           /* thêm PIC còn thiếu vào file KBI (op=dry mặc định | run) */
+    var kss2 = SpreadsheetApp.openById(KSC_KBI.ID), K2 = kscKbiRead_(kss2), sh2 = K2.sheet, ctx4 = kscCtx_(ss);
+    var lc2 = sh2.getLastColumn(), run = String(p.op || '') === 'run', ref = String(p.ref || 'Sui');
+    var have = {}; K2.rows.forEach(function (x) { have[x.key] = 1; });
+    var want = String(p.pics || '').split(',').map(function (x) { return x.trim(); }).filter(String);
+    var miss = kscKbiTargets_(ctx4.L).filter(function (t) { return !have[t.key] && (!want.length || want.indexOf(t.pic) >= 0); }).map(function (t) { return t.pic; });
+    out.missing = miss; out.ref = ref; out.months = ctx4.L.months;
+    var plan = [];
+    ctx4.L.months.forEach(function (m) {
+      var tpl = K2.rows.filter(function (x) { return x.ym === m && x.key === kscNorm_(ref); })[0];
+      if (tpl) plan.push({ m: m, row: tpl.row });
+      else plan.push({ m: m, row: 0 });
+    });
+    out.plan = plan;
+    var t0 = plan.filter(function (x) { return x.row; })[0];
+    if (t0) { var rg = sh2.getRange(t0.row, 1, 1, lc2); out.tplValues = rg.getValues()[0].map(String); out.tplR1C1 = rg.getFormulasR1C1()[0]; }
+    /* sheet Master (danh sách PIC cột D) + bảng tổng hợp có ô PIC = ref */
+    var ms = kss2.getSheetByName('Master'), mv = ms ? ms.getRange(1, 1, ms.getLastRow(), 4).getValues() : [];
+    out.masterPics = mv.map(function (x) { return String(x[3] || '').trim(); }).filter(String);
+    var ev = kss2.getSheetByName('KPI FY67- Evaluation'), evRow = 0;
+    if (ev) { ev.getRange(1, 11, ev.getLastRow(), 1).getValues().forEach(function (x, i) { if (String(x[0]).trim() === ref) evRow = i + 1; });
+      if (evRow) { out.evRow = evRow; out.evR1C1 = ev.getRange(evRow, 1, 1, Math.min(ev.getLastColumn(), 20)).getFormulasR1C1()[0]; out.evVals = ev.getRange(evRow, 1, 1, 20).getValues()[0].map(String); } }
+    if (!run || !miss.length) { out.dry = true; return out; }
+    var lock = LockService.getScriptLock(); lock.waitLock(30000);
+    try {
+      var done = [], HD = sh2.getRange(3, 1, 1, lc2).getValues()[0].map(kscNorm_);
+      plan.filter(function (x) { return x.row; }).sort(function (a, b) { return b.row - a.row; }).forEach(function (x) {
+        var src = sh2.getRange(x.row, 1, 1, lc2), F = src.getFormulasR1C1()[0], Vv = src.getValues()[0];
+        sh2.insertRowsAfter(x.row, miss.length);
+        miss.forEach(function (pic, i) {
+          var r = x.row + 1 + i;
+          src.copyTo(sh2.getRange(r, 1, 1, lc2), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+          var row = Vv.map(function (v, j) {
+            if (F[j]) return F[j];
+            var h = HD[j];
+            if (h === 'pic') return pic;
+            if (/^(minus|detail minus|plus|detail plus|pluses|detail pluses)/.test(h)) return '';
+            return v;
+          });
+          var tgt = sh2.getRange(r, 1, 1, lc2);
+          row.forEach(function (v, j) { var c = tgt.getCell(1, j + 1); if (F[j]) c.setFormulaR1C1(v); else c.setValue(v); });
+          done.push(pic + ' ' + x.m + ' → dòng ' + r);
+        });
+      });
+      out.inserted = done.length; out.sample = done.slice(0, 6);
+      if (ms) { var last = 0; mv.forEach(function (x, i) { if (String(x[3] || '').trim()) last = i + 1; });
+        miss.forEach(function (pic, i) { if (out.masterPics.indexOf(pic) < 0) ms.getRange(last + 1 + i, 4).setValue(pic); }); out.masterAdded = miss.filter(function (pic) { return out.masterPics.indexOf(pic) < 0; }); }
+      if (ev && evRow && String(p.eval || '') === '1') {
+        var er = ev.getRange(evRow, 1, 1, ev.getLastColumn()), EF = er.getFormulasR1C1()[0], EV = er.getValues()[0];
+        ev.insertRowsAfter(evRow, miss.length);
+        miss.forEach(function (pic, i) {
+          var tr = ev.getRange(evRow + 1 + i, 1, 1, EF.length);
+          er.copyTo(tr, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+          EF.forEach(function (f, j) { var c = tr.getCell(1, j + 1); if (f) c.setFormulaR1C1(f); else c.setValue(j === 10 ? pic : EV[j]); });
+        });
+        out.evalAdded = miss.length;
+      }
+    } finally { lock.releaseLock(); }
+    kscLog_(ss, 'kbiadd', 'insert', out.inserted + ' dòng Detail report: ' + miss.join(', '));
+    try { var r6 = kscRunSource_(kscCtx_(ss), 'kbi', 'manual'); out.kbiSync = r6.msg; } catch (eS) { out.kbiSync = String(eS); }
+    return out;
+  }
+
   if (part === 'crm') {
     var team = String(p.team || 'thaid'), link = null;
     kscLinks_(ss).forEach(function (l) { if (l.team === team) link = l; });
@@ -148,5 +277,5 @@ function kscThAudit_(p) {
     });
     return out;
   }
-  return { ok: false, error: 'part = m5 | d3 | src | rule | kbi | crm' };
+  return { ok: false, error: 'part = m5 | d3 | src | rule | kbi | crm | why | kbiadd' };
 }
