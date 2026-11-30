@@ -12,7 +12,11 @@
      botWeek {key, from, to, wins:[tên chủ đầu tư]} ⇒ {from, to, pkgs:[…], vt:[…], stat, to:[email], cc:[email]}
    Người nhận: Script Property WTW_TO = {"to":["Viet",…],"cc":[…]} (tên PIC), mặc định WTW.TO / WTW.CC.
    ════════════════════════════════════════════════════════════════════ */
-const WTW = { VER: '1.0', TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
+/* v1.1 (30/11/2026, chạy thử thật tuần 21–27/11: 32 gói khớp tên, phần lớn nhiễu — "chỉ" ⇐ "chỉ thị màu / chỉ định thầu", "phục hồi" ⇐ "Phục hồi chức năng",
+   "răng" ⇐ tên "Bệnh viện Răng Hàm Mặt" trong tên gói thuốc, "dao" ⇐ "dao mổ điện / siêu âm"): TÊN GÓI bỏ tên chủ đầu tư + cụm không phải sản phẩm (WTW.STOP) trước khi so;
+   gói chỉ trùng TỪ KHOÁ (không khớp quy tắc) phải qua bộ lọc tên gói vật tư (WTB.VT, MMH_WatchBulk.gs) và không là gói xét nghiệm. Khớp trong HSMT không đổi. */
+const WTW = { VER: '1.1', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+  WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
 function wtwDay_(v) {
@@ -74,7 +78,13 @@ function wtwWeek_(p) {
   let crm = {}; try { crm = wnMaps_().inv || {}; } catch (e) {}
   const wins = wtwWinKeys_(typeof p.wins === 'string' ? wtJson_(p.wins, []) : p.wins);
   const H = wtHits_(ss), hb = {}; H.forEach(function (h) { const b = wtBare_(h.no); if (b) (hb[b] = hb[b] || []).push(h); });
-  const vt = wtbNameFn_(wtbVtP_(false));
+  const vt = wtbNameFn_(wtbVtP_(false)), vtK = wtbNameFn_(wtbVtP_(true)), EXC = new RegExp(WTB.VT.exc, 'i');
+  const clean = function (txt, inv) {
+    let t = wtS_(txt).normalize('NFC');
+    const iv = wtS_(inv).normalize('NFC').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (iv.length > 6) t = t.replace(new RegExp(iv, 'gi'), ' ');
+    return t.replace(WTW.STOP, ' ');
+  };
   const STG = { khmt: 'Kế hoạch LCNT', tbmt: 'Mời thầu' }, pick = {}, vtList = [], stat = { kh: 0, tb: 0, inRange: 0, hsmtRead: 0, hsmtNot: 0 };
   ['khmt', 'tbmt'].forEach(function (type) {
     (data[type] || []).forEach(function (r) {
@@ -85,7 +95,8 @@ function wtwWeek_(p) {
       const inv = wtS_(r.inv), ik = wtNorm_(inv), wk = wnKey_(inv);
       const cust = (crm[ik] || []).map(function (x) { return { src: x[0], code: x[1], name: x[2], pic: x[4] }; });
       const tag = cust.length ? 'cust' : wins[wk] ? 'win' : 'new';
-      const hits = wtwHits_([r.name, r.proj].map(wtS_).join(' · '), G, KW, byName).map(function (h) { return Object.assign(h, { where: 'tên gói' }); });
+      let hits = wtwHits_([clean(r.name, inv), clean(r.proj, inv)].join(' · '), G, KW, byName).map(function (h) { return Object.assign(h, { where: 'tên gói' }); });
+      if (hits.length && !hits.some(function (h) { return h.lv === 'rule'; }) && (!vtK(r.name) || WTW.WEAK.test(wtS_(r.name)))) { stat.noise = (stat.noise || 0) + 1; hits = []; }
       // HSMT / tài liệu đã đọc chữ (TBMT; KHLCNT có quyết định phê duyệt)
       const docs = DOC[wtBare_(r.no)] || [], hs = hb[wtBare_(r.no)] || [];
       const read = docs.some(function (x) { return /từ khoá/.test(x.status); });
@@ -103,7 +114,7 @@ function wtwWeek_(p) {
         link: WTW.MAP + '?pk=' + encodeURIComponent(wtS_(r.no)) + '&pv=' + encodeURIComponent(wtS_(r.prov)) + (type === 'tbmt' ? '&fl=1' : '') };
       if (hits.length) { it.hits = hits.slice(0, 20); pick[key] = it; return; }
       // không có từ khoá: gói vật tư chung của khách hàng MANI mà HSMT chưa đọc được ⇒ cần xem tay
-      if (type === 'tbmt' && tag === 'cust' && !read && vt(r.name) && !vtList.some(function (x) { return x.no === it.no; })) vtList.push(it);
+      if (type === 'tbmt' && tag === 'cust' && !read && vt(r.name) && !EXC.test(wtS_(r.name)) && !vtList.some(function (x) { return x.no === it.no; })) vtList.push(it);
     });
   });
   const pkgs = Object.keys(pick).map(function (k) { return pick[k]; });

@@ -630,13 +630,14 @@ function wtEnsureTrig_() {
   const P = PropertiesService.getScriptProperties();
   // cờ đã cài + lần quét cuối < 2 giờ ⇒ tin; quá lâu chưa quét ⇒ kiểm trigger thật (bài học Tender Map 11/11/2026: cờ có mà trigger không chạy)
   const last = (P.getProperty('WT_LAST_SCAN') || '').slice(0, 19), age = last ? (Date.now() - new Date(last.replace(' ', 'T') + '+07:00').getTime()) / 6e4 : 1e9;
-  if (P.getProperty('WT_TRIG') === '3' && age < 120) return;
+  if (P.getProperty('WT_TRIG') === '4' && age < 120) return;
   try {
     const T = ScriptApp.getProjectTriggers();
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtTick'; })) ScriptApp.newTrigger('wtTick').timeBased().everyMinutes(30).create();
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtmTick'; })) ScriptApp.newTrigger('wtmTick').timeBased().everyMinutes(15).create();   // gộp 2 file tổng (MMH_WatchMerge.gs)
     if (!T.some(function (t) { return t.getHandlerFunction() === 'wtbkTick'; })) ScriptApp.newTrigger('wtbkTick').timeBased().everyMinutes(30).create();   // Thông tin thầu MANI (MMH_WatchBook.gs, 29/11/2026)
-    P.setProperty('WT_TRIG', '3');
+    if (!T.some(function (t) { return t.getHandlerFunction() === 'wteTick'; })) ScriptApp.newTrigger('wteTick').timeBased().everyMinutes(10).create();   // đọc chữ HSMT (MMH_WatchText.gs v1.2, 30/11/2026)
+    P.setProperty('WT_TRIG', '4');
   } catch (e) { Logger.log('wtEnsureTrig_: ' + e.message); }
 }
 /** Chạy tay trong trình soạn: cài trigger + quét ngay */

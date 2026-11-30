@@ -993,3 +993,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   tách Nha khoa · Nhãn khoa · Ngoại khoa ▸ loại sản phẩm (WTQ_GROUPS), ghi khớp ở đâu + mức (quy tắc / từ khoá); chủ đầu tư: **Khách hàng MANI** (khớp khách CRM có PIC — TÊN CHUNG · ĐỐI CHIẾU) · **Đã trúng thầu MANI** (Thông tin thầu MANI ① / ② NPP trúng + file thầu NPP Win + KQTT hãng MANI, `wins` do GitHub gửi) · **Chủ đầu tư mới**;
   + "Gói vật tư của khách hàng MANI chưa đọc được HSMT" (tên không có từ khoá). File Excel đầy đủ đính kèm. To Viet · Vinh · Phuong · Viet Ha · Khang, CC Tuyen · Nguyen Ha · Giang (Script Property `WTW_TO` {"to":[],"cc":[]});
   đã gửi tuần ⇒ `WTW_SENT_<thứ Sáu>`. Chạy tay: mode test (ô to) / dry (artifact) / live.
+  **v1.1 (30/11/2026, chạy thử thật tuần 21–27/11)**: tên gói bỏ tên chủ đầu tư + cụm không phải sản phẩm (`WTW.STOP`: phục hồi chức năng, chỉ định, chỉ thị, dao mổ điện / siêu âm, "Bệnh viện Răng Hàm Mặt / Mắt …") trước khi so;
+  gói chỉ trùng từ khoá phải qua bộ lọc tên gói vật tư `WTB.VT` + không phải gói xét nghiệm. **Đọc chữ HSMT (`MMH_WatchText.gs` v1.2)**: trước chỉ chạy bằng thời gian thừa cuối wtmTick ⇒ 1.234 tài liệu tồn, 0/348 HSMT tuần đó đọc được;
+  nay trigger riêng `wteTick` 10 phút (WT_TRIG = 4), HSMT gói mời thầu trước, lỗi thử lại ≤ 3 lần; `botText op=errs` = nhóm lỗi + tồn đọng.
