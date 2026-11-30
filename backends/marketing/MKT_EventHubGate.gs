@@ -89,7 +89,7 @@ function ehgRegRead_(url){
     out.reg++;
     if ('time' in C){ var t = r[C.time], d = t instanceof Date ? ehIso_(t) : (/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t)) ? (function(x){ return x[3] + '-' + ('0' + x[2]).slice(-2) + '-' + ('0' + x[1]).slice(-2); })(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t))) : ''); if (d) out.days[d] = (out.days[d] || 0) + 1; }
     if ('src' in C){ var s = String(r[C.src] == null ? '' : r[C.src]).replace(/\s+/g, ' ').trim().slice(0, 50) || '(không ghi)'; out.src[s] = (out.src[s] || 0) + 1; }
-    if ('conf' in C && /^(co|yes|x|da|ky tay|zoom|xac nhan|tham du|true|1|ok)/.test(ehNorm_(r[C.conf]))) out.conf++;
+    if ('conf' in C && /^(co|yes|x|da|ky tay|online|zoom|xac nhan|tham du|true|1|ok)/.test(ehNorm_(r[C.conf]))) out.conf++;
   });
   if (!('conf' in C)) delete out.conf;
   var keys = Object.keys(out.src); if (keys.length > 40){ var top2 = keys.sort(function(a, b){ return out.src[b] - out.src[a]; }), o2 = {}; top2.slice(0, 39).forEach(function(k){ o2[k] = out.src[k]; }); o2['Khác'] = top2.slice(39).reduce(function(a, k){ return a + out.src[k]; }, 0); out.src = o2; }

@@ -5,7 +5,7 @@
  *   "2. Vietnam - Marketing Offline FY68" (EVS_OFF_ID)
  *      · REPORT_EVENT / PLAN_EVENT (evsReadEvents_ ở Event_Sync.gs): trạng thái kế hoạch / thực hiện, hình thức, KOL, đối tác,
  *        khách mục tiêu / thực tế (KPI), doanh số mục tiêu / thực tế JIZAI · Composite, bằng chứng tham dự, Event review, folder.
- *      · CUSTOMER LIST: CHỈ ĐẾM (không gửi tên / SĐT về app) — số khách đăng ký, đã xác nhận tham dự (Ký tay / Zoom),
+ *      · CUSTOMER LIST: CHỈ ĐẾM (không gửi tên / SĐT về app) — số khách đăng ký, đã xác nhận tham dự (Ký tay / Online — "Zoom" cũ vẫn nhận),
  *        đủ điều kiện KPI (Họ tên · SĐT · Nơi công tác + xác nhận — giống công thức Actual Participant v1.4 của MKT_SheetAuto.gs).
  *   "3. Vietnam - Digital Marketing & Design FY68" (EVS_ON_ID)
  *      · EVENT REPORT (evsReadPosts_): bài đăng của sự kiện (cột Event = tên sự kiện ở file Offline).
@@ -47,8 +47,8 @@ function ehlCust_(ssOff){
       b.reg = b.reg || {}; b.conf = b.conf || {}; b.ok = b.ok || {}; b.sign = b.sign || {}; b.zoom = b.zoom || {};
       b.reg[key] = 1;
       if (/^(ký tay|ky tay)$/i.test(conf)){ b.conf[key] = 1; b.sign[key] = 1; }
-      else if (/^zoom$/i.test(conf)){ b.conf[key] = 1; b.zoom[key] = 1; }
-      if (/^(ký tay|ky tay|zoom)$/i.test(conf) && name && tel.length >= 9 && work) b.ok[key] = 1;
+      else if (/^(online|zoom)$/i.test(conf)){   /* trường zoom = số khách xác nhận Online (giữ tên trường cho app) */ b.conf[key] = 1; b.zoom[key] = 1; }
+      if (/^(ký tay|ky tay|online|zoom)$/i.test(conf) && name && tel.length >= 9 && work) b.ok[key] = 1;
     });
   });
   var cnt = function(b){ var o = {}; ['reg', 'conf', 'ok', 'sign', 'zoom'].forEach(function(k){ o[k] = Object.keys(b[k] || {}).length; }); return o; };
