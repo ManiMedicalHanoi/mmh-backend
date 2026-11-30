@@ -62,6 +62,8 @@ function wtaFeed_(opt) {
       G[st].forEach(function (it) {
         const sc = wtrScope_(p, it); if (!sc) return;
         const rel = wtaRel_(it, p.line, G.B); if (!rel.hit) return;
+        // chạy thử 30/11/2026: chỉ trùng từ khoá chung ("phục hồi", "răng", "chỉ"…) ⇒ nhiễu (chất kiểm chứng xét nghiệm, bàn chải đánh răng) ⇒ chỉ báo gói khớp QUY TẮC nhóm SP MMH
+        if (!opt.loose && !(rel.high || rel.rule.length)) return;
         L.push({ it: it, sc: sc, rel: rel });
       });
     });
