@@ -137,7 +137,9 @@ function wtDo_(a, p) {
   if (a === 'wFac') return wtfFac_(me, p);       // MMH_WatchFac.gs (29/11/2026): Tender Map ▸ chi tiết cơ sở — gói muasamcong, hồ sơ, Thông tin thầu MANI, đăng ký theo dõi
   if (a === 'wWatch') return wtfWatch_(me, p);
   if (a === 'wArea') return wtaArea_(me);         // MMH_WatchArea.gs (30/11/2026): tỉnh / chủ đầu tư đang theo dõi thêm + địa bàn của người xem
-  if (a === 'wProv') return wtaProv_(me, p);      // lịch sử gói thầu theo tỉnh (tab Gói thầu của Tender Map)
+  if (a === 'wProv') return wtaProv_(me, p);
+  if (a === 'wNotifyNow') return wtnNow_(me, p);   // MMH_WatchNow.gs (30/11/2026): soát tình hình thầu 1 cơ sở / tỉnh ⇒ RH_Notify ⇒ email ngay (mmh.notify)
+  if (a === 'wDentMap') return wtdmMap_(me, p);   // MMH_WatchDentMap.gs (30/11/2026): Kết quả thầu nha khoa cho Tender Map nhóm Nha khoa      // lịch sử gói thầu theo tỉnh (tab Gói thầu của Tender Map)
   return { ok: false, error: 'Không có lệnh ' + a };
 }
 

@@ -24,6 +24,7 @@ TEST_TO = (os.environ.get('TD_TEST_TO') or 'Giang').strip()
 ONLY = (os.environ.get('TD_PIC') or '').strip()
 HOURS = (os.environ.get('TD_HOURS') or '').strip()
 FORCE = os.environ.get('TD_FORCE') == '1'
+REF = (os.environ.get('TD_REF') or '').strip()      # mode now: mã lần soát (Tender Map ▸ Gửi email ngay, tender-info wNotifyNow)
 OUT = ROOT / 'digest-out'
 MAP = 'https://manimedicalhanoi.github.io/Tender-Result/map/?v=fu'
 
@@ -102,7 +103,64 @@ def build(p, day):
     return subj, body, text
 
 
+def build_now(p):
+    """Email NGAY (Tender Map ▸ Gửi email ngay): tình hình thầu 1 cơ sở / tỉnh — dòng đầu (kind snap, tiêu đề 'Tình hình thầu · …') là tóm tắt."""
+    items = p.get('items') or []
+    head = next((x for x in items if str(x.get('title') or '').startswith('Tình hình thầu')), None)
+    rest = sorted([x for x in items if x is not head], key=lambda x: str(x.get('at') or ''))
+    label = str((head or {}).get('title') or 'Tình hình thầu').replace('Tình hình thầu · ', '').replace(' (12 tháng)', '')
+    summ = '<br>'.join(esc(x) for x in str((head or {}).get('text') or '').split('\n') if x.strip())
+    link = (head or {}).get('url') or MAP
+    groups = []
+    for key, name in (('[Đang mời thầu]', 'ĐANG MỜI THẦU'), ('[Đã mở thầu', 'ĐÃ MỞ THẦU · CHỜ KẾT QUẢ'), ('[Kết quả LCNT]', 'KẾT QUẢ LỰA CHỌN NHÀ THẦU'), ('[Kế hoạch LCNT]', 'KẾ HOẠCH LỰA CHỌN NHÀ THẦU')):
+        L = [x for x in rest if str(x.get('title') or '').startswith(key)]
+        if not L:
+            continue
+        groups.append('<div style="margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#2C4A5E;'
+                      'border-bottom:1px solid #BCD4E6;padding-bottom:4px">%s · %d</div>' % (esc(name), len(L)))
+        for x in L:
+            y = dict(x); y['title'] = str(x.get('title') or '').split('] ', 1)[-1]; y['kind'] = ''
+            groups.append(item_html(y))
+    if not groups:
+        groups.append('<p style="color:#6B7280">Chưa có gói thầu nào trong dữ liệu hệ thống (12 tháng gần nhất).</p>')
+    body = ('<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:760px">'
+            '<p>Dear %s,</p><p>Hệ thống Theo dõi thầu thông báo tình hình thầu của <b>%s</b> theo dữ liệu hệ thống đang có (12 tháng gần nhất):</p>'
+            '<p style="padding:8px 12px;background:#F0F7FF;border:1px solid #BCD4E6;border-radius:8px">%s</p>%s'
+            '<p style="margin-top:18px">Xem trên bản đồ: <a href="%s" style="color:#3A5CAA">Tender Map</a>. Khi bạn đã bấm <b>Theo dõi</b>, gói mới, mở thầu và kết quả của mục này '
+            'sẽ có trong email sáng "Cập nhật thầu" và ở nút <b>Nhắc tôi</b>.</p>'
+            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p>'
+            '<p style="color:#8C9AAD;font-size:12px">Email tự động gửi theo yêu cầu của bạn trên Tender Map — vui lòng không trả lời.</p></div>'
+            ) % (esc(p['pic']), esc(label), summ, ''.join(groups), esc(link))
+    subj = '[Theo dõi thầu] Tình hình thầu · %s' % label
+    text = 'Dear %s,\n\nHệ thống Theo dõi thầu thông báo tình hình thầu của %s. Xem email ở chế độ HTML hoặc mở %s' % (p['pic'], label, link)
+    return subj, body, text
+
+
+def main_now():
+    if not (ONLY and REF):
+        print('::error::mode now cần pic + ref')
+        return 1
+    L = call({'action': 'rhNotifyMail', 'op': 'list', 'pic': ONLY, 'ref': REF, 'force': '1'})
+    people = L.get('people') or []
+    if not people:
+        print('::warning::Không có dòng nào của lần soát', REF, '· chưa có email:', ', '.join(L.get('miss') or []) or '—')
+        return 1
+    if not notify_mail.ready():
+        print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.')
+        return 1
+    p = people[0]
+    em = addr(p.get('email'))
+    subj, body, text = build_now(p)
+    OUT.mkdir(exist_ok=True)
+    (OUT / 'now.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
+    notify_mail.send([em], [], subj, body, text)
+    print('Đã gửi', p['pic'], '·', len(p['items']), 'dòng ·', subj)
+    return 0
+
+
 def main():
+    if MODE == 'now':
+        return main_now()
     day = vn_now().strftime('%d/%m/%Y')
     q = {'action': 'rhNotifyMail', 'op': 'list'}
     if ONLY: q['pic'] = ONLY

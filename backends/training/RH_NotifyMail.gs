@@ -50,10 +50,12 @@ function rhnmList_(p) {
   rhnRead_().forEach(function (n) {
     if (RHNM.APPS.indexOf(n.app) < 0 || !n.to || /^TEST/i.test(n.to)) return;
     if (only && !rhaSame(n.to, only)) return;
+    var ref = hubNorm(p.ref);                                     // v1.1 — Gửi email ngay (Tender Map): chỉ các dòng của lần soát này; email sáng bỏ dòng snap
+    if (ref ? String(n.url || '').indexOf('snap=' + ref) < 0 : n.kind === 'snap') return;
     var d = new Date(n.at); if (isNaN(d.getTime())) return;
     var k = rhnmK_(n.to), cut = hours ? firstCut : (last[k] ? new Date(last[k]) : firstCut);
     if (isNaN(cut.getTime()) || cut < capCut) cut = capCut;
-    if (d <= cut) return;
+    if (d <= cut && !ref) return;
     (by[k] = by[k] || { pic: n.to, items: [] }).items.push({ at: n.at, app: n.app, kind: n.kind, title: n.title, text: n.text, url: n.url });
   });
   var users = {}; rhUsers().forEach(function (u) { if (u.active) users[rhnmK_(u.pic)] = u; });
@@ -93,4 +95,25 @@ function rhnmTick_() {
   st.n++; st.t = now.getTime(); st.last = out;
   P.setProperty('RHNM_KICK', JSON.stringify(st));
   return out;
+}
+
+/* ════════ v1.1 (30/11/2026) — GỬI EMAIL NGAY từ Tender Map (người dùng: theo dõi 1 bệnh viện / TTYT / tỉnh mới ⇒ email ngay tình hình thầu gần nhất)
+   action rhNotifyNow {tk, ref}: tender-info wNotifyNow đã ghi các dòng RH_Notify (kind snap, url có snap=<ref>) cho người bấm ⇒ gọi workflow
+   tender-digest.yml mode=now pic=<người bấm> ref=<ref> ⇒ 1 email từ mmh.notify (chỉ người bấm nhận). ≤ 1 lần / 60 giây / người, ≤ 30 lần / ngày / người. ════════ */
+function apiRhNotifyNow(p) {
+  var me = rhaActor(p);
+  if (!me || !me.verified) return { ok: false, code: 'AUTH', error: 'Cần đăng nhập bằng email công ty.' };
+  var ref = hubNorm(p.ref);
+  if (!/^S[0-9a-f]{10}$/i.test(ref)) return { ok: false, error: 'Thiếu mã lần soát.' };
+  var has = rhnRead_().some(function (n) { return rhaSame(n.to, me.pic) && String(n.url || '').indexOf('snap=' + ref) >= 0; });
+  if (!has) return { ok: false, code: 'NOREF', error: 'Chưa thấy dữ liệu của lần soát này — thử lại sau ít giây.' };
+  var P = PropertiesService.getScriptProperties(), st = rhnmJ_('RHNN_' + rhnmK_(me.pic), {}), today = rhnmToday_(), now = Date.now();
+  if (st.d !== today) st = { d: today, n: 0, t: 0 };
+  if (now - (st.t || 0) < 60e3) return { ok: false, code: 'WAIT', error: 'Vừa gửi xong — đợi 1 phút rồi bấm lại.' };
+  if (st.n >= 30) return { ok: false, code: 'MAX', error: 'Hôm nay đã gửi 30 email — để mai gửi tiếp.' };
+  if (!wtkTok_()) return { ok: false, error: 'Chưa có token GitHub để gửi email (WT_GH_TOKEN).' };
+  var d = wtkGh_('post', '/actions/workflows/' + RHNM.WF + '/dispatches', { ref: 'main', inputs: { mode: 'now', pic: me.pic, ref: ref } });
+  if (d.code !== 204) return { ok: false, error: 'Không gọi được dịch vụ gửi email (' + d.code + ').' };
+  st.n++; st.t = now; P.setProperty('RHNN_' + rhnmK_(me.pic), JSON.stringify(st));
+  return { ok: true, queued: true, pic: me.pic };
 }
