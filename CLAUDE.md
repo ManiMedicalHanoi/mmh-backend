@@ -988,3 +988,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   mở thầu = câu MỞ ĐẦU (cả email NPP): "Gói thầu này các nhà phân phối và đại lý của MMH không tham dự." hoặc "Gói thầu này <NPP> tham dự n phần, tổng giá dự thầu …; doanh số MMH ước tính trung bình …/tháng (tính đến hết FYxx phát sinh …)"
   (NPP / đại lý MMH = Hùng Vĩ · iCare · Meci · S.P.I · Nam Dũng · Việt Thái; doanh số chưa có mã chào ⇒ SL HSMT × giá bán TB MMH → NPP theo nhóm SP `botNpp op=est`, không quy đổi được ⇒ "chưa đủ dữ liệu");
   kết quả = trả lời cùng luồng: nhà thầu trúng, NPP MMH trúng / trượt + lý do, doanh số MMH thực tế (= ước tính lúc mở thầu của các phần trúng, lưu `mo.lots`).
+- **30/11/2026 — Tổng hợp tuần gói có thể có sản phẩm MANI (tender-info `MMH_WatchWeekly.gs` ▸ `botWeek`, `tools/notify/tender_weekly.py`, workflow **Thầu — tổng hợp tuần gói có sản phẩm MANI**, người dùng yêu cầu)**:
+  lưới an toàn KHÔNG phụ thuộc bấm theo dõi — thứ Sáu 17:07 (bù 19:37) 1 email từ mmh.notify: MỌI gói Kế hoạch LCNT / Mời thầu đăng thứ Bảy → thứ Sáu khớp QUY TẮC hoặc TỪ KHOÁ sản phẩm MMH (tên gói / dự toán + HSMT đã đọc chữ),
+  tách Nha khoa · Nhãn khoa · Ngoại khoa ▸ loại sản phẩm (WTQ_GROUPS), ghi khớp ở đâu + mức (quy tắc / từ khoá); chủ đầu tư: **Khách hàng MANI** (khớp khách CRM có PIC — TÊN CHUNG · ĐỐI CHIẾU) · **Đã trúng thầu MANI** (Thông tin thầu MANI ① / ② NPP trúng + file thầu NPP Win + KQTT hãng MANI, `wins` do GitHub gửi) · **Chủ đầu tư mới**;
+  + "Gói vật tư của khách hàng MANI chưa đọc được HSMT" (tên không có từ khoá). File Excel đầy đủ đính kèm. To Viet · Vinh · Phuong · Viet Ha · Khang, CC Tuyen · Nguyen Ha · Giang (Script Property `WTW_TO` {"to":[],"cc":[]});
+  đã gửi tuần ⇒ `WTW_SENT_<thứ Sáu>`. Chạy tay: mode test (ô to) / dry (artifact) / live.

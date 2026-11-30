@@ -1,0 +1,39 @@
+name: Thầu — tổng hợp tuần gói có sản phẩm MANI
+# 30/11/2026 (người dùng yêu cầu): chiều thứ Sáu, 1 email tổng hợp MỌI gói kế hoạch LCNT / mời thầu đăng trong tuần (thứ Bảy → thứ Sáu)
+# có thể có sản phẩm MANI — tách Nha khoa · Nhãn khoa · Ngoại khoa + loại sản phẩm, chủ đầu tư: Khách hàng MANI · Đã trúng thầu MANI · Chủ đầu tư mới.
+# Dữ liệu: tender-info ▸ botWeek (MMH_WatchWeekly.gs). Gửi bằng mmh.notify (secret NOTIFY_SMTP_PASS). tools/notify/tender_weekly.py
+on:
+  schedule:
+    - cron: '7 10 * * 5'     # thứ Sáu 17:07 giờ Việt Nam
+    - cron: '37 12 * * 5'    # chạy bù 19:37 (tuần đã gửi ⇒ bỏ qua)
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file (artifact) · live = gửi thật', default: 'test', type: choice, options: [test, dry, live] }
+      to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
+      from_day: { description: 'Từ ngày yyyy-mm-dd (trống = thứ Bảy tuần này)', default: '' }
+      to_day: { description: 'Đến ngày yyyy-mm-dd (trống = thứ Sáu)', default: '' }
+      force: { description: 'Gửi lại tuần đã gửi', type: boolean, default: false }
+concurrency: { group: tender-weekly, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      TW_MODE: ${{ inputs.mode || 'live' }}
+      TW_TEST_TO: ${{ inputs.to || 'Giang' }}
+      TW_FROM: ${{ inputs.from_day }}
+      TW_TO: ${{ inputs.to_day }}
+      TW_FORCE: ${{ inputs.force && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q openpyxl
+      - run: python3 tools/notify/tender_weekly.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tender-weekly, path: weekly-out/, retention-days: 14, if-no-files-found: ignore }
