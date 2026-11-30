@@ -1,5 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════════════════
-   MMH — THAILAND DENTAL · EVENT REPORT — EVENT BACKEND  v1.1 (09/11/2026 — v1.1: budget / ROI / follow-up, EV_Roi.gs)
+   MMH — THAILAND DENTAL · EVENT REPORT — EVENT BACKEND  v1.2 (30/11/2026)
+   v1.1 (09/11/2026): budget / ROI / follow-up, EV_Roi.gs.
+   v1.2 (30/11/2026): new layout of the file ("2. Thailand - Marketing Online and offline report FY68"): sheet "T&E REPORT"
+     (B FY · C PIC (KPI) · D No · E KPI Event Type · F Event Name … V Actual Participant · W..AB budget · AC Note · AD Next follow up ·
+     AE Follow-up log) and "T&E Participant" (E No. … P PIC SALES). evMap_ finds the sheets + columns by header name; the old
+     layout below still works. New event ⇒ "KPI Event Type" proposed from Type of event + KOL/ PIC (evKpiTypeOf_).
    File: "2. Thailand - Dental Event Report FY67"  (12GnjS0…)
    Same API as the Thailand Surgical event backend (thai-mkt), used by the CRM app (Thailand Dental team):
      · tab "Event"            → list / add / edit / delete rows of sheet REPORT_EVENT
@@ -36,6 +41,13 @@ var EV_CFG = {
   EDITORS: ['Dao', 'Yong', 'Man', 'Sui', 'Nguyen Ha', 'Tuyen', 'Hoa', 'Giang'],
   /* PIC-KPI (column A): the team members; a new event created by one of them gets his / her name */
   KPI_PICS: ['Sui', 'Man', 'Yong'],
+  /* v1.2 (30/11/2026) — new layout of the file ("2. Thailand - Marketing Online and offline report FY68"):
+     REPORT_EVENT ⇒ "T&E REPORT", CUSTOMER LIST ⇒ "T&E Participant". Columns are found by the header names (evMap_);
+     the first name found in the list is used. */
+  EVENT_NAMES: ['T&E REPORT', 'REPORT_EVENT'],
+  CUST_NAMES: ['T&E Participant', 'CUSTOMER LIST'],
+  /* people of the team: KOL/ PIC naming one of them = event led by MMH (used to propose "KPI Event Type") */
+  MMH_PEOPLE: ['Man', 'Sui', 'Yong', 'Dao', 'Owen', 'Miew', 'Thai team'],
   /* Master name columns of this file */
   M_TYPES: 'AC2:AC40', M_PLAN: 'AI2:AI20', M_ACTION: 'AJ2:AJ20', M_PROV: 'AP2:AQ200', M_PROV_C: 42,
   REVIEW_TEMPLATE: '- Objective: \n- Target audience: \n- Expected outcome:\n- Actual Attendees:\n- Activities summary:\n- Customer feedback: \n- Sales impact:\n- Next action: ',
@@ -43,7 +55,59 @@ var EV_CFG = {
 };
 /* REPORT_EVENT columns (1 = A) */
 var EVC = { picKpi:1, no:2, name:3, month:4, date:5, type:6, product:7, segment:8, topic:9, kol:10, partner:11,
-            place:12, area:13, plan:14, action:15, link:16, review:17, target:18, actual:19, NC:19 };
+            place:12, area:13, plan:14, action:15, link:16, review:17, target:18, actual:19, NC:19, kpiType:0, globalNo:false };
+/* CUSTOMER LIST / T&E Participant: column of "No." (the 12 columns No. · Name · Tel · Address · Province · Region · Email ·
+   Workplace · Event name · Event FY · Event feedback detail · PIC SALES follow it in this order) */
+var EVP = { base: 3 };
+
+/* v1.2 — find the sheets + columns by header name (row 3 of the event sheet, row 2 of the participant sheet).
+   Old layout (REPORT_EVENT, column A = PIC-KPI) keeps the fixed numbers above when a header is not found. */
+var EV_MAPPED_ = false;
+function evNk_(v){ return evStr_(v).toLowerCase().replace(/\s+/g, ' ').trim(); }
+function evFirstSheet_(names){ var ss = evSS_(); for(var i = 0; i < names.length; i++){ var s = ss.getSheetByName(names[i]); if(s) return names[i]; } return names[0]; }
+function evMap_(){
+  if(EV_MAPPED_) return; EV_MAPPED_ = true;
+  EV_CFG.EVENT = evFirstSheet_(EV_CFG.EVENT_NAMES);
+  EV_CFG.CUST = evFirstSheet_(EV_CFG.CUST_NAMES);
+  var s = evSS_().getSheetByName(EV_CFG.EVENT);
+  if(s){
+    var lc = Math.min(s.getLastColumn(), 60), H = lc ? s.getRange(3, 1, 1, lc).getValues()[0].map(evNk_) : [];
+    var f = function(re){ for(var i = 0; i < H.length; i++) if(re.test(H[i])) return i + 1; return 0; };
+    var M = { picKpi: f(/^pic[\s\-_(]*kpi/), no: f(/^no\.?$/), kpiType: f(/^kpi event type/), name: f(/^event name/), month: f(/^month/),
+              date: f(/^date$/), type: f(/^type of event/), product: f(/^target product/), segment: f(/^segment/), topic: f(/^topic/),
+              kol: f(/^kol/), partner: f(/^partner/), place: f(/^place/), area: f(/^area/), plan: f(/^plan status/), action: f(/^action status/),
+              link: f(/^detail event folder/), review: f(/^event review/), target: f(/^target participant/), actual: f(/^actual participant/) };
+    var need = ['name', 'month', 'date', 'type', 'topic', 'kol', 'plan', 'action', 'target', 'actual'];
+    if(need.every(function(k){ return M[k]; })){
+      Object.keys(M).forEach(function(k){ if(M[k] || k === 'kpiType') EVC[k] = M[k]; });
+      EVC.NC = 0; Object.keys(M).forEach(function(k){ if(M[k] > EVC.NC) EVC.NC = M[k]; });
+      EVC.globalNo = !!f(/^fy$/);                  /* new file: "No" runs over every FY */
+      var ex = f(/^expenses/);                     /* budget block: Expenses · Revenue · P/L (estimated, actual) · Note · Next follow up · Follow-up log */
+      if(ex){ EVR.T = ex; EVR.LOG_COL = ex + 8; }
+    }
+  }
+  var c = evSS_().getSheetByName(EV_CFG.CUST);
+  if(c){
+    var cl = Math.min(c.getLastColumn(), 40), CH = cl ? c.getRange(2, 1, 1, cl).getValues()[0].map(evNk_) : [];
+    for(var j = 0; j < CH.length; j++){ if(/^no\.?$/.test(CH[j]) && /^name/.test(CH[j + 1] || '')){ EVP.base = j + 1; break; } }
+  }
+}
+/* "KPI Event Type (FY68 definition)" proposed for a new event when the app does not send one (4B. Event Definitions) */
+function evKpiTypeOf_(type, kol){
+  var t = evNk_(type), k = evNk_(kol);
+  if(/exhibit|booth/.test(t)) return 'Exhibition';
+  var mmh = /^mmh([\s_\-.:]|$)/.test(k) || EV_CFG.MMH_PEOPLE.some(function(n){ return new RegExp('(^|[^a-z])' + n.toLowerCase() + '([^a-z]|$)').test(k); });
+  if(mmh && !/^dr\.?\s/.test(k)){
+    if(/present/.test(t)) return 'T&E by MMH – Product Presentation';
+    if(/train/.test(t)) return 'T&E by MMH – Customer Training';
+    if(/case/.test(t)) return 'T&E by MMH – Case Demonstration / Discussion';
+    return 'T&E by MMH – Product Demonstration';
+  }
+  if(/webinar/.test(t)) return 'T&E by KOLs – Webinar';
+  if(/seminar/.test(t)) return 'T&E by KOLs – Seminar';
+  if(/wet/.test(t)) return 'T&E by KOLs – Wet Lab';
+  return 'T&E by KOLs – Workshop';
+}
 
 /* ══════════════ ROUTER ══════════════ */
 function doGet(e){ return evHandle_(e, 'GET'); }
@@ -65,8 +129,9 @@ function evHandle_(e, method){
 }
 function evRoute_(p){
   var a = String(p.action || '');
+  evMap_();
   switch(a){
-    case 'ping':      return { ok:true, app:'thai-dental-event', ver:'1.1', sheet: evSS_().getName() };
+    case 'ping':      return { ok:true, app:'thai-dental-event', ver:'1.2', sheet: evSS_().getName(), event: EV_CFG.EVENT, cust: EV_CFG.CUST };
     case 'list':      return evList_(p);
     case 'customers': return evCustomers_(p);
     case 'kpiDiag':   return evKpiDiag_(p);   /* read only — C16-00 check (EV_KpiDiag.gs) */
@@ -173,7 +238,8 @@ function evRows_(){
       topic: evStr_(r[EVC.topic - 1]), kol: evStr_(r[EVC.kol - 1]), partner: evStr_(r[EVC.partner - 1]),
       place: evStr_(r[EVC.place - 1]), area: evStr_(r[EVC.area - 1]).replace(/^-$/, ''),
       plan: evStr_(r[EVC.plan - 1]), action: evStr_(r[EVC.action - 1]), link: evStr_(r[EVC.link - 1]),
-      review: evStr_(r[EVC.review - 1]), target: evNum_(r[EVC.target - 1]), actual: evNum_(r[EVC.actual - 1])
+      review: evStr_(r[EVC.review - 1]), target: evNum_(r[EVC.target - 1]), actual: evNum_(r[EVC.actual - 1]),
+      kpiType: EVC.kpiType ? evStr_(r[EVC.kpiType - 1]) : ''
     });
   }
   /* T..AB budget · revenue · P/L · note · next follow up · follow-up log (EV_Roi.gs) */
@@ -217,7 +283,7 @@ function evList_(p){
 function evCustomers_(p){
   var s = evSheet_(EV_CFG.CUST), last = s.getLastRow(), out = [], F = EV_CFG.CUST_FIRST;
   if(last < F) return { ok:true, rows:[] };
-  var V = s.getRange(F, 3, last - F + 1, 12).getValues();   // C..N
+  var V = s.getRange(F, EVP.base, last - F + 1, 12).getValues();   // No. … PIC SALES
   V.forEach(function(r, i){
     var name = evStr_(r[1]); if(!name) return;
     out.push({ row: F + i, no: evNum_(r[0]), name: name, tel: evStr_(r[2]), address: evStr_(r[3]), province: evStr_(r[4]),
@@ -230,7 +296,7 @@ function evCustomers_(p){
 /* ══════════════ WRITE ══════════════ */
 function evClean_(ev){
   var o = {};
-  ['picKpi','start','end','type','product','segment','topic','kol','partner','place','plan','action','link','review'].forEach(function(k){ o[k] = evStr_(ev[k]); });
+  ['picKpi','kpiType','start','end','type','product','segment','topic','kol','partner','place','plan','action','link','review'].forEach(function(k){ o[k] = evStr_(ev[k]); });
   o.target = evStr_(ev.target) === '' ? '' : Number(ev.target);
   if(o.target !== '' && !isFinite(o.target)) o.target = '';
   if(!/^\d{4}-\d{2}-\d{2}$/.test(o.start)) throw new Error('Start date is required.');
@@ -261,16 +327,19 @@ function evSave_(p){
     if(!o.plan) o.plan = 'Not yet fixed';
     if(!o.action) o.action = 'As planned';
     s.getRange(row, EVC.no).setValue(evNextNo_(s, row, evFy_(month)));
+    if(EVC.kpiType && !o.kpiType) o.kpiType = evKpiTypeOf_(o.type, o.kol);
     if(!o.picKpi && EV_CFG.KPI_PICS.indexOf(pic) >= 0) o.picKpi = pic;
   }
   /* A  PIC-KPI: only when the app sends it (or a new event of a team member) — an existing value is never cleared */
   if(o.picKpi) s.getRange(row, EVC.picKpi).setValue(o.picKpi);
+  /* v1.2 — "KPI Event Type": sent by the app, or proposed for a new event (an existing value is never cleared) */
+  if(EVC.kpiType && o.kpiType) s.getRange(row, EVC.kpiType).setValue(o.kpiType);
   var dateCell = evDateCell_(o.start, o.end);
   var dc = s.getRange(row, EVC.date);
   if(typeof dateCell === 'string') dc.setNumberFormat('@'); else dc.setNumberFormat('0');
-  /* D..L (no formula inside) */
+  /* Month … Place (no formula inside) */
   s.getRange(row, EVC.month, 1, 9).setValues([[month, dateCell, o.type, o.product, o.segment, o.topic, o.kol, o.partner, o.place]]);
-  /* N..R */
+  /* Plan status … Target Participant */
   s.getRange(row, EVC.plan, 1, 5).setValues([[o.plan, o.action, o.link, o.review, o.target]]);
   /* Z note · AA next follow up · numbers of T U W X typed in the app (EV_Roi.gs, never over a formula) */
   if(typeof evRoiSave_ === 'function') evRoiSave_(s, row, ev);
@@ -295,6 +364,11 @@ function evNewRow_(s){
     s.getRange(src, 1, 1, EVC.NC).copyTo(s.getRange(row, 1, 1, EVC.NC), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
     s.getRange(src, 1, 1, EVC.NC).copyTo(s.getRange(row, 1, 1, EVC.NC), SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
   }
+  /* v1.2 — every other formula column of the row above (e.g. B "FY" of the new file) */
+  if(src !== row){
+    var FR = s.getRange(src, 1, 1, EVC.NC).getFormulasR1C1()[0], TF = s.getRange(row, 1, 1, EVC.NC).getFormulas()[0];
+    FR.forEach(function(fm, j){ var c = j + 1; if(!fm || TF[j] || [EVC.name, EVC.area, EVC.actual].indexOf(c) >= 0) return; s.getRange(row, c).setFormulaR1C1(fm); });
+  }
   [EVC.name, EVC.area, EVC.actual].forEach(function(c){
     var cell = s.getRange(row, c);
     if(cell.getFormula()) return;
@@ -308,14 +382,14 @@ function evNewRow_(s){
 }
 function evNextNo_(s, row, fy){
   var mx = 0;
-  evRows_().forEach(function(r){ if(r.row !== row && r.fy === fy && typeof r.no === 'number' && r.no > mx) mx = r.no; });
+  evRows_().forEach(function(r){ if(r.row !== row && (EVC.globalNo || r.fy === fy) && typeof r.no === 'number' && r.no > mx) mx = r.no; });
   return mx + 1;
 }
 function evRenameCustomers_(oldName, newName){
   var s = evSS_().getSheetByName(EV_CFG.CUST); if(!s) return 0;
   var F = EV_CFG.CUST_FIRST, last = s.getLastRow(); if(last < F) return 0;
-  var rg = s.getRange(F, 11, last - F + 1, 1), V = rg.getValues(), n = 0;
-  for(var i = 0; i < V.length; i++){ if(evStr_(V[i][0]) === oldName){ s.getRange(F + i, 11).setValue(newName); n++; } }
+  var ce = EVP.base + 8, rg = s.getRange(F, ce, last - F + 1, 1), V = rg.getValues(), n = 0;
+  for(var i = 0; i < V.length; i++){ if(evStr_(V[i][0]) === oldName){ s.getRange(F + i, ce).setValue(newName); n++; } }
   return n;
 }
 function evDelete_(p){
@@ -330,7 +404,7 @@ function evDelete_(p){
   var fy = evFy_(evStr_(cur[EVC.month - 1]).replace(/\.0+$/, '') || evParseDate_(typeof cur[EVC.date - 1] === 'number' ? String(cur[EVC.date - 1]) : cur[EVC.date - 1]).start);
   /* renumber the later events of the same FY */
   if(typeof no === 'number'){
-    evRows_().forEach(function(r){ if(r.row > row && r.fy === fy && typeof r.no === 'number' && r.no > no) s.getRange(r.row, EVC.no).setValue(r.no - 1); });
+    evRows_().forEach(function(r){ if(r.row > row && (EVC.globalNo || r.fy === fy) && typeof r.no === 'number' && r.no > no) s.getRange(r.row, EVC.no).setValue(r.no - 1); });
   }
   s.deleteRow(row);
   evLog_(pic, 'delete', row, name, JSON.stringify(cur.map(function(x){ return x instanceof Date ? evIso_(x) : x; })).slice(0, 800));
@@ -339,6 +413,7 @@ function evDelete_(p){
 
 /* run once from the editor: checks access and creates the hidden log sheet */
 function evSetup(){
+  evMap_();
   var r = evList_({});
   evLog_('setup', 'setup', '', '', r.rows.length + ' events');
   var msg = 'Event backend OK · ' + r.rows.length + ' events · ' + evCustomers_({}).rows.length + ' customers. The web app (deployed from GitHub) can now read this file.';

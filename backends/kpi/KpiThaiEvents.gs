@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH KPI FY68  ·  KpiThaiEvents.gs                              v1.3 (30/11/2026)
+   MMH KPI FY68  ·  KpiThaiEvents.gs                              v1.4 (30/11/2026)
    NGUỒN 9 · SỰ KIỆN THÁI LAN — đọc thẳng sheet REPORT_EVENT của 2 file sự kiện nhóm Thái
    (thay "KPI Hub" cũ: code đếm sự kiện Thái không còn trong project ⇒ C11 / C13 trống từ đầu FY68).
    ────────────────────────────────────────────────────────────────────
@@ -25,9 +25,24 @@
      sự kiện Dental (backend thai-dental-mkt ▸ EV_Content.gs tạo sheet): dòng Status = Published + có link (http…), theo tháng của Date posted,
      ngày ≤ hôm nay; MỌI loại nội dung (KSC_THEV.CONTENT.SCOPE = 'all'; 'product' = chỉ Content type = Product). Chỉ ghi từ tháng đầu tiên
      có dòng trong sheet (sheet trống ⇒ không ghi, giữ ô nhập tay).
+   v1.4 (30/11/2026 — người dùng gửi bố cục mới của file Dental "2. Thailand - Marketing Online and offline report FY68"):
+     · Sự kiện đọc sheet "T&E REPORT" (ưu tiên, rồi REPORT_EVENT). Có cột "KPI Event Type (FY68 definition)" ⇒ phân loại theo cột đó
+       (Exhibition ⇒ triển lãm · "T&E by MMH …" ⇒ MMH dẫn · "T&E by KOLs …" ⇒ KOL); ô trống ⇒ như cũ (Type of event + KOL/PIC).
+       KOL/PIC = tên thành viên nhóm (Man, Sui, Yong… — KSC_THEV.MMH_PEOPLE) cũng là MMH dẫn (trước chỉ nhận "MMH …").
+     · C11-02 (Man): sự kiện MMH dẫn + MỌI sự kiện có KOL/PIC là "Man" (kể cả triển lãm: Man giới thiệu sản phẩm ở sự kiện đó —
+       người dùng yêu cầu 30/11/2026) + buổi PRODUCT PRESENTATION của CRM như v1.1.
+     · C16-00: cột Actual Participant của T&E REPORT (= số khách ở sheet "T&E Participant" có Checked customer, công thức của file).
+     · Dòng trùng (cùng Date + KPI Event Type + Target product, Action Status được tính) ⇒ tính 1 lần (kscThevRead_).
+     · C17-07: sheet "ONLINE REPORT" (tiêu đề dòng 5, dữ liệu từ dòng 7) — dòng có Actual on-air (ngày ≤ hôm nay), Content Type = Product
+       (đúng logic "PRODUCT POSTS PUBLISHED (KPI C17-07)" của file), theo tháng của Actual on-air. Đổi phạm vi: Script Property
+       KSC_THD_C1707 = all (mọi loại bài) | product. Bật lại đếm tự động (CONTENT.ON = true). Sheet ONLINE CONTENT cũ vẫn đọc được.
    ════════════════════════════════════════════════════════════════════ */
 var KSC_THEV = {
   SHEET     : 'REPORT_EVENT',
+  SHEETS    : ['T&E REPORT', 'REPORT_EVENT'],
+  /* tên thành viên MMH Thái: KOL/PIC là 1 trong các tên này ⇒ MMH dẫn (so nguyên từ) */
+  MMH_PEOPLE: ['man', 'sui', 'yong', 'dao', 'owen', 'miew'],
+  MAN_RE    : /(^|[^a-z])man([^a-z]|$)/,
   OK_STATUS : ['as planned', 'additional', 'change schedule'],
   EXHIBIT_RE: /exhibit|booth/,
   MMH_RE    : /^mmh([\s_\-.:]|$)/,
@@ -41,7 +56,7 @@ var KSC_THEV = {
     'C11-01' : ['th_surg', function (e) { return e.kind === 'mmh'; }],
     'C11-01a': ['th_surg', function (e) { return e.kind === 'mmh' && /manipler/.test(e.prodKey); }],
     'C14-00' : ['th_dent', function (e) { return true; }, { pres: true }],
-    'C11-02' : ['th_dent', function (e) { return e.kind === 'mmh'; }, { pres: true }],
+    'C11-02' : ['th_dent', function (e) { return e.kind === 'mmh' || e.man; }, { pres: true }],
     'C16-00' : ['th_dent', function (e) { return true; }, { sum: 'pp' }],
     'C17-07' : ['th_dent', null, { content: true }]
   },
@@ -50,12 +65,12 @@ var KSC_THEV = {
     'C11-01' : 'Số sự kiện Surgical Thái do thành viên MMH dẫn (cột KOL/PIC = "MMH …", không phải triển lãm) · REPORT_EVENT theo Month · Action Status = As planned / Additional / Change schedule.',
     'C11-01a': 'Như C11-01, chỉ sự kiện có Target product chứa Manipler.',
     'C14-00' : 'Số sự kiện Dental Thái (KOL dẫn, MMH dẫn và triển lãm) · REPORT_EVENT theo Month · Action Status = As planned / Additional / Change schedule · cộng các buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0) không trùng ngày với sự kiện nào của file sự kiện.',
-    'C11-02' : 'Buổi giới thiệu sản phẩm / demo / case demo do thành viên MMH dẫn: sự kiện Dental Thái có KOL/PIC = "MMH …" (không phải triển lãm, Action Status = As planned / Additional / Change schedule) + buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0, ngày ≤ hôm nay) không trùng ngày với sự kiện của file sự kiện · theo tháng.',
-    'C16-00' : 'Số người tham dự sự kiện T&E Dental Thái = tổng cột Actual Participant của các sự kiện được tính (REPORT_EVENT theo Month, Action Status = As planned / Additional / Change schedule) · rule tạm, chờ xác nhận chi tiết.',
-    'C17-07' : 'Số nội dung đăng online của Dental Thái = số dòng ở sheet ONLINE CONTENT (file sự kiện Dental) có Status = Published và có link, theo tháng của Date posted (ngày ≤ hôm nay) · mọi loại nội dung (Sui đề xuất, đã thống nhất với Owen san 26/11/2026).'
+    'C11-02' : 'Buổi giới thiệu sản phẩm / demo / case demo do thành viên MMH dẫn: sự kiện T&E REPORT có KPI Event Type = "T&E by MMH …" (hoặc KOL/PIC là thành viên MMH) + mọi sự kiện có KOL/PIC là Man (kể cả triển lãm — Man giới thiệu sản phẩm) · Action Status = As planned / Additional / Change schedule · cộng buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0, ngày ≤ hôm nay) không trùng ngày với sự kiện của file sự kiện · theo Month.',
+    'C16-00' : 'Số người tham dự sự kiện T&E Dental Thái = tổng cột Actual Participant (T&E REPORT — số khách ở sheet T&E Participant đã có Checked customer) của các sự kiện được tính (theo Month, Action Status = As planned / Additional / Change schedule).',
+    'C17-07' : 'Số bài đăng online của Dental Thái = số dòng ở sheet ONLINE REPORT có Actual on-air (ngày ≤ hôm nay) và Content Type = Product, theo tháng của Actual on-air (logic "PRODUCT POSTS PUBLISHED (KPI C17-07)" của file).'
   },
   /* v1.2 — sheet ONLINE CONTENT của file sự kiện Dental (EV_Content.gs của thai-dental-mkt) */
-  CONTENT: { sheet: 'ONLINE CONTENT', SCOPE: 'all', ON: false },   /* ON: false (27/11/2026) — nguồn / rule đếm C17-07 chờ người dùng chốt */
+  CONTENT: { sheet: 'ONLINE CONTENT', SHEETS: ['ONLINE REPORT', 'ONLINE CONTENT'], SCOPE: 'product', ON: true },   /* v1.4 — ONLINE REPORT, Product (Script Property KSC_THD_C1707 đổi phạm vi) */
   /* v1.1 — buổi PRODUCT PRESENTATION của CRM Dental Thái (cột cố định B…M: No · Account · PIC · Province · Area · FY · Month · Day · Folder · Review · Target · Actual) */
   PRES: { team: 'thaid', sheet: 'PRODUCT PRESENTATION', row0: 4, col0: 2, n: 12 }
 };
@@ -99,33 +114,50 @@ function kscThevPresOnly_(pres, events) {
 }
 /* v1.2 — bài đăng online (sheet ONLINE CONTENT): Published + link, ngày ≤ hôm nay */
 function kscThevContent_(ss) {
-  var C = KSC_THEV.CONTENT, sh = ss.getSheetByName(C.sheet), today = Utilities.formatDate(new Date(), KSC.TZ, 'yyyy-MM-dd');
-  if (!sh) return { err: 'file chưa có sheet "' + C.sheet + '"', rows: [], all: [] };
+  var C = KSC_THEV.CONTENT, sh = null, today = Utilities.formatDate(new Date(), KSC.TZ, 'yyyy-MM-dd'), scope = C.SCOPE;
+  try { var sp = String(PropertiesService.getScriptProperties().getProperty('KSC_THD_C1707') || '').toLowerCase(); if (sp === 'all' || sp === 'product') scope = sp; } catch (e) {}
+  (C.SHEETS || [C.sheet]).forEach(function (n) { if (!sh) sh = ss.getSheetByName(n); });
+  if (!sh) return { err: 'file chưa có sheet "' + (C.SHEETS || [C.sheet]).join('" / "') + '"', rows: [], all: [] };
   var lr = sh.getLastRow(); if (lr < 2) return { rows: [], all: [], sheet: sh };
-  var V = sh.getRange(1, 1, lr, Math.min(Math.max(sh.getLastColumn(), 9), 20)).getValues(), hr = -1, H = {};
-  for (var i = 0; i < Math.min(6, V.length) && hr < 0; i++) {
+  var V = sh.getRange(1, 1, lr, Math.min(Math.max(sh.getLastColumn(), 9), 30)).getValues(), hr = -1, H = {};
+  for (var i = 0; i < Math.min(8, V.length) && hr < 0; i++) {
     var h = V[i].map(kscNorm_);
-    if (h.indexOf('date posted') >= 0 && h.indexOf('link') >= 0) { hr = i; h.forEach(function (x, k) { if (x && H[x] == null) H[x] = k; }); }
+    var oldH = h.indexOf('date posted') >= 0 && h.indexOf('link') >= 0, newH = h.indexOf('actual on-air') >= 0 && h.indexOf('content type') >= 0;
+    if (oldH || newH) { hr = i; h.forEach(function (x, k) { if (x && H[x] == null) H[x] = k; }); }
   }
-  if (hr < 0) return { err: 'sheet "' + C.sheet + '" không có dòng tiêu đề (Date posted, Link)', rows: [], all: [] };
+  if (hr < 0) return { err: 'sheet "' + sh.getName() + '" không có dòng tiêu đề (Actual on-air + Content Type, hoặc Date posted + Link)', rows: [], all: [] };
+  var isNew = H['actual on-air'] != null;
   function g(x, n) { return H[n] == null ? '' : x[H[n]]; }
   var all = [], rows = [];
   for (var r = hr + 1; r < V.length; r++) {
-    var x = V[r], d = g(x, 'date posted'), link = String(g(x, 'link') || '').trim(), title = String(g(x, 'title / topic') || '').trim();
-    if (!d && !link && !title) continue;
+    var x = V[r], d = isNew ? g(x, 'actual on-air') : g(x, 'date posted'), link = String(g(x, isNew ? 'post link' : 'link') || '').trim(),
+        title = String(isNew ? (g(x, 'topic') || g(x, 'event (from t&e report) / campaign')) : g(x, 'title / topic') || '').trim(),
+        type = String(g(x, 'content type') || '').trim();
+    if (!d && !link && !title && !type) continue;
+    if (/^(auto|input|select)/i.test(String(g(x, 'content type') || '')) && !kscIsDate_(d)) continue;   /* dòng hướng dẫn */
     var day = kscThevDay_(d), ym = day ? Number(day.slice(0, 4) + day.slice(5, 7)) : 0;
-    var o = { row: r + 1, ym: ym, day: day, title: title, link: link, channel: String(g(x, 'channel') || '').trim(),
-              type: String(g(x, 'content type') || '').trim(), status: kscNorm_(g(x, 'status')) };
+    var st = kscNorm_(g(x, isNew ? 'status (auto)' : 'status'));
+    var o = { row: r + 1, ym: ym, day: day, title: title, link: link, channel: String(g(x, isNew ? 'page' : 'channel') || '').trim(),
+              type: type, status: st };
     all.push(o);
-    if (!ym || day > today || o.status !== 'published' || !/^https?:\/\//i.test(link)) continue;
-    if (C.SCOPE === 'product' && kscNorm_(o.type) !== 'product') continue;
+    if (!ym || day > today) continue;
+    if (isNew) { if (/^(overdue|scheduled|date tbc)$/.test(st)) continue; }                   /* có Actual on-air = đã đăng */
+    else if (st !== 'published' || !/^https?:\/\//i.test(link)) continue;
+    if (scope === 'product' && kscNorm_(type) !== 'product') continue;
     rows.push(o);
   }
-  return { rows: rows, all: all, sheet: sh };
+  return { rows: rows, all: all, sheet: sh, scope: scope };
 }
-function kscThevKind_(typeKey, kolKey) {
+function kscThevKind_(typeKey, kolKey, kpiKey) {
+  /* v1.4 — cột "KPI Event Type (FY68 definition)" (4B. Event Definitions) quyết định khi có */
+  if (kpiKey) {
+    if (/^exhibit/.test(kpiKey)) return 'exh';
+    if (/^t&e by mmh/.test(kpiKey)) return 'mmh';
+    if (/^t&e by kol/.test(kpiKey)) return 'kol';
+  }
   if (KSC_THEV.EXHIBIT_RE.test(typeKey)) return 'exh';
   if (KSC_THEV.MMH_RE.test(kolKey)) return 'mmh';
+  if (!/^dr\.?\s?/.test(kolKey) && KSC_THEV.MMH_PEOPLE.some(function (n) { return new RegExp('(^|[^a-z])' + n + '([^a-z]|$)').test(kolKey); })) return 'mmh';
   return 'kol';
 }
 /* đọc REPORT_EVENT: mọi dòng có Month, kèm loại + có được tính không */
@@ -133,7 +165,7 @@ function kscThevKind_(typeKey, kolKey) {
    sheet REPORT_EVENT) ⇒ C11-02 / C14-00 / C16-00 đứng từ 17/11. Tìm sheet theo tên REPORT_EVENT, không có thì sheet có dòng tiêu đề
    (10 dòng đầu) gồm Month + Type of event + KOL/PIC + Action Status (ưu tiên tên có "report" / "event", không lấy "plan"). */
 function kscThevSheet_(ss) {
-  var sh = ss.getSheetByName(KSC_THEV.SHEET); if (sh) return sh;
+  for (var q = 0; q < KSC_THEV.SHEETS.length; q++) { var s0 = ss.getSheetByName(KSC_THEV.SHEETS[q]); if (s0) return s0; }
   var best = null, bs = -1;
   ss.getSheets().forEach(function (s) {
     var n = kscNorm_(s.getName()), lr = Math.min(s.getLastRow(), 10), lc = Math.min(s.getLastColumn(), 40);
@@ -159,18 +191,31 @@ function kscThevRead_(ss) {
   if (hr < 0) return { err: 'Sheet ' + KSC_THEV.SHEET + ' không có dòng tiêu đề (Month, Type of event)' };
   function col(re) { var k = null; Object.keys(C).forEach(function (x) { if (k == null && re.test(x)) k = C[x]; }); return k; }
   var cM = C['month'], cD = col(/^date$/), cN = col(/^event name/), cT = col(/^type of event/), cP = col(/^target product/),
-      cK = col(/^kol/), cS = col(/^action status/), cL = col(/^detail event folder/), cPp = col(/^actual participant/);
+      cK = col(/^kol/), cS = col(/^action status/), cL = col(/^detail event folder/), cPp = col(/^actual participant/), cE = col(/^kpi event type/);
   if ([cM, cT, cK, cS].some(function (x) { return x == null; })) return { err: 'Sheet ' + KSC_THEV.SHEET + ' thiếu cột (Month, Type of event, KOL/ PIC, Action Status)' };
   var rows = [];
   for (var r = hr + 1; r < lr; r++) {
     var x = V[r], ym = kscIsDate_(x[cM]) ? kscYm_(x[cM]) : kscYm_(null, x[cM]); if (!ym) continue;
     var name = cN == null ? '' : String(x[cN] || '').trim(), type = String(x[cT] || '').trim(), kol = String(x[cK] || '').trim();
     if (!name && !type && !kol) continue;
-    var st = String(x[cS] || '').trim(), typeKey = kscNorm_(type), kolKey = kscNorm_(kol);
+    var st = String(x[cS] || '').trim(), typeKey = kscNorm_(type), kolKey = kscNorm_(kol), kpiKey = cE == null ? '' : kscNorm_(x[cE]);
     rows.push({ row: r + 1, ym: ym, date: cD == null ? '' : x[cD], name: name, type: type, kol: kol, status: st,
       prodKey: cP == null ? '' : kscNorm_(x[cP]), link: cL == null ? '' : String(x[cL] || '').trim(), pp: cPp == null ? 0 : (kscNum_(x[cPp]) || 0),
-      kind: kscThevKind_(typeKey, kolKey), counted: KSC_THEV.OK_STATUS.indexOf(kscNorm_(st)) >= 0 });
+      kind: kscThevKind_(typeKey, kolKey, kpiKey), kpiType: cE == null ? '' : String(x[cE] || '').trim(),
+      man: KSC_THEV.MAN_RE.test(kolKey), counted: KSC_THEV.OK_STATUS.indexOf(kscNorm_(st)) >= 0 });
   }
+  /* v1.4 — cùng 1 sự kiện nhập 2 dòng (cùng ô Date + KPI Event Type / Type of event + Target product) ⇒ chỉ tính 1 lần,
+     giữ dòng có Actual Participant lớn hơn (vd. triển lãm Lào 20261106-07: No 65 "Man" và No 72 "MMH Man") */
+  var seen = {};
+  rows.forEach(function (e) {
+    if (!e.counted) return;
+    var k = String(e.date instanceof Date ? kscThevDay_(e.date) : e.date).replace(/\s+/g, '') + '|' + (kscNorm_(e.kpiType) || kscNorm_(e.type)) + '|' + e.prodKey;
+    var o = seen[k];
+    if (!o) { seen[k] = e; return; }
+    var drop = (e.pp > o.pp) ? o : e; if (drop === o) seen[k] = e;
+    drop.counted = false; drop.dupOf = seen[k].row;
+    if (drop.man) seen[k].man = true;
+  });
   return { rows: rows, sheet: sh };
 }
 /* chạy 1 nguồn (th_surg / th_dent) */
@@ -183,7 +228,7 @@ function kscThev_(ctx, src, why) {
   try { out.url = kscUrl_(ss, X.sheet); } catch (eu) {}
   var codes = Object.keys(KSC_THEV.CODES).filter(function (c) { return KSC_THEV.CODES[c][0] === src && L.rows[c] != null && !((KSC_THEV.CODES[c][2] || {}).content && !KSC_THEV.CONTENT.ON); });
   var fyRows = X.rows.filter(function (r) { return L.months.indexOf(r.ym) >= 0; });
-  if (!fyRows.length) { out.status = 'error'; out.codes = []; out.msg = 'File "' + ss.getName() + '" ▸ ' + KSC_THEV.SHEET + ' chưa có sự kiện nào thuộc ' + L.fy + ' ⇒ chưa ghi số.'; return out; }
+  if (!fyRows.length) { out.status = 'error'; out.codes = []; out.msg = 'File "' + ss.getName() + '" ▸ ' + X.sheet.getName() + ' chưa có sự kiện nào thuộc ' + L.fy + ' ⇒ chưa ghi số.'; return out; }
   var months = L.months.filter(function (m) { return m <= ctx.curYm; }), data = {};
   /* v1.1 — Dental: buổi PRODUCT PRESENTATION của CRM (C11-02 · C14-00) */
   var PR = null, presOnly = [];
@@ -196,7 +241,7 @@ function kscThev_(ctx, src, why) {
   if (codes.some(function (c) { return (KSC_THEV.CODES[c][2] || {}).content; })) {
     try { CT = kscThevContent_(ss); } catch (eC) { CT = { err: String(eC && eC.message || eC), rows: [], all: [] }; }
     var ctAll = CT.all.filter(function (x) { return L.months.indexOf(x.ym) >= 0; }), ctFirst = ctAll.length ? Math.min.apply(null, ctAll.map(function (x) { return x.ym; })) : 0;
-    ctMsg = CT.err ? ' · ONLINE CONTENT: ⚠ ' + CT.err : ' · ONLINE CONTENT: ' + CT.rows.length + ' bài Published có link' + (ctFirst ? ' (ghi từ ' + ctFirst + ')' : ' — sheet trống, chưa ghi C17-07');
+    ctMsg = CT.err ? ' · bài đăng online: ⚠ ' + CT.err : ' · ' + CT.sheet.getName() + ': ' + CT.rows.length + ' bài đã đăng' + (CT.scope === 'product' ? ' (Content Type = Product)' : '') + (ctFirst ? ' (ghi từ ' + ctFirst + ')' : ' — sheet trống, chưa ghi C17-07');
   }
   codes.forEach(function (c) {
     var fn = KSC_THEV.CODES[c][1], o = KSC_THEV.CODES[c][2] || {}; data[c] = {};
@@ -218,14 +263,15 @@ function kscThev_(ctx, src, why) {
   });
   out.codes = codes;
   var st = kscWrite_(ctx, src, data, { why: why });
-  var skip = fyRows.filter(function (e) { return !e.counted && months.indexOf(e.ym) >= 0; }).length;
+  var skip = fyRows.filter(function (e) { return !e.counted && !e.dupOf && months.indexOf(e.ym) >= 0; }).length,
+      dups = fyRows.filter(function (e) { return e.dupOf && months.indexOf(e.ym) >= 0; });
   var last = months.slice(-2).map(function (m) {
     var ev = fyRows.filter(function (e) { return e.ym === m && e.counted; });
     var n = function (k) { return ev.filter(function (e) { return e.kind === k; }).length; };
     return m + ': ' + ev.length + ' sự kiện (KOL ' + n('kol') + ' · MMH ' + n('mmh') + ' · triển lãm ' + n('exh') + ')';
   }).join(' | ');
   var prMsg = PR ? ' · PRODUCT PRESENTATION: ' + (PR.err ? '⚠ ' + PR.err : (PR.rows || []).length + ' buổi đã diễn ra, ' + presOnly.length + ' buổi không trùng ngày sự kiện') : '';
-  return kscResult_(out, st, 'File "' + ss.getName() + '" · ' + fyRows.length + ' dòng ' + L.fy + ' · ' + last + (skip ? ' · ' + skip + ' dòng không tính (Action Status khác)' : '') + prMsg + ctMsg);
+  return kscResult_(out, st, 'File "' + ss.getName() + '" · ' + fyRows.length + ' dòng ' + L.fy + ' · ' + last + (skip ? ' · ' + skip + ' dòng không tính (Action Status khác)' : '') + (dups.length ? ' · ' + dups.length + ' dòng trùng chỉ tính 1 lần (dòng ' + dups.map(function (e) { return e.row + '=' + e.dupOf; }).join(', ') + ')' : '') + prMsg + ctMsg);
 }
 function kscThevSrcOf_(code) { var x = KSC_THEV.CODES[code]; return x ? x[0] : ''; }
 function kscThevRule_(code) { return KSC_THEV.RULES[code] || ''; }
@@ -234,14 +280,14 @@ function kscThevExplain_(code, X, R, reach, A) {
   var src = kscThevSrcOf_(code); if (!src) return [A != null ? A + ' sự kiện' + reach + '.' : 'Chưa có số trong kỳ.'];
   var ss, Y;
   try { ss = SpreadsheetApp.openById(kscThevId_(src)); Y = kscThevRead_(ss); } catch (e) { Y = { err: String(e && e.message || e) }; }
-  X.label = KSC_THEV.FILES[src].label; X.sheet = KSC_THEV.SHEET;
+  X.label = KSC_THEV.FILES[src].label; X.sheet = Y.sheet ? Y.sheet.getName() : KSC_THEV.SHEET;
   if (Y.err) return ['Chưa đọc được file sự kiện (' + Y.err + ').'];
   try { X.url = kscUrl_(ss, Y.sheet); } catch (eu) {}
   var fn = KSC_THEV.CODES[code][1], o = KSC_THEV.CODES[code][2] || {}, KIND = { kol: 'KOL', mmh: 'MMH', exh: 'triển lãm' };
   if (o.content) {
     var CT2; try { CT2 = kscThevContent_(ss); } catch (eC) { CT2 = { err: String(eC && eC.message || eC), rows: [] }; }
     if (CT2.err) return ['Chưa đọc được bài đăng online (' + CT2.err + ').'];
-    try { X.url = kscUrl_(ss, CT2.sheet); } catch (eu2) {} X.sheet = KSC_THEV.CONTENT.sheet;
+    try { X.url = kscUrl_(ss, CT2.sheet); } catch (eu2) {} X.sheet = CT2.sheet ? CT2.sheet.getName() : KSC_THEV.CONTENT.sheet;
     var po = CT2.rows.filter(function (x) { return R.eff.indexOf(x.ym) >= 0; }), lines = [(po.length ? po.length + ' bài đăng online' : 'Chưa có bài đăng online nào được tính') + reach + (po.length ? ':' : '.')];
     po.slice(0, 12).forEach(function (x) { lines.push('• ' + x.day.slice(8, 10) + '/' + x.day.slice(5, 7) + ': ' + (x.title || '(chưa ghi tiêu đề)') + (x.channel ? ' (' + x.channel + (x.type ? ' · ' + x.type : '') + ')' : '')); });
     if (po.length > 12) lines.push('và ' + (po.length - 12) + ' bài khác.');
