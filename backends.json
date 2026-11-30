@@ -341,7 +341,8 @@
     "apps": [],
     "scriptId": "1IABzhFYap6NCtUXNIEUe9nuNWeW4ouXI4umUSt7XhgYTtiTxtJvQPj9G",
     "sheetId": "1Qxp25kwM23JyJgovo9KtoOs6lpelf4akTanFjdUJ0dg",
-    "newWebapp": true,
-    "smoke": false
+    "smoke": false,
+    "deploymentId": "AKfycbxfrJBHHDd8cnmCtqiCxDMD88XO1E9qBejFhXkwaYPwuQS3OsvUp0_z-47I5HMxJYTw",
+    "url": "https://script.google.com/macros/s/AKfycbxfrJBHHDd8cnmCtqiCxDMD88XO1E9qBejFhXkwaYPwuQS3OsvUp0_z-47I5HMxJYTw/exec"
   }
 }
