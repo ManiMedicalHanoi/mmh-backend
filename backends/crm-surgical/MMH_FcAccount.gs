@@ -416,6 +416,10 @@ function faSave_(p){
     if(p.dur != null && !auto1) set('dur', Math.max(1, Math.min(60, parseInt(p.dur, 10) || 12)));
     if(p.start != null && !auto1) set('start', fcMonth_(p.start) || 0);
     var lim = function(k, v, list){ v = tfS_(v); if(list && v && list.indexOf(v) < 0) return; set(k, fuTxt_(v, k === 'note' ? 3000 : 120)); };
+    /* 30/11/2026: giai đoạn điền sẵn từ file kế hoạch FY68 (src "file FY68", chưa có 'stage' trong man) KHÔNG được Tender Map đếm ⇒
+       Sales chọn đúng giai đoạn đó trên app thì vẫn ghi nhận là của Sales (thêm 'stage' vào man). */
+    if(p.stage != null && tfS_(p.stage) && String(o.stage) === tfS_(p.stage) && /file FY68/.test(o.src) && o.man.split(',').indexOf('stage') < 0){
+      faHist_(me.pic, o.id, 'stage', o.stage, o.stage); o.man = o.man ? o.man + ',stage' : 'stage'; }
     if(p.stage != null) lim('stage', p.stage, FC.STAGES.concat(['Giới thiệu', 'Demo', 'Đề xuất từ chuyên môn', 'Ký hợp đồng mua sắm', 'Sử dụng hàng', 'Không thành công', 'Dừng theo dõi']));
     if(p.prog != null) lim('prog', p.prog, FC.PROGRESS); if(p.cfg != null) lim('cfg', p.cfg, FC.CONFIG); if(p.crit != null) lim('crit', p.crit, FC.CRIT);
     if(p.chance != null) lim('chance', p.chance, FC.CHANCE); if(p.brand != null) lim('brand', p.brand); if(p.note != null) lim('note', p.note);
