@@ -484,6 +484,12 @@ function handle(e, method){
     /* ⭐ 29/11/2026 — MMH_TenderAuto.gs: Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (khoá file, Training Hub gọi mỗi giờ) */
     if (String(action) === 'tauRun' && typeof tauRun_ === 'function') return reply(tauRun_(p), callback);
     /* ⭐ 11/11/2026 — MMH_Opp.gs: cơ hội thầu / mua sắm cho Working Map (oppList / oppSave, phiên tk) */
+    /* ⭐ 30/11/2026 — MMH_DentMap.gs: Tender Map nhóm Nha khoa (fuList / fuSave ⇄ cơ hội thầu, fuVisits / fuVisitLog / fuLocSave / fuCrm, phiên tk) */
+    if (/^fu[A-Z]/.test(String(action)) && typeof dmRoute_ === 'function'){
+      out = dmRoute_(String(action), p) || { ok:false, error:'Unknown action: ' + action };
+      if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, out);
+      return reply(out, callback);
+    }
     if (/^opp[A-Z]/.test(String(action)) && typeof oppRoute_ === 'function'){ out = oppRoute_(String(action), p) || { ok:false, error:'Unknown action: ' + action }; return reply(out, callback); }
     if (/^kr[A-Z]/.test(String(action))) return reply(krRoute_(String(action), user, p), callback);
     /* ⭐ 10/10/2026 — MMH_SalesTasks.gs: Công việc khác của nhóm ở sheet ALL TASK của file này (app gửi at=1) */

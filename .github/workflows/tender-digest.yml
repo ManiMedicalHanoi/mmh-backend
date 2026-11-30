@@ -8,12 +8,13 @@ on:
     - cron: '17 3 * * 1-6'   # 10:17
   workflow_dispatch:
     inputs:
-      mode: { description: 'live = gửi thật · test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file HTML', default: 'test', type: choice, options: [live, test, dry] }
+      mode: { description: 'live = gửi thật · test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file HTML', default: 'test', type: choice, options: [live, test, dry, now] }
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
       pic: { description: 'Chỉ dựng email của 1 người (để trống = mọi người)', default: '' }
       hours: { description: 'test / dry: lấy thông báo n giờ gần nhất (để trống = từ email trước)', default: '' }
       force: { description: 'live: gửi lại dù hôm nay đã gửi', type: boolean, default: false }
-concurrency: { group: tender-digest, cancel-in-progress: false }
+      ref: { description: 'now: mã lần soát (Tender Map ▸ Gửi email ngay — Training Hub rhNotifyNow tự điền)', default: '' }
+concurrency: { group: "tender-digest-${{ inputs.mode == 'now' && inputs.ref || 'main' }}", cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
   digest:
@@ -27,6 +28,7 @@ jobs:
       TD_PIC: ${{ inputs.pic || '' }}
       TD_HOURS: ${{ inputs.hours || '' }}
       TD_FORCE: ${{ inputs.force && '1' || '' }}
+      TD_REF: ${{ inputs.ref || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

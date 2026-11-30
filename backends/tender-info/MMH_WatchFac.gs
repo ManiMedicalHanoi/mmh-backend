@@ -30,8 +30,8 @@ function wtfFac_(me, p) {
       .sort(function (x, y) { return dOf(y[C.date]).localeCompare(dOf(x[C.date])); });
     const pick = ['type', 'no', 'name', 'date', 'price', 'win', 'winner', 'form', 'close', 'n'];
     out.cols = pick;
-    out.pkgs = L.slice(0, WTF.PKG_N).map(function (x) { return pick.map(function (k) { const v = x[C[k]]; return k === 'date' || k === 'close' ? (dOf(v) || wtS_(v)) : v; }); });
-    out.more = Math.max(0, L.length - WTF.PKG_N);
+    out.pkgs = L.slice(0, Math.min(80, +p.pkgN || WTF.PKG_N)).map(function (x) { return pick.map(function (k) { const v = x[C[k]]; return k === 'date' || k === 'close' ? (dOf(v) || wtS_(v)) : v; }); });
+    out.more = Math.max(0, L.length - Math.min(80, +p.pkgN || WTF.PKG_N));
   }
   // hồ sơ đã tải của các gói thuộc chủ đầu tư này (mọi người tải, không riêng người xem)
   try {
