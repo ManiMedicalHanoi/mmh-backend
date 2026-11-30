@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH KPI FY68  ·  KpiThaiEvents.gs                              v1.0 (29/10/2026)
+   MMH KPI FY68  ·  KpiThaiEvents.gs                              v1.3 (30/11/2026)
    NGUỒN 9 · SỰ KIỆN THÁI LAN — đọc thẳng sheet REPORT_EVENT của 2 file sự kiện nhóm Thái
    (thay "KPI Hub" cũ: code đếm sự kiện Thái không còn trong project ⇒ C11 / C13 trống từ đầu FY68).
    ────────────────────────────────────────────────────────────────────
@@ -129,9 +129,26 @@ function kscThevKind_(typeKey, kolKey) {
   return 'kol';
 }
 /* đọc REPORT_EVENT: mọi dòng có Month, kèm loại + có được tính không */
+/* v1.3 (30/11/2026): file sự kiện Dental Thái đổi tên + đổi tên sheet ("2. Thailand - Marketing Online and offline report FY68" — không còn
+   sheet REPORT_EVENT) ⇒ C11-02 / C14-00 / C16-00 đứng từ 17/11. Tìm sheet theo tên REPORT_EVENT, không có thì sheet có dòng tiêu đề
+   (10 dòng đầu) gồm Month + Type of event + KOL/PIC + Action Status (ưu tiên tên có "report" / "event", không lấy "plan"). */
+function kscThevSheet_(ss) {
+  var sh = ss.getSheetByName(KSC_THEV.SHEET); if (sh) return sh;
+  var best = null, bs = -1;
+  ss.getSheets().forEach(function (s) {
+    var n = kscNorm_(s.getName()), lr = Math.min(s.getLastRow(), 10), lc = Math.min(s.getLastColumn(), 40);
+    if (lr < 1 || lc < 4) return;
+    var V = s.getRange(1, 1, lr, lc).getValues(), ok = V.some(function (r) { var h = r.map(kscNorm_);
+      return h.indexOf('month') >= 0 && h.some(function (x) { return x.indexOf('type of event') === 0; }) && h.some(function (x) { return /^kol/.test(x); }) && h.some(function (x) { return x.indexOf('action status') === 0; }); });
+    if (!ok) return;
+    var sc = (/report/.test(n) ? 2 : 0) + (/event/.test(n) ? 1 : 0) - (/plan/.test(n) ? 3 : 0);
+    if (sc > bs) { bs = sc; best = s; }
+  });
+  return best;
+}
 function kscThevRead_(ss) {
-  var sh = ss.getSheetByName(KSC_THEV.SHEET);
-  if (!sh) return { err: 'File không có sheet "' + KSC_THEV.SHEET + '"' };
+  var sh = kscThevSheet_(ss);
+  if (!sh) return { err: 'File không có sheet "' + KSC_THEV.SHEET + '" (cũng không có sheet nào có cột Month, Type of event, KOL/PIC, Action Status)' };
   var lr = sh.getLastRow(), lc = Math.min(sh.getLastColumn(), 40);
   if (lr < 2) return { rows: [], sheet: sh };
   var V = sh.getRange(1, 1, lr, lc).getValues(), hr = -1, C = {};
@@ -162,6 +179,7 @@ function kscThev_(ctx, src, why) {
   var out = { title: kscLabel_(src), file: ss.getName(), sheet: KSC_THEV.SHEET, rules: {}, codeUrls: {} };
   var X = kscThevRead_(ss);
   if (X.err) { out.status = 'error'; out.msg = X.err; return out; }
+  out.sheet = X.sheet.getName();
   try { out.url = kscUrl_(ss, X.sheet); } catch (eu) {}
   var codes = Object.keys(KSC_THEV.CODES).filter(function (c) { return KSC_THEV.CODES[c][0] === src && L.rows[c] != null && !((KSC_THEV.CODES[c][2] || {}).content && !KSC_THEV.CONTENT.ON); });
   var fyRows = X.rows.filter(function (r) { return L.months.indexOf(r.ym) >= 0; });
