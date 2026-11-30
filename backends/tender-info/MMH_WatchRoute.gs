@@ -861,7 +861,7 @@ function wtrAction_(p) {
     wttTargets_(); m('targets'); T.total = Date.now() - t0;
     return { ok: true, t: T };
   }
-  if (op === 'feed') return wtS_(p.dry) === '1' || wtS_(p.pic) || +p.days ? wtaFeed_({ dry: true, days: +p.days || 0, pic: wtS_(p.pic) }) : wtaFeed_({ send: true });   // MMH_WatchArea.gs
+  if (op === 'feed') return wtS_(p.dry) === '1' || wtS_(p.pic) || +p.days ? wtaFeed_({ dry: true, days: +p.days || 0, pic: wtS_(p.pic), loose: wtS_(p.loose) === '1' }) : wtaFeed_({ send: true });   // MMH_WatchArea.gs
   if (op === 'feedstat') { return { ok: true, on: P.getProperty('WTA_FEED') !== '0', day: P.getProperty('WTA_FEED_DAY') || '', last: wtJson_(P.getProperty('WTA_FEED_LAST'), null), pend: wtpAll_().length, pendLast: wtJson_(P.getProperty('WTPQ_LAST'), null) }; }
   if (op === 'moq') return Object.assign({ ok: true }, wtrMoQueue_());
   if (op === 'on') { P.setProperty('WTR_ON', '1'); return { ok: true, on: true }; }
