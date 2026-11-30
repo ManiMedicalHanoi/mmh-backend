@@ -34,6 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - env: { CLASPRC_JSON: '${{ secrets.CLASPRC_JSON }}' }
+        timeout-minutes: 6          # 30/11/2026: bước status có lúc treo > 15 phút ⇒ bước ping (!cancelled) vẫn chạy
         run: node tools/gas.mjs status
       - if: ${{ !cancelled() && inputs.diff != '' }}
         env:
