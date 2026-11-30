@@ -18,7 +18,8 @@ var KTD = {
   /* 3. Detail KPI — Target 12 tháng (09/2026 → 08/2027) đúng file của Owen san */
   DETAIL: {
     'F4-00': { t: [0, 0, 62559, 71118, 79677, 142336, 150895, 159454, 219913, 228472, 237031, 265572] },
-    'C2-01': { t: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3], fy: 30 },
+    'C2-01': { name: 'Number of New Customer Accounts – Private Clinics, DSO, Dental University, Hospital – Dental Thailand',   /* 30/11/2026: phòng khám tư nhân được tính */
+               ref: 'CRM Thailand Dental · NEW ACCOUNT & SKU (cases approved by Owen san)', t: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3], fy: 30 },
     'C2-02': { name: 'Number of Visits to Distributor Key Accounts – Dental Thailand', unit: 'Times', agg: 'SUM',
                ref: 'Thailand Dental - Sale Action Report FY68 (CUSTOMER TASK · key accounts = ACCOUNT TRACKING ▸ Key account = Yes)',
                t: [6, 6, 6, 6, 9, 9, 9, 9, 9, 9, 9, 9], fy: 96 }   /* clearActual (1 lần, 11/11/2026) đã bỏ: số hiện tại do KSC ghi */,
@@ -26,13 +27,13 @@ var KTD = {
                t: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], fy: 180 },
     'C4-03': { ref: 'Thailand Dental - Sale Action Report FY68 (visit type: Co-visiting with distributor · days with at least 5 visits)',
                t: [6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7], fy: 80 },
-    'C11-02': { ref: 'Thailand Dental - Action & Event Report FY68 (PRODUCT PRESENTATION) + 2. Thailand - Dental Event Report (MMH-led events)',
+    'C11-02': { ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E REPORT (T&E by MMH + KOL/PIC = Man) + CRM PRODUCT PRESENTATION',
                 t: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3], fy: 25 },
-    'C11-03': { t: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], fy: 0.6 },
-    'C14-00': { ref: '2. Thailand - Dental Event Report (REPORT_EVENT) + PRODUCT PRESENTATION sessions not in the event file',
+    'C11-03': { ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E REPORT (Product test columns)', t: [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], fy: 0.6 },
+    'C14-00': { ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E REPORT + PRODUCT PRESENTATION sessions not in the event file',
                 t: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3], fy: 30 },
     'C16-00': { name: 'Number of Participants in T&E Events – Dental Thailand', unit: 'Participants', agg: 'SUM',
-                ref: '2. Thailand - Dental Event Report (REPORT_EVENT ▸ Actual Participant)',
+                ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E REPORT ▸ Actual Participant (T&E Participant)',
                 t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20], fy: 240 },
     /* 27/11/2026 — Sui (email 26/11, đã thống nhất với Owen san), người dùng chốt: mọi nội dung online, 6 bài / tháng */
     'C17-07': { name: 'Number of Online Content Items Published – Dental Thailand',
