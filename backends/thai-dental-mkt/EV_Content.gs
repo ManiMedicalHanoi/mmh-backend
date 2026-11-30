@@ -40,7 +40,7 @@ function evContent_(p){
 
 function evcStatus_(){
   var ss = evSS_(), s = ss.getSheetByName(EVCT.SHEET), out = { ok:true, file: ss.getName(),
-    sheets: ss.getSheets().map(function(x){ return x.getName() + (x.isSheetHidden() ? ' (hidden)' : ''); }), exists: !!s };
+    sheets: ss.getSheets().map(function(x){ return x.getName() + (x.isSheetHidden() ? ' (hidden)' : '') + ' #gid=' + x.getSheetId(); }), exists: !!s };
   if(!s) return out;
   var rows = evcRows_(), by = {};
   rows.forEach(function(r){ var m = r.date.slice(0, 7) || '?', o = by[m] || (by[m] = { rows:0, published:0, counted:0 }); o.rows++;
