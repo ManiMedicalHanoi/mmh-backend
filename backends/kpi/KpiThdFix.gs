@@ -33,7 +33,7 @@ var KTD = {
     'C14-00': { ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E REPORT + PRODUCT PRESENTATION sessions not in the event file',
                 t: [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3], fy: 30 },
     'C16-00': { name: 'Number of Participants in T&E Events – Dental Thailand', unit: 'Participants', agg: 'SUM',
-                ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E REPORT ▸ Actual Participant (T&E Participant)',
+                ref: '2. Thailand - Marketing Online and offline report FY68 ▸ T&E Participant',
                 t: [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20], fy: 240 },
     /* 27/11/2026 — Sui (email 26/11, đã thống nhất với Owen san), người dùng chốt: mọi nội dung online, 6 bài / tháng */
     'C17-07': { name: 'Number of Online Content Items Published – Dental Thailand',
@@ -48,7 +48,7 @@ var KTD = {
     'C11-02': ['Event Dental Thailand (T&E REPORT) + CRM Thailand Dental · PRODUCT PRESENTATION', 'Events with KPI Event Type "T&E by MMH …" + every event with KOL/PIC = Man (exhibitions included: Man presents the products) + PRODUCT PRESENTATION sessions (Actual > 0) not on the date of an event of the event file — counted once.'],
     'C11-03': ['Event Dental Thailand (T&E REPORT ▸ Product test columns)', 'Σ reps passed ÷ Σ reps tested of the T&E REPORT rows, from the start of the FY to the end of the month (cumulative). Target 60%.'],
     'C14-00': ['Event Dental Thailand (T&E REPORT) + CRM Thailand Dental · PRODUCT PRESENTATION', 'Events led by KOLs, MMH members and exhibitions (Action Status As planned / Additional / Change schedule; the same event on two rows counted once) + PRODUCT PRESENTATION sessions not in the event file.'],
-    'C16-00': ['Event Dental Thailand (T&E REPORT ▸ Actual Participant = T&E Participant list)', 'Sum of Actual Participant of the counted events, by Month (participants listed in sheet T&E Participant with Checked customer).'],
+    'C16-00': ['Event Dental Thailand (T&E Participant)', 'Number of rows in sheet T&E Participant with Checked customer (one row = one participant), by Month. Numbers typed in T&E REPORT ▸ Actual Participant are not used.'],
     'C17-07': ['Event Dental Thailand (ONLINE REPORT)', 'Every post with an Actual on-air date (date ≤ today), every type of content (Event, Product, Seasonal…), by the month of Actual on-air (agreed 26–27 Nov 2026). Target 6 items per month.']
   },
   MARK: 'agreed 4 Nov 2026'
@@ -82,7 +82,7 @@ KTD.RULE = {
   C16: 'DENTAL THAILAND  ·  C16-00 Participants in T&E events (Sui)\n1. Explanation\n' +
       '• Replaces "Number of New Product Categories Launched" (agreed 4 Nov 2026). Weight unchanged (30%).\n' +
       '• Counts participants in the T&E events of Dental Thailand.\n2. Conditions\n' +
-      '• Sum of "Actual Participant" (= participants listed in sheet T&E Participant) of the counted events in T&E REPORT (Action Status As planned / Additional / Change schedule), by Month.\n' +
+      '• Number of participants listed in sheet T&E Participant (rows with Checked customer), by Month. Numbers typed in T&E REPORT ▸ Actual Participant are not used (Action Status As planned / Additional / Change schedule), by Month.\n' +
       '• Max 130% (month, quarter, FY).',
   C17: 'DENTAL THAILAND  ·  C17-07 Online content items published (Sui)\n' +
       '• Every type of content published online counts, not only product content (agreed 26 Nov 2026 by Sui and Owen san).\n' +

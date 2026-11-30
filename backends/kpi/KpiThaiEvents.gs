@@ -41,6 +41,8 @@
      · C11-03 (Man) chuyển hẳn sang file sự kiện: T&E REPORT cột "Product test · reps tested" (AG) / "reps passed" (AH) —
        Σ passed ÷ Σ tested của các dòng FY từ tháng 09 đến hết tháng (lũy kế, Agg LAST); tháng chưa có bài test ⇒ để trống.
        CRM Dental Thái không tự tính nữa (dòng C11-03 của tab KPI CRM nhận số từ file KPI).
+     · C16-00 (30/11/2026, người dùng: số Actual Participant gõ tay lên tới hàng trăm, không đúng) = ĐẾM DÒNG sheet "T&E Participant":
+       dòng có Checked customer (cột D, tự điền khi đủ tên + SĐT), theo cột Month của danh sách. Không có sheet ⇒ như cũ (tổng Actual Participant).
    ════════════════════════════════════════════════════════════════════ */
 var KSC_THEV = {
   SHEET     : 'REPORT_EVENT',
@@ -62,7 +64,7 @@ var KSC_THEV = {
     'C11-01a': ['th_surg', function (e) { return e.kind === 'mmh' && /manipler/.test(e.prodKey); }],
     'C14-00' : ['th_dent', function (e) { return true; }, { pres: true }],
     'C11-02' : ['th_dent', function (e) { return e.kind === 'mmh' || e.man; }, { pres: true }],
-    'C16-00' : ['th_dent', function (e) { return true; }, { sum: 'pp' }],
+    'C16-00' : ['th_dent', function (e) { return true; }, { sum: 'pp', plist: true }],
     'C17-07' : ['th_dent', null, { content: true }],
     'C11-03' : ['th_dent', null, { test: true }]
   },
@@ -72,7 +74,7 @@ var KSC_THEV = {
     'C11-01a': 'Như C11-01, chỉ sự kiện có Target product chứa Manipler.',
     'C14-00' : 'Số sự kiện Dental Thái (KOL dẫn, MMH dẫn và triển lãm) · REPORT_EVENT theo Month · Action Status = As planned / Additional / Change schedule · cộng các buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0) không trùng ngày với sự kiện nào của file sự kiện.',
     'C11-02' : 'Buổi giới thiệu sản phẩm / demo / case demo do thành viên MMH dẫn: sự kiện T&E REPORT có KPI Event Type = "T&E by MMH …" (hoặc KOL/PIC là thành viên MMH) + mọi sự kiện có KOL/PIC là Man (kể cả triển lãm — Man giới thiệu sản phẩm) · Action Status = As planned / Additional / Change schedule · cộng buổi PRODUCT PRESENTATION của CRM Dental Thái (Actual > 0, ngày ≤ hôm nay) không trùng ngày với sự kiện của file sự kiện · theo Month.',
-    'C16-00' : 'Số người tham dự sự kiện T&E Dental Thái = tổng cột Actual Participant (T&E REPORT — số khách ở sheet T&E Participant đã có Checked customer) của các sự kiện được tính (theo Month, Action Status = As planned / Additional / Change schedule).',
+    'C16-00' : 'Số người tham dự sự kiện T&E Dental Thái = số dòng ở sheet T&E Participant có Checked customer (1 dòng = 1 người tham dự), theo cột Month của danh sách.',
     'C17-07' : 'Số bài đăng online của Dental Thái = số dòng ở sheet ONLINE REPORT có Actual on-air (ngày ≤ hôm nay), MỌI loại nội dung (Event · Product · Seasonal…), theo tháng của Actual on-air · mục tiêu 6 bài / tháng (chốt 27/11/2026).',
     'C11-03' : 'Tỉ lệ đạt bài kiểm tra kiến thức sản phẩm của sales NPP = Σ số người đạt (Product test · reps passed) ÷ Σ số người làm bài (reps tested) ở T&E REPORT, các dòng từ đầu FY đến hết tháng (lũy kế) · tháng chưa có bài test để trống.'
   },
@@ -154,6 +156,22 @@ function kscThevContent_(ss) {
     rows.push(o);
   }
   return { rows: rows, all: all, sheet: sh, scope: scope };
+}
+/* v1.5 — C16-00: danh sách người tham dự (sheet T&E Participant): dòng có Checked customer, theo Month */
+function kscThevPlist_(ss) {
+  var sh = ss.getSheetByName('T&E Participant'); if (!sh) return null;
+  var lr = sh.getLastRow(); if (lr < 3) return { rows: [], sheet: sh };
+  var V = sh.getRange(1, 1, lr, Math.min(sh.getLastColumn(), 30)).getValues(), hr = -1, H = {};
+  for (var i = 0; i < 6 && hr < 0; i++) { var h = V[i].map(kscNorm_); if (h.indexOf('checked customer') >= 0 && h.indexOf('month') >= 0) { hr = i; h.forEach(function (x, k) { if (x && H[x] == null) H[x] = k; }); } }
+  if (hr < 0) return null;
+  var cE = null; Object.keys(H).forEach(function (x) { if (cE == null && /^event name/.test(x)) cE = H[x]; });
+  var out = [];
+  for (var r = hr + 1; r < lr; r++) {
+    var x = V[r], ck = String(x[H['checked customer']] || '').trim(); if (!ck || /^(auto|input)/i.test(ck)) continue;
+    var ym = kscYm_(null, x[H['month']]); if (!ym) continue;
+    out.push({ row: r + 1, ym: ym, ev: cE == null ? '' : String(x[cE] || '').trim() });
+  }
+  return { rows: out, sheet: sh };
 }
 function kscThevKind_(typeKey, kolKey, kpiKey) {
   /* v1.4 — cột "KPI Event Type (FY68 definition)" (4B. Event Definitions) quyết định khi có */
@@ -270,6 +288,11 @@ function kscThev_(ctx, src, why) {
       months.forEach(function (m) { if (m >= ctFirst) data[c][m] = CT.rows.filter(function (x) { return x.ym === m; }).length; });
       return;
     }
+    if (o.plist) { var PL = kscThevPlist_(ss); if (PL) {
+      out.rules[c] = KSC_THEV.RULES[c]; try { out.codeUrls[c] = kscUrl_(ss, PL.sheet); } catch (eU2) { out.codeUrls[c] = out.url || ''; }
+      months.forEach(function (m) { data[c][m] = PL.rows.filter(function (x) { return x.ym === m; }).length; });
+      return;
+    } }
     months.forEach(function (m) {
       var ev = fyRows.filter(function (e) { return e.ym === m && e.counted && fn(e); });
       var v = o.sum ? ev.reduce(function (a, e) { return a + (Number(e[o.sum]) || 0); }, 0) : ev.length;
@@ -302,6 +325,14 @@ function kscThevExplain_(code, X, R, reach, A) {
   if (Y.err) return ['Chưa đọc được file sự kiện (' + Y.err + ').'];
   try { X.url = kscUrl_(ss, Y.sheet); } catch (eu) {}
   var fn = KSC_THEV.CODES[code][1], o = KSC_THEV.CODES[code][2] || {}, KIND = { kol: 'KOL', mmh: 'MMH', exh: 'triển lãm' };
+  if (o.plist) { var PL2 = kscThevPlist_(ss); if (PL2) {
+    try { X.url = kscUrl_(ss, PL2.sheet); } catch (eu3) {} X.sheet = 'T&E Participant';
+    var pl = PL2.rows.filter(function (x) { return R.eff.indexOf(x.ym) >= 0; }), byE = {};
+    pl.forEach(function (x) { byE[x.ev] = (byE[x.ev] || 0) + 1; });
+    var l2 = [(pl.length ? pl.length + ' người tham dự (sheet T&E Participant)' : 'Chưa có người tham dự nào trong danh sách') + reach + (pl.length ? ':' : '.')];
+    Object.keys(byE).slice(0, 12).forEach(function (k) { l2.push('• ' + (k.replace(/^\s*\d{8}(-\d{1,2})?\s*/, '') || '(chưa ghi sự kiện)') + ': ' + byE[k] + ' người'); });
+    return l2;
+  } }
   if (o.test) {
     var tr = Y.rows.filter(function (e) { return R.eff.indexOf(e.ym) >= 0 && e.tested > 0; });
     var tt = tr.reduce(function (a, e) { return a + e.tested; }, 0), pp = tr.reduce(function (a, e) { return a + Math.min(e.passed, e.tested); }, 0);
