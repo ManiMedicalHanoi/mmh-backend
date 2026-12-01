@@ -245,17 +245,17 @@ function wtbkBuild_(opt) {
     docs.forEach(function (d) { (d.hits || []).forEach(function (x) { (x.high ? strong : weak).push(x); }); });
     let basis = '', grp = '', spec = '', snip = '';
     if (strong.length) { basis = 'HSMT: cùng nhóm SP MMH'; grp = strong[0].grp || ''; spec = wtbkSpec_(strong[0].high); snip = strong.slice(0, 3).map(function (x) { return x.snip; }).join('\n'); }
-    else {
-      const rc = wtqClassify_(String(g.name || '').slice(0, 240), g.name || '');
-      if (rc.length) { basis = 'Tên gói: cùng nhóm SP MMH'; grp = (G[rc[0]] || {}).name || ''; spec = wtbkSpec_(rc[0]); snip = g.name; }
-      else if (weak.length) { basis = 'HSMT: có từ khoá (cần xem)'; grp = weak[0].grp || ''; spec = (weak[0].spec || []).indexOf('dent') >= 0 ? 'Nha khoa' : ''; snip = weak.slice(0, 2).map(function (x) { return x.snip; }).join('\n'); }
+    else {   // 01/12/2026 (người dùng): KHÔNG đoán theo tên gói — chỉ dòng danh mục đọc được trong hồ sơ
+      if (weak.length) { basis = 'HSMT: có từ khoá (cần xem)'; grp = weak[0].grp || ''; spec = (weak[0].spec || []).indexOf('dent') >= 0 ? 'Nha khoa' : ''; snip = weak.slice(0, 2).map(function (x) { return x.snip; }).join('\n'); }
     }
     if (!basis) return;
     if (!spec) spec = /răng|nha khoa/i.test(g.inv + ' ' + g.name) ? 'Nha khoa' : /mắt|nhãn/i.test(g.inv + ' ' + g.name) ? 'Nhãn khoa' : '';
     const read = docs.some(function (d) { return /từ khoá/i.test(d.status); });   // 'Có từ khoá' / 'Không có từ khoá' = đã đọc được chữ
     const ag = g.hs.some(function (h) { return ((h.info || {}).agentFiles || []).some(function (a) { return a && !a.done; }); });
     const left = g.closeIso ? Math.round((new Date(g.closeIso + 'T00:00:00+07:00') - new Date(today + 'T00:00:00+07:00')) / 864e5) : '';
-    rows.open.push({ key: b, strong: !!strong.length || /^Tên gói/.test(basis), spec: spec, grp: grp, reg: '', prov: g.prov || '', pic: wtbkPic_(spec, g.prov, g.inv + ' ' + g.name, ''),
+    const dl = docs.filter(function (d) { return d.url && (d.hits || []).length; })[0];
+    if (dl) snip = 'Hồ sơ: ' + dl.name + ' — ' + dl.url + '\n' + snip;
+    rows.open.push({ key: b, strong: !!strong.length, spec: spec, grp: grp, reg: '', prov: g.prov || '', pic: wtbkPic_(spec, g.prov, g.inv + ' ' + g.name, ''),
       inv: g.inv, pkg: g.name, no: b, b: b,
       v: [g.form || '', g.price || '', wtbkVn_(g.tbDate), g.close || '', left, basis, String(snip || '').slice(0, 900), read ? 'Đã đọc' : ag ? 'Chờ máy Agent tải' : 'Chưa có file',
         Object.keys(nppBy[b] || {}).join(', '), g.docTxt || '', g.url || ''] });
@@ -325,7 +325,7 @@ function wtbkInfo_(book, res) {
     [WTBK.TABS.win, 'Mặt hàng cùng nhóm sản phẩm MMH mà hãng MANI / MMG trúng, hoặc NPP của MMH trúng. 1 dòng = 1 mặt hàng. Số dòng: ' + res.n.win],
     [WTBK.TABS.npp, 'Hùng Vĩ · I-Care · Meci · S.P.I · Nam Dũng · Việt Thái dự phần có hàng nhóm SP MMH: giá dự thầu, Win / Fail / Pending, lý do. Số dòng: ' + res.n.npp],
     [WTBK.TABS.oth, 'Hãng khác trúng mặt hàng cùng nhóm SP MMH (so giá, hãng, nhà thầu). Số dòng: ' + res.n.oth],
-    [WTBK.TABS.open, 'Gói đang mời thầu có hàng nhóm SP MMH (đọc HSMT hoặc tên gói), hạn đóng thầu. Cột vàng: bạn chọn Dự / Không dự. Số gói: ' + res.n.open],
+    [WTBK.TABS.open, 'Gói đang mời thầu có hàng nhóm SP MMH (chỉ theo DÒNG DANH MỤC đọc được trong HSMT, không theo tên gói), hạn đóng thầu. Cột vàng: bạn chọn Dự / Không dự. Số gói: ' + res.n.open],
     ['', ''],
     ['Lưu ý', 'Hiệu lực hợp đồng là ƯỚC TÍNH = ngày phê duyệt kết quả + thời gian thực hiện (muasamcong thường không đăng ngày ký hợp đồng).'],
     ['', 'Doanh số MMH ước tính (USD) = số lượng quy đổi ra cái (theo quy cách ghi trong hồ sơ hoặc catalogue MANI) × giá bán trung bình MMH → NPP của nhóm sản phẩm (file 5Y Sales Plan, ưu tiên FY68 Forecast). Đơn vị không quy đổi được ⇒ để trống.'],

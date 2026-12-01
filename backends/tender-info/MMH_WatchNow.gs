@@ -15,6 +15,7 @@ const WTN = { VER: '1.0', MAX: 40, DAYS: 365, MO_DAYS: 60,
 function wtnNow_(me, p) {
   const today = wtrDay_(), from = wtrDay_(new Date(Date.now() - WTN.DAYS * 864e5)), line = wtS_(p.line) === 'dent' ? 'd' : wtS_(p.line) === 'surg' ? 's' : '';
   let label = '', L = [], cols = null, url0 = WTA_F.MAP;
+  let DOC = {}; try { DOC = wteHitsBy_(); } catch (e) {}   // 01/12/2026: SP liên quan = dòng danh mục đọc được trong hồ sơ (không theo tên gói)
   const dOf = function (s) { s = wtS_(s); let m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s); if (m) return m[0]; m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; };
   if (wtS_(p.prov) && !wtS_(p.inv) && !wtS_(p.code)) {
     const x = wtaProv_(me, { prov: p.prov, alias: p.alias, from: from });
@@ -31,7 +32,7 @@ function wtnNow_(me, p) {
     label = x.inv; cols = x.cols || [];
     const C = {}; cols.forEach(function (k, i) { C[k] = i; });
     L = (x.pkgs || []).map(function (r) { return { type: r[C.type], no: r[C.no], name: r[C.name], date: dOf(r[C.date]), price: +r[C.price] || 0, win: +r[C.win] || 0, winner: r[C.winner], inv: x.inv, close: dOf(r[C.close]), prov: wtS_(p.prov) }; });
-    L.forEach(function (it) { const R = wtrRel_(it.name); it.rel = (R.dent.rule.length || R.dent.kw.length ? 'd' : '') + (R.surg.rule.length || R.surg.kw.length ? 's' : ''); });
+    L.forEach(function (it) { it.rel = wtaDocRel_(DOC[wtBare_(it.no)]); });   // 01/12/2026: theo hồ sơ, không theo tên gói
     url0 += '#' + encodeURIComponent(wtS_(p.prov) + '/' + wtS_(p.name || x.inv));
   }
   // giai đoạn: KQ ⇒ kq · TBMT còn hạn ⇒ tb · TBMT đã đóng thầu (≤ 60 ngày) chưa có KQ ⇒ mo · KHLCNT ⇒ kh
@@ -60,10 +61,18 @@ function wtnNow_(me, p) {
     const text = [[it.prov, it.no, it.date ? wtrVn_(it.date) : ''].filter(String).join(' · '),
       [it.price ? 'Giá gói ' + tr(it.price) : '', it.st === 'tb' && it.close ? 'đóng thầu ' + wtrVn_(it.close) : '', it.st === 'mo' && it.close ? 'đã mở thầu ' + wtrVn_(it.close) : '',
        it.st === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 90) : '', it.st === 'kq' && it.win ? 'giá trúng ' + tr(it.win) : ''].filter(String).join(' · '),
-      it.rel ? 'Liên quan: ' + (it.rel.indexOf('d') >= 0 ? 'Nha khoa' : '') + (it.rel.length > 1 ? ' · ' : '') + (it.rel.indexOf('s') >= 0 ? 'Ngoại & Nhãn khoa' : '') : ''].filter(String).join('\n');
+      wtnDocLines_(DOC[wtBare_(it.no)])].filter(String).join('\n');
     rows.push(wtFeedRow_(me.pic, 'snap', title, text, WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '') + '&snap=' + ref));
   });
   if (!wtTrue_(p.dry)) wtFeed_(rows);
   return { ok: true, v: WTN.VER, ref: ref, label: label, n: pick.length, total: items.length, cnt: cnt, dry: wtTrue_(p.dry) || undefined,
     sample: wtTrue_(p.dry) ? rows.slice(0, 6).map(function (r) { return r[5] + ' | ' + r[6]; }) : undefined };
+}
+
+/** dòng danh mục khớp quy tắc nhóm SP MMH trong hồ sơ đã đọc + link mở hồ sơ (01/12/2026, người dùng: "không đoán theo tên gói; bấm là xem được hồ sơ") */
+function wtnDocLines_(docs) {
+  const out = []; let url = '';
+  (docs || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (!h.high || out.length >= 3) return; out.push('Danh mục (' + (h.grp || 'nhóm SP MMH') + '): «' + wtS_(h.snip).replace(/\s+/g, ' ').slice(0, 200) + '»'); if (!url && dc.url) url = dc.url; }); });
+  if (url) out.push('Mở hồ sơ: ' + url);
+  return out.join('\n');
 }

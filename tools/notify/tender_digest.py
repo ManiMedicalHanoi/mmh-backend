@@ -10,7 +10,7 @@ Biến môi trường:
   TD_TEST_TO  test: tên PIC nhận thư thử (mặc định Giang)
   TD_PIC    chỉ dựng cho 1 người · TD_HOURS  test / dry: lấy n giờ gần nhất · TD_FORCE=1 gửi lại dù hôm nay đã gửi
 """
-import os, sys, json, html, time, pathlib, datetime, urllib.request, urllib.parse
+import os, sys, re, json, html, time, pathlib, datetime, urllib.request, urllib.parse
 
 HERE = pathlib.Path(__file__).resolve()
 ROOT = HERE.parents[2]
@@ -70,8 +70,21 @@ def item_html(it):
     at = str(it.get('at') or '')[:16].replace('T', ' ')
     when = at[8:10] + '/' + at[5:7] + ' ' + at[11:16] if len(at) >= 16 else ''
     lines = [x for x in str(it.get('text') or '').split('\n') if x.strip()]
-    body = '<br>'.join(esc(x) for x in lines[:10]) + ('<br>…' if len(lines) > 10 else '')
-    link = ' · <a href="%s" style="color:#3A5CAA;text-decoration:none">Mở trên app</a>' % esc(it['url']) if it.get('url') else ''
+    # 01/12/2026 (người dùng): dòng "Mở hồ sơ: <link>" / "Tender Map: <link>" ⇒ nút bấm mở thẳng hồ sơ (file Drive) để xem danh mục khớp
+    btn = []
+    keep = []
+    for x in lines[:12]:
+        m = re.match(r'^(Mở hồ sơ|Tender Map):\s*(https?://\S+)\s*$', x)
+        if m: btn.append((m.group(1), m.group(2)))
+        else: keep.append(x)
+    def fmt(x):
+        t = esc(x)
+        return '<span style="background:#FBE9B7">' + t + '</span>' if x.startswith('Danh mục') else t
+    body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 12 else '')
+    if btn:
+        body += '<div style="margin-top:6px">' + ' '.join('<a href="%s" style="display:inline-block;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px;margin-right:6px">%s</a>' % (esc(u), esc(l)) for l, u in btn) + '</div>'
+    lab = 'Mở hồ sơ' if re.search(r'drive\.google\.com|docs\.google\.com', str(it.get('url') or '')) else 'Mở trên app'
+    link = ' · <a href="%s" style="color:#3A5CAA;text-decoration:none">%s</a>' % (esc(it['url']), lab) if it.get('url') and not any(u == it['url'] for _, u in btn) else ''
     meta = ' · '.join(x for x in (kind, when) if x)
     return ('<div style="margin:0 0 12px;padding:8px 12px;border:1px solid #BCD4E6;border-radius:8px">'
             '<div style="font-weight:600;color:#1F2937">%s</div>'
