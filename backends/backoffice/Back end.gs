@@ -198,6 +198,9 @@ function handle(e, method){
     if(_tmErr) return reply(_tmErr, callback);
     if(/^tm[A-Z]/.test(String(action)) && typeof tmRoute_ === 'function'){ var _tmr = tmRoute_(String(action), p); if(_tmr) return reply(_tmr, callback); }
     var user = whoAmI(p);
+    /* ⭐ 01/12/2026: MMH_TaskFlow.gs — xin gia hạn deadline (có duyệt), xin duyệt nội dung, dữ liệu email quá hạn 7h / tổng hợp tuần HOD */
+    if(/^tkf[A-Z]/.test(String(action)) && typeof tkfRoute_ === 'function') return reply(tkfRoute_(String(action), user, p), callback);
+    if((action === 'updateSub' || action === 'updateKey') && typeof tkfDueGuard_ === 'function'){ var _dg = tkfDueGuard_(action, user, p); if(_dg) return reply(_dg, callback); }
     if(MM_POST[action]){                              /* ⭐ v13.4: biên bản họp — lưu / xoá / gửi email */
       return reply(mmOnce(p, function(){ return dispatch(action, user, p); }), callback);
     }
@@ -919,6 +922,8 @@ function s2d(s){
 }
 function pct100(v){
   if(v===''||v==null) return 0;
+  /* ⭐ 01/12/2026: ô % bị định dạng NGÀY (dòng mới chèn cuối sheet kế thừa định dạng) ⇒ 0 đọc thành 30/12/1899 ⇒ trước đây hiểu thành 100% ⇒ sub-task mới tự hiện Completed */
+  if(v instanceof Date || (typeof v==='object' && typeof v.getTime==='function')) return 0;
   if(typeof v==='number'){
     var nn = (v>0 && v<=1) ? Math.round(v*100) : Math.round(v);
     if(nn<0)nn=0; if(nn>100)nn=100; return nn;
@@ -1812,6 +1817,7 @@ function writeWeekly(sh, row, o){
   setIfWritable(sh, row, 12, o.revised||'');
   setIfWritable(sh, row, 14, o.status||'');
   setIfWritable(sh, row, 15, pctToCell(o.progress||0));
+  try{ if(!FORMULA_COLS[15]) sh.getRange(row, 15).setNumberFormat('0%'); }catch(e){}   /* ⭐ 01/12/2026: ô % luôn là %, không kế thừa định dạng ngày của dòng trên */
 }
 
 /* ══════════════ DELETE ══════════════ */
