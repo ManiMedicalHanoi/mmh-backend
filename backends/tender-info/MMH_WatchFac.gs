@@ -11,7 +11,10 @@
 const WTF = { VER: '1.0', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bk' };
 
 function wtfFac_(me, p) {
-  const a = wnAcct_(me, p);
+  // 01/12/2026: Tender Map ▸ Gói thầu ▸ tìm chủ đầu tư ⇒ tên chủ đầu tư muasamcong có sẵn (không cần đối chiếu khách / cơ sở)
+  const a = wtS_(p.inv) && !wtS_(p.code) && !wtS_(p.name)
+    ? { st: 'ok', inv: wtS_(p.inv).slice(0, 300), also: [], score: 100, how: 'chọn từ danh sách chủ đầu tư', id: '', pk: wnPkgSum_(me, wtS_(p.inv), []) }
+    : wnAcct_(me, p);
   const out = { ok: true, v: WTF.VER, st: a.st, inv: '', also: [], score: a.score, how: a.how, id: a.id, app: WT.APP_URL };
   if (a.st === 'ask') out.cands = (a.cands || []).slice(0, 4);
   if (!a.inv) return out;

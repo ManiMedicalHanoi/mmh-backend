@@ -308,6 +308,9 @@ function dmSave_(p){
         return !o.del && DM.OPEN.indexOf(o.stage) >= 0 && ((tfS_(p.fid) && tfS_(o.x.fid) === tfS_(p.fid)) || fuNk_(o.acc) + '|' + fuPk_(o.prov) === key); })[0];
       if(dup) return { ok:false, code:'DUP', error:'Cơ sở này đã có cơ hội đang theo dõi.', 'case':dmOut_(dup), cols:DM.COLS };
     }
+    /* 01/12/2026 (người dùng): Đang dự thầu (5) · Đã trúng (7) · Trượt (8) chỉ do hệ thống tự cập nhật (MMH_TenderAuto.gs) */
+    if([5, 7, 8].indexOf(stage) >= 0 && stage !== (prev ? +prev.stage || 0 : 0) && !(stage === 5 && /^IB\d{8,}/i.test(tfS_(p.tbmt).replace(/\s+/g, ''))))
+      return { ok:false, code:'AUTO_STAGE', error:'Giai đoạn này do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Nhập số TBMT (nếu có) để hệ thống khớp nhanh hơn.' };
     if(!id) id = 'OP' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 6).toUpperCase();
     var pic = prev ? prev.pic : me.pic, usd = Math.round(oppUsd_(lines) * 100) / 100;
     var px = prev ? prev.x : {}, x = { fid:tfS_(p.fid).slice(0, 60) || tfS_(px.fid), addr:tfS_(p.addr).slice(0, 300) || tfS_(px.addr), pkg:tfS_(p.pkg).slice(0, 300),

@@ -217,6 +217,7 @@ function fuKind_(k){
   if(FU.KINDS.indexOf(k) >= 0) return k;
   return /^chi/.test(k) ? 'chi' : 'dao';
 }
+var FU_AUTO_ST = [5, 7, 8];   // v1.14: giai đoạn chỉ hệ thống ghi (MMH_TenderAuto.gs)
 function fuSave_(p){
   var me = fuMe_(p);
   if(me.err) return { ok:false, code:'AUTH', error:me.err };
@@ -231,19 +232,23 @@ function fuSave_(p){
   var due = tfIso_(p.due);
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try{
-    var sh = fuSheet_(), last = sh.getLastRow(), id = tfS_(p['case']), rev = 1;
+    var sh = fuSheet_(), last = sh.getLastRow(), id = tfS_(p['case']), rev = 1, prevSt = 0;
     var rid = tfS_(p.rid).slice(0, 80);
     if(last >= 2){
       var V = sh.getRange(2, 1, last - 1, FU.HDR.length).getValues();
       for(var i = 0; i < V.length; i++){
         if(rid && tfS_(V[i][20]) === rid) return { ok:true, dup:true, rec:fuRowOut_(V[i]), cols:FU.COLS };   /* gửi lại cùng mã yêu cầu */
-        if(id && tfS_(V[i][1]) === id) rev = Math.max(rev, (+V[i][2] || 1) + 1);
+        if(id && tfS_(V[i][1]) === id && (+V[i][2] || 1) + 1 > rev){ rev = (+V[i][2] || 1) + 1; prevSt = +V[i][15] || 0; }
       }
       if(id && rev === 1) return { ok:false, error:'Không tìm thấy gói đang theo dõi ' + id + '.' };
       /* v1.10 (11/11/2026, người dùng: chống lưu trùng dữ liệu) — gói MỚI ở cơ sở đã có gói cùng số TBMT, hoặc gói đang theo dõi cùng loại sản phẩm
          ⇒ DUP (app hỏi: gộp vào gói có sẵn / vẫn tạo gói mới — force=1). App đã báo ngay khi chọn cơ sở; đây là lưới chặn khi 2 người nhập cùng lúc. */
       if(!id && String(p.force || '') !== '1'){ var dp = fuDupOf_(V, p, hosp, items); if(dp) return dp; }
     } else if(id) return { ok:false, error:'Không tìm thấy gói đang theo dõi ' + id + '.' };
+    /* v1.14 (01/12/2026, người dùng: "bỏ phần Sales tự nhập tiến độ từ giao hồ sơ / mở thầu / kết quả — hệ thống tự đọc và cập nhật"):
+       Đang dự thầu (5) · Đã trúng (7) · Trượt (8) CHỈ do Theo dõi thầu tự cập nhật (MMH_TenderAuto.gs). Sales giữ nguyên giai đoạn đó khi cập nhật ghi chú được. */
+    if(FU_AUTO_ST.indexOf(stage) >= 0 && stage !== prevSt && !(stage === 5 && /^IB\d{8,}/i.test(tfS_(p.tbmt).replace(/\s+/g, ''))))   // đã có số TBMT ⇒ Đang dự thầu được
+      return { ok:false, code:'AUTO_STAGE', error:'Giai đoạn "' + FU.STAGES[stage] + '" do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Nhập số TBMT (nếu có) để hệ thống khớp nhanh hơn.' };
     if(!id) id = 'FU' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     var qty = items.reduce(function(a, it){ return a + it.qty; }, 0);
     var txt = items.map(function(it){ return it.code + ' × ' + (it.qty || '?'); }).join('; ');

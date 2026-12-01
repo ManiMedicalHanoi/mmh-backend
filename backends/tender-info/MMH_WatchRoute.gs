@@ -75,12 +75,19 @@ function wtrPeople_(opt) {
   const mk = function (p, mail) {
     const add = {}, prov = {};
     W.forEach(function (w) { if (!w.active || !mail || w.mail !== mail.toLowerCase()) return; if (/^tinh:/.test(w.invKey)) Object.assign(prov, provsOf(w)); else add[w.invKey] = w.investor; });
-    return Object.assign({}, p, { mail: mail, addon: add, addProv: prov });
+    return Object.assign({}, p, { mail: mail, addon: add, addProv: prov, cust: CU ? { inv: CU.inv[p.pic.toLowerCase()] || {}, dealer: CU.dealer[p.pic.toLowerCase()] || {} } : null });
   };
+  // 01/12/2026 (MMH_WatchArea v1.2): khách hàng CRM của từng PIC ⇒ nhận tin dù ngoài địa bàn / chưa bấm theo dõi
+  let CU = null; if (opt && opt.extra) { try { CU = wtcCust_(); } catch (e) { Logger.log('wtcCust_: ' + e.message); } }
   const out = WTR.PEOPLE.map(function (p) { return mk(p, wtS_(over[p.pic]) || byPic[p.pic.toLowerCase()] || ''); });
   if (opt && opt.extra) {   // người khác (quản lý…) theo dõi tỉnh / chủ đầu tư ⇒ nhận tin của tỉnh / chủ đầu tư đó, mọi nhóm sản phẩm
     // (30/11/2026 MMH_WatchArea v1.1: thêm người CHỈ theo dõi chủ đầu tư — tin của họ nay cũng phải qua lọc sản phẩm đọc từ HSMT)
     const have = {}; out.forEach(function (x) { if (x.mail) have[x.mail.toLowerCase()] = 1; });
+    if (CU) Object.keys(CU.inv).concat(Object.keys(CU.dealer)).forEach(function (pk) {   // PIC CRM ngoài WTR.PEOPLE (vd. Eyeless) ⇒ mọi nhóm SP
+      const m = byPic[pk]; if (!m || have[m]) return; have[m] = 1;
+      const pic = Object.keys(byPic).filter(function (k) { return k === pk; })[0];
+      out.push(mk({ pic: pic.replace(/\b\w/g, function (c) { return c.toUpperCase(); }), line: 'all', area: '' }, m));
+    });
     W.forEach(function (w) { if (!w.active || !w.mail || have[w.mail]) return; have[w.mail] = 1; out.push(mk({ pic: w.pic || wtLocal_(w.mail), line: 'all', area: '' }, w.mail)); });
   }
   return out;
@@ -97,6 +104,7 @@ function wtrMailOf_(pic) {
 }
 /** tin này thuộc phạm vi của người p? 'area' · 'addon' · '' */
 function wtrScope_(p, it) {
+  if (p.cust && wtcWhy_(p, it)) return 'cust';   // khách hàng CRM của PIC (MMH_WatchArea v1.2)
   if (p.addon[it.invKey]) return 'addon';
   if (p.addProv && p.addProv[wtrPk_(it.prov)]) return 'addon';
   if (!p.line || p.line === 'all') return '';
