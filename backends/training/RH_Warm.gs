@@ -56,7 +56,8 @@ function hwWarm() {
     }
   } finally { try { sc.remove('hw:run'); } catch (e) {} }
   try { out.wtk = wtkTick_(false); } catch (e) { out.errors.push('wtk: ' + e); }   // ★ v3.47 — đánh thức bot tải hồ sơ thầu
-  try { out.fk = fkTick_(); } catch (e) { out.errors.push('fk: ' + e); }         // ★ v3.54 — đồng bộ / nhắc việc Theo dõi thầu CRM Surgical (RH_FuKick.gs)
+  try { out.fk = fkTick_(); } catch (e) { out.errors.push('fk: ' + e); }
+  try { out.tkk = tkkTick_(); } catch (e) { out.errors.push('tkk: ' + e); }      // ★ v3.58 — email quá hạn 7:00 + tổng hợp tuần HOD (RH_TaskKick.gs)         // ★ v3.54 — đồng bộ / nhắc việc Theo dõi thầu CRM Surgical (RH_FuKick.gs)
   try { out.rhnm = rhnmTick_(); } catch (e) { out.errors.push('rhnm: ' + e); }   // ★ v3.56 — đánh thức email sáng Cập nhật thầu (RH_NotifyMail.gs)
   try { out.dk = dkTick_(); } catch (e) { out.errors.push('dk: ' + e); }
   try { out.dy = dyTick_(); } catch (e) { out.errors.push('dy: ' + e); }

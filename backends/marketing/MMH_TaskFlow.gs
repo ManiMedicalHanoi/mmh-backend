@@ -1,0 +1,430 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_TaskFlow.gs v1.0 (01/12/2026) — GIỐNG HỆT ở marketing / backoffice / management (sửa 1 nơi ⇒ chép sang nơi khác)
+   Người dùng yêu cầu (Report Hub v21.0):
+   ① XIN GIA HẠN DEADLINE có cấp duyệt — đổi hạn (dời muộn hơn) của task phải được duyệt:
+        PIC thường ⇒ HOD phòng ban của PIC (Tuyen: Sales & Marketing VN · Hoa: Back-office);
+        HOD tự xin dời ⇒ Giám đốc; task do Giám đốc giao (Key task của Giám đốc / Giám đốc tạo sub-task) ⇒ Giám đốc duyệt luôn.
+        Giám đốc / người duyệt của chính task đó đổi thẳng được. Kéo hạn SỚM hơn không cần duyệt.
+        updateSub / updateKey dời hạn khi chưa được duyệt ⇒ { code:'DUE_APPROVAL' } (tkfDueGuard_), app mở hộp "Xin gia hạn".
+        Sheet ẨN _DEADLINE_REQUESTS (nhật ký yêu cầu). Duyệt ⇒ ghi cột L (Revised) = hạn mới, email người xin.
+   ② XIN DUYỆT NỘI DUNG (task Thiết kế / Content): PIC bấm "Xin duyệt nội dung" ⇒ email Giang (người duyệt, TKF.CONTENT_APPROVER)
+        kèm link bài / file ⇒ Giang Duyệt / Yêu cầu chỉnh sửa trên Report Hub (nhận xét) ⇒ email trả lời PIC + 1 dòng ghi vào cột Kết quả.
+        Sheet ẨN _CONTENT_APPROVAL.
+   ③ DỮ LIỆU CHO EMAIL CẢNH BÁO QUÁ HẠN 7:00 + EMAIL TỔNG HỢP TUẦN CHO HOD (Training Hub RH_TaskKick.gs gọi tkfData bằng khoá,
+        gộp 3 phòng ban rồi gửi): tkfData trả task đang mở / mới xong + danh bạ; mỗi lần gọi với log=1 ghi task đang quá hạn vào sheet
+        ẨN _DEADLINE_MISS (1 dòng / task / hạn) ⇒ thống kê số deadline bị miss theo PIC (tkfMiss, Tổng quan của app).
+   Danh tính: phiên email tk (tfWho_ — MMH_TripFlow.gs); lệnh duyệt BẮT BUỘC có phiên. Không thêm quyền Google mới.
+   Thông báo: email qua mmhMail_ + 1 dòng RH_Notify (nút "Nhắc tôi" của Report Hub / CRM).
+   Chẩn đoán (khoá = 8 ký tự cuối SS_ID): ?action=tkfData&key=…&full=1 · ?action=tkfHeal&key=…&op=dry|run (ô % bị định dạng ngày).
+   ════════════════════════════════════════════════════════════════════ */
+var TKF = {
+  VER: '1.0',
+  APP: 'https://manimedicalhanoi.github.io/MMH-Report/',
+  DIRECTOR: 'Nguyen Ha',
+  CONTENT_APPROVER: 'Giang',
+  DL_SHEET: '_DEADLINE_REQUESTS',
+  DL_HDR: ['ID','At','No','Task','Key task','PIC','Requester','Old due','New due','Reason','Approver','Status','Decided by','Decided at','Note','Row'],
+  APV_SHEET: '_CONTENT_APPROVAL',
+  APV_HDR: ['ID','At','No','Task','Key task','PIC','Requester','Approver','Kind','Link','Note','Status','Decided by','Decided at','Comment','Round','Row'],
+  MISS_SHEET: '_DEADLINE_MISS',
+  MISS_HDR: ['Key','First seen','No','Task','Key task','PIC','Due','Last seen','Days late','Done at'],
+  NOTIFY_HDR: ['Id','At','To','App','Kind','Title','Text','Url','By','EventId','TaskId','SeenAt']
+};
+
+/* ───────── tiện ích ───────── */
+function tkfS_(v){ return String(v == null ? '' : v).trim(); }
+function tkfSame_(a, b){ return tkfS_(a).toLowerCase() === tkfS_(b).toLowerCase() && tkfS_(a) !== ''; }
+function tkfH_(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function tkfToday_(){ return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
+function tkfIso_(v){ var s = (typeof d2s === 'function') ? d2s(v) : tkfS_(v); return String(s || '').slice(0, 10); }
+function tkfVn_(iso){ iso = tkfS_(iso).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : (iso || '—'); }
+function tkfKey_(){ try{ return String(SS_ID).slice(-8); }catch(e){ return ''; } }
+function tkfPicCol_(){ try{ if(typeof weeklyPicCol === 'function') return weeklyPicCol(); }catch(e){} return 8; }
+function tkfSheet_(name, hdr){
+  var book = ss(), sh = book.getSheetByName(name);
+  if(!sh){
+    sh = book.insertSheet(name);
+    sh.getRange(1, 1, 1, hdr.length).setValues([hdr]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    try{ sh.hideSheet(); }catch(e){}
+  }
+  return sh;
+}
+function tkfRows_(name, hdr){
+  var sh = tkfSheet_(name, hdr), last = sh.getLastRow();
+  if(last < 2) return { sh:sh, rows:[] };
+  var V = sh.getRange(2, 1, last - 1, hdr.length).getValues(), out = [];
+  V.forEach(function(r, i){ if(tkfS_(r[0])){ var o = { _row:i + 2 }; hdr.forEach(function(h, j){ o[h] = r[j]; }); out.push(o); } });
+  return { sh:sh, rows:out };
+}
+function tkfUser_(pic){
+  pic = tkfS_(pic); if(!pic || typeof USER_MAP !== 'object') return null;
+  for(var e in USER_MAP){ if(tkfSame_(USER_MAP[e].pic, pic)) return { pic:USER_MAP[e].pic, email:e, level:USER_MAP[e].level || '', dept:USER_MAP[e].dept || '', team:USER_MAP[e].team || '', title:USER_MAP[e].title || '' }; }
+  return null;
+}
+function tkfIsDir_(pic){ var u = tkfUser_(pic); return tkfSame_(pic, TKF.DIRECTOR) || !!(u && u.level === 'director'); }
+function tkfHodOf_(pic){
+  var u = tkfUser_(pic); if(!u) return TKF.DIRECTOR;
+  if(u.level === 'hod' || u.level === 'director') return TKF.DIRECTOR;
+  for(var e in USER_MAP){ var x = USER_MAP[e]; if(x.level === 'hod' && x.dept === u.dept) return x.pic; }
+  return TKF.DIRECTOR;
+}
+/* danh tính người gọi: phiên email (tk) nếu có, không có ⇒ actor (như các lệnh khác của Report Hub) */
+function tkfMe_(user, p, must){
+  var tk = tkfS_(p && p.tk);
+  if(tk && typeof tfWho_ === 'function'){
+    var me = tfWho_(p);
+    if(me && !me.err) return { pic:me.pic, level:me.level || '', admin:!!me.admin, auth:true };
+    if(must) return { err:(me && me.err) || 'Cần đăng nhập bằng email công ty.' };
+  }
+  if(must) return { err:'Cần đăng nhập Report Hub bằng email công ty để duyệt.' };
+  var u = tkfUser_(user && user.pic);
+  return { pic:(user && user.pic) || '', level:u ? u.level : '', admin:false, auth:false };
+}
+/* ai đã tạo sub-task (ActivityLog "add") — để biết task do Giám đốc giao */
+function tkfCreator_(no){
+  no = tkfS_(no); if(!no) return '';
+  try{
+    var s = ss().getSheetByName(typeof ACTIVITY_SHEET === 'string' ? ACTIVITY_SHEET : 'ActivityLog'); if(!s) return '';
+    var last = s.getLastRow(); if(last < 2) return '';
+    var n = Math.min(4000, last - 1), V = s.getRange(last - n + 1, 1, n, 6).getValues();
+    for(var i = V.length - 1; i >= 0; i--){ if(tkfS_(V[i][2]) === 'add' && tkfS_(V[i][5]) === no) return tkfS_(V[i][1]); }
+  }catch(e){}
+  return '';
+}
+/* đọc 1 task (sub hoặc key) theo số No + tên kiểm tra */
+function tkfTask_(sh, p){
+  var row = resolveRow(sh, { no:p.no, expect:p.expect, row:p.row });
+  if(!row) return null;
+  var v = sh.getRange(row, 2, 1, 14).getValues()[0];          /* B..O */
+  var no = normNo(v[0]), isKey = no.indexOf('.') < 0, keyNo = isKey ? no : no.split('.')[0];
+  var keyRow = isKey ? row : rowByNo(sh, keyNo), kv = keyRow ? sh.getRange(keyRow, 2, 1, 14).getValues()[0] : v;
+  var pc = tkfPicCol_();
+  var pic = tkfS_(sh.getRange(row, pc).getValue()), keyPic = keyRow ? tkfS_(sh.getRange(keyRow, pc).getValue()) : pic;
+  return { row:row, no:no, isKey:isKey, keyNo:keyNo, name:tkfS_(isKey ? v[4] : v[5]), keyName:tkfS_(kv[4]), pic:pic, keyPic:keyPic,
+           start:tkfIso_(v[8]), planned:tkfIso_(v[9]), revised:tkfIso_(v[10]), status:tkfS_(v[12]), result:tkfS_(v[7]) };
+}
+/* người duyệt đổi hạn của task t khi "req" xin. '' = không cần duyệt (Giám đốc tự đổi). */
+function tkfApprover_(t, req){
+  if(tkfIsDir_(req)) return '';
+  if(tkfIsDir_(t.keyPic)) return TKF.DIRECTOR;                       /* Key task của Giám đốc */
+  if(!t.isKey){ var c = tkfCreator_(t.no); if(c && tkfIsDir_(c)) return TKF.DIRECTOR; }   /* Giám đốc tạo / giao sub-task */
+  return tkfHodOf_(t.pic || req);                                     /* HOD phòng ban của PIC; task của HOD ⇒ Giám đốc */
+}
+function tkfCanEdit_(me, t){
+  if(tkfSame_(me.pic, t.pic) || tkfSame_(me.pic, t.keyPic)) return true;
+  try{ return typeof canEditPic === 'function' && canEditPic(whoAmI({ actor:me.pic }), t.pic); }catch(e){ return false; }
+}
+function tkfPend_(){ return tkfRows_(TKF.DL_SHEET, TKF.DL_HDR).rows.filter(function(r){ return tkfS_(r.Status) === 'Pending'; }); }
+
+/* ───────── ① CHẶN DỜI HẠN CHƯA DUYỆT ───────── */
+function tkfDueGuard_(action, user, p){
+  try{
+    var u = p.updates;
+    if(typeof u === 'string'){ try{ u = JSON.parse(u); }catch(e){ u = null; } }
+    u = u || { planned:p.planned, revised:p.revised };
+    var hasPl = u.planned !== undefined && u.planned !== null, hasRv = u.revised !== undefined && u.revised !== null;
+    if(!hasPl && !hasRv) return null;
+    var sh = shWeekly(), t = tkfTask_(sh, p); if(!t) return null;       /* không thấy dòng ⇒ để lệnh gốc tự báo */
+    var cur = t.revised || t.planned; if(!cur) return null;              /* chưa có hạn ⇒ đặt hạn lần đầu tự do */
+    var nRv = hasRv ? tkfIso_(u.revised) : t.revised, nPl = hasPl ? tkfIso_(u.planned) : t.planned, nxt = nRv || nPl;
+    if(nxt && nxt <= cur) return null;                                   /* kéo hạn sớm hơn / giữ nguyên ⇒ không cần duyệt */
+    if(/complet|cancel/i.test(t.status)) return null;                    /* việc đã xong / huỷ: hạn là ngày xong — không chặn */
+    var me = tkfMe_(user, p, false), ap = tkfApprover_(t, me.pic);
+    if(!ap || tkfSame_(ap, me.pic) || tkfIsDir_(me.pic)) return null;
+    return { ok:false, code:'DUE_APPROVAL', approver:ap, no:t.no, oldDue:cur, newDue:nxt || '',
+             error:'Đổi hạn từ ' + tkfVn_(cur) + ' sang ' + (nxt ? tkfVn_(nxt) : '(trống)') + ' cần ' + ap + ' duyệt — hãy gửi yêu cầu gia hạn.' };
+  }catch(e){ return null; }
+}
+
+/* ───────── router ───────── */
+function tkfRoute_(action, user, p){
+  try{
+    switch(action){
+      case 'tkfBoard':     return tkfBoard_(user, p);
+      case 'tkfDlReq':     return tkfOnce_(p, function(){ return tkfDlReq_(user, p); });
+      case 'tkfDlDecide':  return tkfOnce_(p, function(){ return tkfDlDecide_(user, p); });
+      case 'tkfDlCancel':  return tkfOnce_(p, function(){ return tkfDlCancel_(user, p); });
+      case 'tkfApvReq':    return tkfOnce_(p, function(){ return tkfApvReq_(user, p); });
+      case 'tkfApvDecide': return tkfOnce_(p, function(){ return tkfApvDecide_(user, p); });
+      case 'tkfMiss':      return tkfMiss_(p);
+      case 'tkfData':      return tkfData_(p);
+      case 'tkfHeal':      return tkfHeal_(p);
+    }
+    return { ok:false, error:'Lệnh không hỗ trợ: ' + action };
+  }catch(e){ return { ok:false, error:String(e && e.message || e) }; }
+}
+/* chống gửi trùng (rid) + khoá ghi dùng chung với lệnh ghi khác */
+function tkfOnce_(p, fn){
+  var rid = tkfS_(p.rid);
+  if(rid){ var pr = ridGet('tkf_' + rid); if(pr){ pr.dedup = true; return pr; } }
+  var lock = LockService.getScriptLock();
+  try{ lock.waitLock(25000); }catch(e){ return { ok:false, busy:true, error:'Hệ thống đang bận ghi dữ liệu, vui lòng thử lại sau vài giây.' }; }
+  var out;
+  try{ out = fn(); SpreadsheetApp.flush(); } finally { try{ lock.releaseLock(); }catch(e){} }
+  if(out && out.ok){ try{ touchVersion(); out.v = dataVersion().v; }catch(e){} if(rid) ridPut('tkf_' + rid, out); }
+  return out;
+}
+
+/* ───────── gửi thư + RH_Notify ───────── */
+function tkfMail_(to, cc, subject, html, replyTo){
+  var e = function(pic){ var u = tkfUser_(pic); return u ? u.email : ''; };
+  var T = to.map(e).filter(Boolean), C = (cc || []).map(e).filter(function(x){ return x && T.indexOf(x) < 0; });
+  C = C.filter(function(x, i){ return C.indexOf(x) === i; });
+  if(!T.length) return false;
+  var o = { to:T.join(','), subject:subject, htmlBody:html, name:'MMH Report Hub' };
+  if(C.length) o.cc = C.join(',');
+  if(replyTo){ var r = e(replyTo); if(r) o.replyTo = r; }
+  try{ mmhMail_(o); return true; }catch(err){ Logger.log('tkfMail_: ' + err); return false; }
+}
+function tkfNotify_(to, kind, title, text, url, by, taskId){
+  try{
+    var book = SpreadsheetApp.openById(TF.MASTER_ID), sh = book.getSheetByName('RH_Notify');
+    if(!sh){ sh = book.insertSheet('RH_Notify'); sh.getRange(1, 1, 1, TKF.NOTIFY_HDR.length).setValues([TKF.NOTIFY_HDR]).setFontWeight('bold'); sh.setFrozenRows(1); }
+    sh.appendRow(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), new Date(), to, 'report', kind, String(title).slice(0, 300), String(text || '').slice(0, 900), url, by || '', SOURCE, taskId || '', '']);
+  }catch(e){ Logger.log('tkfNotify_: ' + e); }
+}
+function tkfLetter_(dear, paras, rows, btns, foot){
+  var h = '<div style="font:14px/1.6 Aptos,Calibri,Arial,sans-serif;color:#1F2D3A">' + '<p>Dear ' + tkfH_(dear) + ',</p>';
+  paras.forEach(function(x){ h += '<p>' + x + '</p>'; });
+  if(rows && rows.length){
+    h += '<table style="border-collapse:collapse;margin:6px 0 12px;font-size:13.5px">';
+    rows.forEach(function(r){ h += '<tr><td style="padding:4px 14px 4px 0;color:#5B6B7D;vertical-align:top;white-space:nowrap">' + tkfH_(r[0]) + '</td><td style="padding:4px 0;vertical-align:top"><b>' + r[1] + '</b></td></tr>'; });
+    h += '</table>';
+  }
+  if(btns && btns.length) h += '<p>' + btns.map(function(b){ return '<a href="' + tkfH_(b[1]) + '" style="display:inline-block;margin:0 8px 6px 0;padding:8px 16px;border-radius:7px;text-decoration:none;font-weight:600;' + (b[2] ? 'background:#3A5CAA;color:#fff' : 'border:1px solid #3A5CAA;color:#3A5CAA') + '">' + tkfH_(b[0]) + '</a>'; }).join('') + '</p>';
+  h += '<p>' + (foot || '') + '</p><p>Trân trọng,<br>Hệ thống MMH Report Hub</p>'
+     + '<p style="color:#8A97A6;font-size:12px">Email tự động — vui lòng không trả lời trực tiếp email này.</p></div>';
+  return h;
+}
+function tkfSrcLb_(){ return { marketing:'Marketing & Sales', backoffice:'Back Office', management:'Management' }[SOURCE] || SOURCE; }
+
+/* ───────── ① XIN GIA HẠN ───────── */
+function tkfDlOut_(r){
+  return { id:tkfS_(r.ID), src:SOURCE, at:tkfS_(r.At instanceof Date ? r.At.toISOString() : r.At), no:tkfS_(r.No), task:tkfS_(r.Task), key:tkfS_(r['Key task']), pic:tkfS_(r.PIC),
+           by:tkfS_(r.Requester), oldDue:tkfIso_(r['Old due']), newDue:tkfIso_(r['New due']), reason:tkfS_(r.Reason), approver:tkfS_(r.Approver),
+           status:tkfS_(r.Status), decidedBy:tkfS_(r['Decided by']), decidedAt:tkfS_(r['Decided at'] instanceof Date ? r['Decided at'].toISOString() : r['Decided at']), note:tkfS_(r.Note) };
+}
+function tkfSetDue_(sh, t, due){
+  if(typeof FORMULA_COLS === 'object' && FORMULA_COLS[12]) return false;
+  sh.getRange(t.row, 12).setValue(s2d(due));
+  try{ logActivity(t._by || '', 'update', 'đổi hạn "' + t.name + '" ⇒ ' + tkfVn_(due), t.keyName, t.no); }catch(e){}
+  return true;
+}
+function tkfDlReq_(user, p){
+  var me = tkfMe_(user, p, false); if(!me.pic) return { ok:false, error:'Chưa xác định được người gửi.' };
+  var due = tkfIso_(p.newDue); if(!/^\d{4}-\d{2}-\d{2}$/.test(due)) return { ok:false, error:'Chọn hạn mới.' };
+  var reason = tkfS_(p.reason); if(reason.length < 3) return { ok:false, error:'Ghi lý do xin gia hạn.' };
+  var sh = shWeekly(), t = tkfTask_(sh, p);
+  if(!t) return { ok:false, stale:true, error:'Không tìm thấy task ' + tkfS_(p.no) + ' — tải lại trang rồi thử lại.' };
+  if(!tkfCanEdit_(me, t)) return { ok:false, error:'Bạn chỉ xin gia hạn được việc của mình.' };
+  var cur = t.revised || t.planned, ap = tkfApprover_(t, me.pic);
+  t._by = me.pic;
+  if(!ap || tkfSame_(ap, me.pic) || (cur && due <= cur)){
+    tkfSetDue_(sh, t, due);
+    return { ok:true, applied:true, no:t.no, newDue:due, message:'Đã đổi hạn sang ' + tkfVn_(due) + '.' };
+  }
+  var D = tkfRows_(TKF.DL_SHEET, TKF.DL_HDR), old = D.rows.filter(function(r){ return tkfS_(r.Status) === 'Pending' && tkfS_(r.No) === t.no && tkfSame_(r.Requester, me.pic); })[0];
+  var id = old ? tkfS_(old.ID) : 'DL' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMddHHmmss') + Math.floor(Math.random() * 90 + 10);
+  var row = [id, new Date(), t.no, t.name, t.keyName, t.pic, me.pic, cur, due, reason, ap, 'Pending', '', '', '', t.row];
+  if(old) D.sh.getRange(old._row, 1, 1, row.length).setValues([row]); else D.sh.appendRow(row);
+  try{ D.sh.getRange(old ? old._row : D.sh.getLastRow(), 3).setNumberFormat('@').setValue(t.no); }catch(e){}
+  var url = TKF.APP + '#dlr=' + SOURCE + ':' + id;
+  var html = tkfLetter_(ap, [
+      'Hệ thống MMH Report Hub thông báo <b>' + tkfH_(me.pic) + '</b> xin gia hạn deadline công việc dưới đây (' + tkfH_(tkfSrcLb_()) + '):'],
+    [['Công việc', tkfH_(t.no + ' · ' + t.name)], ['Key task', tkfH_(t.keyName || '—')], ['PIC', tkfH_(t.pic)], ['Hạn hiện tại', tkfVn_(cur)], ['Hạn xin đổi', tkfVn_(due)], ['Lý do', tkfH_(reason)]],
+    [['Duyệt trên Report Hub', url, true]], 'Bấm nút trên để Duyệt hoặc Từ chối (kèm nhận xét). Hạn chỉ đổi sau khi được duyệt.');
+  tkfMail_([ap], [me.pic, t.pic], '[MMH Report Hub] Xin gia hạn deadline: ' + t.name + ' (' + me.pic + ')', html, me.pic);
+  tkfNotify_(ap, 'deadline', me.pic + ' xin gia hạn: ' + t.name, 'Hạn ' + tkfVn_(cur) + ' ⇒ ' + tkfVn_(due) + '\nLý do: ' + reason, url, me.pic, id);
+  return { ok:true, pending:true, id:id, approver:ap, no:t.no, oldDue:cur, newDue:due, message:'Đã gửi yêu cầu gia hạn tới ' + ap + '.' };
+}
+function tkfDlDecide_(user, p){
+  var me = tkfMe_(user, p, true); if(me.err) return { ok:false, code:'AUTH', error:me.err };
+  var D = tkfRows_(TKF.DL_SHEET, TKF.DL_HDR), r = D.rows.filter(function(x){ return tkfS_(x.ID) === tkfS_(p.id); })[0];
+  if(!r) return { ok:false, error:'Không tìm thấy yêu cầu ' + tkfS_(p.id) + '.' };
+  if(tkfS_(r.Status) !== 'Pending') return { ok:false, done:true, req:tkfDlOut_(r), error:'Yêu cầu này đã được xử lý (' + tkfS_(r.Status) + ').' };
+  if(!tkfSame_(r.Approver, me.pic) && !tkfIsDir_(me.pic)) return { ok:false, error:'Yêu cầu này do ' + tkfS_(r.Approver) + ' duyệt.' };
+  var ok = tkfS_(p.decision) === 'approve', note = tkfS_(p.note);
+  if(!ok && note.length < 2) return { ok:false, error:'Ghi lý do từ chối.' };
+  var sh = shWeekly(), t = tkfTask_(sh, { no:tkfS_(r.No), expect:tkfS_(r.Task) });
+  if(ok){
+    if(!t) return { ok:false, stale:true, error:'Không tìm thấy task ' + tkfS_(r.No) + ' (task đã bị xoá / đổi tên?).' };
+    t._by = me.pic; tkfSetDue_(sh, t, tkfIso_(r['New due']));
+  }
+  var now = new Date();
+  D.sh.getRange(r._row, 12, 1, 4).setValues([[ok ? 'Approved' : 'Rejected', me.pic, now, note]]);
+  r.Status = ok ? 'Approved' : 'Rejected'; r['Decided by'] = me.pic; r['Decided at'] = now; r.Note = note;
+  var who = tkfS_(r.Requester), nm = tkfS_(r.Task);
+  var html = tkfLetter_(who, [
+      ok ? 'Yêu cầu gia hạn của bạn đã được <b>' + tkfH_(me.pic) + '</b> <b style="color:#2F6E53">DUYỆT</b>. Hạn mới đã cập nhật trên Report Hub.'
+         : 'Yêu cầu gia hạn của bạn <b style="color:#A8433F">CHƯA ĐƯỢC DUYỆT</b> (' + tkfH_(me.pic) + '). Hạn giữ nguyên.'],
+    [['Công việc', tkfH_(tkfS_(r.No) + ' · ' + nm)], ['Hạn cũ', tkfVn_(tkfIso_(r['Old due']))], ['Hạn xin đổi', tkfVn_(tkfIso_(r['New due']))]].concat(note ? [['Nhận xét', tkfH_(note)]] : []),
+    [['Mở Report Hub', TKF.APP, false]], '');
+  tkfMail_([who], [me.pic, tkfS_(r.PIC)], '[MMH Report Hub] ' + (ok ? 'Đã duyệt' : 'Không duyệt') + ' gia hạn: ' + nm, html, me.pic);
+  tkfNotify_(who, 'deadline', (ok ? 'Đã duyệt gia hạn: ' : 'Không duyệt gia hạn: ') + nm, (ok ? 'Hạn mới ' + tkfVn_(tkfIso_(r['New due'])) : 'Hạn giữ nguyên') + (note ? '\n' + note : ''), TKF.APP, me.pic, tkfS_(r.ID));
+  return { ok:true, req:tkfDlOut_(r), applied:ok };
+}
+function tkfDlCancel_(user, p){
+  var me = tkfMe_(user, p, false);
+  var D = tkfRows_(TKF.DL_SHEET, TKF.DL_HDR), r = D.rows.filter(function(x){ return tkfS_(x.ID) === tkfS_(p.id); })[0];
+  if(!r || tkfS_(r.Status) !== 'Pending') return { ok:false, error:'Không còn yêu cầu đang chờ.' };
+  if(!tkfSame_(r.Requester, me.pic)) return { ok:false, error:'Chỉ người gửi được huỷ yêu cầu.' };
+  D.sh.getRange(r._row, 12, 1, 3).setValues([['Cancelled', me.pic, new Date()]]);
+  return { ok:true };
+}
+
+/* ───────── ② XIN DUYỆT NỘI DUNG ───────── */
+function tkfApvOut_(r){
+  return { id:tkfS_(r.ID), src:SOURCE, at:tkfS_(r.At instanceof Date ? r.At.toISOString() : r.At), no:tkfS_(r.No), task:tkfS_(r.Task), key:tkfS_(r['Key task']), pic:tkfS_(r.PIC),
+           by:tkfS_(r.Requester), approver:tkfS_(r.Approver), kind:tkfS_(r.Kind), link:tkfS_(r.Link), note:tkfS_(r.Note), status:tkfS_(r.Status),
+           decidedBy:tkfS_(r['Decided by']), decidedAt:tkfS_(r['Decided at'] instanceof Date ? r['Decided at'].toISOString() : r['Decided at']), comment:tkfS_(r.Comment), round:+r.Round || 1 };
+}
+function tkfApvReq_(user, p){
+  var me = tkfMe_(user, p, false); if(!me.pic) return { ok:false, error:'Chưa xác định được người gửi.' };
+  var link = tkfS_(p.link), note = tkfS_(p.note);
+  if(!link && note.length < 3) return { ok:false, error:'Dán link bài / file thiết kế hoặc ghi nội dung cần duyệt.' };
+  var sh = shWeekly(), t = tkfTask_(sh, p);
+  if(!t) return { ok:false, stale:true, error:'Không tìm thấy task ' + tkfS_(p.no) + ' — tải lại trang rồi thử lại.' };
+  if(!tkfCanEdit_(me, t)) return { ok:false, error:'Bạn chỉ xin duyệt được việc của mình.' };
+  var ap = tkfS_(p.approver) || TKF.CONTENT_APPROVER, kind = /design|thiết kế|thiet ke/i.test(tkfS_(p.kind)) ? 'Thiết kế' : 'Content';
+  var A = tkfRows_(TKF.APV_SHEET, TKF.APV_HDR), prev = A.rows.filter(function(r){ return tkfS_(r.No) === t.no && tkfSame_(r.Task, t.name); });
+  prev.filter(function(r){ return tkfS_(r.Status) === 'Pending'; }).forEach(function(r){ A.sh.getRange(r._row, 12).setValue('Replaced'); });
+  var round = prev.length + 1, id = 'AP' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMddHHmmss') + Math.floor(Math.random() * 90 + 10);
+  A.sh.appendRow([id, new Date(), t.no, t.name, t.keyName, t.pic, me.pic, ap, kind, link, note, 'Pending', '', '', '', round, t.row]);
+  try{ A.sh.getRange(A.sh.getLastRow(), 3).setNumberFormat('@').setValue(t.no); }catch(e){}
+  var url = TKF.APP + '#apv=' + SOURCE + ':' + id;
+  var html = tkfLetter_(ap, [
+      'Hệ thống MMH Report Hub thông báo <b>' + tkfH_(me.pic) + '</b> xin duyệt nội dung ' + tkfH_(kind.toLowerCase()) + (round > 1 ? ' (lần ' + round + ', đã chỉnh sửa theo nhận xét)' : '') + ':'],
+    [['Công việc', tkfH_(t.no + ' · ' + t.name)], ['Key task', tkfH_(t.keyName || '—')], ['Loại', kind]]
+      .concat(link ? [['Link / file', '<a href="' + tkfH_(link) + '">' + tkfH_(link.length > 80 ? link.slice(0, 80) + '…' : link) + '</a>']] : [])
+      .concat(note ? [['Ghi chú', tkfH_(note).replace(/\n/g, '<br>')]] : []),
+    [['Duyệt', url + ':ok', true], ['Yêu cầu chỉnh sửa', url + ':edit', false]], 'Bấm Duyệt hoặc Yêu cầu chỉnh sửa (kèm nhận xét) — hệ thống gửi email trả lời cho ' + tkfH_(me.pic) + '.');
+  tkfMail_([ap], [me.pic], '[MMH Report Hub] Xin duyệt nội dung ' + kind.toLowerCase() + ': ' + t.name, html, me.pic);
+  tkfNotify_(ap, 'review', me.pic + ' xin duyệt nội dung: ' + t.name, link || note, url, me.pic, id);
+  return { ok:true, id:id, approver:ap, round:round, req:{ id:id, src:SOURCE, no:t.no, task:t.name, pic:t.pic, by:me.pic, approver:ap, kind:kind, link:link, note:note, status:'Pending', round:round } };
+}
+function tkfApvDecide_(user, p){
+  var me = tkfMe_(user, p, true); if(me.err) return { ok:false, code:'AUTH', error:me.err };
+  var A = tkfRows_(TKF.APV_SHEET, TKF.APV_HDR), r = A.rows.filter(function(x){ return tkfS_(x.ID) === tkfS_(p.id); })[0];
+  if(!r) return { ok:false, error:'Không tìm thấy yêu cầu ' + tkfS_(p.id) + '.' };
+  if(tkfS_(r.Status) !== 'Pending') return { ok:false, done:true, req:tkfApvOut_(r), error:'Yêu cầu này đã được xử lý (' + tkfS_(r.Status) + ').' };
+  if(!tkfSame_(r.Approver, me.pic) && !tkfIsDir_(me.pic)) return { ok:false, error:'Nội dung này do ' + tkfS_(r.Approver) + ' duyệt.' };
+  var ok = tkfS_(p.decision) === 'approve', cm = tkfS_(p.comment);
+  if(!ok && cm.length < 2) return { ok:false, error:'Ghi nhận xét cần chỉnh sửa.' };
+  var now = new Date();
+  A.sh.getRange(r._row, 12, 1, 4).setValues([[ok ? 'Approved' : 'Revise', me.pic, now, cm]]);
+  r.Status = ok ? 'Approved' : 'Revise'; r['Decided by'] = me.pic; r['Decided at'] = now; r.Comment = cm;
+  /* 1 dòng vào cột Kết quả của task (thấy được trên báo cáo tuần) */
+  try{
+    var sh = shWeekly(), t = tkfTask_(sh, { no:tkfS_(r.No), expect:tkfS_(r.Task) });
+    if(t){ var line = '[Duyệt nội dung ' + Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'dd/MM') + '] ' + (ok ? 'Đã duyệt' : 'Cần chỉnh sửa: ' + cm) + ' · ' + me.pic;
+      sh.getRange(t.row, 9).setValue((t.result ? t.result + '\n' : '') + line); }
+  }catch(e){}
+  var who = tkfS_(r.Requester), nm = tkfS_(r.Task);
+  var html = tkfLetter_(who, [
+      ok ? 'Nội dung <b>' + tkfH_(nm) + '</b> đã được <b>' + tkfH_(me.pic) + '</b> <b style="color:#2F6E53">DUYỆT</b>.'
+         : '<b>' + tkfH_(me.pic) + '</b> <b style="color:#A8433F">YÊU CẦU CHỈNH SỬA</b> nội dung <b>' + tkfH_(nm) + '</b>. Sau khi sửa, bấm "Xin duyệt nội dung" lại trên Report Hub.'],
+    [['Công việc', tkfH_(tkfS_(r.No) + ' · ' + nm)]].concat(tkfS_(r.Link) ? [['Link / file', '<a href="' + tkfH_(r.Link) + '">' + tkfH_(tkfS_(r.Link).slice(0, 80)) + '</a>']] : [])
+      .concat(cm ? [['Nhận xét', tkfH_(cm).replace(/\n/g, '<br>')]] : []),
+    [['Mở Report Hub', TKF.APP, false]], '');
+  tkfMail_([who], [me.pic], '[MMH Report Hub] ' + (ok ? 'Đã duyệt' : 'Cần chỉnh sửa') + ' nội dung: ' + nm, html, me.pic);
+  tkfNotify_(who, ok ? 'review' : 'return', (ok ? 'Đã duyệt nội dung: ' : 'Cần chỉnh sửa: ') + nm, cm, TKF.APP, me.pic, tkfS_(r.ID));
+  return { ok:true, req:tkfApvOut_(r) };
+}
+
+/* ───────── danh sách cho app (1 lệnh) ───────── */
+function tkfBoard_(user, p){
+  var me = tkfMe_(user, p, false), cut = Utilities.formatDate(new Date(Date.now() - 45 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  var dir = tkfIsDir_(me.pic);
+  var recent = function(r){ var a = r.At instanceof Date ? Utilities.formatDate(r.At, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') : tkfS_(r.At).slice(0, 10); return tkfS_(r.Status) === 'Pending' || a >= cut; };
+  var D = tkfRows_(TKF.DL_SHEET, TKF.DL_HDR).rows.filter(recent).map(tkfDlOut_);
+  var A = tkfRows_(TKF.APV_SHEET, TKF.APV_HDR).rows.filter(recent).map(tkfApvOut_);
+  var mine = function(x){ return tkfSame_(x.by, me.pic) || tkfSame_(x.pic, me.pic); };
+  var todo = function(x){ return x.status === 'Pending' && (tkfSame_(x.approver, me.pic) || (dir && tkfSame_(x.approver, TKF.DIRECTOR))); };
+  /* trạng thái mới nhất của từng task (chip trên dòng task) — chỉ số + trạng thái, không lộ lý do */
+  var last = {}; A.forEach(function(x){ var k = x.no + '|' + x.task; if(!last[k] || last[k].round <= x.round) last[k] = x; });
+  return { ok:true, src:SOURCE, me:me.pic, dir:dir,
+           dl:{ mine:D.filter(mine), todo:D.filter(todo), pend:D.filter(function(x){ return x.status === 'Pending'; }).map(function(x){ return { id:x.id, no:x.no, task:x.task, newDue:x.newDue, approver:x.approver, by:x.by }; }) },
+           apv:{ mine:A.filter(mine), todo:A.filter(todo), last:Object.keys(last).map(function(k){ var x = last[k]; return { id:x.id, no:x.no, task:x.task, status:x.status, approver:x.approver, round:x.round, at:x.decidedAt || x.at }; }) },
+           approver:TKF.CONTENT_APPROVER };
+}
+
+/* ───────── ③ DỮ LIỆU EMAIL QUÁ HẠN / TUẦN (khoá) ───────── */
+function tkfOpen_(st){ return !/complet|cancel/i.test(tkfS_(st)); }
+function tkfData_(p){
+  if(tkfS_(p.key) !== tkfKey_()) return { ok:false, code:'KEY', error:'Sai khoá.' };
+  var today = tkfToday_(), cut = Utilities.formatDate(new Date(Date.now() - 21 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  var keys = (typeof readWeeklyFresh_ === 'function') ? readWeeklyFresh_() : readWeekly(), items = [];
+  var sync = function(x){ var v = tkfS_(x.vSrc); return /^trip|^visit|^E:|^H:|^O:|^V/.test(v); };
+  keys.forEach(function(k){
+    var subs = (k.subs || []).filter(function(s){ return s && s.no && s.no !== k.no; });
+    var push = function(x, isKey){
+      if(sync(x)) return;
+      var due = tkfS_(x.revised || x.planned).slice(0, 10), st = tkfS_(x.status) || 'To Do';
+      var open = tkfOpen_(st);
+      if(!open && !(due >= cut || tkfS_(x.actual) >= cut)) return;
+      if(open && !due) return;
+      items.push({ no:x.no, n:tkfS_(isKey ? x.keyTask : (x.subTask || x.name)), k:tkfS_(k.keyTask), kp:tkfS_(k.pic), pic:tkfS_(x.pic), st:st, pct:+x.progress || 0,
+                   s:tkfS_(x.start).slice(0, 10), d:due, pl:tkfS_(x.planned).slice(0, 10), key:!!isKey, t:tkfS_(x.type || k.type) });
+    };
+    if(!subs.length) push(k, true);                                     /* key chưa có sub ⇒ chính key là việc */
+    else { push(k, true); subs.forEach(function(s){ push(s, false); }); }
+  });
+  var od = items.filter(function(x){ return tkfOpen_(x.st) && x.d && x.d < today; });
+  if(tkfS_(p.log) === '1') try{ tkfMissLog_(od, today); }catch(e){}
+  var people = {}; if(typeof USER_MAP === 'object') for(var e in USER_MAP){ var u = USER_MAP[e]; people[u.pic] = { email:e, level:u.level || '', dept:u.dept || '', team:u.team || '', title:u.title || '' }; }
+  var pend = []; try{ pend = tkfPend_().map(tkfDlOut_); }catch(e){}
+  var out = { ok:true, src:SOURCE, label:tkfSrcLb_(), today:today, people:people, items:items, pendDl:pend };
+  try{ out.miss = tkfMissSum_(); }catch(e){}
+  return out;
+}
+function tkfMissLog_(od, today){
+  var M = tkfRows_(TKF.MISS_SHEET, TKF.MISS_HDR), idx = {};
+  M.rows.forEach(function(r){ idx[tkfS_(r.Key)] = r; });
+  var add = [];
+  od.forEach(function(x){
+    var key = x.no + '|' + x.n + '|' + x.d, late = Math.round((new Date(today) - new Date(x.d)) / 864e5);
+    var r = idx[key];
+    if(r) M.sh.getRange(r._row, 8, 1, 2).setValues([[today, late]]);
+    else add.push([key, today, x.no, x.n, x.k, x.pic, x.d, today, late, '']);
+  });
+  if(add.length){ var r0 = M.sh.getLastRow() + 1; M.sh.getRange(r0, 3, add.length, 1).setNumberFormat('@'); M.sh.getRange(r0, 1, add.length, add[0].length).setValues(add); }
+}
+/* thống kê deadline bị miss theo PIC (từ sổ _DEADLINE_MISS): tổng FY + 30 ngày + đang quá hạn */
+function tkfMissSum_(){
+  var M = tkfRows_(TKF.MISS_SHEET, TKF.MISS_HDR).rows, by = {}, d30 = Utilities.formatDate(new Date(Date.now() - 30 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  var now = new Date(), y = +Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyyy'), m = +Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'M');
+  var fy0 = (m >= 9 ? y : y - 1) + '-09-01';
+  M.forEach(function(r){
+    var pic = tkfS_(r.PIC), first = tkfIso_(r['First seen']); if(!pic) return;
+    var b = by[pic] || (by[pic] = { pic:pic, fy:0, d30:0, days:0 });
+    if(first >= fy0){ b.fy++; b.days += +r['Days late'] || 0; }
+    if(first >= d30) b.d30++;
+  });
+  return Object.keys(by).map(function(k){ return by[k]; });
+}
+function tkfMiss_(p){ return { ok:true, src:SOURCE, miss:tkfMissSum_() }; }
+
+/* ───────── vá ô % bị định dạng ngày (khoá) ───────── */
+function tkfHeal_(p){
+  if(tkfS_(p.key) !== tkfKey_()) return { ok:false, code:'KEY', error:'Sai khoá.' };
+  var sh = shWeekly(), last = sh.getLastRow(), first = (typeof WEEKLY_DATA_ROW === 'number') ? WEEKLY_DATA_ROW : 5;
+  if(last < first) return { ok:true, rows:[] };
+  var V = sh.getRange(first, 2, last - first + 1, 14).getValues(), bad = [];
+  for(var i = 0; i < V.length; i++){
+    var o = V[i][13]; if(!(o instanceof Date)) continue;
+    bad.push({ row:first + i, no:normNo(V[i][0]), name:tkfS_(V[i][5] || V[i][4]).slice(0, 60), status:tkfS_(V[i][12]) });
+  }
+  if(tkfS_(p.op) === 'run'){
+    var lock = LockService.getScriptLock(); lock.waitLock(25000);
+    try{
+      bad.forEach(function(b){
+        var c = sh.getRange(b.row, 15); c.setNumberFormat('0%');
+        c.setValue(/complet/i.test(b.status) ? 1 : /progress/i.test(b.status) ? 0.25 : 0);
+      });
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+    if(bad.length) try{ touchVersion(); }catch(e){}
+  }
+  return { ok:true, src:SOURCE, op:tkfS_(p.op) || 'dry', n:bad.length, rows:bad.slice(0, 200) };
+}
