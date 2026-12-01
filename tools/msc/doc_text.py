@@ -60,6 +60,8 @@ def pdf_text(p, how):
 def docx_text(p):
     with zipfile.ZipFile(p) as z:
         x = z.read('word/document.xml').decode('utf-8', 'replace')
+    # 01/12/2026: mỗi hàng bảng (<w:tr>) thành 1 dòng, ô cách " | " — máy chủ chỉ quét DÒNG DANH MỤC HÀNG HÓA (MMH_WatchText.gs v1.4 wteRowLike_)
+    x = re.sub(r'<w:tr[ >].*?</w:tr>', lambda m: re.sub(r'<[^>]+>', '', re.sub(r'</w:tc>', ' | ', re.sub(r'</w:p>|<w:tab/>|<w:br/>', ' ', m.group(0)))) + '\n', x, flags=re.S)
     x = re.sub(r'</w:p>', '\n', x); x = re.sub(r'<w:tab/>|</w:tc>', ' \t ', x)
     return re.sub(r'<[^>]+>', '', x).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
 

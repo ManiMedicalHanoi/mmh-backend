@@ -73,26 +73,29 @@ def item_html(it):
     at = str(it.get('at') or '')[:16].replace('T', ' ')
     when = at[8:10] + '/' + at[5:7] + ' ' + at[11:16] if len(at) >= 16 else ''
     lines = [x for x in str(it.get('text') or '').split('\n') if x.strip()]
-    # 01/12/2026 (người dùng): dòng "Mở hồ sơ: <link>" / "Tender Map: <link>" ⇒ nút bấm mở thẳng hồ sơ (file Drive) để xem danh mục khớp
+    # 01/12/2026 (người dùng): dòng "Mở hồ sơ / Danh sách hàng hóa / Trang gói / Tender Map: <link>" ⇒ nút; tên tin mở thẳng hồ sơ
+    LB = {'Mở hồ sơ': 'Hồ sơ mời thầu', 'Danh sách hàng hóa': 'Danh sách hàng hóa', 'Trang gói': 'Trang gói muasamcong', 'Tender Map': 'Tender Map'}
     btn = []
     keep = []
-    for x in lines[:16]:
-        m = re.match(r'^(Mở hồ sơ|Tender Map):\s*(https?://\S+)\s*$', x)
-        if m: btn.append((m.group(1), m.group(2)))
+    for x in lines[:18]:
+        m = re.match(r'^(Mở hồ sơ|Danh sách hàng hóa|Trang gói|Tender Map):\s*(https?://\S+)\s*$', x)
+        if m:
+            if all(u != m.group(2) for _, u in btn): btn.append((LB[m.group(1)], m.group(2)))
         else: keep.append(x)
     def fmt(x):
         t = esc(x)
         return '<span style="background:#FBE9B7">' + t + '</span>' if x.startswith('Danh mục') else t
-    body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 16 else '')
+    body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 18 else '')
+    if it.get('url') and all(u != it['url'] for _, u in btn):
+        btn.insert(0, ('Hồ sơ mời thầu' if re.search(r'drive\.google\.com|docs\.google\.com', str(it['url'])) else 'Mở trên Tender Map', it['url']))
     if btn:
-        body += '<div style="margin-top:6px">' + ' '.join('<a href="%s" style="display:inline-block;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px;margin-right:6px">%s</a>' % (esc(u), esc(l)) for l, u in btn) + '</div>'
-    lab = 'Mở hồ sơ' if re.search(r'drive\.google\.com|docs\.google\.com', str(it.get('url') or '')) else 'Mở trên app'
-    link = ' · <a href="%s" style="color:#3A5CAA;text-decoration:none">%s</a>' % (esc(it['url']), lab) if it.get('url') and not any(u == it['url'] for _, u in btn) else ''
+        body += '<div style="margin-top:6px">' + ''.join('<a href="%s" style="display:inline-block;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px;margin:0 6px 4px 0">%s</a>' % (esc(u), esc(l)) for l, u in btn) + '</div>'
+    link = ''
     meta = ' · '.join(x for x in (kind, when) if x)
     return ('<div style="margin:0 0 12px;padding:8px 12px;border:1px solid #BCD4E6;border-radius:8px">'
-            '<div style="font-weight:600;color:#1F2937">%s</div>'
+            '<div style="font-weight:600"><a href="%s" style="color:#1F2937;text-decoration:none">%s</a></div>'
             '<div style="font-size:12px;color:#5A84A6;margin:2px 0 4px">%s%s</div>'
-            '<div style="font-size:13px;color:#374151;line-height:1.5">%s</div></div>') % (esc(it.get('title')), esc(meta), link, body)
+            '<div style="font-size:13px;color:#374151;line-height:1.5">%s</div></div>') % (esc(it.get('url') or MAP), esc(it.get('title')), esc(meta), link, body)
 
 
 NO_RE = re.compile(r'\b((?:IB|PL)\d{8,12})(?:-\d{2})?\b')
@@ -135,14 +138,12 @@ def build(p, day):
         parts.append('<div style="margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#2C4A5E;'
                      'border-bottom:1px solid #BCD4E6;padding-bottom:4px">%s · %d</div>' % (esc(head), len(L)))
         parts.extend(item_html(x) for x in L)
-    more = '<p style="color:#6B7280;font-size:12px">… và %d thông báo khác — xem đủ ở nút Nhắc tôi.</p>' % p['more'] if p.get('more') else ''
+    more = '<p style="color:#6B7280;font-size:12px">+%d thông báo khác ở nút Nhắc tôi.</p>' % p['more'] if p.get('more') else ''
     n = len(items) + int(p.get('more') or 0)
     body = ('<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:760px">'
             '<p>Dear %s,</p><p>Hệ thống Theo dõi thầu thông báo <b>%d</b> cập nhật mới kể từ email trước:</p>%s%s'
-            '<p style="margin-top:18px">Cập nhật tiến độ gói thầu / mua sắm: <a href="%s" style="color:#3A5CAA">Tender Map ▸ Theo dõi thầu</a>. '
-            'Các thông báo này cũng có ở nút <b>Nhắc tôi</b> của Report Hub / CRM.</p>'
-            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p>'
-            '<p style="color:#8C9AAD;font-size:12px">Email tự động, gửi mỗi sáng ngày làm việc khi có cập nhật — vui lòng không trả lời.</p></div>'
+            '<p style="margin-top:18px">Tender Map: <a href="%s" style="color:#3A5CAA">Theo dõi thầu</a></p>'
+            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p></div>'
             ) % (esc(p['pic']), n, ''.join(parts), more, MAP)
     subj = '[Theo dõi thầu] Cập nhật ngày %s · %d mục' % (day, n)
     text = 'Dear %s,\n\nHệ thống Theo dõi thầu thông báo %d cập nhật mới. Xem email ở chế độ HTML hoặc mở %s' % (p['pic'], n, MAP)
@@ -172,10 +173,8 @@ def build_now(p):
     body = ('<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:760px">'
             '<p>Dear %s,</p><p>Hệ thống Theo dõi thầu thông báo tình hình thầu của <b>%s</b> theo dữ liệu hệ thống đang có (12 tháng gần nhất):</p>'
             '<p style="padding:8px 12px;background:#F0F7FF;border:1px solid #BCD4E6;border-radius:8px">%s</p>%s'
-            '<p style="margin-top:18px">Xem trên bản đồ: <a href="%s" style="color:#3A5CAA">Tender Map</a>. Khi bạn đã bấm <b>Theo dõi</b>, gói mới, mở thầu và kết quả của mục này '
-            'sẽ có trong email sáng "Cập nhật thầu" và ở nút <b>Nhắc tôi</b>.</p>'
-            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p>'
-            '<p style="color:#8C9AAD;font-size:12px">Email tự động gửi theo yêu cầu của bạn trên Tender Map — vui lòng không trả lời.</p></div>'
+            '<p style="margin-top:18px">Tender Map: <a href="%s" style="color:#3A5CAA">xem trên bản đồ</a></p>'
+            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p></div>'
             ) % (esc(p['pic']), esc(label), summ, ''.join(groups), esc(link))
     subj = '[Theo dõi thầu] Tình hình thầu · %s' % label
     text = 'Dear %s,\n\nHệ thống Theo dõi thầu thông báo tình hình thầu của %s. Xem email ở chế độ HTML hoặc mở %s' % (p['pic'], label, link)
