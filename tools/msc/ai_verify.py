@@ -64,7 +64,7 @@ def prompt(it):
 
 def ask(client, it):
     m = client.messages.create(
-        model=MODEL, max_tokens=8000,
+        model=MODEL, max_tokens=16000,
         system=[{'type': 'text', 'text': HANDBOOK, 'cache_control': {'type': 'ephemeral'}}],
         output_config={'format': {'type': 'json_schema', 'schema': SCHEMA}},
         messages=[{'role': 'user', 'content': prompt(it)}])
@@ -78,6 +78,20 @@ def ask(client, it):
     try: rows = json.loads(txt).get('rows') or []
     except Exception as e: return dict(base, err='JSON lỗi: ' + str(e)[:80])
     return dict(base, rows=rows)
+
+
+def ask_split(client, it, depth=0):
+    """tài liệu nhiều dòng bị cắt (max_tokens) ⇒ chia đôi các dòng, hỏi lại, gộp kết quả"""
+    res = ask(client, it)
+    if res.get('err', '').startswith('trả lời bị cắt') and len(it['rows']) > 1 and depth < 3:
+        h = len(it['rows']) // 2
+        a = ask_split(client, dict(it, rows=it['rows'][:h]), depth + 1)
+        b = ask_split(client, dict(it, rows=it['rows'][h:]), depth + 1)
+        out = {k: round(res.get(k, 0) + a.get(k, 0) + b.get(k, 0), 6) for k in ('usd', 'tin', 'tout')}
+        out['rows'] = (a.get('rows') or []) + (b.get('rows') or [])
+        if a.get('err') or b.get('err'): out['err'] = a.get('err') or b.get('err')
+        return out
+    return res
 
 
 def main():
@@ -102,7 +116,7 @@ def main():
         for it in L:
             if time.time() - T0 > MINUTES * 60: break
             t1 = time.time()
-            try: res = ask(client, it)
+            try: res = ask_split(client, it)
             except anthropic.APIStatusError as e:
                 if e.status_code in (401, 403): print('::error::Khoá API không dùng được:', e.status_code); return 1
                 res = {'err': f'API {e.status_code}'}

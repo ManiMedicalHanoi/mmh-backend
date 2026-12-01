@@ -314,7 +314,7 @@ function wteAiq_(p) {
   const L = [];
   wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) {
     const id = wtS_(r[0]); if (!id) return;
-    const j = wtJson_(wtS_(r[8]), null); if (!j || !(+j.v >= WTE.SCAN_V) || !(j.h || []).length || j.ai) return;
+    const j = wtJson_(wtS_(r[8]), null); if (!j || !(+j.v >= WTE.SCAN_V) || !(j.h || []).length || (j.ai && !(j.ai.err && (+j.ai.t || 1) < 3))) return;   // kết quả lỗi ⇒ thử lại ≤ 3 lần
     if (!wtTrue_(p.peek) && C.get('wteA:' + id)) return;
     L.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), tb: wtS_(r[2]) === 'tbmt', j: j });
   });
@@ -339,7 +339,9 @@ function wteAiput_(p) {
   if (!j) return { ok: false, error: 'dòng không có JSON' };
   const G = wtqGroups_(), ok = {}; (j.h || []).forEach(function (h) { ok[h.i] = 1; });
   const rows = wtJson_(typeof p.rows === 'string' ? p.rows : JSON.stringify(p.rows || []), []);
+  const t0 = j.ai && j.ai.err ? (+j.ai.t || 1) : 0;
   j.ai = { at: wtNow_(), m: wtS_(p.model).slice(0, 40) };
+  if (wtS_(p.err)) j.ai.t = t0 + 1;
   if (wtS_(p.err)) j.ai.err = wtS_(p.err).slice(0, 200);
   else j.ai.r = rows.filter(function (x) { return x && ok[x.i]; }).map(function (x) {
     const g = G[wtS_(x.g)] ? wtS_(x.g) : 'NONE', c = /^(high|medium|low)$/.test(wtS_(x.c)) ? wtS_(x.c) : 'low';
