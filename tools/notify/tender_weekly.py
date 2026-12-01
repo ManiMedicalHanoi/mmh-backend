@@ -88,11 +88,15 @@ def tag_html(x):
 def match_html(x, spec):
     hs = [h for h in x['hits'] if h['spec'] == spec]
     parts = []
+    urls = []
     for h in hs[:4]:
-        lv = 'quy tắc' if h['lv'] == 'rule' else 'từ khoá "%s"' % h.get('kw', '')
-        parts.append(f'<b>{H(h["grp"])}</b> <span style="color:{C["mute"]}">· {H(h["where"])} · {H(lv)}</span>' +
-                     (f'<br><span style="color:{C["mute"]}">«{H(h["snip"][:160])}»</span>' if h.get('snip') else ''))
-    return '<br>'.join(parts)
+        lv = 'khớp quy tắc nhóm SP' if h['lv'] == 'rule' else 'trùng từ khoá "%s" — cần xem' % h.get('kw', '')
+        parts.append(f'<b>{H(h["grp"])}</b> <span style="color:{C["mute"]}">· {H(lv)}</span>' +
+                     (f'<br><span style="background:{C["cream"]}">«{H(h["snip"][:240])}»</span>' if h.get('snip') else ''))
+        if h.get('url') and h['url'] not in [u for u, _ in urls]: urls.append((h['url'], h.get('where') or 'hồ sơ'))
+    # 01/12/2026 (người dùng): bấm ⇒ mở thẳng hồ sơ có dòng danh mục khớp
+    btn = ''.join(f'<a href="{H(u)}" style="display:inline-block;margin:4px 6px 0 0;padding:2px 9px;border:1px solid {C["steel"]};border-radius:6px;color:{C["navy"]};text-decoration:none">Mở hồ sơ · {H(w[:40])}</a>' for u, w in urls[:2])
+    return '<br>'.join(parts) + (('<br>' + btn) if btn else '')
 
 
 def pkg_html(x):
@@ -120,8 +124,8 @@ def build(d):
                      str(sum(1 for x in L if x['lv'] == 'rule'))])
     s.append(tbl(['Chuyên khoa', 'Số gói', 'Mời thầu', 'Kế hoạch', 'Khách hàng MANI', 'Đã trúng thầu MANI', 'Chủ đầu tư mới', 'Khớp quy tắc nhóm SP'], rows))
     st = d.get('stat') or {}
-    s.append(f'<p style="color:{C["mute"]};font-size:12px">Khớp quy tắc nhóm SP = tên hàng khớp quy tắc phân loại sản phẩm MMH (chắc chắn hơn). Chỉ trùng từ khoá = cần mở xem. '
-             f'Gói mời thầu trong tuần: {st.get("hsmtRead", 0)} đã đọc được HSMT, {st.get("hsmtNot", 0)} chưa đọc được (chỉ xét tên gói). '
+    s.append(f'<p style="color:{C["mute"]};font-size:12px">Chỉ xét DÒNG DANH MỤC đọc được trong hồ sơ (HSMT, quyết định KHLCNT), không đoán theo tên gói. Khớp quy tắc nhóm SP = chắc chắn hơn; trùng từ khoá = cần mở hồ sơ xem. '
+             f'Gói mời thầu trong tuần: {st.get("hsmtRead", 0)} đã đọc được HSMT, {st.get("hsmtNot", 0)} chưa đọc được (gói của khách hàng MANI nằm ở mục cuối email). '
              f'Khách hàng MANI = chủ đầu tư khớp khách CRM có PIC chăm sóc · Đã trúng thầu MANI = có lịch sử MANI trúng, chưa có PIC · Chủ đầu tư mới = chưa có cả hai.</p>')
     for sp in SPECS:
         L = by[sp]

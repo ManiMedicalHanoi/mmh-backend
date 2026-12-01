@@ -1008,3 +1008,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ③ `MMH_WatchArea.gs` v1.2 `wtcCust_` / `wtcWhy_`: tin thầu hằng ngày MẶC ĐỊNH gồm chủ đầu tư là khách CRM của từng PIC (TÊN CHUNG: Tự khớp / Đã xác nhận + cách viết khác + Cần xác nhận ≥ 80 điểm)
   và gói có NHÀ THẦU TRÚNG là đại lý / NPP khách CRM; phạm vi `cust` (wtrScope_), ghi "khách hàng của bạn: …", xếp đầu; PIC CRM ngoài WTR.PEOPLE được thêm (mọi nhóm SP). Đệm `wtc_cust` 30 phút.
   ④ ĐỌC HSMT BẰNG CLAUDE (người dùng chọn **Claude Haiku 5.5**, 01/12/2026): CHƯA LÀM — chờ người dùng thêm secret `ANTHROPIC_API_KEY` (xem TODO.md).
+- **01/12/2026 — KHÔNG đoán sản phẩm theo TÊN GÓI ở mọi tin / email thầu; bấm là mở thẳng hồ sơ (người dùng yêu cầu)**: chỉ dòng DANH MỤC đọc được trong hồ sơ (HSMT, QĐ KHLCNT — sheet ẩn THEO DÕI · TỪ KHOÁ TÀI LIỆU)
+  hoặc Danh sách hàng hóa (kết quả). Email tuần (`MMH_WatchWeekly.gs` v1.2) bỏ khớp tên gói, mỗi gói hiện dòng danh mục (tô kem) + nút **Mở hồ sơ** (`hits[].url`); tin ngày (`wtaRelText_`): ≤ 3 dòng "Danh mục: «…»" + "Mở hồ sơ: <link>",
+  link chính của dòng RH_Notify = FILE HỒ SƠ (`wtaDocUrl_`; kết quả ⇒ file Danh sách hàng hóa), "Tender Map: <link>" ở chữ; `tender_digest.py` đổi 2 dòng đó thành nút + tô vàng dòng "Danh mục".
+  Thông tin thầu MANI ④ bỏ nhánh "Tên gói"; `wProv` / `wNotifyNow` rel = `wtaDocRel_` (hồ sơ đã đọc, dòng khớp quy tắc) thay `wtrRel_(tên gói)`; "Gửi email ngay" in dòng danh mục + link (`wtnDocLines_`).
+  Tender Map v33: bộ lọc "Danh mục HSMT khớp SP MMH" (mặc định Mọi gói, `tm_pk_rel2`), chip "HSMT · …". Còn theo tên gói (chưa đổi): báo cáo sáng theo PIC `MMH_WatchRoute.gs` (đang TẮT), tab Tổng hợp gói thầu (`wttSumBuild_`), lọc tải tự động `WTB.VT` (chỉ để chọn gói cần tải, không báo).

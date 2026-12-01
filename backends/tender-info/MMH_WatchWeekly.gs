@@ -15,7 +15,7 @@
 /* v1.1 (30/11/2026, chạy thử thật tuần 21–27/11: 32 gói khớp tên, phần lớn nhiễu — "chỉ" ⇐ "chỉ thị màu / chỉ định thầu", "phục hồi" ⇐ "Phục hồi chức năng",
    "răng" ⇐ tên "Bệnh viện Răng Hàm Mặt" trong tên gói thuốc, "dao" ⇐ "dao mổ điện / siêu âm"): TÊN GÓI bỏ tên chủ đầu tư + cụm không phải sản phẩm (WTW.STOP) trước khi so;
    gói chỉ trùng TỪ KHOÁ (không khớp quy tắc) phải qua bộ lọc tên gói vật tư (WTB.VT, MMH_WatchBulk.gs) và không là gói xét nghiệm. Khớp trong HSMT không đổi. */
-const WTW = { VER: '1.1', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.2', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -95,8 +95,8 @@ function wtwWeek_(p) {
       const inv = wtS_(r.inv), ik = wtNorm_(inv), wk = wnKey_(inv);
       const cust = (crm[ik] || []).map(function (x) { return { src: x[0], code: x[1], name: x[2], pic: x[4] }; });
       const tag = cust.length ? 'cust' : wins[wk] ? 'win' : 'new';
-      let hits = wtwHits_([clean(r.name, inv), clean(r.proj, inv)].join(' · '), G, KW, byName).map(function (h) { return Object.assign(h, { where: 'tên gói' }); });
-      if (hits.length && !hits.some(function (h) { return h.lv === 'rule'; }) && (!vtK(r.name) || WTW.WEAK.test(wtS_(r.name)))) { stat.noise = (stat.noise || 0) + 1; hits = []; }
+      // v1.2 (01/12/2026, người dùng): KHÔNG đoán theo tên gói — chỉ dòng danh mục đọc được trong hồ sơ (HSMT / QĐ KHLCNT), kèm link file
+      const hits = [];
       // HSMT / tài liệu đã đọc chữ (TBMT; KHLCNT có quyết định phê duyệt)
       const docs = DOC[wtBare_(r.no)] || [], hs = hb[wtBare_(r.no)] || [];
       const read = docs.some(function (x) { return /từ khoá/.test(x.status); });
@@ -104,7 +104,7 @@ function wtwWeek_(p) {
       docs.forEach(function (dc) {
         (dc.hits || []).forEach(function (h) {
           const g = byName[h.grp] || null, specs = g ? wtwSpecs_(g.spec) : (h.spec || []).map(function (s) { return s === 'dent' ? 'Nha khoa' : 'Nhãn khoa'; });
-          specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', where: 'HSMT', snip: wtS_(h.snip).slice(0, 220) }); });
+          specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', where: dc.kind || dc.name || 'hồ sơ', snip: wtS_(h.snip).slice(0, 300), url: dc.url || '' }); });
         });
       });
       const hsmt = type === 'khmt' ? '' : read ? 'Đã đọc' : docs.length ? 'Không đọc được chữ' : hasFile ? 'Đã tải, chưa đọc' : 'Chưa tải HSMT';
