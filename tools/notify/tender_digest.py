@@ -66,21 +66,24 @@ def addr(e):
 
 
 def item_html(it):
-    kind = KIND.get(it.get('kind') or '', '')
+    ks = [KIND.get(k, '') for k in (it.get('_kinds') or [it.get('kind') or ''])]
+    kind = ' + '.join(x for x in dict.fromkeys(ks) if x)
+    if len(it.get('_apps') or []) > 1:
+        kind = (kind + ' · ' if kind else '') + 'cũng trong: ' + ', '.join(a for a in it['_apps'] if a != it.get('app'))
     at = str(it.get('at') or '')[:16].replace('T', ' ')
     when = at[8:10] + '/' + at[5:7] + ' ' + at[11:16] if len(at) >= 16 else ''
     lines = [x for x in str(it.get('text') or '').split('\n') if x.strip()]
     # 01/12/2026 (người dùng): dòng "Mở hồ sơ: <link>" / "Tender Map: <link>" ⇒ nút bấm mở thẳng hồ sơ (file Drive) để xem danh mục khớp
     btn = []
     keep = []
-    for x in lines[:12]:
+    for x in lines[:16]:
         m = re.match(r'^(Mở hồ sơ|Tender Map):\s*(https?://\S+)\s*$', x)
         if m: btn.append((m.group(1), m.group(2)))
         else: keep.append(x)
     def fmt(x):
         t = esc(x)
         return '<span style="background:#FBE9B7">' + t + '</span>' if x.startswith('Danh mục') else t
-    body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 12 else '')
+    body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 16 else '')
     if btn:
         body += '<div style="margin-top:6px">' + ' '.join('<a href="%s" style="display:inline-block;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px;margin-right:6px">%s</a>' % (esc(u), esc(l)) for l, u in btn) + '</div>'
     lab = 'Mở hồ sơ' if re.search(r'drive\.google\.com|docs\.google\.com', str(it.get('url') or '')) else 'Mở trên app'
@@ -92,8 +95,38 @@ def item_html(it):
             '<div style="font-size:13px;color:#374151;line-height:1.5">%s</div></div>') % (esc(it.get('title')), esc(meta), link, body)
 
 
+NO_RE = re.compile(r'\b((?:IB|PL)\d{8,12})(?:-\d{2})?\b')
+APP_ORD = {a: i for i, (a, _) in enumerate(SEC)}
+
+
+def merge_pkg(items):
+    """01/12/2026 (người dùng: tránh trùng): nhiều thông báo cùng 1 số TBMT / KHLCNT ⇒ 1 thẻ, ghi đủ các lý do.
+    Thẻ nằm ở mục đứng trước nhất (SEC); dòng chữ gộp không lặp; nút / link giữ đủ."""
+    out, by = [], {}
+    for it in items:
+        nos = set(NO_RE.findall(' '.join(str(it.get(k) or '') for k in ('title', 'text', 'url'))))
+        if len(nos) != 1:          # thông báo tổng hợp nhiều gói (vd. Thông tin thầu MANI) ⇒ giữ nguyên, không gộp
+            out.append(it); continue
+        k = nos.pop()
+        if k not in by:
+            by[k] = dict(it, _kinds=[it.get('kind') or ''], _apps=[it.get('app') or ''])
+            out.append(by[k]); continue
+        g = by[k]
+        if APP_ORD.get(it.get('app'), 9) < APP_ORD.get(g.get('app'), 9):
+            g['app'] = it.get('app'); g['title'] = it.get('title') or g.get('title')
+        for kk, lst in (('kind', '_kinds'), ('app', '_apps')):
+            v = it.get(kk) or ''
+            if v and v not in g[lst]: g[lst].append(v)
+        old = [x.strip() for x in str(g.get('text') or '').split('\n')]
+        add = [x for x in str(it.get('text') or '').split('\n') if x.strip() and x.strip() not in old]
+        if add: g['text'] = str(g.get('text') or '') + '\n' + '\n'.join(add)
+        if not g.get('url') and it.get('url'): g['url'] = it['url']
+        if str(it.get('at') or '') > str(g.get('at') or ''): g['at'] = it['at']
+    return out
+
+
 def build(p, day):
-    items = p.get('items') or []
+    items = merge_pkg(p.get('items') or [])
     parts = []
     for app, head in SEC:
         L = [x for x in items if x.get('app') == app]

@@ -15,7 +15,7 @@
 /* v1.1 (30/11/2026, chạy thử thật tuần 21–27/11: 32 gói khớp tên, phần lớn nhiễu — "chỉ" ⇐ "chỉ thị màu / chỉ định thầu", "phục hồi" ⇐ "Phục hồi chức năng",
    "răng" ⇐ tên "Bệnh viện Răng Hàm Mặt" trong tên gói thuốc, "dao" ⇐ "dao mổ điện / siêu âm"): TÊN GÓI bỏ tên chủ đầu tư + cụm không phải sản phẩm (WTW.STOP) trước khi so;
    gói chỉ trùng TỪ KHOÁ (không khớp quy tắc) phải qua bộ lọc tên gói vật tư (WTB.VT, MMH_WatchBulk.gs) và không là gói xét nghiệm. Khớp trong HSMT không đổi. */
-const WTW = { VER: '1.2', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.3', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -118,6 +118,9 @@ function wtwWeek_(p) {
     });
   });
   const pkgs = Object.keys(pick).map(function (k) { return pick[k]; });
+  // v1.3 (01/12/2026, người dùng: tránh trùng): gói đã báo trong email sáng / chuông (RH_Notify 3 app thầu) trong tuần ⇒ nhãn "đã báo dd/mm"
+  try { const SN = wtwSeen_(from); pkgs.concat(vtList).forEach(function (x) { const z = SN[wtBare_(String(x.no || '').toUpperCase())]; if (z) x.seen = { at: z.at, who: z.who.slice(0, 6) }; }); stat.seen = pkgs.filter(function (x) { return x.seen; }).length; }
+  catch (e) { stat.seenErr = String(e.message || e).slice(0, 120); }
   pkgs.forEach(function (x) { x.lv = x.hits.some(function (h) { return h.lv === 'rule'; }) ? 'rule' : 'kw'; if (x.type === 'khmt') stat.kh++; else stat.tb++; });
   const ORD = { cust: 0, win: 1, new: 2 };
   pkgs.sort(function (a, b) { return ORD[a.tag] - ORD[b.tag] || (a.lv === b.lv ? 0 : a.lv === 'rule' ? -1 : 1) || String(b.day).localeCompare(String(a.day)); });
@@ -126,4 +129,27 @@ function wtwWeek_(p) {
   const test = wtS_(p.testTo), toN = test ? [test] : cfg.to || WTW.TO, ccN = test ? [] : cfg.cc || WTW.CC;
   return { ok: true, v: WTW.VER, from: from, to: to, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
     winKeys: Object.keys(wins).length, sent: P0.getProperty('WTW_SENT_' + to) || '', toNames: toN, ccNames: ccN, toMails: mails(toN), ccMails: mails(ccN).filter(function (m) { return mails(toN).indexOf(m) < 0; }), ms: Date.now() - T0 };
+}
+
+/** v1.3: số TBMT / KHLCNT đã có trong thông báo thầu (RH_Notify, Training Master) từ ngày `from` ⇒ { no: {at:'dd/MM', who:[PIC]} } — ngày báo SỚM nhất.
+    Chỉ đọc ≤ 8.000 dòng cuối (sheet ghi nối tiếp theo thời gian). Thông báo nhiều gói (Thông tin thầu MANI) cũng tính cho từng số trong đó. */
+function wtwSeen_(from) {
+  const sh = SpreadsheetApp.openById(WT.MASTER_ID).getSheetByName('RH_Notify'); if (!sh) return {};
+  const last = sh.getLastRow(); if (last < 2) return {};
+  const n = Math.min(8000, last - 1), V = sh.getRange(last - n + 1, 1, n, 8).getValues();
+  const APPS = { 'Theo dõi gói thầu': 1, 'Thông tin thầu MANI': 1, 'Theo dõi thầu': 1 }, f0 = String(from || '').slice(0, 10), out = {};
+  const tz = 'Asia/Ho_Chi_Minh', RE = /\b((?:IB|PL)\d{8,12})/g;
+  for (let i = V.length - 1; i >= 0; i--) {
+    const r = V[i]; if (!APPS[wtS_(r[3])] || wtS_(r[4]) === 'snap') continue;
+    const at = r[1] instanceof Date ? r[1] : new Date(r[1]); if (isNaN(at)) continue;
+    const day = Utilities.formatDate(at, tz, 'yyyy-MM-dd'); if (day < f0) break;
+    const who = wtS_(r[2]), txt = [r[5], r[6], r[7]].map(wtS_).join(' '); let m; RE.lastIndex = 0;
+    while ((m = RE.exec(txt))) {
+      const o = out[m[1]] = out[m[1]] || { d: day, who: [] };
+      if (day < o.d) o.d = day;
+      if (who && o.who.indexOf(who) < 0) o.who.push(who);
+    }
+  }
+  Object.keys(out).forEach(function (k) { out[k].at = out[k].d.slice(8, 10) + '/' + out[k].d.slice(5, 7); });
+  return out;
 }
