@@ -91,9 +91,9 @@ const WTQ_GROUPS = [
   ["MK-DAO", "Nhãn khoa", "Dao phẫu thuật nhãn khoa", "MST, MSL/MSS, MSP, MVR/MPK, MCU/MCD/MCS/MCB, MRS, MGL, MLR, MDP"],
   ["MK-CHI", "Nhãn khoa", "Chỉ khâu nhãn khoa", "Nylon, lụa, Virgin Silk, Polyester, Polypropylene, PGA (187 mã)"],
   ["MK-TROCAR", "Nhãn khoa", "Trocar cắt dịch kính", "Trocar Kit 23G, 25G, 27G"],
-  ["MK-KEP", "Nhãn khoa", "Kẹp vi phẫu nhãn khoa", "Micro Forceps"],
+  ["MK-KEP", "Nhãn khoa", "Kìm vi phẫu nhãn khoa", "Micro Forceps"],
   ["MK-MOC-BE", "Nhãn khoa", "Móc mở vùng bè", "Trabeculotomy Hook"],
-  ["NG-MANIPLER", "Ngoại khoa", "Kìm đính da", "Manipler S-2, AZ, DSX; Manipler Remover SR-1D/SR-1S"],
+  ["NG-MANIPLER", "Ngoại khoa", "Kìm đính da Manipler", "Manipler S-2, AZ, DSX; Manipler Remover SR-1D/SR-1S"],
   ["NG-DAO", "Ngoại khoa", "Dao ngoại khoa", "ENT Knife, Vessel Knife"],
   ["NG-KIM", "Ngoại khoa", "Kim khâu và kim thép", "Eyeless Needle, Stainless Wire Needle (Cosmo Wire)"]
 ];
