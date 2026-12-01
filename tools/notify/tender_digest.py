@@ -83,11 +83,14 @@ def item_html(it):
             if all(u != m.group(2) for _, u in btn): btn.append((LB[m.group(1)], m.group(2)))
         else: keep.append(x)
     def fmt(x):
-        t = esc(x)
-        return '<span style="background:#FBE9B7">' + t + '</span>' if x.startswith('Danh mục') else t
+        if x.startswith('Danh mục'):   # dòng bảng "12 | Dao … | Cái | 2.400 |" ⇒ "12 · Dao … · Cái · 2.400"
+            x = re.sub(r'\s*\|\s*(?=[»\s]*$)', '', re.sub(r'\s+\|\s+', ' · ', x))
+            return '<span style="background:#FBE9B7">' + esc(x) + '</span>'
+        return esc(x)
     body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 18 else '')
     if it.get('url') and all(u != it['url'] for _, u in btn):
-        btn.insert(0, ('Hồ sơ mời thầu' if re.search(r'drive\.google\.com|docs\.google\.com', str(it['url'])) else 'Mở trên Tender Map', it['url']))
+        u = str(it['url'])
+        btn.insert(0, ('Mở bảng tính' if '/spreadsheets/' in u else 'Hồ sơ mời thầu' if re.search(r'drive\.google\.com|docs\.google\.com', u) else 'Mở trên Tender Map', u))
     if btn:
         body += '<div style="margin-top:6px">' + ''.join('<a href="%s" style="display:inline-block;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px;margin:0 6px 4px 0">%s</a>' % (esc(u), esc(l)) for l, u in btn) + '</div>'
     link = ''
