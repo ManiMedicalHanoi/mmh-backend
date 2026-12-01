@@ -65,7 +65,13 @@ function nbYm_(d) {
 function nbAgg_(p) {
   var td = SpreadsheetApp.openById(NB.SRC).getSheetByName('Total data'), C = nbSrcCols_(td), lr = td.getLastRow(), n0 = lr - NBA.HDR;
   var need = ['ngay', 'ten', 'cl', 'nh', 'hang', 'nuoc', 'qc', 'pcs', 'usd', 'dn'], V = {};
-  need.forEach(function (k) { V[k] = C[k] >= 0 ? td.getRange(NBA.HDR + 1, C[k] + 1, n0, 1).getValues() : null; });
+  /* đọc theo khối 15.000 dòng (đọc 1 lần cả 102k dòng ⇒ Google báo "server error … reading from storage") */
+  need.forEach(function (k) {
+    if (C[k] < 0) { V[k] = null; return; }
+    var out = [];
+    for (var o = 0; o < n0; o += 15000) out = out.concat(td.getRange(NBA.HDR + 1 + o, C[k] + 1, Math.min(15000, n0 - o), 1).getValues());
+    V[k] = out;
+  });
   function g(k, i) { return V[k] ? V[k][i][0] : ''; }
   if (p.kinds === '1') {
     var K = {}; for (var i = 0; i < n0; i++) { var c = String(g('cl', i)); K[c] = (K[c] || 0) + 1; }
