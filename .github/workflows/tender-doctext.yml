@@ -11,8 +11,9 @@ on:
       id: { description: 'Thử 1 file (Drive file id) — trống = theo hàng chờ', default: '' }
       dry: { description: 'Không ghi kết quả lên máy chủ', type: boolean, default: false }
       ai_min: { description: 'Số phút Claude xác minh dòng danh mục (0 = bỏ qua)', default: '20' }
+      lane: { description: 'Tên luồng chạy song song (trống = luồng chính)', default: '' }
       sample: { description: 'Chỉ in n dòng Claude đã xét (để đánh dấu đúng / sai) — trống = chạy bình thường', default: '' }
-concurrency: { group: tender-doctext, cancel-in-progress: false }
+concurrency: { group: "tender-doctext-${{ inputs.lane || 'main' }}", cancel-in-progress: false }   # 01/12/2026: lane = luồng song song (máy chủ giữ chỗ từng tài liệu, không đọc trùng)
 permissions: { contents: read }
 jobs:
   read:

@@ -298,7 +298,7 @@ function wteHitsBy_() {
 function wteAiUse_(add) {
   const P = PropertiesService.getScriptProperties(), m = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM');
   let u = wtJson_(P.getProperty('WTE_AI_USE'), null); if (!u || u.m !== m) u = { m: m, usd: 0, docs: 0, rows: 0, in: 0, out: 0 };
-  if (add) { ['usd', 'docs', 'rows', 'in', 'out'].forEach(function (k) { u[k] = Math.round(((+u[k] || 0) + (+add[k] || 0)) * 1e6) / 1e6; }); P.setProperty('WTE_AI_USE', JSON.stringify(u)); }
+  if (add) { const L = LockService.getScriptLock(); try { L.waitLock(8000); } catch (e) {} u = wtJson_(P.getProperty('WTE_AI_USE'), null); if (!u || u.m !== m) u = { m: m, usd: 0, docs: 0, rows: 0, in: 0, out: 0 }; ['usd', 'docs', 'rows', 'in', 'out'].forEach(function (k) { u[k] = Math.round(((+u[k] || 0) + (+add[k] || 0)) * 1e6) / 1e6; }); P.setProperty('WTE_AI_USE', JSON.stringify(u)); try { L.releaseLock(); } catch (e) {} }
   u.cap = +(P.getProperty('WTE_AI_CAP') || 18);
   return u;
 }
@@ -357,7 +357,7 @@ function wteAiput_(p) {
 }
 /** các dòng Claude đã xét (mới trước) — để người dùng đánh dấu đúng / sai */
 function wteAiSample_(p) {
-  const n = Math.max(1, Math.min(600, +p.n || 150)), from = wtS_(p.from), ss = wtBook_(), M = wtePkgMeta_(ss), G = wtqGroups_(), out = [];
+  const n = Math.max(1, Math.min(8000, +p.n || 150)), from = wtS_(p.from), ss = wtBook_(), M = wtePkgMeta_(ss), G = wtqGroups_(), out = [];
   wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) {
     const j = wtJson_(wtS_(r[8]), null); if (!j || !j.ai || !j.ai.r) return;
     if (from && String(j.ai.at).slice(0, 10) < from) return;
