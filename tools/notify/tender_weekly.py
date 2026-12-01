@@ -99,7 +99,7 @@ def src_html(x):
     b, seen = [], set()
     def add(u, t):
         if u and u not in seen: seen.add(u); b.append(f'<a href="{H(u)}" style="{BTN}">{H(t)}</a>')
-    add(s.get('doc'), 'Hồ sơ có dòng khớp')
+    add(s.get('doc'), 'Hồ sơ (dòng khớp)')
     add(s.get('hsmt'), 'HSMT')
     add(s.get('page'), 'Trang gói muasamcong')
     add(x['link'], 'Tender Map')
@@ -111,7 +111,8 @@ def match_html(x, spec):
     parts = []
     for h in hs[:3]:
         lv = '' if h['lv'] == 'rule' else f' <span style="color:{C["mute"]}">(từ khoá "{H(h.get("kw", ""))}")</span>'
-        parts.append(f'<b>{H(h["grp"])}</b>{lv}' + (f'<br><span style="background:{C["cream"]}">{H(h["snip"][:220])}</span>' if h.get('snip') else ''))
+        sn = re.sub(r'\s*\|\s*$', '', re.sub(r'\s+\|\s+', ' · ', str(h.get('snip') or '')))[:220]
+        parts.append(f'<b>{H(h["grp"])}</b>{lv}' + (f'<br><span style="background:{C["cream"]}">{H(sn)}</span>' if sn else ''))
     return '<br>'.join(parts)
 
 

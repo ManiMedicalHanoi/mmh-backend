@@ -245,7 +245,8 @@ def tbl(head, rows, foot=None):
     return f'<table class="t"><tr>{h}</tr>{b}{f}</table>'
 R_ = lambda v: (usd(v) if v else '—',)
 def pname(p):
-    t = H(p['hospital'][:70]) + (f'<br><span class="m">{H(p["tender"][:90])}</span>' if p['tender'] else '')
+    # 01/12/2026 (người dùng: hyperlink nguồn để tra cứu): tên bệnh viện ⇒ cột "Link document" của file thầu NPP
+    t = (f'<a href="{H(p["link"])}">{H(p["hospital"][:70])}</a>' if p.get('link') else H(p['hospital'][:70])) + (f'<br><span class="m">{H(p["tender"][:90])}</span>' if p['tender'] else '')
     return t + (f'<br><span class="m">{H(p["no"])}</span>' if p['no'] else '')
 
 def build(npp, P, hits, seen):

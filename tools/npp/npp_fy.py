@@ -75,10 +75,9 @@ def main():
         for g in STAT:
             vals = [S[n][key].get(g, 0) for n in NPPS]
             qrows.append([f'<span style="padding-left:14px">{GU[g][0]} ({GU[g][1]})</span>', *[(vnd(v),) for v in vals], (f'<b>{vnd(sum(vals))}</b>',)])
-    qhtml = ('<p><b>Số lượng</b></p>' + tbl(['', *NPPS, 'Tổng'], qrows) + '<p class="m">Đang cung cấp = số lượng trúng của các hợp đồng còn hiệu lực.</p>'
+    qhtml = ('<p><b>Số lượng</b></p>' + tbl(['', *NPPS, 'Tổng'], qrows)
              + W.best_html(W.best([x for n in NPPS for x in T[n]['bestp']]), 'Mã bán chạy nhất (đang cung cấp)'))
     b.append(qhtml)
-    b.append(f'<p class="m">Doanh số MMH = SL trúng × giá MANI→NPP, chia đều theo hiệu lực hợp đồng, phần rơi vào FY{FYC} (09/{FYC + 1958} – 08/{FYC + 1959}). Tỷ giá {W.vnd(W.RATE)} đ/USD.</p>')
     # 1. còn hiệu lực
     b.append(f'<h3>1. Hợp đồng còn hiệu lực</h3>')
     for t in ('N', 'S', '?'):
@@ -100,7 +99,6 @@ def main():
             rows2.append([pname(p), H(p['city']), sl, d2(pdate(p, M)) if (p['bidClose'] or p['bidOpen'] or p['approve'] or p['signed']) else m2(pdate(p, M)),
                           status(p), R_(mmh)])
         b.append(tbl(['Bệnh viện · gói', 'Tỉnh', 'Mã · SL tham dự', 'Ngày', 'Kết quả', 'Doanh số MMH cả hợp đồng'], rows2))
-    b.append('<p class="m">Ngày = đóng / mở thầu (chưa có thì ngày phê duyệt / tháng trong file NPP). Doanh số MMH cả hợp đồng: gói trúng = phần trúng · gói chờ = nếu trúng.</p>')
     body = ''.join(b)
     title = f'Tổng hợp thầu NPP Hùng Vĩ, iCare · FY{FYC} đến {d2(TODAY)}'
     pdf = N.make_pdf(title, body, os.path.join(W.WORK, f'Tong hop thau NPP FY{FYC} - {TODAY.strftime("%Y%m%d")}.pdf'))
