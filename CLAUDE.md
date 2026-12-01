@@ -999,3 +999,12 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **Đọc chữ hồ sơ trên GitHub (`MMH_WatchText.gs` v1.3, `tools/msc/doc_text.py`, workflow **Thầu — đọc chữ hồ sơ**, 2 giờ / lần 07:41–21:41)**: Drive OCR chỉ xuất ~1.000 ký tự đầu + hay lỗi ⇒ PDF / .doc / .rtf / .odt / .rar / .7z / .zip
   do GitHub đọc đủ mọi trang (pdftotext; trang quét ⇒ Tesseract `vie`; LibreOffice; giải nén) ⇒ `botText op=xq` (hàng chờ: HSMT gói mời thầu trước, gồm dòng Lỗi / file nén / OCR cũ < 1.500 ký tự; `peek=1` chỉ đếm) ⇒ `op=xput` (quét + ghi dòng).
   Apps Script `wteTick` chỉ còn đọc .docx / Google Sheet / Docs (`WTE_GAS_PDF = 1` ⇒ đọc PDF như cũ). Thử 1 file: chạy tay ô id.
+- **01/12/2026 — Theo dõi thầu: Sales chỉ cập nhật bước đầu + theo dõi chủ đầu tư gửi email ngay + mặc định gửi theo khách hàng MMH (người dùng yêu cầu)**:
+  ① crm-surgical `MMH_TenderFU.gs` v1.14 (`FU_AUTO_ST`) + crm-dental `MMH_DentMap.gs`: `fuSave` từ chối (`code:'AUTO_STAGE'`) chuyển SANG Đang dự thầu (5) · Đã trúng (7) · Trượt (8) — chỉ `MMH_TenderAuto.gs` ghi;
+  giữ nguyên giai đoạn đó khi cập nhật ghi chú được; bước 5 được khi gửi kèm số TBMT `IB…`. Tender Map v32: nút 5 / 7 / 8 khoá "tự động", ô số TBMT không bắt buộc ở mọi bước kênh thầu.
+  (Working Map ▸ `oppSave` của `MMH_Opp.gs` CHƯA chặn — làm khi cần.)
+  ② tender-info `wtfFac_` nhận thẳng `inv` (tên chủ đầu tư muasamcong) ⇒ `wNotifyNow {inv}`; Tender Map ▸ Gói thầu ▸ ô "Tìm chủ đầu tư để theo dõi" (`S.all.invs`) ▸ Theo dõi ⇒ `wWatch {inv}` + gửi ngay email (SENDNOW);
+  chi tiết cơ sở ▸ "Theo dõi chủ đầu tư này" cũng tự gửi email ngay.
+  ③ `MMH_WatchArea.gs` v1.2 `wtcCust_` / `wtcWhy_`: tin thầu hằng ngày MẶC ĐỊNH gồm chủ đầu tư là khách CRM của từng PIC (TÊN CHUNG: Tự khớp / Đã xác nhận + cách viết khác + Cần xác nhận ≥ 80 điểm)
+  và gói có NHÀ THẦU TRÚNG là đại lý / NPP khách CRM; phạm vi `cust` (wtrScope_), ghi "khách hàng của bạn: …", xếp đầu; PIC CRM ngoài WTR.PEOPLE được thêm (mọi nhóm SP). Đệm `wtc_cust` 30 phút.
+  ④ ĐỌC HSMT BẰNG CLAUDE (người dùng chọn **Claude Haiku 5.5**, 01/12/2026): CHƯA LÀM — chờ người dùng thêm secret `ANTHROPIC_API_KEY` (xem TODO.md).

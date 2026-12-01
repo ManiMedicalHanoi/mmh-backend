@@ -21,8 +21,13 @@
       Nội dung: nhóm sản phẩm đọc được (vd. "Dao phẫu thuật nhãn khoa · Chỉ khâu nhãn khoa") + 1 đoạn trích HSMT ⇒ Sales quyết định bấm
       "Theo dõi gói này đến khi có kết quả" (MMH_WatchFollow.gs) — link ?pk=&pv=&fl=1 mở thẳng nút đó trên Tender Map.
       Chủ đầu tư theo dõi thêm (wWatch inv) cũng theo luật này — bỏ thông báo thô "n tin thầu mới" của wtNotifyNew_ (mở lại: WT_RAW_NEW = 1).
+   ⭐ v1.2 (01/12/2026, người dùng: "không bấm theo dõi thì hệ thống vẫn mặc định gửi theo danh sách chủ đầu tư và nhà thầu là khách hàng của MMH,
+      tên trên lịch sử tải về hơi khác tên trong customer list vẫn phải nhận ra"): wtcCust_ = khách CRM (Surgical · Dental · Eyeless) của TỪNG PIC ⇒ tên chủ đầu tư
+      muasamcong theo bảng TÊN CHUNG · ĐỐI CHIẾU (so mờ: bỏ dấu, mở BV / BVĐK / TTYT, cùng tỉnh, từ riêng giống ≥ 67% — MMH_WatchNames.gs): Tự khớp / Đã xác nhận
+      + mọi cách viết khác (also) + "Cần xác nhận" có điểm ≥ WTA_F.NEAR (ghi "tên gần giống"); khách loại NPP / đại lý / công ty ⇒ so tên NHÀ THẦU TRÚNG (kết quả).
+      ⇒ phạm vi 'cust' trong wtrScope_ (ngoài địa bàn vẫn nhận), ưu tiên đầu danh sách; PIC CRM chưa có trong WTR.PEOPLE (vd. Eyeless) ⇒ thêm (mọi nhóm SP).
    ════════════════════════════════════════════════════════════════════ */
-const WTA_F = { VER: '1.1', MAX: 25, H0: 5 * 60 + 50, H1: 10 * 60, PROV_N: 1500, TTL: 21600,
+const WTA_F = { VER: '1.2', NEAR: 80, MAX: 25, H0: 5 * 60 + 50, H1: 10 * 60, PROV_N: 1500, TTL: 21600,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
   STAGE: { kh: 'Kế hoạch', tb: 'Mời thầu', mo: 'Mở thầu', kq: 'Kết quả' } };
 
@@ -82,13 +87,14 @@ function wtaFeed_(opt) {
     });
     const seen = {};
     const pick = L.filter(function (x) { const k = x.it.stage + ':' + x.it.bare; if (seen[k]) return false; seen[k] = 1; return true; })
-      .sort(function (a, b) { return (b.rel.high ? 1 : 0) - (a.rel.high ? 1 : 0) || ORD[a.it.stage] - ORD[b.it.stage] || String(b.it.day).localeCompare(String(a.it.day)); });
+      .sort(function (a, b) { return (b.sc === 'cust' ? 1 : 0) - (a.sc === 'cust' ? 1 : 0) || (b.rel.high ? 1 : 0) - (a.rel.high ? 1 : 0) || ORD[a.it.stage] - ORD[b.it.stage] || String(b.it.day).localeCompare(String(a.it.day)); });
     const row = { pic: p.pic, line: p.line, n: pick.length, high: pick.filter(function (x) { return x.rel.high; }).length, extraProv: Object.keys(p.addProv || {}).length };
     pick.slice(0, WTA_F.MAX).forEach(function (x) {
       const it = x.it, money = it.price ? Math.round(it.price / 1e6).toLocaleString('vi-VN') + ' triệu đ' : '';
       const title = '[' + WTA_F.STAGE[it.stage] + '] ' + wtS_(it.inv).slice(0, 90) + ' — ' + wtS_(it.name).slice(0, 150);
+      const cu = x.sc === 'cust' ? wtcWhy_(p, it) : '';
       const text = [
-        [it.prov, x.sc === 'addon' ? 'bạn theo dõi thêm' : '', it.no].filter(String).join(' · '),
+        [it.prov, x.sc === 'addon' ? 'bạn theo dõi thêm' : cu ? 'khách hàng của bạn: ' + cu : '', it.no].filter(String).join(' · '),
         [money ? 'Giá gói ' + money : '', it.stage === 'tb' && it.open ? 'đóng thầu ' + wtrVn_(it.open) : '', it.stage === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 80) : ''].filter(String).join(' · '),
         wtaRelText_(x.rel),
         it.stage === 'kq' ? '' : 'Muốn nhận phân tích khi mở thầu + kết quả: bấm "Theo dõi gói này" trên Tender Map.'
@@ -175,4 +181,36 @@ function wtaArea_(me) {
   const who = WTR.PEOPLE.filter(function (p) { return p.pic.toLowerCase() === wtS_(me.pic).toLowerCase(); })[0] || null;
   return { ok: true, v: WTA_F.VER, me: who ? { pic: who.pic, line: who.line, lineName: WTR.LINE[who.line], area: who.area } : null,
     provs: m.provs, invs: m.invs, feedOn: P.getProperty('WTA_FEED') !== '0', last: wtJson_(P.getProperty('WTA_FEED_LAST'), null) };
+}
+
+/* ══════════ v1.2 — KHÁCH HÀNG MMH CỦA TỪNG PIC ⇒ chủ đầu tư / nhà thầu trên muasamcong ══════════ */
+function wtcCust_() {
+  const c = CacheService.getScriptCache();
+  let hit = null; try { hit = wtBigGet_(c, 'wtc_cust'); } catch (e) {}
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  const out = { inv: {}, dealer: {} };
+  try {
+    wnRead_(wtBook_()).rows.forEach(function (x) {
+      if (x.src === 'csyt' || !x.pic) return;
+      const pk = x.pic.toLowerCase();
+      const dealer = /dealer|distributor|\bnpp\b|đại lý|dai ly|công ty|cong ty|company|co\.,? ?ltd/i.test(x.type + ' ' + x.name);
+      if (dealer) { const k = wnKey_(x.name); if (k.length >= 6) (out.dealer[pk] = out.dealer[pk] || {})[k] = x.name; }
+      let names = [], near = false;
+      if ((x.st === WN.ST.AUTO || x.st === WN.ST.OK) && x.inv) names = [x.inv].concat(x.also || []);
+      else if (x.st === WN.ST.ASK && x.cands && x.cands[0] && +x.cands[0][1] >= WTA_F.NEAR) { names = [x.cands[0][0]]; near = true; }
+      names.forEach(function (n) { const k = wtNorm_(n); if (k) (out.inv[pk] = out.inv[pk] || {})[k] = [x.name, near ? 1 : 0]; });
+    });
+  } catch (e) { Logger.log('wtcCust_: ' + e.message); }
+  try { wtBigPut_(c, 'wtc_cust', JSON.stringify(out), 1800); } catch (e) {}
+  return out;
+}
+/** tin này là của khách hàng PIC (chủ đầu tư khớp khách CRM, hoặc nhà thầu trúng là đại lý / NPP khách CRM) ⇒ tên khách, '' nếu không */
+function wtcWhy_(p, it) {
+  const C = p.cust || {}, hitI = C.inv && C.inv[it.invKey];
+  if (hitI) return hitI[0] + (hitI[1] ? ' (tên gần giống)' : '');
+  if (C.dealer && it.winner) {
+    const ws = wtS_(it.winner).split(/[;\n]|,(?=\s*(?:công ty|cty|liên danh))/i);
+    for (let i = 0; i < ws.length; i++) { const k = wnKey_(ws[i]); if (k && C.dealer[k]) return C.dealer[k] + ' (nhà thầu trúng)'; }
+  }
+  return '';
 }
