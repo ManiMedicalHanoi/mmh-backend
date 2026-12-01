@@ -10,12 +10,13 @@ on:
       minutes: { description: 'Số phút đọc tối đa lượt này', default: '35' }
       id: { description: 'Thử 1 file (Drive file id) — trống = theo hàng chờ', default: '' }
       dry: { description: 'Không ghi kết quả lên máy chủ', type: boolean, default: false }
+      ai_min: { description: 'Số phút Claude xác minh dòng danh mục (0 = bỏ qua)', default: '20' }
 concurrency: { group: tender-doctext, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     env:
       WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
       DT_MIN: ${{ inputs.minutes || '35' }}
@@ -35,3 +36,14 @@ jobs:
       - name: Đọc chữ + gửi về máy chủ
         if: ${{ steps.chk.outputs.n != '0' || inputs.id != '' }}
         run: python3 tools/msc/doc_text.py
+      # 01/12/2026 (người dùng: "chắc chắn gói gửi đi có đúng sản phẩm MMH"): Claude Haiku xác minh từng dòng danh mục ứng viên theo sổ tay
+      # tools/msc/ai/so-tay-san-pham-mmh.md ⇒ máy chủ chỉ gửi email dòng Claude xác nhận (MMH_WatchText.gs v1.5). Hạn mức: Script Property WTE_AI_CAP (USD / tháng).
+      - name: Claude xác minh dòng danh mục
+        if: ${{ always() && (inputs.ai_min || '20') != '0' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_MIN: ${{ inputs.ai_min || '20' }}
+          AI_DRY: ${{ inputs.dry && '1' || '' }}
+        run: |
+          pip install -q "anthropic==2.15.0"
+          python3 tools/msc/ai_verify.py

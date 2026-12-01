@@ -244,13 +244,13 @@ function wtbkBuild_(opt) {
     const docs = TX[b] || [], strong = [], weak = [];
     docs.forEach(function (d) { (d.hits || []).forEach(function (x) { (x.high ? strong : weak).push(x); }); });
     let basis = '', grp = '', spec = '', snip = '';
-    if (strong.length) { basis = 'HSMT: cùng nhóm SP MMH'; grp = strong[0].grp || ''; spec = wtbkSpec_(strong[0].high); snip = strong.slice(0, 3).map(function (x) { return x.snip; }).join('\n'); }
+    if (strong.length) { basis = 'HSMT: đúng SP MMH (Claude xác nhận)'; grp = strong[0].grp || ''; spec = wtbkSpec_(strong[0].high); snip = strong.slice(0, 3).map(function (x) { return x.snip; }).join('\n'); }
     else {   // 01/12/2026 (người dùng): KHÔNG đoán theo tên gói — chỉ dòng danh mục đọc được trong hồ sơ
       if (weak.length) { basis = 'HSMT: có từ khoá (cần xem)'; grp = weak[0].grp || ''; spec = (weak[0].spec || []).indexOf('dent') >= 0 ? 'Nha khoa' : ''; snip = weak.slice(0, 2).map(function (x) { return x.snip; }).join('\n'); }
     }
     if (!basis) return;
     if (!spec) spec = /răng|nha khoa/i.test(g.inv + ' ' + g.name) ? 'Nha khoa' : /mắt|nhãn/i.test(g.inv + ' ' + g.name) ? 'Nhãn khoa' : '';
-    const read = docs.some(function (d) { return /từ khoá/i.test(d.status); });   // 'Có từ khoá' / 'Không có từ khoá' = đã đọc được chữ
+    const read = docs.some(function (d) { return /từ khoá|claude/i.test(d.status); });   // 'Không có từ khoá' / 'Claude …' = đã đọc được chữ (MMH_WatchText v1.5)
     const ag = g.hs.some(function (h) { return ((h.info || {}).agentFiles || []).some(function (a) { return a && !a.done; }); });
     const left = g.closeIso ? Math.round((new Date(g.closeIso + 'T00:00:00+07:00') - new Date(today + 'T00:00:00+07:00')) / 864e5) : '';
     const dl = docs.filter(function (d) { return d.url && (d.hits || []).length; })[0];
