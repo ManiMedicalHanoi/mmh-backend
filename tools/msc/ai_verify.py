@@ -5,6 +5,7 @@ tender-info botText op=aiq ⇒ tài liệu có dòng danh mục ứng viên (MMH
 ⇒ Claude Haiku đọc theo sổ tay tools/msc/ai/so-tay-san-pham-mmh.md (system prompt, có cache) ⇒ mỗi dòng: nhóm SP MMH | NONE + độ chắc high / medium / low
 ⇒ botText op=aiput. Máy chủ chỉ gửi email dòng high / medium.
 Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · AI_MIN (phút, mặc định 20) · AI_N (tài liệu / lần hỏi, 20) · AI_DRY=1 (không ghi máy chủ, in kết quả)
+AI_SAMPLE=<số dòng> ⇒ chỉ in các dòng Claude đã xét (botText op=aisample), mỗi dòng "SAMPLE\t<json>" — để người dùng đánh dấu đúng / sai
 """
 import os, sys, json, time, pathlib, urllib.request
 
@@ -81,6 +82,12 @@ def ask(client, it):
 
 def main():
     if not KEY: print('::error::Thiếu WT_BOT_KEY'); return 1
+    if os.environ.get('AI_SAMPLE'):
+        q = post({'action': 'botText', 'op': 'aisample', 'n': int(os.environ['AI_SAMPLE'])})
+        if not q.get('ok'): print('::error::aisample', q.get('error')); return 1
+        print('Đã xét:', q.get('total'), '· tháng', json.dumps(q.get('use'), ensure_ascii=False))
+        for x in q.get('items') or []: print('SAMPLE\t' + json.dumps(x, ensure_ascii=False))
+        return 0
     if not os.environ.get('ANTHROPIC_API_KEY'): print('Chưa có ANTHROPIC_API_KEY — bỏ qua bước Claude'); return 0
     import anthropic
     client = anthropic.Anthropic(max_retries=4)
