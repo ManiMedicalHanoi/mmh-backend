@@ -1,0 +1,21 @@
+name: Lịch xuất hàng — thông báo đẩy
+# Training Hub (RH_XuatHang.gs ▸ xhKick_) gọi sau mỗi lần đơn đổi trạng thái ⇒ tools/push/xh-push.mjs gửi Web Push (app thử MMH-FY67-Turnover ▸ xuat-hang/).
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: xh-push, cancel-in-progress: false }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backends.json
+            tools/push
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --no-audit --no-fund --prefix tools/push web-push@3.6.7
+      - run: node tools/push/xh-push.mjs
