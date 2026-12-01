@@ -83,3 +83,36 @@ function mmhMailInfo_(probe) {
     api = r.getResponseCode() + ' ' + r.getContentText().replace(/\s+/g, ' ').slice(0, 120).replace(/"emailAddress":\s*"[^"]*"/, '"emailAddress":"…"'); } catch (e) { api = 'ERR ' + e.message; } }
   return { mailLeft: left, mailApi: true, apiProbe: api, sender: me ? me.replace(/^(.).*(@.*)$/, '$1…$2') : '' };
 }
+/* đếm email đã gửi từ tài khoản chạy script (hộp Đã gửi — gồm MailApp, Gmail API và thư gửi tay) trong `days` ngày gần nhất:
+   theo ngày (giờ VN) · số thư · số người nhận (To + Cc + Bcc) · nhóm theo tiêu đề. Chỉ đọc, không trả địa chỉ email / nội dung. */
+function mmhMailCount_(days) {
+  days = Math.max(1, Math.min(7, +days || 2));
+  if (typeof Gmail === 'undefined') return { err: 'Chưa bật dịch vụ nâng cao Gmail' };
+  var t0 = Date.now(), ids = [], tok = null, cap = 1500;
+  do {
+    var r = Gmail.Users.Messages.list('me', { q: 'in:sent newer_than:' + days + 'd', maxResults: 500, pageToken: tok });
+    (r.messages || []).forEach(function (m) { ids.push(m.id); }); tok = r.nextPageToken;
+  } while (tok && ids.length < cap && Date.now() - t0 < 60000);
+  var cnt = function (v) { return String(v || '').split(',').filter(function (s) { return /@/.test(s); }).length; };
+  var grp = function (s) {
+    s = String(s || '').replace(/^\s*(re|fw|fwd)\s*:\s*/i, '');
+    var b = s.match(/^\s*(\[[^\]]{1,40}\])(\s*\[[^\]]{1,20}\])?/); if (b) return b[0].trim();
+    var p = s.match(/^\s*\(([^)]{1,40})\)/); if (p) return '(' + p[1] + ')';
+    return s.split(/\s+/).slice(0, 3).join(' ').slice(0, 40) || '(không tiêu đề)';
+  };
+  var day = {}, g = {}, last24 = { msg: 0, rcpt: 0 }, now = Date.now(), done = 0;
+  for (var i = 0; i < ids.length && Date.now() - t0 < 240000; i++) {
+    try {
+      var m = Gmail.Users.Messages.get('me', ids[i], { format: 'metadata', metadataHeaders: ['To', 'Cc', 'Bcc', 'Subject'] });
+      var h = {}; (m.payload && m.payload.headers || []).forEach(function (x) { h[x.name.toLowerCase()] = x.value; });
+      var n = cnt(h.to) + cnt(h.cc) + cnt(h.bcc), at = +m.internalDate;
+      var d = Utilities.formatDate(new Date(at), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), k = grp(h.subject);
+      day[d] = day[d] || { msg: 0, rcpt: 0 }; day[d].msg++; day[d].rcpt += n;
+      if (now - at < 864e5) { last24.msg++; last24.rcpt += n; g[k] = g[k] || { msg: 0, rcpt: 0 }; g[k].msg++; g[k].rcpt += n; }
+      done++;
+    } catch (e) {}
+  }
+  var top = Object.keys(g).map(function (k) { return [k, g[k].msg, g[k].rcpt]; }).sort(function (a, b) { return b[2] - a[2]; }).slice(0, 40);
+  var left = -1; try { left = MailApp.getRemainingDailyQuota(); } catch (e) {}
+  return { days: days, found: ids.length, read: done, more: !!tok, last24h: last24, byDay: day, groups24h: top, mailLeft: left, ms: Date.now() - t0 };
+}
