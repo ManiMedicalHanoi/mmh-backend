@@ -354,7 +354,7 @@ function tkfOpen_(st){ return !/complet|cancel/i.test(tkfS_(st)); }
 function tkfData_(p){
   if(tkfS_(p.key) !== tkfKey_()) return { ok:false, code:'KEY', error:'Sai khoá.' };
   var today = tkfToday_(), cut = Utilities.formatDate(new Date(Date.now() - 21 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
-  var keys = (typeof readWeeklyFresh_ === 'function') ? readWeeklyFresh_() : readWeekly(), items = [];
+  var keys = (tkfS_(p.fresh) === '1' && typeof readWeeklyFresh_ === 'function') ? readWeeklyFresh_() : readWeekly(), items = [];
   var sync = function(x){ var v = tkfS_(x.vSrc); return /^trip|^visit|^E:|^H:|^O:|^V/.test(v); };
   keys.forEach(function(k){
     var subs = (k.subs || []).filter(function(s){ return s && s.no && s.no !== k.no; });
