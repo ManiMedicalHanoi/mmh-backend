@@ -1024,6 +1024,16 @@ def main():
         if not re.match(r'^IB\d{8,12}$', no) or (ONLY and no not in ONLY) or not x.get('who'): continue
         FP[no] = {'no': no, 'npp': '', 'hospital': x.get('inv') or '', 'city': x.get('prov') or '', 'tender': x.get('name') or '', 'items': [], 'pending': True,
                   'dur': None, 'follow': True, 'who': [(w['fw'], w.get('pic') or w['fw']) for w in x['who']]}
+    # 01/12/2026 (người dùng: tránh trùng email): gói NPP mà người tích đã là To / CC thư NPP của gói ⇒ không gửi thêm thư theo dõi
+    for no in [k for k in FP if k in P]:
+        w = post({'action': 'botNpp', 'op': 'who', 'prov': P[no]['city'] or FP[no]['city'], 'text': P[no]['hospital'] or FP[no]['hospital']}, tries=2)
+        if not w.get('ok'): continue
+        got = {str(x).lower() for x in (w.get('to') or []) + (w.get('cc') or [])}
+        keep = [x for x in FP[no]['who'] if str(x[1]).lower() not in got]
+        if len(keep) < len(FP[no]['who']):
+            log(f'  {no}: gói NPP — {", ".join(x[1] for x in FP[no]["who"] if x not in keep)} đã nhận thư NPP ⇒ không gửi thư theo dõi riêng')
+        if keep: FP[no]['who'] = keep
+        else: del FP[no]
     FS = st.get('fstate') or {}
     log(f'Gói Sales tự theo dõi: {len(FP)} · người tích: {sum(len(v["who"]) for v in FP.values())}')
     H = load_hits(set(P) | set(FP))

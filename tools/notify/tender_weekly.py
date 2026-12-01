@@ -102,7 +102,16 @@ def match_html(x, spec):
 def pkg_html(x):
     meta = ' · '.join(s for s in [x['stage'], x['no'], dd(x['day']), ('Giá gói ' + money(x['price'])) if x.get('price') else '',
                                   ('đóng thầu ' + dd(x['close'])) if x.get('close') else '', ('HSMT: ' + x['hsmt']) if x.get('hsmt') else ''] if s)
-    return f'<a href="{H(x["link"])}" style="color:{C["navy"]};text-decoration:none"><b>{H(x["name"][:200])}</b></a><br><span style="color:{C["mute"]}">{H(meta)}</span>'
+    # 01/12/2026 (người dùng: tránh trùng): gói đã báo trong email sáng ⇒ nhãn "Đã báo dd/mm (PIC)"
+    sn = x.get('seen') or {}
+    seen = (f' <span style="display:inline-block;padding:0 6px;border:1px solid #BCD4E6;border-radius:4px;color:{C["mute"]};font-size:11px">'
+            f'Đã báo {H(sn.get("at"))}{(" · " + H(", ".join(sn.get("who") or []))) if sn.get("who") else ""}</span>') if sn.get('at') else ''
+    return f'<a href="{H(x["link"])}" style="color:{C["navy"]};text-decoration:none"><b>{H(x["name"][:200])}</b></a>{seen}<br><span style="color:{C["mute"]}">{H(meta)}</span>'
+
+
+def seen_txt(x):
+    sn = x.get('seen') or {}
+    return ('Đã báo ' + sn['at'] + ((' · ' + ', '.join(sn.get('who') or [])) if sn.get('who') else '')) if sn.get('at') else ''
 
 
 def build(d):
@@ -115,7 +124,8 @@ def build(d):
     by = {s: [x for x in P if any(h['spec'] == s for h in x['hits'])] for s in SPECS}
     s = []
     s.append(f'<p>Dear all,</p><p>Hệ thống Theo dõi thầu tổng hợp các gói <b>kế hoạch lựa chọn nhà thầu</b> và <b>mời thầu</b> đăng từ <b>{dd(d["from"])}</b> đến <b>{dd(d["to"])}</b> '
-             f'có thể có sản phẩm MANI: <b>{len(P)} gói</b>.</p>')
+             f'có thể có sản phẩm MANI: <b>{len(P)} gói</b>.'
+             + (f' Nhãn <b>Đã báo dd/mm</b> = gói đã có trong email sáng của PIC ngày đó ({sum(1 for x in P if x.get("seen"))} gói).' if any(x.get('seen') for x in P) else '') + '</p>')
     rows = []
     for sp in SPECS:
         L = by[sp]
@@ -165,14 +175,14 @@ def excel(d, path):
         return None
     wb = Workbook(); ws = wb.active; ws.title = 'Gói trong tuần'
     head = ['Chuyên khoa', 'Loại sản phẩm', 'Mức khớp', 'Khớp ở', 'Từ khoá / trích', 'Nhóm chủ đầu tư', 'PIC', 'Chủ đầu tư', 'Tỉnh', 'Bước', 'Số', 'Tên gói', 'Ngày đăng',
-            'Giá gói (đ)', 'Đóng thầu', 'HSMT', 'Link']
+            'Giá gói (đ)', 'Đóng thầu', 'HSMT', 'Đã báo trong tuần', 'Link']
     ws.append(head)
     for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='2C4A5E')
     for x in d['pkgs']:
         pic = ', '.join(sorted({c.get('pic') or '' for c in x.get('cust') or [] if c.get('pic')}))
         for h in x['hits']:
             ws.append([h['spec'], h['grp'], 'Quy tắc' if h['lv'] == 'rule' else 'Từ khoá', h['where'], h.get('snip') or h.get('kw') or '', TAG[x['tag']], pic,
-                       x['inv'], x['prov'], x['stage'], x['no'], x['name'], dd(x['day']), x.get('price') or None, dd(x.get('close')), x.get('hsmt') or '', x['link']])
+                       x['inv'], x['prov'], x['stage'], x['no'], x['name'], dd(x['day']), x.get('price') or None, dd(x.get('close')), x.get('hsmt') or '', seen_txt(x), x['link']])
     if d.get('vt'):
         w2 = wb.create_sheet('Vật tư KH MANI chưa đọc HSMT')
         w2.append(['Chủ đầu tư', 'Tỉnh', 'Số', 'Tên gói', 'Ngày đăng', 'Đóng thầu', 'HSMT', 'PIC', 'Link'])
