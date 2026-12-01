@@ -16,6 +16,7 @@ HERE = pathlib.Path(__file__).resolve()
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parents[1] / 'npp'))
 import notify_mail  # noqa: E402
+import mailkit as K  # noqa: E402  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 TH = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['training']
 URL, KEY = TH['url'], TH['scriptId'][-8:]
@@ -29,9 +30,9 @@ OUT = ROOT / 'digest-out'
 MAP = 'https://manimedicalhanoi.github.io/Tender-Result/map/?v=fu'
 
 SEC = [  # thứ tự mục trong email
-    ('Theo dõi thầu', 'GÓI THẦU BẠN ĐANG THEO DÕI'),
-    ('Thông tin thầu MANI', 'THÔNG TIN THẦU MANI · ĐỊA BÀN CỦA BẠN'),
-    ('Theo dõi gói thầu', 'CHỦ ĐẦU TƯ BẠN ĐĂNG KÝ THEO DÕI'),
+    ('Theo dõi thầu', 'Gói thầu bạn đang theo dõi'),
+    ('Thông tin thầu MANI', 'Thông tin thầu MANI · địa bàn của bạn'),
+    ('Theo dõi gói thầu', 'Chủ đầu tư bạn đăng ký theo dõi'),
 ]
 KIND = {'auto': 'Hệ thống tự cập nhật', 'result': 'Có kết quả', 'remind': 'Nhắc mốc', 'news': 'Gói mới',
         'week': 'Tổng hợp tuần', 'new': 'Tin mới', 'digest': 'Gói đã tải'}
@@ -65,7 +66,8 @@ def addr(e):
     return str(e or '').strip().lower().replace('@manimedicalhanoi.com', '@mani.inc')
 
 
-def item_html(it):
+def item_row(it):
+    """01/12/2026 (người dùng gửi mẫu WG Summary): mỗi thông báo = 1 dòng bảng: Gói thầu · Nội dung · Tài liệu"""
     ks = [KIND.get(k, '') for k in (it.get('_kinds') or [it.get('kind') or ''])]
     kind = ' + '.join(x for x in dict.fromkeys(ks) if x)
     if len(it.get('_apps') or []) > 1:
@@ -73,32 +75,33 @@ def item_html(it):
     at = str(it.get('at') or '')[:16].replace('T', ' ')
     when = at[8:10] + '/' + at[5:7] + ' ' + at[11:16] if len(at) >= 16 else ''
     lines = [x for x in str(it.get('text') or '').split('\n') if x.strip()]
-    # 01/12/2026 (người dùng): dòng "Mở hồ sơ / Danh sách hàng hóa / Trang gói / Tender Map: <link>" ⇒ nút; tên tin mở thẳng hồ sơ
     LB = {'Mở hồ sơ': 'Hồ sơ mời thầu', 'Danh sách hàng hóa': 'Danh sách hàng hóa', 'Trang gói': 'Trang gói muasamcong', 'Tender Map': 'Tender Map'}
-    btn = []
-    keep = []
+    btn, keep = [], []
     for x in lines[:18]:
         m = re.match(r'^(Mở hồ sơ|Danh sách hàng hóa|Trang gói|Tender Map):\s*(https?://\S+)\s*$', x)
         if m:
             if all(u != m.group(2) for _, u in btn): btn.append((LB[m.group(1)], m.group(2)))
         else: keep.append(x)
     def fmt(x):
-        if x.startswith('Danh mục'):   # dòng bảng "12 | Dao … | Cái | 2.400 |" ⇒ "12 · Dao … · Cái · 2.400"
+        if x.startswith('Danh mục'):   # dòng bảng "12 | Dao … | Cái | 2.400 |" ⇒ "12 · Dao … · Cái · 2.400", tô kem
             x = re.sub(r'\s*\|\s*(?=[»\s]*$)', '', re.sub(r'\s+\|\s+', ' · ', x))
-            return '<span style="background:#FBE9B7">' + esc(x) + '</span>'
+            return '<span style="background:%s">%s</span>' % (K.HL, esc(x))
+        m = re.match(r'^(Sản phẩm liên quan|Theo danh sách hàng hóa|Sản phẩm):\s*(.*)$', x)
+        if m: return '<b>%s:</b> %s' % (esc(m.group(1)), esc(m.group(2)))
         return esc(x)
     body = '<br>'.join(fmt(x) for x in keep) + ('<br>…' if len(lines) > 18 else '')
     if it.get('url') and all(u != it['url'] for _, u in btn):
         u = str(it['url'])
         btn.insert(0, ('Mở bảng tính' if '/spreadsheets/' in u else 'Hồ sơ mời thầu' if re.search(r'drive\.google\.com|docs\.google\.com', u) else 'Mở trên Tender Map', u))
-    if btn:
-        body += '<div style="margin-top:6px">' + ''.join('<a href="%s" style="display:inline-block;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px;margin:0 6px 4px 0">%s</a>' % (esc(u), esc(l)) for l, u in btn) + '</div>'
-    link = ''
     meta = ' · '.join(x for x in (kind, when) if x)
-    return ('<div style="margin:0 0 12px;padding:8px 12px;border:1px solid #BCD4E6;border-radius:8px">'
-            '<div style="font-weight:600"><a href="%s" style="color:#1F2937;text-decoration:none">%s</a></div>'
-            '<div style="font-size:12px;color:#5A84A6;margin:2px 0 4px">%s%s</div>'
-            '<div style="font-size:13px;color:#374151;line-height:1.5">%s</div></div>') % (esc(it.get('url') or MAP), esc(it.get('title')), esc(meta), link, body)
+    c1 = '<b>%s</b>%s' % (K.link(it.get('url') or MAP, it.get('title')) if it.get('url') else esc(it.get('title')), ('<br>' + K.mute(meta)) if meta else '')
+    c3 = '<br>'.join(K.link(u, l) for l, u in btn) or '—'
+    return [c1, body or '—', c3]
+
+
+def section_rows(n, head, L):
+    return [K.h(n, '%s · %d' % (head, len(L))),
+            K.table(['Gói thầu', 'Nội dung', 'Tài liệu'], [item_row(x) for x in L], widths=[230, 340, 130], first_bold=False, right=set())]
 
 
 NO_RE = re.compile(r'\b((?:IB|PL)\d{8,12})(?:-\d{2})?\b')
@@ -133,24 +136,20 @@ def merge_pkg(items):
 
 def build(p, day):
     items = merge_pkg(p.get('items') or [])
-    parts = []
-    for app, head in SEC:
-        L = [x for x in items if x.get('app') == app]
-        if not L:
-            continue
-        parts.append('<div style="margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#2C4A5E;'
-                     'border-bottom:1px solid #BCD4E6;padding-bottom:4px">%s · %d</div>' % (esc(head), len(L)))
-        parts.extend(item_html(x) for x in L)
-    more = '<p style="color:#6B7280;font-size:12px">+%d thông báo khác ở nút Nhắc tôi.</p>' % p['more'] if p.get('more') else ''
+    secs = [(head, [x for x in items if x.get('app') == app]) for app, head in SEC]
+    secs = [(h, L) for h, L in secs if L]
     n = len(items) + int(p.get('more') or 0)
-    body = ('<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:760px">'
-            '<p>Dear %s,</p><p>Hệ thống Theo dõi thầu thông báo <b>%d</b> cập nhật mới kể từ email trước:</p>%s%s'
-            '<p style="margin-top:18px">Tender Map: <a href="%s" style="color:#3A5CAA">Theo dõi thầu</a></p>'
-            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p></div>'
-            ) % (esc(p['pic']), n, ''.join(parts), more, MAP)
+    rows = [K.p('Dear %s,' % esc(p['pic'])), K.p('Hệ thống Theo dõi thầu thông báo <b>%d</b> cập nhật mới kể từ email trước, gồm:' % n),
+            K.ul(['%s: <b>%d</b>' % (esc(h), len(L)) for h, L in secs]),
+            K.p('Bấm tên gói hoặc cột Tài liệu để mở thẳng hồ sơ; dòng tô vàng là mặt hàng MMH đọc được trong hồ sơ.')]
+    for i, (h, L) in enumerate(secs, 1):
+        rows += section_rows(i, h, L)
+    if p.get('more'): rows.append(K.p(K.mute('+%d thông báo khác ở nút Nhắc tôi.' % p['more'])))
+    rows.append(K.p('Tender Map: ' + K.link(MAP, 'Theo dõi thầu')))
+    rows.append(K.sign())
     subj = '[Theo dõi thầu] Cập nhật ngày %s · %d mục' % (day, n)
     text = 'Dear %s,\n\nHệ thống Theo dõi thầu thông báo %d cập nhật mới. Xem email ở chế độ HTML hoặc mở %s' % (p['pic'], n, MAP)
-    return subj, body, text
+    return subj, K.doc(rows), text
 
 
 def build_now(p):
@@ -159,29 +158,25 @@ def build_now(p):
     head = next((x for x in items if str(x.get('title') or '').startswith('Tình hình thầu')), None)
     rest = sorted([x for x in items if x is not head], key=lambda x: str(x.get('at') or ''))
     label = str((head or {}).get('title') or 'Tình hình thầu').replace('Tình hình thầu · ', '').replace(' (12 tháng)', '')
-    summ = '<br>'.join(esc(x) for x in str((head or {}).get('text') or '').split('\n') if x.strip())
+    summ = [esc(x) for x in str((head or {}).get('text') or '').split('\n') if x.strip()]
     link = (head or {}).get('url') or MAP
     groups = []
-    for key, name in (('[Đang mời thầu]', 'ĐANG MỜI THẦU'), ('[Đã mở thầu', 'ĐÃ MỞ THẦU · CHỜ KẾT QUẢ'), ('[Kết quả LCNT]', 'KẾT QUẢ LỰA CHỌN NHÀ THẦU'), ('[Kế hoạch LCNT]', 'KẾ HOẠCH LỰA CHỌN NHÀ THẦU')):
+    for key, name in (('[Đang mời thầu]', 'Đang mời thầu'), ('[Đã mở thầu', 'Đã mở thầu · chờ kết quả'), ('[Kết quả LCNT]', 'Kết quả lựa chọn nhà thầu'), ('[Kế hoạch LCNT]', 'Kế hoạch lựa chọn nhà thầu')):
         L = [x for x in rest if str(x.get('title') or '').startswith(key)]
-        if not L:
-            continue
-        groups.append('<div style="margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#2C4A5E;'
-                      'border-bottom:1px solid #BCD4E6;padding-bottom:4px">%s · %d</div>' % (esc(name), len(L)))
-        for x in L:
-            y = dict(x); y['title'] = str(x.get('title') or '').split('] ', 1)[-1]; y['kind'] = ''
-            groups.append(item_html(y))
-    if not groups:
-        groups.append('<p style="color:#6B7280">Chưa có gói thầu nào trong dữ liệu hệ thống (12 tháng gần nhất).</p>')
-    body = ('<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:760px">'
-            '<p>Dear %s,</p><p>Hệ thống Theo dõi thầu thông báo tình hình thầu của <b>%s</b> theo dữ liệu hệ thống đang có (12 tháng gần nhất):</p>'
-            '<p style="padding:8px 12px;background:#F0F7FF;border:1px solid #BCD4E6;border-radius:8px">%s</p>%s'
-            '<p style="margin-top:18px">Tender Map: <a href="%s" style="color:#3A5CAA">xem trên bản đồ</a></p>'
-            '<p>Best regards,<br>Hệ thống Theo dõi thầu MMH</p></div>'
-            ) % (esc(p['pic']), esc(label), summ, ''.join(groups), esc(link))
+        if L:
+            groups.append((name, [dict(x, title=str(x.get('title') or '').split('] ', 1)[-1], kind='') for x in L]))
+    rows = [K.p('Dear %s,' % esc(p['pic'])), K.p('Hệ thống Theo dõi thầu thông báo tình hình thầu của <b>%s</b> theo dữ liệu hệ thống đang có (12 tháng gần nhất):' % esc(label))]
+    if summ: rows.append(K.ul(summ))
+    if groups:
+        rows.append(K.p('Nội dung gồm:')); rows.append(K.ul(['%s: <b>%d</b> gói' % (esc(g), len(L)) for g, L in groups]))
+    for i, (g, L) in enumerate(groups, 1):
+        rows += section_rows(i, g, L)
+    if not groups: rows.append(K.p(K.mute('Chưa có gói thầu nào trong dữ liệu hệ thống (12 tháng gần nhất).')))
+    rows.append(K.p('Tender Map: ' + K.link(link, 'xem trên bản đồ')))
+    rows.append(K.sign())
     subj = '[Theo dõi thầu] Tình hình thầu · %s' % label
     text = 'Dear %s,\n\nHệ thống Theo dõi thầu thông báo tình hình thầu của %s. Xem email ở chế độ HTML hoặc mở %s' % (p['pic'], label, link)
-    return subj, body, text
+    return subj, K.doc(rows), text
 
 
 def main_now():

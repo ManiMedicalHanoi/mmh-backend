@@ -13,6 +13,7 @@ HERE = pathlib.Path(__file__).resolve()
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parents[1] / 'npp'))
 import notify_mail  # noqa: E402
+import mailkit as K  # noqa: E402  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 B = json.load(open(ROOT / 'backends.json', encoding='utf-8'))
 URL = B['tender-info']['url']
@@ -81,10 +82,10 @@ BTN = 'display:inline-block;margin:3px 5px 0 0;padding:2px 8px;border:1px solid 
 
 
 def tag_html(x):
-    col = {'cust': '#1E6B34', 'win': C['navy'], 'new': '#9A5B00'}[x['tag']]
-    t = f'<b style="color:{col}">{TAG[x["tag"]]}</b>'
+    tone = {'cust': 'ok', 'win': 'info', 'new': 'warn'}[x['tag']]
+    t = K.color(TAG[x['tag']], tone)
     pics = ', '.join(sorted({c.get('pic') or '' for c in x.get('cust') or [] if c.get('pic')}))
-    if pics: t += f'<br><span style="color:{C["mute"]}">PIC: {H(pics)}</span>'
+    if pics: t += '<br>' + K.mute('PIC: ' + pics)
     return t
 
 
@@ -96,23 +97,19 @@ def main_url(x):
 
 def src_html(x):
     s = x.get('src') or {}
-    b, seen = [], set()
-    def add(u, t):
-        if u and u not in seen: seen.add(u); b.append(f'<a href="{H(u)}" style="{BTN}">{H(t)}</a>')
-    add(s.get('doc'), 'Hồ sơ (dòng khớp)')
-    add(s.get('hsmt'), 'HSMT')
-    add(s.get('page'), 'Trang gói muasamcong')
-    add(x['link'], 'Tender Map')
-    return ''.join(b)
+    out, seen = [], set()
+    for u, t in ((s.get('doc'), 'Hồ sơ (dòng khớp)'), (s.get('hsmt'), 'HSMT'), (s.get('page'), 'Trang gói muasamcong'), (x['link'], 'Tender Map')):
+        if u and u not in seen: seen.add(u); out.append(K.link(u, t))
+    return '<br>'.join(out) or '—'
 
 
 def match_html(x, spec):
     hs = [h for h in x['hits'] if h['spec'] == spec]
     parts = []
     for h in hs[:3]:
-        lv = '' if h['lv'] == 'rule' else f' <span style="color:{C["mute"]}">(từ khoá "{H(h.get("kw", ""))}")</span>'
         sn = re.sub(r'\s*\|\s*$', '', re.sub(r'\s+\|\s+', ' · ', str(h.get('snip') or '')))[:220]
-        parts.append(f'<b>{H(h["grp"])}</b>{lv}' + (f'<br><span style="background:{C["cream"]}">{H(sn)}</span>' if sn else ''))
+        it = h.get('item') or ''
+        parts.append(f'<b>{H(h["grp"])}</b>' + (f' · {H(it)}' if it else '') + (f'<br><span style="background:{K.HL}">{H(sn)}</span>' if sn else ''))
     return '<br>'.join(parts)
 
 
@@ -120,10 +117,8 @@ def pkg_html(x):
     meta = ' · '.join(s for s in [x['no'], dd(x['day']), ('Giá gói ' + money(x['price'])) if x.get('price') else '',
                                   ('đóng thầu ' + dd(x['close'])) if x.get('close') else ''] if s)
     sn = x.get('seen') or {}
-    seen = (f' <span style="display:inline-block;padding:0 6px;border:1px solid {C["line"]};border-radius:4px;color:{C["mute"]};font-size:11px">'
-            f'Đã báo {H(sn.get("at"))}{(" · " + H(", ".join(sn.get("who") or []))) if sn.get("who") else ""}</span>') if sn.get('at') else ''
-    return (f'<span style="color:{C["steel"]};font-size:11.5px">{H(x["stage"].upper())}</span><br>'
-            f'<a href="{H(main_url(x))}" style="color:{C["navy"]}"><b>{H(x["name"][:200])}</b></a>{seen}<br><span style="color:{C["mute"]}">{H(meta)}</span>')
+    seen = ('<br>' + K.color('Đã báo ' + str(sn.get('at')) + ((' · ' + ', '.join(sn.get('who') or [])) if sn.get('who') else ''), 'mute', bold=False)) if sn.get('at') else ''
+    return (K.mute(x['stage'].upper()) + '<br>' + f'<b>{K.link(main_url(x), x["name"][:200])}</b>{seen}<br>' + K.mute(meta))
 
 
 def seen_txt(x):
@@ -132,27 +127,26 @@ def seen_txt(x):
 
 
 def build(d):
+    """01/12/2026 (người dùng gửi mẫu WG Summary): mục đánh số, bảng viền xám, dòng tiêu đề nền xám, highlight số"""
     P = d['pkgs']
-    td = f'padding:6px 8px;border-bottom:1px solid {C["line"]};vertical-align:top;font-size:12.5px'
-    th = f'padding:6px 8px;background:{C["navy"]};color:#fff;text-align:left;font-size:12.5px'
-    h2 = f'color:{C["navy"]};font-size:15px;margin:24px 0 6px;text-transform:uppercase;border-bottom:2px solid {C["line"]};padding-bottom:3px'
-    def tbl(head, rows, w=None):
-        cg = ''.join(f'<col style="width:{x}">' for x in w) if w else ''
-        return ('<table style="border-collapse:collapse;width:100%">' + cg + '<tr>' + ''.join(f'<th style="{th}">{h}</th>' for h in head) + '</tr>' +
-                ''.join('<tr>' + ''.join(f'<td style="{td}">{c}</td>' for c in r) + '</tr>' for r in rows) + '</table>')
     by = {s: [x for x in P if any(h['spec'] == s for h in x['hits'])] for s in SPECS}
-    s = [f'<p>Dear all,</p><p>Hệ thống Theo dõi thầu thông báo <b>{len(P)} gói</b> kế hoạch lựa chọn nhà thầu / mời thầu đăng từ <b>{dd(d["from"])}</b> đến <b>{dd(d["to"])}</b> '
-         'có dòng danh mục hàng hóa trong hồ sơ khớp sản phẩm MANI.</p>']
-    rows = []
-    for sp in SPECS:
-        L = by[sp]
-        rows.append([f'<b>{sp}</b>', f'<b>{len(L)}</b>', str(sum(1 for x in L if x['type'] == 'tbmt')), str(sum(1 for x in L if x['type'] == 'khmt')),
-                     str(sum(1 for x in L if x['tag'] == 'cust')), str(sum(1 for x in L if x['tag'] == 'win')), str(sum(1 for x in L if x['tag'] == 'new'))])
-    s.append(tbl(['Chuyên khoa', 'Số gói', 'Mời thầu', 'Kế hoạch', 'Khách hàng MANI', 'Đã trúng thầu MANI', 'Chủ đầu tư mới'], rows))
+    V = d.get('vt') or []
+    rows = [K.p('Dear all,'),
+            K.p(f'Hệ thống Theo dõi thầu thông báo <b>{len(P)} gói</b> kế hoạch lựa chọn nhà thầu / mời thầu đăng từ <b>{dd(d["from"])}</b> đến <b>{dd(d["to"])}</b> '
+                'có dòng danh mục hàng hóa trong hồ sơ là sản phẩm MANI (đã được kiểm tra từng dòng). Nội dung gồm:'),
+            K.ul(['Tổng hợp theo chuyên khoa'] + [f'{sp}: <b>{len(by[sp])}</b> gói' for sp in SPECS if by[sp]] + ([f'Gói vật tư của khách hàng MANI chưa đọc được HSMT: <b>{len(V)}</b> gói'] if V else [])),
+            K.p('Danh sách đầy đủ trong file Excel đính kèm. Bấm tên gói để mở thẳng hồ sơ có dòng khớp.')]
+    n = 1
+    rows.append(K.h(n, 'Tổng hợp theo chuyên khoa'))
+    tr = [[sp, f'<b>{len(L)}</b>', str(sum(1 for x in L if x['type'] == 'tbmt')), str(sum(1 for x in L if x['type'] == 'khmt')),
+           str(sum(1 for x in L if x['tag'] == 'cust')), str(sum(1 for x in L if x['tag'] == 'win')), str(sum(1 for x in L if x['tag'] == 'new'))] for sp, L in by.items()]
+    tr.append(['Tổng', f'<b>{len(P)}</b>'] + [str(sum(int(r[i]) for r in tr)) for i in range(2, 7)])
+    rows.append(K.table(['Chuyên khoa', 'Số gói', 'Mời thầu', 'Kế hoạch', 'Khách hàng MANI', 'Đã trúng thầu MANI', 'Chủ đầu tư mới'], tr, widths=[130, 80, 80, 80, 110, 120, 100]))
     for sp in SPECS:
         L = by[sp]
         if not L: continue
-        s.append(f'<h2 style="{h2}">{sp} · {len(L)} gói</h2>')
+        n += 1
+        rows.append(K.h(n, f'{sp} · {len(L)} gói'))
         grp = {}
         for x in L:
             g = next((h['grp'] for h in x['hits'] if h['spec'] == sp and h['lv'] == 'rule'), None) or next(h['grp'] for h in x['hits'] if h['spec'] == sp)
@@ -161,20 +155,19 @@ def build(d):
         for g, GL in sorted(grp.items(), key=lambda kv: -len(kv[1])):
             if shown >= MAX_ROWS: break
             GL = GL[:MAX_ROWS - shown]; shown += len(GL)
-            s.append(f'<p style="margin:14px 0 4px;color:{C["navy"]}"><b>{H(g)}</b> · {len(grp[g])} gói</p>')
-            s.append(tbl(['Chủ đầu tư', 'Gói thầu', 'Dòng danh mục trong hồ sơ', 'Nguồn'],
-                         [[f'<b>{H(x["inv"])}</b><br><span style="color:{C["mute"]}">{H(x["prov"])}</span><br>{tag_html(x)}', pkg_html(x), match_html(x, sp), src_html(x)] for x in GL],
-                         ['22%', '30%', '32%', '16%']))
-        if len(L) > shown: s.append(f'<p style="color:{C["mute"]}">+{len(L) - shown} gói khác trong file Excel đính kèm.</p>')
-    V = d.get('vt') or []
+            rows.append(K.sub(f'{g} · {len(grp[g])} gói'))
+            rows.append(K.table(['Chủ đầu tư', 'Gói thầu', 'Mặt hàng trong hồ sơ', 'Tài liệu'],
+                                [[f'<b>{H(x["inv"])}</b><br>{K.mute(x["prov"])}<br>{tag_html(x)}', pkg_html(x), match_html(x, sp), src_html(x)] for x in GL],
+                                widths=[150, 220, 220, 110], first_bold=False, right=set()))
+        if len(L) > shown: rows.append(K.p(K.mute(f'+{len(L) - shown} gói khác trong file Excel đính kèm.')))
     if V:
-        s.append(f'<h2 style="{h2}">Gói vật tư của khách hàng MANI · chưa đọc được HSMT · {len(V)} gói</h2>')
-        s.append(tbl(['Chủ đầu tư', 'Gói thầu', 'HSMT', 'Nguồn'], [[f'<b>{H(x["inv"])}</b><br><span style="color:{C["mute"]}">{H(x["prov"])}</span><br>{tag_html(x)}', pkg_html(x),
-                      H(x.get('hsmt') or ''), src_html(x)] for x in V[:80]], ['24%', '40%', '14%', '22%']))
-    s.append('<p style="margin-top:18px">Best regards,<br>Hệ thống Theo dõi thầu MMH</p>')
-    body = '<div style="font-family:Aptos,Arial,sans-serif;font-size:14px;color:#1F2937;max-width:1000px">' + ''.join(s) + '</div>'
+        n += 1
+        rows.append(K.h(n, f'Gói vật tư của khách hàng MANI · chưa đọc được HSMT · {len(V)} gói'))
+        rows.append(K.table(['Chủ đầu tư', 'Gói thầu', 'HSMT', 'Tài liệu'], [[f'<b>{H(x["inv"])}</b><br>{K.mute(x["prov"])}<br>{tag_html(x)}', pkg_html(x),
+                            H(x.get('hsmt') or ''), src_html(x)] for x in V[:80]], widths=[160, 280, 110, 150], first_bold=False, right=set()))
+    rows.append(K.sign())
     subj = f'[Thầu] Tổng hợp tuần {dd(d["from"])} – {dd(d["to"])} · {len(P)} gói có sản phẩm MANI'
-    return subj, body
+    return subj, K.doc(rows)
 
 
 def excel(d, path):

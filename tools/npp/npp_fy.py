@@ -109,8 +109,11 @@ def main():
     pr = N.post(q, tries=2)
     if not pr.get('ok') or not pr.get('to'): log('Không tra được người nhận:', pr.get('error')); sys.exit(1)
     if not N.NM.ready(): log('Thiếu hộp thư mmh.notify'); sys.exit(1)
-    mail = (f'<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;color:#1F2A33"><style>{N.CSS}</style>'
-            f'<p>Dear {H(", ".join(pr.get("toNames") or [TO]))},</p><p>Tổng hợp thầu NPP Hùng Vĩ, iCare từ đầu FY{FYC}. Chi tiết trong PDF đính kèm.</p>{tbl(head, rws)}{qhtml}<p>Trân trọng.</p></div>')
+    K_ = N.K   # 01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
+    mail = K_.doc([K_.p(f'Dear {H(", ".join(pr.get("toNames") or [TO]))},'),
+                   K_.p(f'Hệ thống Theo dõi thầu gửi tổng hợp thầu của NPP Hùng Vĩ, iCare từ đầu FY{FYC} đến <b>{d2(TODAY)}</b>. Nội dung gồm:'),
+                   K_.ul(['Chỉ số chính theo NPP', 'Số lượng theo nhóm sản phẩm']), K_.p('Hợp đồng còn hiệu lực và các gói tham dự từ đầu FY trong file PDF đính kèm.'),
+                   K_.h(1, 'Chỉ số chính theo NPP'), K_.raw(K_.from_html(tbl(head, rws))), K_.h(2, 'Số lượng theo nhóm sản phẩm'), K_.raw(K_.from_html(qhtml)), K_.sign()])
     N.NM.send(pr['to'], pr.get('cc') or [], f'[Thầu] Tổng hợp thầu NPP Hùng Vĩ, iCare – FY{FYC} đến {d2(TODAY)}', mail, attach=[pdf], name=f'(Tổng hợp FY{FYC}) Thầu NPP Hùng Vĩ, iCare')
     log('Đã gửi tới', ', '.join(pr['to']), '· CC', ', '.join(pr.get('cc') or []))
 

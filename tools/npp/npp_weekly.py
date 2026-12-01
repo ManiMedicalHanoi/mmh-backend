@@ -357,6 +357,21 @@ def html_npp(npp, T, for_pdf=False):
             b.append(tbl(['Phần', npp, 'Nhà thầu trúng', 'Lý do'], lr))
     return ''.join(b)
 
+def email_body(parts, rows, tot, hl):
+    # 01/12/2026 (người dùng gửi mẫu WG Summary): mục đánh số, bảng viền xám + dòng tiêu đề nền xám, highlight số (N.K = tools/notify/mailkit.py)
+    K_ = N.K
+    bh = best_html(best([x for _, T in parts for x in T['bestp']]), '')
+    secs = ['Chỉ số chính theo NPP'] + (['Mã bán chạy nhất (đang cung cấp)'] if bh else []) + (['Các điểm cần chú ý'] if hl else [])
+    rr = [K_.p('Dear Viet Ha, Khang,'),
+          K_.p(f'Hệ thống Theo dõi thầu gửi tổng hợp thầu của NPP Hùng Vĩ, iCare tuần <b>{d2(WSTART)} – {d2(WEND)}</b>: doanh số MMH ước tính FY{FYC} <b>{usd(tot["fy"])}</b>. Nội dung gồm:'),
+          K_.ul([H(x) for x in secs]), K_.p('Chi tiết từng NPP (hợp đồng còn hiệu lực, hết hạn, chờ kết quả, kết quả mới) trong file PDF đính kèm.'),
+          K_.h(1, 'Chỉ số chính theo NPP'), K_.raw(K_.from_html(tbl(['Chỉ số', 'Hùng Vĩ', 'iCare', 'Tổng'], rows)))]
+    k = 1
+    if bh: k += 1; rr += [K_.h(k, 'Mã bán chạy nhất (đang cung cấp, 2 NPP)'), K_.raw(K_.from_html(bh.replace('<p><b></b></p>', '')))]
+    if hl: k += 1; rr += [K_.h(k, 'Cần chú ý'), K_.ul(hl)]
+    rr.append(K_.sign())
+    return K_.doc(rr)
+
 def main():
     if not N.KEY: log('Thiếu WT_BOT_KEY'); sys.exit(1)
     log(f'Tuần {WSTART} → {WEND} · FY{FYC} · chế độ {MODE}')
@@ -390,17 +405,13 @@ def main():
         rows.append([f'<b>{H(lab)}</b>' if i == 0 else H(lab)] + [(f'<b>{v}</b>' if i == 0 else v,) for v in vals] + [(f'<b>{sm}</b>',)])
     hl = []
     for npp, T in parts: hl += [f'{H(npp)} · {x}' for x in notes(npp, T, 6)]
-    body = (f'<p>Dear Viet Ha, Khang,</p><p>Tổng hợp thầu NPP tuần {d2(WSTART)} – {d2(WEND)}. Chi tiết từng NPP trong PDF đính kèm.</p>'
-            + tbl(['Chỉ số', 'Hùng Vĩ', 'iCare', 'Tổng'], rows)
-            + best_html(best([x for _, T in parts for x in T['bestp']]), 'Mã bán chạy nhất (đang cung cấp, 2 NPP)')
-            + (f'<p><b>Cần chú ý</b></p><ul>{"".join(f"<li>{x}</li>" for x in hl)}</ul>' if hl else '')
-            + '<p>Trân trọng.</p>')
+    body = email_body(parts, rows, tot, hl)
     open(os.path.join(OUTD, f'weekly {WK} - email.html'), 'w', encoding='utf-8').write(body)
     subj = f'[Thầu] Tổng hợp tuần gói thầu NPP Hùng Vĩ, iCare – {WSTART.strftime("%d/%m")} – {d2(WEND)}'
     if MODE == 'dry': log('(dry) không gửi:', subj); return
     b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
     req = {'action': 'botNpp', 'op': 'send', 'stage': 'wk', 'wk': WK, 'subject': subj, 'mode': 'live' if MODE in ('live', 'test') else 'preview',
-           'html': f'<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;color:#1F2A33"><style>{N.CSS}</style>{body}</div>',
+           'html': body,
            'att': [{'name': os.path.basename(f), 'mime': 'application/pdf', 'b64': b64(f)} for f in pdfs], 'force': 1 if FORCE else '',
            'fromName': f'(Tổng hợp tuần) Thầu NPP Hùng Vĩ, iCare {WSTART.strftime("%d/%m")} – {d2(WEND)}'}
     if MODE == 'test': req['testTo'] = TEST_TO
