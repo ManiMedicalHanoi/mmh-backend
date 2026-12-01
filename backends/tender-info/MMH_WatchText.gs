@@ -21,6 +21,12 @@
       và có ô ĐƠN VỊ TÍNH (cái, sợi, hộp, vỉ, bộ…) hoặc (dòng bảng có STT + ô số lượng). Đoạn văn (điều kiện hợp đồng, bảo hành, chỉ dẫn nhà thầu…) bị bỏ.
       .docx: mỗi hàng bảng (<w:tr>) gộp thành 1 dòng, ô cách " | " (cùng cách ở tools/msc/doc_text.py). Kết quả quét ghi v:2 trong JSON;
       dòng "Có từ khoá" quét bằng cách cũ (không có v:2) ⇒ wteHitsBy_ ẩn hit (không báo) + đọc lại (từ WTE_RESCAN_FROM, mặc định 45 ngày trước lần chạy đầu).
+   ⭐ v1.5 (01/12/2026, người dùng: "chỉ cần đảm bảo chắc chắn gói gửi đi có đúng sản phẩm MMH đang phân phối"): CỔNG CLAUDE (Haiku).
+      wteScan_ ghi thêm từng dòng: i (số thứ tự), h (tiêu đề phần / lô gần nhất), p / n (dòng trước / sau), cd (mã nhóm gợi ý) — SCAN_V 3 ⇒ dòng v2 tự đọc lại.
+      GitHub (tools/msc/ai_verify.py, chạy sau doc_text.py) lấy op=aiq ⇒ hỏi Claude theo sổ tay tools/msc/ai/so-tay-san-pham-mmh.md ⇒ op=aiput {id, rows:[{i,g,c,it,w}]}.
+      wteHitsBy_ CHỈ trả dòng Claude xác nhận (nhóm SP MMH, độ chắc high | medium) — high = mã nhóm Claude chọn; dòng low ⇒ rev (không gửi);
+      chưa có kết quả Claude ⇒ không gửi (status "Chờ Claude xác minh"). Script Property WTE_AI_OFF = 1 ⇒ bỏ cổng, chỉ dòng khớp QUY TẮC (không còn dòng chỉ khớp từ khoá).
+      Hạn mức: WTE_AI_CAP (USD / tháng, mặc định 18) — đếm ở WTE_AI_USE; vượt ⇒ aiq trả rỗng. op=aisample = các dòng Claude đã xét (cho người dùng đánh dấu đúng / sai).
    ════════════════════════════════════════════════════════════════════ */
 const WTE_UNIT = '(?:cái|chiếc|sợi|tép|hộp|hộp\\/\\d+\\s*\\S+|vỉ|bộ|gói|ống|lọ|chai|tuýp|tube|mũi|cây|túi|cuộn|tấm|kit|test|lít|ml|đôi|thanh|viên|cặp|liều|kg|vial|pcs|box|set|ea|đơn vị|cái\\/hộp|sợi\\/hộp)';
 const WTE_UNIT_CELL = new RegExp('(?:(?:^|\\||\\t| {2,})\\s*|\\d\\s*)' + WTE_UNIT + '(?=\\s*(?:$|\\||\\t| {2,}|\\d|[,;)]))', 'i');
@@ -42,12 +48,12 @@ function wteRowLike_(raw, n1) {
   return tab && stt && !WTE_PROSE.test(t);   // bảng yêu cầu kỹ thuật: STT | Tên hàng | Thông số (không có cột đơn vị)
 }
 const WTE = {
-  VER: '1.4', SCAN_V: 2, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
+  VER: '1.5', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
   SH: 'THEO DÕI · TỪ KHOÁ TÀI LIỆU',
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Đọc lúc', 'Trạng thái', 'Số ký tự', 'Từ khoá (JSON)', 'Link', 'Cách đọc'],
   DOC_RE: /hồ sơ mời thầu|hsmt|yêu cầu.{0,12}kỹ thuật|chương\s*v\b|phạm vi cung cấp|danh mục hàng|quyết định phê duyệt khlcnt|kế hoạch lựa chọn|báo cáo đánh giá|biên bản mở thầu/i,
   MAX_MB: 15,
-  MAX_HITS: 14,
+  MAX_HITS: 30, CELL: 45000,
   SNIP: 170
 };
 function wteSheet_(ss) {
@@ -119,13 +125,18 @@ function wteRead_(fileId) {
   try { const r = wteExport_(tmp.id); r.how = 'ocr+' + r.how; return r; }
   finally { try { Drive.Files.remove(tmp.id); } catch (e) { try { DriveApp.getFileById(tmp.id).setTrashed(true); } catch (x) {} } }
 }
-/** chữ ⇒ [{kw, spec:'dent'|'surg', high, grp, snip}] — quét từng dòng (tên hàng + thông số thường nằm cùng dòng / ô) */
+/** chữ ⇒ [{i, kw, spec:'dent'|'surg', high, grp, snip, h, p, n, cd}] — quét từng dòng (tên hàng + thông số thường nằm cùng dòng / ô) */
+const WTE_HEAD_RE = /^\s*(?:phần|lô|chương|mục|bảng|danh mục|phụ lục|yêu cầu (?:về )?kỹ thuật|phạm vi cung cấp)\b|(?:^|\|)\s*(?:phần|lô)\s*(?:số\s*)?\d+/i;
 function wteScan_(text) {
   if (!WTQ_KW) { try { wtqKwLoad_(wtmBook_('hh').book); } catch (e) { WTQ_KW = wtqKwCompile_(WTQ_KWDEF); } }
   const G = wtqGroups_(), out = [], seen = {}, cnt = { dent: 0, surg: 0 };
   const raw = String(text || '').replace(/\r/g, '').split('\n').filter(function (x) { return x.trim().length > 2; });
+  const one = function (x, n) { return String(x || '').replace(/\s+/g, ' ').trim().slice(0, n); };
+  let head = '';
   raw.forEach(function (r0, i) {
-    if (!wteRowLike_(r0, raw[i + 1])) return;   // v1.4: chỉ dòng danh mục hàng hóa
+    const isRow = wteRowLike_(r0, raw[i + 1]);
+    if (WTE_HEAD_RE.test(r0) && one(r0, 400).length < 220) head = one(r0, 180);   // v1.5: tiêu đề phần / lô gần nhất (ngữ cảnh cho Claude)
+    if (!isRow) return;   // v1.4: chỉ dòng danh mục hàng hóa
     const ln = r0.replace(/\s+/g, ' ').trim();
     const kh = wtqKwHits_(WTQ_KW, ln);
     const rh = wtqClassify_(ln.slice(0, 200), ln);
@@ -135,13 +146,26 @@ function wteScan_(text) {
     if (!rh.length) kh.forEach(function (k) { k.spec.forEach(function (s) { const t = wtqTabOf_(s); if (t) specs[t] = 1; }); });
     Object.keys(specs).forEach(function (t) { cnt[t]++; });
     if (out.length >= WTE.MAX_HITS) return;
-    let snip = ln; if (snip.length < 60 && raw[i + 1]) snip += ' ' + raw[i + 1].replace(/\s+/g, ' ').trim();
+    let snip = ln; if (snip.length < 60 && raw[i + 1] && !wteRowLike_(raw[i + 1], raw[i + 2])) snip += ' ' + one(raw[i + 1], 400);   // v1.5: không gộp dòng hàng kế tiếp
     snip = snip.slice(0, WTE.SNIP * 2);
     const k = snip.slice(0, 80); if (seen[k]) return; seen[k] = 1;
-    out.push({ kw: kh.map(function (x) { return x.kw; }).join(' · '), spec: Object.keys(specs), high: rh.length ? rh[0] : '', grp: rh.length ? (G[rh[0]] || {}).name || '' : kh.map(function (x) { return x.groups; }).filter(String)[0] || '', snip: snip, row: 1 });
+    // v1.5: mã nhóm gợi ý (quy tắc trước, rồi nhóm của từ khoá) + tên nhóm (trước đây dòng chỉ khớp từ khoá ghi "MK-CHI; NK-CHI" vào grp)
+    const cd = rh.slice();
+    kh.forEach(function (x) { String(x.groups || '').split(/[;,]/).map(function (c) { return c.trim(); }).forEach(function (c) { if (G[c] && cd.indexOf(c) < 0) cd.push(c); }); });
+    out.push({ i: out.length, kw: kh.map(function (x) { return x.kw; }).join(' · '), spec: Object.keys(specs), high: rh.length ? rh[0] : '',
+      grp: cd.length ? cd.map(function (c) { return (G[c] || {}).name || c; }).join(' / ') : '', cd: cd, snip: snip,
+      h: head && head !== one(r0, 180) ? head : '', p: i > 0 ? one(raw[i - 1], 160) : '', n: one(raw[i + 1], 160), row: 1 });
   });
-  out.sort(function (a, b) { return (b.high ? 1 : 0) - (a.high ? 1 : 0); });
+  out.sort(function (a, b) { return (b.high ? 1 : 0) - (a.high ? 1 : 0) || a.i - b.i; });
   return { hits: out, cnt: cnt, v: WTE.SCAN_V };
+}
+/** v1.5: JSON ô "Từ khoá (JSON)" luôn hợp lệ (ô Sheet ≤ 50.000 ký tự) — bớt ngữ cảnh rồi bớt dòng cuối, KHÔNG cắt chuỗi giữa chừng */
+function wteJson_(o) {
+  let s = JSON.stringify(o); if (s.length <= WTE.CELL) return s;
+  (o.h || []).forEach(function (x) { x.p = String(x.p || '').slice(0, 60); x.n = String(x.n || '').slice(0, 60); });
+  s = JSON.stringify(o);
+  while (s.length > WTE.CELL && (o.h || []).length > 1) { o.h.pop(); s = JSON.stringify(o); }
+  return s.length > WTE.CELL ? JSON.stringify({ h: [], c: o.c, v: o.v, cut: 1 }) : s;
 }
 /** v1.4 (01/12/2026, người dùng: "bấm phải ra hồ sơ mời thầu, không phải app"): số gói ⇒ link NGUỒN cho email
     { page: trang gói muasamcong, hsmt: file HSMT / chương yêu cầu kỹ thuật (Drive), files: [{n, u}] } — đọc GÓI TÌM THẤY 1 lần / lượt */
@@ -226,7 +250,7 @@ function wteRunDo_(opt) {
       if (r.skip) { row = [d.id, d.bare, d.sec, d.kind, d.name, wtNow_(), r.skip, 0, '', d.url, '']; res.skip++; }
       else {
         const s = wteScan_(r.text);
-        row = [d.id, d.bare, d.sec, d.kind, d.name, wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', r.text.length, JSON.stringify({ h: s.hits, c: s.cnt, v: s.v }).slice(0, 45000), d.url, r.how];
+        row = [d.id, d.bare, d.sec, d.kind, d.name, wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', r.text.length, wteJson_({ h: s.hits, c: s.cnt, v: s.v }), d.url, r.how];
         res.read++; if (s.hits.length) res.hits++;
       }
     } catch (e) { row = [d.id, d.bare, d.sec, d.kind, d.name, wtNow_(), 'Lỗi: ' + String(e.message || e).slice(0, 200), 0, '', d.url, 'thử ' + ((tries[d.id] || 0) + 1)]; res.err++; }
@@ -239,26 +263,122 @@ function wteRunDo_(opt) {
   PropertiesService.getScriptProperties().setProperty('WTE_LAST', JSON.stringify(Object.assign({ at: wtNow_() }, res)));
   return res;
 }
-/** số gói ⇒ [{file, kind, sec, url, hits:[…], cnt}] (đọc sheet 1 lần / lượt) */
+/** số gói ⇒ [{file, kind, sec, url, hits:[…], rev:[…], cnt}] (đọc sheet 1 lần / lượt)
+    v1.5: hits = CHỈ dòng Claude xác nhận đúng sản phẩm nhóm MMH (high | medium); rev = dòng Claude chưa chắc (không gửi) */
 function wteHitsBy_() {
-  const out = {};
+  const out = {}, G = wtqGroups_(), off = PropertiesService.getScriptProperties().getProperty('WTE_AI_OFF') === '1';
   wtRows_(wteSheet_(), WTE.HEAD.length).forEach(function (r) {
     const b = wtS_(r[1]); if (!b) return;
     const j = wtJson_(wtS_(r[8]), null);
-    const old = !!(j && !(+j.v >= WTE.SCAN_V) && (j.h || []).length);   // v1.4: quét cả văn bản (cách cũ) ⇒ không dùng, chờ đọc lại
-    (out[b] = out[b] || []).push({ id: wtS_(r[0]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), status: old ? 'Chờ đọc lại (dòng danh mục)' : wtS_(r[6]), url: wtS_(r[9]), hits: j && !old ? j.h || [] : [], cnt: j && !old ? j.c || {} : {} });
+    const all = j && (j.h || []).length ? j.h : [];
+    const old = !!(all.length && !(+j.v >= WTE.SCAN_V));   // quét bằng cách cũ ⇒ chờ đọc lại
+    let st = wtS_(r[6]), hits = [], rev = [];
+    if (old) st = 'Chờ đọc lại (dòng danh mục)';
+    else if (all.length && j.ai && !j.ai.err) {
+      const V = {}; (j.ai.r || []).forEach(function (x) { V[x.i] = x; });
+      all.forEach(function (h) {
+        const x = V[h.i]; if (!x || !G[x.g]) return;
+        const t = wtqTabOf_(G[x.g].spec || '');
+        const o = Object.assign({}, h, { high: x.g, grp: G[x.g].name, spec: t ? [t] : [], item: wtS_(x.it), why: wtS_(x.w), conf: x.c });
+        (x.c === 'high' || x.c === 'medium' ? hits : rev).push(o);
+      });
+      st = hits.length ? 'Claude xác nhận' : rev.length ? 'Claude chưa chắc' : 'Claude: không phải SP MMH';
+    } else if (all.length && j.ai && j.ai.err) { rev = all; st = 'Claude lỗi: ' + wtS_(j.ai.err).slice(0, 60); }
+    else if (all.length) {
+      if (off) hits = all.filter(function (h) { return h.high; });   // bỏ cổng Claude: chỉ dòng khớp QUY TẮC, không dòng chỉ trùng từ khoá
+      else { rev = all; st = 'Chờ Claude xác minh'; }
+    }
+    const cnt = { dent: 0, surg: 0 }; hits.forEach(function (h) { (h.spec || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+    (out[b] = out[b] || []).push({ id: wtS_(r[0]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), status: st, url: wtS_(r[9]), hits: hits, rev: rev, cnt: cnt });
   });
   return out;
+}
+
+/* ══════════ v1.5 — CỔNG CLAUDE ══════════ */
+function wteAiUse_(add) {
+  const P = PropertiesService.getScriptProperties(), m = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM');
+  let u = wtJson_(P.getProperty('WTE_AI_USE'), null); if (!u || u.m !== m) u = { m: m, usd: 0, docs: 0, rows: 0, in: 0, out: 0 };
+  if (add) { ['usd', 'docs', 'rows', 'in', 'out'].forEach(function (k) { u[k] = Math.round(((+u[k] || 0) + (+add[k] || 0)) * 1e6) / 1e6; }); P.setProperty('WTE_AI_USE', JSON.stringify(u)); }
+  u.cap = +(P.getProperty('WTE_AI_CAP') || 18);
+  return u;
+}
+/** gói ⇒ { name, inv } (GÓI TÌM THẤY) */
+function wtePkgMeta_(ss) {
+  const M = {};
+  wtHits_(ss).forEach(function (h) { const b = wtBare_(h.no); if (!b) return; const o = M[b] = M[b] || { name: '', inv: '' }; if (!o.name && h.name) o.name = wtS_(h.name).slice(0, 220); if (!o.inv && h.investor) o.inv = wtS_(h.investor).slice(0, 120); });
+  return M;
+}
+/** hàng chờ Claude: dòng có ứng viên (v3), chưa có kết quả Claude — HSMT gói mời thầu trước, mới đọc trước */
+function wteAiq_(p) {
+  const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_(), C = CacheService.getScriptCache(), use = wteAiUse_();
+  const L = [];
+  wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) {
+    const id = wtS_(r[0]); if (!id) return;
+    const j = wtJson_(wtS_(r[8]), null); if (!j || !(+j.v >= WTE.SCAN_V) || !(j.h || []).length || j.ai) return;
+    if (!wtTrue_(p.peek) && C.get('wteA:' + id)) return;
+    L.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), tb: wtS_(r[2]) === 'tbmt', j: j });
+  });
+  L.sort(function (a, b) { return (a.tb ? 0 : 1) - (b.tb ? 0 : 1) || String(b.at).localeCompare(String(a.at)); });
+  const over = use.usd >= use.cap;
+  if (wtTrue_(p.peek) || over) return { ok: true, v: WTE.VER, total: L.length, over: over, use: use, items: [] };
+  const M = wtePkgMeta_(ss), G = wtqGroups_();
+  const out = L.slice(0, n).map(function (d) {
+    C.put('wteA:' + d.id, '1', 3600);
+    const m = M[d.bare] || {};
+    return { id: d.id, bare: d.bare, sec: d.sec, kind: d.kind, name: d.name, pkg: m.name || '', inv: m.inv || '',
+      rows: d.j.h.map(function (h) { return { i: h.i, line: h.snip, head: h.h || '', prev: h.p || '', next: h.n || '', hint: (h.cd || (h.high ? [h.high] : [])).filter(function (c) { return G[c]; }) }; }) };
+  });
+  return { ok: true, v: WTE.VER, total: L.length, use: use, items: out };
+}
+/** kết quả Claude ⇒ ghi vào JSON của dòng + cột "Đọc lúc" = giờ xác minh (tin thầu theo địa bàn báo đúng lúc) */
+function wteAiput_(p) {
+  const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
+  const sh = wteSheet_(), f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
+  if (!f || f.getRow() < 2) return { ok: false, error: 'không thấy dòng ' + id };
+  const R = sh.getRange(f.getRow(), 1, 1, WTE.HEAD.length), r = R.getValues()[0], j = wtJson_(wtS_(r[8]), null);
+  if (!j) return { ok: false, error: 'dòng không có JSON' };
+  const G = wtqGroups_(), ok = {}; (j.h || []).forEach(function (h) { ok[h.i] = 1; });
+  const rows = wtJson_(typeof p.rows === 'string' ? p.rows : JSON.stringify(p.rows || []), []);
+  j.ai = { at: wtNow_(), m: wtS_(p.model).slice(0, 40) };
+  if (wtS_(p.err)) j.ai.err = wtS_(p.err).slice(0, 200);
+  else j.ai.r = rows.filter(function (x) { return x && ok[x.i]; }).map(function (x) {
+    const g = G[wtS_(x.g)] ? wtS_(x.g) : 'NONE', c = /^(high|medium|low)$/.test(wtS_(x.c)) ? wtS_(x.c) : 'low';
+    return { i: +x.i, g: g, c: c, it: wtS_(x.it).slice(0, 90), w: wtS_(x.w).slice(0, 140) };
+  });
+  r[8] = wteJson_(j); r[5] = wtNow_();
+  const yes = (j.ai.r || []).filter(function (x) { return x.g !== 'NONE' && (x.c === 'high' || x.c === 'medium'); }).length;
+  r[6] = j.ai.err ? 'Có từ khoá' : yes ? 'Có từ khoá' : r[6];   // giữ "Có từ khoá" (dòng có ứng viên); trạng thái Claude đọc từ JSON
+  R.setValues([r]);
+  CacheService.getScriptCache().remove('wteA:' + id);
+  const use = wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: (j.ai.r || []).length, in: +p.tin || 0, out: +p.tout || 0 });
+  return { ok: true, id: id, yes: yes, n: (j.ai.r || []).length, use: use };
+}
+/** các dòng Claude đã xét (mới trước) — để người dùng đánh dấu đúng / sai */
+function wteAiSample_(p) {
+  const n = Math.max(1, Math.min(600, +p.n || 150)), from = wtS_(p.from), ss = wtBook_(), M = wtePkgMeta_(ss), G = wtqGroups_(), out = [];
+  wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) {
+    const j = wtJson_(wtS_(r[8]), null); if (!j || !j.ai || !j.ai.r) return;
+    if (from && String(j.ai.at).slice(0, 10) < from) return;
+    const H = {}; (j.h || []).forEach(function (h) { H[h.i] = h; });
+    const m = M[wtS_(r[1])] || {};
+    j.ai.r.forEach(function (x) { const h = H[x.i] || {}; out.push({ at: j.ai.at, bare: wtS_(r[1]), pkg: m.name || '', inv: m.inv || '', file: wtS_(r[4]), url: wtS_(r[9]),
+      line: h.snip || '', head: h.h || '', hint: (h.cd || []).join(', '), g: x.g, grp: (G[x.g] || {}).name || 'Không phải SP MMH', c: x.c, it: x.it, w: x.w }); });
+  });
+  out.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  return { ok: true, v: WTE.VER, use: wteAiUse_(), total: out.length, items: out.slice(0, n) };
 }
 function wteAction_(p) {
   const op = wtS_(p.op) || 'status';
   if (op === 'status') {
     const st = {}; wtRows_(wteSheet_(), WTE.HEAD.length).forEach(function (r) { const k = wtS_(r[6]).split(':')[0]; st[k] = (st[k] || 0) + 1; });
-    return { ok: true, v: WTE.VER, last: wtJson_(PropertiesService.getScriptProperties().getProperty('WTE_LAST'), null), status: st };
+    return { ok: true, v: WTE.VER, last: wtJson_(PropertiesService.getScriptProperties().getProperty('WTE_LAST'), null), status: st, ai: wteAiUse_() };
   }
   if (op === 'run') return Object.assign({ ok: true }, wteRun_({ budget: Math.min(240000, (+p.sec || 120) * 1000) }));
   if (op === 'xq') return wteXq_(p);
   if (op === 'xput') return wteXput_(p);
+  if (op === 'aiq') return wteAiq_(p);
+  if (op === 'aiput') return wteAiput_(p);
+  if (op === 'aisample') return wteAiSample_(p);
   if (op === 'errs') {   // v1.2: nhóm lỗi + tài liệu chờ đọc
     const V = wtRows_(wteSheet_(), WTE.HEAD.length), g = {}, done = {};
     V.forEach(function (r) { done[wtS_(r[0])] = 1; const st = wtS_(r[6]); if (!/^Lỗi/.test(st)) return; const k = st.replace(/[0-9a-zA-Z_-]{20,}/g, '…').slice(0, 110); (g[k] = g[k] || { n: 0, ex: [] }).n++; if (g[k].ex.length < 2) g[k].ex.push([wtS_(r[1]), wtS_(r[4]).slice(0, 80), wtS_(r[10])]); });
@@ -308,7 +428,7 @@ function wteXput_(p) {
   if (wtS_(p.err)) row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), 'Lỗi: ' + wtS_(p.err).slice(0, 200), 0, '', wtS_(p.url), how];
   else {
     const s = wteScan_(text);
-    row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', text.length, JSON.stringify({ h: s.hits, c: s.cnt, v: s.v }).slice(0, 45000), wtS_(p.url), how];
+    row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', text.length, wteJson_({ h: s.hits, c: s.cnt, v: s.v }), wtS_(p.url), how];
   }
   const sh = wteSheet_();
   const f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
