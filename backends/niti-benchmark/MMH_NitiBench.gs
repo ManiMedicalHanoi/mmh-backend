@@ -6,7 +6,8 @@
  *   ?action=nbDiag&key=…[&sheet=…&rng=A1:Z80&f=1]   CHỈ ĐỌC: danh sách tab + nội dung / công thức một vùng
  * Lần đầu: mở trình soạn Apps Script ▸ chạy nbCapQuyen() ▸ cấp quyền.
  */
-var NB = { ID: '1Qxp25kwM23JyJgovo9KtoOs6lpelf4akTanFjdUJ0dg', SHEET: 'Competitor Benchmark' };
+var NB = { ID: '1Qxp25kwM23JyJgovo9KtoOs6lpelf4akTanFjdUJ0dg', SHEET: 'Competitor Benchmark',
+  SRC: '11lsTIT1ALHKly9r42bd7z6UVgodacs1sd21GXWbwSk8' };   // dữ liệu nhập khẩu trâm (người dùng gửi 01/12/2026, chỉ đọc)
 
 function doGet(e) {
   var p = (e && e.parameter) || {}, out;
@@ -23,7 +24,7 @@ function doGet(e) {
 function nbSs_() { return SpreadsheetApp.openById(NB.ID); }
 
 function nbDiag_(p) {
-  var ss = nbSs_();
+  var ss = p.src === '1' ? SpreadsheetApp.openById(NB.SRC) : nbSs_();
   var res = { ok: true, tabs: ss.getSheets().map(function (s) {
     return s.getName() + ' #' + s.getSheetId() + ' ' + s.getLastRow() + 'x' + s.getLastColumn(); }) };
   var sh = ss.getSheetByName(p.sheet || NB.SHEET);
