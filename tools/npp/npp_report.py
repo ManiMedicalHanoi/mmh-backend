@@ -404,6 +404,7 @@ def read_bidders(f):
     hr = next((i for i, row in enumerate(V[:15]) if any('Tên nhà thầu' in c for c in row) and any('Giá dự thầu' in c for c in row)), -1)
     if hr < 0: return []
     h = V[hr]
+    if os.environ.get('NPP_TARGET') == 'dry': log('  [diag] cột bảng nhà thầu:', ' | '.join(h)); log('  [diag] dòng đầu:', ' | '.join(V[hr+1][:20]) if len(V) > hr + 1 else '')
     def col(*ks, no=None):
         for i, c in enumerate(h):
             if any(k in c for k in ks) and not (no and no in c): return i
@@ -663,6 +664,13 @@ def build_mo(pk, hits):
     lots = read_bidders(f_nt)
     if not lots: return None, 'không đọc được bảng nhà thầu tham dự'
     T = (pdftext(p_tb) if p_tb else '') + '\n' + (pdftext(p_bb) if p_bb else '')
+    if os.environ.get('NPP_TARGET') == 'dry':
+        for c in [l['code'] for l in lots[:2]]:
+            for src, tx in (('TBMT', pdftext(p_tb) if p_tb else ''), ('BB', pdftext(p_bb) if p_bb else '')):
+                ln = tx.split('\n'); ks = [i for i, x in enumerate(ln) if c in x][:3]
+                for k in ks: log(f'  [diag] {src} {c}:', ' ⏎ '.join(re.sub(r'\s+', ' ', x)[:200] for x in ln[max(0, k - 2):k + 4]))
+        for src, tx in (('TBMT', pdftext(p_tb) if p_tb else ''), ('BB', pdftext(p_bb) if p_bb else '')):
+            for x in [x for x in tx.split('\n') if re.search(r'(?i)giá|dự toán', x)][:25]: log(f'  [diag] {src} giá:', re.sub(r'\s+', ' ', x)[:200])
     F = {k: field(T, k, TBL) for k in ('Tên gói thầu', 'Chủ đầu tư', 'Tên chủ đầu tư', 'Nguồn vốn', 'Hình thức lựa chọn nhà thầu', 'Phương thức lựa chọn nhà thầu', 'Loại hợp đồng',
                                          'Thời gian thực hiện gói thầu', 'Gói thầu có nhiều phần/lô', 'Số lượng phần (lô)', 'Hình thức dự thầu', 'Thời điểm đóng thầu', 'Giá gói thầu',
                                          'Số tiền đảm bảo dự thầu', 'Hiệu lực hồ sơ dự thầu', 'Số lượng nhà thầu', 'Thời điểm hoàn thành mở thầu', 'Số quyết định phê duyệt')}
