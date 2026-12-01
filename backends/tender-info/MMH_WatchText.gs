@@ -310,6 +310,12 @@ function wtePkgMeta_(ss) {
 }
 /** hàng chờ Claude: dòng có ứng viên (v3), chưa có kết quả Claude — HSMT gói mời thầu trước, mới đọc trước */
 function wteAiq_(p) {
+  if (wtTrue_(p.peek)) return wteAiqDo_(p);
+  const L = LockService.getScriptLock();   // nhiều luồng song song gọi cùng lúc ⇒ giữ chỗ dưới khoá, không trùng tài liệu
+  if (!L.tryLock(20000)) return { ok: true, v: WTE.VER, total: 0, busy: true, items: [] };
+  try { return wteAiqDo_(p); } finally { L.releaseLock(); }
+}
+function wteAiqDo_(p) {
   const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_(), C = CacheService.getScriptCache(), use = wteAiUse_();
   const L = [];
   wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) {

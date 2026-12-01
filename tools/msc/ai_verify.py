@@ -112,6 +112,7 @@ def main():
         print(f"Chờ Claude: {q.get('total')} tài liệu · tháng {use.get('m')}: {use.get('usd', 0):.3f} / {use.get('cap')} USD", flush=True)
         if q.get('over'): print('::warning::Đã chạm hạn mức tháng (WTE_AI_CAP) — dừng'); break
         L = q.get('items') or []
+        if not L and q.get('busy'): time.sleep(20); continue   # luồng khác đang giữ khoá
         if not L: break
         for it in L:
             if time.time() - T0 > MINUTES * 60: break
