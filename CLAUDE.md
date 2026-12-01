@@ -1020,3 +1020,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   `MMH_NitiBench.gs`: `nbDiag` (chỉ đọc bố cục, `src=1` = file nhập khẩu `11lsTIT1…`) · `nbAgg` (gom Total data Chủng loại rotary theo hãng | nhãn hiệu, 01/2025–05/2026, đọc khối 15.000 dòng; > 60 giây ⇒ chạy tiếp trên máy chủ + đệm 6 giờ, gọi lại lấy kết quả).
   `MMH_NitiFill.gs` ▸ `nbFill op=dry|run`: 42 dòng bảng B (dòng 14–113, chỉ cột nhập B–L, P–R; sao lưu tab ẩn `_Backup CB …` trước khi ghi) + I7 thị phần JIZAI. Giá = file "Niti Rotary Files Retail price Viet Nam" USD/vỉ × 26.000;
   thị phần = cây nhập khẩu ÷ 699.359 (bỏ Eddy, K-Files, Engine Reamers, MANI khác JIZAI); cột C ghi vô trùng / không / chưa rõ (theo hãng — tờ khai nhập khẩu chỉ ProTaper Gold ghi "sterile"). Dữ liệu nằm cứng trong `NBF.ROWS` — cập nhật giá / quý mới ⇒ dựng lại mảng.
+- **01/12/2026 — Chỉ xét DÒNG DANH MỤC HÀNG HÓA trong hồ sơ + link mở thẳng hồ sơ (tender-info `MMH_WatchText.gs` v1.4, người dùng yêu cầu)**: `wteScan_` không quét cả văn bản nữa —
+  chỉ dòng bảng / dòng có STT có ô đơn vị tính (cái, sợi, hộp, vỉ, bộ…) hoặc hàng bảng yêu cầu kỹ thuật (`wteRowLike_`; đoạn văn điều kiện hợp đồng, bảo hành, chỉ dẫn nhà thầu bị bỏ).
+  .docx: mỗi hàng bảng thành 1 dòng, ô cách " | " (GAS `wteTableRows_` + `tools/msc/doc_text.py`). JSON quét mới có `v:2`; dòng "Có từ khoá" quét cách cũ ⇒ `wteHitsBy_` ẩn (không báo) + tự đọc lại
+  (từ Script Property `WTE_RESCAN_FROM`, mặc định 45 ngày trước lần chạy đầu). `wteSrcMap_` = số gói ⇒ trang gói muasamcong + file HSMT + tài liệu đã tải: tin thầu ngày (wtaFeed_), Gửi email ngay (wtnNow_),
+  email tuần (`it.src`) bấm tên gói ⇒ hồ sơ có dòng khớp ⇒ HSMT ⇒ trang gói muasamcong ⇒ Tender Map (nút phụ). Email bỏ đoạn ghi chú giải thích (người dùng không muốn).

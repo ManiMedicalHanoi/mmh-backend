@@ -15,7 +15,7 @@
 /* v1.1 (30/11/2026, chạy thử thật tuần 21–27/11: 32 gói khớp tên, phần lớn nhiễu — "chỉ" ⇐ "chỉ thị màu / chỉ định thầu", "phục hồi" ⇐ "Phục hồi chức năng",
    "răng" ⇐ tên "Bệnh viện Răng Hàm Mặt" trong tên gói thuốc, "dao" ⇐ "dao mổ điện / siêu âm"): TÊN GÓI bỏ tên chủ đầu tư + cụm không phải sản phẩm (WTW.STOP) trước khi so;
    gói chỉ trùng TỪ KHOÁ (không khớp quy tắc) phải qua bộ lọc tên gói vật tư (WTB.VT, MMH_WatchBulk.gs) và không là gói xét nghiệm. Khớp trong HSMT không đổi. */
-const WTW = { VER: '1.3', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.4', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -112,6 +112,8 @@ function wtwWeek_(p) {
       const it = { stage: STG[type], type: type, no: wtS_(r.no), name: wtS_(r.name).slice(0, 300), proj: wtS_(r.proj).slice(0, 200), inv: inv, prov: wtS_(r.prov), day: d,
         price: wtrNum_(r.price), close: type === 'tbmt' ? wtwDay_(r.open) : '', form: wtS_(r.form), tag: tag, cust: cust.slice(0, 4), hsmt: hsmt,
         link: WTW.MAP + '?pk=' + encodeURIComponent(wtS_(r.no)) + '&pv=' + encodeURIComponent(wtS_(r.prov)) + (type === 'tbmt' ? '&fl=1' : '') };
+      const src = wteSrcMap_(H)[wtBare_(r.no)] || {};   // v1.4 (01/12/2026): link nguồn — HSMT, tài liệu đã tải, trang gói muasamcong
+      it.src = { page: src.page || '', hsmt: src.hsmt || '', files: src.files || [], doc: (hits.filter(function (h) { return h.url; })[0] || {}).url || '' };
       if (hits.length) { it.hits = hits.slice(0, 20); pick[key] = it; return; }
       // không có từ khoá: gói vật tư chung của khách hàng MANI mà HSMT chưa đọc được ⇒ cần xem tay
       if (type === 'tbmt' && tag === 'cust' && !read && vt(r.name) && !EXC.test(wtS_(r.name)) && !vtList.some(function (x) { return x.no === it.no; })) vtList.push(it);

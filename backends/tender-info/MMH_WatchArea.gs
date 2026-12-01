@@ -64,7 +64,7 @@ function wtaRelText_(rel) {
   E.doc.slice(0, 3).forEach(function (d) { t.push('Danh mục: «' + wtS_(d.snip).replace(/\s+/g, ' ').slice(0, 220) + '»'); });
   if (E.doc.length > 3) t.push('+ ' + (E.doc.length - 3) + ' dòng khớp khác');
   const f = wtaDocUrl_(E);
-  if (f) t.push('Mở hồ sơ: ' + f);
+  if (f) t.push((E.doc.length ? 'Mở hồ sơ: ' : 'Danh sách hàng hóa: ') + f);
   return t.join('\n');
 }
 /** file hồ sơ chứa dòng khớp (HSMT đã đọc) — hoặc Danh sách hàng hóa (kết quả) */
@@ -107,13 +107,13 @@ function wtaFeed_(opt) {
       const text = [
         [it.prov, x.sc === 'addon' ? 'bạn theo dõi thêm' : cu ? 'khách hàng của bạn: ' + cu : '', it.no].filter(String).join(' · '),
         [money ? 'Giá gói ' + money : '', it.stage === 'tb' && it.open ? 'đóng thầu ' + wtrVn_(it.open) : '', it.stage === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 80) : ''].filter(String).join(' · '),
-        wtaRelText_(x.rel),
-        it.stage === 'kq' ? '' : 'Muốn nhận phân tích khi mở thầu + kết quả: bấm "Theo dõi gói này" trên Tender Map.'
+        wtaRelText_(x.rel)
       ].filter(String).join('\n');
       const mapUrl = WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '') + (it.stage === 'kq' ? '' : '&fl=1');
       const docUrl = wtaDocUrl_(Object.assign(wtaEvid_(x.rel), { goodsUrl: x.rel.goodsUrl }));
-      // 01/12/2026 (người dùng): bấm vào tin ⇒ mở NGAY hồ sơ có dòng danh mục khớp; Tender Map để ở dòng chữ
-      rows.push(wtFeedRow_(p.pic, 'area', title, text + '\nTender Map: ' + mapUrl, docUrl || mapUrl));
+      const src = wteSrcMap_()[wtBare_(it.no)] || {};
+      // 01/12/2026 (người dùng): bấm vào tin ⇒ mở NGAY hồ sơ có dòng danh mục khớp; trang gói muasamcong + Tender Map là nút phụ
+      rows.push(wtFeedRow_(p.pic, 'area', title, text + (src.page ? '\nTrang gói: ' + src.page : '') + '\nTender Map: ' + mapUrl, docUrl || src.hsmt || src.page || mapUrl));
     });
     if (opt.dry) row.sample = pick.slice(0, 5).map(function (x) { return WTA_F.STAGE[x.it.stage] + ' · ' + x.it.inv + ' · ' + wtS_(x.it.name).slice(0, 80) + ' · ' + wtaRelText_(x.rel); });
     res.people.push(row);

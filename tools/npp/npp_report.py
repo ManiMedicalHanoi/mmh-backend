@@ -777,9 +777,11 @@ def rank_cell(l):
 
 def html_mo(R, for_pdf=False):
     pk, F = R['pk'], R['F']; L = R['links']
-    a = lambda f, t: f'<a href="{H(f["url"])}">{H(t)}</a>' if f and f.get('url') else ''
-    src = ' · '.join(x for x in [f'<a href="{H(R["I"]["url"])}">Trang gói muasamcong</a>' if R['I'].get('url') else '', a(L['bb'], 'Biên bản mở thầu'), a(L['nt'], 'Nhà thầu tham dự'),
-                                 a(L['tb'], 'TBMT'), a(L['ky'], 'HSMT – yêu cầu kỹ thuật'), a(L['dg'], 'HSMT – tiêu chuẩn đánh giá')] if x)
+    # 01/12/2026 (người dùng: "bấm phải ra hồ sơ, không phải app"): nút nguồn đặt NGAY đầu email — HSMT trước
+    BTN = 'display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px'
+    a = lambda f, t: f'<a href="{H(f["url"])}" style="{BTN}">{H(t)}</a>' if f and f.get('url') else ''
+    src = ''.join(x for x in [a(L['ky'], 'HSMT – yêu cầu kỹ thuật'), a(L['bb'], 'Biên bản mở thầu'), a(L['nt'], 'Nhà thầu tham dự'), a(L['tb'], 'Thông báo mời thầu'),
+                              a(L['dg'], 'HSMT – tiêu chuẩn đánh giá'), f'<a href="{H(R["I"]["url"])}" style="{BTN}">Trang gói muasamcong</a>' if R['I'].get('url') else ''] if x)
     img = lambda cid, f: f'<img class="ev" src="{"file://" + f if for_pdf else "cid:" + cid}">'
     mine = [l for l in R['rel'] if l['mine'] >= 0]; others = [l for l in R['rel'] if l['mine'] < 0 and l['codes']]   # v1.5: chỉ phần có mã MANI khớp HSMT
     V = R['val']; fyn = V[0]['fy'] if V else fy_of(R['start'])
@@ -792,6 +794,7 @@ def html_mo(R, for_pdf=False):
     s.append('<div class="sum">')
     s.append(lead(R))      # 30/11/2026: câu mở đầu — NPP / đại lý MMH có dự không, giá trị, doanh số TB / tháng
     s.append(f"<p><b>{H(R['inv'])}</b> · {H(name_or(R['name']))} · {H(pk['no'])}</p>")
+    if src: s.append(f'<div style="margin:2px 0 8px">{src}</div>')
     s.append(f"<p>Giá gói <b>{ty(R['price'])}</b> · <b>{len(R['lots'])} phần</b>, chọn nhà thầu <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b> · "
              f"<b>{H(R['nppl'])} dự {len(mine)} phần</b> · hợp đồng <b>{H(dur)}</b> · mở thầu {H((F['Thời điểm hoàn thành mở thầu'] or R['opened'].strftime('%d/%m/%Y'))[:10])}, {H(nb)} nhà thầu</p>")
     if V:   # số lượng NPP chào theo nhóm hàng (người dùng 28/11/2026)
@@ -843,7 +846,6 @@ def html_mo(R, for_pdf=False):
         ['Hình thức', H(' · '.join(x for x in [F['Hình thức lựa chọn nhà thầu'], F['Phương thức lựa chọn nhà thầu']] if x) or 'Không rõ')],
         ['Nguồn vốn · loại hợp đồng', H(' · '.join(x for x in [F['Nguồn vốn'], F['Loại hợp đồng']] if x) or 'Không rõ')],
         ['Bảo đảm dự thầu', H(F['Số tiền đảm bảo dự thầu'] or 'Không rõ')]]))
-    s.append(f'<p class="m">{src}</p>')
     s.append('<h3>2. Biên bản mở thầu · các phần NPP dự</h3>')
     rows = []
     for l in mine:
@@ -992,9 +994,10 @@ def run_kq(pk, hits, st, fws=None):
     elif fol and not anyme: head = '<b>Các nhà phân phối và đại lý của MMH không tham dự gói thầu này.</b>'
     else: head = f"<b>{H(nlab or 'NPP của MMH')} không trúng phần nào.</b>"
     tb = tbl(['Phần', 'Nhà thầu trúng · giá trúng', 'NPP / đại lý MMH' if fol else pk['npp'], 'Lý do không trúng'], rows)
-    links = ' · '.join(f'<a href="{H(f["url"])}">{H(f["kind"] or f["name"])}</a>' for f in k.get('files', []) if f.get('url') and re.search(r'kết quả|danh sách', f.get('kind', '') + f.get('name', ''), re.I))
+    BTN = 'display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border:1px solid #5A84A6;border-radius:6px;color:#2C4A5E;text-decoration:none;font-size:12.5px'
+    links = ''.join(f'<a href="{H(f["url"])}" style="{BTN}">{H(f["kind"] or f["name"])}</a>' for f in k.get('files', []) if f.get('url') and re.search(r'kết quả|danh sách', f.get('kind', '') + f.get('name', ''), re.I))
     core = (f"<p>Gói <b>{H(pk['tender'] or pk['no'])}</b> · <b>{H(pk['hospital'])}</b> · {pk['no']} đã có kết quả lựa chọn nhà thầu"
-            + (f" ngày {kd.strftime('%d/%m/%Y')}" if k.get('kqDate') else '') + f".</p><p>{head}</p>" + tb + (f'<p class="m">Tài liệu: {links}</p>' if links else '') + '<p>Trân trọng.</p>')
+            + (f" ngày {kd.strftime('%d/%m/%Y')}" if k.get('kqDate') else '') + f".</p>" + (f'<div style="margin:2px 0 8px">{links}</div>' if links else '') + f"<p>{head}</p>" + tb + '<p>Trân trọng.</p>')
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
     pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}", core, os.path.join(d, f"{pk['no']} - Ket qua.pdf"))
     shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))

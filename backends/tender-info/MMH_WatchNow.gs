@@ -58,11 +58,15 @@ function wtnNow_(me, p) {
     url0 + (url0.indexOf('?') >= 0 ? '&' : '?') + 'snap=' + ref)];
   pick.forEach(function (it) {
     const title = '[' + WTN.ST[it.st] + '] ' + wtS_(it.inv).slice(0, 90) + ' — ' + wtS_(it.name).slice(0, 160);
-    const text = [[it.prov, it.no, it.date ? wtrVn_(it.date) : ''].filter(String).join(' · '),
+    let text = [[it.prov, it.no, it.date ? wtrVn_(it.date) : ''].filter(String).join(' · '),
       [it.price ? 'Giá gói ' + tr(it.price) : '', it.st === 'tb' && it.close ? 'đóng thầu ' + wtrVn_(it.close) : '', it.st === 'mo' && it.close ? 'đã mở thầu ' + wtrVn_(it.close) : '',
        it.st === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 90) : '', it.st === 'kq' && it.win ? 'giá trúng ' + tr(it.win) : ''].filter(String).join(' · '),
       wtnDocLines_(DOC[wtBare_(it.no)])].filter(String).join('\n');
-    rows.push(wtFeedRow_(me.pic, 'snap', title, text, WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '') + '&snap=' + ref));
+    // 01/12/2026 (người dùng): bấm tên gói ⇒ hồ sơ (HSMT) / trang gói muasamcong; Tender Map là nút phụ
+    const src = wteSrcMap_()[wtBare_(it.no)] || {}, mapU = WTA_F.MAP + '?pk=' + encodeURIComponent(it.no || '') + '&pv=' + encodeURIComponent(it.prov || '') + '&snap=' + ref;
+    const doc = (/Mở hồ sơ: (\S+)/.exec(text) || [])[1] || '';
+    if (!doc && src.hsmt) text += '\nMở hồ sơ: ' + src.hsmt;
+    rows.push(wtFeedRow_(me.pic, 'snap', title, text + (src.page ? '\nTrang gói: ' + src.page : '') + '\nTender Map: ' + mapU, doc || src.hsmt || src.page || mapU));
   });
   if (!wtTrue_(p.dry)) wtFeed_(rows);
   return { ok: true, v: WTN.VER, ref: ref, label: label, n: pick.length, total: items.length, cnt: cnt, dry: wtTrue_(p.dry) || undefined,
