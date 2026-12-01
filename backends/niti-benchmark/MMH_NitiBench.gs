@@ -62,7 +62,36 @@ function nbYm_(d) {
   if (d instanceof Date) return Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM');
   var m = String(d || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? m[3] + '-' + ('0' + m[1]).slice(-2) : '';   // M/d/yyyy
 }
+/* Đọc 102k dòng mất > 60 giây ⇒ lần gọi đầu chạy tiếp trên máy chủ (dù bên gọi hết giờ) rồi lưu đệm 6 giờ; gọi lại ⇒ trả bản đệm.
+ * fresh=1 ⇒ tính lại. */
+function nbAggKey_(p) { return 'nbagg:' + [p.cl || 'rotary', p.from || '2025-01', p.to || '2026-05', p.kinds || ''].join('|'); }
+function nbCacheGet_(k) {
+  var c = CacheService.getScriptCache(), n = c.get(k + ':n'); if (!n) return null;
+  var keys = []; for (var i = 0; i < Number(n); i++) keys.push(k + ':' + i);
+  var got = c.getAll(keys), s = '';
+  for (i = 0; i < keys.length; i++) { if (got[keys[i]] == null) return null; s += got[keys[i]]; }
+  return JSON.parse(s);
+}
+function nbCachePut_(k, obj) {
+  var s = JSON.stringify(obj), put = {}, n = 0;
+  for (var o = 0; o < s.length; o += 90000) put[k + ':' + (n++)] = s.slice(o, o + 90000);
+  put[k + ':n'] = String(n); CacheService.getScriptCache().putAll(put, 21600);
+}
 function nbAgg_(p) {
+  var key = nbAggKey_(p), hit = p.fresh === '1' ? null : nbCacheGet_(key), res;
+  if (hit) res = hit;
+  else {
+    var c = CacheService.getScriptCache();
+    if (c.get(key + ':run') && p.fresh !== '1') return { ok: true, pending: true };
+    c.put(key + ':run', '1', 360);
+    res = nbAggCalc_(p); res.at = new Date().toISOString();
+    nbCachePut_(key, res); c.remove(key + ':run');
+  }
+  if (!res.rows) return res;
+  var off = Number(p.off || 0), n = Number(p.n || 80);
+  return { ok: true, at: res.at, months: res.months, total: res.rows.length, rows: res.rows.slice(off, off + n) };
+}
+function nbAggCalc_(p) {
   var td = SpreadsheetApp.openById(NB.SRC).getSheetByName('Total data'), C = nbSrcCols_(td), lr = td.getLastRow(), n0 = lr - NBA.HDR;
   var need = ['ngay', 'ten', 'cl', 'nh', 'hang', 'nuoc', 'qc', 'pcs', 'usd', 'dn'], V = {};
   /* đọc theo khối 15.000 dòng (đọc 1 lần cả 102k dòng ⇒ Google báo "server error … reading from storage") */
@@ -97,8 +126,7 @@ function nbAgg_(p) {
     var dn = Object.keys(a.dn).sort(function (x, z) { return a.dn[z] - a.dn[x]; }).slice(0, 2).join(' / ');
     return [k, Math.round(a.y['2025'] || 0), Math.round(a.y['2026'] || 0), Math.round(a.usd), qc, a.n, a.s, a.ns, dn, a.ex].join(' ¦ '); })
     .sort(function (x, z) { var a = x.split(' ¦ '), b = z.split(' ¦ '); return (Number(b[1]) + Number(b[2])) - (Number(a[1]) + Number(a[2])); });
-  var off = Number(p.off || 0), n = Number(p.n || 80);
-  return { ok: true, months: Object.keys(months).sort(), total: lines.length, rows: lines.slice(off, off + n) };
+  return { ok: true, months: Object.keys(months).sort(), rows: lines };
 }
 function nbRoute_(p) {
   if (p.action === 'nbAgg') return nbAgg_(p);
