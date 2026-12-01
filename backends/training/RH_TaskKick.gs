@@ -35,7 +35,9 @@ function tkkFetch_(s, log){
   return j;
 }
 /* gộp dữ liệu 3 phòng ban */
+var TKK_MEMO = null;
 function tkkLoad_(log){
+  if(TKK_MEMO && !log) return TKK_MEMO;
   var all = { items:[], people:{}, pend:[], miss:{}, errs:[], today:'' };
   TKK.SRC.forEach(function(s){
     try{
@@ -47,6 +49,7 @@ function tkkLoad_(log){
     }catch(e){ all.errs.push(String(e.message || e).slice(0, 200)); }
   });
   if(!all.today) all.today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  TKK_MEMO = all;
   return all;
 }
 function tkkOpen_(st){ return !/complet|cancel/i.test(tkkS_(st)); }
@@ -180,7 +183,7 @@ function apiTkKick(p){
   if(!p || !id || String(p.key || '') !== id.slice(-8)) return { ok:false, code:'KEY', error:'Sai khoá.' };
   var op = String(p.op || 'status'), o = { only:tkkS_(p.only), test:tkkS_(p.to), html:String(p.html || '') === '1' };
   if(op === 'on' || op === 'off'){ PropertiesService.getScriptProperties().setProperty('TKK_ON', op === 'on' ? '1' : '0'); return { ok:true, on:op === 'on' }; }
-  if(op === 'dry') return { ok:true, daily:tkkDaily_({ dry:true, only:o.only }), week:tkkWeek_({ dry:true, only:o.only, html:o.html }) };
+  if(op === 'dry') return { ok:true, daily:tkkDaily_({ dry:true, only:o.only }), week:String(p.week || '') === '1' ? tkkWeek_({ dry:true, only:o.only, html:o.html }) : 'thêm &week=1 để xem email tuần' };
   if(op === 'daily') return { ok:true, run:tkkDaily_(o) };
   if(op === 'week') return { ok:true, run:tkkWeek_(o) };
   var P = PropertiesService.getScriptProperties(), last = null; try{ last = JSON.parse(P.getProperty('TKK_LAST') || 'null'); }catch(e){}
