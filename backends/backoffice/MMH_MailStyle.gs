@@ -1,12 +1,12 @@
 /* ═══ MMH_MailStyle.gs v1.0 (01/12/2026) — KIỂU EMAIL CHUẨN cho email tự động ═══
    GIỐNG HỆT ở marketing / backoffice / management / training (sửa 1 nơi ⇒ chép sang nơi kia).
    Mẫu người dùng chọn: email "Q1 FY68 WG Summary" (docs/mail-style/wg-summary-sample.html):
-   thư thường kiểu Outlook — Calibri 11pt chữ đen, khung 700 px, mục lớn ĐÁNH SỐ CHỮ HOA in đậm,
+   thư thường kiểu Outlook — Aptos 11pt chữ đen (dự phòng Arial — không dùng Calibri: máy không có Calibri thay bằng Carlito, mất dấu chữ Ệ in hoa), khung 700 px, mục lớn ĐÁNH SỐ CHỮ HOA in đậm,
    bảng viền xám #BFBFBF với dòng tiêu đề nền #E7E6E6 chữ HOA 9pt, cột nhãn in đậm, gạch đầu dòng VUÔNG,
    tiêu đề phụ có màu (xanh #1E6B3A = điểm tốt, cam #B54708 = cần chú ý), không nút màu, không nền đậm.
    Dùng: mstDoc_([mstP_('Dear A,'), mstP_('…'), mstH_('1. TIÊU ĐỀ'), mstTable_(…), mstUl_([…]), mstSign_()]) */
 var MST = {
-  F:'font-family:Calibri,Arial,sans-serif;',
+  F:'font-family:Aptos,Arial,sans-serif;',
   W:700,
   LINE:'#BFBFBF', HEAD:'#E7E6E6', GOOD:'#1E6B3A', WARN:'#B54708', BAD:'#A8433F', LINK:'#0563C1'
 };
