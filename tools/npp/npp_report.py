@@ -877,14 +877,10 @@ def email_mo(R, stage='mo', who='', fw=''):
         rows.append(K.h(n, 'Doanh số MMH ước tính (nếu trúng)'))
         rows.append(K.stats([('Giá trị NPP chào', usd(tw), ty(tw)), ('Doanh số MMH cả hợp đồng', usd(tm) if tm else '—', f'{dmo} tháng'),
                              ('Trung bình / tháng', usd(tm / dmo) if tm else '—', ''), (f'Trong FY{fyn}', usd(cm) if tm else '—', f'{min(dmo, rem)} tháng từ {R["start"].strftime("%m/%Y")}')]))
-        trs = []
-        for v in V:
-            up = v['mmh'] / v['qty'] if v['qty'] and v['mmh'] else 0
-            trs.append([H(v['lot']['code']), H(v['code']), vnd(v['qty']) if v['qty'] else '—', vnd(up) + ' đ' if up else '—', usd(v['mmh']) if v['mmh'] else '—', f"<b>{usd(v['cm'])}</b>" if v['mmh'] else '—'])
-        trs.append(['Tổng', '', '', '', f'<b>{usd(tm)}</b>' if tm else '—', f'<b>{usd(cm)}</b>' if tm else '—'])
-        rows.append(K.table(['Phần', 'Mã', 'SL', 'Giá MANI→NPP', 'MMH cả HĐ', f'FY{fyn}'], trs, widths=[120, 170, 70, 120, 110, 110], right={2, 3, 4, 5}))
-        hw = sorted({x.get('how') for x in V if x.get('how')})
-        rows.append(K.p(K.mute(f'Cách tính: {" · ".join(hw) or "SL × giá MANI→NPP"} ÷ {dmo} tháng hợp đồng × số tháng trong FY{fyn} (hợp đồng từ {R["start"].strftime("%m/%Y")}). Tỷ giá {vnd(RATE)} đ/USD.')))
+        # không hiện giá MANI→NPP và cách tính (người dùng 01/12/2026)
+        trs = [[H(v['lot']['code']), H(v['code']), vnd(v['qty']) if v['qty'] else '—', usd(v['mmh']) if v['mmh'] else '—', f"<b>{usd(v['cm'])}</b>" if v['mmh'] else '—'] for v in V]
+        trs.append(['Tổng', '', '', f'<b>{usd(tm)}</b>' if tm else '—', f'<b>{usd(cm)}</b>' if tm else '—'])
+        rows.append(K.table(['Phần', 'Mã', 'SL', 'MMH cả HĐ', f'FY{fyn}'], trs, widths=[140, 220, 90, 125, 125], right={2, 3, 4}))
     # lưu ý
     note = [H(x) for x in R.get('diff', [])]
     if mine and others: note.append(f'{len(others)} phần MANI đáp ứng mà {who_l} không dự (chi tiết trong PDF).')
