@@ -16,7 +16,7 @@
      Minus = phần nhập tay + (− số việc), Detail minus = phần nhập tay + 1 dòng
      "- Trễ hạn công việc trên Report Hub (tự động · n việc): <việc> (hạn dd/mm); …". Lượt sau đọc lại số n trong dòng đó để thay đúng phần tự động.
      Ô Total point by month có công thức ⇒ để nguyên; là số gõ tay ⇒ cộng trừ đúng phần chênh lệch.
-     PIC + tháng chưa có dòng ⇒ báo trong status (không tự thêm dòng — dùng thAudit part=kbiadd).
+     PIC + tháng chưa có dòng mà PIC có trong sheet Master ⇒ tự thêm 1 dòng cuối khối tháng đó (chép định dạng + công thức); không có trong Master (vd. Giám đốc) ⇒ báo noRow.
    Chạy: kscTick ▸ kdkTick_ (≤ 1 lần / 60 phút, 07:30–22:00 giờ VN). Sửa file KBI ⇒ nguồn KBI của KPI Sync tự đọc lại (L3-xx).
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
@@ -107,7 +107,7 @@ function kdkGroups_(list) {
 }
 
 /* ③ ghi vào Detail report */
-function kdkApply_(run) {
+function kdkApply_(run, depth) {
   var C = kdkCollect_(), G = kdkGroups_(C.list), kss = SpreadsheetApp.openById(KSC_KBI.ID), K = kscKbiRead_(kss);
   var out = { ok: true, ver: KDK.VER, from: C.from, run: !!run, misses: C.list.length, skip: C.skip, err: C.err, groups: [], noRow: [], writes: 0 };
   if (K.err) { out.ok = false; out.error = K.err; return out; }
@@ -132,9 +132,10 @@ function kdkApply_(run) {
     var has = String(V[x.row - 1][cDm - 1] || '').split('\n').some(function (l) { return KDK.LINE_RE.test(l.trim()); });
     if (has) todo[k] = { pic: x.pic, ym: x.ym, n: 0, line: '', items: [] };
   });
+  var need = [];
   Object.keys(todo).forEach(function (k) {
     var g = todo[k], row = first[k];
-    if (!row) { if (g.n) out.noRow.push(g.pic + ' ' + g.ym + ' (' + g.n + ' việc)'); return; }
+    if (!row) { if (g.n) need.push(g); return; }
     var r = V[row - 1], txt = String(r[cDm - 1] || ''), lines = txt.split('\n'), prevN = 0;
     var keep = lines.filter(function (l) { var m = KDK.LINE_RE.exec(l.trim()); if (m) { prevN = +m[1]; return false; } return true; });
     var manualTxt = keep.join('\n').replace(/\s+$/, ''), curMi = kscNum_(r[cMi - 1]) || 0, manualMi = curMi + prevN;
@@ -154,6 +155,34 @@ function kdkApply_(run) {
     out.writes++;
   });
   out.groups.sort(function (a, b) { return a.ym - b.ym || (a.pic < b.pic ? -1 : 1); });
+  /* PIC + tháng chưa có dòng trong Detail report: PIC có trong sheet Master ⇒ thêm 1 dòng (chép định dạng + công thức dòng cuối cùng tháng) rồi chạy lại */
+  if (need.length) {
+    var master = {}; try { var ms = kss.getSheetByName('Master'); ms.getRange(1, 4, ms.getLastRow(), 1).getValues().forEach(function (x) { if (kdkS_(x[0])) master[kscNorm_(x[0])] = 1; }); } catch (eM) {}
+    var lastOf = {}, partOf = {};
+    K.rows.forEach(function (x) { if (!lastOf[x.ym] || x.row > lastOf[x.ym]) lastOf[x.ym] = x.row; if (x.part) partOf[x.key] = x.part; });
+    var can = need.filter(function (g) { return master[kscNorm_(g.pic)] && lastOf[g.ym]; });
+    need.filter(function (g) { return can.indexOf(g) < 0; }).forEach(function (g) { out.noRow.push(g.pic + ' ' + g.ym + ' (' + g.n + ' việc' + (master[kscNorm_(g.pic)] ? '' : ', không có trong Master') + ')'); });
+    out.added = can.map(function (g) { return g.pic + ' ' + g.ym; });
+    if (run && can.length && !depth) {
+      var cPic = col(/^pic$/), cPart = col(/^mmh/), cDp = col(/^detail plus/);
+      can.sort(function (a, b) { return lastOf[b.ym] - lastOf[a.ym]; }).forEach(function (g) {
+        var t = lastOf[g.ym], src = sh.getRange(t, 1, 1, lc), R1 = src.getFormulasR1C1()[0], TV = src.getValues()[0];
+        sh.insertRowsAfter(t, 1);
+        var dst = sh.getRange(t + 1, 1, 1, lc);
+        src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+        TV.forEach(function (v, j) {
+          var c = j + 1, cell = sh.getRange(t + 1, c);
+          if (R1[j]) { cell.setFormulaR1C1(R1[j]); return; }
+          if (c === cPic) cell.setValue(g.pic);
+          else if (c === cPart) cell.setValue(partOf[kscNorm_(g.pic)] || v);
+          else if (c === cMi || c === cDm || c === cPl || c === cDp) cell.setValue('');
+          else if (c === cT) cell.setValue(KSC_KBI.BASE);
+          else cell.setValue(v);
+        });
+      });
+      var again = kdkApply_(true, 1); again.added = out.added; again.writes += out.writes; return again;
+    }
+  }
   if (run) { try { PropertiesService.getScriptProperties().setProperty('KDK_LAST', JSON.stringify({ at: new Date().toISOString(), misses: out.misses, writes: out.writes, noRow: out.noRow.length })); } catch (eP) {} }
   return out;
 }
