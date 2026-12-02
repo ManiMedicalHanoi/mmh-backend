@@ -838,10 +838,20 @@ def build_mo(pk, hits):
 # Nguồn: file tổng "Kết quả trúng thầu - Tổng hợp danh mục hàng hóa" (botSheetRead file=hh, chỉ đọc): nhà thầu trúng · danh mục · ký mã hiệu · nhãn hiệu · hãng.
 # Trước kết quả: hãng mà nhà thầu đã trúng ở các gói khác, cùng loại hàng với lô ⇒ DỰ ĐOÁN. Có kết quả: hãng + ký mã hiệu thật của lô.
 HH_COLS = ['Số TBMT', 'Mã phần/lô', 'Tên phần/lô', 'Nhà thầu trúng thầu', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Nhãn hiệu', 'Hãng sản xuất', 'Xuất xứ', 'Đơn vị tính', 'Khối lượng', 'Đơn giá trúng thầu', 'Khoá']
+HH_ALL = None
+def hh_all():
+    """02/12/2026: đọc file tổng hàng hóa 1 LẦN / lượt chạy (trước: mỗi gói đọc lại cả file bằng bộ lọc chữ ⇒ quá 40 phút)"""
+    global HH_ALL
+    if HH_ALL is None:
+        t0 = time.time(); HH_ALL = hh_read('')
+        log(f'  file tổng hàng hóa: {len(HH_ALL)} dòng ({round(time.time() - t0)} giây)')
+        for r in HH_ALL: r['_w'] = nk(r.get('Nhà thầu trúng thầu')); r['_b'] = bare(r.get('Khoá') or r.get('Số TBMT'))
+    return HH_ALL
+
 def hh_read(rx):
     out, off = [], 0
     for _ in range(40):
-        r = post({'action': 'botSheetRead', 'file': 'hh', 'cols': HH_COLS, 're': rx, 'off': off, 'n': 20000}, tries=2)
+        r = post(dict({'action': 'botSheetRead', 'file': 'hh', 'cols': HH_COLS, 'off': off, 'n': 20000}, **({'re': rx} if rx else {})), tries=2)
         if not r.get('ok'): log('  đọc file tổng hàng hóa lỗi:', r.get('error')); break
         out += [dict(zip(HH_COLS, x)) for x in r.get('rows') or []]
         if (r.get('next') if r.get('next') is not None else -1) < 0: break
@@ -868,17 +878,17 @@ def brand_fill(rel, no):
     names = {short_name(b['name']) for l in rel for b in l['bids'] if b.get('name')}
     keys = sorted({n for n in names if len(nk(n)) >= 4})
     if not keys: return
-    rx = '|'.join(re.escape(k) for k in keys) + '|' + re.escape(no)
-    try: HR = hh_read(rx)
+    try: ALL = hh_all()
     except Exception as e: log('  hãng nhà thầu: lỗi', e); return
-    log(f'  hãng nhà thầu: {len(HR)} dòng lịch sử trúng thầu')
-    mine = [r for r in HR if bare(r.get('Khoá') or r.get('Số TBMT')) == no]
+    kk = [nk(k) for k in keys]
+    HR = [r for r in ALL if r['_b'] == no or any(k in r['_w'] for k in kk)]
+    mine = [r for r in HR if r['_b'] == no]
     for l in rel:
         lt = l.get('lt') or lot_type(l['name'])
         for b in l['bids']:
             sk = nk(short_name(b['name']))
             if len(sk) < 4: continue
-            rs = [r for r in HR if sk in nk(r.get('Nhà thầu trúng thầu')) and bare(r.get('Khoá') or r.get('Số TBMT')) != no]
+            rs = [r for r in HR if sk in r['_w'] and r['_b'] != no]
             st = subtype(l['name'])
             if not st or st == 'chi-': st = st or ''
             if not st: b['brands'] = []; continue          # không rõ dòng sản phẩm của lô ⇒ không đoán
