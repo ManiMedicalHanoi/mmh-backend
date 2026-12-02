@@ -66,7 +66,8 @@ if (MODE !== 'sync') { console.log('\n(NAMES_MODE=' + MODE + ' — không ghi)')
 let n = 0, last = null;
 for (let i = 0; i < rows.length; i += 500) {
   let r = null;
-  for (let t = 0; t < 4; t++) { try { r = await post(B['tender-info'].url, { action: 'botNameSync', key: KEY, rows: rows.slice(i, i + 500) }); if (r.ok) break; } catch (e) { r = { ok: false, error: e.message }; } await new Promise(z => setTimeout(z, 4000 * (t + 1))); }
+  // 02/12/2026: lượt 30/11 + 01/12 hỏng vì máy chủ bận (các luồng gộp / Thông tin thầu MANI giữ khoá ghi tới ~7 phút) ⇒ chờ lâu hơn: 10 lần, 20 → 90 giây
+  for (let t = 0; t < 10; t++) { try { r = await post(B['tender-info'].url, { action: 'botNameSync', key: KEY, rows: rows.slice(i, i + 500) }); if (r.ok) break; } catch (e) { r = { ok: false, error: e.message }; } await new Promise(z => setTimeout(z, Math.min(90000, 20000 * (t + 1)))); }
   if (!r || !r.ok) { console.log('botNameSync lỗi ở dòng', i, JSON.stringify(r).slice(0, 300)); process.exit(1); }
   n += r.add + r.upd + r.keep; last = r;
 }

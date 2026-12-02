@@ -1,0 +1,143 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_WatchMarket.gs v1.0 (02/12/2026, người dùng yêu cầu) — KHO THỊ TRƯỜNG THẦU theo chuyên khoa
+   "Thị trường thầu · Ngoại khoa & Nhãn khoa" (dao · chỉ khâu · ghim da · kìm vi phẫu · móc mở vùng bè; trocar tham khảo), cả nước, mọi hãng.
+   Bộ DỰNG chạy trên GitHub (tools/market/build.mjs, workflow "Thị trường thầu — dựng kho", hằng đêm): gom KQTT lịch sử (Tender-Result) + kết quả bot tải
+   + file thầu NPP Hùng Vĩ / iCare + KQTT dao (Data xử lý) + Thông tin thầu MANI + Theo dõi thầu, KHOÁ bệnh viện theo MÃ ĐỊNH DANH chủ đầu tư muasamcong
+   (vn + mã số thuế, không đổi khi đổi tên) ⇒ tính nhóm khách hàng, hiệu lực còn lại, doanh số ⇒ gọi lệnh dưới đây để GHI file Sheet.
+   File riêng (không dùng chung khoá ghi ScriptLock của các luồng tải ⇒ không "Máy chủ đang bận").
+
+   Lệnh (khoá bot, POST JSON):
+     botMarket {op:'status'}                                   — link file + tab + lần ghi cuối
+     botMarket {op:'pkgs', off, n}                            — GÓI TÌM THẤY dạng gọn cho bộ dựng: [số gói, loại, CĐT, tỉnh, ngày tin, ngày phê duyệt KQ,
+                                                                 thời gian thực hiện (chữ như trang muasamcong), đóng thầu, mở thầu, chủ đầu tư (trường trang gói)]
+     botMarket {op:'bk', tab: win|npp|oth|open, off, n}       — đọc 1 tab của Thông tin thầu MANI (chỉ đọc)
+     botMarket {op:'read', book, tab, off, n}                 — đọc 1 tab của file kho (giữ cột "bạn điền" khi dựng lại)
+     botMarket {op:'write', book, tab, head, rows, part, last, note}
+                                                               — part 0 = xoá tab + ghi tiêu đề; mỗi phần ≤ 4.000 dòng; last=1 ⇒ định dạng, lọc, cố định dòng
+   book: 'surg' (mặc định) — Nha khoa sẽ thêm 'dent' cùng khung.
+   ════════════════════════════════════════════════════════════════════ */
+const WTMK = {
+  VER: '1.0',
+  BOOKS: { surg: { prop: 'WTMK_SURG', name: 'Thị trường thầu · Ngoại khoa & Nhãn khoa (tổng hợp tự động)' } },
+  MAX_ROWS: 4000,
+  C: { navy: '#2C4A5E', line: '#BCD4E6' }
+};
+
+function wtmkBook_(k) {
+  const B = WTMK.BOOKS[k || 'surg']; if (!B) throw new Error('book không hợp lệ');
+  const P = PropertiesService.getScriptProperties();
+  let id = P.getProperty(B.prop), book = null;
+  if (id) { try { if (!DriveApp.getFileById(id).isTrashed()) book = SpreadsheetApp.openById(id); } catch (e) {} }
+  if (!book) {
+    const root = DriveApp.getFolderById(P.getProperty('WT_DL_ROOT') || WTD.ROOT), it = root.getFilesByName(B.name);
+    if (it.hasNext()) book = SpreadsheetApp.openById(it.next().getId());
+    else { book = SpreadsheetApp.create(B.name); DriveApp.getFileById(book.getId()).moveTo(root); }
+    P.setProperty(B.prop, book.getId());
+  }
+  return book;
+}
+function wtmkTab_(book, name) {
+  let sh = book.getSheetByName(name);
+  if (!sh) {
+    const first = book.getSheets()[0];
+    if (first && first.getLastRow() === 0 && /^(Sheet|Trang tính)\s*1$/i.test(first.getName())) { sh = first; sh.setName(name); }
+    else sh = book.insertSheet(name);
+  }
+  return sh;
+}
+function wtmkCell_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  return v === null || v === undefined ? '' : v;
+}
+
+function wtmkAction_(p) {
+  const op = wtS_(p.op) || 'status', P = PropertiesService.getScriptProperties();
+  if (op === 'status') {
+    const out = { ok: true, v: WTMK.VER, books: {} };
+    Object.keys(WTMK.BOOKS).forEach(function (k) {
+      const id = P.getProperty(WTMK.BOOKS[k].prop);
+      if (!id) { out.books[k] = { exists: false }; return; }
+      try {
+        const b = SpreadsheetApp.openById(id);
+        out.books[k] = { exists: true, url: b.getUrl(), tabs: b.getSheets().map(function (s) { return [s.getName(), s.getLastRow(), s.getSheetId()]; }), last: wtJson_(P.getProperty('WTMK_LAST_' + k), null) };
+      } catch (e) { out.books[k] = { exists: false, error: String(e.message || e) }; }
+    });
+    return out;
+  }
+  if (op === 'pkgs') {
+    const H = wtHits_(wtBook_()), off = Math.max(0, +p.off || 0), n = Math.min(6000, Math.max(1, +p.n || 4000));
+    const fk = function (I, re) {
+      const src = [I.kqFields || {}, I.fields || {}, I.moFields || {}];
+      for (let i = 0; i < src.length; i++) { const ks = Object.keys(src[i]); for (let j = 0; j < ks.length; j++) if (re.test(ks[j]) && wtS_(src[i][ks[j]])) return wtS_(src[i][ks[j]]).slice(0, 200); }
+      return '';
+    };
+    const rows = H.slice(off, off + n).map(function (h) {
+      const I = h.info || {};
+      return [wtS_(h.no), h.type, wtS_(h.investor).slice(0, 200), wtS_(I.prov), wtS_(h.date).slice(0, 10), fk(I, /^Ngày phê duyệt/i),
+        fk(I, /^Thời gian thực hiện (hợp đồng|gói thầu)/i) || wtS_(I.dur), wtS_(I.close), wtS_(I.open),
+        fk(I, /^(Chủ đầu tư|Tên chủ đầu tư|Bên mời thầu)$/i), wtS_(h.status), wtS_(I.winner).slice(0, 200)];
+    });
+    return { ok: true, total: H.length, off: off, n: rows.length, next: off + rows.length < H.length ? off + rows.length : 0,
+      cols: ['no', 'type', 'inv', 'prov', 'date', 'approve', 'dur', 'close', 'open', 'invField', 'status', 'winner'], rows: rows };
+  }
+  if (op === 'bk') {
+    const t = WTBK.TABS[wtS_(p.tab)]; if (!t) return { ok: false, error: 'tab = win | npp | oth | open' };
+    const sh = wtbkBook_().getSheetByName(t); if (!sh) return { ok: true, head: [], rows: [], next: 0 };
+    return wtmkPage_(sh, p);
+  }
+  if (op === 'read') {
+    const sh = wtmkBook_(wtS_(p.book) || 'surg').getSheetByName(wtS_(p.tab));
+    if (!sh) return { ok: true, head: [], rows: [], next: 0 };
+    return wtmkPage_(sh, p);
+  }
+  if (op === 'write') return wtmkWrite_(p);
+  return { ok: false, error: 'op không hợp lệ' };
+}
+function wtmkPage_(sh, p) {
+  const last = sh.getLastRow(), lc = sh.getLastColumn();
+  if (last < 1 || !lc) return { ok: true, head: [], rows: [], next: 0, last: last };
+  const hr = Math.max(1, +p.headRow || 1);
+  const head = sh.getRange(hr, 1, 1, lc).getValues()[0].map(wtS_);
+  const off = Math.max(0, +p.off || 0), n = Math.min(Math.floor(250000 / lc), Math.max(1, +p.n || 5000));
+  const r0 = hr + 1 + off, cnt = Math.max(0, Math.min(n, last - r0 + 1));
+  const rows = cnt ? sh.getRange(r0, 1, cnt, lc).getValues().map(function (r) { return r.map(wtmkCell_); }) : [];
+  return { ok: true, tab: sh.getName(), last: last, head: head, rows: rows, off: off, next: cnt && r0 + cnt <= last ? off + cnt : 0 };
+}
+function wtmkWrite_(p) {
+  const k = wtS_(p.book) || 'surg', book = wtmkBook_(k), name = wtS_(p.tab);
+  if (!name) return { ok: false, error: 'thiếu tab' };
+  const head = typeof p.head === 'string' ? wtJson_(p.head, []) : (p.head || []);
+  const rows = typeof p.rows === 'string' ? wtJson_(p.rows, []) : (p.rows || []);
+  const part = +p.part || 0, W = head.length;
+  if (!W) return { ok: false, error: 'thiếu tiêu đề' };
+  if (rows.length > WTMK.MAX_ROWS) return { ok: false, error: 'mỗi phần ≤ ' + WTMK.MAX_ROWS + ' dòng' };
+  const sh = wtmkTab_(book, name);
+  if (part === 0) {
+    try { if (sh.getFilter()) sh.getFilter().remove(); } catch (e) {}
+    sh.clear();
+    sh.getRange(1, 1, 1, W).setValues([head]).setFontWeight('bold').setBackground(WTMK.C.navy).setFontColor('#FFFFFF').setWrap(true).setVerticalAlignment('middle');
+  }
+  const start = Math.max(2, sh.getLastRow() + 1);
+  if (rows.length) {
+    const data = rows.map(function (r) { const a = (r || []).slice(0, W); while (a.length < W) a.push(''); return a.map(function (c) { return c === null || c === undefined ? '' : c; }); });
+    if (sh.getMaxRows() < start + data.length - 1) sh.insertRowsAfter(sh.getMaxRows(), start + data.length - 1 - sh.getMaxRows());
+    if (sh.getMaxColumns() < W) sh.insertColumnsAfter(sh.getMaxColumns(), W - sh.getMaxColumns());
+    sh.getRange(start, 1, data.length, W).setValues(data);
+  }
+  if (wtTrue_(p.last)) {
+    const n = Math.max(1, sh.getLastRow());
+    sh.setFrozenRows(1);
+    try { if (+p.freezeCols > 0) sh.setFrozenColumns(+p.freezeCols); } catch (e) {}
+    try { if (n > 1) sh.getRange(1, 1, n, W).createFilter(); } catch (e) {}
+    try { if (sh.getMaxRows() > n + 50) sh.deleteRows(n + 51, sh.getMaxRows() - n - 50); } catch (e) {}
+    (typeof p.fmt === 'string' ? wtJson_(p.fmt, []) : (p.fmt || [])).forEach(function (f) {   // [số cột (1..W), định dạng số]
+      try { if (n > 1 && f[0] >= 1 && f[0] <= W) sh.getRange(2, f[0], n - 1, 1).setNumberFormat(String(f[1])); } catch (e) {}
+    });
+    (typeof p.widths === 'string' ? wtJson_(p.widths, []) : (p.widths || [])).forEach(function (w, i) { try { if (w) sh.setColumnWidth(i + 1, +w); } catch (e) {} });
+    if (wtS_(p.note)) sh.getRange(1, 1).setNote(wtS_(p.note));
+    const P = PropertiesService.getScriptProperties(), L = wtJson_(P.getProperty('WTMK_LAST_' + k), {}) || {};
+    L[name] = { at: wtNow_(), rows: n - 1 };
+    P.setProperty('WTMK_LAST_' + k, JSON.stringify(L));
+  }
+  return { ok: true, tab: name, rows: Math.max(0, sh.getLastRow() - 1), url: book.getUrl() + '#gid=' + sh.getSheetId() };
+}
