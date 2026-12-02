@@ -175,9 +175,10 @@ function kdkApi_(p) {
   if (kdkS_(p.key) !== KEY.slice(-8)) return { ok: false, error: 'key' };
   var op = kdkS_(p.op) || 'status';
   if (op !== 'run' && kdkIso_(p.from)) KDK._from = kdkIso_(p.from);       /* thử trước ngày bắt đầu: &from=2026-11-01 (chỉ status / dry) */
-  if (op === 'run' || op === 'dry') {
-    var lock = LockService.getScriptLock(); if (!lock.tryLock(60000)) return { ok: false, error: 'busy' };
-    try { return kdkApply_(op === 'run'); } finally { lock.releaseLock(); }
+  if (op === 'dry') return kdkApply_(false);                            /* xem trước: không cần khoá (kscTick giữ khoá mỗi phút) */
+  if (op === 'run') {
+    var lock = LockService.getScriptLock(); if (!lock.tryLock(25000)) return { ok: false, error: 'busy — thử lại sau 1 phút' };
+    try { return kdkApply_(true); } finally { lock.releaseLock(); }
   }
   var C = kdkCollect_(), kss = SpreadsheetApp.openById(KSC_KBI.ID), sh = kss.getSheetByName(KSC_KBI.SHEET), info = {};
   try {
