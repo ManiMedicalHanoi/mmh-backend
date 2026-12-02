@@ -1066,25 +1066,52 @@ def lot_view(R, l):
     return dict(l=l, q=q, u=u, up=up, pl=pl, plu=(pl / q if (pl and q) else 0), bids=bids, desc=desc, rank=rank, n=n, lo=lo, me=me, cheaper=cheaper,
                 codes=codes, mins=mins, chance=chance_t, tone=tone, val=next((v for v in R['val'] if v['lot'] is l), None))
 
+def _cmp(a, b, ten):
+    """"thấp hơn giá KH 9%" / "cao hơn giá thấp nhất 116%" / "bằng giá KH" """
+    d = (a / b - 1) * 100
+    if abs(d) < 0.5: return f'bằng {ten}'
+    return f"{'thấp' if d < 0 else 'cao'} hơn {ten} {round(abs(d))}%"
+
+def note_html(R, V):
+    L = lot_note(R, V)
+    return '<br>'.join(('<b>Nhận xét:</b>' + H(x[9:])) if x.startswith('Nhận xét:') else H(x) for x in L)
+
 def lot_note(R, V):
-    """nhận định 1–2 câu ngắn (người dùng 02/12/2026: câu gọn, không ghi chú thừa)"""
+    """02/12/2026 người dùng: mỗi ý 1 dòng — (1) giá NPP so giá KH, (2) so nhà thầu khác, (3) giá min BV công MANI so KH + giá thấp nhất, (4) nhận xét ngắn.
+    Trả danh sách dòng (chữ thuần)."""
     l, me, lo = V['l'], V['me'], V['lo']
-    t = []
+    who = short_name(me['name']) if me is not None else ''
+    kh = V['plu'] if V['q'] else V['pl']                     # đơn giá KH (biết SL) hoặc giá KH cả lô
+    lou = V['up'](lo['price']) if lo else 0
     mn = min((p for _, p in V['mins']), default=0)
-    lou = V['up'](lo['price']) if (lo and V['q']) else 0
+    L = []
     if me is not None:
-        if V['n'] == 1: t.append('Duy nhất, trúng nếu đạt kỹ thuật.')
-        elif not V['cheaper']: t.append('Thấp nhất, trúng nếu đạt kỹ thuật.')
+        mu = V['up'](me['price'])
+        L.append(f"{who} chào {vnd(mu)} đ" + (f", {_cmp(mu, kh, 'giá KH')}." if kh else '.'))
+        if V['n'] == 1: L.append('Nhà thầu duy nhất.')
+        elif not V['cheaper']:
+            nx = sorted(V['bids'], key=lambda b: b['price'])[1]
+            L.append(f"Giá thấp nhất, thấp hơn {short_name(nx['name'])} {round((1 - me['price'] / nx['price']) * 100)}%.")
+        else: L.append(f"Cao hơn {short_name(lo['name'])} (thấp nhất) {round((me['price'] / lo['price'] - 1) * 100)}%.")
+    if mn and V['q']:
+        parts = [_cmp(mn, V['plu'], 'giá KH')] if V['plu'] else []
+        if lo and (me is None or V['cheaper']): parts.append(_cmp(mn, lou, 'giá thấp nhất'))
+        L.append(f"Giá min BV công MANI {vnd(mn)} đ" + (': ' + ', '.join(parts) + '.' if parts else '.'))
+    # nhận xét
+    if me is not None:
+        if V['n'] == 1 or not V['cheaper']: nx = 'Trúng nếu đạt kỹ thuật.'
         else:
             ns = ', '.join(short_name(b['name']) for b in V['cheaper'][:2]) + (' …' if len(V['cheaper']) > 2 else '')
-            t.append(f"Chỉ trúng nếu {ns} trượt kỹ thuật.")
-            if mn and lou and mn > lou: t.append(f"Giá min BV công của MANI ({vnd(mn)} đ) vẫn cao hơn giá thấp nhất {round((mn / lou - 1) * 100)}%.")
+            nx = f"Chỉ trúng nếu {ns} trượt kỹ thuật."
         bad = [c for c, r in (l.get('npp_chk') or {}).items() if r]
-        if bad: t.append('Mã lệch HSMT: ' + ', '.join(bad) + '.')
-    else:
-        if mn and lou: t.append(f"Giá min BV công của MANI ({vnd(mn)} đ) cao hơn giá thấp nhất {round((mn / lou - 1) * 100)}%." if mn > lou else f"Giá min BV công của MANI ({vnd(mn)} đ) thấp hơn giá thấp nhất, nên hỏi NPP vì sao không dự.")
-        if not V['codes']: t.append('Chưa có HSMT để đối chiếu mã.' if not R['kytxt'] else 'Không có mã MANI khớp HSMT.')
-    return ' '.join(t)
+        if bad: nx += ' Mã lệch HSMT: ' + ', '.join(bad) + '.'
+    elif not V['codes']: nx = 'Chưa có HSMT để đối chiếu mã.' if not R['kytxt'] else 'Không có mã MANI khớp HSMT.'
+    elif mn and V['plu'] and mn > V['plu']: nx = 'Giá min cao hơn giá KH, MANI không dự được.'
+    elif mn and lou and mn > lou: nx = 'MANI khó cạnh tranh về giá.'
+    elif mn and lou: nx = 'MANI cạnh tranh được về giá, nên hỏi NPP vì sao không dự.'
+    else: nx = ''
+    if nx: L.append('Nhận xét: ' + nx)
+    return L
 
 def mo_views(R):
     rel = sorted(R['rel'], key=lambda l: (GORDER.index(l.get('group') or 'Khác') if (l.get('group') or 'Khác') in GORDER else 99, l['mine'] < 0, l['code']))
@@ -1187,7 +1214,7 @@ def mo_email(R, stage, who_to):
                     (f"<b>{usd(v['mmh'])}</b>" if v and v['mmh'] else '—')])
     rows.append(K.table(['Lô', 'Đơn giá KH', 'Đơn giá dự thầu (so KH)', 'Min BV công (đ)', 'Doanh số MMH'], trs,
                         widths=[150, 85, 235, 130, 80], right={1, 4}, hl=lambda r: '★' in r[2]))
-    trs = [[H(V['l']['code']), H(lot_note(R, V)), K.color(V['chance'], V['tone'])] for V in VS]
+    trs = [[H(V['l']['code']), note_html(R, V), K.color(V['chance'], V['tone'])] for V in VS]
     rows.append(K.table(['Lô', 'Nhận định', 'Khả năng'], trs, widths=[150, 470, 80], right=set()))
     rows.append(K.p('<b>Kết luận:</b> ' + K.color(kl, S['ktone'])))   # 02/12/2026: đỏ = thấp, xanh = cao, cam = trung bình / chưa rõ
     if R.get('diff'): rows.append(K.sub('Cần lưu ý', 'warn')); rows.append(K.ul([H(x) for x in R['diff']]))
@@ -1262,7 +1289,7 @@ def mo_pdf_html(R, stage):
     for V in VS:
         l = V['l']
         cc = {'ok': 'c-ok', 'warn': 'c-warn', 'bad': 'c-bad', 'mute': 'c-mute'}[V['tone']]
-        o.append(f"<tr><td>{H(l['code'])}</td><td>{H(l['name'][:45])}</td><td>{('Có' + (' · ' + H(', '.join(V['codes'])) if V['codes'] else '')) if V['me'] is not None else 'Không'}</td><td>{H(lot_note(R, V))}</td><td class='c'><span class='chip {cc}'>{V['chance']}</span></td></tr>")
+        o.append(f"<tr><td>{H(l['code'])}</td><td>{H(l['name'][:45])}</td><td>{('Có' + (' · ' + H(', '.join(V['codes'])) if V['codes'] else '')) if V['me'] is not None else 'Không'}</td><td>{note_html(R, V)}</td><td class='c'><span class='chip {cc}'>{V['chance']}</span></td></tr>")
     o.append('</table>')
     o.append(f"<div class='kl k-{S['ktone']}'><b>Kết luận: {H(kl)}</b></div>")
     if R.get('diff'): o.append("<div class='kl k-mute'><b>Cần lưu ý</b>" + ''.join(f"<br>• {H(x)}" for x in R['diff']) + '</div>')
