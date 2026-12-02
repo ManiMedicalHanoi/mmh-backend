@@ -30,7 +30,7 @@ function wtxHello_(p) {
   if (!q) {
     const H = wtHits_(wtBook_());
     let ag = 0;
-    H.forEach(function (h) { ((h.info || {}).agentFiles || []).forEach(function (a) { if (a && typeof a === 'object' && !a.done && a.fileId && (+a.tries || 0) < WTA.MAX_TRY) ag++; }); });
+    H.forEach(function (h) { ((h.info || {}).agentFiles || []).forEach(function (a) { if (wtaLeft_(a)) ag++; }); });
     q = { n: wtBotEligible_(H).length, ag: ag };
     try { c.put('wtx_q', JSON.stringify(q), 30); } catch (e) {}
   }
