@@ -406,7 +406,8 @@ function nsSubmit_(b) {
     sh.appendRow(row.slice(0, st.ncol));
     nsPeople_(sp, code, rid, name, phone, work, (cs.opt || []).some(Boolean), fTxt);
   } finally { lk.releaseLock(); }
-  try { CacheService.getScriptCache().remove('rsc2_' + L.reg.sheetId); } catch (x) {}
+  /* app Customer Survey: đánh dấu có câu trả lời mới ⇒ rsList / rsData đếm lại ngay (không chờ Drive cập nhật giờ sửa file) */
+  try { var c9 = CacheService.getScriptCache(); c9.remove('rsc2_' + L.reg.sheetId); c9.put('rsdirty_' + L.reg.sheetId, String(Date.now()), 21600); } catch (x) {}
   if (sp.notify.length) {
     try {
       mmhMail_({ to: sp.notify.join(','), subject: '[Khảo sát] ' + sp.title + ' · 1 câu trả lời mới', htmlBody:

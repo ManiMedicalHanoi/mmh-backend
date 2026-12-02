@@ -54,7 +54,7 @@ function rsDelTest_(p) {
     fr.forEach(function (r) { out.form.push(fmt(r.getTimestamp().getTime())); if (out.run) form.deleteResponse(r.getId()); });
   }
   if (out.run && del && del.length) del.sort(function (a, b) { return b - a; }).forEach(function (r) { sh.deleteRow(r); });
-  if (out.run && E) { try { CacheService.getScriptCache().remove('rsc2_' + E.id); } catch (x) {} }
+  if (out.run && E) { try { var c9 = CacheService.getScriptCache(); c9.remove('rsc2_' + E.id); c9.put('rsdirty_' + E.id, String(Date.now()), 21600); } catch (x) {} }
   return out;
 }
 
