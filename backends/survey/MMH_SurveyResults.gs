@@ -1,5 +1,8 @@
 /**
- * MMH_SurveyResults.gs v1.2 (18/11/2026; v1.2: MỘT NGUỒN "Product Survey" + phân loại Surgical / Dental → sản phẩm (cột Nhóm / Sản phẩm / Nguồn, rsSet, rsScan, rsHub —
+ * MMH_SurveyResults.gs v1.4 (02/12/2026, người dùng: số câu trả lời trên app không cập nhật kịp) — số liệu theo GIỜ SỬA FILE trên Drive:
+ *   rsVer_ = modifiedTime của Sheet / form (Drive API, UrlFetchApp.fetchAll, đệm 10 giây) + dấu nộp bài của khảo sát MMH (nsSubmit_ ⇒ rsdirty_<id>);
+ *   file đổi ⇒ đếm lại ngay (trước: số lưu sẵn 10 phút + đệm 5 phút ⇒ chậm tới 15 phút); rsData_ theo cùng dấu. rsList trả t + item.fresh (giờ kiểm).
+ * v1.2 (18/11/2026; v1.2: MỘT NGUỒN "Product Survey" + phân loại Surgical / Dental → sản phẩm (cột Nhóm / Sản phẩm / Nguồn, rsSet, rsScan, rsHub —
  *   MMH_SurveyHub.gs), đọc được khảo sát chỉ có Sheet (rsSheetData_) và Sheet có form trống (bản sao); v1.1 v1.1: app đổi tên MMH Survey, chuyển sang MMH Wiki /mmh-library/survey/; số câu trả lời 14 ngày + câu trả lời gần nhất (giờ · bệnh viện)
  *   cho biểu đồ; thông báo đẩy Web Push: rsPush lưu đăng ký của từng máy, rsTick trả `jobs` để workflow gửi, rsPushGone gỡ máy hết hạn) — app MMH Survey: xem kết quả mọi khảo sát Google Form,
  * thống kê theo từng câu hỏi (số người, %), thêm khảo sát mới bằng link, thông báo khi có câu trả lời mới.
@@ -24,7 +27,7 @@
  * Họ tên / số điện thoại / email chỉ trả cho Admin / Giám đốc / Trưởng bộ phận và người thêm khảo sát.
  */
 var RS = {
-  VER: '1.3', TAB: 'KẾT QUẢ KHẢO SÁT', PUSH_TAB: 'THÔNG BÁO ĐẨY',
+  VER: '1.4', TAB: 'KẾT QUẢ KHẢO SÁT', PUSH_TAB: 'THÔNG BÁO ĐẨY',
   PUSH_HEAD: ['PIC', 'Endpoint', 'p256dh', 'auth', 'Thiết bị', 'Đăng ký lúc'],
   HEAD: ['Id', 'Form ID', 'Sheet ID', 'Tiêu đề', 'Thêm bởi', 'Thêm lúc', 'Theo dõi', 'Đã báo (số câu trả lời)', 'Ẩn', 'Nhóm', 'Sản phẩm', 'Nguồn', 'Số liệu (tự động)'],
   APP: 'https://manimedicalhanoi.github.io/MMH-Survey/customer-survey/',
@@ -160,8 +163,36 @@ function rsHeadRow_(sh) {
   for (var i = 0; i < cnt.length; i++) if (cnt[i] >= Math.max(2, mx * 0.6)) return i + 1;
   return 1;
 }
-function rsCount_(e) {
-  var c = CacheService.getScriptCache(), k = 'rsc2_' + e.id;
+/* dấu phiên bản dữ liệu của 1 khảo sát: giờ sửa file trên Drive (Sheet kết quả, không có ⇒ form) + dấu nộp bài khảo sát MMH.
+   Đổi dấu ⇒ đếm lại / đọc lại ngay. Đọc song song mọi file bằng Drive API (fetchAll), đệm 10 giây để nhiều máy hỏi cùng lúc không gọi lặp. */
+/* chỉ khảo sát có Sheet kết quả: giờ sửa Sheet đổi khi có dòng trả lời mới. Form không có Sheet ⇒ không có dấu (đếm lại sau 60 giây). */
+function rsFileOf_(e) { return e.sheetId || ''; }
+function rsVers_(L) {
+  var c = CacheService.getScriptCache(), out = {}, keys = [];
+  L.forEach(function (e) { if (rsFileOf_(e)) { keys.push('rsmt_' + rsFileOf_(e)); keys.push('rsdirty_' + e.id); } });
+  var got = {}; try { got = keys.length ? c.getAll(keys) : {}; } catch (x) {}
+  var need = L.filter(function (e) { var f = rsFileOf_(e); return f && got['rsmt_' + f] == null; }), put = {};
+  if (need.length) {
+    var tok = ScriptApp.getOAuthToken(), req = need.map(function (e) {
+      return { url: 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(rsFileOf_(e)) + '?fields=modifiedTime&supportsAllDrives=true', headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true };
+    }), res = [];
+    try { res = UrlFetchApp.fetchAll(req); } catch (x) { console.warn('rsVers_: ' + x.message); }
+    need.forEach(function (e, i) {
+      var r = res[i], mt = '';
+      try { if (r && r.getResponseCode() === 200) mt = String(new Date(JSON.parse(r.getContentText()).modifiedTime).getTime() || ''); } catch (x) {}
+      got['rsmt_' + rsFileOf_(e)] = mt || '?'; put['rsmt_' + rsFileOf_(e)] = mt || '?';
+    });
+    try { c.putAll(put, 10); } catch (x) {}
+  }
+  L.forEach(function (e) {
+    var mt = got['rsmt_' + rsFileOf_(e)];
+    out[e.id] = !mt || mt === '?' ? '' : mt + (got['rsdirty_' + e.id] ? '.' + got['rsdirty_' + e.id] : '');
+  });
+  return out;
+}
+/* ver = dấu phiên bản (rỗng = không đọc được giờ sửa ⇒ đệm 5 phút như cũ) */
+function rsCount_(e, ver) {
+  var c = CacheService.getScriptCache(), k = ver ? 'rsc3_' + e.id + '_' + ver : 'rsc2_' + e.id;
   try { var h = c.get(k); if (h) return JSON.parse(h); } catch (x) {}
   var out = { n: 0, last: '', today: 0, days: [], recent: [] }, ts = [], hosp = [];
   if (e.sheetId) {
@@ -188,27 +219,32 @@ function rsCount_(e) {
     var idx = ts.map(function (t, j) { return j; }).sort(function (a, b) { return ts[b] - ts[a]; }).slice(0, 6);
     out.recent = idx.map(function (j) { return [ts[j], hosp[j] || '']; });
   }
-  try { c.put(k, JSON.stringify(out), 300); } catch (x) {}
+  try { c.put(k, JSON.stringify(out), ver ? 21600 : 60); } catch (x) {}
   return out;
 }
 /* số liệu lưu sẵn (cột "Số liệu (tự động)") ⇒ rsList không phải mở lại từng Sheet / form mỗi lần (app mở nhanh); làm mới ≤ 10 phút, rsTick làm mới cả bảng */
-function rsSnapSet_(e, c) {
-  e.snap = JSON.stringify({ n: c.n, last: c.last, dm: c.dm || {}, rc: (c.recent || []).slice(0, 4), at: Date.now() });
+function rsSnapSet_(e, c, ver) {
+  var o0 = null; try { o0 = JSON.parse(e.snap || 'null'); } catch (x) {}
+  var snap = JSON.stringify({ n: c.n, last: c.last, dm: c.dm || {}, rc: (c.recent || []).slice(0, 4), at: Date.now(), v: ver || '' });
+  /* số liệu không đổi ⇒ không ghi lại ô (đỡ ghi Sheet mỗi lần app hỏi) */
+  if (ver && o0 && o0.n === c.n && o0.last === c.last && o0.v === ver && Date.now() - (o0.at || 0) < 6 * 3600e3) return;
+  e.snap = snap;
   try { rsSheet_().getRange(e.row, 13).setValue(e.snap); } catch (x) {}
 }
 function rsFromSnap_(e) {
   var o; try { o = JSON.parse(e.snap || 'null'); } catch (x) { o = null; } if (!o) return null;
   var tz = 'Asia/Ho_Chi_Minh', dm = o.dm || {}, days = [];
   for (var i = 13; i >= 0; i--) days.push(dm[Utilities.formatDate(new Date(Date.now() - i * 864e5), tz, 'yyyy-MM-dd')] || 0);
-  return { n: o.n || 0, last: o.last || '', today: dm[Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd')] || 0, days: days, recent: o.rc || [], at: o.at || 0 };
+  return { n: o.n || 0, last: o.last || '', today: dm[Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd')] || 0, days: days, recent: o.rc || [], at: o.at || 0, v: o.v || '' };
 }
 
 /* ---------- dữ liệu một khảo sát ---------- */
 function rsNorm_(s) { return rsS_(s).replace(/^\s*Câu\s+\d+\s*[.:]\s*/i, '').replace(/\s+/g, ' ').toLowerCase(); }
 function rsClean_(v) { return rsS_(v).replace(/\s*\((?:chuyển sang|hoàn thành)[^)]*\)\s*$/i, ''); }
 function rsData_(e, me) {
-  var cnt = rsCount_(e), pii = !!(me.priv || me.pic === e.by);
-  var ck = 'rsd' + RS.VER + '_' + e.id + '_' + cnt.n + '_' + (pii ? 1 : 0), cache = CacheService.getScriptCache();
+  var ver = ''; try { ver = rsVers_([e])[e.id] || ''; } catch (x) {}
+  var cnt = rsCount_(e, ver), pii = !!(me.priv || me.pic === e.by);
+  var ck = 'rsd' + RS.VER + '_' + e.id + '_' + cnt.n + '_' + (ver || '') + '_' + (pii ? 1 : 0), cache = CacheService.getScriptCache();
   var hit = rsCacheGet_(cache, ck); if (hit) return hit;
   var nsc = !e.formId && nsCodeOfSheet_(e.sheetId);  // khảo sát hệ thống MMH (MMH_SurveyNative.gs): loại câu lấy theo bản mô tả
   if (nsc) { var nd = nsRsData_(e, nsc, cnt, pii); rsCachePut_(cache, ck, nd, 21600); return nd; }
@@ -302,14 +338,15 @@ function rsPushDel_(eps) {
 /* ---------- thông báo câu trả lời mới ⇒ RH_Notify (nút "Nhắc tôi" của Report Hub / CRM) ---------- */
 function rsTick_() {
   try { rshSync_(); } catch (x) { console.warn('rsTick_ rshSync_: ' + x.message); }
-  var rows = [], jobs = [], L = rsRead_(), now = new Date(), changed = 0, subs = null;
+  var rows = [], jobs = [], L = rsRead_(), now = new Date(), changed = 0, subs = null, VV = {};
+  try { VV = rsVers_(L.filter(function (e) { return !e.hidden; })); } catch (x) {}
   L.forEach(function (e) {
     if (e.hidden) return;
-    var n; try { var cc = rsCount_(e); n = cc.n; rsSnapSet_(e, cc); } catch (x) { return; }
+    var n; try { var cc = rsCount_(e, VV[e.id]); n = cc.n; rsSnapSet_(e, cc, VV[e.id]); } catch (x) { return; }
     if (e.told == null) { e.told = n; rsWriteRow_(e); return; }
     if (n > e.told) {
       var d = n - e.told, rc = [];
-      try { rc = rsCount_(e).recent.slice(0, Math.min(d, 6)).map(function (x) { return x[1]; }).filter(function (x) { return x; }); } catch (x) {}
+      try { rc = rsCount_(e, VV[e.id]).recent.slice(0, Math.min(d, 6)).map(function (x) { return x[1]; }).filter(function (x) { return x; }); } catch (x) {}
       var body = '+' + d + ' câu trả lời mới · tổng ' + n + (rc.length ? ' · ' + rc.slice(0, 3).join(', ') : '');
       if (subs == null) { try { subs = rsPushRead_(); } catch (x) { subs = []; } }
       subs.forEach(function (sb) { if (e.watch.indexOf(sb.pic) >= 0) jobs.push({ ep: sb.ep, p256dh: sb.p256dh, auth: sb.auth, title: e.title, body: body, url: RS.APP + '#s=' + encodeURIComponent(e.id), tag: e.id }); });
@@ -378,22 +415,29 @@ function rsRoute_(a, p) {
     if (me.err) return rsOut_({ ok: false, code: 'AUTH', error: me.err }, p);
     if (a === 'rsList') {
       rsSeed_(me);
-      var t0 = Date.now(), LL = rsRead_().filter(function (e) { return !e.hidden; }), SN = {};
+      var t0 = Date.now(), LL = rsRead_().filter(function (e) { return !e.hidden; }), SN = {}, VV = {}, FR = {};
       LL.forEach(function (e) { SN[e.id] = rsFromSnap_(e); });
-      /* làm mới số liệu cũ (> 10 phút), cũ nhất trước, tối đa ~7 giây / lượt — phần còn lại dùng bản lưu, rsTick làm nốt */
-      LL.slice().sort(function (a, b) { return ((SN[a.id] || {}).at || 0) - ((SN[b.id] || {}).at || 0); }).forEach(function (e) {
-        var s0 = SN[e.id]; if (s0 && Date.now() - s0.at < 600000) return;
-        if (s0 && Date.now() - t0 > 7000) return;
-        try { var cc = rsCount_(e); rsSnapSet_(e, cc); SN[e.id] = rsFromSnap_(e); } catch (x) { SN[e.id] = SN[e.id] || { err: 'Không đọc được: ' + x.message }; }
+      try { VV = rsVers_(LL); } catch (x) { console.warn('rsList rsVers_: ' + x.message); }
+      /* v1.4: Sheet kết quả đổi (giờ sửa khác số lưu sẵn) ⇒ đếm lại NGAY; không có Sheet / không đọc được giờ sửa ⇒ làm mới khi cũ > 60 giây. Tối đa ~15 giây / lượt, file đổi gần nhất trước — phần còn lại lượt sau (app hỏi 30 giây / lần). */
+      var due = LL.filter(function (e) {
+        var s0 = SN[e.id], v = VV[e.id] || '';
+        if (!s0) return true;
+        if (v) { if (s0.v !== v) return true; FR[e.id] = Date.now(); return false; }
+        return Date.now() - s0.at > 60000;
+      }).sort(function (a, b) { return String(VV[b.id] || '').localeCompare(String(VV[a.id] || '')); });
+      due.forEach(function (e) {
+        if (SN[e.id] && Date.now() - t0 > 15000) return;
+        try { var cc = rsCount_(e, VV[e.id]); rsSnapSet_(e, cc, VV[e.id]); SN[e.id] = rsFromSnap_(e); FR[e.id] = Date.now(); }
+        catch (x) { SN[e.id] = SN[e.id] || { err: 'Không đọc được: ' + x.message }; }
       });
       var items = LL.map(function (e) {
         var c = SN[e.id] || { n: 0, last: '' }, err = c.err || '';
         var cl = e.grp ? { grp: rshGrpNorm_(e.grp), prod: e.prod || 'Chung' } : rsClassify_(e.title);
         return { id: e.id, title: e.title, grp: cl.grp, prod: cl.prod, auto: !e.grp, kind: e.formId ? 'form' : (nsCodeOfSheet_(e.sheetId) ? 'mmh' : 'sheet'), link: !e.formId && nsCodeOfSheet_(e.sheetId) ? nsLink_(nsCodeOfSheet_(e.sheetId)) : '', n: c.n, last: c.last, today: c.today || 0, days: c.days || [], recent: (c.recent || []).slice(0, 4), by: e.by, at: e.at, watch: e.watch.indexOf(me.pic) >= 0, watchers: e.watch.length,
           formUrl: e.formId ? 'https://docs.google.com/forms/d/' + e.formId + '/edit' : '', sheetUrl: e.sheetId ? 'https://docs.google.com/spreadsheets/d/' + e.sheetId + '/edit' : '',
-          canDel: me.admin || me.pic === e.by, canSet: me.admin || me.priv || me.pic === e.by, err: err };
+          canDel: me.admin || me.pic === e.by, canSet: me.admin || me.priv || me.pic === e.by, err: err, fresh: FR[e.id] || c.at || 0 };
       });
-      return rsOut_({ ok: true, v: RS.VER, me: { pic: me.pic, priv: me.priv, admin: me.admin }, owner: RS.OWNER, items: items,
+      return rsOut_({ ok: true, v: RS.VER, t: Date.now(), me: { pic: me.pic, priv: me.priv, admin: me.admin }, owner: RS.OWNER, items: items,
         cats: RSH.PRODUCTS, hub: 'https://drive.google.com/drive/folders/' + RSH.ROOT }, p);
     }
     if (a === 'rsPush') {
