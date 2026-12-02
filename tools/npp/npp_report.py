@@ -853,6 +853,17 @@ def brand_name(r):
     b = re.sub(r'(?i)[,.]?\s*(co\.?,?\s*ltd\.?|inc\.?|corporation|corp\.?|gmbh|ltd\.?|s\.?a\.?|llc)\b\.?', '', b).strip(' ,.-')
     return b[:28]
 
+SUT_MAT = [('nylon', r'nylon|polyamid'), ('polypropylen', r'polypropyl|prolene'), ('pga', r'\bpga\b|polyglycol'), ('polyglactin', r'polyglactin|vicryl'),
+           ('silk', r'\bsilk\b|\blua\b|to tam'), ('polyester', r'polyester'), ('pdo', r'\bpdo\b|polydioxanon'), ('catgut', r'catgut|chromic')]
+def subtype(name):
+    """02/12/2026 người dùng: hãng chỉ tính trên đúng dòng sản phẩm của lô (dao nhãn khoa · chỉ khâu cùng chất liệu …), không lấy hãng của sản phẩm khác"""
+    lt = lot_type(name); t = nk(name)
+    if lt == 'dao':
+        return 'dao-mat' if re.search(r'\bmat\b|nhan khoa|phaco|giac mac|cung mac|slit|crescent|\bmvr\b|keratome|\d+ ?do\b|\b(1|2|3)[ .,]?(0|2|4|5|8) ?mm', t) else 'dao'
+    if lt == 'chi':
+        return 'chi-' + next((k for k, rx in SUT_MAT if re.search(rx, t)), '')
+    return lt
+
 def brand_fill(rel, no):
     names = {short_name(b['name']) for l in rel for b in l['bids'] if b.get('name')}
     keys = sorted({n for n in names if len(nk(n)) >= 4})
@@ -868,7 +879,13 @@ def brand_fill(rel, no):
             sk = nk(short_name(b['name']))
             if len(sk) < 4: continue
             rs = [r for r in HR if sk in nk(r.get('Nhà thầu trúng thầu')) and bare(r.get('Khoá') or r.get('Số TBMT')) != no]
-            if lt: rs = [r for r in rs if lot_type(str(r.get('Danh mục hàng hóa')) + ' ' + str(r.get('Tên phần/lô'))) == lt]
+            st = subtype(l['name'])
+            if not st or st == 'chi-': st = st or ''
+            if not st: b['brands'] = []; continue          # không rõ dòng sản phẩm của lô ⇒ không đoán
+            def same(r):
+                x = subtype(str(r.get('Danh mục hàng hóa') or '') + ' ' + str(r.get('Tên phần/lô') or ''))
+                return x == st or (st == 'chi-' and x.startswith('chi-'))
+            rs = [r for r in rs if same(r)]
             cnt = {}
             for r in rs:
                 bn = brand_name(r)
