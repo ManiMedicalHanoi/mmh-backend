@@ -139,8 +139,7 @@ def build(p, day):
     secs = [(head, [x for x in items if x.get('app') == app]) for app, head in SEC]
     secs = [(h, L) for h, L in secs if L]
     n = len(items) + int(p.get('more') or 0)
-    rows = [K.p('Dear %s,' % esc(p['pic'])), K.p('Hệ thống Theo dõi thầu thông báo <b>%d</b> cập nhật mới kể từ email trước, gồm:' % n),
-            K.ul(['%s: <b>%d</b>' % (esc(h), len(L)) for h, L in secs]),
+    rows = [K.p('Dear %s,' % esc(p['pic'])), K.p('Hệ thống Theo dõi thầu thông báo <b>%d</b> cập nhật mới kể từ email trước.' % n),
             K.p('Bấm tên gói hoặc cột Tài liệu để mở thẳng hồ sơ; dòng tô vàng là mặt hàng MMH đọc được trong hồ sơ.')]
     for i, (h, L) in enumerate(secs, 1):
         rows += section_rows(i, h, L)
