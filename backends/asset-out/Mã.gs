@@ -1,5 +1,7 @@
 // ============================================================
-// EQUIPMENT - ASSETS APPROVAL SYSTEM v4
+// EQUIPMENT - ASSETS APPROVAL SYSTEM v4.1 (02/12/2026: + Mai, Minh Trang; Khang = saigon1; đăng nhập @mani.inc;
+//   Giám đốc thấy cả đề xuất của người không có HOD). Report Hub đề xuất / duyệt qua backend management ▸ MMH_AssetOut.gs
+//   (AO.PEOPLE ở đó phải khớp EMAIL_MAP / HOD_TEAMS ở đây).
 // Flow: PIC → HOD → Director
 // ============================================================
 
@@ -18,17 +20,18 @@ var EMAIL_MAP = {
   "Trang": "marketing.mmh2@manimedicalhanoi.com",
   "Duc Anh": "marketing.mmh1@manimedicalhanoi.com",
   "Giang": "mmh.product@manimedicalhanoi.com",
-  "Quynh Anh": "mmh.admin@manimedicalhanoi.com",
+  "Minh Trang": "mmh.admin@manimedicalhanoi.com",
   "Vinh": "mmh.danang@manimedicalhanoi.com",
   "Minh Viet": "mmh.hanoi@manimedicalhanoi.com",
   "Phuong": "mmh.saigon@manimedicalhanoi.com",
   "Viet Ha": "mmh.hanoi2@manimedicalhanoi.com",
-  "Khang": "mmh.saigon2@manimedicalhanoi.com",
+  "Khang": "mmh.saigon1@manimedicalhanoi.com",
   "Hoa": "vtt.hoa@manimedicalhanoi.com",
   "Ngoc": "mmh.hanoi1@manimedicalhanoi.com",
   "Hau": "mmh.backoffice1@manimedicalhanoi.com",
   "Dam Viet": "mmh.order@manimedicalhanoi.com",
   "Dam Ha": "mmh.backoffice@manimedicalhanoi.com",
+  "Mai": "mmh.account@manimedicalhanoi.com",
   "Test": "nguyendoantruonggiang@gmail.com"
 };
 
@@ -45,8 +48,8 @@ var TEST_CC = "mmh.product@manimedicalhanoi.com";
 
 // HOD mapping: HOD name → list of PICs they manage
 var HOD_TEAMS = {
-  "Tuyen": ["Thuong", "Trang", "Duc Anh", "Giang", "Quynh Anh", "Vinh", "Minh Viet", "Phuong", "Viet Ha", "Khang"],
-  "Hoa": ["Ngoc", "Hau", "Dam Viet", "Dam Ha"]
+  "Tuyen": ["Thuong", "Trang", "Duc Anh", "Giang", "Minh Trang", "Vinh", "Minh Viet", "Phuong", "Viet Ha", "Khang"],
+  "Hoa": ["Ngoc", "Hau", "Dam Viet", "Dam Ha", "Mai"]
 };
 
 // Build reverse lookup: PIC name → HOD name
@@ -103,8 +106,12 @@ function onOpen() {
 function getCurrentPIC() {
   var userEmail = Session.getActiveUser().getEmail().toLowerCase();
   if (!userEmail) return null;
+  var local = userEmail.split("@")[0], dom = userEmail.split("@")[1] || "";
+  var company = /^(manimedicalhanoi\.com|mani\.inc)$/.test(dom);
   for (var name in EMAIL_MAP) {
-    if (EMAIL_MAP[name].toLowerCase() === userEmail) return name;
+    var e = EMAIL_MAP[name].toLowerCase();
+    if (e === userEmail) return name;
+    if (company && /@manimedicalhanoi\.com$/.test(e) && e.split("@")[0] === local) return name;   // cùng tài khoản, miền @mani.inc
   }
   return null;
 }
@@ -215,7 +222,7 @@ function showApprovalDialog() {
     // Director approves HOD proposals only
     pending = allData.filter(function(r) {
       return r.status === "Already sent proposal Email" &&
-             HOD_LIST.indexOf(r.pic) !== -1;
+             r.pic !== DIRECTOR_NAME && getApproverName(r.pic) === DIRECTOR_NAME;   // HOD + người không có HOD
     });
   } else {
     // HOD approves their team's PIC proposals
@@ -315,7 +322,7 @@ function processApproval(decisions) {
     }
   } else if (role === "director") {
     for (var v = 0; v < decisions.length; v++) {
-      if (HOD_LIST.indexOf(decisions[v].pic) === -1) return "Director can only approve HOD proposals.";
+      if (decisions[v].pic === DIRECTOR_NAME) return "Director proposals are auto-approved.";
     }
   }
 

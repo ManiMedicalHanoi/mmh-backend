@@ -353,6 +353,6 @@
     "scriptId": "1mQjMXA7hmDlrHwOpvvhNBjlIbaKylM8oj3qC1mEervoqSkqiAUXkQr7c",
     "sheetId": "1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc",
     "sheetUrl": "https://docs.google.com/spreadsheets/d/1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc/edit?gid=1348114428#gid=1348114428",
-    "note": "File quản lý mang tài sản ra khỏi công ty của nhân sự MMH. Luồng đề xuất / duyệt bằng Apps Script trong file; Report Hub đề xuất + duyệt qua web app."
+    "note": "File quản lý mang tài sản ra khỏi công ty (tab Equipment-assets approval). Script gắn file = menu 📋 Equipment Approval (PIC ⇒ HOD ⇒ Giám đốc). Report Hub đề xuất / duyệt qua backend management ▸ MMH_AssetOut.gs (đọc / ghi file bằng openById) — danh sách người AO.PEOPLE phải khớp EMAIL_MAP / HOD_TEAMS của Mã.gs."
   }
 }
