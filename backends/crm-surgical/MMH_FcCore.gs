@@ -22,7 +22,7 @@ var FC = {
   CONFIG: ['Mở', 'Khóa'], CRIT: ['Giá thấp', 'Chất lượng cao'], CHANCE: ['Cao', 'Trung bình', 'Thấp'],
   GRP: { E:'① Existing', D:'② Duy trì', M:'③ Mở mới', P:'Tư nhân' },
   /* mã đại diện khi chỉ biết LOẠI dao (gói đối thủ) — để lấy giá */
-  REP: { MST:'MST15', MSL:'MSL28', MCU:'MCU26', MVR:'MVR23', MSS:'MSS28', MSP:'MSP10', MCD:'MCD26', MCS:'MCS26', MRS:'MRS32', MLR:'MLR55', MGL:'MGL24' },
+  REP: { MST:'MST15', MSL:'MSL28', MCU:'MCU26', MVR:'MVR23', MSS:'MSS28', MSP:'MSP10', MCD:'MCD26', MCS:'MCS26', MRS:'MRS32', MLR:'MLR55', MGL:'MGL24', FORCEP:'MRD25', HOOK:'MTH-S' },
   TYPE_NAME: { MST:'Stab knife', MSL:'Slit knife', MCU:'Crescent knife', MVR:'MVR knife', MSS:'Slit thẳng', MSP:'Side port', MCD:'Crescent', MCS:'Crescent', MRS:'Slit R', MLR:'LRI', MGL:'Dao củng mạc', CHI:'Chỉ khâu', GHIM:'Ghim da', HOOK:'Hook', FORCEP:'Micro Forceps', KHAC:'Khác' }
 };
 
@@ -71,13 +71,14 @@ function fcProv_(s){
 }
 
 /* ── mã sản phẩm ── */
-var FC_CODE_RE = /\b(M(?:SL|ST|SS|SP|VR|PK|CU|CD|CS|CB|RS|GL|LR|DP)\d{2}[A-Z]{0,4}|MTH-S|SR-1S|(?:AZ|DS)\d{2}W?S?|\d{4}[A-Z]?)\b/g;
+var FC_CODE_RE = /\b(M(?:SL|ST|SS|SP|VR|PK|CU|CD|CS|CB|RS|GL|LR|DP)\d{2}[A-Z]{0,4}|MTH-S|M(?:RD|SQ|IL)2[57](?:A28)?|SR-1S|(?:AZ|DS)\d{2}W?S?|\d{4}[A-Z]?)\b/g;
 function fcType_(code, hint){
   var s = String(code || '').toUpperCase(), m;
   if((m = /^M(SL|ST|SS|SP|VR|PK|CU|CD|CS|CB|RS|GL|LR|DP)/.exec(s))) return { MSL:'MSL', MST:'MST', MCU:'MCU', MVR:'MVR', MSS:'MSS', MSP:'MSP', MCD:'MCD', MCS:'MCS', MCB:'MCU', MRS:'MRS', MGL:'MGL', MLR:'MLR', MDP:'MLR', MPK:'MVR' }['M' + m[1]] || 'KHAC';
   if(/^\d{4}[A-Z]?$/.test(s)) return 'CHI';
   if(/^(AZ|DS)\d{2}/.test(s) || s === 'SR-1S') return 'GHIM';
   if(s === 'MTH-S') return 'HOOK';
+  if(/^M(RD|SQ|IL)2[57]/.test(s)) return 'FORCEP';   /* 02/12/2026: kìm vi phẫu (giá ICARE) */
   var h = String(hint || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
   if(/side ?port|cong ben/.test(h)) return 'MSP';
   if(/slit|rach|keratome|clear cornea/.test(h)) return 'MSL';

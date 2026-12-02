@@ -141,6 +141,8 @@ function priceOf(g, code, name) {
   if (g === 'MK-DAO') { const t = G.fcType_(code, name); const rep = G.FC.REP[t]; if (rep && PRICE[rep]) return [PRICE[rep].per, 'mã đại diện ' + rep]; return [PRICE.MSL28 ? PRICE.MSL28.per : 0, 'mã đại diện MSL28']; }
   if (g === 'MK-CHI') return [CHI_MED, 'giá trung vị chỉ khâu'];
   if (g === 'NG-MANIPLER') return [PRICE.AZ35WS ? PRICE.AZ35WS.per : 0, 'mã đại diện AZ35WS'];
+  if (g === 'MK-KEP') return [PRICE.MRD25 ? PRICE.MRD25.per : 0, 'mã đại diện MRD25 (kìm 25G)'];   // 02/12/2026: giá ICARE
+  if (g === 'MK-MOC-BE') return [PRICE['MTH-S'] ? PRICE['MTH-S'].per : 0, 'mã MTH-S'];
   return [0, 'chưa có giá'];
 }
 

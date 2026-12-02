@@ -281,3 +281,20 @@ Chạy tay: GitHub ▸ Actions ▸ "Thị trường thầu — dựng kho" ▸ m
 - Tender Map màn "Thị trường" đọc kho (mục 7.1) — sau khi người dùng xem file kho v2.0.
 - Sửa quy tắc gốc `Tender-Result/rules/kqtt_rules.csv` theo `wtqStrict_` nếu chạy lại kqtt_merge.py.
 - Bot KHLCNT lưu đủ danh sách gói (hiện có từ Báo Đấu Thầu nên không gấp).
+
+---
+
+## 11. Phiên 02/12/2026 (tối, lần 3) — rà soát luồng theo góp ý trên prototype
+
+Người dùng góp ý prototype "Theo dõi thầu" (bản 1, mục 7 "Đã chốt"):
+- "Hỏi NPP" (và các nhãn kiểu Đọc biên bản, Cập nhật forecast, Rút kinh nghiệm, Chốt cấu hình, Báo giá NPP, Giữ khách, Listing) KHÔNG nên là nhóm hành động.
+- KHÔNG chờ tải được HSMT mới gửi email — có tin là vẫn gửi.
+
+Prototype v2 (gửi người dùng, chờ duyệt): 3 thứ tách riêng — **Trạng thái** (hệ thống: Đang cung cấp · Chưa ra thầu · Có kế hoạch · Đang mời thầu · Đã mở thầu NPP dự / không dự · Có kết quả trúng / trượt)
+· **Bước tiếp cận** (Sales, chỉ trước TBMT: 1 Chưa tiếp cận · 2 Đã giới thiệu tới chuyên môn · 3 Đang xây cấu hình · 4 Đã gửi báo giá · Tạm dừng; + ngày hẹn) · **Ghi chú** (tự do).
+Email: E1 Báo trước · E2 Mời thầu gửi NGAY khi có TBMT (ghi "HSMT chưa đọc được") + E2+ bổ sung trong luồng khi đọc được HSMT · E3 Mở thầu ngay khi có biên bản (+ bổ sung đối chiếu mã) · E4 Kết quả ngay (+ bổ sung khi có danh sách hàng hóa);
+mỗi bước ≤ 1 thư bổ sung. Mục "Việc cần làm" ⇒ "Ghi chú từ số liệu" (bỏ nếu trống). Email sáng chia theo trạng thái mới của từng gói. Sau trượt / NPP không dự: bước tiếp cận bắt đầu lại từ 1 (giữ lịch sử).
+Chưa làm phần email / Tender Map mới — chờ duyệt.
+
+Đã làm (cùng PR): khoá `fuFcSave` + `oppSave` · giá kìm / móc (ICARE: 27G 3.210.000 · 25G 2.835.000 · MTH-S 2.080.000 đ/cái NPP; BV 3.900.000 · 3.600.000 · 2.850.000) · tắt email app wishlist.
+

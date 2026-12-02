@@ -13,7 +13,8 @@
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var HP_SRC = [
   { file:'Báo giá dao nhãn khoa đại lý - BV.pdf', from:'16/05/2025', note:'Dao phẫu thuật nhãn khoa (6 cái/hộp)' },
-  { file:'Báo giá chỉ nhãn khoa đại lý - BV 20260609.pdf', from:'09/06/2026', note:'Chỉ khâu nhãn khoa (12 sợi/hộp)' }
+  { file:'Báo giá chỉ nhãn khoa đại lý - BV 20260609.pdf', from:'09/06/2026', note:'Chỉ khâu nhãn khoa (12 sợi/hộp)' },
+  { file:'Price Hook and forcep – ICARE', from:'ICARE', note:'Kìm vi phẫu / móc mở vùng bè: chỉ có 1 giá tới bệnh viện (tối đa = tối thiểu)' }
 ];
 var HP_ROWS = [
   ["MST00", "dao", 6, 1020000, 660000, 660000, "Dao phẫu thuật lưỡi thẳng 0°", "16/05/2025"],
@@ -307,7 +308,18 @@ var HP_ROWS = [
   ["3851", "chi", 12, 1412000, 1284000, 1284000, "Chỉ phẫu thuật MANI SUTURES SILK 3851 (12 sợi/hộp). Độ dài chỉ 55 cm", "09/06/2026"],
   ["4302S", "chi", 12, 941000, 855000, 855000, "Chỉ phẫu thuật MANI SUTURES SILK 4302S (12 sợi/hộp). Độ dài chỉ 75 cm", "09/06/2026"],
   ["3857", "chi", 12, 1412000, 1284000, 1284000, "Chỉ phẫu thuật MANI SUTURES SILK 3857 (12 sợi/hộp). Độ dài chỉ 45 cm", "09/06/2026"],
-  ["4360", "chi", 12, 1763000, 1603000, 1603000, "Chỉ phẫu thuật MANI SUTURES SILK 4360 (12 sợi/hộp). Độ dài chỉ 60 cm", "09/06/2026"]
+  ["4360", "chi", 12, 1763000, 1603000, 1603000, "Chỉ phẫu thuật MANI SUTURES SILK 4360 (12 sợi/hộp). Độ dài chỉ 60 cm", "09/06/2026"],
+  ["MRD27", "forcep", 5, 19500000, 19500000, 19500000, "Kìm vi phẫu MANI 27G MRD27 (5 cái/hộp)", "ICARE"],
+  ["MSQ27", "forcep", 5, 19500000, 19500000, 19500000, "Kìm vi phẫu MANI 27G MSQ27 (5 cái/hộp)", "ICARE"],
+  ["MRD27A28", "forcep", 5, 19500000, 19500000, 19500000, "Kìm vi phẫu MANI 27G MRD27A28 (5 cái/hộp)", "ICARE"],
+  ["MSQ27A28", "forcep", 5, 19500000, 19500000, 19500000, "Kìm vi phẫu MANI 27G MSQ27A28 (5 cái/hộp)", "ICARE"],
+  ["MIL27A28", "forcep", 5, 19500000, 19500000, 19500000, "Kìm vi phẫu MANI 27G MIL27A28 (5 cái/hộp)", "ICARE"],
+  ["MRD25", "forcep", 5, 18000000, 18000000, 18000000, "Kìm vi phẫu MANI 25G MRD25 (5 cái/hộp)", "ICARE"],
+  ["MSQ25", "forcep", 5, 18000000, 18000000, 18000000, "Kìm vi phẫu MANI 25G MSQ25 (5 cái/hộp)", "ICARE"],
+  ["MRD25A28", "forcep", 5, 18000000, 18000000, 18000000, "Kìm vi phẫu MANI 25G MRD25A28 (5 cái/hộp)", "ICARE"],
+  ["MSQ25A28", "forcep", 5, 18000000, 18000000, 18000000, "Kìm vi phẫu MANI 25G MSQ25A28 (5 cái/hộp)", "ICARE"],
+  ["MIL25A28", "forcep", 5, 18000000, 18000000, 18000000, "Kìm vi phẫu MANI 25G MIL25A28 (5 cái/hộp)", "ICARE"],
+  ["MTH-S", "hook", 3, 8550000, 8550000, 8550000, "Móc mở vùng bè MANI MTH-S (3 cái/hộp)", "ICARE"]
 ];
 var HP_ = null;
 /* mã ⇒ { kind, pack, box:{max,pubMin,priMin}, max, pubMin, priMin (/ cái), name, from } */
@@ -344,7 +356,7 @@ function hpPriceSheet_(book){
   sh.clear();
   var hdr = ['Mã sản phẩm', 'Loại', 'Quy cách / hộp', 'Giá tối đa BV (hộp)', 'Giá tối thiểu BV công (hộp)', 'Giá tối thiểu BV tư (hộp)',
              'Giá tối đa BV (cái)', 'Giá tối thiểu BV công (cái)', 'Giá tối thiểu BV tư (cái)', 'Tên / thông số', 'Áp dụng từ'];
-  var kn = { dao:'Dao nhãn khoa', chi:'Chỉ khâu' };
+  var kn = { dao:'Dao nhãn khoa', chi:'Chỉ khâu', forcep:'Kìm vi phẫu', hook:'Móc mở vùng bè' };
   sh.getRange(1, 1, 1, hdr.length).setValues([hdr]).setFontWeight('bold').setBackground('#CFE2F3').setWrap(true);
   sh.getRange(2, 1, HP_ROWS.length, hdr.length).setValues(HP_ROWS.map(function(r){
     return ["'" + r[0], kn[r[1]] || r[1], r[2], r[3], r[4], r[5], Math.round(r[3] / r[2]), Math.round(r[4] / r[2]), Math.round(r[5] / r[2]), r[6], "'" + r[7]];
