@@ -10,7 +10,7 @@ on:
     - cron: '17 0-14 * * *'   # mỗi giờ 07:17 → 21:17 giờ Việt Nam
   workflow_dispatch:
     inputs:
-      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · preview = gửi bản xem trước về tài khoản chạy máy chủ · live = gửi thật · on = BẬT gửi thật rồi chạy live · off = TẮT gửi thật · dry = chỉ dựng file (artifact) · plan = chỉ liệt kê + đặt tải', default: 'test', type: choice, options: [test, preview, live, 'on', 'off', dry, plan] }
+      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · preview = gửi bản xem trước về tài khoản chạy máy chủ · live = gửi thật · on = BẬT gửi thật rồi chạy live · off = TẮT gửi thật · dry = chỉ dựng file (artifact) · plan = chỉ liệt kê + đặt tải · flowscan = rà gói NPP đủ hồ sơ các bước · flow = gửi MẪU cả luồng email (KH ⇒ HSMT ⇒ mở thầu ⇒ kết quả) của gói ở ô tbmt cho người ở ô to', default: 'test', type: choice, options: [test, preview, live, 'on', 'off', dry, plan, flowscan, flow] }
       tbmt: { description: 'Số TBMT (tuỳ chọn, nhiều số cách dấu phẩy)', default: '' }
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
       force: { description: 'Gửi lại gói đã gửi (chỉ khi nhập số TBMT)', type: boolean, default: false }
@@ -37,6 +37,7 @@ jobs:
         with: { python-version: '3.12' }
       - name: Liệt kê gói + đặt tải hồ sơ còn thiếu
         id: plan
+        if: ${{ !startsWith(inputs.mode || 'live', 'flow') }}
         env: { NPP_MODE: plan }
         run: python3 tools/npp/npp_report.py
       - name: Có gói vừa đặt tải ⇒ gọi bot tải hồ sơ ngay
@@ -44,7 +45,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh workflow run tender-dl.yml --ref main -R "$GITHUB_REPOSITORY" && echo "Đã gọi bot tải hồ sơ" || true
       - name: Công cụ đọc / cắt tài liệu, dựng PDF
-        if: ${{ steps.plan.outputs.need == '1' && env.NPP_TARGET != 'plan' }}
+        if: ${{ (steps.plan.outputs.need == '1' && env.NPP_TARGET != 'plan') || inputs.mode == 'flow' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils libreoffice-writer-nogui libreoffice-calc-nogui 7zip unar fonts-dejavu fonts-noto-core >/dev/null
           pip install -q pillow numpy playwright==1.48.0
@@ -53,6 +54,10 @@ jobs:
         if: ${{ steps.plan.outputs.need == '1' && env.NPP_TARGET != 'plan' }}
         env: { NPP_MODE: '${{ env.NPP_TARGET }}' }
         run: python3 tools/npp/npp_report.py
+      - name: Luồng email mẫu (rà gói / gửi mẫu)
+        if: ${{ startsWith(inputs.mode || 'live', 'flow') }}
+        env: { FLOW_MODE: "${{ inputs.mode == 'flowscan' && 'scan' || 'sample' }}", NPP_MODE: test }
+        run: python3 tools/npp/npp_flow.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: npp-report, path: npp-out/, retention-days: 14, if-no-files-found: ignore }
