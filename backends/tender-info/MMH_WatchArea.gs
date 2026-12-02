@@ -51,7 +51,9 @@ function wtaRel_(it, line, B) {
 }
 /** v1.1: nhóm sản phẩm + bằng chứng ĐỌC TỪ TÀI LIỆU (HSMT đã đọc chữ / Danh sách hàng hóa) — không dựa tên gói */
 function wtaEvid_(rel) {
-  const doc = (rel.doc || []).filter(function (d) { return d.high; }), goods = (rel.goods || []).filter(function (g) { return g.high; });
+  // 02/12/2026: chỉ nhóm SP đang tập trung (wtqFocus_: bỏ trocar, dao ngoại khoa, kim khâu)
+  const doc = (rel.doc || []).filter(function (d) { return d.high && wtqFocus_(typeof d.high === 'string' ? d.high : d.grp); }),
+    goods = (rel.goods || []).filter(function (g) { return g.high && wtqFocus_(typeof g.high === 'string' ? g.high : g.grp); });
   const grp = [];
   doc.concat(goods).forEach(function (x) { const g = wtS_(x.grp); if (g && grp.indexOf(g) < 0) grp.push(g); });
   return { ok: !!(doc.length || goods.length), doc: doc, goods: goods, grp: grp };

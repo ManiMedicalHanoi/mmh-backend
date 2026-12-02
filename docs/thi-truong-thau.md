@@ -234,3 +234,50 @@ Chạy tay: GitHub ▸ Actions ▸ "Thị trường thầu — dựng kho" ▸ m
 10. **Kho Nha khoa** cùng khung (book `dent` trong `WTMK.BOOKS`; nguồn tab "SP liên quan · Nha khoa" + KQTT_Nha_khoa.csv + NPP nha khoa Meci / S.P.I / Nam Dũng / Việt Thái; Theo dõi = DentMap / oppList).
 11. Doanh số "Nếu trúng": thêm xếp hạng giá NPP từ biên bản mở thầu (npp_report đã có logic) và thời điểm bắt đầu theo ngày mở thầu thật.
 12. TODO.md mục "Đọc HSMT bằng Claude — chờ khoá" đã cũ: secret ANTHROPIC_API_KEY đã có, cổng Claude đang chạy (MMH_WatchText v1.5).
+
+---
+
+## 10. Phiên 02/12/2026 (tối) — rà soát lần 2 theo yêu cầu người dùng
+
+### 10.1 Yêu cầu
+1. "Mức gấp" khó hiểu ⇒ **Mức độ ưu tiên** (không dùng "điểm ưu tiên").
+2. Số liệu (hơn 500.000 dao, hơn 200.000 sợi chỉ, hơn 20.000 ghim) phải lấy theo **dữ liệu đã tải thực tế** (kết quả muasamcong), không theo file theo dõi của Sales.
+   File NPP (Hùng Vĩ, iCare) chỉ để biết NPP dự / trúng — có thể sai ⇒ đối chiếu biên bản mở thầu.
+3. Không sót, nhưng **chỉ khâu NHÃN KHOA** (không phải mọi loại chỉ mọi hãng mọi cỡ); email chỉ nhóm SP đang tập trung (dao · chỉ khâu nhãn khoa · ghim da; sau này kìm vi phẫu · móc mở vùng bè).
+4. Doanh số khả thi theo **USD** (tỷ giá cố định 26.000).
+5. Quy mô ước tính ⇒ **số lượng** (chưa biết mặt hàng tương ứng mã MANI nào thì không quy tiền).
+6. Kiểm tải HSMT + phân tích; KHLCNT có danh mục theo lô + giá chưa; email phải báo **gói hiện tại từ kế hoạch** (báo trước) ⇒ mở thầu ⇒ kết quả, trạng thái bệnh viện tự chuyển.
+7. Bố cục kho rõ ràng: tab tổng hợp nhìn nhanh (bao nhiêu bệnh viện MANI đang trúng + doanh số, đang dự + doanh số nếu trúng, có thể tăng thêm, trượt, chưa ra thầu, đã cập nhật Sales chưa) — dùng được cho dashboard / app.
+
+### 10.2 Phát hiện (dữ liệu xuất 02/12/2026, kho lượt 1)
+- **Dao**: ~116.000 / ~512.000 cái của 12 tháng là **lưỡi dao mổ thường số 11 / 15 / 20** (Feather ~4.000 đ) do bệnh viện mắt mua + ~50.000 dao điện / tay dao cắt đốt.
+- **Chỉ khâu**: ~87.000 / ~255.000 sợi (11/2025–10/2026) là **chỉ khâu thường** (chỉ tơ 4/0–5/0 dài 75 cm ở bệnh viện đa khoa, nhi…) lọt vào vì cấu hình ghi "kim **không mắt**"
+  hoặc liệt kê "…, nhãn khoa, tiêu hóa, sản khoa…"; + catgut, chỉ van tim / dây chằng (MANI tim mạch).
+- **File thầu NPP**: kho v1 THAY số lượng muasamcong bằng số lượng file NPP khi NPP trúng ⇒ đã bỏ. 32 gói lệch giữa file NPP và biên bản / kết quả (vd. file NPP ghi trúng nhưng muasamcong ghi nhà thầu / hãng khác).
+- Gói NPP đang dự chỉ có trong biên bản (Thông tin thầu MANI ②) mà file NPP chưa ghi bị bỏ sót ⇒ nay thêm.
+- **KHLCNT**: bot chỉ giữ gói đầu tiên của bảng "Danh sách gói thầu"; trang KHLCNT trên muasamcong KHÔNG có danh mục hàng hóa theo lô — chỉ QĐ phê duyệt KHLCNT (file đính kèm, cần máy Agent) mới có.
+  Danh sách gói + giá gói + hình thức + thời gian thực hiện đã có từ Báo Đấu Thầu (sheet THEO DÕI · GÓI THEO CĐT) ⇒ kho dùng làm **báo trước**.
+- **HSMT**: tới sáng 02/12 chỉ ~10% gói mời thầu có HSMT yêu cầu kỹ thuật (file cần VNeGP Agent; 4 tiện ích đều 1 máy) ⇒ nhóm "Đang mời thầu – có sản phẩm này" gần như trống. Nút thắt là máy Windows có Agent, không phải phần đọc / Claude.
+
+### 10.3 Đã làm (PR phiên này)
+- tender-info `MMH_WatchSuspect.gs` v1.4: `wtqStrict_` + `wtqClassify_(name, ctx, ex)` (ex = chủ đầu tư, cấu hình, đơn giá) — lọc chặt dao / chỉ khâu nhãn khoa cho tab SP liên quan, Thông tin thầu MANI, tin / email.
+  `wtqFocus_` (`WTQ_SKIP`, mặc định MK-TROCAR, NG-DAO, NG-KIM) ⇒ tin thầu theo địa bàn (`wtaEvid_`) + email tuần (`wtwHits_`) bỏ nhóm ngoài trọng tâm.
+- tender-info `MMH_WatchMarket.gs` v1.1: `op=plan` (mọi gói Báo Đấu Thầu 18 tháng) · `op=notify` (RH_Notify kind `early` / `stage`, chống trùng `WTMK_NTF`).
+- `tools/market/build.mjs` v2.0 (xem đầu file) + `market-build.yml` thêm lượt 12:47 · `tender_digest.py` nhãn "Báo trước · kế hoạch / mời thầu", "Đổi nhóm khách hàng".
+- Tab kho: Cách đọc · **Tổng quan thị trường** (chỉ số × nhóm SP) · Bệnh viện × sản phẩm (Mức độ ưu tiên, Lý do ưu tiên, Nhóm khách hàng, nhu cầu / năm, phần hãng khác, Sales đã cập nhật, kế hoạch mới, doanh số USD, đối chiếu NPP) ·
+  Doanh số theo tháng (USD chắc chắn / nếu trúng + SL cơ hội) · Top địa bàn · **Đối chiếu NPP** · Mặt hàng · **Dòng loại khỏi kho** · Mã bệnh viện.
+
+### 10.4 Số liệu chạy thử cục bộ (dữ liệu xuất 02/12/2026, chưa có op=plan)
+| | Dao nhãn khoa | Chỉ khâu nhãn khoa | Ghim da |
+|---|---|---|---|
+| SL trúng 12 tháng (mọi hãng) | 395.485 | 150.303 | 20.576 |
+| Trong đó MANI · thị phần | 181.985 · 46% | 27.460 · 18,3% | 3.000 · 14,6% |
+| Bệnh viện MANI đang cung cấp · SL MANI / năm | 65 · 117.528 | 38 · 22.145 | 2 · 2.333 |
+| Doanh số MMH FY68 chắc chắn (USD) | 499.053 | 66.361 | 6.133 |
+| NPP đang dự · nếu trúng FY68 (USD) | 9 · 132.048 | 5 · 17.000 | 0 |
+| Trượt · không dự · chưa ra thầu (bệnh viện) | 11 · 136 · 76 | 8 · 253 · 34 | 1 · 39 · 4 |
+
+### 10.5 Còn lại
+- Tender Map màn "Thị trường" đọc kho (mục 7.1) — sau khi người dùng xem file kho v2.0.
+- Sửa quy tắc gốc `Tender-Result/rules/kqtt_rules.csv` theo `wtqStrict_` nếu chạy lại kqtt_merge.py.
+- Bot KHLCNT lưu đủ danh sách gói (hiện có từ Báo Đấu Thầu nên không gấp).

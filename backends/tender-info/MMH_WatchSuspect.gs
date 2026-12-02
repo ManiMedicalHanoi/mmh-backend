@@ -16,7 +16,7 @@
    Chạy ngay / xem: action botSuspect {key, op: status|run|dry} (khoá bot) · wSuspect (quản lý, app). Chạy tay: wtqRunNow().
    ════════════════════════════════════════════════════════════════════ */
 const WTQ = {
-  VER: '1.3',
+  VER: '1.4',
   KW_SHEET: 'Từ khoá sản phẩm MMH',
   GR_SHEET: 'Nhóm sản phẩm MMH',
   TABS: { dent: 'SP liên quan · Nha khoa', surg: 'SP liên quan · Ngoại khoa & Nhãn khoa' },
@@ -178,17 +178,73 @@ function wtqGroups_() {
   WTQ_GRP = {}; WTQ_GROUPS.forEach(function (g) { WTQ_GRP[g[0]] = { spec: g[1], name: g[2], sp: g[3] }; });
   return WTQ_GRP;
 }
-/** quy tắc làm sạch (như classify() của kqtt_merge.py): name = tên hàng, ctx = tên + cấu hình + nhãn hiệu + hãng + CĐT ⇒ [mã nhóm] */
-function wtqClassify_(name, ctx) {
+/** quy tắc làm sạch (như classify() của kqtt_merge.py): name = tên hàng, ctx = tên + cấu hình + nhãn hiệu + hãng + CĐT ⇒ [mã nhóm]
+    v1.4 (02/12/2026): ex = { buyer: tên chủ đầu tư, cfg: cấu hình, price: đơn giá } ⇒ thêm lọc CHẶT cho dao / chỉ khâu nhãn khoa (wtqStrict_) */
+function wtqClassify_(name, ctx, ex) {
   const X = wtqRules_(), n = wtqFold_(name), c = n + ' | ' + wtqFold_(ctx), hits = [];
   X.order.forEach(function (code) {
     const g = X.R[code];
     if (!g.ten.some(function (p) { return p.test(n); })) return;
     if (g.ngu_canh.length && !g.ngu_canh.some(function (p) { return p.test(c); })) return;
     if (g.loai_tru.some(function (p) { return p.test(n); })) return;
+    if (wtqStrict_(code, name, ex || { cfg: ctx })) return;
     hits.push(code);
   });
   return hits;
+}
+
+/* ── LỌC CHẶT dao / chỉ khâu NHÃN KHOA (02/12/2026, người dùng: "chỉ khâu nhãn khoa thôi, không phải mọi loại chỉ mọi hãng mọi cỡ") ──
+   Rà KQTT 11/2025 → 10/2026: quy tắc từ khoá nhận thêm ~1/3 số sợi chỉ là chỉ khâu thường (chỉ tơ 4/0–5/0 75 cm ở bệnh viện đa khoa vì cấu hình ghi
+   "kim không mắt" hoặc liệt kê "…, nhãn khoa, tiêu hóa, sản khoa…"; catgut; chỉ van tim) và ~1/5 số dao là lưỡi dao mổ thường số 11 / 15 / 20 (~4.000 đ)
+   do bệnh viện mắt mua. Hàm thuần (bộ dựng kho tools/market/build.mjs nạp chính file này). Trả '' = giữ, chữ = lý do bỏ. */
+const WTQS = {
+  EYE: /nhãn khoa|nội nhãn|nhãn cầu|nhãn áp|(?<![\p{L}])mắt(?![\p{L}])|giác mạc|kết mạc|củng mạc|mộng thịt|cắt mộng|(?<![\p{L}])lác(?![\p{L}])|mi mắt|thủy tinh thể|phaco|võng mạc|dịch kính|glôcôm|glocom|glaucom|ophthalm|(?<![\p{L}])iol(?![\p{L}])|lệ đạo|tiền phòng|bè củng/u,
+  NEEDLE: /spatula|trape|kim hình thang|kim lục giác/u,
+  SIZE: /(?<![\d.,])(\d{1,2}) ?[\/.\-] ?[0o](?![\d]| ?(mm|cm))/gu,
+  SO: /số (8|9|10|11)(?![\d\/.,-])/u,
+  GEN: /tổng quát|sản (phụ )?khoa|phụ khoa|tiêu hóa|tiết niệu|chỉnh hình|tim mạch|thẩm mỹ|thần kinh|dạ dày|ruột|khâu da|ổ bụng|lồng ngực/gu,
+  CHI_BAD: /van tim|van (2|hai) lá|dây chằng|catgut|chromic|chỉ thép|thép mềm|kéo cắt chỉ|nâng cơ|cắt chỉ|gọng chày|mắt cá/u,
+  DAO_BAD: /cắt đốt|đốt điện|mổ điện|điện cực|đơn cực|lưỡng cực|cán dao|tay dao|dao điện/u,
+  SCALPEL: /^(lưỡi )?dao (mổ|phẫu thuật)( thường)?( số| các số| các cỡ| cỡ)?\s*\(?\s*(10|11|12|15|20|21|22|23|24)(?![\d])(?!\s*(độ|°|o(?![\p{L}])|mm|,\s*\d+\s*mm))/u,
+  KNIFE: /\d+ ?(độ|°)|\d[.,]\d+ ?mm|crescent|slit|mvr|keratome|lưỡi liềm|mộng|side ?port|cổng bên|tạo cổng|tiền phòng|phaco/u,
+  BLADE_MAX: 10000
+};
+/* nhóm SP KHÔNG báo trong tin / email (02/12/2026, người dùng: nhóm Surgical chỉ tập trung dao · chỉ khâu nhãn khoa · ghim da, sau này kìm vi phẫu · móc mở vùng bè).
+   Vẫn có trong tab SP liên quan để tra cứu. Đổi: Script Property WTQ_SKIP (mã cách dấu phẩy, "-" = không bỏ nhóm nào). */
+const WTQ_SKIP_DEF = 'MK-TROCAR,NG-DAO,NG-KIM';
+let WTQ_SKIP = null;
+function wtqFocus_(code) {
+  if (WTQ_SKIP === null) { let v = ''; try { v = PropertiesService.getScriptProperties().getProperty('WTQ_SKIP') || ''; } catch (e) {} v = v || WTQ_SKIP_DEF; WTQ_SKIP = v === '-' ? [] : v.split(/[,;\s]+/).filter(String); }
+  const c = (/^(MK|NG|NK)-[A-Z-]+/.exec(String(code || '')) || [''])[0];
+  return !c || WTQ_SKIP.indexOf(c) < 0;
+}
+function wtqSizes_(t) { const out = []; let m; WTQS.SIZE.lastIndex = 0; while ((m = WTQS.SIZE.exec(t))) { const v = +m[1]; if (v >= 1 && v <= 12) out.push(v); } if (WTQS.SO.test(t)) out.push(+WTQS.SO.exec(t)[1]); return out; }
+function wtqStrict_(code, name, ex) {
+  if (code !== 'MK-DAO' && code !== 'MK-CHI') return '';
+  ex = ex || {};
+  const n = wtqFold_(name), cf = wtqFold_(ex.cfg), buyer = wtqFold_(ex.buyer), price = typeof ex.price === 'number' ? ex.price : wtqNum_(ex.price);
+  if (code === 'MK-DAO') {
+    if (WTQS.DAO_BAD.test(n)) return 'dao điện / cắt đốt';
+    if (price > 0 && price < WTQS.BLADE_MAX && !WTQS.KNIFE.test(n) && !WTQS.EYE.test(n)) return 'đơn giá < 10.000 đ: lưỡi dao mổ thường';
+    if (WTQS.SCALPEL.test(n) && !WTQS.EYE.test(n)) return 'lưỡi dao mổ thường (số 10–24)';
+    return '';
+  }
+  if (WTQS.CHI_BAD.test(n)) return 'không phải chỉ khâu nhãn khoa (van tim, catgut, chỉ thép…)';
+  if (WTQS.EYE.test(n.replace(/không mắt/g, ''))) return '';
+  const cfe = cf.replace(/kim không mắt|không mắt|mắt cá/g, '');
+  if (WTQS.NEEDLE.test(n) || WTQS.NEEDLE.test(cfe)) return '';
+  const sz = wtqSizes_(n), szc = sz.length ? sz : wtqSizes_(cfe);
+  if (szc.some(function (v) { return v >= 8; })) return '';
+  const eyeBuyer = WTQS.EYE.test(buyer.replace(/răng hàm mặt/g, ''));
+  if (eyeBuyer && (!szc.length || szc.every(function (v) { return v >= 4; }))) return '';
+  const gen = (cfe.match(WTQS.GEN) || []).length;
+  if (gen < 2 && WTQS.EYE.test(cfe) && (!szc.length || szc.every(function (v) { return v >= 5; }))) return '';
+  return 'chỉ khâu thường, không có dấu hiệu nhãn khoa';
+}
+function wtqNum_(v) {
+  let s = String(v == null ? '' : v).replace(/[^\d.,]/g, ''); if (!s) return 0;
+  if (/^\d{1,3}([.,]\d{3})+$/.test(s)) s = s.replace(/[.,]/g, ''); else if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, '');
+  const x = parseFloat(s); return isFinite(x) ? x : 0;
 }
 /** tên hàng ⇒ từ khoá khớp */
 function wtqKwHits_(KW, text) {
@@ -331,7 +387,7 @@ function wtqBuild_(opt) {
     if (!name) return;
     const kh = wtqKwHits_(KW, nameAll);
     const ctx = [g(r, 'cfg'), g(r, 'brand'), g(r, 'maker'), g(r, 'inv')].map(wtS_).join(' | ');
-    const rh = wtqClassify_(name, ctx + ' | ' + wtS_(g(r, 'model')));
+    const rh = wtqClassify_(name, ctx + ' | ' + wtS_(g(r, 'model')), { buyer: wtS_(g(r, 'inv')), cfg: wtS_(g(r, 'cfg')) + ' | ' + wtS_(g(r, 'model')), price: g(r, 'price') });
     if (!kh.length && !rh.length) return;
     // chuyên khoa ⇒ tab: theo từ khoá + theo nhóm quy tắc
     const tabs = {}, specs = {};
