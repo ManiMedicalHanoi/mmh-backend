@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/workflows/market-export.yml', 'tools/msc/market_export.mjs', 'research/market/run.txt']
+    paths: ['research/market/run.txt']   # chỉ chạy khi chủ động sửa run.txt (đẩy lại / rebase nhánh không tự chạy)
 concurrency: { group: market-export, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
