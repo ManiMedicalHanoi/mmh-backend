@@ -155,17 +155,19 @@ function apiRhAssignDone(p) {
   todo.forEach(function(a){
     var to = rhaEmailOf(a.assigner), cc = rhaEmailOf(a.pic);
     if (!to) return;
-    var rows = [['Công việc', a.name], ['Thuộc Key Task', a.keyTask], ['Hạn', a.due ? hubFmt(hubToDate(a.due), 'dd/MM/yyyy') : ''],
-                ['Hoàn thành lúc', hubFmt(new Date(), 'dd/MM/yyyy HH:mm')], ['Kết quả', result || a.result]];
-    var inner = '<p style="margin:0 0 10px">Chào <b>' + hubEsc(a.assigner) + '</b>,</p>' +
-      '<p style="margin:0 0 10px"><b>' + hubEsc(a.pic) + '</b> đã hoàn thành công việc bạn giao trên MMH Report Hub:</p>' +
-      '<table style="border-collapse:collapse;font-size:14px;margin:4px 0 14px">' + rows.filter(function(r){ return r[1]; }).map(function(r){
-        return '<tr><td style="color:#6B7B8C;padding:3px 16px 3px 0;vertical-align:top">' + r[0] + '</td><td style="font-weight:600">' + hubEsc(r[1]) + '</td></tr>';
-      }).join('') + '</table>' + hubMailButton(RH_ASSIGN.APP_URL, 'Mở MMH Report Hub');
+    /* 02/12/2026 — cùng khung email quá hạn (MMH_MailStyle.gs) */
+    var url = RH_ASSIGN.APP_URL + '#task=' + encodeURIComponent(a.src) + ':' + encodeURIComponent(a.no);
+    var rows = [['Công việc', hubEsc(a.name)], ['Key task', hubEsc(a.keyTask)], ['Hạn', a.due ? hubFmt(hubToDate(a.due), 'dd/MM/yyyy') : ''],
+                ['Hoàn thành lúc', hubFmt(new Date(), 'dd/MM/yyyy HH:mm')], ['Kết quả', hubEsc(result || a.result).replace(/\n/g, '<br>')]].filter(function(r){ return r[1]; });
+    var html = mstDoc_([mstP_('Dear ' + hubEsc(a.assigner) + ','),
+      mstP_('<b>' + hubEsc(a.pic) + '</b> ' + mstC_('đã hoàn thành', 'good') + ' công việc bạn giao: <b>' + hubEsc(a.name) + '</b>.'),
+      mstH_('1. THÔNG TIN CÔNG VIỆC'), mstKv_(rows),
+      mstH_('2. VIỆC CẦN LÀM'), mstUl_(['Xem kết quả và kiểm tra: ' + mstA_('Mở công việc trên Report Hub', url), 'Trao đổi thêm: trả lời email này (tới thẳng <b>' + hubEsc(a.pic) + '</b>).']),
+      mstSign_()]);
     try {
       mmhMail_({to: to, cc: cc && cc !== to ? cc : undefined, replyTo: cc || undefined,
         subject: '[MMH] Đã hoàn thành: ' + a.name + ' [#' + a.id + ']',
-        htmlBody: hubMailShell('MMH REPORT HUB', 'Việc bạn giao đã hoàn thành', inner, 'Email tự động từ MMH Report Hub.'),
+        htmlBody: html,
         name: 'MMH Report Hub'});
       sent.push(a.id);
     } catch (e) { hubLog('ERROR', 'rhAssignDone', 'Không gửi được email hoàn thành ' + a.id, e.message); }
@@ -189,13 +191,15 @@ function apiRhAssignReply(p) {
   });
   var other = rhaSame(item.pic, me.pic) ? item.assigner : item.pic, to = rhaEmailOf(other), from = rhaEmailOf(me.pic);
   if (to) {
-    var inner = '<p style="margin:0 0 10px">Chào <b>' + hubEsc(other) + '</b>,</p>' +
-      '<p style="margin:0 0 8px"><b>' + hubEsc(me.pic) + '</b> trả lời về công việc <b>' + hubEsc(item.name) + '</b>:</p>' +
-      '<div style="border-left:3px solid #CFE2F3;background:#F7FAFD;padding:10px 14px;margin:0 0 14px;white-space:pre-wrap">' + hubEsc(text) + '</div>' +
-      hubMailButton(RH_ASSIGN.APP_URL, 'Trả lời trên MMH Report Hub');
+    var url2 = RH_ASSIGN.APP_URL + '#task=' + encodeURIComponent(item.src) + ':' + encodeURIComponent(item.no);
+    var html2 = mstDoc_([mstP_('Dear ' + hubEsc(other) + ','),
+      mstP_('<b>' + hubEsc(me.pic) + '</b> trả lời về công việc <b>' + hubEsc(item.name) + '</b>:'),
+      '<tr><td style="' + MST.F + 'font-size:11pt;color:#000;padding:4px 0 10px 0;"><div style="border:1px solid ' + MST.LINE + ';padding:8px 12px;line-height:1.4;white-space:pre-wrap;">' + hubEsc(text) + '</div></td></tr>',
+      mstUl_(['Trả lời: bấm Reply email này (tới thẳng <b>' + hubEsc(me.pic) + '</b>) hoặc trên Report Hub: ' + mstA_('Mở công việc', url2) + '.']),
+      mstSign_('Hệ thống MMH Report Hub', 'Nội dung đã được lưu vào công việc trên Report Hub.')]);
     try {
       mmhMail_({to: to, replyTo: from || undefined, subject: 'Re: [MMH] ' + item.name + ' [#' + item.id + ']',
-        htmlBody: hubMailShell('MMH REPORT HUB', 'Trao đổi về việc được giao', inner, 'Trả lời email này sẽ tới thẳng ' + hubEsc(me.pic) + '. Nội dung đã được lưu vào công việc trên Report Hub.'),
+        htmlBody: html2,
         name: me.pic + ' (MMH Report Hub)'});
     } catch (e) { hubLog('ERROR', 'rhAssignReply', 'Không gửi được email trả lời ' + id, e.message); }
   }
