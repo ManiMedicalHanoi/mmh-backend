@@ -1,6 +1,6 @@
 """KHUNG EMAIL THẦU DÙNG CHUNG (01/12/2026, người dùng gửi mẫu "Q1 FY68 WG Summary Email": bố cục mạch lạc, header rõ, highlight số).
 
-Kiểu thư thường Outlook / Gmail: bảng ngoài rộng 700 px, Calibri 11 pt chữ đen, mục đánh số CHỮ HOA in đậm, nhãn phụ in đậm có màu,
+Kiểu thư thường Outlook / Gmail: bảng ngoài rộng 700 px, Aptos 11 pt chữ đen, mục đánh số CHỮ HOA in đậm, nhãn phụ in đậm có màu,
 bảng viền #BFBFBF + dòng tiêu đề nền #E7E6E6 chữ hoa 9 pt, cột đầu in đậm, gạch đầu dòng ô vuông. MỌI kiểu chữ ghi thẳng trong thẻ
 (Gmail app / Outlook bỏ thẻ <style>) — không dùng class.
 Dùng ở: tools/npp/npp_report.py · npp_weekly.py · npp_fy.py · tools/notify/tender_digest.py · tender_weekly.py.
@@ -9,7 +9,7 @@ import html as _h
 import re
 
 W = 700
-FONT = 'font-family:Calibri,Arial,sans-serif'
+FONT = 'font-family:Aptos,Calibri,Arial,sans-serif'   # 02/12/2026 người dùng: mọi chữ Aptos
 TXT = f'{FONT};font-size:11pt;color:#000;line-height:1.35'
 CELL = f'{FONT};font-size:10.5pt;color:#000;border:1px solid #BFBFBF;padding:5px 8px;line-height:1.35'
 HEAD = f'{FONT};font-size:9pt;background:#E7E6E6;color:#000;border:1px solid #BFBFBF;padding:4px 8px'
