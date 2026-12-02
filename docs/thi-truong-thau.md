@@ -267,15 +267,15 @@ Chạy tay: GitHub ▸ Actions ▸ "Thị trường thầu — dựng kho" ▸ m
 - Tab kho: Cách đọc · **Tổng quan thị trường** (chỉ số × nhóm SP) · Bệnh viện × sản phẩm (Mức độ ưu tiên, Lý do ưu tiên, Nhóm khách hàng, nhu cầu / năm, phần hãng khác, Sales đã cập nhật, kế hoạch mới, doanh số USD, đối chiếu NPP) ·
   Doanh số theo tháng (USD chắc chắn / nếu trúng + SL cơ hội) · Top địa bàn · **Đối chiếu NPP** · Mặt hàng · **Dòng loại khỏi kho** · Mã bệnh viện.
 
-### 10.4 Số liệu chạy thử cục bộ (dữ liệu xuất 02/12/2026, chưa có op=plan)
+### 10.4 Số liệu chạy thử cục bộ (dữ liệu xuất 02/12/2026 lượt 3, có op=plan)
 | | Dao nhãn khoa | Chỉ khâu nhãn khoa | Ghim da |
 |---|---|---|---|
 | SL trúng 12 tháng (mọi hãng) | 395.485 | 150.303 | 20.576 |
 | Trong đó MANI · thị phần | 181.985 · 46% | 27.460 · 18,3% | 3.000 · 14,6% |
-| Bệnh viện MANI đang cung cấp · SL MANI / năm | 65 · 117.528 | 38 · 22.145 | 2 · 2.333 |
-| Doanh số MMH FY68 chắc chắn (USD) | 499.053 | 66.361 | 6.133 |
+| Bệnh viện MANI đang cung cấp · SL MANI / năm | 65 · 117.528 | 38 · 22.932 | 2 · 2.333 |
+| Doanh số MMH FY68 chắc chắn (USD) | 499.053 | 69.829 | 6.133 |
 | NPP đang dự · nếu trúng FY68 (USD) | 9 · 132.048 | 5 · 17.000 | 0 |
-| Trượt · không dự · chưa ra thầu (bệnh viện) | 11 · 136 · 76 | 8 · 253 · 34 | 1 · 39 · 4 |
+| Có KH LCNT / TBMT mới · trượt · không dự · chưa ra thầu (bệnh viện) | 21 · 10 · 121 · 71 | 41 · 5 · 219 · 30 | 5 · 1 · 34 · 4 |
 
 ### 10.5 Còn lại
 - Tender Map màn "Thị trường" đọc kho (mục 7.1) — sau khi người dùng xem file kho v2.0.
