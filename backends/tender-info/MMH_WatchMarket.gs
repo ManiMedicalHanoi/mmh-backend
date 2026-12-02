@@ -14,10 +14,14 @@
      botMarket {op:'read', book, tab, off, n}                 — đọc 1 tab của file kho (giữ cột "bạn điền" khi dựng lại)
      botMarket {op:'write', book, tab, head, rows, part, last, note}
                                                                — part 0 = xoá tab + ghi tiêu đề; mỗi phần ≤ 4.000 dòng; last=1 ⇒ định dạng, lọc, cố định dòng
+     botMarket {op:'plan', since, off, n}                    — v1.1: MỌI gói Báo Đấu Thầu (THEO DÕI · GÓI THEO CĐT: KHLCNT · TBMT · KQ) từ ngày since
+     botMarket {op:'notify', items:[{key,pic,kind,title,text,url}], dry}
+                                                               — v1.1: báo trước (kế hoạch LCNT / mời thầu ở bệnh viện có nhu cầu) + đổi nhóm khách hàng
+                                                                 ⇒ RH_Notify ⇒ email sáng mmh.notify; mỗi khoá 1 lần (Script Property WTMK_NTF, giữ 120 ngày)
    book: 'surg' (mặc định) — Nha khoa sẽ thêm 'dent' cùng khung.
    ════════════════════════════════════════════════════════════════════ */
 const WTMK = {
-  VER: '1.0',
+  VER: '1.1',
   BOOKS: { surg: { prop: 'WTMK_SURG', name: 'Thị trường thầu · Ngoại khoa & Nhãn khoa (tổng hợp tự động)' } },
   MAX_ROWS: 4000,
   C: { navy: '#2C4A5E', line: '#BCD4E6' }
@@ -91,6 +95,29 @@ function wtmkAction_(p) {
     return wtmkPage_(sh, p);
   }
   if (op === 'write') return wtmkWrite_(p);
+  if (op === 'plan') {   // v1.1: MỌI gói Báo Đấu Thầu (KHLCNT · TBMT · KQ) từ ngày `since` — cả gói bot chưa tải ⇒ kho biết bệnh viện vừa có kế hoạch / mời thầu
+    const sh = wtBook_().getSheetByName(WTD_PKG_SHEET);
+    if (!sh || sh.getLastRow() < 2) return { ok: true, cols: [], rows: [], next: 0 };
+    const since = wtS_(p.since) || '2025-06-01', V = sh.getRange(2, 1, sh.getLastRow() - 1, WTD_PKG_HEAD.length).getValues();
+    const iso = function (v) { const t = v instanceof Date ? Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') : wtS_(v); let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t); if (m) return m[0];
+      m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(t); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; };
+    const all = [];
+    V.forEach(function (r) { const d = iso(r[4]); if (!d || d < since) return; all.push([wtS_(r[1]), wtS_(r[2]), wtS_(r[3]).slice(0, 300), d, wtS_(r[5]), wtS_(r[6]), wtS_(r[7]).slice(0, 200), wtS_(r[8]), wtS_(r[9]), +r[10] || 1, wtS_(r[12]).slice(0, 200), wtS_(r[14])]); });
+    const off = Math.max(0, +p.off || 0), n = Math.min(8000, Math.max(1, +p.n || 5000)), rows = all.slice(off, off + n);
+    return { ok: true, total: all.length, cols: ['type', 'no', 'name', 'date', 'price', 'win', 'winner', 'form', 'prov', 'nPk', 'inv', 'open'], rows: rows, next: off + rows.length < all.length ? off + rows.length : 0 };
+  }
+  if (op === 'notify') {   // v1.1: báo trước / đổi trạng thái do bộ dựng kho tính ⇒ RH_Notify (App "Theo dõi gói thầu") ⇒ email sáng mmh.notify. Mỗi khoá chỉ báo 1 lần.
+    const items = typeof p.items === 'string' ? wtJson_(p.items, []) : (p.items || []), seen = wtJson_(P.getProperty('WTMK_NTF'), {}) || {}, today = wtNow_().slice(0, 10), rows = [];
+    const cut = Utilities.formatDate(new Date(Date.now() - 120 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+    Object.keys(seen).forEach(function (k) { if (seen[k] < cut) delete seen[k]; });
+    items.forEach(function (it) {   // {key, pic, kind, title, text, url}
+      const k = wtS_(it.key); if (!k || seen[k] || !wtS_(it.pic)) return;
+      if (!wtTrue_(p.dry)) { rows.push(wtFeedRow_(wtS_(it.pic), wtS_(it.kind) || 'early', it.title, it.text, wtS_(it.url) || WT.APP_URL)); seen[k] = today; }
+      else rows.push(k);
+    });
+    if (!wtTrue_(p.dry)) { wtFeed_(rows); P.setProperty('WTMK_NTF', JSON.stringify(seen)); }
+    return { ok: true, sent: rows.length, dry: wtTrue_(p.dry) ? rows : undefined, known: Object.keys(seen).length };
+  }
   return { ok: false, error: 'op không hợp lệ' };
 }
 function wtmkPage_(sh, p) {

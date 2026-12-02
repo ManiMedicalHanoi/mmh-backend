@@ -35,7 +35,8 @@ SEC = [  # thứ tự mục trong email
     ('Theo dõi gói thầu', 'Chủ đầu tư bạn đăng ký theo dõi'),
 ]
 KIND = {'auto': 'Hệ thống tự cập nhật', 'result': 'Có kết quả', 'remind': 'Nhắc mốc', 'news': 'Gói mới',
-        'week': 'Tổng hợp tuần', 'new': 'Tin mới', 'digest': 'Gói đã tải'}
+        'week': 'Tổng hợp tuần', 'new': 'Tin mới', 'digest': 'Gói đã tải',
+        'early': 'Báo trước · kế hoạch / mời thầu', 'stage': 'Đổi nhóm khách hàng'}
 
 
 def call(q, tries=3):

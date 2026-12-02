@@ -4,3 +4,4 @@ node_modules/
 ifu/shots/*/png/
 npp-out/
 __pycache__/
+work/

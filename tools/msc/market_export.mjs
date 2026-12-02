@@ -38,6 +38,22 @@ const post = async (b, tries = 4) => {
 };
 const save = (name, obj) => { fs.writeFileSync('work/' + name + '.json', JSON.stringify(obj)); console.log('ghi', name, JSON.stringify(obj).length, 'B'); };
 
+// 0. Đầu vào bộ dựng kho Thị trường thầu (để chạy thử tools/market/build.mjs cục bộ). run.txt có chữ "market" ⇒ chỉ xuất phần này.
+const ONLY_MARKET = /market/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '');
+if (KEY) {
+  const pg = async (b) => { const out = { head: null, rows: [] }; let off = 0, guard = 0;
+    for (;;) { const r = await post(Object.assign({ off, n: 4000 }, b)); if (!r.ok) { out.err = r.error; break; } out.head = out.head || r.head || r.cols; out.rows.push(...(r.rows || [])); if (!(r.next > 0) || ++guard > 100) break; off = r.next; }
+    return out; };
+  save('mk_pkgs', await pg({ action: 'botMarket', op: 'pkgs' }));
+  save('mk_plan', await pg({ action: 'botMarket', op: 'plan', since: '2025-06-01' }));
+  for (const t of ['npp', 'open', 'win', 'oth']) save('mk_bk_' + t, await pg({ action: 'botMarket', op: 'bk', tab: t }));
+  const fu = []; for (let off = 0; off < 3000; off += 80) { const r = await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'fu', days: '400', off: String(off), n: '80' }); if (!r.ok || !r.fu) break; fu.push(...r.fu.rows); if (off + 80 >= r.fu.total) break; }
+  save('mk_fu', fu);
+  save('mk_hh', await pg({ action: 'botSheetRead', tab: 'SP liên quan · Ngoại khoa & Nhãn khoa', cols: '[]', n: 8000 }));
+}
+if (ONLY_MARKET) { save('hv_win', await get('tender-hungvi', { action: 'winMap', from: '202201' })); save('ic_win', await get('tender-icare', { action: 'winMap', from: '202201' }));
+  save('kq', await get('tender-hungvi', { action: 'kqttMap', from: '202201' })); save('crm_surg_cust', await get('crm-surgical', { action: 'customerIndex' }));
+  fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0); }
 // 1. Thầu NPP + KQTT dao toàn quốc (công khai, chỉ đọc)
 save('hv_win', await get('tender-hungvi', { action: 'winMap', from: '202201', fresh: '1' }));
 save('ic_win', await get('tender-icare', { action: 'winMap', from: '202201', fresh: '1' }));

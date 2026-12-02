@@ -31,11 +31,12 @@ function wtwSpecs_(spec) { return wtS_(spec).split(/[;,]/).map(function (x) { re
 function wtwHits_(text, G, KW, byName) {
   const out = [], seen = {}, t = wtS_(text); if (!t) return out;
   const add = function (spec, grp, lv, kw) { const k = spec + '|' + grp + '|' + lv; if (seen[k]) return; seen[k] = 1; out.push({ spec: spec, grp: grp, lv: lv, kw: kw || '' }); };
-  wtqClassify_(t.slice(0, 240), t).forEach(function (c) { const g = G[c] || {}; wtwSpecs_(g.spec).forEach(function (s) { add(s, g.name || c, 'rule', ''); }); });
+  wtqClassify_(t.slice(0, 240), t).forEach(function (c) { if (!wtqFocus_(c)) return; const g = G[c] || {}; wtwSpecs_(g.spec).forEach(function (s) { add(s, g.name || c, 'rule', ''); }); });
   wtqKwHits_(KW, t).forEach(function (k) {
     const codes = wtS_(k.groups).split(/[;,]/).map(function (x) { return x.trim(); }).filter(String);
     const specs = wtwSpecs_(k.spec.join(';'));
-    if (codes.length) codes.forEach(function (c) { const g = G[c] || byName[c] || {}; (wtwSpecs_(g.spec).length ? wtwSpecs_(g.spec) : specs).forEach(function (s) { add(s, g.name || c, 'kw', k.kw); }); });
+    if (codes.length && !codes.some(wtqFocus_)) return;
+    if (codes.length) codes.filter(wtqFocus_).forEach(function (c) { const g = G[c] || byName[c] || {}; (wtwSpecs_(g.spec).length ? wtwSpecs_(g.spec) : specs).forEach(function (s) { add(s, g.name || c, 'kw', k.kw); }); });
     else specs.forEach(function (s) { add(s, '(từ khoá ' + k.kw + ')', 'kw', k.kw); });
   });
   return out;

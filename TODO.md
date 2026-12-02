@@ -53,6 +53,9 @@
 
 ## Thị trường thầu Ngoại khoa & Nhãn khoa (02/12/2026) — sổ bàn giao `docs/thi-truong-thau.md`
 - ✅ Kho v1.1 (PR #550, #551): file "Thị trường thầu · Ngoại khoa & Nhãn khoa", dựng 03:17 mỗi đêm (`market-build.yml`, Training Hub `mkkTick_` dự phòng).
+- ✅ Kho v2.0 (02/12/2026 tối): số lượng chỉ từ kết quả muasamcong, lọc chặt dao / chỉ khâu nhãn khoa (`wtqStrict_`, cả tin / email), mức độ ưu tiên, USD, báo trước kế hoạch LCNT, Đối chiếu NPP (sổ bàn giao mục 10).
+- ⏳ Quy tắc gốc `Tender-Result/rules/kqtt_rules.csv` chưa sửa (lọc chặt đang ở JS: `wtqStrict_`) — nếu chạy lại kqtt_merge.py thì chép cùng luật.
+- ⏳ Bot KHLCNT (`tools/msc/bot.mjs` ▸ `pkgRow`) chỉ giữ gói ĐẦU của bảng "Danh sách gói thầu" — danh sách gói + giá đã có từ Báo Đấu Thầu (op=plan); danh mục theo lô chỉ có trong QĐ phê duyệt KHLCNT (file cần Agent).
 - ⏳ Chờ người dùng: duyệt bảng Hành động đề xuất · cách Sales cập nhật (1 BV × nhóm SP = 1 gói Theo dõi thầu, bước 1–4 + việc tiếp theo + ngày hẹn) · giá MANI → NPP kìm vi phẫu / móc mở vùng bè.
 - Sau khi chốt: Tender Map màn "Thị trường" (biểu đồ 6 nhóm khách hàng theo nhóm SP, doanh số FY68, danh sách ưu tiên + nút Cập nhật) ·
   khoá giai đoạn tự động ở `fuFcSave` + `oppSave` · Follow up by Account khoá theo mã CĐT · kho Nha khoa. Danh sách đầy đủ: mục 8 của sổ bàn giao.

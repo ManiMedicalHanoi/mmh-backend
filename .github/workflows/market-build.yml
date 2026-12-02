@@ -1,9 +1,11 @@
 name: Thị trường thầu — dựng kho (Ngoại khoa & Nhãn khoa)
 # 02/12/2026 (người dùng yêu cầu): tools/market/build.mjs — gom KQTT lịch sử + kết quả bot tải + file thầu NPP + Data xử lý + Thông tin thầu MANI + Theo dõi thầu
+# v2.0 (02/12/2026): số lượng chỉ từ kết quả muasamcong, lọc chặt dao / chỉ khâu nhãn khoa, mức độ ưu tiên, USD, báo trước kế hoạch LCNT ⇒ RH_Notify.
 # ⇒ khoá bệnh viện theo mã định danh chủ đầu tư muasamcong ⇒ ghi file Sheet "Thị trường thầu · Ngoại khoa & Nhãn khoa" (tender-info botMarket). Nguồn chỉ ĐỌC.
 on:
   schedule:
     - cron: '17 20 * * *'   # 03:17 giờ Việt Nam
+    - cron: '47 5 * * *'    # 12:47 giờ Việt Nam (v2.0: kết quả / mời thầu tải buổi sáng vào kho trong ngày)
   workflow_dispatch:
     inputs:
       mode: { description: 'run = ghi file Sheet · dry = chỉ dựng và in tóm tắt', default: 'run', type: choice, options: [run, dry] }
