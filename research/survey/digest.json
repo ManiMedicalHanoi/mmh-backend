@@ -1,0 +1,3703 @@
+{
+ "at": "2026-12-02T01:08:53.817Z",
+ "surveys": [
+  {
+   "id": "",
+   "title": "Phiếu khảo sát workshop JIZAI – BS. Kiều Quốc Thoại · Workshop JIZAI – BS. Kiều Quốc Thoại – TP. Hồ Chí Minh",
+   "grp": "",
+   "prod": "",
+   "n": 13,
+   "last": "",
+   "questions": [
+    {
+     "k": 3,
+     "t": "text",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Theo dõi page MANI Dental",
+     "n": 3,
+     "top": [
+      [
+       "Đã mở page và xác nhận theo dõi (15:31 29/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:24 29/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:25 29/11)",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Đồng ý nhận thông tin từ MMH",
+     "n": 8,
+     "top": [
+      [
+       "Đồng ý",
+       8
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "t": "radio",
+     "sec": "Thực hành nội nha",
+     "grp": "",
+     "q": "Câu 1. Số ca nội nha của Quý bác sĩ trong 1 tháng",
+     "n": 13,
+     "top": [
+      [
+       "Dưới 5 ca",
+       9
+      ],
+      [
+       "10 - 20 ca",
+       2
+      ],
+      [
+       "Trên 20 ca",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 2. Chủ đề mới về điều trị nội nha mà Quý bác sĩ muốn được đào tạo:",
+     "n": 13,
+     "top": [
+      [
+       "Điều trị nội nha lại",
+       5
+      ],
+      [
+       "Kỹ thuật làm sạch và tạo hình ống tủy hiệu quả (trâm tay vs trâm máy)",
+       2
+      ],
+      [
+       "Xử lý các trường hợp phức tạp (ống tủy cong, hẹp, canxi hóa)",
+       2
+      ],
+      [
+       "Quản lý đau trong và sau điều trị nội nha",
+       1
+      ],
+      [
+       "Ứng dụng công nghệ mới (kính hiển vi, CBCT, laser)",
+       1
+      ],
+      [
+       "Điều trị nội nha trẻ em và kỹ thuật bảo tồn tủy",
+       1
+      ],
+      [
+       "Chẩn đoán chính xác bệnh lý tủy và quanh chóp",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 3. Thiết bị hoặc công nghệ nào trong nội nha mà Quý bác sĩ muốn tìm hiểu thêm?",
+     "n": 13,
+     "top": [
+      [
+       "Máy chụp CT Cone Beam 3D",
+       4
+      ],
+      [
+       "Máy laser nội nha",
+       4
+      ],
+      [
+       "Kính hiển vi nha khoa (Dental Operating Microscope)",
+       2
+      ],
+      [
+       "Máy siêu âm làm sạch ống tủy",
+       1
+      ],
+      [
+       "Vật liệu NiTi thế hệ mới",
+       1
+      ],
+      [
+       "Máy nội nha & định vị chóp",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 4. Khó khăn thường gặp nhất của Quý bác sĩ trong điều trị nội nha là?",
+     "n": 13,
+     "top": [
+      [
+       "Xử lý ống tủy cong, hẹp hoặc bị canxi hóa",
+       4
+      ],
+      [
+       "Gãy dụng cụ nội nha trong ống tủy",
+       4
+      ],
+      [
+       "Thời gian điều trị kéo dài, nhiều lần hẹn",
+       2
+      ],
+      [
+       "Chẩn đoán phân biệt các bệnh lý tủy và quanh chóp",
+       1
+      ],
+      [
+       "Định vị ống tủy khó tìm hoặc bị tắc",
+       1
+      ],
+      [
+       "Quản lý đau và sưng sau điều trị",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 5. Nhận xét của Quý bác sĩ về phần LÝ THUYẾT?",
+     "n": 13,
+     "top": [
+      [
+       "Thực tế, dễ hiểu và có thể áp dụng ngay vào lâm sàng",
+       4
+      ],
+      [
+       "Ấn tượng với nội dung, muốn có khóa học chuyên sâu hơn",
+       4
+      ],
+      [
+       "Rất bổ ích, cập nhật kiến thức mới và xu hướng hiện đại",
+       3
+      ],
+      [
+       "Hữu ích, nhưng cần thêm thời gian để hiểu sâu hơn",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 6. Mức độ hài lòng của Quý bác sĩ về phần LÝ THUYẾT?",
+     "n": 13,
+     "top": [
+      [
+       "Rất hài lòng",
+       11
+      ],
+      [
+       "Hài lòng",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 7. Nhận xét của Quý bác sĩ về phần THỰC HÀNH?",
+     "n": 13,
+     "top": [
+      [
+       "Thực tế, dễ hình dung và có thể áp dụng ngay vào lâm sàng",
+       4
+      ],
+      [
+       "Rất bổ ích, giúp nắm vững kỹ thuật một cách trực quan",
+       4
+      ],
+      [
+       "Ấn tượng với phương pháp, muốn có workshop nâng cao",
+       3
+      ],
+      [
+       "Hữu ích, nhưng cần thêm thời gian luyện tập",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 8. Mức độ hài lòng của Quý bác sĩ về phần THỰC HÀNH (Hands-on)?",
+     "n": 12,
+     "top": [
+      [
+       "Rất hài lòng",
+       12
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "t": "radio",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 9. Quý bác sĩ muốn tham gia Workshop / Hội thảo vào thời gian nào?",
+     "n": 13,
+     "top": [
+      [
+       "Cuối tuần (Thứ 7 - Chủ nhật)",
+       11
+      ],
+      [
+       "Ngày trong tuần (Thứ 2 - Thứ 6)",
+       1
+      ],
+      [
+       "Ngày nào cũng được",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "t": "text",
+     "sec": "Đánh giá nội dung worksho",
+     "grp": "",
+     "q": "Câu 10. Ý kiến đóng góp khác của Quý bác sĩ về workshop:",
+     "n": 8,
+     "top": [
+      [
+       "Rất hay",
+       1
+      ],
+      [
+       "Mong Mani tiếp tục tổ chức thêm các chương trình như vậy ạ",
+       1
+      ],
+      [
+       "Rất hữu ichs ạ",
+       1
+      ],
+      [
+       "Cảm ơn Mani chương trình rất hay và bổ ích ạ",
+       1
+      ],
+      [
+       "Không ạ",
+       1
+      ],
+      [
+       "Rất bổ ích",
+       1
+      ],
+      [
+       "Cảm ơn mọi người rất nhiềuuu",
+       1
+      ],
+      [
+       "Tuyệt vời",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Khảo sát dụng cụ phẫu thuật glôcôm và dịch kính – võng mạc · Tập huấn xử trí chấn thương nhãn khoa cấp cứu – Bệnh viện Mắt TP.HCM",
+   "grp": "",
+   "prod": "",
+   "n": 49,
+   "last": "",
+   "questions": [
+    {
+     "k": 3,
+     "t": "text",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Theo dõi page MANI Ophthalmic",
+     "n": 19,
+     "top": [
+      [
+       "Đã mở page và xác nhận theo dõi (14:12 27/11)",
+       2
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:20 27/11)",
+       2
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:37 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:58 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:55 29/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:55 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:07 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (18:55 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:18 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:04 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:33 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:10 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:14 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:17 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:28 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:07 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:56 27/11)",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Đồng ý nhận thông tin từ MMH",
+     "n": 0,
+     "top": []
+    },
+    {
+     "k": 5,
+     "t": "radio",
+     "sec": "Phẫu thuật glôcôm – rạch ",
+     "grp": "",
+     "q": "Câu 1. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca phẫu thuật glôcôm?",
+     "n": 49,
+     "top": [
+      [
+       "Không thực hiện (chuyển sang phần dịch kính – võng mạc)",
+       23
+      ],
+      [
+       "1 – 5 ca",
+       18
+      ],
+      [
+       "6 – 15 ca",
+       4
+      ],
+      [
+       "Trên 30 ca",
+       2
+      ],
+      [
+       "16 – 30 ca",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "Phẫu thuật glôcôm – rạch ",
+     "grp": "",
+     "q": "Câu 2. Trong đó, mỗi tháng có khoảng bao nhiêu ca rạch vùng bè / mở góc từ bên trong?",
+     "n": 26,
+     "top": [
+      [
+       "1 – 5 ca",
+       14
+      ],
+      [
+       "Trên 10 ca",
+       4
+      ],
+      [
+       "Không thực hiện (chuyển sang phần dịch kính – võng mạc)",
+       4
+      ],
+      [
+       "6 – 10 ca",
+       4
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "checkbox",
+     "sec": "Phẫu thuật glôcôm – rạch ",
+     "grp": "",
+     "q": "Câu 3. Dụng cụ Quý bác sĩ đang dùng để rạch vùng bè (có thể chọn nhiều)",
+     "n": 22,
+     "top": [
+      [
+       "Móc mở vùng bè (microhook)",
+       11
+      ],
+      [
+       "Ống thông / chỉ luồn ống Schlemm (GATT)",
+       6
+      ],
+      [
+       "Dao goniotomy",
+       6
+      ],
+      [
+       "Dụng cụ tự chế (vd. kim bẻ cong)",
+       5
+      ],
+      [
+       "Dao hai lưỡi (dual blade)",
+       4
+      ],
+      [
+       "Khác: Bấm mống",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "radio",
+     "sec": "Phẫu thuật glôcôm – rạch ",
+     "grp": "",
+     "q": "Câu 4. Mức giá Quý bác sĩ cho là hợp lý cho 1 móc mở vùng bè",
+     "n": 22,
+     "top": [
+      [
+       "1 – 2 triệu đồng",
+       10
+      ],
+      [
+       "Dưới 1 triệu đồng",
+       8
+      ],
+      [
+       "Trên 2 triệu đồng",
+       4
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "radio",
+     "sec": "Phẫu thuật dịch kính – võ",
+     "grp": "",
+     "q": "Câu 5. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca cắt dịch kính?",
+     "n": 49,
+     "top": [
+      [
+       "Không thực hiện (kết thúc khảo sát)",
+       32
+      ],
+      [
+       "1 – 10 ca",
+       9
+      ],
+      [
+       "Trên 30 ca",
+       7
+      ],
+      [
+       "11 – 30 ca",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "checkbox",
+     "sec": "Phẫu thuật dịch kính – võ",
+     "grp": "",
+     "q": "Câu 6. Tiêu chí quan trọng nhất khi chọn kìm vi phẫu (chọn tối đa 3)",
+     "n": 17,
+     "top": [
+      [
+       "Kẹp chính xác, đầu kìm không lệch khi bóp",
+       7
+      ],
+      [
+       "Dùng được cho mắt trục nhãn cầu dài (cận thị nặng)",
+       5
+      ],
+      [
+       "Lực bóp nhẹ, đỡ mỏi tay",
+       5
+      ],
+      [
+       "Tay cầm vừa tay (mảnh hoặc bản rộng)",
+       4
+      ],
+      [
+       "Thân kìm cứng vững",
+       4
+      ],
+      [
+       "Giá hợp lý",
+       2
+      ],
+      [
+       "Đủ lựa chọn dạng đầu kìm, gauge",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "radio",
+     "sec": "Phẫu thuật dịch kính – võ",
+     "grp": "",
+     "q": "Câu 7. Mức giá Quý bác sĩ cho là hợp lý cho 1 kìm vi phẫu dùng một lần",
+     "n": 17,
+     "top": [
+      [
+       "2 – 3 triệu đồng",
+       11
+      ],
+      [
+       "3 – 4 triệu đồng",
+       4
+      ],
+      [
+       "Trên 4 triệu đồng",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Khảo sát chỉ khâu trong xử trí chấn thương nhãn khoa cấp cứu · Tập huấn xử trí chấn thương nhãn khoa cấp cứu – Bệnh viện Mắt TP.HCM",
+   "grp": "",
+   "prod": "",
+   "n": 79,
+   "last": "",
+   "questions": [
+    {
+     "k": 3,
+     "t": "text",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Theo dõi page MANI Ophthalmic",
+     "n": 20,
+     "top": [
+      [
+       "Xác nhận đã theo dõi từ trước",
+       3
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (07:58 29/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:32 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:08 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:38 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:10 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:12 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:55 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:24 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:05 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (18:14 28/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:59 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:06 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:03 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:21 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:27 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:05 27/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (15:31 29/11)",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Đồng ý nhận thông tin từ MMH",
+     "n": 0,
+     "top": []
+    },
+    {
+     "k": 5,
+     "t": "radio",
+     "sec": "Khâu vết thương giác mạc ",
+     "grp": "",
+     "q": "Câu 1. Mỗi tháng Quý bác sĩ khâu khoảng bao nhiêu ca vết thương giác mạc – củng mạc?",
+     "n": 79,
+     "top": [
+      [
+       "Dưới 3 ca",
+       45
+      ],
+      [
+       "3 – 10 ca",
+       21
+      ],
+      [
+       "Trên 10 ca",
+       13
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "Khâu vết thương giác mạc ",
+     "grp": "",
+     "q": "Câu 2. Loại chỉ Quý bác sĩ dùng nhiều nhất khi khâu giác mạc",
+     "n": 79,
+     "top": [
+      [
+       "Nylon 10-0",
+       64
+      ],
+      [
+       "Nylon 9-0",
+       12
+      ],
+      [
+       "Khác: Không nhớ",
+       1
+      ],
+      [
+       "Khác: Nylon 8-0",
+       1
+      ],
+      [
+       "Khác: 7,8",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "checkbox",
+     "sec": "Khâu vết thương giác mạc ",
+     "grp": "",
+     "q": "Câu 3. Loại chỉ Quý bác sĩ thường dùng khi khâu củng mạc (có thể chọn nhiều)",
+     "n": 79,
+     "top": [
+      [
+       "Chỉ tự tiêu (PGA) 7-0 / 8-0",
+       32
+      ],
+      [
+       "Nylon 8-0",
+       28
+      ],
+      [
+       "Nylon 9-0",
+       20
+      ],
+      [
+       "Chỉ lụa 7-0 / 8-0",
+       12
+      ],
+      [
+       "Khác: Không nhớ",
+       1
+      ],
+      [
+       "Khác: Nylon 10/0",
+       1
+      ],
+      [
+       "Khác: Nylon 10",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "radio",
+     "sec": "Phẫu thuật tạo hình thẩm ",
+     "grp": "",
+     "q": "Câu 4. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca phẫu thuật tạo hình thẩm mỹ mắt ",
+     "n": 79,
+     "top": [
+      [
+       "Dưới 5 ca",
+       59
+      ],
+      [
+       "5 – 15 ca",
+       14
+      ],
+      [
+       "16 – 30 ca",
+       4
+      ],
+      [
+       "Trên 30 ca",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "checkbox",
+     "sec": "Phẫu thuật tạo hình thẩm ",
+     "grp": "",
+     "q": "Câu 5. Loại chỉ Quý bác sĩ thường dùng khi khâu da mi (có thể chọn nhiều)",
+     "n": 79,
+     "top": [
+      [
+       "Nylon 7-0",
+       46
+      ],
+      [
+       "Nylon 6-0",
+       27
+      ],
+      [
+       "Polypropylene 6-0 / 7-0",
+       10
+      ],
+      [
+       "Chỉ tự tiêu (PGA)",
+       9
+      ],
+      [
+       "Chỉ lụa",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "checkbox",
+     "sec": "Kiểu kim và tiêu chí lựa ",
+     "grp": "",
+     "q": "Câu 6. Kiểu kim Quý bác sĩ thường dùng khi khâu vết thương nhãn cầu và mi mắt (có thể chọn",
+     "n": 79,
+     "top": [
+      [
+       "Kim tam giác (cutting)",
+       35
+      ],
+      [
+       "Kim hình thang (spatula)",
+       25
+      ],
+      [
+       "Tùy loại chỉ có sẵn tại khoa",
+       12
+      ],
+      [
+       "Kim tròn (taper point)",
+       11
+      ],
+      [
+       "Kim tam giác ngược (reverse cutting)",
+       8
+      ],
+      [
+       "Kim chích (lancet)",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "checkbox",
+     "sec": "Kiểu kim và tiêu chí lựa ",
+     "grp": "",
+     "q": "Câu 7. Tiêu chí quan trọng nhất khi Quý bác sĩ chọn chỉ khâu cho ca chấn thương cấp cứu (c",
+     "n": 79,
+     "top": [
+      [
+       "Kim sắc, xuyên mô êm, ít làm rách mép vết thương",
+       64
+      ],
+      [
+       "Chỉ chắc, không đứt khi thắt",
+       26
+      ],
+      [
+       "Ít phản ứng mô, sẹo mi đẹp",
+       18
+      ],
+      [
+       "Kim cứng, không cong khi khâu",
+       16
+      ],
+      [
+       "Giá hợp lý",
+       10
+      ],
+      [
+       "Có trong danh mục thầu của bệnh viện",
+       5
+      ],
+      [
+       "Khoa luôn có sẵn đủ cỡ chỉ, kiểu kim",
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Khảo sát tiêu chí lựa chọn và sử dụng trâm máy nội nha · Hội thảo JIZAI – BS. Nguyễn Tuấn Anh – Ninh Bình",
+   "grp": "",
+   "prod": "",
+   "n": 79,
+   "last": "",
+   "questions": [
+    {
+     "k": 3,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Chuyên khoa chính",
+     "n": 79,
+     "top": [
+      [
+       "Nha khoa tổng quát",
+       45
+      ],
+      [
+       "Nội nha",
+       24
+      ],
+      [
+       "Khác",
+       9
+      ],
+      [
+       "Phục hình",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Loại cơ sở",
+     "n": 79,
+     "top": [
+      [
+       "Phòng khám / chuỗi nha khoa tư nhân",
+       62
+      ],
+      [
+       "Bệnh viện công",
+       15
+      ],
+      [
+       "Trường / viện",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "t": "text",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Theo dõi page MANI Dental",
+     "n": 39,
+     "top": [
+      [
+       "Đã mở page và xác nhận theo dõi (10:24 25/11)",
+       3
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:32 25/11)",
+       3
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:36 25/11)",
+       3
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (07:31 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (08:03 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (11:47 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (11:50 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:25 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (23:56 26/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:27 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:33 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:28 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:30 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (11:46 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:35 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:41 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:42 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:35 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:40 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:45 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (12:28 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (12:29 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (12:35 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:00 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:19 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:15 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:13 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:12 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:11 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:17 25/11)",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Đồng ý nhận thông tin từ MMH",
+     "n": 46,
+     "top": [
+      [
+       "Đồng ý",
+       46
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "radio",
+     "sec": "Thực hành hiện tại",
+     "grp": "",
+     "q": "Câu 1. Mỗi tháng Quý bác sĩ điều trị tủy khoảng bao nhiêu răng?",
+     "n": 79,
+     "top": [
+      [
+       "10 – 30 răng",
+       47
+      ],
+      [
+       "Trên 60 răng",
+       12
+      ],
+      [
+       "Dưới 10 răng",
+       11
+      ],
+      [
+       "31 – 60 răng",
+       9
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "radio",
+     "sec": "Thực hành hiện tại",
+     "grp": "",
+     "q": "Câu 2. Quý bác sĩ có dùng trâm máy NiTi để tạo hình ống tủy không?",
+     "n": 79,
+     "top": [
+      [
+       "Dùng cho hầu hết các ca",
+       58
+      ],
+      [
+       "Dùng cho một số ca",
+       14
+      ],
+      [
+       "Chưa dùng, chỉ dùng trâm tay (chuyển sang Phần C)",
+       7
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "checkbox",
+     "sec": "Trâm máy đang dùng",
+     "grp": "",
+     "q": "Câu 3. Hệ thống trâm máy Quý bác sĩ đang dùng? (có thể chọn nhiều)",
+     "n": 72,
+     "top": [
+      [
+       "ProTaper Gold / ProTaper Next (Dentsply Sirona)",
+       43
+      ],
+      [
+       "JIZAI (MANI)",
+       26
+      ],
+      [
+       "WaveOne Gold (Dentsply Sirona)",
+       8
+      ],
+      [
+       "HyFlex (Coltene)",
+       7
+      ],
+      [
+       "Reciproc (VDW)",
+       5
+      ],
+      [
+       "Trâm không rõ hãng",
+       3
+      ],
+      [
+       "Khác: Neoflix",
+       1
+      ],
+      [
+       "Khác: I’m",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "radio",
+     "sec": "Trâm máy đang dùng",
+     "grp": "",
+     "q": "Câu 4. Chuyển động máy nội nha Quý bác sĩ dùng chủ yếu",
+     "n": 72,
+     "top": [
+      [
+       "Cả hai",
+       34
+      ],
+      [
+       "Xoay liên tục",
+       23
+      ],
+      [
+       "Chuyển động qua lại (reciprocating)",
+       15
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "radio",
+     "sec": "Trâm máy đang dùng",
+     "grp": "",
+     "q": "Câu 5. Một bộ trâm máy Quý bác sĩ thường dùng cho bao nhiêu răng?",
+     "n": 72,
+     "top": [
+      [
+       "2 – 3 răng",
+       34
+      ],
+      [
+       "4 – 6 răng",
+       25
+      ],
+      [
+       "1 răng (dùng 1 lần)",
+       8
+      ],
+      [
+       "Đến khi thấy trâm biến dạng",
+       5
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "t": "checkbox",
+     "sec": "Trâm máy đang dùng",
+     "grp": "",
+     "q": "Câu 6. Khó khăn Quý bác sĩ hay gặp khi dùng trâm máy? (chọn tối đa 3)",
+     "n": 72,
+     "top": [
+      [
+       "Ống tủy cong, vôi hoá khó đi",
+       50
+      ],
+      [
+       "Gãy trâm",
+       32
+      ],
+      [
+       "Chi phí mỗi ca cao",
+       16
+      ],
+      [
+       "Chuyển dịch ống tủy (lệch trục)",
+       14
+      ],
+      [
+       "Cài đặt tốc độ, lực xoắn phức tạp",
+       8
+      ],
+      [
+       "Bộ trâm nhiều cây, khó nhớ trình tự",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "t": "scale",
+     "sec": "Trâm máy đang dùng",
+     "grp": "",
+     "q": "Câu 7. Mức hài lòng của Quý bác sĩ với hệ thống trâm máy đang dùng",
+     "n": 72,
+     "top": [
+      [
+       "5",
+       43
+      ],
+      [
+       "4",
+       21
+      ],
+      [
+       "3",
+       7
+      ],
+      [
+       "1",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "t": "checkbox",
+     "sec": "Lý do chưa dùng trâm máy",
+     "grp": "",
+     "q": "Câu 8. Lý do Quý bác sĩ chưa dùng trâm máy NiTi? (có thể chọn nhiều)",
+     "n": 7,
+     "top": [
+      [
+       "Chi phí trâm và máy nội nha",
+       3
+      ],
+      [
+       "Lo gãy trâm",
+       3
+      ],
+      [
+       "Chưa được đào tạo, hướng dẫn",
+       2
+      ],
+      [
+       "Cơ sở chưa có máy nội nha",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 15,
+     "t": "grid",
+     "sec": "Tiêu chí chọn trâm máy",
+     "grp": "",
+     "q": "Câu 9. Mức độ quan trọng của từng tiêu chí khi chọn trâm máy",
+     "n": 79,
+     "top": [
+      [
+       "Kháng mỏi, ít gãy>Rất quan trọng",
+       55
+      ],
+      [
+       "Định tâm, giữ đúng giải phẫu ố>Rất quan trọng",
+       45
+      ],
+      [
+       "Ít trâm trong một bộ>Quan trọng",
+       44
+      ],
+      [
+       "Uốn cong trước được cho ống tủ>Rất quan trọng",
+       42
+      ],
+      [
+       "Hiệu quả cắt>Rất quan trọng",
+       40
+      ],
+      [
+       "Có đào tạo, hỗ trợ kỹ thuật>Quan trọng",
+       40
+      ],
+      [
+       "Giá, số lần dùng lại>Rất quan trọng",
+       38
+      ],
+      [
+       "Hiệu quả cắt>Quan trọng",
+       38
+      ],
+      [
+       "Uốn cong trước được cho ống tủ>Quan trọng",
+       37
+      ],
+      [
+       "Giá, số lần dùng lại>Quan trọng",
+       37
+      ],
+      [
+       "Có đào tạo, hỗ trợ kỹ thuật>Rất quan trọng",
+       37
+      ],
+      [
+       "Định tâm, giữ đúng giải phẫu ố>Quan trọng",
+       33
+      ],
+      [
+       "Ít trâm trong một bộ>Rất quan trọng",
+       31
+      ],
+      [
+       "Kháng mỏi, ít gãy>Quan trọng",
+       23
+      ],
+      [
+       "Giá, số lần dùng lại>Ít quan trọng",
+       4
+      ],
+      [
+       "Ít trâm trong một bộ>Ít quan trọng",
+       4
+      ],
+      [
+       "Có đào tạo, hỗ trợ kỹ thuật>Ít quan trọng",
+       2
+      ],
+      [
+       "Hiệu quả cắt>Ít quan trọng",
+       1
+      ],
+      [
+       "Kháng mỏi, ít gãy>Ít quan trọng",
+       1
+      ],
+      [
+       "Định tâm, giữ đúng giải phẫu ố>Ít quan trọng",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 16,
+     "t": "radio",
+     "sec": "Tiêu chí chọn trâm máy",
+     "grp": "",
+     "q": "Câu 10. Khi cân nhắc đổi sang hệ thống trâm máy mới, điều gì thuyết phục Quý bác sĩ nhất?",
+     "n": 79,
+     "top": [
+      [
+       "Được dùng thử trực tiếp",
+       43
+      ],
+      [
+       "Nghiên cứu, dữ liệu lâm sàng",
+       14
+      ],
+      [
+       "Đồng nghiệp, chuyên gia giới thiệu",
+       12
+      ],
+      [
+       "Hội thảo, khoá thực hành",
+       8
+      ],
+      [
+       "Tư vấn của nhà phân phối",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 17,
+     "t": "text",
+     "sec": "Tiêu chí chọn trâm máy",
+     "grp": "",
+     "q": "Câu 11. Góp ý khác của Quý bác sĩ (không bắt buộc)",
+     "n": 5,
+     "top": [
+      [
+       "- ứng dụng điều trị ống tuỷ cong",
+       1
+      ],
+      [
+       "Đào tạo nội nha",
+       1
+      ],
+      [
+       "Giảm giá",
+       1
+      ],
+      [
+       "Ân tư vân",
+       1
+      ],
+      [
+       "Không",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Khảo sát mũi khoan dùng trong phẫu thuật nhổ răng khôn · Hội thảo JIZAI – BS. Nguyễn Tuấn Anh – Ninh Bình",
+   "grp": "",
+   "prod": "",
+   "n": 64,
+   "last": "",
+   "questions": [
+    {
+     "k": 3,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Chuyên khoa chính",
+     "n": 64,
+     "top": [
+      [
+       "Nha khoa tổng quát",
+       39
+      ],
+      [
+       "Phẫu thuật miệng – hàm mặt",
+       13
+      ],
+      [
+       "Khác",
+       7
+      ],
+      [
+       "Implant",
+       5
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Loại cơ sở",
+     "n": 64,
+     "top": [
+      [
+       "Phòng khám / chuỗi nha khoa tư nhân",
+       53
+      ],
+      [
+       "Bệnh viện công",
+       10
+      ],
+      [
+       "Trường / viện",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "t": "text",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Theo dõi page MANI Dental",
+     "n": 30,
+     "top": [
+      [
+       "Đã mở page và xác nhận theo dõi (10:29 25/11)",
+       3
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (08:12 25/11)",
+       2
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:34 25/11)",
+       2
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:39 25/11)",
+       2
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:27 25/11)",
+       2
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (11:13 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:30 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:06 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (11:52 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:48 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:41 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:35 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:33 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (10:37 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (12:24 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (12:28 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:08 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (14:18 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:36 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:07 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:18 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (19:14 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (13:37 25/11)",
+       1
+      ],
+      [
+       "Đã mở page và xác nhận theo dõi (16:54 25/11)",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "Thông tin chung",
+     "grp": "",
+     "q": "Đồng ý nhận thông tin từ MMH",
+     "n": 42,
+     "top": [
+      [
+       "Đồng ý",
+       42
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "radio",
+     "sec": "Thực hành hiện tại",
+     "grp": "",
+     "q": "Câu 1. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca nhổ răng khôn có phẫu thuật?",
+     "n": 64,
+     "top": [
+      [
+       "6 – 15 ca",
+       22
+      ],
+      [
+       "Trên 30 ca",
+       16
+      ],
+      [
+       "1 – 5 ca",
+       15
+      ],
+      [
+       "16 – 30 ca",
+       9
+      ],
+      [
+       "Không thực hiện (chuyển sang phần cuối)",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "radio",
+     "sec": "Thực hành hiện tại (tiếp)",
+     "grp": "",
+     "q": "Câu 2. Trong các ca đó, tỷ lệ ca cần chia cắt răng (sectioning) khoảng bao nhiêu?",
+     "n": 62,
+     "top": [
+      [
+       "25 – 50%",
+       28
+      ],
+      [
+       "50 – 75%",
+       18
+      ],
+      [
+       "Dưới 25%",
+       9
+      ],
+      [
+       "Trên 75%",
+       7
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "checkbox",
+     "sec": "Thực hành hiện tại (tiếp)",
+     "grp": "",
+     "q": "Câu 3. Quý bác sĩ thường chia cắt răng / mở xương bằng dụng cụ nào? (có thể chọn nhiều)",
+     "n": 62,
+     "top": [
+      [
+       "Tay khoan nhanh (turbine, chuôi FG)",
+       41
+      ],
+      [
+       "Máy siêu âm (piezo)",
+       25
+      ],
+      [
+       "Tay khoan chậm khuỷu (CA) hoặc tay khoan thẳng",
+       22
+      ],
+      [
+       "Tay khoan phẫu thuật chuyên dụng",
+       13
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "checkbox",
+     "sec": "Thực hành hiện tại (tiếp)",
+     "grp": "",
+     "q": "Câu 4. Loại mũi khoan Quý bác sĩ hay dùng để cắt răng? (có thể chọn nhiều)",
+     "n": 62,
+     "top": [
+      [
+       "Mũi kim cương",
+       27
+      ],
+      [
+       "Mũi carbide dài kiểu Zekrya",
+       26
+      ],
+      [
+       "Mũi carbide rãnh thẳng / thuôn (chuôi FG)",
+       21
+      ],
+      [
+       "Mũi carbide tròn",
+       10
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "checkbox",
+     "sec": "Thực hành hiện tại (tiếp)",
+     "grp": "",
+     "q": "Câu 5. Mũi cắt răng Quý bác sĩ đang dùng là của hãng nào? (có thể chọn nhiều)",
+     "n": 62,
+     "top": [
+      [
+       "MANI",
+       36
+      ],
+      [
+       "Dentsply Sirona",
+       23
+      ],
+      [
+       "Không rõ hãng",
+       7
+      ],
+      [
+       "Komet",
+       4
+      ],
+      [
+       "NTI",
+       4
+      ],
+      [
+       "Meisinger",
+       3
+      ],
+      [
+       "Khác: Tungsten",
+       1
+      ],
+      [
+       "Jota",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "t": "checkbox",
+     "sec": "Khó khăn và tiêu chí chọn",
+     "grp": "",
+     "q": "Câu 6. Khó khăn Quý bác sĩ hay gặp khi chia cắt răng khôn? (chọn tối đa 3)",
+     "n": 62,
+     "top": [
+      [
+       "Mũi nhanh cùn",
+       21
+      ],
+      [
+       "Gãy mũi",
+       21
+      ],
+      [
+       "Mũi rung, khó kiểm soát",
+       21
+      ],
+      [
+       "Cắt chậm, mất nhiều thời gian",
+       11
+      ],
+      [
+       "Sinh nhiệt, lấy xương nhiều",
+       11
+      ],
+      [
+       "Vướng, tổn thương mô mềm (má, lưỡi)",
+       10
+      ],
+      [
+       "Lo ngại gần ống răng dưới, thần kinh lưỡi",
+       10
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "t": "grid",
+     "sec": "Khó khăn và tiêu chí chọn",
+     "grp": "",
+     "q": "Câu 7. Mức độ quan trọng của từng tiêu chí khi chọn mũi cắt răng",
+     "n": 62,
+     "top": [
+      [
+       "Độ bền, ít gãy>Rất quan trọng",
+       48
+      ],
+      [
+       "An toàn cho mô mềm>Rất quan trọng",
+       46
+      ],
+      [
+       "Phù hợp tay khoan đang dùng>Rất quan trọng",
+       43
+      ],
+      [
+       "Ít rung>Rất quan trọng",
+       41
+      ],
+      [
+       "Cắt nhanh, hiệu quả>Rất quan trọng",
+       40
+      ],
+      [
+       "Giá, số mũi mỗi hộp>Rất quan trọng",
+       36
+      ],
+      [
+       "Ít rung>Quan trọng",
+       21
+      ],
+      [
+       "Cắt nhanh, hiệu quả>Quan trọng",
+       21
+      ],
+      [
+       "Giá, số mũi mỗi hộp>Quan trọng",
+       19
+      ],
+      [
+       "Phù hợp tay khoan đang dùng>Quan trọng",
+       18
+      ],
+      [
+       "An toàn cho mô mềm>Quan trọng",
+       14
+      ],
+      [
+       "Độ bền, ít gãy>Quan trọng",
+       12
+      ],
+      [
+       "Giá, số mũi mỗi hộp>Ít quan trọng",
+       7
+      ],
+      [
+       "An toàn cho mô mềm>Ít quan trọng",
+       2
+      ],
+      [
+       "Độ bền, ít gãy>Ít quan trọng",
+       2
+      ],
+      [
+       "Phù hợp tay khoan đang dùng>Ít quan trọng",
+       1
+      ],
+      [
+       "Cắt nhanh, hiệu quả>Ít quan trọng",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "t": "radio",
+     "sec": "Khó khăn và tiêu chí chọn",
+     "grp": "",
+     "q": "Câu 8. Quý bác sĩ thích chiều dài phần làm việc của mũi cắt răng như thế nào?",
+     "n": 62,
+     "top": [
+      [
+       "Dài (khoảng 11 mm) — cắt được sâu",
+       25
+      ],
+      [
+       "Tuỳ từng ca",
+       22
+      ],
+      [
+       "Ngắn (khoảng 6 mm) — dễ kiểm soát, ít vướng mô mềm",
+       14
+      ],
+      [
+       "Chưa để ý",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 15,
+     "t": "scale",
+     "sec": "Khó khăn và tiêu chí chọn",
+     "grp": "",
+     "q": "Câu 9. Mức hài lòng của Quý bác sĩ với mũi cắt răng đang dùng",
+     "n": 62,
+     "top": [
+      [
+       "5",
+       37
+      ],
+      [
+       "4",
+       18
+      ],
+      [
+       "3",
+       6
+      ],
+      [
+       "2",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 16,
+     "t": "text",
+     "sec": "Góp ý",
+     "grp": "",
+     "q": "Câu 10. Góp ý khác của Quý bác sĩ (không bắt buộc)",
+     "n": 10,
+     "top": [
+      [
+       "Không",
+       3
+      ],
+      [
+       "Tốt a",
+       1
+      ],
+      [
+       "mũi ea13 dùng ok",
+       1
+      ],
+      [
+       "Khong",
+       1
+      ],
+      [
+       ".",
+       1
+      ],
+      [
+       "Giá thành tốt hơn",
+       1
+      ],
+      [
+       "Q",
+       1
+      ],
+      [
+       "Nsnvks",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Khảo sát nhu cầu & thói quen phẫu thuật Glôcôm và Dịch kính – Võng mạc",
+   "grp": "",
+   "prod": "",
+   "n": 42,
+   "last": "",
+   "questions": [
+    {
+     "k": 0,
+     "t": "checkbox",
+     "sec": "QUYỀN RIÊNG TƯ VÀ BẢO VỆ ",
+     "grp": "",
+     "q": "Xác nhận đồng ý xử lý dữ liệu cá nhân",
+     "n": 42,
+     "top": [
+      [
+       "Tôi đã đọc và đồng ý cho MMH xử lý dữ liệu cá nhân cho các mục đích nê",
+       42
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "t": "checkbox",
+     "sec": "PHẦN A. THÔNG TIN CHUYÊN ",
+     "grp": "",
+     "q": "Câu 1. Lĩnh vực phẫu thuật chính của Quý bác sĩ (có thể chọn nhiều)",
+     "n": 42,
+     "top": [
+      [
+       "Đục thủy tinh thể (Phaco) / bán phần trước",
+       29
+      ],
+      [
+       "Glôcôm",
+       14
+      ],
+      [
+       "Giác mạc",
+       11
+      ],
+      [
+       "Dịch kính – võng mạc",
+       5
+      ],
+      [
+       "",
+       2
+      ],
+      [
+       "Nhãn nhi – lác",
+       2
+      ],
+      [
+       "Dược",
+       1
+      ],
+      [
+       "Mong quam",
+       1
+      ],
+      [
+       "Khám",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "t": "radio",
+     "sec": "PHẦN A. THÔNG TIN CHUYÊN ",
+     "grp": "",
+     "q": "Câu 2. Số năm Quý bác sĩ trực tiếp phẫu thuật nhãn khoa",
+     "n": 42,
+     "top": [
+      [
+       "5 – 10 năm",
+       19
+      ],
+      [
+       "Dưới 5 năm",
+       12
+      ],
+      [
+       "11 – 20 năm",
+       7
+      ],
+      [
+       "Trên 20 năm",
+       4
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "PHẦN B. PHẪU THUẬT GLÔCÔM",
+     "grp": "",
+     "q": "Câu 3. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca phẫu thuật glôcôm?",
+     "n": 42,
+     "top": [
+      [
+       "1 – 5 ca",
+       13
+      ],
+      [
+       "6 – 15 ca",
+       13
+      ],
+      [
+       "Không thực hiện",
+       8
+      ],
+      [
+       "Trên 30 ca",
+       5
+      ],
+      [
+       "16 – 30 ca",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "radio",
+     "sec": "PHẦN B. PHẪU THUẬT GLÔCÔM",
+     "grp": "",
+     "q": "Câu 4. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca rạch vùng bè / mở góc từ tr",
+     "n": 34,
+     "top": [
+      [
+       "1 – 5 ca",
+       16
+      ],
+      [
+       "Chưa thực hiện",
+       9
+      ],
+      [
+       "Trên 10 ca",
+       5
+      ],
+      [
+       "6 – 10 ca",
+       4
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "checkbox",
+     "sec": "PHẦN B. RẠCH VÙNG BÈ",
+     "grp": "",
+     "q": "Câu 5. Dụng cụ Quý bác sĩ đang dùng để rạch vùng bè (có thể chọn nhiều)",
+     "n": 25,
+     "top": [
+      [
+       "Dao goniotomy",
+       14
+      ],
+      [
+       "Móc vi phẫu Tanito (Tanito Microhook)",
+       9
+      ],
+      [
+       "Kahook Dual Blade (KDB / KDB GLIDE)",
+       5
+      ],
+      [
+       "",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "checkbox",
+     "sec": "PHẦN B. RẠCH VÙNG BÈ",
+     "grp": "",
+     "q": "Câu 6. Quý bác sĩ dùng dụng cụ trên trong loại ca nào? (có thể chọn nhiều)",
+     "n": 25,
+     "top": [
+      [
+       "Rạch vùng bè đơn thuần",
+       15
+      ],
+      [
+       "Phối hợp mổ Phaco và glôcôm",
+       15
+      ],
+      [
+       "",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "grid",
+     "sec": "PHẦN B. RẠCH VÙNG BÈ",
+     "grp": "",
+     "q": "Câu 7. Đánh giá của Quý bác sĩ về dụng cụ rạch vùng bè đang dùng",
+     "n": 25,
+     "top": [
+      [
+       "Hình dạng đầu móc / đầu dao>Tốt",
+       20
+      ],
+      [
+       "Dễ đưa qua cổng bên>Tốt",
+       18
+      ],
+      [
+       "Tay cầm chắc, không trơn>Tốt",
+       17
+      ],
+      [
+       "Rạch được dải vùng bè đủ rộng>Tốt",
+       16
+      ],
+      [
+       "Ổn định khi thao tác>Tốt",
+       16
+      ],
+      [
+       "Rạch được dải vùng bè đủ rộng>Trung bình",
+       9
+      ],
+      [
+       "Ổn định khi thao tác>Trung bình",
+       9
+      ],
+      [
+       "Tay cầm chắc, không trơn>Trung bình",
+       8
+      ],
+      [
+       "Dễ đưa qua cổng bên>Trung bình",
+       7
+      ],
+      [
+       "Hình dạng đầu móc / đầu dao>Trung bình",
+       5
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "radio",
+     "sec": "PHẦN B. RẠCH VÙNG BÈ",
+     "grp": "",
+     "q": "Câu 8. Mức chảy máu tiền phòng thường gặp sau rạch vùng bè với dụng cụ đang dùng",
+     "n": 25,
+     "top": [
+      [
+       "Không chảy máu",
+       11
+      ],
+      [
+       "Nhẹ",
+       10
+      ],
+      [
+       "Trung bình trở lên",
+       4
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "t": "checkbox",
+     "sec": "PHẦN B. RẠCH VÙNG BÈ",
+     "grp": "",
+     "q": "Câu 9. Yếu tố quan trọng nhất khi chọn dụng cụ rạch vùng bè (chọn tối đa 3)",
+     "n": 25,
+     "top": [
+      [
+       "Hình dạng đầu móc",
+       12
+      ],
+      [
+       "Ít chảy máu tiền phòng",
+       8
+      ],
+      [
+       "Dễ đưa qua cổng bên (~1 mm)",
+       6
+      ],
+      [
+       "Ổn định khi thao tác",
+       6
+      ],
+      [
+       "Rạch được dải vùng bè đủ rộng",
+       5
+      ],
+      [
+       "Tay cầm chắc, không trơn",
+       4
+      ],
+      [
+       "Chi phí hợp lý",
+       3
+      ],
+      [
+       "Có dữ liệu lâm sàng",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "t": "radio",
+     "sec": "PHẦN B. RẠCH VÙNG BÈ",
+     "grp": "",
+     "q": "Câu 10. Trong 12 tháng tới, số ca rạch vùng bè tại cơ sở của Quý bác sĩ dự kiến sẽ",
+     "n": 25,
+     "top": [
+      [
+       "Tăng",
+       19
+      ],
+      [
+       "Giữ nguyên",
+       5
+      ],
+      [
+       "Chưa xác định",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "t": "radio",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 11. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca cắt dịch kính (PPV)?",
+     "n": 42,
+     "top": [
+      [
+       "Không thực hiện",
+       17
+      ],
+      [
+       "1 – 10 ca",
+       14
+      ],
+      [
+       "11 – 30 ca",
+       8
+      ],
+      [
+       "Trên 60 ca",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 15,
+     "t": "radio",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 12. Cỡ dụng cụ (gauge) Quý bác sĩ dùng nhiều nhất khi cắt dịch kính (trocar, kìm vi ph",
+     "n": 25,
+     "top": [
+      [
+       "20G",
+       17
+      ],
+      [
+       "23G",
+       4
+      ],
+      [
+       "25G",
+       3
+      ],
+      [
+       "27G",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 16,
+     "t": "checkbox",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 13. Thao tác Quý bác sĩ thường dùng kìm vi phẫu (có thể chọn nhiều)",
+     "n": 25,
+     "top": [
+      [
+       "Bóc màng giới hạn trong (ILM peeling)",
+       11
+      ],
+      [
+       "Bóc màng trước võng mạc (ERM)",
+       7
+      ],
+      [
+       "Bóc màng tăng sinh (PVR, võng mạc đái tháo đường)",
+       5
+      ],
+      [
+       "Gắp dị vật nội nhãn",
+       5
+      ],
+      [
+       "Không",
+       1
+      ],
+      [
+       "",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 17,
+     "t": "checkbox",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 14. Kìm vi phẫu dịch kính – võng mạc Quý bác sĩ đang sử dụng (có thể chọn nhiều)",
+     "n": 25,
+     "top": [
+      [
+       "Alcon (Grieshaber)",
+       9
+      ],
+      [
+       "ZEISS (DORC)",
+       9
+      ],
+      [
+       "MANI",
+       7
+      ],
+      [
+       "Katalyst",
+       4
+      ],
+      [
+       "Dùng theo bộ có sẵn của bệnh viện, không rõ hãng",
+       2
+      ],
+      [
+       "",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 18,
+     "t": "radio",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 15. Quý bác sĩ thường dùng kìm vi phẫu dùng một lần hay tái sử dụng?",
+     "n": 25,
+     "top": [
+      [
+       "Dùng một lần",
+       14
+      ],
+      [
+       "Cả hai",
+       8
+      ],
+      [
+       "Tái sử dụng",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 19,
+     "t": "checkbox",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 16. Dạng đầu kìm Quý bác sĩ hay dùng (có thể chọn nhiều)",
+     "n": 25,
+     "top": [
+      [
+       "Dạng tròn (Round / Max Grip)",
+       14
+      ],
+      [
+       "Đầu có vân bám",
+       6
+      ],
+      [
+       "Dạng vuông (Square)",
+       5
+      ],
+      [
+       "Dạng ILM / Eckardt",
+       3
+      ],
+      [
+       "",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 20,
+     "t": "checkbox",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 17. Vấn đề Quý bác sĩ thường gặp với kìm vi phẫu hiện tại (có thể chọn nhiều)",
+     "n": 25,
+     "top": [
+      [
+       "Đầu kìm lệch khỏi vị trí khi bóp, khó kẹp đúng điểm",
+       9
+      ],
+      [
+       "Thân kìm mềm, cong khi thao tác (nhất là 27G)",
+       9
+      ],
+      [
+       "Thân kìm không đủ dài cho mắt trục nhãn cầu dài (> 30 mm)",
+       4
+      ],
+      [
+       "Đầu kìm nhanh mòn, kém bền (loại tái sử dụng)",
+       3
+      ],
+      [
+       "Chưa gặp vấn đề đáng kể",
+       3
+      ],
+      [
+       "Tay cầm to hoặc trơn, khó cầm",
+       2
+      ],
+      [
+       "Giá thành cao",
+       2
+      ],
+      [
+       "Lực bóp nặng, mỏi tay / run tay",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 21,
+     "t": "checkbox",
+     "sec": "PHẦN C. PHẪU THUẬT DỊCH K",
+     "grp": "",
+     "q": "Câu 18. Tiêu chí quan trọng nhất khi chọn kìm vi phẫu (chọn tối đa 3)",
+     "n": 25,
+     "top": [
+      [
+       "Kìm chính xác, đầu kìm không lệch khi đóng",
+       18
+      ],
+      [
+       "Tay cầm vừa tay",
+       7
+      ],
+      [
+       "Dùng được cho mắt trục nhãn cầu dài",
+       5
+      ],
+      [
+       "Lực bóp nhẹ, giảm mỏi tay",
+       3
+      ],
+      [
+       "Giá thành hợp lý",
+       2
+      ],
+      [
+       "Thân kìm cứng vững",
+       1
+      ],
+      [
+       "Có trong danh mục thầu của bệnh viện",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 22,
+     "t": "checkbox",
+     "sec": "PHẦN D. GÓP Ý",
+     "grp": "",
+     "q": "Câu 19. Hình thức Quý bác sĩ muốn nhận thông tin, đào tạo từ MMH (có thể chọn nhiều)",
+     "n": 42,
+     "top": [
+      [
+       "Hội nghị chuyên ngành",
+       31
+      ],
+      [
+       "Hội thảo / webinar",
+       11
+      ],
+      [
+       "Thông tin từ hãng sản xuất (MANI)",
+       8
+      ],
+      [
+       "Tài liệu qua Zalo / email",
+       6
+      ],
+      [
+       "",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 23,
+     "t": "text",
+     "sec": "PHẦN D. GÓP Ý",
+     "grp": "",
+     "q": "Câu 20. Ý kiến khác của Quý bác sĩ về dụng cụ phẫu thuật glôcôm, dịch kính – võng mạc (khô",
+     "n": 9,
+     "top": [
+      [
+       "Mani",
+       2
+      ],
+      [
+       "không",
+       1
+      ],
+      [
+       "Nami",
+       1
+      ],
+      [
+       ".",
+       1
+      ],
+      [
+       "Cải tiến để giảm chi phí",
+       1
+      ],
+      [
+       "Cảm ơn",
+       1
+      ],
+      [
+       "Không có",
+       1
+      ],
+      [
+       "da",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "",
+   "title": "Phiếu khảo sát ý kiến bác sĩ nhãn khoa VOS 2026",
+   "grp": "",
+   "prod": "",
+   "n": 79,
+   "last": "",
+   "questions": [
+    {
+     "k": 0,
+     "t": "checkbox",
+     "sec": "QUYỀN RIÊNG TƯ VÀ BẢO VỆ ",
+     "grp": "",
+     "q": "Xác nhận đồng ý xử lý dữ liệu cá nhân",
+     "n": 79,
+     "top": [
+      [
+       "Tôi đã đọc và đồng ý cho MMH xử lý dữ liệu cá nhân cho các mục đích nê",
+       79
+      ]
+     ]
+    },
+    {
+     "k": 1,
+     "t": "checkbox",
+     "sec": "QUYỀN RIÊNG TƯ VÀ BẢO VỆ ",
+     "grp": "",
+     "q": "Nhận thông tin từ MMH (không bắt buộc)",
+     "n": 58,
+     "top": [
+      [
+       "Tôi đồng ý nhận thông tin về sản phẩm, đào tạo và sự kiện từ MMH.",
+       58
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "t": "checkbox",
+     "sec": "PHẦN 1. THÔNG TIN CHUNG",
+     "grp": "Câu 1. Thông tin Quý bác sĩ",
+     "q": "Lĩnh vực chuyên môn chính (có thể chọn nhiều)",
+     "n": 79,
+     "top": [
+      [
+       "Phẫu thuật đục thủy tinh thể (Phaco) / bán phần trước",
+       53
+      ],
+      [
+       "Giác mạc",
+       19
+      ],
+      [
+       "Glôcôm",
+       17
+      ],
+      [
+       "Tạo hình mi và hốc mắt",
+       14
+      ],
+      [
+       "Lác và nhãn nhi",
+       9
+      ],
+      [
+       "",
+       7
+      ],
+      [
+       "Dịch kính võng mạc",
+       2
+      ],
+      [
+       "Mộng",
+       2
+      ],
+      [
+       "Tong chung",
+       1
+      ],
+      [
+       "Khúc xạ",
+       1
+      ],
+      [
+       "Khoa khám mắt",
+       1
+      ],
+      [
+       "Trubg Phẫu",
+       1
+      ],
+      [
+       "Khám mắt",
+       1
+      ],
+      [
+       "PT Mộng",
+       1
+      ],
+      [
+       "Khám",
+       1
+      ],
+      [
+       "Truyền thông - CTXH",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "t": "radio",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "",
+     "q": "Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca phẫu thuật lác?",
+     "n": 79,
+     "top": [
+      [
+       "Không thực hiện",
+       35
+      ],
+      [
+       "Dưới 10 ca",
+       24
+      ],
+      [
+       "Trên 30 ca",
+       12
+      ],
+      [
+       "10 – 30 ca",
+       8
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "t": "radio",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Chất liệu chỉ",
+     "n": 44,
+     "top": [
+      [
+       "Chỉ không tiêu (Nylon, Polyester…)",
+       25
+      ],
+      [
+       "Chỉ tự tiêu sợi bện (PGA / Polyglactin)",
+       19
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "t": "radio",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Cỡ chỉ thường dùng",
+     "n": 44,
+     "top": [
+      [
+       "6-0",
+       24
+      ],
+      [
+       "5-0",
+       17
+      ],
+      [
+       "10.0",
+       1
+      ],
+      [
+       "10a0",
+       1
+      ],
+      [
+       "10-0",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "t": "radio",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Kiểu kim thường dùng",
+     "n": 44,
+     "top": [
+      [
+       "Kim lục giác",
+       15
+      ],
+      [
+       "Kim hình thang",
+       14
+      ],
+      [
+       "Kim tròn",
+       9
+      ],
+      [
+       "Không rõ / tùy sản phẩm có sẵn",
+       6
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "t": "radio",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Độ cong kim",
+     "n": 44,
+     "top": [
+      [
+       "1/4 vòng",
+       30
+      ],
+      [
+       "3/8 vòng",
+       14
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "t": "text",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Hãng đang sử dụng",
+     "n": 17,
+     "top": [
+      [
+       "Mani",
+       8
+      ],
+      [
+       "Ấn Độ",
+       2
+      ],
+      [
+       "Nami",
+       1
+      ],
+      [
+       "Không rõ",
+       1
+      ],
+      [
+       "mani",
+       1
+      ],
+      [
+       "10.0",
+       1
+      ],
+      [
+       "J&J",
+       1
+      ],
+      [
+       "NaNi",
+       1
+      ],
+      [
+       "Vicryl",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "t": "radio",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Câu 3. Trung bình Quý bác sĩ dùng bao nhiêu sợi chỉ cho một ca phẫu thuật lác?",
+     "n": 44,
+     "top": [
+      [
+       "1 sợi",
+       24
+      ],
+      [
+       "2 sợi",
+       19
+      ],
+      [
+       "3 – 4 sợi",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "t": "checkbox",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Câu 4. Trong phẫu thuật lác, Quý bác sĩ thường gặp những khó khăn nào với chỉ khâu? (có th",
+     "n": 44,
+     "top": [
+      [
+       "Khó kiểm soát độ sâu, kim dễ đi sâu hoặc có nguy cơ thủng củng mạc",
+       24
+      ],
+      [
+       "Kim dễ cong hoặc biến dạng sau vài mũi khâu",
+       13
+      ],
+      [
+       "Kim không đủ sắc, phải dùng lực nhiều khi xuyên củng mạc",
+       12
+      ],
+      [
+       "Khó mua đúng cỡ chỉ, kiểu kim mong muốn",
+       6
+      ],
+      [
+       "Phản ứng mô sau mổ (viêm, u hạt chỉ, nang kết mạc)",
+       6
+      ],
+      [
+       "Nút chỉ dễ trượt hoặc lỏng",
+       5
+      ],
+      [
+       "Chỉ dễ sờn, xơ hoặc đứt khi thắt nút",
+       3
+      ],
+      [
+       "",
+       2
+      ],
+      [
+       "Chiều dài chỉ chưa phù hợp với thao tác",
+       2
+      ],
+      [
+       "Thời gian tiêu chỉ chưa phù hợp (tiêu quá nhanh hoặc quá chậm)",
+       1
+      ],
+      [
+       ".",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "t": "checkbox",
+     "sec": "PHẦN 2. CHỈ KHÂU TRONG PH",
+     "grp": "Câu 2. Khi khâu cơ vào củng mạc, Quý bác sĩ thường",
+     "q": "Câu 5. Khi lựa chọn chỉ cho phẫu thuật lác, Quý bác sĩ ưu tiên những tiêu chí nào nhất? (c",
+     "n": 44,
+     "top": [
+      [
+       "Kim sắc, xuyên củng mạc nhẹ nhàng",
+       27
+      ],
+      [
+       "Độ cong kim giúp đi nông, kiểm soát tốt độ sâu",
+       21
+      ],
+      [
+       "Chỉ giữ đủ lực cho đến khi cơ dính liền với củng mạc",
+       13
+      ],
+      [
+       "Ít phản ứng mô",
+       6
+      ],
+      [
+       "Giá thành hợp lý",
+       6
+      ],
+      [
+       "Nguồn cung ổn định, có sẵn trong danh mục thầu của bệnh viện",
+       3
+      ],
+      [
+       "Dễ thắt nút, nút chỉ chắc",
+       3
+      ]
+     ]
+    },
+    {
+     "k": 15,
+     "t": "radio",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "",
+     "q": "Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca treo / cố định IOL?",
+     "n": 79,
+     "top": [
+      [
+       "Không thực hiện",
+       43
+      ],
+      [
+       "Dưới 5 ca",
+       19
+      ],
+      [
+       "5 – 10 ca",
+       10
+      ],
+      [
+       "Trên 10 ca",
+       7
+      ]
+     ]
+    },
+    {
+     "k": 16,
+     "t": "radio",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "",
+     "q": "Câu 6. Với mắt không còn bao đỡ, phương pháp cố định IOL Quý bác sĩ dùng nhiều nhất",
+     "n": 36,
+     "top": [
+      [
+       "Khâu cố định IOL vào củng mạc bằng chỉ",
+       16
+      ],
+      [
+       "Cố định càng IOL trong củng mạc không khâu (Yamane hoặc tương tự)",
+       12
+      ],
+      [
+       "Cố định IOL vào mống mắt",
+       6
+      ],
+      [
+       "Đặt IOL tiền phòng",
+       2
+      ]
+     ]
+    },
+    {
+     "k": 17,
+     "t": "radio",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "Câu 7. Khi khâu cố định IOL, Quý bác sĩ thường dùn",
+     "q": "Chất liệu chỉ",
+     "n": 36,
+     "top": [
+      [
+       "Polypropylene",
+       23
+      ],
+      [
+       "Nylon",
+       9
+      ],
+      [
+       "Chỉ PTFE (Gore-Tex)",
+       4
+      ]
+     ]
+    },
+    {
+     "k": 18,
+     "t": "radio",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "Câu 7. Khi khâu cố định IOL, Quý bác sĩ thường dùn",
+     "q": "Cỡ chỉ",
+     "n": 36,
+     "top": [
+      [
+       "10-0",
+       22
+      ],
+      [
+       "9-0",
+       14
+      ]
+     ]
+    },
+    {
+     "k": 19,
+     "t": "radio",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "Câu 7. Khi khâu cố định IOL, Quý bác sĩ thường dùn",
+     "q": "Dạng chỉ và kim",
+     "n": 36,
+     "top": [
+      [
+       "Cặp chỉ hai đầu kim (kim thẳng kèm kim cong)",
+       20
+      ],
+      [
+       "Chỉ có vòng sẵn gắn vào kim",
+       8
+      ],
+      [
+       "Chỉ một đầu kim cong dài",
+       8
+      ]
+     ]
+    },
+    {
+     "k": 20,
+     "t": "text",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "Câu 7. Khi khâu cố định IOL, Quý bác sĩ thường dùn",
+     "q": "Hãng đang sử dụng",
+     "n": 36,
+     "top": [
+      [
+       "Mani",
+       18
+      ],
+      [
+       "mani",
+       3
+      ],
+      [
+       "lasik",
+       2
+      ],
+      [
+       "A",
+       1
+      ],
+      [
+       "Theo đấu thầu",
+       1
+      ],
+      [
+       "Hùng Vĩ",
+       1
+      ],
+      [
+       "Nhiều loại",
+       1
+      ],
+      [
+       "V",
+       1
+      ],
+      [
+       "Alcon",
+       1
+      ],
+      [
+       "N/A",
+       1
+      ],
+      [
+       "Khac",
+       1
+      ],
+      [
+       "C",
+       1
+      ],
+      [
+       "Nani",
+       1
+      ],
+      [
+       ".",
+       1
+      ],
+      [
+       "Manj",
+       1
+      ],
+      [
+       "MN",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 21,
+     "t": "radio",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "Câu 7. Khi khâu cố định IOL, Quý bác sĩ thường dùn",
+     "q": "Câu 8. Trung bình Quý bác sĩ dùng bao nhiêu sợi chỉ cho một ca treo / cố định IOL?",
+     "n": 36,
+     "top": [
+      [
+       "1 sợi",
+       22
+      ],
+      [
+       "2 sợi",
+       10
+      ],
+      [
+       "Trên 2 sợi",
+       3
+      ],
+      [
+       "Không dùng chỉ (cố định không khâu)",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 22,
+     "t": "checkbox",
+     "sec": "PHẦN 3. CHỈ KHÂU TRONG TR",
+     "grp": "Câu 7. Khi khâu cố định IOL, Quý bác sĩ thường dùn",
+     "q": "Câu 9. Khi treo / cố định IOL bằng chỉ, Quý bác sĩ quan ngại hoặc thường gặp những vấn đề ",
+     "n": 36,
+     "top": [
+      [
+       "Lo ngại đứt chỉ hoặc chỉ thoái hóa sau nhiều năm",
+       20
+      ],
+      [
+       "IOL nghiêng hoặc lệch tâm sau mổ",
+       12
+      ],
+      [
+       "Lộ chỉ hoặc lộ nút chỉ qua kết mạc",
+       7
+      ],
+      [
+       "Chỉ quá ngắn hoặc quá dài, khó thao tác",
+       5
+      ],
+      [
+       "Sản phẩm không có sẵn tại cơ sở, phải đặt riêng",
+       2
+      ],
+      [
+       "Giá thành cao so với mức thanh toán",
+       2
+      ],
+      [
+       "Kim cong hoặc biến dạng khi xuyên củng mạc",
+       2
+      ],
+      [
+       "Kim khó xuyên đúng điểm ra ở phía đối diện",
+       1
+      ],
+      [
+       "Tốt",
+       1
+      ],
+      [
+       ".",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 23,
+     "t": "radio",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "",
+     "q": "Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca Phaco?",
+     "n": 79,
+     "top": [
+      [
+       "Dưới 50 ca",
+       43
+      ],
+      [
+       "Không thực hiện",
+       14
+      ],
+      [
+       "50 – 100 ca",
+       8
+      ],
+      [
+       "101 – 200 ca",
+       8
+      ],
+      [
+       "Trên 200 ca",
+       6
+      ]
+     ]
+    },
+    {
+     "k": 24,
+     "t": "checkbox",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Tạo cổng bên",
+     "n": 65,
+     "top": [
+      [
+       "Dao thẳng 15°",
+       38
+      ],
+      [
+       "Dao tạo cổng bên 1,0 mm",
+       27
+      ],
+      [
+       "Dao MVR",
+       2
+      ],
+      [
+       "",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 25,
+     "t": "checkbox",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Đường rạch chính",
+     "n": 65,
+     "top": [
+      [
+       "Dao rạch lưỡi phẳng",
+       45
+      ],
+      [
+       "Dao rạch lưỡi cong (dạng vòm)",
+       23
+      ]
+     ]
+    },
+    {
+     "k": 26,
+     "t": "checkbox",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Cỡ đường rạch chính thường dùng",
+     "n": 65,
+     "top": [
+      [
+       "2,2 mm",
+       39
+      ],
+      [
+       "2,4 mm",
+       12
+      ],
+      [
+       "2,8 đến 3,0 mm",
+       12
+      ],
+      [
+       "2,6 đến 2,75 mm",
+       5
+      ]
+     ]
+    },
+    {
+     "k": 27,
+     "t": "radio",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Tổng số dao dùng cho một ca",
+     "n": 65,
+     "top": [
+      [
+       "1 dao",
+       35
+      ],
+      [
+       "2 dao",
+       29
+      ],
+      [
+       "3 dao trở lên",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 28,
+     "t": "text",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Hãng dao đang sử dụng",
+     "n": 65,
+     "top": [
+      [
+       "Mani",
+       34
+      ],
+      [
+       "mani",
+       5
+      ],
+      [
+       "Không",
+       3
+      ],
+      [
+       "Icare",
+       3
+      ],
+      [
+       ".",
+       2
+      ],
+      [
+       "Alcon",
+       2
+      ],
+      [
+       "A",
+       1
+      ],
+      [
+       "K",
+       1
+      ],
+      [
+       "Hùng Vĩ",
+       1
+      ],
+      [
+       "Nhiều hãng",
+       1
+      ],
+      [
+       "V",
+       1
+      ],
+      [
+       "Tt",
+       1
+      ],
+      [
+       "Many",
+       1
+      ],
+      [
+       "Ấn độ",
+       1
+      ],
+      [
+       "Rumex",
+       1
+      ],
+      [
+       "…",
+       1
+      ],
+      [
+       "k",
+       1
+      ],
+      [
+       "Nani",
+       1
+      ],
+      [
+       "Manj",
+       1
+      ],
+      [
+       "Mn",
+       1
+      ],
+      [
+       "Không rõ",
+       1
+      ],
+      [
+       "Mani, alcon",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 29,
+     "t": "radio",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Tại cơ sở của Quý bác sĩ, một con dao thường được sử dụng cho:",
+     "n": 65,
+     "top": [
+      [
+       "1 ca",
+       40
+      ],
+      [
+       "1 buổi mổ (nhiều ca)",
+       18
+      ],
+      [
+       "Nhiều buổi mổ (có tiệt trùng lại)",
+       7
+      ]
+     ]
+    },
+    {
+     "k": 30,
+     "t": "checkbox",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Câu 11. Quý bác sĩ thường gặp những vấn đề nào khi sử dụng dao trong mổ Phaco? (có thể chọ",
+     "n": 65,
+     "top": [
+      [
+       "Lực cản lớn khi xuyên giác mạc, phải ấn mạnh tay",
+       31
+      ],
+      [
+       "Dao giảm độ sắc nhanh ở các ca sau trong cùng buổi mổ",
+       19
+      ],
+      [
+       "Mép đường rạch không gọn, đường rạch rộng hơn cỡ dao",
+       13
+      ],
+      [
+       "Chất lượng không đồng đều giữa các con dao hoặc các lô",
+       9
+      ],
+      [
+       "Đường rạch không tự kín, phải bơm phù nhu mô nhiều hoặc phải khâu",
+       9
+      ],
+      [
+       "Khó thao tác ở mắt sâu, khe mi hẹp (dao vướng vành mi hoặc khăn phủ)",
+       8
+      ],
+      [
+       "Lưỡi dao phản chiếu ánh sáng kính hiển vi, gây chói khi thao tác",
+       5
+      ],
+      [
+       "Cỡ dao không khớp với đầu Phaco hoặc dụng cụ bơm IOL",
+       5
+      ],
+      [
+       "Vào tiền phòng sớm, đường hầm ngắn hơn mong muốn",
+       4
+      ],
+      [
+       "Không",
+       1
+      ]
+     ]
+    },
+    {
+     "k": 31,
+     "t": "checkbox",
+     "sec": "PHẦN 4. DAO PHẪU THUẬT TR",
+     "grp": "Câu 10. Trong một ca Phaco thường quy, Quý bác sĩ ",
+     "q": "Câu 12. Khi lựa chọn dao, Quý bác sĩ ưu tiên những tiêu chí nào nhất? (chọn tối đa 3)",
+     "n": 65,
+     "top": [
+      [
+       "Độ sắc, xuyên mô nhẹ nhàng",
+       49
+      ],
+      [
+       "Kích thước lưỡi chính xác, đường rạch đúng cỡ",
+       22
+      ],
+      [
+       "Chất lượng đồng đều giữa các con dao",
+       17
+      ],
+      [
+       "Đầu dao ngắn, dễ thao tác ở mắt sâu, khe mi hẹp",
+       8
+      ],
+      [
+       "Lưỡi chống chói dưới kính hiển vi",
+       5
+      ],
+      [
+       "Giá thành hợp lý",
+       5
+      ],
+      [
+       "Dao an toàn có nắp chắn bảo vệ lưỡi",
+       4
+      ],
+      [
+       "Có vạch đánh dấu độ sâu trên lưỡi",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
