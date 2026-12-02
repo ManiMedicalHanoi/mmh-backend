@@ -230,6 +230,8 @@ def sample(no):
     P = rows_npp(); pk = P.get(no)
     if not pk: log('Không thấy gói trong file thầu NPP:', no); return
     pk = dict(pk, pending=True)
+    q = N.post({'action': 'botRoute', 'op': 'pkg', 'no': no, 'dry': 1}, tries=2)   # đặt tải phần còn thiếu (KHLCNT, HSMT…) cho lượt sau
+    log(f"  phân tích gói: KHLCNT {q.get('plan') or '-'} · thiếu {','.join(q.get('missing') or []) or 'không'}{' + KHLCNT' if q.get('needKh') else ''} · đặt tải: {q.get('queued') or '-'}")
     Hh = all_hits(); hits = Hh.get(no, [])
     log(f"== {no} · {pk['npp']} · {pk['hospital']} · KQ file NPP: {'/'.join(sorted(pk['res']))}")
     R, why = N.build_mo(pk, hits)
@@ -237,7 +239,7 @@ def sample(no):
     d = os.path.join(N.WORK, no); os.makedirs(d, exist_ok=True)
     files = [f for h in hits for f in h.get('files', [])]
     ttb = pdf_text_of(files, r'thông báo mời thầu', d)
-    m = re.search(r'\b(PL\d{8,12})', ttb); plan = m.group(1) if m else ''
+    m = re.search(r'\b(PL\d{8,12})', ttb); plan = (m.group(1) if m else '') or N.bare(q.get('plan') or '')
     khf = [f for h in Hh.get(plan, []) for f in h.get('files', [])] if plan else []
     tkh = pdf_text_of(khf, r'kế hoạch', d) if khf else ''
     log(f"  KHLCNT: {plan or 'không thấy số'} · đã tải: {'có' if tkh else 'chưa'} · file: {', '.join((f.get('kind') or f.get('name') or '')[:30] for f in khf) or '-'}")
