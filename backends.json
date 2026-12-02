@@ -344,5 +344,15 @@
     "smoke": false,
     "deploymentId": "AKfycbxfrJBHHDd8cnmCtqiCxDMD88XO1E9qBejFhXkwaYPwuQS3OsvUp0_z-47I5HMxJYTw",
     "url": "https://script.google.com/macros/s/AKfycbxfrJBHHDd8cnmCtqiCxDMD88XO1E9qBejFhXkwaYPwuQS3OsvUp0_z-47I5HMxJYTw/exec"
+  },
+  "asset-out": {
+    "name": "Mang tài sản ra khỏi công ty (đề xuất / phê duyệt — script gắn Sheet)",
+    "apps": [
+      "ManiMedicalHanoi/MMH-Report"
+    ],
+    "scriptId": "1mQjMXA7hmDlrHwOpvvhNBjlIbaKylM8oj3qC1mEervoqSkqiAUXkQr7c",
+    "sheetId": "1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc/edit?gid=1348114428#gid=1348114428",
+    "note": "File quản lý mang tài sản ra khỏi công ty (tab Equipment-assets approval). Script gắn file = menu 📋 Equipment Approval (PIC ⇒ HOD ⇒ Giám đốc). Report Hub đề xuất / duyệt qua backend management ▸ MMH_AssetOut.gs (đọc / ghi file bằng openById) — danh sách người AO.PEOPLE phải khớp EMAIL_MAP / HOD_TEAMS của Mã.gs."
   }
 }

@@ -193,6 +193,8 @@ function handle(e, method){
     var user = whoAmI(p);
     /* ⭐ 01/12/2026: MMH_TaskFlow.gs — xin gia hạn deadline (có duyệt), xin duyệt nội dung, dữ liệu email quá hạn 7h / tổng hợp tuần HOD */
     if(/^tkf[A-Z]/.test(String(action)) && typeof tkfRoute_ === 'function') return reply(tkfRoute_(String(action), user, p), callback);
+    /* ⭐ 02/12/2026: MMH_AssetOut.gs — đề xuất / duyệt mang tài sản ra khỏi công ty (file Equipment-assets Approval) */
+    if(/^ao[A-Z]/.test(String(action)) && typeof aoRoute_ === 'function') return reply(aoRoute_(String(action), user, p), callback);
     if((action === 'updateSub' || action === 'updateKey') && typeof tkfDueGuard_ === 'function'){ var _dg = tkfDueGuard_(action, user, p); if(_dg) return reply(_dg, callback); }
     /* ⭐ GATE Management: full-access HOẶC là PIC có task trong sheet.
        Các lệnh không lộ dữ liệu (ping/version/roster/myTasks/tripSync) không cần qua cổng. */
