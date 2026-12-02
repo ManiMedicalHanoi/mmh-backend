@@ -44,3 +44,34 @@ function wtxStatus_() {
   return Object.keys(all).map(function (k) { const x = all[k]; return { name: k, at: x.at, min: Math.round(wtaAge_(x.at)), agent: !!x.agent, v: x.v || '', job: x.job || '' }; })
     .sort(function (a, b) { return a.min - b.min; });
 }
+
+
+/* 02/12/2026 — botExtDiag (CHỈ khoá bot, CHỈ ĐỌC): tiện ích có đang chạy, file "cần Agent" đã tải / còn lỗi gì.
+   workflow "Theo dõi gói thầu — tải hàng loạt" mode ext (ô re = "hours=24"). Không trả tên khách / số điện thoại. */
+function wtxDiag_(p) {
+  const hrs = Math.max(1, +p.hours || 24), ss = wtBook_(), H = wtHits_(ss);
+  const st = { pending: 0, done: 0, doneRecent: 0, netErr: 0, fileErr: 0, outOfTries: 0, noFid: 0 }, errs = {}, recent = [], fails = [];
+  H.forEach(function (h) {
+    ((h.info || {}).agentFiles || []).forEach(function (a) {
+      if (!a || typeof a !== 'object') return;
+      const age = wtaAge_(a.at) / 60;
+      if (a.done) { st.done++; if (age <= hrs) { st.doneRecent++; if (recent.length < 40) recent.push({ no: h.no, name: a.name, at: a.at || '' }); } return; }
+      if (!a.fileId) { st.noFid++; return; }
+      if (wtaLeft_(a)) st.pending++; else st.outOfTries++;
+      if (a.lastErr) {
+        const net = WTA_NET_RE.test(a.lastErr); if (net) st.netErr++; else st.fileErr++;
+        const k = String(a.lastErr).replace(/\d+/g, '#').slice(0, 90); errs[k] = (errs[k] || 0) + 1;
+        if (age <= hrs && fails.length < 30) fails.push({ no: h.no, name: a.name, at: a.at || '', tries: +a.tries || 0, net: +a.net || 0, err: String(a.lastErr).slice(0, 120) });
+      }
+    });
+  });
+  const log = [];
+  try {
+    const sh = wtSheet_(ss, WT.SH_L, WT.HL), last = sh.getLastRow(), n = Math.min(600, Math.max(0, last - 1));
+    if (n) sh.getRange(last - n + 1, 1, n, 6).getValues().forEach(function (r) {
+      const t = wtTs_(r[0]);
+      if (/Tiện ích|Máy tải Agent/i.test(wtS_(r[1])) && wtaAge_(t) / 60 <= hrs) log.push([t, wtS_(r[1]), wtS_(r[3]), wtS_(r[4]), wtS_(r[5]).slice(0, 140)]);
+    });
+  } catch (e) { log.push(['', 'lỗi đọc nhật ký', '', '', String(e.message || e)]); }
+  return { ok: true, hours: hrs, ext: wtxStatus_(), agw: wtaStatus_(), files: st, errTypes: errs, doneRecent: recent, failRecent: fails, log: log.slice(-60) };
+}
