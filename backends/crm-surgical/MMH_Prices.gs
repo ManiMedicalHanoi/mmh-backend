@@ -5,11 +5,12 @@
    Giá chưa VAT, chưa phí vận chuyển. Đơn giá / cái (sợi) = giá hộp ÷ quy cách hộp (dao 6 cái · chỉ 12 sợi · ghim 6 cái · kìm tháo ghim 1 cái).
    Bảng này được ghi ra sheet "BẢNG GIÁ NPP" của file CRM Surgical (faPriceSheet_, lượt đồng bộ Follow up by Account) — sheet chỉ để tra,
    sửa giá = sửa mảng dưới đây (hoặc thêm báo giá mới với ngày áp dụng mới) rồi deploy; KHÔNG đưa bảng giá vào repo công khai.
-   Dòng: [mã, loại (dao · chi · ghim), quy cách / hộp, giá hộp (VND), giá / cái (VND), tên sản phẩm, áp dụng từ]
+   Dòng: [mã, loại (dao · chi · ghim · forcep · hook), quy cách / hộp, giá hộp (VND), giá / cái (VND), tên sản phẩm, áp dụng từ]
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FA_PRICE_SRC = [
   { file:'Bảng giá nhãn khoa – đại lý (20250101).pdf', from:'01/01/2025', note:'Dao nhãn khoa + chỉ khâu nhãn khoa' },
-  { file:'BAO GIA NGOAI KHOA 01.10.2025.pdf', from:'01/10/2025', note:'Ghim da Manipler (kìm đính da, kìm tháo ghim)' }
+  { file:'BAO GIA NGOAI KHOA 01.10.2025.pdf', from:'01/10/2025', note:'Ghim da Manipler (kìm đính da, kìm tháo ghim)' },
+  { file:'Price Hook and forcep – ICARE', from:'ICARE', note:'Kìm vi phẫu 25G / 27G (hộp 5 cái) · Móc mở vùng bè MTH-S (hộp 3 cái) — người dùng gửi 12/2026' }
 ];
 var FA_PRICE_ROWS = [
   ["MST00", "dao", 6, 438000, 73000, "Dao phẫu thuật lưỡi thẳng 0°", "01/01/2025"],
@@ -306,7 +307,18 @@ var FA_PRICE_ROWS = [
   ["4360", "chi", 12, 984000, 82000, "Chỉ phẫu thuật không tiêu Silk sợi bện trắng 4.0/4360", "01/01/2025"],
   ["AZ35WS", "ghim", 6, 420000, 70000, "Kìm đính da Manipler AZ35W", "01/10/2025"],
   ["DS35WS", "ghim", 6, 420000, 70000, "Kìm đính da Manipler DSX35W", "01/10/2025"],
-  ["SR-1S", "ghim", 1, 840000, 840000, "Kìm tháo ghim Manipler remover/SR-1S", "01/10/2025"]
+  ["SR-1S", "ghim", 1, 840000, 840000, "Kìm tháo ghim Manipler remover/SR-1S", "01/10/2025"],
+  ["MRD27", "forcep", 5, 16050000, 3210000, "Kìm vi phẫu MANI 27G MRD27", "ICARE"],
+  ["MSQ27", "forcep", 5, 16050000, 3210000, "Kìm vi phẫu MANI 27G MSQ27", "ICARE"],
+  ["MRD27A28", "forcep", 5, 16050000, 3210000, "Kìm vi phẫu MANI 27G MRD27A28", "ICARE"],
+  ["MSQ27A28", "forcep", 5, 16050000, 3210000, "Kìm vi phẫu MANI 27G MSQ27A28", "ICARE"],
+  ["MIL27A28", "forcep", 5, 16050000, 3210000, "Kìm vi phẫu MANI 27G MIL27A28", "ICARE"],
+  ["MRD25", "forcep", 5, 14175000, 2835000, "Kìm vi phẫu MANI 25G MRD25", "ICARE"],
+  ["MSQ25", "forcep", 5, 14175000, 2835000, "Kìm vi phẫu MANI 25G MSQ25", "ICARE"],
+  ["MRD25A28", "forcep", 5, 14175000, 2835000, "Kìm vi phẫu MANI 25G MRD25A28", "ICARE"],
+  ["MSQ25A28", "forcep", 5, 14175000, 2835000, "Kìm vi phẫu MANI 25G MSQ25A28", "ICARE"],
+  ["MIL25A28", "forcep", 5, 14175000, 2835000, "Kìm vi phẫu MANI 25G MIL25A28", "ICARE"],
+  ["MTH-S", "hook", 3, 6240000, 2080000, "Móc mở vùng bè MANI MTH-S", "ICARE"]
 ];
 var FA_PRICE_ = null;
 /* mã ⇒ { per, kind, pack, box, name, from } — chuẩn hoá chữ hoa, bỏ khoảng trắng */
@@ -334,7 +346,7 @@ function faPriceSheet_(book){
   if(!sh) sh = book.insertSheet(name);
   sh.clear();
   var hdr = ['Mã sản phẩm', 'Loại', 'Quy cách / hộp', 'Giá hộp (VND)', 'Giá / cái (VND)', 'Tên sản phẩm', 'Áp dụng từ'];
-  var kn = { dao:'Dao nhãn khoa', chi:'Chỉ khâu', ghim:'Ghim da' };
+  var kn = { dao:'Dao nhãn khoa', chi:'Chỉ khâu', ghim:'Ghim da', forcep:'Kìm vi phẫu', hook:'Móc mở vùng bè' };
   sh.getRange(1, 1, 1, hdr.length).setValues([hdr]).setFontWeight('bold').setBackground('#CFE2F3');
   sh.getRange(2, 1, FA_PRICE_ROWS.length, hdr.length).setValues(FA_PRICE_ROWS.map(function(r){ return ["'" + r[0], kn[r[1]] || r[1], r[2], r[3], r[4], r[5], r[6]]; }));
   sh.getRange(2, 4, FA_PRICE_ROWS.length, 2).setNumberFormat('#,##0');

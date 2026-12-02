@@ -16,12 +16,13 @@
  *   GET/POST action=oppSave  tk rid rec=<JSON {id?, acc, code, prov, kind, stage, lines, due, note, del?}> → { ok, rec }
  *************************************************************************************************/
 var OPP = {
-  VER: '1.0',
+  VER: '1.1',
   RATE: { USD: 1, VND: 26700, THB: 33 },
   HDR_VI: ['Cập nhật lúc', 'ID', 'Lần', 'PIC', 'Email', 'Mã KH', 'Khách hàng', 'Tỉnh', 'Loại', 'Giai đoạn (số)', 'Giai đoạn', 'Sản phẩm', 'Doanh số dự kiến (USD)',
            'Mốc tiếp theo', 'Tình hình', 'Sản phẩm (JSON)', 'Mã yêu cầu', 'Đã xoá'],
   HDR_EN: ['Updated at', 'ID', 'Rev', 'PIC', 'E-mail', 'Account code', 'Account', 'Province', 'Type', 'Stage no.', 'Stage', 'Products', 'Est. sales (USD)',
            'Next date', 'Situation', 'Products (JSON)', 'Request ID', 'Deleted'],
+  AUTO_ST: [5, 7, 8],   // 02/12/2026: chỉ hệ thống ghi (khi backend có MMH_TenderAuto.gs)
   STG_VI: ['', 'Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', '', 'Đã trúng thầu', 'Trượt thầu', 'Tạm dừng', 'Không tham dự',
            'Giới thiệu', 'Demo', 'Đề xuất từ chuyên môn', 'Ký hợp đồng mua sắm', 'Đang sử dụng hàng', '', '', 'Không thành công', 'Dừng theo dõi'],
   STG_EN: ['', 'Not approached', 'Introduced to specialists', 'Building specifications', 'Quotation sent', 'Bidding', '', 'Won', 'Lost', 'Paused', 'Not participating',
@@ -100,6 +101,12 @@ function oppSave_(p){
       if(!me.all && !oppEq_(prev.pic, me.pic)) return { ok:false, code:'OWNER', error:en ? 'Only the PIC of this opportunity (or a manager) can change it.' : 'Chỉ PIC của cơ hội (hoặc quản lý) được sửa.' };
     } else id = 'OP' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 6).toUpperCase();
     if(del && prev){ lines = prev.lines; stage = prev.stage; }
+    /* 02/12/2026: Đang dự thầu (5) · Trúng (7) · Trượt (8) do hệ thống ghi (MMH_TenderAuto.gs) — chỉ ở backend có TenderAuto (crm-dental).
+       Sales đổi ghi chú / sản phẩm thì vẫn giữ nguyên giai đoạn đó. Bước 5 được khi ghi chú có số TBMT IB… (hệ thống khớp nhanh hơn). */
+    if(!del && typeof TAU !== 'undefined' && OPP.AUTO_ST.indexOf(stage) >= 0 && stage !== (prev ? prev.stage : 0)
+       && !(stage === 5 && /IB\d{8,}/i.test(oppS_(rec.note).replace(/\s+/g, ''))))
+      return { ok:false, code:'AUTO_STAGE', error:en ? 'This stage is updated automatically from the tender notice / opening / result.' :
+        'Giai đoạn "' + STG[stage] + '" do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Ghi số TBMT (nếu có) vào ghi chú để hệ thống khớp nhanh hơn.' };
     var pic = prev ? prev.pic : (oppS_(rec.pic) && me.all ? oppS_(rec.pic) : me.pic), usd = Math.round(oppUsd_(lines) * 100) / 100;
     var txt = lines.map(function(l){ return (l.code || l.g) + ' ' + l.qty + (l.price ? ' × ' + l.price + ' ' + l.cur : ''); }).join('; ');
     var kind = (rec.kind === 'pri' || stage >= 11) ? 'pri' : 'pub';

@@ -56,6 +56,7 @@
 - ✅ Kho v2.0 (02/12/2026 tối): số lượng chỉ từ kết quả muasamcong, lọc chặt dao / chỉ khâu nhãn khoa (`wtqStrict_`, cả tin / email), mức độ ưu tiên, USD, báo trước kế hoạch LCNT, Đối chiếu NPP (sổ bàn giao mục 10).
 - ⏳ Quy tắc gốc `Tender-Result/rules/kqtt_rules.csv` chưa sửa (lọc chặt đang ở JS: `wtqStrict_`) — nếu chạy lại kqtt_merge.py thì chép cùng luật.
 - ⏳ Bot KHLCNT (`tools/msc/bot.mjs` ▸ `pkgRow`) chỉ giữ gói ĐẦU của bảng "Danh sách gói thầu" — danh sách gói + giá đã có từ Báo Đấu Thầu (op=plan); danh mục theo lô chỉ có trong QĐ phê duyệt KHLCNT (file cần Agent).
-- ⏳ Chờ người dùng: duyệt bảng Hành động đề xuất · cách Sales cập nhật (1 BV × nhóm SP = 1 gói Theo dõi thầu, bước 1–4 + việc tiếp theo + ngày hẹn) · giá MANI → NPP kìm vi phẫu / móc mở vùng bè.
+- ✅ 02/12/2026 (tối, phiên 2): khoá Sales ở `fuFcSave` (FcAccount v1.1) + `oppSave` (MMH_Opp v1.1, chỉ backend có TenderAuto) · giá kìm vi phẫu / móc mở vùng bè (file ICARE) ở MMH_Prices + MMH_HospPrices + FcCore (FORCEP) + build.mjs · tắt email app wishlist cũ (`WL_MAIL_ON`).
+- ⏳ Chờ người dùng duyệt prototype v2 (sổ bàn giao mục 11): "có tin là gửi" (E2 không chờ HSMT, thư bổ sung trong luồng), trạng thái (hệ thống) + bước tiếp cận 1–4 (Sales) + ghi chú thay các nhãn việc (Hỏi NPP, Đọc biên bản…), người nhận, email tuần.
 - Sau khi chốt: Tender Map màn "Thị trường" (biểu đồ 6 nhóm khách hàng theo nhóm SP, doanh số FY68, danh sách ưu tiên + nút Cập nhật) ·
   khoá giai đoạn tự động ở `fuFcSave` + `oppSave` · Follow up by Account khoá theo mã CĐT · kho Nha khoa. Danh sách đầy đủ: mục 8 của sổ bàn giao.

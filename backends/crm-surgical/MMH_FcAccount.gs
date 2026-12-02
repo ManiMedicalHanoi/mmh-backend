@@ -22,7 +22,7 @@
      GET  action=fuFcDiag  key=…              → trạng thái, số dòng theo nhóm, tổng doanh số, lỗi nguồn
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FA = {
-  VER: '1.0', TAB: 'Follow up by Account', HIST: 'Follow up by Account · Lịch sử sửa', TRIG_V: 'fa1',
+  VER: '1.1', TAB: 'Follow up by Account', HIST: 'Follow up by Account · Lịch sử sửa', TRIG_V: 'fa1',
   SRC: {
     HV: { id:'1N42yeU1hSOMZT9BgVPZ8x625BGaNI705u5REkc1Uzx8', sheet:'Tender FY66', hdr:7, start:8, npp:'Hùng Vĩ', region:'North' },
     IC: { id:'1VfJVBJ4XTTOnjF2z3ZyZAq9PTIeIvB8Nf5a8fikT9Zs', sheet:'Tender FY65-67', hdr:9, start:10, npp:'I-Care', region:'South' },
@@ -409,6 +409,13 @@ function faSave_(p){
             qty:0, dur:12, start:0, others:0, src:'Sales (Tender Map)', stage:'', prog:'', cfg:'', brand:'', crit:'', chance:'', note:'', due:'', man:'', fid:fuTxt_(p.fid, 40) };
       o.caseId = o.id.split('|')[1];
     }
+    /* 02/12/2026: từ khi có TBMT trở đi hệ thống tự chuyển (MMH_TenderAuto.gs / đồng bộ file NPP, kết quả) — Sales KHÔNG chọn
+       Đang dự thầu · Đã trúng thầu · Trượt thầu, tiến độ Đã ra HSMT · Đang chấm thầu · Đã có KQLCNT (giữ nguyên giá trị đang có thì vẫn lưu được). */
+    var FA_AUTO_ST = ['Đang dự thầu', 'Đã trúng thầu', 'Trượt thầu'], FA_AUTO_PG = ['Đã ra HSMT', 'Đang chấm thầu', 'Đã có KQLCNT'];
+    if(p.stage != null && FA_AUTO_ST.indexOf(tfS_(p.stage)) >= 0 && tfS_(p.stage) !== String(o.stage))
+      return { ok:false, code:'AUTO_STAGE', error:'Giai đoạn "' + tfS_(p.stage) + '" do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Sales chỉ cập nhật các bước trước đó (Chưa tiếp cận → Đã gửi báo giá).' };
+    if(p.prog != null && FA_AUTO_PG.indexOf(tfS_(p.prog)) >= 0 && tfS_(p.prog) !== String(o.prog))
+      return { ok:false, code:'AUTO_STAGE', error:'Tiến độ "' + tfS_(p.prog) + '" do hệ thống tự cập nhật từ dữ liệu muasamcong.' };
     var set = function(k, v){ if(String(o[k]) !== String(v)){ faHist_(me.pic, o.id, k, o[k], v); o[k] = v; if(o.man.split(',').indexOf(k) < 0) o.man = o.man ? o.man + ',' + k : k; } };
     var auto1 = o.grp === FC.GRP.E;                                       /* ① theo hợp đồng: không sửa SL / mốc */
     if(p.code != null && !auto1 && !isNew) set('code', tfS_(p.code).toUpperCase().replace(/\s+/g, '').slice(0, 40));

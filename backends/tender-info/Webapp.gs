@@ -607,6 +607,9 @@ function _fmtVND(n) {
    INSTANT WISHLIST TRIGGER (every 30 min)
    ============================================================ */
 function triggerInstantWishlist() {
+  /* 02/12/2026: app wishlist cũ đã thay bằng Theo dõi gói thầu + email sáng mmh.notify ⇒ không gửi email từ mmh.product nữa.
+     Bật lại: Script Property WL_MAIL_ON = 1. */
+  if (PropertiesService.getScriptProperties().getProperty('WL_MAIL_ON') !== '1') return;
   const wishlists = _getAllWishlists();
   if (!wishlists.length) return;
   const stateSheet = _getOrCreateRegistrySheet(CFG.WISHLIST_STATE_SHEET_NAME);
@@ -665,6 +668,9 @@ function triggerInstantWishlist() {
    WEEKLY DIGEST TRIGGER (Friday 8 AM)
    ============================================================ */
 function triggerWeeklyDigest() {
+  /* 02/12/2026: app wishlist cũ đã thay bằng Theo dõi gói thầu + email sáng mmh.notify ⇒ không gửi email từ mmh.product nữa.
+     Bật lại: Script Property WL_MAIL_ON = 1. */
+  if (PropertiesService.getScriptProperties().getProperty('WL_MAIL_ON') !== '1') return;
   const wishlists = _getAllWishlists();
   if (!wishlists.length) return;
   const allData = _loadAllTenderData();
