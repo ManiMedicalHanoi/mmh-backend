@@ -410,6 +410,7 @@ def read_bidders(f):
             if any(k in c for k in ks) and not (no and no in c): return i
         return -1
     cC, cN, cB, cBid, cAfter = col('Mã phần'), col('Tên phần'), col('Tên nhà thầu'), col('Giá dự thầu', no='sau'), col('sau giảm')
+    cSec = col('Bảo đảm dự thầu')
     lots, cur = [], None
     for row in V[hr + 1:]:
         g = lambda j: row[j].strip() if 0 <= j < len(row) else ''
@@ -417,8 +418,14 @@ def read_bidders(f):
             cur = {'code': g(cC), 'name': g(cN), 'bids': []}; lots.append(cur)
         if cur is not None and g(cB):
             p = num(g(cAfter)) or num(g(cBid))
-            cur['bids'].append({'name': g(cB), 'price': p})
-    for l in lots: l['bids'].sort(key=lambda x: x['price'] or 9e18)
+            cur['bids'].append({'name': g(cB), 'price': p, 'sec': num(g(cSec))})
+    for l in lots:
+        l['bids'].sort(key=lambda x: x['price'] or 9e18)
+        # bảo đảm dự thầu của phần = mức nhiều nhà thầu nộp nhất (bằng nhau ⇒ mức nhỏ nhất)
+        ss = [round(b['sec']) for b in l['bids'] if b.get('sec')]
+        if ss:
+            from collections import Counter
+            c = Counter(ss); top = max(c.values()); l['sec'] = min(v for v, k in c.items() if k == top)
     return lots
 
 # ───────────── ảnh bằng chứng (cắt PDF, khung đỏ)
@@ -743,6 +750,14 @@ def build_mo(pk, hits):
         for l in [x for x in rel if x['mine'] < 0 and x['bids']][:10]:
             o = crop_lot(p_bb, idx, l['code'], os.path.join(d, 'bbx_%s.jpg' % l['code']), re.escape(nk(l['bids'][0]['name'])[:40]))
             if o: ev.append(('bx%s' % l['code'], o, 'Biên bản mở thầu · %s · %s (NPP không dự · khung đỏ = giá thấp nhất)' % (l['code'], l['name'][:90])))
+    # giá kế hoạch từng phần
+    f_dl = pick(files, r'bảng dữ liệu|e-bdl|chương ii\b|chỉ dẫn nhà thầu')
+    p_dl = blob(f_dl, d) if f_dl and f_dl is not f_ky else None
+    dtxt = pdftext(p_dl) if p_dl and p_dl.lower().endswith('.pdf') else ''
+    rate, rsrc = sec_rate(ktxt + '\n' + dtxt, F, price, lots)
+    for l in rel:
+        l['plan'], l['plan_src'] = lot_plan(l, [ktxt, dtxt, T], rate)
+    log(f"  giá kế hoạch: tỷ lệ bảo đảm {rate or '?'}% ({rsrc or 'không đọc được'}) · có giá {sum(1 for l in rel if l['plan'])}/{len(rel)} phần")
     # giá trị ước tính — giá theo BIÊN BẢN, số lượng theo HSMT (file NPP nhập tay có thể sai ⇒ chỉ dùng để biết mã NPP chào, lệch thì ghi chú)
     start = add_month(opened, 1)
     val, diff = [], []
@@ -773,7 +788,42 @@ def build_mo(pk, hits):
     whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
     nppl = pk['npp'] or ', '.join(whos) or 'NPP của MMH'
     return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, ev=ev, val=val, diff=diff,
-                links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt)), ''
+                links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt), rate=rate, rsrc=rsrc), ''
+
+# ───────────── giá kế hoạch từng phần (người dùng 02/12/2026): ① HSMT / TBMT ghi thẳng · ② bảo đảm dự thầu của phần ÷ tỷ lệ bảo đảm trong HSMT
+def sec_rate(htxt, F, price, lots):
+    """tỷ lệ bảo đảm dự thầu (%): ghi trong HSMT ⇒ tổng bảo đảm TBMT ÷ giá gói ⇒ gói 1 phần: bảo đảm ÷ giá gói; không có ⇒ None (không đoán)"""
+    t = re.sub(r'[^a-z0-9.,%]+', ' ', ''.join(c for c in unicodedata.normalize('NFD', str(htxt or '').lower()) if unicodedata.category(c) != 'Mn').replace('đ', 'd')); hit = []
+    for m in re.finditer(r'bao dam du thau', t):
+        w = t[m.start():m.start() + 320]
+        for x in re.findall(r'(\d+(?:[.,]\d+)?)\s*%', w):
+            v = float(x.replace(',', '.'))
+            if 0.5 <= v <= 3: hit.append(v)
+    if hit:
+        from collections import Counter
+        return Counter(hit).most_common(1)[0][0], 'HSMT'
+    tot = num(F.get('Số tiền đảm bảo dự thầu'))
+    if tot and price:
+        r = round(tot / price * 100, 2)
+        if 0.5 <= r <= 3 and abs(r * 10 - round(r * 10)) < 0.05: return round(r, 1), 'TBMT'
+    if len(lots) == 1 and lots[0].get('sec') and price:
+        r = round(lots[0]['sec'] / price * 100, 2)
+        if 0.5 <= r <= 3: return round(r, 1), 'biên bản'
+    return None, ''
+
+def lot_plan(l, texts, rate):
+    """① dòng có mã phần + chữ giá kế hoạch / dự toán / giá phần ⇒ số tiền lớn nhất trên dòng · ② bảo đảm dự thầu ÷ tỷ lệ"""
+    code = l['code']
+    for tx in texts:
+        for ln in tx.split('\n'):
+            if code not in ln.replace(' ', ''): continue
+            k = nk(ln)
+            if not re.search(r'ke hoach|du toan|gia phan|gia lo|gia goi', k): continue
+            vs = [num(x) for x in re.findall(r'\d{1,3}(?:[.,]\d{3}){2,}', ln)]
+            vs = [v for v in vs if v and v != l.get('sec')]
+            if vs: return max(vs), 'HSMT ghi'
+    if rate and l.get('sec'): return round(l['sec'] / (rate / 100) / 1000) * 1000, f'bảo đảm dự thầu {vnd(l["sec"])} đ ÷ {str(rate).replace(".", ",")}%'
+    return 0, ''
 
 def ty(v):
     if not v: return 'Không rõ'
@@ -792,6 +842,19 @@ def rank_cell(l):
     return f'<b>{k + 1}/{len(b)}</b><br><span class="m">cao hơn hạng 1 {pct(b[k]["price"], b[0]["price"])}</span>'
 
 def gwho(R): return H(R['nppl'])
+
+def vs_plan(p, plan):
+    """giá dự thầu so giá kế hoạch: "thấp hơn 12,3%" (xanh) / "cao hơn 2,0%" (đỏ)"""
+    if not p or not plan: return '—'
+    d = (p / plan - 1) * 100
+    t = f"{abs(d):.1f}%".replace('.', ',')
+    return K.color('bằng giá KH', 'info') if abs(d) < 0.05 else K.color('thấp hơn ' + t, 'ok') if d < 0 else K.color('cao hơn ' + t, 'bad')
+
+def short_name(s):
+    t = re.sub(r'(?i)^\s*(công ty|cong ty)\s+(tnhh|cổ phần|cp|trách nhiệm hữu hạn)(\s+(một|1|hai|2) thành viên)?\s*', '', str(s or '')).strip()
+    t = re.sub(r'(?i)\b(thương mại và dịch vụ|thương mại|dịch vụ|đầu tư|xuất nhập khẩu|và)\b', ' ', t)
+    t = re.sub(r'\s+', ' ', t).strip(' -,')
+    return (t or str(s))[:38]
 
 def plain_rank(l):
     b = l['bids']; k = l['mine']
@@ -840,7 +903,7 @@ def email_mo(R, stage='mo', who='', fw=''):
     else:
         rows.append(K.p(f'Hệ thống Theo dõi thầu thông báo kết quả mở thầu gói thầu tại {hosp}: <b>{who_l} dự {len(mine)} phần hàng MANI</b>, '
                         f'giá thấp nhất <b>{len(w1)}/{len(mine)}</b> phần' + (f', doanh số MMH ước tính <b>{usd(tm)}</b> cả hợp đồng (<b>{usd(cm)}</b> trong FY{fyn}).' if tm else '.')))
-    items = ['Thông tin sơ bộ gói thầu', f'Mặt hàng MANI {who_l} dự thầu và số lượng' if mine else 'Phần có sản phẩm MMH', 'Khả năng trúng thầu', 'Doanh số MMH ước tính (nếu trúng)']
+    items = ['Thông tin sơ bộ gói thầu', f'Mặt hàng MANI {who_l} dự thầu và số lượng' if mine else 'Phần có sản phẩm MMH'] + (['Giá kế hoạch và giá dự thầu từng phần'] if any(l.get('plan') for l in mine) else []) + ['Khả năng trúng thầu', 'Doanh số MMH ước tính (nếu trúng)']
     if not mine: items = items[:2]
     rows.append(K.p('Nội dung gồm:')); rows.append(K.ul([H(x) for x in items] + ['Các điểm cần lưu ý']))
     rows.append(K.p('Biên bản mở thầu, yêu cầu kỹ thuật từng phần và ảnh bằng chứng trong file PDF đính kèm.'))
@@ -873,8 +936,25 @@ def email_mo(R, stage='mo', who='', fw=''):
         rows.append(K.h(n, 'Phần có sản phẩm MMH'))
         rows.append(K.table(['Phần', 'Mặt hàng', 'Số nhà thầu', 'Giá thấp nhất · nhà thầu'], [[H(l['code']), H(l['name'][:80]), str(len(l['bids'])),
                     f"{vnd(l['bids'][0]['price'])} đ · {H(l['bids'][0]['name'][:45])}" if l['bids'] else '—'] for l in others[:20]], widths=[110, 260, 80, 250], right={2}))
+    if mine and any(l.get('plan') for l in mine):
+        # 3 · giá kế hoạch (người dùng 02/12/2026): NPP thấp hơn giá kế hoạch bao nhiêu, nhà thầu khác thấp hơn bao nhiêu, rồi mới xếp hạng
+        n += 1
+        rows.append(K.h(n, 'Giá kế hoạch và giá dự thầu'))
+        trs = []
+        for l in mine:
+            pl = l.get('plan') or 0
+            if not pl:
+                trs.append([H(l['code']), K.mute('chưa có'), f"{vnd(l['bids'][l['mine']]['price'])} đ", '—']); continue
+            unit = l.get('unit') or 'cái'
+            pc = f"<b>{vnd(pl)} đ</b>" + (f"<br>{K.mute(f'≈ {vnd(pl / l['qty'])} đ/{unit}')}" if l.get('qty') else '') + (f"<br>{K.mute('ước tính từ bảo đảm dự thầu')}" if l.get('plan_src', '').startswith('bảo') else '')
+            b = l['bids'][l['mine']]
+            me = f"{vnd(b['price'])} đ<br>{vs_plan(b['price'], pl)} · hạng {l['mine'] + 1}/{len(l['bids'])}"
+            oth = [f"{i + 1}. {H(short_name(x['name']))}: {vs_plan(x['price'], pl)}" for i, x in enumerate(l['bids']) if i != l['mine']][:5]
+            if len(l['bids']) - 1 > 5: oth.append(K.mute(f"+{len(l['bids']) - 6} nhà thầu"))
+            trs.append([H(l['code']) + '<br>' + K.mute(l['name'][:45]), pc, me, '<br>'.join(oth) or K.mute('không có nhà thầu khác')])
+        rows.append(K.table(['Phần', 'Giá kế hoạch', H(R['nppl']) + ' · so kế hoạch', 'Nhà thầu khác · so kế hoạch'], trs, widths=[150, 150, 170, 230], right=set()))
     if mine:
-        # 3
+        # 4
         n += 1
         rows.append(K.h(n, 'Khả năng trúng thầu'))
         rows.append(K.p(f"Giá thấp nhất <b>{len(w1)}/{len(mine)}</b> phần" + (f" · cao hơn đối thủ <b>{len(mine) - len(w1)}</b> phần" if len(mine) > len(w1) else '') + '.'))
