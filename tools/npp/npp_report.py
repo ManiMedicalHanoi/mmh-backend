@@ -777,7 +777,7 @@ def build_mo(pk, hits):
     rate, rsrc = sec_rate(ktxt + '\n' + dtxt, F, price, lots)
     for l in rel:
         l['plan'], l['plan_src'] = lot_plan(l, [ktxt, dtxt, T], rate)
-    log(f"  giá kế hoạch: tỷ lệ bảo đảm {rate or '?'}% ({rsrc or 'không đọc được'}) · có giá {sum(1 for l in rel if l['plan'])}/{len(rel)} phần")
+    log(f"  giá kế hoạch: tỷ lệ bảo đảm {rate or '?'}% ({rsrc or 'không đọc được'}) · biết bảo đảm {sum(1 for l in rel if l.get('sec'))}/{len(rel)} phần · có giá {sum(1 for l in rel if l['plan'])}/{len(rel)} phần")
     # giá trị ước tính — giá theo BIÊN BẢN, số lượng theo HSMT (file NPP nhập tay có thể sai ⇒ chỉ dùng để biết mã NPP chào, lệch thì ghi chú)
     start = add_month(opened, 1)
     val, diff = [], []
@@ -874,7 +874,7 @@ def vs_plan(p, plan):
     t = f"{abs(d):.1f}%".replace('.', ',')
     return K.color('bằng giá KH', 'info') if abs(d) < 0.05 else K.color('thấp hơn ' + t, 'ok') if d < 0 else K.color('cao hơn ' + t, 'bad')
 
-def unit_price(v, l):
+def unit_txt(v, l):
     """người dùng 02/12/2026: giá ghi theo ĐƠN GIÁ (phần 1 mặt hàng, biết SL); phần nhiều mặt hàng / không rõ SL ⇒ giá cả phần"""
     if not v: return '—'
     q = l.get('qty') or 0
@@ -968,7 +968,7 @@ def email_mo(R, stage='mo', who='', fw=''):
         for v in sorted(V, key=lambda v: GORDER.index(v['lot'].get('group') or 'Khác') if (v['lot'].get('group') or 'Khác') in GORDER else 99):
             l = v['lot']
             trs.append([H(l.get('group') or 'Khác'), H(l['code']), H(l['name'][:80]), mani_cell(l) if R['kytxt'] else (H(v['code']) if v['code'] != '—' else '—'),
-                        f"{vnd(v['qty'])} {H(l.get('unit') or '')}" if v['qty'] else '—', unit_price(v['bid'], l)])
+                        f"{vnd(v['qty'])} {H(l.get('unit') or '')}" if v['qty'] else '—', unit_txt(v['bid'], l)])
         rows.append(K.table(head, trs, widths=[120, 105, 205, 120, 65, 85], right={4, 5}))
     elif others:
         rows.append(K.h(n, 'Phần có sản phẩm MMH'))
@@ -981,10 +981,10 @@ def email_mo(R, stage='mo', who='', fw=''):
         trs = []
         for l in mine:
             pl = l.get('plan') or 0; b = l['bids'][l['mine']]
-            me = f"<b>{unit_price(b['price'], l)}</b>" + (f"<br>{vs_plan(b['price'], pl)}" if pl else '') + f" · hạng {l['mine'] + 1}/{len(l['bids'])}"
-            oth = [f"{i + 1}. {H(short_name(x['name']))}: {unit_price(x['price'], l)}" + (f" · {vs_plan(x['price'], pl)}" if pl else '') for i, x in enumerate(l['bids']) if i != l['mine']][:5]
+            me = f"<b>{unit_txt(b['price'], l)}</b>" + (f"<br>{vs_plan(b['price'], pl)}" if pl else '') + f" · hạng {l['mine'] + 1}/{len(l['bids'])}"
+            oth = [f"{i + 1}. {H(short_name(x['name']))}: {unit_txt(x['price'], l)}" + (f" · {vs_plan(x['price'], pl)}" if pl else '') for i, x in enumerate(l['bids']) if i != l['mine']][:5]
             if len(l['bids']) - 1 > 5: oth.append(K.mute(f"+{len(l['bids']) - 6} nhà thầu"))
-            trs.append([H(l['code']) + '<br>' + K.mute(l['name'][:45]), f"<b>{unit_price(pl, l)}</b>" if pl else K.mute('chưa có'), me, '<br>'.join(oth) or K.mute('không có nhà thầu khác')])
+            trs.append([H(l['code']) + '<br>' + K.mute(l['name'][:45]), f"<b>{unit_txt(pl, l)}</b>" if pl else K.mute('chưa có'), me, '<br>'.join(oth) or K.mute('không có nhà thầu khác')])
         rows.append(K.table(['Phần', 'Đơn giá kế hoạch', f'Giá dự thầu {R["nppl"]} (đơn giá)', 'Nhà thầu khác (đơn giá) · so kế hoạch'], trs, widths=[140, 130, 170, 260], right=set()))
     if mine:
         # 5
