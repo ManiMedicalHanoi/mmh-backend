@@ -45,8 +45,14 @@
     Web đọc KQTT qua `tender-hungvi ?action=kqttMap`; theo dõi thầu ghi sheet ẩn FOLLOW UP TENDER của crm-surgical (`fu*`).
     Còn chờ người dùng: danh sách cơ sở y tế đầy đủ có số giường / hạng (Sở Y tế / BHXH) để thay bản dựng từ OpenStreetMap + KQTT.
 
-## Đọc HSMT bằng Claude (người dùng duyệt 01/12/2026, chờ khoá)
+## Đọc HSMT bằng Claude (người dùng duyệt 01/12/2026) — ✅ ĐÃ CHẠY (secret có, `MMH_WatchText.gs` v1.5 + `tools/msc/ai_verify.py`)
 - Người dùng chọn **claude-haiku-5-5** (ước tính ~2 USD / tháng + 1–2 USD tồn đọng). Khi người dùng báo đã thêm secret `ANTHROPIC_API_KEY` vào kho mmh-backend:
   trong `tools/msc/doc_text.py` sau khi lấy chữ (HSMT / Chương V / danh mục hàng hóa) ⇒ lọc dòng có SL / đơn vị (≤ ~10.000 token) ⇒ SDK Python `anthropic`, structured output:
   [{phần / lô, tên hàng, nhóm SP MMH (WTQ_GROUPS) | không liên quan, SL, đơn vị, lý do ngắn}] ⇒ `botText op=xput` thêm trường `ai` ⇒ wteScan_ gộp hit `high` (nguồn AI) ⇒ tin thầu / email tuần / Thông tin thầu MANI.
   Không có khoá ⇒ bỏ qua bước AI (như hiện tại). Đọc skill claude-api trước khi viết code.
+
+## Thị trường thầu Ngoại khoa & Nhãn khoa (02/12/2026) — sổ bàn giao `docs/thi-truong-thau.md`
+- ✅ Kho v1.1 (PR #550, #551): file "Thị trường thầu · Ngoại khoa & Nhãn khoa", dựng 03:17 mỗi đêm (`market-build.yml`, Training Hub `mkkTick_` dự phòng).
+- ⏳ Chờ người dùng: duyệt bảng Hành động đề xuất · cách Sales cập nhật (1 BV × nhóm SP = 1 gói Theo dõi thầu, bước 1–4 + việc tiếp theo + ngày hẹn) · giá MANI → NPP kìm vi phẫu / móc mở vùng bè.
+- Sau khi chốt: Tender Map màn "Thị trường" (biểu đồ 6 nhóm khách hàng theo nhóm SP, doanh số FY68, danh sách ưu tiên + nút Cập nhật) ·
+  khoá giai đoạn tự động ở `fuFcSave` + `oppSave` · Follow up by Account khoá theo mã CĐT · kho Nha khoa. Danh sách đầy đủ: mục 8 của sổ bàn giao.
