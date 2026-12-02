@@ -903,9 +903,7 @@ def email_mo(R, stage='mo', who='', fw=''):
     else:
         rows.append(K.p(f'Hệ thống Theo dõi thầu thông báo kết quả mở thầu gói thầu tại {hosp}: <b>{who_l} dự {len(mine)} phần hàng MANI</b>, '
                         f'giá thấp nhất <b>{len(w1)}/{len(mine)}</b> phần' + (f', doanh số MMH ước tính <b>{usd(tm)}</b> cả hợp đồng (<b>{usd(cm)}</b> trong FY{fyn}).' if tm else '.')))
-    items = ['Thông tin sơ bộ gói thầu', f'Mặt hàng MANI {who_l} dự thầu và số lượng' if mine else 'Phần có sản phẩm MMH'] + (['Giá kế hoạch và giá dự thầu từng phần'] if any(l.get('plan') for l in mine) else []) + ['Khả năng trúng thầu', 'Doanh số MMH ước tính (nếu trúng)']
-    if not mine: items = items[:2]
-    rows.append(K.p('Nội dung gồm:')); rows.append(K.ul([H(x) for x in items] + ['Các điểm cần lưu ý']))
+    # 02/12/2026 (người dùng): không liệt kê trước các mục lớn — mục đã đánh số 1, 2, 3…
     rows.append(K.p('Biên bản mở thầu, yêu cầu kỹ thuật từng phần và ảnh bằng chứng trong file PDF đính kèm.'))
     # 1
     n = 1

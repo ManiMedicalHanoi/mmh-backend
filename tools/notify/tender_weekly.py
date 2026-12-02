@@ -133,8 +133,7 @@ def build(d):
     V = d.get('vt') or []
     rows = [K.p('Dear all,'),
             K.p(f'Hệ thống Theo dõi thầu thông báo <b>{len(P)} gói</b> kế hoạch lựa chọn nhà thầu / mời thầu đăng từ <b>{dd(d["from"])}</b> đến <b>{dd(d["to"])}</b> '
-                'có dòng danh mục hàng hóa trong hồ sơ là sản phẩm MANI (đã được kiểm tra từng dòng). Nội dung gồm:'),
-            K.ul(['Tổng hợp theo chuyên khoa'] + [f'{sp}: <b>{len(by[sp])}</b> gói' for sp in SPECS if by[sp]] + ([f'Gói vật tư của khách hàng MANI chưa đọc được HSMT: <b>{len(V)}</b> gói'] if V else [])),
+                'có dòng danh mục hàng hóa trong hồ sơ là sản phẩm MANI (đã được kiểm tra từng dòng).'),
             K.p('Danh sách đầy đủ trong file Excel đính kèm. Bấm tên gói để mở thẳng hồ sơ có dòng khớp.')]
     n = 1
     rows.append(K.h(n, 'Tổng hợp theo chuyên khoa'))

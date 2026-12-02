@@ -167,8 +167,6 @@ def build_now(p):
             groups.append((name, [dict(x, title=str(x.get('title') or '').split('] ', 1)[-1], kind='') for x in L]))
     rows = [K.p('Dear %s,' % esc(p['pic'])), K.p('Hệ thống Theo dõi thầu thông báo tình hình thầu của <b>%s</b> theo dữ liệu hệ thống đang có (12 tháng gần nhất):' % esc(label))]
     if summ: rows.append(K.ul(summ))
-    if groups:
-        rows.append(K.p('Nội dung gồm:')); rows.append(K.ul(['%s: <b>%d</b> gói' % (esc(g), len(L)) for g, L in groups]))
     for i, (g, L) in enumerate(groups, 1):
         rows += section_rows(i, g, L)
     if not groups: rows.append(K.p(K.mute('Chưa có gói thầu nào trong dữ liệu hệ thống (12 tháng gần nhất).')))
