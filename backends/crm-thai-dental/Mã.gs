@@ -1914,28 +1914,13 @@ function mtPdf_(q){
  *
  *  Cột A = nhãn máy đọc (kpi:…, grp, pic, tot, sku, months, mstart…) — ĐỪNG XOÁ, app đọc theo nhãn này.
  * ═══════════════════════════════════════════════════════════════════════════════════════════ */
-var K68_SPEC = {"thai":{"title":"THAILAND SURGICAL SALES TEAM","lang":"en","pics":[{"pic":"Dao","role":"Head of Surgical Sales & Marketing – Thailand / Myanmar","rows":[{"code":"F1-00","key":"turnover","name":"Turnover to distributors – Surgical Thailand / Myanmar","unit":"USD","agg":"LAST","w":0.4,"t":[46961.0,102749.0,316826.0,51814.0,106552.0,323867.0,100301.0,120792.0,316826.0,92251.0,127487.0,343574.0]},{"code":"F6-03","key":"turnover","name":"New & relaunched products – Hook + Micro Forceps – Surgical TH / MM","unit":"USD","agg":"LAST","w":0.1,"t":[36971.0,15851.0,0.0,41824.0,15850.0,0.0,60295.0,22191.0,0.0,62236.0,25360.0,0.0]},{"code":"C13-00","key":"event_hub","name":"T&E events led by KOLs & exhibitions – team total","unit":"Times","agg":"SUM","w":0.3,"t":[6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0]},{"code":"C11-01","key":"event_hub","name":"T&E events led by MMH members – team total","unit":"Times","agg":"SUM","w":0.1,"t":[2.0,2.0,2.0,2.0,2.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]}]},{"pic":"Miew","role":"Surgical – Sale Representative (Manipler)","rows":[{"code":"F1-01","key":"turnover","name":"Turnover to distributors – Manipler, Novatech distributor","unit":"USD","agg":"LAST","w":0.4,"t":[0.0,37567.0,0.0,0.0,40508.0,0.0,0.0,40760.0,0.0,0.0,41165.0,0.0]},{"code":"C11-01a","key":"event_hub","name":"T&E events led by MMH members – Manipler","unit":"Times","agg":"SUM","w":0.15,"t":[2.0,2.0,2.0,2.0,2.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"code":"C4-02","key":"visit_all","name":"Customer visits – Manipler, Surgical Thailand","unit":"Times","agg":"SUM","w":0.2,"t":[30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0]},{"code":"C2-03","key":"newacct_all","name":"New accounts & new SKU listings – Manipler","unit":"Accounts","agg":"SUM","w":0.15,"t":[null,null,null,null,null,null,null,null,null,null,null,null]}]}]}};
+var K68_SPEC = {"thai":{"title":"THAILAND SURGICAL SALES TEAM","lang":"en","pics":[{"pic":"Dao","role":"Head of Surgical Sales & Marketing – Thailand / Myanmar","rows":[{"code":"F1-00","key":"turnover","name":"Turnover to distributors – Surgical Thailand / Myanmar","unit":"USD","agg":"LAST","w":0.4,"t":[46961.0,102749.0,316826.0,51814.0,106552.0,323867.0,100301.0,120792.0,316826.0,92251.0,127487.0,343574.0]},{"code":"F6-03","key":"turnover","name":"New & relaunched products – Hook + Micro Forceps – Surgical TH / MM","unit":"USD","agg":"LAST","w":0.1,"t":[36971.0,15851.0,0.0,41824.0,15850.0,0.0,60295.0,22191.0,0.0,62236.0,25360.0,0.0]},{"code":"C13-00","key":"event_hub","name":"T&E events led by KOLs & exhibitions – team total","unit":"Times","agg":"SUM","w":0.3,"t":[6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0]},{"code":"C11-01","key":"event_hub","name":"T&E events led by MMH members – team total","unit":"Times","agg":"SUM","w":0.1,"t":[2.0,2.0,2.0,2.0,2.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"code":"L3-18","key":"kpifile","name":"Key Behavioural Indicator Score – Dao","unit":"Point","agg":"AVG","w":0.1,"t":null}]},{"pic":"Miew","role":"Surgical – Sale Representative (Manipler)","rows":[{"code":"F1-01","key":"turnover","name":"Turnover to distributors – Manipler, Novatech distributor","unit":"USD","agg":"LAST","w":0.4,"t":[0.0,37567.0,0.0,0.0,40508.0,0.0,0.0,40760.0,0.0,0.0,41165.0,0.0]},{"code":"C11-01a","key":"event_hub","name":"T&E events led by MMH members – Manipler","unit":"Times","agg":"SUM","w":0.15,"t":[2.0,2.0,2.0,2.0,2.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0]},{"code":"C4-02","key":"visit_all","name":"Customer visits – Manipler, Surgical Thailand","unit":"Times","agg":"SUM","w":0.2,"t":[30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0]},{"code":"C2-03","key":"newacct_all","name":"New accounts & new SKU listings – Manipler","unit":"Accounts","agg":"SUM","w":0.15,"t":[null,null,null,null,null,null,null,null,null,null,null,null]},{"code":"L3-19","key":"kpifile","name":"Key Behavioural Indicator Score – Miew","unit":"Point","agg":"AVG","w":0.1,"t":null}]}]}};
 /* ⭐ Thailand Dental — rows of sheet 5A (KPI Weight Input) of MMH KPI FY68, KBI (L3-xx) not tracked in the CRM.
    11/11/2026 — KPI file of Owen san (meeting 4 Nov 2026): C2-02 = visits to distributor key accounts (was profiling coverage) ·
    C16-00 = participants in T&E events (was new product categories) · C4-01 counts "Event/Co-visiting with distributor" too ·
    C4-03 = days with at least 5 co-visits · C11-02 / C14-00 add the PRODUCT PRESENTATION sessions (KPI Sync Center).
    Targets are left empty here: the KPI Sync Center writes the monthly targets of 3. Detail KPI into the tab (file KPI → CRM). */
-K68_SPEC.thaid = {"title":"THAILAND DENTAL SALES TEAM","lang":"en","pics":[
- {"pic":"Yong","role":"Thailand Dental - Commercial Lead","rows":[
-  {"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.4,"t":null},
-  {"code":"C2-01","key":"newacct_key","name":"New accounts approved by Owen san (private clinic, DSO, dental university, hospital) – Dental Thailand","unit":"Accounts","agg":"SUM","w":0.2,"t":null},
-  {"code":"C2-02","key":"kavisit","name":"Visits to distributor key accounts (ACCOUNT TRACKING ▸ Key account = Yes)","unit":"Times","agg":"SUM","w":0.1,"t":null},
-  {"code":"C4-01","key":"covisit","name":"Co-visits with distributor sales reps – commercial support (incl. Event/Co-visiting)","unit":"Times","agg":"SUM","w":0.2,"t":null}]},
- {"pic":"Man","role":"Thailand Dental - Training & Education Lead","rows":[
-  {"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.25,"t":null},
-  {"code":"C4-03","key":"covisit_day","name":"Co-visiting days with distributor sales reps – field training (≥ 5 visits / day)","unit":"Days","agg":"SUM","w":0.15,"t":null},
-  {"code":"C11-02","key":"event_hub","name":"T&E events led by MMH members – product presentation / case demo (PRODUCT PRESENTATION + event file)","unit":"Times","agg":"SUM","w":0.25,"t":null},
-  {"code":"C11-03","key":"event_hub","name":"Product knowledge test pass rate – distributor sales reps (T&E REPORT, event file)","unit":"%","agg":"LAST","w":0.25,"t":null}]},
- {"pic":"Sui","role":"Thailand Dental - Marketing Lead","rows":[
-  {"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.2,"t":null},
-  {"code":"C14-00","key":"event_hub","name":"T&E events led by KOLs, MMH members & exhibitions – Dental Thailand","unit":"Times","agg":"SUM","w":0.2,"t":null},
-  {"code":"C16-00","key":"event_hub","name":"Participants in T&E events – Dental Thailand","unit":"Participants","agg":"SUM","w":0.3,"t":null},
-  {"code":"C17-07","key":"manual","name":"Online content items published – Dental Thailand (every type of content)","unit":"Content items","agg":"SUM","w":0.2,"t":null}]}]};
+K68_SPEC.thaid = {"title":"THAILAND DENTAL SALES TEAM","lang":"en","pics":[{"pic":"Yong","role":"Thailand Dental - Commercial Lead","rows":[{"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.4,"t":null},{"code":"C2-01","key":"newacct_key","name":"New accounts approved by Owen san (private clinic, DSO, dental university, hospital) – Dental Thailand","unit":"Accounts","agg":"SUM","w":0.2,"t":null},{"code":"C2-02","key":"kavisit","name":"Visits to distributor key accounts (ACCOUNT TRACKING ▸ Key account = Yes)","unit":"Times","agg":"SUM","w":0.1,"t":null},{"code":"C4-01","key":"covisit","name":"Co-visits with distributor sales reps – commercial support (incl. Event/Co-visiting)","unit":"Times","agg":"SUM","w":0.2,"t":null},{"code":"L3-21","key":"kpifile","name":"Key Behavioural Indicator Score – Yong","unit":"Point","agg":"AVG","w":0.1,"t":null}]},{"pic":"Man","role":"Thailand Dental - Training & Education Lead","rows":[{"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.25,"t":null},{"code":"C4-03","key":"covisit_day","name":"Co-visiting days with distributor sales reps – field training (≥ 5 visits / day)","unit":"Days","agg":"SUM","w":0.15,"t":null},{"code":"C11-02","key":"event_hub","name":"T&E events led by MMH members – product presentation / case demo (PRODUCT PRESENTATION + event file)","unit":"Times","agg":"SUM","w":0.25,"t":null},{"code":"C11-03","key":"event_hub","name":"Product knowledge test pass rate – distributor sales reps (T&E REPORT, event file)","unit":"%","agg":"LAST","w":0.25,"t":null},{"code":"L3-22","key":"kpifile","name":"Key Behavioural Indicator Score – Man","unit":"Point","agg":"AVG","w":0.1,"t":null}]},{"pic":"Sui","role":"Thailand Dental - Marketing Lead","rows":[{"code":"F4-00","key":"turnover","name":"Turnover to distributors – Dental & MMG Thailand (team, cumulative)","unit":"USD","agg":"LAST","w":0.2,"t":null},{"code":"C14-00","key":"event_hub","name":"T&E events led by KOLs, MMH members & exhibitions – Dental Thailand","unit":"Times","agg":"SUM","w":0.2,"t":null},{"code":"C16-00","key":"event_hub","name":"Participants in T&E events – Dental Thailand","unit":"Participants","agg":"SUM","w":0.3,"t":null},{"code":"C17-07","key":"manual","name":"Online content items published – Dental Thailand (every type of content)","unit":"Content items","agg":"SUM","w":0.2,"t":null},{"code":"L3-20","key":"kpifile","name":"Key Behavioural Indicator Score – Sui","unit":"Point","agg":"AVG","w":0.1,"t":null}]}]};
 
 var K68_MASTER_SHEET = '3. Detail KPI';
 var K68_N  = 20000;   /* số dòng quét ở tab viếng thăm / khách hàng */
@@ -1949,9 +1934,9 @@ var K68 = { tag: 1, code: 2, pic: 3, name: 4, unit: 5, w: 6, agg: 7, tFY: 8, t0:
             pct: 34, ytd: 35, q0: 36, score: 40, src: 41, NC: 41 };
 /* ô cài đặt */
 var K68_SET = { fy: 'C4', rate: 'D5', photo: 'D6', comp1: 'D7', comp2: 'E7', jz1: 'D8', jz2: 'E8', link: 'D9', cur: 'D10', sync: 'D11' };
-var K68_MANUAL = { turnover: 1, manual: 1, event_hub: 1 };   /* v1.4 — event counts come from the KPI Hub (Marketing Offline file) */
+var K68_MANUAL = { turnover: 1, manual: 1, event_hub: 1, kpifile: 1 };   /* 02/12/2026 — kpifile: KBI (L3) = number of the KPI file */   /* v1.4 — event counts come from the KPI Hub (Marketing Offline file) */
 /* ⭐ phiên bản bố cục tab KPI — tab dựng bằng code cũ (khác nhãn này) sẽ TỰ dựng lại khi đồng bộ, giữ ô nhập tay */
-var K68_LAYOUT = 'k68v6d6';   /* 30/11/2026: C2-01 counts private clinics (approved by Owen) · C11-03 from the event file (T&E REPORT) ⇒ tab rebuilds once */   /* 27/11/2026: C17-07 = online content (every type), target 6 a month ⇒ tab rebuilds once */   /* 11/11/2026: KPI file of 4 Nov 2026 (C2-02 key-account visits · C16-00 participants · C4-01 both types · C4-03 ≥ 5 visits) ⇒ tab rebuilds once */   /* was 'k68v6d3' —    /* 02/11/2026: C2-02 = sheet ADP (profiles completed ÷ customers of the PIC) · sheet CUSTOMER TASK ⇒ tab rebuilds once */   /* was 'k68v6d2' —   /* Dental Thái 30/10/2026: C4-03 = số ngày có co-visit (không cần xác nhận ≥ 5 lượt) · C11-03 = sheet PRODUCT TEST ⇒ tab tự dựng lại 1 lần, giữ ô nhập tay */   /* v1.9 — C2-03 counts approved cases of sheet 23 ⇒ the tab rebuilds itself once, typed cells kept */   /* v1.4 — event codes now pulled from the KPI Hub: the tab rebuilds itself once, typed cells kept */
+var K68_LAYOUT = 'k68v6d7';   /* 02/12/2026: KBI row (L3, Average) of every PIC like the KPI file ⇒ tab rebuilds once */ /* was: K68_LAYOUT = 'k68v6d6';   /* 30/11/2026: C2-01 counts private clinics (approved by Owen) · C11-03 from the event file (T&E REPORT) ⇒ tab rebuilds once */   /* 27/11/2026: C17-07 = online content (every type), target 6 a month ⇒ tab rebuilds once */   /* 11/11/2026: KPI file of 4 Nov 2026 (C2-02 key-account visits · C16-00 participants · C4-01 both types · C4-03 ≥ 5 visits) ⇒ tab rebuilds once */   /* was 'k68v6d3' —    /* 02/11/2026: C2-02 = sheet ADP (profiles completed ÷ customers of the PIC) · sheet CUSTOMER TASK ⇒ tab rebuilds once */   /* was 'k68v6d2' —   /* Dental Thái 30/10/2026: C4-03 = số ngày có co-visit (không cần xác nhận ≥ 5 lượt) · C11-03 = sheet PRODUCT TEST ⇒ tab tự dựng lại 1 lần, giữ ô nhập tay */   /* v1.9 — C2-03 counts approved cases of sheet 23 ⇒ the tab rebuilds itself once, typed cells kept */   /* v1.4 — event codes now pulled from the KPI Hub: the tab rebuilds itself once, typed cells kept */
 
 var K68_TXT = {
   vi: {
@@ -1972,13 +1957,14 @@ var K68_TXT = {
     hGroup: 'Mã nhóm', hGroupName: 'Chỉ tiêu nhóm', hCodes: 'Gồm các mã KPI',
     hCode: 'Mã KPI', hPic: 'Sale PIC', hName: 'Chỉ tiêu KPI', hUnit: 'Đơn vị', hW: 'Trọng số', hAgg: 'Cách cộng',
     hTFY: 'Target FY', hAFY: 'Actual FY', hPct: '% đạt FY', hYtd: '% lũy kế đến nay', hQ: '% ', hScore: 'Điểm (% × trọng số)', hSrc: 'Nguồn Actual / cách tính',
-    mcode: 'mã tháng ▸', mstart: 'ngày đầu tháng ▸', SUM: 'Cộng dồn', LAST: 'Lũy kế',
+    mcode: 'mã tháng ▸', mstart: 'ngày đầu tháng ▸', SUM: 'Cộng dồn', LAST: 'Lũy kế', AVG: 'Trung bình',
     mon: ['T9','T10','T11','T12','T1','T2','T3','T4','T5','T6','T7','T8'],
     tot: 'Tổng điểm KPI của {p} (các chỉ tiêu theo dõi trong CRM)',
     sku: '↳ SKU mới (nhập tay số SKU mới theo tháng — cộng vào dòng trên)',
     rQ: 'Quý', rRes: 'Kết quả nổi bật', rWhy: 'Nguyên nhân chưa đạt', rPlan: 'Kế hoạch quý sau', rMgr: 'Trưởng nhóm nhận xét / duyệt', rPct: '% đạt quý (auto)',
     oldName: '9. KPI cũ (trước FY68)',
     src: {
+      kpifile: 'MMH KPI FY68 file (KBI: Key Behavioral Indicators Report) · synced automatically, do not type',
       turnover: 'File MMH KPI FY68 (MMH Turnover Report) — đồng bộ tự động, hoặc nhập tay số của tháng',
       manual: 'Vietnam - Marketing Offline Plan & Report — đồng bộ từ file KPI FY68 hoặc nhập tay',
       visit_dealer: '6. WEEKLY REPORT · Sales PIC + Start date trong tháng + Type action = Visiting + Task Status ≠ Not Started / Cancel + date ≤ today + Account type = Dealer',
@@ -2018,13 +2004,14 @@ var K68_TXT = {
     hGroup: 'Group', hGroupName: 'Group KPI', hCodes: 'KPI codes included',
     hCode: 'KPI code', hPic: 'Sales PIC', hName: 'KPI', hUnit: 'Unit', hW: 'Weight', hAgg: 'Aggregation',
     hTFY: 'Target FY', hAFY: 'Actual FY', hPct: '% FY', hYtd: '% to date', hQ: '% ', hScore: 'Score (% × weight)', hSrc: 'Actual source / rule',
-    mcode: 'month code ▸', mstart: 'first day ▸', SUM: 'Sum', LAST: 'Cumulative',
+    mcode: 'month code ▸', mstart: 'first day ▸', SUM: 'Sum', LAST: 'Cumulative', AVG: 'Average',
     mon: ['Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],
     tot: 'KPI score of {p} (KPIs tracked in the CRM)',
     sku: '↳ New SKU listings (type the number per month — added to the row above)',
     rQ: 'Quarter', rRes: 'Key results', rWhy: 'Reasons for gaps', rPlan: 'Plan for next quarter', rMgr: 'Team leader comment / approval', rPct: 'Quarter % (auto)',
     oldName: 'OLD KPI (before FY68)',
     src: {
+      kpifile: 'MMH KPI FY68 file (KBI: Key Behavioral Indicators Report) · synced automatically, do not type',
       turnover: 'MMH KPI FY68 file (MMH Turnover Report) — synced automatically, or type the amount of the month',
       manual: 'Synced from the KPI FY68 file or typed in',
       visit_dealer: 'CUSTOMER TASK · Sales PIC + Start date in month + Type action = Visiting + Task Status ≠ Not Started / Cancel + date ≤ today + Account type = Dealer',
@@ -2270,6 +2257,9 @@ function k68Build_(sh, team, keep){
     if(agg === 'LAST'){
       put(rr, C.tFY, '=IF(COUNT(' + tr + ')=0,"",LOOKUP(10^300,' + tr + '))');
       put(rr, C.aFY, '=IF(COUNT(' + ar + ')=0,"",LOOKUP(10^300,' + ar + '))');
+    } else if(agg === 'AVG'){                                   /* 02/12/2026 — KBI (L3): average of the months */
+      put(rr, C.tFY, '=IF(COUNT(' + tr + ')=0,"",AVERAGE(' + tr + '))');
+      put(rr, C.aFY, '=IF(COUNT(' + ar + ')=0,"",AVERAGE(' + ar + '))');
     } else {
       put(rr, C.tFY, '=IF(COUNT(' + tr + ')=0,"",SUM(' + tr + '))');
       put(rr, C.aFY, '=IF(COUNT(' + ar + ')=0,"",SUM(' + ar + '))');
@@ -2278,6 +2268,8 @@ function k68Build_(sh, team, keep){
     if(agg === 'LAST'){
       var tNow = 'LOOKUP(' + S.cur + ',' + MCr + ',' + tr + ')';
       put(rr, C.ytd, '=IFERROR(IF(OR(COUNT(' + ar + ')=0,N(' + tNow + ')=0),"",' + capF('LOOKUP(10^300,' + ar + ')/' + tNow, code) + '),"")');
+    } else if(agg === 'AVG'){
+      put(rr, C.ytd, '=IFERROR(' + capF('AVERAGEIFS(' + ar + ',' + MCa + ',"<="&' + S.cur + ')/AVERAGEIFS(' + tr + ',' + MCr + ',"<="&' + S.cur + ')', code) + ',"")');
     } else {
       var tY = 'SUMPRODUCT(--(' + MCr + '<=' + S.cur + '),' + tr + ')', aY = 'SUMPRODUCT(--(' + MCa + '<=' + S.cur + '),' + ar + ')';
       put(rr, C.ytd, '=IF(' + tY + '=0,"",' + capF(aY + '/' + tY, code) + ')');
@@ -2291,6 +2283,9 @@ function k68Build_(sh, team, keep){
         var aq = '(LOOKUP(10^300,' + AC(0) + rr + ':' + a3 + rr + ')' + (q ? '-IFERROR(LOOKUP(10^300,' + AC(0) + rr + ':' + AC(q * 3 - 1) + rr + '),0)' : '') + ')';
         put(rr, C.q0 + q, '=IFERROR(IF(OR(' + started + ',COUNT(' + AC(0) + rr + ':' + a3 + rr + ')=0,' + tq + '=0),"",' +
             capF(aq + '/' + tq, code) + '),"")');
+      } else if(agg === 'AVG'){
+        var mqv = t1 + '$' + MC + ':' + t3 + '$' + MC, mqa = a1 + '$' + MC + ':' + a3 + '$' + MC;
+        put(rr, C.q0 + q, '=IFERROR(IF(' + started + ',"",' + capF('AVERAGEIFS(' + a1 + rr + ':' + a3 + rr + ',' + mqa + ',"<="&' + S.cur + ')/AVERAGEIFS(' + t1 + rr + ':' + t3 + rr + ',' + mqv + ',"<="&' + S.cur + ')', code) + '),"")');
       } else {
         var mq = t1 + '$' + MC + ':' + t3 + '$' + MC;
         var tq2 = 'SUMPRODUCT(--(' + mq + '<=' + S.cur + '),' + t1 + rr + ':' + t3 + rr + ')';

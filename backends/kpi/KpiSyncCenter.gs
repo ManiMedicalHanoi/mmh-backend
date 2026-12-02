@@ -218,7 +218,7 @@ var KSC = {
   EDIT_WAIT_S : 30,          // giây: lần sửa mới chờ tối đa bấy nhiêu nếu đang có lượt khác chạy (không bỏ lần sửa)
   STATUS_EVERY: 2,           // phút: ghi lại sheet KPI SYNC STATUS tối đa 1 lần trong khoảng này
   TEAM_LABEL  : { dental: 'CRM Dental', surgical: 'CRM Surgical', eyeless: 'CRM Eyeless', thai: 'CRM Thailand Surgical', thaid: 'CRM Thailand Dental' },
-  CRM_MANUAL  : { turnover: 1, manual: 1, event_hub: 1, event_trn: 1 },   // các dòng CRM nhận số TỪ file KPI (event_trn: Dental C10-03/04/05 — T&E từ Training Master, CRM v10.11)
+  CRM_MANUAL  : { turnover: 1, manual: 1, event_hub: 1, event_trn: 1, kpifile: 1 },   // kpifile (02/12/2026): dòng KBI (L3) / L2 trong tab KPI của CRM — chỉ hiển thị số file KPI   // các dòng CRM nhận số TỪ file KPI (event_trn: Dental C10-03/04/05 — T&E từ Training Master, CRM v10.11)
   EVENT_CODES : []                                                  // v1.20: sự kiện Thái do KpiThaiEvents.gs đọc (trước: KPI Hub ['C11-01','C11-01a','C13-00'])
 };
 
@@ -605,6 +605,10 @@ function kscRunSource_(ctx, src, why) {
   r.title = r.title || kscLabel_(src);
   r.codes = r.codes || [];
   kscRemember_(src, r, why);
+  /* 02/12/2026 — tab "KPI" của 2 file sự kiện Thái có cả doanh số / KBI / mã CRM ⇒ ghi lại sau lượt các nguồn đó (≤ 1 lần / 10 phút) */
+  if ((src === 'turnover' || src === 'kbi' || src === 'crm:thai' || src === 'crm:thaid') && r.status !== 'error' && typeof kscThevTabSoon_ === 'function') {
+    try { kscThevTabSoon_(ctx, src); } catch (eT) {}
+  }
   return r;
 }
 function kscLabel_(src) {

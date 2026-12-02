@@ -43,6 +43,8 @@
        CRM Dental Thái không tự tính nữa (dòng C11-03 của tab KPI CRM nhận số từ file KPI).
      · C16-00 (30/11/2026, người dùng: số Actual Participant gõ tay lên tới hàng trăm, không đúng) = ĐẾM DÒNG sheet "T&E Participant":
        dòng có Checked customer (cột D, tự điền khi đủ tên + SĐT), theo cột Month của danh sách. Không có sheet ⇒ như cũ (tổng Actual Participant).
+   v1.6 (02/12/2026 — Sui: sheet KPI trong file Dental không khớp file KPI): mỗi lượt ghi thêm tab "KPI" của file sự kiện theo bố cục chung
+     (kg8, tiếng Anh) = đúng số file KPI — KpiThaiEventsTab.gs. Không đổi cách đếm.
    ════════════════════════════════════════════════════════════════════ */
 var KSC_THEV = {
   SHEET     : 'REPORT_EVENT',
@@ -304,6 +306,10 @@ function kscThev_(ctx, src, why) {
   });
   out.codes = codes;
   var st = kscWrite_(ctx, src, data, { why: why });
+  var tabMsg = '';                                               /* v1.6 (02/12/2026) — tab "KPI" của file sự kiện (KpiThaiEventsTab.gs) */
+  try { var tb = kscThevTab_(ctx, src, ss, X, { pr: PR, presOnly: presOnly, ct: CT }, why === 'manual');
+        tabMsg = ' · tab "' + tb.tab + '" ' + (tb.changed ? 'đã cập nhật' : 'không đổi') + (tb.backup ? ' (sheet cũ lưu ở "' + tb.backup + '")' : '') + (tb.refs ? ' · đổi ' + (tb.refs.fixed || 0) + ' công thức trỏ KPI!…12' + (tb.refs.err ? ' ⚠ ' + tb.refs.err : '') : ''); }
+  catch (eTab) { tabMsg = ' · ⚠ chưa ghi được tab KPI: ' + (eTab && eTab.message || eTab); }
   var skip = fyRows.filter(function (e) { return !e.counted && !e.dupOf && months.indexOf(e.ym) >= 0; }).length,
       dups = fyRows.filter(function (e) { return e.dupOf && months.indexOf(e.ym) >= 0; });
   var last = months.slice(-2).map(function (m) {
@@ -312,7 +318,7 @@ function kscThev_(ctx, src, why) {
     return m + ': ' + ev.length + ' sự kiện (KOL ' + n('kol') + ' · MMH ' + n('mmh') + ' · triển lãm ' + n('exh') + ')';
   }).join(' | ');
   var prMsg = PR ? ' · PRODUCT PRESENTATION: ' + (PR.err ? '⚠ ' + PR.err : (PR.rows || []).length + ' buổi đã diễn ra, ' + presOnly.length + ' buổi không trùng ngày sự kiện') : '';
-  return kscResult_(out, st, 'File "' + ss.getName() + '" · ' + fyRows.length + ' dòng ' + L.fy + ' · ' + last + (skip ? ' · ' + skip + ' dòng không tính (Action Status khác)' : '') + (dups.length ? ' · ' + dups.length + ' dòng trùng chỉ tính 1 lần (dòng ' + dups.map(function (e) { return e.row + '=' + e.dupOf; }).join(', ') + ')' : '') + prMsg + ctMsg);
+  return kscResult_(out, st, 'File "' + ss.getName() + '" · ' + fyRows.length + ' dòng ' + L.fy + ' · ' + last + (skip ? ' · ' + skip + ' dòng không tính (Action Status khác)' : '') + (dups.length ? ' · ' + dups.length + ' dòng trùng chỉ tính 1 lần (dòng ' + dups.map(function (e) { return e.row + '=' + e.dupOf; }).join(', ') + ')' : '') + prMsg + ctMsg + tabMsg);
 }
 function kscThevSrcOf_(code) { var x = KSC_THEV.CODES[code]; return x ? x[0] : ''; }
 function kscThevRule_(code) { return KSC_THEV.RULES[code] || ''; }
