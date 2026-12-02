@@ -154,6 +154,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **v1.4 (29/10/2026, người dùng yêu cầu)**: chỉ cần Họ tên · SĐT · Nơi công tác — BỎ bắt buộc Email (`mktaPartOurs_`: công thức còn `@` = v1.3 ⇒ tự ghi lại).
   **v1.5 (30/11/2026, nhóm Marketing yêu cầu)**: lựa chọn Xác nhận tham dự (CUSTOMER LIST cột Y) **Zoom ⇒ Online** (Ký tay · Online · Chưa xác nhận); ô "Zoom" cũ tự đổi 1 lần (`mktaConfOnline_`, Script Property `MKTA_CONF_ONLINE`);
   công thức nhận `Ký tay|Online|Zoom` (dấu `MKTA_PART_MARK`). cust-data, Event Hub (MKT_LINK, cổng) cũng nhận Online; app Sự kiện hiện "online" (trường `zoom` giữ tên).
+  **v1.6 (02/12/2026, Thương báo)**: sự kiện có bằng chứng mà KHÔNG có khách đủ điều kiện hiện **1** thay vì 0 — `COUNTUNIQUE(FILTER(…))` đếm luôn lỗi #N/A của FILTER khi không có dòng khớp. Công thức nay `IFERROR(ROWS(UNIQUE(FILTER(…))),0)` (dấu nhận diện `ROWS(UNIQUE(FILTER(` ⇒ công thức v1.5 tự được ghi lại). **Không dùng COUNTUNIQUE(FILTER()) để đếm — luôn ROWS(UNIQUE(FILTER())) trong IFERROR.**
 - **23/10/2026 — Review rule KPI Back office (`kpi/KpiBackOffice.gs` v1.1)**: nhóm Back office sửa công thức P2-04 (Hậu / Việt) trên file của họ; P5-01 chỉ tính theo thời gian nộp (không tính lỗi sai);
   **P5-05 VAT chưa áp dụng quý 1** ⇒ `KSC_BO.FROM['P5-05'] = 202612` (tháng trước đó để trống ở file KPI, từ quý 2 chuyển cho Mai); P1-00 = sheet Internal Docs (Month K, PIC L = Dam Ha);
   P2-07 = hồ sơ thầu đúng hạn ÷ hồ sơ đã nhận, quy đổi thang 100. P3-00 / P4-00 / P5-01a / P5-06 (của chị Hoà) còn chờ chị Hoà xác nhận.
