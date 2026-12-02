@@ -118,7 +118,10 @@ function tkfCanEdit_(me, t){
 function tkfPend_(){ return tkfRows_(TKF.DL_SHEET, TKF.DL_HDR).rows.filter(function(r){ return tkfS_(r.Status) === 'Pending'; }); }
 
 /* ───────── ① CHẶN DỜI HẠN CHƯA DUYỆT ───────── */
+/* ⭐ 02/12/2026 — người dùng yêu cầu TẠM TẮT xin gia hạn: dời hạn ghi thẳng như trước. Bật lại: Script Property TKF_DUE_ON = 1 */
+function tkfDueOn_(){ try{ return PropertiesService.getScriptProperties().getProperty('TKF_DUE_ON') === '1'; }catch(e){ return false; } }
 function tkfDueGuard_(action, user, p){
+  if(!tkfDueOn_()) return null;
   try{
     var u = p.updates;
     if(typeof u === 'string'){ try{ u = JSON.parse(u); }catch(e){ u = null; } }
@@ -342,7 +345,7 @@ function tkfBoard_(user, p){
   var todo = function(x){ return x.status === 'Pending' && (tkfSame_(x.approver, me.pic) || (dir && tkfSame_(x.approver, TKF.DIRECTOR))); };
   /* trạng thái mới nhất của từng task (chip trên dòng task) — chỉ số + trạng thái, không lộ lý do */
   var last = {}; A.forEach(function(x){ var k = x.no + '|' + x.task; if(!last[k] || last[k].round <= x.round) last[k] = x; });
-  return { ok:true, src:SOURCE, me:me.pic, dir:dir,
+  return { ok:true, src:SOURCE, me:me.pic, dir:dir, dueOn:tkfDueOn_(),
            dl:{ mine:D.filter(mine), todo:D.filter(todo), pend:D.filter(function(x){ return x.status === 'Pending'; }).map(function(x){ return { id:x.id, no:x.no, task:x.task, newDue:x.newDue, approver:x.approver, by:x.by }; }) },
            apv:{ mine:A.filter(mine), todo:A.filter(todo), last:Object.keys(last).map(function(k){ var x = last[k]; return { id:x.id, no:x.no, task:x.task, status:x.status, approver:x.approver, round:x.round, at:x.decidedAt || x.at }; }) },
            approver:TKF.CONTENT_APPROVER };
