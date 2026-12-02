@@ -15,7 +15,7 @@ on:
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
       force: { description: 'Gửi lại gói đã gửi (chỉ khi nhập số TBMT)', type: boolean, default: false }
       max: { description: 'Số gói tối đa lượt này (trống = preview 1 · live tất cả)', default: '' }
-concurrency: { group: tender-npp, cancel-in-progress: false }
+concurrency: { group: "${{ startsWith(inputs.mode || 'live', 'flow') && 'tender-npp-flow' || 'tender-npp' }}", cancel-in-progress: false }   # mẫu luồng email chạy hàng riêng (không bị lượt tự động thay chỗ)
 permissions: { contents: read, actions: write }
 jobs:
   npp:
