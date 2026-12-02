@@ -18,8 +18,19 @@
                   trùng tên tài liệu "cần Agent" ⇒ đánh dấu done)
      botPkgDone  {key, hit, n, err}    ⇒ agentReq.done; gói Đã tải / Không có file / Lỗi
    Bot GitHub (wtBotEligible_) nhường gói có agentReq < WTA.HOLD_MIN phút cho máy Agent.
+
+   v1.2 (02/12/2026): lỗi KẾT NỐI tới Agent ("Failed to fetch" — Chrome / Edge chặn trang muasamcong gọi localhost) không tính vào
+   tries (đếm riêng netTries / net, tối đa WTA.MAX_NET lần liên tiếp) ⇒ file đã lỡ hết 4 lần vì lỗi này được đưa lại (wtaLeft_).
    ════════════════════════════════════════════════════════════════════ */
-const WTA = { MAX_TRY: 4, MAX_ITEMS: 25, MAX_PKGS: 10, HOLD_MIN: 10, SEC: { tbmt: 'tbmt', mo: 'mo', kq: 'kq', kh: 'kh' },
+/* 02/12/2026: lỗi KẾT NỐI tới Agent (trình duyệt chặn trang muasamcong gọi localhost — "Failed to fetch") không phải lỗi của file
+   ⇒ không tính vào số lần thử (tries); đếm riêng net, tối đa WTA.MAX_NET lần. Tiện ích v1.3 gọi Agent từ phần chạy nền ⇒ hết lỗi này. */
+const WTA_NET_RE = /Failed to fetch|NetworkError|không trả lời|Load failed/i;
+function wtaLeft_(a) {
+  if (!a || typeof a !== 'object' || a.done || !a.fileId) return false;
+  const net = WTA_NET_RE.test(wtS_(a.lastErr));
+  return (net ? +a.net || 0 : 0) < WTA.MAX_NET && ((+a.tries || 0) - (+a.netTries || (net ? +a.tries || 0 : 0))) < WTA.MAX_TRY;
+}
+const WTA = { MAX_TRY: 4, MAX_NET: 12, MAX_ITEMS: 25, MAX_PKGS: 10, HOLD_MIN: 10, SEC: { tbmt: 'tbmt', mo: 'mo', kq: 'kq', kh: 'kh' },
   TAG: { TBMT: 'tbmt', HSMT: 'tbmt', KQ: 'kq', MO: 'mo', KH: 'kh' } };
 
 function wtaSeen_(p) {
@@ -40,7 +51,7 @@ function wtaList_(p) {
   const C = CacheService.getScriptCache(), who = wtS_(p.worker || p.bot) || 'agent', cand = [];
   wtHits_(wtBook_()).forEach(function (h) {
     if (h.status === WT.ST.WORK) return;   // 24/11/2026: lấy đủ ứng viên rồi mới xếp theo ưu tiên (agPri)
-    const I = h.info || {}, fs = (I.agentFiles || []).filter(function (a) { return a && typeof a === 'object' && !a.done && a.fileId && (+a.tries || 0) < WTA.MAX_TRY; });
+    const I = h.info || {}, fs = (I.agentFiles || []).filter(wtaLeft_);
     if (fs.length) cand.push({ h: h, I: I, fs: fs });
   });
   // 24/11/2026 (MMH_WatchTT57.gs ▸ op=prio): gói có info.agPri (số nhỏ trước) được tải trước, còn lại giữ thứ tự cũ
@@ -78,7 +89,14 @@ function wtaPut_(p) {
     if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận.' };
     try {
       const cur = wtHits_(ss).filter(function (x) { return x.key === key; })[0], info = Object.assign({}, cur.info);
-      info.agentFiles = (info.agentFiles || []).map(function (x) { return x && x.name === orig ? Object.assign({}, x, { tries: (+x.tries || 0) + 1, lastErr: wtS_(p.err).slice(0, 200) || 'không có dữ liệu', at: wtNow_() }) : x; });
+      const net = WTA_NET_RE.test(wtS_(p.err));
+      info.agentFiles = (info.agentFiles || []).map(function (x) {
+        if (!(x && x.name === orig)) return x;
+        // lỗi kết nối cũ (trước 02/12/2026) đã cộng vào tries ⇒ chuyển sang netTries 1 lần
+        const old = x.netTries == null && WTA_NET_RE.test(wtS_(x.lastErr)) ? +x.tries || 0 : +x.netTries || 0;
+        return Object.assign({}, x, { tries: (+x.tries || 0) + 1, netTries: old + (net ? 1 : 0), net: net ? (+x.net || 0) + 1 : 0,
+          lastErr: wtS_(p.err).slice(0, 200) || 'không có dữ liệu', at: wtNow_() });
+      });
       wtSheet_(ss, WT.SH_H, WT.HH).getRange(cur.row, 7).setValue(JSON.stringify(info));
     } finally { lock.releaseLock(); }
     P.setProperty('WT_AGW_LAST', JSON.stringify({ at: wtNow_(), no: h.no, name: orig, ok: false, err: wtS_(p.err).slice(0, 160) }));

@@ -738,7 +738,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   tiện ích ở `Tender-Result/theo-doi/tien-ich/` (zip `theo-doi/MMH_Tai_ho_so_thau.zip`, cài: chrome://extensions ▸ Developer mode ▸ Load unpacked). Lấy phiên `mmh_tk` khi người dùng mở app MMH bất kỳ trên github.io
   ⇒ lệnh `bot*` nhận PHIÊN EMAIL thay khoá bot, chỉ `WTX.ACTIONS` (botHello · botNext · botFile · botDone · botAgentList · botAgentPut), tên nhật ký "Tiện ích · <PIC>". Mỗi phút `botHello {agent}` (ghi Script Property `WT_EXT`, trả n gói chờ + ag file cần Agent)
   ⇒ có việc ⇒ mở muasamcong trong cửa sổ THU NHỎ của trình duyệt, làm đúng các bước `tools/msc/bot.mjs` (bản port: `tien-ich/bg.js` điều phối + `page.js` chạy trong trang — sửa bot ⇒ xem có cần sửa tiện ích);
-  VNeGP Agent chạy ⇒ trang gọi Agent (Origin muasamcong) lấy luôn file cần Agent + tải nốt `agentFiles` cũ. App v2.9: `boot.ext`, nút Tải ⇒ `postMessage {mmhExt:'kick'}`. Bộ cài Python (`theo-doi/agent/`) đã XOÁ;
+  VNeGP Agent chạy ⇒ lấy luôn file cần Agent + tải nốt `agentFiles` cũ. **Tiện ích v1.3 (02/12/2026)**: Chrome / Edge mới chặn TRANG web gọi localhost
+  ("truy cập mạng cục bộ", hộp hỏi quyền không hiện ở cửa sổ thu nhỏ) ⇒ "Agent không trả lời (Failed to fetch)" ⇒ nay PHẦN CHẠY NỀN gọi Agent (`agentGet`, host_permissions localhost)
+  + quy tắc declarativeNetRequest đặt Origin / Referer = muasamcong (tabId −1); trang gọi chỉ còn dự phòng. Lỗi kết nối không tính vào tries (`wtaLeft_`, MMH_WatchAgent v1.2). App v2.9: `boot.ext`, nút Tải ⇒ `postMessage {mmhExt:'kick'}`. Bộ cài Python (`theo-doi/agent/`) đã XOÁ;
   `tai_nhanh.py` nay chỉ còn ở kho này + skill mmh-tender-opportunity. Thử: workflow Tender-Result **Thử tiện ích tải hồ sơ thầu** (muasamcong thật + máy chủ / Agent giả, `tools/ext-test/run.mjs`).
 - **19/11/2026 — Đề xuất chi phí PO / Travel Bill thay người dùng (`expense-giang`, script GẮN Sheet "7. FY67 Expenses Approval - Giang, Minh Trang" `14vzawIC…`, người dùng yêu cầu)**:
   tab **Expense Approval** (dữ liệu từ dòng 7; nhập tay C Proposal Date · D PIC · E Document type PO | Travel Bill · F No. · H Name · I SL · J ĐVT · K Đơn giá · M VND · N Required date ·
