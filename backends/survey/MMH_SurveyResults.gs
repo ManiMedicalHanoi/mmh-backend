@@ -383,6 +383,7 @@ function rsRoute_(a, p) {
       return rsOut_({ ok: true, removed: rsPushDel_(eps) }, p);
     }
     if (a === 'rsDelTest') return rsOut_(rsDelTest_(p), p);
+    if (a === 'rsIndex') return rsOut_(rsIndex_(p), p);  // MMH_SurveyClean.gs — danh sách khảo sát (khoá, không câu trả lời)
     if (a === 'rsAgg') return rsOut_(rsAgg_(p), p);  // MMH_SurveyClean.gs — số đếm tổng hợp từng câu (khoá, không thông tin cá nhân)  // MMH_SurveyClean.gs — xoá câu trả lời thử (khoá)
     if (a === 'rsTick') {
       var want = PropertiesService.getScriptProperties().getProperty('SV_KEY') || SV.KEY;

@@ -1,0 +1,33 @@
+{
+ "note": "Dự phòng khi máy chủ survey chưa có rsIndex: các khảo sát cần xuất số liệu (link Sheet kết quả). Có rsIndex ⇒ tự lấy mọi khảo sát trong app Customer Survey.",
+ "links": [
+  {
+   "title": "Phiếu khảo sát workshop JIZAI – BS. Kiều Quốc Thoại",
+   "link": "https://docs.google.com/spreadsheets/d/1rw8LQKVqZsEE9ZIOlgW2VMFpQJgFfTjV79L78I-pv7k/edit"
+  },
+  {
+   "title": "Khảo sát dụng cụ phẫu thuật glôcôm và dịch kính – võng mạc",
+   "link": "https://docs.google.com/spreadsheets/d/1I3cqO1GfJaie4tWTD6asdlin7Akc8VMpgyABK3zLBXU/edit"
+  },
+  {
+   "title": "Khảo sát chỉ khâu trong xử trí chấn thương nhãn khoa cấp cứu",
+   "link": "https://docs.google.com/spreadsheets/d/1kkZOcB8wfMX7koPl_Ljr3z7txbjy26zdWvBPBG-Bf_E/edit"
+  },
+  {
+   "title": "Khảo sát tiêu chí lựa chọn và sử dụng trâm máy nội nha",
+   "link": "https://docs.google.com/spreadsheets/d/1T6yGMvjB0q4hB5cabxzYb5okh-KyBsjmSBWf0L5Z2C4/edit"
+  },
+  {
+   "title": "Khảo sát mũi khoan dùng trong phẫu thuật nhổ răng khôn",
+   "link": "https://docs.google.com/spreadsheets/d/1ozeWEsFNX70jJFpm4axfP5GyOBZOd49UcD-Znw4IiDE/edit"
+  },
+  {
+   "title": "Khảo sát nhu cầu & thói quen phẫu thuật Glôcôm và Dịch kính – Võng mạc",
+   "link": "https://docs.google.com/spreadsheets/d/1c7jwBaP96NVMIQCdpRZ4cZNn9BWjLDatCdCQ0G2p1x8/edit"
+  },
+  {
+   "title": "(khảo sát có sẵn trong app — RS.SEED)",
+   "link": "https://docs.google.com/spreadsheets/d/1r5CwavKqJMGtPN78QC2Ig92-ByOn7zNZ_2ugq-ZOAZQ/edit"
+  }
+ ]
+}
