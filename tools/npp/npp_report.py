@@ -830,8 +830,61 @@ def build_mo(pk, hits):
         if it.get('qty') and is_mani(str(it.get('code') or '')): diff.append(f"File NPP có {it.get('code') or '(không mã)'} × {vnd(it['qty'])}, không khớp lô nào trong biên bản")
     whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
     nppl = pk['npp'] or ', '.join(whos) or 'NPP của MMH'
+    brand_fill(rel, pk['no'])   # 02/12/2026: hãng dự đoán của từng nhà thầu (lịch sử trúng thầu) + hãng / mã thật khi gói đã có kết quả
     return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, ev=ev, val=val, diff=diff,
                 links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt), rate=rate, rsrc=rsrc, alias=list(alias.values())), ''
+
+# ───────────── hãng của nhà thầu (người dùng 02/12/2026)
+# Nguồn: file tổng "Kết quả trúng thầu - Tổng hợp danh mục hàng hóa" (botSheetRead file=hh, chỉ đọc): nhà thầu trúng · danh mục · ký mã hiệu · nhãn hiệu · hãng.
+# Trước kết quả: hãng mà nhà thầu đã trúng ở các gói khác, cùng loại hàng với lô ⇒ DỰ ĐOÁN. Có kết quả: hãng + ký mã hiệu thật của lô.
+HH_COLS = ['Số TBMT', 'Mã phần/lô', 'Tên phần/lô', 'Nhà thầu trúng thầu', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Nhãn hiệu', 'Hãng sản xuất', 'Xuất xứ', 'Đơn vị tính', 'Khối lượng', 'Đơn giá trúng thầu', 'Khoá']
+def hh_read(rx):
+    out, off = [], 0
+    for _ in range(40):
+        r = post({'action': 'botSheetRead', 'file': 'hh', 'cols': HH_COLS, 're': rx, 'off': off, 'n': 20000}, tries=2)
+        if not r.get('ok'): log('  đọc file tổng hàng hóa lỗi:', r.get('error')); break
+        out += [dict(zip(HH_COLS, x)) for x in r.get('rows') or []]
+        if (r.get('next') if r.get('next') is not None else -1) < 0: break
+        off = r['next']
+    return out
+
+def brand_name(r):
+    b = str(r.get('Hãng sản xuất') or r.get('Nhãn hiệu') or '').strip()
+    b = re.sub(r'(?i)[,.]?\s*(co\.?,?\s*ltd\.?|inc\.?|corporation|corp\.?|gmbh|ltd\.?|s\.?a\.?|llc)\b\.?', '', b).strip(' ,.-')
+    return b[:28]
+
+def brand_fill(rel, no):
+    names = {short_name(b['name']) for l in rel for b in l['bids'] if b.get('name')}
+    keys = sorted({n for n in names if len(nk(n)) >= 4})
+    if not keys: return
+    rx = '|'.join(re.escape(k) for k in keys) + '|' + re.escape(no)
+    try: HR = hh_read(rx)
+    except Exception as e: log('  hãng nhà thầu: lỗi', e); return
+    log(f'  hãng nhà thầu: {len(HR)} dòng lịch sử trúng thầu')
+    mine = [r for r in HR if bare(r.get('Khoá') or r.get('Số TBMT')) == no]
+    for l in rel:
+        lt = l.get('lt') or lot_type(l['name'])
+        for b in l['bids']:
+            sk = nk(short_name(b['name']))
+            if len(sk) < 4: continue
+            rs = [r for r in HR if sk in nk(r.get('Nhà thầu trúng thầu')) and bare(r.get('Khoá') or r.get('Số TBMT')) != no]
+            if lt: rs = [r for r in rs if lot_type(str(r.get('Danh mục hàng hóa')) + ' ' + str(r.get('Tên phần/lô'))) == lt]
+            cnt = {}
+            for r in rs:
+                bn = brand_name(r)
+                if bn: cnt[bn] = cnt.get(bn, 0) + 1
+            b['brands'] = sorted(cnt.items(), key=lambda x: -x[1])[:3]
+        # gói đã có kết quả ⇒ hãng + ký mã hiệu thật của lô
+        lk = nk(l['code'])
+        won = [r for r in mine if nk(r.get('Mã phần/lô')) == lk or (not r.get('Mã phần/lô') and nk(r.get('Tên phần/lô'))[:30] == nk(l['name'])[:30])]
+        l['won_goods'] = [{'win': r.get('Nhà thầu trúng thầu'), 'item': r.get('Danh mục hàng hóa'), 'code': str(r.get('Ký mã hiệu') or '').strip(),
+                           'brand': brand_name(r), 'orig': r.get('Xuất xứ'), 'qty': r.get('Khối lượng'), 'price': r.get('Đơn giá trúng thầu')} for r in won]
+
+def brand_txt(b, me=False):
+    """chữ hãng dự đoán cho 1 nhà thầu: "Alcon, Kai" / "MANI" (NPP của MMH) / "" """
+    if me: return 'MANI'
+    bs = b.get('brands') or []
+    return ', '.join(x for x, _ in bs[:2])
 
 # ───────────── giá kế hoạch từng phần (người dùng 02/12/2026): ① HSMT / TBMT ghi thẳng · ② bảo đảm dự thầu của phần ÷ tỷ lệ bảo đảm trong HSMT
 def sec_rate(htxt, F, price, lots):
@@ -1187,7 +1240,9 @@ def bid_line(V, b, email=True):
     if V['pl']:
         d = (b['price'] / V['pl'] - 1) * 100
         kh = f" {'−' if d < 0 else '+'}{abs(d):.0f}%"
-    return f"{nm}: {pr}{K.mute(kh) if (kh and email) else (f'<span class=m>{kh}</span>' if kh else '')}"
+    bt = brand_txt(b, me)
+    br = (K.mute(' · hãng: ' + bt) if email else f"<span class=m> · {H(bt)}</span>") if (bt and not me) else ''
+    return f"{nm}: {pr}{K.mute(kh) if (kh and email) else (f'<span class=m>{kh}</span>' if kh else '')}{br}"
 
 def mo_email(R, stage, who_to):
     """thư (mailkit, 700 px) — câu gọn, mỗi ý 1 dòng"""
@@ -1212,7 +1267,7 @@ def mo_email(R, stage, who_to):
         mn = '<br>'.join(f"{H(c)}: {vnd(p)}" for c, p in V['mins']) or (H(', '.join(V['codes'])) if V['codes'] else '—')
         trs.append([H(l['code']) + '<br>' + K.mute(l['name'][:36] + (f" · {vnd(V['q'])} {V['u']}" if V['q'] else '')), kh, bl or '—', mn,
                     (f"<b>{usd(v['mmh'])}</b>" if v and v['mmh'] else '—')])
-    rows.append(K.table(['Lô', 'Đơn giá KH', 'Đơn giá dự thầu (so KH)', 'Min BV công (đ)', 'Doanh số MMH'], trs,
+    rows.append(K.table(['Lô', 'Đơn giá KH', 'Đơn giá dự thầu (so KH) · hãng dự đoán', 'Min BV công (đ)', 'Doanh số MMH'], trs,
                         widths=[150, 85, 235, 130, 80], right={1, 4}, hl=lambda r: '★' in r[2]))
     trs = [[H(V['l']['code']), note_html(R, V), K.color(V['chance'], V['tone'])] for V in VS]
     rows.append(K.table(['Lô', 'Nhận định', 'Khả năng'], trs, widths=[150, 470, 80], right=set()))
@@ -1258,12 +1313,12 @@ def mo_pdf_html(R, stage):
             first = False
     o.append('</table>')
     o.append("<div class='bar pb'>Phần 2. Chi tiết từng lô</div>")
-    o.append('<table><tr><th>Lô</th><th>Mặt hàng</th><th>SL</th><th>Đơn giá KH</th><th>Nhà thầu</th><th>Đơn giá dự thầu</th><th>So giá KH</th><th>Hạng giá<br>(1 = thấp nhất)</th><th>Mã MANI · min BV công</th><th>Doanh số MMH</th></tr>')
+    o.append('<table><tr><th>Lô</th><th>Mặt hàng</th><th>SL</th><th>Đơn giá KH</th><th>Nhà thầu</th><th>Hãng (dự đoán)</th><th>Đơn giá dự thầu</th><th>So giá KH</th><th>Hạng giá<br>(1 = thấp nhất)</th><th>Mã MANI · min BV công</th><th>Doanh số MMH</th></tr>')
     gl = None
     for V in VS:
         l = V['l']; g = l.get('group') or 'Khác'
         if g != gl:
-            o.append(f"<tr class='grp'><td colspan='10'>{H(g.upper())}</td></tr>"); gl = g
+            o.append(f"<tr class='grp'><td colspan='11'>{H(g.upper())}</td></tr>"); gl = g
         asc = sorted(V['bids'], key=lambda b: b['price'])
         bs = asc or [None]; rs = len(bs)
         mn = '<br>'.join(f"<b>{H(c)}</b>: {vnd(p)}" for c, p in V['mins']) or (H(', '.join(V['codes'])) if V['codes'] else '—')
@@ -1273,18 +1328,18 @@ def mo_pdf_html(R, stage):
             if i == 0:
                 tr += (f"<td rowspan='{rs}'>{H(l['code'])}</td><td rowspan='{rs}'>{H(l['name'][:60])}</td><td rowspan='{rs}' class='r'>{vnd(V['q']) + ' ' + H(V['u']) if V['q'] else '—'}</td>"
                        f"<td rowspan='{rs}' class='r'>{vnd(V['plu']) if V['plu'] else (vnd(V['pl']) + '<br><span class=m>cả lô</span>' if V['pl'] else '—')}</td>")
-            if b is None: tr += "<td colspan='4' class='m'>Không có nhà thầu</td>"
+            if b is None: tr += "<td colspan='5' class='m'>Không có nhà thầu</td>"
             else:
                 lo = b is V['lo'] and V['n'] > 1; cl = " class='r lo'" if lo else " class='r'"
                 kh = ''
                 if V['pl']:
                     d = (b['price'] / V['pl'] - 1) * 100; kh = f"{'−' if d < 0 else '+'}{abs(d):.1f}%".replace('.', ',')
-                tr += (f"<td>{'★ <b>' if b is V['me'] else ''}{H(short_name(b['name']))}{'</b>' if b is V['me'] else ''}</td>"
+                tr += (f"<td>{'★ <b>' if b is V['me'] else ''}{H(short_name(b['name']))}{'</b>' if b is V['me'] else ''}</td><td>{H(brand_txt(b, b is V['me'])) or '<span class=m>—</span>'}</td>"
                        f"<td{cl}>{vnd(V['up'](b['price'])) if V['q'] else vnd(b['price'])}</td><td class='r'>{kh or '—'}</td><td class='c{' lo' if lo else ''}'>{i + 1}/{V['n']}</td>")
             if i == 0:
                 tr += f"<td rowspan='{rs}' class='r'>{mn}</td><td rowspan='{rs}' class='r'>{('<b>' + usd(v['mmh']) + '</b>') if v and v['mmh'] else '—'}</td>"
             o.append(tr + '</tr>')
-    o.append(f"<tr class='tot'><td colspan='9'>Tổng ({len(VS)} lô)</td><td class='r'>{('<b>' + usd(S['tm']) + '</b><br><span class=m>FY' + str(S['fyn']) + ': ' + usd(S['cm']) + '</span>') if S['tm'] else '—'}</td></tr></table>")
+    o.append(f"<tr class='tot'><td colspan='10'>Tổng ({len(VS)} lô)</td><td class='r'>{('<b>' + usd(S['tm']) + '</b><br><span class=m>FY' + str(S['fyn']) + ': ' + usd(S['cm']) + '</span>') if S['tm'] else '—'}</td></tr></table>")
     o.append('<h3>Nhận định</h3><table><tr><th>Lô</th><th>Mặt hàng</th><th>NPP dự</th><th>Nhận định</th><th>Khả năng</th></tr>')
     for V in VS:
         l = V['l']

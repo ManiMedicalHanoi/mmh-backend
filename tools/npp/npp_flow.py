@@ -127,8 +127,8 @@ def mail_kh(R, KH, hist, who_to):
                       ('Phê duyệt kế hoạch', H(KH.get('date') or '—'))], 150))
     if hist:
         rows.append(K.sub('Dao nhãn khoa đã trúng thầu tại đơn vị (gần nhất)'))
-        rows.append(K.table(['Ngày QĐ', 'Mặt hàng', 'Hãng', 'SL', 'Đơn giá trúng', 'Hết hạn'],
-                            [[H(str(r.get('dec') or r.get('pub') or '')[:10]), H(str(r.get('pname') or '')[:42]), H(str(r.get('brand') or r.get('mfr') or '')[:22]),
+        rows.append(K.table(['Ngày QĐ', 'Mặt hàng', 'Hãng · mã', 'SL', 'Đơn giá trúng', 'Hết hạn'],
+                            [[H(str(r.get('dec') or r.get('pub') or '')[:10]), H(str(r.get('pname') or '')[:42]), H(' · '.join(x for x in [str(r.get('brand') or r.get('mfr') or '')[:22], str(r.get('pcode') or '')[:20]] if x)),
                               vnd(N.num(r.get('qty')) or 0), f"{vnd(N.num(r.get('price')) or 0)} đ", H(str(r.get('exp') or '')[:10])] for r in hist[:8]],
                             widths=[80, 220, 120, 60, 120, 100], hl=lambda x: 'mani' in nk(x[2])))
     rows.append(K.p('<b>Kết luận:</b> ' + K.color(f"Cơ hội {ch.lower()}: {why}", chance_tone(ch))))
@@ -194,7 +194,9 @@ def mail_kq(R, k, who_to):
         else:
             res = K.mute('Không dự')
             if w: L.append(f"{N.short_name(w[0][0])} trúng {vnd(wp)} đ" + (f", {N._cmp(wp, V['plu'], 'giá KH')}." if V['plu'] else '.'))
-        trs.append([H(l['code']) + '<br>' + K.mute(l['name'][:36]), H(N.short_name(w[0][0])) if w else '—', res, '<br>'.join(H(x) for x in L)])
+        G = [g for g in (l.get('won_goods') or []) if g.get('brand') or g.get('code')]
+        hg = '<br>'.join(H(' · '.join(x for x in [g['brand'], g['code']] if x)) for g in G[:3]) or K.mute('chưa có danh sách hàng hóa')
+        trs.append([H(l['code']) + '<br>' + K.mute(l['name'][:36]), (H(N.short_name(w[0][0])) if w else '—') + '<br>' + hg, res, '<br>'.join(H(x) for x in L)])
     fy, rem, cm, _, _ = N.fy_split(mmh, kd, dur) if mmh else (N.fy_of(kd), 0, 0, 0, 0)
     end = N.add_month(kd, dur - 1)
     nd = len(won) + len(lost)
@@ -209,7 +211,7 @@ def mail_kq(R, k, who_to):
                          ('Doanh số MMH / tháng', usd(mmh / dur) if mmh else '—', f"{kd.strftime('%m/%Y')} – {end.strftime('%m/%Y')}" if mmh else ''),
                          (f'Doanh số MMH FY{fy}', usd(cm) if mmh else '—', f'{min(dur, rem)} tháng' if mmh else '')]))
     rows.append(K.h(2, 'Kết quả từng lô'))
-    rows.append(K.table(['Lô', 'Nhà thầu trúng', who, 'Nhận định'], trs, widths=[140, 130, 90, 340], right=set(), hl=lambda x: 'Trúng' in x[2] and 'Không' not in x[2]))
+    rows.append(K.table(['Lô', 'Nhà thầu trúng · hãng · mã', who, 'Nhận định'], trs, widths=[130, 170, 80, 320], right=set(), hl=lambda x: 'Trúng' in x[2] and 'Không' not in x[2]))
     rows.append(K.p('<b>Kết luận:</b> ' + K.color(txt, ch)))
     return rows
 
