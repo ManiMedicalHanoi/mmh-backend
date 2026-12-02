@@ -2,7 +2,7 @@
 (đỡ quá tải hạn mức email của mmh.product). Biến môi trường: NOTIFY_SMTP_USER (địa chỉ) · NOTIFY_SMTP_PASS (mật khẩu ứng dụng,
 GitHub secret — KHÔNG ghi vào repo). Chưa có ⇒ ready() = False ⇒ KHÔNG gửi (v1.3: email thầu chỉ gửi bằng mmh.notify).
 """
-import os, smtplib, mimetypes, time
+import os, smtplib, mimetypes, time, unicodedata
 from email.message import EmailMessage
 from email.utils import make_msgid, formataddr
 
@@ -18,6 +18,8 @@ def ready():
 def send(to, cc, subject, html, text='Vui lòng xem email ở chế độ HTML.', inline=(), attach=(), reply_id='', name=''):
     """to / cc: danh sách email · inline: [(cid, đường dẫn ảnh)] · attach: [đường dẫn] · reply_id: Message-ID thư gốc (trả lời cùng luồng).
     Trả Message-ID của thư vừa gửi."""
+    nfc = lambda x: unicodedata.normalize('NFC', x or '')   # 02/12/2026: chữ Việt dạng tổ hợp (dữ liệu muasamcong) ⇒ dạng dựng sẵn, tránh mất dấu khi hiển thị
+    subject, html, name = nfc(subject), nfc(html), nfc(name)
     m = EmailMessage()
     m['From'] = formataddr((name or NAME, USER))   # tên người gửi = bước thầu, vd. "(Biên bản mở thầu) BV Mắt Trung ương"
     m['To'] = ', '.join(to)

@@ -1134,13 +1134,20 @@ def mo_parts(R, VS, mine, nrel, for_pdf):
         lot_lo = H(short_name(lo['name'])) if lo else '—'
         lotrows.append((l.get('group') or 'Khác', l['code'], l['name'], V['n'], par, lot_lo, V['me'] is not None))
     win = [V for V in bv if not V['cheaper']]
-    if not nd: kl = f"Biên bản không có tên {who}." + (' Cần hỏi NPP dự dưới tên nào.' if not R.get('fol') else '')
-    elif len(win) == nd: kl = f"{who} giá thấp nhất {'cả ' + str(nd) + ' lô' if nd > 1 else ''}, khả năng trúng cao. Doanh số MMH dự kiến {usd(tm)} (FY{fyn}: {usd(cm)})."
-    elif win: kl = f"{who} thấp nhất ở lô {', '.join(V['l']['code'] for V in win)}; các lô còn lại có nhà thầu rẻ hơn."
-    else: kl = f"{who} không có lô nào giá thấp nhất, khả năng trúng thấp."
+    if not nd:
+        kl, ktone = (f"Chưa xác định: biên bản không có tên {who}, cần hỏi NPP dự dưới tên nhà thầu nào.", 'warn') if not R.get('fol') else ('NPP và đại lý của MMH không dự gói này.', 'mute')
+    elif len(win) == nd:
+        kl, ktone = f"Khả năng trúng cao: {who} giá thấp nhất {'ở cả ' + str(nd) + ' lô' if nd > 1 else ''}, trúng nếu đạt kỹ thuật. Doanh số MMH dự kiến {usd(tm)} (FY{fyn}: {usd(cm)}).".replace('  ', ' ').replace(' ,', ','), 'ok'
+    elif win:
+        kl, ktone = f"Khả năng trúng trung bình: {who} giá thấp nhất ở lô {', '.join(V['l']['code'] for V in win)}; các lô còn lại có nhà thầu rẻ hơn.", 'warn'
+    elif best == 'Trung bình':
+        one = [V for V in bv if len(V['cheaper']) == 1]
+        kl, ktone = f"Khả năng trúng trung bình: {who} chỉ đứng sau {short_name(one[0]['cheaper'][0]['name'])} về giá, trúng nếu nhà thầu này trượt kỹ thuật.", 'warn'
+    else:
+        kl, ktone = f"Khả năng trúng thấp: {who} không có lô nào giá thấp nhất.", 'bad'
     src = [x for x, ok in (('biên bản mở thầu', R['links'].get('bb')), ('HSMT Chương V', R['links'].get('ky')), ('TBMT', R['links'].get('tb'))) if ok] + [f'file thầu {who}']
     note = 'Nguồn: ' + ', '.join(src) + '.'
-    return cards, kv, lotrows, kl, note, dict(tw=tw, tm=tm, cm=cm, fyn=fyn, dmo=dmo, nd=nd)
+    return cards, kv, lotrows, kl, note, dict(tw=tw, tm=tm, cm=cm, fyn=fyn, dmo=dmo, nd=nd, ktone=ktone)
 
 def bid_line(V, b, email=True):
     """1 dòng nhà thầu: tên · đơn giá · so giá KH"""
@@ -1182,13 +1189,13 @@ def mo_email(R, stage, who_to):
                         widths=[150, 85, 235, 130, 80], right={1, 4}, hl=lambda r: '★' in r[2]))
     trs = [[H(V['l']['code']), H(lot_note(R, V)), K.color(V['chance'], V['tone'])] for V in VS]
     rows.append(K.table(['Lô', 'Nhận định', 'Khả năng'], trs, widths=[150, 470, 80], right=set()))
-    rows.append(K.p(f'<b>Kết luận:</b> {H(kl)}'))
+    rows.append(K.p('<b>Kết luận:</b> ' + K.color(kl, S['ktone'])))   # 02/12/2026: đỏ = thấp, xanh = cao, cam = trung bình / chưa rõ
     if R.get('diff'): rows.append(K.sub('Cần lưu ý', 'warn')); rows.append(K.ul([H(x) for x in R['diff']]))
     return rows
 
 PDF_CSS = """@page{size:A4 landscape;margin:10mm}
 body{font-family:Aptos,Inter,Calibri,Arial,sans-serif;font-size:10.5px;color:#1F2A33;margin:0}
-h1{font-size:19px;color:#1F4E79;margin:0;font-weight:800;text-transform:uppercase}.subt{color:#5B6B7A;font-size:11px;margin:2px 0 12px}
+h1{font-size:19px;line-height:1.45;color:#1F4E79;margin:0;padding-top:3px;font-weight:800}.subt{color:#5B6B7A;font-size:11px;margin:2px 0 12px}
 .bar{background:#1F4E79;color:#fff;font-weight:700;font-size:13px;padding:7px 10px;border-radius:3px;margin:14px 0 8px;text-transform:uppercase}
 h3{font-size:12.5px;color:#1F4E79;margin:12px 0 6px}
 .cards{display:flex;gap:8px;margin:0 0 8px}.card{flex:1;border:1px solid #D5DEE8;border-radius:4px;padding:8px 10px}
@@ -1200,7 +1207,7 @@ td.r{text-align:right;white-space:nowrap}td.c{text-align:center}tr.me td{backgro
 tr.tot td{background:#F3F6F9;font-weight:700}.lo{color:#1E6B3A;font-weight:700}.m{color:#6B7785;font-size:9.5px}
 .tag{display:inline-block;border-radius:8px;padding:0 6px;font-weight:700;font-size:9.5px}.t-ok{background:#E3F2E8;color:#1E6B3A}.t-no{background:#ECEFF3;color:#5B6B7A}
 .chip{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:700}.c-ok{background:#E3F2E8;color:#1E6B3A}.c-warn{background:#FDF0E1;color:#B54708}.c-bad{background:#FBE7E6;color:#A8433F}.c-mute{background:#ECEFF3;color:#5B6B7A}
-.kl{border-left:3px solid #BCD4E6;background:#F7FAFD;padding:7px 10px;margin:10px 0 6px}.src{color:#6B7785;font-size:9.5px}
+.kl{border-left:4px solid #BCD4E6;background:#F7FAFD;padding:8px 10px;margin:10px 0 6px;font-size:11.5px}.k-ok{border-color:#1E6B3A;color:#1E6B3A;background:#EEF7F1}.k-warn{border-color:#B54708;color:#B54708;background:#FDF5EC}.k-bad{border-color:#A8433F;color:#A8433F;background:#FBEEED}.k-mute{border-color:#8A96A3;color:#5B6B7A}.kl br+b,.kl span{color:#1F2A33}.src{color:#6B7785;font-size:9.5px}
 img.ev{max-width:100%;border:1px solid #D5DEE8;margin:4px 0 2px}.cap{color:#6B7785;font-size:9.5px;margin:0 0 8px}
 .pb{page-break-before:always}"""
 
@@ -1208,7 +1215,7 @@ def mo_pdf_html(R, stage):
     VS, mine, nrel = mo_views(R)
     cards, kv, lotrows, kl, note, S = mo_parts(R, VS, mine, nrel, True)
     who = H(R['nppl'])
-    o = [f"<h1>Mở thầu · {H(R['inv'])}</h1><div class='subt'>TBMT {H(R['pk']['no'])} · {H(name_or(R['name']))}</div>",
+    o = [f"<h1>{H(('Mở thầu · ' + R['inv']).upper())}</h1><div class='subt'>TBMT {H(R['pk']['no'])} · {H(name_or(R['name']))}</div>",
          "<div class='bar'>Phần 1. Tổng quan</div><div class='cards'>"]
     for lb, c in zip(['Lô có hàng MANI', 'Giá NPP chào', 'Doanh số MMH nếu trúng', 'Khả năng trúng'], cards):
         o.append(f"<div class='card'><span>{lb}</span><b class='{c[2] if len(c) > 2 else ''}'>{H(c[0])}</b><span>{H(c[1])}</span></div>")
@@ -1257,7 +1264,8 @@ def mo_pdf_html(R, stage):
         cc = {'ok': 'c-ok', 'warn': 'c-warn', 'bad': 'c-bad', 'mute': 'c-mute'}[V['tone']]
         o.append(f"<tr><td>{H(l['code'])}</td><td>{H(l['name'][:45])}</td><td>{('Có' + (' · ' + H(', '.join(V['codes'])) if V['codes'] else '')) if V['me'] is not None else 'Không'}</td><td>{H(lot_note(R, V))}</td><td class='c'><span class='chip {cc}'>{V['chance']}</span></td></tr>")
     o.append('</table>')
-    o.append(f"<div class='kl'><b>Kết luận:</b> {H(kl)}" + (''.join(f"<br>• {H(x)}" for x in R['diff']) and ('<br><b>Cần lưu ý:</b>' + ''.join(f"<br>• {H(x)}" for x in R['diff'])) if R.get('diff') else '') + '</div>')
+    o.append(f"<div class='kl k-{S['ktone']}'><b>Kết luận: {H(kl)}</b></div>")
+    if R.get('diff'): o.append("<div class='kl k-mute'><b>Cần lưu ý</b>" + ''.join(f"<br>• {H(x)}" for x in R['diff']) + '</div>')
     o.append(f"<div class='src'>{H(note)}</div>")
     ev = [e for e in R['ev'] if e[0].startswith('bb')] + [e for e in R['ev'] if e[0].startswith('ky')] + [e for e in R['ev'] if e[0].startswith('bx')]
     if ev:
@@ -1304,6 +1312,7 @@ def to_name(R):
     return (w.get('to') or ['Viet Ha'])[0]
 
 def make_pdf(title, body_html, out):
+    body_html = unicodedata.normalize('NFC', body_html); title = unicodedata.normalize('NFC', title)   # 02/12/2026: tránh mất dấu
     if body_html.lstrip().startswith('<!doctype'):           # trang đầy đủ (bố cục mẫu, A4 ngang)
         hp = out[:-4] + '.html'; open(hp, 'w', encoding='utf-8').write(body_html)
         from playwright.sync_api import sync_playwright
@@ -1343,6 +1352,17 @@ def notify_send(body, inl, att):
     r = {'ok': True, 'via': 'mmh.notify', 'stage': pr.get('stage'), 'to': ', '.join(pr.get('toNames') or []), 'cc': ', '.join(pr.get('ccNames') or []), 'replied': bool(rep.get('msgId')), 'mark': mk.get('ok')}
     log('  gửi:', json.dumps(r, ensure_ascii=False)); return r
 
+def vi_check(*txt):
+    """02/12/2026 người dùng: không gửi sai chính tả — sau NFC không còn dấu rời, ký tự hỏng, chữ 'Phần' lẫn 'Lô'"""
+    bad = []
+    for t in txt:
+        t = unicodedata.normalize('NFC', t or '')
+        t = re.sub(r'<[^>]+>', ' ', t)
+        if re.search(r'[\u0300-\u036f]', t): bad.append('còn dấu tổ hợp rời')
+        if '\ufffd' in t: bad.append('có ký tự hỏng (�)')
+        for w in re.findall(r'\b(?:thau|gia thap|nha thau|kha nang|trung thau|ket luan|nhan dinh)\b', t.lower()): bad.append('chữ thiếu dấu: ' + w)
+    return sorted(set(bad))
+
 def send(no, stage, subject, html_body, inl, att, R, noKy=False, fw='', extra=None):
     b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
     body = {'action': 'botNpp', 'op': 'send', 'no': no, 'stage': stage, 'subject': subject, 'html': html_body,   # 01/12/2026: thân thư dựng bằng mailkit (mọi kiểu chữ inline — Gmail / Outlook giống nhau)
@@ -1354,6 +1374,10 @@ def send(no, stage, subject, html_body, inl, att, R, noKy=False, fw='', extra=No
     if MODE == 'test': body['testTo'] = TEST_TO
     if noKy and stage == 'mo': body['noKy'] = 1
     if FORCE and ONLY: body['force'] = 1
+    subject, html_body = unicodedata.normalize('NFC', subject), unicodedata.normalize('NFC', html_body)
+    body['subject'], body['html'] = subject, html_body
+    chk = vi_check(subject, html_body)
+    if chk: log('  CẢNH BÁO chính tả:', '; '.join(chk))
     if MODE == 'dry': log('  (dry) không gửi:', subject, '· người tích ' + fw if fw else ''); return {'ok': True, 'dry': True}
     if not NM.ready():                               # v1.3: chỉ mmh.notify — thiếu secret NOTIFY_SMTP_PASS ⇒ không gửi
         log('  KHÔNG gửi: thiếu NOTIFY_SMTP_USER / NOTIFY_SMTP_PASS (hộp thư mmh.notify).'); FAIL.append(no); return {'ok': False, 'error': 'thiếu mmh.notify'}
