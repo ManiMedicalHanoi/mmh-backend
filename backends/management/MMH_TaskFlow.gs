@@ -187,18 +187,20 @@ function tkfNotify_(to, kind, title, text, url, by, taskId){
     sh.appendRow(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), new Date(), to, 'report', kind, String(title).slice(0, 300), String(text || '').slice(0, 900), url, by || '', SOURCE, taskId || '', '']);
   }catch(e){ Logger.log('tkfNotify_: ' + e); }
 }
-/* thư theo kiểu email chuẩn MMH_MailStyle.gs (mẫu WG Summary): Dear · đoạn mở · "1. THÔNG TIN" bảng nhãn – giá trị · "2. VIỆC CẦN LÀM" gạch vuông · link · chữ ký */
-function tkfLetter_(dear, paras, rows, btns, foot){
-  var B = [mstP_('Dear ' + tkfH_(dear) + ',')];
-  paras.forEach(function(x){ B.push(mstP_(x)); });
-  if(rows && rows.length){ B.push(mstH_('1. THÔNG TIN CÔNG VIỆC')); B.push(mstKv_(rows)); }
-  var todo = [];
-  if(foot) todo.push(foot);
-  (btns || []).forEach(function(b){ todo.push(mstA_(b[0], b[1])); });
-  if(todo.length){ B.push(mstH_((rows && rows.length ? '2. ' : '1. ') + 'VIỆC CẦN LÀM')); B.push(mstUl_(todo)); }
+/* thư theo kiểu email chuẩn MMH_MailStyle.gs — CÙNG KHUNG email quá hạn 7:00 (02/12/2026, người dùng yêu cầu):
+   Dear · 1 câu chính (không lặp) · "1. <TIÊU ĐỀ>" bảng nhãn – giá trị · "2. <TIÊU ĐỀ>" gạch vuông có link mở thẳng app · chữ ký.
+   o = { dear, lead (html), h1, rows [[nhãn, html]], h2, items [html], note } */
+function tkfLetter_(o){
+  var B = [mstP_('Dear ' + tkfH_(o.dear) + ','), mstP_(o.lead)];
+  if(o.rows && o.rows.length){ B.push(mstH_('1. ' + o.h1)); B.push(mstKv_(o.rows)); }
+  if(o.items && o.items.length){ B.push(mstH_((o.rows && o.rows.length ? '2. ' : '1. ') + o.h2)); B.push(mstUl_(o.items)); }
+  if(o.note) B.push(mstP_(o.note));
   B.push(mstSign_());
   return mstDoc_(B);
 }
+/* link mở thẳng 1 công việc trên Report Hub (app v21.3: #task=<phòng ban>:<số>) */
+function tkfTaskUrl_(no){ return TKF.APP + '#task=' + SOURCE + ':' + encodeURIComponent(tkfS_(no)); }
+function tkfFileA_(link){ link = tkfS_(link); return link ? mstA_(link.length > 70 ? link.slice(0, 70) + '…' : link, link) : ''; }
 function tkfSrcLb_(){ return { marketing:'Marketing & Sales', backoffice:'Back Office', management:'Management' }[SOURCE] || SOURCE; }
 
 /* ───────── ① XIN GIA HẠN ───────── */
@@ -232,10 +234,15 @@ function tkfDlReq_(user, p){
   if(old) D.sh.getRange(old._row, 1, 1, row.length).setValues([row]); else D.sh.appendRow(row);
   try{ D.sh.getRange(old ? old._row : D.sh.getLastRow(), 3).setNumberFormat('@').setValue(t.no); }catch(e){}
   var url = TKF.APP + '#dlr=' + SOURCE + ':' + id;
-  var html = tkfLetter_(ap, [
-      'Hệ thống MMH Report Hub thông báo <b>' + tkfH_(me.pic) + '</b> xin gia hạn deadline công việc dưới đây (' + tkfH_(tkfSrcLb_()) + '):'],
-    [['Công việc', tkfH_(t.no + ' · ' + t.name)], ['Key task', tkfH_(t.keyName || '—')], ['PIC', tkfH_(t.pic)], ['Hạn hiện tại', tkfVn_(cur)], ['Hạn xin đổi', tkfVn_(due)], ['Lý do', tkfH_(reason)]],
-    [['Duyệt trên Report Hub', url, true]], 'Duyệt hoặc Từ chối (kèm nhận xét) trên Report Hub. Hạn chỉ đổi sau khi được duyệt.');
+  var html = tkfLetter_({ dear:ap,
+    lead:'<b>' + tkfH_(me.pic) + '</b> xin gia hạn deadline công việc <b>' + tkfH_(t.name) + '</b> từ <b>' + tkfVn_(cur) + '</b> sang ' + mstC_(tkfVn_(due), 'warn') + '.',
+    h1:'THÔNG TIN YÊU CẦU',
+    rows:[['Công việc', tkfH_(t.no + ' · ' + t.name)], ['Key task', tkfH_(t.keyName || '—')], ['Phòng ban', tkfH_(tkfSrcLb_())], ['PIC', tkfH_(t.pic)],
+          ['Hạn hiện tại', tkfVn_(cur)], ['Hạn xin đổi', tkfVn_(due)], ['Lý do', tkfH_(reason).replace(/\n/g, '<br>')]],
+    h2:'CÁCH DUYỆT',
+    items:['Mở yêu cầu trên Report Hub rồi bấm <b>Duyệt</b> hoặc <b>Từ chối</b> (kèm nhận xét): ' + mstA_('Mở yêu cầu gia hạn', url),
+           'Xem công việc và tiến độ hiện tại: ' + mstA_('Mở công việc ' + t.no, tkfTaskUrl_(t.no)),
+           'Hạn chỉ đổi sau khi được duyệt; hệ thống gửi email kết quả cho <b>' + tkfH_(me.pic) + '</b>.'] });
   tkfMail_([ap], [me.pic, t.pic], '[MMH Report Hub] Xin gia hạn deadline: ' + t.name + ' (' + me.pic + ')', html, me.pic);
   tkfNotify_(ap, 'deadline', me.pic + ' xin gia hạn: ' + t.name, 'Hạn ' + tkfVn_(cur) + ' ⇒ ' + tkfVn_(due) + '\nLý do: ' + reason, url, me.pic, id);
   return { ok:true, pending:true, id:id, approver:ap, no:t.no, oldDue:cur, newDue:due, message:'Đã gửi yêu cầu gia hạn tới ' + ap + '.' };
@@ -257,13 +264,17 @@ function tkfDlDecide_(user, p){
   D.sh.getRange(r._row, 12, 1, 4).setValues([[ok ? 'Approved' : 'Rejected', me.pic, now, note]]);
   r.Status = ok ? 'Approved' : 'Rejected'; r['Decided by'] = me.pic; r['Decided at'] = now; r.Note = note;
   var who = tkfS_(r.Requester), nm = tkfS_(r.Task);
-  var html = tkfLetter_(who, [
-      ok ? '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('đã duyệt', 'good') + ' yêu cầu gia hạn của bạn. Hạn mới đã được cập nhật trên Report Hub.'
-         : '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('chưa duyệt', 'bad') + ' yêu cầu gia hạn của bạn. Hạn giữ nguyên.'],
-    [['Công việc', tkfH_(tkfS_(r.No) + ' · ' + nm)], ['Hạn cũ', tkfVn_(tkfIso_(r['Old due']))], ['Hạn xin đổi', tkfVn_(tkfIso_(r['New due']))]].concat(note ? [['Nhận xét', tkfH_(note)]] : []),
-    [['Mở MMH Report Hub', TKF.APP, false]], '');
+  var oldD = tkfVn_(tkfIso_(r['Old due'])), newD = tkfVn_(tkfIso_(r['New due']));
+  var html = tkfLetter_({ dear:who,
+    lead: ok ? '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('đã duyệt', 'good') + ' yêu cầu gia hạn công việc <b>' + tkfH_(nm) + '</b>. Hạn mới: <b>' + newD + '</b>.'
+             : '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('không duyệt', 'bad') + ' yêu cầu gia hạn công việc <b>' + tkfH_(nm) + '</b>. Hạn giữ nguyên: <b>' + oldD + '</b>.',
+    h1:'KẾT QUẢ DUYỆT',
+    rows:[['Công việc', tkfH_(tkfS_(r.No) + ' · ' + nm)], ['Hạn cũ', oldD], ['Hạn xin đổi', newD], ['Người duyệt', tkfH_(me.pic)]].concat(note ? [['Nhận xét', tkfH_(note).replace(/\n/g, '<br>')]] : []),
+    h2:'VIỆC CẦN LÀM',
+    items:[ok ? 'Hoàn thành công việc trước hạn mới <b>' + newD + '</b>.' : 'Hoàn thành công việc theo hạn <b>' + oldD + '</b>, hoặc trao đổi trực tiếp với <b>' + tkfH_(me.pic) + '</b>.',
+           'Cập nhật trạng thái, kết quả: ' + mstA_('Mở công việc ' + tkfS_(r.No), tkfTaskUrl_(r.No))] });
   tkfMail_([who], [me.pic, tkfS_(r.PIC)], '[MMH Report Hub] ' + (ok ? 'Đã duyệt' : 'Không duyệt') + ' gia hạn: ' + nm, html, me.pic);
-  tkfNotify_(who, 'deadline', (ok ? 'Đã duyệt gia hạn: ' : 'Không duyệt gia hạn: ') + nm, (ok ? 'Hạn mới ' + tkfVn_(tkfIso_(r['New due'])) : 'Hạn giữ nguyên') + (note ? '\n' + note : ''), TKF.APP, me.pic, tkfS_(r.ID));
+  tkfNotify_(who, 'deadline', (ok ? 'Đã duyệt gia hạn: ' : 'Không duyệt gia hạn: ') + nm, (ok ? 'Hạn mới ' + tkfVn_(tkfIso_(r['New due'])) : 'Hạn giữ nguyên') + (note ? '\n' + note : ''), tkfTaskUrl_(r.No), me.pic, tkfS_(r.ID));
   return { ok:true, req:tkfDlOut_(r), applied:ok };
 }
 function tkfDlCancel_(user, p){
@@ -295,12 +306,16 @@ function tkfApvReq_(user, p){
   A.sh.appendRow([id, new Date(), t.no, t.name, t.keyName, t.pic, me.pic, ap, kind, link, note, 'Pending', '', '', '', round, t.row]);
   try{ A.sh.getRange(A.sh.getLastRow(), 3).setNumberFormat('@').setValue(t.no); }catch(e){}
   var url = TKF.APP + '#apv=' + SOURCE + ':' + id;
-  var html = tkfLetter_(ap, [
-      'Hệ thống MMH Report Hub thông báo <b>' + tkfH_(me.pic) + '</b> xin duyệt nội dung ' + tkfH_(kind.toLowerCase()) + (round > 1 ? ' (lần ' + round + ', đã chỉnh sửa theo nhận xét)' : '') + ':'],
-    [['Công việc', tkfH_(t.no + ' · ' + t.name)], ['Key task', tkfH_(t.keyName || '—')], ['Loại', kind]]
-      .concat(link ? [['Link / file', '<a href="' + tkfH_(link) + '">' + tkfH_(link.length > 80 ? link.slice(0, 80) + '…' : link) + '</a>']] : [])
-      .concat(note ? [['Ghi chú', tkfH_(note).replace(/\n/g, '<br>')]] : []),
-    [['Duyệt', url + ':ok', true], ['Yêu cầu chỉnh sửa', url + ':edit', false]], 'Bấm Duyệt hoặc Yêu cầu chỉnh sửa (kèm nhận xét) — hệ thống gửi email trả lời cho ' + tkfH_(me.pic) + '.');
+  var html = tkfLetter_({ dear:ap,
+    lead:'<b>' + tkfH_(me.pic) + '</b> xin duyệt nội dung ' + tkfH_(kind.toLowerCase()) + ' của công việc <b>' + tkfH_(t.name) + '</b>' + (round > 1 ? ' (lần ' + round + ', đã chỉnh sửa theo nhận xét)' : '') + '.',
+    h1:'THÔNG TIN YÊU CẦU',
+    rows:[['Công việc', tkfH_(t.no + ' · ' + t.name)], ['Key task', tkfH_(t.keyName || '—')], ['Loại', kind]]
+      .concat(link ? [['File / bài cần duyệt', tkfFileA_(link)]] : []).concat(note ? [['Ghi chú', tkfH_(note).replace(/\n/g, '<br>')]] : []),
+    h2:'CÁCH DUYỆT',
+    items:[link ? 'Xem nội dung: ' + mstA_('Mở file cần duyệt', link) : '',
+           'Mở yêu cầu trên Report Hub rồi bấm <b>Duyệt</b> hoặc <b>Yêu cầu chỉnh sửa</b> (kèm nhận xét): ' + mstA_('Mở yêu cầu duyệt', url + ':ok'),
+           'Cần chỉnh sửa: ' + mstA_('Ghi nhận xét chỉnh sửa', url + ':edit') + ' — hệ thống gửi email trả lời cho <b>' + tkfH_(me.pic) + '</b> và ghi vào cột Kết quả của công việc.',
+           'Xem công việc: ' + mstA_('Mở công việc ' + t.no, tkfTaskUrl_(t.no))] });
   tkfMail_([ap], [me.pic], '[MMH Report Hub] Xin duyệt nội dung ' + kind.toLowerCase() + ': ' + t.name, html, me.pic);
   tkfNotify_(ap, 'review', me.pic + ' xin duyệt nội dung: ' + t.name, link || note, url, me.pic, id);
   return { ok:true, id:id, approver:ap, round:round, req:{ id:id, src:SOURCE, no:t.no, task:t.name, pic:t.pic, by:me.pic, approver:ap, kind:kind, link:link, note:note, status:'Pending', round:round } };
@@ -323,14 +338,17 @@ function tkfApvDecide_(user, p){
       sh.getRange(t.row, 9).setValue((t.result ? t.result + '\n' : '') + line); }
   }catch(e){}
   var who = tkfS_(r.Requester), nm = tkfS_(r.Task);
-  var html = tkfLetter_(who, [
-      ok ? '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('đã duyệt', 'good') + ' nội dung <b>' + tkfH_(nm) + '</b>.'
-         : '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('yêu cầu chỉnh sửa', 'warn') + ' nội dung <b>' + tkfH_(nm) + '</b>. Sau khi sửa, bấm "Xin duyệt nội dung" lại trên Report Hub.'],
-    [['Công việc', tkfH_(tkfS_(r.No) + ' · ' + nm)]].concat(tkfS_(r.Link) ? [['Link / file', '<a href="' + tkfH_(r.Link) + '">' + tkfH_(tkfS_(r.Link).slice(0, 80)) + '</a>']] : [])
+  var html = tkfLetter_({ dear:who,
+    lead: ok ? '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('đã duyệt', 'good') + ' nội dung của công việc <b>' + tkfH_(nm) + '</b>.'
+             : '<b>' + tkfH_(me.pic) + '</b> ' + mstC_('yêu cầu chỉnh sửa', 'warn') + ' nội dung của công việc <b>' + tkfH_(nm) + '</b>.',
+    h1:'KẾT QUẢ DUYỆT',
+    rows:[['Công việc', tkfH_(tkfS_(r.No) + ' · ' + nm)], ['Người duyệt', tkfH_(me.pic)]].concat(tkfS_(r.Link) ? [['File / bài', tkfFileA_(r.Link)]] : [])
       .concat(cm ? [['Nhận xét', tkfH_(cm).replace(/\n/g, '<br>')]] : []),
-    [['Mở MMH Report Hub', TKF.APP, false]], '');
+    h2:'VIỆC CẦN LÀM',
+    items:[ok ? 'Tiếp tục bước sau của công việc (đăng bài / in ấn…) và cập nhật trạng thái.' : 'Chỉnh sửa theo nhận xét, rồi bấm <b>Xin duyệt nội dung</b> lại trên Report Hub.',
+           mstA_('Mở công việc ' + tkfS_(r.No), tkfTaskUrl_(r.No))] });
   tkfMail_([who], [me.pic], '[MMH Report Hub] ' + (ok ? 'Đã duyệt' : 'Cần chỉnh sửa') + ' nội dung: ' + nm, html, me.pic);
-  tkfNotify_(who, ok ? 'review' : 'return', (ok ? 'Đã duyệt nội dung: ' : 'Cần chỉnh sửa: ') + nm, cm, TKF.APP, me.pic, tkfS_(r.ID));
+  tkfNotify_(who, ok ? 'review' : 'return', (ok ? 'Đã duyệt nội dung: ' : 'Cần chỉnh sửa: ') + nm, cm, tkfTaskUrl_(r.No), me.pic, tkfS_(r.ID));
   return { ok:true, req:tkfApvOut_(r) };
 }
 
