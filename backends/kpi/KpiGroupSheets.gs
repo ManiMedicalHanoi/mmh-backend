@@ -1,5 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════
    MMH KPI FY68  ·  KpiGroupSheets.gs                         v2.1 (21/10/2026)
+   v2.2 (02/12/2026) — o.lang = 'en' (KG8_TXT_EN / KG8_EN): bố cục tiếng Anh cho file của nhóm Thái (tab "KPI" của 2 file sự kiện Thái — KpiThaiEventsTab.gs).
+     kg8Item_ nhận o.w (trọng số theo PIC ở 5. Member KPI Monthly — 3. Detail KPI không có cột trọng số).
    v2.1 — thêm tab "KPI Back Office" (file Back Office KPI Tracking FY68, KpiBackOffice.gs). Mã có nhiều PIC hiện ở từng PIC;
      dòng lặp gắn nhãn 'kpd:' ở cột A, Phần A cộng / trung bình theo nhãn 'kpi:' ⇒ mỗi mã chỉ tính 1 lần. Phần A nhận o.groups dựng sẵn.
    v2.0 — 3 tab làm lại THEO ĐÚNG BỐ CỤC tab "9. TARGET & KPI" của CRM (người dùng yêu cầu 13/10/2026):
@@ -106,6 +108,32 @@ var KG8_TXT = {
            'Q1 = T9·T10·T11 · Q2 = T12·T1·T2 · Q3 = T3·T4·T5 · Q4 = T6·T7·T8 · "% lũy kế" = tính đến tháng hiện tại',
            'Cộng dồn = cộng số từng tháng · Lũy kế = số của tháng gần nhất · Trung bình = trung bình các tháng (KPI tỷ lệ %)']
 };
+/* v2.2 (02/12/2026) — bản tiếng Anh cho file của nhóm Thái (o.lang = 'en'): chữ cố định của bố cục */
+var KG8_TXT_EN = {
+  SUM: 'Sum', LAST: 'Cumulative', AVG: 'Average',
+  partA: 'PART A — SUMMARY BY KPI GROUP (auto)',
+  partB: 'PART B — KPI OF EACH PIC BY MONTH / QUARTER',
+  partC: 'PART C — QUARTER REVIEW (PIC fills in · manager approves) · kept when the tab updates',
+  partD: 'PART D — SOURCE DATA (to check the Actual)',
+  bandT: 'TARGET BY MONTH (KPI file · 3. Detail KPI)', bandA: 'ACTUAL BY MONTH (auto)', bandP: '% ACHIEVED',
+  legend: ['Do not type in this tab (except Part C) — the KPI Sync Center of the KPI file rewrites it when the source data changes (≈ 1 minute)',
+           'Targets and weights = MMH KPI file (3. Detail KPI · 5. Member KPI Monthly) · Actual = the same numbers as the KPI file (see column "Actual source / calculation")',
+           '% achieved max 130% (KPI Rule) except sales codes F… · colours: green ≥ 100% · yellow 80–<100% · red < 80%',
+           'Q1 = Sep·Oct·Nov · Q2 = Dec·Jan·Feb · Q3 = Mar·Apr·May · Q4 = Jun·Jul·Aug · "% YTD" = up to the current month',
+           'Sum = add the months · Cumulative = number of the latest month · Average = average of the months (rates %, KBI points)']
+};
+var KG8_EN = {
+  '  (theo file MMH KPI ': '  (per MMH KPI file ', 'FY áp dụng': 'Fiscal year', 'File KPI tổng': 'MMH KPI file', 'Mở file MMH KPI ': 'Open MMH KPI ',
+  '(chưa có)': '(none)', 'Tháng hiện tại (auto)': 'Current month (auto)', 'Đồng bộ lần cuối': 'Last sync', 'Nguồn dữ liệu': 'Data flow',
+  'Mã nhóm': 'Group', 'Chỉ tiêu nhóm': 'Group KPI', 'Đơn vị': 'Unit', 'Cách cộng': 'Agg', 'Target FY': 'Target FY', 'Actual FY': 'Actual FY',
+  '% đạt FY': '% FY', '% lũy kế đến nay': '% YTD', 'Gồm các mã KPI': 'KPI codes', 'TG ': 'T ', '(chưa có mã KPI)': '(no KPI code)',
+  'Mã KPI': 'KPI code', 'Chỉ tiêu KPI': 'KPI', 'Trọng số': 'Weight', 'Điểm (% × trọng số)': 'Score (% × weight)', 'Nguồn Actual / cách tính': 'Actual source / calculation',
+  'mã tháng ▸': 'month code ▸', 'Tổng điểm KPI của ': 'Weighted KPI score of ', ' (các chỉ tiêu ở tab này)': ' (KPIs in this tab)',
+  '(chưa có mã KPI nào của nhóm này trong file KPI)': '(no KPI code of this team in the KPI file)',
+  'Quý': 'Quarter', 'Kết quả nổi bật': 'Key results', 'Nguyên nhân chưa đạt': 'Gaps / reasons', 'Kế hoạch quý sau': 'Next-quarter plan',
+  'Quản lý nhận xét / duyệt': 'Manager comment / approval', '% đạt quý (auto)': '% of the quarter (auto)', '(chưa có dữ liệu)': '(no data)',
+  '⚠ file KPI chưa có mã này ở 3. Detail KPI': '⚠ the KPI file has no such code in 3. Detail KPI'
+};
 function kg8Col_(n) { var s = ''; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
 function kgsNow_() { return Utilities.formatDate(new Date(), KSC.TZ, 'dd/MM/yyyy HH:mm'); }
 function kg8Agg_(v) { var s = String(v || '').toUpperCase(); return /AVER|AVG|TRUNG/.test(s) ? 'AVG' : /LAST|LUY|LŨY|CUM/.test(s) ? 'LAST' : 'SUM'; }
@@ -122,6 +150,7 @@ function kg8Item_(L, code, cur, months, o) {
   var cU = L.H['unit'], cA = L.H['agg'], cN = L.H['detail kpi'], cW = null;
   Object.keys(L.H).forEach(function (k) { if (cW == null && /^(weight|trong so|ty trong|kpi weight)$/.test(k)) cW = L.H[k]; });
   var w = cW == null ? '' : kscNum_(L.V[r][cW]); if (w != null && w !== '' && w > 1) w = w / 100;
+  if (o.w != null && o.w !== '') w = o.w;
   var t = months.map(function (m) { var c = L.tCol[m]; var v = c == null ? null : kscNum_(L.V[r][c]); return v == null ? '' : v; });
   var a = months.map(function (m) {
     var c = L.aCol[m]; if (c == null || m > cur || kscKind_(L.F[r][c]) === 'placeholder') return '';
@@ -159,7 +188,8 @@ function kg8Snap_(sh) {
 }
 /* o = { title, guide, fy, months, kpiUrl, srcText, pics:[{pic, role, rows:[item]}], groups, review, extra:[{title, head, rows:[{v, tone:{i:'ok'|'no'}, nf:{i:fmt}}]}] } */
 function kg8Build_(o) {
-  var C = KG8, T = KG8_TXT, NC = C.NC, grid = [], sty = [], merges = [], heights = {};
+  var EN = o.lang === 'en', tr = function (x) { return EN && KG8_EN[x] != null ? KG8_EN[x] : x; };
+  var C = KG8, T = EN ? KG8_TXT_EN : KG8_TXT, NC = C.NC, grid = [], sty = [], merges = [], heights = {};
   function row() { var r = [], s = []; for (var i = 0; i < NC; i++) { r.push(''); s.push({}); } grid.push(r); sty.push(s); return grid.length; }
   function put(r, c, v, st) { grid[r - 1][c - 1] = v; if (st) stl(r, c, c, st); }
   function stl(r, c1, c2, st) { for (var c = c1; c <= c2; c++) { var x = sty[r - 1][c - 1]; for (var k in st) x[k] = st[k]; } }
@@ -170,15 +200,15 @@ function kg8Build_(o) {
   var nfOf = function (u) { return isPct(u) ? '0.0%' : '#,##0.##'; };
   var capF = function (expr) { return 'MIN(' + expr + ',13/10)'; };
 
-  var r = row(); put(r, 1, KG8_LAYOUT, { fc: GREY, fs: 7 }); put(r, 2, o.title + '  (theo file MMH KPI ' + o.fy + ')', { b: 1, fs: 15, fc: NAVY });
+  var r = row(); put(r, 1, KG8_LAYOUT, { fc: GREY, fs: 7 }); put(r, 2, o.title + tr('  (theo file MMH KPI ') + o.fy + ')', { b: 1, fs: 15, fc: NAVY });
   r = row(); put(r, 2, o.guide || '', { fc: '#595959', i: 1 });
   row();
   while (grid.length < 8) row();
-  put(4, 1, 'set:fy', { fc: GREY, fs: 7 }); put(4, 2, 'FY áp dụng', { b: 1 }); put(4, 3, o.fy, { bg: TOT, b: 1, ha: 'center' });
-  [[5, 'File KPI tổng', o.kpiUrl ? '=HYPERLINK("' + o.kpiUrl + '","Mở file MMH KPI ' + o.fy + ' ▸ 3. Detail KPI")' : '(chưa có)'],
-   [6, 'Tháng hiện tại (auto)', '=YEAR(TODAY())*100+MONTH(TODAY())'],
-   [7, 'Đồng bộ lần cuối', o.now || kgsNow_()],
-   [8, 'Nguồn dữ liệu', o.srcText || '']].forEach(function (s) {
+  put(4, 1, 'set:fy', { fc: GREY, fs: 7 }); put(4, 2, tr('FY áp dụng'), { b: 1 }); put(4, 3, o.fy, { bg: TOT, b: 1, ha: 'center' });
+  [[5, tr('File KPI tổng'), o.kpiUrl ? '=HYPERLINK("' + o.kpiUrl + '","' + tr('Mở file MMH KPI ') + o.fy + ' ▸ 3. Detail KPI")' : tr('(chưa có)')],
+   [6, tr('Tháng hiện tại (auto)'), '=YEAR(TODAY())*100+MONTH(TODAY())'],
+   [7, tr('Đồng bộ lần cuối'), o.now || kgsNow_()],
+   [8, tr('Nguồn dữ liệu'), o.srcText || '']].forEach(function (s) {
     put(s[0], 1, 'set', { fc: GREY, fs: 7 }); put(s[0], 2, s[1], { b: 1 }); merges.push([s[0], 2, s[0], 3]);
     put(s[0], 4, s[2], { ha: 'left', fc: s[0] === 5 ? '#1155CC' : '#000000', nf: s[0] === 6 ? '0' : '@', i: s[0] >= 7 ? 1 : 0 });
   });
@@ -187,15 +217,15 @@ function kg8Build_(o) {
   row();
   var rA = row(); put(rA, 1, 'partA', { fc: GREY, fs: 7 }); put(rA, 2, T.partA); stl(rA, 2, NC, { bg: NAVY, fc: '#FFFFFF', b: 1 });
   var rAh = row(); put(rAh, 1, 'hdrA', { fc: GREY, fs: 7 });
-  var hA = {}; hA[C.code] = 'Mã nhóm'; hA[C.name] = 'Chỉ tiêu nhóm'; hA[C.unit] = 'Đơn vị'; hA[C.agg] = 'Cách cộng'; hA[C.tFY] = 'Target FY'; hA[C.aFY] = 'Actual FY';
-  hA[C.pct] = '% đạt FY'; hA[C.ytd] = '% lũy kế đến nay'; hA[C.src] = 'Gồm các mã KPI';
-  for (var i = 0; i < 12; i++) { hA[C.t0 + i] = 'TG ' + mon[i]; hA[C.a0 + i] = mon[i]; }
+  var hA = {}; hA[C.code] = tr('Mã nhóm'); hA[C.name] = tr('Chỉ tiêu nhóm'); hA[C.unit] = tr('Đơn vị'); hA[C.agg] = tr('Cách cộng'); hA[C.tFY] = 'Target FY'; hA[C.aFY] = 'Actual FY';
+  hA[C.pct] = tr('% đạt FY'); hA[C.ytd] = tr('% lũy kế đến nay'); hA[C.src] = tr('Gồm các mã KPI');
+  for (var i = 0; i < 12; i++) { hA[C.t0 + i] = tr('TG ') + mon[i]; hA[C.a0 + i] = mon[i]; }
   for (var q = 0; q < 4; q++) hA[C.q0 + q] = '% Q' + (q + 1);
   for (var c in hA) put(rAh, +c, hA[c]);
   stl(rAh, 2, NC, { bg: HEAD, b: 1, ha: 'center', wrap: 1 });
   var aRows = [];
   (o.groups || []).forEach(function (g) { aRows.push({ r: row(), g: g }); });
-  if (!aRows.length) { var rx = row(); put(rx, 2, '(chưa có mã KPI)', { fc: GREY }); }
+  if (!aRows.length) { var rx = row(); put(rx, 2, tr('(chưa có mã KPI)'), { fc: GREY }); }
   row();
 
   var rB = row(); put(rB, 1, 'partB', { fc: GREY, fs: 7 }); put(rB, 2, T.partB); stl(rB, 2, NC, { bg: NAVY, fc: '#FFFFFF', b: 1 });
@@ -206,13 +236,13 @@ function kg8Build_(o) {
   stl(rBand, C.t0, C.t0 + 11, { bg: '#FCE4D6', b: 1, ha: 'center' }); stl(rBand, C.a0, C.a0 + 11, { bg: '#DDEBF7', b: 1, ha: 'center' });
   stl(rBand, C.pct, C.q0 + 3, { bg: '#E2EFDA', b: 1, ha: 'center' });
   var rH = row(); put(rH, 1, 'hdr', { fc: GREY, fs: 7 });
-  var hB = {}; hB[C.code] = 'Mã KPI'; hB[C.pic] = 'PIC'; hB[C.name] = 'Chỉ tiêu KPI'; hB[C.unit] = 'Đơn vị'; hB[C.w] = 'Trọng số'; hB[C.agg] = 'Cách cộng';
-  hB[C.tFY] = 'Target FY'; hB[C.aFY] = 'Actual FY'; hB[C.pct] = '% đạt FY'; hB[C.ytd] = '% lũy kế đến nay'; hB[C.score] = 'Điểm (% × trọng số)'; hB[C.src] = 'Nguồn Actual / cách tính';
-  for (i = 0; i < 12; i++) { hB[C.t0 + i] = 'TG ' + mon[i]; hB[C.a0 + i] = mon[i]; }
+  var hB = {}; hB[C.code] = tr('Mã KPI'); hB[C.pic] = 'PIC'; hB[C.name] = tr('Chỉ tiêu KPI'); hB[C.unit] = tr('Đơn vị'); hB[C.w] = tr('Trọng số'); hB[C.agg] = tr('Cách cộng');
+  hB[C.tFY] = 'Target FY'; hB[C.aFY] = 'Actual FY'; hB[C.pct] = tr('% đạt FY'); hB[C.ytd] = tr('% lũy kế đến nay'); hB[C.score] = tr('Điểm (% × trọng số)'); hB[C.src] = tr('Nguồn Actual / cách tính');
+  for (i = 0; i < 12; i++) { hB[C.t0 + i] = tr('TG ') + mon[i]; hB[C.a0 + i] = mon[i]; }
   for (q = 0; q < 4; q++) hB[C.q0 + q] = '% Q' + (q + 1);
   for (c in hB) put(rH, +c, hB[c]);
   stl(rH, 2, NC, { bg: HEAD, b: 1, ha: 'center', wrap: 1 });
-  var MC = row(); put(MC, 1, 'months', { fc: GREY, fs: 7 }); put(MC, 2, 'mã tháng ▸', { fc: '#7F7F7F', i: 1 });
+  var MC = row(); put(MC, 1, 'months', { fc: GREY, fs: 7 }); put(MC, 2, tr('mã tháng ▸'), { fc: '#7F7F7F', i: 1 });
   for (i = 0; i < 12; i++) { put(MC, C.t0 + i, o.months[i], { nf: '0', fc: '#7F7F7F', ha: 'center', fs: 8 }); put(MC, C.a0 + i, o.months[i], { nf: '0', fc: '#7F7F7F', ha: 'center', fs: 8 }); }
   var MCr = '$' + TC(0) + '$' + MC + ':$' + TC(11) + '$' + MC, MCa = '$' + AC(0) + '$' + MC + ':$' + AC(11) + '$' + MC;
 
@@ -274,7 +304,7 @@ function kg8Build_(o) {
     });
     if (!first) return;
     var rt = row(); put(rt, 1, 'tot', { fc: GREY, fs: 7 });
-    put(rt, C.pic, p.pic, { ha: 'center' }); put(rt, C.name, 'Tổng điểm KPI của ' + p.pic + ' (các chỉ tiêu ở tab này)');
+    put(rt, C.pic, p.pic, { ha: 'center' }); put(rt, C.name, tr('Tổng điểm KPI của ') + p.pic + tr(' (các chỉ tiêu ở tab này)'));
     var W = A(C.w) + first + ':' + A(C.w) + last;
     put(rt, C.w, '=IF(COUNT(' + W + ')=0,"",SUM(' + W + '))', { nf: '0%', ha: 'center' });
     [C.pct, C.ytd, C.q0, C.q0 + 1, C.q0 + 2, C.q0 + 3].forEach(function (cc) {
@@ -287,7 +317,7 @@ function kg8Build_(o) {
     picTot.push({ pic: p.pic, r: rt });
     row();
   });
-  if (!kpiRows.length) { var rz = row(); put(rz, 2, '(chưa có mã KPI nào của nhóm này trong file KPI)', { fc: GREY }); row(); }
+  if (!kpiRows.length) { var rz = row(); put(rz, 2, tr('(chưa có mã KPI nào của nhóm này trong file KPI)'), { fc: GREY }); row(); }
   var bFirst = kpiRows.length ? kpiRows[0].r : MC + 1, bLast = kpiRows.length ? kpiRows[kpiRows.length - 1].r + 1 : MC + 1;
 
   var unitOf = {}, aggOf = {}; kpiRows.forEach(function (k) { unitOf[k.x.code] = k.x.unit; aggOf[k.x.code] = k.x.agg; });
@@ -313,7 +343,7 @@ function kg8Build_(o) {
 
   var rC = row(); put(rC, 1, 'partC', { fc: GREY, fs: 7 }); put(rC, 2, T.partC); stl(rC, 2, NC, { bg: NAVY, fc: '#FFFFFF', b: 1 });
   var rCh = row(); put(rCh, 1, 'hdrC', { fc: GREY, fs: 7 });
-  put(rCh, 2, 'Quý'); put(rCh, 3, 'PIC'); put(rCh, 4, 'Kết quả nổi bật'); put(rCh, 5, 'Nguyên nhân chưa đạt'); put(rCh, 9, 'Kế hoạch quý sau'); put(rCh, 15, 'Quản lý nhận xét / duyệt'); put(rCh, 21, '% đạt quý (auto)');
+  put(rCh, 2, tr('Quý')); put(rCh, 3, 'PIC'); put(rCh, 4, tr('Kết quả nổi bật')); put(rCh, 5, tr('Nguyên nhân chưa đạt')); put(rCh, 9, tr('Kế hoạch quý sau')); put(rCh, 15, tr('Quản lý nhận xét / duyệt')); put(rCh, 21, tr('% đạt quý (auto)'));
   merges.push([rCh, 5, rCh, 8], [rCh, 9, rCh, 14], [rCh, 15, rCh, 20]);
   stl(rCh, 2, 21, { bg: HEAD, b: 1, ha: 'center', wrap: 1 });
   var REV = o.review || {};
@@ -340,7 +370,7 @@ function kg8Build_(o) {
       var rh = row(); put(rh, 1, 'hdrD', { fc: GREY, fs: 7 });
       ex.head.forEach(function (h, j) { put(rh, 2 + j, h); });
       stl(rh, 2, 1 + ex.head.length, { bg: HEAD, b: 1, ha: 'center', wrap: 1 });
-      if (!ex.rows.length) { var re = row(); put(re, 2, ex.empty || '(chưa có dữ liệu)', { fc: GREY }); }
+      if (!ex.rows.length) { var re = row(); put(re, 2, ex.empty || tr('(chưa có dữ liệu)'), { fc: GREY }); }
       ex.rows.forEach(function (d) {
         var rr = row(); put(rr, 1, 'src', { fc: GREY, fs: 7 });
         d.v.forEach(function (v, j) {

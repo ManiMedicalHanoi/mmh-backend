@@ -62,6 +62,7 @@ function rkvRoute0_(p) {
   if (a === 'thdKpi') return kscThdApi_(p);                    /* 11/11/2026: KPI Dental Thailand theo file 04/11/2026 của Owen san (KpiThdFix.gs) */
   if (a === 'thAudit') return kscThAudit_(p);                   /* 30/11/2026: rà soát KPI nhóm Thái (chỉ đọc, KpiThaiAudit.gs) */
   if (a === 'kbiMiss') return kdkApi_(p);                         /* 02/12/2026: trễ hạn Report Hub ⇒ trừ điểm KBI (KpiDeadlineKbi.gs) */
+  if (a === 'thevTab') return kttApi_(p);                        /* 02/12/2026: tab KPI của file sự kiện Thái (KpiThaiEventsTab.gs) */
   if (a === 'capDiag') return kscCapDiag_(p);                    /* 19/11/2026: chẩn đoán giới hạn 130% (chỉ đọc, KpiCapDiag.gs) */
   if (a === 'trDiag') return kscTrainDiag_(p);                   /* 09/11/2026: chẩn đoán KPI đào tạo (chỉ đọc, KpiTrainDiag.gs) */
   if (a === 'rpLog') return rplApi_(p);                           /* ⭐ 23/10/2026: thống kê gửi báo cáo (MMH_ReportLog.gs) */
