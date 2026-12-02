@@ -105,7 +105,7 @@ const WTQ_RULES = [
   ["NK-CHI", "ngu_canh", "nha khoa|răng hàm mặt|nhổ răng|ổ răng|nướu|\\blợi\\b|implant nha|(phẫu thuật|tiểu phẫu) (răng|miệng|nha)|khoang miệng|chỉ khâu nha"],
   ["NK-CHI", "loai_tru", "^máy|kim khâu(?! liền)|co nướu|co lợi|\\btơ\\b|floss|\\btim\\b|vít|neo|^kìm|^kẹp|mạch máu"],
   ["MK-CHI", "ten", "\\bchỉ\\b(?! (thị|số|định|tiêu chuẩn))|suture"],
-  ["MK-CHI", "ngu_canh", "nhãn khoa|nội nhãn|nhãn cầu|nhãn áp|\\bmắt\\b|giác mạc|kết mạc|củng mạc|mộng|\\blác\\b|mi mắt|spatula|trape|thủy tinh thể|phaco|võng mạc|glôcôm|glocom|1[01] ?[/-] ?0\\b|\\bmani\\b|alcon|aurolab|sharpoint"],
+  ["MK-CHI", "ngu_canh", "nhãn khoa|nội nhãn|nhãn cầu|nhãn áp|\\bmắt\\b|giác mạc|kết mạc|củng mạc|mộng|\\blác\\b|mi mắt|spatula|trape|thủy tinh thể|phaco|võng mạc|glôcôm|glocom|1[01] ?[/-] ?0\\b|\\b[89] ?[/-] ?0\\b|\\bmani\\b|alcon|aurolab|sharpoint"],   // v1.4: + cỡ 8-0 / 9-0
   ["MK-CHI", "loai_tru", "mạch máu|\\btim\\b|van tim|thần kinh|bàn tay|^máy|kim khâu(?! liền)|^túi|băng keo|vít|neo|số ?[0-3]\\b(?! ?[/-])|\\b[0-3] ?[/-] ?0\\b"],
   ["MK-TROCAR", "ten", "trocar|tro-?ca|\\bcổng\\b|\\bport\\b|cannula|vitrectomy|bộ cắt dịch kính tổng hợp"],
   ["MK-TROCAR", "ngu_canh", "dịch kính|võng mạc|nhãn khoa|nội nhãn|nhãn cầu|nhãn áp|\\bmắt\\b|\\b2[357] ?g\\b|\\b20 ?g\\b|pars plana|xuyên củng mạc|vitrectomy"],
