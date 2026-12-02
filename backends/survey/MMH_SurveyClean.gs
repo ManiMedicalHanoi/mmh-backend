@@ -18,8 +18,8 @@ function rsDelTest_(p) {
       catch (x) { return { title: rsS_(e.title).slice(0, 50), err: x.message }; }
     }) };
   }
-  var rr = rsResolve_(p.link), E = null;
-  rsRead_().forEach(function (e) { if (!E && ((rr.formId && e.formId === rr.formId) || (rr.sheetId && e.sheetId === rr.sheetId))) E = e; });
+  var rr = p.id ? {} : rsResolve_(p.link), E = null;
+  rsRead_().forEach(function (e) { if (!E && ((p.id && e.id === p.id) || (rr.formId && e.formId === rr.formId) || (rr.sheetId && e.sheetId === rr.sheetId))) E = e; });
   var formId = rr.formId || (E && E.formId), sheetId = rr.sheetId || (E && E.sheetId);
   var HOS = /bệnh viện|phòng khám|cơ sở công tác|nơi công tác/i, same = function (v) { var t = ' ' + rsS_(v).replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase() + ' '; return t.indexOf(' ' + m + ' ') >= 0; };
   var tz = 'Asia/Ho_Chi_Minh', fmt = function (t) { return Utilities.formatDate(new Date(t), tz, 'dd/MM/yyyy HH:mm:ss'); };
@@ -59,14 +59,14 @@ function rsDelTest_(p) {
 }
 
 /**
- * rsAgg (khoá SV_KEY, workflow Kiểm tra): số đếm TỔNG HỢP từng câu của 1 khảo sát — KHÔNG trả họ tên / SĐT / email.
+ * rsAgg (khoá SV_KEY, workflow Kiểm tra): link=… hoặc id=<id trong app> ⇒ số đếm TỔNG HỢP từng câu của 1 khảo sát — KHÔNG trả họ tên / SĐT / email.
  *   link, off, n (đọc từng đoạn câu hỏi, ≤ 6000 ký tự / lần ping). Câu chọn: "lựa chọn=số"; câu tự ghi: giá trị gộp (bỏ dấu cách thừa) + số lần, ≤ 30 giá trị.
  */
 function rsAgg_(p) {
   var want = PropertiesService.getScriptProperties().getProperty('SV_KEY') || SV.KEY;
   if (p.key !== want) return { ok: false, error: 'KEY' };
-  var rr = rsResolve_(p.link), E = null;
-  rsRead_().forEach(function (e) { if (!E && ((rr.formId && e.formId === rr.formId) || (rr.sheetId && e.sheetId === rr.sheetId))) E = e; });
+  var rr = p.id ? {} : rsResolve_(p.link), E = null;
+  rsRead_().forEach(function (e) { if (!E && ((p.id && e.id === p.id) || (rr.formId && e.formId === rr.formId) || (rr.sheetId && e.sheetId === rr.sheetId))) E = e; });
   if (!E) return { ok: false, error: 'Khảo sát chưa có trong app' };
   var d = rsData_(E, { priv: false, pic: '' }), off = +p.off || 0, n = +p.n || 12, PII = /họ.*tên|điện thoại|email/i;
   var out = d.questions.slice(off, off + n).map(function (q) {
@@ -82,3 +82,18 @@ function rsAgg_(p) {
   });
   return { ok: true, title: d.title, n: d.n, total: d.questions.length, q: out };
 }
+
+/**
+ * rsIndex (khoá SV_KEY, 02/12/2026 — người dùng: podcast nhánh tiếng Việt dùng số liệu khảo sát để nói về xu hướng, nhu cầu, thói quen của bác sĩ):
+ * danh sách khảo sát trong app (tab KẾT QUẢ KHẢO SÁT, bỏ mục ẩn) — id · tiêu đề · nhóm · sản phẩm · số câu trả lời · lần cuối.
+ * Chỉ đọc, KHÔNG trả câu trả lời / thông tin cá nhân. Số liệu từng câu: rsAgg&id=<id> (tools/survey/digest.mjs ▸ workflow "Khảo sát — số liệu tổng hợp").
+ */
+function rsIndex_(p) {
+  var want = PropertiesService.getScriptProperties().getProperty('SV_KEY') || SV.KEY;
+  if (p.key !== want) return { ok: false, error: 'KEY' };
+  return { ok: true, items: rsRead_().filter(function (e) { return !e.hidden; }).map(function (e) {
+    var c = rsFromSnap_(e) || {}, cl = e.grp ? { grp: rshGrpNorm_(e.grp), prod: e.prod || 'Chung' } : rsClassify_(e.title);
+    return { id: e.id, title: e.title, grp: cl.grp, prod: cl.prod, n: c.n || 0, last: c.last || '', kind: e.formId ? 'form' : (nsCodeOfSheet_(e.sheetId) ? 'mmh' : 'sheet'), at: e.at || '' };
+  }) };
+}
+

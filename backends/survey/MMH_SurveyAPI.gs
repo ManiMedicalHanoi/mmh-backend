@@ -60,7 +60,7 @@ function svHandle_(p, body) {
     if (a === 'nsMeta' || a === 'nsSubmit' || a === 'nsFollow') return svOut_(nsRoute_(a, Object.assign({}, p, body || {})));  // khảo sát hệ thống MMH (MMH_SurveyNative.gs) — trang MMH-Survey/s/, công khai
     if (/^ns(Create|Update|Set|List|Get|Info|MailSend|Task)$/.test(a)) return svOut_(nsRoute_(a, Object.assign({}, p, body || {})));  // khoá SV_KEY kiểm trong nsRoute_
     if (/^pq(Meta|Start|Answer|Board|BoardAll|Feedback)$/.test(a)) return svOut_(pqRoute_(a, Object.assign({}, p, body || {})));  // bài kiểm tra đối tác kiểu Kahoot (MMH_PartnerQuiz.gs) — trang MMH-Survey/training-quiz/doi-tac/, công khai
-    if (/^rs(List|Add|Data|Watch|Remove|Tick|Diag|Push|PushGone|DelTest|Agg|Set|Scan|Hub)$/.test(a)) return rsRoute_(a, Object.assign({}, p, body || {}));  // app Kết quả khảo sát (MMH_SurveyResults.gs) — phiên email tk, không cần khoá
+    if (/^rs(List|Add|Data|Watch|Remove|Tick|Diag|Push|PushGone|DelTest|Agg|Index|Set|Scan|Hub)$/.test(a)) return rsRoute_(a, Object.assign({}, p, body || {}));  // app Kết quả khảo sát (MMH_SurveyResults.gs) — phiên email tk, không cần khoá
     var key = (body && body.key) || p.key || '';
     var want = PropertiesService.getScriptProperties().getProperty('SV_KEY') || SV.KEY;
     if (key !== want) return svOut_({ ok: false, error: 'KEY' });
