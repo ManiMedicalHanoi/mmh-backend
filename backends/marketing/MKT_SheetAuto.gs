@@ -1,5 +1,5 @@
 /*************************************************************************************************
- * MMH REPORT HUB — MKT_SheetAuto.gs   (v1.5 · 30/11/2026 · v1.5: Xác nhận tham dự "Zoom" ⇒ "Online" · v1.4: bỏ bắt buộc Email · v1.3: người tham dự không cần đồng ý dữ liệu, không xét Speciality · v1.2: rule KPI người tham dự mới (4 trường + đồng ý dữ liệu) · v1.1: file Ads nhiều cấp ⇒ chỉ cộng dòng chiến dịch · thư mục Ads Manager: MKT_AdsImport.gs)
+ * MMH REPORT HUB — MKT_SheetAuto.gs   (v1.6 · 02/12/2026 · v1.6: sự kiện không có khách đủ điều kiện hiện 1 thay vì 0 (COUNTUNIQUE đếm lỗi #N/A của FILTER) ⇒ ROWS(UNIQUE(FILTER())) · v1.5: Xác nhận tham dự "Zoom" ⇒ "Online" · v1.4: bỏ bắt buộc Email · v1.3: người tham dự không cần đồng ý dữ liệu, không xét Speciality · v1.2: rule KPI người tham dự mới (4 trường + đồng ý dữ liệu) · v1.1: file Ads nhiều cấp ⇒ chỉ cộng dòng chiến dịch · thư mục Ads Manager: MKT_AdsImport.gs)
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  * TỰ ĐỘNG HOÁ 2 FILE MARKETING — chạy trong project marketing (có quyền Drive / Sheets của mọi file).
  * Gọi từ: evsOnChange (trigger onChange 2 file MKT) · evsSyncTick (10 phút/lần) · action=mktAuto.
@@ -571,15 +571,16 @@ function mktaEvDay_(v){
 var MKTA_PART_MARK = '"^(Ký tay|Online|Zoom)$"';   /* dấu riêng công thức v1.5 (công thức cũ không có ⇒ tự được ghi lại) */
 /* công thức Actual Participant hiện hành? (v1.4: không còn điều kiện Email — công thức còn "@" là v1.3 ⇒ ghi lại) */
 function mktaPartOurs_(f, L, r){
-  return mktaOurs_(f, ['COUNTUNIQUE(FILTER(', '$' + L.proof + r, "'CUSTOMER LIST'!$" + L.conf + '$', MKTA_PART_MARK]) && mktaFx_(f).indexOf('@') < 0;
+  return mktaOurs_(f, ['ROWS(UNIQUE(FILTER(', '$' + L.proof + r, "'CUSTOMER LIST'!$" + L.conf + '$', MKTA_PART_MARK]) && mktaFx_(f).indexOf('@') < 0;
 }
 function mktaPartF_(L, r){
   var q = "'CUSTOMER LIST'!", rg = function(c){ return q + '$' + c + '$' + L.first + ':$' + c; };
   var tel = 'REGEXREPLACE(TO_TEXT(' + rg(L.tel) + '),"[^0-9]","")';
-  return '=IF(LEN(TRIM($' + L.proof + r + '))=0,0,IFERROR(COUNTUNIQUE(FILTER(RIGHT(' + tel + ',9),' +
+  /* v1.6: COUNTUNIQUE(FILTER(…)) khi không có dòng khớp đếm luôn lỗi #N/A thành 1 ⇒ dùng ROWS(UNIQUE(FILTER(…))) — không khớp ⇒ lỗi ⇒ IFERROR ⇒ 0 */
+  return '=IF(LEN(TRIM($' + L.proof + r + '))=0,0,IFERROR(ROWS(UNIQUE(FILTER(RIGHT(' + tel + ',9),' +
     'TRIM(' + rg(L.ev) + ')=TRIM($' + L.evR + r + '),' + rg(L.mo) + '=$' + L.moR + r + ',' +
     'LEN(TRIM(' + rg(L.name) + '))>0,LEN(' + tel + ')>=9,LEN(TRIM(' + rg(L.work) + '))>0,' +
-    'REGEXMATCH(TRIM(TO_TEXT(' + rg(L.conf) + ')),' + MKTA_PART_MARK + '))),0))';
+    'REGEXMATCH(TRIM(TO_TEXT(' + rg(L.conf) + ')),' + MKTA_PART_MARK + ')))),0))';
 }
 /* v1.5: đổi ô "Zoom" ở cột Xác nhận tham dự sang "Online" — 1 lần (Script Property MKTA_CONF_ONLINE = số ô đã đổi + giờ) */
 function mktaConfOnline_(sh, conf, first, rep){
