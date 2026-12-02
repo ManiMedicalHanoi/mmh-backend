@@ -1,0 +1,26 @@
+name: Thị trường thầu — dựng kho (Ngoại khoa & Nhãn khoa)
+# 02/12/2026 (người dùng yêu cầu): tools/market/build.mjs — gom KQTT lịch sử + kết quả bot tải + file thầu NPP + Data xử lý + Thông tin thầu MANI + Theo dõi thầu
+# ⇒ khoá bệnh viện theo mã định danh chủ đầu tư muasamcong ⇒ ghi file Sheet "Thị trường thầu · Ngoại khoa & Nhãn khoa" (tender-info botMarket). Nguồn chỉ ĐỌC.
+on:
+  schedule:
+    - cron: '17 20 * * *'   # 03:17 giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run = ghi file Sheet · dry = chỉ dựng và in tóm tắt', default: 'run', type: choice, options: [run, dry] }
+concurrency: { group: market-build, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      MARKET_MODE: ${{ inputs.mode || 'run' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/market/build.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: market-summary, path: work/market-*.json, retention-days: 7, if-no-files-found: ignore }

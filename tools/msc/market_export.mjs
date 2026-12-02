@@ -1,0 +1,83 @@
+// RÀ SOÁT HỆ THỐNG THẦU (02/12/2026, người dùng yêu cầu tổng quan + rà tên bệnh viện giữa các nguồn) — CHỈ ĐỌC.
+// Chạy trong workflow "Thầu — xuất dữ liệu rà soát" (WT_BOT_KEY): gọi các lệnh ĐỌC của tender-hungvi / tender-icare (winMap, kqttMap),
+// crm-surgical / crm-dental (customerIndex, fuFcDiag, fuRecent, tauRun dry=1), tender-info (wPing, botNames, bot… op=status, botSheetRead, botTT57 hits),
+// training (fuKick / rhNotifyMail op=status) ⇒ work/*.json ⇒ workflow MÃ HOÁ bằng research/market/pub.pem rồi commit lên nhánh phiên Claude.
+// Không lệnh nào ghi dữ liệu (tauRun luôn dry=1).
+import fs from 'node:fs';
+const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
+const KEY = process.env.WT_BOT_KEY || '';
+const U = k => B[k].url || ('https://script.google.com/macros/s/' + B[k].deploymentId + '/exec');
+const SK = k => String(B[k].sheetId || '').slice(-8), CK = k => String(B[k].scriptId || '').slice(-8);
+fs.mkdirSync('work', { recursive: true });
+const log = [];
+const get = async (k, q, tries = 3) => {
+  const url = U(k) + '?' + new URLSearchParams(q).toString();
+  for (let i = 0; i < tries; i++) {
+    const t0 = Date.now();
+    try {
+      const r = await fetch(url, { redirect: 'follow' }), t = await r.text();
+      try { const j = JSON.parse(t); log.push(k + ' ' + q.action + ' ' + ((Date.now() - t0) / 1000).toFixed(1) + 's ' + t.length + 'B'); return j; }
+      catch (e) { console.log(k, q.action, 'không phải JSON:', t.slice(0, 200)); }
+    } catch (e) { console.log(k, q.action, 'lỗi mạng', e.message); }
+    await new Promise(r => setTimeout(r, 6000 * (i + 1)));
+  }
+  return { ok: false, error: 'không gọi được' };
+};
+const post = async (b, tries = 4) => {
+  for (let i = 0; i < tries; i++) {
+    const t0 = Date.now();
+    try {
+      const r = await fetch(U('tender-info'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: KEY }, b)), redirect: 'follow' });
+      const t = await r.text();
+      try { const j = JSON.parse(t); log.push('tender-info ' + b.action + ' ' + (b.op || '') + ' ' + ((Date.now() - t0) / 1000).toFixed(1) + 's ' + t.length + 'B'); if (j && j.code === 'BUSY') throw new Error('BUSY'); return j; }
+      catch (e) { console.log(b.action, b.op || '', e.message === 'BUSY' ? 'máy chủ bận' : 'không phải JSON: ' + t.slice(0, 200)); }
+    } catch (e) { console.log(b.action, 'lỗi mạng', e.message); }
+    await new Promise(r => setTimeout(r, 10000 * (i + 1)));
+  }
+  return { ok: false, error: 'không gọi được' };
+};
+const save = (name, obj) => { fs.writeFileSync('work/' + name + '.json', JSON.stringify(obj)); console.log('ghi', name, JSON.stringify(obj).length, 'B'); };
+
+// 1. Thầu NPP + KQTT dao toàn quốc (công khai, chỉ đọc)
+save('hv_win', await get('tender-hungvi', { action: 'winMap', from: '202201', fresh: '1' }));
+save('ic_win', await get('tender-icare', { action: 'winMap', from: '202201', fresh: '1' }));
+save('kq', await get('tender-hungvi', { action: 'kqttMap', from: '202201', fresh: '1' }));
+// 2. Khách CRM
+save('crm_surg_cust', await get('crm-surgical', { action: 'customerIndex' }));
+save('crm_dent_cust', await get('crm-dental', { action: 'customerIndex' }));
+// 3. Follow up by Account + Theo dõi thầu (khoá file, chỉ đọc)
+save('fa_diag', await get('crm-surgical', { action: 'fuFcDiag', key: SK('crm-surgical') }));
+save('fu_recent', await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'sum', days: '60', full: '1' }));
+save('fu_recent_src', { HV: await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'src', src: 'HV', n: '80', full: '1' }),
+  IC: await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'src', src: 'IC', n: '80', full: '1' }),
+  KQ: await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'src', src: 'KQ', n: '80', full: '1' }) });
+save('tau_surg_dry', await get('crm-surgical', { action: 'tauRun', key: SK('crm-surgical'), dry: '1' }));
+save('tau_dent_dry', await get('crm-dental', { action: 'tauRun', key: SK('crm-dental'), dry: '1' }));
+// 4. tender-info: trạng thái các luồng (chỉ đọc)
+save('wping', await get('tender-info', { action: 'wPing' }));
+if (KEY) {
+  const st = {};
+  for (const [a, op] of [['botBook', 'status'], ['botText', 'status'], ['botRoute', 'status'], ['botRoute', 'feedstat'], ['botNpp', 'status'], ['botDigest', 'status'],
+    ['botSuspect', 'status'], ['botExtDiag', ''], ['botTT57', 'status'], ['botBook', 'price']]) st[a + ':' + op] = await post({ action: a, op });
+  save('status', st);
+  save('names', await post({ action: 'botNames' }));
+  // GÓI TÌM THẤY dạng gọn (trạng thái tải hồ sơ)
+  const hits = []; let off = 0;
+  for (;;) { const r = await post({ action: 'botTT57', op: 'hits', off, n: 1500 }); if (!r.ok) { hits.push({ err: r.error }); break; } hits.push(...(r.rows || r.hits || [])); if (!(r.next > 0) || !(r.rows || r.hits || []).length) break; off = r.next; }
+  save('hits', hits);
+  // file tổng hàng hóa: tab SP liên quan Ngoại khoa & Nhãn khoa + Nha khoa (đủ cột), sheet chính chỉ cột tên / CĐT / tỉnh / hãng
+  for (const [name, tab, cols] of [['hh_surg', 'SP liên quan · Ngoại khoa & Nhãn khoa', []], ['hh_dent', 'SP liên quan · Nha khoa', []],
+    ['hh_main', '', ['Khu vực', 'Tỉnh thành', 'Chủ đầu tư', 'Số TBMT', 'Danh mục hàng hóa', 'Hãng sản xuất', 'Khối lượng', 'Đơn giá trúng thầu', 'Tên nhà thầu', 'Nhà thầu trúng thầu']]]) {
+    const out = { head: null, rows: [], pages: [] }; let o = 0;
+    while (o >= 0) {
+      const r = await post({ action: 'botSheetRead', tab, cols: JSON.stringify(cols), off: o, n: 8000 });
+      if (!r.ok) { out.err = r.error; break; }
+      out.head = r.head; out.allHead = r.allHead; out.dataRows = r.dataRows; out.rows.push(...r.rows); out.pages.push([o, r.read]); o = r.next;
+    }
+    save(name, out);
+  }
+}
+// 5. Training Hub: lượt đánh thức tự động
+save('train', { fuKick: await get('training', { action: 'fuKick', key: CK('training'), op: 'status' }), notifyMail: await get('training', { action: 'rhNotifyMail', key: CK('training'), op: 'status' }) });
+fs.writeFileSync('work/log.txt', log.join('\n'));
+console.log(log.join('\n'));

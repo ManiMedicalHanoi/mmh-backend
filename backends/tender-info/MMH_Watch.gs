@@ -98,6 +98,7 @@ function wtDo_(a, p) {
     if (a === 'botText') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wteAction_(p); }   // MMH_WatchText.gs
     if (a === 'botTT57') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wt57Action_(p); }   // MMH_WatchTT57.gs (chỉ đọc + ưu tiên tải Agent)
     if (a === 'botSuspect') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtqAction_(p); }   // MMH_WatchSuspect.gs
+    if (a === 'botMarket') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtmkAction_(p); }   // MMH_WatchMarket.gs (02/12/2026) — kho thị trường thầu theo chuyên khoa
     if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Thông tin thầu MANI
     if (a === 'botMerge') return Object.assign({ ok: true }, wtmMerge_({ force: wtTrue_(p.force) }));
     if (a === 'botPing') { wtBotSeen_(p.bot); return { ok: true, v: WT.VER }; }
