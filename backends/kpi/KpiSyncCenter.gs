@@ -408,6 +408,7 @@ function kscTick() {
       if (fullDue) P.setProperty('KSC_LAST_FULL', String(now));
     }
     if (kscDrain_(ss, ctx, t0)) changed = true;                      // lần sửa tay chưa kịp xử lý
+    if (Date.now() - t0 < 180000) { try { kdkTick_(); } catch (eK) { Logger.log('kdk: ' + eK); } }   // 02/12/2026: trễ hạn Report Hub ⇒ trừ điểm KBI (KpiDeadlineKbi.gs, ≤ 1 lần / giờ)
     if (changed || fullDue) kscStatusSoon_(ss, fullDue);
   } catch (err) { Logger.log('kscTick: ' + err); }
   finally { lock.releaseLock(); }
@@ -2789,8 +2790,8 @@ var KSC_MOFF = {
   RULES : {
     'C8-00' : 'REPORT_EVENT · Σ Actual sales - Composite (pcs) của các sự kiện có Month = tháng.',
     'C9-00' : 'REPORT_EVENT · Σ Actual sales - Jizai (Sheets) của các sự kiện có Month = tháng.',
-    'C12-01': 'REPORT_EVENT · số sự kiện có Month = tháng, Segment Dental/MMG và đã có Detail event folder link.',
-    'C12-02': 'REPORT_EVENT · số sự kiện có Month = tháng, Segment Surgical/Eyeless và đã có Detail event folder link.',
+    'C12-01': 'REPORT_EVENT · số sự kiện có Month = tháng, Segment Dental/MMG và đã có Detail event folder link (bỏ sự kiện Action Status = Cancel).',
+    'C12-02': 'REPORT_EVENT · số sự kiện có Month = tháng, Segment Surgical/Eyeless và đã có Detail event folder link (bỏ sự kiện Action Status = Cancel).',
     'C15-01': 'REPORT_EVENT · Σ Actual Participant của sự kiện có Month = tháng, Segment Dental/MMG (Actual Participant = khách mỗi người 1 lần / sự kiện, đủ Họ tên · SĐT · Nơi công tác; trực tiếp: có chữ ký check-in; webinar: Xác nhận tham dự = Online, có trong báo cáo người tham dự online; không xét Email / Đồng ý sử dụng dữ liệu / Speciality).',
     'C15-02': 'REPORT_EVENT · Σ Actual Participant của sự kiện có Month = tháng, Segment Surgical/Eyeless (Actual Participant = khách mỗi người 1 lần / sự kiện, đủ Họ tên · SĐT · Nơi công tác; trực tiếp: có chữ ký check-in; webinar: Xác nhận tham dự = Online, có trong báo cáo người tham dự online; không xét Email / Đồng ý sử dụng dữ liệu / Speciality).'
   }
@@ -2842,6 +2843,7 @@ function kscMoffRead_(mss) {
   for (var r = hr + 1; r < lr; r++) {
     var x = V[r], ym = kscIsDate_(x[cM]) ? kscYm_(x[cM]) : kscYm_(null, x[cM]); if (!ym) continue;
     var name = cN == null ? '' : String(x[cN] || '').trim(); if (!name && !String(x[cS] || '').trim()) continue;
+    if (cSt != null && /^cancel/.test(kscNorm_(x[cSt]))) continue;   /* 02/12/2026 (Thương): sự kiện Action Status = Cancel không diễn ra ⇒ không tính số sự kiện / người tham dự / doanh số */
     rows.push({ row: r + 1, ym: ym, date: cD == null ? '' : x[cD], name: name, type: cT == null ? '' : String(x[cT] || '').trim(), prod: cP == null ? '' : String(x[cP] || '').trim(),
       seg: kscMoffSeg_(x[cS]), segRaw: String(x[cS] || '').trim(), link: String(x[cL] || '').trim(), pp: kscNum_(x[cPp]) || 0, jz: kscNum_(x[cJz]) || 0, comp: kscNum_(x[cCo]) || 0,
       status: cSt == null ? '' : String(x[cSt] || '').trim(), place: cPl == null ? '' : String(x[cPl] || '').trim() });

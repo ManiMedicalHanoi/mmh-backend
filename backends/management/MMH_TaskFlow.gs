@@ -18,7 +18,8 @@
    Chẩn đoán (khoá = 8 ký tự cuối SS_ID): ?action=tkfData&key=…&full=1 · ?action=tkfHeal&key=…&op=dry|run (ô % bị định dạng ngày).
    ════════════════════════════════════════════════════════════════════ */
 var TKF = {
-  VER: '1.0',
+  VER: '1.1',
+  DUE_FROM: '2026-12-04',                                               /* ngày bắt đầu bắt buộc xin gia hạn + ghi nhận miss deadline vào KBI */
   APP: 'https://manimedicalhanoi.github.io/MMH-Report/',
   DIRECTOR: 'Nguyen Ha',
   CONTENT_APPROVER: 'Giang',
@@ -119,7 +120,13 @@ function tkfPend_(){ return tkfRows_(TKF.DL_SHEET, TKF.DL_HDR).rows.filter(funct
 
 /* ───────── ① CHẶN DỜI HẠN CHƯA DUYỆT ───────── */
 /* ⭐ 02/12/2026 — người dùng yêu cầu TẠM TẮT xin gia hạn: dời hạn ghi thẳng như trước. Bật lại: Script Property TKF_DUE_ON = 1 */
-function tkfDueOn_(){ try{ return PropertiesService.getScriptProperties().getProperty('TKF_DUE_ON') === '1'; }catch(e){ return false; } }
+/* 02/12/2026 (thông báo của Giám đốc): xin gia hạn bắt buộc từ 04/12/2026 — TKF.DUE_FROM. Script Property TKF_DUE_ON = '1' bật sớm · '0' tắt hẳn. */
+function tkfDueOn_(){
+  var v = ''; try{ v = String(PropertiesService.getScriptProperties().getProperty('TKF_DUE_ON') || ''); }catch(e){}
+  if(v === '1') return true;
+  if(v === '0') return false;
+  return tkfToday_() >= TKF.DUE_FROM;
+}
 function tkfDueGuard_(action, user, p){
   if(!tkfDueOn_()) return null;
   try{

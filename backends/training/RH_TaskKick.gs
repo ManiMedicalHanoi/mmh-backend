@@ -125,7 +125,8 @@ function tkkDaily_(opt){
         { t:'Bấm link dưới đây: Report Hub mở ra và hiện ngay bảng <b>Việc quá hạn</b> của bạn.', sub:links },
         'Hoặc trên Report Hub: bấm nút đỏ <b>Quá hạn</b> trên thanh trên cùng (điện thoại: thanh dưới ▸ <b>Cập nhật</b> ▸ tab <b>Quá hạn</b>).',
         'Trên từng dòng: <b>✓ Hoàn thành</b> (bấm 2 lần để xác nhận) · <b>📅 Gia hạn</b> (chọn hạn mới) · <b>✏️</b> để ghi kết quả chi tiết.',
-        miss.fy ? 'Từ đầu năm tài chính đã có <b>' + miss.fy + '</b> deadline bị trễ.' : ''
+        miss.fy ? 'Từ đầu năm tài chính đã có <b>' + miss.fy + '</b> deadline bị trễ.' : '',
+        'Từ ngày 04/12/2026: mỗi dòng việc trễ hạn bị trừ <b>1 điểm Key Behaviour (KBI)</b> của tháng. Cần dời hạn thì gửi <b>Xin gia hạn</b> trước ngày hạn để Manager phụ trách duyệt (việc Giám đốc giao hoặc Manager xin gia hạn: Giám đốc duyệt).'
       ]),
       img ? '<tr><td style="padding:4px 0 8px 0;"><img src="cid:quahan" width="' + MST.W + '" alt="Bảng Việc quá hạn trên MMH Report Hub" style="display:block;width:' + MST.W + 'px;max-width:100%;height:auto;border:1px solid ' + MST.LINE + ';"></td></tr>' : '',
       mstP_('Email này được gửi lúc 7:00 mỗi sáng cho tới khi các công việc trên được hoàn thành.'),
