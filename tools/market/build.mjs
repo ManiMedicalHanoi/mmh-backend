@@ -261,8 +261,9 @@ for (const [npp, src] of [['Hùng Vĩ', hv], ['I-Care', ic]]) for (const r of sr
   if (r.wonProduct || r.pcode) e.codes.add(String(r.wonProduct || r.pcode).trim());
   NPPF.push({ p, npp, g, res, r });
 }
+const HAD = new Set(NPPF.filter(x => hasG(x.p, x.g)).map(x => x.p.b + '|' + x.g));   // gói × nhóm đã có kết quả muasamcong
 for (const { p, npp, g, res, r } of NPPF) {
-  if (res === 'Win' && !hasG(p, g)) p.items.push({ src: SRC.NPP, g, name: r.wonProduct || r.pcode, code: r.wonProduct || r.pcode, brand: 'MANI', mani: true, winner: npp, unit: r.unit, qty: num(r.wonQty || r.qty), conv: '', price: num(r.wonPrice || r.price), method: '', bidders: '', fromNpp: true });
+  if (res === 'Win' && !HAD.has(p.b + '|' + g)) p.items.push({ src: SRC.NPP, g, name: r.wonProduct || r.pcode, code: r.wonProduct || r.pcode, brand: 'MANI', mani: true, winner: npp, unit: r.unit, qty: num(r.wonQty || r.qty), conv: '', price: num(r.wonPrice || r.price), method: '', bidders: '', fromNpp: true });
   else if (res === 'Pending') { p.offer = p.offer || []; p.offer.push({ npp, g, code: r.pcode, qty: num(r.qty), price: num(r.price), unit: r.unit, src: 'file NPP' }); }
 }
 // thời gian thực hiện thật từ trang gói (bot) + ngày phê duyệt
@@ -305,7 +306,26 @@ for (const r of plan) {   // [type, no, name, date, price, win, winner, form, pr
   if (type !== 'khmt' && type !== 'tbmt') continue;
   if (!isVt(name)) continue;
   const [id] = resolve(no, inv, prov34(prov) || prov34(inv), '', date, '', true);
-  (PLANBY[id] = PLANBY[id] || []).push({ type, no: String(no).toUpperCase(), name, date: iso(date), price: num(price), form, nPk, open });
+  (PLANBY[id] = PLANBY[id] || []).push({ type, no: bare(no) || String(no).toUpperCase(), name, date: iso(date), price: num(price), form, nPk, open });
+}
+
+// gói KHLCNT / TBMT "có thể có sản phẩm này" (chưa có danh mục — chỉ đọc tên gói): nói rõ dao / chỉ khâu / ghim, hoặc vật tư tiêu hao chuyên khoa mắt,
+// hoặc gói vật tư của bệnh viện mắt. Bỏ gói thiết bị (máy, kính hiển vi, tay cầm, cassette), thủy tinh thể nhân tạo đơn thuần, xét nghiệm, thuốc, dao mổ điện / siêu âm…
+const PLAN_EYE = /mắt|nhãn khoa|nhãn cầu|phaco|dịch kính|glôcôm|glocom|võng mạc|khúc xạ|giác mạc/iu;
+const PLAN_NO = /xét nghiệm|thuốc|doanh cụ|nội thất|lắp đặt|sửa chữa|bảo trì|bảo dưỡng|hiệu chuẩn|kiểm định|dịch vụ/iu;
+const PLAN_EQ = /kính hiển vi|máy|tay cầm|cassette|hệ thống|thủy tinh thể|thuỷ tinh thể|(?<![\p{L}])iol(?![\p{L}])|siêu âm|hàn mạch|plasma|điện|vít|(?<![\p{L}])neo(?![\p{L}])|nội khí quản|khâu nối|băng ghim|nội soi|laser|dịch nhầy|chất nhầy|chất nhuộm/iu;
+const PLAN_CON = /vật tư|tiêu hao|dụng cụ|vtyt|vtth|phẫu thuật|(?<![\p{L}])dao(?![\p{L}])|chỉ khâu/iu;
+const PLAN_G = { 'MK-DAO': /(?<![\p{L}])dao(?![\p{L}])(?! động)/iu, 'MK-CHI': /chỉ khâu|chỉ phẫu thuật|(?<![\p{L}])khâu(?![\p{L}])/iu, 'NG-MANIPLER': /ghim (khâu )?da|đính da|bấm da|stapler da|skin stapler/iu,
+  'MK-KEP': /kẹp|kìm|panh|forcep/iu, 'MK-MOC-BE': /móc|trabecul/iu };
+function planRel(name, g, eyeFac) {
+  const n = String(name || '').replace(/(bệnh viện|bv|trung tâm|viện)\s+mắt/giu, '');
+  if (PLAN_NO.test(n)) return false;
+  const eq = PLAN_EQ.test(n), vt = /vật tư|tiêu hao|vtyt|vtth/iu.test(n);
+  const own = !!(PLAN_G[g] && PLAN_G[g].test(n)), other = Object.keys(PLAN_G).some(k => k !== g && PLAN_G[k].test(n));
+  if (own && !eq) return true;
+  if (other && !own && !vt) return false;   // "Mua sắm dao phẫu thuật nhãn khoa" ⇒ chỉ báo nhóm dao
+  if (PLAN_EYE.test(n) && PLAN_CON.test(n) && (!eq || vt)) return true;
+  return eyeFac && PLAN_CON.test(n) && (!eq || vt) && isVt(n);
 }
 
 /* ══════════ 4. BỆNH VIỆN × NHÓM SẢN PHẨM ══════════ */
@@ -364,7 +384,9 @@ for (const f of Object.values(FG)) {
   const last = itemPk[0];
   const lastDate = pks.reduce((m, p) => (p.date || '') > m ? p.date : m, '');
   const known = new Set(pks.map(p => p.b));
-  const sig = (PLANBY[f.id] || []).filter(x => x.date && x.date > (lastDate || '0') && !known.has(x.no) && !open.some(o => o.b === x.no)).sort((a, b) => b.date < a.date ? -1 : 1);
+  // kế hoạch / TBMT mới SAU gói gần nhất, chỉ khi: tên gói nói rõ sản phẩm / chuyên khoa mắt, hoặc bệnh viện mắt + gói vật tư — gói "vật tư y tế" chung của bệnh viện đa khoa KHÔNG tính
+  const eyeFac = ownerType(showName(FAC[f.id]) || (pks[0] && pks[0].name) || '') === 'Bệnh viện / trung tâm mắt';
+  const sig = (PLANBY[f.id] || []).filter(x => x.date && x.date > (lastDate || '0') && !known.has(x.no) && !open.some(o => o.b === x.no) && planRel(x.name, f.g, eyeFac)).sort((a, b) => b.date < a.date ? -1 : 1);
   let st = 'E', why = '', prev = '';
   if (actMani.length) st = 'A';
   else if (open.length) st = 'M';
@@ -375,7 +397,8 @@ for (const f of Object.values(FG)) {
     else if (lastMani) { st = 'A'; why = last.end ? '' : 'MANI trúng gói gần nhất · chưa rõ hiệu lực'; }
     else { st = npps.length ? 'C' : 'D'; if (!last.end) why = 'chưa rõ hiệu lực gói gần nhất'; }
   } else if (Object.values(pks[0] ? pks[0].npp : {}).some(e => e.res === 'Fail')) st = 'C';
-  if (sig.length && 'CDE'.includes(st)) { prev = ST[st]; st = 'K'; }
+  const leftNow = (active.length ? active.map(p => p.end).sort()[0] : (last && last.end) || '');
+  if (sig.length && ('E'.includes(st) || ('CD'.includes(st) && (!leftNow || monthsLeft(leftNow) <= 12)))) { prev = ST[st]; st = 'K'; }
   const holder = last ? [...new Set(last.items.filter(i => i.g === f.g).map(i => (i.mani ? 'MANI' : (i.brand || '?'))))].join(', ') : '';
   const winner = last ? [...new Set(last.items.filter(i => i.g === f.g).map(i => i.winner).filter(Boolean))].join(', ') : '';
   const qAct = active.reduce((a, p) => a + qOf(p, f.g), 0), qMani = actMani.reduce((a, p) => a + qOf(p, f.g, i => i.mani), 0);
