@@ -13,6 +13,7 @@ on:
       pic: { description: 'Chỉ dựng email của 1 người (để trống = mọi người)', default: '' }
       hours: { description: 'test / dry: lấy thông báo n giờ gần nhất (để trống = từ email trước)', default: '' }
       force: { description: 'live: gửi lại dù hôm nay đã gửi', type: boolean, default: false }
+      days: { description: 'v2: số ngày tin gần nhất (trống = 1, thứ Hai 3)', default: '' }
       ref: { description: 'now: mã lần soát (Tender Map ▸ Gửi email ngay — Training Hub rhNotifyNow tự điền)', default: '' }
 concurrency: { group: "tender-digest-${{ inputs.mode == 'now' && inputs.ref || 'main' }}", cancel-in-progress: false }
 permissions: { contents: read }
@@ -29,6 +30,8 @@ jobs:
       TD_HOURS: ${{ inputs.hours || '' }}
       TD_FORCE: ${{ inputs.force && '1' || '' }}
       TD_REF: ${{ inputs.ref || '' }}
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      TD_DAYS: ${{ inputs.days || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
