@@ -105,7 +105,7 @@ def unit_price(code):
     return sum(hit) / len(hit) if hit else 0
 SUT = list(csv.DictReader(open(os.path.join(ROOT, 'data/mani_sutures.csv'), encoding='utf-8-sig')))
 
-MAT = [('polypropylene', ['polypropylene', 'prolene']), ('nylon', ['nylon', 'polyamide', 'polyamid']), ('pga', ['polyglactin', 'polyglycolic', 'pga', 'vicryl', 'axit polyglycolic']),
+MAT = [('polypropylene', ['polypropylene', 'prolene']), ('nylon', ['nylon', 'polyamide', 'polyamid']), ('pga', ['polyglactin', 'polyglycolic', 'polyglicolic', 'polyglycolid', 'pga', 'vicryl', 'axit polyglycolic']),
        ('polyester', ['polyester']), ('silk', ['silk', 'lua tu nhien', 'chi lua'])]
 def lot_type(name):
     t = nk(name)
@@ -117,7 +117,7 @@ def lot_type(name):
     if re.search(r'moc mo (vung )?be|trabecul', t): return 'moc'
     # 30/11/2026: nhóm nha khoa (gói Sales tự theo dõi) — chỉ để gom nhóm / lọc phần liên quan, không đối chiếu mã
     # 03/12/2026: côn gutta / côn giấy "dùng cho trâm" không phải trâm; "niti" phải là nguyên từ (Infiniti ≠ NiTi)
-    if re.search(r'\bcon (gutta|giay)|gutta ?percha|paper point|\bcone\b', t): return ''
+    if re.search(r'\bcon (gutta|giay|tram)|gutta ?percha|paper point|\bcone\b|tram bit|vat lieu tram|tram rang|tram (tam|vinh vien)', t): return ''
     if re.search(r'\btram\b.*(noi nha|ong tuy|tay|may|file)|\b[khr] ?-?files?\b|reamer|broach|tram gai|\bniti\b', t): return 'tram'
     if re.search(r'mui khoan|\bburs?\b|dia ?-?bur', t): return 'khoan'
     if re.search(r'composite|\bbond\b|keo dan (nha|rang)|tay trang rang|bleach', t): return 'mmg'
