@@ -107,7 +107,7 @@ function wtaFeed_(opt) {
       const title = '[' + WTA_F.STAGE[it.stage] + '] ' + wtS_(it.inv).slice(0, 90) + ' — ' + wtS_(it.name).slice(0, 150);
       const cu = x.sc === 'cust' ? wtcWhy_(p, it) : '';
       const text = [
-        [it.prov, x.sc === 'addon' ? 'bạn theo dõi thêm' : cu ? 'khách hàng của bạn: ' + cu : '', it.no].filter(String).join(' · '),
+        [it.prov, x.sc === 'addon' ? 'chủ đầu tư / tỉnh bạn đang theo dõi' : cu ? 'khách hàng của bạn: ' + cu : '', it.no].filter(String).join(' · '),
         [money ? 'Giá gói ' + money : '', it.stage === 'tb' && it.open ? 'đóng thầu ' + wtrVn_(it.open) : '', it.stage === 'kq' && it.winner ? 'trúng: ' + wtS_(it.winner).slice(0, 80) : ''].filter(String).join(' · '),
         wtaRelText_(x.rel)
       ].filter(String).join('\n');
