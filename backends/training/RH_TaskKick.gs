@@ -3,13 +3,16 @@
    Trigger hwWarm (5 phút / lần, chạy đúng giờ) gọi tkkTick_:
      · 07:00–09:59 giờ VN, thứ Hai → thứ Bảy, 1 lần / ngày (TKK_DAY): đọc tkfData (log=1) của 3 backend Report Hub
        (marketing · backoffice · management — MMH_TaskFlow.gs, khoá = 8 ký tự cuối ID bảng tính) ⇒ gộp ⇒ mỗi PIC có việc QUÁ HẠN 1 email:
-       To PIC · CC Team leader + HOD phòng ban + Giám đốc + Kế toán (TKK.ACCOUNTANT), gửi mỗi ngày tới khi việc Completed (hoặc được duyệt gia hạn).
+       To PIC · CC Team leader + HOD phòng ban CỦA PIC đó, gửi mỗi ngày tới khi việc Completed (hoặc được duyệt gia hạn).
        Việc tính quá hạn: sub-task của chính PIC; Key task chỉ tính cho Owner của Key task khi hạn của chính Key task đã qua.
+       03/12/2026 (Giám đốc yêu cầu — nhận quá nhiều email cảnh báo): Giám đốc + Kế toán KHÔNG còn trong CC từng email cá nhân;
+       thay bằng 1 email TỔNG HỢP / ngày (tkkSummary_) To Giám đốc · CC Kế toán: theo phòng ban · nhóm, theo thành viên, danh sách tổng.
+       Giám đốc không nhận email cá nhân (việc quá hạn của Giám đốc nằm trong email tổng hợp).
      · Thứ Sáu 16:00–19:59, 1 lần / tuần (TKK_WEEK): mỗi HOD (Tuyen: Sales & Marketing VN · Hoa: Back-office) 1 email tổng hợp
        tình trạng task của phòng ban (theo PIC: đang mở · xong trong tuần · quá hạn · miss từ đầu FY · tới hạn tuần sau) + danh sách quá hạn
        + yêu cầu gia hạn đang chờ, CC Giám đốc.
    BẬT / TẮT: Script Property TKK_ON = 1 (op=on | off) — mặc định TẮT tới khi người dùng xem bản chạy thử (op=dry) và đồng ý. Lượt cuối: TKK_LAST.
-   Chạy tay / thử (key = 8 ký tự cuối Script ID Training Hub, như fuKick): action tkKick &op=status|dry|daily|week|on|off [&to=<PIC> = chỉ gửi cho người đó, tiêu đề [Thử]] [&force=1]
+   Chạy tay / thử (key = 8 ký tự cuối Script ID Training Hub, như fuKick): action tkKick &op=status|dry|daily|summary|week|on|off [&to=<PIC> = chỉ gửi cho người đó, tiêu đề [Thử]] [&force=1]
    ════════════════════════════════════════════════════════════════════ */
 var TKK = {
   SRC: [
@@ -19,7 +22,9 @@ var TKK = {
   ],
   APP: 'https://manimedicalhanoi.github.io/MMH-Report/',
   DIRECTOR: 'Nguyen Ha',
-  ACCOUNTANT: 'Hoa',                          // Kế toán — CC luôn gửi (như KPI EMAIL DIRECTORY ô C2: vtt.hoa)
+  DIRECTOR_HONOR: 'sếp Hà',                  // lời chào email tổng hợp (như KSC_MAIL.HONOR)
+  ACCOUNTANT: 'Hoa',                          // Kế toán — CC email tổng hợp gửi Giám đốc (như KPI EMAIL DIRECTORY ô C2: vtt.hoa)
+  SUM_MAX: 250,                               // email tổng hợp: số dòng tối đa ở danh sách tổng (thân email Gmail ≤ ~200 KB)
   HODS: [ { pic:'Tuyen', dept:'Sales & Marketing VN' }, { pic:'Hoa', dept:'Back-office' } ],
   LB: { marketing:'Marketing & Sales', backoffice:'Back Office', management:'Management' },
   /* ảnh chụp màn hình thật (dữ liệu giả) của bảng Việc quá hạn trên Report Hub — nhúng vào email quá hạn (02/12/2026) */
@@ -108,8 +113,11 @@ function tkkDaily_(opt){
     if(opt.only && !tkkSame_(opt.only, pic)) return;
     var od = tkkOverdueOf_(all, pic); if(!od.length) return;
     var em = tkkEmail_(all, pic); if(!em){ out.skip.push(pic + ' (chưa có email)'); return; }
+    /* Giám đốc chỉ nhận email tổng hợp (tkkSummary_) */
+    if(tkkIsDir_(all, pic)){ out.skip.push(pic + ' (Giám đốc — chỉ nhận email tổng hợp)'); return; }
     var lead = tkkLead_(all, pic), hod = tkkHod_(all, pic);
-    var cc = [lead, hod, tkkSame_(pic, TKK.DIRECTOR) ? '' : TKK.DIRECTOR, TKK.ACCOUNTANT].filter(function(x){ return x && !tkkSame_(x, pic); }).map(function(x){ return tkkEmail_(all, x); });
+    /* CC = người quản lý trực tiếp: Team leader + HOD phòng ban của PIC (03/12/2026: bỏ Giám đốc + Kế toán) */
+    var cc = [lead, hod].filter(function(x){ return x && !tkkSame_(x, pic); }).map(function(x){ return tkkEmail_(all, x); });
     var miss = all.miss[pic] || { fy:0 };
     var img = opt.dry ? false : tkkImg_();
     /* link mở thẳng bảng Việc quá hạn trên Report Hub, mỗi phòng ban 1 link */
@@ -137,6 +145,69 @@ function tkkDaily_(opt){
     try{ tkkSend_([em], cc, subj, html, opt.test ? tkkEmail_(all, opt.test) || opt.test : '', img); out.sent.push({ pic:pic, n:od.length, img:!!img }); }
     catch(e){ out.skip.push(pic + ': ' + String(e.message || e).slice(0, 120)); }
   });
+  return out;
+}
+function tkkIsDir_(all, pic){ var u = all.people[pic]; return tkkSame_(pic, TKK.DIRECTOR) || !!(u && u.level === 'director'); }
+/* ①b email TỔNG HỢP quá hạn toàn công ty mỗi sáng — To Giám đốc · CC Kế toán (03/12/2026) */
+function tkkSummary_(opt){
+  opt = opt || {};
+  var all = tkkLoad_(false), t = all.today, out = { at:new Date().toISOString(), today:t, errs:all.errs };
+  var pics = {}; all.items.forEach(function(x){ if(tkkOpen_(x.st) && x.d && x.d < t) pics[x.key ? x.kp : x.pic] = 1; });
+  var rows = Object.keys(pics).map(function(pic){
+    var od = tkkOverdueOf_(all, pic), u = all.people[pic] || {};
+    var late = od.map(function(x){ return tkkDays_(x.d, t); });
+    return { pic:pic, dept:u.dept || 'Khác', team:u.team || u.dept || 'Khác', od:od, n:od.length,
+      max:late.length ? Math.max.apply(null, late) : 0, d30:late.filter(function(d){ return d > 30; }).length,
+      d1:late.filter(function(d){ return d <= 1; }).length, missFy:(all.miss[pic] || {}).fy || 0 };
+  }).filter(function(r){ return r.n; });
+  var nAll = rows.reduce(function(a, r){ return a + r.n; }, 0);
+  out.people = rows.length; out.items = nAll;
+  if(!rows.length){ out.skip = 'Không có công việc quá hạn'; return out; }
+  /* theo phòng ban → nhóm */
+  var depts = {};
+  rows.forEach(function(r){
+    var d = depts[r.dept] || (depts[r.dept] = { dept:r.dept, n:0, ppl:0, max:0, d30:0, teams:{} });
+    d.n += r.n; d.ppl++; d.max = Math.max(d.max, r.max); d.d30 += r.d30;
+    var tm = d.teams[r.team] || (d.teams[r.team] = { team:r.team, n:0, ppl:0, max:0, d30:0 });
+    tm.n += r.n; tm.ppl++; tm.max = Math.max(tm.max, r.max); tm.d30 += r.d30;
+  });
+  var dl = Object.keys(depts).map(function(k){ return depts[k]; }).sort(function(a, b){ return b.n - a.n; });
+  var teamRows = [];
+  dl.forEach(function(d){
+    Object.keys(d.teams).map(function(k){ return d.teams[k]; }).sort(function(a, b){ return b.n - a.n; }).forEach(function(tm, i){
+      teamRows.push([i ? '&nbsp;' : '<b>' + tkkH_(d.dept) + '</b><br>' + d.n + ' việc · ' + d.ppl + ' người', tkkH_(tm.team), tm.ppl, mstC_(String(tm.n), 'bad'), tm.max + ' ngày', tm.d30 || '0']);
+    });
+  });
+  rows.sort(function(a, b){ return a.dept < b.dept ? -1 : a.dept > b.dept ? 1 : (a.team < b.team ? -1 : a.team > b.team ? 1 : b.n - a.n); });
+  var memRows = rows.map(function(r){
+    return ['<b>' + tkkH_(r.pic) + '</b>', tkkH_(r.dept), tkkH_(r.team), mstC_(String(r.n), 'bad'), r.d1 || '0', r.d30 || '0', r.max + ' ngày', r.missFy];
+  });
+  var list = []; rows.forEach(function(r){ r.od.forEach(function(x){ var y = JSON.parse(JSON.stringify(x)); y.who = r.pic; list.push(y); }); });
+  var cut = list.length > TKK.SUM_MAX ? list.length - TKK.SUM_MAX : 0; if(cut) list = list.slice(0, TKK.SUM_MAX);
+  var dayTxt = tkkVn_(t) + '/' + t.slice(0, 4);
+  var html = mstDoc_([
+    mstP_('Dear ' + tkkH_(TKK.DIRECTOR_HONOR || TKK.DIRECTOR) + ','),
+    mstP_('Hệ thống MMH Report Hub tổng hợp ' + mstC_(nAll + ' công việc quá hạn', 'bad') + ' của <b>' + rows.length + ' nhân sự</b> toàn công ty, tính đến ngày ' + dayTxt
+      + '. Mỗi nhân sự đã nhận email cảnh báo riêng (CC Team leader và Trưởng phòng ban).'),
+    mstP_('Nội dung gồm:'),
+    mstUl_(['Tổng quan theo phòng ban và nhóm', 'Theo thành viên', 'Danh sách tổng các công việc quá hạn']),
+    mstH_('1. TỔNG QUAN THEO PHÒNG BAN VÀ NHÓM'),
+    mstTable_(['Phòng ban', 'Nhóm', 'Nhân sự', 'Việc quá hạn', 'Trễ lâu nhất', 'Trễ > 30 ngày'], teamRows,
+      { w:[190, 160, 70, 90, 95, 95], center:[2, 3, 4, 5] }),
+    mstH_('2. THEO THÀNH VIÊN'),
+    mstTable_(['Nhân sự', 'Phòng ban', 'Nhóm', 'Quá hạn', 'Mới (≤ 1 ngày)', 'Trễ > 30 ngày', 'Trễ lâu nhất', 'Miss từ đầu FY'], memRows,
+      { w:[90, 120, 110, 60, 70, 70, 75, 70], center:[3, 4, 5, 6, 7] }),
+    mstH_('3. DANH SÁCH TỔNG'),
+    tkkTable_(list, t, true),
+    cut ? mstP_('Còn ' + cut + ' công việc quá hạn khác — xem đầy đủ trên ' + mstA_('MMH Report Hub', TKK.APP) + '.') : '',
+    mstP_('Xem chi tiết: ' + mstA_('Mở MMH Report Hub', TKK.APP)),
+    mstSign_('Hệ thống MMH Report Hub', 'Email tổng hợp gửi lúc 7:00 mỗi sáng (thứ Hai – thứ Bảy) khi có công việc quá hạn.')
+  ]);
+  var subj = '[MMH Report Hub] Tổng hợp công việc quá hạn toàn công ty: ' + nAll + ' việc · ' + rows.length + ' nhân sự (' + tkkVn_(t) + ')';
+  var to = tkkEmail_(all, TKK.DIRECTOR), cc = tkkEmail_(all, TKK.ACCOUNTANT);
+  if(opt.dry){ out.dry = true; out.to = to; out.cc = cc; out.depts = dl.map(function(d){ return d.dept + ': ' + d.n; }); if(opt.html) out.html = html; return out; }
+  try{ out.sent = tkkSend_([to], [cc], subj, html, opt.test ? tkkEmail_(all, opt.test) || opt.test : ''); }
+  catch(e){ out.err = String(e.message || e).slice(0, 160); }
   return out;
 }
 /* ② email tổng hợp tuần cho HOD */
@@ -200,6 +271,7 @@ function tkkTick_(){
   if(h >= 7 && h < 10 && dow !== 7 && P.getProperty('TKK_DAY') !== day){
     P.setProperty('TKK_DAY', day);
     try{ out = { daily:tkkDaily_({}) }; }catch(e){ out = { daily:{ err:String(e.message || e).slice(0, 200) } }; }
+    try{ out.summary = tkkSummary_({}); }catch(e){ out.summary = { err:String(e.message || e).slice(0, 200) }; }
   }
   if(dow === 5 && h >= 16 && h < 20 && P.getProperty('TKK_WEEK') !== day){
     P.setProperty('TKK_WEEK', day);
@@ -214,9 +286,10 @@ function apiTkKick(p){
   if(!p || !id || String(p.key || '') !== id.slice(-8)) return { ok:false, code:'KEY', error:'Sai khoá.' };
   var op = String(p.op || 'status'), o = { only:tkkS_(p.only), test:tkkS_(p.to), html:String(p.html || '') === '1' };
   if(op === 'on' || op === 'off'){ PropertiesService.getScriptProperties().setProperty('TKK_ON', op === 'on' ? '1' : '0'); return { ok:true, on:op === 'on' }; }
-  if(op === 'dry') return { ok:true, daily:tkkDaily_({ dry:true, only:o.only }), week:String(p.week || '') === '1' ? tkkWeek_({ dry:true, only:o.only, html:o.html }) : 'thêm &week=1 để xem email tuần' };
+  if(op === 'dry') return { ok:true, daily:tkkDaily_({ dry:true, only:o.only }), summary:tkkSummary_({ dry:true, html:o.html }), week:String(p.week || '') === '1' ? tkkWeek_({ dry:true, only:o.only, html:o.html }) : 'thêm &week=1 để xem email tuần' };
   if(op === 'daily') return { ok:true, run:tkkDaily_(o) };
   if(op === 'week') return { ok:true, run:tkkWeek_(o) };
+  if(op === 'summary') return { ok:true, run:tkkSummary_(o) };
   var P = PropertiesService.getScriptProperties(), last = null; try{ last = JSON.parse(P.getProperty('TKK_LAST') || 'null'); }catch(e){}
   return { ok:true, on:P.getProperty('TKK_ON') === '1', day:P.getProperty('TKK_DAY') || '', week:P.getProperty('TKK_WEEK') || '', last:last };
 }
