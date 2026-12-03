@@ -10,7 +10,7 @@
    lựa chọn bộ lọc đang có được giữ. Bảng phụ ẩn "_DashList" = danh sách thả xuống.
    ════════════════════════════════════════════════════════════════════ */
 const WMD = {
-  VER: '1.1', TAB: 'Dashboard', LIST: '_DashList', FAC: 'Bệnh viện × sản phẩm', ITEMS: 'Mặt hàng', REV: 'Doanh số theo tháng', INFO: 'Cách đọc',
+  VER: '1.2', TAB: 'Dashboard', LIST: '_DashList', FAC: 'Bệnh viện × sản phẩm', ITEMS: 'Mặt hàng', REV: 'Doanh số theo tháng', INFO: 'Cách đọc',
   ALL: 'Tất cả',
   ST: ['Đang cung cấp (MANI trúng, HĐ còn hiệu lực)', 'Đang mời thầu – có sản phẩm này', 'NPP của MMH đang dự thầu – chờ kết quả',
     'Có kế hoạch LCNT / TBMT mới – chưa rõ danh mục', 'Đã ra thầu – NPP của MMH trượt', 'Đã ra thầu – NPP của MMH không dự', 'Chưa ra thầu (hợp đồng gói gần nhất đã hết)'],
@@ -194,7 +194,7 @@ function wmdBuild_(p) {
   sh.getRange(row, 7).setHorizontalAlignment('left');
   const r3 = row + 1;
   // gộp cách viết khác nhau của cùng 1 hãng: chữ HOA, bỏ "Công ty TNHH / CP" đầu tên và "Inc / Ltd / Co…" cuối tên (so sánh của Sheets không phân biệt hoa thường, UNIQUE thì có ⇒ phải chuẩn hoá)
-  const nrm = function (x) { return 'TRIM(REGEXREPLACE(REGEXREPLACE(UPPER(' + x + '),"^(CÔNG TY|CTY)\\s*(TNHH|CỔ PHẦN|CP)?\\s*",""),"[,.]?\\s*(CO\\.,? ?LTD|INC|LTD|LLC|LIMITED|CORP|CORPORATION|PVT\\.? LTD|PRIVATE LIMITED|CO)\\.?$",""))'; };
+  const nrm = function (x) { return 'TRIM(REGEXREPLACE(REGEXREPLACE(REGEXREPLACE(UPPER(' + x + '),"\\s*[/(].*$",""),"^(CÔNG TY|CTY)\\s*(TNHH|CỔ PHẦN|CP)?\\s*",""),"([,.]?\\s*(CO\\.?,? ?LTD|INC|LTD|LLC|LIMITED|CORP|CORPORATION|PVT\\.? LTD|PRIVATE LIMITED|CO))?[,.\\s]*$",""))'; };
   const lbBrand = 'IF(' + iMani + '="MANI","MANI",IF(LEN(' + iBrand + ')=0,"(KHÔNG GHI HÃNG)",' + nrm(iBrand) + '))';
   const topHead = function (label) {
     return 'LET(m,' + CI + ',b,FILTER(' + label + ',m),q,FILTER(' + iQty + ',m),u,UNIQUE(b),s,MAP(u,LAMBDA(x,SUM(FILTER(q,b=x)))),tot,SUM(q),' +
