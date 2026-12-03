@@ -6,6 +6,7 @@ on:
   schedule:
     - cron: '17 20 * * *'   # 03:17 giờ Việt Nam
     - cron: '47 5 * * *'    # 12:47 giờ Việt Nam (v2.0: kết quả / mời thầu tải buổi sáng vào kho trong ngày)
+    - cron: '17 0,3,9,12 * * *'   # 07:17 · 10:17 · 16:17 · 19:17 giờ Việt Nam (03/12/2026, người dùng hỏi "update real time chưa" ⇒ 6 lượt / ngày)
   workflow_dispatch:
     inputs:
       mode: { description: 'run = ghi file Sheet · dry = chỉ dựng và in tóm tắt · dash = chỉ dựng lại tab Dashboard', default: 'run', type: choice, options: [run, dry, dash] }

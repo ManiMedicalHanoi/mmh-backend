@@ -32,7 +32,10 @@
  *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.7', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576 };
+const NPPM = { VER: '1.8', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576,
+  // v1.8 (03/12/2026, người dùng: "gói có cả dòng sp nha khoa thì vẫn phải gửi tới PIC sales nha khoa"): line = 'dent' ⇒ thư riêng phần nha khoa của gói,
+  // To PIC nha khoa theo miền (Viet Bắc · Vinh Trung · Phuong Nam, miền theo WTD_REGION), trạng thái NPPD_<số> (thử: NPPDT_)
+  DENT: { 'Miền Bắc': 'Viet', 'Miền Trung': 'Vinh', 'Miền Nam': 'Phuong' } };
 
 function nppmAction_(p) {
   const op = wtS_(p.op) || 'state', P = PropertiesService.getScriptProperties();
@@ -40,13 +43,14 @@ function nppmAction_(p) {
   if (op === 'off') { P.deleteProperty('NPPM_ON'); return { ok: true, on: false }; }
   if (op === 'state') {
     const all = P.getProperties(), st = {};
-    const fst = {};
+    const fst = {}, dst = {};
     Object.keys(all).forEach(function (k) {
       if (/^NPPM_IB/.test(k)) st[k.slice(5)] = wtJson_(all[k], {});
+      if (/^NPPDT?_IB/.test(k)) { dst[k.replace(/^NPPDT?_/, (/^NPPDT_/.test(k) ? 'T:' : ''))] = wtJson_(all[k], {}); }
       const m = /^NPPF(T?)_(IB\d+)_(.+)$/.exec(k);
       if (m) { const o = fst[(m[1] ? 'T:' : '') + m[2]] = fst[(m[1] ? 'T:' : '') + m[2]] || {}; o[m[3]] = wtJson_(all[k], {}); }
     });
-    return { ok: true, v: NPPM.VER, on: all.NPPM_ON === '1', state: st, fstate: fst };
+    return { ok: true, v: NPPM.VER, on: all.NPPM_ON === '1', state: st, fstate: fst, dstate: dst };
   }
   if (op === 'who') return Object.assign({ ok: true }, nppmWho_(p));
   if (op === 'quota') { let q = -1; try { q = MailApp.getRemainingDailyQuota(); } catch (e) {} return { ok: true, quota: q }; }
@@ -71,7 +75,7 @@ function nppmAction_(p) {
       return { ok: true, id: id, name: ss.getName(), sheets: ss.getSheets().slice(0, 3).map(function (sh) { return { name: sh.getName(), values: sh.getDataRange().getDisplayValues().slice(0, 6000) }; }) };
     } catch (e) { return { ok: false, error: String(e.message || e) }; }
   }
-  if (op === 'reset') { const b = wtBare_(p.no); if (!b) return { ok: false, error: 'thiếu no' }; P.deleteProperty((wtS_(p.testTo) ? 'NPPMT_' : 'NPPM_') + b); return { ok: true, reset: b }; }
+  if (op === 'reset') { const b = wtBare_(p.no); if (!b) return { ok: false, error: 'thiếu no' }; P.deleteProperty((wtS_(p.line) === 'dent' ? (wtS_(p.testTo) ? 'NPPDT_' : 'NPPD_') : (wtS_(p.testTo) ? 'NPPMT_' : 'NPPM_')) + b); return { ok: true, reset: b }; }
   return { ok: false, error: 'op không hợp lệ' };
 }
 
@@ -90,6 +94,10 @@ function nppmSeenSet_(P, s) {
 
 /** người nhận theo địa bàn (tỉnh bệnh viện) — chỉ trả TÊN, email tra lúc gửi */
 function nppmWho_(p) {
+  if (wtS_(p.line) === 'dent') {
+    const rg = wtdProvince_(wtS_(p.prov))[1] || wtdProvince_(wtS_(p.text))[1];
+    return { terr: rg, to: [NPPM.DENT[rg] || 'Vinh'], cc: NPPM.CC.slice() };
+  }
   if (wtS_(p.stage) === 'wk') return { terr: 'NS', to: [NPPM.TO.N, NPPM.TO.S], cc: NPPM.CC.slice() };
   const terr = wtrTerr_(wtS_(p.prov), wtS_(p.text)) || (/khang/i.test(wtS_(p.force)) ? 'S' : 'N');
   return { terr: terr, to: [NPPM.TO[terr] || NPPM.TO.N], cc: NPPM.CC.slice() };
@@ -182,7 +190,7 @@ function nppmCtx_(p) {
   const b = wk ? 'W' + wk : wtBare_(String(p.no || '').toUpperCase()), stage = wk ? 'wk' : wtS_(p.stage) === 'kq' ? 'kq' : wtS_(p.stage) === 'ky' ? 'ky' : 'mo';   // ky = thư bổ sung phân tích HSMT (v1.6)
   if (!b) return { err: 'thiếu no' };
   const testTo = wtS_(p.testTo), P = PropertiesService.getScriptProperties(), fw = wtS_(p.fw).toLowerCase();
-  const key = fw ? (testTo ? 'NPPFT_' : 'NPPF_') + b + '_' + fw : (testTo ? 'NPPMT_' : 'NPPM_') + b;
+  const key = fw ? (testTo ? 'NPPFT_' : 'NPPF_') + b + '_' + fw : wtS_(p.line) === 'dent' ? (testTo ? 'NPPDT_' : 'NPPD_') + b : (testTo ? 'NPPMT_' : 'NPPM_') + b;
   return { b: b, stage: stage, testTo: testTo, fw: fw, P: P, key: key, st: wtJson_(P.getProperty(key), {}) || {}, preview: !testTo && wtS_(p.mode) !== 'live' };
 }
 function nppmPrep_(p) {
