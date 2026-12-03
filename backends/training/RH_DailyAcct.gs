@@ -435,7 +435,7 @@ function dyTick_() {
       '<div style="text-align:center;margin:0 0 10px">' + hubMailButton(DYA.APP + '#/listen', 'Học bài hôm nay') + '</div>' +
       '<p style="text-align:center;font-size:12px;color:#8696A5;margin:6px 0 0">' + pu.xp + ' XP · cấp ' + pu.lvl + ' · giải ' + pu.leagueName + ' · tắt nhắc trong app ▸ Tôi ▸ Nhắc học</p>';
     try {
-      mmhMail_({ to: o.Email, subject: title, htmlBody: hubMailShell('MMH DAILY PODCAST', hubEsc(title), inner, 'Chíp — trợ lý học của MMH Daily Podcast. ' + DYA.APP), name: 'Chíp · MMH Daily Podcast' });
+      mmhAutoMail_({ to: o.Email, subject: title, htmlBody: hubMailShell('MMH DAILY PODCAST', hubEsc(title), inner, 'Chíp — trợ lý học của MMH Daily Podcast. ' + DYA.APP), name: 'Chíp · MMH Daily Podcast' }, 'daily');
       sent++; st.n++;
       hubWithLock(function () { delete HUB_MEM.dyRows; var x = dyFind_(o.Email); if (x) { x.Mailed = today; dyWrite_(x); } });
     } catch (e) { hubLog('WARN', 'dyTick', 'Không gửi được nhắc học ' + o.Email, e.message); if (/too many|quota|limit/i.test(e.message)) break; }

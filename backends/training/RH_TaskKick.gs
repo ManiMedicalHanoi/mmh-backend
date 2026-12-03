@@ -88,7 +88,7 @@ function tkkSend_(to, cc, subject, html, test, img){
   if(!T.length) return false;
   var o = { to:T.join(','), subject:subject, htmlBody:html, name:'MMH Report Hub' }; if(C.length) o.cc = C.join(',');
   if(img) o.inlineImages = { quahan:img };
-  mmhMail_(o); return true;
+  mmhAutoMail_(o, 'tkk'); return true;   /* 03/12/2026: email tự động ⇒ mmh.notify (MMH_MailRelay.gs) */
 }
 function tkkTable_(rows, today, withPic){
   /* bảng theo kiểu email chuẩn (MMH_MailStyle.gs): tiêu đề nền xám chữ HOA, viền #BFBFBF */
