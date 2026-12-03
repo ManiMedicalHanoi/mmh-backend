@@ -755,6 +755,8 @@ def build_mo(pk, hits, line=None):
             if abs(it['qty'] * it['price'] - bid) <= max(1000, bid * 0.005): l['item'] = it; used.add(k); break
     # 01/12/2026 (người dùng: "Hùng Vĩ dự cả thủy tinh thể — không cần đưa vào báo cáo"): CHỈ giữ phần thuộc nhóm SP MMH
     # (tên phần khớp nhóm dao / chỉ / ghim / kìm / móc / nha khoa) hoặc mã NPP chào là mã MANI; phần hàng khác của NPP bỏ hẳn khỏi báo cáo + doanh số
+    if not any(l['mine'] >= 0 for l in rel) and len(lots) <= 3:   # gói ít phần mà không thấy NPP ⇒ ghi tên nhà thầu để soát cách viết
+        for l in lots: log(f"  phần {l['code'] or '(cả gói)'} · {l['name'][:60]} · {len(l['bids'])} nhà thầu: " + ' ; '.join(b['name'][:50] for b in l['bids'][:8]))
     n0 = len(rel)
     rel = [l for l in rel if l['lt'] or (l.get('item') and is_mani(str(l['item'].get('code') or '')))]
     if len(rel) < n0: log(f'  bỏ {n0 - len(rel)} phần không phải hàng MANI (vd. thủy tinh thể)')
