@@ -10,7 +10,7 @@
    ⇒ đổi ô chọn là số đổi ngay. Dựng lại: botMarket {op:'dash'} (bộ dựng kho gọi cuối mỗi lượt; giữ lựa chọn đang có). Danh sách chọn ở tab ẩn "_DashList".
    ════════════════════════════════════════════════════════════════════ */
 const WMD = {
-  VER: '2.2', TAB: 'Dashboard', LIST: '_DashList', FAC: 'Bệnh viện × sản phẩm', ITEMS: 'Mặt hàng', REV: 'Doanh số theo tháng', INFO: 'Cách đọc',
+  VER: '2.3', TAB: 'Dashboard', LIST: '_DashList', FAC: 'Bệnh viện × sản phẩm', ITEMS: 'Mặt hàng', REV: 'Doanh số theo tháng', INFO: 'Cách đọc',
   TITLE: 'Thị trường thầu · MMH (tổng hợp tự động)',   // v2.0: kho có cả Nha khoa ⇒ đổi tên file
   ALL: 'Tất cả',
   ST: [['A', 'Đang cung cấp (MANI trúng, HĐ còn hiệu lực)', 'Đang cung cấp'], ['M', 'Đang mời thầu – có sản phẩm này', 'Đang mời thầu'], ['B', 'NPP của MMH đang dự thầu – chờ kết quả', 'NPP đang dự'],
@@ -196,12 +196,13 @@ function wmdBuild_(p) {
   section('1', '="THỊ PHẦN THEO HÃNG  ·  "&' + fv('grp') + '&"  ·  "&' + per, 'Thị phần hãng');
   hdr(['#', 'Hãng', 'SL (cái · sợi)', 'Thị phần', 'Số bệnh viện', 'Số gói', '', '', '', '', '', '', '']);
   const r1 = row;
-  const share = function (label, extra, nE) {   // nE = số cột thêm (để dòng Tổng đủ cột)
+  const share = function (label, extra, nE, other) {   // nE = số cột thêm (để dòng Tổng đủ cột)
     const pad = new Array(nE + 1).join(',""');
+    other = other || 'Các hãng khác';
     return '=IF(NOT(' + ONE + '),' + pick + ',IFERROR(ARRAYFORMULA(LET(m,' + CI + ',b,FILTER(' + label + ',m),q,FILTER(' + iQty + ',m),bv,FILTER(' + iBV + ',m),tb,FILTER(' + iTb + ',m),' +
       'u,UNIQUE(b),s,MAP(u,LAMBDA(x,SUM(FILTER(q,b=x)))),tot,SUM(q),t,ARRAY_CONSTRAIN(SORT(HSTACK(u,s),2,FALSE),' + TOP + ',2),nm,CHOOSECOLS(t,1),sl,CHOOSECOLS(t,2),rest,tot-SUM(sl),' +
       'VSTACK(HSTACK(SEQUENCE(ROWS(t)),nm,sl,sl/tot,MAP(nm,LAMBDA(x,ROWS(UNIQUE(FILTER(bv,b=x))))),MAP(nm,LAMBDA(x,ROWS(UNIQUE(FILTER(tb,b=x))))),' + extra + '),' +
-      'IF(rest>0,HSTACK("","Các hãng khác",rest,rest/tot,""' + pad + ',""),HSTACK("","","","",""' + pad + ',"")),' +
+      'IF(rest>0,HSTACK("","' + other + '",rest,rest/tot,""' + pad + ',""),HSTACK("","","","",""' + pad + ',"")),' +
       'HSTACK("","Tổng thị trường",tot,1,ROWS(UNIQUE(bv)),ROWS(UNIQUE(tb))' + pad + ')))),"Không có kết quả trúng thầu trong kỳ"))';
   };
   sh.getRange(r1, 2).setFormula(share(lbBrand, 'MAP(sl/tot,LAMBDA(p,REPT("█",ROUND(p*40))))', 1));
@@ -215,7 +216,7 @@ function wmdBuild_(p) {
   section('2', '="NHÀ THẦU TRÚNG  ·  "&' + fv('grp') + '&"  ·  "&' + per, 'Nhà thầu trúng');
   hdr(['#', 'Nhà thầu trúng', 'SL (cái · sợi)', 'Thị phần', 'Số bệnh viện', 'Số gói', 'NPP của MMH', '', '', '', '', '', '']);
   const r2 = row;
-  sh.getRange(r2, 2).setFormula(share(lbWin, 'MAP(nm,LAMBDA(x,IF(RIGHT(x,13)="NPP CỦA MMH","✓","")))', 1));
+  sh.getRange(r2, 2).setFormula(share(lbWin, 'MAP(nm,LAMBDA(x,IF(RIGHT(x,11)="NPP CỦA MMH","✓","")))', 1, 'Các nhà thầu khác'));
   blk(r2, TOP + 2); totRule.push([r2, TOP + 2]);
   sh.getRange(r2, 4, TOP + 2, 1).setNumberFormat('#,##0'); sh.getRange(r2, 5, TOP + 2, 1).setNumberFormat('0.0%'); sh.getRange(r2, 6, TOP + 2, 2).setNumberFormat('#,##0');
   sh.getRange(r2, 8, TOP + 2, 1).setFontColor(C.pos).setFontWeight('bold').setHorizontalAlignment('right');
@@ -302,7 +303,7 @@ function wmdBuild_(p) {
   const rng = function (r, c, h, w) { return sh.getRange(r, c, h, w); };
   const cfTot = totRule.map(function (t) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=OR($C' + t[0] + '="Tổng",$C' + t[0] + '="Tổng thị trường",LEFT($C' + t[0] + ',5)="Cộng ")')
     .setBackground(C.head).setBold(true).setFontColor(C.navy).setRanges([rng(t[0], 2, t[1], W13)]).build(); });
-  const cfOth = totRule.slice(0, 2).map(function (t) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$C' + t[0] + '="Các hãng khác"').setItalic(true).setFontColor(C.gray2)
+  const cfOth = totRule.slice(0, 2).map(function (t) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=LEFT($C' + t[0] + ',4)="Các "').setItalic(true).setFontColor(C.gray2)
     .setRanges([rng(t[0], 2, t[1], W13)]).build(); });
   const cfZebra = [[r1, TOP + 2], [r2, TOP + 2], [r3, NG + 1], [r5, MON + 1], [r6, TOPP], [r7, TOPL]].map(function (t) {
     return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=AND(ISNUMBER($B' + t[0] + '),ISEVEN($B' + t[0] + '))').setBackground('#FAFBFD').setRanges([rng(t[0], 2, t[1], W13)]).build(); });
