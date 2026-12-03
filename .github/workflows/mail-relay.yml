@@ -1,0 +1,25 @@
+name: Email tự động — gửi bằng mmh.notify
+# 03/12/2026 (người dùng: mmh.product hạn chế gửi email): backend xếp email tự động (quá hạn 7:00, tổng hợp tuần HOD, biên bản họp thứ Bảy,
+# nhắc việc app Sự kiện, nhắc học) vào hàng chờ _MAIL_RELAY (Training Master) ⇒ workflow này gửi bằng hộp thư hệ thống mmh.notify.
+# Training Hub (RH_MailRelay.gs, trigger hwWarm 5 phút) gọi workflow khi có thư chờ; lịch cron dưới đây là dự phòng.
+# Quá 30 phút chưa gửi ⇒ Training Hub gửi thay bằng mmh.product (không mất email).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23,53 0-14 * * *'   # 07:23 → 21:53 giờ Việt Nam, mỗi 30 phút (dự phòng)
+concurrency: { group: mail-relay, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "backends.json\ntools/notify", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Gửi email trong hàng chờ
+        run: python3 tools/notify/relay.py

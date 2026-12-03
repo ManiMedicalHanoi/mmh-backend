@@ -109,7 +109,7 @@ function mtaPick_(book, tp, force){
 /* trigger: thứ Bảy 16:00 giờ VN */
 function mtaWeekly(){
   ['dental', 'surgical'].forEach(function(t){
-    try{ mtaSend_({ team:t }); }catch(e){ try{ PropertiesService.getScriptProperties().setProperty('MTA_LAST_' + mtaCfg_(t).tp, JSON.stringify({ ok:false, at:new Date().toISOString(), error:String(e && e.message || e) })); }catch(_){} }
+    try{ mmhAutoRun_('meet', function(){ mtaSend_({ team:t }); }); }catch(e){ try{ PropertiesService.getScriptProperties().setProperty('MTA_LAST_' + mtaCfg_(t).tp, JSON.stringify({ ok:false, at:new Date().toISOString(), error:String(e && e.message || e) })); }catch(_){} }
   });
 }
 function mtaTick_(){
