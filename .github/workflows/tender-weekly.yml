@@ -34,6 +34,11 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q openpyxl
       - run: python3 tools/notify/tender_weekly.py
+      - name: In bản dựng thử ra log (dry — để phiên Claude xem mẫu email)
+        if: ${{ always() && inputs.mode == 'dry' }}
+        run: |
+          [ -d weekly-out ] || exit 0
+          cd weekly-out && find . -type f \( -name '*.html' -o -name '*.json' \) -size -400k | head -40 | tar czf /tmp/d.tgz -T - && echo "MMHDUMP $(base64 -w 0 /tmp/d.tgz)"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: tender-weekly, path: weekly-out/, retention-days: 14, if-no-files-found: ignore }

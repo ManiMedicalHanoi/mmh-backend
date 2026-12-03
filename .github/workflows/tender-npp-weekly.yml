@@ -43,6 +43,11 @@ jobs:
         if: ${{ inputs.kind == 'fy' }}
         env: { NPPF_MODE: '${{ inputs.mode == ''dry'' && ''dry'' || inputs.mode == ''live'' && ''live'' || ''test'' }}' }
         run: python3 tools/npp/npp_fy.py
+      - name: In bản dựng thử ra log (dry — để phiên Claude xem mẫu email)
+        if: ${{ always() && inputs.mode == 'dry' }}
+        run: |
+          [ -d npp-out ] || exit 0
+          cd npp-out && find . -type f \( -name '*.html' -o -name '*.json' \) -size -400k | head -40 | tar czf /tmp/d.tgz -T - && echo "MMHDUMP $(base64 -w 0 /tmp/d.tgz)"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: npp-weekly, path: npp-out/, retention-days: 30, if-no-files-found: ignore }
