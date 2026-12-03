@@ -5,7 +5,7 @@
      2 cơ hội tại địa bàn. Market size / value phải tính theo hiệu lực HĐ: trúng 20k chiếc / 24 tháng ⇒ 1 năm 10k"):
      · "Dashboard · Thị trường" (tab cũ "Dashboard" đổi tên — giữ gid / link cũ): đọc tab "Mặt hàng" — SL / năm, giá trị / năm, doanh số MMH / năm
        (bộ dựng kho v2.6 quy về 1 năm = × 12 ÷ max(12, thời gian thực hiện)), hãng chuẩn hoá ("Hãng (chuẩn hoá)" + "Nguồn tên hãng").
-       Phần: 1 Quy mô theo loại SP · 2 Đối thủ chính · 3 Thị phần hãng · 4 Nhà thầu trúng · 5 Top bệnh viện trúng thầu · 6 Phân khúc giá · 7 Doanh số MMH (MANI) theo tháng · 8 Top tỉnh.
+       Phần: 1 Quy mô theo loại SP · 2 Đối thủ chính · 3 Cấu trúc gói (từng mặt hàng / bundle) · 4 Thị phần hãng · 5 Nhà thầu trúng · 6 Top bệnh viện trúng thầu · 7 Phân khúc giá · 8 Doanh số MMH (MANI) theo tháng · 9 Top tỉnh.
      · "Dashboard · Cơ hội": đọc tab "Bệnh viện × sản phẩm" (nhu cầu / năm đã quy theo hiệu lực) + "Doanh số theo tháng".
        Phần: 1 Nhóm khách hàng · 2 Cơ hội theo loại SP · 3 Hợp đồng hãng khác sắp hết · 4 Doanh số MMH theo tháng · 5 Top tỉnh · 6 Danh sách ưu tiên.
    KHÔNG ghi số cứng: mọi ô số = ARRAYFORMULA(LET(điều kiện ô chọn, FILTER…)) ⇒ đổi ô chọn là số đổi ngay. Dựng lại: botMarket {op:'dash'} (bộ dựng kho gọi cuối mỗi lượt;
@@ -80,7 +80,7 @@ function wmdTab_(book, kind, fac, items, rev) {
   if (kind === 'M') {
     X = { iSpec: I('Chuyên khoa'), iGrp: I('Nhóm sản phẩm'), iReg: I('Miền'), iProv: I('Tỉnh thành'), iDay: I('Ngày phê duyệt / quyết định'), iMani: I('Hàng MANI?'), iWin: I('Nhà thầu trúng'),
       iNpp: I('NPP của MMH'), iQty: I('Số lượng (cái / sợi)'), iName: I('Danh mục hàng hóa'), iBV: I('Bệnh viện (tên mới nhất)'), iTb: I('Số TBMT'), iConv: I('Quy đổi'), iEnd: I('Hiệu lực đến'),
-      iPpc: I('Đơn giá / cái · sợi (VND)'), iBs: I('Hãng (chuẩn hoá)'), iBsrc: I('Nguồn tên hãng'), iQy: I('SL / năm (theo hiệu lực HĐ)'), iVy: I('Giá trị / năm (USD)'), iRy: I('Doanh số MMH / năm (USD)') };
+      iPpc: I('Đơn giá / cái · sợi (VND)'), iBs: I('Hãng (chuẩn hoá)'), iBsrc: I('Nguồn tên hãng'), iQy: I('SL / năm (theo hiệu lực HĐ)'), iVy: I('Giá trị / năm (USD)'), iRy: I('Doanh số MMH / năm (USD)'), iSt: I('Cấu trúc gói'), iLp: I('Phần của mặt hàng') };
   } else {
     X = { fPr: F('Mức độ ưu tiên'), fCode: F('Mã nhóm'), fNeed: F('Nhu cầu ước tính / năm (cái · sợi)'), fOther: F('Phần hãng khác đang giữ / năm (cơ hội tăng thêm)'),
       fRev: F('Doanh số MMH đang có (USD / năm)'), fHold: F('Hãng đang giữ (gói gần nhất)'), fLeft: F('Còn (tháng)'), fDo: F('Hành động đề xuất'), fSt: F('Nhóm khách hàng'), fEnd: F('Hiệu lực đến (sớm nhất)') };
@@ -280,11 +280,11 @@ function wmdMarket_(c) {
   c.hdr(['#', 'Loại sản phẩm', 'SL / năm', 'MANI', 'Hãng #1', 'Thị phần', 'Hãng #2', 'Thị phần', 'Hãng #3', 'Thị phần', 'Số hãng', 'Top 3 cộng', '']);
   const r2 = S.row;
   sh.getRange(r2, 2).setFormula('=IFERROR(ARRAYFORMULA(LET(mi,' + CI3 + ',ig,FILTER(' + X.iGrp + ',mi),iq,FILTER(' + X.iQy + ',mi),b,FILTER(' + lbBrand + ',mi),u,SORT(UNIQUE(ig)),' +
-    'f,LAMBDA(x,n,k,LET(bb,FILTER(b,ig=x,b<>"MANI",b<>"(Không rõ hãng)"),qq,FILTER(iq,ig=x,b<>"MANI",b<>"(Không rõ hãng)"),uu,UNIQUE(bb),t,SORT(HSTACK(uu,MAP(uu,LAMBDA(y,SUM(FILTER(qq,bb=y))))),2,FALSE),IFERROR(INDEX(t,n,k),IF(k=1,"",0)))),' +
+    'f,LAMBDA(x,n,k,IFERROR(LET(bb,FILTER(b,ig=x,b<>"MANI",b<>"(Không rõ hãng)"),qq,FILTER(iq,ig=x,b<>"MANI",b<>"(Không rõ hãng)"),uu,UNIQUE(bb),t,SORT(HSTACK(uu,MAP(uu,LAMBDA(y,SUM(FILTER(qq,bb=y))))),2,FALSE),INDEX(t,n,k)),IF(k=1,"",0))),' +
     'tq,MAP(u,LAMBDA(x,SUM(FILTER(iq,ig=x)))),mq,MAP(u,LAMBDA(x,IFERROR(SUM(FILTER(iq,ig=x,b="MANI")),0))),' +
-    's1,MAP(u,LAMBDA(x,f(x,1,2))),s2,MAP(u,LAMBDA(x,f(x,2,2))),s3,MAP(u,LAMBDA(x,f(x,3,2))),' +
-    'HSTACK(SEQUENCE(ROWS(u)),u,tq,IFERROR(mq/tq,0),MAP(u,LAMBDA(x,f(x,1,1))),IFERROR(s1/tq,""),MAP(u,LAMBDA(x,f(x,2,1))),IFERROR(s2/tq,""),MAP(u,LAMBDA(x,f(x,3,1))),IFERROR(s3/tq,""),' +
-    'MAP(u,LAMBDA(x,IFERROR(ROWS(UNIQUE(FILTER(b,ig=x,b<>"(Không rõ hãng)"))),0))),IFERROR((s1+s2+s3)/tq,"")))),"Không có kết quả trúng thầu trong kỳ")');
+    'sa,MAP(u,LAMBDA(x,f(x,1,2))),sb,MAP(u,LAMBDA(x,f(x,2,2))),sc,MAP(u,LAMBDA(x,f(x,3,2))),' +
+    'HSTACK(SEQUENCE(ROWS(u)),u,tq,IFERROR(mq/tq,0),MAP(u,LAMBDA(x,f(x,1,1))),IFERROR(sa/tq,""),MAP(u,LAMBDA(x,f(x,2,1))),IFERROR(sb/tq,""),MAP(u,LAMBDA(x,f(x,3,1))),IFERROR(sc/tq,""),' +
+    'MAP(u,LAMBDA(x,IFERROR(ROWS(UNIQUE(FILTER(b,ig=x,b<>"(Không rõ hãng)"))),0))),IFERROR((sa+sb+sc)/tq,"")))),"Không có kết quả trúng thầu trong kỳ")');
   c.blk(r2, NG);
   c.nf(r2, 4, NG, 1, '#,##0'); sh.getRange(r2, 5, NG, 1).setNumberFormat('0.0%').setFontColor(C.pos).setFontWeight('bold');
   [7, 9, 11, 13].forEach(function (k) { c.nf(r2, k, NG, 1, '0.0%'); });
@@ -293,6 +293,22 @@ function wmdMarket_(c) {
   c.note(r2 + NG, 'Hãng #1–#3 = 3 hãng ngoài MANI có SL / năm lớn nhất · Top 3 cộng = tổng thị phần 3 hãng đó. Tên hãng đã chuẩn hoá (cột "Hãng (chuẩn hoá)" tab Mặt hàng).');
   S.row = r2 + NG + 2;
   S.cf.push(function (rng) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=AND(LEN($C' + r2 + ')>0,$C' + r2 + '=' + fv('grp') + ')').setBackground(C.sel).setRanges([rng(r2, 2, NG, 12)]).build(); });
+
+
+  // 3. CẤU TRÚC GÓI THẦU (03/12/2026, người dùng: "gói chào từng phần — mỗi dòng 1 SP là 1 lô — hay gói sản phẩm / bundle")
+  c.section('3', '="CẤU TRÚC GÓI THẦU  ·  chào từng mặt hàng hay bundle  ·  "&' + fv('spec') + '&"  ·  "&' + per, 'Cấu trúc gói');
+  c.hdr(['#', 'Loại sản phẩm', 'Số gói', 'Mỗi phần 1 mặt hàng', 'Có phần bundle', 'Cả gói 1 phần', 'Chưa rõ', 'SL / năm trong phần bundle', '% SL bundle', 'MANI SL trong bundle', '', '', '']);
+  const rS = S.row;
+  sh.getRange(rS, 2).setFormula('=IFERROR(ARRAYFORMULA(LET(m,' + CI3 + ',g,FILTER(' + X.iGrp + ',m),tb,FILTER(' + X.iTb + ',m),st,FILTER(' + X.iSt + ',m),lp,FILTER(' + X.iLp + ',m),q,FILTER(' + X.iQy + ',m),' +
+    'b,FILTER(' + lbBrand + ',m),u,SORT(UNIQUE(g)),cnt,LAMBDA(x,cond,IFERROR(ROWS(UNIQUE(FILTER(tb,(g=x)*cond))),0)),' +
+    'bq,MAP(u,LAMBDA(x,IFERROR(SUM(FILTER(q,g=x,LEFT(lp,6)="Bundle")),0))),tq,MAP(u,LAMBDA(x,SUM(FILTER(q,g=x)))),' +
+    'HSTACK(SEQUENCE(ROWS(u)),u,MAP(u,LAMBDA(x,ROWS(UNIQUE(FILTER(tb,g=x))))),MAP(u,LAMBDA(x,cnt(x,st="Mỗi phần 1 mặt hàng"))),MAP(u,LAMBDA(x,cnt(x,st="Có phần gồm nhiều mặt hàng (bundle)"))),' +
+    'MAP(u,LAMBDA(x,cnt(x,LEFT(st,11)="Cả gói 1 ph"))),MAP(u,LAMBDA(x,cnt(x,LEN(st)=0))),bq,IFERROR(bq/tq,0),MAP(u,LAMBDA(x,IFERROR(SUM(FILTER(q,g=x,LEFT(lp,6)="Bundle",b="MANI")),0)))))),"Không có kết quả trúng thầu trong kỳ")');
+  c.blk(rS, NG);
+  c.nf(rS, 4, NG, 4, '#,##0'); c.nf(rS, 8, NG, 1, '#,##0'); c.nf(rS, 9, NG, 1, '#,##0'); c.nf(rS, 10, NG, 1, '0.0%'); c.nf(rS, 11, NG, 1, '#,##0');
+  sh.getRange(rS, 6, NG, 1).setFontColor(C.neg).setFontWeight('bold');
+  c.note(rS + NG, 'Theo file tổng Danh sách hàng hóa (mỗi dòng có Mã phần / lô). Bundle = 1 phần gồm nhiều mặt hàng, nhà thầu phải chào đủ cả phần. Chưa rõ = gói chỉ có trong KQTT lịch sử (không có phần / lô).');
+  S.row = rS + NG + 2;
 
   // 3 · 4. THỊ PHẦN HÃNG / NHÀ THẦU TRÚNG (loại đang chọn)
   const TOP = 12;
@@ -304,7 +320,7 @@ function wmdMarket_(c) {
       'IF(rest>0,HSTACK("","' + other + '",rest,rest/tot,"","",""' + pad + '),HSTACK("","","","","","",""' + pad + ')),' +
       'HSTACK("","Tổng thị trường",tot,1,SUM(v),ROWS(UNIQUE(bv)),ROWS(UNIQUE(tb))' + pad + ')))),"Không có kết quả trúng thầu trong kỳ"))';
   };
-  c.section('3', '="THỊ PHẦN THEO HÃNG  ·  "&' + fv('grp') + '&"  ·  "&' + per + '&"  ·  SL / năm"', 'Thị phần hãng');
+  c.section('4', '="THỊ PHẦN THEO HÃNG  ·  "&' + fv('grp') + '&"  ·  "&' + per + '&"  ·  SL / năm"', 'Thị phần hãng');
   c.hdr(['#', 'Hãng', 'SL / năm', 'Thị phần', 'Giá trị / năm (USD)', 'Số bệnh viện', 'Số gói', 'Tên hãng suy luận', '', '', '', '', '']);
   const r3 = S.row;
   const bsrc = 'FILTER(' + X.iBsrc + ',m)';
@@ -316,7 +332,7 @@ function wmdMarket_(c) {
   S.row = r3 + TOP + 4;
   S.cf.push(function (rng) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$C' + r3 + '="MANI"').setFontColor(C.pos).setBold(true).setBackground('#EAF4EE').setRanges([rng(r3, 3, TOP, 7)]).build(); });
 
-  c.section('4', '="NHÀ THẦU TRÚNG  ·  "&' + fv('grp') + '&"  ·  "&' + per, 'Nhà thầu trúng');
+  c.section('5', '="NHÀ THẦU TRÚNG  ·  "&' + fv('grp') + '&"  ·  "&' + per, 'Nhà thầu trúng');
   c.hdr(['#', 'Nhà thầu trúng', 'SL / năm', 'Thị phần', 'Giá trị / năm (USD)', 'Số bệnh viện', 'Số gói', 'NPP của MMH', '', '', '', '', '']);
   const r4 = S.row;
   sh.getRange(r4, 2).setFormula(share(lbWin, 'MAP(nm,LAMBDA(x,IF(RIGHT(x,11)="NPP CỦA MMH","✓","")))', 1, 'Các nhà thầu khác'));
@@ -328,7 +344,7 @@ function wmdMarket_(c) {
 
   // 5. TOP BỆNH VIỆN TRÚNG THẦU
   const TOPH = 20;
-  c.section('5', '="TOP BỆNH VIỆN TRÚNG THẦU  ·  "&' + fv('grp') + '&"  ·  "&' + per + '&"  ·  theo giá trị / năm"', 'Top bệnh viện');
+  c.section('6', '="TOP BỆNH VIỆN TRÚNG THẦU  ·  "&' + fv('grp') + '&"  ·  "&' + per + '&"  ·  theo giá trị / năm"', 'Top bệnh viện');
   c.hdr(['#', 'Bệnh viện', 'Tỉnh thành', 'SL / năm', 'Giá trị / năm (USD)', 'Hãng chính', 'Thị phần tại BV', 'Nhà thầu chính', 'MANI (SL)', 'Số gói', 'Hiệu lực đến', '', '']);
   const r5 = S.row;
   sh.getRange(r5, 2).setFormula('=IFERROR(ARRAYFORMULA(LET(m,' + CI + ',h,FILTER(' + X.iBV + ',m),pv,FILTER(' + X.iProv + ',m),q,FILTER(' + X.iQy + ',m),v,FILTER(' + X.iVy + ',m),b,FILTER(' + lbBrand + ',m),' +
@@ -338,7 +354,7 @@ function wmdMarket_(c) {
     'tq,MAP(nm,LAMBDA(x,SUM(FILTER(q,h=x)))),' +
     'HSTACK(SEQUENCE(ROWS(nm)),nm,MAP(nm,LAMBDA(x,INDEX(FILTER(pv,h=x),1))),MAP(tq,LAMBDA(z,IF(' + c.ONE + ',z,""))),CHOOSECOLS(t,2),MAP(nm,LAMBDA(x,tp(x,b,1))),IFERROR(MAP(nm,LAMBDA(x,tp(x,b,2)))/tq,""),' +
     'MAP(nm,LAMBDA(x,tp(x,w,1))),IFERROR(MAP(nm,LAMBDA(x,IFERROR(SUM(FILTER(q,h=x,b="MANI")),0)))/tq,""),MAP(nm,LAMBDA(x,ROWS(UNIQUE(FILTER(tb,h=x))))),' +
-    'MAP(nm,LAMBDA(x,IFERROR(MAX(FILTER(IF(ISNUMBER(en),en,IFERROR(DATEVALUE(en),0)),h=x)),""))))  )),"Không có kết quả trúng thầu trong kỳ")');
+    'MAP(nm,LAMBDA(x,IFERROR(LET(mx,MAX(FILTER(IF(ISNUMBER(en),en,IFERROR(DATEVALUE(en),0)),h=x)),IF(mx>0,mx,"")),""))))  )),"Không có kết quả trúng thầu trong kỳ")');
   c.blk(r5, TOPH);
   c.nf(r5, 5, TOPH, 2, '#,##0'); c.nf(r5, 8, TOPH, 1, '0%'); c.nf(r5, 10, TOPH, 1, '0%'); c.nf(r5, 11, TOPH, 1, '0'); c.nf(r5, 12, TOPH, 1, 'mm/yyyy');
   sh.getRange(r5, 4, TOPH, 1).setHorizontalAlignment('left').setFontSize(9);
@@ -349,7 +365,7 @@ function wmdMarket_(c) {
   S.cf.push(function (rng) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$G' + r5 + '="MANI"').setFontColor(C.pos).setRanges([rng(r5, 7, TOPH, 1)]).build(); });
 
   // 6. PHÂN KHÚC GIÁ TRÚNG THẦU (ô chọn riêng)
-  c.section('6', '="PHÂN KHÚC GIÁ TRÚNG THẦU  ·  "&' + c.LQ + '$K$1&"  ·  "&' + per + '&"  ·  VND / cái · sợi"', 'Phân khúc giá');
+  c.section('7', '="PHÂN KHÚC GIÁ TRÚNG THẦU  ·  "&' + c.LQ + '$K$1&"  ·  "&' + per + '&"  ·  VND / cái · sợi"', 'Phân khúc giá');
   const pSel = sh.getRange(S.row, 4, 1, 2);
   sh.getRange(S.row, 3).setValue('LOẠI SẢN PHẨM XEM GIÁ  ▾').setFontSize(9).setFontWeight('bold').setFontColor(C.gray).setHorizontalAlignment('right');
   pSel.merge().setDataValidation(SpreadsheetApp.newDataValidation().requireValueInRange(S.L.getRange('J1:J400'), true).setAllowInvalid(true).build())
@@ -377,11 +393,11 @@ function wmdMarket_(c) {
   c.hdr(['#', 'Phân khúc', 'Giá từ (VND)', 'Giá đến (VND)', 'Số dòng', 'SL / năm', '% SL', 'Hãng nhiều nhất', 'SL hãng đó', 'MANI (SL)', 'MANI % trong phân khúc', '', '']);
   const r6b = S.row, NB = 5;
   sh.getRange(r6b, 2).setFormula('=IF(NOT(' + ONE3 + '),"",IFERROR(ARRAYFORMULA(LET(m,' + CIP + ',p,FILTER(' + X.iPpc + ',m),q,FILTER(' + X.iQy + ',m),b,FILTER(' + lbBrand + ',m),' +
-    'e1,PERCENTILE(p,0.2),e2,PERCENTILE(p,0.4),e3,PERCENTILE(p,0.6),e4,PERCENTILE(p,0.8),lo,MIN(p),hi,MAX(p),k,IF(p<=e1,1,IF(p<=e2,2,IF(p<=e3,3,IF(p<=e4,4,5)))),' +
+    'pa,PERCENTILE(p,0.2),pb,PERCENTILE(p,0.4),pc,PERCENTILE(p,0.6),pd,PERCENTILE(p,0.8),lo,MIN(p),hi,MAX(p),k,IF(p<=pa,1,IF(p<=pb,2,IF(p<=pc,3,IF(p<=pd,4,5)))),' +
     'L,SEQUENCE(5),tot,SUM(q),sq,MAP(L,LAMBDA(i,IFERROR(SUM(FILTER(q,k=i)),0))),' +
     'tb,LAMBDA(i,j,IFERROR(LET(bb,FILTER(b,k=i),qq,FILTER(q,k=i),uu,UNIQUE(bb),INDEX(SORT(HSTACK(uu,MAP(uu,LAMBDA(y,SUM(FILTER(qq,bb=y))))),2,FALSE),1,j)),IF(j=1,"—",0))),' +
     'mq,MAP(L,LAMBDA(i,IFERROR(SUM(FILTER(q,k=i,b="MANI")),0))),' +
-    'HSTACK(L,{"Rất thấp";"Thấp";"Trung bình";"Cao";"Rất cao"},MAP(L,LAMBDA(i,CHOOSE(i,lo,e1,e2,e3,e4))),MAP(L,LAMBDA(i,CHOOSE(i,e1,e2,e3,e4,hi))),' +
+    'HSTACK(L,{"Rất thấp";"Thấp";"Trung bình";"Cao";"Rất cao"},MAP(L,LAMBDA(i,CHOOSE(i,lo,pa,pb,pc,pd))),MAP(L,LAMBDA(i,CHOOSE(i,pa,pb,pc,pd,hi))),' +
     'MAP(L,LAMBDA(i,IFERROR(ROWS(FILTER(p,k=i)),0))),sq,IFERROR(sq/tot,0),MAP(L,LAMBDA(i,tb(i,1))),MAP(L,LAMBDA(i,tb(i,2))),mq,IFERROR(mq/sq,"")))),""))');
   c.body(r6b, NB);
   c.nf(r6b, 4, NB, 4, '#,##0'); c.nf(r6b, 8, NB, 1, '0.0%'); c.nf(r6b, 10, NB, 2, '#,##0');
@@ -402,11 +418,11 @@ function wmdMarket_(c) {
   S.cf.push(function (rng) { return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$C' + r6c + '="MANI"').setFontColor(C.pos).setBold(true).setBackground('#EAF4EE').setRanges([rng(r6c, 3, TOPB, 9)]).build(); });
 
   // 7. DOANH SỐ MMH (MANI) THEO THÁNG
-  wmdRevBlock_(c, '7', '="DOANH SỐ MMH (HÀNG MANI) THEO THÁNG  ·  "&' + fv('fy') + '&"  ·  "&' + fv('grp'), 'MANI sales', false);
+  wmdRevBlock_(c, '8', '="DOANH SỐ MMH (HÀNG MANI) THEO THÁNG  ·  "&' + fv('fy') + '&"  ·  "&' + fv('grp'), 'MANI sales', false);
 
   // 8. TOP TỈNH THEO QUY MÔ
   const TOPP = 15;
-  c.section('8', '="TOP TỈNH THEO QUY MÔ THỊ TRƯỜNG  ·  "&' + fv('grp') + '&"  ·  "&' + per, 'Top tỉnh');
+  c.section('9', '="TOP TỈNH THEO QUY MÔ THỊ TRƯỜNG  ·  "&' + fv('grp') + '&"  ·  "&' + per, 'Top tỉnh');
   c.hdr(['#', 'Tỉnh thành', 'Số bệnh viện', 'SL / năm', 'Giá trị / năm (USD)', 'Thị phần MANI (SL)', 'Doanh số MMH / năm (USD)', 'Hãng dẫn đầu', '', '', '', '', '']);
   const r8 = S.row;
   sh.getRange(r8, 2).setFormula('=IFERROR(ARRAYFORMULA(LET(m,' + CI + ',pv,FILTER(' + X.iProv + ',m),bv,FILTER(' + X.iBV + ',m),q,FILTER(' + X.iQy + ',m),v,FILTER(' + X.iVy + ',m),rv,FILTER(' + X.iRy + ',m),b,FILTER(' + lbBrand + ',m),' +
@@ -496,11 +512,11 @@ function wmdOpp_(c) {
 
   // 3. HỢP ĐỒNG HÃNG KHÁC SẮP HẾT
   const TOPE = 25;
-  c.section('3', 'HỢP ĐỒNG HÃNG KHÁC ĐÃ HẾT / HẾT TRONG 6 THÁNG  ·  chuẩn bị cho gói kế tiếp', 'HĐ sắp hết');
+  c.section('3', 'HỢP ĐỒNG HÃNG KHÁC HẾT TRONG 12 THÁNG QUA / 6 THÁNG TỚI  ·  xếp theo nhu cầu', 'HĐ sắp hết');
   c.hdr(['#', 'Bệnh viện', 'Loại sản phẩm', 'Tỉnh thành', 'Hãng đang giữ', 'Hiệu lực đến', 'Còn (tháng)', 'Nhu cầu / năm', 'Nhóm khách hàng', 'PIC', 'Hành động đề xuất', '', '']);
   const r3 = S.row;
-  sh.getRange(r3, 2).setFormula('=IFERROR(ARRAYFORMULA(LET(t,FILTER(HSTACK(' + [c.fBV, c.fGrp, c.fProv, X.fHold, X.fEnd, left, X.fNeed, shortSt(X.fCode), c.fPic, X.fDo].join(',') + '),' + CF + '*(' + X.fCode + '<>"A")*(' + left + '<=6)),' +
-    's,ARRAY_CONSTRAIN(SORT(t,6,TRUE),' + TOPE + ',10),HSTACK(SEQUENCE(ROWS(s)),s))),"Không có hợp đồng hãng khác hết trong 6 tháng (theo ô chọn)")');
+  sh.getRange(r3, 2).setFormula('=IFERROR(ARRAYFORMULA(LET(t,FILTER(HSTACK(' + [c.fBV, c.fGrp, c.fProv, X.fHold, X.fEnd, left, X.fNeed, shortSt(X.fCode), c.fPic, X.fDo].join(',') + '),' + CF + '*(' + X.fCode + '<>"A")*(' + left + '<=6)*(' + left + '>=-12)),' +
+    's,ARRAY_CONSTRAIN(SORT(t,7,FALSE),' + TOPE + ',10),HSTACK(SEQUENCE(ROWS(s)),s))),"Không có hợp đồng hãng khác hết trong 6 tháng (theo ô chọn)")');
   c.blk(r3, TOPE);
   c.nf(r3, 7, TOPE, 1, 'mm/yyyy'); c.nf(r3, 8, TOPE, 1, '0.0'); c.nf(r3, 9, TOPE, 1, '#,##0');
   sh.getRange(r3, 4, TOPE, 3).setHorizontalAlignment('left').setFontSize(9); sh.getRange(r3, 10, TOPE, 3).setHorizontalAlignment('left').setFontSize(9);

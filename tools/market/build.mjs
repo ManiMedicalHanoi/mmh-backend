@@ -180,6 +180,8 @@ for (const tab of ['SP liên quan · Ngoại khoa & Nhãn khoa', 'SP liên quan 
   const hp = await pages(off => post({ action: 'botSheetRead', tab, cols: '[]', off, n: 8000, re: 'MK-|NG-MANIPLER|NK-' })), hd = hp[0].head || [];
   hh.push(...hp.flatMap(p => p.rows || []).map(r => Object.fromEntries(hd.map((h, i) => [h, r[i]]))).filter(r => grpOfTag(r['Cùng nhóm SP MMH (khớp quy tắc)'])));
 }
+// 03/12/2026: cấu trúc phần / lô từng gói (file tổng hàng hóa) — gói chào từng mặt hàng hay có phần bundle
+const LOTS = {}; try { const lr = await post({ action: 'botMarket', op: 'lots' }); Object.assign(LOTS, lr.pk || {}); log('Cấu trúc phần / lô:', Object.keys(LOTS).length, 'gói', lr.error || ''); } catch (e) { log('đọc phần / lô lỗi', e.message); }
 try { const pt = await post({ action: 'botBook', op: 'price' }); (pt.rows || []).forEach(r => { WTPT.rows[r[0]] = { seg: r[1], name: r[2], p: { fy67: +r[3] || 0, fy68b: +r[4] || 0, fy68f: +r[5] || 0 } }; }); log('Bảng giá TB nhóm:', Object.keys(WTPT.rows).length); } catch (e) { log('bảng giá lỗi', e.message); }
 log('Kết quả bot tải (khớp quy tắc):', hh.length);
 const pk = (await pages(off => post({ action: 'botMarket', op: 'pkgs', off, n: 4000 }))).flatMap(p => p.rows || []);
@@ -255,7 +257,7 @@ for (const r of hh) {
   const [id, how] = resolve(b, name, p0, 'Bot tải muasamcong', date, '');
   const p = pkg(b, { id, how, name, prov: p0, date, txt: '' }); p.srcs.add(SRC.BOT); p.srcMsc = true;
   const brand = r['Hãng sản xuất'] || r['Nhãn hiệu'];
-  p.items.push({ src: SRC.BOT, g, name: r['Danh mục hàng hóa'], code: r['Ký mã hiệu'], brand, mani: !!String(r['Hãng MANI?'] || '').trim() || isMani(r['Hãng sản xuất'], r['Nhãn hiệu']) || (isNK(g) && /\bmmg\b|mani medical germany/.test(fold([r['Hãng sản xuất'], r['Nhãn hiệu']].join(' ')))) || (!brand && !!nppOf(r['Nhà thầu trúng thầu'])),
+  p.items.push({ src: SRC.BOT, lot: String(r['Mã phần/lô'] || '').trim(), g, name: r['Danh mục hàng hóa'], code: r['Ký mã hiệu'], brand, mani: !!String(r['Hãng MANI?'] || '').trim() || isMani(r['Hãng sản xuất'], r['Nhãn hiệu']) || (isNK(g) && /\bmmg\b|mani medical germany/.test(fold([r['Hãng sản xuất'], r['Nhãn hiệu']].join(' ')))) || (!brand && !!nppOf(r['Nhà thầu trúng thầu'])),
     winner: winNm(r['Nhà thầu trúng thầu']), winRaw: r['Nhà thầu trúng thầu'], unit: r['Đơn vị tính'], qty: q, q0: num(r['Khối lượng']), conv, price: num(r['Đơn giá trúng thầu']), method: '', bidders: '' });
 }
 // c) KQTT dao "Data xử lý" (nhập tay) — chỉ gói muasamcong chưa có; gói đã có ⇒ chỉ lấy thời gian thực hiện
@@ -556,6 +558,11 @@ for (const p of Object.values(PK)) for (const it of p.items) {
   it.bStd = '(Không rõ hãng)'; it.bSrc = 'không có';
 }
 const yrF = p => 12 / Math.max(12, p.dur || 12);
+const structOf = p => { const L = LOTS[p.b]; if (!L) return ''; const [nl, , mx] = L;
+  return nl <= 1 ? (mx > 1 ? 'Cả gói 1 phần (bundle)' : 'Cả gói 1 phần · 1 mặt hàng') : mx > 1 ? 'Có phần gồm nhiều mặt hàng (bundle)' : 'Mỗi phần 1 mặt hàng'; };
+const lotOf = (p, it) => { const L = LOTS[p.b]; if (!L) return ''; if (L[0] <= 1) return L[2] > 1 ? 'Bundle · ' + L[2] + ' mặt hàng / phần' : '1 mặt hàng / phần';
+  if (!it.lot) return ''; const n = L[3][it.lot] || 1; return n > 1 ? 'Bundle · ' + n + ' mặt hàng / phần' : '1 mặt hàng / phần'; };
+const slY = (p, it) => /^chưa/.test(String(it.conv || '')) ? '' : Math.round((it.qty || 0) * yrF(p));   // đơn vị chưa quy đổi (mg, mũi/cái…) ⇒ không cộng vào SL
 const yrHow = p => !p.dur ? 'chưa rõ thời gian ⇒ coi như 12 tháng' : p.dur <= 12 ? 'HĐ ' + p.dur + ' tháng ⇒ tính 1 năm' : 'HĐ ' + p.dur + ' tháng ⇒ × 12 / ' + p.dur;
 { const c = {}; for (const p of Object.values(PK)) for (const it of p.items) c[it.bSrc] = (c[it.bSrc] || 0) + 1; log('Nguồn tên hãng:', JSON.stringify(c)); globalThis.BRAND_SRC = c; }
 
@@ -564,14 +571,15 @@ const g2 = g => GRP[g] || g;
 const T = {};
 T.items = { head: ['Mã bệnh viện', 'Bệnh viện (tên mới nhất)', 'Tên trong nguồn', 'Tỉnh thành', 'Miền', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm', 'Số TBMT', 'Ngày phê duyệt / quyết định', 'Thời gian thực hiện (tháng)', 'Nguồn thời gian', 'Hiệu lực đến', 'Còn (tháng)',
   'Danh mục hàng hóa', 'Ký mã hiệu', 'Hãng', 'Hàng MANI?', 'Nhà thầu trúng', 'NPP của MMH', 'Đơn vị tính', 'Số lượng (cái / sợi)', 'Quy đổi', 'Đơn giá trúng (VND)', 'Doanh số MMH (USD, chỉ hàng MANI)', 'Nguồn số lượng', 'Cách nhận mã bệnh viện', 'Nhà thầu trúng (tên trên hồ sơ)',
-  'Đơn giá / cái · sợi (VND)', 'Hãng (chuẩn hoá)', 'Nguồn tên hãng', 'SL / năm (theo hiệu lực HĐ)', 'Giá trị / năm (USD)', 'Doanh số MMH / năm (USD)', 'Cách quy năm'], rows: [] };   // v2.5 (03/12/2026): đơn giá quy về cái · sợi (= đơn giá × SL gốc ÷ SL quy đổi) ⇒ Dashboard phân khúc giá
+  'Đơn giá / cái · sợi (VND)', 'Hãng (chuẩn hoá)', 'Nguồn tên hãng', 'SL / năm (theo hiệu lực HĐ)', 'Giá trị / năm (USD)', 'Doanh số MMH / năm (USD)', 'Cách quy năm', 'Cấu trúc gói', 'Phần của mặt hàng'], rows: [] };   // v2.5 (03/12/2026): đơn giá quy về cái · sợi (= đơn giá × SL gốc ÷ SL quy đổi) ⇒ Dashboard phân khúc giá
 for (const p of Object.values(PK)) for (const it of p.items) {
   const nm = showName(FAC[p.id]) || p.name;
   const pr = it.mani ? priceOf(it.g, it.code, it.name)[0] : 0;
   T.items.rows.push([p.id.startsWith('tên:') ? '' : p.id, nm, p.name, p.prov, REGION(p.prov), picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), SPEC(it.g), g2(it.g), p.b.replace(/^[HKN]\|.*/, ''), p.date, p.dur || '', p.durSrc, p.end, p.end ? monthsLeft(p.end) : '',
     String(it.name || '').slice(0, 200), String(it.code || '').slice(0, 80), String(it.brand || '').slice(0, 80), it.mani ? 'MANI' : '', String(it.winner || '').slice(0, 120), nppOf(it.winner) || (it.fromNpp ? it.winner : ''), it.unit, it.qty, it.conv, it.price || '', pr ? usd(it.qty * pr) : '', it.src, p.how, String(it.winRaw || it.winner || '').slice(0, 160),
     it.price && it.qty ? Math.round(it.price * (it.q0 || it.qty) / it.qty) : '',
-    it.bStd, it.bSrc, Math.round((it.qty || 0) * yrF(p)), it.price ? usd(it.price * (it.q0 || it.qty || 0) * yrF(p)) : '', pr ? usd(it.qty * pr * yrF(p)) : '', yrHow(p)]);
+    it.bStd, it.bSrc, slY(p, it), it.price ? usd(it.price * (it.q0 || it.qty || 0) * yrF(p)) : '', pr ? usd(it.qty * pr * yrF(p)) : '', yrHow(p) + (/^chưa/.test(String(it.conv || '')) ? ' · đơn vị chưa quy đổi ⇒ không tính SL' : ''),
+    structOf(p), lotOf(p, it)]);
 }
 T.items.rows.sort((a, b) => (b[9] || '') < (a[9] || '') ? -1 : 1);
 const FAC_HEAD = ['Thứ tự', 'Mức độ ưu tiên', 'Lý do ưu tiên', 'Nhóm khách hàng', 'Bệnh viện', 'Tỉnh thành', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm',
@@ -655,6 +663,7 @@ T.info = { head: ['Mục', 'Nội dung'], rows: [
   ['NPP dự / trúng', 'Biên bản mở thầu + danh sách nhà thầu đã tải (Thông tin thầu MANI ②, từ 09/2026) là nguồn chính; file thầu Hùng Vĩ / iCare bổ sung. Hai nguồn khác nhau ⇒ tab "Đối chiếu NPP" ghi "Lệch".'],
   ['Mã bệnh viện', 'Mã định danh chủ đầu tư trên muasamcong (vn + mã số thuế), không đổi khi đổi tên. Gói không nối được mã ⇒ để trống (nhận theo tên + tỉnh). Tab "Mã bệnh viện" liệt kê mọi cách viết của cùng 1 bệnh viện.'],
   ['Quy về 1 năm (v2.6)', 'Quy mô / thị phần ở Dashboard · Thị trường dùng SL / năm = SL trúng × 12 ÷ thời gian thực hiện HĐ (trúng 20.000 cái / HĐ 24 tháng ⇒ 10.000 cái / năm). HĐ ≤ 12 tháng hoặc chưa rõ thời gian ⇒ tính 1 năm. Giá trị / năm, doanh số MMH / năm cùng cách.'],
+  ['Cấu trúc gói (v2.7)', 'Cột "Cấu trúc gói" tab Mặt hàng (từ file tổng Danh sách hàng hóa, mỗi dòng có Mã phần / lô): Mỗi phần 1 mặt hàng (chào từng mặt hàng) · Có phần gồm nhiều mặt hàng (bundle — phải chào đủ cả phần) · Cả gói 1 phần. KQTT lịch sử không có phần / lô ⇒ để trống (chưa rõ). Dòng đơn vị chưa quy đổi (mg, mũi/cái…) không cộng vào SL / năm.'],
   ['Hãng chuẩn hoá (v2.6)', 'Cột "Hãng (chuẩn hoá)" tab Mặt hàng: gom mọi cách viết về 1 tên (MANI, Dentsply Sirona (Maillefer), SMI…). Hồ sơ không ghi hãng / chỉ ghi nước ⇒ suy theo tên thương mại trong tên hàng, ký mã hiệu; rồi theo nhà thầu trúng (≥ 80 % hàng đã biết hãng của nhà thầu đó cùng loại SP là 1 hãng). Cột "Nguồn tên hãng" ghi rõ cách lấy.'],
   ['Hiệu lực', 'Chỉ theo số thật: thời gian thực hiện trên trang gói muasamcong, biên bản / danh sách nhà thầu, file thầu NPP, Data xử lý. Không có ⇒ để trống, không tính "còn bao nhiêu tháng" và không tính doanh số theo tháng.'],
   ['Nhóm khách hàng', Object.entries(ST).map(([k, v]) => v).join(' · ') + '. Bệnh viện còn hợp đồng mà ra thêm gói cùng sản phẩm ⇒ cộng SL, vẫn "Đang cung cấp".'],

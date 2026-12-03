@@ -581,6 +581,23 @@ def spec_find(P, lot_name, pdf=None, d=None, code=None):
 
 ORIGIN = [(r'\bg7\b', 'G7'), (r'\beu\b|chau au|lien minh chau au', 'EU / châu Âu'), (r'\bfda\b|hoa ky|\bmy\b', 'FDA / Mỹ'), (r'nhat ban|japan', 'Nhật Bản'),
           (r'\bce\b', 'CE'), (r'iso ?13485', 'ISO 13485'), (r'nhom 1\b|nhom 2\b', 'phân nhóm tiêu chí kỹ thuật')]
+# 03/12/2026 (người dùng: "tách rõ yêu cầu về xuất xứ và chất lượng"): XUẤT XỨ = nước / khối sản xuất · CHẤT LƯỢNG = chứng nhận / tiêu chuẩn / nhóm tiêu chí kỹ thuật
+ORIG_RX = [(r'\bg7\b', 'G7'), (r'\beu\b|chau au|lien minh chau au', 'EU / châu Âu'), (r'hoa ky|\busa\b|\bnuoc my\b|\bxuat xu my\b', 'Mỹ'), (r'nhat ban|japan', 'Nhật Bản'),
+           (r'nuoc phat trien|\boecd\b', 'nước phát triển'), (r'(san xuat|xuat xu)[^.;]{0,20}viet nam|trong nuoc', 'Việt Nam / trong nước')]
+QUAL_RX = [(r'iso ?13485', 'ISO 13485'), (r'iso ?9001', 'ISO 9001'), (r'\bce\b', 'CE'), (r'\bfda\b', 'FDA'), (r'\bcfs\b|giay chung nhan luu hanh tu do', 'CFS'),
+           (r'nhom ([1-6])\b', 'nhóm tiêu chí kỹ thuật'), (r'\bastm\b|\busp\b|iso ?7864|iso ?10993|en ?iso', 'tiêu chuẩn kỹ thuật (ISO / USP / ASTM)')]
+def oq_of(txt):
+    """(xuất xứ, chất lượng) đọc được trong 1 đoạn HSMT; nhóm tiêu chí ghi rõ số nhóm"""
+    t = nk(txt); o = [lab for rx, lab in ORIG_RX if re.search(rx, t)]; q = []
+    for rx, lab in QUAL_RX:
+        m = re.findall(rx, t)
+        if not m: continue
+        q.append('Nhóm ' + ', '.join(sorted(set(m))) + ' (tiêu chí kỹ thuật)' if lab == 'nhóm tiêu chí kỹ thuật' else lab)
+    return o, q
+UNITQ = re.compile(r'\b(Sợi|Cái|Chiếc|Hộp|Vỉ|Bộ|Cây|Tép|Gói|Tuýp|Mũi|Lọ|Chai|Ống|Túi|Tuyp)\s+\d[\d.,]*\b', re.I)
+def n_items(txt):
+    """03/12/2026: số mặt hàng trong 1 đoạn bảng HSMT ≈ số cặp "đơn vị + số lượng" (mỗi dòng hàng 1 cặp)"""
+    return len(UNITQ.findall(str(txt or '')))
 def plan_of(txt, qty):
     """03/12/2026: giá kế hoạch của phần đọc từ dòng bảng HSMT (đơn giá + thành tiền / dự toán) ⇒ (đơn giá, thành tiền); không chắc ⇒ (0, 0)"""
     if not txt or not qty: return 0, 0
@@ -704,6 +721,18 @@ def lead(R):
         out.append(t + '.')
     return '<p class="big">' + '<br>'.join(out) + '</p>'
 
+def struct_of(lots, rel, ktxt, byPart):
+    """03/12/2026 (người dùng: "gói chào từng phần — mỗi dòng 1 SP là 1 lô — hay gói sản phẩm / bundle"): đọc theo HSMT (số cặp đơn vị + SL trong dòng của phần)"""
+    if not ktxt: return {'txt': 'Chưa có HSMT — chưa xác định phần có 1 hay nhiều mặt hàng', 'bundle': [], 'single': None}
+    if len(lots) <= 1:
+        n = n_items(ktxt)
+        return {'txt': ('Cả gói là 1 phần, gồm khoảng ' + str(n) + ' mặt hàng (bundle — chào trọn gói)') if n > 1 else 'Cả gói là 1 phần, 1 mặt hàng', 'bundle': [l['code'] or 'cả gói' for l in lots] if n > 1 else [], 'single': n <= 1}
+    chk = [l for l in rel if l.get('spec_c')]
+    bun = [l for l in chk if (l.get('nItems') or 0) >= 2]
+    if not chk: return {'txt': f'Chia {len(lots)} phần · chưa đọc được dòng HSMT của phần hàng MANI', 'bundle': [], 'single': None}
+    if bun: return {'txt': f'Chia {len(lots)} phần · có {len(bun)} phần gồm nhiều mặt hàng (bundle): ' + ', '.join(l['code'] for l in bun[:6]), 'bundle': [l['code'] for l in bun], 'single': False}
+    return {'txt': f'Chia {len(lots)} phần · mỗi phần 1 mặt hàng (chào từng mặt hàng)', 'bundle': [], 'single': True}
+
 def build_mo(pk, hits, line=None):
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
     files = [f for h in hits for f in h.get('files', []) if f.get('id')]
@@ -767,6 +796,7 @@ def build_mo(pk, hits, line=None):
     # HSMT ⇒ thông số từng lô
     KP = words(p_ky) if p_ky else []
     allorig = origin_of(ktxt)
+    allO, allQ = oq_of(ktxt)
     ev = []   # (cid, file, chú thích)
     if p_bb:
         idx = minutes_index(p_bb)
@@ -778,6 +808,8 @@ def build_mo(pk, hits, line=None):
         l['spec'] = sp[3][:600] if sp else ''
         l['level'] = spec_level(sp[3]) if sp else ('Chưa tìm thấy dòng của phần này trong HSMT' if KP else 'Chưa có HSMT')
         l['orig'] = origin_of(sp[3]) if sp else []
+        l['oo'], l['qq'] = oq_of(sp[3]) if sp else ([], [])
+        l['nItems'] = n_items(sp[3]) if sp else 0
         MM = mani_match(l['lt'] or lot_type(l['name']), l['name'], sp[3] if sp else '')   # v1.5: chỉ mã khớp thông số đọc được trong HSMT
         if not KP: MM = {'codes': [], 'basis': [], 'why': 'NOKY', 'check': lambda c: None}   # v1.6: chưa có HSMT ⇒ không đối chiếu, không đoán
         l['codes'], l['basis'], l['why'] = MM['codes'], MM['basis'], MM['why']
@@ -828,7 +860,7 @@ def build_mo(pk, hits, line=None):
         if it.get('qty') and is_mani(str(it.get('code') or '')): diff.append(f"File NPP có {it.get('code') or '(không mã)'} SL {vnd(it['qty'])} × {vnd(it.get('price') or 0)} đ — không khớp phần nào {pk['npp']} dự trong biên bản")
     whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
     nppl = (', '.join(whos) or 'NPP / đại lý của MMH') if dent else (pk['npp'] or ', '.join(whos) or 'NPP của MMH')
-    return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, ev=ev, val=val, diff=diff,
+    return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, allO=allO, allQ=allQ, struct=struct_of(lots, rel, ktxt, byPart), ev=ev, val=val, diff=diff,
                 links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt), line=line or ''), ''
 
 def ty(v):
@@ -884,8 +916,16 @@ def mani_min(l):
     return min(v) if v else (0, '')
 
 def tskt_concl(l):
-    """03/12/2026 (người dùng): kết luận mã nào đáp ứng HSMT + NPP đang chào mã nào"""
+    """03/12/2026 (người dùng): kết luận mã nào đáp ứng HSMT + NPP đang chào mã nào · xuất xứ / chất lượng riêng của phần · phần bundle"""
     if not l.get('spec_c'): return K.mute('Chưa tìm thấy dòng của phần này trong HSMT')
+    ex = []
+    if (l.get('nItems') or 0) >= 2: ex.append(K.color(f"Phần gồm {l['nItems']} mặt hàng (bundle) — phải chào đủ cả phần", 'bad', bold=False))
+    if l.get('oo'): ex.append('Xuất xứ: ' + H(', '.join(l['oo'])))
+    if l.get('qq'): ex.append('Chất lượng: ' + H(', '.join(l['qq'])))
+    tail = ('<br>' + '<br>'.join(ex)) if ex else ''
+    return _tskt_concl(l) + tail
+
+def _tskt_concl(l):
     npc = [c for c in l.get('npp_codes', []) if c]; chk = l.get('npp_chk') or {}
     cs = [c.upper() for c in l.get('codes') or []]
     ok_txt = ('Mã MANI đáp ứng: <b>' + H(', '.join(cs[:6])) + (f' +{len(cs) - 6}' if len(cs) > 6 else '') + '</b>') if cs else K.color(l.get('why') or 'Không có mã MANI khớp đủ thông số', 'bad', bold=False)
@@ -973,6 +1013,9 @@ def email_mo(R, stage='mo', who='', fw=''):
     rows.append(K.kv([
         ('Chủ đầu tư', H(R['inv'])), ('Gói thầu', H(name_or(R['name'])) + f'<br>{K.mute("TBMT " + pk["no"])}'),
         ('Giá gói thầu', f"<b>{ty(R['price'])}</b>"), ('Số phần · cách chọn', f"<b>{len(R['lots'])} phần</b> · chọn nhà thầu <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b>"),
+        ('Cấu trúc gói', ('<b>' + H(R['struct']['txt']) + '</b>') if R.get('struct') else K.mute('—')),
+        ('Yêu cầu xuất xứ (HSMT)', (H(', '.join(R['allO'])) + ' — MANI đáp ứng') if R.get('allO') else K.mute('Không thấy yêu cầu xuất xứ' if R['kytxt'] else 'Chưa có HSMT')),
+        ('Yêu cầu chất lượng (HSMT)', (H(', '.join(R['allQ'])) + ' — MANI đáp ứng') if R.get('allQ') else K.mute('Không thấy yêu cầu chứng nhận / tiêu chuẩn' if R['kytxt'] else 'Chưa có HSMT')),
         ('Thời gian hợp đồng', f'<b>{H(dur)}</b>'), ('Mở thầu', f"{H((F['Thời điểm hoàn thành mở thầu'] or R['opened'].strftime('%d/%m/%Y'))[:10])} · <b>{H(nb)}</b> nhà thầu tham dự"),
         (f'{R["nppl"]} dự thầu' if mine else 'NPP / đại lý MMH', (f"<b>{len(mine)} phần</b> hàng MANI · giá dự thầu <b>{ty(tw)}</b> ({usd(tw)})" if mine else 'Không tham dự')),
         ('Tài liệu', src)]))
@@ -1038,7 +1081,7 @@ def email_mo(R, stage='mo', who='', fw=''):
     # lưu ý
     note = [H(x) for x in R.get('diff', [])]
     if mine and others and len(others) > len(nbl): note.append(f'{len(others) - len(nbl)} phần cùng nhóm hàng MANI mà {who_l} không dự chưa đối chiếu được mã (chi tiết trong PDF).')
-    if R['allorig']: note.append(f"Xuất xứ / tiêu chuẩn: {H(', '.join(R['allorig']))} — MANI đáp ứng.")
+    if R.get('struct') and R['struct'].get('bundle'): note.append('Gói có phần gồm nhiều mặt hàng (bundle): ' + H(', '.join(R['struct']['bundle'][:8])) + ' — nhà thầu phải chào đủ mọi mặt hàng của phần.')
     if not R['kytxt']: note.append('Chưa có HSMT (yêu cầu kỹ thuật): chưa đối chiếu mã MANI. Có HSMT hệ thống sẽ gửi bổ sung trong cùng luồng thư.')
     if note:
         n += 1
@@ -1066,7 +1109,7 @@ def html_mo(R, for_pdf=False, stage='mo', who='', fw=''):
         rows.append(K.sub(f'{g} · {len(ls)} phần'))
         rows.append(K.table(['Phần', 'Mặt hàng', 'Thông số HSMT', 'Mã MANI · giá tối thiểu BV công', 'NPP'],
                             [[H(l['code']), H(l['name'][:90]) + (f'<br>{K.mute("SL " + vnd(l["qty"]) + " " + l.get("unit", ""))}' if l.get('qty') else ''),
-                              H(l['level']) + ('<br>' + K.mute(', '.join(l['orig'])) if l['orig'] else ''), code_cell(l).replace('class="m"', 'style="color:#595959"').replace('class="ok"', 'style="color:#1E6B3A;font-weight:bold"').replace('class="no"', 'style="color:#9A2B2B;font-weight:bold"'),
+                              H(l['level']) + ('<br>' + K.mute(' · '.join(x for x in ['Xuất xứ: ' + ', '.join(l.get('oo') or []) if l.get('oo') else '', 'Chất lượng: ' + ', '.join(l.get('qq') or []) if l.get('qq') else ''] if x)) if (l.get('oo') or l.get('qq')) else ''), code_cell(l).replace('class="m"', 'style="color:#595959"').replace('class="ok"', 'style="color:#1E6B3A;font-weight:bold"').replace('class="no"', 'style="color:#9A2B2B;font-weight:bold"'),
                               K.color('Dự', 'ok') if l['mine'] >= 0 else K.color('Không dự', 'bad') + '<br>' + K.mute(why_not(l))] for l in ls],
                             widths=[100, 180, 160, 190, 70], right=set(), hl=lambda r: '>Dự<' in r[4]))
     for cid, f, cap in [e for e in R['ev'] if e[0].startswith('ky')]: rows.append(K.img('file://' + f, cap))
