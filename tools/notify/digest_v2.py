@@ -76,6 +76,16 @@ def dur_note(x):
     return K.mute(('HĐ %s tháng' % ('{:g}'.format(float(x['dur'])))) if x.get('dur') else 'HĐ ~12 tháng')
 
 
+RATE = 26000   # tỷ giá cố định (cùng thư NPP mở thầu / kết quả). Người dùng chốt 03/12: mọi số tiền USD, chỉ giá kế hoạch / giá gói / giá dự thầu giữ VND
+
+
+def usd_u(v_vnd):
+    """đơn giá VND ⇒ USD (2 số lẻ)"""
+    v = float(v_vnd or 0) / RATE
+    if not v: return ''
+    return '{:,.2f}'.format(v).replace(',', ' ').replace('.', ',').replace(' ', '.') + ' USD'
+
+
 def vnd(v):
     v = float(v or 0)
     return ('{:,.0f}'.format(v).replace(',', '.') + ' đ') if v else ''
@@ -120,8 +130,8 @@ def sec_kq(L):
         lines = x.get('lines') or []
         items = []
         for l in lines[:3]:
-            pr = K.b(vnd(l['price'])) if l.get('price') else ''
-            am = (' = ' + mil(l['amt'])) if l.get('amt') else ''
+            pr = K.b(usd_u(l['price'])) if l.get('price') else ''
+            am = (' = ' + usd(l['amt'] / RATE) + ' USD') if l.get('amt') else ''
             items.append('%s%s<br>%s' % (esc(l['t'][:90]), (' · ' + esc(l['brand'][:40])) if l.get('brand') else '',
                                          K.mute(' '.join(t for t in [qty(l.get('qty'), l.get('unit')), ('× ' if pr else '')] if t)) + pr + K.mute(am)))
         items = '<br>'.join(items) + more(len(lines), 3)
@@ -133,12 +143,12 @@ def sec_kq(L):
             ws = sorted({l.get('win') for l in lines if l.get('win')}) or ([x['winner']] if x.get('winner') else [])
             who = esc(', '.join(ws)[:100]) or '—'
         tot = sum(l.get('amt') or 0 for l in lines)
-        if x.get('win'): who += '<br>' + K.mute('Giá trúng gói: ') + K.b(mil(x['win']))
-        elif tot: who += '<br>' + K.mute('Giá trúng các mặt hàng: ') + K.b(mil(tot))
+        if x.get('win'): who += '<br>' + K.mute('Giá trúng gói: ') + K.b(usd(x['win'] / RATE) + ' USD')
+        elif tot: who += '<br>' + K.mute('Giá trúng các mặt hàng: ') + K.b(usd(tot / RATE) + ' USD')
         v = x.get('usdMmh') or 0
-        val = (K.color(usd(v), 'ok') + '<br>' + dur_note(x)) if v else (('—<br>' + K.mute('nhóm SP MMH trong gói ' + usd(x.get('usd')))) if x.get('usd') else '—')
+        val = (K.color(usd(v), 'ok') + '<br>' + dur_note(x)) if v else (('—<br>' + K.mute('nhóm SP MMH trong gói ' + usd(x.get('usd')) + ' USD')) if x.get('usd') else '—')
         rows.append([pkg_cell(x, dmy(x.get('day'))), items or '—', who, val, usd(fy_part(v, x, 'kq'))])
-    return K.table(['Gói thầu', 'Mặt hàng · SL × đơn giá trúng', 'Nhà thầu trúng · giá trúng', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
+    return K.table(['Gói thầu', 'Mặt hàng · SL × đơn giá trúng (USD)', 'Nhà thầu trúng · giá trúng (USD)', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
                    widths=[190, 220, 140, 80, 70], first_bold=False, right={3, 4},
                    hl=lambda r: 'MANI trúng' in r[2] or 'NPP của MMH' in r[2])
 
@@ -199,13 +209,13 @@ def build(P, other, day, fr, to):
             K.p('Hệ thống Theo dõi thầu tổng hợp tình hình thầu trong phạm vi của bạn (địa bàn, khách hàng CRM, chủ đầu tư bạn theo dõi) từ <b>%s</b> đến <b>%s</b>, '
                 'chỉ gồm gói có mặt hàng nhóm sản phẩm MMH đọc được trong hồ sơ:' % (dmy(fr), dmy(to))),
             K.table(['Giai đoạn', 'Số gói', 'Giá trị', 'Doanh số MMH ước tính (USD)', 'Ước tính FY%d (USD)' % FY], [
-                ['1. Kết quả trúng thầu mới', str(len(kq)), (mil(v_kq) + '<br>' + K.mute('giá trúng')) if v_kq else '—',
+                ['1. Kết quả trúng thầu mới', str(len(kq)), (usd(v_kq / RATE) + ' USD<br>' + K.mute('giá trúng')) if v_kq else '—',
                  (K.color(usd(s_kq), 'ok') + ' MMH trúng') if s_kq else '—', usd(f_kq)],
                 ['2. NPP của MMH đang dự, chưa có kết quả', str(len(pend)), (mil(v_pd) + '<br>' + K.mute('giá dự thầu')) if v_pd else '—', usd(s_pd), usd(f_pd)],
                 ['3. Hồ sơ mời thầu mới', str(len(tb)), (mil(v_tb) + '<br>' + K.mute('giá gói / kế hoạch')) if v_tb else '—', usd(s_tb) + code_note(n_tb), usd(f_tb)],
                 ['4. Kế hoạch lựa chọn nhà thầu mới', str(len(kh)), (mil(v_kh) + '<br>' + K.mute('giá gói / kế hoạch')) if v_kh else '—', usd(s_kh) + code_note(n_kh), usd(f_kh)],
             ], widths=[230, 55, 115, 170, 130], right={1, 2, 3, 4}),
-            K.p(K.mute('Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm (cả hợp đồng). Ước tính FY%d = phần rơi vào kỳ này, chia đều theo thời gian thực hiện hợp đồng. Giá kế hoạch' % FY + ' đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
+            K.p(K.mute('Tiền tính bằng USD (tỷ giá 26.000), riêng giá gói / giá kế hoạch / giá dự thầu ghi VND. Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm (cả hợp đồng). Ước tính FY%d = phần rơi vào kỳ này, chia đều theo thời gian thực hiện hợp đồng. Giá kế hoạch' % FY + ' đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
                        'Hồ sơ mời thầu mới không gồm gói NPP của MMH đã dự (ở phần 2). Bấm tên chủ đầu tư để mở hồ sơ.'))]
     rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
     rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
