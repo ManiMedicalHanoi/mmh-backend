@@ -242,7 +242,8 @@ def npp_pend():
             sum((i.get('qty') or 0) * NR.unit_price(i.get('code')) for i in items) / 26000
         lots = [{'lot': '%s × %s' % (i.get('code') or '?', '{:,.0f}'.format(i.get('qty') or 0).replace(',', '.')), 'npp': x.get('npp') or ''} for i in items[:8]]
         out.append({'no': no, 'inv': x.get('hospital') or '', 'prov': x.get('city') or '', 'name': x.get('tender') or '', 'npp': [x.get('npp') or ''],
-                    'bid': round(bid), 'usd': round(usd), 'lots': lots, 'opened': str(mo.get('at') or '')[:10]})
+                    'bid': round(bid), 'usd': round(usd), 'lots': lots, 'opened': str(mo.get('at') or '')[:10],
+                    'dur': (x.get('dur') if isinstance(x.get('dur'), (int, float)) else NR.months(str(x.get('dur') or ''), 0)) or 0})
     print('Gói NPP đang dự (file Hùng Vĩ / iCare):', len(out))
     return out
 
