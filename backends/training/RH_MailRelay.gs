@@ -7,6 +7,7 @@
        op=status ⇒ đếm theo trạng thái + lượt cuối · op=kick ⇒ gọi workflow ngay · op=fb ⇒ chạy bước gửi thay ngay
    · mrTick_ (trigger hwWarm 5 phút): còn thư "wait" ⇒ gọi workflow (GitHub không có lượt đang chạy / chờ, cách ≥ 4 phút);
        thư tạo > 30 phút chưa "sent" ⇒ gửi THAY bằng mmh.product (mmhSendObj_) ⇒ "fb" (không mất email);
+       không gọi được GitHub (thiếu / sai WT_GH_TOKEN) ⇒ gửi thay NGAY (email không bị trễ, như trước khi có hàng chờ);
        dọn dòng đã xong > 7 ngày. Lượt cuối: Script Property MR_LAST.
    · mrKick_ (gọi ngay khi Training Hub tự xếp thư, ≤ 1 lần / phút).
    Token GitHub: wtkTok_ / wtkGh_ (RH_WtKick.gs — WT_GH_TOKEN, kho mmh-backend · Actions R/W).
@@ -85,7 +86,7 @@ function apiMailRelay(p) {
 /** Gửi thay bằng mmh.product thư quá FB_MIN phút chưa gửi (hoặc đã lỗi hết lượt). */
 function mrFallback_(sh, force) {
   var now = Date.now(), rows = mrRows_(sh), n = 0, err = 0;
-  for (var i = 0; i < rows.length && n < 15; i++) {
+  for (var i = 0; i < rows.length && n < (force ? 40 : 15); i++) {
     var x = rows[i];
     var late = (x.st === 'wait' || x.st === 'take') && now - x.at > MRT.FB_MIN * 60000 && (x.st === 'wait' || mrStale_(x, now));
     if (!(late || x.st === 'fail' || (force && x.st === 'wait'))) continue;
@@ -131,7 +132,9 @@ function mrTick_() {
   rows.forEach(function (x) { if (x.st === 'wait' || mrStale_(x, now)) wait++; });
   if (wait) out.kick = mrKick_();
   out.wait = wait;
-  out.fb = mrFallback_(sh);
+  /* chưa gọi được GitHub (thiếu / sai WT_GH_TOKEN) ⇒ không để thư chờ 30 phút: mmh.product gửi thay ngay như trước đây */
+  var kickBad = wait && (out.kick === 'chưa có token' || (typeof out.kick === 'number' && out.kick !== 204));
+  out.fb = mrFallback_(sh, kickBad);
   /* dọn: các dòng đầu (cũ nhất) đã xong > KEEP_DAYS ngày */
   var k = 0;
   for (var i = 0; i < rows.length; i++) {
