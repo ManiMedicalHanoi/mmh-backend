@@ -99,6 +99,7 @@ function wtDo_(a, p) {
     if (a === 'botTT57') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wt57Action_(p); }   // MMH_WatchTT57.gs (chỉ đọc + ưu tiên tải Agent)
     if (a === 'botSuspect') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtqAction_(p); }   // MMH_WatchSuspect.gs
     if (a === 'botMarket') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtmkAction_(p); }   // MMH_WatchMarket.gs (02/12/2026) — kho thị trường thầu theo chuyên khoa
+    if (a === 'botCover') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtcAction_(p); }   // MMH_WatchCover.gs (03/12/2026) — độ phủ dữ liệu thầu (chỉ đọc)
     if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Thông tin thầu MANI
     if (a === 'botMerge') return Object.assign({ ok: true }, wtmMerge_({ force: wtTrue_(p.force) }));
     if (a === 'botPing') { wtBotSeen_(p.bot); return { ok: true, v: WT.VER }; }
@@ -121,6 +122,7 @@ function wtDo_(a, p) {
   if (a === 'wBotKey') return wtBotKey_(me, p);
   if (a === 'wQuick') return wtQuick_(me, p);
   if (a === 'wPkg') return wtrPkg_(p, me);   // MMH_WatchRoute.gs: phân tích 1 gói theo số TBMT (thiếu phần nào ⇒ tự đặt tải)
+  if (a === 'wCover') return wtcAction_(p, me);   // MMH_WatchCover.gs: độ phủ dữ liệu thầu
   if (a === 'wBook') return wtbkApp_();   // MMH_WatchBook.gs: link Thông tin thầu MANI + số dòng
   if (a === 'wKw') return wtkList_();   // MMH_WatchKw.gs: từ khoá sản phẩm MMH đang dùng
   if (a === 'wKwSave') return wtkSave_(me, p);

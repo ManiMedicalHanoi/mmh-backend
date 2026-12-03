@@ -1114,3 +1114,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - **03/12/2026 — Xoá cả Key task chặt hơn (`MMH_KeyDelete.gs` GIỐNG HỆT ở marketing / backoffice / management, người dùng chốt khi rà soát Report Hub v21.7)**: `deleteByNo` (deleteKey) + `deleteWeeklyRow` (dòng key) gọi `kdCheck_(user, sh, keyRow)`:
   chỉ người phụ trách Key task (cột H), người TẠO key (ActivityLog "add" · "tạo Key Task mới" · cùng tên, quét 5.000 dòng cuối), HOD / Giám đốc (USER_MAP level) hoặc Admin (`KD.ADMINS` = Giang) — trước đây mọi Team Leader (canAssign) xoá được Key task của bất kỳ ai.
   Sub-task giữ luật cũ. App Report Hub v21.8 ẩn nút xoá theo cùng luật (`V218.canDelKey`).
+- **03/12/2026 — Độ phủ dữ liệu thầu (tender-info `MMH_WatchCover.gs`, người dùng: "nhìn thống kê nhanh để biết không bị sót")**: `wCover {from}` (phiên email) / `botCover` (khoá bot) — từ `from` (mặc định 01/09 đầu FY)
+  ① sức khoẻ nguồn Báo Đấu Thầu (3 tab KHLCNT · TBMT · KQ: dòng, ngày mới nhất, ngày làm việc 30 ngày gần đây không có tin) · ② gói của bệnh viện / TTYT / sở y tế theo loại tin × nhóm (Địa bàn MMH · gói vật tư · khác):
+  đã tải · chờ · không có file · lỗi · không tải · chưa vào hàng tải (> 2 ngày) · ③ từng loại tài liệu của gói đã tải (TBMT · HSMT · biên bản mở thầu · KQ · hàng hóa · nhà thầu · QĐ · KH): có / cần máy Agent / chưa có
+  · ④ HSMT đã đọc chữ · ⑤ danh sách gói Địa bàn MMH / vật tư chưa vào hàng tải (`miss`). Đệm 30 phút (`fresh=1` bỏ đệm). App Theo dõi gói thầu ▸ tab **Độ phủ**.
