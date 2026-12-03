@@ -23,7 +23,7 @@
    ════════════════════════════════════════════════════════════════════ */
 const WTMK = {
   VER: '1.1',
-  BOOKS: { surg: { prop: 'WTMK_SURG', name: 'Thị trường thầu · Ngoại khoa & Nhãn khoa (tổng hợp tự động)' } },
+  BOOKS: { surg: { prop: 'WTMK_SURG', name: 'Thị trường thầu · MMH (tổng hợp tự động)' } },   // 03/12/2026: có cả Nha khoa ⇒ đổi tên (file cũ tự đổi tên ở op=dash)
   MAX_ROWS: 4000,
   C: { navy: '#2C4A5E', line: '#BCD4E6' }
 };

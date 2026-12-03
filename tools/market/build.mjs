@@ -25,9 +25,9 @@ const MAP = 'https://manimedicalhanoi.github.io/Tender-Result/map/';
 fs.mkdirSync('work', { recursive: true });
 
 /* ── nạp hàm thuần của máy chủ (giống hệt cách so / chuẩn hoá / lọc) ── */
-const G = { console };
+const G = { console, wtS_: v => v == null ? '' : String(v).trim(), wtNow_: () => new Date().toISOString(), PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) } };
 vm.createContext(G);
-for (const f of ['backends/crm-surgical/MMH_FcCore.gs', 'backends/tender-info/MMH_WatchNames.gs', 'backends/crm-surgical/MMH_Prices.gs', 'backends/tender-info/MMH_WatchSuspect.gs'])
+for (const f of ['backends/crm-surgical/MMH_FcCore.gs', 'backends/tender-info/MMH_WatchNames.gs', 'backends/crm-surgical/MMH_Prices.gs', 'backends/tender-info/MMH_WatchSuspect.gs', 'backends/tender-info/MMH_WatchPrice.gs'])
   vm.runInContext(fs.readFileSync(f, 'utf8'), G);
 const VT = JSON.parse(fs.readFileSync('tools/msc/knife-extra.json', 'utf8'));
 const fold = s => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -95,23 +95,35 @@ const mi = d => d ? (+d.slice(0, 4)) * 12 + (+d.slice(5, 7)) - 1 : 0;           
 const ms = i => String(i % 12 + 1).padStart(2, '0') + '/' + Math.floor(i / 12);
 const fyOf = i => { const y = Math.floor(i / 12), m = i % 12 + 1; return (m >= 9 ? y + 1 : y) - 1959; };   // T09/2026 ⇒ FY68
 const FY_NOW = fyOf(mi(TODAY));
-const NPP_RE = [['Hùng Vĩ', /hung vi/], ['I-Care', /\bi ?-? ?care\b|\bicare\b/]];
+const NPP_RE = [['Hùng Vĩ', /hung vi/], ['I-Care', /\bi ?-? ?care\b|\bicare\b/], ['Meci', /\bmeci\b/], ['S.P.I', /\bs ?p ?i\b/], ['Nam Dũng', /nam dung/], ['Việt Thái', /viet thai/]];
 const nppOf = s => { const b = fold(s); const m = NPP_RE.find(x => x[1].test(b)); return m ? m[0] : ''; };
 const isMani = (...a) => a.some(x => /\bmani\b/i.test(fold(x)));
 const usd = v => Math.round(v / RATE);
 
 /* nhóm sản phẩm (trocar đã bỏ khỏi kho — ngoài nhóm Sales Surgical đang tập trung) */
-const GRP = { 'MK-DAO': 'Dao nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa', 'NG-MANIPLER': 'Ghim da (kìm đính da)', 'MK-KEP': 'Kìm vi phẫu', 'MK-MOC-BE': 'Móc mở vùng bè' };
-const UNIT = { 'MK-DAO': 'cái', 'MK-CHI': 'sợi', 'NG-MANIPLER': 'cái', 'MK-KEP': 'cái', 'MK-MOC-BE': 'cái' };
+const GRP = { 'MK-DAO': 'Dao nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa', 'MK-KEP': 'Kìm vi phẫu', 'MK-MOC-BE': 'Móc mở vùng bè', 'NG-MANIPLER': 'Ghim da (kìm đính da)',
+  // v2.1 (03/12/2026, người dùng: "nha khoa đâu?") — Nha khoa cùng kho, nhóm theo bộ quy tắc WTQ (Tender-Result ▸ product_groups.csv)
+  'NK-TRAM-TAY': 'Trâm nội nha cầm tay', 'NK-TRAM-MAY': 'Trâm máy nội nha', 'NK-TRAM-BIT': 'Dụng cụ trám bít ống tủy', 'NK-MUI-KHOAN': 'Mũi khoan nha khoa',
+  'NK-CHI': 'Chỉ khâu nha khoa', 'NK-COMPOSITE': 'Composite (MMG)', 'NK-KEO-DAN': 'Keo dán nha khoa (MMG)', 'NK-TAY-TRANG': 'Tẩy trắng răng (MMG)' };
+const UNIT = { 'MK-DAO': 'cái', 'MK-CHI': 'sợi', 'NG-MANIPLER': 'cái', 'MK-KEP': 'cái', 'MK-MOC-BE': 'cái', 'NK-CHI': 'sợi', 'NK-COMPOSITE': 'tuýp', 'NK-KEO-DAN': 'lọ', 'NK-TAY-TRANG': 'bộ' };
+const UNITOF = g => UNIT[g] || 'cái';
+const isNK = g => /^NK-/.test(g);
+const SPEC = g => isNK(g) ? 'Nha khoa' : /^NG-/.test(g) ? 'Ngoại khoa' : 'Nhãn khoa';
+const SPEC_RE = /Nhãn|Ngoại|Nha/;
 const grpOfCode = (code, name) => { const c = String(code || '').toUpperCase();
   if (/^M(SL|ST|SS|SP|VR|PK|CU|CD|CS|CB|RS|GL|LR|DP)\d/.test(c)) return 'MK-DAO';
   if (/^MTH/.test(c)) return 'MK-MOC-BE'; if (/^(AZ|DS)\d|^SR-1/.test(c)) return 'NG-MANIPLER'; if (/^\d{4}/.test(c)) return 'MK-CHI';
   const n = fold(name); if (/chi|suture|nylon|polypro|pga|silk|polyester/.test(n)) return 'MK-CHI'; if (/ghim|stapler|dinh da/.test(n)) return 'NG-MANIPLER';
   if (/forcep|kim vi phau|kep vi phau/.test(n)) return 'MK-KEP'; if (/hook|mo vung be/.test(n)) return 'MK-MOC-BE'; return 'MK-DAO'; };
-const grpOfTag = s => { const m = /\b(MK-DAO|MK-CHI|NG-MANIPLER|MK-KEP|MK-MOC-BE)\b/.exec(String(s || '')); return m ? m[1] : ''; };
+const grpOfTag = s => { const m = /\b(MK-DAO|MK-CHI|NG-MANIPLER|MK-KEP|MK-MOC-BE|NK-TRAM-TAY|NK-TRAM-MAY|NK-TRAM-BIT|NK-MUI-KHOAN|NK-CHI|NK-COMPOSITE|NK-KEO-DAN|NK-TAY-TRANG)\b/.exec(String(s || '')); return m ? m[1] : ''; };
 const grpOfName = s => { const t = fold(s); return /dao/.test(t) ? 'MK-DAO' : /chi khau/.test(t) && !/nha khoa/.test(t) ? 'MK-CHI' : /dinh da|ghim|manipler/.test(t) ? 'NG-MANIPLER' : /kep vi phau|kim vi phau|forcep/.test(t) ? 'MK-KEP' : /mo vung be|hook/.test(t) ? 'MK-MOC-BE' : ''; };
 const PACK = { 'MK-DAO': 6, 'MK-CHI': 12, 'NG-MANIPLER': 6 };
-const pcs = (qty, unit, g) => /hop|box|vi\b/.test(fold(unit)) && PACK[g] ? [qty * PACK[g], 'hộp × ' + PACK[g]] : [qty, ''];
+const pcs = (qty, unit, g, text) => {
+  if (isNK(g)) {   // nha khoa: quy đổi vỉ / hộp ⇒ cái theo hồ sơ hoặc catalogue (cùng hàm máy chủ wtpPcs_); không quy đổi được ⇒ giữ SL gốc, ghi rõ
+    const l2 = G.wtpL2_(g, text || ''), r = l2 ? G.wtpPcs_(qty, unit, text || '', l2) : { pcs: 0 };
+    return r.pcs ? [r.pcs, r.how === 'cái' ? '' : r.how] : [qty, qty ? 'chưa quy đổi (' + String(unit || '').toLowerCase() + ')' : ''];
+  }
+  return /hop|box|vi\b/.test(fold(unit)) && PACK[g] ? [qty * PACK[g], 'hộp × ' + PACK[g]] : [qty, '']; };
 /* lọc chặt dao / chỉ khâu nhãn khoa (cùng hàm máy chủ) — dòng bị loại ghi vào tab "Dòng loại khỏi kho" */
 const DROPS = [], DROPN = {}, DROPSEEN = new Set();
 function keep(g, name, buyer, cfg, price, qty, src, b, date) {
@@ -119,7 +131,7 @@ function keep(g, name, buyer, cfg, price, qty, src, b, date) {
   if (!why) return true;
   const dk = [g, b, name, qty, price].join('|'); if (DROPSEEN.has(dk)) return false; DROPSEEN.add(dk);   // cùng dòng ở lịch sử + bot tải ⇒ ghi 1 lần
   const k = g + '|' + why; DROPN[k] = DROPN[k] || { n: 0, q: 0 }; DROPN[k].n++; DROPN[k].q += qty || 0;
-  DROPS.push([GRP[g], why, String(name || '').slice(0, 200), String(buyer || '').slice(0, 150), qty || '', price || '', b || '', date || '', src]);
+  DROPS.push([SPEC(g), GRP[g], why, String(name || '').slice(0, 200), String(buyer || '').slice(0, 150), qty || '', price || '', b || '', date || '', src]);
   return false;
 }
 /* tên gói vật tư (KHLCNT / TBMT chưa có danh mục) — cùng bộ lọc tải tự động WTB.VT (tools/msc/knife-extra.json) */
@@ -135,7 +147,9 @@ function isVt(name) {
 const PRICE = {}; (G.FA_PRICE_ROWS || []).forEach(r => { PRICE[String(r[0]).toUpperCase()] = { kind: r[1], per: +r[4] }; });
 const chiPrices = Object.values(PRICE).filter(x => x.kind === 'chi').map(x => x.per).sort((a, b) => a - b);
 const CHI_MED = chiPrices.length ? chiPrices[Math.floor(chiPrices.length / 2)] : 0;
+let WTPT = { rows: {} };   // bảng giá TB MMH → NPP theo nhóm Mani cấp 2 (USD / cái) — botBook op=price
 function priceOf(g, code, name) {
+  if (isNK(g)) { const l2 = G.wtpL2_(g, [name, code].join(' ')), u = l2 ? G.wtpPrice_(WTPT, l2) : null; return u ? [u.usd * RATE, 'giá TB MMH → NPP nhóm ' + l2] : [0, 'chưa có giá']; }
   const c = String(code || '').toUpperCase().replace(/\s+/g, '');
   for (const k of [c, c.replace(/[A-Z]+$/, '')]) if (k && PRICE[k]) return [PRICE[k].per, 'theo mã ' + k];
   const pre = Object.keys(PRICE).find(k => c && k.startsWith(c.slice(0, 6)) && c.length >= 5); if (pre) return [PRICE[pre].per, 'mã gần nhất ' + pre];
@@ -151,16 +165,20 @@ function priceOf(g, code, name) {
 const N_PROV = ['Hà Nội', 'Bắc Ninh', 'Quảng Ninh', 'Hải Phòng', 'Hưng Yên', 'Ninh Bình', 'Cao Bằng', 'Tuyên Quang', 'Lào Cai', 'Thái Nguyên', 'Lạng Sơn', 'Phú Thọ', 'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế'];
 const QNAM = /\b(quang nam|tam ky|hoi an|dien ban|duy xuyen|que son|thang binh|nui thanh|phu ninh|dai loc|nong son|hiep duc|tien phuoc|tra my|phuoc son|nam giang|dong giang|tay giang|chu lai)\b/;
 const REGION = p => !p ? '' : N_PROV.slice(0, 15).includes(p) ? 'Miền Bắc' : ['Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế', 'Đà Nẵng', 'Quảng Ngãi', 'Gia Lai', 'Đắk Lắk', 'Khánh Hòa', 'Lâm Đồng'].includes(p) ? 'Miền Trung' : 'Miền Nam';
-const picOf = (p, txt, g) => { if (!p) return ''; if (p === 'Đà Nẵng') return QNAM.test(' ' + fold(txt) + ' ') ? 'Khang' : (g === 'NG-MANIPLER' ? 'Khang' : 'Viet Ha'); return N_PROV.includes(p) ? 'Viet Ha' : 'Khang'; };
+const picOf = (p, txt, g) => { if (!p) return ''; if (isNK(g)) { const r = REGION(p); return r === 'Miền Bắc' ? 'Viet' : r === 'Miền Trung' ? 'Vinh' : 'Phuong'; } if (p === 'Đà Nẵng') return QNAM.test(' ' + fold(txt) + ' ') ? 'Khang' : (g === 'NG-MANIPLER' ? 'Khang' : 'Viet Ha'); return N_PROV.includes(p) ? 'Viet Ha' : 'Khang'; };
 
 /* ══════════ 1. ĐỌC NGUỒN ══════════ */
 if (!KEY) { console.log('Thiếu WT_BOT_KEY'); process.exit(1); }
 const RAW = 'https://raw.githubusercontent.com/ManiMedicalHanoi/Tender-Result/main/processed/KQTT/';
 const hist = [];
-for (const f of ['KQTT_Nhan_khoa.csv', 'KQTT_Ngoai_khoa_Manipler.csv']) { const t = await (await fetch(RAW + encodeURI(f))).text(); hist.push(...csv(t)); }
+for (const f of ['KQTT_Nhan_khoa.csv', 'KQTT_Ngoai_khoa_Manipler.csv', 'KQTT_Nha_khoa.csv']) { const t = await (await fetch(RAW + encodeURI(f))).text(); hist.push(...csv(t)); }
 log('KQTT lịch sử:', hist.length, 'dòng');
-const hhPages = await pages(off => post({ action: 'botSheetRead', tab: 'SP liên quan · Ngoại khoa & Nhãn khoa', cols: '[]', off, n: 8000, re: 'MK-|NG-MANIPLER' }));
-const hhHead = hhPages[0].head || [], hh = hhPages.flatMap(p => p.rows || []).map(r => Object.fromEntries(hhHead.map((h, i) => [h, r[i]]))).filter(r => grpOfTag(r['Cùng nhóm SP MMH (khớp quy tắc)']));
+const hh = [];
+for (const tab of ['SP liên quan · Ngoại khoa & Nhãn khoa', 'SP liên quan · Nha khoa']) {
+  const hp = await pages(off => post({ action: 'botSheetRead', tab, cols: '[]', off, n: 8000, re: 'MK-|NG-MANIPLER|NK-' })), hd = hp[0].head || [];
+  hh.push(...hp.flatMap(p => p.rows || []).map(r => Object.fromEntries(hd.map((h, i) => [h, r[i]]))).filter(r => grpOfTag(r['Cùng nhóm SP MMH (khớp quy tắc)'])));
+}
+try { const pt = await post({ action: 'botBook', op: 'price' }); (pt.rows || []).forEach(r => { WTPT.rows[r[0]] = { seg: r[1], name: r[2], p: { fy67: +r[3] || 0, fy68b: +r[4] || 0, fy68f: +r[5] || 0 } }; }); log('Bảng giá TB nhóm:', Object.keys(WTPT.rows).length); } catch (e) { log('bảng giá lỗi', e.message); }
 log('Kết quả bot tải (khớp quy tắc):', hh.length);
 const pk = (await pages(off => post({ action: 'botMarket', op: 'pkgs', off, n: 4000 }))).flatMap(p => p.rows || []);
 log('GÓI TÌM THẤY:', pk.length);
@@ -217,7 +235,7 @@ for (const r of hist) {
   const g = r['nhom_sp_mmh']; if (!GRP[g]) continue;
   const b = bare(r['Mã TBMT']) || ('H|' + r['khoa_dong']), name = String(r['Tên CĐT']).trim(), p0 = prov34(r['Địa điểm']) || prov34(name);
   const date = iso(r['Ngày ban hành quyết định']) || iso(r['Ngày đăng tải KQLCNT']);
-  const [q, conv] = pcs(num(r['Khối lượng']), r['Đơn vị tính'], g);
+  const [q, conv] = pcs(num(r['Khối lượng']), r['Đơn vị tính'], g, [r['Tên thiết bị, vật tư y tế'], r['Ký mã hiệu'], r['Cấu hình, tính năng kỹ thuật cơ bản']].join(' '));
   if (!keep(g, r['Tên thiết bị, vật tư y tế'], name, r['Cấu hình, tính năng kỹ thuật cơ bản'], num(r['Đơn giá trúng thầu']), q, SRC.H, b, date)) continue;
   const [id, how] = resolve(b, name, p0, 'KQTT lịch sử', date, r['Địa điểm']);
   const p = pkg(b, { id, how, name, prov: p0, date, txt: r['Địa điểm'] }); p.srcs.add(SRC.H); p.srcMsc = true;
@@ -230,12 +248,12 @@ const histB = new Set(Object.keys(PK));
 for (const r of hh) {
   const g = grpOfTag(r['Cùng nhóm SP MMH (khớp quy tắc)']), b = bare(r['Số TBMT']); if (!b || !GRP[g] || histB.has(b)) continue;
   const I = PKI[b] || {}, name = String(r['Chủ đầu tư']).trim(), p0 = prov34(r['Tỉnh thành']) || prov34(name), date = I.approve || I.kqDate || '';
-  const [q, conv] = pcs(num(r['Khối lượng']), r['Đơn vị tính'], g);
+  const [q, conv] = pcs(num(r['Khối lượng']), r['Đơn vị tính'], g, [r['Danh mục hàng hóa'], r['Ký mã hiệu'], r['Cấu hình, tính năng kỹ thuật cơ bản']].join(' '));
   if (!keep(g, r['Danh mục hàng hóa'], name, r['Cấu hình, tính năng kỹ thuật cơ bản'], num(r['Đơn giá trúng thầu']), q, SRC.BOT, b, date)) continue;
   const [id, how] = resolve(b, name, p0, 'Bot tải muasamcong', date, '');
   const p = pkg(b, { id, how, name, prov: p0, date, txt: '' }); p.srcs.add(SRC.BOT); p.srcMsc = true;
   const brand = r['Hãng sản xuất'] || r['Nhãn hiệu'];
-  p.items.push({ src: SRC.BOT, g, name: r['Danh mục hàng hóa'], code: r['Ký mã hiệu'], brand, mani: !!String(r['Hãng MANI?'] || '').trim() || isMani(r['Hãng sản xuất'], r['Nhãn hiệu']) || (!brand && !!nppOf(r['Nhà thầu trúng thầu'])),
+  p.items.push({ src: SRC.BOT, g, name: r['Danh mục hàng hóa'], code: r['Ký mã hiệu'], brand, mani: !!String(r['Hãng MANI?'] || '').trim() || isMani(r['Hãng sản xuất'], r['Nhãn hiệu']) || (isNK(g) && /\bmmg\b|mani medical germany/.test(fold([r['Hãng sản xuất'], r['Nhãn hiệu']].join(' ')))) || (!brand && !!nppOf(r['Nhà thầu trúng thầu'])),
     winner: r['Nhà thầu trúng thầu'], unit: r['Đơn vị tính'], qty: q, conv, price: num(r['Đơn giá trúng thầu']), method: '', bidders: '' });
 }
 // c) KQTT dao "Data xử lý" (nhập tay) — chỉ gói muasamcong chưa có; gói đã có ⇒ chỉ lấy thời gian thực hiện
@@ -273,8 +291,8 @@ for (const { p, npp, g, res, r } of NPPF) {
 for (const b of Object.keys(PK)) { const I = PKI[b]; if (!I) continue; setDur(PK[b], I.dur || 0, 'Trang gói muasamcong'); if (!PK[b].date && I.approve) PK[b].date = I.approve; }
 // e) Thông tin thầu MANI ②: NPP của MMH có tên trong BIÊN BẢN MỞ THẦU / DANH SÁCH NHÀ THẦU (nguồn chính về tham dự) — gói chưa có trong kho ⇒ thêm (đang chờ kết quả)
 for (const r of NPPBK) {
-  const b = bare(r['Số TBMT']), npp = nppOf(r['NPP của MMH']); if (!b || !npp || !/Nhãn|Ngoại/.test(String(r['Chuyên khoa']))) continue;
-  const g = grpOfName(r['Nhóm sản phẩm MMH']) || grpOfName(r['Mặt hàng nhóm SP MMH trong phần']); if (!GRP[g]) continue;
+  const b = bare(r['Số TBMT']), npp = nppOf(r['NPP của MMH']); if (!b || !npp || !SPEC_RE.test(String(r['Chuyên khoa']))) continue;
+  const g = grpOfTag(r['Nhóm sản phẩm MMH']) || grpOfName(r['Nhóm sản phẩm MMH']) || grpOfName(r['Mặt hàng nhóm SP MMH trong phần']); if (!GRP[g]) continue;
   const kqt = String(r['Kết quả'] || '');
   const res = /^win$|trúng/i.test(kqt) && !/không/i.test(kqt) ? 'Win' : /^fail$|trượt|không trúng|loại/i.test(kqt) ? 'Fail' : 'Pending';
   let p = PK[b];
@@ -296,7 +314,7 @@ log('Gói:', Object.keys(PK).length, '· có hiệu lực thật:', Object.value
 /* đang mời thầu (Thông tin thầu MANI ④ — HSMT đã đọc, Claude xác nhận) */
 const OPENBY = {};
 for (const r of OPEN) {
-  if (!/Nhãn|Ngoại/.test(String(r['Chuyên khoa']))) continue;
+  if (!SPEC_RE.test(String(r['Chuyên khoa']))) continue;
   const g = grpOfTag(r['Nhóm sản phẩm MMH']) || grpOfName(r['Nhóm sản phẩm MMH']); if (!GRP[g]) continue;
   const p0 = prov34(r['Tỉnh thành']);
   const [id] = resolve(r['Số TBMT'], r['Chủ đầu tư'], p0, 'Thông tin thầu MANI', iso(r['Ngày đăng TBMT']), '');
@@ -319,9 +337,17 @@ const PLAN_NO = /xét nghiệm|thuốc|doanh cụ|nội thất|lắp đặt|sử
 const PLAN_EQ = /kính hiển vi|máy|tay cầm|cassette|hệ thống|thủy tinh thể|thuỷ tinh thể|(?<![\p{L}])iol(?![\p{L}])|siêu âm|hàn mạch|plasma|điện|vít|(?<![\p{L}])neo(?![\p{L}])|nội khí quản|khâu nối|băng ghim|nội soi|laser|dịch nhầy|chất nhầy|chất nhuộm/iu;
 const PLAN_CON = /vật tư|tiêu hao|dụng cụ|vtyt|vtth|phẫu thuật|(?<![\p{L}])dao(?![\p{L}])|chỉ khâu/iu;
 const PLAN_G = { 'MK-DAO': /(?<![\p{L}])dao(?![\p{L}])(?! động)/iu, 'MK-CHI': /chỉ khâu|chỉ phẫu thuật|(?<![\p{L}])khâu(?![\p{L}])/iu, 'NG-MANIPLER': /ghim (khâu )?da|đính da|bấm da|stapler da|skin stapler/iu,
-  'MK-KEP': /kẹp|kìm|panh|forcep/iu, 'MK-MOC-BE': /móc|trabecul/iu };
+  'MK-KEP': /kẹp|kìm|panh|forcep/iu, 'MK-MOC-BE': /móc|trabecul/iu,
+  'NK-TRAM-TAY': /trâm|file|nội nha/iu, 'NK-TRAM-MAY': /trâm máy|niti|nội nha/iu, 'NK-TRAM-BIT': /trám bít|gutta|côn giấy|nội nha/iu, 'NK-MUI-KHOAN': /mũi khoan|mũi mài|(?<![\p{L}])bur/iu,
+  'NK-CHI': /chỉ khâu|chỉ phẫu thuật/iu, 'NK-COMPOSITE': /composite|trám răng|vật liệu trám/iu, 'NK-KEO-DAN': /keo dán|bond|xoi mòn|etching/iu, 'NK-TAY-TRANG': /tẩy trắng/iu };
+const PLAN_DENT = /nha khoa|răng|(?<![\p{L}])rhm(?![\p{L}])|nội nha/iu;
 function planRel(name, g, eyeFac) {
-  const n = String(name || '').replace(/(bệnh viện|bv|trung tâm|viện)\s+mắt/giu, '');
+  const n = String(name || '').replace(/(bệnh viện|bv|trung tâm|viện)\s+(mắt|răng hàm mặt)/giu, '');
+  if (isNK(g)) {   // nha khoa: tên gói nói rõ sản phẩm, hoặc vật tư nha khoa / RHM (eyeFac = bệnh viện răng hàm mặt)
+    if (PLAN_NO.test(n)) return false;
+    const own = PLAN_G[g].test(n), eq = PLAN_EQ.test(n) && !/vật tư|tiêu hao/iu.test(n);
+    return (own && !eq) || (PLAN_DENT.test(n) && PLAN_CON.test(n) && !eq) || (eyeFac && PLAN_CON.test(n) && !eq && isVt(n));
+  }
   if (PLAN_NO.test(n)) return false;
   const eq = PLAN_EQ.test(n), vt = /vật tư|tiêu hao|vtyt|vtth/iu.test(n);
   const own = !!(PLAN_G[g] && PLAN_G[g].test(n)), other = Object.keys(PLAN_G).some(k => k !== g && PLAN_G[k].test(n));
@@ -352,7 +378,8 @@ const ownerType = n => { const t = ' ' + fold(n) + ' ';
   if (/ so y te | trung tam mua sam /.test(t)) return 'Sở Y tế · mua tập trung';
   if (/ cong ty | co phan | tnhh /.test(t)) return 'Tư nhân';
   if (/ quan y | quan doi | bien phong | cong an | hau can | quan khu /.test(t)) return 'Quân đội · Công an';
-  if (/ mat /.test(t) && !/ rang ham mat /.test(t)) return 'Bệnh viện / trung tâm mắt';
+  if (/ rang ham mat | nha khoa /.test(t)) return 'Bệnh viện răng hàm mặt · nha khoa';
+  if (/ mat /.test(t)) return 'Bệnh viện / trung tâm mắt';
   if (/ trung tam y te | ttyt /.test(t)) return 'Trung tâm y tế';
   if (/ trung uong | dai hoc | truong /.test(t)) return 'Bệnh viện trung ương · trường';
   if (/ benh vien /.test(t)) return 'Bệnh viện đa khoa · chuyên khoa';
@@ -388,7 +415,7 @@ for (const f of Object.values(FG)) {
   const lastDate = pks.reduce((m, p) => (p.date || '') > m ? p.date : m, '');
   const known = new Set(pks.map(p => p.b));
   // kế hoạch / TBMT mới SAU gói gần nhất, chỉ khi: tên gói nói rõ sản phẩm / chuyên khoa mắt, hoặc bệnh viện mắt + gói vật tư — gói "vật tư y tế" chung của bệnh viện đa khoa KHÔNG tính
-  const eyeFac = ownerType(showName(FAC[f.id]) || (pks[0] && pks[0].name) || '') === 'Bệnh viện / trung tâm mắt';
+  const oT = ownerType(showName(FAC[f.id]) || (pks[0] && pks[0].name) || ''), eyeFac = isNK(f.g) ? oT === 'Bệnh viện răng hàm mặt · nha khoa' : oT === 'Bệnh viện / trung tâm mắt';
   const sig = (PLANBY[f.id] || []).filter(x => x.date && x.date > (lastDate || '0') && !known.has(x.no) && !open.some(o => o.b === x.no) && planRel(x.name, f.g, eyeFac)).sort((a, b) => b.date < a.date ? -1 : 1);
   let st = 'E', why = '', prev = '';
   if (actMani.length) st = 'A';
@@ -481,40 +508,40 @@ for (const p of Object.values(PK)) {
 /* ══════════ 6. BẢNG ══════════ */
 const g2 = g => GRP[g] || g;
 const T = {};
-T.items = { head: ['Mã bệnh viện', 'Bệnh viện (tên mới nhất)', 'Tên trong nguồn', 'Tỉnh thành', 'Miền', 'PIC phụ trách', 'Nhóm sản phẩm', 'Số TBMT', 'Ngày phê duyệt / quyết định', 'Thời gian thực hiện (tháng)', 'Nguồn thời gian', 'Hiệu lực đến', 'Còn (tháng)',
+T.items = { head: ['Mã bệnh viện', 'Bệnh viện (tên mới nhất)', 'Tên trong nguồn', 'Tỉnh thành', 'Miền', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm', 'Số TBMT', 'Ngày phê duyệt / quyết định', 'Thời gian thực hiện (tháng)', 'Nguồn thời gian', 'Hiệu lực đến', 'Còn (tháng)',
   'Danh mục hàng hóa', 'Ký mã hiệu', 'Hãng', 'Hàng MANI?', 'Nhà thầu trúng', 'NPP của MMH', 'Đơn vị tính', 'Số lượng (cái / sợi)', 'Quy đổi', 'Đơn giá trúng (VND)', 'Doanh số MMH (USD, chỉ hàng MANI)', 'Nguồn số lượng', 'Cách nhận mã bệnh viện'], rows: [] };
 for (const p of Object.values(PK)) for (const it of p.items) {
   const nm = showName(FAC[p.id]) || p.name;
   const pr = it.mani ? priceOf(it.g, it.code, it.name)[0] : 0;
-  T.items.rows.push([p.id.startsWith('tên:') ? '' : p.id, nm, p.name, p.prov, REGION(p.prov), picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), g2(it.g), p.b.replace(/^[HKN]\|.*/, ''), p.date, p.dur || '', p.durSrc, p.end, p.end ? monthsLeft(p.end) : '',
+  T.items.rows.push([p.id.startsWith('tên:') ? '' : p.id, nm, p.name, p.prov, REGION(p.prov), picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), SPEC(it.g), g2(it.g), p.b.replace(/^[HKN]\|.*/, ''), p.date, p.dur || '', p.durSrc, p.end, p.end ? monthsLeft(p.end) : '',
     String(it.name || '').slice(0, 200), String(it.code || '').slice(0, 80), String(it.brand || '').slice(0, 80), it.mani ? 'MANI' : '', String(it.winner || '').slice(0, 120), nppOf(it.winner) || (it.fromNpp ? it.winner : ''), it.unit, it.qty, it.conv, it.price || '', pr ? usd(it.qty * pr) : '', it.src, p.how]);
 }
-T.items.rows.sort((a, b) => (b[8] || '') < (a[8] || '') ? -1 : 1);
-const FAC_HEAD = ['Thứ tự', 'Mức độ ưu tiên', 'Lý do ưu tiên', 'Nhóm khách hàng', 'Bệnh viện', 'Tỉnh thành', 'PIC phụ trách', 'Nhóm sản phẩm',
+T.items.rows.sort((a, b) => (b[9] || '') < (a[9] || '') ? -1 : 1);
+const FAC_HEAD = ['Thứ tự', 'Mức độ ưu tiên', 'Lý do ưu tiên', 'Nhóm khách hàng', 'Bệnh viện', 'Tỉnh thành', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm',
   'Nhu cầu ước tính / năm (cái · sợi)', 'Cách tính nhu cầu', 'Phần hãng khác đang giữ / năm (cơ hội tăng thêm)', 'Hiệu lực đến (sớm nhất)', 'Còn (tháng)', 'Hãng đang giữ (gói gần nhất)', 'Nhà thầu trúng (gói gần nhất)',
   'Hành động đề xuất', 'Sales đã cập nhật (bước · ngày · người)', 'Cần chú ý', 'Kế hoạch LCNT / TBMT mới (chưa rõ danh mục)', 'Doanh số MMH đang có (USD / năm)', 'Đối chiếu NPP (file NPP ⇄ biên bản ⇄ kết quả)',
   'Loại chủ đầu tư', 'Miền', 'Mã bệnh viện', 'Ghi chú nhóm', 'Ngày gói gần nhất', 'Số TBMT gần nhất', 'SL gói gần nhất', 'SL các gói đang hiệu lực (cộng dồn)', 'Trong đó MANI', 'SL trúng 12 tháng qua',
   'Thời gian thực hiện (tháng)', 'NPP MMH đã dự (lần)', 'Trúng', 'Trượt', 'Đang mời thầu', 'NPP đang dự (TBMT)', 'Số gói đã thấy', 'Ghi chú (bạn điền)', 'Mã nhóm', 'Khoá dòng'];
 T.fac = { head: FAC_HEAD, rows: [] };
 let rank = 0;
-for (const r of FROWS) T.fac.rows.push([++rank, r.pr, r.reason, ST[r.st], r.name, r.prov, r.pic, g2(r.g), r.need || '', r.needSrc, r.other || '', r.end, r.left, r.holder, r.winner.slice(0, 160),
+for (const r of FROWS) T.fac.rows.push([++rank, r.pr, r.reason, ST[r.st], r.name, r.prov, r.pic, SPEC(r.g), g2(r.g), r.need || '', r.needSrc, r.other || '', r.end, r.left, r.holder, r.winner.slice(0, 160),
   r.act, r.fu || 'Chưa có', r.flag, r.sig, r.revYear || '', r.chk, r.type, r.region, r.id.startsWith('tên:') ? '' : r.id, [r.why, r.prev ? 'trước đó: ' + r.prev : ''].filter(Boolean).join(' · '),
   r.last, r.lastB.replace(/^[HKN]\|.*/, ''), r.qLast, r.qAct || '', r.qMani || '', r.q12 || '', r.dur || '', r.bid || '', r.win || '', r.lose || '', r.open, r.pend, r.nPk, '', r.st, r.id + '|' + r.g]);
-T.rev = { head: ['Tháng', 'FY', 'Nhóm sản phẩm', 'Chắc chắn — hàng MANI đang cung cấp (USD)', 'Nếu trúng — NPP của MMH đang dự (USD)', 'Cơ hội — SL hãng khác hết hợp đồng (cái · sợi / tháng)'], rows: [] };
-for (let m = M0; m <= M1; m++) for (const g of Object.keys(GRP)) { const v = (REV[m] || {})[g]; if (!v) continue; T.rev.rows.push([ms(m), 'FY' + fyOf(m), g2(g), Math.round(v.sure), Math.round(v.bid), Math.round(v.oppQ)]); }
-T.top = { head: ['Tỉnh thành', 'Miền', 'PIC phụ trách', 'Nhóm sản phẩm', 'Số bệnh viện', 'SL trúng 12 tháng qua', 'Trong đó MANI (gói đang hiệu lực)', 'Đang cung cấp', 'Đang mời thầu / NPP đang dự',
+T.rev = { head: ['Tháng', 'FY', 'Chuyên khoa', 'Nhóm sản phẩm', 'Chắc chắn — hàng MANI đang cung cấp (USD)', 'Nếu trúng — NPP của MMH đang dự (USD)', 'Cơ hội — SL hãng khác hết hợp đồng (cái · sợi / tháng)'], rows: [] };
+for (let m = M0; m <= M1; m++) for (const g of Object.keys(GRP)) { const v = (REV[m] || {})[g]; if (!v) continue; T.rev.rows.push([ms(m), 'FY' + fyOf(m), SPEC(g), g2(g), Math.round(v.sure), Math.round(v.bid), Math.round(v.oppQ)]); }
+T.top = { head: ['Tỉnh thành', 'Miền', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm', 'Số bệnh viện', 'SL trúng 12 tháng qua', 'Trong đó MANI (gói đang hiệu lực)', 'Đang cung cấp', 'Đang mời thầu / NPP đang dự',
   'Có kế hoạch / TBMT mới', 'Trượt / không dự', 'Chưa ra thầu', 'Ưu tiên rất cao + cao (bệnh viện)', 'Nhu cầu / năm ở bệnh viện ưu tiên rất cao + cao (cái · sợi)'], rows: [] };
 const TP = {}; for (const r of FROWS) { const k = r.prov + '|' + r.g, x = TP[k] = TP[k] || { prov: r.prov, g: r.g, region: r.region, pic: r.pic, n: 0, q12: 0, qm: 0, A: 0, BM: 0, K: 0, CD: 0, E: 0, hi: 0, hiQ: 0 };
   x.n++; x.q12 += r.q12; x.qm += r.qMani; x[r.st === 'A' ? 'A' : r.st === 'B' || r.st === 'M' ? 'BM' : r.st === 'K' ? 'K' : r.st === 'E' ? 'E' : 'CD']++;
   if ((r.pr === PR.P1 || r.pr === PR.P2) && r.st !== 'A') { x.hi++; x.hiQ += r.other; } }
-Object.values(TP).sort((a, b) => b.hiQ - a.hiQ || b.q12 - a.q12).forEach(x => T.top.rows.push([x.prov || '(chưa rõ tỉnh)', x.region, x.pic, g2(x.g), x.n, x.q12, x.qm, x.A, x.BM, x.K, x.CD, x.E, x.hi, x.hiQ]));
+Object.values(TP).sort((a, b) => b.hiQ - a.hiQ || b.q12 - a.q12).forEach(x => T.top.rows.push([x.prov || '(chưa rõ tỉnh)', x.region, x.pic, SPEC(x.g), g2(x.g), x.n, x.q12, x.qm, x.A, x.BM, x.K, x.CD, x.E, x.hi, x.hiQ]));
 
 /* TỔNG QUAN: chỉ số × nhóm sản phẩm (đọc dọc) */
 const GS = Object.keys(GRP), y1 = addM(TODAY, -11).slice(0, 10);
-const OVH = ['Chỉ số'].concat(GS.map(g2), ['Cách tính']);
+const OVH = ['Chỉ số'].concat(GS.map(g => SPEC(g) + ' · ' + g2(g)), ['Cách tính']);
 const ov = [], sec = t => ov.push([t].concat(GS.map(() => ''), [''])), line = (t, f, note) => ov.push([t].concat(GS.map(g => f(g, FROWS.filter(r => r.g === g)))).concat([note || '']));
 const cnt = (F, f) => F.filter(f).length, sum = (F, k, f) => Math.round(F.filter(f || (() => true)).reduce((a, r) => a + (+r[k] || 0), 0));
-const fyRev = (g, k, fy) => Math.round(T.rev.rows.filter(r => r[1] === 'FY' + fy && r[2] === g2(g)).reduce((a, r) => a + r[k], 0));
+const fyRev = (g, k, fy) => Math.round(T.rev.rows.filter(r => r[1] === 'FY' + fy && r[3] === g2(g)).reduce((a, r) => a + r[k + 1], 0));
 const its12 = g => Object.values(PK).flatMap(p => p.date >= y1 ? p.items.filter(i => i.g === g && !i.fromNpp) : []);
 sec('A. THỊ TRƯỜNG 12 THÁNG QUA (kết quả trúng thầu muasamcong, mọi hãng)');
 line('Số bệnh viện có mua', (g, F) => cnt(F, r => r.q12 > 0), 'bệnh viện có kết quả trúng thầu nhóm SP này trong 12 tháng');
@@ -548,14 +575,14 @@ line('Bệnh viện có lệch giữa file NPP và biên bản / kết quả', (
 T.ov = { head: OVH, rows: ov };
 
 /* ĐỐI CHIẾU NPP */
-T.npp = { head: ['Số TBMT', 'Bệnh viện', 'Tỉnh thành', 'Nhóm sản phẩm', 'NPP', 'File thầu NPP ghi', 'Biên bản / DS nhà thầu ghi (Thông tin thầu MANI ②)', 'Nhà thầu trúng theo muasamcong', 'Hãng trúng', 'Mã MANI NPP ghi', 'Lý do không đáp ứng', 'Kết luận', 'Ngày'], rows: [] };
+T.npp = { head: ['Số TBMT', 'Bệnh viện', 'Tỉnh thành', 'Chuyên khoa', 'Nhóm sản phẩm', 'NPP', 'File thầu NPP ghi', 'Biên bản / DS nhà thầu ghi (Thông tin thầu MANI ②)', 'Nhà thầu trúng theo muasamcong', 'Hãng trúng', 'Mã MANI NPP ghi', 'Lý do không đáp ứng', 'Kết luận', 'Ngày'], rows: [] };
 for (const p of Object.values(PK)) for (const [n, e] of Object.entries(p.npp)) for (const g of e.g) {
   if (!GRP[g]) continue; const its = p.items.filter(i => i.g === g && !i.fromNpp);
-  T.npp.rows.push([p.b.replace(/^[HKN]\|.*/, ''), showName(FAC[p.id]) || p.name, p.prov, g2(g), n, e.file || '—', e.bb || '—', [...new Set(its.map(i => i.winner).filter(Boolean))].join(', ').slice(0, 200),
+  T.npp.rows.push([p.b.replace(/^[HKN]\|.*/, ''), showName(FAC[p.id]) || p.name, p.prov, SPEC(g), g2(g), n, e.file || '—', e.bb || '—', [...new Set(its.map(i => i.winner).filter(Boolean))].join(', ').slice(0, 200),
     [...new Set(its.map(i => i.mani ? 'MANI' : i.brand).filter(Boolean))].join(', ').slice(0, 120), [...e.codes].join(', ').slice(0, 200), e.why, nppCheck(p, g, n, e), p.date || (PKI[p.b] || {}).tbDate || '']);
 }
-T.npp.rows.sort((a, b) => (/^Lệch/.test(b[11]) ? 1 : 0) - (/^Lệch/.test(a[11]) ? 1 : 0) || ((b[12] || '') < (a[12] || '') ? -1 : 1));
-T.drop = { head: ['Nhóm sản phẩm', 'Lý do loại', 'Tên hàng', 'Chủ đầu tư', 'Số lượng', 'Đơn giá (VND)', 'Số TBMT', 'Ngày', 'Nguồn'], rows: DROPS.sort((a, b) => (b[7] || '') < (a[7] || '') ? -1 : 1) };
+T.npp.rows.sort((a, b) => (/^Lệch/.test(b[12]) ? 1 : 0) - (/^Lệch/.test(a[12]) ? 1 : 0) || ((b[13] || '') < (a[13] || '') ? -1 : 1));
+T.drop = { head: ['Chuyên khoa', 'Nhóm sản phẩm', 'Lý do loại', 'Tên hàng', 'Chủ đầu tư', 'Số lượng', 'Đơn giá (VND)', 'Số TBMT', 'Ngày', 'Nguồn'], rows: DROPS.sort((a, b) => (b[8] || '') < (a[8] || '') ? -1 : 1) };
 T.ids = { head: ['Mã bệnh viện (muasamcong)', 'Tên mới nhất', 'Tỉnh thành', 'Số cách viết', 'Các cách viết · nguồn', 'Mã khách CRM Surgical', 'Tên trong CRM', 'PIC CRM'], rows: [] };
 const crmBy = {}; for (const c of crm) { const p0 = prov34(c.province); const s = byKey[nkey(c.name) + '|' + p0] || nameOnly[nkey(c.name)]; if (s && s.size === 1) { const id = [...s][0]; (crmBy[id] = crmBy[id] || []).push(c); } }
 for (const F of Object.values(FAC)) {
@@ -566,7 +593,7 @@ T.ids.rows.sort((a, b) => b[3] - a[3]);
 const srcCount = {}; for (const p of Object.values(PK)) for (const it of p.items) { const s = srcCount[it.src] = srcCount[it.src] || { n: 0, pk: new Set() }; s.n++; s.pk.add(p.b); }
 T.info = { head: ['Mục', 'Nội dung'], rows: [
   ['Cập nhật', 'Dựng lại tự động 2 lần / ngày (03:17 và 12:47, GitHub ▸ Thị trường thầu — dựng kho). Lần này: ' + new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' · ngày tính hiệu lực: ' + vn(TODAY)],
-  ['Phạm vi', 'Cả nước, mọi hãng: dao NHÃN KHOA, chỉ khâu NHÃN KHOA, ghim da (kìm đính da), kìm vi phẫu, móc mở vùng bè. Lưỡi dao mổ thường (số 10–24, < 10.000 đ), dao điện, chỉ khâu thường (không có dấu hiệu mắt: cỡ ≥ 8-0, kim spatula, bệnh viện mắt mua, tên có "mắt / giác mạc / kết mạc…"), catgut, chỉ van tim KHÔNG tính — xem tab "Dòng loại khỏi kho".'],
+  ['Phạm vi', 'Cả nước, mọi hãng, 3 chuyên khoa. NHA KHOA: trâm nội nha cầm tay · trâm máy · dụng cụ trám bít ống tủy · mũi khoan · chỉ khâu nha khoa · composite · keo dán · tẩy trắng (nhóm theo bộ quy tắc sản phẩm MMH; vỉ / hộp quy ra cái theo hồ sơ hoặc catalogue MANI, không quy đổi được ⇒ giữ SL gốc, ghi ở cột "Quy đổi"). NHÃN KHOA + NGOẠI KHOA: dao NHÃN KHOA, chỉ khâu NHÃN KHOA, ghim da (kìm đính da), kìm vi phẫu, móc mở vùng bè. Lưỡi dao mổ thường (số 10–24, < 10.000 đ), dao điện, chỉ khâu thường (không có dấu hiệu mắt: cỡ ≥ 8-0, kim spatula, bệnh viện mắt mua, tên có "mắt / giác mạc / kết mạc…"), catgut, chỉ van tim KHÔNG tính — xem tab "Dòng loại khỏi kho".'],
   ['Số lượng lấy từ đâu', 'CHỈ từ kết quả trúng thầu muasamcong: ' + Object.entries(srcCount).map(([k, v]) => k + ' ' + v.n.toLocaleString('vi-VN') + ' dòng / ' + v.pk.size.toLocaleString('vi-VN') + ' gói').join(' · ') + '. File thầu NPP chỉ dùng số lượng khi gói chưa có kết quả muasamcong. Theo dõi thầu / Follow up by Account của Sales KHÔNG dùng cho số liệu.'],
   ['NPP dự / trúng', 'Biên bản mở thầu + danh sách nhà thầu đã tải (Thông tin thầu MANI ②, từ 09/2026) là nguồn chính; file thầu Hùng Vĩ / iCare bổ sung. Hai nguồn khác nhau ⇒ tab "Đối chiếu NPP" ghi "Lệch".'],
   ['Mã bệnh viện', 'Mã định danh chủ đầu tư trên muasamcong (vn + mã số thuế), không đổi khi đổi tên. Gói không nối được mã ⇒ để trống (nhận theo tên + tỉnh). Tab "Mã bệnh viện" liệt kê mọi cách viết của cùng 1 bệnh viện.'],
@@ -574,7 +601,7 @@ T.info = { head: ['Mục', 'Nội dung'], rows: [
   ['Nhóm khách hàng', Object.entries(ST).map(([k, v]) => v).join(' · ') + '. Bệnh viện còn hợp đồng mà ra thêm gói cùng sản phẩm ⇒ cộng SL, vẫn "Đang cung cấp".'],
   ['Mức độ ưu tiên', '1 Rất cao: đang mời thầu, có kế hoạch LCNT / TBMT mới, hợp đồng đã hết hoặc còn ≤ 3 tháng · 2 Cao: còn 3–6 tháng · 3 Trung bình: 6–12 tháng · 4 Thấp: > 12 tháng · 5 Chờ kết quả (NPP đang dự) · 6 Cần xác minh hiệu lực. Cùng mức ⇒ nhu cầu / năm lớn trước. Cột "Lý do ưu tiên" ghi rõ căn cứ.'],
   ['Nhu cầu / cơ hội', 'Tính bằng SỐ LƯỢNG (cái · sợi / năm): SL hợp đồng đang chạy quy về 12 tháng (hợp đồng ngắn hơn 12 tháng giữ nguyên SL, không nhân lên); không có thì gói gần nhất, SL trúng 12 tháng qua, SL gói gần nhất. "Phần hãng khác đang giữ" = nhu cầu trừ phần MANI. Không quy ra tiền vì chưa biết mặt hàng tương ứng mã MANI nào.'],
-  ['Doanh số (USD)', 'Chỉ cho hàng MANI đang cung cấp (chắc chắn) và gói NPP của MMH đang dự (nếu trúng): SL × giá MANI → NPP theo mã (bảng giá đại lý), tỷ giá cố định 26.000 VND / USD.'],
+  ['Doanh số (USD)', 'Chỉ cho hàng MANI / MMG đang cung cấp (chắc chắn) và gói NPP của MMH đang dự (nếu trúng): Nhãn / Ngoại khoa = SL × giá MANI → NPP theo mã (bảng giá đại lý); Nha khoa = SL (cái) × giá bán trung bình MMH → NPP theo nhóm sản phẩm (file 5Y Sales Plan). Tỷ giá cố định 26.000 VND / USD.'],
   ['Báo trước', 'Bệnh viện có nhu cầu (đã từng mua nhóm SP) vừa có kế hoạch LCNT / TBMT vật tư y tế mới (mọi gói Báo Đấu Thầu, kể cả bot chưa tải) ⇒ nhóm "Có kế hoạch LCNT / TBMT mới", ưu tiên Rất cao, báo PIC qua email sáng (mmh.notify). Đổi nhóm khách hàng (vd. NPP trúng / trượt, mời thầu mới) cũng được báo.'],
   ['Hành động đề xuất', 'Theo nhóm khách hàng × mức độ ưu tiên × loại chủ đầu tư. Cột "Cần chú ý" = ưu tiên Rất cao / Cao mà Sales chưa cập nhật Theo dõi thầu trong 30 ngày.'],
   ['Không sửa tay', 'Các tab tự dựng lại. Cột "Ghi chú (bạn điền)" ở tab Bệnh viện × sản phẩm được giữ theo khoá dòng.']] };
@@ -588,7 +615,8 @@ if (MODE === 'run') {
 const NOTE = [], since = addD(TODAY, -10), MOVE = { A: 'MANI trúng / đang cung cấp', M: 'có gói mời thầu', B: 'NPP của MMH đang dự thầu', C: 'NPP của MMH trượt', D: 'NPP của MMH không dự gói mới', E: 'hợp đồng đã hết' };
 for (const r of FROWS) {
   const url = MAP + '?pv=' + encodeURIComponent(r.prov || '');
-  const base = r.name + ' · ' + g2(r.g) + (r.need ? ' · nhu cầu ~' + r.need.toLocaleString('vi-VN') + ' ' + UNIT[r.g] + ' / năm' : '');
+    if (isNK(r.g) && !process.env.MARKET_NOTE_NK) continue;   // Nha khoa: chưa báo trước / đổi nhóm qua email sáng (bật khi người dùng đồng ý: MARKET_NOTE_NK=1)
+  const base = r.name + ' · ' + g2(r.g) + (r.need ? ' · nhu cầu ~' + r.need.toLocaleString('vi-VN') + ' ' + UNITOF(r.g) + ' / năm' : '');
   if (r.sig0 && r.sig0.date >= since)
     NOTE.push({ key: 'early|' + r.sig0.no + '|' + r.id + '|' + r.g, pic: r.pic, kind: 'early', title: '[Báo trước] ' + r.name + ' có ' + (r.sig0.type === 'khmt' ? 'kế hoạch LCNT' : 'TBMT') + ' mới — ' + g2(r.g),
       text: base + '\n' + (r.sig0.type === 'khmt' ? 'Kế hoạch LCNT ' : 'TBMT ') + r.sig0.no + ' ngày ' + vn(r.sig0.date) + ': ' + String(r.sig0.name).slice(0, 200) + (r.sig0.price ? ' · giá ' + Math.round(r.sig0.price / 1e6).toLocaleString('vi-VN') + ' tr đ' : '') +
@@ -603,8 +631,8 @@ log('Báo trước / đổi nhóm:', NOTE.length, oldSt ? '' : '(lượt đầu 
 const SUMMARY = { today: TODAY, items: T.items.rows.length, fac: T.fac.rows.length, ids: T.ids.rows.length, ov: T.ov.rows, drop: DROPN, st: FROWS.reduce((m, r) => (m[r.st] = (m[r.st] || 0) + 1, m), {}),
   pr: FROWS.reduce((m, r) => (m[r.pr] = (m[r.pr] || 0) + 1, m), {}), durKnown: Object.values(PK).filter(p => p.dur).length, pk: Object.keys(PK).length, noId: Object.values(PK).filter(p => p.id.startsWith('tên:')).length,
   multiName: T.ids.rows.filter(r => r[3] > 1).length, src: Object.fromEntries(Object.entries(srcCount).map(([k, v]) => [k, [v.n, v.pk.size]])), plan: plan.length, notes: NOTE.length,
-  nppCheck: T.npp.rows.reduce((m, r) => { const k = r[11].split(/[(:]/)[0].trim(); m[k] = (m[k] || 0) + 1; return m; }, {}),
-  revFY: Object.fromEntries([FY_NOW - 1, FY_NOW, FY_NOW + 1].map(fy => ['FY' + fy, T.rev.rows.filter(r => r[1] === 'FY' + fy).reduce((a, r) => [a[0] + r[3], a[1] + r[4], a[2] + r[5]], [0, 0, 0])])) };
+  nppCheck: T.npp.rows.reduce((m, r) => { const k = r[12].split(/[(:]/)[0].trim(); m[k] = (m[k] || 0) + 1; return m; }, {}),
+  revFY: Object.fromEntries([FY_NOW - 1, FY_NOW, FY_NOW + 1].map(fy => ['FY' + fy, T.rev.rows.filter(r => r[1] === 'FY' + fy).reduce((a, r) => [a[0] + r[4], a[1] + r[5], a[2] + r[6]], [0, 0, 0])])) };
 console.log(JSON.stringify(SUMMARY, null, 1));
 fs.writeFileSync('work/market-summary.json', JSON.stringify(SUMMARY, null, 1));
 fs.writeFileSync('work/market-top.json', JSON.stringify({ fac: T.fac.rows.slice(0, 300), top: T.top.rows.slice(0, 80), npp: T.npp.rows.slice(0, 200), drop: T.drop.rows.slice(0, 300), notes: NOTE.slice(0, 60) }));
@@ -617,12 +645,12 @@ if (MODE === 'run') {
     'Cách đọc': [T.info, { widths: [170, 1000] }],
     'Tổng quan thị trường': [T.ov, { freezeCols: 1, fmt: GS.map((g, i) => [i + 2, '#,##0']), widths: [420].concat(GS.map(() => 130), [480]) }],
     'Bệnh viện × sản phẩm': [T.fac, { freezeCols: 5, fmt: fmtN(T.fac, ['Nhu cầu ước tính / năm (cái · sợi)', 'Phần hãng khác đang giữ / năm (cơ hội tăng thêm)', 'Doanh số MMH đang có (USD / năm)', 'SL gói gần nhất', 'SL các gói đang hiệu lực (cộng dồn)', 'Trong đó MANI', 'SL trúng 12 tháng qua']),
-      widths: [50, 120, 260, 220, 260, 110, 80, 140, 110, 150, 120, 95, 70, 150, 180, 380, 200, 180, 300, 110, 260] }],
-    'Doanh số theo tháng': [T.rev, { fmt: [[4, '#,##0'], [5, '#,##0'], [6, '#,##0']] }],
-    'Top địa bàn': [T.top, { fmt: [[6, '#,##0'], [7, '#,##0'], [14, '#,##0']] }],
-    'Đối chiếu NPP': [T.npp, { widths: [120, 240, 110, 140, 80, 110, 160, 220, 140, 160, 220, 340, 95] }],
+      widths: [50, 120, 260, 220, 260, 110, 80, 95, 160, 110, 150, 120, 95, 70, 150, 180, 380, 200, 180, 300, 110, 260] }],
+    'Doanh số theo tháng': [T.rev, { fmt: [[5, '#,##0'], [6, '#,##0'], [7, '#,##0']] }],
+    'Top địa bàn': [T.top, { fmt: [[7, '#,##0'], [8, '#,##0'], [15, '#,##0']] }],
+    'Đối chiếu NPP': [T.npp, { widths: [120, 240, 110, 95, 140, 80, 110, 160, 220, 140, 160, 220, 340, 95] }],
     'Mặt hàng': [T.items, { freezeCols: 2, fmt: fmtN(T.items, ['Số lượng (cái / sợi)', 'Đơn giá trúng (VND)', 'Doanh số MMH (USD, chỉ hàng MANI)']) }],
-    'Dòng loại khỏi kho': [T.drop, { widths: [140, 260, 360, 240, 90, 100, 120, 95, 220], fmt: [[5, '#,##0'], [6, '#,##0']] }],
+    'Dòng loại khỏi kho': [T.drop, { widths: [95, 140, 260, 360, 240, 90, 100, 120, 95, 220], fmt: [[6, '#,##0'], [7, '#,##0']] }],
     'Mã bệnh viện': [T.ids, {}] };
   for (const [tab, [t, o]] of Object.entries(W)) {
     const CH = 3000; let part = 0;
