@@ -14,6 +14,7 @@
      botMarket {op:'read', book, tab, off, n}                 — đọc 1 tab của file kho (giữ cột "bạn điền" khi dựng lại)
      botMarket {op:'write', book, tab, head, rows, part, last, note}
                                                                — part 0 = xoá tab + ghi tiêu đề; mỗi phần ≤ 4.000 dòng; last=1 ⇒ định dạng, lọc, cố định dòng
+     botMarket {op:'dash'}                                    — v1.2: dựng lại tab Dashboard (giữ lựa chọn bộ lọc), bộ dựng gọi cuối mỗi lượt
      botMarket {op:'plan', since, off, n}                    — v1.1: MỌI gói Báo Đấu Thầu (THEO DÕI · GÓI THEO CĐT: KHLCNT · TBMT · KQ) từ ngày since
      botMarket {op:'notify', items:[{key,pic,kind,title,text,url}], dry}
                                                                — v1.1: báo trước (kế hoạch LCNT / mời thầu ở bệnh viện có nhu cầu) + đổi nhóm khách hàng
@@ -95,6 +96,7 @@ function wtmkAction_(p) {
     return wtmkPage_(sh, p);
   }
   if (op === 'write') return wtmkWrite_(p);
+  if (op === 'dash') return wmdBuild_(p);   // v1.2 (03/12/2026): tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (op === 'plan') {   // v1.1: MỌI gói Báo Đấu Thầu (KHLCNT · TBMT · KQ) từ ngày `since` — cả gói bot chưa tải ⇒ kho biết bệnh viện vừa có kế hoạch / mời thầu
     const sh = wtBook_().getSheetByName(WTD_PKG_SHEET);
     if (!sh || sh.getLastRow() < 2) return { ok: true, cols: [], rows: [], next: 0 };

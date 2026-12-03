@@ -632,6 +632,7 @@ if (MODE === 'run') {
       if (last) log('ghi', tab, r.rows, 'dòng', r.url);
     }
   }
+  { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? r.url : 'lỗi ' + r.error); }   // tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (NOTE.length) { const r = await post({ action: 'botMarket', op: 'notify', items: NOTE.slice(0, 150) }); log('báo trước / đổi nhóm ⇒ RH_Notify:', r.sent, r.error || ''); }
 }
 log('xong');
