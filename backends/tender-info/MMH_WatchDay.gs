@@ -22,7 +22,7 @@ function wtdyAction_(p) {
   const G = wtrGather_(fromDay, toDay, fromAt);
   const T = wtpTable_(false);
   const people = wtrPeople_({ extra: true }).filter(function (x) { return !p.pic || x.pic.toLowerCase() === wtS_(p.pic).toLowerCase(); });
-  const PEND = wtdyPend_(T);
+  const PEND = wtdyPendMerge_(wtdyPendExt_(p.pend), wtdyPend_(T));
   const src = wteSrcMap_();
   const out = { ok: true, v: WTDY.VER, from: fromDay, to: toDay, days: days, total: { kh: G.kh.length, tb: G.tb.length, kq: G.kq.length }, people: [] };
   people.forEach(function (pp) {
@@ -87,6 +87,21 @@ function wtdyQty_(snip) {
   return { unit: '', qty: 0 };
 }
 
+/** gói NPP Hùng Vĩ / iCare đang chờ kết quả — GitHub gửi kèm (file thầu NPP ▸ winMap + trạng thái thư mở thầu), máy chủ chia PIC theo địa bàn */
+function wtdyPendExt_(raw) {
+  const L = Array.isArray(raw) ? raw : (wtJson_(wtS_(raw), []) || []);
+  return L.map(function (x) {
+    const prov = wtS_(x.prov), terr = wtrTerr_(prov, wtS_(x.inv) + ' ' + wtS_(x.name));
+    const pics = WTR.PEOPLE.filter(function (q) { return q.line === 'surg' && q.terr === terr; }).map(function (q) { return q.pic.toLowerCase(); });
+    return { stage: 'pend', no: wtS_(x.no), inv: wtS_(x.inv), name: wtS_(x.name).slice(0, 200), prov: prov, spec: 'Nhãn khoa', grp: [], pics: pics, npp: [].concat(x.npp || []),
+      lots: (x.lots || []).slice(0, WTDY.LINES), bid: +x.bid || 0, usd: +x.usd || 0, first: '', opened: wtS_(x.opened), page: wtS_(x.page), src: 'npp' };
+  });
+}
+function wtdyPendMerge_(a, b) {
+  const seen = {}, out = [];
+  a.concat(b).forEach(function (x) { const k = wtBare_(x.no); if (!k || seen[k]) return; seen[k] = 1; out.push(x); });
+  return out.sort(function (x, y) { return (y.usd || 0) - (x.usd || 0); });
+}
 /** Thông tin thầu MANI ② — phần NPP của MMH đang dự, chưa có kết quả ⇒ gom theo gói */
 function wtdyPend_(T) {
   const out = {};
