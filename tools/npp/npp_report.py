@@ -116,7 +116,9 @@ def lot_type(name):
     if re.search(r'(kim|kep|panh) (vi phau|boc mang)|micro ?forcep', t): return 'kim'
     if re.search(r'moc mo (vung )?be|trabecul', t): return 'moc'
     # 30/11/2026: nhóm nha khoa (gói Sales tự theo dõi) — chỉ để gom nhóm / lọc phần liên quan, không đối chiếu mã
-    if re.search(r'\btram\b.*(noi nha|ong tuy|tay|may|file)|\b[khr] ?-?files?\b|reamer|broach|tram gai|niti', t): return 'tram'
+    # 03/12/2026: côn gutta / côn giấy "dùng cho trâm" không phải trâm; "niti" phải là nguyên từ (Infiniti ≠ NiTi)
+    if re.search(r'\bcon (gutta|giay)|gutta ?percha|paper point|\bcone\b', t): return ''
+    if re.search(r'\btram\b.*(noi nha|ong tuy|tay|may|file)|\b[khr] ?-?files?\b|reamer|broach|tram gai|\bniti\b', t): return 'tram'
     if re.search(r'mui khoan|\bburs?\b|dia ?-?bur', t): return 'khoan'
     if re.search(r'composite|\bbond\b|keo dan (nha|rang)|tay trang rang|bleach', t): return 'mmg'
     return ''
@@ -595,6 +597,8 @@ def spec_clean(txt, code=''):
     t = re.sub(r'^\d{1,4}\s+', '', t)
     if code: t = t.replace(code, ' ')
     t = re.sub(r'\s+(Sợi|Cái|Chiếc|Hộp|Vỉ|Bộ|Cây|Tép|Gói|Tuýp)\s+[\d.,]+(\s+[\d.,]{5,})*\s*$', '', t, flags=re.I)
+    # cột đơn vị · SL · thành tiền lọt giữa đoạn (bảng PDF ngắt dòng) — vd. "… không rỉ độ cứng ≥ 500Hv, Cái 2034 305,100,000 phủ silicon…"
+    t = re.sub(r'\s(Sợi|Cái|Chiếc|Hộp|Vỉ|Bộ|Cây|Tép|Gói|Tuýp)\s+\d[\d.,]*\s+\d{1,3}(?:[.,]\d{3}){2,}(?=\s|$)', ' ', t, flags=re.I)
     return re.sub(r'\s+', ' ', t).strip()
 
 def spec_level(txt):
