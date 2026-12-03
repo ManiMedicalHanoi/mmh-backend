@@ -111,7 +111,8 @@ def lot_type(name):
     t = nk(name)
     if re.search(r'\bdao\b|knife|keratome|\bmvr\b|crescent', t): return 'dao'
     if re.search(r'\bchi (khau|phau thuat|khong tieu|tieu|nylon|polypro|pga|polyglact|polyester|lua|silk)|\bsuture', t): return 'chi'
-    if re.search(r'ghim (da|khau)|dap ghim|manipler|skin stapler', t): return 'ghim'
+    if re.search(r'bang dan|noi soi|luoi|thoat vi|cat noi|tieu hoa|tri\b|mach mau', t) and not re.search(r'ghim (khau )?da|dinh da|manipler|skin', t): pass   # 03/12/2026: ghim nội soi / băng đạn ≠ ghim da
+    elif re.search(r'ghim (khau )?da|dap ghim da|kim dinh da|kim bam da|dinh da|manipler|skin stapler|ghim khau (vet mo|ngoai da)', t): return 'ghim'
     if re.search(r'(kim|kep|panh) (vi phau|boc mang)|micro ?forcep', t): return 'kim'
     if re.search(r'moc mo (vung )?be|trabecul', t): return 'moc'
     # 30/11/2026: nhóm nha khoa (gói Sales tự theo dõi) — chỉ để gom nhóm / lọc phần liên quan, không đối chiếu mã
@@ -241,14 +242,24 @@ for _c, _p in PRICE.items():
     KNIFE.append({'code': _p['code'], 'fam': fam, 'mm': float(m.group(1)) if m else None, 'deg': float(a.group(1)) if a else None, 'g': int(g.group(1)) if g else None,
                   'safe': bool(re.search(r'an toan|nap chan', n) or re.search(r'SK$', _c)), 'short': 'dau ngan' in n or _c.endswith('SH'), 'curve': 'cong' in n and _c.endswith('AB'), 'mark': 'danh dau' in n})
 def knife_req(lot_name, spec):
-    both = str(lot_name or '') + ' ' + str(spec or ''); t = nk(both); tl = both.lower().replace(',', '.')
-    fam = ('mvr' if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g\b', t) else 'liem' if re.search(r'luoi liem|crescent', t) else 'cung' if re.search(r'cung mac', t) and not re.search(r'giac mac', t) else
-           'thang' if re.search(r'(15|22[.,]?5|30|45) ?(do|°)|stab|luoi thang|chich', t) and not re.search(r'\brach\b.*\d[.,]\d+ ?mm', t) else 'rach' if re.search(r'\brach\b|slit|keratome|giac mac|phaco', t) else '')
+    both = str(lot_name or '') + ' ' + str(spec or '')
+    # 03/12/2026: bỏ "gập góc 45 độ" (góc gập cán của dao rạch) + vị trí vạch đánh dấu ("đánh dấu tại 1.5mm và 2.0 mm") — không phải cỡ / góc lưỡi
+    both = re.sub(r'(g[ậa]p\s*g[óo]c|g[óo]c\s*g[ậa]p|b[ẻe]\s*g[óo]c)\s*\d{1,2}\s*(°|độ|do)', ' ', both, flags=re.I)
+    both = re.sub(r'(đánh dấu|danh dau|vạch|vach)(?:(?!\.\s|;|\n).){0,90}', ' ', both, flags=re.I)
+    t = nk(both); tl = both.lower().replace(',', '.'); tn = nk(lot_name)
+    # tên phần quyết định trước (vd. "Dao mổ phaco 2.8 mm" = dao rạch dù thông số có số độ), rồi mới đến thông số
+    if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g\b', tn): fam = 'mvr'
+    elif re.search(r'luoi liem|crescent', tn): fam = 'liem'
+    elif re.search(r'phaco|slit|keratome|\brach\b', tn) and re.search(r'\d[.,]\d{1,2} ?mm', str(lot_name).lower() + ' ' + tl): fam = 'rach'
+    elif re.search(r'(15|22[.,]?5|30|45) ?(do|°)|stab|luoi thang|chich', tn): fam = 'thang'
+    else:
+        fam = ('mvr' if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g\b', t) else 'liem' if re.search(r'luoi liem|crescent', t) else 'cung' if re.search(r'cung mac', t) and not re.search(r'giac mac', t) else
+               'thang' if re.search(r'(15|22[.,]?5|30|45) ?(do|°)|stab|luoi thang|chich', t) and not re.search(r'\brach\b.*\d[.,]\d+ ?mm', t) else 'rach' if re.search(r'\brach\b|slit|keratome|giac mac|phaco', t) else '')
     if fam == 'rach' and re.search(r'luoi thang', t): fam = 'rachT'
     R = {'fam': fam, 'mm': sorted({_f(x) for x in re.findall(r'(\d[.]\d{1,2})\s*mm', tl) if 0.7 <= _f(x) <= 6}),
          'deg': sorted({_f(x) for x in re.findall(r'(\d{1,2}(?:\.\d)?)\s*(?:°|độ|do\b)', tl) if _f(x) in (0, 15, 22.5, 22, 30, 45)}),
          'g': sorted({int(x) for x in re.findall(r'\b(19|20|21|23|24|25|27)\s?g\b', t)}),
-         'safe': bool(re.search(r'an toan|nap (chan|bao ve)', t)), 'curve': bool(re.search(r'cong\b', t) and fam == 'rach'), 'short': bool(re.search(r'dau ngan', t))}
+         'safe': bool(re.search(r'an toan|nap (chan|bao ve)', t)), 'curve': bool(re.search(r'luoi (dao )?cong|dao cong|\bcong (len|xuong)|bevel', t) and fam == 'rach'), 'short': bool(re.search(r'dau ngan', t))}
     R['deg'] = [22.5 if d == 22 else d for d in R['deg']]
     return R
 def knife_fit(k, R):
@@ -264,9 +275,10 @@ def knife_fit(k, R):
     else:
         if not R['mm']: return False, 'thiếu cỡ mm'
         if k['mm'] is None or not any(abs(k['mm'] - x) <= 0.051 for x in R['mm']): return False, 'cỡ mm'
-    if R['safe'] != k['safe']: return False, 'nắp an toàn'
+    # 03/12/2026: chỉ loại khi HSMT YÊU CẦU mà mã không có (HSMT không nêu đầu ngắn / nắp an toàn ⇒ bản có hay không đều đáp ứng); lưỡi cong vẫn phải đúng loại
+    if R['safe'] and not k['safe']: return False, 'nắp an toàn'
     if R['curve'] != k['curve']: return False, 'lưỡi cong'
-    if R['short'] != k['short']: return False, 'đầu ngắn'
+    if R['short'] and not k['short']: return False, 'đầu ngắn'
     return True, ''
 def knife_basis(R):
     lab = {'mvr': 'MVR', 'liem': 'lưỡi liềm', 'cung': 'củng mạc', 'thang': 'lưỡi thẳng', 'rach': 'dao rạch', 'rachT': 'dao rạch lưỡi thẳng'}.get(R['fam'], '')
