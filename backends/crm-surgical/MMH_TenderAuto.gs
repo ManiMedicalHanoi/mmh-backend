@@ -203,6 +203,16 @@ function tauWriteFu_(ev, made, notes){
     var r0 = lastOf[e.it.id]; if(!r0) return;
     var r = r0.slice(); r[0] = now; r[2] = (+r0[2] || 1) + 1; r[3] = TAU.PIC; r[4] = ''; r[10] = e.b; r[15] = e.stage; r[16] = FU.STAGES[e.stage];
     r[17] = e.due || r0[17]; r[18] = e.note; r[20] = ('tau|' + e.sig).slice(0, 80); r[21] = TAU.SRC;
+    /* 03/12/2026 (người dùng: "tên gói thầu, số TBMT là tự động từ muasamcong; khi ra thầu cập nhật luôn số theo loại dao / chỉ tương ứng"):
+       tên gói = tên trên muasamcong; NPP đã chào (file thầu NPP) ⇒ mã + SL theo hồ sơ thay SL kỳ vọng Sales nhập */
+    if(e.g.name) r[9] = tauS_(e.g.name).slice(0, 300);
+    var its = (e.g.items || []).slice(0, FU.MAX_ITEMS).map(function(it){ return { code:tauS_(it.code).slice(0, 40), qty:+it.qty || 0, kind:typeof fcKind_ === 'function' ? fcKind_(it.type) : 'dao', name:'' }; }).filter(function(it){ return it.code && it.qty; });
+    if(its.length){
+      var ptn = { dao:'Dao phẫu thuật nhãn khoa', chi:'Chỉ khâu', ghim:'Ghim da (Manipler)', hook:'Móc mở vùng bè', forcep:'Kìm vi phẫu' };
+      r[11] = its.map(function(it){ return it.kind; }).filter(function(k, i, a){ return a.indexOf(k) === i; }).map(function(k){ return ptn[k] || k; }).join(', ').slice(0, 120);
+      r[12] = its.map(function(it){ return it.code + ' × ' + it.qty; }).join('; ').slice(0, 2000);
+      r[13] = its.reduce(function(a, it){ return a + it.qty; }, 0); r[19] = JSON.stringify(its);
+    }
     add.push(r); notes.push({ id:e.it.id, to:e.it.owner, name:e.it.name, prov:e.it.prov, line:e.it.name + ' — ' + FU.STAGES[e.stage] + ' · ' + e.note.split(' | ')[0].replace(/^Tự động [\d\/]+: /, ''), url:e.it.link });
   });
   made.forEach(function(m){

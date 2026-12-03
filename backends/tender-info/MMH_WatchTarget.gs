@@ -16,7 +16,7 @@
 const WTT = {
   SH: 'THEO DÕI · ĐỊA BÀN MMH',
   HEAD: ['Tên chủ đầu tư (Báo Đấu Thầu)', 'Khoá', 'Nguồn', 'Ghi chú', 'Cập nhật lúc'],
-  SRC: { 'kqtt-dao': 'Có KQTT dao nhãn khoa', tay: 'Thêm tay' },
+  SRC: { 'kqtt-dao': 'Có KQTT dao nhãn khoa', 'hd-het-han': 'Hợp đồng hết hạn ≤ 3 tháng (tự theo dõi)', tay: 'Thêm tay' },
   RE_EYE: /mắt/i, RE_DENT: /răng|nha khoa/i,
   // gói của địa bàn MMH: bộ lọc tên gói WTB.VT xét từng vế (v2 21/11/2026), không bắt buộc từ vật tư (nameIncOpt) — xem MMH_WatchBulk.gs
   WANT: { kqdt: ['kq', 'nt', 'hh', 'qd'], tbmt: ['tbmt', 'hsmt', 'mo'] },   // TBMT: bot cloud đọc trang + "Tải TBMT"; HSMT / biên bản mở thầu ghi tên cho máy Agent tải
