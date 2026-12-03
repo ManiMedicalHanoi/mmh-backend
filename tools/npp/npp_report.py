@@ -422,15 +422,19 @@ def read_bidders(f):
     r = post({'action': 'botNpp', 'op': 'sheet', 'id': f['id']})
     if not r.get('ok'): log('  không đọc được bảng nhà thầu:', r.get('error')); return []
     V = r['sheets'][0]['values']
-    hr = next((i for i, row in enumerate(V[:15]) if any('Tên nhà thầu' in c for c in row) and any('Giá dự thầu' in c for c in row)), -1)
-    if hr < 0: return []
+    hr = next((i for i, row in enumerate(V[:15]) if any('nhà thầu' in c.lower() for c in row) and any('giá dự thầu' in c.lower() for c in row)), -1)
+    if hr < 0:
+        log('  bảng nhà thầu: không thấy dòng tiêu đề · ' + ' / '.join(' | '.join(c[:30] for c in row[:8]) for row in V[:5])[:600]); return []
     h = V[hr]
     def col(*ks, no=None):
         for i, c in enumerate(h):
             if any(k in c for k in ks) and not (no and no in c): return i
         return -1
     cC, cN, cB, cBid, cAfter = col('Mã phần'), col('Tên phần'), col('Tên nhà thầu'), col('Giá dự thầu', no='sau'), col('sau giảm')
+    if cB < 0: cB = col('nhà thầu', 'Nhà thầu')
     lots, cur = [], None
+    if cC < 0:   # 03/12/2026: gói KHÔNG chia phần ⇒ bảng không có cột Mã phần — cả gói là 1 phần
+        cur = {'code': '', 'name': '', 'bids': []}; lots.append(cur)
     for row in V[hr + 1:]:
         g = lambda j: row[j].strip() if 0 <= j < len(row) else ''
         if g(cC):
