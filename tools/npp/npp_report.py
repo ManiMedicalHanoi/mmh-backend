@@ -753,6 +753,8 @@ def build_mo(pk, hits, line=None):
                                          'Thời gian thực hiện gói thầu', 'Gói thầu có nhiều phần/lô', 'Số lượng phần (lô)', 'Hình thức dự thầu', 'Thời điểm đóng thầu', 'Giá gói thầu',
                                          'Số tiền đảm bảo dự thầu', 'Hiệu lực hồ sơ dự thầu', 'Số lượng nhà thầu', 'Thời điểm hoàn thành mở thầu', 'Số quyết định phê duyệt')}
     name = F['Tên gói thầu'] or pk['tender'] or I.get('name', '')
+    for l in lots:   # 03/12/2026: gói không chia phần ⇒ tên phần = tên gói
+        if not l['name']: l['name'] = name
     inv = F['Chủ đầu tư'] or F['Tên chủ đầu tư'] or pk['hospital']
     price = num(F['Giá gói thầu']) or num(I.get('price'))
     dur = months(F['Thời gian thực hiện gói thầu'] or str(pk.get('dur') or ''), 12)
