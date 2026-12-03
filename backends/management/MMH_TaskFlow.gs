@@ -381,7 +381,7 @@ function tkfOpen_(st){ return !/complet|cancel/i.test(tkfS_(st)); }
 function tkfData_(p){
   if(tkfS_(p.key) !== tkfKey_()) return { ok:false, code:'KEY', error:'Sai khoá.' };
   var today = tkfToday_(), cut = Utilities.formatDate(new Date(Date.now() - 21 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
-  var keys = (tkfS_(p.fresh) === '1' && typeof readWeeklyFresh_ === 'function') ? readWeeklyFresh_() : readWeekly(), items = [];
+  var keys = (tkfS_(p.fresh) === '1' && typeof readWeeklyFresh_ === 'function') ? readWeeklyFresh_() : readWeekly(), items = [], stale = [];
   var sync = function(x){ var v = tkfS_(x.vSrc); return /^trip|^visit|^E:|^H:|^O:|^V/.test(v); };
   keys.forEach(function(k){
     var subs = (k.subs || []).filter(function(s){ return s && s.no && s.no !== k.no; });
@@ -395,13 +395,25 @@ function tkfData_(p){
                    s:tkfS_(x.start).slice(0, 10), d:due, pl:tkfS_(x.planned).slice(0, 10), key:!!isKey, t:tkfS_(x.type || k.type) });
     };
     if(!subs.length) push(k, true);                                     /* key chưa có sub ⇒ chính key là việc */
-    else { push(k, true); subs.forEach(function(s){ push(s, false); }); }
+    else {
+      /* 03/12/2026: mọi sub-task (trừ huỷ) đã Completed mà ô trạng thái key trên sheet vẫn chưa xong (sửa thẳng sheet / rollup chưa chạy)
+         ⇒ key coi như ĐÃ XONG — không báo quá hạn; lượt 7:00 (log=1) ghi lại trạng thái key bằng syncKeyRollup */
+      var live = subs.filter(function(s){ return !/cancel/i.test(tkfS_(s.status)); });
+      var kk = k;
+      if(live.length && tkfOpen_(k.status) && live.every(function(s){ return /complet/i.test(tkfS_(s.status)); })){
+        kk = {}; for(var f in k) kk[f] = k[f]; kk.status = 'Completed'; stale.push(tkfS_(k.no));
+      }
+      push(kk, true); subs.forEach(function(s){ push(s, false); });
+    }
   });
+  if(stale.length && tkfS_(p.log) === '1' && typeof syncKeyRollup === 'function'){
+    try{ var shw = shWeekly(); stale.forEach(function(no){ try{ syncKeyRollup(shw, no); }catch(e){} }); }catch(e){}
+  }
   var od = items.filter(function(x){ return tkfOpen_(x.st) && x.d && x.d < today; });
   if(tkfS_(p.log) === '1') try{ tkfMissLog_(od, today); }catch(e){}
   var people = {}; if(typeof USER_MAP === 'object') for(var e in USER_MAP){ var u = USER_MAP[e]; people[u.pic] = { email:e, level:u.level || '', dept:u.dept || '', team:u.team || '', title:u.title || '' }; }
   var pend = []; try{ pend = tkfPend_().map(tkfDlOut_); }catch(e){}
-  var out = { ok:true, src:SOURCE, label:tkfSrcLb_(), today:today, people:people, items:items, pendDl:pend };
+  var out = { ok:true, src:SOURCE, label:tkfSrcLb_(), today:today, people:people, items:items, pendDl:pend, keyDone:stale };
   try{ out.miss = tkfMissSum_(); }catch(e){}
   return out;
 }
