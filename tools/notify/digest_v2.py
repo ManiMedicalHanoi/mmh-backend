@@ -187,16 +187,19 @@ def build_pend(L, day, dear):
     L = pend_order(L)
     op = [x for x in L if x.get('lots_r')]
     top = [x for x in op if x.get('top')]
-    closed = [x for x in L if not x.get('lots_r') and 'Đã đóng thầu' in (x.get('st') or '')]
+    opn = [x for x in L if x.get('opened') and not x.get('lots_r')]          # có biên bản nhưng chưa xếp hạng được
+    closed = [x for x in L if not x.get('opened') and 'Đã đóng thầu' in (x.get('st') or '')]
     wait = [x for x in L if 'Chưa mở thầu' in (x.get('st') or '')]
-    rest = len(L) - len(op) - len(closed) - len(wait)
+    rest = len(L) - len(op) - len(opn) - len(closed) - len(wait)
     bid = sum(x.get('bid') or 0 for x in L); v = sum(x.get('usd') or 0 for x in L); f = sum(fy_part(x.get('usd') or 0, x, 'pend') for x in L)
     rows = [K.p('Dear %s,' % esc(dear)),
             K.p('Hệ thống Theo dõi thầu tổng hợp <b>%d gói thầu</b> NPP / đại lý của MMH đang tham dự, chưa có kết quả (đến %s), tổng giá dự thầu <b>%s</b>, '
                 'doanh số MMH ước tính <b>%s USD</b> (FY%d: <b>%s USD</b>).' % (len(L), day, mil(bid), usd(v), FY, usd(f))),
             K.table(['Tình hình', 'Số gói'], [
-                ['Đã mở thầu', str(len(op))],
+                ['Đã mở thầu', str(len(op) + len(opn))],
+                ['· đã xếp hạng giá (có bảng nhà thầu tham dự)', str(len(op))],
                 ['· trong đó NPP của MMH giá thấp nhất (hạng 1) ít nhất 1 phần', K.color(str(len(top)), 'ok')],
+                ['· chưa xếp hạng được (chưa tải bảng nhà thầu / biên bản không có tên NPP)', str(len(opn))],
                 ['Đã đóng thầu, chưa có biên bản mở thầu', str(len(closed))],
                 ['Chưa đến giờ mở thầu', str(len(wait))]] + ([['Chưa có hồ sơ trên hệ thống', str(rest)]] if rest else []),
                 widths=[480, 80], right={1}),
@@ -205,7 +208,7 @@ def build_pend(L, day, dear):
             K.h(1, 'Các gói đang tham dự · %d gói' % len(L)),
             sec_pend(L) if L else K.p(K.mute('Không có gói nào đang chờ kết quả.')),
             K.sign()]
-    subj = '[Cập nhật thầu] Gói NPP của MMH đang tham dự · %s · %d gói · %d đã mở thầu' % (day, len(L), len(op))
+    subj = '[Cập nhật thầu] Gói NPP của MMH đang tham dự · %s · %d gói · %d đã mở thầu' % (day, len(L), len(op) + len(opn))
     text = 'Dear %s,\n\nHệ thống Theo dõi thầu: %d gói NPP của MMH đang tham dự, %d gói đã mở thầu. Xem email ở chế độ HTML.' % (dear, len(L), len(op))
     return subj, K.doc(rows), text
 
