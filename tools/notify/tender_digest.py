@@ -242,7 +242,7 @@ def main_v2():
     mails, jobs = [], []
     for P in D.get('people') or []:
         nt = notes.get(P['pic'].lower()) or {}
-        other = [x for x in (nt.get('items') or []) if x.get('app') in OTHER_KINDS]
+        other = [x for x in (nt.get('items') or []) if x.get('app') in OTHER_KINDS or x.get('kind') in ('files', 'stage')]
         if not (P.get('kq') or P.get('kh') or P.get('tb') or P.get('pend') or other): continue
         if not (P.get('kq') or P.get('kh') or P.get('tb') or other) and now.weekday() != 0 and MODE == 'live': continue   # chỉ còn danh sách đang dự ⇒ chỉ nhắc thứ Hai
         subj, body, text, n = V2.build(P, other, day, D.get('from'), D.get('to'))
