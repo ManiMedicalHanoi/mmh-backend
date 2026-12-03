@@ -1,0 +1,21 @@
+name: Tender Map — thông báo đẩy
+# Training Hub (hwWarm ▸ rhpTick_, RH_TenderPush.gs) gọi khi có tin thầu mới cho người đã bật thông báo ⇒ gửi Web Push (tools/push/rh-push.mjs).
+on:
+  workflow_dispatch: {}
+permissions: { contents: read }
+concurrency: { group: rh-push, cancel-in-progress: false }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backends.json
+            tools/push
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --no-audit --no-fund --prefix tools/push web-push@3.6.7
+      - run: node tools/push/rh-push.mjs
