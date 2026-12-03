@@ -684,7 +684,7 @@ def lead(R):
         out.append(t + '.')
     return '<p class="big">' + '<br>'.join(out) + '</p>'
 
-def build_mo(pk, hits):
+def build_mo(pk, hits, line=None):
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
     files = [f for h in hits for f in h.get('files', []) if f.get('id')]
     I = {}
@@ -711,21 +711,24 @@ def build_mo(pk, hits):
     multi = re.search(r'\bco\b', nk(F['Gói thầu có nhiều phần/lô'])) or len(lots) > 1
     ktxt = pdftext(p_ky) if p_ky else ''
     byPart = multi or re.search(r'tung phan|tung lo|theo phan', nk(ktxt))
-    fol = bool(pk.get('follow'))                     # 30/11/2026: gói Sales tự theo dõi ⇒ xét MỌI NPP / đại lý của MMH
+    dent = line == 'dent'                            # 03/12/2026: thư riêng phần NHA KHOA của gói (gói NPP nhãn khoa có cả dòng nha khoa) ⇒ PIC nha khoa theo miền
+    fol = bool(pk.get('follow')) or dent             # 30/11/2026: gói Sales tự theo dõi ⇒ xét MỌI NPP / đại lý của MMH
     npre = NPP_ANY if fol else NPPRE[pk['npp']]
     # lô liên quan: NPP tham dự + lô thuộc nhóm sản phẩm MMH
     rel = []
     for l in lots:
         mine = [i for i, b in enumerate(l['bids']) if re.search(npre, nk(b['name']))]
         lt = lot_type(l['name'])
-        if mine or (lt and eye_rel(lt, l['name'], inv) and (fol or lt in LINE.get(pk['npp'], LINE_DENT))):
-            rel.append(dict(l, mine=mine[0] if mine else -1, lt=lt, who=(npp_of(l['bids'][mine[0]]['name']) if fol else pk['npp']) if mine else ''))
+        if dent:
+            if lt not in LINE_DENT or not (mine or eye_rel(lt, l['name'], inv)): continue
+        elif not (mine or (lt and eye_rel(lt, l['name'], inv) and (fol or lt in LINE.get(pk['npp'], LINE_DENT)))): continue
+        rel.append(dict(l, mine=mine[0] if mine else -1, lt=lt, who=(npp_of(l['bids'][mine[0]]['name']) if fol else pk['npp']) if mine else ''))
     # mã NPP chào: SL × đơn giá trong file NPP = giá dự thầu của lô
     used = set()
     kind_of = lambda c: 'dao' if (PRICE.get(c.upper(), {}).get('kind') == 'dao' or re.match(r'^M[A-Z]{2}\d', c.upper())) else 'ghim' if PRICE.get(c.upper(), {}).get('kind') == 'ghim' else 'chi' if re.match(r'^\d{3,4}[A-Z]?$', c.upper()) else ''
     is_mani = lambda c: bool(c) and (c.upper().split(' ')[0] in PRICE or bool(kind_of(c.split(' ')[0])))
     for l in rel:
-        if l['mine'] < 0: continue
+        if l['mine'] < 0 or dent: continue
         bid = l['bids'][l['mine']]['price']
         for k, it in enumerate(pk['items']):
             if k in used or not it['qty']: continue
@@ -799,12 +802,12 @@ def build_mo(pk, hits):
         val.append({'lot': l, 'code': code or '—', 'qty': qty, 'bid': bid, 'mmh': mmh, 'how': how, 'start': start, 'dur': dur, 'fy': fy, 'rem': rem, 'cw': cw, 'cm': cm, 'fy2': fy2, 'nw': nw, 'nm': nm})
     est_fill(val)   # 30/11/2026: phần chưa có mã chào ⇒ SL HSMT × giá bán TB MMH → NPP theo nhóm SP (không đoán khi thiếu SL / nhóm)
     left = [it for k, it in enumerate(pk['items']) if k not in used and not any(it is x for l in rel for x in (l.get('items') or []))]
-    for it in left:
+    for it in ([] if dent else left):
         if it.get('qty') and is_mani(str(it.get('code') or '')): diff.append(f"File NPP có {it.get('code') or '(không mã)'} SL {vnd(it['qty'])} × {vnd(it.get('price') or 0)} đ — không khớp phần nào {pk['npp']} dự trong biên bản")
     whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
-    nppl = pk['npp'] or ', '.join(whos) or 'NPP của MMH'
+    nppl = (', '.join(whos) or 'NPP / đại lý của MMH') if dent else (pk['npp'] or ', '.join(whos) or 'NPP của MMH')
     return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, ev=ev, val=val, diff=diff,
-                links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt)), ''
+                links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt), line=line or ''), ''
 
 def ty(v):
     if not v: return 'Không rõ'
@@ -927,7 +930,7 @@ def email_mo(R, stage='mo', who='', fw=''):
                    ('Thông báo mời thầu', (L['tb'] or {}).get('url')), ('Trang gói muasamcong', R['I'].get('url'))])
     rows = []
     if who: rows.append(K.p(f'Dear {H(who)},'))
-    hosp = f"<b>{H(R['inv'])}</b>"
+    hosp = f"<b>{H(R['inv'])}</b>" + (' (<b>phần hàng nha khoa</b> của gói)' if R.get('line') == 'dent' else '')
     if stage == 'ky':
         rows.append(K.p(f'Hệ thống Theo dõi thầu bổ sung <b>mã MANI đáp ứng</b> theo HSMT vừa tải của gói thầu tại {hosp} (mở thầu ngày {H(R["opened"].strftime("%d/%m/%Y"))}).'))
     elif not mine:
@@ -1053,8 +1056,8 @@ def html_mo(R, for_pdf=False, stage='mo', who='', fw=''):
 def name_or(s): return s or 'Không rõ'
 
 def to_name(R):
-    w = post({'action': 'botNpp', 'op': 'who', 'prov': R['pk']['city'] or R['I'].get('prov', ''), 'text': R['inv'] + ' ' + R['pk']['hospital']})
-    return (w.get('to') or ['Viet Ha'])[0]
+    w = post({'action': 'botNpp', 'op': 'who', 'prov': R['pk']['city'] or R['I'].get('prov', ''), 'text': R['inv'] + ' ' + R['pk']['hospital'], 'line': R.get('line') or ''})
+    return (w.get('to') or ['Vinh' if R.get('line') == 'dent' else 'Viet Ha'])[0]
 
 def make_pdf(title, body_html, out):
     page = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS} @page{{size:A4;margin:12mm}} h1{{font-size:15pt;color:#1F4E79;font-family:Calibri,Arial,sans-serif;margin:0 0 10px}}</style></head><body style="margin:0"><h1>{H(title)}</h1>{body_html}</body></html>'
@@ -1091,6 +1094,7 @@ def notify_send(body, inl, att):
     log('  gửi:', json.dumps(r, ensure_ascii=False)); return r
 
 def send(no, stage, subject, html_body, inl, att, R, noKy=False, fw='', extra=None):
+    if R.get('line'): extra = dict(extra or {}, line=R['line'])
     b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
     body = {'action': 'botNpp', 'op': 'send', 'no': no, 'stage': stage, 'subject': subject, 'html': html_body,   # 01/12/2026: thân thư dựng bằng mailkit (mọi kiểu chữ inline — Gmail / Outlook giống nhau)
             'inl': [{'cid': c, 'name': os.path.basename(f), 'mime': 'image/jpeg', 'b64': b64(f)} for c, f, _ in inl],
@@ -1108,13 +1112,17 @@ def send(no, stage, subject, html_body, inl, att, R, noKy=False, fw='', extra=No
 
 def lots_key(code): return re.sub(r'[^a-z0-9]', '', nk(code))
 
-def run_mo(pk, hits, stage='mo', fws=None):
-    """fws = [(fw, pic)] người tích (gói Sales tự theo dõi) — mỗi người 1 email riêng, cùng nội dung"""
-    R, why = build_mo(pk, hits)
+def run_mo(pk, hits, stage='mo', fws=None, line=None):
+    """fws = [(fw, pic)] người tích (gói Sales tự theo dõi) — mỗi người 1 email riêng, cùng nội dung · line='dent' = thư riêng phần nha khoa"""
+    R, why = build_mo(pk, hits, line)
     if not R: log('  bỏ qua:', why); return False
+    if line == 'dent' and not R['rel']:
+        log('  không có phần hàng nha khoa ⇒ không gửi PIC nha khoa')
+        if MODE == 'live': post({'action': 'botNpp', 'op': 'mark', 'no': pk['no'], 'stage': 'mo', 'line': 'dent', 'none': 1, 'subject': '(không có phần nha khoa)', 'mode': 'live'}, tries=2)
+        return False
     if stage == 'ky' and not R['kytxt']: log('  HSMT chưa đọc được ⇒ chưa gửi thư bổ sung'); return False
-    subj = f"[Thầu] Mở thầu gói thầu – {R['inv'][:80]} – {pk['no']}"
-    pdf = make_pdf(f"Mở thầu · {R['inv']} · {pk['no']}", html_mo(R, True, stage), os.path.join(WORK, pk['no'], f"{pk['no']} - Phan tich mo thau.pdf"))
+    subj = f"[Thầu] Mở thầu gói thầu – {R['inv'][:80]} – {pk['no']}" + (' · phần nha khoa' if line == 'dent' else '')
+    pdf = make_pdf(f"Mở thầu · {R['inv']} · {pk['no']}" + (' · phần nha khoa' if line == 'dent' else ''), html_mo(R, True, stage), os.path.join(WORK, pk['no'], f"{pk['no']} - Phan tich mo thau" + (' - nha khoa' if line == 'dent' else '') + ".pdf"))
     shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))
     # phần liên quan + doanh số MMH ước tính từng phần (thư kết quả dùng lại để tính doanh số thực tế)
     lots = [[lots_key(v['lot']['code']), round(v['mmh']), v['lot'].get('who') or ''] for v in R['val']][:30]
@@ -1124,7 +1132,7 @@ def run_mo(pk, hits, stage='mo', fws=None):
     for fw, pic in (fws or [('', '')]):
         who = pic or to_name(R)
         bodyE = html_mo(R, False, stage, who, fw)
-        open(os.path.join(OUTD, pk['no'] + (f' - {fw}' if fw else '') + ' - email.html'), 'w', encoding='utf-8').write(K.page(bodyE, subj))
+        open(os.path.join(OUTD, pk['no'] + (f' - {fw}' if fw else '') + (' - nha khoa' if line == 'dent' else '') + ' - email.html'), 'w', encoding='utf-8').write(K.page(bodyE, subj))
         r = send(pk['no'], stage, subj, bodyE, [], [pdf], R, noKy=not R['kytxt'], fw=fw, extra=extra if stage == 'mo' else None)   # 01/12/2026: ảnh bằng chứng chỉ ở PDF
         ok = ok or bool(r.get('ok'))
     return ok
@@ -1248,6 +1256,16 @@ def main():
             if has_kq or ONLY or VN_HOUR == 18: todo.append((no, 'kq'))
             if not has_kq:
                 QUEUE.append((no, ['kq', 'nt', 'hh'], 12))     # kết quả chưa đăng thì 12 giờ mới thử lại
+    # 03/12/2026 (người dùng: gói có cả dòng nha khoa ⇒ vẫn gửi PIC sales nha khoa): thư riêng phần nha khoa, 1 lần / gói (trạng thái NPPD_)
+    DS = st.get('dstate') or {}
+    for no, pk in sorted(P.items()):
+        tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
+        ds = DS.get(('T:' if tgt == 'test' else '') + no) or {}
+        files = [f for h in H.get(no, []) for f in h.get('files', [])]
+        if not (pick(files, r'biên bản mở thầu') and pick(files, r'nhà thầu tham dự')): continue
+        live = tgt in ('live', 'test')
+        if not live or 'mo' not in ds or (FORCE and ONLY): todo.append((no, 'dmo'))
+        elif (ds.get('mo') or {}).get('noKy') and not (ds.get('mo') or {}).get('none') and 'ky' not in ds and pick(files, r'yêu cầu về kỹ thuật|chương v\b|chuong v|yeu cau ky thuat'): todo.append((no, 'dky'))
     todo = [(no, t, None) for no, t in todo]
     tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
     for no, pk in sorted(FP.items()):                  # gói Sales tự theo dõi: mỗi người tích 1 trạng thái riêng
@@ -1271,7 +1289,7 @@ def main():
         if w_kq:
             if has_kq or ONLY or VN_HOUR == 18: todo.append((no, 'kq', w_kq))
             if not has_kq: QUEUE.append((no, ['kq', 'nt', 'hh'], 12))
-    need = sum(1 for _, t, _ in todo if t in ('mo', 'kq', 'ky'))
+    need = sum(1 for _, t, _ in todo if t in ('mo', 'kq', 'ky', 'dmo', 'dky'))
     if (MODE == 'live' or os.environ.get('NPP_TARGET') == 'live') and not st.get('on'):
         log('Gửi thật đang TẮT (botNpp op=on để bật) ⇒ chỉ đặt tải hồ sơ còn thiếu.'); need = 0
         if MODE == 'live': todo = [x for x in todo if x[1] == 'queue']
@@ -1299,6 +1317,7 @@ def main():
         log(f'== {no} ({"theo dõi: " + ", ".join(w[1] for w in fws) if fws else pk["npp"]}, {pk["hospital"]}) · {t}')
         try:
             if t in ('mo', 'ky'): run_mo(pk, H.get(no, []), t, fws=fws)
+            elif t in ('dmo', 'dky'): run_mo(pk, H.get(no, []), t[1:], line='dent')
             elif fws:
                 fst = FS.get(('T:' if MODE == 'test' else '') + no) or {}
                 st0 = next((fst[w[0]] for w in fws if (fst.get(w[0]) or {}).get('mo')), {})

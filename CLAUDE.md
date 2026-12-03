@@ -1165,3 +1165,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   phần NPP không dự chỉ xét ngành hàng của NPP (`LINE`: Hùng Vĩ / iCare = dao · chỉ · ghim · kìm · móc; đại lý nha khoa = trâm · mũi khoan · MMG), mũi khoan chỉnh hình / xương / vít bị loại.
   Thư mở thầu thêm: mục **Yêu cầu kỹ thuật (HSMT) · mã đáp ứng** (đoạn TSKT + kết luận mã MANI đáp ứng / mã NPP chào ✓ ✗), **đối thủ tham dự + giá dự thầu + đơn giá + so với NPP** (`bidders_table`),
   mục **Sản phẩm MANI đáp ứng TSKT nhưng NPP không dự** (`nb_table`: giá kế hoạch phần đọc từ dòng HSMT `plan_of` · giá MANI tối thiểu BV công · giá thấp nhất dự thầu ⇒ "MANI cao hơn giá kế hoạch ⇒ không dự hợp lý" / "giá kế hoạch cao hơn giá MANI mà không dự ⇒ cần hỏi lại NPP").
+  **Gói hỗn hợp có dòng NHA KHOA** (người dùng 03/12/2026: "vẫn cần gửi tới PIC sales nha khoa"): mỗi gói NPP đã có biên bản ⇒ thêm thư riêng **phần hàng nha khoa** (`run_mo(…, line='dent')`, `build_mo` chỉ lấy phần trâm · mũi khoan nha khoa · MMG,
+  xét mọi NPP / đại lý MMH) ⇒ To PIC nha khoa theo miền (`botNpp who line=dent`: Viet Bắc · Vinh Trung · Phuong Nam) · CC Tuyen, Nguyen Ha, Giang; trạng thái riêng `NPPD_<số>` (op=state ▸ dstate, op=reset line=dent);
+  gói không có phần nha khoa ⇒ ghi `none` (không dựng lại mỗi giờ). Chưa làm: thư kết quả (kq) cho phần nha khoa.
