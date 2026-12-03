@@ -8,7 +8,7 @@ on:
     - cron: '17 3 * * 1-6'   # 10:17
   workflow_dispatch:
     inputs:
-      mode: { description: 'live = gửi thật · test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file HTML', default: 'test', type: choice, options: [live, test, dry, now] }
+      mode: { description: 'live = gửi thật · test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file HTML · pend = 1 email tổng hợp gói NPP đang dự cho ô to (pendry = chỉ dựng)', default: 'test', type: choice, options: [live, test, dry, now, pend, pendry] }
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
       pic: { description: 'Chỉ dựng email của 1 người (để trống = mọi người)', default: '' }
       hours: { description: 'test / dry: lấy thông báo n giờ gần nhất (để trống = từ email trước)', default: '' }
@@ -39,7 +39,7 @@ jobs:
       - name: Gửi email sáng
         run: python3 tools/notify/tender_digest.py
       - name: In bản dựng thử ra log (dry — để phiên Claude xem mẫu email)
-        if: ${{ always() && inputs.mode == 'dry' }}
+        if: ${{ always() && (inputs.mode == 'dry' || inputs.mode == 'pend' || inputs.mode == 'pendry') }}
         run: |
           [ -d digest-out ] || exit 0
           cd digest-out && find . -type f \( -name '*.html' -o -name '*.json' \) -size -400k | head -40 | tar czf /tmp/d.tgz -T - && echo "MMHDUMP $(base64 -w 0 /tmp/d.tgz)"

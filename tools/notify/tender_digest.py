@@ -19,6 +19,7 @@ import notify_mail  # noqa: E402
 import mailkit as K  # noqa: E402  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 sys.path.insert(0, str(HERE.parent))
 import digest_v2 as V2  # noqa: E402  03/12/2026: email sáng v2 — 4 giai đoạn + doanh số ước tính
+import pend_status as PS  # noqa: E402  03/12/2026: tình hình mở thầu gói đang dự + link thẳng hồ sơ
 
 TH = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['training']
 URL, KEY = TH['url'], TH['scriptId'][-8:]
@@ -224,6 +225,9 @@ def main_now():
     return 0
 
 
+ITEMS = {}   # số TBMT ⇒ dòng file thầu NPP (mã · SL · đơn giá) — ghép với bảng nhà thầu tham dự để biết mã chào ở phần nào
+
+
 def npp_pend():
     """gói NPP Hùng Vĩ / iCare đang chờ kết quả (file thầu NPP) + trạng thái thư mở thầu ⇒ phần 2 của email sáng"""
     NR = V2.NR
@@ -241,11 +245,62 @@ def npp_pend():
         usd = sum((l[1] or 0) for l in (mo.get('lots') or []) if isinstance(l, list) and len(l) > 1) / NR.RATE if mo.get('lots') else \
             sum((i.get('qty') or 0) * NR.unit_price(i.get('code')) for i in items) / 26000
         lots = [{'lot': '%s × %s' % (i.get('code') or '?', '{:,.0f}'.format(i.get('qty') or 0).replace(',', '.')), 'npp': x.get('npp') or ''} for i in items[:8]]
+        ITEMS[no] = items
         out.append({'no': no, 'inv': x.get('hospital') or '', 'prov': x.get('city') or '', 'name': x.get('tender') or '', 'npp': [x.get('npp') or ''],
                     'bid': round(bid), 'usd': round(usd), 'lots': lots, 'opened': str(mo.get('at') or '')[:10],
                     'dur': (x.get('dur') if isinstance(x.get('dur'), (int, float)) else NR.months(str(x.get('dur') or ''), 0)) or 0})
     print('Gói NPP đang dự (file Hùng Vĩ / iCare):', len(out))
     return out
+
+
+APP_LINK = re.compile(r'Tender-Result/(?:theo-doi|map)|#g=')
+
+
+def enrich_all(D, L):
+    """03/12/2026: gói đang dự ⇒ tình hình mở thầu (hạng giá, nhà thầu cùng dự) + link thẳng HSMT;
+    thông báo khác trỏ vào app (vd. "Đã tải hồ sơ …") ⇒ link thẳng hồ sơ của gói đó"""
+    pends, seen = [], {}
+    for P in D.get('people') or []:
+        for x in P.get('pend') or []:
+            k = PS.bare(x.get('no'))
+            if k in seen: P['pend'][P['pend'].index(x)] = seen[k]; continue
+            if ITEMS.get(k): x['items'] = ITEMS[k]
+            seen[k] = x; pends.append(x)
+    nos = [x.get('no') for x in pends]
+    for p in L.get('people') or []:
+        for o in p.get('items') or []:
+            nos += NO_RE.findall(' '.join(str(o.get(k) or '') for k in ('title', 'text')))
+    PS.load(nos)
+    PS.enrich(pends)
+    print('Tình hình gói đang dự: %d gói · %d đã mở thầu' % (len(pends), sum(1 for x in pends if x.get('lots_r'))))
+    for p in L.get('people') or []:
+        for o in p.get('items') or []:
+            if o.get('url') and not APP_LINK.search(str(o['url'])): continue
+            no = (NO_RE.findall(' '.join(str(o.get(k) or '') for k in ('title', 'text'))) or [''])[0]
+            u = PS.doc_of(no, kq='Kết quả' in str(o.get('text') or '')) if no else ''
+            if u: o['url'] = u
+
+
+def send_pend(D, L, now):
+    """mode pend: 1 email tổng hợp MỌI gói NPP của MMH đang tham dự (gộp mọi PIC) ⇒ người nhận thử (ô to)"""
+    allp, seen = [], set()
+    for P in D.get('people') or []:
+        for x in P.get('pend') or []:
+            k = PS.bare(x.get('no'))
+            if k in seen: continue
+            seen.add(k); allp.append(x)
+    t = L.get('test') or {}
+    subj, body, text = V2.build_pend(allp, now.strftime('%d/%m/%Y'), t.get('pic') or TEST_TO)
+    OUT.mkdir(exist_ok=True)
+    (OUT / 'pend.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
+    print('·', subj)
+    if MODE == 'pendry': return 0
+    if not notify_mail.ready():
+        print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
+    if not t.get('email'): print('::error::Không tìm thấy email của', TEST_TO); return 1
+    notify_mail.send([addr(t['email'])], [], subj, body, text)
+    print('Đã gửi', subj, '⇒', t['pic'])
+    return 0
 
 
 def main_v2():
@@ -256,12 +311,15 @@ def main_v2():
     if ONLY: q['pic'] = ONLY
     if HOURS and MODE != 'live': q['hours'] = HOURS
     if FORCE or MODE != 'live': q['force'] = '1'
-    if MODE == 'test': q['testTo'] = TEST_TO
+    if MODE in ('test', 'pend', 'pendry'): q['testTo'] = TEST_TO
     L = call(q)
     if L.get('skip') and MODE == 'live':
         print('Máy chủ:', L['skip']); return 0
     D = ti_post({'action': 'botPicDay', 'days': days, 'pic': ONLY, 'pend': npp_pend()})
     print('botPicDay: %s → %s · %d người · %s ms' % (D.get('from'), D.get('to'), len(D.get('people') or []), D.get('ms')))
+    enrich_all(D, L)
+    if MODE in ('pend', 'pendry'):
+        return send_pend(D, L, now)
     notes = {str(p.get('pic') or '').lower(): p for p in (L.get('people') or [])}
     mails, jobs = [], []
     for P in D.get('people') or []:

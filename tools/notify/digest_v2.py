@@ -11,6 +11,7 @@ Dữ liệu: tender-info botPicDay (MMH_WatchDay.gs). Mã MANI đáp ứng: npp_
 """
 import re, sys, pathlib, datetime
 import mailkit as K
+import pend_status as PS   # 03/12/2026: tình hình mở thầu (hạng giá, nhà thầu cùng dự) + link thẳng hồ sơ
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'npp'))
 try:
@@ -154,15 +155,59 @@ def sec_kq(L):
 
 
 def sec_pend(L):
+    """03/12/2026 (người dùng): ghi rõ đã mở thầu chưa; đã mở ⇒ hạng giá từng phần + nhà thầu cùng dự (rất ngắn)"""
     rows = []
     for x in L:
         lots = x.get('lots') or []
-        lt = '<br>'.join('%s%s' % (esc(l['lot'][:70] or 'Phần'), (' · ' + K.b(l['npp'])) if l.get('npp') else '') for l in lots[:3]) + (('<br>' + K.mute('+ %d phần khác' % (len(lots) - 3))) if len(lots) > 3 else '')
-        stt = ('đã mở thầu, chờ kết quả' if x.get('opened') else 'chưa có biên bản mở thầu') if x.get('src') == 'npp' else ('thấy ' + dmy(x.get('first')) if x.get('first') else '')
+        if x.get('lots_r') or x.get('st'):
+            body = PS.cell(x, K)
+            if not x.get('lots_r') and lots:   # chưa mở thầu ⇒ vẫn ghi NPP · mã chào
+                body += '<br>' + '<br>'.join('%s%s' % (esc(l['lot'][:70] or 'Phần'), (' · ' + K.b(l['npp'])) if l.get('npp') else '') for l in lots[:3]) + \
+                    (('<br>' + K.mute('+ %d phần khác' % (len(lots) - 3))) if len(lots) > 3 else '')
+        else:
+            body = '<br>'.join('%s%s' % (esc(l['lot'][:70] or 'Phần'), (' · ' + K.b(l['npp'])) if l.get('npp') else '') for l in lots[:3]) or esc(', '.join(x.get('npp') or []))
         v = x.get('usd') or 0
-        rows.append([pkg_cell(x, stt), lt or esc(', '.join(x.get('npp') or [])), mil(x.get('bid')), (usd(v) + '<br>' + dur_note(x)) if v else '—', usd(fy_part(v, x, 'pend'))])
-    return K.table(['Gói thầu', 'NPP · mã chào / phần dự', 'Giá dự thầu', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
-                   widths=[220, 210, 90, 90, 90], first_bold=False, right={2, 3, 4})
+        npp = ', '.join(n for n in (x.get('npp') or []) if n)
+        rows.append([pkg_cell(x, ('NPP: ' + npp) if npp else ''), body, mil(x.get('bid')), (usd(v) + '<br>' + dur_note(x)) if v else '—', usd(fy_part(v, x, 'pend'))])
+    return K.table(['Gói thầu', 'Tình hình · hạng giá · cùng dự', 'Giá dự thầu', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
+                   widths=[190, 250, 80, 90, 90], first_bold=False, right={2, 3, 4}, hl=lambda r: 'hạng 1 ở' in r[1] or 'hạng <b>1/' in r[1] or '<b>duy nhất</b>' in r[1])
+
+
+def pend_order(L):
+    """đã mở thầu trước (hạng 1 trước), rồi đã đóng thầu chưa có biên bản, rồi chưa mở thầu"""
+    def k(x):
+        st = x.get('st') or ''
+        g = 0 if x.get('lots_r') else 1 if x.get('opened') else 2 if 'Đã đóng thầu' in st else 3
+        return (g, -(x.get('top') or 0), -(x.get('usd') or 0))
+    return sorted(L, key=k)
+
+
+def build_pend(L, day, dear):
+    """email TỔNG HỢP các gói NPP của MMH đang tham dự, chưa có kết quả — tình hình từng gói"""
+    L = pend_order(L)
+    op = [x for x in L if x.get('lots_r')]
+    top = [x for x in op if x.get('top')]
+    closed = [x for x in L if not x.get('lots_r') and 'Đã đóng thầu' in (x.get('st') or '')]
+    wait = [x for x in L if 'Chưa mở thầu' in (x.get('st') or '')]
+    rest = len(L) - len(op) - len(closed) - len(wait)
+    bid = sum(x.get('bid') or 0 for x in L); v = sum(x.get('usd') or 0 for x in L); f = sum(fy_part(x.get('usd') or 0, x, 'pend') for x in L)
+    rows = [K.p('Dear %s,' % esc(dear)),
+            K.p('Hệ thống Theo dõi thầu tổng hợp <b>%d gói thầu</b> NPP / đại lý của MMH đang tham dự, chưa có kết quả (đến %s), tổng giá dự thầu <b>%s</b>, '
+                'doanh số MMH ước tính <b>%s USD</b> (FY%d: <b>%s USD</b>).' % (len(L), day, mil(bid), usd(v), FY, usd(f))),
+            K.table(['Tình hình', 'Số gói'], [
+                ['Đã mở thầu', str(len(op))],
+                ['· trong đó NPP của MMH giá thấp nhất (hạng 1) ít nhất 1 phần', K.color(str(len(top)), 'ok')],
+                ['Đã đóng thầu, chưa có biên bản mở thầu', str(len(closed))],
+                ['Chưa đến giờ mở thầu', str(len(wait))]] + ([['Chưa có hồ sơ trên hệ thống', str(rest)]] if rest else []),
+                widths=[480, 80], right={1}),
+            K.p(K.mute('Hạng giá = thứ hạng giá dự thầu (sau giảm giá) của NPP trong từng phần theo biên bản mở thầu; hạng 1 chỉ trúng khi đạt kỹ thuật. '
+                       'Bấm tên chủ đầu tư để mở thẳng hồ sơ mời thầu.')),
+            K.h(1, 'Các gói đang tham dự · %d gói' % len(L)),
+            sec_pend(L) if L else K.p(K.mute('Không có gói nào đang chờ kết quả.')),
+            K.sign()]
+    subj = '[Cập nhật thầu] Gói NPP của MMH đang tham dự · %s · %d gói · %d đã mở thầu' % (day, len(L), len(op))
+    text = 'Dear %s,\n\nHệ thống Theo dõi thầu: %d gói NPP của MMH đang tham dự, %d gói đã mở thầu. Xem email ở chế độ HTML.' % (dear, len(L), len(op))
+    return subj, K.doc(rows), text
 
 
 def sec_doc(L, kind):
@@ -216,11 +261,11 @@ def build(P, other, day, fr, to):
                 ['4. Kế hoạch lựa chọn nhà thầu mới', str(len(kh)), (mil(v_kh) + '<br>' + K.mute('giá gói / kế hoạch')) if v_kh else '—', usd(s_kh) + code_note(n_kh), usd(f_kh)],
             ], widths=[230, 55, 115, 170, 130], right={1, 2, 3, 4}),
             K.p(K.mute('Tiền tính bằng USD (tỷ giá 26.000), riêng giá gói / giá kế hoạch / giá dự thầu ghi VND. Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm (cả hợp đồng). Ước tính FY%d = phần rơi vào kỳ này, chia đều theo thời gian thực hiện hợp đồng. Giá kế hoạch' % FY + ' đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
-                       'Hồ sơ mời thầu mới không gồm gói NPP của MMH đã dự (ở phần 2). Bấm tên chủ đầu tư để mở hồ sơ.'))]
+                       'Hồ sơ mời thầu mới không gồm gói NPP của MMH đã dự (ở phần 2). Bấm tên chủ đầu tư để mở thẳng hồ sơ mời thầu.'))]
     rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
     rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
     rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, chưa có kết quả · %d gói' % len(pend)))
-    rows.append(sec_pend(pend) if pend else K.p(K.mute('Không có gói nào đang chờ kết quả.')))
+    rows.append(sec_pend(pend_order(pend)) if pend else K.p(K.mute('Không có gói nào đang chờ kết quả.')))
     rows.append(K.h(3, 'Hồ sơ mời thầu mới · %d gói' % len(tb)))
     rows.append(tb_html if tb else K.p(K.mute('Không có hồ sơ mời thầu mới có mặt hàng nhóm SP MMH.')))
     rows.append(K.h(4, 'Kế hoạch lựa chọn nhà thầu mới · %d gói' % len(kh)))
