@@ -696,9 +696,21 @@ for (const r of FROWS) {
 }
 log('Báo trước / đổi nhóm:', NOTE.length, oldSt ? '' : '(lượt đầu bố cục mới: chưa so đổi nhóm)');
 
+/* ══════════ 8. TỰ THEO DÕI (03/12/2026, người dùng): bệnh viện có hợp đồng hết hạn trong 3 tháng tới (hoặc đã hết ≤ 6 tháng, chưa có kết quả gói mới)
+   ⇒ tender-info botMarket op=autowatch (MMH_WatchAuto.gs): ưu tiên tải hồ sơ + tin thầu có sản phẩm MMH vào chuông / email sáng của PIC. ══════════ */
+const AUTO = [], AW0 = addM(TODAY, -6), AW1 = addM(TODAY, 3);
+for (const r of FROWS) {
+  if (!r.end || r.end < AW0 || r.end > AW1 || !r.pic) continue;
+  const F = FAC[r.id] || { names: {} }, ki = PKI[r.lastB] || {};
+  const names = Object.keys(F.names).filter(n => [...F.names[n].src].some(x => !/Theo dõi thầu|File thầu|NPP/.test(x)));
+  AUTO.push({ id: r.id.startsWith('tên:') ? '' : r.id, inv: ki.inv || names[0] || r.name, names: names.slice(0, 6), prov: r.prov, pic: r.pic, line: isNK(r.g) ? 'dent' : 'surg', grp: g2(r.g), end: r.end, st: ST[r.st].split(' (')[0].split(' – ')[0] });
+}
+log('Tự theo dõi (hợp đồng hết hạn ≤ 3 tháng):', AUTO.length, 'dòng ·', new Set(AUTO.map(x => x.inv)).size, 'chủ đầu tư');
+if (MODE !== 'run') AUTO.slice(0, 40).forEach(x => log('  ·', x.pic, '|', x.inv, '|', x.prov, '|', x.grp, '|', x.end, '|', x.st));
+
 const SUMMARY = { brandSrc: globalThis.BRAND_SRC, today: TODAY, items: T.items.rows.length, fac: T.fac.rows.length, ids: T.ids.rows.length, ov: T.ov.rows, drop: DROPN, st: FROWS.reduce((m, r) => (m[r.st] = (m[r.st] || 0) + 1, m), {}),
   pr: FROWS.reduce((m, r) => (m[r.pr] = (m[r.pr] || 0) + 1, m), {}), durKnown: Object.values(PK).filter(p => p.dur).length, pk: Object.keys(PK).length, noId: Object.values(PK).filter(p => p.id.startsWith('tên:')).length,
-  multiName: T.ids.rows.filter(r => r[3] > 1).length, src: Object.fromEntries(Object.entries(srcCount).map(([k, v]) => [k, [v.n, v.pk.size]])), plan: plan.length, notes: NOTE.length,
+  multiName: T.ids.rows.filter(r => r[3] > 1).length, src: Object.fromEntries(Object.entries(srcCount).map(([k, v]) => [k, [v.n, v.pk.size]])), plan: plan.length, notes: NOTE.length, auto: AUTO.length,
   nppCheck: T.npp.rows.reduce((m, r) => { const k = r[12].split(/[(:]/)[0].trim(); m[k] = (m[k] || 0) + 1; return m; }, {}),
   revFY: Object.fromEntries([FY_NOW - 1, FY_NOW, FY_NOW + 1].map(fy => ['FY' + fy, T.rev.rows.filter(r => r[1] === 'FY' + fy).reduce((a, r) => [a[0] + r[4], a[1] + r[5], a[2] + r[6]], [0, 0, 0])])) };
 console.log(JSON.stringify(SUMMARY, null, 1));
@@ -731,5 +743,10 @@ if (MODE === 'run') {
   }
   { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? r.url : 'lỗi ' + r.error); }   // tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (NOTE.length) { const r = await post({ action: 'botMarket', op: 'notify', items: NOTE.slice(0, 150) }); log('báo trước / đổi nhóm ⇒ RH_Notify:', r.sent, r.error || ''); }
+  for (let t = 0; t < 3; t++) {   // tự theo dõi: dùng chung khoá ghi với các luồng tải ⇒ bận thì thử lại
+    const r = await post({ action: 'botMarket', op: 'autowatch', items: AUTO });
+    log('tự theo dõi:', JSON.stringify({ ok: r.ok, n: r.n, added: r.added, removed: r.removed, watch: r.watch, backlog: r.backlog, err: r.error || r.targetsErr || r.backlogErr || '' }));
+    if (r.ok || r.code !== 'BUSY') break; await new Promise(z => setTimeout(z, 60000));
+  }
 }
 log('xong');

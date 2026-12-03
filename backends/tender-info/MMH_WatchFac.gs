@@ -112,10 +112,12 @@ function wtfWatchDo_(me, q) {
   if (!K) return { id: '', made: false };
   const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_W, WT.HW), now = wtNow_();
   const cur = wtWatches_(ss).filter(function (x) { return x.invKey === K.key && (x.mail === me.mail || wtLocal_(x.mail) === me.local); })[0];
-  if (!on) { if (cur) sh.deleteRow(cur.row); return { id: '', made: false }; }
+  // 03/12/2026: dòng hệ thống tự theo dõi (WA…, MMH_WatchAuto.gs) ⇒ không xoá, ghi "Người dùng bỏ" để lượt tự động sau không bật lại
+  if (!on) { if (cur) { if (/^WA/.test(cur.id)) sh.getRange(cur.row, 7, 1, 6).setValues([[WTAU.STOP + ' ' + now.slice(0, 10), 'Không', 'Có', 'Không', cur.at, now]]); else sh.deleteRow(cur.row); } return { id: '', made: false }; }
   const kw = K.prov ? [K.prov].concat(wtS_(q.alias).split(/[;,]/).map(function (x) { return x.trim(); }).filter(String)).filter(function (x, i, a) { return a.indexOf(x) === i; }).join('; ') : '';
   if (cur) {
     if (!cur.active) sh.getRange(cur.row, 10, 1, 3).setValues([['Có', cur.at, now]]);
+    if (/^WA/.test(cur.id) && cur.keywords.some(function (x) { return x.indexOf(WTAU.STOP) === 0; })) sh.getRange(cur.row, 7).setValue('Tự động · người dùng bật lại');
     if (K.prov && kw) sh.getRange(cur.row, 7).setValue(kw);
     return { id: cur.id, made: false };
   }
