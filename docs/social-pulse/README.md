@@ -13,3 +13,10 @@ Làm theo luồng Spec-Driven Development 9 bước (PO = người dùng · Tech
 | 9 CONVERGE | — | — |
 
 Bản demo giao diện (dữ liệu giả lập): `20261203_MMH_Social_Pulse_demo.html` — app thật bỏ khung chat "Hỏi Claude".
+
+## Bước 8 · IMPLEMENT — mốc M1 (03/12/2026)
+
+- Code máy chủ: `backends/social/` (SP_Main · SP_Sheet · SP_Meta · SP_Jobs · SP_Api + MMH_MailDomain / MMH_MailRelay chép nguyên).
+- Bộ test máy chủ (giả lập Sheet + Meta, không gọi thật): `node tests/social/run.mjs` — M1: S-01…S-09, S-18, S-19 **đạt 11/11**; S-10…S-17 thuộc M2.
+- Chờ: (1) dự án Apps Script chia sẻ quyền **Chỉnh sửa** cho mmh.product (workflow Kéo code về báo 403) ⇒ kéo bản gốc ⇒ gộp code ⇒ deploy tạo web app;
+  (2) chủ script chạy `spCapQuyen` 1 lần; (3) Admin dán khoá Meta System User qua app (hoặc lệnh spSetup op=save), chọn 2 trang + tài khoản quảng cáo (spSetup op=discover).
