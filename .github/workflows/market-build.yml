@@ -8,7 +8,7 @@ on:
     - cron: '47 5 * * *'    # 12:47 giờ Việt Nam (v2.0: kết quả / mời thầu tải buổi sáng vào kho trong ngày)
   workflow_dispatch:
     inputs:
-      mode: { description: 'run = ghi file Sheet · dry = chỉ dựng và in tóm tắt', default: 'run', type: choice, options: [run, dry] }
+      mode: { description: 'run = ghi file Sheet · dry = chỉ dựng và in tóm tắt · dash = chỉ dựng lại tab Dashboard', default: 'run', type: choice, options: [run, dry, dash] }
 concurrency: { group: market-build, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:

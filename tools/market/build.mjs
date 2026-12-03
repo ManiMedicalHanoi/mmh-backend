@@ -57,6 +57,7 @@ async function post(b, tries = 8) {
   }
   throw new Error('Không gọi được tender-info ' + b.action + ' ' + (b.op || ''));
 }
+if (MODE === 'dash') { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', JSON.stringify(r)); process.exit(r.ok ? 0 : 1); }   // chỉ dựng lại tab Dashboard
 async function pages(fn) { const out = []; let off = 0, guard = 0; for (;;) { const r = await fn(off); out.push(r); if (!(r.next > 0) || ++guard > 200) break; off = r.next; } return out; }
 function csv(text) {   // RFC 4180
   const rows = []; let row = [], cell = '', q = false;
