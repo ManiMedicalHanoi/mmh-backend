@@ -354,5 +354,14 @@
     "sheetId": "1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc",
     "sheetUrl": "https://docs.google.com/spreadsheets/d/1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc/edit?gid=1348114428#gid=1348114428",
     "note": "File quản lý mang tài sản ra khỏi công ty (tab Equipment-assets approval). Script gắn file = menu 📋 Equipment Approval (PIC ⇒ HOD ⇒ Giám đốc). Report Hub đề xuất / duyệt qua backend management ▸ MMH_AssetOut.gs (đọc / ghi file bằng openById) — danh sách người AO.PEOPLE phải khớp EMAIL_MAP / HOD_TEAMS của Mã.gs."
+  },
+  "social": {
+    "name": "MMH Social Pulse — theo dõi trang Facebook MANI Dental / MANI Ophthalmic, quảng cáo Meta, bài thị trường + Claude tóm tắt",
+    "apps": [
+      "ManiMedicalHanoi/MMH-Social-Pulse"
+    ],
+    "scriptId": "1Qu8a4I8J-TWwAKlpF-WHthoY58THT3ZfmmFD94C-WYiKWxgo0mVuHn0Z",
+    "newWebapp": true,
+    "note": "Script độc lập (chủ mmh.product). Tự tạo Google Sheet 'MMH Social Pulse' lần chạy đầu (Script Property SP_BOOK). Khoá Meta / Claude chỉ ở Script Properties, Admin dán qua app. Lần deploy đầu tạo web app ⇒ chủ script chạy spCapQuyen 1 lần trong trình soạn. Hồ sơ: docs/social-pulse/."
   }
 }

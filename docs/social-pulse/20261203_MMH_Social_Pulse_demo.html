@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MMH Social Pulse · bản demo</title>
+<style>
+:root{
+ --bg:#F3F5F9;--card:#fff;--ink:#16222D;--ink2:#2C3A47;--muted:#5D6977;--faint:#8A95A2;--line:#E3E8EE;--line2:#EEF1F5;
+ --side:#0E2233;--side2:#163246;--sidetx:#B9C6D3;
+ --pri:#2667B8;--pri-s:#EAF2FC;--ok:#0B7A34;--ok-s:#E7F5EC;--bad:#C2372F;--bad-s:#FCECEB;--warn:#A8640A;--warn-s:#FEF4E2;
+ --ai:#9A4A1E;--ai-s:#FDF6EE;--ai-l:#F0DCC5;
+ --c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647;
+ --font:Aptos,"Segoe UI",Inter,system-ui,Arial,sans-serif;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+a{color:var(--pri);text-decoration:none}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* ---- khung ---- */
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh;background:linear-gradient(to right,var(--side) 236px,var(--bg) 236px)}
+aside{background:var(--side);color:var(--sidetx);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand .lg{background:#FFE100;color:#111;font-weight:800;font-style:italic;font-size:13px;padding:5px 8px;border-radius:6px;letter-spacing:.02em}
+.brand b{color:#fff;font-size:15px;display:block;line-height:1.1}
+.brand small{color:#7F93A6;font-size:11.5px}
+.ng{font-size:10.5px;letter-spacing:.12em;color:#6E849A;margin:16px 10px 6px;font-weight:700}
+.ni{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--sidetx);padding:8px 10px;border-radius:9px;text-align:left;font-size:13.5px}
+.ni:hover{background:var(--side2);color:#fff}
+.ni.on{background:#1F4664;color:#fff;font-weight:600}
+.ni .bd{margin-left:auto;background:#E5484D;color:#fff;font-size:10.5px;border-radius:999px;padding:0 6px;font-weight:700}
+.side-foot{margin:22px 8px 0;padding:12px;border:1px solid #23435C;border-radius:12px;font-size:12px;color:#9FB2C4}
+.side-foot b{color:#fff}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:20;background:rgba(243,245,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 26px;display:flex;align-items:center;gap:12px}
+.top>div:first-child{min-width:0}.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1{margin:0;font-size:19px;letter-spacing:-.01em}
+.top .sub{color:var(--muted);font-size:12.5px}
+.top .sp{flex:1}
+.seg{flex:none;display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{white-space:nowrap;border:0;background:none;padding:5px 11px;border-radius:7px;color:var(--muted);font-size:12.5px}
+.seg button.on{background:var(--pri-s);color:var(--pri);font-weight:700}
+.srch{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--faint);width:200px;flex:none}
+.srch input{border:0;outline:0;font:inherit;width:100%;color:var(--ink)}
+.askbtn{flex:none;display:flex;align-items:center;gap:7px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 13px;font-weight:600;font-size:13px}
+.askbtn svg{color:#F4B27A}
+.demo-chip{flex:none;white-space:nowrap;font-size:11.5px;background:#FFF3C4;color:#6B5100;border:1px solid #F0DB85;border-radius:999px;padding:3px 9px;font-weight:600}
+.wrap{padding:20px 26px 70px;max-width:1500px}
+/* ---- thẻ ---- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ch h3{margin:0;font-size:14.5px;letter-spacing:-.005em}
+.ch .s{color:var(--faint);font-size:12px}
+.ch .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.g{display:grid;gap:16px}
+.c12{grid-template-columns:repeat(12,1fr)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.mt{margin-top:16px}
+.lnk{border:0;background:none;color:var(--pri);font-size:12.5px;font-weight:600;padding:0}
+/* ---- KPI ---- */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px 8px;position:relative;overflow:hidden}
+.kpi .k{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.kpi .d{font-size:12px;margin-top:1px}
+.kpi svg.spk{display:block;margin-top:4px;width:100%;height:30px}
+.up{color:var(--ok);font-weight:600}.dn{color:var(--bad);font-weight:600}.mu{color:var(--faint)}
+/* ---- AI ---- */
+.ai{background:var(--ai-s);border:1px solid var(--ai-l);border-radius:12px;padding:12px 14px}
+.ai .h{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--ai);font-size:12.5px;letter-spacing:.02em}
+.ai .h svg{width:16px;height:16px}
+.ai p{margin:6px 0 0;font-size:13px;color:#4A3426}
+.hero{display:grid;grid-template-columns:1fr;gap:10px}
+.brief{background:linear-gradient(0deg,#fff,#fff);}
+.blist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:9px}
+.blist li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:13.5px}
+.blist .ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.blist .ic svg{width:15px;height:15px}
+.blist b{color:var(--ink)}
+.blist .src{display:block;color:var(--faint);font-size:11.5px;margin-top:2px}
+.alerts{display:grid;gap:8px}
+.al{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px;border:1px solid var(--line2);border-radius:11px;cursor:pointer}
+.al:hover{background:#F8FAFC}
+.al .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.al b{font-size:13px;display:block}
+.al span{font-size:12px;color:var(--muted)}
+.tone-bad{background:var(--bad-s);color:var(--bad)}.tone-ok{background:var(--ok-s);color:var(--ok)}.tone-warn{background:var(--warn-s);color:var(--warn)}.tone-pri{background:var(--pri-s);color:var(--pri)}.tone-ai{background:#FBE9D8;color:var(--ai)}
+/* ---- chip ---- */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#F1F4F8;color:var(--ink2);white-space:nowrap;border:1px solid transparent}
+.chip.pro{background:#FDECEC;color:#A42A23}.chip.ev{background:#EAF2FC;color:#1D57A0}.chip.cl{background:#E9F6EF;color:#16683A}.chip.pr{background:#F2EEFD;color:#5537B5}.chip.tr{background:#FFF4DE;color:#8A5A00}.chip.bv{background:#EDF1F5;color:#3F5163}
+.chip.mani{background:#FFF7BF;color:#5E4B00;border-color:#EFD960}
+.chip.ad{background:#16222D;color:#fff}
+.chip.f{cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--muted);padding:4px 10px;font-size:12.5px}
+.chip.f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ---- avatar ---- */
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:none;letter-spacing:.02em}
+.av.sm{width:28px;height:28px;font-size:11px}
+.av.lg{width:58px;height:58px;font-size:19px}
+.av.mani{background:#FFE100!important;color:#111;font-style:italic;font-weight:800}
+/* ---- bài đăng kiểu mạng xã hội ---- */
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.post:hover{box-shadow:0 8px 24px rgba(16,24,40,.08);transform:translateY(-1px)}
+.post .ph{display:flex;gap:10px;align-items:center;padding:12px 14px 8px}
+.post .ph b{font-size:13.5px;display:block;line-height:1.2}
+.post .ph small{color:var(--faint);font-size:11.5px}
+.post .tx{padding:0 14px 10px;font-size:13.3px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.media{height:150px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media svg.big{width:64px;height:64px;stroke-width:1.2;opacity:.9}
+.media .lb{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:999px;color:var(--ink2);font-weight:600}
+.media .play{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(22,34,45,.75);display:flex;align-items:center;justify-content:center;color:#fff}
+.post .mx{display:flex;gap:14px;padding:9px 14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--muted)}
+.post .mx span{display:flex;align-items:center;gap:5px}
+.post .mx svg{width:15px;height:15px}
+.post .mx .er{margin-left:auto;font-weight:700;color:var(--ink)}
+.post .tags{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.post .ai{margin:0 10px 10px;padding:9px 11px}
+.post .ai p{font-size:12.5px;margin-top:4px}
+/* ---- biểu đồ ---- */
+svg.ch-svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--font);font-size:11px;fill:var(--faint)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:minmax(90px,170px) 1fr 60px;gap:10px;align-items:center;font-size:12.5px;padding:4px 0}
+.hb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .bar{height:10px;border-radius:0 4px 4px 0}
+.hb .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.stk{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:#fff}
+.stk div{height:100%}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#F8FAFC}
+.heat td{padding:0;border:0}
+.heat .cell{height:30px;border-radius:6px;margin:2px}
+/* ---- ngăn kéo ---- */
+.drw{position:fixed;inset:0;background:rgba(14,34,51,.38);z-index:60;display:none}
+.drw .bx{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:#fff;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.drw .hd{position:sticky;top:0;background:#fff;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:2}
+.drw .hd h2{margin:0;font-size:16px}
+.drw .bd2{padding:16px 20px}
+.x{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv div{background:#F6F8FB;border-radius:10px;padding:9px 11px}
+.kv span{display:block;font-size:11.5px;color:var(--muted)}
+.kv b{font-size:17px}
+/* ---- chat ---- */
+.chat{display:flex;flex-direction:column;height:100%}
+.msgs{flex:1;overflow:auto;padding:16px 18px;display:grid;gap:12px;align-content:start}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.3px}
+.m.u{justify-self:end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.m.a{background:var(--ai-s);border:1px solid var(--ai-l);color:#3C2A1F;border-bottom-left-radius:4px}
+.m.a ul{margin:6px 0 0;padding-left:18px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 10px}
+.cin{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.cin input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;outline:0}
+.cin button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:0 16px;font-weight:600}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#C79A7A;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.tip{position:fixed;z-index:90;pointer-events:none;background:#16222D;color:#fff;font-size:12px;padding:7px 10px;border-radius:8px;display:none;max-width:280px;line-height:1.45}
+.tip b{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16222D;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:95;display:none}
+/* ---- đối thủ ---- */
+.ctabs{display:flex;gap:8px;flex-wrap:wrap}
+.ctab{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px 6px 6px;font-size:13px}
+.ctab.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.prof{display:flex;gap:16px;align-items:center}
+.prof h2{margin:0;font-size:20px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
+.stats div{font-size:12px;color:var(--muted)}.stats b{display:block;font-size:18px;color:var(--ink)}
+.cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.cal i{display:block;aspect-ratio:1;border-radius:4px;background:#EEF1F5}
+.mat td{text-align:center}
+.mat td:first-child{text-align:left}
+.pill{display:inline-block;min-width:44px;padding:3px 8px;border-radius:7px;font-weight:600;font-variant-numeric:tabular-nums}
+/* ---- báo cáo ---- */
+.doc{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 42px}
+.doc h2{font-size:22px;margin:0 0 4px}
+.doc h4{font-size:12px;letter-spacing:.1em;color:var(--pri);margin:24px 0 8px;text-transform:uppercase}
+.doc p,.doc li{font-size:14px;color:var(--ink2)}
+.doc ul{padding-left:20px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.steps li:before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--pri-s);color:var(--pri);font-weight:700;display:flex;align-items:center;justify-content:center}
+.code{font-family:Consolas,monospace;font-size:12px;background:#F1F4F8;padding:1px 6px;border-radius:5px}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.flow .n{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:12.5px;color:var(--muted)}
+.flow .n b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:4px}
+.flow .a{display:flex;align-items:center;padding:0 6px;color:var(--faint)}
+.warn-box{border-left:3px solid var(--bad);background:var(--bad-s);padding:10px 14px;border-radius:0 10px 10px 0;font-size:13px}
+@media(max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+@media(max-width:820px){.app{grid-template-columns:1fr;background:var(--bg)}.top{flex-wrap:wrap}aside{position:static;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px}.brand,.ng,.side-foot{display:none}.ni{white-space:nowrap;width:auto}.kpis{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px}.top{padding:10px 14px}.srch{display:none}.doc{padding:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside id="side"></aside>
+ <div class="main">
+  <div class="top" id="top"></div>
+  <div class="wrap" id="view"></div>
+ </div>
+</div>
+<div class="drw" id="drw"><div class="bx" id="drwb"></div></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= ICONS ================= */
+const P={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.3 2.9 3.6 6"/>',
+mega:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a3.5 3.5 0 0 1 0 6M19.5 6.5a7 7 0 0 1 0 11"/>',
+radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/>',
+hosp:'<path d="M4 21V7l8-4 8 4v14"/><path d="M12 8v6M9 11h6M9 21v-4h6v4"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
+plug:'<path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/>',
+spark:'<path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/>',
+heart:'<path d="M12 20s-7-4.4-8.6-9C2.4 8 4.4 5 7.4 5c2 0 3.3 1.1 4.6 2.8C13.3 6.1 14.6 5 16.6 5c3 0 5 3 4 6-1.6 4.6-8.6 9-8.6 9z"/>',
+cmt:'<path d="M4 5h16v11H9l-5 4z"/>',
+share:'<path d="M14 5l7 7-7 7M21 12H10a6 6 0 0 0-6 6"/>',
+eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+tooth:'<path d="M7 3C4.6 3 3 5 3 7.5c0 2 1 3.5 1.5 6S5.6 21 7.5 21s1.6-5 4.5-5 2.6 5 4.5 5 2.4-5 3-7.5S21 9.5 21 7.5C21 5 19.4 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+play:'<path d="M8 5l11 7-11 7z"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+send:'<path d="M4 12l16-8-6 16-3-7z"/>',
+msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const I=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24">${P[k]}</svg>`;
+
+/* ================= DỮ LIỆU GIẢ LẬP ================= */
+let seed=31;const R=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;const rn=(a,b)=>a+(b-a)*R();const pick=a=>a[Math.floor(R()*a.length)];
+const N=90,END=new Date(2026,11,2);
+const DAYS=[...Array(N)].map((_,i)=>{const d=new Date(END);d.setDate(d.getDate()-(N-1-i));return d});
+const fd=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const nf=n=>Math.round(n).toLocaleString('vi-VN');
+const kf=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' tr':n>=1e4?(n/1e3).toFixed(1).replace('.',',')+' N':nf(n);
+const pf=(n,d=1)=>(n*100).toFixed(d).replace('.',',')+'%';
+const ago=i=>{const k=N-1-i;return k===0?'Hôm nay':k===1?'Hôm qua':k+' ngày trước'};
+
+const BR={md:{n:'MANI Dental',ab:'M',c:'var(--c1)',mani:1,seg:'Nha khoa',f:20800},
+ mo:{n:'MANI Ophthalmic',ab:'M',c:'var(--c2)',mani:1,seg:'Nhãn khoa',f:10600},
+ em:{n:'EndoMax Việt Nam',ab:'EM',c:'var(--c3)',seg:'Nha khoa',f:42500,gr:.031,ppw:5.4,er:.041,ads:6,line:'Trâm NiTi · motor nội nha'},
+ nb:{n:'NovaBur Dental',ab:'NB',c:'var(--c4)',seg:'Nha khoa',f:15800,gr:.012,ppw:2.2,er:.018,ads:2,line:'Mũi khoan kim cương, carbide'},
+ sm:{n:'SmileMat Composite',ab:'SM',c:'var(--c5)',seg:'Nha khoa',f:27300,gr:.024,ppw:3.9,er:.033,ads:4,line:'Composite · keo dán'},
+ vc:{n:'VisionCut Ophthalmic',ab:'VC',c:'var(--c6)',seg:'Nhãn khoa',f:12600,gr:.019,ppw:2.7,er:.029,ads:3,line:'Dao phaco · dao nhãn khoa'},
+ os:{n:'OptiSuture Medical',ab:'OS',c:'var(--c7)',seg:'Nhãn khoa',f:9800,gr:.008,ppw:1.5,er:.022,ads:0,line:'Chỉ khâu nhãn khoa'}};
+const SRC={ad:{n:'BV Mắt Ánh Dương',ab:'AD',c:'#4E6A86',kind:'Bệnh viện'},hl:{n:'BV Răng Hàm Mặt Hoàng Long',ab:'HL',c:'#5D7B6F',kind:'Bệnh viện'},
+ sa:{n:'Viện RHM Sao Mai',ab:'SM',c:'#7A6A8E',kind:'Bệnh viện'},tm:{n:'BS. Trần Minh · Nội nha',ab:'TM',c:'#8C6A4F',kind:'KOL bác sĩ'},
+ lt:{n:'BS. Lê Thu · Phẫu thuật phaco',ab:'LT',c:'#6E5B4D',kind:'KOL bác sĩ'},hn:{n:'Hội Nha khoa (trang hội)',ab:'HN',c:'#47617A',kind:'Hiệp hội'}};
+for(const k in BR)if(!BR[k].mani)SRC[k]={...BR[k],kind:'Đối thủ'};
+
+/* --- 2 trang của MANI --- */
+const PG={md:{org:3300,f0:19400},mo:{org:1750,f0:9950}};
+const CAMP=[{k:'md',n:'Hội thảo nội nha Hà Nội · đăng ký',obj:'Đăng ký sự kiện',r:'lượt đăng ký',s:20,e:41,b:9e6,cpr:62000},
+ {k:'md',n:'JIZAI · video thao tác',obj:'Lượt xem video',r:'lượt xem ThruPlay',s:35,e:70,b:7e6,cpr:420},
+ {k:'md',n:'Tin nhắn tư vấn DIA-BURS',obj:'Tin nhắn',r:'cuộc trò chuyện',s:50,e:89,b:8e6,cpr:48000,fq:3.4},
+ {k:'md',n:'Tăng người theo dõi · bác sĩ nha',obj:'Tương tác trang',r:'người theo dõi mới',s:48,e:89,b:6e6,cpr:3800},
+ {k:'mo',n:'Hội nghị nhãn khoa · gian hàng MANI',obj:'Nhận biết',r:'người tiếp cận',s:60,e:74,b:6e6,cpr:95},
+ {k:'mo',n:'Kìm vi phẫu MANI · giới thiệu',obj:'Lượt xem video',r:'lượt xem ThruPlay',s:40,e:89,b:7.5e6,cpr:510},
+ {k:'mo',n:'Tăng người theo dõi · bác sĩ mắt',obj:'Tương tác trang',r:'người theo dõi mới',s:30,e:84,b:5e6,cpr:5200},
+ {k:'mo',n:'Webinar glôcôm · đăng ký',obj:'Đăng ký sự kiện',r:'lượt đăng ký',s:75,e:89,b:3e6,cpr:71000}];
+CAMP.forEach(c=>{c.d=[];for(let i=0;i<N;i++){if(i<c.s||i>c.e){c.d.push(null);continue}const sp=c.b/(c.e-c.s+1)*rn(.75,1.2),imp=sp/rn(26000,48000)*1000;c.d.push({sp,imp,clk:imp*rn(.008,.022),res:sp/(c.cpr*rn(.8,1.25))})}c.live=c.e>=N-1});
+const D={};
+for(const k of['md','mo']){let f=PG[k].f0;D[k]=DAYS.map((d,i)=>{const wk=(d.getDay()%6===0)?.75:1;
+ const pf_=CAMP.filter(c=>c.k===k&&c.d[i]).reduce((a,c)=>a+(c.obj==='Tương tác trang'?c.d[i].res:c.d[i].imp*.0003),0);
+ const nw=Math.round((k==='md'?14:7)*rn(.6,1.4)*wk+pf_),un=Math.round(rn(1,k==='md'?6:3));f+=nw-un;
+ const org=PG[k].org*rn(.7,1.35)*wk*(1+i/400),paid=CAMP.filter(c=>c.k===k&&c.d[i]).reduce((a,c)=>a+c.d[i].imp/rn(3.4,4.4),0);
+ return{d,f,nw,un,org,paid,eng:org*rn(.035,.06)+paid*rn(.01,.02),cmt:org*rn(.003,.006)}})}
+BR.md.f=D.md[N-1].f;BR.mo.f=D.mo[N-1].f;
+
+const OWN={md:[['JIZAI · sửa soạn ống tuỷ cong chỉ với 3 trâm','tooth','Sản phẩm'],['Ca lâm sàng: nội nha răng hàm lớn 4 ống tuỷ','tooth','Ca lâm sàng'],['DIA-BURS · chọn hình dạng mũi khoan cho veneer','tooth','Sản phẩm'],['Hội thảo nội nha Hà Nội 14/12 · mở đăng ký','cal','Sự kiện'],['Mẹo lâm sàng: 5 cách giữ trâm không gãy','book','Đào tạo'],['Mani Bond · quy trình dán 3 bước','tooth','Sản phẩm'],['Composite MMG · lên màu tự nhiên','tooth','Sản phẩm'],['Webinar phục hồi răng sau · xem lại','play','Đào tạo'],['Trâm tay MANI K-File và H-File khác nhau thế nào','book','Đào tạo'],['IPR-01EF · mài kẽ răng trong chỉnh nha','tooth','Sản phẩm']],
+ mo:[['Dao phẫu thuật nhãn khoa · cạnh cắt mài ngang','eye','Sản phẩm'],['Chỉ khâu nhãn khoa Nylon 10-0 · kim spatula','eye','Sản phẩm'],['Kìm vi phẫu MANI · 3 dạng đầu kìm','eye','Sản phẩm'],['Móc mở vùng bè · thao tác cơ bản','play','Đào tạo'],['Gian hàng MANI tại hội nghị nhãn khoa','cal','Sự kiện'],['Dao rạch MSL trong phẫu thuật phaco','eye','Sản phẩm'],['Ca lâm sàng: khâu giác mạc sau chấn thương','eye','Ca lâm sàng'],['Video: đường rạch cổng bên','play','Đào tạo'],['Hỏi đáp: chọn độ cong kim thế nào','book','Đào tạo'],['Webinar glôcôm · đăng ký','cal','Sự kiện']]};
+const TYPES=['Ảnh','Video','Reel','Album'];
+const POSTS=[];let pid=1;
+for(const k of['md','mo']){let i=2;while(i<N){const t=pick(OWN[k]),ty=t[1]==='play'?pick(['Video','Reel']):pick(TYPES),boost=R()<.25;
+ const org=PG[k].org*rn(1.1,4.2)*(ty==='Reel'?1.6:ty==='Video'?1.25:1),paid=boost?rn(4000,14000):0,all=org+paid;
+ const re=all*rn(.022,.07),cm=re*rn(.04,.16),sh=re*rn(.03,.12);
+ POSTS.push({id:pid++,k,i,d:DAYS[i],ty,t:t[0],ic:t[1],cat:t[2],boost,org,paid,all,re,cm,sh,cl:all*rn(.006,.02),vv:ty==='Video'||ty==='Reel'?all*rn(.4,.75):0,spend:boost?paid*rn(55,85):0,sent:[rn(.55,.85),0,rn(.01,.06)],reply:rn(.4,6)});
+ const p=POSTS[POSTS.length-1];p.sent[1]=1-p.sent[0]-p.sent[2];p.er=(re+cm+sh)/all;i+=Math.round(rn(1,4))}}
+
+/* --- Bài đăng thị trường (Claude đã đọc & gắn nhãn) --- */
+const MK=[
+ {s:'em',a:2,k:'Khuyến mãi',t:'Ưu đãi tháng 12: mua 5 vỉ trâm NiTi EndoMax Flex tặng 1 vỉ, motor nội nha giảm 15% đến 31/12. Áp dụng cho phòng khám tư nhân.',p:['Trâm máy NiTi','Motor nội nha'],m:'tag',re:640,cm:88,sh:41,sent:[.62,.3,.08],ai:'Khuyến mãi theo số lượng 5+1 (≈ giảm 16,7%) kèm thiết bị, nhắm phòng khám tư. Bình luận chủ yếu hỏi giá và đại lý.',mani:'Cạnh tranh trực tiếp JIZAI ở kênh tư nhân cuối năm. Gợi ý: đẩy nội dung ca lâm sàng JIZAI + chương trình của NPP thay vì giảm giá.',hot:1},
+ {s:'em',a:6,k:'Sự kiện',t:'Hands-on nội nha cơ bản tại Hà Nội ngày 14/12, 30 suất, học viên được dùng thử trọn bộ trâm EndoMax.',p:['Trâm máy NiTi'],m:'cal',re:410,cm:52,sh:60,sent:[.7,.27,.03],ai:'Lớp thực hành trùng ngày với hội thảo nội nha của MANI (14/12).',mani:'Trùng lịch 14/12 với hội thảo MANI tại Hà Nội — nên đẩy truyền thông sớm, nhấn ưu điểm chương trình.',hot:1},
+ {s:'em',a:11,k:'Sản phẩm',t:'Video: sửa soạn ống tuỷ cong chỉ với 1 trâm. Xem bác sĩ thao tác thực tế trên răng hàm lớn.',p:['Trâm máy NiTi'],m:'play',vid:1,re:1820,cm:140,sh:230,sent:[.74,.22,.04],ai:'Video thao tác là dạng bài tương tác cao nhất của EndoMax trong tháng (4,9%).',mani:'Dạng video thao tác hiệu quả; MANI đã có video JIZAI — nên cắt bản Reel 30 giây.'},
+ {s:'em',a:4,k:'Khuyến mãi',ad:1,t:'Bác sĩ mới dùng lần đầu được tặng 1 vỉ trâm dùng thử. Để lại số điện thoại để nhận.',p:['Trâm máy NiTi'],m:'tag',re:260,cm:95,sh:12,sent:[.58,.36,.06],ai:'Quảng cáo đang chạy (Thư viện quảng cáo), mục tiêu thu thông tin khách hàng.',mani:'Đối thủ đang thu danh sách bác sĩ mới; MANI có thể dùng mẫu thử tại hội thảo.'},
+ {s:'nb',a:5,k:'Khuyến mãi',t:'Bộ mũi khoan sửa soạn veneer 6 mũi, giá ưu đãi cho phòng khám mới mở trong tháng 12.',p:['Mũi khoan kim cương'],m:'tag',re:150,cm:22,sh:9,sent:[.6,.35,.05],ai:'Bộ kit theo thủ thuật (veneer) — định vị "giải pháp" thay vì từng mũi.',mani:'DIA-BURS có thể làm bộ gợi ý theo thủ thuật (sửa soạn veneer, cùi răng làm mão).'},
+ {s:'nb',a:15,k:'Tuyển đại lý',t:'Tuyển đại lý phân phối khu vực miền Trung và Tây Nguyên, chiết khấu hấp dẫn.',p:['Mũi khoan kim cương','Mũi khoan carbide'],m:'users',re:90,cm:31,sh:18,sent:[.5,.48,.02],ai:'Mở rộng kênh phân phối miền Trung.',mani:'Theo dõi đại lý miền Trung (vùng của Vinh) — có thể ảnh hưởng NPP hiện tại.',hot:1},
+ {s:'sm',a:3,k:'Sản phẩm',t:'Composite một màu thay 16 màu, rút ngắn thời gian chọn màu. Bác sĩ nào đã dùng chia sẻ cảm nhận nhé!',p:['Composite'],m:'tooth',re:520,cm:160,sh:35,sent:[.44,.38,.18],ai:'Nhiều bình luận hỏi độ bền màu; 18% bình luận tiêu cực (đổi màu sau thời gian dùng).',mani:'Chuẩn bị tài liệu có nguồn về độ ổn định màu của composite MMG để trả lời khi bác sĩ hỏi.'},
+ {s:'sm',a:9,k:'Minigame',t:'Minigame: chia sẻ ca phục hồi răng trước của bạn, 5 ca đẹp nhất nhận bộ keo dán.',p:['Keo dán','Composite'],m:'tag',re:880,cm:310,sh:120,sent:[.81,.17,.02],ai:'Minigame tạo nhiều bình luận nhất trong tuần (310); thu được ảnh ca lâm sàng từ bác sĩ.',mani:'Hình thức "chia sẻ ca" kéo tương tác cao; cân nhắc cho Mani Bond (kiểm tra quy định quảng cáo TTBYT).'},
+ {s:'sm',a:19,k:'Ca lâm sàng',t:'Ca phục hồi răng cửa gãy bằng composite, trước và sau 45 phút.',p:['Composite'],m:'tooth',re:430,cm:38,sh:44,sent:[.85,.13,.02],ai:'Ca trước – sau là dạng nội dung ổn định của SmileMat.',mani:'MANI Dental đăng ít ca phục hồi (1 bài / tháng).'},
+ {s:'vc',a:4,k:'Sản phẩm',t:'Dao phaco 2.2 mm thế hệ mới: lưỡi sắc hơn, đường rạch tự kín. Đặt dùng thử cho khoa mắt.',p:['Dao nhãn khoa'],m:'eye',re:310,cm:40,sh:26,sent:[.7,.27,.03],ai:'Ra mắt dao phaco mới, mời khoa mắt dùng thử — nhắm bệnh viện công.',mani:'Đối thủ trực tiếp dao rạch MSL. Theo dõi các gói thầu dao nhãn khoa sắp tới.',hot:1},
+ {s:'vc',a:8,k:'Sự kiện',t:'Mời quý bác sĩ ghé gian hàng tại hội nghị nhãn khoa toàn quốc, trải nghiệm dao trên mô hình.',p:['Dao nhãn khoa'],m:'cal',re:220,cm:15,sh:12,sent:[.75,.24,.01],ai:'Cùng hội nghị với gian hàng MANI.',mani:'So sánh lượt tương tác bài gian hàng: MANI 1,6 lần VisionCut.'},
+ {s:'vc',a:1,k:'Khuyến mãi',ad:1,t:'Đổi dao cũ lấy dao mới: thu lại dao hãng khác, giảm 20% đơn đầu tiên.',p:['Dao nhãn khoa'],m:'tag',re:120,cm:28,sh:6,sent:[.52,.4,.08],ai:'Quảng cáo "đổi cũ lấy mới" nhắm khách đang dùng hãng khác.',mani:'Khách đang dùng dao MANI có thể là mục tiêu; Sales nên chăm sóc khách lớn tháng 12.',hot:1},
+ {s:'os',a:10,k:'Đào tạo',t:'Webinar kỹ thuật khâu giác mạc với chỉ Nylon 10-0, tối thứ Năm.',p:['Chỉ khâu nhãn khoa'],m:'play',vid:1,re:180,cm:24,sh:30,sent:[.8,.19,.01],ai:'Đào tạo trực tuyến về khâu giác mạc.',mani:'Chủ đề trùng bài "khâu giác mạc" của MANI Ophthalmic; MANI có ca lâm sàng thật — lợi thế nội dung.'},
+ {s:'os',a:22,k:'Sản phẩm',t:'Bảng giá chỉ khâu nhãn khoa 2027 đã cập nhật, liên hệ đại lý khu vực.',p:['Chỉ khâu nhãn khoa'],m:'tag',re:60,cm:12,sh:4,sent:[.4,.55,.05],ai:'Cập nhật giá năm 2027 (không công bố số).',mani:'Có thể có thay đổi giá trong các gói thầu 2027 — nhắc nhóm theo dõi thầu.'},
+ {s:'ad',a:3,k:'Hoạt động BV',t:'Bệnh viện triển khai thành công 120 ca phẫu thuật phaco miễn phí cho người cao tuổi trong tháng 11.',p:['Dao nhãn khoa','Chỉ khâu nhãn khoa'],m:'eye',re:2400,cm:180,sh:310,sent:[.92,.07,.01],ai:'Bệnh viện tăng số ca phaco qua chương trình cộng đồng.',mani:'Nhu cầu dao phaco + chỉ khâu tăng; kiểm tra gói thầu và NPP phụ trách bệnh viện này.',hot:1},
+ {s:'ad',a:12,k:'Đào tạo',t:'Tuyển sinh lớp đào tạo phẫu thuật glôcôm cho bác sĩ tuyến tỉnh, khai giảng tháng 1/2027.',p:['Móc mở vùng bè'],m:'book',re:380,cm:64,sh:90,sent:[.85,.14,.01],ai:'Lớp glôcôm cho tuyến tỉnh.',mani:'Cơ hội giới thiệu Móc mở vùng bè MANI cho lớp học (hỗ trợ dụng cụ thực hành).'},
+ {s:'hl',a:7,k:'Hoạt động BV',t:'Đưa vào hoạt động khu điều trị nội nha dưới kính hiển vi, tiếp nhận ca khó từ các tỉnh.',p:['Trâm máy NiTi','Mũi khoan kim cương'],m:'hosp',re:690,cm:45,sh:70,sent:[.9,.09,.01],ai:'Bệnh viện mở rộng dịch vụ nội nha kỹ thuật cao.',mani:'Khách hàng tiềm năng cho JIZAI + mũi khoan mở tuỷ; giao Sales Dental miền Bắc đến thăm.'},
+ {s:'sa',a:5,k:'Sự kiện',t:'Hội thảo phục hồi thẩm mỹ ngày 21/12, mời đơn vị tài trợ trưng bày vật liệu.',p:['Composite','Keo dán'],m:'cal',re:240,cm:20,sh:35,sent:[.8,.2,0],ai:'Tìm nhà tài trợ trưng bày vật liệu.',mani:'Cơ hội đặt bàn trưng bày composite MMG / Mani Bond.',hot:1},
+ {s:'tm',a:2,k:'Ca lâm sàng',t:'Ca nội nha răng 7 hàm dưới 3 ống tuỷ cong, dùng trâm NiTi nhiệt. Nhiều bạn hỏi dùng trâm gì, mình sẽ trả lời ở bình luận.',p:['Trâm máy NiTi'],m:'tooth',re:1460,cm:230,sh:85,sent:[.82,.16,.02],ai:'KOL có 230 bình luận, phần lớn hỏi tên trâm.',mani:'KOL nội nha có ảnh hưởng — cơ hội mời dùng thử JIZAI và chia sẻ ca.'},
+ {s:'tm',a:16,k:'Đào tạo',mention:1,t:'So sánh cảm giác tay của 3 loại trâm tay. Mình thích K-File MANI vì độ dẻo và dễ uốn trước khi vào ống tuỷ.',p:['Trâm tay'],m:'book',re:980,cm:120,sh:60,sent:[.88,.11,.01],ai:'KOL nhắc tích cực trâm tay MANI (độ dẻo, dễ uốn).',mani:'Nhắc tới MANI tích cực — chia sẻ lại bài (xin phép KOL), trả lời bình luận hỏi nơi mua.'},
+ {s:'lt',a:9,k:'Ca lâm sàng',mention:1,t:'Video phaco ca đục nhân cứng. Mình dùng dao rạch 2.2 MANI cho đường rạch chính, đường rạch kín tốt.',p:['Dao nhãn khoa'],m:'play',vid:1,re:1120,cm:96,sh:140,sent:[.9,.09,.01],ai:'KOL nhãn khoa nhắc tích cực dao rạch MANI.',mani:'Nội dung chứng thực tự nhiên — đề xuất hợp tác webinar với KOL.'},
+ {s:'lt',a:3,k:'Hỏi đáp',t:'Các bạn dùng kìm vi phẫu nào cho ca bóc màng? Đầu tròn hay đầu vuông?',p:['Kìm vi phẫu'],m:'eye',re:310,cm:150,sh:12,sent:[.7,.28,.02],ai:'150 bình luận thảo luận dạng đầu kìm; chưa ai nhắc hãng cụ thể.',mani:'Cơ hội: Kìm vi phẫu MANI có đủ dạng đầu kìm tròn / vuông / ILM — gửi tài liệu cho KOL.',hot:1},
+ {s:'hn',a:13,k:'Sự kiện',t:'Hội nghị nha khoa thường niên 2027 mở đăng ký gian hàng, ưu tiên đăng ký trước 15/01.',p:[],m:'cal',re:300,cm:18,sh:66,sent:[.8,.2,0],ai:'Mở đăng ký gian hàng hội nghị năm 2027.',mani:'Hạn ưu tiên 15/01/2027 — nhắc Marketing lên kế hoạch ngân sách.'},
+ {s:'sm',a:13,k:'Phản hồi xấu',t:'Bác sĩ phản ánh composite bị ố màu sau 6 tháng, hãng đã liên hệ để kiểm tra lô hàng.',p:['Composite'],m:'alert',re:190,cm:140,sh:22,sent:[.2,.35,.45],ai:'45% bình luận tiêu cực về chất lượng màu.',mani:'Bác sĩ đang quan tâm độ bền màu — nội dung giáo dục về bảo quản, quy trình trùng hợp sẽ được đón nhận.'}];
+MK.forEach((x,j)=>{x.id='m'+j;x.i=N-1-x.a;x.d=DAYS[x.i];x.src=SRC[x.s];x.all=(x.re+x.cm+x.sh)/rn(.025,.06)});
+
+/* --- chủ đề thị trường --- */
+const TOP=[{t:'Trâm NiTi · sửa soạn ống tuỷ',v:142,g:.34,e:.052,seg:'Nha khoa',m:9},{t:'Khuyến mãi cuối năm',v:118,g:.61,e:.029,seg:'Chung',m:1},
+ {t:'Phục hồi thẩm mỹ · composite',v:97,g:.18,e:.041,seg:'Nha khoa',m:3},{t:'Phaco · đục thuỷ tinh thể',v:88,g:.22,e:.048,seg:'Nhãn khoa',m:5},
+ {t:'Hội thảo · hands-on',v:76,g:.12,e:.036,seg:'Chung',m:4},{t:'Độ bền màu composite',v:41,g:.95,e:.058,seg:'Nha khoa',m:0},
+ {t:'Glôcôm · phẫu thuật',v:34,g:.27,e:.044,seg:'Nhãn khoa',m:2},{t:'Kìm vi phẫu · bóc màng',v:29,g:.48,e:.061,seg:'Nhãn khoa',m:1},
+ {t:'Mũi khoan veneer',v:38,g:-.05,e:.022,seg:'Nha khoa',m:2},{t:'Khâu giác mạc',v:22,g:.09,e:.039,seg:'Nhãn khoa',m:2}];
+
+/* ================= TRẠNG THÁI ================= */
+const S={v:'home',scope:'all',per:28,ff:'all',fs:'all',pf:'all',comp:'em',chat:[]};
+const keys=()=>S.scope==='all'?['md','mo']:[S.scope];
+const inP=i=>i>=N-S.per;
+const NAV=[['TRANG CỦA MANI'],['home','Trung tâm điều khiển','home'],['posts','Bài đăng của MANI','grid'],['aud','Người theo dõi & tương tác','users'],['ads','Quảng cáo Meta','mega'],
+ ['NGHIÊN CỨU THỊ TRƯỜNG'],['feed','Bảng tin thị trường','radar',MK.filter(x=>x.hot).length],['comp','Đối thủ','target'],['hosp','Bệnh viện & KOL','hosp'],['trend','Xu hướng & chủ đề','trend'],['report','Báo cáo AI tuần','doc'],
+ ['HỆ THỐNG'],['setup','Nguồn dữ liệu & AI','plug']];
+const TITLE={home:['Trung tâm điều khiển','Mọi chỉ số quan trọng trong 1 màn hình'],posts:['Bài đăng của MANI','Hiệu quả từng bài · Claude giải thích vì sao bài tốt'],aud:['Người theo dõi & tương tác','Tăng trưởng, phản hồi bình luận, người tương tác nhiều'],
+ ads:['Quảng cáo Meta','Chi phí, kết quả, cảnh báo tần suất'],feed:['Bảng tin thị trường','Bài mới từ đối thủ, bệnh viện, KOL · Claude đọc và gắn nhãn'],comp:['Đối thủ','Hồ sơ, sản phẩm đang đẩy, khuyến mãi, quảng cáo'],
+ hosp:['Bệnh viện & KOL','Sự kiện, nhu cầu, cơ hội cho Sales'],trend:['Xu hướng & chủ đề','Thị trường đang nói gì · khoảng trống nội dung của MANI'],report:['Báo cáo AI tuần','Claude viết mỗi sáng thứ Hai'],setup:['Nguồn dữ liệu & AI','Công cụ, các bước cài đặt, chi phí Claude API']};
+
+/* ================= TIỆN ÍCH ================= */
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-t]');if(!t){tip.style.display='none';return}tip.innerHTML=t.getAttribute('data-t');tip.style.display='block';
+ const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-10)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-10:e.clientY+16)+'px'});
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
+const av=(s,cls='')=>`<div class="av ${cls} ${s.mani?'mani':''}" style="background:${s.c}">${s.ab}</div>`;
+function delta(a,b,inv){if(!b)return'';const r=(a-b)/b,u=r>=0;return`<span class="${u!==!!inv?'up':'dn'}">${u?'▲':'▼'} ${pf(Math.abs(r))}</span> <span class="mu">so kỳ trước</span>`}
+const KCH={'Khuyến mãi':'pro','Minigame':'pro','Sự kiện':'ev','Ca lâm sàng':'cl','Sản phẩm':'pr','Đào tạo':'tr','Hỏi đáp':'tr','Hoạt động BV':'bv','Tuyển đại lý':'bv','Phản hồi xấu':'pro'};
+const mediaBg=c=>`background:color-mix(in srgb, ${c} 14%, #fff)`;
+
+/* ================= BIỂU ĐỒ ================= */
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v||1))),m=v/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function spark(v,c){const mx=Math.max(...v),mn=Math.min(...v),W=200,H=30,X=i=>i/(v.length-1)*W,Y=x=>H-2-(x-mn)/((mx-mn)||1)*(H-6);
+ const d=v.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x).toFixed(1)).join('');
+ return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}L${W},${H}L0,${H}Z" fill="${c}" opacity=".09"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function area(series,labels,o={}){const W=640,H=o.h||230,L=46,Rr=12,T=10,B=24,pw=W-L-Rr,ph=H-T-B;
+ const all=series.flatMap(s=>s.v),mx=niceMax(Math.max(...all)*1.05),Y=v=>T+ph*(1-v/mx),X=i=>L+pw*i/(labels.length-1);let g='';
+ for(let j=0;j<=4;j++){const v=mx*j/4,y=Y(v);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="#EEF1F5"/><text x="${L-8}" y="${y+4}" text-anchor="end">${(o.fmt||kf)(v)}</text>`}
+ const st=Math.ceil(labels.length/7);labels.forEach((l,i)=>{if(i%st===0||i===labels.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?'start':i===labels.length-1?'end':'middle'}">${l}</text>`});
+ series.forEach(s=>{const d=s.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('');
+  if(!o.noFill)g+=`<path d="${d}L${X(s.v.length-1)},${T+ph}L${L},${T+ph}Z" fill="${s.c}" opacity=".08"/>`;
+  g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const li=s.v.length-1;g+=`<circle cx="${X(li)}" cy="${Y(s.v[li])}" r="4" fill="${s.c}" stroke="#fff" stroke-width="2"/>`});
+ const cw=pw/(labels.length-1);labels.forEach((l,i)=>{g+=`<rect x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${ph}" fill="transparent" data-t="<b>${l}</b><br>${series.map(s=>`<span style='color:${s.cx||'#9fc6f5'}'>■</span> ${s.n}: ${(o.fmt||nf)(s.v[i])}`).join('<br>')}"/>`});
+ return`<svg class="ch-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`}
+function cols(series,labels,o={}){const W=640,H=o.h||220,L=46,Rr=8,T=10,B=24,pw=W-L-Rr,ph=H-T-B,ns=series.length;
+ const mx=niceMax(Math.max(...series.flatMap(s=>s.v))*1.05),Y=v=>T+ph*(1-v/mx),gw=pw/labels.length,bw=Math.min(26,(gw-6-2*(ns-1))/ns);let g='';
+ for(let j=0;j<=4;j++){const v=mx*j/4,y=Y(v);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="#EEF1F5"/><text x="${L-8}" y="${y+4}" text-anchor="end">${(o.fmt||kf)(v)}</text>`}
+ const st=Math.ceil(labels.length/12);
+ labels.forEach((l,i)=>{const x0=L+gw*i+(gw-bw*ns-2*(ns-1))/2;series.forEach((s,j)=>{const v=s.v[i],y=Y(v),x=x0+j*(bw+2),hh=T+ph-y,r=Math.min(4,hh,bw/2);
+  g+=`<path d="M${x},${T+ph}V${y+r}q0,-${r} ${r},-${r}h${bw-2*r}q${r},0 ${r},${r}V${T+ph}z" fill="${s.c}"/>`});
+  g+=`<rect x="${L+gw*i}" y="${T}" width="${gw}" height="${ph}" fill="transparent" data-t="<b>${l}</b><br>${series.map(s=>s.n+': '+(o.fmt||nf)(s.v[i])).join('<br>')}"/>`;
+  if(i%st===0)g+=`<text x="${L+gw*i+gw/2}" y="${H-6}" text-anchor="middle">${l}</text>`});
+ return`<svg class="ch-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`}
+const leg=a=>`<div class="leg">${a.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`;
+function hbars(rows,o={}){const mx=Math.max(...rows.map(r=>r.v));return rows.map(r=>`<div class="hb" data-t="<b>${r.t}</b><br>${(o.fmt||nf)(r.v)}${r.x?'<br>'+r.x:''}"><span class="t">${r.t}</span><div><div class="bar" style="width:${Math.max(2,r.v/mx*100).toFixed(1)}%;background:${r.c||'var(--c1)'}"></div></div><span class="val">${(o.fmt||nf)(r.v)}</span></div>`).join('')}
+function sent(s){return`<div class="stk" data-t="Tích cực ${pf(s[0],0)} · Trung tính ${pf(s[1],0)} · Tiêu cực ${pf(s[2],0)}"><div style="width:${s[0]*100}%;background:#2E9E5B"></div><div style="width:${s[1]*100}%;background:#C9D1DA"></div><div style="width:${s[2]*100}%;background:#D9483F"></div></div>`}
+function scatter(pts){const W=640,H=330,L=46,Rr=12,T=12,B=30,pw=W-L-Rr,ph=H-T-B;
+ const mx=niceMax(Math.max(...pts.map(p=>p.x))),my=niceMax(Math.max(...pts.map(p=>p.y))*1.05),X=v=>L+pw*v/mx,Y=v=>T+ph*(1-v/my);let g='';
+ for(let j=0;j<=4;j++){const y=Y(my*j/4);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="#EEF1F5"/><text x="${L-8}" y="${y+4}" text-anchor="end">${pf(my*j/4,0)}</text>`;const x=X(mx*j/4);g+=`<text x="${x}" y="${H-12}" text-anchor="middle">${kf(mx*j/4)}</text>`}
+ g+=`<text x="${W-Rr}" y="${H}" text-anchor="end">Người xem →</text><text x="${L+6}" y="${T+10}">↑ Tỷ lệ tương tác</text>`;
+ const ay=pts.reduce((a,p)=>a+p.y,0)/pts.length;g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(ay)}" y2="${Y(ay)}" stroke="#AEB8C4" stroke-dasharray="4 4"/><text x="${W-Rr}" y="${Y(ay)-5}" text-anchor="end">trung bình ${pf(ay)}</text>`;
+ pts.forEach(p=>{const r=Math.max(4,Math.min(13,Math.sqrt(p.r)*.9));g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${r}" fill="${p.c}" fill-opacity=".72" stroke="${p.ring?'#16222D':'#fff'}" stroke-width="${p.ring?2:1.5}" style="cursor:pointer" onclick="openPost(${p.id})" data-t="${p.tt}"/>`});
+ return`<svg class="ch-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`}
+function heat(m,rows,cols_){const mx=Math.max(...m.flat()),ramp=['#EAF2FC','#CCE3FD','#9DC8F7','#6AABF1','#338CED','#2370CD','#0F4A96'];
+ const col=v=>ramp[Math.min(6,Math.floor(v/mx*6.99))];
+ return`<table class="heat"><tr><td></td>${cols_.map(c=>`<td style="font-size:11px;color:var(--faint);text-align:center;padding-bottom:4px">${c}</td>`).join('')}</tr>${rows.map((r,i)=>`<tr><td style="font-size:11.5px;color:var(--muted);padding-right:8px">${r}</td>${m[i].map((v,j)=>`<td><div class="cell" style="background:${col(v)}" data-t="<b>${r} · ${cols_[j]}</b><br>Tỷ lệ tương tác TB ${pf(v)}"></div></td>`).join('')}</tr>`).join('')}</table>
+ <div class="leg" style="margin-top:8px"><span>Thấp</span>${ramp.map(c=>`<i style="background:${c};margin:0"></i>`).join('')}<span>Cao</span></div>`}
+
+/* ================= KHUNG ================= */
+function side(){document.getElementById('side').innerHTML=`<div class="brand"><span class="lg">MANI</span><div><b>Social Pulse</b><small>Facebook · Meta · thị trường</small></div></div>`+
+ NAV.map(n=>n.length===1?`<div class="ng">${n[0]}</div>`:`<button class="ni ${S.v===n[0]?'on':''}" onclick="go('${n[0]}')">${I(n[2])}<span>${n[1]}</span>${n[3]?`<span class="bd">${n[3]}</span>`:''}</button>`).join('')+
+ `<div class="side-foot"><b>Đồng bộ lúc 06:00</b><br>2 trang · 1 tài khoản QC · 13 trang theo dõi · Claude đã đọc ${MK.length} bài mới tuần này</div>`}
+function topbar(){const t=TITLE[S.v],own=['home','posts','aud','ads'].includes(S.v);
+ document.getElementById('top').innerHTML=`<div><h1>${t[0]}</h1><div class="sub">${t[1]}</div></div><span class="demo-chip" data-t="Mọi số liệu, tên đối thủ, bệnh viện, bác sĩ đều là GIẢ LẬP">Dữ liệu giả lập</span><div class="sp"></div>
+ ${own?`<div class="seg">${[['all','Cả 2 trang'],['md','Dental'],['mo','Ophthalmic']].map(x=>`<button class="${S.scope===x[0]?'on':''}" onclick="S.scope='${x[0]}';render()">${x[1]}</button>`).join('')}</div>
+ <div class="seg">${[7,28,90].map(p=>`<button class="${S.per===p?'on':''}" onclick="S.per=${p};render()">${p} ngày</button>`).join('')}</div>`:''}
+ <label class="srch">${I('search')}<input placeholder="Tìm bài, trang, sản phẩm…" onkeydown="if(event.key==='Enter'){S.q=this.value;go('feed')}"></label>
+ <button class="askbtn" onclick="openChat()">${I('spark')}Hỏi Claude</button>`}
+function go(v){S.v=v;render();scrollTo(0,0)}
+function render(){side();topbar();document.getElementById('view').innerHTML=VIEWS[S.v]()}
+
+/* ================= TÍNH TOÁN ================= */
+function agg(a,b){const o={nw:0,un:0,org:0,paid:0,eng:0,cmt:0,f:0,f0:0};keys().forEach(k=>{for(let i=a;i<b;i++){const x=D[k][i];o.nw+=x.nw;o.un+=x.un;o.org+=x.org;o.paid+=x.paid;o.eng+=x.eng;o.cmt+=x.cmt}o.f+=D[k][b-1].f;o.f0+=D[k][Math.max(0,a-1)].f});return o}
+function adAgg(a,b){const o={sp:0,imp:0,clk:0};CAMP.filter(c=>keys().includes(c.k)).forEach(c=>{for(let i=a;i<b;i++)if(c.d[i]){o.sp+=c.d[i].sp;o.imp+=c.d[i].imp;o.clk+=c.d[i].clk}});return o}
+function daily(f){return DAYS.slice(N-S.per).map((_,j)=>keys().reduce((s,k)=>s+f(D[k][N-S.per+j]),0))}
+const myPosts=()=>POSTS.filter(p=>keys().includes(p.k)&&inP(p.i));
+const sov=()=>{const o=[];['md','mo','em','nb','sm','vc','os'].forEach(k=>{const b=BR[k];o.push({k,t:b.n,c:b.c,v:b.mani?myPosts().filter(p=>p.k===k).reduce((s,p)=>s+p.re+p.cm+p.sh,0)*(S.per/28?28/S.per:1)||0:b.f*b.er*b.ppw*4/4.5})});return o};
+
+/* ================= VIEW: TRUNG TÂM ================= */
+function vHome(){const a=agg(N-S.per,N),b=agg(Math.max(0,N-2*S.per),N-S.per),ad=adAgg(N-S.per,N),adb=adAgg(Math.max(0,N-2*S.per),N-S.per);
+ const reach=a.org+a.paid,er=a.eng/reach,ps=myPosts();
+ const k=(lab,ic,v,dl,sp,c)=>`<div class="kpi"><div class="k">${I(ic)}${lab}</div><div class="v">${v}</div><div class="d">${dl}</div>${spark(sp,c)}</div>`;
+ let h=`<div class="g c12"><div class="card s8"><div class="ch"><span class="ai" style="padding:4px 9px;border-radius:8px"><span class="h">${I('spark')}CLAUDE TÓM TẮT · tuần 25/11 – 01/12</span></span><span class="r"><button class="lnk" onclick="go('report')">Đọc báo cáo đầy đủ →</button></span></div>
+ <ul class="blist">
+ <li><span class="ic tone-ok">${I('up')}</span><div><b>Bài ca lâm sàng và Reel kéo tương tác cao nhất</b>: tỷ lệ tương tác ${pf(Math.max(...ps.filter(p=>p.ty==='Reel').map(p=>p.er),.05))} so với ${pf(ps.filter(p=>p.ty==='Ảnh').reduce((s,p)=>s+p.er,0)/Math.max(1,ps.filter(p=>p.ty==='Ảnh').length))} của bài ảnh. Nên chuyển 2 bài ảnh / tuần sang Reel 30 giây.<span class="src">Từ ${ps.length} bài của MANI trong ${S.per} ngày</span></div></li>
+ <li><span class="ic tone-bad">${I('tag')}</span><div><b>EndoMax tung khuyến mãi 5+1 trâm NiTi và hands-on trùng ngày 14/12</b> với hội thảo nội nha của MANI tại Hà Nội.<span class="src">2 bài · EndoMax Việt Nam · <a href="#" onclick="go('feed');return false">xem bài</a></span></div></li>
+ <li><span class="ic tone-pri">${I('hosp')}</span><div><b>BV Mắt Ánh Dương làm 120 ca phaco miễn phí, BV RHM Hoàng Long mở khu nội nha kính hiển vi</b> — 2 tín hiệu nhu cầu tăng cho dao phaco và trâm NiTi.<span class="src">Bảng tin bệnh viện · đã gửi gợi ý cho Sales</span></div></li>
+ <li><span class="ic tone-ai">${I('msg')}</span><div><b>2 KOL nhắc MANI tích cực</b> (K-File, dao rạch 2.2) và 1 bài hỏi đáp kìm vi phẫu có 150 bình luận chưa ai nhắc hãng — cơ hội trả lời bằng tài liệu chuẩn.<span class="src">BS. Trần Minh · BS. Lê Thu</span></div></li></ul></div>
+ <div class="card s4"><div class="ch"><h3>Cần chú ý</h3><span class="s">4 việc</span></div><div class="alerts">
+ <div class="al" onclick="go('ads')"><span class="ic tone-warn">${I('alert')}</span><div><b>Tần suất QC "Tin nhắn DIA-BURS" 3,4</b><span>Người xem đã thấy quá nhiều — đổi nội dung hoặc nhóm người xem</span></div></div>
+ <div class="al" onclick="go('aud')"><span class="ic tone-bad">${I('msg')}</span><div><b>23 bình luận chưa trả lời > 24 giờ</b><span>Phần lớn hỏi giá và nơi mua JIZAI</span></div></div>
+ <div class="al" onclick="go('feed')"><span class="ic tone-pri">${I('cal')}</span><div><b>Viện RHM Sao Mai tìm nhà tài trợ 21/12</b><span>Cơ hội trưng bày composite MMG / Mani Bond</span></div></div>
+ <div class="al" onclick="go('comp')"><span class="ic tone-ai">${I('target')}</span><div><b>VisionCut chạy QC "đổi dao cũ"</b><span>Nhắm khách đang dùng dao hãng khác</span></div></div></div></div></div>`;
+ h+=`<div class="kpis mt">${k('Người theo dõi','users',nf(a.f),delta(a.f,a.f0),daily(x=>x.f),'#257de0')}
+ ${k('Theo dõi mới (thuần)','up','+'+nf(a.nw-a.un),`<span class="mu">${nf(a.nw)} mới · ${nf(a.un)} bỏ</span>`,daily(x=>x.nw-x.un),'#257de0')}
+ ${k('Người xem','eye',kf(reach),delta(reach,b.org+b.paid),daily(x=>x.org+x.paid),'#257de0')}
+ ${k('Tương tác','heart',kf(a.eng),delta(a.eng,b.eng),daily(x=>x.eng),'#257de0')}
+ ${k('Tỷ lệ tương tác','spark',pf(er,2),delta(er,b.eng/(b.org+b.paid)),daily(x=>x.eng/(x.org+x.paid)),'#257de0')}
+ ${k('Chi phí quảng cáo','mega',kf(ad.sp)+' đ',delta(ad.sp,adb.sp,true),daily(()=>0).map((_,j)=>CAMP.filter(c=>keys().includes(c.k)&&c.d[N-S.per+j]).reduce((s,c)=>s+c.d[N-S.per+j].sp,0)),'#f47230')}</div>`;
+ const lab=DAYS.slice(N-S.per).map(fd),fs=keys().map(k=>{const b0=D[k][N-S.per-1].f;return{n:BR[k].n,c:BR[k].c,v:D[k].slice(N-S.per).map(x=>x.f-b0)}});
+ const HM=[[.031,.042,.051,.038,.044,.067],[.029,.040,.049,.036,.046,.071],[.030,.044,.055,.039,.048,.074],[.028,.041,.050,.037,.045,.069],[.027,.038,.046,.034,.041,.058],[.022,.031,.037,.030,.039,.052],[.020,.028,.034,.031,.043,.061]];
+ h+=`<div class="g c12 mt"><div class="card s7"><div class="ch"><h3>Người theo dõi tăng thêm</h3><span class="s">cộng dồn từ đầu kỳ</span></div>${leg(fs)}${area(fs,lab,{h:300})}</div>
+ <div class="card s5"><div class="ch"><h3>Giờ đăng tốt nhất</h3><span class="s">tỷ lệ tương tác theo thứ × giờ, 90 ngày</span></div>${heat(HM,['T2','T3','T4','T5','T6','T7','CN'],['6–9h','9–12h','12–14h','14–17h','17–20h','20–23h'])}
+ <div class="ai" style="margin-top:12px;padding:9px 12px"><span class="h">${I('spark')}Gợi ý</span><p>Đăng 20–23h thứ Tư hoặc thứ Ba: tương tác cao hơn khung 6–9h khoảng 2,4 lần.</p></div></div></div>`;
+ const pts=ps.map(p=>({id:p.id,x:p.all,y:p.er,r:p.cm,c:BR[p.k].c,ring:p.boost,tt:`<b>${p.t}</b><br>${BR[p.k].n} · ${fd(p.d)} · ${p.ty}<br>Người xem ${nf(p.all)} · Tỷ lệ TT ${pf(p.er)}<br>${nf(p.cm)} bình luận${p.boost?' · có quảng cáo':''}`}));
+ const sv=sov(),tot=sv.reduce((s,x)=>s+x.v,0);
+ h+=`<div class="g c12 mt"><div class="card s7"><div class="ch"><h3>Hiệu quả từng bài</h3><span class="s">kích thước = số bình luận · viền đậm = có quảng cáo · bấm để xem</span></div>${leg(keys().map(k=>({n:BR[k].n,c:BR[k].c})))}${scatter(pts)}</div>
+ <div class="card s5"><div class="ch"><h3>Thị phần tương tác</h3><span class="s">MANI so với đối thủ, ${S.per} ngày</span></div>
+ <div class="stk" style="height:22px;border-radius:8px">${sv.map(x=>`<div style="width:${x.v/tot*100}%;background:${x.c}" data-t="<b>${x.t}</b><br>${pf(x.v/tot)} tương tác"></div>`).join('')}</div>
+ <div style="margin-top:12px">${hbars(sv.sort((a,b)=>b.v-a.v).map(x=>({t:x.t,v:x.v/tot,c:x.c})),{fmt:v=>pf(v)})}</div>
+ <div class="ch mt"><h3>Chủ đề đang nóng</h3><span class="r"><button class="lnk" onclick="go('trend')">Xem tất cả →</button></span></div>
+ ${TOP.slice().sort((a,b)=>b.g-a.g).slice(0,4).map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px"><span style="flex:1">${t.t}</span><span class="chip">${t.v} bài</span><span class="up">▲ ${pf(t.g,0)}</span></div>`).join('')}</div></div>`;
+ const best=ps.slice().sort((a,b)=>b.er-a.er).slice(0,3);
+ h+=`<div class="card mt"><div class="ch"><h3>Bài tốt nhất kỳ này</h3><span class="r"><button class="lnk" onclick="go('posts')">Mọi bài →</button></span></div><div class="feed">${best.map(postCard).join('')}</div></div>`;
+ return h}
+function postCard(p){const b=BR[p.k];return`<div class="post" onclick="openPost(${p.id})"><div class="ph">${av(b,'sm')}<div><b>${b.n}</b><small>${fd(p.d)} · ${p.ty}</small></div>${p.boost?'<span class="chip ad" style="margin-left:auto">Có quảng cáo</span>':''}</div>
+ <div class="tx">${p.t}</div><div class="media" style="${mediaBg(b.c)};color:${b.c}">${(p.ty==='Video'||p.ty==='Reel')?`<span class="play" style="width:56px;height:56px">${I('play')}</span>`:I(p.ic,'i big')}<span class="lb">${p.cat}</span></div>
+ <div class="mx"><span>${I('eye')}${kf(p.all)}</span><span>${I('heart')}${nf(p.re)}</span><span>${I('cmt')}${nf(p.cm)}</span><span>${I('share')}${nf(p.sh)}</span><span class="er" data-t="Tỷ lệ tương tác">${pf(p.er)}</span></div></div>`}
+
+/* ================= VIEW: BÀI ĐĂNG ================= */
+function vPosts(){let ps=myPosts();const cats=['all','Sản phẩm','Ca lâm sàng','Đào tạo','Sự kiện'];
+ if(S.pf!=='all')ps=ps.filter(p=>p.cat===S.pf);ps.sort((a,b)=>b.i-a.i);
+ const byCat={};myPosts().forEach(p=>{(byCat[p.cat]=byCat[p.cat]||[]).push(p)});
+ const byTy={};myPosts().forEach(p=>{(byTy[p.ty]=byTy[p.ty]||[]).push(p)});
+ const avgEr=a=>a.reduce((s,p)=>s+p.re+p.cm+p.sh,0)/a.reduce((s,p)=>s+p.all,0);
+ let h=`<div class="g c12"><div class="card s4"><div class="ch"><h3>Tỷ lệ tương tác theo nhóm nội dung</h3></div>${hbars(Object.entries(byCat).map(([t,a])=>({t,v:avgEr(a),x:a.length+' bài'})).sort((a,b)=>b.v-a.v),{fmt:v=>pf(v)})}</div>
+ <div class="card s4"><div class="ch"><h3>Theo định dạng</h3></div>${hbars(Object.entries(byTy).map(([t,a])=>({t,v:avgEr(a),x:a.length+' bài'})).sort((a,b)=>b.v-a.v),{fmt:v=>pf(v)})}</div>
+ <div class="card s4 ai" style="background:var(--ai-s)"><span class="h">${I('spark')}CLAUDE NHẬN XÉT</span><p><b>Ca lâm sàng</b> và <b>video thao tác</b> có tỷ lệ tương tác cao nhất, nhưng chỉ chiếm ${Math.round(((byCat['Ca lâm sàng']||[]).length/myPosts().length)*100)}% số bài.</p><p>Bài "Sự kiện" có người xem cao nhờ quảng cáo nhưng tương tác thấp — thêm câu hỏi mở và ảnh diễn giả.</p><p>Bài chạy quảng cáo nên chọn từ bài đã có tỷ lệ tương tác tự nhiên &gt; 5%.</p></div></div>
+ <div style="display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap">${cats.map(c=>`<span class="chip f ${S.pf===c?'on':''}" onclick="S.pf='${c}';render()">${c==='all'?'Mọi bài':c}</span>`).join('')}<span class="mu" style="margin-left:auto;font-size:12.5px">${ps.length} bài · bấm bài để xem chi tiết</span></div>
+ <div class="feed">${ps.map(postCard).join('')}</div>`;
+ return h}
+function openPost(id){const p=POSTS.find(x=>x.id===id),b=BR[p.k],curve=[...Array(14)].map((_,i)=>p.all*(1-Math.exp(-(i+1)/2.1)));
+ const same=POSTS.filter(x=>x.k===p.k&&x.cat===p.cat),avg=same.reduce((s,x)=>s+x.er,0)/same.length;
+ drawer(`${av(b,'sm')}<h2>${b.n}</h2>`,`<div class="post" style="cursor:default;box-shadow:none"><div class="tx" style="-webkit-line-clamp:unset;padding-top:12px;font-size:14px">${p.t}</div><div class="media" style="${mediaBg(b.c)};color:${b.c};height:190px">${I(p.ic,'i big')}<span class="lb">${p.cat} · ${p.ty} · ${fd(p.d)}/2026</span></div></div>
+ <div class="kv mt"><div><span>Người xem</span><b>${nf(p.all)}</b></div><div><span>Tỷ lệ tương tác</span><b>${pf(p.er)}</b></div><div><span>So với TB cùng nhóm</span><b class="${p.er>=avg?'up':'dn'}">${p.er>=avg?'+':''}${((p.er/avg-1)*100).toFixed(0)}%</b></div>
+ <div><span>Cảm xúc</span><b>${nf(p.re)}</b></div><div><span>Bình luận</span><b>${nf(p.cm)}</b></div><div><span>Chia sẻ</span><b>${nf(p.sh)}</b></div>
+ ${p.vv?`<div><span>Xem video ≥ 3 giây</span><b>${kf(p.vv)}</b></div>`:''}<div><span>Nhấp link</span><b>${nf(p.cl)}</b></div>${p.boost?`<div><span>Chi phí QC</span><b>${kf(p.spend)} đ</b></div>`:''}</div>
+ <div class="ch mt"><h3>Cảm xúc bình luận</h3><span class="s">Claude phân loại</span></div>${sent(p.sent)}<div class="leg" style="margin-top:6px"><span><i style="background:#2E9E5B"></i>Tích cực ${pf(p.sent[0],0)}</span><span><i style="background:#C9D1DA"></i>Trung tính ${pf(p.sent[1],0)}</span><span><i style="background:#D9483F"></i>Tiêu cực ${pf(p.sent[2],0)}</span></div>
+ <div class="ch mt"><h3>Người xem cộng dồn 14 ngày đầu</h3></div>${area([{n:'Người xem',c:b.c,v:curve}],curve.map((_,i)=>'N'+(i+1)),{h:180})}
+ <div class="ai mt"><span class="h">${I('spark')}VÌ SAO BÀI NÀY ${p.er>=avg?'HIỆU QUẢ':'CHƯA HIỆU QUẢ'}</span>
+ <p>${p.er>=avg?`Định dạng ${p.ty.toLowerCase()} + chủ đề thực hành cụ thể. 70% người xem đến trong 3 ngày đầu, bình luận chủ yếu hỏi chi tiết kỹ thuật và nơi mua.`:`Nội dung mang tính thông báo, thiếu câu hỏi gợi mở. Người xem cao nhưng ít bình luận.`}</p>
+ <p><b>Gợi ý:</b> ${p.er>=avg?'Ghim bài, trả lời bình luận hỏi giá bằng thông tin NPP, cắt thành Reel 30 giây.':'Thêm ảnh ca lâm sàng, kết bằng câu hỏi cho bác sĩ, đăng 20–23h.'}</p></div>
+ <div class="mt" style="display:flex;gap:8px"><button class="askbtn" onclick="toast('Bản demo: app thật mở bài gốc trên Facebook')">${I('link')}Mở bài trên Facebook</button><button class="askbtn" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="openChat('Viết 3 caption khác cho bài: '+${JSON.stringify(p.t).replace(/"/g,'&quot;')})">${I('spark')}Nhờ Claude viết lại</button></div>`)}
+
+/* ================= VIEW: NGƯỜI THEO DÕI ================= */
+function vAud(){const a=agg(N-S.per,N),lab=DAYS.slice(N-S.per).map(fd);
+ const PEOPLE=[['Nguyễn Văn An','BS. nội nha · Hà Nội',14,1],['Phạm Thị Hoa','BS. RHM · Hải Phòng',11,1],['Lê Quang Huy','BS. nhãn khoa · Đà Nẵng',9,0],['Trần Mai Anh','Phòng khám nha · TP.HCM',8,1],['Đỗ Minh Khôi','Sinh viên RHM',7,0],['Vũ Thu Trang','BS. nhãn khoa · Hà Nội',6,1]];
+ let h=`<div class="kpis"><div class="kpi"><div class="k">${I('users')}Người theo dõi</div><div class="v">${nf(a.f)}</div><div class="d">${delta(a.f,a.f0)}</div></div>
+ <div class="kpi"><div class="k">${I('up')}Theo dõi mới</div><div class="v">${nf(a.nw)}</div><div class="d mu">${nf(a.un)} bỏ theo dõi</div></div>
+ <div class="kpi"><div class="k">${I('cmt')}Bình luận nhận được</div><div class="v">${nf(a.cmt)}</div><div class="d mu">${S.per} ngày</div></div>
+ <div class="kpi"><div class="k">${I('clock')}Trả lời trung bình sau</div><div class="v">3,2 giờ</div><div class="d"><span class="dn">▼ chậm hơn</span> <span class="mu">mục tiêu 2 giờ</span></div></div>
+ <div class="kpi"><div class="k">${I('msg')}Chưa trả lời &gt; 24h</div><div class="v" style="color:var(--bad)">23</div><div class="d mu">bình luận + tin nhắn</div></div>
+ <div class="kpi"><div class="k">${I('heart')}Bình luận tích cực</div><div class="v">76%</div><div class="d mu">Claude phân loại</div></div></div>
+ <div class="g c12 mt"><div class="card s8"><div class="ch"><h3>Theo dõi mới và bỏ theo dõi mỗi ngày</h3></div>${leg([{n:'Theo dõi mới',c:'var(--c1)'},{n:'Bỏ theo dõi',c:'var(--c2)'}])}${cols([{n:'Theo dõi mới',c:'var(--c1)',v:daily(x=>x.nw)},{n:'Bỏ theo dõi',c:'var(--c2)',v:daily(x=>x.un)}],lab,{h:230,fmt:nf})}</div>
+ <div class="card s4"><div class="ch"><h3>Theo dõi mới đến từ</h3></div>${hbars([{t:'Quảng cáo',v:.46},{t:'Bài đăng của trang',v:.27},{t:'Tìm kiếm trên Facebook',v:.12},{t:'Gợi ý trang',v:.09},{t:'Khác',v:.06}],{fmt:v=>pf(v,0)})}
+ <div class="ch mt"><h3>Người xem quảng cáo theo tuổi</h3></div>${hbars([{t:'25–34',v:.41},{t:'35–44',v:.31},{t:'45–54',v:.14},{t:'18–24',v:.08},{t:'55+',v:.06}],{fmt:v=>pf(v,0)})}</div></div>
+ <div class="g c12 mt"><div class="card s7"><div class="ch"><h3>Người tương tác nhiều nhất</h3><span class="s">bình luận trên trang MANI · khớp với khách hàng CRM</span></div>
+ <table><tr><th>Người</th><th>Ghi chú</th><th class="n">Bình luận 90 ngày</th><th>CRM</th></tr>${PEOPLE.map(p=>`<tr><td><div style="display:flex;gap:8px;align-items:center"><div class="av sm" style="background:#7D8EA0">${p[0].split(' ').slice(-1)[0][0]}</div>${p[0]}</div></td><td class="mu">${p[1]}</td><td class="n">${p[2]}</td><td>${p[3]?'<span class="chip cl">Đã có trong CRM</span>':'<span class="chip">Chưa có</span>'}</td></tr>`).join('')}</table>
+ <div class="mu" style="font-size:12px;margin-top:8px">Tên người giả lập. App thật chỉ dùng người bình luận trên chính trang MANI, không thu thập trang cá nhân.</div></div>
+ <div class="card s5"><div class="ch"><h3>Bình luận chờ trả lời</h3><span class="s">Claude soạn sẵn câu trả lời</span></div>
+ ${[['JIZAI mua ở đâu ạ, giá bao nhiêu?','Hỏi giá / nơi mua','Dạ, bác sĩ vui lòng nhắn tin cho trang để MANI gửi thông tin nhà phân phối gần nhất ạ.'],['Có lớp hands-on ở TP.HCM không ad?','Sự kiện','Dạ hiện có lớp ở Hà Nội ngày 14/12, lịch TP.HCM sẽ thông báo trên trang trong tháng 1 ạ.'],['Kìm vi phẫu có đầu ILM không?','Sản phẩm','Dạ có, Kìm vi phẫu MANI có dạng đầu kìm ILM ạ. Trang gửi bác sĩ catalogue qua tin nhắn nhé.']].map(c=>`<div style="border:1px solid var(--line2);border-radius:11px;padding:10px 12px;margin-bottom:8px"><div style="font-size:13px"><b>“${c[0]}”</b> <span class="chip tr">${c[1]}</span></div><div class="ai" style="margin-top:7px;padding:8px 10px"><p style="margin:0">${c[2]}</p></div><div style="display:flex;gap:10px;margin-top:6px"><button class="lnk" onclick="toast('Bản demo: app thật mở bình luận để trả lời')">Dùng câu này</button><button class="lnk" style="color:var(--muted)" onclick="toast('Bản demo')">Sửa</button></div></div>`).join('')}</div></div>`;
+ return h}
+
+/* ================= VIEW: QUẢNG CÁO ================= */
+function vAds(){const cs=CAMP.filter(c=>keys().includes(c.k)),rows=cs.map(c=>{const o={sp:0,imp:0,clk:0,res:0,dd:0};for(let i=N-S.per;i<N;i++)if(c.d[i]){o.sp+=c.d[i].sp;o.imp+=c.d[i].imp;o.clk+=c.d[i].clk;o.res+=c.d[i].res;o.dd++}o.reach=o.imp/(c.fq||Math.min(2.6,1.2+o.dd*.05));return{c,...o}}).filter(r=>r.sp>0);
+ const T=rows.reduce((a,r)=>({sp:a.sp+r.sp,imp:a.imp+r.imp,clk:a.clk+r.clk,reach:a.reach+r.reach}),{sp:0,imp:0,clk:0,reach:0});
+ const res=rows.reduce((s,r)=>s+(['Đăng ký sự kiện','Tin nhắn','Tương tác trang'].includes(r.c.obj)?r.res:0),0);
+ const fn=[['Lượt hiển thị',T.imp],['Người tiếp cận',T.reach],['Nhấp link',T.clk],['Kết quả: đăng ký, tin nhắn, người theo dõi mới',res]];
+ let h=`<div class="kpis"><div class="kpi"><div class="k">${I('mega')}Chi phí</div><div class="v">${kf(T.sp)} đ</div></div>
+ <div class="kpi"><div class="k">${I('users')}Tiếp cận</div><div class="v">${kf(T.reach)}</div><div class="d mu">tần suất ${(T.imp/T.reach).toFixed(1).replace('.',',')}</div></div>
+ <div class="kpi"><div class="k">${I('eye')}CPM</div><div class="v">${nf(T.sp/T.imp*1000)} đ</div><div class="d mu">/ 1.000 hiển thị</div></div>
+ <div class="kpi"><div class="k">${I('link')}CTR</div><div class="v">${pf(T.clk/T.imp,2)}</div><div class="d mu">${nf(T.clk)} nhấp</div></div>
+ <div class="kpi"><div class="k">${I('check')}Chi phí / nhấp</div><div class="v">${nf(T.sp/T.clk)} đ</div></div>
+ <div class="kpi"><div class="k">${I('spark')}Chiến dịch đang chạy</div><div class="v">${cs.filter(c=>c.live).length}</div><div class="d mu">/ ${rows.length} có chi tiêu</div></div></div>
+ <div class="g c12 mt"><div class="card s5"><div class="ch"><h3>Phễu quảng cáo</h3><span class="s">${S.per} ngày</span></div>
+ ${fn.map((f,i)=>`<div style="margin:8px 0"><div style="display:flex;font-size:12.5px;margin-bottom:4px"><span>${f[0]}</span><b style="margin-left:auto">${kf(f[1])}</b>${i?`<span class="mu" style="width:70px;text-align:right">${pf(f[1]/fn[i-1][1])}</span>`:'<span style="width:70px"></span>'}</div><div style="height:22px;border-radius:6px;background:#EEF1F5"><div style="height:100%;border-radius:6px;width:${Math.max(3,Math.pow(f[1]/fn[0][1],.35)*100)}%;background:${['#0F4A96','#2370CD','#338CED','#84B9F3'][i]}"></div></div></div>`).join('')}
+ <div class="mu" style="font-size:11.5px">Độ dài thanh theo thang nén để thấy được các bước nhỏ; số chính xác ở bên phải.</div></div>
+ <div class="card s7"><div class="ch"><h3>Chi phí mỗi tuần theo trang</h3></div>${(()=>{const wk=[];for(let i=N-S.per;i<N;i+=S.per===7?1:7)wk.push(i);const st=S.per===7?1:7;
+  const sr=keys().map(k=>({n:BR[k].n,c:BR[k].c,v:wk.map(i=>{let s=0;CAMP.filter(c=>c.k===k).forEach(c=>{for(let j=i;j<Math.min(N,i+st);j++)if(c.d[j])s+=c.d[j].sp});return s})}));
+  return leg(sr)+cols(sr,wk.map(i=>fd(DAYS[i])),{h:230,fmt:v=>kf(v)+' đ'})})()}</div></div>
+ <div class="card mt"><div class="ch"><h3>Chiến dịch</h3><span class="s">bấm tiêu đề để sắp xếp (app thật)</span></div><div style="overflow:auto"><table><tr><th>Chiến dịch</th><th>Trang</th><th>Mục tiêu</th><th class="n">Chi phí</th><th class="n">Tiếp cận</th><th class="n">Tần suất</th><th class="n">CTR</th><th class="n">Kết quả</th><th class="n">Chi phí / kết quả</th><th>Đánh giá</th></tr>
+ ${rows.map(r=>{const fq=r.imp/r.reach,cpr=r.sp/r.res,bad=fq>3,good=cpr<r.c.cpr*.95;return`<tr><td><b>${r.c.n}</b><div class="mu" style="font-size:11.5px">${r.c.live?'● Đang chạy':'Đã kết thúc'}</div></td><td>${av(BR[r.c.k],'sm')}</td><td>${r.c.obj}</td><td class="n">${kf(r.sp)} đ</td><td class="n">${kf(r.reach)}</td><td class="n" style="${bad?'color:var(--bad);font-weight:700':''}">${fq.toFixed(1).replace('.',',')}</td><td class="n">${pf(r.clk/r.imp,2)}</td><td class="n">${nf(r.res)}<div class="mu" style="font-size:11px">${r.c.r}</div></td><td class="n">${nf(cpr)} đ</td><td>${bad?'<span class="chip pro">Tần suất cao</span>':good?'<span class="chip cl">Tốt hơn mục tiêu</span>':'<span class="chip">Bình thường</span>'}</td></tr>`}).join('')}</table></div>
+ <div class="ai mt"><span class="h">${I('spark')}CLAUDE ĐỀ XUẤT PHÂN BỔ NGÂN SÁCH</span><p>Chuyển ~20% ngân sách từ chiến dịch tần suất cao sang "Kìm vi phẫu MANI · giới thiệu" (chi phí / lượt xem thấp nhất). Dùng bài ca lâm sàng nội nha có tỷ lệ tương tác tự nhiên cao làm nội dung quảng cáo tiếp theo.</p></div></div>`;
+ return h}
+
+/* ================= VIEW: BẢNG TIN THỊ TRƯỜNG ================= */
+function mkCard(x){const s=x.src;return`<div class="post" onclick="openMk('${x.id}')"><div class="ph">${av(s,'sm')}<div><b>${s.n}</b><small>${s.kind} · ${ago(x.i)}</small></div><span style="margin-left:auto;display:flex;gap:5px">${x.ad?'<span class="chip ad">Quảng cáo</span>':''}${x.mention?'<span class="chip mani">Nhắc MANI</span>':''}</span></div>
+ <div class="tx">${x.t}</div>
+ <div class="tags"><span class="chip ${KCH[x.k]||''}">${x.k}</span>${x.p.map(p=>`<span class="chip">${p}</span>`).join('')}</div>
+ <div class="ai"><span class="h">${I('spark')}Ý NGHĨA VỚI MANI</span><p>${x.mani}</p></div>
+ <div class="mx"><span>${I('heart')}${nf(x.re)}</span><span>${I('cmt')}${nf(x.cm)}</span><span>${I('share')}${nf(x.sh)}</span><span class="er" style="width:90px">${sent(x.sent)}</span></div></div>`}
+function vFeed(){const kinds=['all','Đối thủ','Bệnh viện','KOL bác sĩ','Hiệp hội'],tops=['all','Khuyến mãi','Sản phẩm','Sự kiện','Ca lâm sàng','Đào tạo'];
+ let xs=MK.slice().sort((a,b)=>a.a-b.a);if(S.ff!=='all')xs=xs.filter(x=>x.src.kind===S.ff);if(S.fs!=='all')xs=xs.filter(x=>x.k===S.fs||(S.fs==='Khuyến mãi'&&x.k==='Minigame'));
+ if(S.q){const q=S.q.toLowerCase();xs=xs.filter(x=>(x.t+x.src.n+x.p.join(' ')).toLowerCase().includes(q))}
+ const cnt=f=>MK.filter(f).length;
+ let h=`<div class="kpis"><div class="kpi"><div class="k">${I('radar')}Bài mới 28 ngày</div><div class="v">${MK.length}</div><div class="d mu">từ 13 trang theo dõi</div></div>
+ <div class="kpi"><div class="k">${I('tag')}Khuyến mãi đối thủ</div><div class="v" style="color:var(--bad)">${cnt(x=>x.k==='Khuyến mãi'||x.k==='Minigame')}</div><div class="d mu">${cnt(x=>x.ad)} đang chạy quảng cáo</div></div>
+ <div class="kpi"><div class="k">${I('cal')}Sự kiện sắp diễn ra</div><div class="v">${cnt(x=>x.k==='Sự kiện')}</div><div class="d mu">hội thảo, hội nghị, hands-on</div></div>
+ <div class="kpi"><div class="k">${I('hosp')}Tín hiệu từ bệnh viện</div><div class="v">${cnt(x=>x.src.kind==='Bệnh viện')}</div><div class="d mu">dịch vụ mới, chương trình</div></div>
+ <div class="kpi"><div class="k">${I('heart')}Nhắc tới MANI</div><div class="v" style="color:var(--ok)">${cnt(x=>x.mention)}</div><div class="d mu">đều tích cực</div></div>
+ <div class="kpi"><div class="k">${I('alert')}Bình luận tiêu cực về đối thủ</div><div class="v">2</div><div class="d mu">chủ đề độ bền màu composite</div></div></div>
+ <div style="display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap;align-items:center"><span class="mu" style="font-size:12.5px;width:60px">Nguồn</span>${kinds.map(c=>`<span class="chip f ${S.ff===c?'on':''}" onclick="S.ff='${c}';render()">${c==='all'?'Tất cả':c}</span>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center"><span class="mu" style="font-size:12.5px;width:60px">Loại bài</span>${tops.map(c=>`<span class="chip f ${S.fs===c?'on':''}" onclick="S.fs='${c}';render()">${c==='all'?'Tất cả':c}</span>`).join('')}${S.q?`<span class="chip f on" onclick="S.q='';render()">Tìm: ${S.q} ✕</span>`:''}</div>
+ <div class="feed">${xs.map(mkCard).join('')||'<div class="mu">Không có bài phù hợp.</div>'}</div>`;
+ return h}
+function openMk(id){const x=MK.find(m=>m.id===id),s=x.src;
+ drawer(`${av(s,'sm')}<div><h2>${s.n}</h2><div class="mu" style="font-size:12px">${s.kind} · ${fd(x.d)}/2026</div></div>`,`<div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip ${KCH[x.k]||''}">${x.k}</span>${x.ad?'<span class="chip ad">Quảng cáo đang chạy</span>':''}${x.mention?'<span class="chip mani">Nhắc MANI</span>':''}${x.p.map(p=>`<span class="chip">${p}</span>`).join('')}</div>
+ <p style="font-size:14.5px;margin:12px 0">${x.t}</p><div class="media" style="${mediaBg(s.c)};color:${s.c};height:170px;border-radius:12px">${I(x.m,'i big')}${x.vid?`<span class="play">${I('play')}</span>`:''}</div>
+ <div class="kv mt"><div><span>Cảm xúc</span><b>${nf(x.re)}</b></div><div><span>Bình luận</span><b>${nf(x.cm)}</b></div><div><span>Chia sẻ</span><b>${nf(x.sh)}</b></div></div>
+ <div class="ch mt"><h3>Cảm xúc bình luận</h3></div>${sent(x.sent)}
+ <div class="ai mt"><span class="h">${I('spark')}CLAUDE TÓM TẮT</span><p>${x.ai}</p></div>
+ <div class="ai mt" style="background:#FFFBE6;border-color:#F0DB85"><span class="h" style="color:#6B5100">${I('target')}Ý NGHĨA VỚI MANI</span><p>${x.mani}</p></div>
+ <div class="mt" style="display:flex;gap:8px;flex-wrap:wrap"><button class="askbtn" onclick="toast('Đã tạo việc cho Sales trên Report Hub (bản demo)')">${I('check')}Tạo việc cho Sales</button><button class="askbtn" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="toast('Bản demo: app thật mở bài gốc')">${I('link')}Mở bài gốc</button></div>`)}
+
+/* ================= VIEW: ĐỐI THỦ ================= */
+const PF={em:[['Trâm máy NiTi',24],['Motor nội nha',9],['Trâm tay',4],['Côn gutta',3]],nb:[['Mũi khoan kim cương',11],['Mũi khoan carbide',6],['Bộ kit veneer',3]],sm:[['Composite',19],['Keo dán',8],['Đèn trùng hợp',2]],vc:[['Dao phaco',12],['Dao rạch',7],['Dao golf',2]],os:[['Chỉ Nylon 10-0',6],['Chỉ PGA',3]]};
+const PR={em:[['01/12','QC tặng 1 vỉ trâm dùng thử (đang chạy)'],['30/11','Mua 5 tặng 1 trâm NiTi, motor giảm 15% đến 31/12'],['10/2026','Giảm 10% trâm NiTi dịp hội nghị']],nb:[['27/11','Bộ mũi khoan veneer giá ưu đãi phòng khám mới']],sm:[['23/11','Minigame chia sẻ ca, tặng bộ keo dán'],['11/2026','QC "composite một màu" (đang chạy)']],vc:[['01/12','QC đổi dao cũ lấy dao mới, giảm 20% đơn đầu (đang chạy)']],os:[]};
+function vComp(){const ids=['em','nb','sm','vc','os'],c=BR[S.comp],xs=MK.filter(x=>x.s===S.comp);
+ const MIX={em:[.3,.25,.2,.15,.1],nb:[.45,.2,.1,.15,.1],sm:[.25,.3,.15,.25,.05],vc:[.2,.4,.25,.1,.05],os:[.1,.45,.1,.1,.25]}[S.comp],MIXN=['Khuyến mãi','Sản phẩm','Sự kiện','Ca lâm sàng','Đào tạo'],MIXC=['var(--c8)','var(--c7)','var(--c1)','var(--c6)','var(--c4)'];
+ seed=S.comp.charCodeAt(0)*97+S.comp.charCodeAt(1);const calv=[...Array(91)].map(()=>R()<c.ppw/7?Math.ceil(rn(.2,2.2)):0);
+ const all=['md','mo',...ids];
+ const mat=all.map(k=>{const b=BR[k],m=k==='md'||k==='mo';const ps=m?POSTS.filter(p=>p.k===k&&p.i>=N-28):[];return{k,b,f:b.f,gr:m?(D[k][N-1].f-D[k][N-29].f)/D[k][N-29].f:b.gr,ppw:m?ps.length/4:b.ppw,er:m?ps.reduce((s,p)=>s+p.er,0)/ps.length:b.er,ads:m?CAMP.filter(x=>x.k===k&&x.live).length:b.ads}});
+ const shade=(v,arr)=>{const mn=Math.min(...arr),mx=Math.max(...arr),t=(v-mn)/((mx-mn)||1);return`background:rgba(37,125,224,${(.06+t*.34).toFixed(2)})`};
+ let h=`<div class="card"><div class="ch"><h3>So sánh nhanh</h3><span class="s">màu đậm = cao hơn trong cột · 28 ngày</span></div><div style="overflow:auto"><table class="mat"><tr><th>Trang</th><th>Nhóm</th><th class="n">Người theo dõi</th><th class="n">Tăng 28 ngày</th><th class="n">Bài / tuần</th><th class="n">Tỷ lệ TT</th><th class="n">QC đang chạy</th></tr>
+ ${mat.map(r=>`<tr class="cl" ${r.b.mani?'':`onclick="S.comp='${r.k}';render()"`}><td><div style="display:flex;gap:8px;align-items:center">${av(r.b,'sm')}<b>${r.b.n}</b></div></td><td class="mu">${r.b.seg}</td>
+ <td class="n"><span class="pill" style="${shade(r.f,mat.map(x=>x.f))}">${kf(r.f)}</span></td><td class="n"><span class="pill" style="${shade(r.gr,mat.map(x=>x.gr))}">${pf(r.gr)}</span></td><td class="n"><span class="pill" style="${shade(r.ppw,mat.map(x=>x.ppw))}">${r.ppw.toFixed(1).replace('.',',')}</span></td><td class="n"><span class="pill" style="${shade(r.er,mat.map(x=>x.er))}">${pf(r.er)}</span></td><td class="n"><span class="pill" style="${shade(r.ads,mat.map(x=>x.ads))}">${r.ads}</span></td></tr>`).join('')}</table></div></div>
+ <div class="ctabs mt">${ids.map(k=>`<button class="ctab ${S.comp===k?'on':''}" onclick="S.comp='${k}';render()">${av(BR[k],'sm')}${BR[k].n}</button>`).join('')}</div>
+ <div class="g c12 mt"><div class="card s8"><div class="prof">${av(c,'lg')}<div><h2>${c.n}</h2><div class="mu">${c.seg} · ${c.line}</div><div class="stats"><div><b>${nf(c.f)}</b>người theo dõi</div><div><b class="up">+${pf(c.gr)}</b>28 ngày</div><div><b>${c.ppw.toFixed(1).replace('.',',')}</b>bài / tuần</div><div><b>${pf(c.er)}</b>tỷ lệ tương tác</div><div><b>${c.ads}</b>QC đang chạy</div></div></div></div>
+ <div class="ai mt"><span class="h">${I('spark')}CLAUDE: CHIẾN LƯỢC ĐANG THẤY</span><p>${{em:'Đẩy mạnh kênh phòng khám tư cuối năm bằng khuyến mãi số lượng + lớp hands-on; video thao tác là vũ khí tương tác chính. Đang thu danh sách bác sĩ mới qua quảng cáo tặng mẫu thử.',nb:'Chuyển sang bán bộ mũi khoan theo thủ thuật; mở rộng đại lý miền Trung. Tương tác thấp, nội dung chủ yếu ảnh sản phẩm.',sm:'Dựa vào minigame và ca trước – sau để kéo tương tác; đang gặp phản hồi xấu về độ bền màu.',vc:'Ra mắt dao phaco mới, mời khoa mắt dùng thử; quảng cáo "đổi dao cũ" nhắm khách của hãng khác.',os:'Ít hoạt động; tập trung đào tạo kỹ thuật khâu và cập nhật giá 2027.'}[S.comp]}</p>
+ <p><b>Gợi ý cho MANI:</b> ${{em:'Đăng ca lâm sàng JIZAI + Reel thao tác trước 14/12; Sales chăm sóc phòng khám đã dùng JIZAI.',nb:'Làm bộ gợi ý DIA-BURS theo thủ thuật; báo NPP miền Trung.',sm:'Nội dung giáo dục về độ ổn định màu (có nguồn) cho composite MMG.',vc:'Sales thăm khách lớn dùng dao MANI trong tháng 12; theo dõi gói thầu dao nhãn khoa.',os:'Tận dụng ca lâm sàng khâu giác mạc thật của MANI Ophthalmic.'}[S.comp]}</p></div>
+ <div class="g c12 mt" style="gap:20px"><div class="s6"><div class="ch"><h3>Sản phẩm đang đẩy</h3><span class="s">số bài nhắc tới, 90 ngày</span></div>${hbars(PF[S.comp].map(r=>({t:r[0],v:r[1],c:c.c})),{fmt:v=>v+' bài'})}</div>
+ <div class="s6"><div class="ch"><h3>Khuyến mãi & quảng cáo</h3><span class="s">Thư viện quảng cáo + bài đăng</span></div>${(PR[S.comp]||[]).map(r=>`<div style="display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:12.5px"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')||'<div class="mu">Không thấy khuyến mãi trong 90 ngày.</div>'}</div></div></div>
+ <div class="card s4"><div class="ch"><h3>Loại nội dung</h3><span class="s">90 ngày</span></div><div class="stk" style="height:20px">${MIX.map((v,i)=>`<div style="width:${v*100}%;background:${MIXC[i]}" data-t="${MIXN[i]} ${pf(v,0)}"></div>`).join('')}</div>
+ <div style="margin-top:10px">${MIX.map((v,i)=>`<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0"><i style="width:10px;height:10px;border-radius:3px;background:${MIXC[i]};display:inline-block"></i>${MIXN[i]}<b style="margin-left:auto">${pf(v,0)}</b></div>`).join('')}</div>
+ <div class="ch mt"><h3>Nhịp đăng bài</h3><span class="s">13 tuần gần nhất</span></div><div class="cal">${calv.map((v,i)=>`<i style="${v?`background:${['','#84B9F3','#338CED','#0F4A96'][Math.min(3,v)]}`:''}" data-t="${fd(new Date(END.getTime()-(90-i)*864e5))}: ${v} bài"></i>`).join('')}</div></div></div>
+ <div class="ch mt"><h3>Bài gần đây của ${c.n}</h3><span class="s">${xs.length} bài · Claude đã đọc</span></div><div class="feed">${xs.map(mkCard).join('')}</div>`;
+ return h}
+
+/* ================= VIEW: BỆNH VIỆN & KOL ================= */
+function vHosp(){const xs=MK.filter(x=>['Bệnh viện','KOL bác sĩ','Hiệp hội'].includes(x.src.kind));
+ const EV=[['14/12','Hands-on nội nha (EndoMax)','Hà Nội','Đối thủ','bad'],['14/12','Hội thảo nội nha MANI','Hà Nội','MANI','ok'],['21/12','Hội thảo phục hồi thẩm mỹ','Viện RHM Sao Mai','Tìm nhà tài trợ','pri'],['01/2027','Lớp phẫu thuật glôcôm tuyến tỉnh','BV Mắt Ánh Dương','Cơ hội dụng cụ','pri'],['15/01/2027','Hạn ưu tiên gian hàng hội nghị nha khoa','Hội Nha khoa','Hạn đăng ký','warn']];
+ let h=`<div class="g c12"><div class="card s5"><div class="ch"><h3>Lịch sự kiện tìm thấy trên Facebook</h3><span class="s">Claude trích từ bài đăng</span></div>
+ ${EV.map(e=>`<div style="display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)"><b style="font-size:13px">${e[0]}</b><div><div style="font-size:13.5px;font-weight:600">${e[1]}</div><div class="mu" style="font-size:12px">${e[2]}</div></div><span class="chip tone-${e[4]}" style="border:0">${e[3]}</span></div>`).join('')}</div>
+ <div class="card s7"><div class="ch"><h3>Cơ hội cho Sales</h3><span class="s">tín hiệu nhu cầu · gắn với khách hàng CRM</span></div><table><tr><th>Nơi</th><th>Tín hiệu</th><th>Sản phẩm</th><th>Phụ trách</th><th></th></tr>
+ ${[['BV Mắt Ánh Dương','120 ca phaco miễn phí / tháng','Dao phaco, chỉ khâu','Sales Surgical miền Bắc'],['BV RHM Hoàng Long','Mở khu nội nha kính hiển vi','JIZAI, mũi khoan mở tuỷ','Sales Dental miền Bắc'],['Viện RHM Sao Mai','Hội thảo tìm nhà tài trợ','Composite MMG, Mani Bond','Marketing'],['BS. Lê Thu (KOL)','Hỏi đáp kìm vi phẫu, 150 bình luận','Kìm vi phẫu MANI','Product · Ophthalmic'],['BS. Trần Minh (KOL)','Khen K-File MANI','Trâm tay, JIZAI','Marketing']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="mu">${r[2]}</td><td>${r[3]}</td><td><button class="lnk" onclick="toast('Đã tạo việc trên Report Hub (bản demo)')">Tạo việc</button></td></tr>`).join('')}</table>
+ <div class="mu" style="font-size:12px;margin-top:8px">Tên bệnh viện, bác sĩ là giả lập. KOL = trang công khai / trang chuyên môn của bác sĩ, không theo dõi trang cá nhân riêng tư.</div></div></div>
+ <div class="ch mt"><h3>Bài mới từ bệnh viện, KOL, hiệp hội</h3></div><div class="feed">${xs.map(mkCard).join('')}</div>`;
+ return h}
+
+/* ================= VIEW: XU HƯỚNG ================= */
+function vTrend(){const W=640,H=320,L=50,Rr=20,T=16,B=34,pw=W-L-Rr,ph=H-T-B;const X=v=>L+pw*(v+.2)/1.3,Y=v=>T+ph*(1-(v-.015)/.055);let g='';
+ [-.2,0,.2,.4,.6,.8,1].forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T+ph}" stroke="${v===0?'#C9D1DA':'#EEF1F5'}"/><text x="${X(v)}" y="${H-14}" text-anchor="middle">${v>0?'+':''}${Math.round(v*100)}%</text>`});
+ [.02,.03,.04,.05,.06].forEach(v=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EEF1F5"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${pf(v,0)}</text>`});
+ g+=`<text x="${W-Rr}" y="${H}" text-anchor="end">Tăng số bài so với tháng trước →</text><text x="${L}" y="${T-4}">Tỷ lệ tương tác ↑</text>`;
+ TOP.forEach(t=>{const r=Math.sqrt(t.v)*1.6,c=t.seg==='Nha khoa'?'var(--c1)':t.seg==='Nhãn khoa'?'var(--c2)':'var(--c7)';g+=`<circle cx="${X(t.g)}" cy="${Y(t.e)}" r="${r}" fill="${c}" fill-opacity=".55" stroke="#fff" stroke-width="1.5" data-t="<b>${t.t}</b><br>${t.v} bài · tăng ${pf(t.g,0)} · TT ${pf(t.e)}<br>MANI đã đăng ${t.m} bài"/>`;
+  if(t.v>60||t.g>.4||t.g<0){const lf=t.g>.7;g+=`<text x="${lf?X(t.g)-r-4:X(t.g)+r+4}" y="${Y(t.e)+4}" text-anchor="${lf?'end':'start'}" style="fill:var(--ink2);font-size:11.5px">${t.t}</text>`}});
+ let h=`<div class="g c12"><div class="card s7"><div class="ch"><h3>Bản đồ chủ đề thị trường</h3><span class="s">kích thước = số bài · góc phải trên = đang nóng và được quan tâm</span></div>${leg([{n:'Nha khoa',c:'var(--c1)'},{n:'Nhãn khoa',c:'var(--c2)'},{n:'Chung',c:'var(--c7)'}])}<svg class="ch-svg" viewBox="0 0 ${W} ${H}">${g}</svg></div>
+ <div class="card s5"><div class="ch"><h3>Khoảng trống nội dung của MANI</h3><span class="s">thị trường quan tâm nhưng MANI ít đăng</span></div>
+ <table><tr><th>Chủ đề</th><th class="n">Thị trường</th><th class="n">MANI</th><th>Gợi ý</th></tr>${TOP.filter(t=>t.e>.04&&t.m<=2).sort((a,b)=>b.e-a.e).map(t=>`<tr><td><b>${t.t}</b><div class="mu" style="font-size:11.5px">TT ${pf(t.e)} · ▲ ${pf(t.g,0)}</div></td><td class="n">${t.v}</td><td class="n" style="color:var(--bad);font-weight:700">${t.m}</td><td><button class="lnk" onclick="openChat('Lên ý tưởng 3 bài về chủ đề: ${t.t}')">Nhờ Claude lên ý tưởng</button></td></tr>`).join('')}</table></div></div>
+ <div class="g c12 mt"><div class="card s6"><div class="ch"><h3>Sản phẩm được nhắc nhiều nhất</h3><span class="s">mọi trang theo dõi, 28 ngày</span></div>${hbars([{t:'Trâm máy NiTi',v:46},{t:'Composite',v:38},{t:'Dao nhãn khoa',v:29},{t:'Mũi khoan kim cương',v:21},{t:'Chỉ khâu nhãn khoa',v:17},{t:'Keo dán',v:12},{t:'Kìm vi phẫu',v:9},{t:'Móc mở vùng bè',v:4}],{fmt:v=>v+' bài'})}</div>
+ <div class="card s6"><div class="ch"><h3>Từ khoá trong bình luận của bác sĩ</h3><span class="s">Claude gom nghĩa giống nhau</span></div>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:6px 0">${[['giá bao nhiêu',34],['mua ở đâu',29],['dùng thử',22],['độ bền màu',19],['ống tuỷ cong',17],['gãy trâm',14],['đường rạch kín',11],['hands-on',10],['đầu kìm ILM',8],['đại lý',8],['bảo hành',6],['ca khó',6]].map(w=>`<span style="font-size:${12+w[1]*.45}px;font-weight:${w[1]>15?700:500};color:${w[1]>20?'var(--ink)':'var(--muted)'};" data-t="${w[1]} bình luận">${w[0]}</span>`).join('')}</div>
+ <div class="ai mt"><span class="h">${I('spark')}NHẬN ĐỊNH</span><p>"Giá" và "mua ở đâu" chiếm 1/3 bình luận ⇒ mỗi bài sản phẩm của MANI nên có sẵn câu trả lời dẫn về NPP. "Độ bền màu" tăng mạnh sau sự cố của SmileMat.</p></div></div></div>`;
+ return h}
+
+/* ================= VIEW: BÁO CÁO AI ================= */
+function vReport(){return`<div style="display:flex;gap:8px;justify-content:flex-end;max-width:820px;margin:0 auto 12px"><button class="askbtn" style="background:#fff;color:var(--ink);border:1px solid var(--line)" onclick="toast('Bản demo: app thật xuất PDF')">${I('dl')}Tải PDF</button><button class="askbtn" onclick="toast('Bản demo: gửi email tới Marketing, HOD, Giám đốc')">${I('mail')}Gửi email</button></div>
+ <div class="doc"><div class="ai" style="display:inline-block;padding:4px 10px"><span class="h">${I('spark')}Claude viết · 06:00 thứ Hai 01/12/2026</span></div>
+ <h2 style="margin-top:12px">Báo cáo mạng xã hội tuần 25/11 – 01/12</h2><div class="mu">MANI Dental · MANI Ophthalmic · 13 trang thị trường · ${MK.length} bài thị trường</div>
+ <h4>1. Tóm tắt</h4><ul><li>Người theo dõi 2 trang tăng <b>+${nf(agg(N-7,N).nw-agg(N-7,N).un)}</b> trong tuần; tỷ lệ tương tác ổn định.</li><li>EndoMax là đối thủ hoạt động mạnh nhất (khuyến mãi 5+1, hands-on trùng ngày 14/12).</li><li>2 KOL nhắc MANI tích cực; 2 bệnh viện có tín hiệu nhu cầu mới.</li></ul>
+ <h4>2. Trang của MANI</h4><ul><li>Bài tốt nhất: dạng ca lâm sàng và Reel. Bài sự kiện người xem cao nhưng tương tác thấp.</li><li>23 bình luận chưa trả lời quá 24 giờ, chủ yếu hỏi giá / nơi mua.</li><li>Quảng cáo "Tin nhắn DIA-BURS" tần suất 3,4 — đề nghị đổi nội dung.</li></ul>
+ <h4>3. Đối thủ</h4><ul><li><b>EndoMax:</b> khuyến mãi 5+1 trâm NiTi, quảng cáo tặng mẫu thử, hands-on 14/12.</li><li><b>VisionCut:</b> ra mắt dao phaco 2.2 mm, quảng cáo "đổi dao cũ".</li><li><b>SmileMat:</b> minigame kéo 310 bình luận; phản hồi xấu về độ bền màu.</li><li><b>NovaBur:</b> tuyển đại lý miền Trung.</li></ul>
+ <h4>4. Bệnh viện & KOL</h4><ul><li>BV Mắt Ánh Dương: 120 ca phaco / tháng — kiểm tra gói thầu, NPP.</li><li>BV RHM Hoàng Long: khu nội nha kính hiển vi — Sales Dental miền Bắc đến thăm.</li><li>Viện RHM Sao Mai tìm nhà tài trợ 21/12.</li></ul>
+ <h4>5. Việc đề xuất tuần tới</h4><ol><li>Marketing: Reel JIZAI 30 giây + ca lâm sàng trước 10/12.</li><li>Marketing: trả lời 23 bình luận tồn, ghim câu trả lời về NPP.</li><li>Sales Surgical: thăm khách lớn dùng dao MANI (phòng QC "đổi dao cũ").</li><li>Product Ophthalmic: gửi tài liệu Kìm vi phẫu cho KOL BS. Lê Thu.</li><li>Marketing: đăng ký trưng bày Viện RHM Sao Mai 21/12.</li></ol>
+ <div class="mu" style="font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:10px">Mọi nhận định có link tới bài gốc trong app thật. Claude chỉ dùng nội dung đã thu thập, không tự thêm số liệu.</div></div>`}
+
+/* ================= VIEW: CÀI ĐẶT ================= */
+function vSetup(){return`<div class="warn-box"><b>Về việc "cào" dữ liệu Facebook:</b> Meta cấm thu thập tự động (scraping) — cả khi dùng tài khoản đã đăng nhập. Vi phạm có thể bị khoá tài khoản, trang, tài khoản quảng cáo của MMH. Trang cá nhân của khách hàng là dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP) — không theo dõi tự động. App chỉ dùng các nguồn hợp lệ dưới đây.</div>
+ <div class="card mt"><div class="ch"><h3>Luồng dữ liệu</h3></div><div class="flow">
+ <div class="n"><b>1. Trang của MANI</b>Graph API Page Insights + Marketing API (khoá System User, chỉ đọc)</div><div class="a">→</div>
+ <div class="n"><b>2. Trang thị trường</b>Công cụ theo dõi trang công khai (trả phí) · Thư viện quảng cáo · nút "Lưu vào MMH" khi nhân viên đọc bài</div><div class="a">→</div>
+ <div class="n"><b>3. Máy chủ MMH</b>Apps Script / GitHub Actions, 06:00 mỗi ngày → Google Sheet</div><div class="a">→</div>
+ <div class="n"><b>4. Claude API</b>đọc bài mới: loại bài, sản phẩm, khuyến mãi, cảm xúc bình luận, ý nghĩa với MANI · báo cáo tuần</div><div class="a">→</div>
+ <div class="n"><b>5. App này</b>đăng nhập email công ty, gửi việc sang Report Hub / CRM</div></div></div>
+ <div class="g c12 mt"><div class="card s7"><div class="ch"><h3>Nguồn dữ liệu trang khác — hợp lệ</h3></div><table>
+ <tr><th>Nguồn</th><th>Lấy được</th><th>Chi phí</th></tr>
+ <tr><td><b>Công cụ theo dõi trang công khai</b><div class="mu" style="font-size:12px">Fanpage Karma, Socialinsider, Sprout Social, Metricool…</div></td><td>Bài đăng, nội dung chữ, tương tác của trang doanh nghiệp / bệnh viện / trang công khai của bác sĩ; xuất API hoặc file</td><td>Trả phí theo tháng</td></tr>
+ <tr><td><b>Thư viện quảng cáo Meta</b></td><td>Quảng cáo đang chạy của mọi trang (nội dung, ngày bắt đầu). Không có chi phí, hiệu quả</td><td>Miễn phí</td></tr>
+ <tr><td><b>Nút "Lưu vào MMH"</b><div class="mu" style="font-size:12px">tiện ích trình duyệt, người bấm chủ động</div></td><td>Nhân viên đọc bài nào đáng chú ý thì bấm lưu: link + nội dung + ảnh chụp</td><td>Miễn phí</td></tr>
+ <tr><td><b>Social listening</b><div class="mu" style="font-size:12px">YouNet Media, Buzzmetrics, Brand24</div></td><td>Ai nhắc MANI / đối thủ trong nhóm, bình luận công khai</td><td>Trả phí</td></tr>
+ <tr><td><b>Meta Content Library</b></td><td>Chỉ cấp cho nhà nghiên cứu học thuật / phi lợi nhuận — doanh nghiệp không dùng được</td><td>—</td></tr></table></div>
+ <div class="card s5"><div class="ch"><h3>Claude API — chi phí ước tính</h3><span class="s">~3.000 bài / tháng</span></div><table>
+ <tr><th>Mô hình</th><th class="n">USD / tháng</th></tr><tr><td><b>Claude Opus 5.5</b><div class="mu" style="font-size:12px">mặc định, phân tích sâu nhất</div></td><td class="n">≈ 36</td></tr>
+ <tr><td><b>Claude Haiku 5.5</b><div class="mu" style="font-size:12px">đủ cho gắn nhãn hằng ngày</div></td><td class="n">≈ 1</td></tr>
+ <tr><td>Báo cáo tuần + hỏi đáp</td><td class="n">≈ 2–5</td></tr></table>
+ <div class="mu" style="font-size:12px;margin-top:8px">Giả định ~1.500 token đọc + 300 token viết mỗi bài. Chạy theo lô (Batch API) giảm 50%.</div></div></div>
+ <div class="card mt"><div class="ch"><h3>Các bước cài đặt</h3></div><ol class="steps">
+ <li><div><b>Gom 2 trang + tài khoản quảng cáo vào Meta Business Manager của MMH</b><div class="mu">Người làm: admin trang</div></div><span class="chip">Bước 1</span></li>
+ <li><div><b>Tạo ứng dụng Meta (Business) + System User</b>, quyền <span class="code">pages_read_engagement</span> <span class="code">read_insights</span> <span class="code">ads_read</span> <span class="code">business_management</span><div class="mu">Người làm: admin trang · chỉ đọc tài sản của MMH</div></div><span class="chip">Bước 2</span></li>
+ <li><div><b>Danh sách trang theo dõi</b>: đối thủ, bệnh viện, trang công khai của KOL, hiệp hội<div class="mu">Người làm: Marketing + Sales</div></div><span class="chip">Bước 3</span></li>
+ <li><div><b>Chọn nguồn trang thị trường</b>: công cụ trả phí, hoặc nút "Lưu vào MMH" + Thư viện quảng cáo<div class="mu">Người quyết định: quản lý Marketing</div></div><span class="chip">Bước 4</span></li>
+ <li><div><b>Khoá Claude API</b> (đã có ở hệ thống thầu) + hạn mức chi phí tháng<div class="mu">Người làm: Admin</div></div><span class="chip">Bước 5</span></li>
+ <li><div><b>Dựng máy chủ + app thật</b> theo giao diện này, đăng nhập email công ty<div class="mu">Người làm: Claude</div></div><span class="chip">Bước 6</span></li></ol></div>`}
+
+/* ================= NGĂN KÉO + CHAT ================= */
+function drawer(hd,body){document.getElementById('drwb').innerHTML=`<div class="hd">${hd}<button class="x" onclick="closeD()">${I('x')}</button></div><div class="bd2">${body}</div>`;document.getElementById('drw').style.display='block';document.getElementById('drwb').scrollTop=0}
+function closeD(){document.getElementById('drw').style.display='none'}
+document.getElementById('drw').addEventListener('click',e=>{if(e.target.id==='drw')closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+const SUG=['Tuần này đối thủ nào khuyến mãi?','Bài nào của MANI hiệu quả nhất tháng này?','Nên đăng gì tuần tới?','So sánh MANI Dental với EndoMax','Bệnh viện nào có tín hiệu nhu cầu mới?'];
+function answer(q){const s=q.toLowerCase();
+ if(s.includes('khuyến mãi'))return`Có <b>${MK.filter(x=>x.k==='Khuyến mãi'||x.k==='Minigame').length} bài khuyến mãi</b> từ đối thủ trong 28 ngày:<ul>${MK.filter(x=>x.k==='Khuyến mãi'||x.k==='Minigame').map(x=>`<li><b>${x.src.n}</b>: ${x.ai}</li>`).join('')}</ul>Đáng chú ý nhất: EndoMax 5+1 trâm NiTi (trùng mùa mua cuối năm của phòng khám).`;
+ if(s.includes('hiệu quả'))return(()=>{const b=myPosts().sort((a,b)=>b.er-a.er).slice(0,3);return`3 bài tỷ lệ tương tác cao nhất ${S.per} ngày qua:<ul>${b.map(p=>`<li><b>${p.t}</b> (${BR[p.k].n}, ${p.ty}) — ${pf(p.er)}, ${nf(p.cm)} bình luận</li>`).join('')}</ul>Điểm chung: nội dung thực hành cụ thể, có video hoặc ca lâm sàng.`})();
+ if(s.includes('đăng gì')||s.includes('ý tưởng'))return`Gợi ý 3 bài cho tuần tới:<ul><li><b>Reel 30 giây JIZAI</b> sửa soạn ống tuỷ cong — đăng tối thứ Tư, trước hands-on 14/12 của EndoMax.</li><li><b>Hỏi đáp: chọn dạng đầu kìm vi phẫu</b> (tròn / vuông / ILM) — đang có 150 bình luận thảo luận ở trang KOL.</li><li><b>Ca lâm sàng phục hồi răng trước</b> với composite MMG — chủ đề độ bền màu đang tăng 95%.</li></ul>Mọi thông số sản phẩm phải lấy từ catalogue / IFU trước khi đăng.`;
+ if(s.includes('endomax')||s.includes('so sánh'))return`<b>MANI Dental</b> ${nf(BR.md.f)} người theo dõi, <b>EndoMax</b> ${nf(BR.em.f)}. EndoMax đăng nhiều hơn (5,4 bài / tuần) và chạy 6 quảng cáo; MANI Dental tăng người theo dõi nhanh hơn trong 28 ngày và tỷ lệ tương tác tương đương. Điểm yếu của MANI: ít video thao tác, ít bài ca lâm sàng.`;
+ if(s.includes('bệnh viện'))return`2 bệnh viện có tín hiệu mới:<ul><li><b>BV Mắt Ánh Dương</b>: 120 ca phaco miễn phí / tháng ⇒ nhu cầu dao phaco, chỉ khâu.</li><li><b>BV RHM Hoàng Long</b>: khu nội nha kính hiển vi ⇒ JIZAI, mũi khoan mở tuỷ.</li></ul>Đã có nút "Tạo việc" cho Sales ở trang Bệnh viện & KOL.`;
+ if(s.includes('caption')||s.includes('viết'))return`3 phương án caption (ngắn, học thuật, không quảng cáo quá mức):<ul><li>Một bước nhỏ trong quy trình, khác biệt lớn ở kết quả. Bác sĩ đang làm bước này thế nào? Chia sẻ dưới bình luận.</li><li>Ca thực tế tuần này: 3 điểm kỹ thuật cần lưu ý. Thông số theo catalogue MANI.</li><li>Câu hỏi bác sĩ gửi nhiều nhất tháng qua — và câu trả lời từ đội ngũ sản phẩm MANI.</li></ul>`;
+ return`Trong bản thật, Claude trả lời dựa trên toàn bộ dữ liệu đã thu thập (bài của MANI, ${MK.length} bài thị trường, số liệu quảng cáo) và luôn kèm link bài gốc. Bản demo này chỉ có câu trả lời mẫu cho các câu hỏi gợi ý.`}
+function openChat(q){drawer(`<span class="ai" style="padding:6px;border-radius:9px;display:flex"><span class="h">${I('spark')}</span></span><div><h2>Hỏi Claude</h2><div class="mu" style="font-size:12px">dựa trên dữ liệu trong app · bản demo trả lời mẫu</div></div>`,`<div class="chat"><div class="msgs" id="msgs" style="padding:0"></div><div class="sugg" id="sugg" style="padding:12px 0">${SUG.map(s=>`<span class="chip f" onclick="ask('${s}')">${s}</span>`).join('')}</div>
+ <div class="cin" style="padding:12px 0 0"><input id="cq" placeholder="Hỏi về trang MANI, đối thủ, thị trường…" onkeydown="if(event.key==='Enter')ask(this.value)"><button onclick="ask(document.getElementById('cq').value)">${I('send')}</button></div></div>`);
+ paintChat();if(q)ask(q)}
+function paintChat(){const m=document.getElementById('msgs');if(!m)return;m.innerHTML=S.chat.length?S.chat.map(x=>`<div class="m ${x.r}">${x.t}</div>`).join(''):`<div class="m a">Chào bạn. Mình đọc được mọi bài đăng, số liệu quảng cáo và bài của đối thủ trong app. Hỏi mình bất cứ điều gì, hoặc chọn câu gợi ý bên dưới.</div>`}
+function ask(q){if(!q||!q.trim())return;S.chat.push({r:'u',t:q});S.chat.push({r:'a',t:'<span class="typing"><i></i><i></i><i></i></span>'});paintChat();const inp=document.getElementById('cq');if(inp)inp.value='';
+ setTimeout(()=>{S.chat[S.chat.length-1].t=answer(q);paintChat();const m=document.getElementById('drwb');m.scrollTop=m.scrollHeight},900)}
+
+const VIEWS={home:vHome,posts:vPosts,aud:vAud,ads:vAds,feed:vFeed,comp:vComp,hosp:vHosp,trend:vTrend,report:vReport,setup:vSetup};
+render();
+</script>
+</body>
+</html>
