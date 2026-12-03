@@ -28,12 +28,13 @@ function wtdyAction_(p) {
   const out = { ok: true, v: WTDY.VER, from: fromDay, to: toDay, days: days, total: { kh: G.kh.length, tb: G.tb.length, kq: G.kq.length }, people: [] };
   people.forEach(function (pp) {
     const R = { pic: pp.pic, line: pp.line, mail: pp.mail, kq: [], pend: [], kh: [], tb: [] };
+    const inPend = {}; PEND.forEach(function (x) { inPend[wtBare_(x.no)] = 1; });
     ['kq', 'kh', 'tb'].forEach(function (st) {
       const seen = {};
       G[st].forEach(function (it) {
         if (seen[it.bare]) return;
         const sc = wtrScope_(pp, it); if (!sc) return;
-        if (st === 'tb') { const od = wtDateOf_(it.open); if (od && od < toDay) return; }   // đã đóng thầu ⇒ không còn là hồ sơ mời thầu mới
+        if (st === 'tb') { const od = wtDateOf_(it.open); if (od && od < toDay) return; if (inPend[it.bare]) return; }   // đã đóng thầu / NPP của MMH đã dự (phần 2) ⇒ không vào Hồ sơ mời thầu mới
         const rel = wtaRel_(it, pp.line, G.B), E = wtaEvid_(rel);
         E.goods = E.goods.filter(function (g) { return !WTDY.NOT.test(wtS_(g.name)); });
         E.doc = E.doc.filter(function (d) { return !WTDY.NOT.test(wtS_(d.item || d.snip)); });
@@ -62,7 +63,7 @@ function wtdyPkg_(st, it, sc, pp, E, T, src) {
       const npp = wtrNpp_(g.win), mine = !!(g.mani || npp);
       o.usd += e.usd || 0; if (mine) o.usdMmh += e.usd || 0;
       if (o.lines.length < WTDY.LINES) o.lines.push({ t: wtS_(g.name).slice(0, 140), grp: wtS_(g.grp), brand: [wtS_(g.brand), wtS_(g.maker)].filter(String).join(' / ').slice(0, 60),
-        qty: wtpNum_(g.qty), unit: wtS_(g.unit), price: wtpNum_(g.price), win: wtS_(g.win).slice(0, 80), mani: !!g.mani, npp: npp, usd: e.usd || 0, pcs: e.pcs || 0 });
+        qty: wtpNum_(g.qty), unit: wtS_(g.unit), price: wtpNum_(g.price), amt: wtpNum_(g.amt), win: wtS_(g.win).slice(0, 80), mani: !!g.mani, npp: npp, usd: e.usd || 0, pcs: e.pcs || 0 });
     });
     const fh = [].concat.apply([], (it.hits || []).map(function (h) { return h.files || []; })).filter(function (f) { return f && f.url && /hàng hóa|hàng hoá/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); })[0];
     o.goodsUrl = fh ? fh.url : ''; if (!o.doc) o.doc = o.goodsUrl;
@@ -72,24 +73,33 @@ function wtdyPkg_(st, it, sc, pp, E, T, src) {
       const e = wtpEst_(T, code || d.grp, d.item || d.snip, '', q.unit, q.qty, d.snip);
       o.usd += e.usd || 0;
       if (o.lines.length < WTDY.LINES) o.lines.push({ t: wtS_(d.item || d.snip).slice(0, 140), grp: wtS_(d.grp), code: code, snip: wtS_(d.snip).replace(/\s+/g, ' ').slice(0, 400),
-        ctx: [wtS_(d.p), wtS_(d.n)].join(' ').replace(/\s+/g, ' ').slice(0, 400), qty: q.qty, unit: q.unit, usd: e.usd || 0, pcs: e.pcs || 0, file: wtS_(d.file), url: wtS_(d.url) });
+        ctx: [wtS_(d.p), wtS_(d.n)].join(' ').replace(/\s+/g, ' ').slice(0, 400), qty: q.qty, unit: q.unit, price: q.price, amt: q.amt, usd: e.usd || 0, pcs: e.pcs || 0, file: wtS_(d.file), url: wtS_(d.url) });
     });
   }
+  o.plan = Math.round(o.lines.reduce(function (a, l) { return a + (l.amt || 0); }, 0));
   o.usd = Math.round(o.usd); o.usdMmh = Math.round(o.usdMmh);
   return o;
 }
 
-/** dòng bảng HSMT "12 | Dao … | Cái | 2.400 | …" ⇒ { unit, qty } (ô đơn vị rồi ô số đầu tiên sau nó; không có ⇒ số trước nó) */
+/** dòng bảng HSMT / QĐ KHLCNT "12 | Dao … | Cái | 2.400 | 150.000 | 360.000.000" ⇒ { unit, qty, price (đơn giá kế hoạch), amt (thành tiền) }
+ *  ô đơn vị ⇒ số đầu tiên sau nó = SL; số sau nữa ≥ 1.000 = đơn giá; số tiếp = thành tiền (≈ SL × đơn giá). Không có ô đơn vị ⇒ chỉ đọc được nếu có đủ SL + đơn giá. */
 function wtdyQty_(snip) {
   const c = wtS_(snip).split('|').map(function (x) { return x.trim(); });
+  const isN = function (s) { return /^\d[\d.,]*$/.test(s) && wtpNum_(s) > 0; };
   for (let i = 0; i < c.length; i++) {
     if (!WTDY.UNIT.test(c[i])) continue;
-    const isN = function (s) { return /^\d[\d.,]*$/.test(s) && wtpNum_(s) > 0; };
-    for (let j = i + 1; j < Math.min(c.length, i + 3); j++) if (isN(c[j])) return { unit: c[i], qty: wtpNum_(c[j]) };
-    if (i > 0 && isN(c[i - 1]) && i - 1 > 0) return { unit: c[i], qty: wtpNum_(c[i - 1]) };
-    return { unit: c[i], qty: 0 };
+    const nums = []; for (let j = i + 1; j < c.length && nums.length < 3; j++) if (isN(c[j])) nums.push(wtpNum_(c[j]));
+    let qty = nums[0] || 0, price = 0, amt = 0;
+    if (!qty && i > 1 && isN(c[i - 1])) qty = wtpNum_(c[i - 1]);
+    if (nums[1] >= 1000) price = nums[1];
+    if (nums[2] >= 1000) amt = nums[2];
+    if (qty && price && !amt) amt = qty * price;
+    if (qty && amt && !price) price = amt / qty;
+    // ô thành tiền ≈ SL × đơn giá: nếu lệch quá 5 lần thì không tin đơn giá
+    if (qty && price && amt && (amt / (qty * price) > 5 || qty * price / amt > 5)) { price = 0; amt = 0; }
+    return { unit: c[i], qty: qty, price: price, amt: amt };
   }
-  return { unit: '', qty: 0 };
+  return { unit: '', qty: 0, price: 0, amt: 0 };
 }
 
 /** gói NPP Hùng Vĩ / iCare đang chờ kết quả — GitHub gửi kèm (file thầu NPP ▸ winMap + trạng thái thư mở thầu), máy chủ chia PIC theo địa bàn */
