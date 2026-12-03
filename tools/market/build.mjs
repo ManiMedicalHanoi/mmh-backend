@@ -507,18 +507,71 @@ for (const p of Object.values(PK)) {
   }
 }
 
+/* ══════════ 5b. HÃNG CHUẨN HOÁ + QUY VỀ 1 NĂM (v2.6, 03/12/2026 — người dùng: "cào lọc lấy thông tin các hãng"; "tính hiệu lực HĐ: 20k chiếc / 24 tháng ⇒ 1 năm 10k") ══════════
+   · Hãng: ~600 cách viết (MANI > 20 kiểu, Maillefer / Dentsply, SMI A.G…) ⇒ 1 tên chuẩn theo BRANDS (khớp chữ không dấu).
+     Ô hãng chỉ ghi nước / "không yêu cầu" / năm SX ⇒ coi như trống. Trống ⇒ suy theo TÊN HÀNG / KÝ MÃ HIỆU (tên thương mại: Z350 ⇒ 3M, ProTaper ⇒ Dentsply…),
+     rồi theo NHÀ THẦU TRÚNG (nhà thầu đó ≥ 80 % SL đã biết hãng cùng loại SP là 1 hãng, ≥ 3 dòng) — ghi rõ nguồn ở cột "Nguồn tên hãng".
+   · SL / năm = SL trúng × 12 ÷ max(12, thời gian thực hiện); chưa rõ thời gian ⇒ coi như 12 tháng (ghi ở "Cách quy năm"). Giá trị / năm, doanh số MMH / năm cùng cách. */
+const BRANDS = [
+  ['MANI', /\bmani\b|takanezawa|\bmmg\b|mani medical/],
+  ['CPT (Chỉ phẫu thuật CPT)', /\bcpt\b|chi phau thuat cpt/], ['Surgistar', /surgistar/], ['Ivoclar Vivadent', /ivoclar|vivadent/], ['Prevest Denpro', /prevest/],
+  ['Ethicon (J&J)', /ethicon|johnson ?(&|and)? ?johnson/], ['Vericom', /vericom/], ['Aurolab', /aurolab/], ['SMI', /\bsmi\b/], ['United Dental Changzhou', /united dental/],
+  ['Dentsply Sirona (Maillefer)', /maill?e?r?fer|dentsply|sirona/], ['Oasis Medical', /oasis medical/], ['NTI-Kahla', /\bnti\b|kahla/], ['Rumex', /rumex/], ['Iscon Surgicals', /iscon/],
+  ['Vigodent', /vigodent/], ['Kai', /\bkai\b/], ['Orion Sutures', /orion sutur/], ['Ningbo Sinyuan', /sinyuan/], ['Shenzhen Feihuan', /fei ?huan|shenzeng feihuan/],
+  ['3M', /\b3m\b|solventum/], ['GC', /^gc\b|\bgc (dental|corporation|europe|asia)|g c dental/], ['Meta Biomed', /meta biomed/], ['FKG Dentaire', /\bfkg\b/], ['Feather', /feather/],
+  ['Ultradent', /ultradent/], ['SDI', /^sdi\b|\bsdi (limited|ltd)/], ['Osteonic', /osteonic/], ['Kerr', /\bkerr\b/], ['Medtronic', /medtronic|xomed/], ['Coltene', /colt[eè]ne/],
+  ['Integra', /integra|intetgra/], ['Covidien', /covidien/], ['Shandong Haidike', /haidike/], ['Heil Pharma', /\bheil\b/], ['Huaian Angel', /huaian angel/], ['Huaiyin Medical', /huaiyin/],
+  ['Edenta', /edenta/], ['Shenzhen Superline', /superline/], ['SS White', /s ?s ?white/], ['Spident', /spident/], ['Micro-Tech', /micro ?tech\b/], ['Ophtechnics', /ophtechnics/],
+  ['Devine Meditech', /devine/], ['USM Healthcare', /\busm\b/], ['Trillium Medivision', /trillium/], ['SM Eng', /\bsm eng/], ['Madhu Instruments', /madhu/], ['B. Braun', /b ?braun/],
+  ['Hopf, Ringleb & Co', /hopf/], ['Schütz Dental', /sch[uü]e?tz/], ['Dentkist', /dentkist/], ['Meril', /meril/], ['Shah Eye Care', /shah eye/], ['Vedkang', /vedkang/],
+  ['Jiangsu Ripe', /jiangsu ripe/], ['Jeil Medical', /jeil/], ['Bear Medic', /bear medic/], ['Kollsut', /kollsut/], ['Sunmedix', /sunmedix/], ['Dynek', /dynek/], ['Imicryl', /imicryl/],
+  ['DFS-Diamon', /\bdfs\b|diamon\b/], ['Nakanishi (NSK)', /nakanishi|\bnsk\b/], ['Olympus', /olympus/], ['VDW', /\bvdw\b/], ['Adeor', /adeor/], ['Demetech', /demetech/],
+  ['Brasseler (Komet)', /brasseler|komet/], ['Tokuyama', /tokuyama/], ['FCI', /^fci\b|\bfci s a s/], ['Microtrack Surgicals', /microtrack/], ['Alcon', /alcon/], ['Geuder', /geuder/],
+  ['Bausch & Lomb', /bausch|b ?& ?l\b/], ['Beaver-Visitec (BVI)', /beaver|visitec|\bbvi\b/], ['Micro-Mega', /micro ?mega/], ['Vortex Surgical', /vortex/], ['Peters Surgical', /peters surgical/],
+  ['Healthium', /healthium/], ['Sure Dent', /sure ?dent/], ['Unisur', /unisur/], ['Boston Scientific', /boston scientific/], ['Karl Storz', /storz/], ['Teknimed', /teknimed/],
+  ['Mille Instruments', /mille instrument/], ['Romidan', /romidan/], ['YDM', /\bydm\b/], ['Bien-Air', /bien ?air/], ['Shanghai Bondent', /bondent/], ['Dogsan', /dogsan/],
+  ['2nd Sight Medical', /2nd sight/], ['Biomaterials Korea', /biomaterials korea/], ['Surgi Edge', /surgi ?edge/], ['Lakong', /lakong/], ['Yilmaz', /yilmaz/], ['Dongguan Integrity', /dongguan integrity/],
+];
+// tên thương mại / dòng sản phẩm trong TÊN HÀNG hoặc KÝ MÃ HIỆU (chỉ tên chắc chắn của 1 hãng)
+const BRAND_NAME = [
+  ['MANI', /\bdia ?burs\b|\bjizai\b|\bmani\b|\bmsl ?\d|\bmst ?\d|\bmcu ?\d|\bmrs ?\d|\bmgl ?\d|\bmanipler\b/], ['3M', /\bz ?350\b|\bz ?250\b|filtek|single ?bond|scotchbond|\bespe\b/],
+  ['Ivoclar Vivadent', /tetric|te econom|heliomolar|adhese/], ['Dentsply Sirona (Maillefer)', /protaper|\bwaveone\b|reciproc|spectrum tph|prime ?bond|ceram ?x|\bsdr\b/],
+  ['Ethicon (J&J)', /vicryl|prolene|ethilon|mersilene|monocryl|\bpds\b/], ['Alcon', /clear ?cut|alcon/], ['Kerr', /herculite|optibond|premise/], ['GC', /\bg ?aenial|fuji ix|gc fuji/],
+  ['Ultradent', /opalescence|ultradent/], ['Coltene', /hyflex|brilliant everglow|coltene/], ['FKG Dentaire', /race ?evo|\bxp ?endo/], ['Medtronic', /medtronic/],
+];
+const BAD_BRAND = /^(viet ?nam|nhat ban|nhat|han quoc|my|duc|bi|trung quoc|thuy si|an do|g7|eu|chau au)( .*)?$|khong yeu cau|tro ve sau|chi tiet tai|theo bang|tuong duong|^x+$|^\d+( \w+)?$/;
+const brandStd = raw => { const b = fold(raw); if (!b || BAD_BRAND.test(b)) return ''; const m = BRANDS.find(x => x[1].test(b)); return m ? m[0] : String(raw).replace(/\s+/g, ' ').trim().slice(0, 60); };
+const brandFromName = (...a) => { const t = fold(a.join(' ')); const m = BRAND_NAME.find(x => x[1].test(t)); return m ? m[0] : ''; };
+const WIN_BRAND = {};   // nhà thầu (đã chuẩn hoá) | loại ⇒ { hãng: SL }
+for (const p of Object.values(PK)) for (const it of p.items) {
+  it.bStd = it.mani ? 'MANI' : brandStd(it.brand); it.bSrc = it.bStd ? 'hồ sơ' : '';
+  if (!it.bStd) { const b = brandFromName(it.name, it.code); if (b) { it.bStd = b; it.bSrc = 'tên hàng / ký mã hiệu'; } }
+  const w = fold(it.winRaw || it.winner); if (it.bSrc === 'hồ sơ' && w) { const o = WIN_BRAND[w + '|' + it.g] = WIN_BRAND[w + '|' + it.g] || { n: 0 }; o[it.bStd] = (o[it.bStd] || 0) + (it.qty || 0); o.n++; }
+}
+for (const p of Object.values(PK)) for (const it of p.items) {
+  if (it.bStd) continue;
+  const o = WIN_BRAND[fold(it.winRaw || it.winner) + '|' + it.g];
+  if (o && o.n >= 3) { const ks = Object.keys(o).filter(k => k !== 'n'), tot = ks.reduce((a, k) => a + o[k], 0), top = ks.sort((a, b) => o[b] - o[a])[0];
+    if (top && tot && o[top] / tot >= 0.8) { it.bStd = top; it.bSrc = 'suy từ nhà thầu trúng'; continue; } }
+  it.bStd = '(Không rõ hãng)'; it.bSrc = 'không có';
+}
+const yrF = p => 12 / Math.max(12, p.dur || 12);
+const yrHow = p => !p.dur ? 'chưa rõ thời gian ⇒ coi như 12 tháng' : p.dur <= 12 ? 'HĐ ' + p.dur + ' tháng ⇒ tính 1 năm' : 'HĐ ' + p.dur + ' tháng ⇒ × 12 / ' + p.dur;
+{ const c = {}; for (const p of Object.values(PK)) for (const it of p.items) c[it.bSrc] = (c[it.bSrc] || 0) + 1; log('Nguồn tên hãng:', JSON.stringify(c)); globalThis.BRAND_SRC = c; }
+
 /* ══════════ 6. BẢNG ══════════ */
 const g2 = g => GRP[g] || g;
 const T = {};
 T.items = { head: ['Mã bệnh viện', 'Bệnh viện (tên mới nhất)', 'Tên trong nguồn', 'Tỉnh thành', 'Miền', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm', 'Số TBMT', 'Ngày phê duyệt / quyết định', 'Thời gian thực hiện (tháng)', 'Nguồn thời gian', 'Hiệu lực đến', 'Còn (tháng)',
   'Danh mục hàng hóa', 'Ký mã hiệu', 'Hãng', 'Hàng MANI?', 'Nhà thầu trúng', 'NPP của MMH', 'Đơn vị tính', 'Số lượng (cái / sợi)', 'Quy đổi', 'Đơn giá trúng (VND)', 'Doanh số MMH (USD, chỉ hàng MANI)', 'Nguồn số lượng', 'Cách nhận mã bệnh viện', 'Nhà thầu trúng (tên trên hồ sơ)',
-  'Đơn giá / cái · sợi (VND)'], rows: [] };   // v2.5 (03/12/2026): đơn giá quy về cái · sợi (= đơn giá × SL gốc ÷ SL quy đổi) ⇒ Dashboard phân khúc giá
+  'Đơn giá / cái · sợi (VND)', 'Hãng (chuẩn hoá)', 'Nguồn tên hãng', 'SL / năm (theo hiệu lực HĐ)', 'Giá trị / năm (USD)', 'Doanh số MMH / năm (USD)', 'Cách quy năm'], rows: [] };   // v2.5 (03/12/2026): đơn giá quy về cái · sợi (= đơn giá × SL gốc ÷ SL quy đổi) ⇒ Dashboard phân khúc giá
 for (const p of Object.values(PK)) for (const it of p.items) {
   const nm = showName(FAC[p.id]) || p.name;
   const pr = it.mani ? priceOf(it.g, it.code, it.name)[0] : 0;
   T.items.rows.push([p.id.startsWith('tên:') ? '' : p.id, nm, p.name, p.prov, REGION(p.prov), picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), SPEC(it.g), g2(it.g), p.b.replace(/^[HKN]\|.*/, ''), p.date, p.dur || '', p.durSrc, p.end, p.end ? monthsLeft(p.end) : '',
     String(it.name || '').slice(0, 200), String(it.code || '').slice(0, 80), String(it.brand || '').slice(0, 80), it.mani ? 'MANI' : '', String(it.winner || '').slice(0, 120), nppOf(it.winner) || (it.fromNpp ? it.winner : ''), it.unit, it.qty, it.conv, it.price || '', pr ? usd(it.qty * pr) : '', it.src, p.how, String(it.winRaw || it.winner || '').slice(0, 160),
-    it.price && it.qty ? Math.round(it.price * (it.q0 || it.qty) / it.qty) : '']);
+    it.price && it.qty ? Math.round(it.price * (it.q0 || it.qty) / it.qty) : '',
+    it.bStd, it.bSrc, Math.round((it.qty || 0) * yrF(p)), it.price ? usd(it.price * (it.q0 || it.qty || 0) * yrF(p)) : '', pr ? usd(it.qty * pr * yrF(p)) : '', yrHow(p)]);
 }
 T.items.rows.sort((a, b) => (b[9] || '') < (a[9] || '') ? -1 : 1);
 const FAC_HEAD = ['Thứ tự', 'Mức độ ưu tiên', 'Lý do ưu tiên', 'Nhóm khách hàng', 'Bệnh viện', 'Tỉnh thành', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm',
@@ -601,6 +654,8 @@ T.info = { head: ['Mục', 'Nội dung'], rows: [
   ['Số lượng lấy từ đâu', 'CHỈ từ kết quả trúng thầu muasamcong: ' + Object.entries(srcCount).map(([k, v]) => k + ' ' + v.n.toLocaleString('vi-VN') + ' dòng / ' + v.pk.size.toLocaleString('vi-VN') + ' gói').join(' · ') + '. File thầu NPP chỉ dùng số lượng khi gói chưa có kết quả muasamcong. Theo dõi thầu / Follow up by Account của Sales KHÔNG dùng cho số liệu.'],
   ['NPP dự / trúng', 'Biên bản mở thầu + danh sách nhà thầu đã tải (Thông tin thầu MANI ②, từ 09/2026) là nguồn chính; file thầu Hùng Vĩ / iCare bổ sung. Hai nguồn khác nhau ⇒ tab "Đối chiếu NPP" ghi "Lệch".'],
   ['Mã bệnh viện', 'Mã định danh chủ đầu tư trên muasamcong (vn + mã số thuế), không đổi khi đổi tên. Gói không nối được mã ⇒ để trống (nhận theo tên + tỉnh). Tab "Mã bệnh viện" liệt kê mọi cách viết của cùng 1 bệnh viện.'],
+  ['Quy về 1 năm (v2.6)', 'Quy mô / thị phần ở Dashboard · Thị trường dùng SL / năm = SL trúng × 12 ÷ thời gian thực hiện HĐ (trúng 20.000 cái / HĐ 24 tháng ⇒ 10.000 cái / năm). HĐ ≤ 12 tháng hoặc chưa rõ thời gian ⇒ tính 1 năm. Giá trị / năm, doanh số MMH / năm cùng cách.'],
+  ['Hãng chuẩn hoá (v2.6)', 'Cột "Hãng (chuẩn hoá)" tab Mặt hàng: gom mọi cách viết về 1 tên (MANI, Dentsply Sirona (Maillefer), SMI…). Hồ sơ không ghi hãng / chỉ ghi nước ⇒ suy theo tên thương mại trong tên hàng, ký mã hiệu; rồi theo nhà thầu trúng (≥ 80 % hàng đã biết hãng của nhà thầu đó cùng loại SP là 1 hãng). Cột "Nguồn tên hãng" ghi rõ cách lấy.'],
   ['Hiệu lực', 'Chỉ theo số thật: thời gian thực hiện trên trang gói muasamcong, biên bản / danh sách nhà thầu, file thầu NPP, Data xử lý. Không có ⇒ để trống, không tính "còn bao nhiêu tháng" và không tính doanh số theo tháng.'],
   ['Nhóm khách hàng', Object.entries(ST).map(([k, v]) => v).join(' · ') + '. Bệnh viện còn hợp đồng mà ra thêm gói cùng sản phẩm ⇒ cộng SL, vẫn "Đang cung cấp".'],
   ['Mức độ ưu tiên', '1 Rất cao: đang mời thầu, có kế hoạch LCNT / TBMT mới, hợp đồng đã hết hoặc còn ≤ 3 tháng · 2 Cao: còn 3–6 tháng · 3 Trung bình: 6–12 tháng · 4 Thấp: > 12 tháng · 5 Chờ kết quả (NPP đang dự) · 6 Cần xác minh hiệu lực. Cùng mức ⇒ nhu cầu / năm lớn trước. Cột "Lý do ưu tiên" ghi rõ căn cứ.'],
@@ -632,7 +687,7 @@ for (const r of FROWS) {
 }
 log('Báo trước / đổi nhóm:', NOTE.length, oldSt ? '' : '(lượt đầu bố cục mới: chưa so đổi nhóm)');
 
-const SUMMARY = { today: TODAY, items: T.items.rows.length, fac: T.fac.rows.length, ids: T.ids.rows.length, ov: T.ov.rows, drop: DROPN, st: FROWS.reduce((m, r) => (m[r.st] = (m[r.st] || 0) + 1, m), {}),
+const SUMMARY = { brandSrc: globalThis.BRAND_SRC, today: TODAY, items: T.items.rows.length, fac: T.fac.rows.length, ids: T.ids.rows.length, ov: T.ov.rows, drop: DROPN, st: FROWS.reduce((m, r) => (m[r.st] = (m[r.st] || 0) + 1, m), {}),
   pr: FROWS.reduce((m, r) => (m[r.pr] = (m[r.pr] || 0) + 1, m), {}), durKnown: Object.values(PK).filter(p => p.dur).length, pk: Object.keys(PK).length, noId: Object.values(PK).filter(p => p.id.startsWith('tên:')).length,
   multiName: T.ids.rows.filter(r => r[3] > 1).length, src: Object.fromEntries(Object.entries(srcCount).map(([k, v]) => [k, [v.n, v.pk.size]])), plan: plan.length, notes: NOTE.length,
   nppCheck: T.npp.rows.reduce((m, r) => { const k = r[12].split(/[(:]/)[0].trim(); m[k] = (m[k] || 0) + 1; return m; }, {}),
@@ -653,7 +708,7 @@ if (MODE === 'run') {
     'Doanh số theo tháng': [T.rev, { fmt: [[5, '#,##0'], [6, '#,##0'], [7, '#,##0']] }],
     'Top địa bàn': [T.top, { fmt: [[7, '#,##0'], [8, '#,##0'], [15, '#,##0']] }],
     'Đối chiếu NPP': [T.npp, { widths: [120, 240, 110, 95, 140, 80, 110, 160, 220, 140, 160, 220, 340, 95] }],
-    'Mặt hàng': [T.items, { freezeCols: 2, fmt: fmtN(T.items, ['Số lượng (cái / sợi)', 'Đơn giá trúng (VND)', 'Đơn giá / cái · sợi (VND)', 'Doanh số MMH (USD, chỉ hàng MANI)']) }],
+    'Mặt hàng': [T.items, { freezeCols: 2, fmt: fmtN(T.items, ['Số lượng (cái / sợi)', 'Đơn giá trúng (VND)', 'Đơn giá / cái · sợi (VND)', 'Doanh số MMH (USD, chỉ hàng MANI)', 'SL / năm (theo hiệu lực HĐ)', 'Giá trị / năm (USD)', 'Doanh số MMH / năm (USD)']) }],
     'Dòng loại khỏi kho': [T.drop, { widths: [95, 140, 260, 360, 240, 90, 100, 120, 95, 220], fmt: [[6, '#,##0'], [7, '#,##0']] }],
     'Mã bệnh viện': [T.ids, {}] };
   for (const [tab, [t, o]] of Object.entries(W)) {
