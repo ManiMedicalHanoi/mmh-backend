@@ -13,6 +13,7 @@
    Chỉ đọc, không ghi gì. Máy chủ KHÔNG email — GitHub dựng + gửi từ mmh.notify.
    ════════════════════════════════════════════════════════════════════ */
 const WTDY = { VER: '1.0', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
+  NOT: /\besd\b|nội soi|noi soi|cầm máu|cam mau|endoscop|cắt đốt|cat dot|dao điện|dao dien|dao mổ điện|siêu âm|sieu am|plasma|laser/i,
   UNIT: /^(cái|cai|chiếc|chiec|sợi|soi|tép|tep|cây|cay|mũi|mui|hộp|hop|vỉ|vi|bộ|bo|gói|goi|túi|tui|tuýp|tuyp|lọ|lo|chai|ống|ong|kit|set|pcs?|ea|xilanh|xi lanh|syringe|cuộn|cuon)$/i };
 
 function wtdyAction_(p) {
@@ -32,7 +33,11 @@ function wtdyAction_(p) {
       G[st].forEach(function (it) {
         if (seen[it.bare]) return;
         const sc = wtrScope_(pp, it); if (!sc) return;
-        const rel = wtaRel_(it, pp.line, G.B), E = wtaEvid_(rel); if (!E.ok) return;
+        if (st === 'tb') { const od = wtDateOf_(it.open); if (od && od < toDay) return; }   // đã đóng thầu ⇒ không còn là hồ sơ mời thầu mới
+        const rel = wtaRel_(it, pp.line, G.B), E = wtaEvid_(rel);
+        E.goods = E.goods.filter(function (g) { return !WTDY.NOT.test(wtS_(g.name)); });
+        E.doc = E.doc.filter(function (d) { return !WTDY.NOT.test(wtS_(d.item || d.snip)); });
+        if (!E.goods.length && !E.doc.length) return;
         seen[it.bare] = 1;
         R[st].push(wtdyPkg_(st, it, sc, pp, E, T, src[wtBare_(it.no)] || {}));
       });
@@ -49,9 +54,9 @@ function wtdyAction_(p) {
 /** 1 gói ⇒ dữ liệu gọn cho email */
 function wtdyPkg_(st, it, sc, pp, E, T, src) {
   const o = { stage: st, no: it.no, day: it.day, inv: wtS_(it.inv), name: wtS_(it.name).slice(0, 200), prov: it.prov, scope: sc, why: sc === 'cust' ? wtcWhy_(pp, it) : '',
-    price: it.price || 0, open: it.open ? wtS_(it.open).slice(0, 16) : '', winner: wtS_(it.winner || '').slice(0, 120), win: it.win || 0,
+    price: it.price || 0, open: it.open ? wtS_(it.open).slice(0, 16) : '', winner: wtS_(it.winner || '').split(/\s+-\s+/)[0].slice(0, 90), win: it.win || 0,
     grp: E.grp, page: src.page || '', doc: wtaDocUrl_(E) || src.hsmt || '', lines: [], usd: 0, usdMmh: 0 };
-  if (st === 'kq') {
+  if (st === 'kq' && E.goods.length) {
     E.goods.slice(0, 40).forEach(function (g) {
       const e = wtpEst_(T, typeof g.high === 'string' ? g.high : g.grp, g.name, '', g.unit, g.qty, g.brand);
       const npp = wtrNpp_(g.win), mine = !!(g.mani || npp);

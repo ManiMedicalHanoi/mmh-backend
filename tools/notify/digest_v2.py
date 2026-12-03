@@ -83,6 +83,7 @@ def sec_kq(L):
         items = '<br>'.join(
             '%s%s%s' % (esc(l['t'][:90]), (' · ' + esc(l['brand'][:40])) if l.get('brand') else '', (' · ' + esc(qty(l.get('qty'), l.get('unit')))) if l.get('qty') else '')
             for l in lines[:3]) + more(len(lines), 3)
+        if not lines: items = K.mute('Mặt hàng đọc từ HSMT (chưa có danh sách hàng hóa)')
         mine = [l for l in lines if l.get('mani') or l.get('npp')]
         if mine:
             who = K.color('MANI trúng' if any(l.get('mani') for l in mine) else 'NPP của MMH trúng', 'ok') + '<br>' + esc(', '.join(sorted({l.get('npp') or l.get('win') for l in mine if (l.get('npp') or l.get('win'))}))[:80])
@@ -118,13 +119,15 @@ def sec_doc(L, with_codes):
                 if r['codes']:
                     cds.append('%s: %s%s' % (esc(l['t'][:32]), K.b(', '.join(r['codes'][:3])), (' +%d' % (len(r['codes']) - 3)) if len(r['codes']) > 3 else ''))
                 else:
-                    cds.append(K.mute(r.get('why') or 'Chưa đối chiếu được'))
-        if any('<b>' in c for c in cds): n_code += 1
+                    cds.append('')
+        if any(cds): n_code += 1
+        cds = [c for c in cds if c] or ([K.mute('Chưa có mã khớp đủ thông số HSMT')] if cds else [])
         when = ('đóng thầu ' + dmy(x.get('open'))) if x.get('open') else dmy(x.get('day'))
         row = [pkg_cell(x, when), '<br>'.join(items) + more(len(lines), 3) or '—']
         if with_codes: row.append('<br>'.join(cds) or K.mute('Nhóm SP không đối chiếu mã'))
         row.append(usd(x.get('usd')))
         rows.append(row)
+        x['_kq'] = 1
     if with_codes:
         return K.table(['Gói thầu', 'Mặt hàng trong HSMT', 'Mã MANI đáp ứng', 'USD'], rows, widths=[220, 230, 170, 80], first_bold=False, right={3},
                        hl=lambda r: '<b>' in r[2]), n_code
