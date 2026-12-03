@@ -5,7 +5,7 @@ Bố cục theo email mở thầu: Dear · 1 câu chính · BẢNG TÓM TẮT 4 
   2. GÓI NPP CỦA MMH ĐANG THAM DỰ, CHƯA CÓ KẾT QUẢ — NPP, phần dự, giá dự thầu, doanh số MMH nếu trúng
   3. KẾ HOẠCH LỰA CHỌN NHÀ THẦU (mới)          — mặt hàng nhóm SP MMH trong QĐ KHLCNT, quy mô ước tính
   4. HỒ SƠ MỜI THẦU (mới)                       — mặt hàng trong HSMT, mã MANI đáp ứng, quy mô ước tính, ngày đóng thầu
-  5. NHẮC VIỆC THEO DÕI THẦU (nếu có)          — tiêu đề 1 dòng
+  5. THÔNG BÁO KHÁC (nếu có)                   — nhắc mốc / tự cập nhật Theo dõi thầu, hồ sơ bạn yêu cầu đã tải xong, đổi nhóm khách hàng — 1 dòng
 Dữ liệu: tender-info botPicDay (MMH_WatchDay.gs). Mã MANI đáp ứng: npp_report.mani_match (dao / chỉ nhãn khoa, ghim da).
 """
 import re, sys, pathlib
@@ -155,7 +155,7 @@ def build(P, other, day, fr, to):
     rows.append(K.h(4, 'Hồ sơ mời thầu mới · %d gói' % len(tb)))
     rows.append(tb_html if tb else K.p(K.mute('Không có hồ sơ mời thầu mới có mặt hàng nhóm SP MMH.')))
     if other:
-        rows.append(K.h(5, 'Nhắc việc Theo dõi thầu · %d' % len(other)))
+        rows.append(K.h(5, 'Thông báo khác · %d' % len(other)))
         rows.append(K.ul(['%s%s' % (K.link(o.get('url') or MAP + '?v=fu', (o.get('title') or '')[:150]), (' — ' + K.mute((str(o.get('text') or '').split('\n')[0])[:140])) if o.get('text') else '') for o in other[:12]]))
     rows.append(K.p('Tender Map: ' + K.link(MAP + '?v=fu', 'xem toàn bộ trên bản đồ')))
     rows.append(K.sign())
