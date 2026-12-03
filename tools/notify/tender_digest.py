@@ -238,7 +238,7 @@ def npp_pend():
         mo = (st.get(no) or {}).get('mo') or {}
         items = x.get('items') or []
         bid = sum((i.get('qty') or 0) * (i.get('price') or 0) for i in items)
-        usd = sum((l[1] or 0) for l in (mo.get('lots') or []) if isinstance(l, list) and len(l) > 1) if mo.get('lots') else \
+        usd = sum((l[1] or 0) for l in (mo.get('lots') or []) if isinstance(l, list) and len(l) > 1) / NR.RATE if mo.get('lots') else \
             sum((i.get('qty') or 0) * NR.unit_price(i.get('code')) for i in items) / 26000
         lots = [{'lot': '%s × %s' % (i.get('code') or '?', '{:,.0f}'.format(i.get('qty') or 0).replace(',', '.')), 'npp': x.get('npp') or ''} for i in items[:8]]
         out.append({'no': no, 'inv': x.get('hospital') or '', 'prov': x.get('city') or '', 'name': x.get('tender') or '', 'npp': [x.get('npp') or ''],
