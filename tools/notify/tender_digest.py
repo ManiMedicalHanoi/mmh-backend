@@ -224,6 +224,29 @@ def main_now():
     return 0
 
 
+def npp_pend():
+    """gói NPP Hùng Vĩ / iCare đang chờ kết quả (file thầu NPP) + trạng thái thư mở thầu ⇒ phần 2 của email sáng"""
+    NR = V2.NR
+    if not NR: return []
+    try:
+        P = NR.load_npp()
+        st = (ti_post({'action': 'botNpp', 'op': 'state'}).get('state') or {})
+    except Exception as e:
+        print('::warning::Không đọc được gói NPP đang dự:', e); return []
+    out = []
+    for no, x in P.items():
+        mo = (st.get(no) or {}).get('mo') or {}
+        items = x.get('items') or []
+        bid = sum((i.get('qty') or 0) * (i.get('price') or 0) for i in items)
+        usd = sum((l[1] or 0) for l in (mo.get('lots') or []) if isinstance(l, list) and len(l) > 1) if mo.get('lots') else \
+            sum((i.get('qty') or 0) * NR.unit_price(i.get('code')) for i in items) / 26000
+        lots = [{'lot': '%s × %s' % (i.get('code') or '?', '{:,.0f}'.format(i.get('qty') or 0).replace(',', '.')), 'npp': x.get('npp') or ''} for i in items[:8]]
+        out.append({'no': no, 'inv': x.get('hospital') or '', 'prov': x.get('city') or '', 'name': x.get('tender') or '', 'npp': [x.get('npp') or ''],
+                    'bid': round(bid), 'usd': round(usd), 'lots': lots, 'opened': str(mo.get('at') or '')[:10]})
+    print('Gói NPP đang dự (file Hùng Vĩ / iCare):', len(out))
+    return out
+
+
 def main_v2():
     """03/12/2026: email sáng v2 — botPicDay (4 giai đoạn) + nhắc việc Theo dõi thầu (RH_Notify)"""
     now = vn_now(); day = now.strftime('%d/%m/%Y')
@@ -236,7 +259,7 @@ def main_v2():
     L = call(q)
     if L.get('skip') and MODE == 'live':
         print('Máy chủ:', L['skip']); return 0
-    D = ti_post({'action': 'botPicDay', 'days': days, 'pic': ONLY})
+    D = ti_post({'action': 'botPicDay', 'days': days, 'pic': ONLY, 'pend': npp_pend()})
     print('botPicDay: %s → %s · %d người · %s ms' % (D.get('from'), D.get('to'), len(D.get('people') or []), D.get('ms')))
     notes = {str(p.get('pic') or '').lower(): p for p in (L.get('people') or [])}
     mails, jobs = [], []

@@ -100,8 +100,9 @@ def sec_pend(L):
     for x in L:
         lots = x.get('lots') or []
         lt = '<br>'.join('%s%s' % (esc(l['lot'][:70] or 'Phần'), (' · ' + K.b(l['npp'])) if l.get('npp') else '') for l in lots[:3]) + (('<br>' + K.mute('+ %d phần khác' % (len(lots) - 3))) if len(lots) > 3 else '')
-        rows.append([pkg_cell(x, 'thấy ' + dmy(x.get('first')) if x.get('first') else ''), lt or esc(', '.join(x.get('npp') or [])), mil(x.get('bid')), usd(x.get('usd'))])
-    return K.table(['Gói thầu', 'Phần NPP của MMH dự', 'Giá dự thầu', 'USD nếu trúng'], rows, widths=[250, 250, 100, 100], first_bold=False, right={2, 3})
+        stt = ('đã mở thầu, chờ kết quả' if x.get('opened') else 'chưa có biên bản mở thầu') if x.get('src') == 'npp' else ('thấy ' + dmy(x.get('first')) if x.get('first') else '')
+        rows.append([pkg_cell(x, stt), lt or esc(', '.join(x.get('npp') or [])), mil(x.get('bid')), usd(x.get('usd'))])
+    return K.table(['Gói thầu', 'NPP · mã chào / phần dự', 'Giá dự thầu', 'USD nếu trúng'], rows, widths=[250, 250, 100, 100], first_bold=False, right={2, 3})
 
 
 def sec_doc(L, with_codes):
