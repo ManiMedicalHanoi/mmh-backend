@@ -129,7 +129,10 @@ def enrich(pends):
             lots = _BID[f_nt['id']]
         if not lots:
             x['opened'] = ''
-            if close and close <= now:
+            if f_bb:
+                x['opened'] = 'x'
+                x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + ' · chưa tải bảng nhà thầu để xếp hạng giá'
+            elif close and close <= now:
                 x['st'] = 'Đã đóng thầu %s · chưa có biên bản mở thầu' % close.strftime('%d/%m')
             elif close:
                 x['st'] = 'Chưa mở thầu · đóng thầu %s' % close.strftime('%d/%m %H:%M').replace(' 00:00', '')
@@ -139,12 +142,12 @@ def enrich(pends):
         x['opened'] = (close.strftime('%Y-%m-%d') if close else 'x')
         rx = _rx(x); codes = _lot_codes(x)
         items = [i for i in (x.get('items') or []) if i.get('qty')]
-        used, R, others = set(), [], {}
+        used, R, others, seen_npp = set(), [], {}, False
         for l in lots:
             bids = [b for b in l['bids'] if b.get('name')]
             mine = [i for i, b in enumerate(bids) if re.search(rx, NR.nk(b['name']))]
             if not mine: continue
-            k = mine[0]; lt = NR.lot_type(l['name'])
+            k = mine[0]; lt = NR.lot_type(l['name']); seen_npp = True
             it = None
             for j, i in enumerate(items):
                 if j in used: continue
@@ -165,21 +168,22 @@ def enrich(pends):
         x['lots_r'] = R; x['others'] = list(others)
         if R:
             top = sum(1 for r in R if r['rank'] == 1)
-            x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + (' · hạng 1 ở %d/%d phần' % (top, len(R)) if len(R) > 1 else
+            x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + ((' · hạng 1 ở %d/%d phần' % (top, len(R)) if top else ' · chưa có phần nào giá thấp nhất') if len(R) > 1 else
                                                                                               ' · hạng %d/%d' % (R[0]['rank'], R[0]['n']) if R[0]['rank'] else '')
             x['top'] = top
         else:
-            x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + ' · biên bản không thấy NPP của MMH ở phần hàng MANI'
+            nm = ', '.join(n for n in (x.get('npp') or []) if n) or 'NPP của MMH'
+            x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + (' · %s chỉ dự phần không phải hàng MANI' % nm if seen_npp else ' · biên bản mở thầu KHÔNG có tên %s' % nm)
 
 
 def cell(x, K, max_lots=4):
     """ô "Tình hình": trạng thái (màu) · từng phần: hạng giá · cùng dự"""
     st = x.get('st') or ('Đã mở thầu' if x.get('opened') else '')
     if not st: return ''
-    tone = 'ok' if x.get('top') else 'warn' if x.get('lots_r') else 'info' if x.get('opened') else 'mute'
+    tone = 'ok' if x.get('top') else 'warn' if x.get('lots_r') or 'KHÔNG có tên' in st else 'info' if x.get('opened') else 'mute'
     out = [K.color(st, tone)]
     for r in (x.get('lots_r') or [])[:max_lots]:
-        lab = r['code'] or ('Phần ' + r['lot'])
+        lab = r['code'] or (r['name'][:45] or 'Phần ' + r['lot'])
         rk = ('hạng <b>%d/%d</b>' % (r['rank'], r['n'])) if r['rank'] else 'chưa rõ giá'
         if r['n'] == 1: rk = '<b>duy nhất</b>'
         out.append('%s · %s%s%s' % (K.esc(lab), K.esc(r['who']) + ' ' if r['who'] else '', rk, (' ' + K.mute(r['gap'])) if r['gap'] else ''))
