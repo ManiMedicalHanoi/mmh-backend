@@ -1,528 +1,9 @@
-# Số liệu tổng hợp khảo sát (tự động, 2026-12-02 01:08 UTC)
+# Số liệu tổng hợp khảo sát (tự động, 2026-12-03 00:55 UTC)
 
 Chỉ số đếm — không có thông tin cá nhân. Dùng cho podcast nhánh tiếng Việt (MMH-Daily ▸ ACADEMY.md ▸ 5c). % = số người chọn ÷ số người trả lời câu đó.
 
-## Phiếu khảo sát workshop JIZAI – BS. Kiều Quốc Thoại · Workshop JIZAI – BS. Kiều Quốc Thoại – TP. Hồ Chí Minh
-13 người trả lời
-
-- **Theo dõi page MANI Dental** — text, 3 người trả lời
-  - Đã mở page và xác nhận theo dõi (15:31 29/11): 1 (33%)
-  - Đã mở page và xác nhận theo dõi (15:24 29/11): 1 (33%)
-  - Đã mở page và xác nhận theo dõi (15:25 29/11): 1 (33%)
-- **Đồng ý nhận thông tin từ MMH** — radio, 8 người trả lời
-  - Đồng ý: 8 (100%)
-- **Câu 1. Số ca nội nha của Quý bác sĩ trong 1 tháng** — radio, 13 người trả lời
-  - Dưới 5 ca: 9 (69%)
-  - 10 - 20 ca: 2 (15%)
-  - Trên 20 ca: 2 (15%)
-- **Câu 2. Chủ đề mới về điều trị nội nha mà Quý bác sĩ muốn được đào tạo:** — radio, 13 người trả lời
-  - Điều trị nội nha lại: 5 (38%)
-  - Kỹ thuật làm sạch và tạo hình ống tủy hiệu quả (trâm tay vs trâm máy): 2 (15%)
-  - Xử lý các trường hợp phức tạp (ống tủy cong, hẹp, canxi hóa): 2 (15%)
-  - Quản lý đau trong và sau điều trị nội nha: 1 (8%)
-  - Ứng dụng công nghệ mới (kính hiển vi, CBCT, laser): 1 (8%)
-  - Điều trị nội nha trẻ em và kỹ thuật bảo tồn tủy: 1 (8%)
-  - Chẩn đoán chính xác bệnh lý tủy và quanh chóp: 1 (8%)
-- **Câu 3. Thiết bị hoặc công nghệ nào trong nội nha mà Quý bác sĩ muốn tìm hiểu thêm?** — radio, 13 người trả lời
-  - Máy chụp CT Cone Beam 3D: 4 (31%)
-  - Máy laser nội nha: 4 (31%)
-  - Kính hiển vi nha khoa (Dental Operating Microscope): 2 (15%)
-  - Máy siêu âm làm sạch ống tủy: 1 (8%)
-  - Vật liệu NiTi thế hệ mới: 1 (8%)
-  - Máy nội nha & định vị chóp: 1 (8%)
-- **Câu 4. Khó khăn thường gặp nhất của Quý bác sĩ trong điều trị nội nha là?** — radio, 13 người trả lời
-  - Xử lý ống tủy cong, hẹp hoặc bị canxi hóa: 4 (31%)
-  - Gãy dụng cụ nội nha trong ống tủy: 4 (31%)
-  - Thời gian điều trị kéo dài, nhiều lần hẹn: 2 (15%)
-  - Chẩn đoán phân biệt các bệnh lý tủy và quanh chóp: 1 (8%)
-  - Định vị ống tủy khó tìm hoặc bị tắc: 1 (8%)
-  - Quản lý đau và sưng sau điều trị: 1 (8%)
-- **Câu 5. Nhận xét của Quý bác sĩ về phần LÝ THUYẾT?** — radio, 13 người trả lời
-  - Thực tế, dễ hiểu và có thể áp dụng ngay vào lâm sàng: 4 (31%)
-  - Ấn tượng với nội dung, muốn có khóa học chuyên sâu hơn: 4 (31%)
-  - Rất bổ ích, cập nhật kiến thức mới và xu hướng hiện đại: 3 (23%)
-  - Hữu ích, nhưng cần thêm thời gian để hiểu sâu hơn: 2 (15%)
-- **Câu 6. Mức độ hài lòng của Quý bác sĩ về phần LÝ THUYẾT?** — radio, 13 người trả lời
-  - Rất hài lòng: 11 (85%)
-  - Hài lòng: 2 (15%)
-- **Câu 7. Nhận xét của Quý bác sĩ về phần THỰC HÀNH?** — radio, 13 người trả lời
-  - Thực tế, dễ hình dung và có thể áp dụng ngay vào lâm sàng: 4 (31%)
-  - Rất bổ ích, giúp nắm vững kỹ thuật một cách trực quan: 4 (31%)
-  - Ấn tượng với phương pháp, muốn có workshop nâng cao: 3 (23%)
-  - Hữu ích, nhưng cần thêm thời gian luyện tập: 2 (15%)
-- **Câu 8. Mức độ hài lòng của Quý bác sĩ về phần THỰC HÀNH (Hands-on)?** — radio, 12 người trả lời
-  - Rất hài lòng: 12 (100%)
-- **Câu 9. Quý bác sĩ muốn tham gia Workshop / Hội thảo vào thời gian nào?** — radio, 13 người trả lời
-  - Cuối tuần (Thứ 7 - Chủ nhật): 11 (85%)
-  - Ngày trong tuần (Thứ 2 - Thứ 6): 1 (8%)
-  - Ngày nào cũng được: 1 (8%)
-- **Câu 10. Ý kiến đóng góp khác của Quý bác sĩ về workshop:** — text, 8 người trả lời
-  - Rất hay: 1 (13%)
-  - Mong Mani tiếp tục tổ chức thêm các chương trình như vậy ạ: 1 (13%)
-  - Rất hữu ichs ạ: 1 (13%)
-  - Cảm ơn Mani chương trình rất hay và bổ ích ạ: 1 (13%)
-  - Không ạ: 1 (13%)
-  - Rất bổ ích: 1 (13%)
-  - Cảm ơn mọi người rất nhiềuuu: 1 (13%)
-  - Tuyệt vời: 1 (13%)
-
-## Khảo sát dụng cụ phẫu thuật glôcôm và dịch kính – võng mạc · Tập huấn xử trí chấn thương nhãn khoa cấp cứu – Bệnh viện Mắt TP.HCM
-49 người trả lời
-
-- **Theo dõi page MANI Ophthalmic** — text, 19 người trả lời
-  - Đã mở page và xác nhận theo dõi (14:12 27/11): 2 (11%)
-  - Đã mở page và xác nhận theo dõi (14:20 27/11): 2 (11%)
-  - Đã mở page và xác nhận theo dõi (13:37 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (15:58 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (14:55 29/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (13:55 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (14:07 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (18:55 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (14:18 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (15:04 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (16:33 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (15:10 27/11): 1 (5%)
-- **Đồng ý nhận thông tin từ MMH** — radio, 0 người trả lời
-- **Câu 1. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca phẫu thuật glôcôm?** — radio, 49 người trả lời
-  - Không thực hiện (chuyển sang phần dịch kính – võng mạc): 23 (47%)
-  - 1 – 5 ca: 18 (37%)
-  - 6 – 15 ca: 4 (8%)
-  - Trên 30 ca: 2 (4%)
-  - 16 – 30 ca: 2 (4%)
-- **Câu 2. Trong đó, mỗi tháng có khoảng bao nhiêu ca rạch vùng bè / mở góc từ bên trong?** — radio, 26 người trả lời
-  - 1 – 5 ca: 14 (54%)
-  - Trên 10 ca: 4 (15%)
-  - Không thực hiện (chuyển sang phần dịch kính – võng mạc): 4 (15%)
-  - 6 – 10 ca: 4 (15%)
-- **Câu 3. Dụng cụ Quý bác sĩ đang dùng để rạch vùng bè (có thể chọn nhiều)** — checkbox, 22 người trả lời
-  - Móc mở vùng bè (microhook): 11 (50%)
-  - Ống thông / chỉ luồn ống Schlemm (GATT): 6 (27%)
-  - Dao goniotomy: 6 (27%)
-  - Dụng cụ tự chế (vd. kim bẻ cong): 5 (23%)
-  - Dao hai lưỡi (dual blade): 4 (18%)
-  - Khác: Bấm mống: 1 (5%)
-- **Câu 4. Mức giá Quý bác sĩ cho là hợp lý cho 1 móc mở vùng bè** — radio, 22 người trả lời
-  - 1 – 2 triệu đồng: 10 (45%)
-  - Dưới 1 triệu đồng: 8 (36%)
-  - Trên 2 triệu đồng: 4 (18%)
-- **Câu 5. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca cắt dịch kính?** — radio, 49 người trả lời
-  - Không thực hiện (kết thúc khảo sát): 32 (65%)
-  - 1 – 10 ca: 9 (18%)
-  - Trên 30 ca: 7 (14%)
-  - 11 – 30 ca: 1 (2%)
-- **Câu 6. Tiêu chí quan trọng nhất khi chọn kìm vi phẫu (chọn tối đa 3)** — checkbox, 17 người trả lời
-  - Kẹp chính xác, đầu kìm không lệch khi bóp: 7 (41%)
-  - Dùng được cho mắt trục nhãn cầu dài (cận thị nặng): 5 (29%)
-  - Lực bóp nhẹ, đỡ mỏi tay: 5 (29%)
-  - Tay cầm vừa tay (mảnh hoặc bản rộng): 4 (24%)
-  - Thân kìm cứng vững: 4 (24%)
-  - Giá hợp lý: 2 (12%)
-  - Đủ lựa chọn dạng đầu kìm, gauge: 1 (6%)
-- **Câu 7. Mức giá Quý bác sĩ cho là hợp lý cho 1 kìm vi phẫu dùng một lần** — radio, 17 người trả lời
-  - 2 – 3 triệu đồng: 11 (65%)
-  - 3 – 4 triệu đồng: 4 (24%)
-  - Trên 4 triệu đồng: 2 (12%)
-
-## Khảo sát chỉ khâu trong xử trí chấn thương nhãn khoa cấp cứu · Tập huấn xử trí chấn thương nhãn khoa cấp cứu – Bệnh viện Mắt TP.HCM
-79 người trả lời
-
-- **Theo dõi page MANI Ophthalmic** — text, 20 người trả lời
-  - Xác nhận đã theo dõi từ trước: 3 (15%)
-  - Đã mở page và xác nhận theo dõi (07:58 29/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (13:32 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (14:08 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (13:38 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (16:10 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (14:12 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (13:55 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (15:24 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (14:05 27/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (18:14 28/11): 1 (5%)
-  - Đã mở page và xác nhận theo dõi (13:59 27/11): 1 (5%)
-- **Đồng ý nhận thông tin từ MMH** — radio, 0 người trả lời
-- **Câu 1. Mỗi tháng Quý bác sĩ khâu khoảng bao nhiêu ca vết thương giác mạc – củng mạc?** — radio, 79 người trả lời
-  - Dưới 3 ca: 45 (57%)
-  - 3 – 10 ca: 21 (27%)
-  - Trên 10 ca: 13 (16%)
-- **Câu 2. Loại chỉ Quý bác sĩ dùng nhiều nhất khi khâu giác mạc** — radio, 79 người trả lời
-  - Nylon 10-0: 64 (81%)
-  - Nylon 9-0: 12 (15%)
-  - Khác: Không nhớ: 1 (1%)
-  - Khác: Nylon 8-0: 1 (1%)
-  - Khác: 7,8: 1 (1%)
-- **Câu 3. Loại chỉ Quý bác sĩ thường dùng khi khâu củng mạc (có thể chọn nhiều)** — checkbox, 79 người trả lời
-  - Chỉ tự tiêu (PGA) 7-0 / 8-0: 32 (41%)
-  - Nylon 8-0: 28 (35%)
-  - Nylon 9-0: 20 (25%)
-  - Chỉ lụa 7-0 / 8-0: 12 (15%)
-  - Khác: Không nhớ: 1 (1%)
-  - Khác: Nylon 10/0: 1 (1%)
-  - Khác: Nylon 10: 1 (1%)
-- **Câu 4. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca phẫu thuật tạo hình thẩm mỹ mắt ** — radio, 79 người trả lời
-  - Dưới 5 ca: 59 (75%)
-  - 5 – 15 ca: 14 (18%)
-  - 16 – 30 ca: 4 (5%)
-  - Trên 30 ca: 2 (3%)
-- **Câu 5. Loại chỉ Quý bác sĩ thường dùng khi khâu da mi (có thể chọn nhiều)** — checkbox, 79 người trả lời
-  - Nylon 7-0: 46 (58%)
-  - Nylon 6-0: 27 (34%)
-  - Polypropylene 6-0 / 7-0: 10 (13%)
-  - Chỉ tự tiêu (PGA): 9 (11%)
-  - Chỉ lụa: 1 (1%)
-- **Câu 6. Kiểu kim Quý bác sĩ thường dùng khi khâu vết thương nhãn cầu và mi mắt (có thể chọn** — checkbox, 79 người trả lời
-  - Kim tam giác (cutting): 35 (44%)
-  - Kim hình thang (spatula): 25 (32%)
-  - Tùy loại chỉ có sẵn tại khoa: 12 (15%)
-  - Kim tròn (taper point): 11 (14%)
-  - Kim tam giác ngược (reverse cutting): 8 (10%)
-  - Kim chích (lancet): 3 (4%)
-- **Câu 7. Tiêu chí quan trọng nhất khi Quý bác sĩ chọn chỉ khâu cho ca chấn thương cấp cứu (c** — checkbox, 79 người trả lời
-  - Kim sắc, xuyên mô êm, ít làm rách mép vết thương: 64 (81%)
-  - Chỉ chắc, không đứt khi thắt: 26 (33%)
-  - Ít phản ứng mô, sẹo mi đẹp: 18 (23%)
-  - Kim cứng, không cong khi khâu: 16 (20%)
-  - Giá hợp lý: 10 (13%)
-  - Có trong danh mục thầu của bệnh viện: 5 (6%)
-  - Khoa luôn có sẵn đủ cỡ chỉ, kiểu kim: 4 (5%)
-
-## Khảo sát tiêu chí lựa chọn và sử dụng trâm máy nội nha · Hội thảo JIZAI – BS. Nguyễn Tuấn Anh – Ninh Bình
-79 người trả lời
-
-- **Chuyên khoa chính** — radio, 79 người trả lời
-  - Nha khoa tổng quát: 45 (57%)
-  - Nội nha: 24 (30%)
-  - Khác: 9 (11%)
-  - Phục hình: 1 (1%)
-- **Loại cơ sở** — radio, 79 người trả lời
-  - Phòng khám / chuỗi nha khoa tư nhân: 62 (78%)
-  - Bệnh viện công: 15 (19%)
-  - Trường / viện: 2 (3%)
-- **Theo dõi page MANI Dental** — text, 39 người trả lời
-  - Đã mở page và xác nhận theo dõi (10:24 25/11): 3 (8%)
-  - Đã mở page và xác nhận theo dõi (10:32 25/11): 3 (8%)
-  - Đã mở page và xác nhận theo dõi (10:36 25/11): 3 (8%)
-  - Đã mở page và xác nhận theo dõi (07:31 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (08:03 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (11:47 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (11:50 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:25 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (23:56 26/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:27 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:33 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:28 25/11): 1 (3%)
-- **Đồng ý nhận thông tin từ MMH** — radio, 46 người trả lời
-  - Đồng ý: 46 (100%)
-- **Câu 1. Mỗi tháng Quý bác sĩ điều trị tủy khoảng bao nhiêu răng?** — radio, 79 người trả lời
-  - 10 – 30 răng: 47 (59%)
-  - Trên 60 răng: 12 (15%)
-  - Dưới 10 răng: 11 (14%)
-  - 31 – 60 răng: 9 (11%)
-- **Câu 2. Quý bác sĩ có dùng trâm máy NiTi để tạo hình ống tủy không?** — radio, 79 người trả lời
-  - Dùng cho hầu hết các ca: 58 (73%)
-  - Dùng cho một số ca: 14 (18%)
-  - Chưa dùng, chỉ dùng trâm tay (chuyển sang Phần C): 7 (9%)
-- **Câu 3. Hệ thống trâm máy Quý bác sĩ đang dùng? (có thể chọn nhiều)** — checkbox, 72 người trả lời
-  - ProTaper Gold / ProTaper Next (Dentsply Sirona): 43 (60%)
-  - JIZAI (MANI): 26 (36%)
-  - WaveOne Gold (Dentsply Sirona): 8 (11%)
-  - HyFlex (Coltene): 7 (10%)
-  - Reciproc (VDW): 5 (7%)
-  - Trâm không rõ hãng: 3 (4%)
-  - Khác: Neoflix: 1 (1%)
-  - Khác: I’m: 1 (1%)
-- **Câu 4. Chuyển động máy nội nha Quý bác sĩ dùng chủ yếu** — radio, 72 người trả lời
-  - Cả hai: 34 (47%)
-  - Xoay liên tục: 23 (32%)
-  - Chuyển động qua lại (reciprocating): 15 (21%)
-- **Câu 5. Một bộ trâm máy Quý bác sĩ thường dùng cho bao nhiêu răng?** — radio, 72 người trả lời
-  - 2 – 3 răng: 34 (47%)
-  - 4 – 6 răng: 25 (35%)
-  - 1 răng (dùng 1 lần): 8 (11%)
-  - Đến khi thấy trâm biến dạng: 5 (7%)
-- **Câu 6. Khó khăn Quý bác sĩ hay gặp khi dùng trâm máy? (chọn tối đa 3)** — checkbox, 72 người trả lời
-  - Ống tủy cong, vôi hoá khó đi: 50 (69%)
-  - Gãy trâm: 32 (44%)
-  - Chi phí mỗi ca cao: 16 (22%)
-  - Chuyển dịch ống tủy (lệch trục): 14 (19%)
-  - Cài đặt tốc độ, lực xoắn phức tạp: 8 (11%)
-  - Bộ trâm nhiều cây, khó nhớ trình tự: 3 (4%)
-- **Câu 7. Mức hài lòng của Quý bác sĩ với hệ thống trâm máy đang dùng** — scale, 72 người trả lời
-  - 5: 43 (60%)
-  - 4: 21 (29%)
-  - 3: 7 (10%)
-  - 1: 1 (1%)
-- **Câu 8. Lý do Quý bác sĩ chưa dùng trâm máy NiTi? (có thể chọn nhiều)** — checkbox, 7 người trả lời
-  - Chi phí trâm và máy nội nha: 3 (43%)
-  - Lo gãy trâm: 3 (43%)
-  - Chưa được đào tạo, hướng dẫn: 2 (29%)
-  - Cơ sở chưa có máy nội nha: 1 (14%)
-- **Câu 9. Mức độ quan trọng của từng tiêu chí khi chọn trâm máy** — grid, 79 người trả lời
-  - Kháng mỏi, ít gãy>Rất quan trọng: 55 (70%)
-  - Định tâm, giữ đúng giải phẫu ố>Rất quan trọng: 45 (57%)
-  - Ít trâm trong một bộ>Quan trọng: 44 (56%)
-  - Uốn cong trước được cho ống tủ>Rất quan trọng: 42 (53%)
-  - Hiệu quả cắt>Rất quan trọng: 40 (51%)
-  - Có đào tạo, hỗ trợ kỹ thuật>Quan trọng: 40 (51%)
-  - Giá, số lần dùng lại>Rất quan trọng: 38 (48%)
-  - Hiệu quả cắt>Quan trọng: 38 (48%)
-  - Uốn cong trước được cho ống tủ>Quan trọng: 37 (47%)
-  - Giá, số lần dùng lại>Quan trọng: 37 (47%)
-  - Có đào tạo, hỗ trợ kỹ thuật>Rất quan trọng: 37 (47%)
-  - Định tâm, giữ đúng giải phẫu ố>Quan trọng: 33 (42%)
-  - Ít trâm trong một bộ>Rất quan trọng: 31 (39%)
-  - Kháng mỏi, ít gãy>Quan trọng: 23 (29%)
-  - Giá, số lần dùng lại>Ít quan trọng: 4 (5%)
-- **Câu 10. Khi cân nhắc đổi sang hệ thống trâm máy mới, điều gì thuyết phục Quý bác sĩ nhất?** — radio, 79 người trả lời
-  - Được dùng thử trực tiếp: 43 (54%)
-  - Nghiên cứu, dữ liệu lâm sàng: 14 (18%)
-  - Đồng nghiệp, chuyên gia giới thiệu: 12 (15%)
-  - Hội thảo, khoá thực hành: 8 (10%)
-  - Tư vấn của nhà phân phối: 2 (3%)
-- **Câu 11. Góp ý khác của Quý bác sĩ (không bắt buộc)** — text, 5 người trả lời
-  - - ứng dụng điều trị ống tuỷ cong: 1 (20%)
-  - Đào tạo nội nha: 1 (20%)
-  - Giảm giá: 1 (20%)
-  - Ân tư vân: 1 (20%)
-  - Không: 1 (20%)
-
-## Khảo sát mũi khoan dùng trong phẫu thuật nhổ răng khôn · Hội thảo JIZAI – BS. Nguyễn Tuấn Anh – Ninh Bình
-64 người trả lời
-
-- **Chuyên khoa chính** — radio, 64 người trả lời
-  - Nha khoa tổng quát: 39 (61%)
-  - Phẫu thuật miệng – hàm mặt: 13 (20%)
-  - Khác: 7 (11%)
-  - Implant: 5 (8%)
-- **Loại cơ sở** — radio, 64 người trả lời
-  - Phòng khám / chuỗi nha khoa tư nhân: 53 (83%)
-  - Bệnh viện công: 10 (16%)
-  - Trường / viện: 1 (2%)
-- **Theo dõi page MANI Dental** — text, 30 người trả lời
-  - Đã mở page và xác nhận theo dõi (10:29 25/11): 3 (10%)
-  - Đã mở page và xác nhận theo dõi (08:12 25/11): 2 (7%)
-  - Đã mở page và xác nhận theo dõi (10:34 25/11): 2 (7%)
-  - Đã mở page và xác nhận theo dõi (10:39 25/11): 2 (7%)
-  - Đã mở page và xác nhận theo dõi (10:27 25/11): 2 (7%)
-  - Đã mở page và xác nhận theo dõi (11:13 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:30 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (13:06 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (11:52 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:48 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:41 25/11): 1 (3%)
-  - Đã mở page và xác nhận theo dõi (10:35 25/11): 1 (3%)
-- **Đồng ý nhận thông tin từ MMH** — radio, 42 người trả lời
-  - Đồng ý: 42 (100%)
-- **Câu 1. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca nhổ răng khôn có phẫu thuật?** — radio, 64 người trả lời
-  - 6 – 15 ca: 22 (34%)
-  - Trên 30 ca: 16 (25%)
-  - 1 – 5 ca: 15 (23%)
-  - 16 – 30 ca: 9 (14%)
-  - Không thực hiện (chuyển sang phần cuối): 2 (3%)
-- **Câu 2. Trong các ca đó, tỷ lệ ca cần chia cắt răng (sectioning) khoảng bao nhiêu?** — radio, 62 người trả lời
-  - 25 – 50%: 28 (45%)
-  - 50 – 75%: 18 (29%)
-  - Dưới 25%: 9 (15%)
-  - Trên 75%: 7 (11%)
-- **Câu 3. Quý bác sĩ thường chia cắt răng / mở xương bằng dụng cụ nào? (có thể chọn nhiều)** — checkbox, 62 người trả lời
-  - Tay khoan nhanh (turbine, chuôi FG): 41 (66%)
-  - Máy siêu âm (piezo): 25 (40%)
-  - Tay khoan chậm khuỷu (CA) hoặc tay khoan thẳng: 22 (35%)
-  - Tay khoan phẫu thuật chuyên dụng: 13 (21%)
-- **Câu 4. Loại mũi khoan Quý bác sĩ hay dùng để cắt răng? (có thể chọn nhiều)** — checkbox, 62 người trả lời
-  - Mũi kim cương: 27 (44%)
-  - Mũi carbide dài kiểu Zekrya: 26 (42%)
-  - Mũi carbide rãnh thẳng / thuôn (chuôi FG): 21 (34%)
-  - Mũi carbide tròn: 10 (16%)
-- **Câu 5. Mũi cắt răng Quý bác sĩ đang dùng là của hãng nào? (có thể chọn nhiều)** — checkbox, 62 người trả lời
-  - MANI: 36 (58%)
-  - Dentsply Sirona: 23 (37%)
-  - Không rõ hãng: 7 (11%)
-  - Komet: 4 (6%)
-  - NTI: 4 (6%)
-  - Meisinger: 3 (5%)
-  - Khác: Tungsten: 1 (2%)
-  - Jota: 1 (2%)
-- **Câu 6. Khó khăn Quý bác sĩ hay gặp khi chia cắt răng khôn? (chọn tối đa 3)** — checkbox, 62 người trả lời
-  - Mũi nhanh cùn: 21 (34%)
-  - Gãy mũi: 21 (34%)
-  - Mũi rung, khó kiểm soát: 21 (34%)
-  - Cắt chậm, mất nhiều thời gian: 11 (18%)
-  - Sinh nhiệt, lấy xương nhiều: 11 (18%)
-  - Vướng, tổn thương mô mềm (má, lưỡi): 10 (16%)
-  - Lo ngại gần ống răng dưới, thần kinh lưỡi: 10 (16%)
-- **Câu 7. Mức độ quan trọng của từng tiêu chí khi chọn mũi cắt răng** — grid, 62 người trả lời
-  - Độ bền, ít gãy>Rất quan trọng: 48 (77%)
-  - An toàn cho mô mềm>Rất quan trọng: 46 (74%)
-  - Phù hợp tay khoan đang dùng>Rất quan trọng: 43 (69%)
-  - Ít rung>Rất quan trọng: 41 (66%)
-  - Cắt nhanh, hiệu quả>Rất quan trọng: 40 (65%)
-  - Giá, số mũi mỗi hộp>Rất quan trọng: 36 (58%)
-  - Ít rung>Quan trọng: 21 (34%)
-  - Cắt nhanh, hiệu quả>Quan trọng: 21 (34%)
-  - Giá, số mũi mỗi hộp>Quan trọng: 19 (31%)
-  - Phù hợp tay khoan đang dùng>Quan trọng: 18 (29%)
-  - An toàn cho mô mềm>Quan trọng: 14 (23%)
-  - Độ bền, ít gãy>Quan trọng: 12 (19%)
-  - Giá, số mũi mỗi hộp>Ít quan trọng: 7 (11%)
-  - An toàn cho mô mềm>Ít quan trọng: 2 (3%)
-  - Độ bền, ít gãy>Ít quan trọng: 2 (3%)
-- **Câu 8. Quý bác sĩ thích chiều dài phần làm việc của mũi cắt răng như thế nào?** — radio, 62 người trả lời
-  - Dài (khoảng 11 mm) — cắt được sâu: 25 (40%)
-  - Tuỳ từng ca: 22 (35%)
-  - Ngắn (khoảng 6 mm) — dễ kiểm soát, ít vướng mô mềm: 14 (23%)
-  - Chưa để ý: 1 (2%)
-- **Câu 9. Mức hài lòng của Quý bác sĩ với mũi cắt răng đang dùng** — scale, 62 người trả lời
-  - 5: 37 (60%)
-  - 4: 18 (29%)
-  - 3: 6 (10%)
-  - 2: 1 (2%)
-- **Câu 10. Góp ý khác của Quý bác sĩ (không bắt buộc)** — text, 10 người trả lời
-  - Không: 3 (30%)
-  - Tốt a: 1 (10%)
-  - mũi ea13 dùng ok: 1 (10%)
-  - Khong: 1 (10%)
-  - .: 1 (10%)
-  - Giá thành tốt hơn: 1 (10%)
-  - Q: 1 (10%)
-  - Nsnvks: 1 (10%)
-
-## Khảo sát nhu cầu & thói quen phẫu thuật Glôcôm và Dịch kính – Võng mạc
-42 người trả lời
-
-- **Xác nhận đồng ý xử lý dữ liệu cá nhân** — checkbox, 42 người trả lời
-  - Tôi đã đọc và đồng ý cho MMH xử lý dữ liệu cá nhân cho các mục đích nê: 42 (100%)
-- **Câu 1. Lĩnh vực phẫu thuật chính của Quý bác sĩ (có thể chọn nhiều)** — checkbox, 42 người trả lời
-  - Đục thủy tinh thể (Phaco) / bán phần trước: 29 (69%)
-  - Glôcôm: 14 (33%)
-  - Giác mạc: 11 (26%)
-  - Dịch kính – võng mạc: 5 (12%)
-  - : 2 (5%)
-  - Nhãn nhi – lác: 2 (5%)
-  - Dược: 1 (2%)
-  - Mong quam: 1 (2%)
-  - Khám: 1 (2%)
-- **Câu 2. Số năm Quý bác sĩ trực tiếp phẫu thuật nhãn khoa** — radio, 42 người trả lời
-  - 5 – 10 năm: 19 (45%)
-  - Dưới 5 năm: 12 (29%)
-  - 11 – 20 năm: 7 (17%)
-  - Trên 20 năm: 4 (10%)
-- **Câu 3. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca phẫu thuật glôcôm?** — radio, 42 người trả lời
-  - 1 – 5 ca: 13 (31%)
-  - 6 – 15 ca: 13 (31%)
-  - Không thực hiện: 8 (19%)
-  - Trên 30 ca: 5 (12%)
-  - 16 – 30 ca: 3 (7%)
-- **Câu 4. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca rạch vùng bè / mở góc từ tr** — radio, 34 người trả lời
-  - 1 – 5 ca: 16 (47%)
-  - Chưa thực hiện: 9 (26%)
-  - Trên 10 ca: 5 (15%)
-  - 6 – 10 ca: 4 (12%)
-- **Câu 5. Dụng cụ Quý bác sĩ đang dùng để rạch vùng bè (có thể chọn nhiều)** — checkbox, 25 người trả lời
-  - Dao goniotomy: 14 (56%)
-  - Móc vi phẫu Tanito (Tanito Microhook): 9 (36%)
-  - Kahook Dual Blade (KDB / KDB GLIDE): 5 (20%)
-  - : 3 (12%)
-- **Câu 6. Quý bác sĩ dùng dụng cụ trên trong loại ca nào? (có thể chọn nhiều)** — checkbox, 25 người trả lời
-  - Rạch vùng bè đơn thuần: 15 (60%)
-  - Phối hợp mổ Phaco và glôcôm: 15 (60%)
-  - : 1 (4%)
-- **Câu 7. Đánh giá của Quý bác sĩ về dụng cụ rạch vùng bè đang dùng** — grid, 25 người trả lời
-  - Hình dạng đầu móc / đầu dao>Tốt: 20 (80%)
-  - Dễ đưa qua cổng bên>Tốt: 18 (72%)
-  - Tay cầm chắc, không trơn>Tốt: 17 (68%)
-  - Rạch được dải vùng bè đủ rộng>Tốt: 16 (64%)
-  - Ổn định khi thao tác>Tốt: 16 (64%)
-  - Rạch được dải vùng bè đủ rộng>Trung bình: 9 (36%)
-  - Ổn định khi thao tác>Trung bình: 9 (36%)
-  - Tay cầm chắc, không trơn>Trung bình: 8 (32%)
-  - Dễ đưa qua cổng bên>Trung bình: 7 (28%)
-  - Hình dạng đầu móc / đầu dao>Trung bình: 5 (20%)
-- **Câu 8. Mức chảy máu tiền phòng thường gặp sau rạch vùng bè với dụng cụ đang dùng** — radio, 25 người trả lời
-  - Không chảy máu: 11 (44%)
-  - Nhẹ: 10 (40%)
-  - Trung bình trở lên: 4 (16%)
-- **Câu 9. Yếu tố quan trọng nhất khi chọn dụng cụ rạch vùng bè (chọn tối đa 3)** — checkbox, 25 người trả lời
-  - Hình dạng đầu móc: 12 (48%)
-  - Ít chảy máu tiền phòng: 8 (32%)
-  - Dễ đưa qua cổng bên (~1 mm): 6 (24%)
-  - Ổn định khi thao tác: 6 (24%)
-  - Rạch được dải vùng bè đủ rộng: 5 (20%)
-  - Tay cầm chắc, không trơn: 4 (16%)
-  - Chi phí hợp lý: 3 (12%)
-  - Có dữ liệu lâm sàng: 3 (12%)
-- **Câu 10. Trong 12 tháng tới, số ca rạch vùng bè tại cơ sở của Quý bác sĩ dự kiến sẽ** — radio, 25 người trả lời
-  - Tăng: 19 (76%)
-  - Giữ nguyên: 5 (20%)
-  - Chưa xác định: 1 (4%)
-- **Câu 11. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca cắt dịch kính (PPV)?** — radio, 42 người trả lời
-  - Không thực hiện: 17 (40%)
-  - 1 – 10 ca: 14 (33%)
-  - 11 – 30 ca: 8 (19%)
-  - Trên 60 ca: 3 (7%)
-- **Câu 12. Cỡ dụng cụ (gauge) Quý bác sĩ dùng nhiều nhất khi cắt dịch kính (trocar, kìm vi ph** — radio, 25 người trả lời
-  - 20G: 17 (68%)
-  - 23G: 4 (16%)
-  - 25G: 3 (12%)
-  - 27G: 1 (4%)
-- **Câu 13. Thao tác Quý bác sĩ thường dùng kìm vi phẫu (có thể chọn nhiều)** — checkbox, 25 người trả lời
-  - Bóc màng giới hạn trong (ILM peeling): 11 (44%)
-  - Bóc màng trước võng mạc (ERM): 7 (28%)
-  - Bóc màng tăng sinh (PVR, võng mạc đái tháo đường): 5 (20%)
-  - Gắp dị vật nội nhãn: 5 (20%)
-  - Không: 1 (4%)
-  - : 1 (4%)
-- **Câu 14. Kìm vi phẫu dịch kính – võng mạc Quý bác sĩ đang sử dụng (có thể chọn nhiều)** — checkbox, 25 người trả lời
-  - Alcon (Grieshaber): 9 (36%)
-  - ZEISS (DORC): 9 (36%)
-  - MANI: 7 (28%)
-  - Katalyst: 4 (16%)
-  - Dùng theo bộ có sẵn của bệnh viện, không rõ hãng: 2 (8%)
-  - : 1 (4%)
-- **Câu 15. Quý bác sĩ thường dùng kìm vi phẫu dùng một lần hay tái sử dụng?** — radio, 25 người trả lời
-  - Dùng một lần: 14 (56%)
-  - Cả hai: 8 (32%)
-  - Tái sử dụng: 3 (12%)
-- **Câu 16. Dạng đầu kìm Quý bác sĩ hay dùng (có thể chọn nhiều)** — checkbox, 25 người trả lời
-  - Dạng tròn (Round / Max Grip): 14 (56%)
-  - Đầu có vân bám: 6 (24%)
-  - Dạng vuông (Square): 5 (20%)
-  - Dạng ILM / Eckardt: 3 (12%)
-  - : 1 (4%)
-- **Câu 17. Vấn đề Quý bác sĩ thường gặp với kìm vi phẫu hiện tại (có thể chọn nhiều)** — checkbox, 25 người trả lời
-  - Đầu kìm lệch khỏi vị trí khi bóp, khó kẹp đúng điểm: 9 (36%)
-  - Thân kìm mềm, cong khi thao tác (nhất là 27G): 9 (36%)
-  - Thân kìm không đủ dài cho mắt trục nhãn cầu dài (> 30 mm): 4 (16%)
-  - Đầu kìm nhanh mòn, kém bền (loại tái sử dụng): 3 (12%)
-  - Chưa gặp vấn đề đáng kể: 3 (12%)
-  - Tay cầm to hoặc trơn, khó cầm: 2 (8%)
-  - Giá thành cao: 2 (8%)
-  - Lực bóp nặng, mỏi tay / run tay: 1 (4%)
-- **Câu 18. Tiêu chí quan trọng nhất khi chọn kìm vi phẫu (chọn tối đa 3)** — checkbox, 25 người trả lời
-  - Kìm chính xác, đầu kìm không lệch khi đóng: 18 (72%)
-  - Tay cầm vừa tay: 7 (28%)
-  - Dùng được cho mắt trục nhãn cầu dài: 5 (20%)
-  - Lực bóp nhẹ, giảm mỏi tay: 3 (12%)
-  - Giá thành hợp lý: 2 (8%)
-  - Thân kìm cứng vững: 1 (4%)
-  - Có trong danh mục thầu của bệnh viện: 1 (4%)
-- **Câu 19. Hình thức Quý bác sĩ muốn nhận thông tin, đào tạo từ MMH (có thể chọn nhiều)** — checkbox, 42 người trả lời
-  - Hội nghị chuyên ngành: 31 (74%)
-  - Hội thảo / webinar: 11 (26%)
-  - Thông tin từ hãng sản xuất (MANI): 8 (19%)
-  - Tài liệu qua Zalo / email: 6 (14%)
-  - : 2 (5%)
-- **Câu 20. Ý kiến khác của Quý bác sĩ về dụng cụ phẫu thuật glôcôm, dịch kính – võng mạc (khô** — text, 9 người trả lời
-  - Mani: 2 (22%)
-  - không: 1 (11%)
-  - Nami: 1 (11%)
-  - .: 1 (11%)
-  - Cải tiến để giảm chi phí: 1 (11%)
-  - Cảm ơn: 1 (11%)
-  - Không có: 1 (11%)
-  - da: 1 (11%)
-
 ## Phiếu khảo sát ý kiến bác sĩ nhãn khoa VOS 2026
-79 người trả lời
+Surgical · Chung · 79 người trả lời · lần cuối 2026-11-14T02:37:59.609Z
 
 - **Xác nhận đồng ý xử lý dữ liệu cá nhân** — checkbox, 79 người trả lời
   - Tôi đã đọc và đồng ý cho MMH xử lý dữ liệu cá nhân cho các mục đích nê: 79 (100%)
@@ -710,3 +191,4048 @@ Chỉ số đếm — không có thông tin cá nhân. Dùng cho podcast nhánh 
   - Giá thành hợp lý: 5 (8%)
   - Dao an toàn có nắp chắn bảo vệ lưỡi: 4 (6%)
   - Có vạch đánh dấu độ sâu trên lưỡi: 1 (2%)
+
+## Khảo sát nhu cầu & thói quen phẫu thuật Glôcôm và Dịch kính – Võng mạc
+Surgical · Chung · 42 người trả lời · lần cuối 2026-11-14T02:30:50.070Z
+
+- **Xác nhận đồng ý xử lý dữ liệu cá nhân** — checkbox, 42 người trả lời
+  - Tôi đã đọc và đồng ý cho MMH xử lý dữ liệu cá nhân cho các mục đích nê: 42 (100%)
+- **Câu 1. Lĩnh vực phẫu thuật chính của Quý bác sĩ (có thể chọn nhiều)** — checkbox, 42 người trả lời
+  - Đục thủy tinh thể (Phaco) / bán phần trước: 29 (69%)
+  - Glôcôm: 14 (33%)
+  - Giác mạc: 11 (26%)
+  - Dịch kính – võng mạc: 5 (12%)
+  - : 2 (5%)
+  - Nhãn nhi – lác: 2 (5%)
+  - Dược: 1 (2%)
+  - Mong quam: 1 (2%)
+  - Khám: 1 (2%)
+- **Câu 2. Số năm Quý bác sĩ trực tiếp phẫu thuật nhãn khoa** — radio, 42 người trả lời
+  - 5 – 10 năm: 19 (45%)
+  - Dưới 5 năm: 12 (29%)
+  - 11 – 20 năm: 7 (17%)
+  - Trên 20 năm: 4 (10%)
+- **Câu 3. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca phẫu thuật glôcôm?** — radio, 42 người trả lời
+  - 1 – 5 ca: 13 (31%)
+  - 6 – 15 ca: 13 (31%)
+  - Không thực hiện: 8 (19%)
+  - Trên 30 ca: 5 (12%)
+  - 16 – 30 ca: 3 (7%)
+- **Câu 4. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca rạch vùng bè / mở góc từ tr** — radio, 34 người trả lời
+  - 1 – 5 ca: 16 (47%)
+  - Chưa thực hiện: 9 (26%)
+  - Trên 10 ca: 5 (15%)
+  - 6 – 10 ca: 4 (12%)
+- **Câu 5. Dụng cụ Quý bác sĩ đang dùng để rạch vùng bè (có thể chọn nhiều)** — checkbox, 25 người trả lời
+  - Dao goniotomy: 14 (56%)
+  - Móc vi phẫu Tanito (Tanito Microhook): 9 (36%)
+  - Kahook Dual Blade (KDB / KDB GLIDE): 5 (20%)
+  - : 3 (12%)
+- **Câu 6. Quý bác sĩ dùng dụng cụ trên trong loại ca nào? (có thể chọn nhiều)** — checkbox, 25 người trả lời
+  - Rạch vùng bè đơn thuần: 15 (60%)
+  - Phối hợp mổ Phaco và glôcôm: 15 (60%)
+  - : 1 (4%)
+- **Câu 7. Đánh giá của Quý bác sĩ về dụng cụ rạch vùng bè đang dùng** — grid, 25 người trả lời
+  - Hình dạng đầu móc / đầu dao>Tốt: 20 (80%)
+  - Dễ đưa qua cổng bên>Tốt: 18 (72%)
+  - Tay cầm chắc, không trơn>Tốt: 17 (68%)
+  - Rạch được dải vùng bè đủ rộng>Tốt: 16 (64%)
+  - Ổn định khi thao tác>Tốt: 16 (64%)
+  - Rạch được dải vùng bè đủ rộng>Trung bình: 9 (36%)
+  - Ổn định khi thao tác>Trung bình: 9 (36%)
+  - Tay cầm chắc, không trơn>Trung bình: 8 (32%)
+  - Dễ đưa qua cổng bên>Trung bình: 7 (28%)
+  - Hình dạng đầu móc / đầu dao>Trung bình: 5 (20%)
+- **Câu 8. Mức chảy máu tiền phòng thường gặp sau rạch vùng bè với dụng cụ đang dùng** — radio, 25 người trả lời
+  - Không chảy máu: 11 (44%)
+  - Nhẹ: 10 (40%)
+  - Trung bình trở lên: 4 (16%)
+- **Câu 9. Yếu tố quan trọng nhất khi chọn dụng cụ rạch vùng bè (chọn tối đa 3)** — checkbox, 25 người trả lời
+  - Hình dạng đầu móc: 12 (48%)
+  - Ít chảy máu tiền phòng: 8 (32%)
+  - Dễ đưa qua cổng bên (~1 mm): 6 (24%)
+  - Ổn định khi thao tác: 6 (24%)
+  - Rạch được dải vùng bè đủ rộng: 5 (20%)
+  - Tay cầm chắc, không trơn: 4 (16%)
+  - Chi phí hợp lý: 3 (12%)
+  - Có dữ liệu lâm sàng: 3 (12%)
+- **Câu 10. Trong 12 tháng tới, số ca rạch vùng bè tại cơ sở của Quý bác sĩ dự kiến sẽ** — radio, 25 người trả lời
+  - Tăng: 19 (76%)
+  - Giữ nguyên: 5 (20%)
+  - Chưa xác định: 1 (4%)
+- **Câu 11. Trung bình mỗi tháng, Quý bác sĩ thực hiện bao nhiêu ca cắt dịch kính (PPV)?** — radio, 42 người trả lời
+  - Không thực hiện: 17 (40%)
+  - 1 – 10 ca: 14 (33%)
+  - 11 – 30 ca: 8 (19%)
+  - Trên 60 ca: 3 (7%)
+- **Câu 12. Cỡ dụng cụ (gauge) Quý bác sĩ dùng nhiều nhất khi cắt dịch kính (trocar, kìm vi ph** — radio, 25 người trả lời
+  - 20G: 17 (68%)
+  - 23G: 4 (16%)
+  - 25G: 3 (12%)
+  - 27G: 1 (4%)
+- **Câu 13. Thao tác Quý bác sĩ thường dùng kìm vi phẫu (có thể chọn nhiều)** — checkbox, 25 người trả lời
+  - Bóc màng giới hạn trong (ILM peeling): 11 (44%)
+  - Bóc màng trước võng mạc (ERM): 7 (28%)
+  - Bóc màng tăng sinh (PVR, võng mạc đái tháo đường): 5 (20%)
+  - Gắp dị vật nội nhãn: 5 (20%)
+  - Không: 1 (4%)
+  - : 1 (4%)
+- **Câu 14. Kìm vi phẫu dịch kính – võng mạc Quý bác sĩ đang sử dụng (có thể chọn nhiều)** — checkbox, 25 người trả lời
+  - Alcon (Grieshaber): 9 (36%)
+  - ZEISS (DORC): 9 (36%)
+  - MANI: 7 (28%)
+  - Katalyst: 4 (16%)
+  - Dùng theo bộ có sẵn của bệnh viện, không rõ hãng: 2 (8%)
+  - : 1 (4%)
+- **Câu 15. Quý bác sĩ thường dùng kìm vi phẫu dùng một lần hay tái sử dụng?** — radio, 25 người trả lời
+  - Dùng một lần: 14 (56%)
+  - Cả hai: 8 (32%)
+  - Tái sử dụng: 3 (12%)
+- **Câu 16. Dạng đầu kìm Quý bác sĩ hay dùng (có thể chọn nhiều)** — checkbox, 25 người trả lời
+  - Dạng tròn (Round / Max Grip): 14 (56%)
+  - Đầu có vân bám: 6 (24%)
+  - Dạng vuông (Square): 5 (20%)
+  - Dạng ILM / Eckardt: 3 (12%)
+  - : 1 (4%)
+- **Câu 17. Vấn đề Quý bác sĩ thường gặp với kìm vi phẫu hiện tại (có thể chọn nhiều)** — checkbox, 25 người trả lời
+  - Đầu kìm lệch khỏi vị trí khi bóp, khó kẹp đúng điểm: 9 (36%)
+  - Thân kìm mềm, cong khi thao tác (nhất là 27G): 9 (36%)
+  - Thân kìm không đủ dài cho mắt trục nhãn cầu dài (> 30 mm): 4 (16%)
+  - Đầu kìm nhanh mòn, kém bền (loại tái sử dụng): 3 (12%)
+  - Chưa gặp vấn đề đáng kể: 3 (12%)
+  - Tay cầm to hoặc trơn, khó cầm: 2 (8%)
+  - Giá thành cao: 2 (8%)
+  - Lực bóp nặng, mỏi tay / run tay: 1 (4%)
+- **Câu 18. Tiêu chí quan trọng nhất khi chọn kìm vi phẫu (chọn tối đa 3)** — checkbox, 25 người trả lời
+  - Kìm chính xác, đầu kìm không lệch khi đóng: 18 (72%)
+  - Tay cầm vừa tay: 7 (28%)
+  - Dùng được cho mắt trục nhãn cầu dài: 5 (20%)
+  - Lực bóp nhẹ, giảm mỏi tay: 3 (12%)
+  - Giá thành hợp lý: 2 (8%)
+  - Thân kìm cứng vững: 1 (4%)
+  - Có trong danh mục thầu của bệnh viện: 1 (4%)
+- **Câu 19. Hình thức Quý bác sĩ muốn nhận thông tin, đào tạo từ MMH (có thể chọn nhiều)** — checkbox, 42 người trả lời
+  - Hội nghị chuyên ngành: 31 (74%)
+  - Hội thảo / webinar: 11 (26%)
+  - Thông tin từ hãng sản xuất (MANI): 8 (19%)
+  - Tài liệu qua Zalo / email: 6 (14%)
+  - : 2 (5%)
+- **Câu 20. Ý kiến khác của Quý bác sĩ về dụng cụ phẫu thuật glôcôm, dịch kính – võng mạc (khô** — text, 9 người trả lời
+  - Mani: 2 (22%)
+  - không: 1 (11%)
+  - Nami: 1 (11%)
+  - .: 1 (11%)
+  - Cải tiến để giảm chi phí: 1 (11%)
+  - Cảm ơn: 1 (11%)
+  - Không có: 1 (11%)
+  - da: 1 (11%)
+
+## 202609_IPR Survey_Results
+Khác · Chung · 8 người trả lời
+
+- **No** — scale, 8 người trả lời
+  - 1: 1 (13%)
+  - 2: 1 (13%)
+  - 3: 1 (13%)
+  - 4: 1 (13%)
+  - 5: 1 (13%)
+  - 6: 1 (13%)
+  - 7: 1 (13%)
+  - 8: 1 (13%)
+- **Dental Clinic Name** — text, 8 người trả lời
+  - Thuy Dental Clinic: 1 (13%)
+  - Luxury Dental Clinic: 1 (13%)
+  - HT Dental Clinic: 1 (13%)
+  - Sing Dental Clinic: 1 (13%)
+  - True Smile Dental Clinic: 1 (13%)
+  - Hoang Bao Dental Clinic: 1 (13%)
+  - HM Dental Clinic: 1 (13%)
+  - Nikkori Dental Clinic: 1 (13%)
+- **Your Name** — text, 8 người trả lời
+  - Nguyen Van Thuy: 1 (13%)
+  - Nguyen Thanh Dung: 1 (13%)
+  - Dinh Viet Thang: 1 (13%)
+  - Pham Huong Quynh: 1 (13%)
+  - Le Thi Thao Nguyen: 1 (13%)
+  - Dr. Linh: 1 (13%)
+  - Nguyen Anh Tuan: 1 (13%)
+  - Huynh Cong Nhat Nam: 1 (13%)
+- **Date** — radio, 5 người trả lời
+  - Wed Sep 23 2026 14:00:00 GMT+0700 (Indochina Time): 3 (60%)
+  - Tue Sep 22 2026 14:00:00 GMT+0700 (Indochina Time): 2 (40%)
+- **A.1 Orthodontist? (Specialist?)** — radio, 8 người trả lời
+  - YES: 6 (75%)
+  - NO: 2 (25%)
+- **A.2 IPRs per month (times) — as written** — text, 8 người trả lời
+  - 7: 2 (25%)
+  - >10: 2 (25%)
+  - 5: 1 (13%)
+  - 10: 1 (13%)
+  - >100: 1 (13%)
+  - 15-20: 1 (13%)
+- **A.3 Years' experience in ortho — as written** — text, 6 người trả lời
+  - 10: 2 (33%)
+  - 1: 1 (17%)
+  - 4: 1 (17%)
+  - 12: 1 (17%)
+  - >5: 1 (17%)
+- **B.1 Shape used: Taper** — radio, 6 người trả lời
+  - ✓: 6 (100%)
+- **B.1 Shape used: Umbrella with pointed tip** — radio, 2 người trả lời
+  - ✓: 2 (100%)
+- **B.1 Shape used: Strips** — radio, 5 người trả lời
+  - ✓: 5 (100%)
+- **B.1 Shape used: Disc** — radio, 1 người trả lời
+  - ✓: 1 (100%)
+- **B.2 Brand usually used** — radio, 7 người trả lời
+  - MANI: 4 (57%)
+  - CNM IPR machine; CNM or WBT strips: 1 (14%)
+  - Komet: 1 (14%)
+  - Various: 1 (14%)
+- **B.3 Most common IPR width** — text, 8 người trả lời
+  - 0.2 ~ 0.3 mm: 3 (38%)
+  - 0.3 ~ 0.4 mm: 2 (25%)
+  - 0.1 ~ 0.2 mm: 1 (13%)
+  - 0.5 mm ~: 1 (13%)
+  - 0.4 ~ 0.5 mm: 1 (13%)
+- **B.4 Handpiece for IPR** — radio, 8 người trả lời
+  - Air-turbine handpiece: 6 (75%)
+  - N/A: 1 (13%)
+  - 5:1 contra-angle handpiece: 1 (13%)
+- **B.5 Set speed for IPR** — radio, 7 người trả lời
+  - 200,000 ~ 300,000 rpm: 3 (43%)
+  - 100,000 ~ 200,000 rpm: 2 (29%)
+  - N/A: 1 (14%)
+  - ~ 100,000 rpm: 1 (14%)
+- **C.1 Shape preference** — radio, 8 người trả lời
+  - With pointed tip: 6 (75%)
+  - I do not choose umbrella shapes.: 2 (25%)
+- **C.2 IPR-05EF vs IPR-05EF-02** — radio, 7 người trả lời
+  - Neither: 3 (43%)
+  - Both: 2 (29%)
+  - IPR-05EF-02: 2 (29%)
+- **C.3 100% fine: IPR-01F** — radio, 6 người trả lời
+  - ✓: 6 (100%)
+- **C.3 100% fine: IPR-01** — radio, 2 người trả lời
+  - ✓: 2 (100%)
+- **C.3 100% fine: IPR-04EF** — radio, 7 người trả lời
+  - ✓: 7 (100%)
+- **C.3 100% fine: IPR-04F** — radio, 2 người trả lời
+  - ✓: 2 (100%)
+- **C.3 100% fine: IPR-04** — radio, 1 người trả lời
+  - ✓: 1 (100%)
+- **C.3 100% fine: IPR-05EF** — radio, 1 người trả lời
+  - ✓: 1 (100%)
+- **C.3 100% fine: IPR-05F** — radio, 1 người trả lời
+  - ✓: 1 (100%)
+- **C.3 100% fine: IPR-05EF-02** — radio, 1 người trả lời
+  - ✓: 1 (100%)
+- **C.4 Purchase / switch once released?** — radio, 8 người trả lời
+  - YES: 8 (100%)
+- **C.5 Comments** — text, 6 người trả lời
+  - I use the pointed tip to open the contact point first, then round the : 1 (17%)
+  - The tip opens the contact point easily, and I can contour the corner w: 1 (17%)
+  - IPR burs are fairly easily damaged (breaking, burning, ...), so the pr: 1 (17%)
+  - The pointed tip helps me start IPR at the contact point; after that I : 1 (17%)
+  - I prefer the pointed tip to enter the contact first, then shape the co: 1 (17%)
+  - I open the contact with the tip and finish the line angle with the sam: 1 (17%)
+
+## 202608_MMH_1559L_Survey_Results
+Khác · Chung · 90 người trả lời
+
+- **Question / Metric** — text, 38 người trả lời
+  - Respondents (n): 1 (3%)
+  - Rated #1559L better than current bur: 1 (3%)
+  - Cutting performance rated Good or better: 1 (3%)
+  - Burs become dull — current difficulty: 1 (3%)
+  - Cutting performance ranked #1: 1 (3%)
+  - Use speed-increasing contra-angle: 1 (3%)
+  - Want additional sizes or lengths: 1 (3%)
+  - A. CURRENT PRACTICE: 1 (3%)
+  - Q1 On average, how many wisdom / impacted tooth extractions do you per: 1 (3%)
+  - Q2 Of these cases, what share requires sectioning the tooth with a bur: 1 (3%)
+  - Q3 Which type of bur do you use to section impacted teeth? (select all: 1 (3%)
+  - Q4 Which brand is the bur you currently use? (select all that apply): 1 (3%)
+- **Option / Detail** — text, 73 người trả lời
+  - Criterion: 2 (3%)
+  - Dentists surveyed, 11–24 Aug 2026: 1 (1%)
+  - Q11 = Clearly better + Slightly better: 1 (1%)
+  - Q9 cutting = Very good + Good: 1 (1%)
+  - Q6: 1 (1%)
+  - Q7 rank 1: 1 (1%)
+  - Q5: 1 (1%)
+  - Q12: 1 (1%)
+  - 5–15 cases: 1 (1%)
+  - 16–30 cases: 1 (1%)
+  - Over 30 cases: 1 (1%)
+  - 25–50%: 1 (1%)
+- **Count** — radio, 59 người trả lời
+  - 2: 9 (15%)
+  - 3: 7 (12%)
+  - 1: 6 (10%)
+  - 4: 6 (10%)
+  - 6: 5 (8%)
+  - 12: 5 (8%)
+  - 5: 3 (5%)
+  - 7: 3 (5%)
+  - 9: 3 (5%)
+  - 10: 3 (5%)
+  - 8: 2 (3%)
+  - 0: 1 (2%)
+  - 11: 1 (2%)
+  - 14: 1 (2%)
+  - 15: 1 (2%)
+- **% of dentists** — radio, 58 người trả lời
+  - 0.25: 6 (10%)
+  - 0.125: 6 (10%)
+  - 0.0625: 6 (10%)
+  - 0.75: 5 (9%)
+  - 0.1875: 4 (7%)
+  - 0.375: 4 (7%)
+  - 0.625: 3 (5%)
+  - 0.5625: 3 (5%)
+  - 1: 2 (3%)
+  - 8: 2 (3%)
+  - 9: 2 (3%)
+  - 0.4375: 2 (3%)
+  - 0.3125: 2 (3%)
+  - 0.5: 2 (3%)
+  - 2: 1 (2%)
+
+## 20261116_MMH_VOS2026_KOL_Demo_Report (Micro Forceps & Trabeculotomy Hook)
+Surgical · Móc mở vùng bè · 13 người trả lời
+
+- **No.** — text, 13 người trả lời
+  - 1: 1 (8%)
+  - 2: 1 (8%)
+  - 3: 1 (8%)
+  - 4: 1 (8%)
+  - 5: 1 (8%)
+  - 6: 1 (8%)
+  - 7: 1 (8%)
+  - 8: 1 (8%)
+  - 9: 1 (8%)
+  - 10: 1 (8%)
+  - 11: 1 (8%)
+  - 12: 1 (8%)
+- **Name** — text, 13 người trả lời
+  - Dr Đinh Ngọc Thuần: 1 (8%)
+  - Dr Nguyễn Thành Long: 1 (8%)
+  - Dr Nguyễn Văn Độ: 1 (8%)
+  - Dr Huỳnh Quốc Trung: 1 (8%)
+  - Dr Phạm Ngọc Quý: 1 (8%)
+  - Dr Thái: 1 (8%)
+  - Dr Nguyễn Minh Hoàng: 1 (8%)
+  - Dr Thùy An: 1 (8%)
+  - Dr Vĩnh Hà: 1 (8%)
+  - Dr Đặng Trần Đạt: 1 (8%)
+  - Dr Hưng: 1 (8%)
+  - Dr Đoàn Anh: 1 (8%)
+- **Specialty** — radio, 13 người trả lời
+  - Not assessed at demo: 11 (85%)
+  - Vitreoretina (Head of Department): 1 (8%)
+  - Vitreoretina: 1 (8%)
+- **Hospital / facility** — text, 13 người trả lời
+  - Anh Sang Eye Hospital: 2 (15%)
+  - Vietnam National Eye Hospital: 2 (15%)
+  - Song Cau Eye Hospital: 1 (8%)
+  - Dong Thap Eye Hospital: 1 (8%)
+  - Nghệ An: 1 (8%)
+  - Soc Trang Psychiatric – Dermatology – Eye Hospital: 1 (8%)
+  - Thai Binh Eye Hospital: 1 (8%)
+  - Hoan My Dong Nai Eye Hospital: 1 (8%)
+  - Ha Noi – Dong Nai Eye Hospital: 1 (8%)
+  - Tam Anh Hospital: 1 (8%)
+  - D&D Hospital: 1 (8%)
+- **Years of VR surgery** — radio, 13 người trả lời
+  - Not assessed at demo: 13 (100%)
+- **VR surgery volume** — radio, 13 người trả lời
+  - Not assessed at demo: 12 (92%)
+  - 10–20 cases / month: 1 (8%)
+- **2.1 Vitrectomy system** — radio, 13 người trả lời
+  - Alcon: 6 (46%)
+  - Not assessed at demo: 3 (23%)
+  - Leica: 1 (8%)
+  - NIDEK CV-30000: 1 (8%)
+  - Not yet in use: 1 (8%)
+  - Not yet equipped: 1 (8%)
+- **2.2 Current forceps brand** — radio, 13 người trả lời
+  - Not assessed at demo: 8 (62%)
+  - FCI: 2 (15%)
+  - FCI (via Kim Hung): 1 (8%)
+  - Not yet in use: 1 (8%)
+  - Geuder: 1 (8%)
+- **2.3 Gauge** — radio, 13 người trả lời
+  - Not assessed at demo: 4 (31%)
+  - 23G / 25G: 4 (31%)
+  - 23G: 3 (23%)
+  - 25G: 1 (8%)
+  - 23G preferred for thick membranes: 1 (8%)
+- **2.4 Tip type** — radio, 13 người trả lời
+  - ILM / Eckardt: 7 (54%)
+  - Not assessed at demo: 5 (38%)
+  - Max Grip / round: 1 (8%)
+- **2.5 Handle type** — radio, 13 người trả lời
+  - Not assessed at demo: 6 (46%)
+  - Other: round handle: 2 (15%)
+  - Slim: 2 (15%)
+  - Other: round 360°: 2 (15%)
+  - Wide: 1 (8%)
+- **2.6 Would a forceps for high myopia help? (33 mm)** — radio, 13 người trả lời
+  - Yes: 7 (54%)
+  - Not assessed at demo: 5 (38%)
+  - Yes (long shaft): 1 (8%)
+- **3. Procedure / case** — radio, 13 người trả lời
+  - Not assessed at demo: 11 (85%)
+  - High myopia (long axial length): 1 (8%)
+  - Thick membrane peeling: 1 (8%)
+- **Tip responsiveness** — radio, 13 người trả lời
+  - Not assessed at demo: 6 (46%)
+  - Good: 4 (31%)
+  - Fairly good: 1 (8%)
+  - Fairly good – Good: 1 (8%)
+  - Average: 1 (8%)
+- **Ease of grasp initiation** — radio, 13 người trả lời
+  - Not assessed at demo: 9 (69%)
+  - Good: 1 (8%)
+  - Fairly good: 1 (8%)
+  - Fairly good – Good: 1 (8%)
+  - Average: 1 (8%)
+- **Grasping force** — radio, 13 người trả lời
+  - Not assessed at demo: 11 (85%)
+  - Fairly good – Good: 1 (8%)
+  - Average: 1 (8%)
+- **Visibility** — radio, 13 người trả lời
+  - Not assessed at demo: 12 (92%)
+  - Average: 1 (8%)
+- **Unintended membrane tearing** — radio, 13 người trả lời
+  - Not assessed at demo: 11 (85%)
+  - Low tearing: 2 (15%)
+- **Tissue sticking after peeling** — radio, 13 người trả lời
+  - Not assessed at demo: 13 (100%)
+- **Grip comfort** — radio, 13 người trả lời
+  - Not assessed at demo: 9 (69%)
+  - Good: 4 (31%)
+- **Grip stability (non-slip)** — radio, 13 người trả lời
+  - Not assessed at demo: 10 (77%)
+  - Good: 3 (23%)
+- **Handle squeeze force** — radio, 13 người trả lời
+  - Not assessed at demo: 10 (77%)
+  - Light: 3 (23%)
+- **4.1 Score / 100** — radio, 13 người trả lời
+  - Not assessed at demo: 13 (100%)
+- **4.2 Most important selection factor** — text, 13 người trả lời
+  - Not assessed at demo: 3 (23%)
+  - Safety; Other: true tactile feedback: 2 (15%)
+  - Ease of handling: 2 (15%)
+  - Other: precision: 1 (8%)
+  - Ease of handling (wide handle): 1 (8%)
+  - Price; Other: reusability: 1 (8%)
+  - Other: long shaft for high-myopia patients: 1 (8%)
+  - Ease of handling (smooth, stable): 1 (8%)
+  - Price; Other: shaft stiffness: 1 (8%)
+- **4.3 Wants trial samples?** — radio, 13 người trả lời
+  - Not assessed at demo: 8 (62%)
+  - Yes: 5 (38%)
+- **4.4 Comments and suggestions** — text, 13 người trả lời
+  - Not assessed at demo: 2 (15%)
+  - MANI meets both criteria: blunt, safe tip and true tactile feedback.: 2 (15%)
+  - Very satisfied: responsive tip, easy to grasp, comfortable handle, lig: 1 (8%)
+  - Tip response fairly good, grasp fairly easy, visibility average, comfo: 1 (8%)
+  - Very satisfied with the demo experience.: 1 (8%)
+  - Tip response, ease of grasp and grasping force fairly good to good; co: 1 (8%)
+  - Average performance; good comfort and stability.: 1 (8%)
+  - Rates the tip handling highly. Suggests considering reusability becaus: 1 (8%)
+  - Wants to try the long-shaft version once launched in Vietnam.: 1 (8%)
+  - Interested in the 33 mm version; wants a trial.: 1 (8%)
+  - MANI price is somewhat high. Another brand via Kim Hung is about VND 1: 1 (8%)
+
+## Workshop - COMPOSITE_Survey
+Dental · Vật liệu MMG · 46 người trả lời · lần cuối 2026-05-21T00:16:51.098Z
+
+- **3. Số ca phục hình bằng Composite của quý bác sỹ trong 1 tháng** — radio, 46 người trả lời
+  - 10 - 20 ca: 20 (43%)
+  - Trên 20 ca: 15 (33%)
+  - Dưới 10 ca: 11 (24%)
+- **1. Chủ đề mà Quý Bác sĩ quan tâm nhất là (tối đa 3 lựa chọn)** — checkbox, 46 người trả lời
+  - Chọn màu và tạo độ trong mờ tự nhiên: 18 (39%)
+  - Kỹ thuật đắp lớp vs kỹ thuật trám nguyên khối (Bulk Fill): 14 (30%)
+  - Phục hình răng trước bằng composite: direct veneer, đóng kẽ, phục hình: 13 (28%)
+  - Phục hình thẩm mỹ răng trước bằng composite: 13 (28%)
+  - Kỹ thuật bonding và xử lý bề mặt men răng/ngà răng: 13 (28%)
+  - Kiểm soát co ngót khi trùng hợp và tránh hở rìa miếng trám: 13 (28%)
+  - Lựa chọn loại composite (Nanocomposite: 10 (22%)
+  - Hybrid: 10 (22%)
+  - Microfill): 10 (22%)
+  - Tái tạo giải phẫu mặt nhai & điểm tiếp xúc trong phục hình răng sau: 9 (20%)
+  - Tạo hình thẩm mỹ bằng phương pháp tiêm vật liệu composite với khuôn Bi: 7 (15%)
+  - Phục hồi trực tiếp xoang sâu loại I và II: 7 (15%)
+  - Sửa chữa phục hình cũ và phục hình xâm lấn tối thiểu: 6 (13%)
+  - Phục hình thẩm mỹ với composite: kỹ thuật trám lớp, lựa chọn màu và đá: 5 (11%)
+  - Dựng cùi bằng composite trước phục hình mão: 4 (9%)
+- **2. Khó khăn thường gặp nhất của Quý Bác sĩ trên lâm sàng là:** — radio, 46 người trả lời
+  - Chọn màu chính xác và tạo độ tự nhiên: 11 (24%)
+  - Hở rìa miếng trám và sâu răng tái phát: 8 (17%)
+  - Chọn màu composite và phối hợp màu sắc chính xác: 6 (13%)
+  - Đáp ứng kỳ vọng thẩm mỹ cao của bệnh nhân: 4 (9%)
+  - Đảm bảo độ bóng, độ bền & thẩm mỹ lâu dài: 2 (4%)
+  - Hạn chế ê buốt sau phục hình, đặc biệt với xoang sâu: 2 (4%)
+  - Tái tạo hình thể và khớp cắn tự nhiên: 2 (4%)
+  - Tạo điểm tiếp xúc đúng trong phục hình răng sau: 2 (4%)
+  - Co ngót composite gây nhạy cảm ngà răng sau trám: 2 (4%)
+  - Gãy vỡ composite ở vùng chịu lực cao (răng hàm): 2 (4%)
+  - Mài mòn và thay đổi màu theo thời gian: 2 (4%)
+  - Sửa chữa phục hình composite và kỹ thuật phục hình xâm lấn tối thiểu: 1 (2%)
+  - Quang trùng hợp không đều với đèn LED: 1 (2%)
+  - Kiểm soát ẩm và cách ly tuyệt đối trong quá trình bonding: 1 (2%)
+- **3. Nhận xét của Quý Bác sĩ về phần LÝ THUYẾT ?** — checkbox, 46 người trả lời
+  - Thực tế, dễ hiểu và có thể áp dụng ngay vào lâm sàng: 17 (37%)
+  - Rất sát với lâm sàng, có thể áp dụng ngay: 14 (30%)
+  - Rất bổ ích, cập nhật kiến thức mới và xu hướng hiện đại: 10 (22%)
+  - Ấn tượng với nội dung, muốn có khóa học chuyên sâu hơn: 2 (4%)
+  - Có tính ứng dụng, nhưng cần thêm hướng dẫn: 1 (2%)
+  - Hữu ích, nhưng cần thêm thời gian để hiểu sâu hơn: 1 (2%)
+  - Tốt, nhưng cần thêm case study và video demo minh họa: 1 (2%)
+- **4. Mức độ hài lòng của Quý Bác sĩ về phần LÝ THUYẾT ?** — radio, 46 người trả lời
+  - Rất hài lòng: 32 (70%)
+  - Hài lòng: 14 (30%)
+- **5. Nhận xét của Quý Bác sĩ về phần THỰC HÀNH?** — checkbox, 46 người trả lời
+  - Thực tế, dễ hình dung và có thể áp dụng ngay vào lâm sàng: 16 (35%)
+  - Thực tế, dễ hình dung và có thể áp dụng ngay: 11 (24%)
+  - Rất bổ ích, giúp nắm vững kỹ thuật một cách trực quan: 11 (24%)
+  - Hữu ích, nhưng cần thêm thời gian luyện tập: 8 (17%)
+- **6. Mức độ hài lòng của Quý Bác sĩ về phần THỰC HÀNH (Hands-on) ?** — radio, 45 người trả lời
+  - Rất hài lòng: 28 (62%)
+  - Hài lòng: 17 (38%)
+- **7. Quý Bác sĩ muốn tham gia Workshop/ Hội thảo vào thời gian nào ?** — radio, 46 người trả lời
+  - Ngày trong tuần (Thứ 2 - Thứ 6): 20 (43%)
+  - Cuối tuần (Thứ 7 - Chủ nhật): 19 (41%)
+  - Ngày nào cũng được: 7 (15%)
+- **8. Ý kiến đóng góp khác của Quý Bác sĩ về Workshop:** — text, 21 người trả lời
+  - Không có: 3 (14%)
+  - Ko: 2 (10%)
+  - Không ạ: 2 (10%)
+  - Ban tổ chức nên trang bị thêm máy tay khoan để quá trình học viên thực: 1 (5%)
+  - Chưa: 1 (5%)
+  - Chưa nghĩ ra: 1 (5%)
+  - Rất hay: 1 (5%)
+  - Không: 1 (5%)
+  - Dụng cụ, vật liệu đầy đủ hơn: 1 (5%)
+  - thái độ bạn nhân viên nữ láy dụng cụ chưa tốt: 1 (5%)
+  - BS Dũng chia sẻ nhiều kiến thức rất hữu ích: 1 (5%)
+  - Rất tuyệt vời, cảm ơn quý công ty và thầy Dũng đã tạo nên một buổi wor: 1 (5%)
+
+## FY67_Workshop_Jizai_Survey_2
+Dental · Trâm nội nha (JIZAI) · 54 người trả lời · lần cuối 2025-07-26T23:00:30.898Z
+
+- **Chủ đề nội nha mà Quý Bác sĩ quan tâm nhất là :** — checkbox, 54 người trả lời
+  - Chẩn đoán & Xử lý lâm sàng: chẩn đoán tủy, kiểm soát đau, kê đơn, chỉ : 26 (48%)
+  - Điều trị tủy lại - Xử lý ca khó và biến chứng: 16 (30%)
+  - Vật liệu & công nghệ: lựa chọn hệ thống trâm, vật liệu trám bít, thiết: 7 (13%)
+  - Giao tiếp & tư vấn: kỹ năng trao đổi với bệnh nhân, tăng sự hợp tác tr: 4 (7%)
+  - Điều trị răng nhiễm trùng chóp lớn: 1 (2%)
+- **Khó khăn thường gặp nhất của quý Bác sĩ trong lâm sàng là ?** — radio, 54 người trả lời
+  - Tìm ống tủy phụ hoặc ống tủy cong/vôi hóa: 32 (59%)
+  - Gãy trâm trong quá trình điều trị: 13 (24%)
+  - Làm sạch và tạo hình ống tủy hiệu quả: 5 (9%)
+  - Thiếu trang thiết bị hỗ trợ (microscope, CBCT, apex locator...): 3 (6%)
+  - Trám bít ống tủy kín và đúng kỹ thuật: 1 (2%)
+- **Nhận xét của Quý Bác sĩ về phần nội dung LÝ THUYẾT ?** — checkbox, 54 người trả lời
+  - Rất sát với lâm sàng, có thể áp dụng ngay: 47 (87%)
+  - Có tính ứng dụng, nhưng cần thêm hướng dẫn: 5 (9%)
+  - Ít ứng dụng với thực tế tại phòng khám: 2 (4%)
+- **Mức độ hài lòng của Quý Bác sĩ về phần LÝ THUYẾT ?** — radio, 54 người trả lời
+  - Rất hài lòng: 35 (65%)
+  - Hài lòng: 18 (33%)
+  - Bình thường: 1 (2%)
+- **Nhận xét của Quý Bác sĩ về phần THỰC HÀNH?** — checkbox, 54 người trả lời
+  - Thực tế, dễ hình dung và có thể áp dụng ngay: 45 (83%)
+  - Hữu ích, nhưng cần thêm thời gian luyện tập: 9 (17%)
+- **Mức độ hài lòng của Quý Bác sĩ về phần THỰC HÀNH (Hands-on) ?** — radio, 54 người trả lời
+  - Rất hài lòng: 35 (65%)
+  - Hài lòng: 19 (35%)
+- **Ý kiến đóng góp khác của Quý Bác sĩ về Workshop:** — text, 21 người trả lời
+  - Không: 3 (14%)
+  - Tốt: 2 (10%)
+  - Chu đáo, thân thiện: 1 (5%)
+  - Dạ ko ạ: 1 (5%)
+  - Nhiều case lâm sàng hơn: 1 (5%)
+  - Cảm ơn: 1 (5%)
+  - Thầy Thoại dạy nhiệt tình: 1 (5%)
+  - Hài lòng: 1 (5%)
+  - Cảm ơn ban tổ chức: 1 (5%)
+  - Nên tổ chức nhiều hơn nữa: 1 (5%)
+  - Cảm ơn công th: 1 (5%)
+  - Nên tổ chức nhiều buổi hơn nữa: 1 (5%)
+- **Quý Bác sĩ muốn tham gia Workshop/ Hội thảo vào thời gian nào?** — radio, 54 người trả lời
+  - Cuối tuần (Thứ 7 - Chủ nhật): 27 (50%)
+  - Ngày trong tuần (Thứ 2 - Thứ 6): 27 (50%)
+
+## 202508_LabProduct_Survey
+Dental · Vật liệu MMG · 43 người trả lời
+
+- **Tên khách hàng** — text, 43 người trả lời
+  - Chị Trang kế toán: 6 (14%)
+  - Chị Yến kế toán: 6 (14%)
+  - Anh Trãi: 5 (12%)
+  - Anh Tuân: 4 (9%)
+  - Mr Minh: 3 (7%)
+  - Ms Tiên: 2 (5%)
+  - Mr Thành: 2 (5%)
+  - Ms Huyền: 2 (5%)
+  - Thùy Vân: 2 (5%)
+  - Anh Tỉnh: 2 (5%)
+  - Mr Hiếu: 1 (2%)
+  - Mr Ngọan: 1 (2%)
+- **Phòng khám / Labo** — text, 43 người trả lời
+  - Lab Minh Sơn: 6 (14%)
+  - Tùng Hân: 6 (14%)
+  - Đại Tín: 5 (12%)
+  - Lab Tuân: 4 (9%)
+  - Lab Miền Tây: 3 (7%)
+  - Lab Hoa Mỹ: 2 (5%)
+  - Lab Diamond: 2 (5%)
+  - Lab Hồng Thanh: 2 (5%)
+  - Lab Nguyễn Long: 2 (5%)
+  - Tỉnh tháo lắp: 2 (5%)
+  - Lab 3S: 1 (2%)
+  - Lab IF: 1 (2%)
+- **Loại sản phẩm** — radio, 20 người trả lời
+  - Zirco Primer: 7 (35%)
+  - Stains: 6 (30%)
+  - Zirco bond: 3 (15%)
+  - Polishing: 3 (15%)
+  - Composite: 1 (5%)
+- **Hãng** — radio, 29 người trả lời
+  - Shofu: 6 (21%)
+  - Bredent: 5 (17%)
+  - 3M: 4 (14%)
+  - Ivoclar: 4 (14%)
+  - Bisco: 3 (10%)
+  - DMG: 2 (7%)
+  - GC: 1 (3%)
+  - Voco: 1 (3%)
+  - Noritake: 1 (3%)
+  - BISCO: 1 (3%)
+  - Shofu + Bredent: 1 (3%)
+- **Tên sản phẩm** — text, 21 người trả lời
+  - Universal Primer: 2 (10%)
+  - Empress Direct Color: 2 (10%)
+  - Theracem: 1 (5%)
+  - Espe RelyX U200: 1 (5%)
+  - Z - Primer: 1 (5%)
+  - G-Multi Primer: 1 (5%)
+  - PermaCem 2.0: 1 (5%)
+  - Vitique: 1 (5%)
+  - Life air Stains: 1 (5%)
+  - Vintage Art Universal Stains: 1 (5%)
+  - Variolink: 1 (5%)
+  - Syntac Primer: 1 (5%)
+- **Ứng dụng phổ biến** — text, 41 người trả lời
+  - Xi măng dán: 6 (15%)
+  - Xử lí bề mặt - Zirconia: 5 (12%)
+  - Bond: 5 (12%)
+  - Composite stain màu: 4 (10%)
+  - Xi măng gắn - Zirconia: 3 (7%)
+  - Primer: 3 (7%)
+  - Xi măng gắn - Verneer: 2 (5%)
+  - stain màu: 2 (5%)
+  - Kem đánh bóng nhôm oxit: 2 (5%)
+  - Composite stain: 1 (2%)
+  - Stain màu cho sứ: 1 (2%)
+  - Composite màu nướu: 1 (2%)
+- **Lượng dùng / tháng** — text, 36 người trả lời
+  - Không thường dùng: 5 (14%)
+  - Hầu hết đều mua của Vietcan: 3 (8%)
+  - 3 tuýp: 2 (6%)
+  - 2 tuýp: 2 (6%)
+  - Không cho biết: 2 (6%)
+  - Cũng nhiều, nhưng bên pk sẽ dùng nhiều hơn: 2 (6%)
+  - Lab ít dùng, phòng khám mới dùng nhiều: 2 (6%)
+  - 4 tuýp: 1 (3%)
+  - Ít dùng: 1 (3%)
+  - Bổ sung theo màu: 1 (3%)
+  - ít dùng: 1 (3%)
+  - 2-3 tháng/ tuýp: 1 (3%)
+
+## FY67_Workshop - Jizai_Survey
+Dental · Trâm nội nha (JIZAI) · 32 người trả lời · lần cuối 2025-05-17T22:01:13.744Z
+
+- **Chủ đề mà Quý Bác sĩ quan tâm là :** — checkbox, 32 người trả lời
+  - Xử lý ca khó & biến chứng: ống tủy cong, vôi hóa, gãy trâm, thủng sàn,: 23 (72%)
+  - Chẩn đoán & Xử lý lâm sàng: chẩn đoán tủy, kiểm soát đau, kê đơn, chỉ : 15 (47%)
+  - Kỹ thuật điều trị: quy trình điều trị tủy một lần, làm sạch – tạo hình: 14 (44%)
+  - Nội nha lại: bí quyết ngăn chặn gãy dụng cụ, lệch đường và cơn đau bùn: 12 (38%)
+  - Giao tiếp & tư vấn: kỹ năng trao đổi với bệnh nhân, tăng sự hợp tác tr: 9 (28%)
+  - Vật liệu & công nghệ: lựa chọn hệ thống trâm, vật liệu trám bít, thiết: 9 (28%)
+  - Nội nha nâng cao: điều trị dưới kính hiển vi, nội nha tái sinh: 8 (25%)
+  - Thiết bị hỗ trợ: sử dụng CBCT, máy định vị chóp, máy rung siêu âm tron: 7 (22%)
+  - Vật liệu và thiết bị nội nha: 1 (3%)
+- **Thiết bị hoặc công nghệ nào trong nội nha mà quý Bác sĩ muốn tìm hiểu thêm ?** — checkbox, 32 người trả lời
+  - Laser in endodontics – ứng dụng laser trong nội nha: 10 (31%)
+  - Ultrasonic device – máy rung siêu âm hỗ trợ nội nha: 9 (28%)
+  - Apex locator – máy định vị chóp: 8 (25%)
+  - Regenerative endodontics tools – thiết bị hỗ trợ nội nha tái sinh: 7 (22%)
+  - Dental microscope – kính hiển vi nha khoa: 6 (19%)
+  - Endo motor – máy chạy trâm nội nha: 5 (16%)
+  - CBCT – chụp phim Cone Beam trong chẩn đoán nội nha: 3 (9%)
+  - Rotary/NiTi file systems – hệ thống trâm máy hiện đại: 3 (9%)
+  - Máy định vị chóp: 1 (3%)
+- **Khó khăn thường gặp của quý Bác sĩ trong thực hành lâm sàng là ?** — checkbox, 32 người trả lời
+  - Tìm ống tủy phụ hoặc ống tủy cong/vôi hóa: 24 (75%)
+  - Gãy trâm trong quá trình điều trị: 16 (50%)
+  - Trám bít ống tủy kín và đúng kỹ thuật: 6 (19%)
+  - Làm sạch và tạo hình ống tủy hiệu quả: 5 (16%)
+  - Định vị ống tủy / tìm ống tủy phụ: 1 (3%)
+  - Thiếu trang thiết bị hỗ trợ (microscope: 1 (3%)
+  - CBCT, apex locator...): 1 (3%)
+  - Tìm ống tủy phụ hoặc ống tủy cong/vôi hóa,: 1 (3%)
+- **Nhận xét của Quý Bác sĩ về phần nội dung LÝ THUYẾT ?** — radio, 32 người trả lời
+  - Rất sát với lâm sàng, có thể áp dụng ngay: 28 (88%)
+  - Có tính ứng dụng, nhưng cần thêm hướng dẫn: 3 (9%)
+  - Rất hữu ích, có thể ứng dụng ngay: 1 (3%)
+- **Mức độ hài lòng của Quý Bác sĩ về phần LÝ THUYẾT ?** — radio, 32 người trả lời
+  - Rất hài lòng: 24 (75%)
+  - Hài lòng: 7 (22%)
+  - Rất không hài lòng: 1 (3%)
+- **Nhận xét của Quý Bác sĩ về phần THỰC HÀNH?** — radio, 32 người trả lời
+  - Thực tế, dễ hình dung và có thể áp dụng ngay: 24 (75%)
+  - Hữu ích, nhưng cần thêm thời gian luyện tập: 7 (22%)
+  - Toàn bộ quy trình điều trị tủy – từ mở tủy đến trám tạm, Ứng dụng máy : 1 (3%)
+- **Mức độ hài lòng của Quý Bác sĩ về phầnTHỰC HÀNH (Hands-on) ?** — radio, 32 người trả lời
+  - Rất hài lòng: 22 (69%)
+  - Hài lòng: 9 (28%)
+  - Rất không hài lòng: 1 (3%)
+- **Quý Bác sĩ muốn tham gia Workshop/ Hội thảo vào thời gian nào?** — radio, 32 người trả lời
+  - Ngày trong tuần (Thứ 2 - Thứ 6): 19 (59%)
+  - Cuối tuần (Thứ 7 - Chủ nhật): 13 (41%)
+- **Ý kiến đóng góp khác của Quý Bác sĩ về Workshop:** — text, 8 người trả lời
+  - Giới thiệu nội dung hội thảo rõ ràng hơn: 1 (13%)
+  - Tốt: 1 (13%)
+  - Rất tốt: 1 (13%)
+  - Hài lòng: 1 (13%)
+  - Rất bổ ích: 1 (13%)
+  - Rất hài lòng: 1 (13%)
+  - Mong sẽ có nhiều buổi học bổ ích tiếp ạ: 1 (13%)
+  - Rat mong duoc tham gia nhieu hon nua cac buoi workshop: 1 (13%)
+
+## 202510_GUTTA PERCHA _ SURVEY
+Dental · Chung · 5 người trả lời
+
+- **No** — scale, 5 người trả lời
+  - 1: 1 (20%)
+  - 2: 1 (20%)
+  - 3: 1 (20%)
+  - 4: 1 (20%)
+  - 5: 1 (20%)
+- **Name** — text, 5 người trả lời
+  - Đinh Vũ Hiếu: 1 (20%)
+  - Lâm Đại Phong: 1 (20%)
+  - Kiều Quốc Thoại: 1 (20%)
+  - Trần Thị Thanh Mai: 1 (20%)
+  - Biện Thị Hương: 1 (20%)
+- **Clinic / Hospital** — text, 5 người trả lời
+  - Hoa Su Dental Clinic: 1 (20%)
+  - Dr. Phong Aki Dental Clinic: 1 (20%)
+  - Nikkori Dental Clinic: 1 (20%)
+  - Thanh Ha Dental Clinic: 1 (20%)
+  - Green Dental Clinic: 1 (20%)
+- **Speciality** — radio, 5 người trả lời
+  - Dentist: 4 (80%)
+  - Dentist (DDS, PhD): 1 (20%)
+- **Years of Experience** — radio, 5 người trả lời
+  - > 5 years: 5 (100%)
+- **Number of Endodontic Cases per Month** — radio, 5 người trả lời
+  - > 20 cases: 3 (60%)
+  - 10-20 cases: 1 (20%)
+  - <10 cases: 1 (20%)
+- **What root canal obturation technique do you commonly use?** — radio, 5 người trả lời
+  - Single-cone technique: 3 (60%)
+  - Vertical compaction: 1 (20%)
+  - Vertical compactio: NaN (NaN%)
+  - Single-cone technique: 1 (20%)
+- **Product used for obturation** — text, 5 người trả lời
+  - Bioceramic sealer + gutta percha: 1 (20%)
+  - MTA-based sealer: 1 (20%)
+  - Customized cone, bioceramic sealer: 1 (20%)
+  - Ceraseal: 1 (20%)
+  - Cortisomol: 1 (20%)
+- **Do you encounter any issues in root canal obturation when using JIZAI?** — radio, 5 người trả lời
+  - No: 3 (60%)
+  - Yes: 2 (40%)
+- **If you have experienced any issues with root canal obturation when using JIZAI, please des** — radio, 5 người trả lời
+  - No: 4 (80%)
+  - False tug-back: 1 (20%)
+- **In this evaluation, what type of sample did you use?** — radio, 5 người trả lời
+  - Teeth: 4 (80%)
+  - Plastic block: 1 (20%)
+- **How do you evaluate the use of the sample Gutta-percha cones for JIZAI?** — radio, 5 người trả lời
+  - Acceptable but with some concerns: 3 (60%)
+  - No issues: 2 (40%)
+- **If you do not accept (or are not satisfied with) the use of Gutta-percha cones, please des** — text, 5 người trả lời
+  - No issues: 2 (40%)
+  - Misconception about tug-back: 1 (20%)
+  - Concern about the durability of hand-rolled gutta-percha cones: 1 (20%)
+  - Sample GP cones smaller than 25.04 are suitable for molars; however, i: 1 (20%)
+- **How do you determine whether a Gutta-percha cone is fitting or not fitting?
+※ Please descr** — radio, 5 người trả lời
+  - Fitting: 3 (60%)
+  - Fitting, but it is a false tug-back, because using the warm vertical c: 1 (20%)
+  - Fitting : Check on the X-ray for the adaptation of the cone; the post-: 1 (20%)
+- **Which tools do you use to confirm the fit of the Gutta-percha cone?
+(Please select all tha** — checkbox, 5 người trả lời
+  - Manual evaluation: 2 (40%)
+  - Direct observation of depth during cone tria: NaN (NaN%)
+  - Dental X-ray & Manual : 2 (40%)
+  - Dental X-ray & Manual evaluation: 1 (20%)
+
+## 202512_IPR Survey
+Dental · IPR · 11 người trả lời
+
+- **STT** — scale, 11 người trả lời
+  - 1: 1 (9%)
+  - 2: 1 (9%)
+  - 3: 1 (9%)
+  - 4: 1 (9%)
+  - 5: 1 (9%)
+  - 6: 1 (9%)
+  - 7: 1 (9%)
+  - 8: 1 (9%)
+  - 9: 1 (9%)
+  - 10: 1 (9%)
+  - 11: 1 (9%)
+- **PIC** — radio, 11 người trả lời
+  - Phượng: 5 (45%)
+  - Vĩnh: 4 (36%)
+  - Việt: 2 (18%)
+- **1. Số năm kinh nghiệm** — radio, 11 người trả lời
+  - Từ 5 - 10 năm: 5 (45%)
+  - Trên 10 năm: 4 (36%)
+  - Dưới 3 năm: 1 (9%)
+  - Từ 3 - 5 năm: 1 (9%)
+- **2. Số lượng ca chỉnh nha/tháng** — radio, 11 người trả lời
+  - Dưới 10 ca: 5 (45%)
+  - Từ 10 - 30 ca: 4 (36%)
+  - Trên 30 ca: 2 (18%)
+- **3. Vị trí mài kẽ thường xuyên nhất** — radio, 11 người trả lời
+  - Nhóm răng cửa: 11 (100%)
+- **4. Tần suất dùng: Mũi trụ thẳng** — radio, 11 người trả lời
+  - Ít khi: 4 (36%)
+  - Thường xuyên: 4 (36%)
+  - Thỉnh thoảng: 3 (27%)
+- **4. Tần suất dùng: Mũi hình thuôn** — radio, 11 người trả lời
+  - Thường xuyên: 8 (73%)
+  - Thỉnh thoảng: 2 (18%)
+  - Ít khi: 1 (9%)
+- **4. Tần suất dùng: Mũi hình dù** — radio, 11 người trả lời
+  - Ít khi: 8 (73%)
+  - Thỉnh thoảng: 3 (27%)
+- **5. Khoảng mài trung bình** — radio, 11 người trả lời
+  - Rất mỏng (0.1 - 0.2 mm): 7 (64%)
+  - Trung bình (0.3 - 0.4 mm): 3 (27%)
+  - Tùy ca: 1 (9%)
+- **6. Lý do chọn Mũi Dù (Umbrella)** — radio, 11 người trả lời
+  - Dễ dàng bo tròn góc sau khi cắt: 5 (45%)
+  - Không cần thiết, tôi không sử dụng mũi này: 3 (27%)
+  - An toàn cho vùng nướu/lợi nhờ chốt chặn: 2 (18%)
+  - Dễ thao tác ở vùng răng hàm khó tiếp cận: 1 (9%)
+- **7. Đánh giá tính năng 'Stopper' của Mũi Dù** — radio, 11 người trả lời
+  - Hữu ích nhưng đôi khi gây cản trở tầm nhìn: 7 (64%)
+  - Rất hữu ích (An toàn tuyệt đối): 2 (18%)
+  - Không cần thiết, tôi kiểm soát lực tay tốt: 2 (18%)
+- **8. Đánh giá Mũi Thuôn (Tapered)** — radio, 11 người trả lời
+  - Tạo độ thuôn sinh lý tự nhiên về phía cổ răng: 5 (45%)
+  - Không khác biệt nhiều so với mũi thẳng: 4 (36%)
+  - Khác: 1 (9%)
+  - Dễ dàng len vào các kẽ răng chen chúc: 1 (9%)
+- **8b. Đánh giá Mũi Trụ (Straight)** — checkbox, 11 người trả lời
+  - Tốc độ cắt nhanh, hiệu quả với các vùng kẽ răng đã có độ hở nhất định: 6 (55%)
+  - Khó đưa mũi khoan vào các kẽ răng chen chúc/quá khít: 3 (27%)
+  - Giúp tạo ra khoảng hở có chiều rộng đều từ rìa cắn xuống cổ răng: 2 (18%)
+- **9. Yếu tố quan trọng NHẤT khi chọn mũi khoan** — radio, 11 người trả lời
+  - Hình dạng (Shape) phù hợp với kỹ thuật tạo hình: 6 (55%)
+  - Độ mịn (Grit size) để đảm bảo bề mặt láng bóng: 4 (36%)
+  - Độ bền: 1 (9%)
+- **10. Độ mịn ưu tiên cho bước cắt chính** — radio, 11 người trả lời
+  - Siêu mịn (Vàng - Extra Fine): 8 (73%)
+  - Mịn (Đỏ - Fine): 3 (27%)
+- **11. Mối quan ngại lớn nhất hiện tại** — radio, 11 người trả lời
+  - Mũi khoan rung lắc hoặc nhanh mòn: 8 (73%)
+  - Khó kiểm soát lượng men mài đi (Sợ mài quá mức): 2 (18%)
+  - Làm tổn thương nướu/lợi bệnh nhân: 1 (9%)
+- **12. Tần suất tiêu hao (cho 1 ca toàn hàm)** — radio, 8 người trả lời
+  - 2 mũi (Thay thế/Kết hợp): 5 (63%)
+  - Tái sử dụng mũi cũ: 2 (25%)
+  - 1 mũi (Dùng xuyên suốt): 1 (13%)
+- **13. Góp ý cải tiến thêm** — radio, 1 người trả lời
+  - Cần sp có độ bền tốt hơn: 1 (100%)
+
+## 2025-03 · Khảo sát nhu cầu Hội thảo Tạo hình Thẩm mỹ Nhãn khoa
+Surgical · Chung · 86 người trả lời · lần cuối 2025-03-15T17:38:39.000Z
+
+- **Quý Bác sĩ có muốn tham gia những buổi hội thảo tương tự như vậy thường xuyên không không?** — radio, 86 người trả lời
+  - Có: 85 (99%)
+  - Không: 1 (1%)
+- **Quý Bác sĩ muốn tham dự những buổi hội thảo về lĩnh vực gì** — radio, 86 người trả lời
+  - Tạo hình - Thẩm mỹ: 63 (73%)
+  - Kết giác mạc: 7 (8%)
+  - Khúc xạ: 6 (7%)
+  - Dịch kính võng mạc: 3 (3%)
+  - Mắt trẻ em: 3 (3%)
+  - Chấn thương: 2 (2%)
+  - Glaucoma: 2 (2%)
+- **Về lĩnh vực Tạo hình thẩm mỹ Nhãn khoa, Quý Bác sĩ muốn nghe về chủ đề gì?** — radio, 86 người trả lời
+  - Phẫu thuật cắt mí: 33 (38%)
+  - Thẩm mỹ nội khoa (tiêm filler, botox, laser, căng chỉ, meso...): 19 (22%)
+  - Phẫu thuật sụp mi: 15 (17%)
+  - Phẫu thuật mi dưới: 11 (13%)
+  - Phẫu thuật tạo hình ( cắt u, vá sàn, tái tạo cùng đồ...): 5 (6%)
+  - Tạo hình Mắt trẻ em: 3 (3%)
+- **Quý Bác sĩ đã thực hành về các kỹ thuật tạo hình thẩm mỹ nhãn khoa trước đây chưa?** — radio, 86 người trả lời
+  - Đã làm: 49 (57%)
+  - Chưa làm: 37 (43%)
+- **Nếu Quý Bác sĩ đã thực hiện các kỹ thuật về tạo hình thẩm mỹ nhãn khoa, xin hãy ghi rõ đó ** — text, 35 người trả lời
+  - Cắt da mi dư: 4 (11%)
+  - Abc: 1 (3%)
+  - Treo cơ tran: 1 (3%)
+  - Nâng cung, cắt mí: 1 (3%)
+  - Tạo mí đôi....: 1 (3%)
+  - Mí mắt: 1 (3%)
+  - Cắt da mi dư, sụp mi, quặm: 1 (3%)
+  - Tạo nếp mí, nâng cung này,: 1 (3%)
+  - Cắt đá mi dư: 1 (3%)
+  - Tạo hình hốc mắt: 1 (3%)
+  - Chỉ phụ mổ thôi ạ: 1 (3%)
+  - Cắt mí nâng cung mày: 1 (3%)
+- **Quý Bác sĩ có đóng góp ý kiến hoặc góp ý gì cho buổi hội thảo ngày hôm nay không?** — text, 29 người trả lời
+  - Không: 11 (38%)
+  - Ko: 1 (3%)
+  - Mong muốn có thể tổ chức online vì đi lại rất xa , và khó thu xếp lịch: 1 (3%)
+  - Quá tuyệt vời ạ🥰: 1 (3%)
+  - Cảm ơn báo cáo viên và ban tổ chức rất nhiều!: 1 (3%)
+  - Rất hữu ích ạ: 1 (3%)
+  - Cảm ơn chị Hiền và công ty mani nhiều: 1 (3%)
+  - Quá xuất sắc: 1 (3%)
+  - Tốt: 1 (3%)
+  - Rất tốt: 1 (3%)
+  - Có thêm tài liệu bản cứng: 1 (3%)
+  - Cô cho các e xin tài liệu về bài giảng ạ: 1 (3%)
+- **Quý Bác sĩ đã làm việc trong lĩnh vực nhãn khoa bao nhiêu lâu?** — radio, 86 người trả lời
+  - Dưới 5 năm: 36 (42%)
+  - 5 - 10 năm: 26 (30%)
+  - 10-15 năm: 18 (21%)
+  - Trên 15 năm: 6 (7%)
+- **Nếu có, tần suất quý Bác sĩ mong muốn là bao lâu?** — radio, 86 người trả lời
+  - Mỗi 3 tháng: 74 (86%)
+  - Mỗi 6 tháng: 11 (13%)
+  - Hàng năm: 1 (1%)
+- **Quý Bác sĩ có nguyện vọng đăng ký báo cáo để chia sẻ kinh nghiệm và kiến thức của mình khô** — radio, 84 người trả lời
+  - Không: 45 (54%)
+  - Có: 39 (46%)
+- **Nếu có, Quý Bác sĩ muốn được báo cáo tại Hội nghị nào?** — radio, 55 người trả lời
+  - Hội nghị Ngành Nhãn khoa Việt Nam (VOS): 29 (53%)
+  - Các Hội nghị khác: 15 (27%)
+  - Hội nghị Quốc tế (ví dụ WOC, APAO, APSOPRS...): 8 (15%)
+  - Hội nghị Ngành Nhãn khoa các nước khác (ví dụ KOS, JOS...): 3 (5%)
+- **Quý Bác sĩ có gặp khó khăn gì trong công tác nghiên cứu và báo cáo khoa học không** — radio, 76 người trả lời
+  - Có: 51 (67%)
+  - Không: 25 (33%)
+- **Nếu có, Quý Bác sĩ có thể làm rõ khó khăn mình gặp phải không?** — text, 29 người trả lời
+  - Chưa biết o: 1 (3%)
+  - Tiếp cận số lượng bệnh nhân ít, trang thiết bị chưa đầy đủ: 1 (3%)
+  - Thu thập số liệu: 1 (3%)
+  - Ngoại ngữ: 1 (3%)
+  - Kinh nghiệm hạn chế: 1 (3%)
+  - Số lượng bn ít: 1 (3%)
+  - Kiến thức: 1 (3%)
+  - Chưa đủ năng lực: 1 (3%)
+  - Không có bác sỹ đi trước hướng dẫn: 1 (3%)
+  - Thu thập xử lý số liệu: 1 (3%)
+  - Vật tư ko đủ, trình độ còn hạn chế: 1 (3%)
+  - Trang thiết bị vật tư: 1 (3%)
+- **Quý Bác sĩ muốn tham gia Hội nghị/ Hội thảo vào thời gian nào?** — radio, 85 người trả lời
+  - Thứ 7 và Chủ nhật: 51 (60%)
+  - Thứ 7: 26 (31%)
+  - Ngày làm việc: 5 (6%)
+  - Chủ nhật: 3 (4%)
+- **Hình thức quý Bác sĩ muốn tham gia là gì?** — radio, 86 người trả lời
+  - Trực tuyến (Online): 48 (56%)
+  - Trực tiếp (Offline): 38 (44%)
+- **Quý Bác sĩ có mong muốn tham gia vào các buổi Workshop có thực hành hay không?** — radio, 86 người trả lời
+  - Có: 85 (99%)
+  - Không: 1 (1%)
+- **Quý Bác sĩ có hài lòng với nội dung buổi hội thảo ngày hôm nay không?** — radio, 86 người trả lời
+  - Có: 86 (100%)
+
+## 2026-02 · Khảo sát chỉ khâu tạo hình thẩm mỹ nhãn khoa
+Surgical · Chỉ khâu nhãn khoa · 12 người trả lời · lần cuối 2026-04-04T22:36:01.000Z
+
+- **Câu 3. Số ca phẫu thuật tạo hình thẩm mỹ nhãn khoa Quý bác sĩ thực hiện trung bình mỗi thá** — radio, 12 người trả lời
+  - 5 – 10 ca/tháng: 5 (42%)
+  - Dưới 5 ca/tháng: 4 (33%)
+  - 11 – 20 ca/tháng: 2 (17%)
+  - Trên 20 ca/tháng: 1 (8%)
+- **Câu 4. Trong nhóm phẫu thuật tạo hình thẩm mỹ nhãn khoa, Quý bác sĩ thực hiện nhóm phẫu th** — checkbox, 12 người trả lời
+  - Phẫu thuật mí mắt (Eyelid Surgery): 11 (92%)
+  - Phẫu thuật thẩm mỹ (Cosmetic Surgery): 5 (42%)
+  - Phẫu thuật lệ đạo (Lacrimal Surgery): 2 (17%)
+  - Phẫu thuật hốc mắt (Orbital Surgery): 2 (17%)
+  - Phẫu thuật mi mắt (Eyelid Surgery): 1 (8%)
+  - Phẫu thuật tái tạo / phục hồi (Reconstructive Surgery): 1 (8%)
+- **Câu 5. Quý bác sĩ vui lòng cho biết tỉ lệ ước tính (%) của các nhóm phẫu thuật sau trong t** — grid, 12 người trả lời
+  - Phẫu thuật hốc mắt (Orbital Su>Không thực hiện: 7 (58%)
+  - Phẫu thuật lệ đạo (Lacrimal Su>Không thực hiện: 7 (58%)
+  - Phẫu thuật tái tạo / phục hồi >Không thực hiện: 6 (50%)
+  - Phẫu thuật mí mắt (Eyelid Surg>30 – 50%: 5 (42%)
+  - Phẫu thuật tái tạo / phục hồi >< 10%: 5 (42%)
+  - Phẫu thuật thẩm mỹ (Cosmetic S>< 10%: 5 (42%)
+  - Phẫu thuật hốc mắt (Orbital Su>< 10%: 4 (33%)
+  - Phẫu thuật thẩm mỹ (Cosmetic S>30 – 50%: 3 (25%)
+  - Phẫu thuật mí mắt (Eyelid Surg>< 10%: 3 (25%)
+  - Phẫu thuật thẩm mỹ (Cosmetic S>Không thực hiện: 3 (25%)
+  - Phẫu thuật lệ đạo (Lacrimal Su>< 10%: 3 (25%)
+  - Phẫu thuật mí mắt (Eyelid Surg>10 – 30%: 3 (25%)
+  - Phẫu thuật lệ đạo (Lacrimal Su>10 – 30%: 2 (17%)
+  - Phẫu thuật mí mắt (Eyelid Surg>> 50%: 1 (8%)
+  - Phẫu thuật hốc mắt (Orbital Su>10 – 30%: 1 (8%)
+- **Câu 6. Trong danh sách dưới đây, Quý bác sĩ thực hiện thủ thuật / phẫu thuật cụ thể nào nh** — checkbox, 12 người trả lời
+  - [Mí mắt] Phẫu thuật quặm mi do tuổi già: 11 (92%)
+  - [Mí mắt] Phẫu thuật sửa sa da mi trên và dưới (Blepharoplasty): 8 (67%)
+  - [Mí mắt] Phẫu thuật tạo nếp gấp mi trên: 5 (42%)
+  - [Mí mắt] Phẫu thuật điều trị hở mi: 5 (42%)
+  - [Mí mắt] Phẫu thuật điều trị co rút mi: 5 (42%)
+  - [Mí mắt] Phẫu thuật sửa lật mi (do sẹo / liệt dây VII / tuổi già): 4 (33%)
+  - [Mí mắt] Phẫu thuật quặm mi do mắt hột (Panas / Trabut / Cuenod-Nataf): 4 (33%)
+  - [Mí mắt] Phẫu thuật rút ngắn cơ nâng mi trên (điều trị sụp mi / Ptosis: 4 (33%)
+  - [Thẩm mỹ] Phẫu thuật điều trị sa cung mày: 3 (25%)
+  - [Hốc mắt] Phẫu thuật điều trị lác: 3 (25%)
+  - [Thẩm mỹ] Phẫu thuật cắt mí đôi: 2 (17%)
+  - [Mi mắt] Phẫu thuật quặm mi tuổi già: 1 (8%)
+  - [Mi mắt] Phẫu thuật sửa sa da mi trên và dưới (Blepharoplasty): 1 (8%)
+  - [Mi mắt] Phẫu thuật tạo nếp gấp mi trên: 1 (8%)
+  - [Mi mắt] Phẫu thuật rút ngắn cơ nâng mi trên (điều trị sụp mi / Ptosis: 1 (8%)
+- **Câu 7. Trong các thủ thuật Quý bác sĩ chọn ở trên, thủ thuật nào Quý bác sĩ gặp nhiều khó ** — text, 11 người trả lời
+  - Không: 3 (27%)
+  - Không có: 3 (27%)
+  - Kim không đủ sắc: 1 (9%)
+  - Cỡ chỉ: 1 (9%)
+  - Chưa gặp vấn đề bất thường: 1 (9%)
+  - Kim không sắc: 1 (9%)
+  - Nâng cung mày: kim không đủ dài, pt hốc mắt cố định cân cơ vào màn xươ: 1 (9%)
+- **Câu 8. Quý bác sĩ thường sử dụng cỡ chỉ (USP size) nào trong phẫu thuật tạo hình thẩm mỹ n** — checkbox, 12 người trả lời
+  - 7-0: 12 (100%)
+  - 6-0: 11 (92%)
+  - 8-0: 5 (42%)
+  - 5-0: 2 (17%)
+  - 9-0: 1 (8%)
+- **Câu 9. Quý bác sĩ thường sử dụng chất liệu chỉ khâu nào? (Có thể chọn nhiều)** — checkbox, 12 người trả lời
+  - [Chỉ tiêu] Vicryl / PGA (Polyglactin 910): 12 (100%)
+  - [Chỉ không tiêu] Nylon (Polyamide): 8 (67%)
+  - [Chỉ không tiêu] Prolene (Polypropylene): 8 (67%)
+- **Câu 10a. Về kim khâu – Quý bác sĩ thường lựa chọn loại mũi kim nào? (Có thể chọn nhiều)** — checkbox, 12 người trả lời
+  - Reverse cutting – Kim cắt ngược: 7 (58%)
+  - Taper point – Kim tròn: 7 (58%)
+  - Spatula – Kim dẹt / hình thang: 5 (42%)
+  - Lancet – Kim chích: 4 (33%)
+- **Câu 10b. Về kim khâu – Quý bác sĩ thường lựa chọn đường cong kim nào? (Có thể chọn nhiều)** — checkbox, 12 người trả lời
+  - 3/8 circle: 10 (83%)
+  - 1/4 circle: 4 (33%)
+  - 1/2 circle: 3 (25%)
+- **Câu 11. Quý bác sĩ vui lòng chia sẻ thêm về lựa chọn chỉ khâu cụ thể trong thủ thuật mà Qu** — text, 11 người trả lời
+  - 6-7.0 Nylon khâu da mi, 5-6.0 vicryl khâu mô, cơ: 1 (9%)
+  - Chỉ 6-0 vicryl khâu tổ chức, chỉ 7-0 prolene khâu da: 1 (9%)
+  - Chỉ 5.0 prolen khâu cố định màng xương: 1 (9%)
+  - 5.0 6.0 khâu cân cơ, 7.0 nylon khâu da: 1 (9%)
+  - Chỉ 6-0, 7-0 Nylon cho phần khâu da mi • Chỉ 6-0 (chỉ tiêu) cho phần k: 1 (9%)
+  - Chỉ 6-0 tự tiêu dùng khâu phía trong. Chỉ 7-0 k tiêu dùng khâu phía ng: 1 (9%)
+  - Chỉ 6-0 Vicryl / PGA (chỉ tiêu) cho phần khâu mô, cơ, gân: 1 (9%)
+  - Chỉ 7.0 cho khâu da mi: 1 (9%)
+  - Chỉ 7-0 propylene cho khâu da; chỉ 6-0 PGA khâu mi cơ: 1 (9%)
+  - Chỉ 6-0, 7-0 nylon khâu da mi: 1 (9%)
+  - Khâu trong: vicryl 6,0, 3.0, 4.0, 5.0 Khâu da nylon 6,0 7.0: 1 (9%)
+- **Câu 12. Theo Quý bác sĩ, đâu là 2 yếu tố QUAN TRỌNG NHẤT khi lựa chọn chỉ khâu cho phẫu th** — checkbox, 12 người trả lời
+  - Độ sắc của kim – Xuyên mô dễ, ít gây tổn thương mô xung quanh: 11 (92%)
+  - Độ bền của chỉ – Chỉ không bị đứt, giữ nút thắt tốt trong quá trình là: 8 (67%)
+  - Tính tương hợp mô / An toàn – Ít phản ứng viêm, ít nguy cơ nhiễm trùng: 6 (50%)
+  - Giá thành – Chi phí hợp lý, phù hợp ngân sách bệnh viện / cơ sở y tế: 5 (42%)
+  - Khả năng thao tác / Dễ sử dụng – Chỉ mềm mại, dễ buộc nút, kim dễ cầm: 3 (25%)
+  - Thẩm mỹ – Sẹo mờ, màu chỉ phù hợp, ít gây phản ứng mô: 2 (17%)
+  - Thương hiệu / Bằng chứng lâm sàng – Có nghiên cứu, đạt tiêu chuẩn quốc: 2 (17%)
+- **Câu 13. Quý bác sĩ có mong muốn hoặc đề xuất gì về chỉ khâu phẫu thuật nhãn khoa mà hiện t** — radio, 8 người trả lời
+  - Giá tốt hơn: 4 (50%)
+  - Không: 3 (38%)
+  - Không có: 1 (13%)
+
+## MMH AI Usage Survey FY68 | Khảo sát sử dụng AI tại MMH FY68
+Khác · Chung · 22 người trả lời · lần cuối 2026-09-24T09:43:04.331Z
+
+- **Q2. Main AI tool you use | Công cụ AI chính Anh/Chị đang dùng** — radio, 22 người trả lời
+  - ChatGPT: 8 (36%)
+  - Claude: 7 (32%)
+  - Gemini: 5 (23%)
+  - Several tools | Nhiều công cụ: 2 (9%)
+- **|1.1 Task name | Tên đầu việc 1** ( ĐẦU VIỆC 1) — text, 22 người trả lời
+  - Viết SOP, tìm hiểu luật: 1 (5%)
+  - Nghiên cứu về luật và quy định hiện hành: 1 (5%)
+  - Hỏi công thức excel: 1 (5%)
+  - English grammar checking: 1 (5%)
+  - Searching for information of product and idea related to MANI product: 1 (5%)
+  - Viết lại nội dung content: 1 (5%)
+  - Lên báo cáo doanh số / ngân sách/ kế hoạch kinh doanh và phân tích thị: 1 (5%)
+  - Luật xuất nhập khẩu: 1 (5%)
+  - Soạn thảo, rà soát văn bản / hợp đồng/ công văn: 1 (5%)
+  - Generate and edit english , translate , email: 1 (5%)
+  - Nghiên cứu và phân tích dữ liệu để ra quyết định: 1 (5%)
+  - Tìm kiếm thông tin về sản phẩm cũng như đối thủ cạnh tranh: 1 (5%)
+- **|1.2 Work group | Nhóm công việc 1** ( ĐẦU VIỆC 1) — radio, 22 người trả lời
+  - Reports & KPI | Báo cáo và KPI: 4 (18%)
+  - Content & design | Content và thiết kế: 4 (18%)
+  - Legal & process | Pháp lý và quy trình: 3 (14%)
+  - Other | Khác: 2 (9%)
+  - Slides & training | Slide và đào tạo: 2 (9%)
+  - Email & documents | Email và văn bản: 2 (9%)
+  - Market research | Nghiên cứu thị trường: 2 (9%)
+  - Planning & budget | Kế hoạch và ngân sách: 1 (5%)
+  - Data analysis | Phân tích dữ liệu: 1 (5%)
+  - Reading & translation | Đọc và dịch tài liệu: 1 (5%)
+- **|1.3 Share of your total working time | Tỷ trọng thời gian 1** ( ĐẦU VIỆC 1) — radio, 22 người trả lời
+  - ≤ 5%: 9 (41%)
+  - 16–25%: 6 (27%)
+  - 6–15%: 4 (18%)
+  - > 40%: 2 (9%)
+  - 26–40%: 1 (5%)
+- **|1.4 AI frequency | Tần suất dùng AI 1** ( ĐẦU VIỆC 1) — radio, 22 người trả lời
+  - Daily | Hằng ngày: 8 (36%)
+  - Weekly | Hằng tuần: 6 (27%)
+  - Rarely | Hiếm khi (≤1 lần/tháng): 3 (14%)
+  - Few times a week | Vài lần/tuần: 3 (14%)
+  - Monthly | Hằng tháng: 2 (9%)
+- **|1.5 How much faster with AI | Hiệu suất tăng nhờ AI 1** ( ĐẦU VIỆC 1) — radio, 22 người trả lời
+  - 10–25% faster | Nhanh hơn 10–25%: 10 (45%)
+  - 50–100% faster — nearly 2x | Nhanh gần gấp đôi: 6 (27%)
+  - 25–50% faster | Nhanh hơn 25–50%: 3 (14%)
+  - Over 100% faster — 2x or more | Nhanh từ 2 lần trở lên: 3 (14%)
+- **|1.6 Output quality with AI | Chất lượng khi có AI 1** ( ĐẦU VIỆC 1) — radio, 22 người trả lời
+  - Clearly better | Tốt hơn rõ rệt: 11 (50%)
+  - Slightly better | Tốt hơn một chút: 7 (32%)
+  - Can do what was hard before | Làm được việc trước đây khó: 3 (14%)
+  - The same | Tương đương: 1 (5%)
+- **|1.7 How necessary is AI | Mức cần thiết của AI 1** ( ĐẦU VIỆC 1) — radio, 22 người trả lời
+  - Needed | Cần thiết: 11 (50%)
+  - Nice to have | Có thì tốt: 8 (36%)
+  - Very needed | Rất cần thiết: 2 (9%)
+  - Not needed | Không cần AI: 1 (5%)
+- **|2.1 Task name | Tên đầu việc 2** ( ĐẦU VIỆC 2 (tu) — text, 19 người trả lời
+  - Cải tiến working files: 1 (5%)
+  - Rà soát và kiểm tra các chứng từ và dữ liệu thuế từ các năm trước: 1 (5%)
+  - Tra cứu thông tư nghị định: 1 (5%)
+  - Design or provide idea of Marketing: 1 (5%)
+  - Dịch tài liệu: 1 (5%)
+  - Chuẩn bị file đào tạo team: 1 (5%)
+  - Dự trù, tồn kho: 1 (5%)
+  - Kiểm tra đối chiếu phân tích số liệu: 1 (5%)
+  - Xây dựng hệ thống và tài liệu: 1 (5%)
+  - Dịch tài liệu sản phẩm: 1 (5%)
+  - PPT for Training: 1 (5%)
+  - Thiết kế ấn phẩm sản phẩm: 1 (5%)
+- **|2.2 Work group | Nhóm công việc 2** ( ĐẦU VIỆC 2 (tu) — radio, 19 người trả lời
+  - Reports & KPI | Báo cáo và KPI: 4 (21%)
+  - Slides & training | Slide và đào tạo: 3 (16%)
+  - Data analysis | Phân tích dữ liệu: 3 (16%)
+  - Other | Khác: 2 (11%)
+  - Content & design | Content và thiết kế: 2 (11%)
+  - Coding & report systems | Code và hệ thống báo cáo: 1 (5%)
+  - Email & documents | Email và văn bản: 1 (5%)
+  - Legal & process | Pháp lý và quy trình: 1 (5%)
+  - Reading & translation | Đọc và dịch tài liệu: 1 (5%)
+  - Market research | Nghiên cứu thị trường: 1 (5%)
+- **|2.3 Share of your total working time | Tỷ trọng thời gian 2** ( ĐẦU VIỆC 2 (tu) — radio, 19 người trả lời
+  - 6–15%: 8 (42%)
+  - 16–25%: 6 (32%)
+  - ≤ 5%: 3 (16%)
+  - 26–40%: 1 (5%)
+  - > 40%: 1 (5%)
+- **|2.4 AI frequency | Tần suất dùng AI 2** ( ĐẦU VIỆC 2 (tu) — radio, 18 người trả lời
+  - Monthly | Hằng tháng: 5 (28%)
+  - Weekly | Hằng tuần: 4 (22%)
+  - Few times a week | Vài lần/tuần: 4 (22%)
+  - Daily | Hằng ngày: 3 (17%)
+  - Rarely | Hiếm khi (≤1 lần/tháng): 2 (11%)
+- **|2.5 How much faster with AI | Hiệu suất tăng nhờ AI 2** ( ĐẦU VIỆC 2 (tu) — radio, 19 người trả lời
+  - 25–50% faster | Nhanh hơn 25–50%: 6 (32%)
+  - 50–100% faster — nearly 2x | Nhanh gần gấp đôi: 5 (26%)
+  - 10–25% faster | Nhanh hơn 10–25%: 4 (21%)
+  - Under 10% — almost no change | Dưới 10%, gần như không đổi: 2 (11%)
+  - Over 100% faster — 2x or more | Nhanh từ 2 lần trở lên: 2 (11%)
+- **|2.6 Output quality with AI | Chất lượng khi có AI 2** ( ĐẦU VIỆC 2 (tu) — radio, 19 người trả lời
+  - Clearly better | Tốt hơn rõ rệt: 9 (47%)
+  - Can do what was hard before | Làm được việc trước đây khó: 4 (21%)
+  - The same | Tương đương: 3 (16%)
+  - Slightly better | Tốt hơn một chút: 3 (16%)
+- **|2.7 How necessary is AI | Mức cần thiết của AI 2** ( ĐẦU VIỆC 2 (tu) — radio, 19 người trả lời
+  - Needed | Cần thiết: 8 (42%)
+  - Nice to have | Có thì tốt: 6 (32%)
+  - Very needed | Rất cần thiết: 4 (21%)
+  - Essential | Không thể thiếu: 1 (5%)
+- **|3.1 Task name | Tên đầu việc 3** ( ĐẦU VIỆC 3 (tu) — text, 12 người trả lời
+  - Đăng ký sản phẩm BYT: 1 (8%)
+  - Chuẩn bị weekly/ monthly report: 1 (8%)
+  - Hướng đẫn viết email: 1 (8%)
+  - Transalation: 1 (8%)
+  - Thiết kế file, báo cáo theo yêu cầu công việc: 1 (8%)
+  - Dịch và chuyển ngữ tài liệu: 1 (8%)
+  - market research & analysis: 1 (8%)
+  - Tìm thông tin về sản phẩm: 1 (8%)
+  - Dịch thuật ngữ, nội dung và tài liệu Eyeless từ phía Nhật: 1 (8%)
+  - Tổng hợp thông tin sản phẩm Mani: 1 (8%)
+  - Đọc tài liệu sản phẩm: 1 (8%)
+  - Trực quan hóa dữ liệu bằng Appscript vs Html: 1 (8%)
+- **|3.2 Work group | Nhóm công việc 3** ( ĐẦU VIỆC 3 (tu) — radio, 13 người trả lời
+  - Reading & translation | Đọc và dịch tài liệu: 5 (38%)
+  - Data analysis | Phân tích dữ liệu: 3 (23%)
+  - Reports & KPI | Báo cáo và KPI: 2 (15%)
+  - Email & documents | Email và văn bản: 1 (8%)
+  - Content & design | Content và thiết kế: 1 (8%)
+  - Coding & report systems | Code và hệ thống báo cáo: 1 (8%)
+- **|3.3 Share of your total working time | Tỷ trọng thời gian 3** ( ĐẦU VIỆC 3 (tu) — radio, 12 người trả lời
+  - 6–15%: 6 (50%)
+  - 16–25%: 3 (25%)
+  - ≤ 5%: 3 (25%)
+- **|3.4 AI frequency | Tần suất dùng AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 12 người trả lời
+  - Weekly | Hằng tuần: 3 (25%)
+  - Few times a week | Vài lần/tuần: 3 (25%)
+  - Daily | Hằng ngày: 3 (25%)
+  - Rarely | Hiếm khi (≤1 lần/tháng): 2 (17%)
+  - Monthly | Hằng tháng: 1 (8%)
+- **|3.5 How much faster with AI | Hiệu suất tăng nhờ AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 11 người trả lời
+  - 25–50% faster | Nhanh hơn 25–50%: 4 (36%)
+  - 10–25% faster | Nhanh hơn 10–25%: 4 (36%)
+  - 50–100% faster — nearly 2x | Nhanh gần gấp đôi: 3 (27%)
+- **|3.6 Output quality with AI | Chất lượng khi có AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 12 người trả lời
+  - Clearly better | Tốt hơn rõ rệt: 6 (50%)
+  - Slightly better | Tốt hơn một chút: 4 (33%)
+  - Can do what was hard before | Làm được việc trước đây khó: 2 (17%)
+- **|3.7 How necessary is AI | Mức cần thiết của AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 11 người trả lời
+  - Needed | Cần thiết: 5 (45%)
+  - Nice to have | Có thì tốt: 3 (27%)
+  - Very needed | Rất cần thiết: 2 (18%)
+  - Essential | Không thể thiếu: 1 (9%)
+- **|4.1 Task name | Tên đầu việc 4** ( ĐẦU VIỆC 4 (tu) — text, 5 người trả lời
+  - Data analysis: 1 (20%)
+  - Đọc dịch tài liệu: 1 (20%)
+  - Reporting & presentation: 1 (20%)
+  - Tìm kiếm tài nguyên thiết kế: 1 (20%)
+  - Đọc dịch tài liệu, chuyển định dạng tài liệu , tạo file khảo sát vv...: 1 (20%)
+- **|4.2 Work group | Nhóm công việc 4** ( ĐẦU VIỆC 4 (tu) — radio, 5 người trả lời
+  - Reading & translation | Đọc và dịch tài liệu: 2 (40%)
+  - Data analysis | Phân tích dữ liệu: 1 (20%)
+  - Reports & KPI | Báo cáo và KPI: 1 (20%)
+  - Content & design | Content và thiết kế: 1 (20%)
+- **|4.3 Share of your total working time | Tỷ trọng thời gian 4** ( ĐẦU VIỆC 4 (tu) — radio, 5 người trả lời
+  - 6–15%: 4 (80%)
+  - ≤ 5%: 1 (20%)
+- **|4.4 AI frequency | Tần suất dùng AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 5 người trả lời
+  - Daily | Hằng ngày: 2 (40%)
+  - Rarely | Hiếm khi (≤1 lần/tháng): 1 (20%)
+  - Few times a week | Vài lần/tuần: 1 (20%)
+  - Weekly | Hằng tuần: 1 (20%)
+- **|4.5 How much faster with AI | Hiệu suất tăng nhờ AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 5 người trả lời
+  - 25–50% faster | Nhanh hơn 25–50%: 2 (40%)
+  - 50–100% faster — nearly 2x | Nhanh gần gấp đôi: 1 (20%)
+  - 10–25% faster | Nhanh hơn 10–25%: 1 (20%)
+  - Over 100% faster — 2x or more | Nhanh từ 2 lần trở lên: 1 (20%)
+- **|4.6 Output quality with AI | Chất lượng khi có AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 5 người trả lời
+  - Clearly better | Tốt hơn rõ rệt: 3 (60%)
+  - Can do what was hard before | Làm được việc trước đây khó: 1 (20%)
+  - Slightly better | Tốt hơn một chút: 1 (20%)
+- **|4.7 How necessary is AI | Mức cần thiết của AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 5 người trả lời
+  - Needed | Cần thiết: 5 (100%)
+- **|Q3. If you could keep only ONE AI tool for your work, which would you choose? | Nếu chỉ đư** ( Lựa ) — radio, 22 người trả lời
+  - Claude: 10 (45%)
+  - Either one works | Cả hai đều được: 6 (27%)
+  - ChatGPT: 6 (27%)
+- **|Q4. Main reason for your choice | Lý do chính cho lựa chọn trên** ( Lựa ) — radio, 22 người trả lời
+  - Already familiar with it | Đã quen dùng: 9 (41%)
+  - Better data and file analysis | Phân tích dữ liệu và file tốt hơn: 7 (32%)
+  - Better coding and automation | Viết code và tự động hoá tốt hơn: 2 (9%)
+  - Colleagues are using it | Đồng nghiệp đang dùng: 2 (9%)
+  - Other | Lý do khác: 2 (9%)
+
+## MMH AI Usage Survey FY68 | Khảo sát sử dụng AI tại MMH FY68
+Khác · Chung · 1 người trả lời · lần cuối 2026-09-21T01:26:35.437Z
+
+- **Q2. Main AI tool you use | Công cụ AI chính Anh/Chị đang dùng** — radio, 1 người trả lời
+  - Claude: 1 (100%)
+- **|1.1 Task name | Tên đầu việc 1** ( ĐẦU VIỆC 1) — text, 1 người trả lời
+  - ABC: 1 (100%)
+- **|1.2 Work group | Nhóm công việc 1** ( ĐẦU VIỆC 1) — radio, 1 người trả lời
+  - Slides & training | Slide và đào tạo: 1 (100%)
+- **|1.3 Share of your total working time | Tỷ trọng thời gian 1** ( ĐẦU VIỆC 1) — radio, 1 người trả lời
+  - 26–40%: 1 (100%)
+- **|1.4 AI frequency | Tần suất dùng AI 1** ( ĐẦU VIỆC 1) — radio, 1 người trả lời
+  - Monthly | Hằng tháng: 1 (100%)
+- **|1.5 How much faster with AI | Hiệu suất tăng nhờ AI 1** ( ĐẦU VIỆC 1) — radio, 1 người trả lời
+  - 25–50% faster | Nhanh hơn 25–50%: 1 (100%)
+- **|1.6 Output quality with AI | Chất lượng khi có AI 1** ( ĐẦU VIỆC 1) — radio, 1 người trả lời
+  - Clearly better | Tốt hơn rõ rệt: 1 (100%)
+- **|1.7 How necessary is AI | Mức cần thiết của AI 1** ( ĐẦU VIỆC 1) — radio, 1 người trả lời
+  - Nice to have | Có thì tốt: 1 (100%)
+- **|2.1 Task name | Tên đầu việc 2** ( ĐẦU VIỆC 2) — text, 1 người trả lời
+  - sgasg: 1 (100%)
+- **|2.2 Work group | Nhóm công việc 2** ( ĐẦU VIỆC 2) — radio, 1 người trả lời
+  - Email & documents | Email và văn bản: 1 (100%)
+- **|2.3 Share of your total working time | Tỷ trọng thời gian 2** ( ĐẦU VIỆC 2) — radio, 1 người trả lời
+  - 26–40%: 1 (100%)
+- **|2.4 AI frequency | Tần suất dùng AI 2** ( ĐẦU VIỆC 2) — radio, 1 người trả lời
+  - Weekly | Hằng tuần: 1 (100%)
+- **|2.5 How much faster with AI | Hiệu suất tăng nhờ AI 2** ( ĐẦU VIỆC 2) — radio, 1 người trả lời
+  - 50–100% faster — nearly 2x | Nhanh gần gấp đôi: 1 (100%)
+- **|2.6 Output quality with AI | Chất lượng khi có AI 2** ( ĐẦU VIỆC 2) — radio, 1 người trả lời
+  - Slightly better | Tốt hơn một chút: 1 (100%)
+- **|2.7 How necessary is AI | Mức cần thiết của AI 2** ( ĐẦU VIỆC 2) — radio, 1 người trả lời
+  - Needed | Cần thiết: 1 (100%)
+- **|3.1 Task name | Tên đầu việc 3** ( ĐẦU VIỆC 3 (tu) — text, 0 người trả lời
+- **|3.2 Work group | Nhóm công việc 3** ( ĐẦU VIỆC 3 (tu) — radio, 1 người trả lời
+  - Content & design | Content và thiết kế: 1 (100%)
+- **|3.3 Share of your total working time | Tỷ trọng thời gian 3** ( ĐẦU VIỆC 3 (tu) — radio, 1 người trả lời
+  - 6–15%: 1 (100%)
+- **|3.4 AI frequency | Tần suất dùng AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 1 người trả lời
+  - Weekly | Hằng tuần: 1 (100%)
+- **|3.5 How much faster with AI | Hiệu suất tăng nhờ AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 1 người trả lời
+  - 10–25% faster | Nhanh hơn 10–25%: 1 (100%)
+- **|3.6 Output quality with AI | Chất lượng khi có AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 1 người trả lời
+  - The same | Tương đương: 1 (100%)
+- **|3.7 How necessary is AI | Mức cần thiết của AI 3** ( ĐẦU VIỆC 3 (tu) — radio, 1 người trả lời
+  - Nice to have | Có thì tốt: 1 (100%)
+- **|4.1 Task name | Tên đầu việc 4** ( ĐẦU VIỆC 4 (tu) — text, 0 người trả lời
+- **|4.2 Work group | Nhóm công việc 4** ( ĐẦU VIỆC 4 (tu) — radio, 0 người trả lời
+- **|4.3 Share of your total working time | Tỷ trọng thời gian 4** ( ĐẦU VIỆC 4 (tu) — radio, 0 người trả lời
+- **|4.4 AI frequency | Tần suất dùng AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 0 người trả lời
+- **|4.5 How much faster with AI | Hiệu suất tăng nhờ AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 0 người trả lời
+- **|4.6 Output quality with AI | Chất lượng khi có AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 0 người trả lời
+- **|4.7 How necessary is AI | Mức cần thiết của AI 4** ( ĐẦU VIỆC 4 (tu) — radio, 0 người trả lời
+- **|Q3. If you could keep only ONE AI tool for your work, which would you choose? | Nếu chỉ đư** ( Lựa ) — radio, 1 người trả lời
+  - Either one works | Cả hai đều được: 1 (100%)
+- **|Q4. Main reason for your choice | Lý do chính cho lựa chọn trên** ( Lựa ) — radio, 1 người trả lời
+  - Better data and file analysis | Phân tích dữ liệu và file tốt hơn: 1 (100%)
+
+## MMH AI Usage Survey FY68 | Khảo sát sử dụng AI tại MMH FY68
+Khác · Chung · 1 người trả lời · lần cuối 2026-09-19T08:39:06.547Z
+
+- **2. Main AI tool you use today | Công cụ AI chính Anh/Chị đang dùng** — radio, 1 người trả lời
+  - Claude: 1 (100%)
+- **3. Your AI account type | Loại tài khoản AI hiện tại** — radio, 1 người trả lời
+  - Paid — my own money | Trả phí — tự bỏ tiền: 1 (100%)
+- **|4. Which work groups do you handle? | Anh/Chị phụ trách những nhóm công việc nào?** ( ) — checkbox, 1 người trả lời
+  - Reports & KPI | Báo cáo và KPI: 1 (100%)
+  - Planning & budget | Kế hoạch và ngân sách: 1 (100%)
+  - Reading & translation | Đọc và dịch tài liệu: 1 (100%)
+  - Email & documents | Email và văn bản: 1 (100%)
+  - Legal & process | Pháp lý và quy trình: 1 (100%)
+- **|A. Share of your total working time | Tỷ trọng thời gian trên tổng thời gian làm việc** ( ) — grid, 1 người trả lời
+  - Reports & KPI | Báo cáo và KPI>6–15%: 1 (100%)
+  - Planning & budget | Kế hoạch v>16–25%: 1 (100%)
+  - Reading & translation | Đọc và>6–15%: 1 (100%)
+  - Email & documents | Email và v>16–25%: 1 (100%)
+  - Legal & process | Pháp lý và q>26–40%: 1 (100%)
+- **|B. How often do you use AI for this group? | Tần suất dùng AI cho nhóm việc này** ( ) — grid, 1 người trả lời
+  - Reports & KPI | Báo cáo và KPI>Daily | Hằng ngày: 1 (100%)
+  - Planning & budget | Kế hoạch v>Daily | Hằng ngày: 1 (100%)
+  - Reading & translation | Đọc và>Daily | Hằng ngày: 1 (100%)
+  - Email & documents | Email và v>Daily | Hằng ngày: 1 (100%)
+  - Legal & process | Pháp lý và q>Few times a week | Vài lần/tuần: 1 (100%)
+- **|C. How much faster is the work with AI? | Hiệu suất tăng nhờ AI** ( ) — grid, 1 người trả lời
+  - Reports & KPI | Báo cáo và KPI>10–25%: 1 (100%)
+  - Planning & budget | Kế hoạch v>25–50%: 1 (100%)
+  - Data analysis | Phân tích dữ l>25–50%: 1 (100%)
+  - Reading & translation | Đọc và>25–50%: 1 (100%)
+  - Legal & process | Pháp lý và q>25–50%: 1 (100%)
+- **|D. Output quality with AI | Chất lượng công việc khi có AI** ( ) — grid, 1 người trả lời
+  - Reports & KPI | Báo cáo và KPI>Clearly better | Tốt hơn rõ rệt: 1 (100%)
+  - Planning & budget | Kế hoạch v>Clearly better | Tốt hơn rõ rệt: 1 (100%)
+  - Email & documents | Email và v>Clearly better | Tốt hơn rõ rệt: 1 (100%)
+  - Legal & process | Pháp lý và q>Clearly better | Tốt hơn rõ rệt: 1 (100%)
+- **|E. How necessary is AI for this group? | Mức cần thiết của AI với nhóm việc này** ( ) — grid, 1 người trả lời
+  - Reports & KPI | Báo cáo và KPI>Very needed | Rất cần thiết: 1 (100%)
+  - Planning & budget | Kế hoạch v>Very needed | Rất cần thiết: 1 (100%)
+  - Slides & training | Slide và đ>Very needed | Rất cần thiết: 1 (100%)
+  - Email & documents | Email và v>Very needed | Rất cần thiết: 1 (100%)
+  - Legal & process | Pháp lý và q>Very needed | Rất cần thiết: 1 (100%)
+- **|5. If MMH gives you ONE paid AI account, which would you choose? | Nếu MMH cấp cho Anh/Chị** — radio, 1 người trả lời
+  - Claude: 1 (100%)
+- **|6. Main reasons for your choice | Lý do chính cho lựa chọn trên** — checkbox, 1 người trả lời
+  - Handles long documents better | Xử lý tài liệu dài tốt hơn: 1 (100%)
+  - Better data and file analysis | Phân tích dữ liệu và file tốt hơn: 1 (100%)
+- **|F. Rate each tool for your own work | Đánh giá từng công cụ với công việc của Anh/Chị** — grid, 1 người trả lời
+  - Claude>5: 1 (100%)
+  - ChatGPT>5: 1 (100%)
+- **|7. What limits you from using AI more? | Điều gì đang cản trở Anh/Chị dùng AI nhiều hơn?** ( Rào ) — checkbox, 1 người trả lời
+  - Concern about company data confidentiality | Lo bảo mật dữ liệu công t: 1 (100%)
+- **|8. Do you need AI training? | Anh/Chị có cần được đào tạo về AI không?** ( Rào ) — radio, 1 người trả lời
+  - Yes, urgently | Cần gấp: 1 (100%)
+- **|9. Which task would you most like AI to take over? Any other comments? | Đầu việc nào Anh/** ( Rào ) — text, 1 người trả lời
+  - Tổng hợp báo cáo: 1 (100%)
+
+## MANI ASIA — Market Information Management WG | FY68 Plan Confirmation Survey
+Khác · Chung · 1 người trả lời · lần cuối 2026-09-19T08:28:45.738Z
+
+- **A1. Full name** — text, 1 người trả lời
+  - Nguyễn Thị Thu Hà: 1 (100%)
+- **A2. Member company** — radio, 1 người trả lời
+  - MMH – Vietnam: 1 (100%)
+- **B1. How relevant is each product group to your market in FY68?** — grid, 1 người trả lời
+  - Composite>Very high: 1 (100%)
+  - Surgical Bur 1559L>High: 1 (100%)
+  - Whitening>Very high: 1 (100%)
+  - Jizai 2>High: 1 (100%)
+- **B2. Do you agree with the four product groups as planned?** — radio, 1 người trả lời
+  - Replace one or more: 1 (100%)
+- **B3. Which additional dental product groups should be considered?** — checkbox, 0 người trả lời
+- **B4. Which ONE is the highest priority for your market, and why?** — text, 0 người trả lời
+- **B5. Should any planned product group be dropped or postponed?** — checkbox, 1 người trả lời
+  - Surgical Bur 1559L: 1 (100%)
+- **C1. Do you agree with the five-layer framework as the FY68 standard?** — radio, 1 người trả lời
+  - Agree with the structure, but some content needs revision: 1 (100%)
+- **C2. Layer 3 — MANI SITUATION now covers Sales situation, People & Organisation, Execution ** — checkbox, 1 người trả lời
+  - Distributor / dealer coverage and performance: 1 (100%)
+  - Tender participation and win rate: 1 (100%)
+- **C3. Layer 4 — SWOT: which format should be standard?** — radio, 1 người trả lời
+  - Standard 4-box SWOT, as planned: 1 (100%)
+- **C4. Layer 5 — STRATEGY & ACTION now covers Sales, Marketing and Support, with the top 3–5 ** — checkbox, 1 người trả lời
+  - New launch and portfolio plan: 1 (100%)
+  - Definition of how each KPI is measured: 1 (100%)
+- **C5. Which items MUST be standardised so the reports can be compared?** — checkbox, 1 người trả lời
+  - Product category naming: 1 (100%)
+- **C6. Anything to remove, or any other comment?** — text, 0 người trả lời
+
+## Khảo sát nhu cầu dụng cụ vi phẫu trong phẫu thuật Dịch kính – Võng mạc
+Surgical · Kìm vi phẫu · 98 người trả lời · lần cuối 2026-08-22T08:42:44.931Z
+
+- **4. Số năm kinh nghiệm phẫu thuật dịch kính – võng mạc của Quý Bác sĩ** — radio, 98 người trả lời
+  - Dưới 5 năm: 41 (42%)
+  - Trên 15 năm: 27 (28%)
+  - 5 – 10 năm: 20 (20%)
+  - 11 – 15 năm: 10 (10%)
+- **5. Trung bình mỗi tháng Quý Bác sĩ thực hiện bao nhiêu ca cắt dịch kính (PPV)?** — radio, 98 người trả lời
+  - Dưới 10 ca: 51 (52%)
+  - 10 – 30 ca: 21 (21%)
+  - Trên 50 ca: 19 (19%)
+  - 31 – 50 ca: 7 (7%)
+- **6. Quý Bác sĩ thường sử dụng gauge nào cho phẫu thuật cắt dịch kính?** — checkbox, 98 người trả lời
+  - 23G: 43 (44%)
+  - 20G: 33 (34%)
+  - 25G: 26 (27%)
+  - 27G: 7 (7%)
+- **7. Quý Bác sĩ đang sử dụng micro forceps của hãng nào?** — checkbox, 98 người trả lời
+  - Alcon (Grieshaber): 60 (61%)
+  - MANI: 13 (13%)
+  - Bausch & Lomb: 13 (13%)
+  - Geuder: 10 (10%)
+  - DORC: 7 (7%)
+  - BVI – Synergetics: 6 (6%)
+  - : 2 (2%)
+  - Không: 1 (1%)
+  - Ko o: 1 (1%)
+- **8. Loại micro forceps Quý Bác sĩ đang sử dụng** — radio, 98 người trả lời
+  - Dùng một lần (disposable): 59 (60%)
+  - Sử dụng cả hai loại: 23 (23%)
+  - Tái sử dụng (reusable): 16 (16%)
+- **9. Chỉ định Quý Bác sĩ thường sử dụng micro forceps** — checkbox, 98 người trả lời
+  - Bóc màng trước võng mạc (ERM): 42 (43%)
+  - Bóc màng ngăn trong (ILM): 32 (33%)
+  - Bóc tách màng tăng sinh trong bệnh võng mạc đái tháo đường: 28 (29%)
+  - Hỗ trợ thao tác trên võng mạc bong: 14 (14%)
+  - Gắp dị vật nội nhãn: 13 (13%)
+  - : 5 (5%)
+  - Không: 1 (1%)
+- **10. Ba tiêu chí quan trọng nhất khi Quý Bác sĩ lựa chọn micro forceps** — checkbox, 98 người trả lời
+  - Độ cứng vững của thân dụng cụ (ít bị cong khi thao tác): 48 (49%)
+  - Lực bóp nhẹ, kiểm soát tốt việc đóng – mở đầu kẹp: 38 (39%)
+  - Khả năng bám giữ mô của đầu kẹp: 24 (24%)
+  - Độ ổn định của đầu kẹp khi thao tác: 18 (18%)
+  - Uy tín thương hiệu: 14 (14%)
+  - Chiều dài shaft phù hợp với trục nhãn cầu: 12 (12%)
+  - Giá thành: 7 (7%)
+  - Tính sẵn có của hàng: 2 (2%)
+- **11. Khó khăn Quý Bác sĩ thường gặp khi sử dụng micro forceps hiện tại** — checkbox, 98 người trả lời
+  - Thân dụng cụ bị cong khi thao tác sâu: 38 (39%)
+  - Đầu kẹp trượt, khó bám màng: 25 (26%)
+  - Lực bóp quá nặng gây mỏi tay: 19 (19%)
+  - Đầu kẹp bị xê dịch dọc trục khi đóng – mở: 18 (18%)
+  - Chi phí cao: 16 (16%)
+  - Rung tay khi bóp mở đầu kẹp: 14 (14%)
+  - Phần làm việc không đủ dài với mắt cận thị nặng (Trục nhãn cầu dài): 6 (6%)
+  - : 3 (3%)
+  - Shaft không đủ dài với mắt có trục dài: 2 (2%)
+- **12. Mức giá Quý Bác sĩ / đơn vị có thể chấp nhận cho 01 chiếc micro forceps dùng một lần** — radio, 98 người trả lời
+  - Dưới 1,5 triệu VNĐ: 38 (39%)
+  - 1,5 – 3 triệu VNĐ: 26 (27%)
+  - 3 – 5 triệu VNĐ: 16 (16%)
+  - Trên 5 triệu VNĐ: 10 (10%)
+  - Tùy thuộc khả năng chi trả của bệnh viện – bảo hiểm: 8 (8%)
+
+## Khảo sát Nhu cầu & Thói quen sử dụng Mũi khoan trong Thủ thuật Cắt răng 
+Dental · Mũi khoan (DIA-BURS) · 155 người trả lời · lần cuối 2026-08-27T08:55:23.469Z
+
+- **3. Quý bác  sĩ đang công tác tại đâu?** — radio, 155 người trả lời
+  - Phòng khám tư: 98 (63%)
+  - Trường Đại học / Viện nghiên cứu: 22 (14%)
+  - Bệnh viện công: 19 (12%)
+  - Bệnh viện tư: 10 (6%)
+  - Khác: 6 (4%)
+- **4. Chuyên khoa chính của quý bác  sĩ ?** — radio, 155 người trả lời
+  - Răng Hàm Mặt tổng quát: 112 (72%)
+  - Phẫu thuật miệng - hàm mặt: 14 (9%)
+  - Khác: 14 (9%)
+  - Nội nha: 9 (6%)
+  - Cấy ghép - Implant: 6 (4%)
+- **5. Trung bình mỗi tháng quý bác sĩ thực hiện bao nhiêu ca cần cắt/phân chia răng (răng khô** — radio, 155 người trả lời
+  - Dưới 5 ca: 72 (46%)
+  - 5 - 15 ca: 47 (30%)
+  - 16 - 30 ca: 22 (14%)
+  - Trên 30 ca: 14 (9%)
+- **6. Quý bác  sĩ  thường thực hiện những thủ thuật nào có sử dụng mũi khoan cắt răng? (Có th** — checkbox, 155 người trả lời
+  - Cắt răng khôn ngầm: 114 (74%)
+  - Phân chia chân răng: 98 (63%)
+  - Cắt răng theo chiều ngang - dọc: 69 (45%)
+  - Lấy chân răng gãy: 47 (30%)
+  - Mài xương ổ răng: 46 (30%)
+  - Khác: 12 (8%)
+- **7. Hiện quý bác sĩ đang dùng loại mũi khoan nào cho thủ thuật cắt răng? (Có thể chọn nhiều** — checkbox, 155 người trả lời
+  - Mũi kim cương (diamond): 84 (54%)
+  - Mũi carbide chuôi dài phẫu thuật (Zekrya / surgical length): 60 (39%)
+  - Mũi carbide thường: 48 (31%)
+  - Mũi tungsten phủ: 38 (25%)
+  - Khác: 10 (6%)
+- **8. Hãng mũi khoan quý bác sỹ đang sử dụng nhiều nhất hiện nay là?** — text, 154 người trả lời
+  - Mani: 95 (62%)
+  - Densply: 5 (3%)
+  - Mũi kim cương: 4 (3%)
+  - Bb: 3 (2%)
+  - Dentsply: 3 (2%)
+  - mani: 3 (2%)
+  - a: 2 (1%)
+  - Mũi kim cương dài: 2 (1%)
+  - Không rõ: 2 (1%)
+  - Mũi đuôi dài: 2 (1%)
+  - Vv: 1 (1%)
+  - Hh: 1 (1%)
+- **9. Tần suất quý bác sỹ phải thay mũi khoan cắt răng do mòn/gãy?** — radio, 155 người trả lời
+  - Sau vài ca: 85 (55%)
+  - Sau mỗi ca: 36 (23%)
+  - Hàng tuần: 14 (9%)
+  - Hàng tháng: 11 (7%)
+  - Hiếm khi: 9 (6%)
+- **10. Khi dùng mũi khoan cắt răng hiện tại, quý bác sỹ gặp những khó khăn nào? (Có thể chọn ** — checkbox, 155 người trả lời
+  - Mũi dễ gãy giữa chừng: 61 (39%)
+  - Rung lắc nhiều: 47 (30%)
+  - Tầm nhìn hạn chế: 42 (27%)
+  - Không gặp khó khăn đáng kể: 39 (25%)
+  - Hiệu suất cắt kém, mất thời gian: 37 (24%)
+  - Nguy cơ tổn thương mô mềm / thần kinh: 25 (16%)
+  - Chuôi mũi quá dài, vướng víu: 24 (15%)
+  - Bệnh nhân mệt do thời gian thủ thuật kéo dài: 9 (6%)
+- **11. Mức độ lo ngại của quý bác sĩ về nguy cơ mũi khoan vướng/gây tổn thương mô mềm lân cận** — scale, 155 người trả lời
+  - 3: 52 (34%)
+  - 2: 34 (22%)
+  - 5: 28 (18%)
+  - 4: 24 (15%)
+  - 1: 17 (11%)
+- **10a. Hiệu suất cắt** — scale, 155 người trả lời
+  - 5: 76 (49%)
+  - 3: 32 (21%)
+  - 4: 27 (17%)
+  - 2: 13 (8%)
+  - 1: 7 (5%)
+- **10b. Độ bền - chống gãy** — scale, 155 người trả lời
+  - 5: 77 (50%)
+  - 4: 32 (21%)
+  - 3: 24 (15%)
+  - 2: 17 (11%)
+  - 1: 5 (3%)
+- **10c. Giảm rung** — scale, 155 người trả lời
+  - 5: 71 (46%)
+  - 4: 34 (22%)
+  - 3: 27 (17%)
+  - 2: 17 (11%)
+  - 1: 6 (4%)
+- **10d. An toàn cho mô mềm** — scale, 155 người trả lời
+  - 5: 86 (55%)
+  - 3: 26 (17%)
+  - 4: 24 (15%)
+  - 2: 12 (8%)
+  - 1: 7 (5%)
+- **10e. Giá thành** — scale, 155 người trả lời
+  - 3: 57 (37%)
+  - 5: 49 (32%)
+  - 4: 29 (19%)
+  - 2: 12 (8%)
+  - 1: 8 (5%)
+- **10f. Thương hiệu - xuất xứ** — scale, 155 người trả lời
+  - 3: 51 (33%)
+  - 4: 45 (29%)
+  - 5: 44 (28%)
+  - 2: 10 (6%)
+  - 1: 5 (3%)
+- **11. Yếu tố nào mang tính QUYẾT ĐỊNH NHẤT khiến quý bác sỹ chuyển sang dùng một mũi khoan m** — radio, 155 người trả lời
+  - Hiệu suất cắt vượt trội: 54 (35%)
+  - An toàn hơn cho mô mềm: 39 (25%)
+  - Độ bền cao hơn: 30 (19%)
+  - Giá hợp lý hơn: 19 (12%)
+  - Khác: 10 (6%)
+  - Khuyến nghị từ đồng nghiệp / KOL: 3 (2%)
+- **12. Quý bác sỹ có sẵn sàng dùng thử một loại mũi khoan carbide chuôi dài thế hệ mới (lưỡi ** — radio, 155 người trả lời
+  - Rất sẵn sàng: 95 (61%)
+  - Sẵn sàng: 44 (28%)
+  - Cần cân nhắc thêm: 11 (7%)
+  - Chưa: 5 (3%)
+
+## Khảo sát: Thói quen sử dụng chỉ khâu trong phẫu thuật nhãn khoa
+Surgical · Chỉ khâu nhãn khoa · 127 người trả lời · lần cuối 2026-08-01T04:34:26.804Z
+
+- **4. Chuyên môn của Quý Bác sĩ (chọn nhiều)** — checkbox, 127 người trả lời
+  - Tạo hình mi (Oculoplasty): 80 (63%)
+  - Phaco (đục thủy tinh thể): 53 (42%)
+  - Giác mạc: 41 (32%)
+  - Glôcôm: 26 (20%)
+  - Lác (Strabismus): 19 (15%)
+  - Nhi khoa nhãn khoa: 10 (8%)
+  - Dịch kính – Võng mạc: 9 (7%)
+  - : 8 (6%)
+  - Tổng hợp: 2 (2%)
+  - Khúc xạ: 2 (2%)
+  - Mộng thịt: 1 (1%)
+  - Tạo hình thẩm mỹ: 1 (1%)
+  - Nhãn khoa: 1 (1%)
+  - Thẫm mỹ: 1 (1%)
+  - Em ở tuyến huyện nên tiếp xúc với những mặt bệnh không phân rõ chuyên : 1 (1%)
+- **5. Số lượng ca phẫu thuật trung bình/tháng của Quý bác sĩ** — radio, 127 người trả lời
+  - 10–30: 46 (36%)
+  - <10: 45 (35%)
+  - 31–60: 19 (15%)
+  - 61–100: 11 (9%)
+  - >100: 6 (5%)
+- **6. Số lượng chỉ khâu (tất cả loại) sử dụng trung bình/tháng** — radio, 127 người trả lời
+  - <20 sợi: 75 (59%)
+  - 20–50 sợi: 42 (33%)
+  - 51–100 sợi: 9 (7%)
+  - 101–200 sợi: 1 (1%)
+- **7. Thủ thuật nào Quý Bác sĩ sử dụng chỉ khâu nhiều nhất? (chọn 1)** — radio, 127 người trả lời
+  - Mộng thịt (Pterygium): 63 (50%)
+  - Tạo hình mi (sụp mí, quặm, nếp mí đôi): 55 (43%)
+  - Lác (Strabismus): 3 (2%)
+  - Glôcôm (vạt củng mạc/kết mạc): 2 (2%)
+  - Ghép giác mạc (Keratoplasty): 1 (1%)
+  - Đục thủy tinh thể (đóng vết mổ chính/kết mạc): 1 (1%)
+  - Đóng cổng trocar (phẫu thuật dịch kính): 1 (1%)
+  - Độn củng mạc (Scleral Buckling): 1 (1%)
+- **8. Hãng chỉ khâu Quý Bác sĩ đang sử dụng (chọn nhiều)** — checkbox, 127 người trả lời
+  - MANI: 107 (84%)
+  - Ethicon: 31 (24%)
+  - B. Braun: 19 (15%)
+  - CPT: 15 (12%)
+  - : 3 (2%)
+  - USM: 2 (2%)
+  - SMI: 2 (2%)
+  - Peters Surgical: 2 (2%)
+  - .: 1 (1%)
+- **9. Cỡ chỉ khâu (USP) Quý bác sĩ sử dụng phổ biến nhất (chọn tối đa 2)** — checkbox, 127 người trả lời
+  - 10-0: 76 (60%)
+  - 7-0: 54 (43%)
+  - 6-0: 42 (33%)
+  - 8-0: 27 (21%)
+  - 9-0: 9 (7%)
+  - 5-0: 1 (1%)
+- **10. Chất liệu chỉ khâu  Quý bác sĩ  ưu tiên sử dụng (chọn tối đa 2)** — checkbox, 127 người trả lời
+  - Nylon: 108 (85%)
+  - Polypropylene: 43 (34%)
+  - PGA (chỉ tự tiêu): 28 (22%)
+  - Polyester: 14 (11%)
+  - Silk: 12 (9%)
+  - Virgin Silk (chỉ tơ xoắn): 7 (6%)
+- **11. Loại đầu kim Quý bác sĩ thường sử dụng (chọn tối đa 2)** — checkbox, 127 người trả lời
+  - Đầu hình thang (Trapezoid/Spatula): 55 (43%)
+  - Đầu nhọn tròn không cắt (Taper Point): 47 (37%)
+  - Đầu giáo 3 cạnh (Lancet): 42 (33%)
+  - Không để ý loại đầu kim: 18 (14%)
+  - Đầu cắt ngược (Reverse Cutting): 8 (6%)
+  - : 1 (1%)
+- **12. Độ cong kim Quý bác sĩ thường dùng (chọn 1)** — radio, 127 người trả lời
+  - 3/8 vòng: 43 (34%)
+  - 1/2 vòng: 39 (31%)
+  - 1/4 vòng: 25 (20%)
+  - Không để ý: 20 (16%)
+- **13. Tiêu chí quan trọng nhất đối với Quý bác sĩ khi lựa chọn chỉ khâu (chọn tối đa 3)** — checkbox, 127 người trả lời
+  - Độ sắc bén của kim (xuyên mô êm, ít sang chấn): 110 (87%)
+  - Độ bền của kim (không cong/gãy): 47 (37%)
+  - Dễ thao tác: 29 (23%)
+  - Độ chắc chắn mối nối kim–chỉ (không tuột chỉ): 25 (20%)
+  - Giá thành: 10 (8%)
+  - Đa dạng chủng loại và kích cỡ: 6 (5%)
+  - Thương hiệu/uy tín nhà sản xuất: 6 (5%)
+- **14. Vấn đề mà Quý bác sĩ thường gặp nhất khi sử dụng chỉ khâu hiện tại (chọn tối đa 3)** — checkbox, 127 người trả lời
+  - Chỉ bị đứt khi khâu hoặc thắt nút: 66 (52%)
+  - Kim bị cong/gãy khi thao tác: 65 (51%)
+  - Gây phản ứng viêm/kích ứng mô: 30 (24%)
+  - Giá thành cao: 26 (20%)
+  - Khó thao tác/khó cầm kim: 21 (17%)
+  - Kim tuột khỏi chỉ tại mối nối: 12 (9%)
+  - Ít lựa chọn: 5 (4%)
+  - Không vấn đề: 1 (1%)
+  - Sợi chỉ ngắn: 1 (1%)
+  - Không: 1 (1%)
+- **15. Trong phẫu thuật quặm mi, đâu là chất liệu chỉ khâu mà quý bác sĩ sử dụng nhiều nhất** — radio, 76 người trả lời
+  - Nylon: 53 (70%)
+  - Vicryl (PGA - chỉ tự tiêu): 13 (17%)
+  - Polypropylene: 10 (13%)
+- **16. Quý bác sỹ thường sử dụng loại đầu kim nào cho phẫu thuật quặm mi?** — radio, 76 người trả lời
+  - Kim tròn cạnh cắt: 22 (29%)
+  - Kim hình thang: 15 (20%)
+  - Kim tam giác ngược: 15 (20%)
+  - Kim tròn: 10 (13%)
+  - Không quan trọng / không có ưu tiên cụ thể: 9 (12%)
+  - Kim hình mũi giáo: 5 (7%)
+- **17. Trong các tiêu chí sau, tiêu chí nào là quan trọng nhất đối với quý bác sỹ khi lựa chọ** — radio, 75 người trả lời
+  - Độ sắc và độ bền của kim (xuyên mô ổn định, không biến dạng): 46 (61%)
+  - Độ bền kéo của chỉ, giữ nút chắc, không tuột dưới sức căng da mi: 11 (15%)
+  - Tính thẩm mỹ của đường chỉ sau lành (chỉ trong suốt / ít lộ màu): 7 (9%)
+  - Đặc tính tiêu / không tiêu (không tự tiêu để tránh tái phát, hoặc tự t: 3 (4%)
+  - Thói quen sử dụng: 3 (4%)
+  - Chiều dài kim phù hợp kỹ thuật khâu chữ U, giảm nguy cơ chạm nhãn cầu: 3 (4%)
+  - Chiều dài kim phù hợp kỹ thuật khâu chữ U: 2 (3%)
+- **18. Ý kiến khác của Quý Bác sĩ về việc sử dụng chỉ khâu trong phẫu thuật nhãn khoa** — text, 23 người trả lời
+  - Không: 8 (35%)
+  - .: 3 (13%)
+  - Ko: 1 (4%)
+  - Đa số là ok , một số TH dị ứng: 1 (4%)
+  - Tùy từng loại phẩu thuật, nên chọn chỉ khâu Kim sắc, ít sang chấn: 1 (4%)
+  - Quan trọng là chất lượng đầu kim, kim cùn khó thao tác và kim chất lượ: 1 (4%)
+  - Tôi ưu tiên chỉ khâu có chất lượng ổn định giữa các lô sản xuất, kim s: 1 (4%)
+  - Hài lòng về chỉ khâu: 1 (4%)
+  - Sợi chỉ ngắn: 1 (4%)
+  - Tuỳ theo loại phẫu thuật: 1 (4%)
+  - không: 1 (4%)
+  - Quan trọng ảnh hưởng nhiều đến chất lượng hiệu quả cuộc mổ.: 1 (4%)
+
+## PHIẾU THẢO LUẬN Q&A
+Khác · Chung · 14 người trả lời · lần cuối 2026-08-01T05:09:13.725Z
+
+- **2. Bạn muốn đặt câu hỏi cho Báo cáo viên nào?** — checkbox, 14 người trả lời
+  - TS.BS Nguyễn Chí Trung Thế Truyền: 6 (43%)
+  - TS.BS Nguyễn Thị Thu Hiền: 3 (21%)
+  - TS.BS PIMKWAN JARU - AMPORNPAN: 2 (14%)
+  - TS.BS Đinh Viết Nghĩa: 2 (14%)
+  - BS CKII Biện Thị Cẩm Vân: 1 (7%)
+- **Câu hỏi dành cho Báo cáo viên?** — text, 13 người trả lời
+  - Dạ thưa bác Truyền, nhờ bác chia sẻ kinh nghiệm bóc tách vạt cơ trán ạ: 1 (8%)
+  - 1. Cho em hỏi khi treo cơ trán điều trị sụp mi có cắt ngắn cơ trán khô: 1 (8%)
+  - Dạ Bs Truyền cho chubgs em kinh nghiệm xử trí trường hợp khau cân cơ t: 1 (8%)
+  - Điều trị sụp cơ mi trên dùng cơ trán : trên LS dựa vào tiêu chuẩn nào : 1 (8%)
+  - 1. Khi nào kết hợp cắt ngắn cơ nâng mi và treo cơ trán 2. Em có 1 ca p: 1 (8%)
+  - Dạ cho em hỏi nếu sau phẫu thuật cơ nâng mi nhưng khoảng cắt ngắn cơ n: 1 (8%)
+  - 1. Theo kinh nghiệm cá nhân của Bs thì xử lí peak,( đường viền bờ mi b: 1 (8%)
+  - Bệnh nhân sụp mi mức độ nhiều hay ít cần mức độ nâng mi khác nhau, mức: 1 (8%)
+  - Trong trường hợp sụp mi, có thể phẫu thuật treo mi bằng dây Silicon ha: 1 (8%)
+  - Sau PT U da mi kt nhỏ. Kết quả GPB carcinoma tb đáy. Mình có hướng điè: 1 (8%)
+  - 123 test: 1 (8%)
+  - Em chào Thầy ah, em muốn nhờ thầy chia sẻ kinh nghiệm trong PT quặm Kh: 1 (8%)
+
+## KHẢO SÁT QUAN ĐIỂM ĐIỀU TRỊ NỘI NHA HIỆN ĐẠI TRONG KỶ NGUYÊN VẬT LIỆU SINH HỌC
+Dental · Trâm nội nha (JIZAI) · 18 người trả lời · lần cuối 2026-07-24T10:12:14.017Z
+
+- **Số ca điều trị nội nha trung bình mỗi tháng của Quý Bác sĩ** — radio, 18 người trả lời
+  - 10 - 30 ca: 9 (50%)
+  - Dưới 10 ca: 5 (28%)
+  - Trên 50 ca: 2 (11%)
+  - 31 - 50 ca: 2 (11%)
+- **Sau điều trị nội nha, Quý Bác sĩ thường lựa chọn phương án phục hình nào nhiều nhất?** — radio, 18 người trả lời
+  - Mão toàn phần (không chốt): 8 (44%)
+  - Chốt + cùi giả + mão: 5 (28%)
+  - Inlay – Onlay: 2 (11%)
+  - Trám composite trực tiếp: 2 (11%)
+  - Tùy tình trạng của răng: 1 (6%)
+- **Yếu tố nào Quý Bác sĩ cân nhắc quan trọng nhất khi quyết định phương án phục hình sau nội ** — radio, 18 người trả lời
+  - Lượng mô răng lành còn lại: 14 (78%)
+  - Tất cả các yếu tố trên: 1 (6%)
+  - Yêu cầu thẩm mỹ: 1 (6%)
+  - Vị trí & chức năng răng: 1 (6%)
+  - Lựa chọn của bn và tình trạng mô răng: 1 (6%)
+- **Quý Bác sĩ thường thực hiện phục hình vĩnh viễn sau nội nha vào thời điểm nào?** — radio, 18 người trả lời
+  - Tùy từng ca: 8 (44%)
+  - Sau khi răng hết hoàn toàn triệu chứng: 4 (22%)
+  - Trong vòng 1 - 2 tuần: 3 (17%)
+  - Ngay trong buổi hoàn tất trám bít: 3 (17%)
+- **Khó khăn lớn nhất Quý Bác sĩ gặp trong phục hình răng sau nội nha là gì?** — radio, 18 người trả lời
+  - Mô răng còn lại quá ít: 9 (50%)
+  - Nguy cơ nứt – gãy răng: 4 (22%)
+  - Chi phí cho bệnh nhân: 3 (17%)
+  - Lựa chọn vật liệu phù hợp: 2 (11%)
+- **Mức độ áp dụng của Quý Bác sĩ đối với liệu pháp bảo tồn tủy sống (vital pulp therapy) cho ** — radio, 18 người trả lời
+  - Áp dụng thường xuyên: 7 (39%)
+  - Thỉnh thoảng: 6 (33%)
+  - Chưa áp dụng nhưng muốn tìm hiểu: 4 (22%)
+  - Chưa quan tâm: 1 (6%)
+- **Theo Quý Bác sĩ, rào cản lớn nhất khi áp dụng nội nha tái sinh / bảo tồn tủy hiện nay là g** — radio, 18 người trả lời
+  - Thiếu đào tạo & cập nhật kỹ thuật: 9 (50%)
+  - Khó tiên lượng kết quả: 4 (22%)
+  - Thiếu vật liệu sinh học phù hợp: 3 (17%)
+  - Chi phí cao: 2 (11%)
+- **Quý Bác sĩ mong muốn được cập nhật / đào tạo thêm về đề tài nào trong thời gian tới?** — checkbox, 18 người trả lời
+  - Chẩn đoán bệnh lý tủy & quyết định bảo tồn: 12 (67%)
+  - Xử trí ca nội nha phức tạp: 9 (50%)
+  - Nội nha tái sinh: 8 (44%)
+  - Vật liệu sinh học trong nội nha: 7 (39%)
+  - Phục hình tối ưu sau nội nha: 6 (33%)
+  - Kỹ thuật bảo tồn tủy răng hàm lớn: 4 (22%)
+
+## Phiếu khảo sát sự kiện tẩy trắng
+Dental · Vật liệu MMG · 80 người trả lời · lần cuối 2026-08-08T05:43:57.755Z
+
+- **3. Số ca tẩy trắng của Quý Bác sỹ trong 1 tháng** — radio, 80 người trả lời
+  - Dưới 5 ca: 62 (78%)
+  - 5 - 10 ca: 15 (19%)
+  - Trên 20 ca: 2 (3%)
+  - 10 - 20 ca: 1 (1%)
+- **1. Chủ đề về tẩy trắng răng mà Quý Bác sĩ quan tâm nhất (Chọn tối đa 3 đáp án)** — checkbox, 80 người trả lời
+  - Quản lý nhạy cảm ngà răng trong và sau tẩy trắng: 57 (71%)
+  - Đánh giá hiệu quả và độ bền màu sau điều trị: 42 (53%)
+  - Kết hợp phương pháp tẩy trắng tại phòng khám và tại nhà: 32 (40%)
+  - Xử lý răng nhuộm màu đặc biệt (tetracycline, fluorosis): 32 (40%)
+  - Tư vấn và quản lý kì vọng của bệnh nhân: 30 (38%)
+  - Lựa chọn nồng độ gel tẩy trắng và thời gian tác dụng: 28 (35%)
+  - Tẩy trắng răng đã điều trị tủy (răng chết): 26 (33%)
+  - Kỹ thuật bảo vệ nướu và mô mềm khỏi hóa chất: 19 (24%)
+- **2. Khó khăn thường gặp nhất của Quý Bác sĩ trên lâm sàng là:** — radio, 80 người trả lời
+  - Nhạy cảm ngà răng cấp tính (ê buốt) trong điều trị: 26 (33%)
+  - Hiệu quả tẩy trắng không đồng đều giữa các răng: 22 (28%)
+  - Kỳ vọng quá cao của bệnh nhân về kết quả màu sắc: 13 (16%)
+  - Tái nhuộm màu nhanh do thói quen ăn uống: 11 (14%)
+  - Bỏng hóa chất tại nướu do kỹ thuật cách ly kém: 4 (5%)
+  - Sử dụng đèn tẩy trắng chưa hiệu quả: 4 (5%)
+- **3. Nhận xét của Quý Bác sĩ về buổi hội thảo ?** — radio, 79 người trả lời
+  - Thực tế, dễ hiểu và có thể áp dụng ngay vào lâm sàng: 22 (28%)
+  - Hữu ích, nhưng cần thêm thời gian để hiểu sâu hơn: 22 (28%)
+  - Rất bổ ích, cập nhật kiến thức mới và xu hướng hiện đại: 22 (28%)
+  - Ấn tượng với nội dung, muốn có khóa học chuyên sâu hơn: 10 (13%)
+  - Tốt, nhưng cần thêm case study và video demo minh họa: 3 (4%)
+- **4. Mức độ hài lòng của Quý Bác sĩ về Hội thảo ?** — scale, 80 người trả lời
+  - 5: 42 (53%)
+  - Hài lòng: 18 (23%)
+  - Rất hài lòng: 9 (11%)
+  - 4: 7 (9%)
+  - 1: 2 (3%)
+  - 3: 2 (3%)
+- **5. Quý Bác sĩ muốn tham gia Workshop/ Hội thảo vào thời gian nào ?** — radio, 80 người trả lời
+  - Cuối tuần (Thứ 7 - Chủ nhật): 34 (43%)
+  - Ngày trong tuần (Thứ 2 - Thứ 6): 29 (36%)
+  - Ngày nào cũng được: 17 (21%)
+- **8. Câu hỏi khác của các bác sĩ dành cho Báo cáo viên?** — text, 17 người trả lời
+  - Không: 3 (18%)
+  - Không có: 2 (12%)
+  - tuyệt vời!: 1 (6%)
+  - Hay, ungs dụng nhiều trong lâm sàng: 1 (6%)
+  - Không ý kiến: 1 (6%)
+  - Dễ hiểu, dễ thực hiện: 1 (6%)
+  - Hay, hữu ích, thực tế: 1 (6%)
+  - Em nghĩ cần nhiều case minh hoạ hơn và show kết quả sau cùng.: 1 (6%)
+  - Tổ chức nhiều hơn: 1 (6%)
+  - Pp nào để oxi phân tử thâm nhập vào ngà tốt nhất: 1 (6%)
+  - không: 1 (6%)
+  - Chưa có câu hỏi: 1 (6%)
+- **9. Các chủ đề khác mà Quý bác sĩ quan tâm:** — checkbox, 53 người trả lời
+  - 4. Nha khoa thẩm mỹ (Trám răng, veneer,..): 26 (49%)
+  - 1. Nguyên tắc sửa soạn, nguyên tắc mài: 25 (47%)
+  - 2. Bản chất dán dính trong nha khoa phục hồi: 24 (45%)
+  - 5. Phục hình kĩ thuật số: 13 (25%)
+  - 3. Lựa chọn vật liệu phục hồi: 12 (23%)
+  - 6. Smile design: 9 (17%)
+
+## Khảo sát Hội thảo — Chìa khóa quản lý mô mềm
+Dental · Chung · 71 người trả lời · lần cuối 2026-04-20T05:50:29.717Z
+
+- **3. Chuyên khoa chính** — radio, 71 người trả lời
+  - Tổng quát: 38 (54%)
+  - Răng — Hàm — Mặt: 13 (18%)
+  - Phẫu thuật miệng: 8 (11%)
+  - Implant: 8 (11%)
+  - Nha chu: 4 (6%)
+- **4. Số năm kinh nghiệm phẫu thuật nha chu / implant** — radio, 71 người trả lời
+  - Dưới 2 năm: 37 (52%)
+  - 2–5 năm: 20 (28%)
+  - 5–10 năm: 8 (11%)
+  - Trên 10 năm: 6 (8%)
+- **5. Số ca phẫu thuật nha chu / implant trung bình mỗi tháng** — radio, 71 người trả lời
+  - Dưới 5 ca: 40 (56%)
+  - 5–10 ca: 20 (28%)
+  - 10–20 ca: 7 (10%)
+  - Trên 20 ca: 4 (6%)
+- **7. Chủ đề nào trong buổi hội thảo Quý Bác sĩ quan tâm nhất? (chọn tối đa 2)** — checkbox, 71 người trả lời
+  - Chiến lược thiết kế vạt trong phẫu thuật mô mềm: 45 (63%)
+  - Chiến lược thiết kế vạt trong phẫu thuật ghép xương: 21 (30%)
+  - Kỹ thuật giảm căng vạt và bảo tồn nghách tiền đình: 21 (30%)
+  - Kỹ thuật khâu — các mũi khâu phổ biến: 14 (20%)
+  - Workshop tối ưu hóa vạt cuộn: 14 (20%)
+  - Nguyên tắc lựa chọn chỉ khâu: 2 (3%)
+- **8. Biến chứng nào Quý Bác sĩ thường gặp nhất trên lâm sàng? (chọn tối đa 2)** — checkbox, 71 người trả lời
+  - Bung chỉ sớm: 32 (45%)
+  - Rách vạt trong khi phẫu thuật: 31 (44%)
+  - Hở vạt sau mổ: 25 (35%)
+  - Sẹo xấu / mất nghách tiền đình: 14 (20%)
+  - Sưng đau kéo dài sau mổ: 12 (17%)
+  - Chậm lành thương: 6 (8%)
+  - Hoại tử vạt: 4 (6%)
+- **9. Khó khăn lớn nhất của Quý Bác sĩ khi thực hiện kỹ thuật khâu trong phẫu thuật nha chu? ** — checkbox, 71 người trả lời
+  - Kiểm soát căng lực mép vạt khi đóng vạt: 51 (72%)
+  - Thao tác khâu ở vùng khó tiếp cận: 28 (39%)
+  - Quản lý mô mềm sau khâu và chăm sóc hậu phẫu: 22 (31%)
+  - Chọn loại mũi khâu phù hợp cho từng tình huống: 16 (23%)
+  - Chọn chất liệu và cỡ chỉ phù hợp: 9 (13%)
+  - : 1 (1%)
+- **10. Chất liệu chỉ khâu Quý Bác sĩ thường sử dụng? (chọn nhiều)** — checkbox, 71 người trả lời
+  - Nylon: 64 (90%)
+  - Vicryl/PGA: 32 (45%)
+  - Polypropylene: 6 (8%)
+  - Tơ tằm: 2 (3%)
+- **11. Cỡ chỉ Quý Bác sĩ thường sử dụng trong phẫu thuật nha chu? (chọn nhiều)** — checkbox, 71 người trả lời
+  - 5-0: 42 (59%)
+  - 4-0: 41 (58%)
+  - 3-0: 8 (11%)
+  - 6-0: 6 (8%)
+- **12. Loại mũi khâu nào Quý Bác sĩ sử dụng thường xuyên nhất? (chọn nhiều)** — checkbox, 71 người trả lời
+  - Khâu đơn: 66 (93%)
+  - Khâu nệm ngang: 29 (41%)
+  - Khâu nệm dọc: 17 (24%)
+  - Khâu treo: 11 (15%)
+  - Khâu liên tục: 8 (11%)
+  - Khâu nệm chéo: 5 (7%)
+  - : 1 (1%)
+- **13. Với kỹ thuật vạt cuộn trong phẫu thuật Implant, khó khăn nào Quý Bác sĩ thường gặp nhấ** — radio, 71 người trả lời
+  - Giảm căng vạt không đủ, vạt bị căng sau khâu: 29 (41%)
+  - Phải lấy mô liên kết từ vị trí khác: 12 (17%)
+  - Khó tạo đủ lợi sừng hóa: 11 (15%)
+  - Chưa từng / ít thực hiện kỹ thuật này: 10 (14%)
+  - Sẹo sau phẫu thuật không thẩm mỹ: 9 (13%)
+- **14. Mức độ hài lòng chung của Quý Bác sĩ về buổi hội thảo** — scale, 71 người trả lời
+  - 5: 59 (83%)
+  - 4: 9 (13%)
+  - 1: 2 (3%)
+  - 2: 1 (1%)
+- **15. Nội dung nào trong buổi hội thảo Quý Bác sĩ thấy hữu ích nhất?** — radio, 71 người trả lời
+  - Tất cả đều hữu ích: 44 (62%)
+  - Phần lý thuyết — Thiết kế vạt và chiến lược khâu đóng: 15 (21%)
+  - Phần phân tích biến chứng và giải pháp: 10 (14%)
+  - Workshop thực hành — Tối ưu hóa vạt cuộn: 2 (3%)
+- **16. Góp ý hoặc đề xuất chủ đề cho các buổi hội thảo tiếp theo** — text, 16 người trả lời
+  - Phẫu thuật nha chu: 2 (13%)
+  - Vạt từ xa: 1 (6%)
+  - Tốt: 1 (6%)
+  - Có từ 2 báo cáo viên: 1 (6%)
+  - Làm về ghép xương: 1 (6%)
+  - Nhiều thời gian hơn nữa: 1 (6%)
+  - Khong: 1 (6%)
+  - Bs Việt ++++: 1 (6%)
+  - ..: 1 (6%)
+  - Cam ơn cty và bs về buổi chia sẻ kiến thức: 1 (6%)
+  - Buổi hội thảo tuyệt vời: 1 (6%)
+  - Mong muốn có thể tham gia nhiều workshop thực hành.: 1 (6%)
+
+## Khảo sát Hội thảo — Quản lý mô mềm trong phẫu thuật nha chu
+Dental · Chung · 1 người trả lời · lần cuối 2026-04-15T03:29:57.413Z
+
+- **3. Chuyên khoa chính** — radio, 1 người trả lời
+  - Nha chu: 1 (100%)
+- **4. Số năm kinh nghiệm phẫu thuật nha chu / implant** — radio, 1 người trả lời
+  - 5–10 năm: 1 (100%)
+- **5. Số ca phẫu thuật nha chu / implant trung bình mỗi tháng** — radio, 1 người trả lời
+  - 10–20 ca: 1 (100%)
+- **7. Chủ đề nào trong buổi hội thảo bạn quan tâm nhất? (chọn tối đa 2)** — checkbox, 1 người trả lời
+  - Chiến lược thiết kế vạt trong phẫu thuật mô mềm: 1 (100%)
+  - Chiến lược thiết kế vạt trong phẫu thuật ghép xương: 1 (100%)
+- **8. Biến chứng nào bạn thường gặp nhất trên lâm sàng? (chọn tối đa 2)** — checkbox, 1 người trả lời
+  - Bung chỉ sớm: 1 (100%)
+  - Hở vạt sau mổ (wound dehiscence): 1 (100%)
+- **9. Khó khăn lớn nhất của bạn khi thực hiện kỹ thuật khâu trong phẫu thuật nha chu? (chọn n** — checkbox, 1 người trả lời
+  - Kiểm soát căng lực mép vạt (tension-free closure): 1 (100%)
+  - Thao tác khâu ở vùng khó tiếp cận (posterior): 1 (100%)
+- **10. Chất liệu chỉ khâu bạn thường sử dụng? (chọn nhiều)** — checkbox, 1 người trả lời
+  - Vicryl (Polyglactin / PGA): 1 (100%)
+  - Polypropylene (Prolene): 1 (100%)
+  - PTFE (Gore-Tex): 1 (100%)
+  - Chromic Gut: 1 (100%)
+- **11. Cỡ chỉ bạn thường sử dụng trong phẫu thuật nha chu? (chọn nhiều)** — checkbox, 1 người trả lời
+  - 4-0: 1 (100%)
+  - 5-0: 1 (100%)
+  - 6-0: 1 (100%)
+- **12. Loại mũi khâu nào bạn sử dụng thường xuyên nhất? (chọn nhiều)** — checkbox, 1 người trả lời
+  - Mattress ngang (Horizontal mattress): 1 (100%)
+  - Khâu treo (Sling / Suspensory): 1 (100%)
+- **13. Với kỹ thuật vạt cuộn (Roll flap) trong phẫu thuật Implant, khó khăn nào bạn thường gặ** — radio, 1 người trả lời
+  - Chưa từng / ít thực hiện kỹ thuật này: 1 (100%)
+- **14. Mức độ hài lòng chung của bạn về buổi hội thảo** — scale, 1 người trả lời
+  - 4: 1 (100%)
+- **15. Nội dung nào trong buổi hội thảo bạn thấy hữu ích nhất?** — radio, 1 người trả lời
+  - Tất cả đều hữu ích: 1 (100%)
+- **16. Góp ý hoặc đề xuất chủ đề cho các buổi hội thảo tiếp theo** — text, 0 người trả lời
+
+## KHẢO SÁT Ý KIẾN HỘI THẢO VIÊN SAU SỰ KIỆN
+Khác · Chung · 5 người trả lời · lần cuối 2026-01-12T11:15:18.031Z
+
+- **4. Số ca phẫu thuật tạo hình/tháng:** — text, 5 người trả lời
+  - 1: 2 (40%)
+  - 3: 1 (20%)
+  - 5: 1 (20%)
+  - 10: 1 (20%)
+- **5. Trong 12 tháng qua, Quý Bác sĩ thường thực hiện những phẫu thuật nào?** — checkbox, 5 người trả lời
+  - Sửa quặm mi: 5 (100%)
+  - Cắt mí trên/dưới: 4 (80%)
+  - Sửa sụp mi: 3 (60%)
+  - Bấm mí đôi: 2 (40%)
+  - Nâng/treo cung mày: 2 (40%)
+  - Mở góc mắt: 1 (20%)
+- **6.1. Mức độ hài lòng của Quý Bác sĩ về Nội dung báo cáo?
+
+(Thang điểm 1–4: 1 = Rất hài lòn** — grid, 5 người trả lời
+  - Workshop>1: 3 (60%)
+  - Phiên 3>1: 3 (60%)
+  - Phiên 4>1: 3 (60%)
+  - Phiên 1>1: 2 (40%)
+  - Phiên 2>1: 2 (40%)
+  - Phiên 1>4: 2 (40%)
+  - Phiên 2>4: 2 (40%)
+  - Workshop>4: 2 (40%)
+  - Phiên 3>4: 2 (40%)
+  - Phiên 4>4: 2 (40%)
+  - Phiên 1>2: 1 (20%)
+  - Phiên 2>3: 1 (20%)
+- **6.2. Mức độ hài lòng của Quý Bác sĩ về chất lượng dịch bài (phiên dịch)?
+
+(Thang điểm 1–4:** — grid, 5 người trả lời
+  - Trôi chảy, diễn đạt gãy gọn, d>2: 2 (40%)
+  - Đảm bảo tốc độ dịch>2: 2 (40%)
+  - Đầy đủ, chính xác đúng thuật n>1: 2 (40%)
+  - Trôi chảy, diễn đạt gãy gọn, d>4: 2 (40%)
+  - Đầy đủ, chính xác đúng thuật n>4: 2 (40%)
+  - Đảm bảo tốc độ dịch>4: 2 (40%)
+  - Đầy đủ, chính xác đúng thuật n>3: 1 (20%)
+  - Trôi chảy, diễn đạt gãy gọn, d>1: 1 (20%)
+  - Đảm bảo tốc độ dịch>1: 1 (20%)
+- **6.3. Mức độ hài lòng của Quý Bác sĩ về công tác tổ chức - Hậu cần?
+
+(Thang điểm 1–4: 1 = R** — grid, 5 người trả lời
+  - Công tác đón tiếp & check-in>1: 3 (60%)
+  - Hướng dẫn & hỗ trợ trong suốt >1: 3 (60%)
+  - Địa điểm tổ chức>1: 3 (60%)
+  - Âm thanh – ánh sáng – LED>1: 2 (40%)
+  - Công tác đón tiếp & check-in>4: 2 (40%)
+  - Hướng dẫn & hỗ trợ trong suốt >4: 2 (40%)
+  - Địa điểm tổ chức>4: 2 (40%)
+  - Âm thanh – ánh sáng – LED>4: 2 (40%)
+  - Âm thanh – ánh sáng – LED>2: 1 (20%)
+- **6.4. Mức độ sẵn sàng tham gia các chương trình tiếp theo** — radio, 5 người trả lời
+  - Rất sẵn sàng: 5 (100%)
+- **6.5. Ý kiến đóng góp khác của Quý Bác sĩ về Hội thảo?** — text, 5 người trả lời
+  - chia ra 2 buổi thực hành và demo lý thuyết riêng với nhiều nội dung hơ: 1 (20%)
+  - .: 1 (20%)
+  - Không: 1 (20%)
+  - Ko có: 1 (20%)
+  - Tuyệt vời: 1 (20%)
+- **6.6. Nội dung các bác sĩ muốn được nghe trong những hội thảo tới?** — text, 5 người trả lời
+  - Tạo hình hốc mắt và lệ đạo: 1 (20%)
+  - Các báo cáo cập nhật mới nhất về thẩm mỹ mắt và vùng mặt: 1 (20%)
+  - Lật mi, tạo hình khuyết mi: 1 (20%)
+  - Tạo hình hốc mắt: 1 (20%)
+  - Tạo hình: 1 (20%)
+- **7.1. Cỡ chỉ:** — checkbox, 5 người trả lời
+  - 7-0: 4 (80%)
+  - 6-0: 4 (80%)
+- **7.2. Chất liệu:** — checkbox, 5 người trả lời
+  - Nylon: 5 (100%)
+  - Polypropylene: 3 (60%)
+  - Silk: 1 (20%)
+  - PGA/PLGA: 1 (20%)
+- **7.3. Loại đầu kim Quý Bác sĩ ưu tiên** — radio, 5 người trả lời
+  - Tùy tình huống lâm sàng: 3 (60%)
+  - Kim tam giác / Kim tam giác ngược: 2 (40%)
+
+## Phiếu khảo sát tại Workshop - JIZAI
+Dental · Trâm nội nha (JIZAI) · 124 người trả lời
+
+- **Checked  customer** — text, 124 người trả lời
+  - 0982430133/Lê Thị Mai Loan/20250718 Jizai_Workshop_Lam Dai Phong_Vinh : 2 (2%)
+  - 0988780044/Nguyễn Thị Kim Dung/20250718 Jizai_Workshop_Lam Dai Phong_V: 2 (2%)
+  - 0795766628/Trần Thị Liêm/20250720 Jizai_Workshop_Kieu Quoc Thoai_Lam D: 2 (2%)
+  - 0968308037/Nguyễn Quốc Thắng/20250422 Composite_Workshop_Lau A Minh_Th: 1 (1%)
+  - 0386261149/Trịnh Tuấn Nam/20250422 Composite_Workshop_Lau A Minh_Thanh: 1 (1%)
+  - 0943870246/Lương Thị Thuỳ/20250422 Composite_Workshop_Lau A Minh_Thanh: 1 (1%)
+  - 0385406990/Nguyễn Xuân Tân/20250422 Composite_Workshop_Lau A Minh_Than: 1 (1%)
+  - 0941257180/Trịnh Thị Thu Trang/20250422 Composite_Workshop_Lau A Minh_: 1 (1%)
+  - 0366609624/Nguyễn Thị Hương/20250422 Composite_Workshop_Lau A Minh_Tha: 1 (1%)
+  - 0353439453/Cao Tiến Đạt/20250422 Composite_Workshop_Lau A Minh_Thanh H: 1 (1%)
+  - 0348378331/Nguyễn Trần Đình Nguyên/20250426 Jizai_Workshop_Kieu Quoc T: 1 (1%)
+  - 0973630023/Phạm Chính Trung/20250426 Jizai_Workshop_Kieu Quoc Thoai_Bi: 1 (1%)
+- **Chủ đề nội nha mà Quý Bác sĩ quan tâm nhất là :** — checkbox, 122 người trả lời
+  - Chẩn đoán & Xử lý lâm sàng: chẩn đoán tủy, kiểm soát đau, kê đơn, chỉ : 68 (56%)
+  - Xử lý ca khó & biến chứng: ống tủy cong, vôi hóa, gãy trâm, thủng sàn,: 22 (18%)
+  - Vật liệu & công nghệ: lựa chọn hệ thống trâm, vật liệu trám bít, thiết: 20 (16%)
+  - Điều trị tủy lại - Xử lý ca khó và biến chứng: 19 (16%)
+  - Giao tiếp & tư vấn: kỹ năng trao đổi với bệnh nhân, tăng sự hợp tác tr: 15 (12%)
+  - Kỹ thuật điều trị: quy trình điều trị tủy một lần, làm sạch – tạo hình: 14 (11%)
+  - Nội nha lại: bí quyết ngăn chặn gãy dụng cụ, lệch đường và cơn đau bùn: 12 (10%)
+  - Thiết bị hỗ trợ: sử dụng CBCT, máy định vị chóp, máy rung siêu âm tron: 9 (7%)
+  - Nội nha nâng cao: điều trị dưới kính hiển vi, nội nha tái sinh: 8 (7%)
+  - Điều trị răng nhiễm trùng chóp lớn: 1 (1%)
+- **Thiết bị hoặc công nghệ nào trong nội nha mà quý Bác sĩ muốn tìm hiểu thêm ?** — text, 124 người trả lời
+  - Tìm ống tủy phụ hoặc ống tủy cong/vôi hóa: 32 (26%)
+  - Gãy trâm trong quá trình điều trị: 13 (10%)
+  - Laser in endodontics – ứng dụng laser trong nội nha: 9 (7%)
+  - Regenerative endodontics tools – thiết bị hỗ trợ nội nha tái sinh: 7 (6%)
+  - Ultrasonic device – máy rung siêu âm hỗ trợ nội nha: 7 (6%)
+  - Rotary/NiTi file systems – hệ thống trâm máy hiện đại: 7 (6%)
+  - Dental microscope – kính hiển vi nha khoa: 5 (4%)
+  - Làm sạch và tạo hình ống tủy hiệu quả: 5 (4%)
+  - Endo motor – máy chạy trâm nội nha: 4 (3%)
+  - Endo motor – máy chạy trâm nội nha, Rotary/NiTi file systems – hệ thốn: 4 (3%)
+  - Rotary/NiTi file systems – hệ thống trâm máy hiện đại, Ultrasonic devi: 4 (3%)
+  - Apex locator – máy định vị chóp: 3 (2%)
+- **Khó khăn thường gặp nhất của quý Bác sĩ trong lâm sàng là ?** — checkbox, 124 người trả lời
+  - Tìm ống tủy phụ hoặc ống tủy cong/vôi hóa: 50 (40%)
+  - Rất sát với lâm sàng, có thể áp dụng ngay: 47 (38%)
+  - Gãy trâm trong quá trình điều trị: 25 (20%)
+  - Trám bít ống tủy kín và đúng kỹ thuật: 8 (6%)
+  - Làm sạch và tạo hình ống tủy hiệu quả: 7 (6%)
+  - Có tính ứng dụng, nhưng cần thêm hướng dẫn: 5 (4%)
+  - Ít ứng dụng với thực tế tại phòng khám: 2 (2%)
+  - Thiếu trang thiết bị hỗ trợ (microscope: 1 (1%)
+  - CBCT, apex locator...): 1 (1%)
+  - Tìm ống tủy phụ hoặc ống tủy cong/vôi hóa,: 1 (1%)
+- **Nhận xét của Quý Bác sĩ về phần nội dung LÝ THUYẾT ?** — checkbox, 124 người trả lời
+  - Rất sát với lâm sàng, có thể áp dụng ngay: 61 (49%)
+  - Rất hài lòng: 35 (28%)
+  - Hài lòng: 18 (15%)
+  - Có tính ứng dụng, nhưng cần thêm hướng dẫn: 8 (6%)
+  - Ít ứng dụng với thực tế tại phòng khám: 1 (1%)
+  - Bình thường: 1 (1%)
+- **Mức độ hài lòng của Quý Bác sĩ về phần LÝ THUYẾT ?** — checkbox, 124 người trả lời
+  - Rất hài lòng: 55 (44%)
+  - Thực tế, dễ hình dung và có thể áp dụng ngay: 45 (36%)
+  - Hài lòng: 13 (10%)
+  - Hữu ích, nhưng cần thêm thời gian luyện tập: 9 (7%)
+  - Bình thường: 2 (2%)
+- **Nhận xét của Quý Bác sĩ về phần THỰC HÀNH?** — checkbox, 124 người trả lời
+  - Thực tế, dễ hình dung và có thể áp dụng ngay: 53 (43%)
+  - Rất hài lòng: 35 (28%)
+  - Hài lòng: 19 (15%)
+  - Hữu ích, nhưng cần thêm thời gian luyện tập: 17 (14%)
+- **Mức độ hài lòng của Quý Bác sĩ về phầnTHỰC HÀNH (Hands-on) ?** — radio, 91 người trả lời
+  - Rất hài lòng: 45 (49%)
+  - Hài lòng: 24 (26%)
+  - Không: 3 (3%)
+  - Bình thường: 2 (2%)
+  - Tốt: 2 (2%)
+  - Chu đáo, thân thiện: 1 (1%)
+  - Dạ ko ạ: 1 (1%)
+  - Nhiều case lâm sàng hơn: 1 (1%)
+  - Cảm ơn: 1 (1%)
+  - Thầy Thoại dạy nhiệt tình: 1 (1%)
+  - Cảm ơn ban tổ chức: 1 (1%)
+  - Nên tổ chức nhiều hơn nữa: 1 (1%)
+  - Cảm ơn công th: 1 (1%)
+  - Nên tổ chức nhiều buổi hơn nữa: 1 (1%)
+  - Có thêm ghế máy nha khoa để thực hành đầy đủ và sát với thực tế hơn: 1 (1%)
+- **Quý Bác sĩ muốn tham gia Workshop/ Hội thảo vào thời gian nào?** — radio, 124 người trả lời
+  - Ngày trong tuần (Thứ 2 - Thứ 6): 67 (54%)
+  - Cuối tuần (Thứ 7 - Chủ nhật): 55 (44%)
+  - thứ 2: 1 (1%)
+  - Đăng ký sau: 1 (1%)
+- **Ý kiến đóng góp khác của Quý Bác sĩ về Workshop:** — text, 31 người trả lời
+  - ok: 12 (39%)
+  - Hài lòng: 3 (10%)
+  - Rất tốt: 2 (6%)
+  - Tốt: 1 (3%)
+  - Rất bổ ích: 1 (3%)
+  - Rất hài lòng: 1 (3%)
+  - Mong sẽ có nhiều buổi học bổ ích tiếp ạ: 1 (3%)
+  - Rat mong duoc tham gia nhieu hon nua cac buoi workshop: 1 (3%)
+  - Vì lượng kiến thức quá nhiều nên không thể hết được. Mong muốn tài liệ: 1 (3%)
+  - Muốn thực hành trên răng thật: 1 (3%)
+  - Không có ý kiến gì: 1 (3%)
+  - Hài Lòng: 1 (3%)
+
+## 20261104_MMH_Thailand CRM Improvement Survey
+Khác · Chung · 8 người trả lời
+
+- **No.** — text, 7 người trả lời
+  - 1: 1 (14%)
+  - 2: 1 (14%)
+  - 3: 1 (14%)
+  - 5: 1 (14%)
+  - 6: 1 (14%)
+  - 7: 1 (14%)
+  - Example: 1 (14%)
+- **PIC** — radio, 8 người trả lời
+  - Yong: 4 (50%)
+  - Sui: 2 (25%)
+  - Dao: 1 (13%)
+  - Miew: 1 (13%)
+- **Team** — radio, 8 người trả lời
+  - Thailand Dental: 6 (75%)
+  - Thailand Surgical: 2 (25%)
+- **Work type** — text, 6 người trả lời
+  - Event follow-up & result tracking: 2 (33%)
+  - Budget Management: 1 (17%)
+  - Distributor Sales Team Management & Territory Tracking Framework: 1 (17%)
+  - Commercial & Sales Management Dashboard: 1 (17%)
+  - Theritory Client Map: 1 (17%)
+- **Current process
+(how you do it today: steps, files, tools, who is involved)** — text, 6 người trả lời
+  - 1. Budget plan in Excel before the event. 2. Event report in a separat: 1 (17%)
+  - Team member request budget (forecast and after purchase) Sui recorded : 1 (17%)
+  - Record marketing activities and calculate ROI manually after each even: 1 (17%)
+  - base on customer list and key accocunt data, we know each sale rep. th: 1 (17%)
+  - currently manually follow up with distirbutor forecast by Monthly and : 1 (17%)
+  - we use google map and key in manua lin client accout address , and pro: 1 (17%)
+- **Current difficulties
+(what takes time, what you miss, what is hard to find)** — text, 6 người trả lời
+  - Budget, report and follow-up are in 3 places, so I cannot see if one e: 1 (17%)
+  - Other member cannot monitor the remaining budget and track total spend: 1 (17%)
+  - Difficult to track activity expenses and measure the actual return on : 1 (17%)
+  - difficult to track the progress each accout and some time leadtime alr: 1 (17%)
+  - key in manually in excel and when I want to see the order timeline and: 1 (17%)
+  - when we got new account we key in manually by going to google and key : 1 (17%)
+- **Improvement idea
+(free to describe or sketch: "I want to see…", "remind me when…", "one sc** — text, 6 người trả lời
+  - One event card: budget plan vs actual, attendees, leads, distributor o: 1 (17%)
+  - Develop a budget dashboard showing allocated budget, requested budget,: 1 (17%)
+  - Create an activity tracking system to record event costs, participants: 1 (17%)
+  - I want to improve Achievement Active Accounts Calls / Month Visits / M: 1 (17%)
+  - Improve Distributor management and traking work progress and realitme : 1 (17%)
+  - i want to improve in when I see all thailand map, can showing which ar: 1 (17%)
+- **Priority** — radio, 6 người trả lời
+  - High: 3 (50%)
+  - Medium: 3 (50%)
+- **How often** — text, 6 người trả lời
+  - Per event / case: 1 (17%)
+  - Forecast expense/actual expense every month: 1 (17%)
+  - every event end: 1 (17%)
+  - Every day: 1 (17%)
+  - monthly: 1 (17%)
+  - when got new account: 1 (17%)
+- **Example file / screenshot link (optional)** — radio, 4 người trả lời
+  - Commercial lead action: 2 (50%)
+  - Thailand Dental Team Budget Tracker FY68.xlsx: 1 (25%)
+  - 2. Thailand - Dental Event Report FY67: 1 (25%)
+
+## Mani Hook Survey
+Surgical · Móc mở vùng bè · 2 người trả lời
+
+
+## Bộ câu hỏi khảo sát
+Khác · Chung · 7 người trả lời
+
+- **QID** — text, 7 người trả lời
+  - QACF6473D90E2: 1 (14%)
+  - Q41752F328378: 1 (14%)
+  - Q88C286F5E827: 1 (14%)
+  - QD8614F070F4F: 1 (14%)
+  - Q02AC67B978B0: 1 (14%)
+  - QD7545906A394: 1 (14%)
+  - Q07FAD44C3838: 1 (14%)
+- **SessionID** — radio, 7 người trả lời
+  - S20260818-068: 4 (57%)
+  - TEST-20260922-005: 3 (43%)
+- **QNo** — scale, 7 người trả lời
+  - 1: 2 (29%)
+  - 2: 2 (29%)
+  - 3: 2 (29%)
+  - 4: 1 (14%)
+- **Type** — radio, 7 người trả lời
+  - single: 7 (100%)
+- **Question** — text, 7 người trả lời
+  - gágsaga: 2 (29%)
+  - tesstfsfa: 1 (14%)
+  - tsagasag: 1 (14%)
+  - Test1: 1 (14%)
+  - Test2: 1 (14%)
+  - Jizai là một loại ...: 1 (14%)
+- **OptionA** — text, 7 người trả lời
+  - Đáp án đúng: 2 (29%)
+  - fsagasg: 1 (14%)
+  - gágasg: 1 (14%)
+  - gsasga: 1 (14%)
+  - gága: 1 (14%)
+  - Trâm máy: 1 (14%)
+- **OptionB** — text, 7 người trả lời
+  - Đáp án sai: 2 (29%)
+  - gasgags: 1 (14%)
+  - gsagash: 1 (14%)
+  - gdhds: 1 (14%)
+  - gágha: 1 (14%)
+  - Trâm tay: 1 (14%)
+- **CorrectAnswer** — radio, 7 người trả lời
+  - A: 7 (100%)
+- **Points** — scale, 7 người trả lời
+  - 1: 7 (100%)
+- **Explanation** — text, 6 người trả lời
+  - fsafas: 1 (17%)
+  - kkkk: 1 (17%)
+  - kkkkk: 1 (17%)
+  - kkk: 1 (17%)
+  - Thích thì đúng: 1 (17%)
+  - Chắc là đúng: 1 (17%)
+- **Active** — radio, 7 người trả lời
+  - true: 7 (100%)
+
+## 20260527- AI TOOLS FOR WORK SURVEY
+Khác · Chung · 21 người trả lời · lần cuối 2026-05-28T08:20:06.061Z
+
+- **Full Name** — text, 21 người trả lời
+  - Đàm Đức Việt: 1 (5%)
+  - Mr.Somchai Saewoo (Yong): 1 (5%)
+  - Đàm Thị Thu Hà: 1 (5%)
+  - Tran Thai Tuyen: 1 (5%)
+  - Peeraya Sukcharoenchaikul: 1 (5%)
+  - Kitipong Wongareerat: 1 (5%)
+  - Ms. Pattanun Aphiwatchirakit: 1 (5%)
+  - Nguyễn Doãn Trường Giang: 1 (5%)
+  - Nguyen Dinh Huyen Thuong: 1 (5%)
+  - Vu Thi Thanh Hoa: 1 (5%)
+  - Lê Thị Hậu: 1 (5%)
+  - Bui Thuy Trang: 1 (5%)
+- **Departments** — radio, 21 người trả lời
+  - Sales Team: 9 (43%)
+  - Back office Team: 6 (29%)
+  - Marketing Team: 5 (24%)
+  - Product Team: 1 (5%)
+- **Do you use AI tools for work?** — radio, 21 người trả lời
+  - Yes: 20 (95%)
+  - No: 1 (5%)
+- **AI Tool Name** — radio, 20 người trả lời
+  - Gemini: 10 (50%)
+  - Chat GPT: 3 (15%)
+  - Claude: 2 (10%)
+  - GPT: 2 (10%)
+  - notebooklm, gemini.google, chatgpt: 1 (5%)
+  - ChatGPT, Gemini, NotebookLM: 1 (5%)
+  - Chat GPT,: 1 (5%)
+- **Type of AI Tools, Company Approval Status** — grid, 20 người trả lời
+  - Type/Status>Free, Personal Account, Not Approved for use: 7 (35%)
+  - Type/Status>Free, Personal Account, Not Not Approved for use: 3 (15%)
+  - Type/Status>Free, Company Account, Not Not Approved for use: 2 (10%)
+  - Type/Status>Free, Personal Account: 2 (10%)
+  - Type/Status>Company Account: 1 (5%)
+  - Type/Status>Paid, Personal Account, Company Account, Not Not Approved for use: 1 (5%)
+  - Type/Status>Paid, Personal Account: 1 (5%)
+  - Type/Status>Free: 1 (5%)
+  - Type/Status>Free, Paid, Personal Account, Not Approved for use: 1 (5%)
+  - Type/Status>Paid, Personal Account, Not Not Approved for use: 1 (5%)
+- **Purpose of AI Usage** — checkbox, 20 người trả lời
+  - Document drafting: 16 (80%)
+  - Translation: 16 (80%)
+  - Research: 13 (65%)
+  - Data analysis: 6 (30%)
+  - Design: 2 (10%)
+  - Coding assistance: 1 (5%)
+  - Translation,: 1 (5%)
+- **Do you use other Ai tools?** — radio, 20 người trả lời
+  - No: 12 (60%)
+  - Yes: 8 (40%)
+- **AI Tool Name** — text, 8 người trả lời
+  - Claude: 3 (38%)
+  - Notion: 1 (13%)
+  - Perflexity: 1 (13%)
+  - Gemini: 1 (13%)
+  - GEMINI: 1 (13%)
+  - Deepseek: 1 (13%)
+- **Type of AI Tools, Company Approval Status** — grid, 8 người trả lời
+  - Type/Status>Paid, Personal Account, Not Not Approved for use: 2 (25%)
+  - Type/Status>Free, Personal Account, Not Approved for use: 2 (25%)
+  - Type/Status>Free: 1 (13%)
+  - Type/Status>Free, Personal Account: 1 (13%)
+  - Type/Status>Free, Personal Account, Not Not Approved for use: 1 (13%)
+  - Type/Status>Paid, Company Account, Not Not Approved for use: 1 (13%)
+- **Purpose of AI Usage** — checkbox, 8 người trả lời
+  - Research: 4 (50%)
+  - Translation: 3 (38%)
+  - Data analysis: 3 (38%)
+  - Document drafting: 2 (25%)
+  - Design: 2 (25%)
+  - Take note, tracking task: 1 (13%)
+  - Coding assistance: 1 (13%)
+- **Do you use other Ai tools?** — radio, 8 người trả lời
+  - No: 5 (63%)
+  - Yes: 3 (38%)
+- **AI Tool Name** — radio, 3 người trả lời
+  - NotebookLM: 1 (33%)
+  - Notebooklm: 1 (33%)
+  - Gemini: 1 (33%)
+- **Type of AI Tools, Company Approval Status** — grid, 3 người trả lời
+  - Type/Status>Paid, Personal Account, Not Not Approved for use: 1 (33%)
+  - Type/Status>Free, Company Account, Not Not Approved for use: 1 (33%)
+  - Type/Status>Free, Personal Account, Not Approved for use: 1 (33%)
+- **Purpose of AI Usage** — radio, 3 người trả lời
+  - Document drafting, Design: 1 (33%)
+  - Research, Data analysis: 1 (33%)
+  - Design: 1 (33%)
+- **Do you use other Ai tools?** — radio, 3 người trả lời
+  - No: 2 (67%)
+  - Yes: 1 (33%)
+- **AI Tool Name** — radio, 1 người trả lời
+  - Gemini: 1 (100%)
+- **Type of AI Tools, Company Approval Status** — grid, 1 người trả lời
+  - Type/Status>Free, Company Account, Not Not Approved for use: 1 (100%)
+- **Purpose of AI Usage** — radio, 1 người trả lời
+  - Document drafting, Translation: 1 (100%)
+- **Do you use other Ai tools?** — radio, 1 người trả lời
+  - No: 1 (100%)
+- **Entering customer information** — radio, 19 người trả lời
+  - No: 14 (74%)
+  - Yes: 5 (26%)
+- **Entering personal information** — radio, 19 người trả lời
+  - No: 12 (63%)
+  - Yes: 7 (37%)
+- **Entering confidential information** — radio, 19 người trả lời
+  - No: 19 (100%)
+- **Entering NDA-covered information** — radio, 19 người trả lời
+  - No: 19 (100%)
+- **Entering source code** — radio, 19 người trả lời
+  - No: 19 (100%)
+- **Entering contract information** — radio, 19 người trả lời
+  - No: 19 (100%)
+- **Entering confidential company documents** — radio, 19 người trả lời
+  - No: 19 (100%)
+
+## KQ Khảo sát mũi khoan #1559L
+Dental · Mũi khoan (DIA-BURS) · 16 người trả lời · lần cuối 2026-08-24T08:21:00.797Z
+
+- **Câu 1. Trung bình mỗi tháng Quý bác sĩ thực hiện bao nhiêu ca nhổ răng khôn / răng ngầm?** — radio, 16 người trả lời
+  - Trên 30 ca: 10 (63%)
+  - 5 – 15 ca: 4 (25%)
+  - 16 – 30 ca: 2 (13%)
+- **Câu 2. Trong các ca đó, tỷ lệ ca phải chia cắt răng bằng mũi khoan chiếm khoảng bao nhiêu?** — radio, 16 người trả lời
+  - Trên 75%: 10 (63%)
+  - 51 – 75%: 4 (25%)
+  - 25 – 50%: 2 (13%)
+- **Câu 3. Quý bác sĩ đang sử dụng loại mũi khoan nào để chia cắt răng ngầm?** — checkbox, 16 người trả lời
+  - Mũi khoan phẫu thuật cán dài: 12 (75%)
+  - Mũi khoan carbide thông thường: 6 (38%)
+  - Mũi khoan kim cương: 5 (31%)
+  - Mũi Zekrya cán dài: 2 (13%)
+  - Mũi Zekrya cán dài, mani tf12: 1 (6%)
+  - Hp702 sswhite: 1 (6%)
+- **Câu 4. Mũi khoan Quý bác sĩ đang sử dụng là của hãng nào?** — radio, 16 người trả lời
+  - MANI: 5 (31%)
+  - MANI, Dentsply Sirona: 3 (19%)
+  - Dentsply Sirona: 2 (13%)
+  - MANI, Ss white: 1 (6%)
+  - MANI, Komet: 1 (6%)
+  - SsWhite: 1 (6%)
+  - MANI, Sswhite: 1 (6%)
+  - MANI, SS White dental: 1 (6%)
+  - Không rõ hãng sản xuất: 1 (6%)
+- **Câu 5. Quý bác sĩ sử dụng tay khoan nào khi chia cắt răng ngầm?** — checkbox, 16 người trả lời
+  - Tay khoan phẫu thuật thẳng: 11 (69%)
+  - Tay khoan nhanh: 7 (44%)
+  - Tay khoan khuỷu tăng tốc (dùng với Micromotor): 3 (19%)
+- **Câu 6. Khó khăn Quý bác sĩ gặp phải nhiều nhất khi chia cắt răng ngầm là gì?** — checkbox, 16 người trả lời
+  - Mũi khoan nhanh cùn, cắt chậm dần: 12 (75%)
+  - Mũi khoan bị gãy trong lúc thao tác: 8 (50%)
+  - Rung nhiều, khó kiểm soát đường cắt: 4 (25%)
+  - Vướng hoặc gây tổn thương mô mềm lân cận: 4 (25%)
+  - Thời gian thủ thuật kéo dài, bệnh nhân mệt: 2 (13%)
+- **Câu 7a. Tiêu chí quan trọng NHẤT (ưu tiên 1)** — radio, 16 người trả lời
+  - Hiệu năng cắt và tốc độ cắt: 7 (44%)
+  - Khả năng chống gãy của mũi khoan: 3 (19%)
+  - Kích thước và chiều dài làm việc phù hợp: 2 (13%)
+  - Giá thành: 2 (13%)
+  - Ít rung, thao tác êm cho bác sĩ và bệnh nhân: 2 (13%)
+- **Câu 7b. Tiêu chí quan trọng thứ HAI (ưu tiên 2)** — radio, 16 người trả lời
+  - Hiệu năng cắt và tốc độ cắt: 5 (31%)
+  - Kích thước và chiều dài làm việc phù hợp: 4 (25%)
+  - Độ bền — số ca sử dụng được trên một mũi: 3 (19%)
+  - Ít rung, thao tác êm cho bác sĩ và bệnh nhân: 2 (13%)
+  - Giá thành: 1 (6%)
+  - Khả năng chống gãy của mũi khoan: 1 (6%)
+- **Câu 7c. Tiêu chí quan trọng thứ BA (ưu tiên 3)** — radio, 16 người trả lời
+  - Khả năng chống gãy của mũi khoan: 5 (31%)
+  - Hiệu năng cắt và tốc độ cắt: 3 (19%)
+  - Độ bền — số ca sử dụng được trên một mũi: 3 (19%)
+  - Giá thành: 2 (13%)
+  - Kích thước và chiều dài làm việc phù hợp: 2 (13%)
+  - Ít rung, thao tác êm cho bác sĩ và bệnh nhân: 1 (6%)
+- **Câu 8. Quý bác sĩ đã sử dụng mũi khoan #1559L cho bao nhiêu ca chia cắt răng ngầm?** — radio, 16 người trả lời
+  - 1 – 2 ca: 9 (56%)
+  - 3 – 5 ca: 6 (38%)
+  - 6 – 10 ca: 1 (6%)
+- **Câu 9. Xin Quý bác sĩ đánh giá mũi khoan #1559L theo từng tiêu chí sau** — grid, 16 người trả lời
+  - Hiệu năng cắt (tốc độ, độ dứt >Tốt: 9 (56%)
+  - Cảm nhận về độ bền, khả năng c>Tốt: 9 (56%)
+  - Mức độ giảm rung khi thao tác>Tốt: 8 (50%)
+  - Khả năng kiểm soát, hạn chế ch>Tốt: 8 (50%)
+  - Hiệu năng cắt (tốc độ, độ dứt >Rất tốt: 6 (38%)
+  - Mức độ giảm rung khi thao tác>Bình thường: 5 (31%)
+  - Cảm nhận về độ bền, khả năng c>Rất tốt: 5 (31%)
+  - Khả năng kiểm soát, hạn chế ch>Bình thường: 4 (25%)
+  - Mức độ giảm rung khi thao tác>Rất tốt: 3 (19%)
+  - Khả năng kiểm soát, hạn chế ch>Rất tốt: 3 (19%)
+  - Cảm nhận về độ bền, khả năng c>Bình thường: 2 (13%)
+  - Khả năng kiểm soát, hạn chế ch>Chưa tốt: 1 (6%)
+  - Hiệu năng cắt (tốc độ, độ dứt >Bình thường: 1 (6%)
+- **Câu 10. Trong quá trình dùng thử, Quý bác sĩ có gặp tình huống gãy hoặc biến dạng mũi khoa** — radio, 16 người trả lời
+  - Không: 14 (88%)
+  - Có: 2 (13%)
+- **Câu 10a. Nếu có, xin cho biết số lần và mô tả bối cảnh xảy ra** — radio, 3 người trả lời
+  - không: 1 (33%)
+  - Không: 1 (33%)
+  - 2. Mũi cũ, cùn: 1 (33%)
+- **Câu 11. So với mũi khoan Quý bác sĩ đang sử dụng, đánh giá tổng thể về #1559L** — radio, 16 người trả lời
+  - Tốt hơn một chút: 6 (38%)
+  - Tốt hơn rõ rệt: 4 (25%)
+  - Tương đương: 3 (19%)
+  - Chưa đủ số ca để so sánh: 2 (13%)
+  - Kém hơn: 1 (6%)
+- **Câu 11a. Nếu chọn "Kém hơn", vui lòng nêu lý do** — radio, 2 người trả lời
+  - Độ dài không đủ để thao tác, kích thước mũi hơi lớn: 1 (50%)
+  - không: 1 (50%)
+- **Câu 12. Quý bác sĩ mong muốn điều gì tiếp theo đối với sản phẩm này?** — checkbox, 16 người trả lời
+  - Dùng thử thêm trên số ca lớn hơn: 12 (75%)
+  - Mong muốn có thêm kích thước hoặc chiều dài khác: 9 (56%)
+  - Nhận báo giá và quy cách đóng gói: 8 (50%)
+  - Cần thêm tài liệu kỹ thuật / hướng dẫn sử dụng: 6 (38%)
+  - Chưa có nhu cầu tại thời điểm này: 2 (13%)
+- **Câu 13. Quý bác sĩ có mong muốn hoặc đề xuất gì để cải tiến mũi khoan chia cắt răng ngầm h** — text, 6 người trả lời
+  - Độ dài cần dài hơn, kích thước nhỏ hơn 1.5, hoặc nhiều size: 1 (17%)
+  - không: 1 (17%)
+  - Bền: 1 (17%)
+  - Cắt nhanh , bền, ít rung lắc khi sử dụng.: 1 (17%)
+  - Không có ý kiến: 1 (17%)
+  - Có chiều dài ngắn hơn hổ trợ cho các trường hợp há miệng hạn chế.: 1 (17%)
+- **Nguồn** — radio, 11 người trả lời
+  - Việt: 5 (45%)
+  - Thương: 3 (27%)
+  - Phượng: 3 (27%)
+
+## Khảo sát Nội bộ: Nhu cầu thị trường Carbide Burs (Finishing / HP / Debonding)
+Dental · Mũi khoan (DIA-BURS) · 9 người trả lời
+
+- **Người thực hiện (Sales/Đại lý)** — text, 9 người trả lời
+  - Thuong: 2 (22%)
+  - Giang: 1 (11%)
+  - Việt: 1 (11%)
+  - Vĩnh: 1 (11%)
+  - Phượng: 1 (11%)
+  - Đại lý Hoàn Mỹ: 1 (11%)
+  - NPP Việt Thái: 1 (11%)
+  - NPP Meci: 1 (11%)
+- **Đối tượng được khảo sát** — radio, 2 người trả lời
+  - KOL Trần Thị Ngọc Trang: 1 (50%)
+  - KOL Kiều Quốc Thoại: 1 (50%)
+- **Q3: Nhu cầu về mũi khoan hoàn tất (Finishing) (1-5)** — scale, 8 người trả lời
+  - 5: 4 (50%)
+  - 3: 2 (25%)
+  - 4: 2 (25%)
+- **Q4: Lý do cho mức độ đánh giá trên?** — text, 8 người trả lời
+  - Thường xuyên làm phục hình: 1 (13%)
+  - Làm phục hình,lâm sàng hàng ngày.: 1 (13%)
+  - Phục hình, mài cùi: 1 (13%)
+  - Mài cùi: 1 (13%)
+  - Bán nhiều, đánh bóng, Phục hình, mài cùi: 1 (13%)
+  - Làm nhiều phục hình: 1 (13%)
+  - Làm phục hình, tháo attach: 1 (13%)
+  - Chữa răng, trám dùng nhiều: 1 (13%)
+- **Q5: Mã sản phẩm khuyên dùng hiện tại? (VD: Dia-bur TR-13EF...)** — text, 8 người trả lời
+  - Dia-bur TR-13EF, Dia-bur SR-25EF: 1 (13%)
+  - Dia-bur TR-25EF,EX-40EF: 1 (13%)
+  - Dia-bur TR 26EF: 1 (13%)
+  - Dia-bur CE 16F, FO 100F: 1 (13%)
+  - Dia-bur TR26F , Pro3F (bán nhiều)..: 1 (13%)
+  - Dia-bur TR 13EF, TR12EF: 1 (13%)
+  - tungsten ngọn lửa, trụ, 1.5 mm endo z: 1 (13%)
+  - Ưu tiên dùng dia-burs vàng . BS Thoại nhận xét nếu dũng carbide thì it: 1 (13%)
+- **Q6: Phản hồi thị trường & Bác sĩ (Pain points: độ sắc, độ mịn, thời gian...)?** — text, 8 người trả lời
+  - Chưa thấy phàn nàn gì: 2 (25%)
+  - Phần lớn bác sỹ phàn nàn về quy trình tốn thời gian: 1 (13%)
+  - Độ mịn chưa cao,tốn thời gian: 1 (13%)
+  - Tốn thời gian: 1 (13%)
+  - Xài một lần nên không thấy phàn nàn: 1 (13%)
+  - dễ gây ê cho bệnh nhân khi chạm ngà: 1 (13%)
+  - Không có phàn nàn gì: 1 (13%)
+- **Q7: Đối thủ cạnh tranh chính & Tên sản phẩm?** — text, 8 người trả lời
+  - Komet: 2 (25%)
+  - Strauss & Co , Komet , Mr Bur , M&M (Con Ong): 1 (13%)
+  - Không rành vì bán mỗi Mani: 1 (13%)
+  - Trung quốc: 1 (13%)
+  - Dentsply: 1 (13%)
+  - NTI- láng mịn, thời gian thao tác ổn (shape k đa dạng): 1 (13%)
+  - Dũng diaburs MANI, NTI: 1 (13%)
+- **Q8: Đề xuất mã sản phẩm/hình dáng mới?** — text, 8 người trả lời
+  - Không có thông tin: 1 (13%)
+  - Chưa có thông tin: 1 (13%)
+  - chưa thấy đề xuất mới từ BS: 1 (13%)
+  - Không. Đã đáp ứng đủ khu cầu: 1 (13%)
+  - chưa có: 1 (13%)
+  - Không: 1 (13%)
+  - ngọn lửa, trụ đầu trong, đg kính 1.5 trở lên, mũi búp lửa dài: 1 (13%)
+  - Diaburs Mã EF hình ngọn lừa: 1 (13%)
+- **Q9: Mức độ nhu cầu HP Shank Burs (1-5)** — scale, 8 người trả lời
+  - 5: 4 (50%)
+  - 2: 2 (25%)
+  - 1: 1 (13%)
+  - 3: 1 (13%)
+- **Q10: Lĩnh vực lâm sàng có nhu cầu cao nhất? (Phẫu thuật, Phục hình, Chỉnh nha...)** — text, 7 người trả lời
+  - Phục hình, phẫu thuật: 2 (29%)
+  - Phục hình: 1 (14%)
+  - Phẫu Thuật: 1 (14%)
+  - Mài cùi, phục hình, đánh bóng: 1 (14%)
+  - mài cùi, phục hình, đánh bóng: 1 (14%)
+  - Răng sâu lớn phía sau.mài cũi: 1 (14%)
+- **Q11: Chất liệu có nhu cầu cao nhất? (Carbide, Thép, Kim cương...)** — radio, 8 người trả lời
+  - Carbide: 6 (75%)
+  - THÉP, kim cương: 1 (13%)
+  - Thép kim cương mài cùi: 1 (13%)
+- **Q12: Ứng dụng phổ biến nhất?** — text, 8 người trả lời
+  - Phục hình: 4 (50%)
+  - Phục hình mão cầu: 1 (13%)
+  - Cắt Xương: 1 (13%)
+  - Mài cùi: 1 (13%)
+  - Phục hình, mài cùi: 1 (13%)
+- **Q13: Quy trình điều trị có nhu cầu cao nhất?** — text, 8 người trả lời
+  - Mài cùi: 4 (50%)
+  - mài đường hoàn tất: 1 (13%)
+  - Mở Xương: 1 (13%)
+  - mài men, mài cùi: 1 (13%)
+  - Phục hình: 1 (13%)
+- **Q14: Vật liệu thường cắt nhất? (Răng, Xương, Kim loại, Nhựa...)** — radio, 8 người trả lời
+  - Răng: 4 (50%)
+  - Xương, Răng: 2 (25%)
+  - Răng xương: 1 (13%)
+  - Nhựa, xương: 1 (13%)
+- **Q15: Hãng sản xuất về HP Shank?** — text, 8 người trả lời
+  - Dentsply: 4 (50%)
+  - SS White: 1 (13%)
+  - Densply, SS White, Komet: 1 (13%)
+  - SS White, Densply: 1 (13%)
+  - Không biết: 1 (13%)
+- **Q16: Số lượng sử dụng / năm (Ước tính)** — text, 8 người trả lời
+  - 100 mũi/ năm mũi kim cương/ 3 năm chưa hết mũi carbide cắt xương - 10 : 2 (25%)
+  - 1000 mũi cho 100 phòng khám: 1 (13%)
+  - 500 mũi cho 100 phòng khám: 1 (13%)
+  - 200 mũi cho 15 phòng: 1 (13%)
+  - 2000 mũi cho 20 phòng: 1 (13%)
+  - rất ít: 1 (13%)
+  - 1200 mũi cho 18 phòng: 1 (13%)
+- **Q17: Mức độ nhu cầu mũi khoan tháo mắc cài/keo (Debonding) (1-5)** — text, 8 người trả lời
+  - không biết: 3 (38%)
+  - 5: 2 (25%)
+  - 1: 1 (13%)
+  - 3: 1 (13%)
+  - 4: 1 (13%)
+- **Q18: Có khả thi bán dòng mới (Cân bằng hiệu suất cắt & bảo vệ men răng) không? (Có/Không)** — text, 8 người trả lời
+  - Không: 3 (38%)
+  - Có: 2 (25%)
+  - có: 1 (13%)
+  - có lẽ không: 1 (13%)
+  - có - muốn bảo vệ men răng nhiều hơn: 1 (13%)
+- **Q19: Số lượng sử dụng / năm (Ước tính)** — text, 8 người trả lời
+  - không biết: 3 (38%)
+  - 1000 mũi cho 100 phòng khám: 1 (13%)
+  - 500 mũi cho 100 phòng khám: 1 (13%)
+  - 500 mũi cho 50 phòng: 1 (13%)
+  - 5 mũi/ tháng: 1 (13%)
+  - 10 mũi/ tháng: 1 (13%)
+
+## Khảo sát mũi khoan CAD/CAM
+Dental · Mũi khoan (DIA-BURS) · 200 người trả lời
+
+- **STT** — scale, 9 người trả lời
+  - 1: 1 (11%)
+  - 2: 1 (11%)
+  - 3: 1 (11%)
+  - 4: 1 (11%)
+  - 5: 1 (11%)
+  - 6: 1 (11%)
+  - 7: 1 (11%)
+  - 8: 1 (11%)
+  - 9: 1 (11%)
+- **Câu 2: Phòng khám / Bệnh viện** — text, 8 người trả lời
+  - Nha khoa A&T: 2 (25%)
+  - Nha Khoa Bảo Việt: 1 (13%)
+  - Nha khoa Việt Đức: 1 (13%)
+  - Bệnh viện Đại Học Y Dược Tp HCM: 1 (13%)
+  - Nha khoa Hoàn Mỹ: 1 (13%)
+  - Nha khoa Dr Hùng: 1 (13%)
+  - Nha khoa Thùy: 1 (13%)
+- **Câu 3: Chuyên ngành lâm sàng** — radio, 9 người trả lời
+  - Phục hình răng: 5 (56%)
+  - Nha khoa phục hồi: 2 (22%)
+  - Nha khoa tổng quát: 2 (22%)
+- **Câu 3: Chuyên ngành – Khác** — radio, 5 người trả lời
+  - Nha khoa phục hồi: 2 (40%)
+  - Nha khoa tổng quát: 2 (40%)
+  - Implant: 1 (20%)
+- **Câu 4: Kinh nghiệm lâm sàng** — radio, 9 người trả lời
+  - 11 – 20 năm: 7 (78%)
+  - 5 – 10 năm: 2 (22%)
+- **Câu 5: Số ca CAD/CAM / tháng** — radio, 9 người trả lời
+  - 6 – 10 ca/tháng: 5 (56%)
+  - 21 – 30 ca/tháng: 3 (33%)
+  - 31 ca trở lên: 1 (11%)
+- **Câu 6: Tỉ lệ Inlay/Onlay** — scale, 9 người trả lời
+  - 3: 4 (44%)
+  - 2: 3 (33%)
+  - 1: 1 (11%)
+  - 5: 1 (11%)
+- **Câu 6: Tỉ lệ Crown** — scale, 9 người trả lời
+  - 7: 4 (44%)
+  - 8: 3 (33%)
+  - 5: 1 (11%)
+  - 9: 1 (11%)
+- **Câu 7: Zirconia** — radio, 200 người trả lời
+  - false: 191 (96%)
+  - true: 9 (5%)
+- **Câu 7: Nhựa composite lai** — radio, 200 người trả lời
+  - false: 199 (100%)
+  - true: 1 (1%)
+- **Câu 7: Sứ thủy tinh** — radio, 200 người trả lời
+  - false: 192 (96%)
+  - true: 8 (4%)
+- **Câu 8: Nhà sản xuất mũi khoan** — radio, 9 người trả lời
+  - Mani: 7 (78%)
+  - Komet: 1 (11%)
+  - Mani, Komet: 1 (11%)
+- **Câu 9: Hình dạng mũi khoan (STT)** — text, 9 người trả lời
+  - 1.Mũi Round - end Taper 2.Mũi Round 3.Mũi Egg 4.Mũi Needle tapper: 1 (11%)
+  - 1.Mũi Flat end wheel 2.Mũi Round 3.Mũi Egg 4.Mũi Needle tapper 5.Mũi R: 1 (11%)
+  - 1,4,5,7,10,11: 1 (11%)
+  - 1,3,4,5,8,9,11,12: 1 (11%)
+  - Tất cả: 1 (11%)
+  - 2,3,4,5,7,8,11: 1 (11%)
+  - 2,3,4,6,7,8,9,11,12: 1 (11%)
+  - 2,3,4,6,,7,8,11,12: 1 (11%)
+  - 3,4,7,8: 1 (11%)
+- **Câu 10: Mục đích sử dụng cụ thể** — radio, 2 người trả lời
+  - Sửa soạn cho mặt nhai và thành trục mão răng: 1 (50%)
+  - Sửa soạn xoang cho răng hàm nhỏ, sửa soạn thành trục cho mão răng: 1 (50%)
+- **Câu 11: Hiệu suất cắt tốt** — radio, 200 người trả lời
+  - false: 191 (96%)
+  - true: 9 (5%)
+- **Câu 11: Dễ kiểm soát** — radio, 200 người trả lời
+  - false: 194 (97%)
+  - true: 6 (3%)
+- **Câu 11: Hình dạng phù hợp** — radio, 200 người trả lời
+  - false: 191 (96%)
+  - true: 9 (5%)
+- **Câu 11: Độ bền cao** — radio, 200 người trả lời
+  - false: 195 (98%)
+  - true: 5 (3%)
+- **Câu 11: Bề mặt hoàn thiện tốt** — radio, 200 người trả lời
+  - false: 196 (98%)
+  - true: 4 (2%)
+- **Câu 11: Thói quen / Đã quen** — radio, 200 người trả lời
+  - false: 193 (97%)
+  - true: 7 (4%)
+- **Câu 11: Được giới thiệu** — radio, 200 người trả lời
+  - false: 198 (99%)
+  - true: 2 (1%)
+- **Câu 12: Có gặp vấn đề không?** — radio, 9 người trả lời
+  - KHÔNG (Hài lòng): 6 (67%)
+  - CÓ (Không hài lòng): 3 (33%)
+- **Câu 13: Sửa soạn xoang (Inlay/Onlay)** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 13: Sửa soạn cùi mão răng (Crown)** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 13: Cả hai** — radio, 200 người trả lời
+  - false: 196 (98%)
+  - true: 4 (2%)
+- **Câu 14: Mở mặt bên** — radio, 200 người trả lời
+  - false: 197 (99%)
+  - true: 3 (2%)
+- **Câu 14: Sửa soạn xoang** — radio, 200 người trả lời
+  - false: 199 (100%)
+  - true: 1 (1%)
+- **Câu 14: Sửa soạn hộp** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 14: Bo tròn góc đường trong** — radio, 200 người trả lời
+  - false: 196 (98%)
+  - true: 4 (2%)
+- **Câu 14: Sửa soạn Đường hoàn tất** — radio, 200 người trả lời
+  - false: 198 (99%)
+  - true: 2 (1%)
+- **Câu 14: Tạo rãnh** — radio, 200 người trả lời
+  - false: 198 (99%)
+  - true: 2 (1%)
+- **Câu 14: Thành trục** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 14: Mài giảm mặt nhai** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 14: Mặt lưỡi** — radio, 200 người trả lời
+  - false: 199 (100%)
+  - true: 1 (1%)
+- **Câu 15: Khó hoàn thiện bề mặt** — radio, 200 người trả lời
+  - false: 197 (99%)
+  - true: 3 (2%)
+- **Câu 15: Khó đạt mài giảm đủ** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 15: Khó kiểm soát mài giảm** — radio, 200 người trả lời
+  - false: 197 (99%)
+  - true: 3 (2%)
+- **Câu 15: Khó thao tác trong miệng** — radio, 200 người trả lời
+  - false: 198 (99%)
+  - true: 2 (1%)
+- **Câu 15: Không có vấn đề** — radio, 200 người trả lời
+  - false: 197 (99%)
+  - true: 3 (2%)
+- **Câu 15: Tất cả vấn đề trên** — radio, 200 người trả lời
+  - false: 200 (100%)
+- **Câu 16: Bề mặt bắt đầu sửa soạn** — radio, 9 người trả lời
+  - Mặt nhai (Occlusal surface): 6 (67%)
+  - Thành trục (Axial wall): 3 (33%)
+- **Câu 17: Hình dạng sàn xoang** — radio, 9 người trả lời
+  - Sàn hình chữ U mịn: 6 (67%)
+  - Sàn phẳng với góc đường bo tròn: 3 (33%)
+- **Câu 18: Góc thành xoang (độ)** — scale, 9 người trả lời
+  - 5: 5 (56%)
+  - 6: 3 (33%)
+  - 7: 1 (11%)
+
+## Khao Sat Glaucoma
+Surgical · Móc mở vùng bè · 25 người trả lời
+
+- **STT** — text, 25 người trả lời
+  - 1: 1 (4%)
+  - 2: 1 (4%)
+  - 3: 1 (4%)
+  - 4: 1 (4%)
+  - 5: 1 (4%)
+  - 6: 1 (4%)
+  - 7: 1 (4%)
+  - 8: 1 (4%)
+  - 9: 1 (4%)
+  - 10: 1 (4%)
+  - 11: 1 (4%)
+  - 12: 1 (4%)
+- **PIC** — radio, 9 người trả lời
+  - Hà: 5 (56%)
+  - Khang: 4 (44%)
+- **Chuyên môn sâu (Phaco, Glaucoma, General...)** — radio, 9 người trả lời
+  - Phaco: 5 (56%)
+  - Glaucoma: 3 (33%)
+  - General: 1 (11%)
+- **Lượng bệnh nhân Glaucoma khám/tháng** — radio, 9 người trả lời
+  - < 50: 5 (56%)
+  - 100 - 200: 2 (22%)
+  - 50 - 100: 2 (22%)
+- **Tỷ lệ Glaucoma góc đóng (PACG) ước tính (%)** — scale, 9 người trả lời
+  - 30: 6 (67%)
+  - 40: 2 (22%)
+  - 60: 1 (11%)
+- **Tỷ lệ Glaucoma nhãn áp bình thường (NTG) (%)** — scale, 9 người trả lời
+  - 25: 3 (33%)
+  - 30: 3 (33%)
+  - 10: 1 (11%)
+  - 15: 1 (11%)
+  - 20: 1 (11%)
+- **Tỷ lệ bệnh nhân Glaucoma có kèm Đục thủy tinh thể** — radio, 9 người trả lời
+  - 50% - 70%: 6 (67%)
+  - 30% - 50%: 3 (33%)
+- **Giai đoạn bệnh thường chỉ định phẫu thuật** — radio, 9 người trả lời
+  - Giai đoạn Trung bình: 7 (78%)
+  - Giai đoạn Sớm: 2 (22%)
+- **Động lực chính chuyển từ Nội khoa sang MIGS** — radio, 9 người trả lời
+  - Nhãn áp đích chưa đạt: 4 (44%)
+  - Bảo tồn kết mạc: 2 (22%)
+  - Muốn giảm số lượng thuốc (QOL): 2 (22%)
+  - BN không tuân thủ/tác dụng phụ của thuốc, Nhãn áp đích chưa đạt, Muốn : 1 (11%)
+- **Chiến lược ưu tiên: Phaco + Glaucoma (nhẹ/tb)** — radio, 9 người trả lời
+  - Chỉ mổ Phaco đơn thuần: 7 (78%)
+  - Phaco + Cắt bè kinh điển (Trabeculectomy): 2 (22%)
+- **Đã từng dùng dao/hook cắt bè ab interno chưa?** — radio, 9 người trả lời
+  - Đã/Đang sử dụng: 6 (67%)
+  - Chưa từng sử dụng: 3 (33%)
+- **Hạn chế lớn nhất của dụng cụ hiện tại đang dùng** — radio, 9 người trả lời
+  - Chi phí quá cao: 4 (44%)
+  - Đầu dao quá sắc/nhọn (Kém an toàn): 3 (33%)
+  - Đường rạch quá nhỏ (Kém hiệu quả): 1 (11%)
+  - Không có hạn chế đáng kể: 1 (11%)
+- **Ưu tiên dạng đóng gói (Disposable/Reusable)** — radio, 9 người trả lời
+  - Dùng 1 lần (Disposable): 8 (89%)
+  - Tái sử dụng (Reusable): 1 (11%)
+- **Mức chi phí vật tư chấp nhận được (VNĐ)** — radio, 9 người trả lời
+  - < 2 triệu: 7 (78%)
+  - 2 - 4 triệu: 2 (22%)
+- **Yếu tố quyết định sử dụng MANI Hook** — radio, 9 người trả lời
+  - Bằng chứng lâm sàng (An toàn/Hiệu quả): 3 (33%)
+  - Uy tín thương hiệu (Japan): 3 (33%)
+  - Được dùng thử (Demo): 2 (22%)
+  - Giá thành cạnh tranh: 1 (11%)
+
+## [MANI] KHẢO SÁT GUTTA PERCHA
+Dental · Chung · 3 người trả lời · lần cuối 2025-10-07T03:36:43.431Z
+
+- **Phòng khám / Bệnh viện** — radio, 3 người trả lời
+  - Nha khoa Hoa Sứ: 1 (33%)
+  - Nha Khoa Dr. Phong Aki: 1 (33%)
+  - Nikkori dental clinic: 1 (33%)
+- **Chuyên môn** — radio, 3 người trả lời
+  - Bác sĩ: 2 (67%)
+  - Tiến sĩ, Bác sĩ RHM: 1 (33%)
+- **Kinh nghiệm** — radio, 3 người trả lời
+  - > 5 năm: 3 (100%)
+- **Số ca điều trị nội nha / tháng** — radio, 3 người trả lời
+  - > 20 ca: 2 (67%)
+  - 10-20 ca: 1 (33%)
+- **Kỹ thuật trám bít ống tủy bác sĩ thường sử dụng là gì ?** — radio, 3 người trả lời
+  - Kỹ thuật single-cone: 2 (67%)
+  - Nén dọc (nhồi dọc): 1 (33%)
+- **Vật liệu bác sĩ thường sử dụng cho trám bít ống tủy** — radio, 3 người trả lời
+  - Bioceramic sealer + gutta percha: 1 (33%)
+  - Sealer có thành phần MTA: 1 (33%)
+  - Cone đúc, bioceramic: 1 (33%)
+- **Quý bác sĩ có gặp vấn đề liên quan đến trám bít ống tủy khi sử dụng JIZAI không?** — radio, 3 người trả lời
+  - Không: 2 (67%)
+  - Có: 1 (33%)
+- **Nếu có vấn đề liên quan đến trám bít ống tủy khi sử dụng JIZAI, bác sĩ vui lòng mô tả kĩ h** — radio, 3 người trả lời
+  - False tug-back: 1 (33%)
+  - Không: 1 (33%)
+  - Không có: 1 (33%)
+- **Trong đánh giá này, Quý bác sĩ đã sử dụng loại mẫu nào?** — radio, 3 người trả lời
+  - Răng thật: 2 (67%)
+  - Block nhựa: 1 (33%)
+- **Quý bác sĩ đánh giá thế nào khi sử dụng côn Gutta – percha mẫu cho JIZAI ?** — radio, 3 người trả lời
+  - Chấp nhận được nhưng có một số băn khoăn: 2 (67%)
+  - Không có vấn đề: 1 (33%)
+- **Nếu bác sĩ không chấp nhận khi sử dụng côn Gutta,  bác sĩ vui lòng mô tả kĩ hơn?** — radio, 3 người trả lời
+  - Sai concept về tugback khi sd cone: 1 (33%)
+  - Lo lắng về độ bền của cone ve tay: 1 (33%)
+  - Không có vấn đề: 1 (33%)
+- **Quý bác sĩ xác định côn gutta-percha vừa khít (fitting) hoặc không vừa (not fitting) như t** — radio, 3 người trả lời
+  - Vừa. Nhưng là false tugback, vì nếu dùng phương pháp lèn nóng sẽ đẩy c: 1 (33%)
+  - Vừa khít: 1 (33%)
+  - Vừa: 1 (33%)
+- **Quý bác sĩ xác nhận độ khít của cone Gutta bằng công cụ nào ? 
+ (Vui lòng chọn tất cả phươ** — radio, 3 người trả lời
+  - Chụp X-quang răng, Đánh giá bằng cảm giác tay: 1 (33%)
+  - Đánh giá bằng cảm giác tay: 1 (33%)
+  - Quan sát trực tiếp độ sâu trong lần thử côn.., Chụp X-quang răng, Đánh: 1 (33%)
+
+## Khảo sát thị trường _ Mũi khoan Carbide Burs cán CA (cho tay khoan chậm)
+Dental · Mũi khoan (DIA-BURS) · 27 người trả lời
+
+- **Các loại tay khoan** — text, 4 người trả lời
+  - I.Tay khoan tua-bin khí nén (Air Turbine) có tốc độ cao nhưng lực cắt : 1 (25%)
+  - PMTC :Professional Mechanical Tooth Cleaning : Làm sạch răng bằng dụng: 1 (25%)
+  - Các loại cán mũi khoan (BUR SHANK): 1 (25%)
+  - Mũi khoan cán CA Shank (2.35mm) chỉ dùng cho tay khoan động cơ điện, M: 1 (25%)
+
+## Khảo sát thị trường _ Mũi khoan phẫu thuật mini
+Dental · Mũi khoan (DIA-BURS) · 17 người trả lời
+
+- **New Project** — text, 17 người trả lời
+  - 【EN】サージカルバー品番追加_製品説明資料.pdf: 1 (6%)
+  - I.ỨNG DỤNG: 1 (6%)
+  - ĐIỀU TRỊ SÂU RĂNG: 1 (6%)
+  - LOẠI BỎ TRỤ KIM LOẠI (Trong đtri tủy lại): 1 (6%)
+  - TẠO HÌNH CHI TIẾT VÙNG CỔ RĂNG: 1 (6%)
+  - TÌM ỐNG TỦY MB@: 1 (6%)
+  - II.TIÊU CHÍ THIẾT KẾ: 1 (6%)
+  - DỄ QUAN SÁT: 1 (6%)
+  - AN TOÀN: 1 (6%)
+  - HIỆU SUẤT CẮT: 1 (6%)
+  - III.DANH MỤC SẢN PHẨM HIỆN NAY: 1 (6%)
+  - FG : Loại mũi phẫu thuật đầu tròn đang sử dụng với tay khoan nhanh: 1 (6%)
+
+## Khảo sát khách hàng  hàng Lab
+Dental · Vật liệu MMG · 5 người trả lời
+
+- **Hãng sx** — radio, 5 người trả lời
+  - Shofu: 3 (60%)
+  - -Sofu -Bredent: 1 (20%)
+  - GC Shofu: 1 (20%)
+- **Tên sản phẩm** — text, 5 người trả lời
+  - -Ceramage Gum L -Ceramage F-Gum -M4 Lila: 1 (20%)
+  - Beautifill II G Ceramage Gum: 1 (20%)
+  - Ceramage các loại: 1 (20%)
+  - -Không rõ loại nào -Ceramage Gum L -Ceramage F-Gum: 1 (20%)
+  - Beautifill F: 1 (20%)
+- **Đóng gói (Khối lượng / thể tích)** — text, 5 người trả lời
+  - - Tuýp đặc 2.5g - Tuýp Lỏng 2ml: 2 (40%)
+  - -Tuýp đặc 4.6g (2,6ml) -Tuýp lỏng 2ml -Tuýp đặc 5g: 1 (20%)
+  - -Tuýp đặc 4.6g (2,6ml) -Tuýp lỏng 2ml: 1 (20%)
+  - -Tuýp lỏng 2ml: 1 (20%)
+- **Số lượng sử dụng/ tháng** — text, 4 người trả lời
+  - Cả đặc và lỏng khoảng 15 tuýp trên tháng: 1 (25%)
+  - Khoảng 10 Tuýp/tháng: 1 (25%)
+  - Khoảng 8 tuýp tùy tháng: 1 (25%)
+  - Shofu 5-8 tuýp/tháng: 1 (25%)
+- **Hãng sx** — radio, 1 người trả lời
+  - -Yamakin -Sofu: 1 (100%)
+- **Tên sản phẩm** — radio, 1 người trả lời
+  - Luna-Wing ivo (invisible opaque) 2.3ml (3.8-4g) giá 651k -Universal Op: 1 (100%)
+- **Số lượng sử dụng/ tháng** — radio, 1 người trả lời
+  - Tất cả các hãng khoảng 5 tuýp/tháng: 1 (100%)
+- **Hãng sx** — radio, 2 người trả lời
+  - GC: 1 (50%)
+  - Shofu: 1 (50%)
+- **Tên sản phẩm** — radio, 3 người trả lời
+  - LITE ART 1ML MAGENTA: 2 (67%)
+  - OOPTIGLAZE bộ gồm 17 màu ,một bảng màu,một cọ phẳng,một cọ tròn và một: 1 (33%)
+- **Giá** — radio, 3 người trả lời
+  - 490000: 2 (67%)
+  - Không nhớ giá mua: 1 (33%)
+- **Màu hay dùng** — radio, 1 người trả lời
+  - Cam,hồng,đỏ,trắng và A+: 1 (100%)
+- **Số lượng sử dụng/ tháng** — radio, 2 người trả lời
+  - Không rõ: 1 (50%)
+  - 3 tuýp/tháng: 1 (50%)
+- **Lượng Com sử dụng / hàm** — radio, 1 người trả lời
+  - 5 tuýp com nướu hồng/tháng: 1 (100%)
+- **Số lượng/ tháng** — radio, 1 người trả lời
+  - 3-5 hàm/tháng: 1 (100%)
+- **Giá thành phẩm** — radio, 1 người trả lời
+  - khung Peek/Biohpp cad/cam mão sứ 35tr khung Peek/Biohpp cad/cam mão br: 1 (100%)
+- **Lượng Com sử dụng / hàm** — radio, 1 người trả lời
+  - 10 tuýp com nướu hồng/tháng: 1 (100%)
+- **Số lượng/ tháng** — radio, 1 người trả lời
+  - 7-10 hàm/tháng: 1 (100%)
+- **Giá thành phẩm** — radio, 1 người trả lời
+  - 18-23tr cho khung chrome cobalt tùy mão kim loại hay mão sứ khung kim : 1 (100%)
+- **Lượng Com sử dụng / hàm** — radio, 1 người trả lời
+  - không dùng composite nướu hồng đắp mà nướng bóng tem màu nướu sứ luôn.: 1 (100%)
+- **Giá thành phẩm** — radio, 1 người trả lời
+  - nguyên khối full zico nướu và răng 30tr: 1 (100%)
+
+## JIZAI survey
+Dental · Trâm nội nha (JIZAI) · 40 người trả lời
+
+- **Question** — text, 7 người trả lời
+  - What product do you use for root canal enlargement usually?: 1 (14%)
+  - Q1: Is it possible to have a problem with a long shank?: 1 (14%)
+  - Q2: Is it difficult to tell the difference between 25 .04/ 25 .06?: 1 (14%)
+  - Q3: Which one is easy to distinguish?: 1 (14%)
+  - Q4: Is jizai's orifice opener difficult to use?: 1 (14%)
+  - Q5: If you don't use it, what do you use?: 1 (14%)
+  - Q6: Quý bác sỹ có nhận xét nào khác về Trâm máy JIZAI không?: 1 (14%)
+- **Answer** — text, 40 người trả lời
+  - No problem: 2 (5%)
+  - Jizai: 1 (3%)
+  - Protaper (Dentsply): 1 (3%)
+  - FKG: 1 (3%)
+  - Reciproc: 1 (3%)
+  - China Brand: 1 (3%)
+  - Others: 1 (3%)
+  - Obstructs vision: 1 (3%)
+  - Difficult to operate: 1 (3%)
+  - Not convenient when removing from the endo motor: 1 (3%)
+  - Generally does not obstruct except in cases with limited mouth opening: 1 (3%)
+  - Easy to confuse during use: 1 (3%)
+- **Count 
+ (Total 55 doctor voted)** — text, 40 người trả lời
+  - 1: 11 (28%)
+  - 4: 4 (10%)
+  - 13: 4 (10%)
+  - 2: 3 (8%)
+  - 3: 2 (5%)
+  - 6: 2 (5%)
+  - 8: 2 (5%)
+  - 9: 2 (5%)
+  - 5: 1 (3%)
+  - 16: 1 (3%)
+  - 17: 1 (3%)
+  - 20: 1 (3%)
+- **%** — text, 40 người trả lời
+  - 0.01818181818181818: 11 (28%)
+  - 0.23636363636363636: 4 (10%)
+  - 0.07272727272727272: 4 (10%)
+  - 0.03636363636363636: 3 (8%)
+  - 0.16363636363636364: 2 (5%)
+  - 0.05454545454545454: 2 (5%)
+  - 0.10909090909090909: 2 (5%)
+  - 0.14545454545454545: 2 (5%)
+  - 0.41818181818181815: 1 (3%)
+  - 0.7272727272727273: 1 (3%)
+  - 0.6727272727272727: 1 (3%)
+  - 0.43636363636363634: 1 (3%)
+
+## GPs Compatibility Survey
+Dental · Chung · 10 người trả lời
+
+- **Sales** — radio, 9 người trả lời
+  - Việt: 6 (67%)
+  - Hoàng: 3 (33%)
+- **Doctor** — text, 9 người trả lời
+  - Lê Thanh Cúc: 1 (11%)
+  - Nguyễn Thị Bích Ngọc: 1 (11%)
+  - Nguyễn Tuấn Anh: 1 (11%)
+  - Mrs Ánh: 1 (11%)
+  - Mrs Hà: 1 (11%)
+  - Mr Phước: 1 (11%)
+  - Lý Minh Hoàng: 1 (11%)
+  - Nguyễn Thị Tâm Duyên: 1 (11%)
+  - Nguyễn Hữu Tài: 1 (11%)
+- **Phone** — text, 9 người trả lời
+  - 0389653672: 1 (11%)
+  - 0961124103: 1 (11%)
+  - 0963189257: 1 (11%)
+  - 0947500531: 1 (11%)
+  - 0844331718: 1 (11%)
+  - 0987924070: 1 (11%)
+  - 0353894745: 1 (11%)
+  - 0382812504: 1 (11%)
+  - 0976299495: 1 (11%)
+- **What types of root canals does this occur in?** — text, 10 người trả lời
+  - Ống tủy nhánh răng 6 , 7: 2 (20%)
+  - Các ống tủy ở vùng răng sau (Hàm , tiền hàm): 1 (10%)
+  - Ống tủy răng 6 , 7 hàm trên: 1 (10%)
+  - Phần lớn ống tủy vùng răng sau , trừ các ống tủy lớn: 1 (10%)
+  - Các ống tủy hẹp , canxi hóa: 1 (10%)
+  - Ống tủy xa răng 7 dưới: 1 (10%)
+  - Thường ống tủy cong: 1 (10%)
+  - Thường răng 6, ống tủy hẹp , dị dạng: 1 (10%)
+  - Mostly occurs in the root canals of posterior teeth, with over 50% in : 1 (10%)
+- **How much the length remain short?** — radio, 10 người trả lời
+  - 2: 3 (30%)
+  - 0,5 - 1: 2 (20%)
+  - 1 - 1,5: 2 (20%)
+  - 1 - 2: 1 (10%)
+  - 3 - 4: 1 (10%)
+  - 1 - 2 mm : 70% > 2mm : 20% < 1 mm : 10%: 1 (10%)
+- **Will this happen even if they use JIZAI according to JIZAI sequence?** — checkbox, 10 người trả lời
+  - Có: 7 (70%)
+  - Bác sỹ có rà lại thành ống tủy bằng files tay để kiểm tra patency: 2 (20%)
+  - Có, có rà lại thành ống tủy bằng files tay để kiểm tra patency: 2 (20%)
+  - Follow Jizai sequence : 100% Using K files to check Patency : 40%: 1 (10%)
+- **Is cleaning done thoroughly** — radio, 10 người trả lời
+  - Rung rửa NaOCl Có sử dụng máy rung siêu âm: 3 (30%)
+  - Rung rửa NaoCl: 2 (20%)
+  - Rung rửa NaoCl / EDTA: 2 (20%)
+  - Rung rửa NaOCl: 1 (10%)
+  - Rung rửa NaOCl Có sử dụng máy rung siêu âm Bôi trơn (Cream gel): 1 (10%)
+  - Mostly uses conventional irrigants like NaOCl. Ultrasonic irrigation :: 1 (10%)
+- **Which GPs are using?** — radio, 10 người trả lời
+  - Sure Endo: 5 (50%)
+  - CellImage: 1 (10%)
+  - VDW (cone đúc): 1 (10%)
+  - Meta Biomed / Diadent / Pearldent: 1 (10%)
+  - Meta Biomed / Diadent: 1 (10%)
+  - > 50% : Sure Endo (Hand - rolled cones) Others : Meta Biomed / Diadent: 1 (10%)
+- **Are there any other factors ?** — text, 10 người trả lời
+  - Cone vê tay: 2 (20%)
+  - Ống tủy khó , ống tủy hẹp: 2 (20%)
+  - Chưa có máy rung rửa hỗ trợ , sure Endo là cone vê tay: 1 (10%)
+  - Cone vê tay Ống tủy bị canxi hóa: 1 (10%)
+  - Tạo hình ống tủy (shaping) chưa tốt: 1 (10%)
+  - Thông số của file chưa tương thích cone các hãng: 1 (10%)
+  - Ống tủy khó , ống tủy hẹp , tối ưu tạo dạng ống tủy: 1 (10%)
+  - 60% of endodontists mention the accuracy of hand-rolled cones 30% ment: 1 (10%)
+- **Other suggestions** — radio, 10 người trả lời
+  - Cone theo hãng: 7 (70%)
+  - Cone theo files hãng: 1 (10%)
+  - Cone theo files hãng Giá cone hợp lý: 1 (10%)
+  - 100% agree on using same brand GPs (Cones should match the rotary file: 1 (10%)
+
+## IPR Survey Phase 2_ Viet Nam Market
+Dental · IPR · 10 người trả lời
+
+- **Respondent ID** — text, 10 người trả lời
+  - Dr Minh - Global Dental: 1 (10%)
+  - Dr Minh -Binh Minh Dental: 1 (10%)
+  - Dr Thanh - Jet Dentist: 1 (10%)
+  - Dr Trần Minh Hiệp: 1 (10%)
+  - Dr Vu Thi Thu Ha: 1 (10%)
+  - Dr Le Thanh Van: 1 (10%)
+  - Dr Nguyen Bich Ngoc: 1 (10%)
+  - Dr Ngoc - Home Dental: 1 (10%)
+  - Dr Nguyen Kieu Ngan: 1 (10%)
+  - Dr Channakan: 1 (10%)
+- **Survey Date** — radio, 10 người trả lời
+  - Mon Jul 28 2025 14:00:00 GMT+0700 (Indochina Time): 10 (100%)
+- **Your profession/specialty** — radio, 10 người trả lời
+  - General Dentist: 9 (90%)
+  - Orthodontist: 1 (10%)
+- **Years of clinical practice** — scale, 9 người trả lời
+  - 7: 2 (22%)
+  - 4: 1 (11%)
+  - 9: 1 (11%)
+  - 10: 1 (11%)
+  - 11: 1 (11%)
+  - 12: 1 (11%)
+  - 15: 1 (11%)
+  - 20: 1 (11%)
+- **Numbers of monthly orthodontic patients** — text, 6 người trả lời
+  - 20: 2 (33%)
+  - 5: 1 (17%)
+  - 10: 1 (17%)
+  - 40: 1 (17%)
+  - 200: 1 (17%)
+- **Q1: Do you perform IPR for orthodontic treatment?** — radio, 9 người trả lời
+  - Yes: 9 (100%)
+- **Q2: Which equipment do you use for IPR?** — radio, 10 người trả lời
+  - Diamond bur: 9 (90%)
+  - Strips: 1 (10%)
+- **Q2: Please let us know reason why you choose above** — radio, 10 người trả lời
+  - Diamond bur + Strips: 5 (50%)
+  - A fast-cutting, tapered bur that can easily lead to undesirable underc: 1 (10%)
+  - Diamond bur + Strips Strips are more tooth-preserving and allow for ea: 1 (10%)
+  - Easy to control: 1 (10%)
+  - Diamond bur + Strips strips are more tooth-preserving and allow for ea: 1 (10%)
+  - Diamond bur + Strips (Easy & Safe): 1 (10%)
+- **Q3: Do you use equipment depending on the region or conditions?** — radio, 10 người trả lời
+  - Yes: 10 (100%)
+- **Q3: Please let us know how you use them differently** — radio, 1 người trả lời
+  - For posterior teeth (molars and premolars), a tapered bur (mouse tail : 1 (100%)
+- **Q4: Do you modify tooth shape after IPR?** — radio, 10 người trả lời
+  - Yes: 10 (100%)
+- **Q5: Do you round the edges of the corners?** — radio, 10 người trả lời
+  - Yes: 10 (100%)
+- **Q5: Which region do you often rounding - Upper: Anterior** — radio, 7 người trả lời
+  - Yes: 5 (71%)
+  - No: 2 (29%)
+- **Q5: Which region do you often rounding - Upper: Premolar** — radio, 7 người trả lời
+  - Yes: 5 (71%)
+  - No: 2 (29%)
+- **Q5: Which region do you often rounding - Upper: Molar** — radio, 7 người trả lời
+  - No: 7 (100%)
+- **Q5: Which region do you often rounding - Lower: Anterior** — radio, 7 người trả lời
+  - Yes: 7 (100%)
+- **Q5: Which region do you often rounding - Lower: Premolar** — radio, 7 người trả lời
+  - No: 5 (71%)
+  - Yes: 2 (29%)
+- **Q5: Which region do you often rounding - Lower: Molar** — radio, 7 người trả lời
+  - No: 7 (100%)
+- **Q6: Which shape do you use for rounding if you use Diamond burs?** — radio, 10 người trả lời
+  - ③: 5 (50%)
+  - ②: 4 (40%)
+  - ①: 1 (10%)
+- **Q6: Please let us know reason why you choose above** — radio, 1 người trả lời
+  - for rounding: 1 (100%)
+- **Q7: Do you have any difficulties with rounding?** — radio, 9 người trả lời
+  - No: 8 (89%)
+  - Difficult to handle: 1 (11%)
+- **Q8: In which direction do you apply the bur to teeth? (Please check all that apply)** — checkbox, 7 người trả lời
+  - 1: 5 (71%)
+  - 2: 4 (57%)
+  - 3: 3 (43%)
+  - Tue Feb 04 2025 15:00:00 GMT+0700 (Indochina Time): 1 (14%)
+  - Thu Jan 02 2025 15:00:00 GMT+0700 (Indochina Time): 1 (14%)
+- **Q9: Do you adjust the angle when you use the bur?** — radio, 10 người trả lời
+  - Change the angle: 6 (60%)
+  - Just hit it from one angle: 4 (40%)
+- **Q10: Which tooth corner would you most like to preparation with this shape of bur?** — radio, 7 người trả lời
+  - Anterior teeth: 7 (100%)
+- **Eval-Q1: Please select a bur that provides the desired angle formation** — radio, 10 người trả lời
+  - ① IPR-019UEF③: 8 (80%)
+  - ③ IPR-019UEF⑦-3HL: 2 (20%)
+- **Eval-Q2: If it was difficult to form, what was the cause?** — radio, 3 người trả lời
+  - Working length: 2 (67%)
+  - Shape: 1 (33%)
+- **Eval-Q3: IPR-019UEF③ - Which teeth can it be used on?** — radio, 9 người trả lời
+  - Anterior teeth: 8 (89%)
+  - Both: 1 (11%)
+- **Eval-Q3: IPR-019UEF③-2 - Which teeth can it be used on?** — radio, 4 người trả lời
+  - Molar teeth: 3 (75%)
+  - Anterior teeth: 1 (25%)
+- **Eval-Q3: IPR-019UEF⑦-3HL - Which teeth can it be used on?** — radio, 4 người trả lời
+  - Both: 3 (75%)
+  - Anterior teeth: 1 (25%)
+- **Eval-Q4: What is the appropriate grit size?** — radio, 9 người trả lời
+  - Fine: 6 (67%)
+  - Extra Fine: 2 (22%)
+  - Standard: 1 (11%)
+- **Eval-Q5: Is the prototype we gave you easier to use than the bar you are currently using?** — radio, 7 người trả lời
+  - Yes: 5 (71%)
+  - No: 2 (29%)
+- **Eval-Q5: Why?** — radio, 3 người trả lời
+  - Short length, low grit, uncontrollable: 2 (67%)
+  - Easy proximal contouring , Rounding of angles/corners: 1 (33%)
+- **Eval-Q6: Comparing these two, which one feels better to use?** — radio, 9 người trả lời
+  - ① IPR-019UEF③: 9 (100%)
+- **Eval-Q7: If you have any other problems with IPR, or if you have any requests, please let ** — radio, 2 người trả lời
+  - If the length is too short and the grit too fine, it will be difficult: 1 (50%)
+  - Working Length / Grit Size: 1 (50%)
+
+## Khảo sát sau hội thảo: Nha khoa phục hồi Composite theo triết lý xâm lấn tối thiểu
+Dental · Vật liệu MMG · 39 người trả lời · lần cuối 2026-10-24T06:53:38.022Z
+
+- **Câu 1. Số ca phục hồi composite trung bình Quý Bác sĩ thực hiện mỗi tháng?** — radio, 39 người trả lời
+  - Dưới 20 ca: 20 (51%)
+  - 20 đến 50 ca: 17 (44%)
+  - 51 đến 100 ca: 2 (5%)
+- **Câu 2. Loại composite Quý Bác sĩ thường sử dụng?** — checkbox, 39 người trả lời
+  - Composite đặc: 35 (90%)
+  - Composite lỏng: 24 (62%)
+  - Composite trám khối: 6 (15%)
+  - : 1 (3%)
+- **Câu 3. Kỹ thuật đắp composite Quý Bác sĩ áp dụng nhiều nhất?** — radio, 39 người trả lời
+  - Kết hợp tùy từng ca: 19 (49%)
+  - Đắp nhiều lớp: 18 (46%)
+  - Đắp một lớp: 2 (5%)
+- **Câu 4. Tiêu chí quan trọng nhất khi Quý Bác sĩ lựa chọn composite?** — checkbox, 39 người trả lời
+  - Độ bền cơ học: 32 (82%)
+  - Màu sắc, thẩm mỹ: 30 (77%)
+  - Dễ thao tác, không dính dụng cụ: 16 (41%)
+  - Độ co trùng hợp thấp: 12 (31%)
+  - Thương hiệu, xuất xứ: 5 (13%)
+  - Khả năng đánh bóng: 4 (10%)
+  - Giá thành: 4 (10%)
+  - Hỗ trợ từ nhà phân phối: 2 (5%)
+- **Câu 5. Quý Bác sĩ đã hoặc đang sử dụng sản phẩm nào của MANI?** — checkbox, 39 người trả lời
+  - Mani Nano: 22 (56%)
+  - Mani Bond: 22 (56%)
+  - Mani Flow V: 16 (41%)
+  - Mani Bulk: 11 (28%)
+  - Mani Micro: 11 (28%)
+  - Chưa sử dụng sản phẩm nào: 5 (13%)
+  - Mani EG: 4 (10%)
+- **Câu 6. Quý Bác sĩ đánh giá composite MANI theo các tiêu chí sau** — grid, 39 người trả lời
+  - Độ bền>4: 20 (51%)
+  - Khả năng đánh bóng>4: 19 (49%)
+  - Độ dễ thao tác>5: 18 (46%)
+  - Độ dễ thao tác>4: 18 (46%)
+  - Màu sắc, thẩm mỹ>5: 18 (46%)
+  - Màu sắc, thẩm mỹ>4: 17 (44%)
+  - Khả năng đánh bóng>5: 16 (41%)
+  - Giá thành>4: 16 (41%)
+  - Độ bền>5: 13 (33%)
+  - Giá thành>5: 12 (31%)
+  - Giá thành>3: 8 (21%)
+  - Độ bền>3: 4 (10%)
+  - Màu sắc, thẩm mỹ>3: 2 (5%)
+  - Màu sắc, thẩm mỹ>Chưa sử dụng: 2 (5%)
+  - Độ dễ thao tác>Chưa sử dụng: 2 (5%)
+- **Câu 7. Quý Bác sĩ đánh giá Mani Bond theo các tiêu chí sau** — grid, 39 người trả lời
+  - Độ dễ sử dụng>5: 17 (44%)
+  - Lực dán>4: 16 (41%)
+  - Kiểm soát ê buốt sau trám>4: 16 (41%)
+  - Độ ổn định lâu dài>4: 16 (41%)
+  - Lực dán>5: 16 (41%)
+  - Độ dễ sử dụng>4: 15 (38%)
+  - Kiểm soát ê buốt sau trám>5: 14 (36%)
+  - Độ ổn định lâu dài>5: 14 (36%)
+  - Độ dễ sử dụng>Chưa sử dụng: 6 (15%)
+  - Lực dán>Chưa sử dụng: 6 (15%)
+  - Kiểm soát ê buốt sau trám>Chưa sử dụng: 6 (15%)
+  - Độ ổn định lâu dài>Chưa sử dụng: 6 (15%)
+  - Kiểm soát ê buốt sau trám>3: 3 (8%)
+  - Độ ổn định lâu dài>3: 3 (8%)
+  - Độ dễ sử dụng>3: 1 (3%)
+- **Câu 8. Sau hội thảo, Quý Bác sĩ có dự định sử dụng (hoặc tiếp tục sử dụng) sản phẩm MANI k** — radio, 39 người trả lời
+  - Chắc chắn sử dụng: 33 (85%)
+  - Có thể sẽ dùng thử: 6 (15%)
+- **Câu 9. Quý Bác sĩ đánh giá hội thảo theo các tiêu chí sau** — grid, 39 người trả lời
+  - Chuyên môn của báo cáo viên>Rất hài lòng: 26 (67%)
+  - Công tác tổ chức>Rất hài lòng: 26 (67%)
+  - Phân bổ thời lượng>Rất hài lòng: 23 (59%)
+  - Tính ứng dụng lâm sàng của nội>Rất hài lòng: 22 (56%)
+  - Phần thực hành>Rất hài lòng: 21 (54%)
+  - Tính ứng dụng lâm sàng của nội>Hài lòng: 16 (41%)
+  - Phần thực hành>Hài lòng: 14 (36%)
+  - Phân bổ thời lượng>Hài lòng: 14 (36%)
+  - Chuyên môn của báo cáo viên>Hài lòng: 13 (33%)
+  - Công tác tổ chức>Hài lòng: 12 (31%)
+  - Phần thực hành>Bình thường: 4 (10%)
+  - Phân bổ thời lượng>Bình thường: 2 (5%)
+  - Tính ứng dụng lâm sàng của nội>Bình thường: 1 (3%)
+  - Công tác tổ chức>Bình thường: 1 (3%)
+- **Câu 10. Nội dung nào hữu ích nhất với Quý Bác sĩ?** — checkbox, 39 người trả lời
+  - Nha khoa xâm lấn tối thiểu và lựa chọn ca lâm sàng: 26 (67%)
+  - Quy trình phục hồi qua 3 tình huống lâm sàng (xoang loại III, xoang lo: 23 (59%)
+  - Lựa chọn composite và hệ thống dán: 17 (44%)
+  - Lập kế hoạch điều trị: 14 (36%)
+  - Mòn răng và phục hồi toàn miệng ứng dụng kỹ thuật số: 9 (23%)
+  - Tạo hình, hoàn thiện, đánh bóng và kiểm tra khớp cắn: 9 (23%)
+  - Cô lập và quy trình dán dính: 3 (8%)
+  - Kỹ thuật phục hồi xoang loại IV: 1 (3%)
+  - Kỹ thuật chế tạo Silicone Index: 1 (3%)
+- **Câu 11. Chủ đề Quý Bác sĩ quan tâm cho các hội thảo tiếp theo?** — checkbox, 39 người trả lời
+  - Mặt dán composite trực tiếp: 21 (54%)
+  - Kỹ thuật tạo màu và phân lớp nâng cao: 21 (54%)
+  - Phục hồi răng sau điều trị tủy: 17 (44%)
+  - Phục hồi composite cho trẻ em: 16 (41%)
+  - Phục hồi răng sau xoang loại I, II: 12 (31%)
+  - Hoàn thiện, đánh bóng và bảo trì phục hồi: 11 (28%)
+  - : 2 (5%)
+- **Câu 12. Góp ý khác của Quý Bác sĩ về sản phẩm MANI hoặc hội thảo** — text, 8 người trả lời
+  - Không: 4 (50%)
+  - Rất hài lòng: 1 (13%)
+  - Ko: 1 (13%)
+  - Cảm ơn nhiều ah !: 1 (13%)
+  - Hội thảo hay: 1 (13%)
+
+## Khảo sát thói quen sử dụng vật liệu và dụng cụ trong phẫu thuật nha chu và phục hồi răng 
+Dental · Vật liệu MMG · 25 người trả lời · lần cuối 2026-10-19T11:20:53.509Z
+
+- **Chuyên đề Quý Bác sĩ tham dự** — radio, 25 người trả lời
+  - Chuyên đề 2: Phục hình: 9 (36%)
+  - Chuyên đề 1: Nha chu: 8 (32%)
+  - Cả hai chuyên đề: 8 (32%)
+- **Câu 1. Số ca phẫu thuật nhổ răng số 8 mọc lệch, mọc ngầm Quý Bác sĩ thực hiện trung bình m** — radio, 25 người trả lời
+  - Dưới 5 ca: 12 (48%)
+  - 5 đến 10 ca: 7 (28%)
+  - 11 đến 20 ca: 4 (16%)
+  - Trên 20 ca: 2 (8%)
+- **Câu 2. Thương hiệu mũi khoan Quý Bác sĩ đang sử dụng để chia cắt răng số 8?** — checkbox, 25 người trả lời
+  - MANI: 20 (80%)
+  - Dentsply Sirona: 8 (32%)
+  - : 2 (8%)
+  - Komet: 2 (8%)
+  - Khác mấy thương hiệu trên: 1 (4%)
+  - Meisinger: 1 (4%)
+  - Không nhớ: 1 (4%)
+- **Câu 3. Loại mũi khoan Quý Bác sĩ sử dụng chủ yếu trong kỹ thuật chia cắt răng số 8?** — radio, 25 người trả lời
+  - Mũi carbide phẫu thuật hình trụ, cổ dài: 18 (72%)
+  - Mũi kim cương hình trụ: 6 (24%)
+  - Không làm thủ thuật: 1 (4%)
+- **Câu 4. Loại tay khoan Quý Bác sĩ sử dụng khi chia cắt răng số 8?** — checkbox, 25 người trả lời
+  - Tay khoan nhanh (tuabin): 12 (48%)
+  - Tay khoan phẫu thuật thẳng hoặc khuỷu kết nối máy phẫu thuật: 11 (44%)
+  - Tay khoan khuỷu tăng tốc 1:5: 3 (12%)
+  - Không làm thủ thuật: 1 (4%)
+  - : 1 (4%)
+- **Câu 5. Tiêu chí Quý Bác sĩ ưu tiên khi lựa chọn mũi khoan phẫu thuật?** — checkbox, 25 người trả lời
+  - Hiệu quả cắt: 22 (88%)
+  - Độ bền, khả năng tái sử dụng sau tiệt khuẩn: 10 (40%)
+  - Chiều dài làm việc phù hợp vùng răng sau: 5 (20%)
+  - Giá thành: 3 (12%)
+- **Câu 6. Thương hiệu chỉ khâu Quý Bác sĩ đang sử dụng?** — checkbox, 25 người trả lời
+  - MANI: 17 (68%)
+  - Ethicon: 7 (28%)
+  - B. Braun: 3 (12%)
+  - CPT: 2 (8%)
+  - Medtronic (Covidien): 2 (8%)
+  - : 1 (4%)
+  - Peters Surgical: 1 (4%)
+- **Câu 7. Chất liệu chỉ khâu Quý Bác sĩ sử dụng thường quy?** — checkbox, 25 người trả lời
+  - Nylon: 20 (80%)
+  - Chỉ tơ tằm (Silk): 12 (48%)
+  - Polypropylene: 4 (16%)
+  - PTFE: 2 (8%)
+  - Chỉ tự tiêu tổng hợp (PGA, Polyglactin): 1 (4%)
+  - Chỉ tự tiêu nhanh: 1 (4%)
+- **Câu 8. Kích cỡ chỉ Quý Bác sĩ sử dụng thường quy?** — checkbox, 25 người trả lời
+  - 4-0: 15 (60%)
+  - 5-0: 11 (44%)
+  - 3-0: 9 (36%)
+  - 6-0: 2 (8%)
+  - 7-0: 1 (4%)
+- **Câu 9. Loại kim khâu Quý Bác sĩ sử dụng thường quy?** — radio, 25 người trả lời
+  - Kim tam giác: 15 (60%)
+  - Kim tròn đầu nhọn: 6 (24%)
+  - Kim tròn đầu cắt: 4 (16%)
+- **Câu 10. Tiêu chí Quý Bác sĩ ưu tiên khi lựa chọn chỉ khâu?** — checkbox, 25 người trả lời
+  - Độ sắc của kim, khả năng xuyên mô: 19 (76%)
+  - Độ mềm dẻo, dễ thao tác khi khâu: 9 (36%)
+  - Khả năng giữ nút chắc: 7 (28%)
+  - Giá thành: 3 (12%)
+  - Uy tín thương hiệu: 3 (12%)
+  - Đa dạng kích cỡ chỉ và loại kim: 2 (8%)
+- **Câu 11. Kỹ thuật Quý Bác sĩ áp dụng chủ yếu khi phục hồi composite răng sau?** — radio, 25 người trả lời
+  - Kỹ thuật đắp lớp: 10 (40%)
+  - Kỹ thuật trám khối (Bulk-fill): 8 (32%)
+  - Kết hợp: Bulk-fill làm nền, phủ lớp composite thông thường: 6 (24%)
+  - Tùy theo chỉ định lâm sàng: 1 (4%)
+- **Câu 12. Thương hiệu composite Quý Bác sĩ đang sử dụng?** — checkbox, 25 người trả lời
+  - 3M (Solventum): 14 (56%)
+  - MANI: 14 (56%)
+  - GC: 5 (20%)
+  - Tokuyama: 4 (16%)
+  - Kerr: 3 (12%)
+  - Ivoclar: 2 (8%)
+- **Câu 13. Loại composite Quý Bác sĩ đang sử dụng?** — checkbox, 25 người trả lời
+  - Composite lỏng: 17 (68%)
+  - Composite đặc thông thường: 14 (56%)
+  - Bulk-fill lỏng: 6 (24%)
+  - Bulk-fill đặc: 6 (24%)
+  - Composite dạng nhộng: 3 (12%)
+- **Câu 14. Thách thức lâm sàng Quý Bác sĩ thường gặp nhất khi phục hồi composite răng sau?** — checkbox, 25 người trả lời
+  - Co ngót trùng hợp, ê buốt sau phục hồi: 18 (72%)
+  - Tạo điểm tiếp xúc bên: 10 (40%)
+  - Lựa chọn màu sắc: 4 (16%)
+  - Mòn, gãy vỡ miếng trám: 4 (16%)
+  - Thời gian thao tác kéo dài: 4 (16%)
+- **Câu 15. Quý Bác sĩ đánh giá như thế nào về chương trình hội thảo?** — radio, 25 người trả lời
+  - Rất hài lòng: 22 (88%)
+  - Hài lòng: 3 (12%)
+- **Câu 16. Chủ đề Quý Bác sĩ quan tâm cho các chương trình hội thảo tiếp theo?** — checkbox, 25 người trả lời
+  - Phẫu thuật nha chu, ghép mô: 11 (44%)
+  - Thiết kế vạt và kỹ thuật khâu: 11 (44%)
+  - Phẫu thuật nhổ răng khó, răng mọc ngầm: 10 (40%)
+  - Phục hồi composite răng trước và răng sau: 9 (36%)
+  - Nội nha: 7 (28%)
+- **Câu 17. Góp ý khác của Quý Bác sĩ** — text, 4 người trả lời
+  - Không có: 1 (25%)
+  - Tuyệt vời: 1 (25%)
+  - Rất hài lòng: 1 (25%)
+  - Ok: 1 (25%)
+
+## [MANI] KHẢO SÁT MANI OPHTHALMIC SUTURE
+Surgical · Chỉ khâu nhãn khoa · 163 người trả lời · lần cuối 2025-11-16T01:55:25.551Z
+
+- **3.1. Sa cung mày:** — text, 163 người trả lời
+  - 0: 43 (26%)
+  - 5: 22 (13%)
+  - 10: 22 (13%)
+  - 3: 14 (9%)
+  - 2: 13 (8%)
+  - 1: 7 (4%)
+  - 20: 6 (4%)
+  - 30: 5 (3%)
+  - 6: 4 (2%)
+  - 15: 3 (2%)
+  - 4: 2 (1%)
+  - 100: 2 (1%)
+- **3.2. Bấm mí đôi:** — text, 163 người trả lời
+  - 0: 48 (29%)
+  - 5: 24 (15%)
+  - 10: 17 (10%)
+  - 2: 14 (9%)
+  - 1: 9 (6%)
+  - 20: 9 (6%)
+  - 4: 7 (4%)
+  - 3: 6 (4%)
+  - Không: 4 (2%)
+  - 6: 3 (2%)
+  - 30: 3 (2%)
+  - 15: 2 (1%)
+- **3.3. Quặm mi:** — text, 163 người trả lời
+  - 5: 23 (14%)
+  - 10: 20 (12%)
+  - 20: 18 (11%)
+  - 2: 14 (9%)
+  - 3: 13 (8%)
+  - 1: 11 (7%)
+  - 15: 8 (5%)
+  - 0: 6 (4%)
+  - 50: 6 (4%)
+  - 4: 5 (3%)
+  - 30: 4 (2%)
+  - 7: 3 (2%)
+- **4. Trong 12 tháng qua, Quý Bác sĩ thường thực hiện những phẫu thuật nào?** — checkbox, 163 người trả lời
+  - Sửa quặm mi: 102 (63%)
+  - Cắt mí trên/dưới: 66 (40%)
+  - Nâng/treo cung mày: 45 (28%)
+  - Sửa sụp mi: 41 (25%)
+  - Bấm mí đôi: 40 (25%)
+  - Mở góc mắt: 23 (14%)
+  - : 5 (3%)
+  - Mộng thtj: 1 (1%)
+  - Mổ mộng: 1 (1%)
+  - Phaco: 1 (1%)
+  - Mộng, quặm: 1 (1%)
+  - mổ mộng: 1 (1%)
+  - Khâu da: 1 (1%)
+  - Không: 1 (1%)
+  - Glocom . Mộng: 1 (1%)
+- **5.1. Cỡ chỉ:** — radio, 163 người trả lời
+  - 7-0: 69 (42%)
+  - 6-0: 48 (29%)
+  - 8-0: 41 (25%)
+  - 10-0: 2 (1%)
+  - 0: 1 (1%)
+  - 10.o: 1 (1%)
+  - Không: 1 (1%)
+- **5.2. Chất liệu:** — radio, 163 người trả lời
+  - Nylon: 84 (52%)
+  - Polypropylene: 48 (29%)
+  - Silk: 20 (12%)
+  - PGA/PLGA: 9 (6%)
+  - 0: 1 (1%)
+  - Không: 1 (1%)
+- **6.1. Cỡ chỉ:** — radio, 163 người trả lời
+  - 7-0: 78 (48%)
+  - 6-0: 70 (43%)
+  - 5-0: 11 (7%)
+  - 0: 2 (1%)
+  - Mộng thịt: 1 (1%)
+  - 10-0: 1 (1%)
+- **6.2. Chất liệu:** — radio, 163 người trả lời
+  - Nylon: 78 (48%)
+  - Polypropylene: 62 (38%)
+  - Silk: 14 (9%)
+  - PGA/PLGA: 6 (4%)
+  - 0: 2 (1%)
+  - VYCRYL: 1 (1%)
+- **7.1. Cỡ chỉ:** — radio, 163 người trả lời
+  - 6-0: 128 (79%)
+  - 5-0: 21 (13%)
+  - 4-0: 9 (6%)
+  - 0: 1 (1%)
+  - 6-7 tre conbd: 1 (1%)
+  - Khâu da mi: 1 (1%)
+  - 10-0: 1 (1%)
+  - 10.0: 1 (1%)
+- **7.2. Chất liệu:** — radio, 163 người trả lời
+  - Nylon: 96 (59%)
+  - Polypropylene: 43 (26%)
+  - Silk: 11 (7%)
+  - PGA/PLGA: 7 (4%)
+  - 0: 1 (1%)
+  - Trong là chị tieu: 1 (1%)
+  - Điều dưỡng: 1 (1%)
+  - Vicryl: 1 (1%)
+  - Poly và nylon: 1 (1%)
+  - Vycryl: 1 (1%)
+- **8.1. Khâu qua sụn mi / mô cứng:** — radio, 163 người trả lời
+  - Kim tam giác / Kim tam giác ngược: 95 (58%)
+  - Kim tròn: 30 (18%)
+  - Tùy tình huống lâm sàng: 25 (15%)
+  - Kim hình thang: 13 (8%)
+- **8.2. Khâu mô mi mềm/da:** — radio, 163 người trả lời
+  - Kim tròn: 54 (33%)
+  - Kim tam giác / Kim tác giác ngược: 51 (31%)
+  - Tùy tình huống lâm sàng: 34 (21%)
+  - Kim hình thang: 24 (15%)
+- **9. Độ cong & chiều dài kim Quý Bác sĩ thường chọn cho khâu mí mắt** — checkbox, 163 người trả lời
+  - 1/4 vòng: 72 (44%)
+  - 3/8 vòng: 68 (42%)
+  - 7/16 vòng: 14 (9%)
+  - ~11 mm: 14 (9%)
+  - : 4 (2%)
+  - ~15 mm: 3 (2%)
+  - Khâu da: 1 (1%)
+  - I: 1 (1%)
+- **11.  Thương hiệu chỉ nhãn khoa Quý Bác sĩ đang dùng:** — radio, 158 người trả lời
+  - Mani: 122 (77%)
+  - Ethicon: 19 (12%)
+  - CPT: 7 (4%)
+  - Aurolab: 5 (3%)
+  - SMI: 3 (2%)
+  - USM: 2 (1%)
+- **Kim nhọn, sắc để đi qua mô cứng dễ dàng:** — scale, 163 người trả lời
+  - 5: 78 (48%)
+  - 1: 26 (16%)
+  - 3: 22 (13%)
+  - 4: 21 (13%)
+  - 2: 16 (10%)
+- **Chỉ bền, chịu lực căng tốt (độ bền kéo, giữ nút chắc):** — scale, 163 người trả lời
+  - 5: 70 (43%)
+  - 4: 32 (20%)
+  - 3: 30 (18%)
+  - 1: 17 (10%)
+  - 2: 14 (9%)
+- **Chống thoái hóa/ổn định sau cấy:** — scale, 163 người trả lời
+  - 5: 73 (45%)
+  - 4: 34 (21%)
+  - 3: 29 (18%)
+  - 1: 16 (10%)
+  - 2: 11 (7%)
+- **Phản ứng mô thấp/ít kích ứng:** — scale, 163 người trả lời
+  - 5: 79 (48%)
+  - 4: 30 (18%)
+  - 3: 22 (13%)
+  - 1: 20 (12%)
+  - 2: 12 (7%)
+- **Độ “mượt” khi xuyên mô, dễ thao tác:** — scale, 163 người trả lời
+  - 5: 75 (46%)
+  - 4: 38 (23%)
+  - 3: 20 (12%)
+  - 1: 17 (10%)
+  - 2: 13 (8%)
+- **Màu sợi dễ quan sát (hoặc dễ ẩn theo yêu cầu thẩm mỹ):** — scale, 163 người trả lời
+  - 5: 68 (42%)
+  - 4: 40 (25%)
+  - 3: 27 (17%)
+  - 1: 14 (9%)
+  - 2: 14 (9%)
+- **Độ sắc & bền của kim (ít cùn sau nhiều lần xuyên):** — scale, 163 người trả lời
+  - 5: 81 (50%)
+  - 4: 34 (21%)
+  - 3: 17 (10%)
+  - 2: 16 (10%)
+  - 1: 15 (9%)
+- **Chi phí hợp lý:** — scale, 163 người trả lời
+  - 5: 75 (46%)
+  - 4: 36 (22%)
+  - 3: 26 (16%)
+  - 1: 17 (10%)
+  - 2: 9 (6%)
+- **13.  Màu sợi chỉ Quý Bác sĩ ưu tiên trong phẫu thuật mí:** — radio, 163 người trả lời
+  - Có màu (dễ quan sát trên nền mô): 98 (60%)
+  - Ít thấy/màu trung tính (hỗ trợ thẩm mỹ): 65 (40%)
+- **14. Quý Bác sĩ thực hiện khảo sát qua:** — radio, 160 người trả lời
+  - MANI - Lê Thị Việt Hà: 72 (45%)
+  - Hùng Vĩ: 41 (26%)
+  - Icare: 25 (16%)
+  - MANI - Lê Thành Khang: 22 (14%)
+
+## Khảo sát mũi khoan dùng trong phẫu thuật nhổ răng khôn · Hội thảo JIZAI – BS. Nguyễn Tuấn Anh – Ninh Bình
+Dental · Mũi khoan (DIA-BURS) · 64 người trả lời · lần cuối 2026-11-25T09:51:41.839Z
+
+- **Chuyên khoa chính** — radio, 64 người trả lời
+  - Nha khoa tổng quát: 39 (61%)
+  - Phẫu thuật miệng – hàm mặt: 13 (20%)
+  - Khác: 7 (11%)
+  - Implant: 5 (8%)
+- **Loại cơ sở** — radio, 64 người trả lời
+  - Phòng khám / chuỗi nha khoa tư nhân: 53 (83%)
+  - Bệnh viện công: 10 (16%)
+  - Trường / viện: 1 (2%)
+- **Theo dõi page MANI Dental** — text, 30 người trả lời
+  - Đã mở page và xác nhận theo dõi (10:29 25/11): 3 (10%)
+  - Đã mở page và xác nhận theo dõi (08:12 25/11): 2 (7%)
+  - Đã mở page và xác nhận theo dõi (10:34 25/11): 2 (7%)
+  - Đã mở page và xác nhận theo dõi (10:39 25/11): 2 (7%)
+  - Đã mở page và xác nhận theo dõi (10:27 25/11): 2 (7%)
+  - Đã mở page và xác nhận theo dõi (11:13 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:30 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (13:06 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (11:52 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:48 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:41 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:35 25/11): 1 (3%)
+- **Đồng ý nhận thông tin từ MMH** — radio, 42 người trả lời
+  - Đồng ý: 42 (100%)
+- **Câu 1. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca nhổ răng khôn có phẫu thuật?** — radio, 64 người trả lời
+  - 6 – 15 ca: 22 (34%)
+  - Trên 30 ca: 16 (25%)
+  - 1 – 5 ca: 15 (23%)
+  - 16 – 30 ca: 9 (14%)
+  - Không thực hiện (chuyển sang phần cuối): 2 (3%)
+- **Câu 2. Trong các ca đó, tỷ lệ ca cần chia cắt răng (sectioning) khoảng bao nhiêu?** — radio, 62 người trả lời
+  - 25 – 50%: 28 (45%)
+  - 50 – 75%: 18 (29%)
+  - Dưới 25%: 9 (15%)
+  - Trên 75%: 7 (11%)
+- **Câu 3. Quý bác sĩ thường chia cắt răng / mở xương bằng dụng cụ nào? (có thể chọn nhiều)** — checkbox, 62 người trả lời
+  - Tay khoan nhanh (turbine, chuôi FG): 41 (66%)
+  - Máy siêu âm (piezo): 25 (40%)
+  - Tay khoan chậm khuỷu (CA) hoặc tay khoan thẳng: 22 (35%)
+  - Tay khoan phẫu thuật chuyên dụng: 13 (21%)
+- **Câu 4. Loại mũi khoan Quý bác sĩ hay dùng để cắt răng? (có thể chọn nhiều)** — checkbox, 62 người trả lời
+  - Mũi kim cương: 27 (44%)
+  - Mũi carbide dài kiểu Zekrya: 26 (42%)
+  - Mũi carbide rãnh thẳng / thuôn (chuôi FG): 21 (34%)
+  - Mũi carbide tròn: 10 (16%)
+- **Câu 5. Mũi cắt răng Quý bác sĩ đang dùng là của hãng nào? (có thể chọn nhiều)** — checkbox, 62 người trả lời
+  - MANI: 36 (58%)
+  - Dentsply Sirona: 23 (37%)
+  - Không rõ hãng: 7 (11%)
+  - Komet: 4 (6%)
+  - NTI: 4 (6%)
+  - Meisinger: 3 (5%)
+  - Khác: Tungsten: 1 (2%)
+  - Jota: 1 (2%)
+- **Câu 6. Khó khăn Quý bác sĩ hay gặp khi chia cắt răng khôn? (chọn tối đa 3)** — checkbox, 62 người trả lời
+  - Mũi nhanh cùn: 21 (34%)
+  - Gãy mũi: 21 (34%)
+  - Mũi rung, khó kiểm soát: 21 (34%)
+  - Cắt chậm, mất nhiều thời gian: 11 (18%)
+  - Sinh nhiệt, lấy xương nhiều: 11 (18%)
+  - Vướng, tổn thương mô mềm (má, lưỡi): 10 (16%)
+  - Lo ngại gần ống răng dưới, thần kinh lưỡi: 10 (16%)
+- **Câu 7. Mức độ quan trọng của từng tiêu chí khi chọn mũi cắt răng** — grid, 62 người trả lời
+  - Độ bền, ít gãy>Rất quan trọng: 48 (77%)
+  - An toàn cho mô mềm>Rất quan trọng: 46 (74%)
+  - Phù hợp tay khoan đang dùng>Rất quan trọng: 43 (69%)
+  - Ít rung>Rất quan trọng: 41 (66%)
+  - Cắt nhanh, hiệu quả>Rất quan trọng: 40 (65%)
+  - Giá, số mũi mỗi hộp>Rất quan trọng: 36 (58%)
+  - Ít rung>Quan trọng: 21 (34%)
+  - Cắt nhanh, hiệu quả>Quan trọng: 21 (34%)
+  - Giá, số mũi mỗi hộp>Quan trọng: 19 (31%)
+  - Phù hợp tay khoan đang dùng>Quan trọng: 18 (29%)
+  - An toàn cho mô mềm>Quan trọng: 14 (23%)
+  - Độ bền, ít gãy>Quan trọng: 12 (19%)
+  - Giá, số mũi mỗi hộp>Ít quan trọng: 7 (11%)
+  - An toàn cho mô mềm>Ít quan trọng: 2 (3%)
+  - Độ bền, ít gãy>Ít quan trọng: 2 (3%)
+- **Câu 8. Quý bác sĩ thích chiều dài phần làm việc của mũi cắt răng như thế nào?** — radio, 62 người trả lời
+  - Dài (khoảng 11 mm) — cắt được sâu: 25 (40%)
+  - Tuỳ từng ca: 22 (35%)
+  - Ngắn (khoảng 6 mm) — dễ kiểm soát, ít vướng mô mềm: 14 (23%)
+  - Chưa để ý: 1 (2%)
+- **Câu 9. Mức hài lòng của Quý bác sĩ với mũi cắt răng đang dùng** — scale, 62 người trả lời
+  - 5: 37 (60%)
+  - 4: 18 (29%)
+  - 3: 6 (10%)
+  - 2: 1 (2%)
+- **Câu 10. Góp ý khác của Quý bác sĩ (không bắt buộc)** — text, 10 người trả lời
+  - Không: 3 (30%)
+  - Tốt a: 1 (10%)
+  - mũi ea13 dùng ok: 1 (10%)
+  - Khong: 1 (10%)
+  - .: 1 (10%)
+  - Giá thành tốt hơn: 1 (10%)
+  - Q: 1 (10%)
+  - Nsnvks: 1 (10%)
+
+## Khảo sát tiêu chí lựa chọn và sử dụng trâm máy nội nha · Hội thảo JIZAI – BS. Nguyễn Tuấn Anh – Ninh Bình
+Dental · Trâm nội nha (JIZAI) · 79 người trả lời · lần cuối 2026-11-25T09:50:42.331Z
+
+- **Chuyên khoa chính** — radio, 79 người trả lời
+  - Nha khoa tổng quát: 45 (57%)
+  - Nội nha: 24 (30%)
+  - Khác: 9 (11%)
+  - Phục hình: 1 (1%)
+- **Loại cơ sở** — radio, 79 người trả lời
+  - Phòng khám / chuỗi nha khoa tư nhân: 62 (78%)
+  - Bệnh viện công: 15 (19%)
+  - Trường / viện: 2 (3%)
+- **Theo dõi page MANI Dental** — text, 39 người trả lời
+  - Đã mở page và xác nhận theo dõi (10:24 25/11): 3 (8%)
+  - Đã mở page và xác nhận theo dõi (10:32 25/11): 3 (8%)
+  - Đã mở page và xác nhận theo dõi (10:36 25/11): 3 (8%)
+  - Đã mở page và xác nhận theo dõi (07:31 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (08:03 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (11:47 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (11:50 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:25 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (23:56 26/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:27 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:33 25/11): 1 (3%)
+  - Đã mở page và xác nhận theo dõi (10:28 25/11): 1 (3%)
+- **Đồng ý nhận thông tin từ MMH** — radio, 46 người trả lời
+  - Đồng ý: 46 (100%)
+- **Câu 1. Mỗi tháng Quý bác sĩ điều trị tủy khoảng bao nhiêu răng?** — radio, 79 người trả lời
+  - 10 – 30 răng: 47 (59%)
+  - Trên 60 răng: 12 (15%)
+  - Dưới 10 răng: 11 (14%)
+  - 31 – 60 răng: 9 (11%)
+- **Câu 2. Quý bác sĩ có dùng trâm máy NiTi để tạo hình ống tủy không?** — radio, 79 người trả lời
+  - Dùng cho hầu hết các ca: 58 (73%)
+  - Dùng cho một số ca: 14 (18%)
+  - Chưa dùng, chỉ dùng trâm tay (chuyển sang Phần C): 7 (9%)
+- **Câu 3. Hệ thống trâm máy Quý bác sĩ đang dùng? (có thể chọn nhiều)** — checkbox, 72 người trả lời
+  - ProTaper Gold / ProTaper Next (Dentsply Sirona): 43 (60%)
+  - JIZAI (MANI): 26 (36%)
+  - WaveOne Gold (Dentsply Sirona): 8 (11%)
+  - HyFlex (Coltene): 7 (10%)
+  - Reciproc (VDW): 5 (7%)
+  - Trâm không rõ hãng: 3 (4%)
+  - Khác: Neoflix: 1 (1%)
+  - Khác: I’m: 1 (1%)
+- **Câu 4. Chuyển động máy nội nha Quý bác sĩ dùng chủ yếu** — radio, 72 người trả lời
+  - Cả hai: 34 (47%)
+  - Xoay liên tục: 23 (32%)
+  - Chuyển động qua lại (reciprocating): 15 (21%)
+- **Câu 5. Một bộ trâm máy Quý bác sĩ thường dùng cho bao nhiêu răng?** — radio, 72 người trả lời
+  - 2 – 3 răng: 34 (47%)
+  - 4 – 6 răng: 25 (35%)
+  - 1 răng (dùng 1 lần): 8 (11%)
+  - Đến khi thấy trâm biến dạng: 5 (7%)
+- **Câu 6. Khó khăn Quý bác sĩ hay gặp khi dùng trâm máy? (chọn tối đa 3)** — checkbox, 72 người trả lời
+  - Ống tủy cong, vôi hoá khó đi: 50 (69%)
+  - Gãy trâm: 32 (44%)
+  - Chi phí mỗi ca cao: 16 (22%)
+  - Chuyển dịch ống tủy (lệch trục): 14 (19%)
+  - Cài đặt tốc độ, lực xoắn phức tạp: 8 (11%)
+  - Bộ trâm nhiều cây, khó nhớ trình tự: 3 (4%)
+- **Câu 7. Mức hài lòng của Quý bác sĩ với hệ thống trâm máy đang dùng** — scale, 72 người trả lời
+  - 5: 43 (60%)
+  - 4: 21 (29%)
+  - 3: 7 (10%)
+  - 1: 1 (1%)
+- **Câu 8. Lý do Quý bác sĩ chưa dùng trâm máy NiTi? (có thể chọn nhiều)** — checkbox, 7 người trả lời
+  - Chi phí trâm và máy nội nha: 3 (43%)
+  - Lo gãy trâm: 3 (43%)
+  - Chưa được đào tạo, hướng dẫn: 2 (29%)
+  - Cơ sở chưa có máy nội nha: 1 (14%)
+- **Câu 9. Mức độ quan trọng của từng tiêu chí khi chọn trâm máy** — grid, 79 người trả lời
+  - Kháng mỏi, ít gãy>Rất quan trọng: 55 (70%)
+  - Định tâm, giữ đúng giải phẫu ố>Rất quan trọng: 45 (57%)
+  - Ít trâm trong một bộ>Quan trọng: 44 (56%)
+  - Uốn cong trước được cho ống tủ>Rất quan trọng: 42 (53%)
+  - Hiệu quả cắt>Rất quan trọng: 40 (51%)
+  - Có đào tạo, hỗ trợ kỹ thuật>Quan trọng: 40 (51%)
+  - Giá, số lần dùng lại>Rất quan trọng: 38 (48%)
+  - Hiệu quả cắt>Quan trọng: 38 (48%)
+  - Uốn cong trước được cho ống tủ>Quan trọng: 37 (47%)
+  - Giá, số lần dùng lại>Quan trọng: 37 (47%)
+  - Có đào tạo, hỗ trợ kỹ thuật>Rất quan trọng: 37 (47%)
+  - Định tâm, giữ đúng giải phẫu ố>Quan trọng: 33 (42%)
+  - Ít trâm trong một bộ>Rất quan trọng: 31 (39%)
+  - Kháng mỏi, ít gãy>Quan trọng: 23 (29%)
+  - Giá, số lần dùng lại>Ít quan trọng: 4 (5%)
+- **Câu 10. Khi cân nhắc đổi sang hệ thống trâm máy mới, điều gì thuyết phục Quý bác sĩ nhất?** — radio, 79 người trả lời
+  - Được dùng thử trực tiếp: 43 (54%)
+  - Nghiên cứu, dữ liệu lâm sàng: 14 (18%)
+  - Đồng nghiệp, chuyên gia giới thiệu: 12 (15%)
+  - Hội thảo, khoá thực hành: 8 (10%)
+  - Tư vấn của nhà phân phối: 2 (3%)
+- **Câu 11. Góp ý khác của Quý bác sĩ (không bắt buộc)** — text, 5 người trả lời
+  - - ứng dụng điều trị ống tuỷ cong: 1 (20%)
+  - Đào tạo nội nha: 1 (20%)
+  - Giảm giá: 1 (20%)
+  - Ân tư vân: 1 (20%)
+  - Không: 1 (20%)
+
+## Khảo sát dụng cụ phẫu thuật glôcôm và dịch kính – võng mạc · Tập huấn xử trí chấn thương nhãn khoa cấp cứu – Bệnh viện Mắt TP.HCM
+Surgical · Kìm vi phẫu · 49 người trả lời · lần cuối 2026-11-27T08:45:16.140Z
+
+- **Theo dõi page MANI Ophthalmic** — text, 19 người trả lời
+  - Đã mở page và xác nhận theo dõi (14:12 27/11): 2 (11%)
+  - Đã mở page và xác nhận theo dõi (14:20 27/11): 2 (11%)
+  - Đã mở page và xác nhận theo dõi (13:37 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (15:58 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:55 29/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (13:55 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:07 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (18:55 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:18 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (15:04 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (16:33 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (15:10 27/11): 1 (5%)
+- **Đồng ý nhận thông tin từ MMH** — radio, 0 người trả lời
+- **Câu 1. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca phẫu thuật glôcôm?** — radio, 49 người trả lời
+  - Không thực hiện (chuyển sang phần dịch kính – võng mạc): 23 (47%)
+  - 1 – 5 ca: 18 (37%)
+  - 6 – 15 ca: 4 (8%)
+  - Trên 30 ca: 2 (4%)
+  - 16 – 30 ca: 2 (4%)
+- **Câu 2. Trong đó, mỗi tháng có khoảng bao nhiêu ca rạch vùng bè / mở góc từ bên trong?** — radio, 26 người trả lời
+  - 1 – 5 ca: 14 (54%)
+  - Trên 10 ca: 4 (15%)
+  - Không thực hiện (chuyển sang phần dịch kính – võng mạc): 4 (15%)
+  - 6 – 10 ca: 4 (15%)
+- **Câu 3. Dụng cụ Quý bác sĩ đang dùng để rạch vùng bè (có thể chọn nhiều)** — checkbox, 22 người trả lời
+  - Móc mở vùng bè (microhook): 11 (50%)
+  - Ống thông / chỉ luồn ống Schlemm (GATT): 6 (27%)
+  - Dao goniotomy: 6 (27%)
+  - Dụng cụ tự chế (vd. kim bẻ cong): 5 (23%)
+  - Dao hai lưỡi (dual blade): 4 (18%)
+  - Khác: Bấm mống: 1 (5%)
+- **Câu 4. Mức giá Quý bác sĩ cho là hợp lý cho 1 móc mở vùng bè** — radio, 22 người trả lời
+  - 1 – 2 triệu đồng: 10 (45%)
+  - Dưới 1 triệu đồng: 8 (36%)
+  - Trên 2 triệu đồng: 4 (18%)
+- **Câu 5. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca cắt dịch kính?** — radio, 49 người trả lời
+  - Không thực hiện (kết thúc khảo sát): 32 (65%)
+  - 1 – 10 ca: 9 (18%)
+  - Trên 30 ca: 7 (14%)
+  - 11 – 30 ca: 1 (2%)
+- **Câu 6. Tiêu chí quan trọng nhất khi chọn kìm vi phẫu (chọn tối đa 3)** — checkbox, 17 người trả lời
+  - Kẹp chính xác, đầu kìm không lệch khi bóp: 7 (41%)
+  - Dùng được cho mắt trục nhãn cầu dài (cận thị nặng): 5 (29%)
+  - Lực bóp nhẹ, đỡ mỏi tay: 5 (29%)
+  - Tay cầm vừa tay (mảnh hoặc bản rộng): 4 (24%)
+  - Thân kìm cứng vững: 4 (24%)
+  - Giá hợp lý: 2 (12%)
+  - Đủ lựa chọn dạng đầu kìm, gauge: 1 (6%)
+- **Câu 7. Mức giá Quý bác sĩ cho là hợp lý cho 1 kìm vi phẫu dùng một lần** — radio, 17 người trả lời
+  - 2 – 3 triệu đồng: 11 (65%)
+  - 3 – 4 triệu đồng: 4 (24%)
+  - Trên 4 triệu đồng: 2 (12%)
+
+## Khảo sát chỉ khâu trong xử trí chấn thương nhãn khoa cấp cứu · Tập huấn xử trí chấn thương nhãn khoa cấp cứu – Bệnh viện Mắt TP.HCM
+Surgical · Chỉ khâu nhãn khoa · 79 người trả lời · lần cuối 2026-11-27T08:46:04.957Z
+
+- **Theo dõi page MANI Ophthalmic** — text, 21 người trả lời
+  - Xác nhận đã theo dõi từ trước: 3 (14%)
+  - Đã mở page và xác nhận theo dõi (07:58 29/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (13:32 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:08 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (13:38 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (16:10 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:12 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (13:55 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (15:24 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:05 27/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (18:14 28/11): 1 (5%)
+  - Đã mở page và xác nhận theo dõi (14:02 02/12): 1 (5%)
+- **Đồng ý nhận thông tin từ MMH** — radio, 0 người trả lời
+- **Câu 1. Mỗi tháng Quý bác sĩ khâu khoảng bao nhiêu ca vết thương giác mạc – củng mạc?** — radio, 79 người trả lời
+  - Dưới 3 ca: 45 (57%)
+  - 3 – 10 ca: 21 (27%)
+  - Trên 10 ca: 13 (16%)
+- **Câu 2. Loại chỉ Quý bác sĩ dùng nhiều nhất khi khâu giác mạc** — radio, 79 người trả lời
+  - Nylon 10-0: 64 (81%)
+  - Nylon 9-0: 12 (15%)
+  - Khác: Không nhớ: 1 (1%)
+  - Khác: Nylon 8-0: 1 (1%)
+  - Khác: 7,8: 1 (1%)
+- **Câu 3. Loại chỉ Quý bác sĩ thường dùng khi khâu củng mạc (có thể chọn nhiều)** — checkbox, 79 người trả lời
+  - Chỉ tự tiêu (PGA) 7-0 / 8-0: 32 (41%)
+  - Nylon 8-0: 28 (35%)
+  - Nylon 9-0: 20 (25%)
+  - Chỉ lụa 7-0 / 8-0: 12 (15%)
+  - Khác: Không nhớ: 1 (1%)
+  - Khác: Nylon 10/0: 1 (1%)
+  - Khác: Nylon 10: 1 (1%)
+- **Câu 4. Mỗi tháng Quý bác sĩ thực hiện khoảng bao nhiêu ca phẫu thuật tạo hình thẩm mỹ mắt ** — radio, 79 người trả lời
+  - Dưới 5 ca: 59 (75%)
+  - 5 – 15 ca: 14 (18%)
+  - 16 – 30 ca: 4 (5%)
+  - Trên 30 ca: 2 (3%)
+- **Câu 5. Loại chỉ Quý bác sĩ thường dùng khi khâu da mi (có thể chọn nhiều)** — checkbox, 79 người trả lời
+  - Nylon 7-0: 46 (58%)
+  - Nylon 6-0: 27 (34%)
+  - Polypropylene 6-0 / 7-0: 10 (13%)
+  - Chỉ tự tiêu (PGA): 9 (11%)
+  - Chỉ lụa: 1 (1%)
+- **Câu 6. Kiểu kim Quý bác sĩ thường dùng khi khâu vết thương nhãn cầu và mi mắt (có thể chọn** — checkbox, 79 người trả lời
+  - Kim tam giác (cutting): 35 (44%)
+  - Kim hình thang (spatula): 25 (32%)
+  - Tùy loại chỉ có sẵn tại khoa: 12 (15%)
+  - Kim tròn (taper point): 11 (14%)
+  - Kim tam giác ngược (reverse cutting): 8 (10%)
+  - Kim chích (lancet): 3 (4%)
+- **Câu 7. Tiêu chí quan trọng nhất khi Quý bác sĩ chọn chỉ khâu cho ca chấn thương cấp cứu (c** — checkbox, 79 người trả lời
+  - Kim sắc, xuyên mô êm, ít làm rách mép vết thương: 64 (81%)
+  - Chỉ chắc, không đứt khi thắt: 26 (33%)
+  - Ít phản ứng mô, sẹo mi đẹp: 18 (23%)
+  - Kim cứng, không cong khi khâu: 16 (20%)
+  - Giá hợp lý: 10 (13%)
+  - Có trong danh mục thầu của bệnh viện: 5 (6%)
+  - Khoa luôn có sẵn đủ cỡ chỉ, kiểu kim: 4 (5%)
+
+## Phiếu khảo sát workshop JIZAI – BS. Kiều Quốc Thoại · Workshop JIZAI – BS. Kiều Quốc Thoại – TP. Hồ Chí Minh
+Dental · Trâm nội nha (JIZAI) · 13 người trả lời · lần cuối 2026-11-29T08:25:30.468Z
+
+- **Theo dõi page MANI Dental** — text, 3 người trả lời
+  - Đã mở page và xác nhận theo dõi (15:31 29/11): 1 (33%)
+  - Đã mở page và xác nhận theo dõi (15:24 29/11): 1 (33%)
+  - Đã mở page và xác nhận theo dõi (15:25 29/11): 1 (33%)
+- **Đồng ý nhận thông tin từ MMH** — radio, 8 người trả lời
+  - Đồng ý: 8 (100%)
+- **Câu 1. Số ca nội nha của Quý bác sĩ trong 1 tháng** — radio, 13 người trả lời
+  - Dưới 5 ca: 9 (69%)
+  - 10 - 20 ca: 2 (15%)
+  - Trên 20 ca: 2 (15%)
+- **Câu 2. Chủ đề mới về điều trị nội nha mà Quý bác sĩ muốn được đào tạo:** — radio, 13 người trả lời
+  - Điều trị nội nha lại: 5 (38%)
+  - Kỹ thuật làm sạch và tạo hình ống tủy hiệu quả (trâm tay vs trâm máy): 2 (15%)
+  - Xử lý các trường hợp phức tạp (ống tủy cong, hẹp, canxi hóa): 2 (15%)
+  - Quản lý đau trong và sau điều trị nội nha: 1 (8%)
+  - Ứng dụng công nghệ mới (kính hiển vi, CBCT, laser): 1 (8%)
+  - Điều trị nội nha trẻ em và kỹ thuật bảo tồn tủy: 1 (8%)
+  - Chẩn đoán chính xác bệnh lý tủy và quanh chóp: 1 (8%)
+- **Câu 3. Thiết bị hoặc công nghệ nào trong nội nha mà Quý bác sĩ muốn tìm hiểu thêm?** — radio, 13 người trả lời
+  - Máy chụp CT Cone Beam 3D: 4 (31%)
+  - Máy laser nội nha: 4 (31%)
+  - Kính hiển vi nha khoa (Dental Operating Microscope): 2 (15%)
+  - Máy siêu âm làm sạch ống tủy: 1 (8%)
+  - Vật liệu NiTi thế hệ mới: 1 (8%)
+  - Máy nội nha & định vị chóp: 1 (8%)
+- **Câu 4. Khó khăn thường gặp nhất của Quý bác sĩ trong điều trị nội nha là?** — radio, 13 người trả lời
+  - Xử lý ống tủy cong, hẹp hoặc bị canxi hóa: 4 (31%)
+  - Gãy dụng cụ nội nha trong ống tủy: 4 (31%)
+  - Thời gian điều trị kéo dài, nhiều lần hẹn: 2 (15%)
+  - Chẩn đoán phân biệt các bệnh lý tủy và quanh chóp: 1 (8%)
+  - Định vị ống tủy khó tìm hoặc bị tắc: 1 (8%)
+  - Quản lý đau và sưng sau điều trị: 1 (8%)
+- **Câu 5. Nhận xét của Quý bác sĩ về phần LÝ THUYẾT?** — radio, 13 người trả lời
+  - Thực tế, dễ hiểu và có thể áp dụng ngay vào lâm sàng: 4 (31%)
+  - Ấn tượng với nội dung, muốn có khóa học chuyên sâu hơn: 4 (31%)
+  - Rất bổ ích, cập nhật kiến thức mới và xu hướng hiện đại: 3 (23%)
+  - Hữu ích, nhưng cần thêm thời gian để hiểu sâu hơn: 2 (15%)
+- **Câu 6. Mức độ hài lòng của Quý bác sĩ về phần LÝ THUYẾT?** — radio, 13 người trả lời
+  - Rất hài lòng: 11 (85%)
+  - Hài lòng: 2 (15%)
+- **Câu 7. Nhận xét của Quý bác sĩ về phần THỰC HÀNH?** — radio, 13 người trả lời
+  - Thực tế, dễ hình dung và có thể áp dụng ngay vào lâm sàng: 4 (31%)
+  - Rất bổ ích, giúp nắm vững kỹ thuật một cách trực quan: 4 (31%)
+  - Ấn tượng với phương pháp, muốn có workshop nâng cao: 3 (23%)
+  - Hữu ích, nhưng cần thêm thời gian luyện tập: 2 (15%)
+- **Câu 8. Mức độ hài lòng của Quý bác sĩ về phần THỰC HÀNH (Hands-on)?** — radio, 12 người trả lời
+  - Rất hài lòng: 12 (100%)
+- **Câu 9. Quý bác sĩ muốn tham gia Workshop / Hội thảo vào thời gian nào?** — radio, 13 người trả lời
+  - Cuối tuần (Thứ 7 - Chủ nhật): 11 (85%)
+  - Ngày trong tuần (Thứ 2 - Thứ 6): 1 (8%)
+  - Ngày nào cũng được: 1 (8%)
+- **Câu 10. Ý kiến đóng góp khác của Quý bác sĩ về workshop:** — text, 8 người trả lời
+  - Rất hay: 1 (13%)
+  - Mong Mani tiếp tục tổ chức thêm các chương trình như vậy ạ: 1 (13%)
+  - Rất hữu ichs ạ: 1 (13%)
+  - Cảm ơn Mani chương trình rất hay và bổ ích ạ: 1 (13%)
+  - Không ạ: 1 (13%)
+  - Rất bổ ích: 1 (13%)
+  - Cảm ơn mọi người rất nhiềuuu: 1 (13%)
+  - Tuyệt vời: 1 (13%)
