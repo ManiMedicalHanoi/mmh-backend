@@ -606,6 +606,7 @@ var HUB_ROUTES = {
   'rhNotifyNow'     : {fn:'apiRhNotifyNow',     auth:0},   // ★ v3.57 — Tender Map ▸ Gửi email ngay: tình hình thầu 1 cơ sở / tỉnh ⇒ workflow email mmh.notify (RH_NotifyMail.gs, phiên tk)   // ★ v3.56 — email sáng Cập nhật thầu: danh sách / đánh dấu đã gửi (RH_NotifyMail.gs, cần key)
   'rhUsersDiag'     : {fn:'apiRhUsersDiag',     auth:0},   // ★ v3.42 — rà soát RH_Users + cấp lại quyền nhóm Thái (RH_UsersFix.gs, cần key)
   'teDiag'          : {fn:'apiTeDiag',          auth:0},
+  'rhFolderMk'      : {fn:'apiRhFolderMk',      auth:0},   // ★ 03/12/2026 — tạo thư mục buổi đào tạo theo ngày / chủ đề (RH_FolderMk.gs, cần key)
   'rhExtTrain'      : {fn:'apiRhExtTrain',      auth:0},   // ★ v3.46 — ghi buổi đào tạo đại lý 17/11/2026 (RH_ExtTrain.gs, cần key)   // ★ v3.44 — chẩn đoán đào tạo khách hàng T&E (RH_TeDiag.gs, chỉ đọc, cần key)
   // ★ v3.14 — việc được giao từ Report Hub (file RH_Assign.gs)
   'rhAssignList'    : {fn:'apiRhAssignList',    auth:0},
