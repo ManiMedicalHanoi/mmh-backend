@@ -326,7 +326,8 @@ function ehDropEvents_(ss, ids){
 }
 
 /* ══════════ ② NHẮC VIỆC HẰNG NGÀY ══════════ */
-function ehDaily(){ try { ehDaily_({}); } catch(e){ Logger.log('ehDaily: ' + (e && e.message || e)); } try { ehgDaily_({}); } catch(e){ Logger.log('ehgDaily: ' + (e && e.message || e)); } }   /* v1.8: + luật thông báo đối tác, cổng tắc */
+function ehDaily(){ mmhAutoRun_('ehDaily', ehDailyRun_); }   /* 03/12/2026: email nhắc tự động ⇒ mmh.notify (MMH_MailRelay.gs) */
+function ehDailyRun_(){ try { ehDaily_({}); } catch(e){ Logger.log('ehDaily: ' + (e && e.message || e)); } try { ehgDaily_({}); } catch(e){ Logger.log('ehgDaily: ' + (e && e.message || e)); } }   /* v1.8: + luật thông báo đối tác, cổng tắc */
 function ehDailyApi_(p){
   if (String(p.key || '') !== ehKey_()){
     var ss = ehBook_(), me = ehMe_(p, ss); if (me.err) return { ok:false, code:'AUTH', error:me.err };
