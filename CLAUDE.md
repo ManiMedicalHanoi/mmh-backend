@@ -1111,3 +1111,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   nhu cầu / cơ hội bằng SỐ LƯỢNG (hợp đồng < 12 tháng không nhân lên), doanh số chỉ hàng MANI / NPP đang dự, USD tỷ giá 26.000; tab mới **Đối chiếu NPP** (file NPP ⇄ biên bản / DS nhà thầu ② ⇄ kết quả) + **Dòng loại khỏi kho**;
   Tổng quan = chỉ số × nhóm SP (A thị trường · B MANI đang cung cấp · C mời thầu / đang dự · D cơ hội · E ưu tiên · F chất lượng dữ liệu). Báo trước (kế hoạch / TBMT mới ≤ 10 ngày ở bệnh viện có nhu cầu) + đổi nhóm khách hàng
   ⇒ botMarket `op=notify` ⇒ RH_Notify (kind `early` / `stage`, mỗi khoá 1 lần, `WTMK_NTF`) ⇒ email sáng mmh.notify. Dựng 03:17 + 12:47. Thử cục bộ: run.txt có chữ "market" ⇒ market_export xuất `mk_*.json` ⇒ `tools/market/test_local.mjs`.
+- **03/12/2026 — Xoá cả Key task chặt hơn (`MMH_KeyDelete.gs` GIỐNG HỆT ở marketing / backoffice / management, người dùng chốt khi rà soát Report Hub v21.7)**: `deleteByNo` (deleteKey) + `deleteWeeklyRow` (dòng key) gọi `kdCheck_(user, sh, keyRow)`:
+  chỉ người phụ trách Key task (cột H), người TẠO key (ActivityLog "add" · "tạo Key Task mới" · cùng tên, quét 5.000 dòng cuối), HOD / Giám đốc (USER_MAP level) hoặc Admin (`KD.ADMINS` = Giang) — trước đây mọi Team Leader (canAssign) xoá được Key task của bất kỳ ai.
+  Sub-task giữ luật cũ. App Report Hub v21.8 ẩn nút xoá theo cùng luật (`V218.canDelKey`).

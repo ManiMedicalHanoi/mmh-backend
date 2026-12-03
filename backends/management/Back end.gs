@@ -1870,6 +1870,7 @@ function deleteWeeklyRow(user, p){
   if(no.indexOf('.')<0){
     if(!isManager(user)) return { ok:false, error:'Chỉ quản lý được xoá cả Key Task.' };
     var info=keyBlockInfo(sh,no);
+    if(typeof kdCheck_==='function' && info.keyRow){ var kdE2=kdCheck_(user, sh, info.keyRow); if(kdE2) return { ok:false, error:kdE2 }; }   /* ⭐ 03/12/2026 */
     var n=info.lastRow-info.keyRow+1;
     sh.deleteRows(info.keyRow, n);
     logActivity(user.pic,'delete','xoá Key Task "'+nm+'" ('+(n-1)+' sub)','',no);
@@ -1892,6 +1893,7 @@ function deleteByNo(user, p, kind){
     if(!canAssignUser(user)) return { ok:false, error:'Chỉ Quản lý/Trưởng nhóm được xoá cả Key Task.' };
     var info=keyBlockInfo(sh,no);
     if(!info.keyRow) return { ok:false, error:'Không tìm thấy Key Task '+no };
+    if(typeof kdCheck_==='function'){ var kdE=kdCheck_(user, sh, info.keyRow); if(kdE) return { ok:false, error:kdE }; }   /* ⭐ 03/12/2026 MMH_KeyDelete.gs */
     var n=info.lastRow-info.keyRow+1;
     sh.deleteRows(info.keyRow, n);
     logActivity(user.pic,'delete','xoá Key Task "'+nm+'" ('+(n-1)+' sub)','',no);
