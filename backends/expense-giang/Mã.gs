@@ -1,10 +1,15 @@
 /**
  * ==================================================================
- *  EXPENSE APPROVAL SYSTEM v7.0 LITE | MANI Medical Hanoi
+ *  EXPENSE APPROVAL SYSTEM v7.1 LITE | MANI Medical Hanoi
  * ==================================================================
  *  Luồng 2 cấp:
  *    PIC đề xuất → HOD duyệt (cấp 1) → Director duyệt cuối (cấp 2)
  *    → PIC cập nhật sau mua hàng → Kế toán kiểm chứng từ
+ *
+ *  v7.1 (30/11/2026): Folder Google Drive (tên = Document No) được tạo
+ *  NGAY KHI PIC ĐỀ XUẤT, link ghi vào cột R và đính kèm trong email gửi HOD.
+ *  Khi Director duyệt, hệ thống chỉ dùng lại folder đã có (hoặc tạo bù nếu
+ *  lúc đề xuất bị lỗi).
  *
  *  Nhận diện người dùng: theo EMAIL ĐANG ĐĂNG NHẬP trình duyệt.
  *  Cột AE / AF / AG (PIC / HOD / CC email) KHÔNG còn bắt buộc:
@@ -457,12 +462,14 @@ function proposeCore_(p, user) {
     });
     SpreadsheetApp.flush();
 
-    const f = grp.picDir.length ? ensureFolders_(grp.picDir, all) : null;
+    // v7.1: tạo (hoặc dùng lại) folder Drive cho TẤT CẢ item vừa đề xuất, không đợi phê duyệt
+    const f = ensureFolders_(items, all);
     const link = sheetLink_(), lines = ['✅ Proposed ' + items.length + ' item(s).', ''];
     if (grp.pic.length) lines.push('📧 ' + grp.pic.length + ' item(s): waiting for HOD approval');
     if (grp.picHod.length) lines.push('⚡ ' + grp.picHod.length + ' item(s): you are also HOD, auto-approved level 1, waiting for Director');
     if (grp.picDir.length) lines.push('🎯 ' + grp.picDir.length + ' item(s): you are Director, auto-approved both levels');
-    if (f && f.failed.length) lines.push('⚠️ Folder issues: ' + f.failed.join('; '));
+    lines.push('📁 Folders: ' + f.created + ' created, ' + f.linked + ' row(s) linked (column R)');
+    if (f.failed.length) lines.push('⚠️ Folder issues:\n' + f.failed.join('\n'));
     lines.push('');
     if (p.sendToHOD === false) lines.push('📧 Email notification was not sent (as per your selection).');
     else {
@@ -594,7 +601,7 @@ function handleDirectorUpdate(p) {
       }
     });
     SpreadsheetApp.flush();
-    const f = app.length ? ensureFolders_(app, all) : null;   // luôn tạo folder khi Director duyệt
+    const f = app.length ? ensureFolders_(app, all) : null;   // folder đã tạo lúc đề xuất → chỉ dùng lại; tạo bù nếu còn thiếu
     const link = sheetLink_(), lines = ['✅ Approved: ' + app.length, '❌ Rejected: ' + rej.length];
     if (same) lines.push('ℹ️ Unchanged (skipped): ' + same);
     if (f) {
@@ -835,9 +842,11 @@ function mailProposal_(items, all, link, ccAcc) {
       mBox_('<b>Document ' + esc_(f.docNo) + ' status</b> (total ' + st.total + ' item(s))<br>• ' + st.sent + ' item(s) sent for approval<br>• ' + st.hod +
         ' item(s) approved by HOD<br>• ' + st.dir + ' item(s) approved by Director<br><b>Estimate amount:</b> ' + fmtTotals_(st.est) + '<br><b>Approved amount:</b> ' + fmtTotals_(st.apr), '#ff9800');
     const tbl = mTable_(cols, rows, { span: 5, label: (re ? 'Revised' : 'Proposal') + ' Total:', cells: [fmtTotals_(sumBy_(g, 'amount'))] });
+    const fx = g.find(x => x.folderUrl) || f;
+    const after = fx.folderUrl ? '<p style="margin:12px 0 0;"><b>Documents folder:</b> <a href="' + fx.folderUrl + '" style="color:#1a73e8;font-weight:600;">📁 ' + esc_(f.docNo) + '</a></p>' : '';
     sendMail_(f.hodEmails, [f.picEmail].concat(ccAcc ? f.ccEmails : []),
       (re ? '[Re-Proposed]' : '[Expense Approval]') + ' - ' + f.picName + ' - ' + f.docType + ' - ' + f.docNo,
-      mailShell_(re ? 'REVISED EXPENSE PROPOSAL FOR REVIEW' : 'EXPENSE PROPOSAL FOR REVIEW', body, tbl, '', link, 'Click here to review and approve/reject'));
+      mailShell_(re ? 'REVISED EXPENSE PROPOSAL FOR REVIEW' : 'EXPENSE PROPOSAL FOR REVIEW', body, tbl, after, link, 'Click here to review and approve/reject'));
   });
 }
 
@@ -1218,9 +1227,9 @@ const GUIDES_ = {
     ['workflow', 'Your role', 'You create expense rows and submit them for 2-level approval (HOD → Director). The system recognizes you by the Google account you are signed in with. <b>You do not need to type any email</b> in columns AE/AF/AG: they are filled automatically from your PIC name in column D.'],
     ['step', 'Step 1: Enter data (from row 7)', '<b>B</b> Proposal Month · <b>C</b> Proposal Date · <b>D</b> PIC Name (exactly your name in the list) · <b>E</b> Document Type · <b>G</b> Document No · <b>H</b> Description · <b>I</b> Qty · <b>J</b> Unit · <b>K</b> Unit Price · <b>L</b> Amount (=I*K) · <b>M</b> Currency · <b>O</b> Expense Type · <b>P</b> Supplier · <b>Q</b> Payment Type · <b>AO</b> Rate'],
     ['step', 'Step 2: PIC Menu > Expense Proposal', 'Filter by month/status, set <b>Expensed Record Month</b>, tick the rows and click Confirm Proposal. Only rows that are <b>visible and ticked</b> are submitted. A banner shows any missing required field.'],
-    ['trigger', 'What the system does', '• AD = "Proposed", AL ticked (row locked)<br>• Email to your HOD (CC you; CC Accountant if ticked)<br>• If you are also HOD: level 1 is auto-approved and the Director is notified<br>• If you are the Director: both levels are auto-approved and Accounting receives your expense plan'],
+    ['trigger', 'What the system does', '• AD = "Proposed", AL ticked (row locked)<br>• Drive folder (name = Document No) created right away, link written to column R<br>• Email to your HOD (with the folder link) (CC you; CC Accountant if ticked)<br>• If you are also HOD: level 1 is auto-approved and the Director is notified<br>• If you are the Director: both levels are auto-approved and Accounting receives your expense plan'],
     ['step', 'Step 3: If rejected', 'The row is unlocked and shows again as "Not yet" (yellow). Correct it and propose again from the same dialog. The email is marked <b>[Re-Proposed]</b> with the previous rejection reason.'],
-    ['step', 'Step 4: After Director approval', 'A Drive folder (name = Document No) is linked in column R. Use <b>PIC Menu > After Purchase Update</b> to record actual qty, unit price, payment date, supplier, payment type and payment status (columns S to Z).'],
+    ['step', 'Step 4: After Director approval', 'Upload documents to the Drive folder in column R (created when you proposed). Use <b>PIC Menu > After Purchase Update</b> to record actual qty, unit price, payment date, supplier, payment type and payment status (columns S to Z).'],
     ['tip', 'Tips', '• Rows with the same Document No are grouped into one email<br>• Locked rows (AL ticked) cannot be proposed again until rejected<br>• If the menu does not appear, run 🛠️ Admin/Help > Initial Setup']
   ]},
   hod: { color: '#27ae60', title: '✅ HOD Guide', blocks: [
@@ -1233,7 +1242,7 @@ const GUIDES_ = {
   director: { color: '#9b59b6', title: '👑 Director Guide', blocks: [
     ['workflow', 'Your role', 'You give the final (level 2) approval for items already approved by HOD.'],
     ['step', 'Director Menu > Overview & Final Approval', 'Default filter shows "Not yet" items. Choose Approved / Rejected per row (comment required to reject) and click Confirm Updates. Rows whose decision did not change are skipped, so no duplicate email is sent.'],
-    ['trigger', 'Approve', '• AK = "Approved"<br>• Drive folder created (or reused) under the PIC\'s parent folder, link written to column R (always, even if email is turned off)<br>• Email to PIC + HOD, CC Accounting, with the folder link'],
+    ['trigger', 'Approve', '• AK = "Approved"<br>• Drive folder already created at proposal is reused (created now only if missing), link in column R<br>• Email to PIC + HOD, CC Accounting, with the folder link'],
     ['trigger', 'Reject', '• AK = your comment, AH and AD cleared, AL unticked<br>• Email to PIC + HOD; the item goes through HOD again after re-proposal'],
     ['tip', 'Note', 'Your own proposals (PIC "Nguyen Ha") are auto-approved at both levels and sent to Accounting as an expense plan.']
   ]},
@@ -1257,10 +1266,10 @@ function showGuide_(key) {
 function showHelp() {
   const r = getRoles_(), yn = v => v ? '✅ Yes' : '❌ No';
   const html = '<div style="font-family:\'Segoe UI\',Arial,sans-serif;padding:16px;line-height:1.6;font-size:14px;">' +
-    '<h2 style="color:#1e3a8a;border-bottom:3px solid #3b82f6;padding-bottom:8px;margin-top:0;">EXPENSE APPROVAL SYSTEM v7.0 Lite</h2>' +
+    '<h2 style="color:#1e3a8a;border-bottom:3px solid #3b82f6;padding-bottom:8px;margin-top:0;">EXPENSE APPROVAL SYSTEM v7.1 Lite</h2>' +
     '<div style="background:#e3f2fd;padding:12px 16px;border-left:5px solid #2196f3;border-radius:6px;"><b>Workflow</b><ol style="margin:6px 0 0;">' +
-    '<li><b>PIC</b> enters rows and proposes (PIC Menu > Expense Proposal)</li><li><b>HOD</b> approves or rejects (level 1)</li>' +
-    '<li><b>Director</b> gives final approval (level 2); a Drive folder is created per Document No</li>' +
+    '<li><b>PIC</b> enters rows and proposes (PIC Menu > Expense Proposal); a Drive folder is created per Document No right away</li><li><b>HOD</b> approves or rejects (level 1)</li>' +
+    '<li><b>Director</b> gives final approval (level 2)</li>' +
     '<li><b>PIC</b> records actual purchase data (After Purchase Update)</li><li><b>Accountant</b> confirms documents</li></ol>' +
     'Rejected items unlock automatically and can be re-proposed from the same proposal dialog.</div>' +
     '<div style="background:#f3e5f5;padding:12px 16px;border-left:5px solid #9c27b0;border-radius:6px;margin-top:12px;"><b>Your account</b><br>' +

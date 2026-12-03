@@ -43,20 +43,7 @@ function mmhMail_(a, b, c, d) {
   if (mmhTestOn_()) return mmhSendObj_(mmhMailOpts_(tmMailHook_(mmhMailObj_(a, b, c, d))));
   var o = mmhMailOpts_(mmhMailObj_(a, b, c, d));
   if (MMH_SELF) return mmhSelfGrab_(o);                               /* ⭐ 22/11/2026 — lượt tự gửi: gom thư, không gửi */
-  if (mmhRelayTry_(o)) return;                                        /* ⭐ 03/12/2026 — email tự động ⇒ hàng chờ mmh.notify */
   return mmhSendObj_(o);
-}
-/* ⭐ 03/12/2026 — EMAIL TỰ ĐỘNG gửi bằng hộp thư hệ thống mmh.notify (người dùng: mmh.product hạn chế gửi email).
-   Lượt chạy trong mmhAutoRun_(nguồn, fn) / mmhAutoMail_(o, nguồn) ⇒ mmhMail_ / mmhGmail_ KHÔNG gửi bằng MailApp mà xếp thư vào
-   hàng chờ (MMH_MailRelay.gs ▸ mmhRelayPut_: sheet ẩn _MAIL_RELAY của Training Master) ⇒ GitHub Actions (mail-relay.yml) gửi bằng
-   mmh.notify; quá 30 phút chưa gửi ⇒ Training Hub gửi thay bằng mmh.product. Backend không có MMH_MailRelay.gs / chế độ TEST /
-   lượt tự gửi / xếp hàng lỗi ⇒ gửi như cũ. Tắt ở 1 backend: Script Property MMH_RELAY = 0. */
-var MMH_AUTO = null;
-function mmhAutoRun_(src, fn) { var prev = MMH_AUTO; MMH_AUTO = { src: src || 'auto' }; try { return fn(); } finally { MMH_AUTO = prev; } }
-function mmhAutoMail_(o, src) { return mmhAutoRun_(src, function () { return mmhMail_(o); }); }
-function mmhRelayTry_(o) {
-  if (!MMH_AUTO || MMH_SELF || mmhTestOn_() || typeof mmhRelayPut_ !== 'function') return false;
-  try { return !!mmhRelayPut_(o, MMH_AUTO.src); } catch (e) { return false; }
 }
 /* GmailApp.sendEmail(recipient, subject, body[, options]) */
 function mmhGmail_(a, b, c, d) {
@@ -64,7 +51,6 @@ function mmhGmail_(a, b, c, d) {
   if (mmhTestOn_()) o = tmMailHook_(o);
   o = mmhMailOpts_(o);
   if (MMH_SELF && !mmhTestOn_()) return mmhSelfGrab_(o);              /* ⭐ 22/11/2026 */
-  if (!mmhTestOn_() && mmhRelayTry_(o)) return;                       /* ⭐ 03/12/2026 */
   var to = o.to, s = o.subject, bd = o.body || '', opt = {};
   for (var k in o) if (k !== 'to' && k !== 'subject' && k !== 'body') opt[k] = o[k];
   try { return GmailApp.sendEmail(to, s, bd, opt); }
