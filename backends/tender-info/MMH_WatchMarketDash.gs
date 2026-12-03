@@ -264,7 +264,7 @@ function wmdMarket_(c) {
   const chart = function (type, rng, row, colOff, w, h, title, opt) {
     charts.push(function () {
       let b = sh.newChart().setChartType(type).addRange(rng).setPosition(row, T.CHART_COL + (colOff || 0), 0, 0)
-        .setHiddenDimensionStrategy(SpreadsheetApp.ChartHiddenDimensionStrategy.SHOW_BOTH).setNumHeaders(1)
+        .setHiddenDimensionStrategy(Charts.ChartHiddenDimensionStrategy.SHOW_BOTH).setNumHeaders(1)
         .setOption('title', title).setOption('width', w).setOption('height', h).setOption('colors', PAL)
         .setOption('titleTextStyle', { color: C.navy, fontSize: 12, bold: true }).setOption('legend', { position: 'right', textStyle: { fontSize: 9 } })
         .setOption('backgroundColor', '#FFFFFF').setOption('fontName', WMD.FONT);
