@@ -8,11 +8,15 @@
        thẻ số có khung · mỗi phần có ô số xanh "1".."7" + kẻ dưới · tiêu đề bảng nền #F3F5F8 · cột # xanh · 1 dòng / hàng (không xuống dòng) · dòng tổng in đậm.
    KHÔNG ghi số cứng: mọi ô số = ARRAYFORMULA(LET(điều kiện ô chọn, FILTER…)) đọc thẳng tab "Bệnh viện × sản phẩm", "Mặt hàng", "Doanh số theo tháng"
    ⇒ đổi ô chọn là số đổi ngay. Dựng lại: botMarket {op:'dash'} (bộ dựng kho gọi cuối mỗi lượt; giữ lựa chọn đang có). Danh sách chọn ở tab ẩn "_DashList".
+   v2.4 (03/12/2026, người dùng: "phải có lọc theo thời gian — kỳ, quý, tháng; để sẵn 12 tháng"): 3 ô KỲ (12 tháng qua · Lũy kế FY · Cả năm FY · Quý · Tháng · Tất cả)
+     · FY · QUÝ / THÁNG (danh sách theo KỲ + FY). Khoảng ngày tính 1 lần ở _DashList!I1:I2 (đầu, cuối không gồm), nhãn I3 / I4 ⇒ mọi bảng theo kết quả thầu
+     (thẻ thị phần, phần 1 · 2 · 7) lọc theo khoảng đó; phần 4 doanh số theo ô FY.
    ════════════════════════════════════════════════════════════════════ */
 const WMD = {
-  VER: '2.3', TAB: 'Dashboard', LIST: '_DashList', FAC: 'Bệnh viện × sản phẩm', ITEMS: 'Mặt hàng', REV: 'Doanh số theo tháng', INFO: 'Cách đọc',
+  VER: '2.4', TAB: 'Dashboard', LIST: '_DashList', FAC: 'Bệnh viện × sản phẩm', ITEMS: 'Mặt hàng', REV: 'Doanh số theo tháng', INFO: 'Cách đọc',
   TITLE: 'Thị trường thầu · MMH (tổng hợp tự động)',   // v2.0: kho có cả Nha khoa ⇒ đổi tên file
   ALL: 'Tất cả',
+  PER: ['12 tháng qua', 'Lũy kế FY', 'Cả năm FY', 'Quý', 'Tháng', 'Tất cả'],   // ô KỲ (v2.4)
   ST: [['A', 'Đang cung cấp (MANI trúng, HĐ còn hiệu lực)', 'Đang cung cấp'], ['M', 'Đang mời thầu – có sản phẩm này', 'Đang mời thầu'], ['B', 'NPP của MMH đang dự thầu – chờ kết quả', 'NPP đang dự'],
     ['K', 'Có kế hoạch LCNT / TBMT mới – chưa rõ danh mục', 'Có KH / TBMT mới'], ['C', 'Đã ra thầu – NPP của MMH trượt', 'NPP trượt'], ['D', 'Đã ra thầu – NPP của MMH không dự', 'NPP không dự'],
     ['E', 'Chưa ra thầu (hợp đồng gói gần nhất đã hết)', 'Chưa ra thầu (HĐ đã hết)']],
@@ -22,7 +26,7 @@ const WMD = {
   FONT: 'Lexend',
   // ô chọn hàng 6: [ô đầu, số cột gộp, nhãn]
   F: { spec: ['C6', 1, 'CHUYÊN KHOA'], grp: ['D6', 2, 'LOẠI SẢN PHẨM'], reg: ['F6', 1, 'MIỀN'], pic: ['G6', 1, 'PIC'], prov: ['H6', 1, 'TỈNH THÀNH'],
-    st: ['I6', 2, 'NHÓM KHÁCH HÀNG'], pr: ['K6', 1, 'MỨC ƯU TIÊN'], per: ['L6', 2, 'KỲ KẾT QUẢ'], fy: ['N6', 1, 'FY'] },
+    st: ['I6', 2, 'NHÓM KHÁCH HÀNG'], pr: ['K6', 1, 'MỨC ƯU TIÊN'], per: ['L6', 1, 'KỲ'], fy: ['M6', 1, 'FY'], det: ['N6', 1, 'QUÝ / THÁNG'] },
   W: [14, 44, 270, 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 104, 14]   // A..O
 };
 
@@ -55,8 +59,9 @@ function wmdBuild_(p) {
   const iSpec = I('Chuyên khoa'), iGrp = I('Nhóm sản phẩm'), iReg = I('Miền'), iPic = I('PIC phụ trách'), iProv = I('Tỉnh thành'), iDay = I('Ngày phê duyệt / quyết định'), iBrand = I('Hãng'),
     iMani = I('Hàng MANI?'), iWin = I('Nhà thầu trúng'), iNpp = I('NPP của MMH'), iQty = I('Số lượng (cái / sợi)'), iName = I('Danh mục hàng hóa'), iBV = I('Bệnh viện (tên mới nhất)'), iTb = I('Số TBMT');
   const iD = 'IF(ISNUMBER(' + iDay + '),' + iDay + ',IFERROR(DATEVALUE(' + iDay + '),0))';
-  const per = fv('per'), fyStart = 'DATE(VALUE(MID(' + per + ',3,4))+1958,9,1)';
-  const CP = '((' + per + '="' + WMD.ALL + '")+((' + per + '="12 tháng qua")*(' + iD + '>=EDATE(TODAY(),-12)))+(LEFT(' + per + ',2)="FY")*(' + iD + '>=IFERROR(' + fyStart + ',0))*(' + iD + '<IFERROR(EDATE(' + fyStart + ',12),0)))';
+  // khoảng ngày của kỳ: _DashList!I1 (từ) · I2 (đến, không gồm) · I3 nhãn ngắn · I4 "dd/mm/yyyy – dd/mm/yyyy"
+  const LQ = wmdQ_(WMD.LIST) + '!', pFrom = LQ + '$I$1', pTo = LQ + '$I$2', per = LQ + '$I$3', perRange = LQ + '$I$4';
+  const CP = '(' + iD + '>=' + pFrom + ')*(' + iD + '<' + pTo + ')';
   const CI = '(LEN(' + iName + ')>0)*' + eq('spec', iSpec) + '*' + eq('grp', iGrp) + '*' + eq('reg', iReg) + '*' + has('pic', iPic) + '*' + eq('prov', iProv) + '*' + CP;
   const rMon = R('Tháng'), rFy = R('FY'), rSpec = R('Chuyên khoa'), rGrp = R('Nhóm sản phẩm'), rSure = R('Chắc chắn — hàng MANI đang cung cấp (USD)'), rBid = R('Nếu trúng — NPP của MMH đang dự (USD)'),
     rOpp = R('Cơ hội — SL hãng khác hết hợp đồng (cái · sợi / tháng)');
@@ -69,8 +74,8 @@ function wmdBuild_(p) {
   const keep = {};
   const POS = Object.keys(WMD.F).map(function (k) { return WMD.F[k][0]; }).join(',');   // giữ lựa chọn chỉ khi vị trí ô chọn không đổi
   if (sh && wtS_(sh.getRange('A1').getNote()) === POS) Object.keys(WMD.F).forEach(function (k) { const v = wtS_(sh.getRange(WMD.F[k][0]).getValue()); if (v) keep[k] = v; });
-  const fyNow = wmdFy_(new Date()), fyList = [fyNow - 1, fyNow, fyNow + 1].map(function (n) { return 'FY' + n; });
-  const perList = ['12 tháng qua', 'FY' + fyNow, 'FY' + (fyNow - 1), 'FY' + (fyNow - 2), WMD.ALL];
+  const fyNow = wmdFy_(new Date()), fyList = [fyNow - 3, fyNow - 2, fyNow - 1, fyNow, fyNow + 1].map(function (n) { return 'FY' + n; });
+  const perList = WMD.PER;
 
   // ── danh sách chọn (tab ẩn): A chuyên khoa · B loại SP (theo chuyên khoa đang chọn) · C miền · D PIC · E tỉnh · F nhóm KH · G mức ưu tiên
   if (!sh) sh = book.insertSheet(WMD.TAB, 0);
@@ -82,6 +87,18 @@ function wmdBuild_(p) {
   L.getRange(1, 2).setFormula('={"' + WMD.ALL + '";IFERROR(SORT(UNIQUE(FILTER(' + fGrp + ',LEN(' + fGrp + ')>0,(' + D + '$C$6="' + WMD.ALL + '")+(' + fSpec + '=' + D + '$C$6)))),"")}');
   L.getRange(1, 3).setFormula(ul(fReg)); L.getRange(1, 4).setFormula(ul(fPic)); L.getRange(1, 5).setFormula(ul(fProv)); L.getRange(1, 7).setFormula(ul(fPr));
   L.getRange(1, 6, WMD.ST.length + 1, 1).setValues([[WMD.ALL]].concat(WMD.ST.map(function (s) { return [s[1]]; })));
+  // H: QUÝ / THÁNG theo KỲ + FY · I1:I4 khoảng ngày của kỳ
+  const k = D + '$L$6', fyC = D + '$M$6', det = D + '$N$6', fs = 'IFERROR(DATE(VALUE(MID(' + fyC + ',3,4))+1958,9,1),DATE(YEAR(TODAY())-(MONTH(TODAY())<9),9,1))';
+  L.getRange(1, 8).setFormula('=IF(' + k + '="Quý",{"Q1";"Q2";"Q3";"Q4"},IF(' + k + '="Tháng",ARRAYFORMULA(TEXT(EDATE(' + fs + ',SEQUENCE(12,1,0)),"MM/yyyy")),{"—"}))');
+  const qNow = 'IF(AND(TODAY()>=' + fs + ',TODAY()<EDATE(' + fs + ',12)),INT(DATEDIF(' + fs + ',TODAY(),"M")/3)+1,1)';
+  const q = 'IFERROR(VALUE(MID(' + det + ',2,1)),' + qNow + ')';
+  const mS = 'IFERROR(DATE(VALUE(RIGHT(' + det + ',4)),VALUE(LEFT(' + det + ',2)),1),IF(AND(TODAY()>=' + fs + ',TODAY()<EDATE(' + fs + ',12)),DATE(YEAR(TODAY()),MONTH(TODAY()),1),' + fs + '))';
+  const from = 'SWITCH(' + k + ',"Lũy kế FY",' + fs + ',"Cả năm FY",' + fs + ',"Quý",EDATE(' + fs + ',3*(' + q + '-1)),"Tháng",' + mS + ',"' + WMD.ALL + '",DATE(2000,1,1),EDATE(TODAY(),-12)+1)';
+  const to = 'SWITCH(' + k + ',"Lũy kế FY",MIN(TODAY()+1,EDATE(' + fs + ',12)),"Cả năm FY",EDATE(' + fs + ',12),"Quý",EDATE(' + fs + ',3*' + q + '),"Tháng",EDATE(' + mS + ',1),"' + WMD.ALL + '",DATE(2100,1,1),TODAY()+1)';
+  L.getRange('I1').setFormula('=' + from).setNumberFormat('dd/MM/yyyy');
+  L.getRange('I2').setFormula('=' + to).setNumberFormat('dd/MM/yyyy');
+  L.getRange('I3').setFormula('=SWITCH(' + k + ',"Lũy kế FY","lũy kế "&' + fyC + ',"Cả năm FY","cả năm "&' + fyC + ',"Quý","Q"&' + q + '&" "&' + fyC + ',"Tháng",TEXT(' + mS + ',"MM/yyyy"),"' + WMD.ALL + '","toàn bộ dữ liệu","12 tháng qua")');
+  L.getRange('I4').setFormula('=IF(' + k + '="' + WMD.ALL + '","",TEXT(I1,"dd/MM/yyyy")&" – "&TEXT(I2-1,"dd/MM/yyyy"))');
   L.hideSheet();
 
   // ── tab Dashboard
@@ -100,13 +117,13 @@ function wmdBuild_(p) {
   sh.getRange('A1').setValue('MMH_MKDASH v' + WMD.VER + ' · dựng bằng script — chỉ sửa các ô nền kem').setFontSize(7).setFontColor(C.mark).setNote(POS);
   sh.getRange('B2').setValue('THỊ TRƯỜNG THẦU  ·  DASHBOARD').setFontSize(18).setFontWeight('bold').setFontColor(C.navy);
   sh.setRowHeight(2, 32);
-  sh.getRange('B3').setFormula('=' + fv('spec') + '&"  ·  "&' + fv('grp') + '&"  ·  Kỳ kết quả: "&' + per + '&"  ·  Doanh số: "&' + fv('fy') +
+  sh.getRange('B3').setFormula('=' + fv('spec') + '&"  ·  "&' + fv('grp') + '&"  ·  Kỳ: "&' + per + '&IF(LEN(' + perRange + '),"  ("&' + perRange + '&")","")&"  ·  Doanh số: "&' + fv('fy') +
     '&"  ·  Đơn vị: SL cái · sợi, tiền USD (tỷ giá 26.000)"&IFERROR("  ·  dữ liệu "&REGEXEXTRACT(INDEX(' + wmdQ_(WMD.INFO) + '!B:B,2),"Lần này: ([^·]+)"),"")')
     .setFontSize(11).setFontColor(C.blue);
 
   // ô chọn
-  const lists = { spec: 'A', grp: 'B', reg: 'C', pic: 'D', prov: 'E', st: 'F', pr: 'G' };
-  const defs = { spec: 'Nhãn khoa', grp: 'Dao nhãn khoa', per: '12 tháng qua', fy: 'FY' + fyNow };
+  const lists = { spec: 'A', grp: 'B', reg: 'C', pic: 'D', prov: 'E', st: 'F', pr: 'G', det: 'H' };
+  const defs = { spec: 'Nhãn khoa', grp: 'Dao nhãn khoa', per: '12 tháng qua', fy: 'FY' + fyNow, det: '—' };
   Object.keys(WMD.F).forEach(function (k) {
     const f = WMD.F[k], cell = sh.getRange(f[0]), r0 = cell.getRow(), c0 = cell.getColumn();
     const lab = sh.getRange(r0 - 1, c0, 1, f[1]), box = sh.getRange(r0, c0, 1, f[1]);
@@ -119,7 +136,7 @@ function wmdBuild_(p) {
     cell.setValue(keep[k] || defs[k] || WMD.ALL);
   });
   sh.setRowHeight(6, 26);
-  sh.getRange('B7').setValue('▸ Ô nền kem là ô chọn (bấm ▾). Chọn Chuyên khoa trước, ô Loại sản phẩm chỉ hiện loại của chuyên khoa đó. Thị phần chỉ tính khi đã chọn 1 loại. ' +
+  sh.getRange('B7').setValue('▸ Ô nền kem là ô chọn (bấm ▾). Chọn Chuyên khoa trước, ô Loại sản phẩm chỉ hiện loại của chuyên khoa đó. Thị phần chỉ tính khi đã chọn 1 loại. KỲ: 12 tháng qua · Lũy kế FY · Cả năm FY · Quý / Tháng (chọn ở ô QUÝ / THÁNG) · Tất cả. ' +
     'Mọi số là công thức đọc thẳng các tab dữ liệu — đổi ô chọn là số đổi ngay.').setFontSize(9).setFontStyle('italic').setFontColor(C.gray2);
   sh.getRange('B4').setFormula('=IF(AND(' + fv('grp') + '<>"' + WMD.ALL + '",' + fv('spec') + '<>"' + WMD.ALL + '",COUNTIFS(' + fGrp + ',' + fv('grp') + ',' + fSpec + ',' + fv('spec') + ')=0),' +
     '"⚠ Loại sản phẩm đang chọn không thuộc chuyên khoa "&' + fv('spec') + '&" — chọn lại ô LOẠI SẢN PHẨM","")').setFontColor(C.neg).setFontSize(9).setFontWeight('bold');
