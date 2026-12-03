@@ -6,7 +6,7 @@
        To PIC · CC Team leader + HOD phòng ban CỦA PIC đó, gửi mỗi ngày tới khi việc Completed (hoặc được duyệt gia hạn).
        Việc tính quá hạn: sub-task của chính PIC; Key task chỉ tính cho Owner của Key task khi hạn của chính Key task đã qua.
        03/12/2026 (Giám đốc yêu cầu — nhận quá nhiều email cảnh báo): Giám đốc + Kế toán KHÔNG còn trong CC từng email cá nhân;
-       thay bằng 1 email TỔNG HỢP / ngày (tkkSummary_) To Giám đốc · CC Kế toán: theo phòng ban · nhóm, theo thành viên, danh sách tổng.
+       thay bằng 1 email TỔNG HỢP / ngày (tkkSummary_) To Giám đốc · CC Kế toán: 1 việc quá hạn theo phòng ban (+ nhóm) · 2 PIC có nhiều việc quá hạn nhất · 3 danh sách tổng (không có đoạn "Nội dung gồm").
        Giám đốc không nhận email cá nhân (việc quá hạn của Giám đốc nằm trong email tổng hợp).
      · Thứ Sáu 16:00–19:59, 1 lần / tuần (TKK_WEEK): mỗi HOD (Tuyen: Sales & Marketing VN · Hoa: Back-office) 1 email tổng hợp
        tình trạng task của phòng ban (theo PIC: đang mở · xong trong tuần · quá hạn · miss từ đầu FY · tới hạn tuần sau) + danh sách quá hạn
@@ -172,31 +172,35 @@ function tkkSummary_(opt){
     tm.n += r.n; tm.ppl++; tm.max = Math.max(tm.max, r.max); tm.d30 += r.d30;
   });
   var dl = Object.keys(depts).map(function(k){ return depts[k]; }).sort(function(a, b){ return b.n - a.n; });
-  var teamRows = [];
+  /* 1. thống kê theo phòng ban (dòng in đậm) + từng nhóm trong phòng ban */
+  var deptRows = [];
   dl.forEach(function(d){
-    Object.keys(d.teams).map(function(k){ return d.teams[k]; }).sort(function(a, b){ return b.n - a.n; }).forEach(function(tm, i){
-      teamRows.push([i ? '&nbsp;' : '<b>' + tkkH_(d.dept) + '</b><br>' + d.n + ' việc · ' + d.ppl + ' người', tkkH_(tm.team), tm.ppl, mstC_(String(tm.n), 'bad'), tm.max + ' ngày', tm.d30 || '0']);
-    });
+    deptRows.push(['<b>' + tkkH_(d.dept) + '</b>', '<b>Cả phòng ban</b>', '<b>' + d.ppl + '</b>', mstC_(String(d.n), 'bad'), '<b>' + d.max + ' ngày</b>', '<b>' + (d.d30 || 0) + '</b>']);
+    var tl = Object.keys(d.teams).map(function(k){ return d.teams[k]; }).sort(function(a, b){ return b.n - a.n; });
+    if(tl.length > 1) tl.forEach(function(tm){ deptRows.push(['&nbsp;', tkkH_(tm.team), tm.ppl, tm.n, tm.max + ' ngày', tm.d30 || '0']); });
   });
-  rows.sort(function(a, b){ return a.dept < b.dept ? -1 : a.dept > b.dept ? 1 : (a.team < b.team ? -1 : a.team > b.team ? 1 : b.n - a.n); });
-  var memRows = rows.map(function(r){
-    return ['<b>' + tkkH_(r.pic) + '</b>', tkkH_(r.dept), tkkH_(r.team), mstC_(String(r.n), 'bad'), r.d1 || '0', r.d30 || '0', r.max + ' ngày', r.missFy];
+  /* 2. PIC có nhiều việc quá hạn nhất (xếp giảm dần) */
+  rows.sort(function(a, b){ return b.n - a.n || b.max - a.max || (a.pic < b.pic ? -1 : 1); });
+  var memRows = rows.map(function(r, i){
+    return [i + 1, '<b>' + tkkH_(r.pic) + '</b>', tkkH_(r.dept) + (r.team && r.team !== r.dept ? '<br><span style="color:#5B6B7C;">' + tkkH_(r.team) + '</span>' : ''),
+      mstC_(String(r.n), 'bad'), r.d30 || '0', r.max + ' ngày', r.d1 || '0', r.missFy];
   });
-  var list = []; rows.forEach(function(r){ r.od.forEach(function(x){ var y = JSON.parse(JSON.stringify(x)); y.who = r.pic; list.push(y); }); });
+  /* 3. danh sách tổng: theo phòng ban → PIC nhiều việc trước → hạn cũ trước */
+  var rank = {}; rows.forEach(function(r, i){ rank[r.pic] = i; });
+  var list = []; rows.slice().sort(function(a, b){ return a.dept < b.dept ? -1 : a.dept > b.dept ? 1 : rank[a.pic] - rank[b.pic]; })
+    .forEach(function(r){ r.od.forEach(function(x){ var y = JSON.parse(JSON.stringify(x)); y.who = r.pic; list.push(y); }); });
   var cut = list.length > TKK.SUM_MAX ? list.length - TKK.SUM_MAX : 0; if(cut) list = list.slice(0, TKK.SUM_MAX);
   var dayTxt = tkkVn_(t) + '/' + t.slice(0, 4);
   var html = mstDoc_([
     mstP_('Dear ' + tkkH_(TKK.DIRECTOR_HONOR || TKK.DIRECTOR) + ','),
     mstP_('Hệ thống MMH Report Hub tổng hợp ' + mstC_(nAll + ' công việc quá hạn', 'bad') + ' của <b>' + rows.length + ' nhân sự</b> toàn công ty, tính đến ngày ' + dayTxt
       + '. Mỗi nhân sự đã nhận email cảnh báo riêng (CC Team leader và Trưởng phòng ban).'),
-    mstP_('Nội dung gồm:'),
-    mstUl_(['Tổng quan theo phòng ban và nhóm', 'Theo thành viên', 'Danh sách tổng các công việc quá hạn']),
-    mstH_('1. TỔNG QUAN THEO PHÒNG BAN VÀ NHÓM'),
-    mstTable_(['Phòng ban', 'Nhóm', 'Nhân sự', 'Việc quá hạn', 'Trễ lâu nhất', 'Trễ > 30 ngày'], teamRows,
+    mstH_('1. VIỆC QUÁ HẠN THEO PHÒNG BAN'),
+    mstTable_(['Phòng ban', 'Nhóm', 'Nhân sự', 'Việc quá hạn', 'Trễ lâu nhất', 'Trễ > 30 ngày'], deptRows,
       { w:[190, 160, 70, 90, 95, 95], center:[2, 3, 4, 5] }),
-    mstH_('2. THEO THÀNH VIÊN'),
-    mstTable_(['Nhân sự', 'Phòng ban', 'Nhóm', 'Quá hạn', 'Mới (≤ 1 ngày)', 'Trễ > 30 ngày', 'Trễ lâu nhất', 'Miss từ đầu FY'], memRows,
-      { w:[90, 120, 110, 60, 70, 70, 75, 70], center:[3, 4, 5, 6, 7] }),
+    mstH_('2. PIC CÓ NHIỀU VIỆC QUÁ HẠN NHẤT'),
+    mstTable_(['#', 'PIC', 'Phòng ban · Nhóm', 'Quá hạn', 'Trễ > 30 ngày', 'Trễ lâu nhất', 'Mới (≤ 1 ngày)', 'Miss từ đầu FY'], memRows,
+      { w:[30, 95, 160, 65, 75, 80, 75, 75], center:[0, 3, 4, 5, 6, 7] }),
     mstH_('3. DANH SÁCH TỔNG'),
     tkkTable_(list, t, true),
     cut ? mstP_('Còn ' + cut + ' công việc quá hạn khác — xem đầy đủ trên ' + mstA_('MMH Report Hub', TKK.APP) + '.') : '',
