@@ -17,6 +17,8 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parents[1] / 'npp'))
 import notify_mail  # noqa: E402
 import mailkit as K  # noqa: E402  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
+sys.path.insert(0, str(HERE.parent))
+import digest_v2 as V2  # noqa: E402  03/12/2026: email sáng v2 — 4 giai đoạn + doanh số ước tính
 
 TH = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['training']
 URL, KEY = TH['url'], TH['scriptId'][-8:]
@@ -28,6 +30,26 @@ FORCE = os.environ.get('TD_FORCE') == '1'
 REF = (os.environ.get('TD_REF') or '').strip()      # mode now: mã lần soát (Tender Map ▸ Gửi email ngay, tender-info wNotifyNow)
 OUT = ROOT / 'digest-out'
 MAP = 'https://manimedicalhanoi.github.io/Tender-Result/map/?v=fu'
+TI_URL = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['tender-info']['url']
+BOT = os.environ.get('WT_BOT_KEY', '')
+V2_ON = os.environ.get('TD_V2', '1') != '0'
+DAYS = (os.environ.get('TD_DAYS') or '').strip()
+OTHER_KINDS = {'Theo dõi thầu'}   # v2: thông báo của app khác đã nằm trong 4 phần (tin thầu theo địa bàn, Thông tin thầu MANI)
+
+
+def ti_post(body, tries=3):
+    """tender-info (khoá bot) — botPicDay"""
+    data = json.dumps(dict({'key': BOT}, **body)).encode()
+    err = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(TI_URL, data=data, headers={'Content-Type': 'application/json'})
+            j = json.loads(urllib.request.urlopen(req, timeout=340).read().decode('utf-8', 'replace'))
+            if not j.get('ok'): raise RuntimeError(j.get('error') or j.get('code') or 'lỗi máy chủ')
+            return j
+        except Exception as e:
+            err = e; time.sleep(15 * (i + 1))
+    raise err
 
 SEC = [  # thứ tự mục trong email
     ('Theo dõi thầu', 'Gói thầu bạn đang theo dõi'),
@@ -202,9 +224,66 @@ def main_now():
     return 0
 
 
+def main_v2():
+    """03/12/2026: email sáng v2 — botPicDay (4 giai đoạn) + nhắc việc Theo dõi thầu (RH_Notify)"""
+    now = vn_now(); day = now.strftime('%d/%m/%Y')
+    days = int(DAYS) if DAYS.isdigit() else (max(1, int(HOURS) // 24) if HOURS.isdigit() and MODE != 'live' else (3 if now.weekday() == 0 else 1))
+    q = {'action': 'rhNotifyMail', 'op': 'list'}
+    if ONLY: q['pic'] = ONLY
+    if HOURS and MODE != 'live': q['hours'] = HOURS
+    if FORCE or MODE != 'live': q['force'] = '1'
+    if MODE == 'test': q['testTo'] = TEST_TO
+    L = call(q)
+    if L.get('skip') and MODE == 'live':
+        print('Máy chủ:', L['skip']); return 0
+    D = ti_post({'action': 'botPicDay', 'days': days, 'pic': ONLY})
+    print('botPicDay: %s → %s · %d người · %s ms' % (D.get('from'), D.get('to'), len(D.get('people') or []), D.get('ms')))
+    notes = {str(p.get('pic') or '').lower(): p for p in (L.get('people') or [])}
+    mails, jobs = [], []
+    for P in D.get('people') or []:
+        nt = notes.get(P['pic'].lower()) or {}
+        other = [x for x in (nt.get('items') or []) if x.get('app') in OTHER_KINDS]
+        if not (P.get('kq') or P.get('kh') or P.get('tb') or P.get('pend') or other): continue
+        if not (P.get('kq') or P.get('kh') or P.get('tb') or other) and now.weekday() != 0 and MODE == 'live': continue   # chỉ còn danh sách đang dự ⇒ chỉ nhắc thứ Hai
+        subj, body, text, n = V2.build(P, other, day, D.get('from'), D.get('to'))
+        jobs.append((P, nt, subj, body, text))
+    OUT.mkdir(exist_ok=True)
+    for P, nt, subj, body, text in jobs:
+        (OUT / ('v2_%s.html' % P['pic'].replace(' ', '_'))).write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
+        print('·', P['pic'], '·', subj)
+    (OUT / 'picday.json').write_text(json.dumps(D, ensure_ascii=False, indent=1), encoding='utf-8')
+    if MODE == 'dry': return 0
+    if not notify_mail.ready():
+        print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
+    if MODE == 'test':
+        t = L.get('test') or {}
+        if not t.get('email'): print('::error::Không tìm thấy email của', TEST_TO); return 1
+        for P, nt, subj, body, text in jobs[:6]:
+            notify_mail.send([addr(t['email'])], [], '[Thử] ' + subj + ' (' + P['pic'] + ')', body, text)
+            print('Đã gửi thử', P['pic'], '⇒', t['pic'])
+        return 0
+    sent, fail = [], []
+    for P, nt, subj, body, text in jobs:
+        em = addr(P.get('mail') or nt.get('email'))
+        if not em: fail.append(P['pic']); continue
+        try:
+            notify_mail.send([em], [], subj, body, text); sent.append(P['pic']); print('Đã gửi', P['pic'])
+        except Exception as e:
+            fail.append(P['pic']); print('::warning::Không gửi được', P['pic'], ':', str(e)[:200])
+            if 'Authentication' in type(e).__name__: break
+    if jobs and not sent:
+        print('::error::Không gửi được email nào — chưa đánh dấu, lượt sau gửi lại.'); return 1
+    marks = sorted(set(sent) | {p['pic'] for p in (L.get('people') or []) if p['pic'] not in fail})
+    call({'action': 'rhNotifyMail', 'op': 'mark', 'pics': ','.join(marks), 'at': L['at'], 'fail': ','.join(fail)})
+    print('Đã đánh dấu:', len(marks), 'người' + (' · lỗi: ' + ', '.join(fail) if fail else ''))
+    return 0
+
+
 def main():
     if MODE == 'now':
         return main_now()
+    if V2_ON and BOT:
+        return main_v2()
     day = vn_now().strftime('%d/%m/%Y')
     q = {'action': 'rhNotifyMail', 'op': 'list'}
     if ONLY: q['pic'] = ONLY
