@@ -88,7 +88,7 @@ def load_hosp():
     s = open(os.path.join(REPO, 'backends/crm-surgical/MMH_HospPrices.gs'), encoding='utf-8').read()
     P = {}
     for code, kind, pack, mx, pub, pri in re.findall(r'\["([^"]+)", "(dao|chi|ghim)", (\d+), (\d+), (\d+), (\d+)', s):
-        P[code.upper()] = {'max': int(mx) / int(pack), 'pub': int(pub) / int(pack)}
+        P[code.upper()] = {'max': int(mx) / int(pack), 'pub': int(pub) / int(pack), 'pubBox': int(pub), 'pack': int(pack)}
     return P
 PRICE, HOSP = load_prices(), load_hosp()
 PRICE_N = {re.sub(r'[^A-Z0-9]', '', k): v for k, v in PRICE.items()}
@@ -123,6 +123,9 @@ def lot_type(name):
 GROUP = {'dao': 'Dao phẫu thuật nhãn khoa', 'chi': 'Chỉ khâu nhãn khoa', 'ghim': 'Ghim da (Manipler)', 'kim': 'Kìm vi phẫu', 'moc': 'Móc mở vùng bè',
          'tram': 'Trâm nội nha', 'khoan': 'Mũi khoan nha khoa', 'mmg': 'Composite, keo dán, tẩy trắng'}
 GORDER = list(GROUP.values()) + ['Khác']
+# 03/12/2026: phần NPP KHÔNG dự chỉ xét đúng ngành hàng NPP phân phối (Hùng Vĩ / iCare = nhãn khoa · ngoại khoa; đại lý nha khoa = nha khoa)
+LINE = {'Hùng Vĩ': {'dao', 'chi', 'ghim', 'kim', 'moc'}, 'iCare': {'dao', 'chi', 'ghim', 'kim', 'moc'}}
+LINE_DENT = {'tram', 'khoan', 'mmg'}
 
 def why_not(l):
     """phần NPP không dự ⇒ lý do ngắn (không khẳng định thay NPP)"""
@@ -160,7 +163,11 @@ def eye_rel(lt, name, inv=''):
     if lt == 'chi':
         sz = re.findall(r'\b(\d{1,2})\s?[-/]\s?0\b', raw)
         return bool(re.search(r'\bmat\b|nhan khoa|spatula|hinh thang|giac mac', t)) or any(int(x) >= 7 for x in sz)
-    return lt in ('ghim', 'kim', 'moc', 'tram', 'khoan', 'mmg')
+    if lt == 'khoan':   # 03/12/2026: mũi khoan chỉnh hình / khoan xương / khoan vít không phải hàng MANI nha khoa
+        if re.search(r'chinh hinh|xuong|\bvit\b|so nao|ngan dai|mini|phau thuat than kinh|ngoai khoa', t): return False
+        return bool(re.search(r'nha khoa|\brang\b|kim cuong|carbide|\bfg\b|\bra\b|dia ?-?bur|noi nha|tay khoan', t)) or bool(re.search(r'rang ham mat|nha khoa', nk(inv)))
+    if lt == 'tram': return bool(re.search(r'noi nha|ong tuy|\b[khr] ?-?files?\b|reamer|tram gai|niti|tram (tay|may)', t))
+    return lt in ('ghim', 'kim', 'moc', 'mmg')
 
 # ───────────── mã MANI ĐÁP ỨNG theo yêu cầu kỹ thuật đọc được trong HSMT (v1.5, 28/11/2026 — người dùng: "không phỏng đoán")
 # Mỗi thông số HSMT nêu ra phải khớp với dữ liệu catalogue (chỉ: mani_sutures.csv · dao: tên mã trong MMH_Prices.gs);
@@ -502,12 +509,16 @@ def hlines(pdf, p, d):
     return [y / K for y in ys]
 
 _HL = {}
-def spec_find(P, lot_name, pdf=None, d=None):
+def spec_find(P, lot_name, pdf=None, d=None, code=None):
     """dòng yêu cầu kỹ thuật của 1 lô trong HSMT ⇒ (trang, y0, y1, chữ). Có PDF ⇒ chia trang theo đường kẻ ngang của bảng, chấm điểm từng dòng bảng."""
     raw = str(lot_name); size = re.findall(r'\b(\d{1,2})\s?[-/]\s?0\b', raw)
     toks = [t for t in nk(re.sub(r'\b\d{1,2}\s?[-/]\s?0\b', ' ', raw)).split() if len(t) > 1 and t not in ('so', 'cac', 'loai', 'va', 'cho', 'hoac')]
     if not toks: return None
     mats = [m for m, ws in MAT if any(w in nk(raw) for w in ws)]
+    # 03/12/2026 (người dùng gửi PDF: "Kim K File" ghép nhầm dòng "Mũi khoan chỉnh hình"): HSMT có mã phần (PP…) ⇒ dòng bảng chứa ĐÚNG mã phần thắng;
+    # dòng bảng ghi mã phần KHÁC thì bỏ (trước đây chỉ chấm theo chữ ⇒ khung nhiều dòng / dòng khác có đủ từ khoá cũng được nhận)
+    code = re.sub(r'\s+', '', str(code or '')).upper()
+    has_codes = bool(code) and any(re.match(r'^PP\d{8,12}$', w[4]) for ws in P for w in ws)
     def score(txt):
         T = set(nk(txt).split()); sc = sum(1 for t in toks if t in T) / len(toks)
         sz = re.findall(r'\b(\d{1,2})\s?[-/]\s?0\b', txt)
@@ -520,7 +531,7 @@ def spec_find(P, lot_name, pdf=None, d=None):
     for pi, ws in enumerate(P, 1):
         if not ws: continue
         pageT = set(nk(' '.join(w[4] for w in ws)).split())
-        if sum(1 for t in toks if t in pageT) / len(toks) < 0.75: continue
+        if not (has_codes and any(w[4] == code for w in ws)) and sum(1 for t in toks if t in pageT) / len(toks) < 0.75: continue
         bands = []
         if pdf:
             try:
@@ -533,6 +544,10 @@ def spec_find(P, lot_name, pdf=None, d=None):
             bands = [(y - 2, y + 90) for y in lines]
         for bi, (a, b) in enumerate(bands):
             txt = ' '.join(w[4] for w in sorted([w for w in ws if a - 1 <= w[1] < b], key=lambda w: (round(w[1]), w[0])))
+            cin = re.findall(r'PP\d{8,12}', txt)
+            if has_codes and cin and code not in cin: continue          # dòng của phần khác
+            bonus = 3 if has_codes and code in cin else 0
+            if has_codes and len(set(cin)) > 1: bonus -= 1               # khung gộp nhiều dòng bảng
             if bi == len(bands) - 1 and pi < len(P) and P[pi]:   # dòng bảng bị ngắt sang trang sau ⇒ ghép phần đầu trang kế
                 try:
                     k2 = (pdf, pi + 1)
@@ -541,13 +556,35 @@ def spec_find(P, lot_name, pdf=None, d=None):
                     cut = next((y for y in L2 if y > 50), 120)
                     txt += ' ' + ' '.join(w[4] for w in sorted([w for w in P[pi] if w[1] < cut], key=lambda w: (round(w[1]), w[0])))
                 except Exception: pass
-            sc = score(txt) - (b - a) / 4000
+            sc = score(txt) - (b - a) / 4000 + bonus
             if sc >= 0.75 and (not best or sc > best[0] + 1e-9): best = (sc, pi, a, b, txt)
     if not best: return None
     return best[1], best[2], best[3], best[4]
 
 ORIGIN = [(r'\bg7\b', 'G7'), (r'\beu\b|chau au|lien minh chau au', 'EU / châu Âu'), (r'\bfda\b|hoa ky|\bmy\b', 'FDA / Mỹ'), (r'nhat ban|japan', 'Nhật Bản'),
           (r'\bce\b', 'CE'), (r'iso ?13485', 'ISO 13485'), (r'nhom 1\b|nhom 2\b', 'phân nhóm tiêu chí kỹ thuật')]
+def plan_of(txt, qty):
+    """03/12/2026: giá kế hoạch của phần đọc từ dòng bảng HSMT (đơn giá + thành tiền / dự toán) ⇒ (đơn giá, thành tiền); không chắc ⇒ (0, 0)"""
+    if not txt or not qty: return 0, 0
+    ns = [num(x) for x in re.findall(r'(?<![\d.,])\d{1,3}(?:[.,]\d{3})+(?![\d])', str(txt))]
+    ns = [n for n in ns if n >= 1000 and abs(n - qty) > 0.5]
+    for a in ns:                       # đơn giá × SL = thành tiền
+        for b in ns:
+            if b > a and abs(a * qty - b) <= max(1000, b * 0.002): return a, b
+    big = [n for n in ns if n >= 1e5]
+    if big:
+        t = big[-1]; u = t / qty
+        if u >= 1000: return u, t
+    return 0, 0
+
+def spec_clean(txt, code=''):
+    """chữ yêu cầu kỹ thuật gọn (bỏ STT, mã phần, đơn vị · SL · thành tiền ở cuối dòng)"""
+    t = re.sub(r'\s+', ' ', str(txt or '')).strip()
+    t = re.sub(r'^\d{1,4}\s+', '', t)
+    if code: t = t.replace(code, ' ')
+    t = re.sub(r'\s+(Sợi|Cái|Chiếc|Hộp|Vỉ|Bộ|Cây|Tép|Gói|Tuýp)\s+[\d.,]+(\s+[\d.,]{5,})*\s*$', '', t, flags=re.I)
+    return re.sub(r'\s+', ' ', t).strip()
+
 def spec_level(txt):
     t = nk(txt)
     dims = len(re.findall(r'\d+(?:[.,]\d+)?\s?(mm|cm|do|g\b|micron|um|vong)', t)); crit = len(re.split(r';|\n| - ', txt))
@@ -681,7 +718,7 @@ def build_mo(pk, hits):
     for l in lots:
         mine = [i for i, b in enumerate(l['bids']) if re.search(npre, nk(b['name']))]
         lt = lot_type(l['name'])
-        if mine or (lt and eye_rel(lt, l['name'], inv)):
+        if mine or (lt and eye_rel(lt, l['name'], inv) and (fol or lt in LINE.get(pk['npp'], LINE_DENT))):
             rel.append(dict(l, mine=mine[0] if mine else -1, lt=lt, who=(npp_of(l['bids'][mine[0]]['name']) if fol else pk['npp']) if mine else ''))
     # mã NPP chào: SL × đơn giá trong file NPP = giá dự thầu của lô
     used = set()
@@ -712,7 +749,7 @@ def build_mo(pk, hits):
             o = crop_lot(p_bb, idx, l['code'], os.path.join(d, 'bb_%s.jpg' % l['code']), npre)
             if o: ev.append(('bb%s' % l['code'], o, 'Biên bản mở thầu · %s · %s' % (l['code'], l['name'][:90])))
     for l in rel:
-        sp = spec_find(KP, l['name'], p_ky, d) if KP else None
+        sp = spec_find(KP, l['name'], p_ky, d, l['code']) if KP else None
         l['spec'] = sp[3][:600] if sp else ''
         l['level'] = spec_level(sp[3]) if sp else ('Chưa tìm thấy dòng của phần này trong HSMT' if KP else 'Chưa có HSMT')
         l['orig'] = origin_of(sp[3]) if sp else []
@@ -721,6 +758,8 @@ def build_mo(pk, hits):
         l['codes'], l['basis'], l['why'] = MM['codes'], MM['basis'], MM['why']
         q = re.findall(r'\b(Sợi|Cái|Chiếc|Hộp|Vỉ|Bộ|Cây|Tép|Gói|Tuýp)\s+(\d[\d.,]*)\b', sp[3]) if sp else []
         l['unit'] = q[-1][0].lower() if q else ''; l['qty'] = l['qty_h'] = num(q[-1][1]) if q else 0
+        l['plan_u'], l['plan_t'] = plan_of(sp[3], l['qty']) if sp else (0, 0)
+        l['spec_c'] = spec_clean(sp[3], l['code'])[:700] if sp else ''
         its = [l['item']] if l.get('item') else l.get('items') or []
         l['npp_codes'] = [str(it.get('code') or '').upper().split(' ')[0] for it in its if it.get('code')]
         l['npp_chk'] = {c: MM['check'](c) for c in l['npp_codes']}
@@ -808,6 +847,70 @@ def mani_cell(l):
     if not l['codes'] and l.get('why') not in ('NOKY', None, ''): out.append(K.color(l.get('why'), 'bad', bold=False))
     return '<br>'.join(out) or '—'
 
+def short_bidder(n):
+    t = re.sub(r'^(c[ôo]ng ty|cty)\s*(tnhh|c[ổo] ph[ầa]n|cp)?\s*(m[ộo]t th[àa]nh vi[êe]n|mtv)?\s*', '', str(n or '').strip(), flags=re.I)
+    t = re.sub(r'^(li[êe]n danh)\s*', 'LD ', t, flags=re.I)
+    return t[:48] + ('…' if len(t) > 48 else '')
+
+def mani_min(l):
+    """giá tối thiểu BV công thấp nhất trong các mã MANI đáp ứng — theo đơn vị của HSMT (hộp / vỉ ⇒ giá hộp)"""
+    box = (l.get('unit') or '') in ('hộp', 'vỉ')
+    v = [(HOSP[c.upper()]['pubBox'] if box else HOSP[c.upper()]['pub'], c.upper()) for c in (l.get('codes') or []) if c.upper() in HOSP]
+    return min(v) if v else (0, '')
+
+def tskt_concl(l):
+    """03/12/2026 (người dùng): kết luận mã nào đáp ứng HSMT + NPP đang chào mã nào"""
+    if not l.get('spec_c'): return K.mute('Chưa tìm thấy dòng của phần này trong HSMT')
+    npc = [c for c in l.get('npp_codes', []) if c]; chk = l.get('npp_chk') or {}
+    cs = [c.upper() for c in l.get('codes') or []]
+    ok_txt = ('Mã MANI đáp ứng: <b>' + H(', '.join(cs[:6])) + (f' +{len(cs) - 6}' if len(cs) > 6 else '') + '</b>') if cs else K.color(l.get('why') or 'Không có mã MANI khớp đủ thông số', 'bad', bold=False)
+    if l['mine'] < 0: return ok_txt
+    if not npc: return ok_txt + '<br>' + K.mute('Chưa biết mã NPP chào (file thầu NPP không có dòng khớp)')
+    good = [c for c in npc if chk.get(c) == '']; bad = [(c, chk.get(c)) for c in npc if chk.get(c)]
+    if good: return ok_txt + '<br>' + K.color('NPP chào ' + ', '.join(good) + ' — đáp ứng HSMT', 'ok')
+    if bad: return ok_txt + '<br>' + K.color('NPP chào ' + ', '.join(c for c, _ in bad) + ' — lệch ' + '; '.join(w for _, w in bad) + ' ⇒ kiểm tra lại với NPP', 'bad')
+    return ok_txt + '<br>' + K.mute('NPP chào ' + ', '.join(npc) + ' (không đối chiếu được với HSMT)')
+
+def nb_verdict(l):
+    """phần MANI đáp ứng TSKT mà NPP không dự ⇒ so giá kế hoạch phần với giá tối thiểu MANI (BV công)"""
+    mp, mc = mani_min(l); pu = l.get('plan_u') or 0; q = l.get('qty') or 0
+    low = (l['bids'][0]['price'] / q) if l.get('bids') and q else 0
+    if mp and pu:
+        if mp > pu: return K.color(f'Giá MANI tối thiểu cao hơn giá kế hoạch {pct(mp, pu)} ⇒ NPP không dự là hợp lý', 'mute', bold=False)
+        return K.color(f'Giá kế hoạch cao hơn giá MANI tối thiểu ({pct(pu, mp)}) mà NPP không dự ⇒ cần hỏi lại NPP', 'bad')
+    if mp and low:
+        if mp > low: return K.color('Chưa đọc được giá kế hoạch · giá đối thủ thấp nhất thấp hơn giá MANI tối thiểu', 'mute', bold=False)
+        return K.color('Chưa đọc được giá kế hoạch · MANI cạnh tranh được với giá đối thủ ⇒ cần hỏi lại NPP', 'bad')
+    return K.color('Chưa đủ dữ liệu giá ⇒ cần hỏi NPP', 'warn', bold=False)
+
+def nb_table(ls):
+    trs = []
+    for l in ls:
+        q = l.get('qty') or 0; mp, mc = mani_min(l); u = l.get('unit') or ''
+        low = l['bids'][0] if l.get('bids') else None
+        trs.append([H(l['code']), H(l['name'][:70]) + (f'<br>{K.mute("SL " + vnd(q) + " " + u)}' if q else ''),
+                    (f"{vnd(l['plan_u'])} đ/{H(u)}" + (f"<br>{K.mute('phần ' + ty(l['plan_t']))}" if l.get('plan_t') else '')) if l.get('plan_u') else K.mute('chưa đọc được'),
+                    (f'{vnd(mp)} đ/{H(u)}<br>{K.mute(mc)}' if mp else '—'),
+                    (f"{vnd(low['price'] / q)} đ/{H(u)}<br>{K.mute(short_bidder(low['name']) + ' · ' + str(len(l['bids'])) + ' nhà thầu')}" if low and q else (f"{K.mute(str(len(l['bids'])) + ' nhà thầu')}" if l.get('bids') else '—')),
+                    nb_verdict(l)])
+    return K.table(['Phần', 'Mặt hàng', 'Giá kế hoạch', 'Giá MANI tối thiểu (BV công)', 'Giá thấp nhất dự thầu', 'Nhận định'], trs, widths=[95, 165, 95, 100, 120, 125], right=set(),
+                   hl=lambda r: 'cần hỏi lại NPP' in r[5])
+
+def bidders_table(mine):
+    """03/12/2026 (người dùng): đối thủ tham dự + giá dự thầu từng phần NPP dự"""
+    trs = []
+    for l in mine:
+        q = l.get('qty') or 0; b = l['bids']; me = b[l['mine']]['price'] if l['mine'] >= 0 else 0
+        show = list(range(min(len(b), 8)))
+        if l['mine'] >= 8: show = list(range(6)) + [l['mine']]
+        for k, i in enumerate(show):
+            x = b[i]; mine_row = i == l['mine']
+            trs.append([H(l['code']) if k == 0 else '', f'{i + 1}/{len(b)}', ('<b>' + H(short_bidder(x['name'])) + '</b>' if mine_row else H(short_bidder(x['name']))),
+                        f"{vnd(x['price'])} đ", f"{vnd(x['price'] / q)} đ" if q and x['price'] else '—', '' if mine_row or not me else pct(x['price'], me)])
+        if len(b) > len(show): trs.append(['', '', K.mute(f'+{len(b) - len(show)} nhà thầu khác'), '', '', ''])
+    return K.table(['Phần', 'Hạng', 'Nhà thầu', 'Giá dự thầu', 'Đơn giá', 'So với NPP'], trs, widths=[105, 50, 250, 110, 90, 95], right={1, 3, 4, 5},
+                   hl=lambda r: str(r[2]).startswith('<b>'))
+
 def email_mo(R, stage='mo', who='', fw=''):
     """01/12/2026 (người dùng gửi mẫu WG Summary): thư mở thầu = 4 mục đánh số + Cần lưu ý, bảng rõ, chỉ hàng MANI; chi tiết + ảnh ở PDF"""
     pk, F = R['pk'], R['F']; L = R['links']
@@ -832,8 +935,11 @@ def email_mo(R, stage='mo', who='', fw=''):
     else:
         rows.append(K.p(f'Hệ thống Theo dõi thầu thông báo kết quả mở thầu gói thầu tại {hosp}: <b>{who_l} dự {len(mine)} phần hàng MANI</b>, '
                         f'giá thấp nhất <b>{len(w1)}/{len(mine)}</b> phần' + (f', doanh số MMH ước tính <b>{usd(tm)}</b> cả hợp đồng (<b>{usd(cm)}</b> trong FY{fyn}).' if tm else '.')))
-    items = ['Thông tin sơ bộ gói thầu', f'Mặt hàng MANI {who_l} dự thầu và số lượng' if mine else 'Phần có sản phẩm MMH', 'Khả năng trúng thầu', 'Doanh số MMH ước tính (nếu trúng)']
-    if not mine: items = items[:2]
+    nbl = [l for l in others if l.get('codes')]          # phần MANI đáp ứng TSKT mà NPP không dự
+    items = ['Thông tin sơ bộ gói thầu', f'Mặt hàng MANI {who_l} dự thầu và số lượng' if mine else 'Phần có sản phẩm MMH']
+    if mine and R['kytxt']: items.append('Yêu cầu kỹ thuật (HSMT) · mã MANI đáp ứng · mã NPP chào')
+    if mine: items += ['Khả năng trúng thầu · đối thủ và giá dự thầu', 'Doanh số MMH ước tính (nếu trúng)']
+    if mine and nbl: items.append('Sản phẩm MANI đáp ứng TSKT nhưng NPP không dự')
     rows.append(K.p('Nội dung gồm:')); rows.append(K.ul([H(x) for x in items] + ['Các điểm cần lưu ý']))
     rows.append(K.p('Biên bản mở thầu, yêu cầu kỹ thuật từng phần và ảnh bằng chứng trong file PDF đính kèm.'))
     # 1
@@ -863,8 +969,23 @@ def email_mo(R, stage='mo', who='', fw=''):
         rows.append(K.table(head, trs, widths=[120, 105, 205, 120, 65, 85], right={4, 5}))
     elif others:
         rows.append(K.h(n, 'Phần có sản phẩm MMH'))
-        rows.append(K.table(['Phần', 'Mặt hàng', 'Số nhà thầu', 'Giá thấp nhất · nhà thầu'], [[H(l['code']), H(l['name'][:80]), str(len(l['bids'])),
-                    f"{vnd(l['bids'][0]['price'])} đ · {H(l['bids'][0]['name'][:45])}" if l['bids'] else '—'] for l in others[:20]], widths=[110, 260, 80, 250], right={2}))
+        if nbl:
+            rows.append(K.p('Các phần MANI đáp ứng yêu cầu kỹ thuật (HSMT) — so giá kế hoạch với giá MANI tối thiểu bán bệnh viện công và giá đối thủ thấp nhất:'))
+            rows.append(nb_table(nbl[:20]))
+        rest = [l for l in others if not l.get('codes')]
+        if rest:
+            rows.append(K.table(['Phần', 'Mặt hàng', 'Số nhà thầu', 'Giá thấp nhất · nhà thầu'], [[H(l['code']), H(l['name'][:80]), str(len(l['bids'])),
+                        f"{vnd(l['bids'][0]['price'])} đ · {H(short_bidder(l['bids'][0]['name']))}" if l['bids'] else '—'] for l in rest[:20]], widths=[110, 260, 80, 250], right={2}))
+    if mine and R['kytxt']:
+        # 03/12/2026 (người dùng): TSKT trong HSMT + kết luận mã đáp ứng / mã NPP chào
+        n += 1
+        rows.append(K.h(n, 'Yêu cầu kỹ thuật (HSMT) · mã đáp ứng'))
+        okn = sum(1 for l in mine if any((l.get('npp_chk') or {}).get(c) == '' for c in l.get('npp_codes', [])))
+        badn = sum(1 for l in mine if any((l.get('npp_chk') or {}).get(c) for c in l.get('npp_codes', [])))
+        rows.append(K.p(f'Mã NPP chào đáp ứng HSMT <b>{okn}/{len(mine)}</b> phần' + (f' · <b>{badn}</b> phần mã chào lệch thông số — cần kiểm tra lại với NPP' if badn else '') + '.'))
+        rows.append(K.table(['Phần', 'Yêu cầu kỹ thuật trong HSMT', 'Kết luận'],
+                            [[H(l['code']) + f"<br>{K.mute(l['name'][:50])}", (H(l['spec_c'][:420]) + ('…' if len(l.get('spec_c', '')) > 420 else '')) if l.get('spec_c') else K.mute('Chưa tìm thấy dòng của phần này trong HSMT'),
+                              tskt_concl(l)] for l in mine], widths=[120, 350, 230], right=set(), hl=lambda r: '⇒ kiểm tra lại' in r[2]))
     if mine:
         # 3
         n += 1
@@ -872,6 +993,8 @@ def email_mo(R, stage='mo', who='', fw=''):
         rows.append(K.p(f"Giá thấp nhất <b>{len(w1)}/{len(mine)}</b> phần" + (f" · cao hơn đối thủ <b>{len(mine) - len(w1)}</b> phần" if len(mine) > len(w1) else '') + '.'))
         rows.append(K.table(['Phần', 'Mặt hàng', 'Hạng giá', 'Nhận định'], [[H(l['code']), H(l['name'][:70]), plain_rank(l), plain_chance(l)] for l in mine],
                             widths=[105, 255, 150, 190], right=set(), hl=lambda r: 'trúng nếu đạt' in r[3]))
+        rows.append(K.sub('Đối thủ tham dự và giá dự thầu (theo biên bản mở thầu, giá sau giảm giá)'))
+        rows.append(bidders_table(mine))
         # 4
         n += 1
         rows.append(K.h(n, 'Doanh số MMH ước tính (nếu trúng)'))
@@ -881,9 +1004,15 @@ def email_mo(R, stage='mo', who='', fw=''):
         trs = [[H(v['lot']['code']), H(v['code']), vnd(v['qty']) if v['qty'] else '—', usd(v['mmh']) if v['mmh'] else '—', f"<b>{usd(v['cm'])}</b>" if v['mmh'] else '—'] for v in V]
         trs.append(['Tổng', '', '', f'<b>{usd(tm)}</b>' if tm else '—', f'<b>{usd(cm)}</b>' if tm else '—'])
         rows.append(K.table(['Phần', 'Mã', 'SL', 'MMH cả HĐ', f'FY{fyn}'], trs, widths=[140, 220, 90, 125, 125], right={2, 3, 4}))
+    if mine and nbl:
+        n += 1
+        rows.append(K.h(n, 'Sản phẩm MANI đáp ứng TSKT nhưng NPP không dự'))
+        ask = sum(1 for l in nbl if 'cần hỏi lại NPP' in nb_verdict(l))
+        rows.append(K.p(f'<b>{len(nbl)}</b> phần MANI có mã đáp ứng yêu cầu kỹ thuật mà {who_l} không dự' + (f' · <b>{ask}</b> phần giá kế hoạch vẫn cao hơn giá MANI tối thiểu ⇒ cần hỏi lại NPP' if ask else '') + '.'))
+        rows.append(nb_table(nbl[:20]))
     # lưu ý
     note = [H(x) for x in R.get('diff', [])]
-    if mine and others: note.append(f'{len(others)} phần MANI đáp ứng mà {who_l} không dự (chi tiết trong PDF).')
+    if mine and others and len(others) > len(nbl): note.append(f'{len(others) - len(nbl)} phần cùng nhóm hàng MANI mà {who_l} không dự chưa đối chiếu được mã (chi tiết trong PDF).')
     if R['allorig']: note.append(f"Xuất xứ / tiêu chuẩn: {H(', '.join(R['allorig']))} — MANI đáp ứng.")
     if not R['kytxt']: note.append('Chưa có HSMT (yêu cầu kỹ thuật): chưa đối chiếu mã MANI. Có HSMT hệ thống sẽ gửi bổ sung trong cùng luồng thư.')
     if note:
