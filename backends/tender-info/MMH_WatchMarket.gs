@@ -96,6 +96,24 @@ function wtmkAction_(p) {
     return wtmkPage_(sh, p);
   }
   if (op === 'write') return wtmkWrite_(p);
+  if (op === 'lots') {   // 03/12/2026: cấu trúc phần / lô từng gói (file tổng hàng hóa) ⇒ bộ dựng kho biết gói chào từng mặt hàng hay bundle
+    const B = wtmBook_('hh'), H = B.head, n = B.sh.getLastRow() - 1;
+    if (n < 1) return { ok: true, pk: {} };
+    const ix = function (nm) { return H.indexOf(nm); }, cK = ix('Khoá') >= 0 ? ix('Khoá') : ix('Số TBMT'), cL = ix('Mã phần/lô'), cI = ix('Danh mục hàng hóa'), cB = ix('Mặt hàng dự thầu');
+    if (cK < 0 || cL < 0) return { ok: false, error: 'file tổng hàng hóa thiếu cột Khoá / Mã phần/lô' };
+    const col = function (c) { return c >= 0 ? B.sh.getRange(2, c + 1, n, 1).getValues() : null; };
+    const K = col(cK), L = col(cL), I = col(cI), Bd = col(cB), M = {};
+    for (let i = 0; i < n; i++) {
+      const b = wtmBare_(K[i][0]); if (!b) continue;
+      if (!wtS_(I ? I[i][0] : '') && !wtS_(Bd ? Bd[i][0] : '')) continue;   // dòng tiêu đề lô (không có hàng)
+      const lot = wtS_(L[i][0]) || '-', o = M[b] = M[b] || {};
+      o[lot] = (o[lot] || 0) + 1;
+    }
+    const out = {};   // số gói ⇒ [số phần, số dòng hàng, số hàng nhiều nhất / phần, {phần: số hàng} chỉ phần ≥ 2 hàng]
+    Object.keys(M).forEach(function (b) { const o = M[b], ks = Object.keys(o), big = {}; let rows = 0, mx = 0;
+      ks.forEach(function (k) { rows += o[k]; mx = Math.max(mx, o[k]); if (o[k] > 1) big[k] = o[k]; }); out[b] = [ks.length, rows, mx, big]; });
+    return { ok: true, pk: out, n: Object.keys(out).length };
+  }
   if (op === 'dash') return wmdBuild_(p);   // v1.2 (03/12/2026): tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (op === 'plan') {   // v1.1: MỌI gói Báo Đấu Thầu (KHLCNT · TBMT · KQ) từ ngày `since` — cả gói bot chưa tải ⇒ kho biết bệnh viện vừa có kế hoạch / mời thầu
     const sh = wtBook_().getSheetByName(WTD_PKG_SHEET);
