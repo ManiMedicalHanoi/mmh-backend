@@ -158,7 +158,7 @@ def enrich(pends):
             rank = (sorted(b['price'] for b in priced).index(bids[k]['price']) + 1) if bids[k].get('price') else 0
             gap = ''
             if rank == 1 and len(priced) > 1:
-                p2 = sorted(b['price'] for b in priced)[1]; gap = 'rẻ hơn hạng 2 %d%%' % round((p2 / bids[k]['price'] - 1) * 100)
+                p2 = sorted(b['price'] for b in priced)[1]; d = (p2 / bids[k]['price'] - 1) * 100; gap = ('rẻ hơn hạng 2 %d%%' % round(d)) if d >= 1 else 'sát giá hạng 2 (chênh < 1%)'
             elif rank > 1:
                 p1 = min(b['price'] for b in priced); gap = 'cao hơn hạng 1 %d%%' % round((bids[k]['price'] / p1 - 1) * 100)
             R.append({'lot': l['code'], 'name': l['name'][:60], 'who': NR.npp_of(bids[k]['name']) or (x.get('npp') or [''])[0], 'rank': rank, 'n': len(bids), 'gap': gap,
