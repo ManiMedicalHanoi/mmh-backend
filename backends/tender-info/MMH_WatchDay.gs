@@ -77,6 +77,13 @@ function wtdyPkg_(st, it, sc, pp, E, T, src) {
     });
   }
   o.plan = Math.round(o.lines.reduce(function (a, l) { return a + (l.amt || 0); }, 0));
+  // thời gian thực hiện hợp đồng (tháng) + ngày phê duyệt KQ — từ trang gói đã tải ⇒ email chia doanh số theo FY
+  (it.hits || []).forEach(function (h) {
+    const I = h.info || {}, F = I.fields || {}, Kf = I.kqFields || {};
+    const g = function (k) { return wtS_(Kf[k] || F[k]); };
+    if (!o.dur) o.dur = +wtdMonths_(g('Thời gian thực hiện gói thầu') || g('Thời gian thực hiện hợp đồng') || g('Thời gian thực hiện')) || 0;
+    if (!o.appr) o.appr = wtS_(g('Ngày phê duyệt')).slice(0, 16);
+  });
   o.usd = Math.round(o.usd); o.usdMmh = Math.round(o.usdMmh);
   return o;
 }
@@ -109,7 +116,7 @@ function wtdyPendExt_(raw) {
     const prov = wtS_(x.prov), terr = wtrTerr_(prov, wtS_(x.inv) + ' ' + wtS_(x.name));
     const pics = WTR.PEOPLE.filter(function (q) { return q.line === 'surg' && q.terr === terr; }).map(function (q) { return q.pic.toLowerCase(); });
     return { stage: 'pend', no: wtS_(x.no), inv: wtS_(x.inv), name: wtS_(x.name).slice(0, 200), prov: prov, spec: 'Nhãn khoa', grp: [], pics: pics, npp: [].concat(x.npp || []),
-      lots: (x.lots || []).slice(0, WTDY.LINES), bid: +x.bid || 0, usd: +x.usd || 0, first: '', opened: wtS_(x.opened), page: wtS_(x.page), src: 'npp' };
+      lots: (x.lots || []).slice(0, WTDY.LINES), bid: +x.bid || 0, usd: +x.usd || 0, dur: +x.dur || 0, first: '', opened: wtS_(x.opened), page: wtS_(x.page), src: 'npp' };
   });
 }
 function wtdyPendMerge_(a, b) {

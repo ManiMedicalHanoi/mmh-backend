@@ -9,7 +9,7 @@ Bố cục theo email mở thầu: Dear · 1 câu chính · BẢNG TÓM TẮT 4 
   5. THÔNG BÁO KHÁC (nếu có)                   — nhắc mốc / tự cập nhật Theo dõi thầu, hồ sơ bạn yêu cầu đã tải xong, đổi nhóm khách hàng — 1 dòng
 Dữ liệu: tender-info botPicDay (MMH_WatchDay.gs). Mã MANI đáp ứng: npp_report.mani_match (dao / chỉ nhãn khoa, ghim da).
 """
-import re, sys, pathlib
+import re, sys, pathlib, datetime
 import mailkit as K
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'npp'))
@@ -43,6 +43,37 @@ def dmy(s):
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?', str(s or ''))
     if not m: return str(s or '')
     return '%s/%s/%s' % (m.group(3), m.group(2), m.group(1)) + (' ' + m.group(4) if m.group(4) else '')
+
+
+# ── doanh số theo FY: hợp đồng chia đều theo tháng, bắt đầu tháng sau mốc dự kiến (KQ: ngày phê duyệt · đang dự: tháng sau ·
+#    HSMT: đóng thầu + 2 tháng · KH: + 3 tháng); không có thời gian thực hiện ⇒ 12 tháng. FY bắt đầu tháng 9, FYxx = năm bắt đầu − 1958.
+TODAY = datetime.date.today()
+def fy_of(d): return (d.year if d.month >= 9 else d.year - 1) - 1958
+FY = fy_of(TODAY)
+START = {'kq': 1, 'pend': 1, 'tb': 2, 'kh': 3}
+
+
+def pdate(s):
+    m = re.search(r'(\d{4})-(\d{2})-(\d{2})', str(s or '')) or re.search(r'(\d{2})/(\d{2})/(\d{4})', str(s or ''))
+    if not m: return None
+    a = m.groups()
+    return datetime.date(int(a[0]), int(a[1]), int(a[2])) if len(a[0]) == 4 else datetime.date(int(a[2]), int(a[1]), int(a[0]))
+
+
+def fy_part(v, x, stage):
+    """phần doanh số v rơi vào FY hiện tại"""
+    if not v: return 0
+    base = pdate(x.get('appr') or x.get('day')) if stage == 'kq' else pdate(x.get('open')) if stage == 'tb' else pdate(x.get('day')) if stage == 'kh' else None
+    base = max(base or TODAY, TODAY) if stage != 'kq' else (base or TODAY)
+    m = base.month - 1 + START[stage]; st = datetime.date(base.year + m // 12, m % 12 + 1, 1)
+    if fy_of(st) != FY: return 0
+    dur = max(1, round(float(x.get('dur') or 12)))
+    rem = (8 - st.month) % 12 + 1
+    return v * min(dur, rem) / dur
+
+
+def dur_note(x):
+    return K.mute(('HĐ %s tháng' % ('{:g}'.format(float(x['dur'])))) if x.get('dur') else 'HĐ ~12 tháng')
 
 
 def vnd(v):
@@ -104,9 +135,11 @@ def sec_kq(L):
         tot = sum(l.get('amt') or 0 for l in lines)
         if x.get('win'): who += '<br>' + K.mute('Giá trúng gói: ') + K.b(mil(x['win']))
         elif tot: who += '<br>' + K.mute('Giá trúng các mặt hàng: ') + K.b(mil(tot))
-        val = (K.color(usd(x.get('usdMmh')), 'ok') + '<br>' + K.mute('MMH')) if x.get('usdMmh') else (K.mute('thị trường ' + usd(x.get('usd'))) if x.get('usd') else '—')
-        rows.append([pkg_cell(x, dmy(x.get('day'))), items or '—', who, val])
-    return K.table(['Gói thầu', 'Mặt hàng · SL × đơn giá trúng', 'Nhà thầu trúng · giá trúng', 'USD'], rows, widths=[210, 260, 160, 70], first_bold=False, right={3},
+        v = x.get('usdMmh') or 0
+        val = (K.color(usd(v), 'ok') + '<br>' + dur_note(x)) if v else (('—<br>' + K.mute('nhóm SP MMH trong gói ' + usd(x.get('usd')))) if x.get('usd') else '—')
+        rows.append([pkg_cell(x, dmy(x.get('day'))), items or '—', who, val, usd(fy_part(v, x, 'kq'))])
+    return K.table(['Gói thầu', 'Mặt hàng · SL × đơn giá trúng', 'Nhà thầu trúng · giá trúng', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
+                   widths=[190, 220, 140, 80, 70], first_bold=False, right={3, 4},
                    hl=lambda r: 'MANI trúng' in r[2] or 'NPP của MMH' in r[2])
 
 
@@ -116,8 +149,10 @@ def sec_pend(L):
         lots = x.get('lots') or []
         lt = '<br>'.join('%s%s' % (esc(l['lot'][:70] or 'Phần'), (' · ' + K.b(l['npp'])) if l.get('npp') else '') for l in lots[:3]) + (('<br>' + K.mute('+ %d phần khác' % (len(lots) - 3))) if len(lots) > 3 else '')
         stt = ('đã mở thầu, chờ kết quả' if x.get('opened') else 'chưa có biên bản mở thầu') if x.get('src') == 'npp' else ('thấy ' + dmy(x.get('first')) if x.get('first') else '')
-        rows.append([pkg_cell(x, stt), lt or esc(', '.join(x.get('npp') or [])), mil(x.get('bid')), usd(x.get('usd'))])
-    return K.table(['Gói thầu', 'NPP · mã chào / phần dự', 'Giá dự thầu', 'USD nếu trúng'], rows, widths=[250, 250, 100, 100], first_bold=False, right={2, 3})
+        v = x.get('usd') or 0
+        rows.append([pkg_cell(x, stt), lt or esc(', '.join(x.get('npp') or [])), mil(x.get('bid')), (usd(v) + '<br>' + dur_note(x)) if v else '—', usd(fy_part(v, x, 'pend'))])
+    return K.table(['Gói thầu', 'NPP · mã chào / phần dự', 'Giá dự thầu', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
+                   widths=[220, 210, 90, 90, 90], first_bold=False, right={2, 3, 4})
 
 
 def sec_doc(L, kind):
@@ -141,10 +176,10 @@ def sec_doc(L, kind):
         tot = x.get('plan') or 0
         rows.append([pkg_cell(x, when), sep.join(items) + more(len(lines), 3) or '—',
                      sep.join(prices) + (('<br><br>' + K.mute('Cộng: ') + K.b(mil(tot))) if tot and len(lines) > 1 else ''),
-                     sep.join(cds) or '—', usd(x.get('usd'))])
+                     sep.join(cds) or '—', (usd(x.get('usd')) + '<br>' + dur_note(x)) if x.get('usd') else '—', usd(fy_part(x.get('usd') or 0, x, kind))])
     doc = 'HSMT' if kind == 'tb' else 'QĐ KHLCNT'
-    return K.table(['Gói thầu', 'Mặt hàng trong ' + doc + ' · SL', 'Giá kế hoạch (đơn giá)', 'Mã MANI đáp ứng', 'USD'], rows,
-                   widths=[180, 190, 110, 150, 70], first_bold=False, right={2, 4}, hl=lambda r: '<b>' in r[3]), n_code
+    return K.table(['Gói thầu', 'Mặt hàng trong ' + doc + ' · SL', 'Giá kế hoạch (đơn giá)', 'Mã MANI đáp ứng', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
+                   widths=[160, 160, 95, 125, 80, 80], first_bold=False, right={2, 4, 5}, hl=lambda r: '<b>' in r[3]), n_code
 
 
 def build(P, other, day, fr, to):
@@ -157,18 +192,20 @@ def build(P, other, day, fr, to):
     v_kq = sum(x.get('win') or sum(l.get('amt') or 0 for l in x.get('lines') or []) for x in kq)
     v_pd = sum(x.get('bid') or 0 for x in pend)
     v_tb = sum(x.get('price') or x.get('plan') or 0 for x in tb); v_kh = sum(x.get('price') or x.get('plan') or 0 for x in kh)
+    f_kq = sum(fy_part(x.get('usdMmh') or 0, x, 'kq') for x in kq); f_pd = sum(fy_part(x.get('usd') or 0, x, 'pend') for x in pend)
+    f_tb = sum(fy_part(x.get('usd') or 0, x, 'tb') for x in tb); f_kh = sum(fy_part(x.get('usd') or 0, x, 'kh') for x in kh)
     def code_note(n): return ('<br>' + K.color('%d gói có mã MANI đáp ứng' % n, 'ok', bold=False)) if n else ''
     rows = [K.p('Dear %s,' % esc(P['pic'])),
             K.p('Hệ thống Theo dõi thầu tổng hợp tình hình thầu trong phạm vi của bạn (địa bàn, khách hàng CRM, chủ đầu tư bạn theo dõi) từ <b>%s</b> đến <b>%s</b>, '
                 'chỉ gồm gói có mặt hàng nhóm sản phẩm MMH đọc được trong hồ sơ:' % (dmy(fr), dmy(to))),
-            K.table(['Giai đoạn', 'Số gói', 'Giá trị', 'Doanh số MMH ước tính (USD)'], [
+            K.table(['Giai đoạn', 'Số gói', 'Giá trị', 'Doanh số MMH ước tính (USD)', 'Ước tính FY%d (USD)' % FY], [
                 ['1. Kết quả trúng thầu mới', str(len(kq)), (mil(v_kq) + '<br>' + K.mute('giá trúng')) if v_kq else '—',
-                 (K.color(usd(s_kq), 'ok') + ' MMH trúng' if s_kq else '—') + (('<br>' + K.mute('nhóm SP MMH trong các gói: ' + usd(s_kqm))) if s_kqm else '')],
-                ['2. NPP của MMH đang dự, chưa có kết quả', str(len(pend)), (mil(v_pd) + '<br>' + K.mute('giá dự thầu')) if v_pd else '—', usd(s_pd) + (' nếu NPP trúng' if s_pd else '')],
-                ['3. Hồ sơ mời thầu mới', str(len(tb)), (mil(v_tb) + '<br>' + K.mute('giá gói / kế hoạch')) if v_tb else '—', usd(s_tb) + (' quy mô' if s_tb else '') + code_note(n_tb)],
-                ['4. Kế hoạch lựa chọn nhà thầu mới', str(len(kh)), (mil(v_kh) + '<br>' + K.mute('giá gói / kế hoạch')) if v_kh else '—', usd(s_kh) + (' quy mô' if s_kh else '') + code_note(n_kh)],
-            ], widths=[260, 60, 130, 250], right={1, 2}),
-            K.p(K.mute('Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm. Giá kế hoạch đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
+                 (K.color(usd(s_kq), 'ok') + ' MMH trúng') if s_kq else '—', usd(f_kq)],
+                ['2. NPP của MMH đang dự, chưa có kết quả', str(len(pend)), (mil(v_pd) + '<br>' + K.mute('giá dự thầu')) if v_pd else '—', usd(s_pd), usd(f_pd)],
+                ['3. Hồ sơ mời thầu mới', str(len(tb)), (mil(v_tb) + '<br>' + K.mute('giá gói / kế hoạch')) if v_tb else '—', usd(s_tb) + code_note(n_tb), usd(f_tb)],
+                ['4. Kế hoạch lựa chọn nhà thầu mới', str(len(kh)), (mil(v_kh) + '<br>' + K.mute('giá gói / kế hoạch')) if v_kh else '—', usd(s_kh) + code_note(n_kh), usd(f_kh)],
+            ], widths=[230, 55, 115, 170, 130], right={1, 2, 3, 4}),
+            K.p(K.mute('Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm (cả hợp đồng). Ước tính FY%d = phần rơi vào kỳ này, chia đều theo thời gian thực hiện hợp đồng. Giá kế hoạch' % FY + ' đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
                        'Hồ sơ mời thầu mới không gồm gói NPP của MMH đã dự (ở phần 2). Bấm tên chủ đầu tư để mở hồ sơ.'))]
     rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
     rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
