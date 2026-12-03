@@ -1230,8 +1230,12 @@ function updateWeeklyRow(user, p){
   }
   if(/complet/i.test(String(sh.getRange(row,14).getValue()||''))){ stampDone(sh, row, _prevSt); clampDoneFuture(sh, row); }   /* ⭐ v12.4 + v13 */
   try{ var _nm=String(sh.getRange(row,7).getValue()||sh.getRange(row,6).getValue()||''); logActivity(user.pic,'update','cập nhật công việc "'+_nm+'"','',String(sh.getRange(row,2).getValue()||'')); }catch(e){}
-  var _roll = syncKeyRollup(sh, String(sh.getRange(row,2).getValue()||''));   /* ⭐ v8.1 */
-  return { ok:true, message:'Đã cập nhật', keyRollup:_roll };
+  /* ⭐ 03/12/2026: chọn trạng thái ngay trên dòng KEY TASK (hộp Sửa Key Task) ⇒ giữ đúng lựa chọn, không tự tính lại từ sub-task
+     trong lượt này (sub-task đổi sau đó thì key lại tính theo sub-task; key Cancelled giữ nguyên — xem syncKeyRollup). */
+  var _rowNo = String(sh.getRange(row,2).getValue()||'').trim().replace(/\.0$/,'');
+  var _manualKey = !!(u.status && _rowNo && _rowNo.indexOf('.') < 0);
+  var _roll = _manualKey ? null : syncKeyRollup(sh, _rowNo);   /* ⭐ v8.1 */
+  return { ok:true, message:'Đã cập nhật', keyRollup:_roll, keyManual:_manualKey };
 }
 function updateResultOnly(user, p){
   var sh = shWeekly();
@@ -1259,6 +1263,7 @@ function syncKeyRollup(sh, anyNo){
     var keyNo = no.indexOf('.') > 0 ? no.split('.')[0] : no;
     var keyRow = rowByNo(sh, keyNo);
     if(!keyRow) return null;
+    if(/cancel/i.test(String(sh.getRange(keyRow,14).getValue()||''))) return null;   /* ⭐ 03/12/2026: Key task đã huỷ (chọn tay) ⇒ giữ nguyên */
     var last = sh.getLastRow();
     if(last < WEEKLY_DATA_ROW) return null;
     var vals = sh.getRange(WEEKLY_DATA_ROW, 2, last - WEEKLY_DATA_ROW + 1, 14).getValues(); // B..O
