@@ -719,7 +719,7 @@ function wtrPkgData_(b, C) {
   const missing = [];
   if (!hs.length) missing.push('tbmt');
   if (hs.length && !hasF(/thông báo mời thầu/i) && !Object.keys(F).length) missing.push('tbmt');
-  if (!bid && !loseAll.length && !hasF(/nhà thầu tham dự|biên bản mở thầu/i)) missing.push('mo');
+  if (!bid && !loseAll.length && !hasF(/nhà thầu tham dự/i)) missing.push('mo');   // 03/12/2026: có biên bản PDF mà chưa có bảng "Nhà thầu tham dự" (Excel) ⇒ vẫn thiếu, tải lại phần mở thầu (gói Na Hang)
   if (!kqRow && !Object.keys(KF).length && !B.bares[b]) missing.push('kq');
   if (Object.keys(KF).length || kqRow) { if (!loseAll.length && !hasF(/danh sách nhà thầu/i)) missing.push('nt'); if (!B.bares[b] && !hasF(/danh sách hàng hóa/i)) missing.push('hh'); }
   return { b: b, hs: hs, I: I, F: F, KF: KF, MF: MF, tbRow: tbRow, kqRow: kqRow, plan: plan, khHits: khHits, khRow: khRow, KHF: KHF, inv: inv, name: name, prov: pr[0],
