@@ -34,7 +34,7 @@ if (MODE === 'dental') {                                                    /* 0
   save('d_meet_fy', await post({ action: 'botMeet', from: '2026-09-01', to: '2026-12-04', line: 'dent', fresh: 1 }));
   save('d_meet_nov', await post({ action: 'botMeet', from: '2026-11-01', to: '2026-12-04', line: 'dent' }));
   save('d_visit', await get('crm-dental', { action: 'visitFeed', from: '2026-10-01', to: '2026-12-31' }));
-  for (const t of ['present', 'order', 'customer']) save('d_list_' + t, await get('crm-dental', { action: 'list', tab: t, fy: 'FY68', limit: '3000' }));
+  for (const t of ['present', 'order', 'customer', 'monthly']) save('d_list_' + t, await get('crm-dental', { action: 'list', tab: t, fy: 'FY68', limit: '3000' }));
   save('d_na', await get('crm-dental', { action: 'naList' }));
   process.exit(0);
 }
