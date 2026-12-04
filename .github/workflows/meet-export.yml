@@ -27,5 +27,5 @@ jobs:
             openssl pkeyutl -encrypt -pubin -inkey research/meet/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out research/meet/enc/$TS.key.enc
           fi
           git add -A research/meet
-          git commit -m "Họp tháng: dữ liệu Surgical $(date -u +%F' '%H:%M)" || exit 0
+          git commit -m "Họp tháng: dữ liệu $(date -u +%F' '%H:%M)" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done

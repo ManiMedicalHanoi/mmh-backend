@@ -29,6 +29,15 @@ const post = async (b, tries = 5) => {
   return { ok: false, error: 'không gọi được' };
 };
 const save = (n, o) => { fs.writeFileSync('work/' + n + '.json', JSON.stringify(o)); console.log('ghi', n, JSON.stringify(o).length, 'B', o && o.ok === false ? o.error : ''); };
+const MODE = /dental/i.test(fs.existsSync('research/meet/run.txt') ? fs.readFileSync('research/meet/run.txt', 'utf8') : '') ? 'dental' : 'surgical';
+if (MODE === 'dental') {                                                    /* 04/12/2026 (2): nhóm Dental VN */
+  save('d_meet_fy', await post({ action: 'botMeet', from: '2026-09-01', to: '2026-12-04', line: 'dent', fresh: 1 }));
+  save('d_meet_nov', await post({ action: 'botMeet', from: '2026-11-01', to: '2026-12-04', line: 'dent' }));
+  save('d_visit', await get('crm-dental', { action: 'visitFeed', from: '2026-10-01', to: '2026-12-31' }));
+  for (const t of ['present', 'order', 'customer']) save('d_list_' + t, await get('crm-dental', { action: 'list', tab: t, fy: 'FY68', limit: '3000' }));
+  save('d_na', await get('crm-dental', { action: 'naList' }));
+  process.exit(0);
+}
 save('meet_fy', await post({ action: 'botMeet', from: '2026-09-01', to: '2026-12-04', line: 'surg', fresh: 1 }));
 save('meet_nov', await post({ action: 'botMeet', from: '2026-11-01', to: '2026-12-04', line: 'surg' }));
 save('hv_win', await get('tender-hungvi', { action: 'winMap', from: '202601', fresh: '1' }));
