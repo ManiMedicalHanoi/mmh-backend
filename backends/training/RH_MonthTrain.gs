@@ -165,7 +165,7 @@ var MTP = {
     {date: '2026-12-21', kind: 'ext', team: 'surgical', aud: 'Khách hàng: NPP Hùng Vĩ (đội sales)',
      topic: 'Đào tạo NPP Hùng Vĩ: Kìm vi phẫu MANI, định vị cạnh tranh và phân tích cơ hội',
      product: 'Kìm vi phẫu MANI (Micro Forceps)',
-     purpose: 'Đội sales Hùng Vĩ nắm định vị cạnh tranh của Kìm vi phẫu MANI và phân tích cơ hội tại các bệnh viện để lên kế hoạch tiếp cận. (Dự kiến 20/12 là Chủ nhật ⇒ dời sang thứ Hai 21/12.)'}
+     purpose: 'Đội sales Hùng Vĩ nắm định vị cạnh tranh của Kìm vi phẫu MANI và phân tích cơ hội tại các bệnh viện để lên kế hoạch tiếp cận.'}
   ]
 };
 /** Nhãn Training Type / Category đang dùng trong sheet (giữ đúng cách viết sẵn có, vd. "Funtional skills") */
@@ -209,6 +209,17 @@ function apiRhMonthPlan(p) {
     P.setProperty(MTP.PROP, JSON.stringify(r.rows.map(function(x){ return x.sid; })));
     hubLog('INFO', 'rhMonthPlan', r.rows.map(function(x){ return x.sid + (x.existed ? '(có sẵn)' : ''); }).join(', '), '202612 Giang');
     out.write = r;
+  } else if (op === 'purpose') {             // ghi lại cột Mục tiêu (I) theo MTP.rows
+    out.purpose = hubWithLock(function(){
+      var sh = hubReportSheet(), n = 0;
+      hubCacheClear('sessions');
+      hubReadSessions().forEach(function(s){
+        var x = MTP.rows.filter(function(r){ return r.topic === hubNorm(s.topic); })[0];
+        if (x && hubNorm(s.purpose) !== x.purpose) { sh.getRange(s.row, HUB.COL.PURPOSE).setValue(x.purpose); n++; }
+      });
+      hubCacheClear('sessions');
+      return n;
+    });
   } else if (op === 'fix') {
     out.fix = mtpFixDates_(JSON.parse(P.getProperty(MTP.PROP) || '[]'));
   } else if (op !== 'status') return {ok: false, error: 'op = status | run | fix'};
