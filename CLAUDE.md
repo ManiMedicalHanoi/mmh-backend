@@ -1220,3 +1220,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Email sáng: chỉ còn danh sách gói NPP đang dự (không tin mới) ⇒ không gửi, kể cả thứ Hai.
   **v1.7 email tuần (04/12/2026, người dùng)**: mục ĐẦU TIÊN = mọi gói NPP / đại lý của MMH đang dự, chưa có kết quả (`botWeek ▸ part` = file thầu NPP Pending + Thông tin thầu MANI ② Pending), theo nhóm Nhãn khoa & Ngoại khoa · Nha khoa:
   mặt hàng tham dự, giá trị dự thầu + doanh số MMH nếu trúng (USD, 26.000; SL × giá MANI → NPP), khả năng cao / thấp = biên bản mở thầu (hạng giá) nếu đã mở, trước đó = HSMT (cấu hình đáp ứng / lệch). Có gói đang dự ⇒ email vẫn gửi.
+- **04/12/2026 — EMAIL THẦU CHỈ GỬI GÓI ĐÃ TẢI + ĐỌC ĐƯỢC DỮ LIỆU (người dùng: "gói chưa đọc được gì đã gửi rồi thì không được")**: email tuần (`tender_weekly.py`): HSMT / kế hoạch chỉ gói có dòng danh mục đọc trong hồ sơ,
+  đã đóng thầu chỉ gói có bảng nhà thầu (biên bản / Excel), NPP đang dự chỉ gói có mặt hàng (file NPP / biên bản); BỎ danh sách "gói vật tư KH MANI chưa đọc HSMT" (cả sheet Excel); lọc xong không còn gói ⇒ không gửi.
+  Email sáng (`MMH_WatchDay.gs` v1.1): kết quả chỉ khi đã có Danh sách hàng hóa. "Gửi email ngay" (`MMH_WatchNow.gs` v1.1): chỉ gói có hồ sơ đọc được có sản phẩm MMH. Kho thị trường: không báo đổi nhóm "có gói mời thầu" (chưa đọc HSMT).
+  Thư mở thầu NPP vẫn cần biên bản + bảng nhà thầu như cũ. **Email thầu mới: không đưa gói chưa đọc được hồ sơ vào nội dung.**

@@ -690,7 +690,7 @@ for (const r of FROWS) {
       text: base + '\n' + (r.sig0.type === 'khmt' ? 'Kế hoạch LCNT ' : 'TBMT ') + r.sig0.no + ' ngày ' + vn(r.sig0.date) + ': ' + String(r.sig0.name).slice(0, 200) + (r.sig0.price ? ' · giá ' + Math.round(r.sig0.price / 1e6).toLocaleString('vi-VN') + ' tr đ' : '') +
         '\nHiện tại: ' + (r.prev || ST[r.st]) + (r.holder ? ' · hãng đang giữ: ' + r.holder : '') + '\nViệc nên làm: ' + r.act, url });
   const was = oldSt && oldSt[r.id + '|' + r.g];
-  if (oldSt && was && was !== r.st && MOVE[r.st] && !(r.st === 'K'))
+  if (oldSt && was && was !== r.st && MOVE[r.st] && !(r.st === 'K') && !(r.st === 'M'))   // 04/12/2026: 'có gói mời thầu' chưa đọc HSMT ⇒ không báo (tin HSMT đã đọc đi đường riêng)
     NOTE.push({ key: 'stage|' + r.id + '|' + r.g + '|' + r.st + '|' + TODAY, pic: r.pic, kind: 'stage', title: r.name + ' · ' + g2(r.g) + ': ' + MOVE[r.st],
       text: base + '\nTrước: ' + (ST[was] || was) + ' ⇒ nay: ' + ST[r.st] + '\n' + r.reason + '\nViệc nên làm: ' + r.act, url });
 }

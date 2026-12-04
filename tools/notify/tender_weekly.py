@@ -241,7 +241,7 @@ def part_eval(x):
     ok = sum(1 for e in E if e.get('v') == 'ok'); no = sum(1 for e in E if e.get('v') == 'no')
     hs = (f'Cấu hình mở · MANI đáp ứng {ok}/{len(E)}' if ok else '') + (f'{" · " if ok else ""}lệch {no}' if no else '') if E else ''
     if E and not ok and not no: hs = 'Mô tả chung — MANI tham dự được'
-    if not hs: hs = 'Chưa đọc được HSMT'
+    if not hs: hs = ''
     lv, bt = bid_eval(x) if (x.get('bid') or {}).get('lots') else ('', '')
     if bt and '<br>' in bt: bt = 'Mở thầu: ' + bt.split('<br>', 1)[1]   # bỏ nhãn trùng, giữ hạng giá từng phần
     if lv == 'hi': return 'Cao', 'ok', hs, bt
@@ -253,7 +253,7 @@ def part_eval(x):
     if ok and not no: return 'Khá (cấu hình đáp ứng)', 'ok', hs, mo
     if no and not ok: return 'Thấp (cấu hình lệch)', 'bad', hs, mo
     if ok and no: return 'Trung bình', 'warn', hs, mo
-    return 'Chưa đánh giá', 'mute', hs, mo
+    return 'Chờ mở thầu', 'mute', hs, mo
 
 
 def part_rows(d, PEND):
@@ -302,7 +302,7 @@ def part_section(rows, n):
             [[f"<b>{H(r['inv'])}</b><br>{K.link(r['x'].get('page') or r['x']['link'], r['name'][:110])}<br>{K.mute(r['x']['b'] + (' · đóng thầu ' + dd(r['x']['close']) if r['x'].get('close') else ''))}",
               f"<b>{H(', '.join(r['npp']) or 'NPP của MMH')}</b><br>" + '<br>'.join(H(i) for i in r['items'][:5]) + (K.mute(f'<br>+{len(r["items"]) - 5} mã', raw=True) if len(r['items']) > 5 else ''),
               f"Dự thầu {usd(r['val'])}<br>MMH <b>{usd(r['mmh'])}</b>",
-              K.color(r['ch'], r['tone']) + '<br>' + K.mute('HSMT: ' + r['hs']) + '<br>' + r['mo']] for r in L[:80]],
+              K.color(r['ch'], r['tone']) + (('<br>' + K.mute('HSMT: ' + r['hs'])) if r['hs'] else '') + '<br>' + r['mo']] for r in L[:80]],
             widths=[220, 170, 120, 190], first_bold=False, right=set()))
     return out
 
@@ -314,21 +314,22 @@ def build(d, PEND=None):
     MO = d.get('mo') or []
     P = d['pkgs']
     TB = [x for x in P if x['type'] == 'tbmt']
-    # gói NPP của MMH đang dự (file NPP) mà HSMT chưa đọc được vẫn vào mục ② (cấu hình: chưa đọc HSMT)
-    for x in d.get('vt') or []:
-        if re.sub(r'-\d+$', '', str(x.get('no') or '').upper()) in PEND and x['no'] not in {y['no'] for y in TB}: TB.append(dict(x, hits=[]))
-    KH = [x for x in P if x['type'] == 'khmt']
+    # 04/12/2026 (người dùng: "gói chưa đọc được gì thì không gửi"): chỉ gói ĐÃ đọc được dữ liệu —
+    # HSMT / kế hoạch: có dòng danh mục đọc trong hồ sơ · đã đóng thầu: có bảng nhà thầu (biên bản / Excel) · NPP đang dự: có mặt hàng (file NPP / biên bản)
+    TB = [x for x in TB if x.get('hits')]
+    KH = [x for x in P if x['type'] == 'khmt' and x.get('hits')]
+    MO = [x for x in MO if (x.get('bid') or {}).get('lots')]
     MOm = [x for x in MO if x.get('npp') or x.get('pend')]
-    MOo = [x for x in MO if not (x.get('npp') or x.get('pend'))]
+    MOo = [x for x in MO if not (x.get('npp') or x.get('pend')) and x.get('lines')]
+    MO = MOm + MOo
     tbm = [x for x in TB if re.sub(r'-\d+$', '', x['no'].upper()) in PEND]
-    V = d.get('vt') or []
     evl = {x['no']: bid_eval(x) for x in MOm}
     hi = sum(1 for x in MOm if evl[x['no']][0] in ('hi', 'part'))
     rows = [K.p('Dear all,'),
             K.p(f'Hệ thống Theo dõi thầu thông báo tổng hợp tuần <b>{dd(d["from"])} – {dd(d["to"])}</b>: trước hết là toàn bộ gói NPP / đại lý của MMH đang tham dự '
                 f'(<b>{len(d.get("part") or [])}</b> gói), sau đó là các gói có sản phẩm MANI theo từng bước:')]
     n = 0
-    PR = part_rows(d, PEND)
+    PR = [r for r in part_rows(d, PEND) if r['items']]
     if PR:
         n += 1
         rows += part_section(PR, n)
@@ -366,8 +367,8 @@ def build(d, PEND=None):
         rows.append(K.table(['Chủ đầu tư · gói', 'Sản phẩm trong kế hoạch'],
             [[f"<b>{H(x['inv'])}</b><br>{K.link(main_url(x), x['name'][:130])}<br>{K.mute(x['no'] + ' · ' + dd(x['day']) + (' · giá ' + money(x['price']) if x.get('price') else ''))}",
               lines_txt(x['hits'], 5)] for x in KH[:40]], widths=[360, 340], first_bold=False, right=set()))
-    if V: rows.append(K.p(K.mute(f'Ngoài ra {len(V)} gói vật tư của khách hàng MANI chưa đọc được HSMT (danh sách trong file Excel).')))
     rows.append(K.sign())
+    build.empty = not (PR or MO or TB or KH)
     subj = f'[Thầu] Tổng hợp tuần {dd(d["from"])} – {dd(d["to"])} · {len(PR)} gói NPP đang dự · {len(MO)} đóng thầu · {len(TB)} HSMT · {len(KH)} kế hoạch'
     return subj, K.doc(rows)
 
@@ -383,7 +384,7 @@ def excel(d, path):
             'Giá gói (đ)', 'Đóng thầu', 'HSMT', 'Đã báo trong tuần', 'Hồ sơ', 'Trang gói muasamcong', 'Tender Map']
     ws.append(head)
     for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='2C4A5E')
-    for x in d['pkgs']:
+    for x in [y for y in d['pkgs'] if y.get('hits')]:
         pic = ', '.join(sorted({c.get('pic') or '' for c in x.get('cust') or [] if c.get('pic')}))
         for h in x['hits']:
             ws.append([h['spec'], h['grp'], 'Quy tắc' if h['lv'] == 'rule' else 'Từ khoá', h['where'], h.get('snip') or h.get('kw') or '', TAG[x['tag']], pic,
@@ -396,7 +397,7 @@ def excel(d, path):
             w3.append([x['inv'], x['prov'], x['no'], x['name'], dd(x['close']), x.get('price') or None, ', '.join(sorted({str(r.get('npp')) for r in x.get('npp') or []})),
                        (x.get('bid') or {}).get('n') or None, '; '.join((l.get('grp') or '') + (' · ' + l['item'] if l.get('item') else '') for l in x.get('lines') or []),
                        (x.get('src') or {}).get('page') or x['link']])
-    if d.get('vt'):
+    if False:   # 04/12/2026: không gửi danh sách gói chưa đọc được hồ sơ
         w2 = wb.create_sheet('Vật tư KH MANI chưa đọc HSMT')
         w2.append(['Chủ đầu tư', 'Tỉnh', 'Số', 'Tên gói', 'Ngày đăng', 'Đóng thầu', 'HSMT', 'PIC', 'Trang gói muasamcong', 'Tender Map'])
         for x in d['vt']:
@@ -424,6 +425,8 @@ def main():
     if not d['pkgs'] and not d.get('mo') and not d.get('part'):
         print('Không có gói nào trong tuần — không gửi.'); return 0
     subj, body = build(d, PEND)
+    if build.empty:
+        print('Không còn gói nào đã đọc được dữ liệu — không gửi.'); return 0
     (OUT / 'weekly.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
     (OUT / 'data.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
     xl = excel(d, str(OUT / f"Tong_hop_thau_{d['from']}_{d['to']}.xlsx"))
