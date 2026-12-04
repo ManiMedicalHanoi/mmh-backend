@@ -43,6 +43,12 @@ jobs:
         if: ${{ steps.plan.outputs.queued != '' && steps.plan.outputs.queued != '0' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh workflow run tender-dl.yml --ref main -R "$GITHUB_REPOSITORY" && echo "Đã gọi bot tải hồ sơ" || true
+      # 04/12/2026: lịch cron 2 giờ / lần của "Thầu — đọc chữ hồ sơ" GitHub hay bỏ lượt (ngày 03/12 không chạy lượt nào) ⇒ HSMT "đã tải, chưa đọc" nhiều ngày.
+      # Báo cáo NPP chạy theo nhịp bot tải (~ mỗi giờ) ⇒ gọi luôn lượt đọc chữ (workflow tự thoát nếu không còn tài liệu chờ; concurrency không chạy trùng).
+      - name: Gọi lượt đọc chữ hồ sơ
+        if: ${{ inputs.mode != 'dry' && inputs.mode != 'test' && inputs.mode != 'preview' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run tender-doctext.yml --ref main -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && echo "Đã gọi đọc chữ hồ sơ" || true
       - name: Công cụ đọc / cắt tài liệu, dựng PDF
         if: ${{ steps.plan.outputs.need == '1' && env.NPP_TARGET != 'plan' }}
         run: |

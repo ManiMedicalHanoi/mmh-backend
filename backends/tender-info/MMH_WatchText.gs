@@ -48,7 +48,7 @@ function wteRowLike_(raw, n1) {
   return tab && stt && !WTE_PROSE.test(t);   // bảng yêu cầu kỹ thuật: STT | Tên hàng | Thông số (không có cột đơn vị)
 }
 const WTE = {
-  VER: '1.5', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
+  VER: '1.6', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
   SH: 'THEO DÕI · TỪ KHOÁ TÀI LIỆU',
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Đọc lúc', 'Trạng thái', 'Số ký tự', 'Từ khoá (JSON)', 'Link', 'Cách đọc'],
   DOC_RE: /hồ sơ mời thầu|hsmt|yêu cầu.{0,12}kỹ thuật|chương\s*v\b|phạm vi cung cấp|danh mục hàng|quyết định phê duyệt khlcnt|kế hoạch lựa chọn|báo cáo đánh giá|biên bản mở thầu/i,
@@ -275,11 +275,13 @@ function wteHitsBy_() {
     let st = wtS_(r[6]), hits = [], rev = [];
     if (old) st = 'Chờ đọc lại (dòng danh mục)';
     else if (all.length && j.ai && !j.ai.err) {
-      const V = {}; (j.ai.r || []).forEach(function (x) { V[x.i] = x; });
+      const V = {}, EVX = {}; (j.ai.r || []).forEach(function (x) { V[x.i] = x; });
+      ((j.ev && j.ev.r) || []).forEach(function (e) { EVX[e.i] = e; });
       all.forEach(function (h) {
         const x = V[h.i]; if (!x || !G[x.g]) return;
         const t = wtqTabOf_(G[x.g].spec || '');
         const o = Object.assign({}, h, { high: x.g, grp: G[x.g].name, spec: t ? [t] : [], item: wtS_(x.it), why: wtS_(x.w), conf: x.c });
+        if (EVX[h.i]) o.ev = EVX[h.i];   // v1.6: đánh giá cấu hình / mã MANI đáp ứng (tools/msc/pkg_eval.py)
         (x.c === 'high' || x.c === 'medium' ? hits : rev).push(o);
       });
       st = hits.length ? 'Claude xác nhận' : rev.length ? 'Claude chưa chắc' : 'Claude: không phải SP MMH';
@@ -361,6 +363,47 @@ function wteAiput_(p) {
   const use = wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: (j.ai.r || []).length, in: +p.tin || 0, out: +p.tout || 0 });
   return { ok: true, id: id, yes: yes, n: (j.ai.r || []).length, use: use };
 }
+/* ══════════ v1.6 (04/12/2026, người dùng: "HSMT ⇒ đánh giá cấu hình mở hay đóng, MANI có thể tham dự hay không") ══════════
+   tools/msc/pkg_eval.py (GitHub, chạy sau bước Claude của workflow "Thầu — đọc chữ hồ sơ"): dòng Claude xác nhận là SP MMH ⇒ đối chiếu thông số trong dòng HSMT
+   với catalogue MANI (cùng hàm mani_match của tools/npp/npp_report.py) ⇒ j.ev = { at, v, r: [{ i, t: loại, c: [mã], b: [thông số đã đối chiếu], w: lý do, v: ok|no|gen,
+   q: SL, u: đơn vị, pu: đơn giá kế hoạch, pt: thành tiền, o: [xuất xứ], ql: [chất lượng] }] }. wteHitsBy_ gắn hit.ev. */
+const WTE_EV_V = 1;
+function wteEvq_(p) {
+  const n = Math.max(1, Math.min(80, +p.n || 40)), out = [], M = wtePkgMeta_(wtBook_()), C = CacheService.getScriptCache();
+  let total = 0;
+  wtRows_(wteSheet_(), WTE.HEAD.length).forEach(function (r) {
+    const id = wtS_(r[0]), j = wtJson_(wtS_(r[8]), null); if (!id || !j || !j.ai || !j.ai.r || j.ai.err) return;
+    if (j.ev && +j.ev.v >= WTE_EV_V && wtS_(j.ev.at) >= wtS_(j.ai.at)) return;
+    const H = {}; (j.h || []).forEach(function (h) { H[h.i] = h; });
+    const rows = j.ai.r.filter(function (x) { return x.g !== 'NONE' && (x.c === 'high' || x.c === 'medium') && H[x.i]; });
+    if (!rows.length) return;
+    total++;
+    if (out.length >= n || (!wtTrue_(p.peek) && C.get('wteE:' + id))) return;
+    if (!wtTrue_(p.peek)) C.put('wteE:' + id, '1', 1800);
+    const m = M[wtS_(r[1])] || {};
+    out.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), pkg: m.name || '', inv: m.inv || '',
+      rows: rows.map(function (x) { const h = H[x.i]; return { i: x.i, g: x.g, it: x.it, line: h.snip || '', head: h.h || '', next: h.n || '' }; }) });
+  });
+  return { ok: true, total: total, items: wtTrue_(p.peek) ? [] : out };
+}
+function wteEvput_(p) {
+  const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
+  const sh = wteSheet_(), f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
+  if (!f || f.getRow() < 2) return { ok: false, error: 'không thấy dòng ' + id };
+  const R = sh.getRange(f.getRow(), 9), j = wtJson_(wtS_(R.getValue()), null);
+  if (!j) return { ok: false, error: 'dòng không có JSON' };
+  const rows = wtJson_(typeof p.rows === 'string' ? p.rows : JSON.stringify(p.rows || []), []);
+  const ok = {}; (j.h || []).forEach(function (h) { ok[h.i] = 1; });
+  const A = function (a, n, k) { return (Array.isArray(a) ? a : []).slice(0, n).map(function (x) { return wtS_(x).slice(0, k); }); };
+  j.ev = { at: wtNow_(), v: WTE_EV_V, r: rows.filter(function (x) { return x && ok[x.i]; }).map(function (x) {
+    return { i: +x.i, t: wtS_(x.t).slice(0, 8), c: A(x.c, 8, 24), nc: +x.nc || 0, b: A(x.b, 8, 40), w: wtS_(x.w).slice(0, 120), v: /^(ok|no|gen)$/.test(wtS_(x.v)) ? wtS_(x.v) : 'gen',
+      q: +x.q || 0, u: wtS_(x.u).slice(0, 10), pu: +x.pu || 0, pt: +x.pt || 0, o: A(x.o, 4, 30), ql: A(x.ql, 5, 40) };
+  }) };
+  R.setValue(wteJson_(j));
+  CacheService.getScriptCache().remove('wteE:' + id);
+  try { wtpiBust_(); } catch (e) {}
+  return { ok: true, id: id, n: j.ev.r.length };
+}
 /** các dòng Claude đã xét (mới trước) — để người dùng đánh dấu đúng / sai */
 function wteAiSample_(p) {
   const n = Math.max(1, Math.min(8000, +p.n || 150)), from = wtS_(p.from), ss = wtBook_(), M = wtePkgMeta_(ss), G = wtqGroups_(), out = [];
@@ -387,6 +430,8 @@ function wteAction_(p) {
   if (op === 'aiq') return wteAiq_(p);
   if (op === 'aiput') return wteAiput_(p);
   if (op === 'aisample') return wteAiSample_(p);
+  if (op === 'evq') return wteEvq_(p);       // v1.6 (04/12/2026): dòng HSMT Claude đã xác nhận, chưa đánh giá cấu hình / mã MANI
+  if (op === 'evput') return wteEvput_(p);
   if (op === 'errs') {   // v1.2: nhóm lỗi + tài liệu chờ đọc
     const V = wtRows_(wteSheet_(), WTE.HEAD.length), g = {}, done = {};
     V.forEach(function (r) { done[wtS_(r[0])] = 1; const st = wtS_(r[6]); if (!/^Lỗi/.test(st)) return; const k = st.replace(/[0-9a-zA-Z_-]{20,}/g, '…').slice(0, 110); (g[k] = g[k] || { n: 0, ex: [] }).n++; if (g[k].ex.length < 2) g[k].ex.push([wtS_(r[1]), wtS_(r[4]).slice(0, 80), wtS_(r[10])]); });

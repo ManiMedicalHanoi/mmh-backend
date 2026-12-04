@@ -50,3 +50,9 @@ jobs:
         run: |
           pip install -q "anthropic==2.15.0"
           python3 tools/msc/ai_verify.py
+      # 04/12/2026 (người dùng: "đã ra HSMT ⇒ đánh giá cấu hình mở / đóng, MANI có thể tham dự"): dòng Claude xác nhận ⇒ đối chiếu thông số với catalogue MANI
+      # (cùng hàm mani_match của email mở thầu NPP) ⇒ botText op=evput ⇒ Tender Map + email tổng hợp tuần hiện kết luận từng dòng.
+      - name: Đánh giá cấu hình HSMT (mã MANI đáp ứng)
+        if: ${{ always() && inputs.sample == '' }}
+        env: { EV_MIN: '8', EV_DRY: '${{ inputs.dry && ''1'' || '''' }}' }
+        run: python3 tools/msc/pkg_eval.py

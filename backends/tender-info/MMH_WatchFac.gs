@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchFac.gs v1.0 (29/11/2026, người dùng chốt: Tender Map là app DUY NHẤT của Sales cho thầu + mua sắm) — 1 CƠ SỞ trên Tender Map:
+   MMH_WatchFac.gs v1.1 (04/12/2026: đệm theo chủ đầu tư 3 phút + `pipe` = tiến độ từng gói, MMH_WatchPipe.gs) · v1.0 (29/11/2026, người dùng chốt: Tender Map là app DUY NHẤT của Sales cho thầu + mua sắm) — 1 CƠ SỞ trên Tender Map:
    chủ đầu tư muasamcong (bảng TÊN CHUNG · ĐỐI CHIẾU, MMH_WatchNames.gs) · gói thầu gần đây (đệm wp2: của wtdPkgs_) · hồ sơ đã tải (đệm wt_docs của wtdDocs_)
    · dòng Thông tin thầu MANI của chủ đầu tư đó (① trúng MANI · ② NPP của MMH dự · ④ đang mời thầu có hàng MANI) · người xem đã đăng ký theo dõi chưa.
    Sales không cần mở app Theo dõi gói thầu (app đó còn là công cụ của quản lý / Admin).
@@ -8,7 +8,7 @@
             ⇒ { st: auto|ok|ask|no|none, inv, also, cands (khi ask), n {open, kq, kh, tbmt, all}, cols, pkgs, docs, book {win, npp, open}, watch, app }
      wWatch {inv, on: 1|0}  ⇒ đăng ký / bỏ theo dõi chủ đầu tư cho chính người bấm (đủ 3 loại tin, tự tải hồ sơ) — tin mới vào nút "Nhắc tôi" + email sáng "Cập nhật thầu"
    ════════════════════════════════════════════════════════════════════ */
-const WTF = { VER: '1.0', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bk' };
+const WTF = { VER: '1.1', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bk', INV_TTL: 180 };
 
 function wtfFac_(me, p) {
   // 01/12/2026: Tender Map ▸ Gói thầu ▸ tìm chủ đầu tư ⇒ tên chủ đầu tư muasamcong có sẵn (không cần đối chiếu khách / cơ sở)
@@ -22,6 +22,20 @@ function wtfFac_(me, p) {
   const names = [a.inv].concat(out.also).slice(0, 5), keys = {};
   names.forEach(function (nm) { const k = wtNorm_(nm); if (k) keys[k] = 1; });
   if (a.pk) out.n = a.pk.n;
+  // v1.1 (04/12/2026, người dùng: "Không kết nối được máy chủ Theo dõi gói thầu (hết giờ)"): phần theo CHỦ ĐẦU TƯ (gói, hồ sơ, Thông tin thầu MANI, tiến độ gói)
+  // đệm 3 phút ⇒ mở lại cơ sở / nhiều người cùng xem không đọc lại; phần "người xem có theo dõi không" vẫn tính riêng từng người.
+  const ck = 'wtf3:' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, Object.keys(keys).sort().join('|') + '|' + (+p.pkgN || WTF.PKG_N))).slice(0, 22);
+  const cache = CacheService.getScriptCache();
+  let inv = null; if (!wtTrue_(p.fresh)) { try { const s = wtBigGet_(cache, ck); if (s) inv = JSON.parse(s); } catch (e) {} }
+  if (!inv) { inv = wtfInvPart_(me, p, names, keys); try { wtBigPut_(cache, ck, JSON.stringify(inv), WTF.INV_TTL); } catch (e) {} }
+  else inv.cached = true;
+  Object.keys(inv).forEach(function (k) { out[k] = inv[k]; });
+  wtfWatchOf_(me, keys, out);
+  return out;
+}
+/** phần dùng chung theo chủ đầu tư (đệm 3 phút) */
+function wtfInvPart_(me, p, names, keys) {
+  const out = {};
   // gói thầu (đủ cột, mới nhất trước) — đệm wp2:, không mở file Sheet khi trúng đệm
   let cols = null, L = [];
   names.forEach(function (nm) { const x = wtdPkgs_(me, { inv: nm }); if (!x.ok) return; cols = cols || x.cols; L = L.concat(x.list || []); });
@@ -37,18 +51,33 @@ function wtfFac_(me, p) {
     out.more = Math.max(0, L.length - Math.min(80, +p.pkgN || WTF.PKG_N));
   }
   // hồ sơ đã tải của các gói thuộc chủ đầu tư này (mọi người tải, không riêng người xem)
+  let DA = [];
   try {
     const D = wtdDocs_(me, { all: 1 }).rows || [];
-    out.docs = D.filter(function (r) { return keys[wtNorm_(r.inv)]; }).slice(0, WTF.DOC_N)
+    DA = D.filter(function (r) { return keys[wtNorm_(r.inv)]; });
+    out.docs = DA.slice(0, WTF.DOC_N)
       .map(function (r) { return { k: r.k, t: r.t, no: r.no, nm: r.nm, done: r.done, url: r.url, ag: r.ag, f: (r.f || []).slice(0, 12).map(function (f) { return { n: f.n, u: f.u, d: f.d, s: f.s }; }) }; });
   } catch (e) { out.docsErr = String(e.message || e).slice(0, 160); }
   // Thông tin thầu MANI
-  try { const B = wtfBookIx_(), bk = { win: [], npp: [], open: [] };
+  let bk = { win: [], npp: [], open: [] };
+  try { const B = wtfBookIx_();
     Object.keys(keys).forEach(function (k) { (B.ix[k] || []).forEach(function (r) { bk[r[0]].push(r.slice(1)); }); });
     out.book = { cols: B.cols, win: bk.win.slice(0, 40), npp: bk.npp.slice(0, 40), open: bk.open.slice(0, 20), url: B.url };
   } catch (e) { out.bookErr = String(e.message || e).slice(0, 160); }
-  // người xem đã theo dõi chủ đầu tư này chưa
-  try { const W = wtWatches_(wtBook_()).filter(function (w) { return keys[w.invKey] && (w.mail === me.mail || wtLocal_(w.mail) === me.local); })[0];
+  // v1.1: tiến độ từng gói (MMH_WatchPipe.gs) — KH ⇒ HSMT ⇒ mở thầu ⇒ kết quả
+  try { if (cols) out.pipe = wtpiPipe_(cols, L, DA, bk); } catch (e) { out.pipeErr = String(e.message || e).slice(0, 160); }
+  return out;
+}
+/** người xem đã theo dõi chủ đầu tư này chưa (không đệm chung — riêng từng người) */
+function wtfWatchOf_(me, keys, out) {
+  try {
+    // v1.1: danh sách theo dõi của người xem đệm 5 phút (xoá khi bấm Theo dõi / Bỏ theo dõi — wtfWatch_) ⇒ không mở file Sheet lớn mỗi lần mở cơ sở
+    const c = CacheService.getScriptCache(), ck = 'wtfw:' + me.local;
+    let mine = wtJson_(c.get(ck), null);
+    if (!mine) { mine = wtWatches_(wtBook_()).filter(function (w) { return w.mail === me.mail || wtLocal_(w.mail) === me.local; })
+      .map(function (w) { return { invKey: w.invKey, id: w.id, active: w.active, types: w.types, email: w.email }; });
+      try { const s = JSON.stringify(mine); if (s.length < 90000) c.put(ck, s, 300); } catch (e) {} }
+    const W = mine.filter(function (w) { return keys[w.invKey]; })[0];
     out.watch = W ? { id: W.id, active: W.active, types: W.types, email: W.email } : null;
     // thao tác vừa bấm còn trong hàng chờ (MMH_WatchPend.gs) ⇒ hiện đúng trạng thái vừa bấm
     Object.keys(keys).forEach(function (k) { const q = wtpOf_('watch', k + '|' + me.local); if (q) out.watch = q.p.on === '0' ? null : { id: '', active: true, types: Object.keys(WT.TYPES), email: true, pending: true }; });
@@ -93,6 +122,7 @@ function wtfWatchKey_(p) {
 function wtfWatch_(me, p) {
   const K = wtfWatchKey_(p), on = wtS_(p.on) !== '0';
   if (!K) return { ok: false, error: 'Chưa có tên chủ đầu tư / tỉnh.' };
+  try { CacheService.getScriptCache().remove('wtfw:' + me.local); } catch (e) {}
   const q = { inv: K.prov ? '' : K.inv, prov: K.prov || '', alias: wtS_(p.alias).slice(0, 300), on: on ? '1' : '0' };
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(WTP_Q.WAIT_MS)) {
