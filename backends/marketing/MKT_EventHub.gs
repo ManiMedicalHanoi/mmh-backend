@@ -592,6 +592,7 @@ function ehRoute_(action, user, p){
     if (action === 'ehSave') return ehOnce_(p, function(){ return ehSaveN_(p); });
     if (action === 'ehSample') return ehSample_(p);
     if (action === 'ehDaily') return ehDailyApi_(p);
+    if (action === 'ehFeedPurge') return ehFeedPurge_(p);   /* 04/12/2026 */
     if (action === 'ehLink') return ehLinkApi_(p);   /* v1.2 — MKT_EventHubLink.gs */
     if (action === 'ehUnlink') return ehUnlinkApi_(p);   /* 18/11/2026 — ngắt app ⇄ Report Hub, rà / dọn sub-task (MKT_EventHubUnlink.gs) */
     if (action === 'ehDriveDiag') return ehDriveDiag_(p);
