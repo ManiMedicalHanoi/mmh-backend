@@ -61,3 +61,9 @@
 - ⏳ Chờ người dùng duyệt prototype v2 (sổ bàn giao mục 11): "có tin là gửi" (E2 không chờ HSMT, thư bổ sung trong luồng), trạng thái (hệ thống) + bước tiếp cận 1–4 (Sales) + ghi chú thay các nhãn việc (Hỏi NPP, Đọc biên bản…), người nhận, email tuần.
 - Sau khi chốt: Tender Map màn "Thị trường" (biểu đồ 6 nhóm khách hàng theo nhóm SP, doanh số FY68, danh sách ưu tiên + nút Cập nhật) ·
   khoá giai đoạn tự động ở `fuFcSave` + `oppSave` · Follow up by Account khoá theo mã CĐT · kho Nha khoa. Danh sách đầy đủ: mục 8 của sổ bàn giao.
+
+## Tender Map v47 / HSMT (04/12/2026)
+- ⚠️ Hàng chờ file "cần máy Agent" (HSMT Chương V, QĐ, báo cáo đánh giá): **18.046 file chờ, 183 đã tải**; tiện ích "MMH Tải hồ sơ thầu" (máy Giang 1–3) lần cuối 17:27 04/12, 266 lỗi "Agent không trả lời".
+  Tuần 28/11–04/12: 427 gói mời thầu, chỉ 4 HSMT đọc được ⇒ email phân tích HSMT / email tuần gần như trống. Cần người dùng để máy có VNeGP Agent + tiện ích chạy (hàng chờ đã xếp HSMT gói còn hạn lên đầu).
+  Gói ví dụ người dùng hỏi: BV Mắt – Da liễu Cà Mau IB2600621095 (đóng thầu 09/12/2026) — mới có TBMT, HSMT chờ Agent.
+- ⏳ Email riêng ngay khi HSMT 1 gói đọc xong (hiện nằm trong email sáng mục "Hồ sơ mời thầu mới" + tin thầu theo địa bàn) — hỏi người dùng có cần thư riêng từng gói không.
