@@ -146,6 +146,7 @@ function wtDo_(a, p) {
   if (a === 'wWatch') return wtfWatch_(me, p);
   if (a === 'wFollow') return wtffFollow_(me, p);   // MMH_WatchFollow.gs (30/11/2026): Theo dõi gói này đến khi có kết quả (chỉ người tích nhận email)
   if (a === 'wFollows') return wtffMine_(me);
+  if (a === 'wMkFac') return wtmfFac_(me, p);         // MMH_WatchMkFac.gs (04/12/2026): bệnh viện × sản phẩm (nhóm khách, ưu tiên, hãng đang giữ) cho Tender Map v43
   if (a === 'wMkShare') return wtmsShare_();      // MMH_WatchShare.gs (03/12/2026): số lượng trúng thầu + thị phần MANI (kho Thị trường thầu) cho Tender Map
   if (a === 'wAuto') return wtauList_(me);       // MMH_WatchAuto.gs (03/12/2026): bệnh viện hệ thống tự theo dõi (hợp đồng hết hạn ≤ 3 tháng)
   if (a === 'wArea') return wtaArea_(me);         // MMH_WatchArea.gs (30/11/2026): tỉnh / chủ đầu tư đang theo dõi thêm + địa bàn của người xem
