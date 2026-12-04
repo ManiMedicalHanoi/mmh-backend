@@ -55,8 +55,16 @@ function wtaList_(p) {
     if (fs.length) cand.push({ h: h, I: I, fs: fs });
   });
   // 24/11/2026 (MMH_WatchTT57.gs ▸ op=prio): gói có info.agPri (số nhỏ trước) được tải trước, còn lại giữ thứ tự cũ
-  cand.forEach(function (c, i) { c.i = i; });
-  cand.sort(function (a, b) { const x = a.I.agPri == null ? 99 : +a.I.agPri, y = b.I.agPri == null ? 99 : +b.I.agPri; return x - y || a.i - b.i; });
+  // 04/12/2026 (người dùng: "HSMT gói Mắt – Da liễu Cà Mau chưa được đọc"): hàng chờ ~18.000 file cũ xếp theo thứ tự thêm ⇒ HSMT gói ĐANG MỜI THẦU nằm cuối.
+  // Nay sau agPri: ① HSMT / yêu cầu kỹ thuật của gói còn hạn đóng thầu (đóng sớm trước) ② HSMT gói địa bàn MMH (info.pri 0) ③ gói còn hạn ④ địa bàn ⑤ còn lại — mới trước.
+  const today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  cand.forEach(function (c, i) {
+    c.i = i; c.cl = wtpiDay_(c.I.close || c.I.open || '');
+    const open = c.h.type === 'tbmt' && !!c.cl && c.cl >= today, hs = c.fs.some(function (a) { return WTPI.HSMT_RE.test(wtS_(a.name) + ' ' + wtS_(a.type) + ' ' + wtS_(a.tab)); }), terr = +c.I.pri === 0 && c.I.pri !== '' && c.I.pri != null;
+    c.t = open && hs ? 0 : terr && hs ? 1 : open ? 2 : terr ? 3 : 4; c.open = open; c.d = wtS_(c.h.date || c.h.done || '');
+  });
+  cand.sort(function (a, b) { const x = a.I.agPri == null ? 99 : +a.I.agPri, y = b.I.agPri == null ? 99 : +b.I.agPri;
+    return x - y || a.t - b.t || (a.open && b.open ? a.cl.localeCompare(b.cl) : b.d.localeCompare(a.d)) || a.i - b.i; });
   if (cand.length > WTA.MAX_ITEMS * 3) cand.length = WTA.MAX_ITEMS * 3;
   const lk = function (h, a) { return 'wtaL:' + wtqHash_(h.key + '|' + a.name); };
   const keys = []; cand.forEach(function (c) { c.fs.forEach(function (a) { keys.push(lk(c.h, a)); }); });

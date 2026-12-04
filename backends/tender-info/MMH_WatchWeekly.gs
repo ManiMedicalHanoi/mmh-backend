@@ -15,7 +15,7 @@
 /* v1.1 (30/11/2026, chạy thử thật tuần 21–27/11: 32 gói khớp tên, phần lớn nhiễu — "chỉ" ⇐ "chỉ thị màu / chỉ định thầu", "phục hồi" ⇐ "Phục hồi chức năng",
    "răng" ⇐ tên "Bệnh viện Răng Hàm Mặt" trong tên gói thuốc, "dao" ⇐ "dao mổ điện / siêu âm"): TÊN GÓI bỏ tên chủ đầu tư + cụm không phải sản phẩm (WTW.STOP) trước khi so;
    gói chỉ trùng TỪ KHOÁ (không khớp quy tắc) phải qua bộ lọc tên gói vật tư (WTB.VT, MMH_WatchBulk.gs) và không là gói xét nghiệm. Khớp trong HSMT không đổi. */
-const WTW = { VER: '1.4', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.5', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -105,7 +105,8 @@ function wtwWeek_(p) {
       docs.forEach(function (dc) {
         (dc.hits || []).forEach(function (h) {
           const g = byName[h.grp] || null, specs = g ? wtwSpecs_(g.spec) : (h.spec || []).map(function (s) { return s === 'dent' ? 'Nha khoa' : 'Nhãn khoa'; });
-          specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', where: dc.kind || dc.name || 'hồ sơ', snip: wtS_(h.snip).slice(0, 300), url: dc.url || '' }); });
+          specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', where: dc.kind || dc.name || 'hồ sơ', snip: wtS_(h.snip).slice(0, 300), url: dc.url || '',
+            item: wtS_(h.item).slice(0, 90), ev: h.ev || null }); });   // v1.5: ev = đánh giá cấu hình (pkg_eval.py)
         });
       });
       const hsmt = type === 'khmt' ? '' : read ? 'Đã đọc' : docs.length ? 'Không đọc được chữ' : hasFile ? 'Đã tải, chưa đọc' : 'Chưa tải HSMT';
@@ -127,10 +128,14 @@ function wtwWeek_(p) {
   pkgs.forEach(function (x) { x.lv = x.hits.some(function (h) { return h.lv === 'rule'; }) ? 'rule' : 'kw'; if (x.type === 'khmt') stat.kh++; else stat.tb++; });
   const ORD = { cust: 0, win: 1, new: 2 };
   pkgs.sort(function (a, b) { return ORD[a.tag] - ORD[b.tag] || (a.lv === b.lv ? 0 : a.lv === 'rule' ? -1 : 1) || String(b.day).localeCompare(String(a.day)); });
+  // v1.5 (04/12/2026, người dùng: "tổng hợp theo các bước, giảm dần: đã đóng thầu (MANI tham dự ⇒ bảng nhà thầu + đánh giá sơ bộ) · đã ra HSMT (MANI dự? cấu hình mở / đóng)
+  // · đã ra kế hoạch (dao hay chỉ…)"): gói ĐÓNG THẦU trong tuần có sản phẩm MANI (HSMT đã đọc) hoặc NPP của MMH dự (Thông tin thầu MANI ②) + nhà thầu / hạng giá.
+  const mo = wtwClosed_(data, DOC, from, to, crm, wins, H);
+  stat.mo = mo.length;
   const P = PropertiesService.getScriptProperties(), cfg = wtJson_(P.getProperty('WTW_TO'), {}) || {};
   const mails = function (L) { const o = []; (L || []).forEach(function (pic) { const m = wtrMailOf_(pic); if (m && o.indexOf(m) < 0) o.push(m); }); return nppmBoth_(mmhAddr_(o)); };   // mmh.product nhận cả @mani.inc + @manimedicalhanoi.com (như email thầu NPP)
   const test = wtS_(p.testTo), toN = test ? [test] : cfg.to || WTW.TO, ccN = test ? [] : cfg.cc || WTW.CC;
-  return { ok: true, v: WTW.VER, from: from, to: to, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
+  return { ok: true, v: WTW.VER, from: from, to: to, mo: mo, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
     winKeys: Object.keys(wins).length, sent: P0.getProperty('WTW_SENT_' + to) || '', toNames: toN, ccNames: ccN, toMails: mails(toN), ccMails: mails(ccN).filter(function (m) { return mails(toN).indexOf(m) < 0; }), ms: Date.now() - T0 };
 }
 
@@ -155,4 +160,28 @@ function wtwSeen_(from) {
   }
   Object.keys(out).forEach(function (k) { out[k].at = out[k].d.slice(8, 10) + '/' + out[k].d.slice(5, 7); });
   return out;
+}
+
+/** v1.5: gói ĐÓNG THẦU trong [from, to] liên quan MMH ⇒ [{no, name, inv, prov, close, price, tag, lines:[{grp, item, q, u, ev}], npp:[{npp, lot, bid, res}], bid:{n, lots}}] */
+function wtwClosed_(data, DOC, from, to, crm, wins, H) {
+  const NB = {};
+  try { const base = wtmtBase_(), ci = {}; WTMT.COLS.N.forEach(function (c, i) { ci[c] = i; });
+    base.N.forEach(function (r) { (NB[r[ci.b]] = NB[r[ci.b]] || []).push({ npp: r[ci.npp], lot: r[ci.lot], res: r[ci.res], bid: +r[ci.bid] || 0, winner: r[ci.winner], why: r[ci.why] }); }); } catch (e) {}
+  const out = [], seen = {}, src = wteSrcMap_(H);
+  (data.tbmt || []).forEach(function (r) {
+    const cl = wtwDay_(r.open), b = wtBare_(r.no); if (!b || seen[b] || !cl || cl < from || cl > to) return;
+    const lines = [];
+    (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 8) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), snip: wtS_(h.snip).slice(0, 200), ev: h.ev || null, url: dc.url || '' }); }); });
+    const npp = NB[b] || [];
+    if (!lines.length && !npp.length) return;
+    seen[b] = 1;
+    const inv = wtS_(r.inv), ik = wtNorm_(inv), cust = (crm[ik] || []).map(function (x) { return { pic: x[4] }; });
+    const sm = src[b] || {};
+    out.push({ no: wtS_(r.no), b: b, name: wtS_(r.name).slice(0, 300), inv: inv, prov: wtS_(r.prov), close: cl, price: wtrNum_(r.price), tag: cust.length ? 'cust' : wins[wnKey_(inv)] ? 'win' : 'new',
+      cust: cust.slice(0, 3), lines: lines, npp: npp, src: { page: sm.page || '', hsmt: sm.hsmt || '', files: (sm.files || []).slice(0, 6) },
+      link: WTW.MAP + '?pk=' + encodeURIComponent(wtS_(r.no)) + '&pv=' + encodeURIComponent(wtS_(r.prov)) });
+  });
+  if (out.length) { try { const B = wtmtBidders_(out.map(function (x) { return x.b; })); out.forEach(function (x) { x.bid = B[x.b] || null; }); } catch (e) {} }
+  out.sort(function (a, b) { return (b.npp.length ? 1 : 0) - (a.npp.length ? 1 : 0) || String(b.close).localeCompare(String(a.close)); });
+  return out.slice(0, 120);
 }

@@ -142,6 +142,7 @@ function wtDo_(a, p) {
   if (a === 'wGoods') return wtgGoods_(me, p);
   if (a === 'wAcct') return wnAcct_(me, p);
   if (a === 'wName') return wnName_(me, p);
+  if (a === 'wPipe') return wtpiBid_(me, p);     // MMH_WatchPipe.gs (04/12/2026): nhà thầu tham dự + hạng giá NPP từng phần của các gói đã mở thầu
   if (a === 'wFac') return wtfFac_(me, p);       // MMH_WatchFac.gs (29/11/2026): Tender Map ▸ chi tiết cơ sở — gói muasamcong, hồ sơ, Thông tin thầu MANI, đăng ký theo dõi
   if (a === 'wWatch') return wtfWatch_(me, p);
   if (a === 'wFollow') return wtffFollow_(me, p);   // MMH_WatchFollow.gs (30/11/2026): Theo dõi gói này đến khi có kết quả (chỉ người tích nhận email)
