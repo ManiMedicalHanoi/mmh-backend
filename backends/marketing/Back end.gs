@@ -245,6 +245,7 @@ function dispatch(action, user, p){
       case 'weekly':        out = { ok:true, keyTasks: (String(p.fresh||'')==='1' ? readWeeklyFresh_() : readWeekly()), v: dataVersion().v }; break;
       case 'healRows':      out = { ok:true, healed: healMissingNo() }; break;
       case 'monthly':       out = { ok:true, rows: readMonthly() }; break;
+      case 'mtnTrain':      out = (typeof mtnTrain_==='function') ? mtnTrain_(p) : { ok:false, error:'Thiếu MMH_MonthTrain.gs' }; break;   /* ⭐ 04/12/2026: báo cáo tháng ▸ mục Đào tạo tự tổng hợp từ Training Master */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
       case 'updateResult':  out = updateResultOnly(user, p); break;
@@ -628,6 +629,7 @@ function warmCache(force){
     finally{ lock.releaseLock(); }
   }
   if(typeof _vsSyncSafe === 'function' && SOURCE === 'marketing'){ try{ _vsSyncSafe(); }catch(e){} }
+  try{ if(typeof mtnTick_ === 'function') mtnTick_(); }catch(e){}   /* ⭐ 04/12/2026: MMH_MonthTrain.gs — mục Đào tạo của báo cáo tháng (≤ 1 lần / 60 phút) */
   /* 2) phát hiện sửa thẳng trên sheet mà trigger onChange bỏ lỡ: so "dấu" nội dung */
   _DV = null;
   var weekly = readWeeklyRaw();

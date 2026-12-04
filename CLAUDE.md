@@ -1196,3 +1196,10 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   + `bid` = số nhà thầu, hạng giá NPP từng phần cho gói mở thầu trong kỳ (file tổng Danh sách nhà thầu). Đệm: dữ liệu gốc 10 phút, kết quả 15 phút / kỳ (`fresh=1` bỏ đệm). App tự lọc PIC, tính khả thi / chờ KQ / thầu FY.
   Kiểm tra: ping `tender-info?action=botMeet&key=<WT_BOT_KEY>&from=2026-11-01&to=2026-12-04&line=surg&full=2`.
 
+- **04/12/2026 — Báo cáo tháng Report Hub ▸ mục ĐÀO TẠO tự tổng hợp từ Training Master (người dùng yêu cầu)**: Training Hub v3.63 `RH_MonthTrain.gs` ▸ `rhMonthTrain {m=yyyyMM}` (rhKey hoặc key = 8 ký tự cuối Script ID)
+  = MỌI buổi đào tạo của tháng (mọi trainer, bỏ TEST) theo bố cục báo cáo tháng 11: I. Đào tạo nội bộ (Sản phẩm · Kỹ năng · SOP · Compliance · Khác, theo Category) · II. Đào tạo NPP / đại lý / đối tác (Type External / Category Customer Training,
+  đối tượng = số khách + nơi công tác từ cột T&E) · III. Coaching; mỗi buổi: ngày · chủ đề · trainer · đối tượng · mục tiêu · kết quả (Summary / review T&E / kết quả bài kiểm tra; không có ⇒ chỉ mục tiêu); Plan ⇒ "[Kế hoạch]", Plan đã qua ngày ⇒ "[Chưa cập nhật kết quả]", Cancel ⇒ "Huỷ / dời" cuối.
+  marketing `MMH_MonthTrain.gs` (warmCache ▸ `mtnTick_` ≤ 1 lần / 60 phút) ghi vào cột G mục "yyyyMM_Training" (Type Product-Training & Presentation, PIC Giang) của sheet MONTH cho tháng hiện tại + tháng sau (tháng sau = phần Kế hoạch, chỉ thêm mục khi đã có buổi);
+  CHỈ ghi khi ô trống hoặc dòng đầu có "tự động từ Training Master" (xoá dòng đó ⇒ giữ chữ tự gõ). Tháng 11 (chữ tự gõ) không bị ghi. Gọi tay: ping `marketing?action=mtnTrain&key=<8 ký tự cuối SS_ID>&op=dry|run|status|dataorg[&m=]&full=1`.
+  Kế hoạch tháng 12/2026 của Giang: `training?action=rhMonthPlan&key=…&op=status|run` (4 buổi Plan, chống trùng theo chủ đề). Mục Data organization / Claim không có nguồn tự động — điền tay (12/2026 Data organization: `mtnTrain op=dataorg`).
+  Công cụ: `gas.mjs ping …&has=<chữ>` lọc phần tử JSON chứa chữ (chỉ ở công cụ, in ≤ 60.000 ký tự, ngoặc nhọn đổi ⟨ ⟩).
