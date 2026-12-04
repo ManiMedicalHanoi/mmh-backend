@@ -15,7 +15,7 @@
 /* v1.1 (30/11/2026, chạy thử thật tuần 21–27/11: 32 gói khớp tên, phần lớn nhiễu — "chỉ" ⇐ "chỉ thị màu / chỉ định thầu", "phục hồi" ⇐ "Phục hồi chức năng",
    "răng" ⇐ tên "Bệnh viện Răng Hàm Mặt" trong tên gói thuốc, "dao" ⇐ "dao mổ điện / siêu âm"): TÊN GÓI bỏ tên chủ đầu tư + cụm không phải sản phẩm (WTW.STOP) trước khi so;
    gói chỉ trùng TỪ KHOÁ (không khớp quy tắc) phải qua bộ lọc tên gói vật tư (WTB.VT, MMH_WatchBulk.gs) và không là gói xét nghiệm. Khớp trong HSMT không đổi. */
-const WTW = { VER: '1.6', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.7', STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -135,10 +135,13 @@ function wtwWeek_(p) {
   // · đã ra kế hoạch (dao hay chỉ…)"): gói ĐÓNG THẦU trong tuần có sản phẩm MANI (HSMT đã đọc) hoặc NPP của MMH dự (Thông tin thầu MANI ②) + nhà thầu / hạng giá.
   const mo = wtwClosed_(data, DOC, from, to, crm, wins, H, PEND);
   stat.mo = mo.length;
+  // v1.7 (04/12/2026, người dùng: "đầu email tổng hợp toàn bộ gói NPP / đại lý của MANI đang tham dự, theo nhóm, mặt hàng, giá trị USD, khả năng cao / thấp, doanh số")
+  let part = []; try { part = wtwPart_(data, DOC, PEND, H); } catch (e) { stat.partErr = String(e.message || e).slice(0, 160); }
+  stat.part = part.length;
   const P = PropertiesService.getScriptProperties(), cfg = wtJson_(P.getProperty('WTW_TO'), {}) || {};
   const mails = function (L) { const o = []; (L || []).forEach(function (pic) { const m = wtrMailOf_(pic); if (m && o.indexOf(m) < 0) o.push(m); }); return nppmBoth_(mmhAddr_(o)); };   // mmh.product nhận cả @mani.inc + @manimedicalhanoi.com (như email thầu NPP)
   const test = wtS_(p.testTo), toN = test ? [test] : cfg.to || WTW.TO, ccN = test ? [] : cfg.cc || WTW.CC;
-  return { ok: true, v: WTW.VER, from: from, to: to, mo: mo, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
+  return { ok: true, v: WTW.VER, from: from, to: to, mo: mo, part: part, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
     winKeys: Object.keys(wins).length, sent: P0.getProperty('WTW_SENT_' + to) || '', toNames: toN, ccNames: ccN, toMails: mails(toN), ccMails: mails(ccN).filter(function (m) { return mails(toN).indexOf(m) < 0; }), ms: Date.now() - T0 };
 }
 
@@ -188,4 +191,31 @@ function wtwClosed_(data, DOC, from, to, crm, wins, H, PEND) {
   if (out.length) { try { const B = wtmtBidders_(out.map(function (x) { return x.b; })); out.forEach(function (x) { x.bid = B[x.b] || null; }); } catch (e) {} }
   out.sort(function (a, b) { return ((b.npp.length || b.pend) ? 1 : 0) - ((a.npp.length || a.pend) ? 1 : 0) || String(b.close).localeCompare(String(a.close)); });
   return out.slice(0, 120);
+}
+
+/** v1.7: MỌI gói NPP / đại lý của MMH đang dự, chưa có kết quả — file thầu NPP (PEND, GitHub gửi) + Thông tin thầu MANI ② dòng Pending.
+    ⇒ [{b, no, name, inv, prov, close, price, spec, lines:[{grp, item, ev}], npp:[{npp, lot, bid, usd, res, spec, grp}], bid}] — bid = hạng giá từng phần khi đã mở thầu */
+function wtwPart_(data, DOC, PEND, H) {
+  const NB = {}, want = Object.assign({}, PEND || {});
+  try { const base = wtmtBase_(), ci = {}; WTMT.COLS.N.forEach(function (c, i) { ci[c] = i; });
+    base.N.forEach(function (r) { const b = r[ci.b]; if (!b) return;
+      (NB[b] = NB[b] || []).push({ npp: r[ci.npp], lot: r[ci.lot], res: r[ci.res], bid: +r[ci.bid] || 0, usd: +r[ci.usd] || 0, spec: r[ci.spec], grp: r[ci.grp], inv: r[ci.inv], prov: r[ci.prov], close: r[ci.close] });
+      if (r[ci.res] === 'P') want[b] = 1; }); } catch (e) {}
+  // gói đã có kết quả ở Thông tin thầu MANI (mọi dòng NPP Win / Fail) ⇒ không còn "đang dự"
+  Object.keys(NB).forEach(function (b) { if (NB[b].length && NB[b].every(function (x) { return x.res !== 'P'; })) delete want[b]; });
+  const TB = {}; (data.tbmt || []).forEach(function (r) { const b = wtBare_(r.no); if (b && want[b] && !TB[b]) TB[b] = r; });
+  const KQ = {}; (data.kqdt || []).forEach(function (r) { const b = wtBare_(r.no); if (b && want[b]) KQ[b] = 1; });
+  const src = wteSrcMap_(H), today = wtrDay_(new Date()), out = [];
+  Object.keys(want).forEach(function (b) {
+    if (KQ[b] && !(NB[b] || []).some(function (x) { return x.res === 'P'; })) return;   // đã đăng kết quả
+    const r = TB[b] || {}, N = NB[b] || [], sm = src[b] || {};
+    const lines = []; (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 10) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), ev: h.ev || null, spec: (h.spec || [])[0] || '' }); }); });
+    out.push({ b: b, no: wtS_(r.no) || b, name: wtS_(r.name).slice(0, 300), inv: wtS_(r.inv) || (N[0] || {}).inv || '', prov: wtS_(r.prov) || (N[0] || {}).prov || '',
+      close: wtwDay_(r.open) || (N[0] || {}).close || '', price: wtrNum_(r.price), kq: KQ[b] ? 1 : 0, lines: lines, npp: N, page: sm.page || '', hsmt: sm.hsmt || '',
+      link: WTW.MAP + '?pk=' + encodeURIComponent(b) + '&pv=' + encodeURIComponent(wtS_(r.prov)) });
+  });
+  const shut = out.filter(function (x) { return x.close && x.close <= today; }).map(function (x) { return x.b; });
+  if (shut.length) { try { const B = wtmtBidders_(shut.slice(0, 120)); out.forEach(function (x) { if (B[x.b]) x.bid = B[x.b]; }); } catch (e) {} }
+  out.sort(function (a, b) { return String(a.close || '9').localeCompare(String(b.close || '9')); });
+  return out.slice(0, 200);
 }
