@@ -545,6 +545,16 @@ async function cmdDiff(key, version) {
 }
 
 /* Gọi thử URL /exec của các backend, in từng bước chuyển hướng + mã + đầu nội dung (để hiểu kết quả "gọi thử") */
+function hasFilter(raw, needle) {
+  let d; try { d = JSON.parse(raw.replace(/^[^{[]*/, '').replace(/[);\s]*$/, '')); } catch (e) { return '  has: không đọc được JSON'; }
+  const low = needle.toLowerCase();
+  const walk = (x) => Array.isArray(x)
+    ? x.filter((o) => o === null || typeof o !== 'object' || Array.isArray(o) || JSON.stringify(o).toLowerCase().includes(low)).map(walk)
+    : (x && typeof x === 'object') ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, walk(v)])) : x;
+  /* dấu ngoặc nhọn trong log GitHub có lúc bị che ⇒ đổi sang ⟨ ⟩ */
+  return '  has "' + needle + '": ' + JSON.stringify(walk(d)).replace(/\{/g, '⟨').replace(/\}/g, '⟩').slice(0, 60000);
+}
+
 /* ping …&grep=<PIC>: tìm mọi đối tượng có "pic":"<PIC>" trong JSON trả về ⇒ số lượng + 60 dòng đầu (sắp theo start) */
 function grepPic(raw, pic) {
   const needle = `"pic":${JSON.stringify(pic)}`, rows = [];
@@ -574,6 +584,9 @@ async function cmdPing(arg) {
   /* "&grep=<PIC>" (chỉ ở công cụ, không gửi lên máy chủ) ⇒ đếm + liệt kê việc có "pic":"<PIC>" trong dữ liệu trả về (no · start · planned · status · tên) */
   let grep = '';
   q = q.replace(/[?&]grep=([^&]*)/, (m, v) => { grep = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
+  /* "&has=<chữ>" (chỉ ở công cụ) ⇒ giữ lại các phần tử mảng (đối tượng) có chứa chữ đó, in JSON gọn (≤ 60000 ký tự) */
+  let has = '';
+  q = q.replace(/[?&]has=([^&]*)/, (m, v) => { has = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   for (const k of pickKeys(cfg, arg)) {
     const b = cfg[k];
     if (!b.url) { say(`- ${b.name}: không có web app (chỉ menu trong Sheet).`); continue; }
@@ -589,6 +602,7 @@ async function cmdPing(arg) {
         const t = raw.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         say(`- ${b.name}${q ? ' ' + q.slice(0, 60) : ''}: ${hops.join(' → ')} · ${r.headers.get('content-type') || ''} · ${ms} ms · ${Math.round(raw.length / 1024)} KB · «${t.slice(0, /[?&]full=2/.test(q) ? 60000 : /[?&]full=1/.test(q) ? 6000 : 300)}»`);
         if (grep) say(grepPic(raw, grep));
+        if (has) say(hasFilter(raw, has));
         break;
       }
     } catch (e) { say(`- ${b.name}: ${hops.join(' → ')} ✗ ${e.message}`); }
