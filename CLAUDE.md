@@ -1191,3 +1191,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ⇒ tin thầu có sản phẩm MMH đọc được trong hồ sơ vào chuông + email sáng; ra khỏi danh sách ⇒ Đang theo dõi = Không; người dùng Bỏ theo dõi ⇒ "Người dùng bỏ" (không bật lại) · ③ sheet ẩn THEO DÕI · TỰ ĐỘNG + `wAuto` (phiên email).
   Tender Map v36: nhãn "Tự theo dõi", nút "Cập nhật thông tin" (form 2 vùng: ① trạng thái thầu tự động · ② hành động Sales — khoá khi gói đang dự thầu / có kết quả), doanh số ước tính tách Khả thi · đã trúng (trong đó trúng mới FY) ·
   Đang dự thầu · Kỳ vọng theo cập nhật Sales (từ khi HĐ hết hạn tới hết FY; SL Sales nhập, chưa nhập ⇒ SL gói cũ / SL hãng khác), theo nhóm SP. Thông báo kind `area` hiện "Gói thầu đang theo dõi".
+- **04/12/2026 — Số liệu thầu cho Họp nhóm CRM (tender-info `MMH_WatchMeet.gs`, người dùng yêu cầu; app CRM v39.5)**: `wMeet {tk, from, to, line: surg|dent}` (phiên email) / `botMeet` (khoá bot) đọc 4 tab Thông tin thầu MANI
+  (① trúng · ② NPP dự · ③ hãng khác · ④ đang mời thầu, lọc chuyên khoa: surg = Nhãn + Ngoại khoa, dent = Nha khoa) ⇒ dạng gọn W / N / O / P (cột ở `WTMT.COLS`) + ngày đóng (mở) thầu của gói NPP dự (wtbkPkgs_)
+  + `bid` = số nhà thầu, hạng giá NPP từng phần cho gói mở thầu trong kỳ (file tổng Danh sách nhà thầu). Đệm: dữ liệu gốc 10 phút, kết quả 15 phút / kỳ (`fresh=1` bỏ đệm). App tự lọc PIC, tính khả thi / chờ KQ / thầu FY.
+  Kiểm tra: ping `tender-info?action=botMeet&key=<WT_BOT_KEY>&from=2026-11-01&to=2026-12-04&line=surg&full=2`.
+
