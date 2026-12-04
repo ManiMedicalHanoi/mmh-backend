@@ -1,0 +1,31 @@
+name: Họp tháng — xuất dữ liệu Surgical (chỉ đọc)
+# 04/12/2026: dữ liệu thầu + CRM Surgical cho slide họp tháng (tools/msc/meet_export.mjs) ⇒ mã hoá research/meet/pub.pem ⇒ nhánh phiên Claude.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['research/meet/run.txt']
+permissions: { contents: write }
+jobs:
+  export:
+    if: ${{ github.ref_name != 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/msc/meet_export.mjs
+      - if: ${{ !cancelled() }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          if [ -d work ] && [ -n "$(ls -A work)" ]; then
+            mkdir -p research/meet/enc; TS=$(date -u +%Y%m%d-%H%M%S)
+            tar -czf /tmp/w.tgz work; openssl rand -out /tmp/k.bin 32
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/w.tgz -out research/meet/enc/$TS.tgz.enc -pass file:/tmp/k.bin
+            openssl pkeyutl -encrypt -pubin -inkey research/meet/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out research/meet/enc/$TS.key.enc
+          fi
+          git add -A research/meet
+          git commit -m "Họp tháng: dữ liệu Surgical $(date -u +%F' '%H:%M)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
