@@ -2563,7 +2563,8 @@ function sendMonthlyReport(user, p){
   return { ok:true, message:
       option==='all' ? ('Đã gửi báo cáo tháng cho '+sent.length+' PIC')
     : (option==='dept'||option==='team') ? ('Đã gửi báo cáo tháng của '+user.pic+' tới team (CC: Ha, Hoa, Tuyen)')
-    : ('Đã gửi báo cáo tháng (thử) tới '+sent[0]) };
+    : option==='pic' ? ('Đã gửi báo cáo tháng của '+sent[0]+' tới team')
+    : ('Đã gửi báo cáo tháng (thử) tới email của '+sent[0]) };
 }
 function typeOrderIdx(t){ return 99; }
 function fullName(pic){ return pic||''; }

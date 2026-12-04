@@ -382,7 +382,10 @@ function tkfData_(p){
   if(tkfS_(p.key) !== tkfKey_()) return { ok:false, code:'KEY', error:'Sai khoá.' };
   var today = tkfToday_(), cut = Utilities.formatDate(new Date(Date.now() - 21 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   var keys = (tkfS_(p.fresh) === '1' && typeof readWeeklyFresh_ === 'function') ? readWeeklyFresh_() : readWeekly(), items = [], stale = [];
-  var sync = function(x){ var v = tkfS_(x.vSrc); return /^trip|^visit|^E:|^H:|^O:|^V/.test(v); };
+  /* 04/12/2026: việc đồng bộ / do app Sự kiện MKT tạo (dấu H: · vMeta eventhub · Kết quả "App Sự kiện MKT · ") KHÔNG phải deadline thật
+     ⇒ không vào email quá hạn, sổ _DEADLINE_MISS, trừ điểm KBI */
+  var sync = function(x){ var v = tkfS_(x.vSrc), m = x.vMeta || {};
+    return /^trip|^visit|^E:|^H:|^O:|^V/.test(v) || (m && /eventhub|eventpost/.test(tkfS_(m.s))) || /^App Sự kiện MKT · /.test(tkfS_(x.result)); };
   keys.forEach(function(k){
     var subs = (k.subs || []).filter(function(s){ return s && s.no && s.no !== k.no; });
     var push = function(x, isKey){

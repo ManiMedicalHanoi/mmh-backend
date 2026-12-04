@@ -51,8 +51,13 @@ function ehMentions_(text){
 }
 /* ⑤ hộp thông báo chung (Training Master ▸ RH_Notify) — Report Hub / CRM đọc qua Training Hub rhNotifyList */
 var EH_NOTIFY_HDR = ['Id', 'At', 'To', 'App', 'Kind', 'Title', 'Text', 'Url', 'By', 'EventId', 'TaskId', 'SeenAt'];
+/* ⭐ 04/12/2026 (người dùng yêu cầu): GỠ liên kết app Sự kiện MKT ⇒ Report Hub / CRM. Việc của app (mẫu theo SOP, hạn tự tính)
+   không phải deadline thật ⇒ KHÔNG ghi RH_Notify (chuông "Nhắc tôi"), KHÔNG gửi email nhắc "n việc quá hạn" mỗi sáng.
+   Bật lại: Script Property EH_FEED_RH = 1 (chuông) · EH_DAILY_ON = 1 (email nhắc). Dọn dòng cũ: action ehFeedPurge. */
+function ehFeedOn_(){ try { return PropertiesService.getScriptProperties().getProperty('EH_FEED_RH') === '1'; } catch(e){ return false; } }
+function ehDailyOn_(){ try { return PropertiesService.getScriptProperties().getProperty('EH_DAILY_ON') === '1'; } catch(e){ return false; } }
 function ehFeed_(rows){
-  if (!rows.length) return;
+  if (!rows.length || !ehFeedOn_()) return;
   try {
     var book = SpreadsheetApp.openById(TF.MASTER_ID), sh = book.getSheetByName('RH_Notify');
     if (!sh){ sh = book.insertSheet('RH_Notify'); sh.getRange(1, 1, 1, EH_NOTIFY_HDR.length).setValues([EH_NOTIFY_HDR]).setFontWeight('bold'); sh.setFrozenRows(1); }
@@ -339,6 +344,7 @@ function ehDaily_(opt){
   opt = opt || {};
   var cfg = ehCfg_(), now = new Date(), today = ehIso_(now), pr = PropertiesService.getScriptProperties();
   if (!opt.force){
+    if (!ehDailyOn_()) return { ok:true, skip:'Đã gỡ nhắc việc quá hạn của app Sự kiện (04/12/2026, EH_DAILY_ON)' };
     if (!cfg.remind) return { ok:true, skip:'Đã tắt nhắc việc' };
     if (now.getDay() === 0 || ehHoli_()[today]) return { ok:true, skip:'Ngày nghỉ' };
     if (pr.getProperty('EH_DAILY') === today) return { ok:true, skip:'Đã gửi hôm nay' };
@@ -581,4 +587,32 @@ function ehSampleSeed_(ss, me){
   EH_N = [];
   ehAppend_(ss, 'LOG', EH.COLS.LOG, LG);
   return { events: E.length, tasks: TK.length, files: F.length, comments: C.length, meetings: MT.length, checkins: CK.length, log: LG.length, owner: lead, team: { mkt: mkt.length, sales: sales.length } };
+}
+
+/* ⭐ 04/12/2026 — xoá các dòng app Sự kiện MKT (App = "event") đã ghi vào RH_Notify của Training Master (sao lưu sheet ẩn _RH_Notify_event_removed).
+   ?action=ehFeedPurge&key=<8 ký tự cuối EH.ROOT>&op=dry|run */
+function ehFeedPurge_(p){
+  if (String(p.key || '') !== ehKey_()) return { ok:false, code:'KEY' };
+  var book = SpreadsheetApp.openById(TF.MASTER_ID), sh = book.getSheetByName('RH_Notify');
+  if (!sh) return { ok:true, n:0 };
+  var lock = LockService.getScriptLock(); if (String(p.op) === 'run' && !lock.tryLock(30000)) return { ok:false, error:'Máy chủ đang bận' };
+  try {
+    var V = sh.getDataRange().getValues(), H = V[0], ia = H.indexOf('App'); if (ia < 0) return { ok:false, error:'Không thấy cột App' };
+    var keep = [H], drop = [], by = {};
+    for (var i = 1; i < V.length; i++){
+      if (String(V[i][ia]) === 'event'){ drop.push(V[i]); var to = String(V[i][2]); by[to] = (by[to] || 0) + 1; } else keep.push(V[i]);
+    }
+    var out = { ok:true, op: String(p.op || 'dry'), total: V.length - 1, drop: drop.length, by: by };
+    if (String(p.op) !== 'run' || !drop.length) return out;
+    var bk = book.getSheetByName('_RH_Notify_event_removed') || book.insertSheet('_RH_Notify_event_removed');
+    if (!bk.getLastRow()) bk.getRange(1, 1, 1, H.length).setValues([H]);
+    bk.getRange(bk.getLastRow() + 1, 1, drop.length, H.length).setValues(drop);
+    try { bk.hideSheet(); } catch(e){}
+    sh.getRange(1, 1, V.length, H.length).clearContent();
+    sh.getRange(1, 1, keep.length, H.length).setValues(keep);
+    if (sh.getMaxRows() > keep.length + 50) sh.deleteRows(keep.length + 51, sh.getMaxRows() - keep.length - 50);
+    SpreadsheetApp.flush();
+    out.kept = keep.length - 1;
+    return out;
+  } finally { if (String(p.op) === 'run') lock.releaseLock(); }
 }
