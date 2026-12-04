@@ -370,7 +370,8 @@ function faTick_(){
 /* ══════════ API ══════════ */
 function faKeyOk_(p){ return tfS_(p.key) && tfS_(p.key) === String(ssReal_().getId()).slice(-8); }
 function faList_(p){
-  var me = fuMe_(p);
+  /* 04/12/2026 — khoá file (8 ký tự cuối ID Sheet) ⇒ chỉ ĐỌC, như faDiag_ (Claude tổng hợp báo cáo tháng qua workflow Kiểm tra) */
+  var me = faKeyOk_(p) ? { pic:'key' } : fuMe_(p);
   if(me.err) return { ok:false, code:'AUTH', error:me.err };
   faTick_();
   var fy = faFy_(), sh = faSheet_();
