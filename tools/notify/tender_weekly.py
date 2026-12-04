@@ -231,8 +231,8 @@ def build(d, PEND=None):
     for x in d.get('vt') or []:
         if re.sub(r'-\d+$', '', str(x.get('no') or '').upper()) in PEND and x['no'] not in {y['no'] for y in TB}: TB.append(dict(x, hits=[]))
     KH = [x for x in P if x['type'] == 'khmt']
-    MOm = [x for x in MO if x.get('npp')]
-    MOo = [x for x in MO if not x.get('npp')]
+    MOm = [x for x in MO if x.get('npp') or x.get('pend')]
+    MOo = [x for x in MO if not (x.get('npp') or x.get('pend'))]
     tbm = [x for x in TB if re.sub(r'-\d+$', '', x['no'].upper()) in PEND]
     V = d.get('vt') or []
     evl = {x['no']: bid_eval(x) for x in MOm}
@@ -317,7 +317,9 @@ def excel(d, path):
 def main():
     if not KEY: print('::error::Thiếu WT_BOT_KEY'); return 1
     W = wins(); print('Chủ đầu tư có lịch sử MANI trúng (file NPP + KQTT):', len(W))
-    q = {'action': 'botWeek', 'wins': W}
+    try: PEND = pend_npp()
+    except Exception as e: print('Lỗi đọc file thầu NPP:', e); PEND = {}
+    q = {'action': 'botWeek', 'wins': W, 'pend': sorted(PEND)}
     if os.environ.get('TW_FROM') and os.environ.get('TW_TO'): q.update(**{'from': os.environ['TW_FROM'], 'to': os.environ['TW_TO']})
     if MODE == 'test': q['testTo'] = TEST_TO
     d = post(q)
@@ -325,8 +327,6 @@ def main():
     print(f"Tuần {d['from']} → {d['to']}: {len(d['pkgs'])} gói (+{d.get('more', 0)}) · vật tư KH chưa đọc HSMT {len(d.get('vt') or [])} · {d.get('stat')} · {d.get('ms')} ms")
     if MODE == 'live' and d.get('sent') and not FORCE: print('Tuần này đã gửi lúc', d['sent'], '— bỏ qua.'); return 0
     OUT.mkdir(exist_ok=True)
-    try: PEND = pend_npp()
-    except Exception as e: print('Lỗi đọc file thầu NPP:', e); PEND = {}
     print('Gói NPP của MMH đang dự (file NPP):', len(PEND), '· đóng thầu trong tuần:', len(d.get('mo') or []))
     if not d['pkgs'] and not d.get('mo'):
         print('Không có gói nào trong tuần — không gửi.'); return 0
