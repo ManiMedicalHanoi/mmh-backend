@@ -49,7 +49,7 @@ function mtrResult_(s, te) {
   var out = [], rv = hubNorm((te && te.review) || s.summary);
   if (rv) rv.split(/\n+/).forEach(function(l){
     l = hubNorm(l).replace(/^[-+•]\s*/, '');
-    if (!l || /:\s*$/.test(l) || /:\s*(chưa|không)\s*(ghi nhận|có|cập nhật)[^:]*\.?$/i.test(l)) return;
+    if (!l || /:\s*$/.test(l) || /:\s*\(?\s*(chưa|không)\s*(ghi nhận|có|cập nhật)[^:]*\)?\.?$/i.test(l) || /:\s*(không|no|none|n\/a|-)\s*\.?$/i.test(l)) return;
     if (out.length < 5) out.push(mtrCut_(l));
   });
   if (te && te.actual && !rv) out.unshift(te.actual + ' người tham dự');
@@ -209,10 +209,32 @@ function apiRhMonthPlan(p) {
     P.setProperty(MTP.PROP, JSON.stringify(r.rows.map(function(x){ return x.sid; })));
     hubLog('INFO', 'rhMonthPlan', r.rows.map(function(x){ return x.sid + (x.existed ? '(có sẵn)' : ''); }).join(', '), '202612 Giang');
     out.write = r;
-  } else if (op !== 'status') return {ok: false, error: 'op = status | run'};
+  } else if (op === 'fix') {
+    out.fix = mtpFixDates_(JSON.parse(P.getProperty(MTP.PROP) || '[]'));
+  } else if (op !== 'status') return {ok: false, error: 'op = status | run | fix'};
   hubCacheClear('sessions');
   var mine = hubReadSessions().filter(function(s){ return MTP.rows.some(function(x){ return x.topic === hubNorm(s.topic); }); });
   out.rows = mine.map(function(s){ return {sid: s.sid, row: s.row, date: s.date, type: s.type, category: s.category, topic: s.topic, trainer: s.trainer, audience: s.audience, status: s.status}; });
   out.saved = P.getProperty(MTP.PROP) || '';
   return out;
+}
+
+/** Ô ngày (E) của dòng mới bị trống sau khi ghi ⇒ ghi lại: định dạng d/m/yyyy + giá trị ngày; vẫn không đọc được ⇒ ghi chữ dd/MM/yyyy (như dòng 117) */
+function mtpFixDates_(sids) {
+  return hubWithLock(function(){
+    var sh = hubReportSheet(), C = HUB.COL, last = sh.getLastRow(), out = [];
+    var ids = sh.getRange(HUB.DATA_START_ROW, C.SID, last - HUB.DATA_START_ROW + 1, 1).getValues();
+    MTP.rows.forEach(function(x){
+      var row = 0;
+      for (var i = 0; i < ids.length; i++) { var v = hubNorm(ids[i][0]); if (sids.indexOf(v) >= 0 && v.indexOf('S' + x.date.replace(/-/g, '')) === 0) { row = HUB.DATA_START_ROW + i; break; } }
+      if (!row) { out.push({date: x.date, error: 'không thấy dòng'}); return; }
+      var cell = sh.getRange(row, C.DATE), before = {v: String(cell.getValue()), d: cell.getDisplayValue(), nf: cell.getNumberFormat()};
+      var d = hubToDate(x.date);
+      if (!hubToDate(cell.getDisplayValue())) { cell.setNumberFormat('d/m/yyyy'); cell.setValue(d); SpreadsheetApp.flush(); }
+      if (!hubToDate(cell.getDisplayValue())) { cell.setValue(hubFmt(d, 'dd/MM/yyyy')); SpreadsheetApp.flush(); }
+      out.push({row: row, date: x.date, before: before, after: {v: String(cell.getValue()), d: cell.getDisplayValue(), nf: cell.getNumberFormat()}});
+    });
+    hubCacheClear('sessions');
+    return out;
+  });
 }
