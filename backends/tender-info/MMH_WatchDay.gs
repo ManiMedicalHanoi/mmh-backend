@@ -12,7 +12,7 @@
    Doanh số ước tính = SL × giá bán TB MMH → NPP theo nhóm Mani cấp 2 (MMH_WatchPrice.gs); SL / đơn vị đọc từ dòng HSMT (cột ĐVT + số lượng), không đọc được ⇒ 0.
    Chỉ đọc, không ghi gì. Máy chủ KHÔNG email — GitHub dựng + gửi từ mmh.notify.
    ════════════════════════════════════════════════════════════════════ */
-const WTDY = { VER: '1.0', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
+const WTDY = { VER: '1.1', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
   NOT: /\besd\b|nội soi|noi soi|cầm máu|cam mau|endoscop|cắt đốt|cat dot|dao điện|dao dien|dao mổ điện|siêu âm|sieu am|plasma|laser/i,
   UNIT: /^(cái|cai|chiếc|chiec|sợi|soi|tép|tep|cây|cay|mũi|mui|hộp|hop|vỉ|vi|bộ|bo|gói|goi|túi|tui|tuýp|tuyp|lọ|lo|chai|ống|ong|kit|set|pcs?|ea|xilanh|xi lanh|syringe|cuộn|cuon)$/i };
 
@@ -39,6 +39,7 @@ function wtdyAction_(p) {
         E.goods = E.goods.filter(function (g) { return !WTDY.NOT.test(wtS_(g.name)); });
         E.doc = E.doc.filter(function (d) { return !WTDY.NOT.test(wtS_(d.item || d.snip)); });
         if (!E.goods.length && !E.doc.length) return;
+        if (st === 'kq' && !E.goods.length) return;   // v1.1 (04/12/2026, người dùng: "chưa đọc được gì thì không gửi"): kết quả chỉ vào email khi đã tải + đọc Danh sách hàng hóa
         seen[it.bare] = 1;
         R[st].push(wtdyPkg_(st, it, sc, pp, E, T, src[wtBare_(it.no)] || {}));
       });

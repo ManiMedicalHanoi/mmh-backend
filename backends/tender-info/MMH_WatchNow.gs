@@ -9,7 +9,7 @@
    Các email SAU ĐÓ: mục theo dõi (wWatch: chủ đầu tư / tỉnh) ⇒ tin mới / mở thầu / có kết quả vào RH_Notify (wtaFeed_ kind area, wtNotifyNew_)
      ⇒ email sáng "Cập nhật thầu" (mmh.notify). Máy chủ KHÔNG gửi email.
    ════════════════════════════════════════════════════════════════════ */
-const WTN = { VER: '1.0', MAX: 40, DAYS: 365, MO_DAYS: 60,
+const WTN = { VER: '1.1', MAX: 40, DAYS: 365, MO_DAYS: 60,
   ST: { tb: 'Đang mời thầu', mo: 'Đã mở thầu · chờ kết quả', kq: 'Kết quả LCNT', kh: 'Kế hoạch LCNT' }, ORD: { tb: 0, mo: 1, kq: 2, kh: 3 } };
 
 function wtnNow_(me, p) {
@@ -45,7 +45,7 @@ function wtnNow_(me, p) {
     if (it.type === 'kqdt') st = 'kq';
     else if (it.type === 'tbmt') { if (it.close && it.close >= today) st = 'tb'; else if (!kqNo[wtBare_(it.no)] && (!it.close || it.close >= moCut)) st = 'mo'; }
     else if (it.type === 'khmt') st = 'kh';
-    if (st) { it.st = st; items.push(it); }
+    if (st && it.rel) { it.st = st; items.push(it); }   // v1.1 (04/12/2026, người dùng): chỉ gói đã tải + đọc được hồ sơ có sản phẩm MMH — gói chưa đọc không gửi
   });
   items.sort(function (a, b) { return (b.rel ? 1 : 0) - (a.rel ? 1 : 0) || WTN.ORD[a.st] - WTN.ORD[b.st] || String(b.date).localeCompare(String(a.date)); });
   const ref = 'S' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), pick = items.slice(0, WTN.MAX), cnt = { tb: 0, mo: 0, kq: 0, kh: 0 };
@@ -54,7 +54,7 @@ function wtnNow_(me, p) {
   const rows = [wtFeedRow_(me.pic, 'snap', 'Tình hình thầu · ' + label + ' (12 tháng)',
     ['Đang mời thầu ' + cnt.tb, 'đã mở thầu chờ kết quả ' + cnt.mo, 'kết quả ' + cnt.kq, 'kế hoạch ' + cnt.kh].join(' · ') +
     (items.length > pick.length ? '\nEmail liệt kê ' + pick.length + '/' + items.length + ' gói (ưu tiên gói liên quan sản phẩm MMH, mới nhất trước).' : '') +
-    (line && L.length && !items.length ? '\nKhông có gói liên quan nhóm sản phẩm của bạn trong 12 tháng.' : ''),
+    (L.length && !items.length ? '\nChưa có gói nào trong 12 tháng đã đọc được hồ sơ có sản phẩm MMH.' : ''),
     url0 + (url0.indexOf('?') >= 0 ? '&' : '?') + 'snap=' + ref)];
   pick.forEach(function (it) {
     const title = '[' + WTN.ST[it.st] + '] ' + wtS_(it.inv).slice(0, 90) + ' — ' + wtS_(it.name).slice(0, 160);
