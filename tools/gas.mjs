@@ -603,6 +603,7 @@ async function cmdPing(arg) {
         say(`- ${b.name}${q ? ' ' + q.slice(0, 60) : ''}: ${hops.join(' → ')} · ${r.headers.get('content-type') || ''} · ${ms} ms · ${Math.round(raw.length / 1024)} KB · «${t.slice(0, /[?&]full=2/.test(q) ? 60000 : /[?&]full=1/.test(q) ? 6000 : 300)}»`);
         /* trả về files[{name,b64}] (vd. monthlyReport option=teamFiles) ⇒ lưu vào out/ (workflow Kiểm tra tải lên artifact "ping-files") */
         try { const j = JSON.parse(raw); if (j && Array.isArray(j.files)) { fs.mkdirSync('out', { recursive: true }); for (const f of j.files) if (f && f.name && f.b64) { fs.writeFileSync('out/' + String(f.name).replace(/[\\/]/g, '_'), Buffer.from(f.b64, 'base64')); say(`  ⤓ out/${f.name}`); if (/[?&]b64log=1/.test(q)) for (let i = 0; i < f.b64.length; i += 20000) console.log(`PINGB64 ${f.name} ${f.b64.slice(i, i + 20000)}`); } } } catch (e) {}
+        if (/[?&]rawlog=1/.test(q)) { const b = Buffer.from(raw).toString('base64'); for (let i = 0; i < b.length; i += 20000) console.log(`PINGRAW ${k} ${b.slice(i, i + 20000)}`); }
         if (grep) say(grepPic(raw, grep));
         if (has) say(hasFilter(raw, has));
         break;
