@@ -601,6 +601,8 @@ async function cmdPing(arg) {
         const raw = await r.text(), ms = Date.now() - t0;
         const t = raw.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         say(`- ${b.name}${q ? ' ' + q.slice(0, 60) : ''}: ${hops.join(' → ')} · ${r.headers.get('content-type') || ''} · ${ms} ms · ${Math.round(raw.length / 1024)} KB · «${t.slice(0, /[?&]full=2/.test(q) ? 60000 : /[?&]full=1/.test(q) ? 6000 : 300)}»`);
+        /* trả về files[{name,b64}] (vd. monthlyReport option=teamFiles) ⇒ lưu vào out/ (workflow Kiểm tra tải lên artifact "ping-files") */
+        try { const j = JSON.parse(raw); if (j && Array.isArray(j.files)) { fs.mkdirSync('out', { recursive: true }); for (const f of j.files) if (f && f.name && f.b64) { fs.writeFileSync('out/' + String(f.name).replace(/[\\/]/g, '_'), Buffer.from(f.b64, 'base64')); say(`  ⤓ out/${f.name}`); } } } catch (e) {}
         if (grep) say(grepPic(raw, grep));
         if (has) say(hasFilter(raw, has));
         break;

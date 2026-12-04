@@ -44,3 +44,6 @@ jobs:
       - if: ${{ !cancelled() && inputs.ping != '' }}
         env: { P: '${{ inputs.ping }}' }
         run: node tools/gas.mjs ping "$P"
+      - if: ${{ !cancelled() && inputs.ping != '' && hashFiles('out/**') != '' }}
+        uses: actions/upload-artifact@v4
+        with: { name: ping-files, path: out/, retention-days: 3 }
