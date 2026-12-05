@@ -18,11 +18,12 @@
      đã đóng thầu (chờ biên bản) · mở thầu: NPP của MMH có tên ⇒ 5 + hạng giá; KHÔNG có tên ⇒ 10 Không tham dự (danh sách nhà thầu, giá thấp nhất) ·
      kết quả: NPP trúng ⇒ 7 · NPP không trúng ⇒ 8 · NPP không dự ⇒ 10 (+ nhà thầu trúng, giá trúng). Gói đã về 10 do hệ thống vẫn được ghi kết quả (không đổi bước).
      Cùng bước mà có thông tin mới (đóng thầu, mở thầu, kết quả) ⇒ vẫn ghi 1 dòng (chữ ký trạng thái khác lần trước).
+     v1.3: hồ sơ đã tải chỉ dùng khi ngày gói (KQ / đóng thầu) ≥ ngày tạo mục theo dõi − 45 ngày (số TBMT trong ghi chú có thể là hợp đồng cũ).
      tauRun op=nos ⇒ danh sách số TBMT đang theo dõi (Training Hub hỏi tender-info rồi gọi lại tauRun với ext).
    Chạy: Training Hub (RH_FuKick.gs, trigger hwWarm) gọi mỗi giờ sau lượt đồng bộ ⇒ action tauRun {key = 8 ký tự cuối ID Sheet CRM, dry=1 xem trước}. Lượt cuối: Script Property TAU_LAST.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var TAU = {
-  VER: '1.2',
+  VER: '1.3',
   BOOK_ID: '1_g48VJyZRDvOoXVSNH5zt2pwZyok1RRcLEhb5lQY6m0',      // tender-info ▸ "Thông tin thầu MANI" (Script Property WTBK_ID của tender-info)
   TAB_NPP: 'NPP của MMH dự thầu', TAB_OPEN: 'Đang mời thầu · có hàng MANI',
   NPP: { surg: ['Hùng Vĩ', 'I-Care'], dent: ['Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái'] },
@@ -128,7 +129,7 @@ function tauStat_(g){
     return { k:'bid', stage:5, L:Lp, file:!Pd.length && !(x && XN.length), mo:x && (x.st === 'mo' || x.st === 'kq') ? 1 : 0 };
   }
   if(x && (x.st === 'mo' || x.st === 'kq') && XN.length) return { k:'bid', stage:5, L:xl(XN, 'Pending'), dl:1, mo:1 };
-  if(noMine && x.st === 'mo' && x.n && !x.part && (x.bids || []).length) return { k:'nobid', stage:10, L:[], dl:1 };
+  if(noMine && x.st === 'mo' && x.nl && !x.part) return { k:'nobid', stage:10, L:[], dl:1 };
   if(x && x.st === 'closed') return { k:'closed', stage:5, L:[], dl:1 };
   if(g.src.open || (x && x.st === 'tb')) return { k:'open', stage:5, L:[] };
   return null;
@@ -187,7 +188,7 @@ function tauRun_(p){
   items.filter(function(it){ return it.open || (it.stage === 10 && it.tbmt && X); }).forEach(function(it){
     var b = it.tbmt, newLink = false, was10 = !it.open;
     if(was10){   // v1.2 — gói đã ở 10 Không tham dự DO HỆ THỐNG ghi (mở thầu không thấy tên NPP): có kết quả ⇒ ghi thêm (NPP thật ra dự trong liên danh và có tên trong kết quả ⇒ sửa sang 7 / 8); đã ghi 10 (log có chữ ký nobid)
-      var g10 = P[b], s10 = g10 && tauStat_(g10); if(!s10 || (s10.k !== 'nokq' && s10.k !== 'win' && s10.k !== 'fail') || !/\|nobid/.test(log[it.id] || '')) return;
+      var g10 = P[b], s10 = g10 && tauStat_(g10);   // (gói ở 10 do hệ thống ghi từ chính hồ sơ đã tải ⇒ cùng gói, không cần lọc ngày) if(!s10 || (s10.k !== 'nokq' && s10.k !== 'win' && s10.k !== 'fail') || !/\|nobid/.test(log[it.id] || '')) return;
     }
     if(!b){
       var cand = Object.keys(P).filter(function(k){
@@ -202,6 +203,12 @@ function tauRun_(p){
       b = cand[0]; newLink = true; linked[b] = it.id;
     }
     var g = P[b]; if(!g) return;
+    /* v1.3 — số TBMT trong ghi chú có thể là gói CŨ (vd. "Hợp đồng MANI (KQTT, TBMT IB…) hết hạn — chuẩn bị thầu lại"): hồ sơ đã tải của gói có ngày (KQ / đóng thầu)
+       trước ngày tạo mục theo dõi − 45 ngày ⇒ không dùng cho mục này (xem trước 05/12/2026: Chợ Rẫy bị đẩy lên "Đã trúng" theo hợp đồng cũ) */
+    if(g.x && /^\d{4}-\d{2}-\d{2}$/.test(it.first)){
+      var xd = tauIso_(tauS_(g.x.kqd)) || tauIso_(tauS_(g.x.close));
+      if(xd && xd < tauAddDays_(it.first, -45)){ g = Object.assign({}, g, { x:null }); if(!g.src.open && !g.src.book && !g.src.file) return; }
+    }
     var st = tauStat_(g); if(!st) return;
     var sig = tauSig_(b, st);
     if(log[it.id] === sig) return;
