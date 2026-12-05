@@ -149,6 +149,8 @@ function makeMeta(state) {
       return { data: metrics.map((name) => ({ name, period: 'lifetime', values: [{ value: state.postView || 100 }] })) };
     }
     if ((m = /^(\d+_\d+)\/comments$/.exec(p))) { state.commentQ = q; return { data: state.comments || [] }; }
+    if ((m = /^act_(\d+)\/ads$/.exec(p))) return { data: (state.adMap || []).filter((a) => a.acct === m[1]).map((a) => ({ id: a.ad, campaign: { name: 'CD ' + a.ad }, creative: { effective_object_story_id: a.post } })) };
+    if ((m = /^act_(\d+)\/insights$/.exec(p)) && q.level === 'ad') return { data: (state.adMap || []).filter((a) => a.acct === m[1]).map((a) => ({ ad_id: a.ad, campaign_name: 'CD ' + a.ad, spend: '50000', reach: '700', impressions: '900', clicks: '12', actions: [{ action_type: 'link_click', value: '12' }] })) };
     if ((m = /^act_(\d+)\/insights$/.exec(p))) {
       const rows = (state.ads || []).filter((a) => a.acct === m[1]);
       if (q.breakdowns === 'region') return { data: rows.map((a) => ({ ...a.obj, region: 'Hanoi' })) };
@@ -315,6 +317,31 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const keys = rows(env, 'POSTS').map((x) => x[0]);
   check('S-19 tự dừng ở 4,5 phút, hẹn chạy tiếp; lượt sau làm tiếp đúng chỗ, không trùng', r1.summary.left > 0 && r1.summary.sec <= 280 && contTrig && n1 > 0 && n1 < 200 && n2 === 200 && new Set(keys).size === 200 && r.summary.left === 0 && !env.triggers.some((t) => t.getHandlerFunction() === 'spContinue'),
     `left=${r1.summary.left} sec=${r1.summary.sec} n1=${n1} n2=${n2} trig=${contTrig} rounds=${guard}`);
+}
+
+/* ---------------- S-20: ảnh / video + quảng cáo theo từng bài + spBoot (v0.2) ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const mk = (i, att, msg) => ({ page: PG, obj: { id: PG + '_' + i, created_time: new Date(now - i * 3600000).toISOString(), message: msg, permalink_url: 'https://fb.com/' + i,
+    full_picture: 'https://scontent/p' + i + '.jpg', attachments: { data: [att] }, comments: { summary: { total_count: 0 } } } });
+  const state = { posts: [
+      mk(1, { media_type: 'video', target: { id: 'V1' } }, 'Workshop hands-on JIZAI tại Hà Nội'),
+      mk(2, { media_type: 'album', subattachments: { data: [{ media: { image: { src: 'a.jpg' } } }, { media: { image: { src: 'b.jpg' } } }] } }, 'Mũi khoan DIA-BURS'),
+      mk(3, { media_type: 'photo' }, 'Chúc mừng năm mới')],
+    adMap: [{ acct: '815578757969266', ad: 'A1', post: PG + '_1' }, { acct: '1434513577751743', ad: 'A2', post: PG + '_1' }] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('daily', {});
+  const P = rows(env, 'POSTS'), p1 = P.find((r) => r[0] === PG + '_1'), p3 = P.find((r) => r[0] === PG + '_3');
+  const md1 = JSON.parse(p1[18]), md2 = JSON.parse(P.find((r) => r[0] === PG + '_2')[18]);
+  check('S-20a ảnh / video / album của bài', md1.t === 'video' && md1.v === 'V1' && md1.p && md2.t === 'album' && md2.im.length === 2, p1[18] + ' ' + JSON.stringify(md2));
+  check('S-20b quảng cáo theo từng bài cộng 2 tài khoản; bài không quảng cáo để trống', p1[14] === 'Có' && p1[19] === 100000 && p1[20] === 1400 && p1[22] === 24 && p3[19] === '', JSON.stringify(p1.slice(14, 26)));
+  env.ctx.spRun_('hourly', {});                                       // lượt giờ ghi lại bài: không được xoá cột QC
+  const q1 = rows(env, 'POSTS').find((r) => r[0] === PG + '_1');
+  check('S-20c lượt lấy bài sau không xoá số quảng cáo', q1[19] === 100000 && q1[14] === 'Có', JSON.stringify(q1.slice(14, 26)));
+  const b = env.call({ action: 'spBoot', tk: STAFF_TK, fresh: '1' });
+  const bp = b.posts.find((x) => x.id === PG + '_1');
+  check('S-20d spBoot: nhóm bài, ảnh, quảng cáo, khoá không lộ', b.ok && bp.g === 'ev' && bp.md.v === 'V1' && bp.ad.sp === 100000 && b.posts.find((x) => x.id === PG + '_2').g === 'sp' && !JSON.stringify(b).includes('EAA'), JSON.stringify(bp));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);

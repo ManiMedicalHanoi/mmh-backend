@@ -212,6 +212,7 @@ function spBuildTasks_(kind) {
     cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, back: back }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: back, b: 'age,gender' }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: back, b: 'region' }); });
+    if (cfg.ads.length) tasks.push({ t: 'postAds' });
     tasks.push({ t: 'firstDone' });
   } else {
     pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: SPM.HOUR_POST_DAYS, comments: 1 }); });
@@ -261,7 +262,7 @@ function spRun_(kind, opts) {
     P.setProperty('SP_LAST', JSON.stringify(sum));
     spLog_('run ' + kind, sum.errors.length ? 'Có lỗi' : (sum.left ? 'Còn việc, chạy tiếp sau 1 phút' : 'OK'),
       'Việc xong ' + sum.done + ' · còn ' + sum.left + ' · dòng ' + JSON.stringify(sum.rows) + ' · lệnh Meta ' + sum.calls + ' · ' + sum.sec + ' giây' + (sum.errors.length ? ' · LỖI: ' + sum.errors.join(' | ') : ''));
-    try { CacheService.getScriptCache().remove('spboot_v1'); } catch (e) {}
+    try { CacheService.getScriptCache().remove('spboot_v2'); } catch (e) {}
     lock.releaseLock();
   }
   return { ok: !sum.errors.length, summary: sum };
@@ -303,6 +304,7 @@ function spTask_(task, deadline) {
   if (task.t === 'posts') return spTaskPosts_(task, deadline);
   if (task.t === 'ads') return spTaskAds_(task);
   if (task.t === 'adsBreak') return spTaskAdsBreak_(task);
+  if (task.t === 'postAds') return spTaskPostAds_(task);
   if (task.t === 'firstDone') {                                // chỉ đánh dấu xong lần đầu khi đã có số liệu trang
     if (spSheet_('PAGE_DAILY').getLastRow() > 1) spProps_().setProperty('SP_FIRST_DONE', spNow_());
     return {};
@@ -360,7 +362,7 @@ function spTaskPosts_(task, deadline) {
   if (!task.list) {
     const since = Math.floor((Date.now() - task.days * 86400000) / 1000);
     const r = spGraphAll_(id + '/posts', {
-      fields: 'id,created_time,message,permalink_url,status_type,attachments{media_type},shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)',
+      fields: 'id,created_time,message,permalink_url,status_type,full_picture,attachments{media_type,type,url,target{id},media{image{src}},subattachments.limit(8){media_type,type,target{id},media{image{src}}}},shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)',
       since: since, limit: 50
     }, tok, 600);
     if (r.error && !r.data.length) return { error: 'Bài đăng: ' + r.error.message };
@@ -368,7 +370,7 @@ function spTaskPosts_(task, deadline) {
       const att = x.attachments && x.attachments.data && x.attachments.data[0];
       return { id: x.id, c: x.created_time, m: spS_(x.message).slice(0, 3000), u: x.permalink_url || '', ty: (att && att.media_type) || x.status_type || '',
         re: x.reactions && x.reactions.summary ? x.reactions.summary.total_count : '', co: x.comments && x.comments.summary ? x.comments.summary.total_count : '',
-        sh: x.shares ? x.shares.count : 0 };
+        sh: x.shares ? x.shares.count : 0, pic: spMedia_(x) };
     });
     task.i = 0;
   }
@@ -383,7 +385,7 @@ function spTaskPosts_(task, deadline) {
     if (ins.errors.length && errs.length < 3) errs.push(ins.errors[0]);
     rows.push([x.id, id, name, Utilities.formatDate(new Date(x.c), SP.TZ, 'yyyy-MM-dd HH:mm'), x.ty, x.m, x.u,
       spPick_(v, SPM.POST_COLS.viewers), spPick_(v, SPM.POST_COLS.views), x.re, x.co, x.sh, spPick_(v, SPM.POST_COLS.clicks), spPick_(v, SPM.POST_COLS.video),
-      '', JSON.stringify(v), cfg.graphV, spNow_()]);
+      undefined, JSON.stringify(v), cfg.graphV, spNow_(), x.pic || '']);          // cột "Có quảng cáo" + QC: việc postAds ghi, giữ nguyên
     if (task.comments && Number(x.co) > 0) {
       const cs = spCommentStats_(x.id, id, tok);
       if (cs.error) { if (errs.length < 3) errs.push('Bình luận: ' + cs.error); }
@@ -391,7 +393,7 @@ function spTaskPosts_(task, deadline) {
     }
     task.i++;
   }
-  const w = spUpsert_('POSTS', rows), w2 = spUpsert_('COMMENTS_STATS', crow);
+  const w = spUpsert_('POSTS', rows, { keep: true }), w2 = spUpsert_('COMMENTS_STATS', crow);
   const partial = task.i < task.list.length;
   if (!partial) { delete task.list; }
   return { rows: { POSTS: w.add + w.upd, COMMENTS_STATS: w2.add + w2.upd }, partial: partial, error: errs.join(' | ') };
@@ -469,4 +471,71 @@ function spTaskAdsBreak_(task) {
   });
   const w = spUpsert_('ADS_BREAKDOWN', rows);
   return { rows: { ADS_BREAKDOWN: w.add + w.upd }, error: r.error ? r.error.message : '' };
+}
+
+
+// =====================================================================================
+// F2 + F4 · QUẢNG CÁO THEO TỪNG BÀI (v0.2) — bài nào đang / đã chạy quảng cáo, chi phí, tiếp cận trả phí
+// =====================================================================================
+/** Quảng cáo ⇒ bài gốc qua creative.effective_object_story_id (= "trangID_bàiID" như Bài ID của POSTS); số liệu cấp quảng cáo,
+ *  cộng dồn 90 ngày mọi tài khoản. Tiếp cận cộng các quảng cáo của cùng 1 bài là số gần đúng (1 người có thể thấy 2 quảng cáo).
+ *  Chỉ cập nhật bài đã có trong POSTS; bài không còn quảng cáo ⇒ để trống cột QC. */
+function spTaskPostAds_(task) {
+  const cfg = spCfg_(), tok = spUserToken_(), agg = {}, errs = [];
+  const range = JSON.stringify({ since: spDayAdd_(spToday_(), -SPM.POST_DAYS), until: spToday_() });
+  cfg.ads.forEach(function (acct) {
+    const act = 'act_' + acct;
+    const ads = spGraphAll_(act + '/ads', { fields: 'id,campaign{name},creative{effective_object_story_id,object_story_id}', limit: 200 }, tok, 3000);
+    if (ads.error && !ads.data.length) { errs.push('Quảng cáo ' + acct + ': ' + ads.error.message); return; }
+    const story = {}, camp = {};
+    ads.data.forEach(function (a) {
+      const c = a.creative || {};
+      const sid = spS_(c.effective_object_story_id || c.object_story_id);
+      if (sid) story[a.id] = sid;
+      if (a.campaign && a.campaign.name) camp[a.id] = a.campaign.name;
+    });
+    const ins = spGraphAll_(act + '/insights', { level: 'ad', time_range: range, fields: 'ad_id,ad_name,campaign_name,spend,reach,impressions,clicks,actions', limit: 500 }, tok, 5000);
+    if (ins.error && !ins.data.length) { errs.push('Quảng cáo theo bài ' + acct + ': ' + ins.error.message); return; }
+    ins.data.forEach(function (x) {
+      const sid = story[x.ad_id];
+      if (!sid) return;
+      const g = agg[sid] || (agg[sid] = { sp: 0, re: 0, im: 0, cl: 0, n: 0, camps: {} });
+      g.sp += Number(x.spend) || 0; g.re += Number(x.reach) || 0; g.im += Number(x.impressions) || 0; g.cl += Number(x.clicks) || 0;
+      const r = spAdResult_(x.actions, null); g.n += Number(r.n) || 0;
+      const cn = spS_(x.campaign_name || camp[x.ad_id]); if (cn) g.camps[cn] = 1;
+    });
+  });
+  if (errs.length && !Object.keys(agg).length) return { error: errs.join(' | ') };
+  const rows = [], now = spNow_();
+  spRead_('POSTS').forEach(function (r) {
+    const id = spS_(r[0]), g = agg[id];
+    const hadAd = spS_(r[19]) !== '';
+    if (!g && !hadAd) return;
+    if (!g) { rows.push([id].concat(spU_(13), ['Không'], spU_(4), ['', '', '', '', '', '', now])); return; }
+    rows.push([id].concat(spU_(13), ['Có'], spU_(4), [Math.round(g.sp), g.re, g.im, g.cl, g.n || '', Object.keys(g.camps).join(' · '), now]));
+
+  });
+  const w = spUpsert_('POSTS', rows, { keep: true, only: true });
+  return { rows: { 'POSTS (QC)': w.upd }, error: errs.join(' | ') };
+}
+
+
+/** Ảnh / video của bài ⇒ JSON gọn lưu cột "Ảnh": {p: ảnh đại diện, t: photo|video|album|link|text, v: id video, im: [ảnh album ≤ 8]}.
+ *  Link ảnh scontent của Meta có hạn vài ngày ⇒ được ghi lại mỗi lượt lấy bài (giờ: 14 ngày, sáng: 90 ngày). */
+function spMedia_(x) {
+  const att = x.attachments && x.attachments.data && x.attachments.data[0];
+  const o = { p: x.full_picture || '', t: 'text', v: '', im: [] };
+  if (att) {
+    const mt = spS_(att.media_type || att.type).toLowerCase();
+    o.t = /video|reel/.test(mt) ? 'video' : /album/.test(mt) ? 'album' : /photo/.test(mt) ? 'photo' : /link|share/.test(mt) ? 'link' : (mt || 'text');
+    if (o.t === 'video' && att.target && att.target.id) o.v = String(att.target.id);
+    const subs = att.subattachments && att.subattachments.data || [];
+    subs.forEach(function (s2) {
+      const src = s2.media && s2.media.image && s2.media.image.src;
+      if (src && o.im.length < 8) o.im.push(src);
+      if (!o.v && /video/i.test(spS_(s2.media_type)) && s2.target && s2.target.id) { o.v = String(s2.target.id); }
+    });
+    if (subs.length > 1) o.t = o.t === 'video' ? 'video' : 'album';
+  } else if (o.p) o.t = 'photo';
+  return JSON.stringify(o);
 }
