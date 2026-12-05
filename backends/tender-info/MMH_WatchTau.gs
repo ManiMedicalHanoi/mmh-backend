@@ -10,9 +10,10 @@
    v1.1 (05/12/2026, chạy thử thật 24 gói): hạng giá NPP tính trên TOÀN BỘ danh sách nhà thầu (≤ 600 dòng — gói 180 nhà thầu trước chỉ xét 40 dòng đầu ⇒ báo nhầm "không tham dự");
      chỉ đọc dữ liệu Báo Đấu Thầu khi có số chưa từng tải; mỗi lượt mở ≤ 12 file "Nhà thầu tham dự" (đệm 6 giờ).
    Đệm kết quả 30 phút theo danh sách số: Training Hub gọi quá giờ (lần đầu) ⇒ máy chủ vẫn tính xong, lượt gọi lại 4 phút sau lấy bản đã lưu.
+   v1.2 (05/12/2026, xem trước thật): bảng nhà thầu nhiều phần không đọc được cột phần ⇒ không xếp hạng (trước ra "hạng 23/600"), giá NPP gộp theo nhà thầu.
    Chẩn đoán (khoá bot): botTau op=nf = gói tải lỗi "Không tìm thấy số …" (theo hình thức LCNT, số mẫu) · op=stat&nos=IB…,IB… = xem tình trạng (không đặt tải: q=0).
    ════════════════════════════════════════════════════════════════════ */
-const WTSTA = { VER: '1.1', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau:', TTL: 1800, CK_BID: 'wtau_b2:' };
+const WTSTA = { VER: '1.2', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau:', TTL: 1800, CK_BID: 'wtau_b2:' };
 
 function wtauKeyOk_(k) { let id = ''; try { id = ScriptApp.getScriptId(); } catch (e) {} return !!id && !!wtS_(k) && wtS_(k) === id.slice(-8); }
 
@@ -90,13 +91,21 @@ function wtauStat_(p) {
       const byLot = {}; bid.list.forEach(function (x) { (byLot[x[2] || '*'] = byLot[x[2] || '*'] || []).push(x); });
       Object.keys(byLot).forEach(function (lot) {
         const L = byLot[lot].slice().sort(function (a, c2) { return (a[1] || 9e15) - (c2[1] || 9e15); });
+        /* v1.2: chỉ xếp hạng khi mỗi nhà thầu 1 dòng (biết phần, hoặc gói 1 phần); bảng nhiều phần mà không đọc được cột phần ⇒ không xếp hạng, gộp giá theo nhà thầu */
+        const names = {}; L.forEach(function (x) { names[wtmK_(x[0])] = 1; });
+        const ranked = Object.keys(names).length === L.length, seenN = {};
         L.forEach(function (x, i) {
-          const npp = wtrNpp_(x[0]);
-          if (o.bids.length < 12) o.bids.push([x[0].slice(0, 80), x[1], lot === '*' ? '' : lot, x[1] ? i + 1 : 0, L.length]);
-          if (npp) o.npp.push({ npp: npp, lot: lot === '*' ? '' : lot, bid: x[1], rank: x[1] ? i + 1 : 0, of: L.length, res: '' });
+          const npp = wtrNpp_(x[0]), lt = lot === '*' ? '' : lot;
+          if (o.bids.length < 12 && ranked) o.bids.push([x[0].slice(0, 80), x[1], lt, x[1] ? i + 1 : 0, L.length]);
+          if (!npp) return;
+          if (ranked) { o.npp.push({ npp: npp, lot: lt, bid: x[1], rank: x[1] ? i + 1 : 0, of: L.length, res: '' }); return; }
+          const k = npp + '|' + lt;
+          if (seenN[k]) { seenN[k].bid += x[1] || 0; return; }
+          seenN[k] = { npp: npp, lot: lt, bid: x[1] || 0, rank: 0, of: 0, res: '' }; o.npp.push(seenN[k]);
         });
       });
     }
+    o.nl = bid ? bid.list.length : 0;   // số dòng danh sách nhà thầu đọc được (CRM chỉ kết luận "không tham dự" khi > 0)
     if (bid && nT > bid.list.length) o.part = 1;   // danh sách nhà thầu đọc được chưa đủ ⇒ CRM không kết luận "không tham dự"
     o._hs = hs;
     stat[b] = o;
