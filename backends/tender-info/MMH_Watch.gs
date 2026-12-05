@@ -61,6 +61,8 @@ function wtDo_(a, p) {
     if (!q) { q = { wait: 0, work: 0, agWait: 0 }; try { wtHits_(wtBook_()).forEach(function (h) { if (h.status === WT.ST.WAIT) { if ((h.info || {}).ag) q.agWait++; else q.wait++; } else if (h.status === WT.ST.WORK) q.work++; }); c.put('wt_q', JSON.stringify(q), 60); } catch (e) { q.err = String(e.message || e); } }
     return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '' };
   }
+  // 05/12/2026 — MMH_WatchTau.gs: Training Hub (khoá = 8 ký tự cuối Script ID tender-info) hỏi tiến độ thật của các số TBMT đang theo dõi (Theo dõi thầu / cơ hội thầu)
+  if (a === 'botTau' && !wtBotOk_(p.key) && wtauKeyOk_(p.key)) return wtauStat_(p);
   if (/^bot/.test(a)) {
     if (!wtBotOk_(p.key)) {
       // v1.9 — tiện ích Chrome / Edge "MMH Tải hồ sơ thầu" dùng PHIÊN EMAIL của người cài (không cần khoá bot), chỉ các lệnh tải (MMH_WatchExt.gs)
@@ -102,6 +104,7 @@ function wtDo_(a, p) {
     if (a === 'botPicDay') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtdyAction_(p); }   // MMH_WatchDay.gs — email sáng v2
   if (a === 'botCover') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtcAction_(p); }   // MMH_WatchCover.gs (03/12/2026) — độ phủ dữ liệu thầu (chỉ đọc)
     if (a === 'botSum') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtsAction_(p); }   // MMH_WatchSum.gs (05/12/2026) — doanh số 4 tầng + gói theo giai đoạn cho email
+    if (a === 'botTau') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtauAction_(p); }   // MMH_WatchTau.gs (05/12/2026) — tiến độ thật theo số TBMT · op=nf gói không tìm thấy
     if (a === 'botMeet') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtmtAction_(p); }   // MMH_WatchMeet.gs (04/12/2026) — số liệu thầu cho Họp nhóm CRM
     if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Thông tin thầu MANI
     if (a === 'botMerge') return Object.assign({ ok: true }, wtmMerge_({ force: wtTrue_(p.force) }));
