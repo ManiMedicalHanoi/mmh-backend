@@ -114,6 +114,7 @@ function wtmkAction_(p) {
       ks.forEach(function (k) { rows += o[k]; mx = Math.max(mx, o[k]); if (o[k] > 1) big[k] = o[k]; }); out[b] = [ks.length, rows, mx, big]; });
     return { ok: true, pk: out, n: Object.keys(out).length };
   }
+  if (op === 'revput') return wtsRevPut_(p);   // MMH_WatchSum.gs (05/12/2026): doanh số 4 tầng + thị trường còn lại do bộ dựng kho tính
   if (op === 'autowatch') return wtauRun_(p);   // MMH_WatchAuto.gs (03/12/2026): tự theo dõi bệnh viện có hợp đồng hết hạn ≤ 3 tháng
   if (op === 'dash') return wmdBuild_(p);   // v1.2 (03/12/2026): tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (op === 'plan') {   // v1.1: MỌI gói Báo Đấu Thầu (KHLCNT · TBMT · KQ) từ ngày `since` — cả gói bot chưa tải ⇒ kho biết bệnh viện vừa có kế hoạch / mời thầu

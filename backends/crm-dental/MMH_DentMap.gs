@@ -339,7 +339,22 @@ function dmRoute_(a, p){
     if(a === 'fuCrm') return fuCrm_(p);
     if(a === 'fuFcList'){ var m = fuMe_(p); if(m.err) return { ok:false, code:'AUTH', error:m.err }; return { ok:true, v:DM.VER, team:'dental', cols:[], rows:[], stages:[], prices:{}, priv:[], lists:{}, sync:{} }; }
     if(a === 'fuNews'){ var m2 = fuMe_(p); if(m2.err) return { ok:false, code:'AUTH', error:m2.err }; return { ok:true, v:DM.VER, team:'dental', cols:[], rows:[], base:'', last:'' }; }
+    if(a === 'fuRevSum') return dmRevSum_(p);   /* 05/12/2026: cơ hội Sales đang mở cho email / Tender Map (chỉ đọc, khoá file) */
     if(a === 'fuMeta') return { ok:true, v:DM.VER, team:'dental', stages:OPP.STG_VI, kinds:DM.KINDS, kn:DM.KN };
   }catch(e){ return { ok:false, error:String(e && e.message || e) }; }
   return null;
+}
+
+/* ═════════ fuRevSum (05/12/2026, người dùng: email tổng hợp luôn có "doanh số kỳ vọng do Sales cập nhật") ═════════
+   khoá = 8 ký tự cuối ID Sheet CRM Dental (như tauRun). CHỈ ĐỌC: lần cập nhật MỚI NHẤT của mỗi cơ hội còn mở (bước 1–5 · 11–14, chưa xoá)
+   ⇒ [id, pic, stage, usd, at, lines [g, qty]] + sửa trong 7 ngày (week). Bộ dựng kho thị trường quy SL nhóm ⇒ doanh số (giá TB MMH → NPP theo nhóm). */
+function dmRevSum_(p){
+  var real = (typeof ssReal_ === 'function') ? ssReal_() : ss();
+  if(!(tfS_(p.key) && tfS_(p.key) === String(real.getId()).slice(-8))){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'KEY', error:'Sai khoá.' }; }
+  var R = dmRows_(), cur = {}, dead = {}, since = Date.now() - 7 * 864e5;
+  R.forEach(function(o){ if(o.del) dead[o.id] = 1; if(!cur[o.id] || o.rev >= cur[o.id].rev) cur[o.id] = o; });
+  var rows = Object.keys(cur).filter(function(id){ return !dead[id] && DM.OPEN.indexOf(cur[id].stage) >= 0; }).map(function(id){ var o = cur[id];
+    var at = Date.parse(String(o.at || '').replace(' ', 'T') + '+07:00');
+    return [id, o.pic, o.stage, Math.round((o.usd || 0) * 100) / 100, o.at, (o.lines || []).map(function(l){ return [dmKind_(l.g), +l.qty || 0]; }), at && at >= since ? 1 : 0, o.acc, o.prov]; });
+  return { ok:true, v:DM.VER, cols:['id', 'pic', 'stage', 'usd', 'at', 'lines', 'week', 'acc', 'prov'], rows:rows, kn:DM.KN };
 }

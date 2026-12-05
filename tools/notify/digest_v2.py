@@ -11,6 +11,7 @@ Dữ liệu: tender-info botPicDay (MMH_WatchDay.gs). Mã MANI đáp ứng: npp_
 """
 import re, sys, pathlib, datetime
 import mailkit as K
+import revsum as RS        # 05/12/2026: thanh doanh số + gói theo giai đoạn của PIC
 import pend_status as PS   # 03/12/2026: tình hình mở thầu (hạng giá, nhà thầu cùng dự) + link thẳng hồ sơ
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'npp'))
@@ -240,7 +241,7 @@ def sec_doc(L, kind):
                    widths=[160, 160, 95, 125, 80, 80], first_bold=False, right={2, 4, 5}, hl=lambda r: '<b>' in r[3]), n_code
 
 
-def build(P, other, day, fr, to):
+def build(P, other, day, fr, to, SUM=None):
     """P = 1 người của botPicDay; other = thông báo RH_Notify khác (Theo dõi thầu: nhắc mốc, tự cập nhật…)"""
     kq, pend, kh, tb = P.get('kq') or [], P.get('pend') or [], P.get('kh') or [], P.get('tb') or []
     s_kq = sum(x.get('usdMmh') or 0 for x in kq); s_kqm = sum(x.get('usd') or 0 for x in kq)
@@ -265,6 +266,13 @@ def build(P, other, day, fr, to):
             ], widths=[230, 55, 115, 170, 130], right={1, 2, 3, 4}),
             K.p(K.mute('Tiền tính bằng USD (tỷ giá 26.000), riêng giá gói / giá kế hoạch / giá dự thầu ghi VND. Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm (cả hợp đồng). Ước tính FY%d = phần rơi vào kỳ này, chia đều theo thời gian thực hiện hợp đồng. Giá kế hoạch' % FY + ' đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
                        'Hồ sơ mời thầu mới không gồm gói NPP của MMH đã dự (ở phần 2). Bấm tên chủ đầu tư để mở thẳng hồ sơ mời thầu.'))]
+    # 05/12/2026 (người dùng): email tổng hợp luôn có phần số của PIC — doanh số chắc chắn · đang dự · kỳ vọng · thị trường còn lại (thanh ngang),
+    # gói thầu theo giai đoạn từ đầu FY, tuần này đã cập nhật kỳ vọng bao nhiêu, gói NPP đang dự + khả năng cao (hạng 1 sau mở thầu)
+    for S in (SUM or {}).values():
+        if S and S.get('rev') and P['pic'] in ((S['rev'].get('pics') or {})):
+            hi = sum(1 for x in pend if x.get('top') or any(r.get('rank') == 1 or r.get('n') == 1 for r in x.get('lots_r') or []))
+            rows += RS.block(S, None, pic=P['pic'], groups=False, pend=(len(pend), hi, s_pd),
+                             title='Số liệu %s %s của bạn' % (RS.LINE_NAME.get(S.get('line'), ''), S.get('fy', '')))
     rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
     rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
     rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, chưa có kết quả · %d gói' % len(pend)))
