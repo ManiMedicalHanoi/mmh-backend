@@ -1,0 +1,321 @@
+#!/usr/bin/env node
+/* MMH Social Pulse — test máy chủ (bộ test v0.1 đã khoá 03/12/2026, mục 2 · S-xx) trên dữ liệu giả:
+   Google Sheet / Script Properties / Cache / Lock / Trigger giả + phản hồi Meta giả. Không gọi Meta / Google thật.
+   Chạy: node tools/social/test.mjs */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import crypto from 'node:crypto';
+
+const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), '../../backends/social');
+const SRC = fs.readdirSync(DIR).filter((f) => f.endsWith('.gs')).sort().map((f) => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n;\n');
+const SECRET = 'S'.repeat(40);
+const META_TOKEN = 'EAAtestUSERtoken1234567890abcdefXYZ';
+const PAGE_TOK = { '713970812079942': 'EAApageDENTAL1234567890abcdefgh', '102687952050022': 'EAApageOPHTH1234567890abcdefghi' };
+
+let pass = 0, fail = 0;
+function check(id, ok, info) { if (ok) { pass++; console.log('✅ ' + id); } else { fail++; console.log('❌ ' + id + (info ? ' — ' + String(info).slice(0, 600) : '')); } }
+
+/* ---------------- Google giả ---------------- */
+function makeSheet(name) {
+  const sh = {
+    name, data: [], hidden: false,
+    getName: () => name,
+    getLastRow() { for (let i = sh.data.length - 1; i >= 0; i--) if ((sh.data[i] || []).some((v) => v !== '' && v !== undefined && v !== null)) return i + 1; return 0; },
+    getRange(r, c, nr = 1, nc = 1) {
+      const rg = {
+        getValues() { const out = []; for (let i = 0; i < nr; i++) { const row = []; for (let j = 0; j < nc; j++) { const v = (sh.data[r - 1 + i] || [])[c - 1 + j]; row.push(v === undefined ? '' : v); } out.push(row); } return out; },
+        getValue() { return rg.getValues()[0][0]; },
+        setValues(v) {
+          if (v.length !== nr || v.some((row) => row.length !== nc)) throw new Error(`setValues sai kích thước ${v.length}x${v[0] && v[0].length} ≠ ${nr}x${nc}`);
+          for (let i = 0; i < nr; i++) { sh.data[r - 1 + i] = sh.data[r - 1 + i] || []; for (let j = 0; j < nc; j++) { let x = v[i][j]; if (typeof x === 'string' && x.startsWith("'")) x = x.slice(1); sh.data[r - 1 + i][c - 1 + j] = x; } }
+          return rg;
+        },
+        setFontWeight: () => rg, setBackground: () => rg, setWrap: () => rg, setNote: () => rg
+      };
+      return rg;
+    },
+    appendRow(row) { sh.data[sh.getLastRow()] = row.slice(); },
+    deleteRows(a, n) { sh.data.splice(a - 1, n); },
+    clearContents() { sh.data = []; },
+    setFrozenRows() {}, hideSheet() { sh.hidden = true; }, setColumnWidth() {}
+  };
+  return sh;
+}
+function makeBook(id, name) {
+  const sheets = [makeSheet('Sheet1')];
+  const b = {
+    id, name, sheets,
+    getId: () => id, getUrl: () => 'https://docs.google.com/spreadsheets/d/' + id + '/edit',
+    getSheetByName: (n) => sheets.find((s) => s.name === n) || null,
+    insertSheet(n) { const s = makeSheet(n); sheets.push(s); return s; },
+    getSheets: () => sheets.slice(),
+    deleteSheet(s) { sheets.splice(sheets.indexOf(s), 1); },
+    setSpreadsheetTimeZone() {}
+  };
+  return b;
+}
+
+function b64url(buf) { return Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_'); }
+function tokenFor(local, opts = {}) {
+  const data = b64url(Buffer.from(JSON.stringify({ e: local, x: opts.exp || Date.now() + 86400000, s: 1 }))).replace(/=+$/, '');
+  const sig = b64url(crypto.createHmac('sha256', SECRET).update(data).digest()).replace(/=+$/, '');
+  return data + '.' + (opts.badSig ? sig.slice(0, -2) + 'xx' : sig);
+}
+
+function fmtDate(d, tz, pat) {
+  const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+    .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+  return pat.replace('yyyy', p.year).replace('MM', p.month).replace('dd', p.day).replace('HH', p.hour).replace('mm', p.minute).replace('ss', p.second).replace(/^H$/, String(Number(p.hour)));
+}
+
+function makeEnv(meta) {
+  const props = new Map(), cache = new Map(), triggers = [], fetched = [];
+  const books = new Map();
+  const master = makeBook('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ', 'Training Master');
+  master.insertSheet('RH_Secret').getRange(2, 1).setValues([[SECRET]]);
+  const us = master.insertSheet('RH_Users');
+  us.data[0] = ['Email'];
+  us.data[1] = ['mmh.product@manimedicalhanoi.com', 'Giang', 'admin', true, true, 1, '', '', '', '', 'Marketing', 'Admin'];
+  us.data[2] = ['thuong@manimedicalhanoi.com', 'Thuong', 'staff', false, true, 1, '', '', '', '', 'Marketing', 'Leader'];
+  books.set(master.id, master);
+  let clock = Date.now();
+  class FDate extends Date { static now() { return clock; } }
+  let n = 0;
+  const ctx = {
+    console, JSON, Math, Object, Array, String, Number, RegExp, Error, isFinite, parseInt, encodeURIComponent, decodeURIComponent,
+    Date: FDate,
+    SpreadsheetApp: {
+      openById(id) { if (!books.has(id)) throw new Error('not found ' + id); return books.get(id); },
+      create(name) { const b = makeBook('BOOK' + (++n), name); books.set(b.id, b); return b; }
+    },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (props.has(k) ? props.get(k) : null), setProperty: (k, v) => { if (String(v).length > 9000) throw new Error('Script Property quá 9 KB: ' + k); props.set(k, String(v)); }, deleteProperty: (k) => props.delete(k) }) },
+    CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) || null, put: (k, v) => cache.set(k, v), remove: (k) => cache.delete(k) }) },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
+    ScriptApp: {
+      getScriptId: () => '1Qu8a4I8J-TWwAKlpF-WHthoY58THT3ZfmmFD94C-WYiKWxgo0mVuHn0Z',
+      getProjectTriggers: () => triggers.slice(),
+      deleteTrigger: (t) => triggers.splice(triggers.indexOf(t), 1),
+      newTrigger(fn) { const b = { timeBased: () => b, atHour: () => b, nearMinute: () => b, everyDays: () => b, everyHours: () => b, inTimezone: () => b, after: () => b, create() { const t = { getHandlerFunction: () => fn }; triggers.push(t); return t; } }; return b; }
+    },
+    ContentService: { createTextOutput: (s) => ({ s, setMimeType() { return this; } }), MimeType: { JSON: 'json', JAVASCRIPT: 'js' } },
+    Logger: { log() {} },
+    UrlFetchApp: {
+      fetch(url) {
+        clock += 2000; fetched.push(url);
+        const u = new URL(url); const q = Object.fromEntries(u.searchParams.entries());
+        const pathName = u.pathname.replace(/^\/v[\d.]+\//, '');
+        const r = meta(pathName, q);
+        return { getResponseCode: () => (r && r.error ? 400 : 200), getContentText: () => JSON.stringify(r) };
+      }
+    },
+    Utilities: {
+      formatDate: fmtDate,
+      sleep() {},
+      newBlob: (bytes) => ({ getDataAsString: () => Buffer.from(bytes).toString('utf8') }),
+      base64DecodeWebSafe: (s) => Array.from(Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64')),
+      base64EncodeWebSafe: (b) => b64url(Buffer.isBuffer(b) ? b : Buffer.from(Array.isArray(b) ? b : String(b))),
+      computeHmacSha256Signature: (data, key) => crypto.createHmac('sha256', key).update(data).digest(),
+      computeDigest: (alg, s) => crypto.createHash('sha256').update(s).digest(),
+      DigestAlgorithm: { SHA_256: 'sha256' }
+    }
+  };
+  vm.createContext(ctx);
+  vm.runInContext(SRC, ctx, { filename: 'social.gs' });
+  const call = (p) => ctx.spRoute_(p.action, p);
+  return { ctx, props, cache, triggers, fetched, books, call, book: () => books.get(props.get('SP_BOOK')), tick: (ms) => { clock += ms; } };
+}
+
+/* ---------------- Meta giả ---------------- */
+function day(off) { const d = new Date(); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }
+function makeMeta(state) {
+  return function (p, q) {
+    state.calls = (state.calls || 0) + 1;
+    if (state.fail && state.fail(p, q)) return { error: { code: 2, message: 'Service temporarily unavailable access_token=' + (q.access_token || ''), is_transient: false } };
+    if (p === 'me/accounts') return { data: [{ id: '713970812079942', name: 'MANI Dental', access_token: PAGE_TOK['713970812079942'] }, { id: '102687952050022', name: 'MANI Ophthalmic', access_token: PAGE_TOK['102687952050022'] }, { id: '999', name: 'Gà Ú', access_token: 'EAAother1234567890abcdefghijklmn' }] };
+    let m;
+    if ((m = /^(\d+)\/insights$/.exec(p))) {
+      const metrics = q.metric.split(',');
+      if (metrics.includes('page_impressions')) return { error: { code: 100, message: '(#100) The value must be a valid insights metric' } };
+      const days = [];
+      for (let d = q.since; d < q.until; d = day(Math.round((new Date(d + 'T12:00:00Z') - new Date(day(0) + 'T12:00:00Z')) / 86400000) + 1)) days.push(d);
+      return { data: metrics.map((name) => ({ name, values: days.map((d) => ({ value: (state.base || 10) + name.length, end_time: (() => { const x = new Date(d + 'T08:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().replace('.000Z', '+0000'); })() })) })) };
+    }
+    if ((m = /^(\d+)$/.exec(p))) return { id: m[1], name: m[1] === '713970812079942' ? 'MANI Dental' : 'MANI Ophthalmic', followers_count: 5000 };
+    if ((m = /^(\d+)\/posts$/.exec(p))) return { data: (state.posts || []).filter((x) => x.page === m[1]).map((x) => x.obj) };
+    if ((m = /^(\d+_\d+)\/insights$/.exec(p))) {
+      const metrics = q.metric.split(',');
+      if (metrics.includes('post_impressions')) return { error: { code: 100, message: '(#100) invalid metric' } };
+      return { data: metrics.map((name) => ({ name, period: 'lifetime', values: [{ value: state.postView || 100 }] })) };
+    }
+    if ((m = /^(\d+_\d+)\/comments$/.exec(p))) { state.commentQ = q; return { data: state.comments || [] }; }
+    if ((m = /^act_(\d+)\/insights$/.exec(p))) {
+      const rows = (state.ads || []).filter((a) => a.acct === m[1]);
+      if (q.breakdowns === 'region') return { data: rows.map((a) => ({ ...a.obj, region: 'Hanoi' })) };
+      if (q.breakdowns) return { data: rows.map((a) => ({ ...a.obj, age: '25-34', gender: 'female' })) };
+      return { data: rows.map((a) => a.obj) };
+    }
+    return { error: { code: 803, message: 'unknown path ' + p } };
+  };
+}
+
+const ADMIN_TK = tokenFor('mmh.product'), STAFF_TK = tokenFor('thuong');
+const KEY = '0mVuHn0Z';
+
+function setup(state) {
+  const env = makeEnv(makeMeta(state));
+  env.props.set('SP_META_USER_TOKEN', META_TOKEN);
+  return env;
+}
+function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.data.slice(1).filter((r) => r && r.some((v) => v !== '' && v !== undefined)); }
+
+/* ---------------- S-01: tạo Sheet + 10 tab ---------------- */
+{
+  const env = setup({});
+  env.ctx.spCapQuyen();
+  const b = env.book();
+  const want = Object.keys(env.ctx.SP ? env.ctx.SP.TABS : vm.runInContext('SP.TABS', env.ctx));
+  const tabs = vm.runInContext('SP.TABS', env.ctx);
+  const okTabs = Object.keys(tabs).every((n) => { const sh = b.getSheetByName(n); return sh && tabs[n].every((h, i) => sh.data[0][i] === h); });
+  check('S-01 lần đầu tự tạo Sheet + 10 tab đúng tên cột', okTabs && Object.keys(tabs).length === 10 && !b.getSheetByName('Sheet1') && want.length === 10,
+    b.sheets.map((s) => s.name).join(','));
+  check('S-01b cài lịch spDaily + spHourly', env.triggers.map((t) => t.getHandlerFunction()).sort().join(',') === 'spDaily,spHourly');
+}
+
+/* ---------------- S-02: phiên đăng nhập ---------------- */
+{
+  const env = setup({});
+  env.ctx.spCapQuyen();
+  const r1 = env.call({ action: 'spBoot' });
+  const r2 = env.call({ action: 'spBoot', tk: tokenFor('mmh.product', { badSig: true }) });
+  const r3 = env.call({ action: 'spBoot', tk: tokenFor('mmh.product', { exp: Date.now() - 1000 }) });
+  const r4 = env.call({ action: 'spBoot', tk: tokenFor('khachla') });
+  const r5 = env.call({ action: 'spDiag', key: 'sai12345' });
+  const okRefuse = [r1, r2, r3, r4, r5].every((r) => r.ok === false && (r.code === 'AUTH' || r.code === 'ADMIN') && !r.page && !r.posts);
+  const r6 = env.call({ action: 'spBoot', tk: STAFF_TK });
+  check('S-02 không phiên / phiên giả / hết hạn / người lạ ⇒ lỗi đăng nhập, không có dữ liệu', okRefuse, JSON.stringify([r1, r2, r3, r4, r5]));
+  check('S-02b phiên email hợp lệ ⇒ có dữ liệu', r6.ok === true && Array.isArray(r6.page), JSON.stringify(r6));
+}
+
+/* ---------------- S-03: chỉ Admin ---------------- */
+{
+  const env = setup({});
+  env.ctx.spCapQuyen();
+  const a = env.call({ action: 'spSetup', tk: STAFF_TK, ads: '1' });
+  const b = env.call({ action: 'spDiag', tk: STAFF_TK });
+  const c = env.call({ action: 'spRun', tk: STAFF_TK });
+  const d = env.call({ action: 'spSetup', tk: ADMIN_TK, ads: '815578757969266' });
+  const e = env.call({ action: 'spDiag', key: KEY });
+  check('S-03 người không phải Admin gọi spSetup / spDiag / spRun ⇒ bị từ chối', [a, b, c].every((r) => r.ok === false && r.code === 'ADMIN') && !env.props.has('SP_ADS') === false && env.props.get('SP_ADS') === '815578757969266',
+    JSON.stringify([a, b, c, env.props.get('SP_ADS')]));
+  check('S-03b Admin (phiên) đổi cài đặt được; khoá Script ID chạy chẩn đoán được', d.ok && e.ok, JSON.stringify([d, e]));
+}
+
+/* ---------------- S-04: khoá không bao giờ lộ ---------------- */
+{
+  const state = { fail: (p) => /^act_/.test(p) };   // Meta trả lỗi có chứa access_token trong câu báo
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('daily', {});
+  const d1 = env.call({ action: 'spDiag', key: KEY, op: 'me' });
+  const d2 = env.call({ action: 'spSetup', tk: ADMIN_TK, metaToken: META_TOKEN, claudeKey: 'sk-ant-api03-SECRETclaudeKEY1234567890' });
+  const d3 = env.call({ action: 'spRun', key: KEY, op: 'pages' });
+  const logs = JSON.stringify(env.book().getSheetByName('LOG').data);
+  const outs = JSON.stringify([d1, d2, d3]) + logs + JSON.stringify(env.props.get('SP_LAST'));
+  const secrets = [META_TOKEN, 'sk-ant-api03-SECRETclaudeKEY1234567890', ...Object.values(PAGE_TOK)];
+  check('S-04 khoá Meta / khoá trang / khoá Claude không có trong phản hồi, LOG', secrets.every((s) => !outs.includes(s)) && /access_token=\*\*\*/.test(logs),
+    secrets.filter((s) => outs.includes(s)).join(','));
+}
+
+/* ---------------- S-05 + S-06: chỉ số trang ---------------- */
+{
+  const state = { base: 10 };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('daily', {});
+  const n1 = rows(env, 'PAGE_DAILY').length;
+  const v1 = rows(env, 'PAGE_DAILY')[0][5];
+  state.base = 50;
+  env.props.delete('SP_FIRST_DONE');                 // chạy lại cùng ngày, cùng khoảng
+  env.ctx.spRun_('daily', {});
+  const R = rows(env, 'PAGE_DAILY');
+  const keys = R.map((r) => r[0]);
+  check('S-05 lấy chỉ số trang 2 lần cùng ngày ⇒ không trùng dòng, số mới ghi đè', n1 > 0 && R.length === n1 && new Set(keys).size === keys.length && R[0][5] !== v1 && R[0][5] === 50 + 'page_daily_follows_unique'.length,
+    `n1=${n1} n2=${R.length} v1=${v1} v2=${R[0][5]}`);
+  const bad = JSON.parse(env.props.get('SP_BAD_METRICS') || '{}');
+  check('S-06a tên chỉ số sai ⇒ nhớ chỉ số đó, các chỉ số khác vẫn lấy', bad.page_impressions && R[0][7] !== '' && R[0][8] !== '', JSON.stringify(bad) + ' ' + JSON.stringify(R[0]));
+  // Meta lỗi ⇒ LOG, giữ dữ liệu cũ, lượt sau thử lại
+  state.fail = (p) => /insights$/.test(p) || /^\d+$/.test(p);
+  const before = JSON.stringify(rows(env, 'PAGE_DAILY'));
+  const r = env.ctx.spRun_('daily', {});
+  const after = JSON.stringify(rows(env, 'PAGE_DAILY'));
+  const log = env.book().getSheetByName('LOG').data.map((x) => x.join(' ')).join('\n');
+  check('S-06b Meta trả lỗi ⇒ ghi LOG, không xoá dữ liệu cũ', before === after && /LỖI/.test(log) && r.ok === false, log.slice(-400));
+  state.fail = null;
+  const r2 = env.ctx.spRun_('daily', {});
+  check('S-06c lượt sau thử lại được', r2.summary.left === 0 && rows(env, 'PAGE_DAILY').length === n1, JSON.stringify(r2.summary));
+}
+
+/* ---------------- S-07 + S-08: bài đăng, bình luận ---------------- */
+{
+  const now = Date.now();
+  const post = (id, page, co, re) => ({ page, obj: { id, created_time: new Date(now - 3600000 * 5).toISOString(), message: 'Bài ' + id, permalink_url: 'https://fb.com/' + id,
+    reactions: { summary: { total_count: re } }, comments: { summary: { total_count: co } }, shares: { count: 1 }, attachments: { data: [{ media_type: 'photo' }] } } });
+  const PG = '713970812079942';
+  const state = { posts: [post(PG + '_1', PG, 3, 10)],
+    comments: [
+      { created_time: new Date(now - 30 * 3600000).toISOString(), from: { id: '111', name: 'Nguyễn Văn A' }, comments: { data: [] } },
+      { created_time: new Date(now - 2 * 3600000).toISOString(), from: { id: '112', name: 'Trần B' } },
+      { created_time: new Date(now - 10 * 3600000).toISOString(), comments: { data: [{ created_time: new Date(now - 8 * 3600000).toISOString(), from: { id: PG } }] } },
+      { created_time: new Date(now - 1 * 3600000).toISOString(), from: { id: PG } }
+    ] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('hourly', {});
+  const p1 = rows(env, 'POSTS');
+  state.posts = [post(PG + '_1', PG, 3, 25), post(PG + '_2', PG, 0, 4)];
+  env.ctx.spRun_('hourly', {});
+  const p2 = rows(env, 'POSTS');
+  const old = p2.find((r) => r[0] === PG + '_1');
+  check('S-07 bài mới thêm dòng, bài cũ cập nhật số', p1.length === 1 && p2.length === 2 && old[9] === 25 && old[7] === 100 && old[8] === 100, JSON.stringify(p2));
+  const cs = rows(env, 'COMMENTS_STATS');
+  const all = JSON.stringify(env.book().sheets.map((s) => s.data));
+  check('S-08a đếm đúng: 3 bình luận khách, 2 chưa trả lời, 1 chưa trả lời > 24 giờ, trả lời TB 2 giờ', cs.length === 1 && cs[0][2] === 3 && cs[0][3] === 2 && cs[0][4] === 1 && cs[0][5] === 2, JSON.stringify(cs));
+  check('S-08b không lưu tên / ảnh người bình luận, không xin trường name', !/Nguyễn Văn A|Trần B/.test(all) && !/name|picture/.test(state.commentQ.fields), state.commentQ.fields);
+}
+
+/* ---------------- S-09: cảnh báo tần suất ---------------- */
+{
+  const ad = (cid, f) => ({ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: cid, campaign_name: 'CD ' + cid, spend: '100000', reach: '1000', impressions: String(Math.round(1000 * f)), frequency: String(f), clicks: '20', cpm: '50', ctr: '1.2', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }], cost_per_action_type: [{ action_type: 'link_click', value: '5000' }] } });
+  const state = { ads: [ad('c1', 3.4), ad('c2', 2.9)] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('daily', {});
+  const A = rows(env, 'ADS');
+  const c1 = A.find((r) => r[3] === 'c1'), c2 = A.find((r) => r[3] === 'c2');
+  check('S-09 tần suất 3,4 có cảnh báo; 2,9 không', c1 && c2 && /Tần suất > 3/.test(c1[16]) && c2[16] === '' && c1[13] === 20 && c1[14] === 'link_click', JSON.stringify(A));
+  const B = rows(env, 'ADS_BREAKDOWN');
+  check('S-09b quảng cáo theo tuổi · giới và theo tỉnh', B.some((r) => r[5] === 'Tuổi · Giới' && r[6] === '25-34 · female') && B.some((r) => r[5] === 'Tỉnh' && r[6] === 'Hanoi'), JSON.stringify(B.slice(0, 3)));
+}
+
+/* ---------------- S-19: lượt chạy dài ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const posts = [];
+  for (let i = 0; i < 200; i++) posts.push({ page: PG, obj: { id: PG + '_' + i, created_time: new Date(now - i * 3600000).toISOString(), message: 'Bài dài ' + 'x'.repeat(2000) + i, permalink_url: 'u', comments: { summary: { total_count: 0 } } } });
+  const state = { posts };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  const r1 = env.ctx.spRun_('daily', {});
+  const n1 = rows(env, 'POSTS').length;
+  const contTrig = env.triggers.some((t) => t.getHandlerFunction() === 'spContinue');
+  let guard = 0, r;
+  do { r = env.ctx.spRun_('continue', {}); guard++; } while (r.summary && r.summary.left && guard < 10);
+  const n2 = rows(env, 'POSTS').length;
+  const keys = rows(env, 'POSTS').map((x) => x[0]);
+  check('S-19 tự dừng ở 4,5 phút, hẹn chạy tiếp; lượt sau làm tiếp đúng chỗ, không trùng', r1.summary.left > 0 && r1.summary.sec <= 280 && contTrig && n1 > 0 && n1 < 200 && n2 === 200 && new Set(keys).size === 200 && r.summary.left === 0 && !env.triggers.some((t) => t.getHandlerFunction() === 'spContinue'),
+    `left=${r1.summary.left} sec=${r1.summary.sec} n1=${n1} n2=${n2} trig=${contTrig} rounds=${guard}`);
+}
+
+console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
+process.exitCode = fail ? 1 : 0;
