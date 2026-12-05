@@ -361,7 +361,8 @@
       "ManiMedicalHanoi/MMH-Social-Pulse"
     ],
     "scriptId": "1Av80KyqFhopz9R1GilVRSuNIFGWxxF5WWgVoUPLAPwv-9ua5T9mh4LBI",
-    "newWebapp": true,
-    "note": "Script độc lập (chủ mmh.product). Tự tạo Google Sheet 'MMH Social Pulse' lần chạy đầu (Script Property SP_BOOK). Khoá Meta / Claude chỉ ở Script Properties, Admin dán qua app. Lần deploy đầu tạo web app ⇒ chủ script chạy spCapQuyen 1 lần trong trình soạn. Hồ sơ: docs/social-pulse/."
+    "note": "Script độc lập (chủ mmh.product). Tự tạo Google Sheet 'MMH Social Pulse' lần chạy đầu (Script Property SP_BOOK). Khoá Meta / Claude chỉ ở Script Properties, Admin dán qua app. Lần deploy đầu tạo web app ⇒ chủ script chạy spCapQuyen 1 lần trong trình soạn. Hồ sơ: docs/social-pulse/.",
+    "deploymentId": "AKfycbw20il5jfJ6KT1IWPI65kyP21CcvQI46sqS4Ne_x_z_i10P5pLNYIQKunZedA8CiOcE9A",
+    "url": "https://script.google.com/macros/s/AKfycbw20il5jfJ6KT1IWPI65kyP21CcvQI46sqS4Ne_x_z_i10P5pLNYIQKunZedA8CiOcE9A/exec"
   }
 }
