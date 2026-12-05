@@ -1232,3 +1232,5 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   kế hoạch · mời thầu · mở thầu chờ KQ · có kết quả (MANI / NPP trúng · NPP trượt · hãng khác) + danh sách ≤ 80 gói / giai đoạn. Lệnh: `wSum {tk, line: surg|dent}` (app) · `botSum` (khoá bot).
   Email: `tools/notify/revsum.py` ▸ `RS.block` = thanh ngang 700 px nhiều màu + chú thích + bảng theo nhóm SP + số gói theo giai đoạn + gói NPP đang dự / khả năng cao + "tuần này Sales cập nhật kỳ vọng bao nhiêu, SP gì, SL"
   — email tuần (`tender_weekly.py`, cả 2 chuyên khoa) + email sáng theo PIC (`digest_v2.py`, `pics[PIC]`, chỉ khi PIC có trong số liệu). Email tổng hợp mới ⇒ thêm `RS.block`.
+- **05/12/2026 — Product group CRM Surgical thêm "Micro Forcep" + "Hook" (`crm-surgical/MMH_MasterProd.gs`, người dùng yêu cầu)**: `readMaster` ▸ `mpEnsure_` luôn trả 2 loại cho app;
+  ghi 1 lần (Script Property `MP_VER`, kết quả `MP_LAST`) vào ô trống cuối cột I sheet 10. MASTER LIST + nới danh sách chọn cột L "Product group" của 6. WEEKLY REPORT (bỏ qua hộp cát TEST). Thêm loại mới: `MP.ADD` + tăng `MP.VER`.
