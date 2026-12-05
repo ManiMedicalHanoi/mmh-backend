@@ -23,9 +23,9 @@ var OPP = {
   HDR_EN: ['Updated at', 'ID', 'Rev', 'PIC', 'E-mail', 'Account code', 'Account', 'Province', 'Type', 'Stage no.', 'Stage', 'Products', 'Est. sales (USD)',
            'Next date', 'Situation', 'Products (JSON)', 'Request ID', 'Deleted'],
   AUTO_ST: [5, 7, 8],   // 02/12/2026: chỉ hệ thống ghi (khi backend có MMH_TenderAuto.gs)
-  STG_VI: ['', 'Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', '', 'Đã trúng thầu', 'Trượt thầu', 'Tạm dừng', 'Không tham dự',
+  STG_VI: ['', 'Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', 'Duy trì sau trúng thầu', 'Đã trúng thầu', 'Trượt thầu', 'Tạm dừng', 'Không tham dự',
            'Giới thiệu', 'Demo', 'Đề xuất từ chuyên môn', 'Ký hợp đồng mua sắm', 'Đang sử dụng hàng', '', '', 'Không thành công', 'Dừng theo dõi'],
-  STG_EN: ['', 'Not approached', 'Introduced to specialists', 'Building specifications', 'Quotation sent', 'Bidding', '', 'Won', 'Lost', 'Paused', 'Not participating',
+  STG_EN: ['', 'Not approached', 'Introduced to specialists', 'Building specifications', 'Quotation sent', 'Bidding', 'Maintaining after award', 'Won', 'Lost', 'Paused', 'Not participating',
            'Introduction', 'Demo', 'Proposal from clinicians', 'Purchase contract', 'Using products', '', '', 'Unsuccessful', 'Stopped']
 };
 function oppEn_(){ try{ return typeof CFG !== 'undefined' && /thai/i.test(String(CFG.TEAM || '')); }catch(e){ return false; } }
@@ -109,6 +109,9 @@ function oppSave_(p){
         'Giai đoạn "' + STG[stage] + '" do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Ghi số TBMT (nếu có) vào ghi chú để hệ thống khớp nhanh hơn.' };
     var pic = prev ? prev.pic : (oppS_(rec.pic) && me.all ? oppS_(rec.pic) : me.pic), usd = Math.round(oppUsd_(lines) * 100) / 100;
     var txt = lines.map(function(l){ return (l.code || l.g) + ' ' + l.qty + (l.price ? ' × ' + l.price + ' ' + l.cur : ''); }).join('; ');
+    /* 05/12/2026 — bước 6 "Duy trì sau trúng thầu": không chuyển thẳng từ giai đoạn thầu 1–5 (chờ kết quả) */
+    if(!del && stage === 6 && prev && prev.stage >= 1 && prev.stage <= 5)
+      return { ok:false, code:'KEEP_STAGE', error:en ? 'The "Maintaining" stage opens after the tender is won.' : 'Bước "Duy trì" mở sau khi gói có kết quả trúng thầu.' };
     var kind = (rec.kind === 'pri' || stage >= 11) ? 'pri' : 'pub';
     var row = [new Date(), id, rev, pic, me.email || '', oppS_(rec.code).slice(0, 40) || (prev ? prev.code : ''), acc, oppS_(rec.prov).slice(0, 80) || (prev ? prev.prov : ''),
       kind === 'pri' ? (en ? 'Purchase' : 'Mua sắm') : (en ? 'Tender' : 'Thầu'), stage, STG[stage] || '', txt.slice(0, 2000), usd,

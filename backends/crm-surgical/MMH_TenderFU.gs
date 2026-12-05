@@ -53,7 +53,7 @@
      Cần phiên email công ty như fuList.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FU = {
-  VER: '1.13',
+  VER: '1.15',
   KINDS: ['dao', 'chi', 'ghim', 'hook', 'forcep'],      /* v1.8 — loại sản phẩm của 1 dòng: dao · chỉ khâu · ghim da · Hook · Micro Forceps */
   MAP_URL: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
   SOON_DAYS: 3, STALE_DAYS: 30, TRIG_V: 'fu1',
@@ -65,7 +65,7 @@ var FU = {
         'Bắt đầu dự kiến (tháng)', 'Hiệu lực (tháng)'],
   COLS: ['at', 'id', 'rev', 'pic', 'mail', 'fid', 'hosp', 'prov', 'addr', 'pkg', 'tbmt', 'ptype', 'itemsTxt', 'qty', 'value',
          'stage', 'stageName', 'due', 'note', 'items', 'rid', 'src', 'll', 'own', 'fcStart', 'fcDur'],
-  STAGES: ['', 'Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', '',
+  STAGES: ['', 'Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', 'Duy trì sau trúng thầu',
            'Đã trúng thầu', 'Trượt thầu', 'Tạm dừng theo dõi', 'Không tham dự',
            /* v1.5 — cơ sở TƯ NHÂN (mua sắm, không qua thầu): 11–15 đang tiến hành → thành công, 18 không thành công, 19 dừng */
            'Giới thiệu', 'Demo', 'Đề xuất từ chuyên môn', 'Ký hợp đồng mua sắm', 'Sử dụng hàng', '', '', 'Không thành công', 'Dừng theo dõi'],
@@ -250,6 +250,10 @@ function fuSave_(p){
        Đang dự thầu (5) · Đã trúng (7) · Trượt (8) CHỈ do Theo dõi thầu tự cập nhật (MMH_TenderAuto.gs). Sales giữ nguyên giai đoạn đó khi cập nhật ghi chú được. */
     if(FU_AUTO_ST.indexOf(stage) >= 0 && stage !== prevSt && !(stage === 5 && /^IB\d{8,}/i.test(tfS_(p.tbmt).replace(/\s+/g, ''))))   // đã có số TBMT ⇒ Đang dự thầu được
       return { ok:false, code:'AUTO_STAGE', error:'Giai đoạn "' + FU.STAGES[stage] + '" do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Nhập số TBMT (nếu có) để hệ thống khớp nhanh hơn.' };
+    /* v1.15 (05/12/2026, người dùng: bước "Duy trì" sau kết quả — Sales ghi phản hồi sử dụng, nhu cầu thêm): bước 6 chỉ khi gói KHÔNG còn ở giai đoạn thầu 1–5
+       (đã trúng / đang cung cấp / gói mới ghi thẳng bước duy trì) — gói đang dự thầu chờ kết quả do hệ thống chuyển 7 / 8 trước. */
+    if(stage === 6 && prevSt >= 1 && prevSt <= 5)
+      return { ok:false, code:'KEEP_STAGE', error:'Bước "Duy trì" mở sau khi gói có kết quả trúng thầu. Gói này đang ở bước "' + FU.STAGES[prevSt] + '".' };
     if(!id) id = 'FU' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     var qty = items.reduce(function(a, it){ return a + it.qty; }, 0);
     var txt = items.map(function(it){ return it.code + ' × ' + (it.qty || '?'); }).join('; ');
