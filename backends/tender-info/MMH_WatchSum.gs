@@ -9,30 +9,30 @@
       Mỗi giai đoạn: số gói, theo PIC, danh sách ≤ 80 gói [số, chủ đầu tư, tỉnh, PIC, ngày, ghi chú].
    Lệnh: wSum {tk, line: surg|dent} (phiên email) · botSum {key, line} (khoá bot — email GitHub) ⇒ { rev, stages }. Đệm giai đoạn 15 phút (fresh=1 bỏ đệm).
    ════════════════════════════════════════════════════════════════════ */
-const WTS = { VER: '1.0', PK: 'WTS_REV_', CHUNK: 8000, TTL: 900, MAXL: 80 };
+const WTSM = { VER: '1.0', PK: 'WTS_REV_', CHUNK: 8000, TTL: 900, MAXL: 80 };
 
 function wtsRevPut_(p) {
   const data = typeof p.data === 'string' ? p.data : JSON.stringify(p.data || {});
   if (data.length < 20) return { ok: false, error: 'Thiếu dữ liệu.' };
-  const P = PropertiesService.getScriptProperties(), n0 = +P.getProperty(WTS.PK + 'N') || 0, parts = [];
-  for (let i = 0; i < data.length; i += WTS.CHUNK) parts.push(data.slice(i, i + WTS.CHUNK));
-  const o = {}; parts.forEach(function (s, i) { o[WTS.PK + i] = s; }); o[WTS.PK + 'N'] = String(parts.length);
+  const P = PropertiesService.getScriptProperties(), n0 = +P.getProperty(WTSM.PK + 'N') || 0, parts = [];
+  for (let i = 0; i < data.length; i += WTSM.CHUNK) parts.push(data.slice(i, i + WTSM.CHUNK));
+  const o = {}; parts.forEach(function (s, i) { o[WTSM.PK + i] = s; }); o[WTSM.PK + 'N'] = String(parts.length);
   P.setProperties(o);
-  for (let i = parts.length; i < n0; i++) P.deleteProperty(WTS.PK + i);
+  for (let i = parts.length; i < n0; i++) P.deleteProperty(WTSM.PK + i);
   try { CacheService.getScriptCache().remove('wts_rev'); } catch (e) {}
   return { ok: true, n: parts.length, len: data.length };
 }
 function wtsRevGet_() {
   const c = CacheService.getScriptCache(); try { const s = c.get('wts_rev'); if (s) return JSON.parse(s); } catch (e) {}
-  const P = PropertiesService.getScriptProperties(), n = +P.getProperty(WTS.PK + 'N') || 0; if (!n) return null;
-  let s = ''; for (let i = 0; i < n; i++) s += P.getProperty(WTS.PK + i) || '';
+  const P = PropertiesService.getScriptProperties(), n = +P.getProperty(WTSM.PK + 'N') || 0; if (!n) return null;
+  let s = ''; for (let i = 0; i < n; i++) s += P.getProperty(WTSM.PK + i) || '';
   try { const o = JSON.parse(s); try { if (s.length < 95000) c.put('wts_rev', s, 600); } catch (e) {} return o; } catch (e) { return null; }
 }
 
 /** gói thầu theo giai đoạn (chỉ gói đọc được dữ liệu có SP MMH) */
 function wtsStages_(line, fresh) {
   line = line === 'dent' ? 'dent' : 'surg';
-  const c = CacheService.getScriptCache(), ck = 'wts_st_' + WTS.VER + '_' + line;
+  const c = CacheService.getScriptCache(), ck = 'wts_st_' + WTSM.VER + '_' + line;
   if (!fresh) { try { const s = wtBigGet_(c, ck); if (s) return JSON.parse(s); } catch (e) {} }
   const specs = WTMT.SPEC[line], from = wtbkFrom_(), today = wtbkToday_();
   const B = wtmtBase_(!!fresh), D = wtpiDocIx_();
@@ -70,14 +70,14 @@ function wtsStages_(line, fresh) {
     const L = Object.keys(M).map(function (b) { return M[b]; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
     const by = {}; L.forEach(function (x) { by[x.pic || '—'] = (by[x.pic || '—'] || 0) + 1; });
     return { n: L.length, by: by, usd: Math.round(L.reduce(function (a, x) { return a + (x.usd || 0); }, 0)),
-      list: L.slice(0, WTS.MAXL).map(function (x) { return [x.b, String(x.inv).slice(0, 90), x.prov, x.pic, x.date, String(x.note).slice(0, 140), Object.keys(x.grp).join(', ').slice(0, 80), x.st || '', Math.round(x.usd || 0)]; }) };
+      list: L.slice(0, WTSM.MAXL).map(function (x) { return [x.b, String(x.inv).slice(0, 90), x.prov, x.pic, x.date, String(x.note).slice(0, 140), Object.keys(x.grp).join(', ').slice(0, 80), x.st || '', Math.round(x.usd || 0)]; }) };
   };
   const kq = pack(K);
   kq.win = Object.keys(K).filter(function (b) { return K[b].st === 'win'; }).length;
   kq.lose = Object.keys(K).filter(function (b) { return K[b].st === 'lose'; }).length;
   kq.oth = Object.keys(K).filter(function (b) { return K[b].st === 'oth'; }).length;
   const out = { line: line, from: from, at: wtNow_(), cols: ['b', 'inv', 'prov', 'pic', 'date', 'note', 'grp', 'st', 'usd'], kh: pack(KH), tb: pack(TB), mo: pack(MO), kq: kq };
-  try { wtBigPut_(c, ck, JSON.stringify(out), WTS.TTL); } catch (e) {}
+  try { wtBigPut_(c, ck, JSON.stringify(out), WTSM.TTL); } catch (e) {}
   return out;
 }
 
@@ -85,5 +85,5 @@ function wtsAction_(p) {
   const line = wtS_(p.line) === 'dent' ? 'dent' : 'surg', R = wtsRevGet_();
   let stages = null, err = '';
   try { stages = wtsStages_(line, wtTrue_(p.fresh)); } catch (e) { err = String(e.message || e).slice(0, 200); }
-  return { ok: true, v: WTS.VER, line: line, rev: R && R.lines ? R.lines[line] : null, fy: R ? R.fy : '', revAt: R ? R.at : '', rate: R ? R.rate : 26000, stages: stages, stagesErr: err || undefined };
+  return { ok: true, v: WTSM.VER, line: line, rev: R && R.lines ? R.lines[line] : null, fy: R ? R.fy : '', revAt: R ? R.at : '', rate: R ? R.rate : 26000, stages: stages, stagesErr: err || undefined };
 }
