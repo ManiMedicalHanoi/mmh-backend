@@ -39,7 +39,8 @@ async function trySearch(no, tag) {
   say('     link chi tiết:', JSON.stringify(links));
   await pg.screenshot({ path: `${OUT}/${no}_${tag.replace(/\W+/g, '_')}.png` }).catch(() => {});
 }
-for (const no of (process.env.PROBE_P1 === '0' ? [] : NOS)) {
+const P3 = process.env.PROBE_P1 === '3';   // p1=3: chỉ chạy lần 3 (thử các lựa chọn cạnh ô tìm kiếm + bỏ bộ lọc)
+for (const no of (process.env.PROBE_P1 === '0' || P3 ? [] : NOS)) {
   await pg.goto(HOME, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
   await pg.waitForSelector('input[placeholder*="IB000202"]:visible', { timeout: 45000 }).catch(() => {});
   await pg.waitForTimeout(2500); await closePopups();
@@ -53,7 +54,7 @@ for (const no of (process.env.PROBE_P1 === '0' ? [] : NOS)) {
   }
 }
 // trang tra cứu nâng cao (nếu có)
-for (const u of (process.env.PROBE_P1 === '0' ? [] : ['https://muasamcong.mof.gov.vn/web/guest/contractor-selection?render=search', 'https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=search'])) {
+for (const u of (process.env.PROBE_P1 === '0' || P3 ? [] : ['https://muasamcong.mof.gov.vn/web/guest/contractor-selection?render=search', 'https://muasamcong.mof.gov.vn/web/guest/contractor-selection?p_p_id=egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2&_egpportalcontractorselectionv2_WAR_egpportalcontractorselectionv2_render=search'])) {
   await pg.goto(u, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(e => say('goto lỗi', e.message.split('\n')[0]));
   await pg.waitForTimeout(6000); await closePopups();
   const info = await pg.evaluate(() => ({ title: document.title, ph: [...document.querySelectorAll('input')].filter(e => e.offsetParent).map(e => e.placeholder).filter(Boolean).slice(0, 20), lab: [...new Set([...document.querySelectorAll('label, .ant-select-selection-item, .ant-tabs-tab, button')].filter(e => e.offsetParent).map(e => e.innerText.trim()).filter(t => t && t.length < 60))].slice(0, 60) })).catch(() => ({}));
@@ -62,7 +63,7 @@ for (const u of (process.env.PROBE_P1 === '0' ? [] : ['https://muasamcong.mof.go
 }
 
 // ── Lần 2: bỏ bộ lọc caseKHKQ ≠ 1 (trang tự gắn khi tìm theo số) rồi mở trang chi tiết, liệt kê tab / nút ──
-if (process.env.PROBE_P2 !== '0') {
+if (process.env.PROBE_P2 !== '0' && !P3) {
   await pg.route(/smart\/search/, async route => {
     const r = route.request(); let body = r.postData() || '';
     try { const j = JSON.parse(body); j.forEach(q => (q.query || []).forEach(x => { x.filters = (x.filters || []).filter(f => f.fieldName !== 'caseKHKQ'); })); body = JSON.stringify(j); } catch (e) {}
@@ -89,6 +90,38 @@ if (process.env.PROBE_P2 !== '0') {
     say('  ⇒ TRANG CHI TIẾT', url.replace(/.*render=/, 'render=').slice(0, 220));
     say('     ', JSON.stringify(d).slice(0, 2500));
     await pg.screenshot({ path: `${OUT}/${no}_chitiet.png`, fullPage: true }).catch(() => {});
+  }
+}
+// ── Lần 3 (05/12/2026): gói vẫn không tìm thấy sau khi bỏ caseKHKQ (chỉ định thầu rút gọn / mua sắm trực tiếp, không qua mạng) ⇒ thử từng lựa chọn cạnh ô tìm kiếm
+//    (TBMT chào giá trực tuyến rút gọn · YCBG · Số TBMT) × 2 cách lọc: bỏ caseKHKQ ('drop') / bỏ MỌI bộ lọc ('all'); in nguyên yêu cầu + số kết quả
+if (P3) {
+  let mode = 'drop';
+  await pg.route(/smart\/search/, async route => {
+    let body = route.request().postData() || '';
+    try { const j = JSON.parse(body); (Array.isArray(j) ? j : [j]).forEach(q => (q.query || []).forEach(x => { x.filters = mode === 'all' ? [] : (x.filters || []).filter(f => f.fieldName !== 'caseKHKQ'); })); body = JSON.stringify(j); } catch (e) {}
+    await route.continue({ postData: body });
+  });
+  const R3 = (process.env.PROBE_R3 || 'TBMT chào giá trực tuyến rút gọn|YCBG|Số TBMT/ Tên gói thầu').split('|');
+  for (const no of NOS) for (const r of R3) for (const m of ['drop', 'all']) {
+    mode = m;
+    await pg.goto(HOME, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
+    await pg.waitForSelector('input[placeholder*="IB000202"]:visible', { timeout: 45000 }).catch(() => {});
+    await pg.waitForTimeout(2500); await closePopups();
+    const ok = await pg.locator(`label:has-text("${r}"):visible`).first().click({ timeout: 4000 }).then(() => true, () => false)
+      || await pg.getByText(r, { exact: true }).first().click({ timeout: 4000 }).then(() => true, () => false);
+    await pg.waitForTimeout(1500);
+    const ph = await pg.evaluate(() => [...document.querySelectorAll('input')].filter(e => e.offsetParent).map(e => e.placeholder).filter(Boolean)).catch(() => []);
+    say(`  [lần 3] ${no} · chọn "${r}" ${ok ? 'được' : 'KHÔNG bấm được'} · lọc ${m} · ô: ${JSON.stringify(ph)}`);
+    const n0 = log.length;
+    const sel = 'input[placeholder*="IB000202"]:visible, input[placeholder*="KHLCNT"]:visible, input[placeholder]:visible';
+    const box = pg.locator(sel).first();
+    await box.fill('').catch(() => {}); await box.fill(no.replace(/-\d+$/, '')).catch(e => say('    fill lỗi', e.message.split('\n')[0]));
+    await box.press('Enter').catch(() => {});
+    await pg.waitForTimeout(7000);
+    log.slice(n0).forEach(x => say('    ', JSON.stringify(x).slice(0, 1800)));
+    const links = await pg.evaluate(() => [...document.querySelectorAll('a[href*="render=detail"]')].slice(0, 3).map(a => a.getAttribute('href'))).catch(() => []);
+    say('     link chi tiết:', JSON.stringify(links).slice(0, 600));
+    await pg.screenshot({ path: `${OUT}/${no}_p3_${r.replace(/\W+/g, '_')}_${m}.png` }).catch(() => {});
   }
 }
 await b.close();

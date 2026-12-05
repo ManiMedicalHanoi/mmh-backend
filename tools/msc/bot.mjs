@@ -78,6 +78,7 @@ async function searchFor(pg, box, no) {
   throw new Error('Trang tìm kiếm muasamcong không phản hồi (thử 3 lần)');
 }
 
+const FLT = new Map();   // trang ⇒ 'all' = lượt tìm bỏ mọi bộ lọc
 /* tìm số ⇒ mở trang chi tiết; trả { url, investor, bidName, planNo, planName, prov } */
 async function openPackage(pg, no) {
   const bare = no.toUpperCase().replace(/-\d+$/, ''), plan = /^PL/.test(bare);
@@ -91,11 +92,22 @@ async function openPackage(pg, no) {
     if (await pg.locator('input[placeholder*="KHLCNT"]:visible').count()) sel = 'input[placeholder*="KHLCNT"]:visible';
   }
   const box = pg.locator(sel).first();
-  const res = await searchFor(pg, box, bare);
+  const mine = x => String(x.notifyNo || x.planNo || '').toUpperCase().startsWith(bare);
+  let res = await searchFor(pg, box, bare);
   let items = []; try { items = (await res.json()).page.content || []; } catch (e) {}
-  const hit = items.find(x => String(x.notifyNo || x.planNo || '').toUpperCase().startsWith(bare)) || items[0];
+  // 05/12/2026: gói kết quả nhập ngoài hệ thống (es-bide-contractor-input-result-other — chỉ định thầu, mua sắm trực tiếp không qua mạng)
+  // không có trong loại es-notify-contractor ⇒ tìm lại bỏ MỌI bộ lọc (đã thử IB2600537766). Kết quả lẫn hợp đồng (es-ct-contract) ⇒ ưu tiên thông báo.
+  if (!plan && !items.some(mine)) {
+    FLT.set(pg, 'all');
+    try { await pg.waitForTimeout(800); res = await searchFor(pg, box, bare); items = (await res.json()).page.content || []; } catch (e) {}
+    FLT.delete(pg);
+  }
+  const RANK = ['es-notify-contractor', 'es-bide-contractor-input-result-other'];
+  const rk = x => { const i = RANK.indexOf(x.type); return i < 0 ? 9 : i; };
+  const hit = items.filter(mine).sort((a, b) => rk(a) - rk(b))[0] || (plan ? items[0] : null);
   if (!hit) return null;
-  const link = pg.locator('a[href*="render=detail"]').first();
+  let link = pg.locator(`a[href*="render=detail"][href*="&id=${hit.id}&"]`).first();
+  if (!(await link.count())) { await pg.waitForTimeout(3000); if (!(await link.count())) link = pg.locator('a[href*="render=detail"]').first(); }
   await link.waitFor({ timeout: 20000 });
   let url = await link.getAttribute('href');
   if (url && url.startsWith('/')) url = 'https://muasamcong.mof.gov.vn' + url;
@@ -468,7 +480,8 @@ let total = 0;
 async function dropCaseKHKQ(pg) {
   await pg.route(/smart\/search/, async route => {
     let body = route.request().postData() || '';
-    try { const j = JSON.parse(body); (Array.isArray(j) ? j : [j]).forEach(q => (q.query || []).forEach(x => { x.filters = (x.filters || []).filter(f => f.fieldName !== 'caseKHKQ'); })); body = JSON.stringify(j); } catch (e) {}
+    const all = FLT.get(pg) === 'all';
+    try { const j = JSON.parse(body); (Array.isArray(j) ? j : [j]).forEach(q => (q.query || []).forEach(x => { x.filters = all ? [] : (x.filters || []).filter(f => f.fieldName !== 'caseKHKQ'); })); body = JSON.stringify(j); } catch (e) {}
     await route.continue({ postData: body });
   });
 }
