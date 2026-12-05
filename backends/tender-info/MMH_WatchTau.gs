@@ -7,9 +7,11 @@
    Phần còn thiếu ⇒ tự đặt tải (wtrPkgQueue_: gói chưa có ⇒ thêm dòng tìm theo số; đã đóng thầu chưa có biên bản ⇒ tải phần mở thầu; có KQ chưa có danh sách nhà thầu ⇒ tải nt / hh),
      1 lần / 6 giờ / gói (khoá đệm của wtrPkgQueue_).
    Gọi: Training Hub (RH_FuKick, mỗi giờ) ⇒ crm `tauRun op=nos` (số TBMT đang theo dõi) ⇒ botTau {key = 8 ký tự cuối Script ID tender-info, nos} ⇒ crm `tauRun` (POST, ext = kết quả).
+   v1.1 (05/12/2026, chạy thử thật 24 gói): hạng giá NPP tính trên TOÀN BỘ danh sách nhà thầu (≤ 600 dòng — gói 180 nhà thầu trước chỉ xét 40 dòng đầu ⇒ báo nhầm "không tham dự");
+     chỉ đọc dữ liệu Báo Đấu Thầu khi có số chưa từng tải; mỗi lượt mở ≤ 12 file "Nhà thầu tham dự" (đệm 6 giờ).
    Chẩn đoán (khoá bot): botTau op=nf = gói tải lỗi "Không tìm thấy số …" (theo hình thức LCNT, số mẫu) · op=stat&nos=IB…,IB… = xem tình trạng (không đặt tải: q=0).
    ════════════════════════════════════════════════════════════════════ */
-const WTSTA = { VER: '1.0', MAX: 150, BID_OPEN: 30, CK: 'wtau:', TTL: 600, CK_BID: 'wtau_b:' };
+const WTSTA = { VER: '1.1', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau:', TTL: 600, CK_BID: 'wtau_b2:' };
 
 function wtauKeyOk_(k) { let id = ''; try { id = ScriptApp.getScriptId(); } catch (e) {} return !!id && !!wtS_(k) && wtS_(k) === id.slice(-8); }
 
@@ -50,10 +52,12 @@ function wtauStat_(p) {
   const queue = wtS_(p.q) !== '0', c = CacheService.getScriptCache();
   const ck = WTSTA.CK + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, nos.join(','))).slice(0, 22) + (queue ? '' : ':0');
   if (wtS_(p.fresh) !== '1') { try { const s = c.get(ck); if (s) return Object.assign(JSON.parse(s), { cached: true }); } catch (e) {} }
-  const t0 = Date.now(), ss = wtBook_(), H = wtHits_(ss), data = wtLoad_(ss), want = {};
+  const t0 = Date.now(), ss = wtBook_(), H = wtHits_(ss), want = {};
   nos.forEach(function (b) { want[b] = 1; });
   const hitsOf = {}; H.forEach(function (h) { const b = wtBare_(h.no); if (want[b]) (hitsOf[b] = hitsOf[b] || []).push(h); });
   const rowOf = function (L) { const o = {}; (L || []).forEach(function (r) { const b = wtBare_(r.no); if (want[b] && !o[b]) o[b] = r; }); return o; };
+  /* v1.1: dữ liệu Báo Đấu Thầu (đọc chậm) chỉ khi có số chưa từng tải hồ sơ */
+  const data = nos.some(function (b) { return !hitsOf[b]; }) ? wtLoad_(ss) : { tbmt: [], kqdt: [] };
   const TB = rowOf(data.tbmt), KQ = rowOf(data.kqdt);
   const now = Date.now(), stat = {}, kqNos = {};
   let opened = 0;
@@ -71,7 +75,7 @@ function wtauStat_(p) {
     if (bs) bid = wtJson_(bs, null);
     else if (closeMs && closeMs < now && opened < WTSTA.BID_OPEN && hs.some(function (h) { return (h.files || []).some(function (f) { return /nhà thầu tham dự/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }); })) {
       opened++;
-      try { const r = wtrBidders_(hs); if (r && r.list && r.list.length) { bid = { list: r.list.slice(0, 40).map(function (x) { return [x.name.slice(0, 120), x.after || x.bid || 0, wtS_(x.lot).slice(0, 40)]; }), url: r.url || '' }; c.put(bk, JSON.stringify(bid), 21600); } } catch (e) {}
+      try { const r = wtrBidders_(hs); if (r && r.list && r.list.length) { bid = { list: r.list.slice(0, WTSTA.BID_MAX).map(function (x) { return [x.name.slice(0, 90), x.after || x.bid || 0, wtS_(x.lot).slice(0, 40)]; }), url: r.url || '' }; const bj = JSON.stringify(bid); if (bj.length < 95000) c.put(bk, bj, 21600); } } catch (e) {}
     }
     const nT = parseInt(String(MF['Tổng số nhà thầu tham dự'] || '').replace(/\D/g, ''), 10) || (bid ? bid.list.length : 0);
     if (hasKq) kqNos[b] = 1;
@@ -92,6 +96,7 @@ function wtauStat_(p) {
         });
       });
     }
+    if (bid && nT > bid.list.length) o.part = 1;   // danh sách nhà thầu đọc được chưa đủ ⇒ CRM không kết luận "không tham dự"
     o._hs = hs;
     stat[b] = o;
   });

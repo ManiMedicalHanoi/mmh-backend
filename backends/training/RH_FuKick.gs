@@ -9,7 +9,7 @@
      · v3.64 (05/12/2026): tauRun 3 bước — crm ?action=tauRun&op=nos (số TBMT đang theo dõi) ⇒ tender-info botTau (tiến độ THẬT từ hồ sơ đã tải, tự đặt tải phần thiếu)
        ⇒ POST crm tauRun {ext} ⇒ mọi gói có số TBMT đổi bước theo đóng thầu / mở thầu / kết quả, không chỉ gói NPP của MMH đang dự (fkTauAll_).
    Không thêm quyền mới (Training Hub đã dùng UrlFetchApp). Lượt cuối: Script Property FK_LAST.
-   Chạy tay / xem: action fuKick (key = 8 ký tự cuối Script ID, như rhUsersDiag) &op=status|sync|daily.
+   Chạy tay / xem: action fuKick (key = 8 ký tự cuối Script ID, như rhUsersDiag) &op=status|sync|daily|tau (&dry=1 = xem trước, không ghi).
    ════════════════════════════════════════════════════════════════════ */
 var FK = {
   URL: 'https://script.google.com/macros/s/AKfycbxxckrqwkfhE0fszm1XVdpYyEHU_PCKQWMKE_2wBnMTgoJCZ-1nRZ_fhOCPXXsVfEE/exec',   // backends.json ▸ crm-surgical
@@ -38,7 +38,7 @@ function fkNos_(url, key) {
   return nj && nj.ok && nj.nos ? nj.nos : null;
 }
 /** 1 lượt hỏi tender-info cho cả 2 CRM (đọc dữ liệu Báo Đấu Thầu 1 lần), rồi mỗi CRM nhận phần số TBMT của mình */
-function fkTauAll_() {
+function fkTauAll_(dry) {
   var T = [{ k: 'auto', url: FK.URL, key: FK.KEY }, { k: 'autoD', url: FK.DENT_URL, key: FK.DENT_KEY }], all = [], stat = null, info = {}, out = {};
   T.forEach(function (t) { try { t.nos = fkNos_(t.url, t.key); } catch (e) { t.nos = null; t.err = String(e.message || e).slice(0, 120); } (t.nos || []).forEach(function (b) { if (all.indexOf(b) < 0) all.push(b); }); });
   if (all.length) {
@@ -54,7 +54,8 @@ function fkTauAll_() {
     try {
       if (stat && t.nos) {
         var ext = {}; t.nos.forEach(function (b) { if (stat[b]) ext[b] = stat[b]; });
-        var r = fkPost_(t.url, { action: 'tauRun', key: t.key, ext: ext });
+        var r = fkPost_(t.url, { action: 'tauRun', key: t.key, ext: ext, dry: dry ? '1' : '' });
+        if (dry && r.j) { out[t.k] = { nos: o.nos, ext: Object.keys(ext).length, res: r.j }; return; }
         if (r.j) { o.ok = !!r.j.ok; o.ext = Object.keys(ext).length; o.events = (r.j.events || []).length; o.created = (r.j.create || []).length; o.notified = r.j.notified; o.ms = r.ms; if (!r.j.ok) o.err = String(r.j.error || '').slice(0, 200); out[t.k] = o; return; }
       }
       out[t.k] = Object.assign(fkCall_('action=tauRun', t.url, t.key), o);   // tender-info lỗi ⇒ chạy như cũ (chỉ Thông tin thầu MANI)
@@ -89,6 +90,7 @@ function fkAction_(p) {
   if (!p || !id || String(p.key || '') !== id.slice(-8)) return { ok: false, code: 'KEY', error: 'Sai khoá.' };
   var op = String(p.op || 'status'), P = PropertiesService.getScriptProperties();
   if (op === 'sync' || op === 'daily') return { ok: true, run: fkTick_(op) };
+  if (op === 'tau') return { ok: true, tau: fkTauAll_(String(p.dry || '') === '1') };   // v3.64 — chạy riêng bước tự cập nhật tiến độ (dry=1: xem trước, không ghi)
   var last = null; try { last = JSON.parse(P.getProperty('FK_LAST') || 'null'); } catch (e) {}
   return { ok: true, last: last, day: P.getProperty('FK_DAY') || '' };
 }

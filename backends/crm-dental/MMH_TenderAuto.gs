@@ -128,7 +128,7 @@ function tauStat_(g){
     return { k:'bid', stage:5, L:Lp, file:!Pd.length && !(x && XN.length), mo:x && (x.st === 'mo' || x.st === 'kq') ? 1 : 0 };
   }
   if(x && (x.st === 'mo' || x.st === 'kq') && XN.length) return { k:'bid', stage:5, L:xl(XN, 'Pending'), dl:1, mo:1 };
-  if(noMine && x.st === 'mo' && x.n) return { k:'nobid', stage:10, L:[], dl:1 };
+  if(noMine && x.st === 'mo' && x.n && !x.part && (x.bids || []).length) return { k:'nobid', stage:10, L:[], dl:1 };
   if(x && x.st === 'closed') return { k:'closed', stage:5, L:[], dl:1 };
   if(g.src.open || (x && x.st === 'tb')) return { k:'open', stage:5, L:[] };
   return null;
