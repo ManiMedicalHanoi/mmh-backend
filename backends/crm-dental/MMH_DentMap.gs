@@ -16,7 +16,7 @@ var DM = {
   XCOL: 19, XHDR: 'Tender Map (JSON)',
   KINDS: ['diaburs', 'handfile', 'jizai', 'rotary', 'carbide', 'suture', 'composite', 'bond', 'bleach'],
   KN: { diaburs:'DIA-BURS', handfile:'Trâm tay', jizai:'JIZAI', rotary:'Trâm máy khác', carbide:'Carbide & Surgical burs', suture:'Chỉ khâu nha khoa', composite:'Composite', bond:'Bond', bleach:'Tẩy trắng' },
-  OPEN: [1, 2, 3, 4, 5, 11, 12, 13, 14],
+  OPEN: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14],
   COLS: ['at', 'id', 'rev', 'pic', 'mail', 'fid', 'hosp', 'prov', 'addr', 'pkg', 'tbmt', 'ptype', 'itemsTxt', 'qty', 'value',
          'stage', 'stageName', 'due', 'note', 'items', 'rid', 'src', 'll', 'own', 'fcStart', 'fcDur'],
   DOMAINS: /@(manimedicalhanoi\.com|mani\.inc)$/i
@@ -311,6 +311,8 @@ function dmSave_(p){
     /* 01/12/2026 (người dùng): Đang dự thầu (5) · Đã trúng (7) · Trượt (8) chỉ do hệ thống tự cập nhật (MMH_TenderAuto.gs) */
     if([5, 7, 8].indexOf(stage) >= 0 && stage !== (prev ? +prev.stage || 0 : 0) && !(stage === 5 && /^IB\d{8,}/i.test(tfS_(p.tbmt).replace(/\s+/g, ''))))
       return { ok:false, code:'AUTO_STAGE', error:'Giai đoạn này do hệ thống tự cập nhật khi có thông báo mời thầu / mở thầu / kết quả. Nhập số TBMT (nếu có) để hệ thống khớp nhanh hơn.' };
+    if(stage === 6 && prev && +prev.stage >= 1 && +prev.stage <= 5)   /* 05/12/2026 — bước "Duy trì" chỉ sau kết quả trúng thầu */
+      return { ok:false, code:'KEEP_STAGE', error:'Bước "Duy trì" mở sau khi gói có kết quả trúng thầu. Gói này đang ở bước "' + OPP.STG_VI[+prev.stage] + '".' };
     if(!id) id = 'OP' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 6).toUpperCase();
     var pic = prev ? prev.pic : me.pic, usd = Math.round(oppUsd_(lines) * 100) / 100;
     var px = prev ? prev.x : {}, x = { fid:tfS_(p.fid).slice(0, 60) || tfS_(px.fid), addr:tfS_(p.addr).slice(0, 300) || tfS_(px.addr), pkg:tfS_(p.pkg).slice(0, 300),

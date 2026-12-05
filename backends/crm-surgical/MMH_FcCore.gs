@@ -17,7 +17,7 @@ var FC = {
   FY: 68, FY0: 24320, FY1: 24331,               /* FY68 = T09/2026 → T08/2027 */
   FROM: 23988,                                  /* chỉ xét gói từ T01/2023 */
   OUT_STAGES: { 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1 },
-  STAGES: ['Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', 'Đã trúng thầu', 'Trượt thầu', 'Không tham dự', 'Tạm dừng theo dõi'],
+  STAGES: ['Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', 'Đã trúng thầu', 'Duy trì sau trúng thầu', 'Trượt thầu', 'Không tham dự', 'Tạm dừng theo dõi'],
   PROGRESS: ['Chưa có thông tin', 'Xây dựng danh mục', 'Yêu cầu báo giá', 'Đã phê duyệt kế hoạch', 'Đã ra HSMT', 'Đang chấm thầu', 'Đã có KQLCNT'],
   CONFIG: ['Mở', 'Khóa'], CRIT: ['Giá thấp', 'Chất lượng cao'], CHANCE: ['Cao', 'Trung bình', 'Thấp'],
   GRP: { E:'① Existing', D:'② Duy trì', M:'③ Mở mới', P:'Tư nhân' },
