@@ -85,9 +85,9 @@ if (MODE === 'knife' || MODE === 'knife-dry' || MODE === 'targets' || MODE === '
   fs.writeFileSync('bulk-report.json', JSON.stringify({ how, pick: [...pick], ask, none, r }, null, 1));
   process.exit(0);
 }
-if (MODE === 'route' || MODE === 'text' || MODE === 'book' || MODE === 'ext' || MODE === 'cover') {   // MMH_WatchRoute.gs / MMH_WatchText.gs / MMH_WatchBook.gs (Thông tin thầu MANI) — BULK_RE = tham số dạng "op=find&min=3" / "op=backfill&run=1"
-  const q = Object.fromEntries(new URLSearchParams(RE === 'mắt' ? (MODE === 'ext' ? 'hours=24' : MODE === 'cover' ? 'fresh=1' : 'op=status') : RE));
-  const r = await post(Object.assign({ action: MODE === 'route' ? 'botRoute' : MODE === 'book' ? 'botBook' : MODE === 'ext' ? 'botExtDiag' : MODE === 'cover' ? 'botCover' : 'botText' }, q));
+if (MODE === 'route' || MODE === 'text' || MODE === 'book' || MODE === 'ext' || MODE === 'cover' || MODE === 'tau') {   // MMH_WatchRoute.gs / MMH_WatchText.gs / MMH_WatchBook.gs (Thông tin thầu MANI) — BULK_RE = tham số dạng "op=find&min=3" / "op=backfill&run=1"
+  const q = Object.fromEntries(new URLSearchParams(RE === 'mắt' ? (MODE === 'ext' ? 'hours=24' : MODE === 'cover' ? 'fresh=1' : MODE === 'tau' ? 'op=nf' : 'op=status') : RE));
+  const r = await post(Object.assign({ action: MODE === 'route' ? 'botRoute' : MODE === 'book' ? 'botBook' : MODE === 'ext' ? 'botExtDiag' : MODE === 'cover' ? 'botCover' : MODE === 'tau' ? 'botTau' : 'botText' }, q));
   const out = JSON.stringify(r, null, 1);
   console.log(out.length > 60000 ? out.slice(0, 60000) + '\n…(cắt bớt)' : out);
   fs.writeFileSync('bulk-report.json', JSON.stringify(r));

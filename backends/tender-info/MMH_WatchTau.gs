@@ -1,0 +1,146 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_WatchTau.gs v1.0 (05/12/2026, người dùng: "trạng thái tất cả các gói thầu (cùng số TBMT) phải luôn thay đổi theo thông tin đã tải về thực tế,
+   không chỉ gói mà NPP của MMH đang dự") — TIẾN ĐỘ THỰC TẾ của gói thầu theo số TBMT, cho Theo dõi thầu (crm-surgical) / cơ hội thầu (crm-dental) tự cập nhật.
+   Nguồn = hồ sơ bot đã tải (sheet GÓI TÌM THẤY: trang gói, biên bản mở thầu + Excel "Nhà thầu tham dự", kết quả) + dữ liệu Báo Đấu Thầu (tab TBMT / KQ)
+     + file tổng "Danh sách nhà thầu" (trúng / không trúng + lý do từng phần).
+   Bước của gói: tb (đã có TBMT, chưa đóng thầu) · closed (đã đóng thầu, chưa có biên bản) · mo (đã có danh sách nhà thầu tham dự) · kq (đã có kết quả) · none (chưa có gì).
+   Phần còn thiếu ⇒ tự đặt tải (wtrPkgQueue_: gói chưa có ⇒ thêm dòng tìm theo số; đã đóng thầu chưa có biên bản ⇒ tải phần mở thầu; có KQ chưa có danh sách nhà thầu ⇒ tải nt / hh),
+     1 lần / 6 giờ / gói (khoá đệm của wtrPkgQueue_).
+   Gọi: Training Hub (RH_FuKick, mỗi giờ) ⇒ crm `tauRun op=nos` (số TBMT đang theo dõi) ⇒ botTau {key = 8 ký tự cuối Script ID tender-info, nos} ⇒ crm `tauRun` (POST, ext = kết quả).
+   Chẩn đoán (khoá bot): botTau op=nf = gói tải lỗi "Không tìm thấy số …" (theo hình thức LCNT, số mẫu) · op=stat&nos=IB…,IB… = xem tình trạng (không đặt tải: q=0).
+   ════════════════════════════════════════════════════════════════════ */
+const WTSTA = { VER: '1.0', MAX: 150, BID_OPEN: 30, CK: 'wtau:', TTL: 600, CK_BID: 'wtau_b:' };
+
+function wtauKeyOk_(k) { let id = ''; try { id = ScriptApp.getScriptId(); } catch (e) {} return !!id && !!wtS_(k) && wtS_(k) === id.slice(-8); }
+
+function wtauAction_(p) {
+  const op = wtS_(p.op) || 'stat';
+  if (op === 'nf') return wtauNotFound_(p);
+  return wtauStat_(p);
+}
+
+/** gói tải lỗi vì ô tìm kiếm muasamcong không trả kết quả ⇒ theo hình thức LCNT + loại tin, kèm số mẫu (để dò cách tìm) */
+function wtauNotFound_(p) {
+  const H = wtHits_(wtBook_()), re = /Không tìm thấy số|Tìm lại/, out = { ok: true, n: 0, byForm: {}, byType: {}, sample: {} }, lim = +p.n || 8;
+  H.forEach(function (h) {
+    if (h.status !== WT.ST.ERR || !re.test(h.note)) return;
+    const f = wtS_((h.info || {}).form) || '(không rõ)', k = f + ' · ' + h.type;
+    out.n++; out.byForm[f] = (out.byForm[f] || 0) + 1; out.byType[h.type] = (out.byType[h.type] || 0) + 1;
+    const s = out.sample[k] = out.sample[k] || [];
+    if (s.length < lim) s.push([h.no, wtS_(h.investor).slice(0, 50), wtS_(h.name).slice(0, 70), h.date, h.last, h.tries]);
+  });
+  return out;
+}
+
+/** ngày + giờ "dd/MM/yyyy HH:mm" ⇒ ms (giờ VN); không rõ giờ ⇒ cuối ngày */
+function wtauMs_(s) {
+  s = wtS_(s);
+  let m = /(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(s);
+  if (m) return new Date(m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) + 'T' + (m[4] ? ('0' + m[4]).slice(-2) + ':' + m[5] : '23:59') + ':00+07:00').getTime();
+  m = /(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2}))?/.exec(s);
+  if (m) return new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T' + (m[4] ? m[4] + ':' + m[5] : '23:59') + ':00+07:00').getTime();
+  return 0;
+}
+
+/** botTau {nos, q} ⇒ { stat: { IB…: {st, inv, name, prov, price, close, url, n, bids, npp, winner, win, kqd, lose, q} } } */
+function wtauStat_(p) {
+  const raw = Array.isArray(p.nos) ? p.nos : wtS_(p.nos).split(/[,;\s]+/);
+  const nos = raw.map(function (x) { return wtBare_(String(x || '').toUpperCase()); }).filter(function (b, i, a) { return /^IB\d{8,12}$/.test(b) && a.indexOf(b) === i; }).slice(0, WTSTA.MAX);
+  if (!nos.length) return { ok: true, v: WTSTA.VER, stat: {} };
+  const queue = wtS_(p.q) !== '0', c = CacheService.getScriptCache();
+  const ck = WTSTA.CK + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, nos.join(','))).slice(0, 22) + (queue ? '' : ':0');
+  if (wtS_(p.fresh) !== '1') { try { const s = c.get(ck); if (s) return Object.assign(JSON.parse(s), { cached: true }); } catch (e) {} }
+  const t0 = Date.now(), ss = wtBook_(), H = wtHits_(ss), data = wtLoad_(ss), want = {};
+  nos.forEach(function (b) { want[b] = 1; });
+  const hitsOf = {}; H.forEach(function (h) { const b = wtBare_(h.no); if (want[b]) (hitsOf[b] = hitsOf[b] || []).push(h); });
+  const rowOf = function (L) { const o = {}; (L || []).forEach(function (r) { const b = wtBare_(r.no); if (want[b] && !o[b]) o[b] = r; }); return o; };
+  const TB = rowOf(data.tbmt), KQ = rowOf(data.kqdt);
+  const now = Date.now(), stat = {}, kqNos = {};
+  let opened = 0;
+  nos.forEach(function (b) {
+    const hs = hitsOf[b] || [], I = Object.assign.apply(null, [{}].concat(hs.map(function (h) { return h.info || {}; })));
+    const F = I.fields || {}, KF = I.kqFields || {}, MF = I.moFields || {}, tb = TB[b] || {}, kq = KQ[b] || {};
+    const close = wtS_(F['Thời điểm đóng thầu'] || I.close || tb.open), closeMs = wtauMs_(close);
+    const winner = wtS_(KF['Nhà thầu trúng thầu'] || KF['Tên nhà thầu trúng thầu'] || I.winner || kq.winner);
+    const win = wtrNum_(KF['Giá trúng thầu'] || I.win || kq.win);
+    const kqd = wtS_(KF['Ngày phê duyệt'] || KF['Ngày đăng tải'] || kq.date);
+    const hasKq = !!(winner || win || KQ[b] || Object.keys(KF).length);
+    /* nhà thầu tham dự: Excel "Nhà thầu tham dự" của biên bản mở thầu (đệm 6 giờ khi có; ≤ BID_OPEN file / lượt) */
+    let bid = null;
+    const bk = WTSTA.CK_BID + b, bs = c.get(bk);
+    if (bs) bid = wtJson_(bs, null);
+    else if (closeMs && closeMs < now && opened < WTSTA.BID_OPEN && hs.some(function (h) { return (h.files || []).some(function (f) { return /nhà thầu tham dự/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }); })) {
+      opened++;
+      try { const r = wtrBidders_(hs); if (r && r.list && r.list.length) { bid = { list: r.list.slice(0, 40).map(function (x) { return [x.name.slice(0, 120), x.after || x.bid || 0, wtS_(x.lot).slice(0, 40)]; }), url: r.url || '' }; c.put(bk, JSON.stringify(bid), 21600); } } catch (e) {}
+    }
+    const nT = parseInt(String(MF['Tổng số nhà thầu tham dự'] || '').replace(/\D/g, ''), 10) || (bid ? bid.list.length : 0);
+    if (hasKq) kqNos[b] = 1;
+    const o = { st: hasKq ? 'kq' : (bid || nT) ? 'mo' : closeMs && closeMs < now ? 'closed' : (hs.length || TB[b]) ? 'tb' : 'none',
+      inv: wtS_(I.investor || (hs[0] || {}).investor || tb.inv || kq.inv).slice(0, 200), name: wtS_(I.bidName || tb.name || kq.name || (hs[0] || {}).name).slice(0, 300),
+      prov: wtS_(I.prov || tb.prov || kq.prov).slice(0, 60), price: wtrNum_(F['Giá gói thầu'] || I.price || tb.price || kq.price), close: close.slice(0, 20),
+      url: wtS_(I.url).slice(0, 300), form: wtS_(F['Hình thức lựa chọn nhà thầu'] || I.form || tb.form || kq.form).slice(0, 120), n: nT,
+      winner: winner.slice(0, 300), win: win, kqd: kqd.slice(0, 20), bids: [], npp: [], lose: 0 };
+    /* hạng giá trong từng phần (biên bản mở thầu) */
+    if (bid) {
+      const byLot = {}; bid.list.forEach(function (x) { (byLot[x[2] || '*'] = byLot[x[2] || '*'] || []).push(x); });
+      Object.keys(byLot).forEach(function (lot) {
+        const L = byLot[lot].slice().sort(function (a, c2) { return (a[1] || 9e15) - (c2[1] || 9e15); });
+        L.forEach(function (x, i) {
+          const npp = wtrNpp_(x[0]);
+          if (o.bids.length < 12) o.bids.push([x[0].slice(0, 80), x[1], lot === '*' ? '' : lot, x[1] ? i + 1 : 0, L.length]);
+          if (npp) o.npp.push({ npp: npp, lot: lot === '*' ? '' : lot, bid: x[1], rank: x[1] ? i + 1 : 0, of: L.length, res: '' });
+        });
+      });
+    }
+    o._hs = hs;
+    stat[b] = o;
+  });
+  /* kết quả từng nhà thầu (file tổng Danh sách nhà thầu): trúng / không trúng + lý do */
+  let L = {}; try { if (Object.keys(kqNos).length) L = wtrLose_(kqNos); } catch (e) {}
+  Object.keys(L).forEach(function (b) {
+    const o = stat[b]; if (!o) return;
+    const seen = {};
+    Object.keys(L[b]).forEach(function (lk) {
+      if (/^n:/.test(lk)) return;
+      L[b][lk].forEach(function (e) {
+        const k = lk + '|' + wtmK_(e[0]); if (seen[k]) return; seen[k] = 1; o.lose++;
+        const npp = wtrNpp_(e[0]); if (!npp) return;
+        const lot = lk === '*' ? '' : lk.toUpperCase();
+        const cur = o.npp.filter(function (x) { return x.npp === npp && (!x.lot || !lot || wtmK_(x.lot) === wtmK_(lot)); })[0];
+        const res = e[3] ? 'Win' : 'Fail', why = wtS_(e[2]).slice(0, 200);
+        if (cur) { cur.res = res; cur.why = why; if (!cur.lot) cur.lot = lot; }
+        else o.npp.push({ npp: npp, lot: lot, bid: e[1] || 0, rank: 0, of: 0, res: res, why: why });
+      });
+    });
+  });
+  /* gói kết quả: nhà thầu trúng là NPP của MMH mà danh sách chưa ghi ⇒ Win */
+  Object.keys(stat).forEach(function (b) {
+    const o = stat[b];
+    if (o.st === 'kq' && o.winner) {
+      const nw = wtrNpp_(o.winner);
+      if (nw && !o.npp.some(function (x) { return x.npp === nw && x.res === 'Win'; })) {
+        const cur = o.npp.filter(function (x) { return x.npp === nw && !x.res; })[0];
+        if (cur) cur.res = 'Win'; else o.npp.push({ npp: nw, lot: '', bid: o.win || 0, rank: 0, of: 0, res: 'Win', why: '' });
+      }
+    }
+  });
+  /* phần còn thiếu ⇒ đặt tải */
+  const queued = [];
+  if (queue) {
+    nos.forEach(function (b) {
+      const o = stat[b], hs = o._hs, hasF = function (re) { return hs.some(function (h) { return (h.files || []).some(function (f) { return re.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }); }); };
+      const miss = [];
+      if (!hs.length) miss.push('tbmt');
+      if (o.st === 'closed' && !hasF(/nhà thầu tham dự/i)) miss.push('mo');
+      if (o.st === 'closed' || o.st === 'mo') { const ms = wtauMs_(o.close); if (ms && now - ms > 3 * 864e5) miss.push('kq'); }
+      if (o.st === 'kq' && !o.lose && !hasF(/danh sách nhà thầu/i)) miss.push('nt');
+      if (o.st === 'kq' && !hasF(/danh sách hàng hóa/i)) miss.push('hh');
+      if (!miss.length) return;
+      try { const r = wtrPkgQueue_({ b: b, hs: hs, missing: miss, needKh: false, plan: '' }, { mail: '', pic: 'Theo dõi thầu' }); if (r && r.length) { o.q = miss.join(','); queued.push(b); } } catch (e) {}
+    });
+  }
+  Object.keys(stat).forEach(function (b) { delete stat[b]._hs; });
+  const res = { ok: true, v: WTSTA.VER, stat: stat, n: nos.length, queued: queued.length, opened: opened, ms: Date.now() - t0 };
+  try { const s = JSON.stringify(res); if (s.length < 95000) c.put(ck, s, WTSTA.TTL); } catch (e) {}
+  return res;
+}
