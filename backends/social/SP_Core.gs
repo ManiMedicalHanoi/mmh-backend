@@ -3,6 +3,8 @@
  * App: ManiMedicalHanoi/MMH-Social-Pulse · hồ sơ: docs/social-pulse/ (spec v0.3, plan v0.2, bộ test v0.1 đã khoá 03/12/2026).
  *
  * v0.1 · 05/12/2026 — mốc M1: lấy số liệu trang MANI + quảng cáo Meta vào Google Sheet "MMH Social Pulse" (SP_Meta.gs).
+ *        Dự án Apps Script chủ mmh.product (bản sao 05/12/2026; bản đầu do Gmail cá nhân làm chủ ⇒ Google không cho mmh.product deploy).
+ *        Khoá chẩn đoán = 8 ký tự cuối Script ID (T9mh4LBI).
  *
  * KHOÁ (chỉ ở Script Properties, KHÔNG bao giờ trả về app / ghi LOG / email):
  *   SP_META_USER_TOKEN  khoá người dùng dài hạn (Graph API Explorer ▸ Extend). Máy chủ tự đổi sang khoá từng trang (/me/accounts)
