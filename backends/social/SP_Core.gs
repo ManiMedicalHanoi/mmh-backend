@@ -8,6 +8,9 @@
  * v0.2 · 05/12/2026 — dữ liệu cho app (MMH-Social-Pulse): ảnh + video bài (full_picture, attachments), quảng cáo theo TỪNG BÀI
  *        (POSTS cột QC, việc postAds), nhóm bài tạm theo từ khoá (Sản phẩm / Sự kiện & đào tạo / Khác — spGroup_) trong spBoot.
  *        Claude gắn nhãn + bản tin sáng: mốc sau.
+ * v0.3 · 05/12/2026 — xem theo KHOẢNG THỜI GIAN bất kỳ (người dùng yêu cầu): spRun op=backfill&from=yyyy-MM-dd lấy bù dữ liệu cũ
+ *        (mặc định 01/09/2024, Meta giữ chỉ số trang ~2 năm; mốc lưu SP_FROM), spBoot {from, to} = bài trong khoảng + số liệu trang / quảng cáo
+ *        mọi ngày (app tự lọc, so kỳ trước), quảng cáo theo tuổi / tỉnh cộng theo tháng; spMedia {ids} = ảnh mới cho bài cũ (link ảnh Meta hết hạn).
  *
  * KHOÁ (chỉ ở Script Properties, KHÔNG bao giờ trả về app / ghi LOG / email):
  *   SP_META_USER_TOKEN  khoá người dùng dài hạn (Graph API Explorer ▸ Extend). Máy chủ tự đổi sang khoá từng trang (/me/accounts)
@@ -20,12 +23,13 @@
  *   spDiag {key | tk Admin, op: status|me|metrics}  — chẩn đoán, chỉ đọc (key = 8 ký tự cuối Script ID)
  *   spRun  {key | tk Admin, op: daily|hourly|continue|pages} — chạy ngay 1 lượt lấy số liệu
  *   spSetup {tk Admin, pages, ads, graphV, metaToken, claudeKey} — lưu cấu hình / khoá (POST)
- *   spBoot {tk} — dữ liệu mở app (đệm 10 phút)
+ *   spBoot {tk, from, to} — dữ liệu mở app (đệm 10 phút / khoảng)
+   spMedia {tk, ids} — ảnh / video mới của tối đa 50 bài (đệm 6 giờ)
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '0.2 · 05/12/2026',
+  VERSION: '0.3 · 05/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -82,12 +86,13 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot') {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia') {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
     const admin = byKey || (me && me.admin);
     if (action === 'spBoot') return spBoot_(me, p);
+    if (action === 'spMedia') return { ok: true, md: spMediaFresh_(spS_(p.ids).split(',').map(spS_).filter(function (x) { return /^\d+_\d+$/.test(x); }).slice(0, 50)) };
     if (action === 'spSetup') return me.admin ? spSetup_(me, p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được đổi cài đặt.' };
     if (action === 'spDiag') return admin ? spDiag_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được xem chẩn đoán.' };
     if (action === 'spRun') return admin ? spRunApi_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được chạy tay.' };
@@ -334,6 +339,22 @@ function spDiag_(p) {
 function spRunApi_(p) {
   const op = spS_(p.op) || 'daily';
   if (op === 'pages') return { ok: true, pages: spPageTokens_(true).list };
+  if (op === 'backfill') {
+    // lấy bù từ mốc `from` (mặc định 01/09/2024 = đầu FY66); Meta giữ chỉ số trang ~2 năm, quảng cáo ~37 tháng
+    let from = spS_(p.from) || '2024-09-01';
+    if (!/^\d{4}-\d\d-\d\d$/.test(from)) return { ok: false, error: 'from phải dạng yyyy-MM-dd' };
+    const min = spDayAdd_(spToday_(), -730);
+    if (from < min) from = min;
+    if (from >= spDayAdd_(spToday_(), -SPM.POST_DAYS)) return { ok: true, note: 'Mốc nằm trong 90 ngày gần nhất, lượt sáng đã lấy.' };
+    const q = spQGet_() || { kind: 'daily', at: spNow_(), tasks: [] };
+    const add = spBackfillTasks_(from);
+    q.tasks = q.tasks.concat(add);
+    spQSet_(q);
+    const old = spS_(spProps_().getProperty('SP_FROM'));
+    if (!old || from < old) spProps_().setProperty('SP_FROM', from);
+    const r = spRun_('continue', {});
+    return { ok: true, from: from, tasks: add.length, run: r.summary || r };
+  }
   if (op === 'reset') { spQSet_(null); spProps_().deleteProperty('SP_BAD_METRICS'); return { ok: true, reset: true }; }
   return spRun_(op === 'continue' ? 'continue' : op === 'hourly' ? 'hourly' : 'daily', { force: true });
 }
@@ -345,15 +366,19 @@ function spJson_(s, dflt) { try { return s ? JSON.parse(s) : dflt; } catch (e) {
 // DỮ LIỆU MỞ APP (bản đầu — app M3 sẽ dùng)
 // =====================================================================================
 function spBoot_(me, p) {
-  const c = CacheService.getScriptCache(), key = 'spboot_v2';
+  // v0.3: bài đăng theo khoảng [from, to] app chọn (mặc định 90 ngày); số liệu trang / quảng cáo trả MỌI ngày đã có (gọn) để app tự lọc + so kỳ trước
+  const today = spToday_(), re = /^\d{4}-\d\d-\d\d$/;
+  let from = re.test(spS_(p.from)) ? spS_(p.from) : spDayAdd_(today, -90);
+  let to = re.test(spS_(p.to)) ? spS_(p.to) : today;
+  if (to < from) { const t = to; to = from; from = t; }
+  const key = 'spboot_v3_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN'));
   if (spS_(p.fresh) !== '1') { try { const hit = spBigGet_(key); if (hit) return JSON.parse(hit); } catch (e) {} }
-  const from = spDayAdd_(spToday_(), -90);
   const cfg = spCfg_();
-  const page = spRead_('PAGE_DAILY').filter(function (r) { return spDay_(r[1]) >= from; })
+  const page = spRead_('PAGE_DAILY')
     .map(function (r) { return [spDay_(r[1]), spS_(r[2]), spNum_(r[4]), spNum_(r[5]), spNum_(r[6]), spNum_(r[7]), spNum_(r[8]), spNum_(r[9])]; });
   const cm = {};
   spRead_('COMMENTS_STATS').forEach(function (r) { cm[spS_(r[0])] = [spNum_(r[2]), spNum_(r[3]), spNum_(r[4]), spNum_(r[5])]; });
-  const posts = spRead_('POSTS').filter(function (r) { return spDay_(r[3]) >= from; })
+  const posts = spRead_('POSTS').filter(function (r) { const d = spDay_(r[3]); return d >= from && d <= to; })
     .map(function (r) {
       const m = spS_(r[5]), md = spJson_(spS_(r[18]), {}) || {};
       return { id: spS_(r[0]), pg: spS_(r[1]), d: spS_(r[3] instanceof Date ? Utilities.formatDate(r[3], SP.TZ, 'yyyy-MM-dd HH:mm') : r[3]), t: spS_(r[4]),
@@ -362,20 +387,22 @@ function spBoot_(me, p) {
         md: { p: md.p || '', t: md.t || '', v: md.v || '', im: md.im || [] },
         ad: spS_(r[19]) === '' ? null : { sp: spNum_(r[19]), re: spNum_(r[20]), im: spNum_(r[21]), cl: spNum_(r[22]), n: spNum_(r[23]), c: spS_(r[24]) } };
     });
-  const ads = spRead_('ADS').filter(function (r) { return spDay_(r[1]) >= from; })
+  const ads = spRead_('ADS')
     .map(function (r) { return [spDay_(r[1]), spS_(r[2]), spS_(r[3]), spS_(r[4]), spNum_(r[5]), spS_(r[6]), spNum_(r[7]), spNum_(r[8]), spNum_(r[9]), spNum_(r[10]), spNum_(r[13]), spS_(r[14]), spS_(r[16])]; });
-  // quảng cáo theo tuổi · giới / tỉnh: cộng 90 ngày (app vẽ biểu đồ)
+  // quảng cáo theo tuổi · giới / tỉnh: cộng THEO THÁNG (app cộng các tháng trong khoảng chọn): [yyyy-MM, nhóm, giá trị, chi phí, tiếp cận, hiển thị, nhấp, kết quả]
   const br = {};
   spRead_('ADS_BREAKDOWN').forEach(function (r) {
-    if (spDay_(r[1]) < from) return;
-    const k = spS_(r[5]) + '|' + spS_(r[6]);
-    const g = br[k] || (br[k] = [spS_(r[5]), spS_(r[6]), 0, 0, 0, 0, 0]);
-    g[2] += Number(r[7]) || 0; g[3] += Number(r[8]) || 0; g[4] += Number(r[9]) || 0; g[5] += Number(r[10]) || 0; g[6] += Number(r[11]) || 0;
+    const ym = spDay_(r[1]).slice(0, 7);
+    if (!ym) return;
+    const k = ym + '|' + spS_(r[5]) + '|' + spS_(r[6]);
+    const g = br[k] || (br[k] = [ym, spS_(r[5]), spS_(r[6]), 0, 0, 0, 0, 0]);
+    g[3] += Number(r[7]) || 0; g[4] += Number(r[8]) || 0; g[5] += Number(r[9]) || 0; g[6] += Number(r[10]) || 0; g[7] += Number(r[11]) || 0;
   });
   const fol = {};
   spRead_('PAGE_DAILY').forEach(function (r) { const n = Number(r[4]); if (n) fol[spS_(r[2])] = n; });
   const last = spJson_(spProps_().getProperty('SP_LAST'), null);
-  const out = { ok: true, v: SP.VERSION, at: spNow_(), pages: cfg.pages, fol: fol, page: page, posts: posts, ads: ads,
+  const min = page.reduce(function (m, r) { return r[0] && (!m || r[0] < m) ? r[0] : m; }, '');
+  const out = { ok: true, v: SP.VERSION, at: spNow_(), from: from, to: to, min: min, pages: cfg.pages, fol: fol, page: page, posts: posts, ads: ads,
     br: Object.keys(br).map(function (k) { return br[k]; }), admin: !!me.admin,
     warn: last && last.errors && last.errors.length ? last.errors.map(function (e) { return spRedact_(e); }).slice(0, 5) : [] };
   try { spBigPut_(key, JSON.stringify(out), SP.BOOT_TTL); } catch (e) {}

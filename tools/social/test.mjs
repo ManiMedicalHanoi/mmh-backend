@@ -148,6 +148,7 @@ function makeMeta(state) {
       if (metrics.includes('post_impressions')) return { error: { code: 100, message: '(#100) invalid metric' } };
       return { data: metrics.map((name) => ({ name, period: 'lifetime', values: [{ value: state.postView || 100 }] })) };
     }
+    if (p === '' && q.ids) { const o = {}; q.ids.split(',').forEach((id) => { const x = (state.posts || []).find((y) => y.obj.id === id); if (x) o[id] = { id, full_picture: 'https://scontent/new_' + id + '.jpg', attachments: x.obj.attachments }; }); return o; }
     if ((m = /^(\d+_\d+)\/comments$/.exec(p))) { state.commentQ = q; return { data: state.comments || [] }; }
     if ((m = /^act_(\d+)\/ads$/.exec(p))) return { data: (state.adMap || []).filter((a) => a.acct === m[1]).map((a) => ({ id: a.ad, campaign: { name: 'CD ' + a.ad }, creative: { effective_object_story_id: a.post } })) };
     if ((m = /^act_(\d+)\/insights$/.exec(p)) && q.level === 'ad') return { data: (state.adMap || []).filter((a) => a.acct === m[1]).map((a) => ({ ad_id: a.ad, campaign_name: 'CD ' + a.ad, spend: '50000', reach: '700', impressions: '900', clicks: '12', actions: [{ action_type: 'link_click', value: '12' }] })) };
@@ -342,6 +343,32 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const b = env.call({ action: 'spBoot', tk: STAFF_TK, fresh: '1' });
   const bp = b.posts.find((x) => x.id === PG + '_1');
   check('S-20d spBoot: nhóm bài, ảnh, quảng cáo, khoá không lộ', b.ok && bp.g === 'ev' && bp.md.v === 'V1' && bp.ad.sp === 100000 && b.posts.find((x) => x.id === PG + '_2').g === 'sp' && !JSON.stringify(b).includes('EAA'), JSON.stringify(bp));
+}
+
+/* ---------------- S-21: xem theo khoảng thời gian (v0.3) ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const mk = (i, daysAgo, msg) => ({ page: PG, obj: { id: PG + '_' + i, created_time: new Date(now - daysAgo * 86400000).toISOString(), message: msg, permalink_url: 'https://fb.com/' + i,
+    full_picture: 'https://scontent/p' + i + '.jpg', attachments: { data: [{ media_type: 'photo' }] }, comments: { summary: { total_count: 0 } } } });
+  const state = { posts: [mk(1, 2, 'Bài mới'), mk(2, 200, 'Bài cũ hội thảo'), mk(3, 400, 'Bài rất cũ')],
+    ads: [{ acct: '815578757969266', obj: { date_start: day(-300), campaign_id: 'C9', campaign_name: 'Cũ', spend: '10000', reach: '100', impressions: '200', clicks: '3' } }] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('daily', {});
+  const before = rows(env, 'PAGE_DAILY').length;
+  const r = env.call({ action: 'spRun', key: KEY, op: 'backfill', from: day(-500) });
+  let guard = 0; while (env.ctx.spQGet_() && guard++ < 30) env.ctx.spRun_('continue', {});
+  const pd = rows(env, 'PAGE_DAILY'), minDay = pd.map((x) => String(x[1])).sort()[0];
+  check('S-21a lấy bù: chỉ số trang lùi tới mốc, mốc lưu SP_FROM', r.ok && r.tasks > 0 && pd.length > before + 300 && minDay <= day(-499) && env.props.get('SP_FROM') === day(-500), JSON.stringify(r).slice(0, 300) + ' min=' + minDay + ' n=' + pd.length);
+  check('S-21b lấy bù: bài cũ + quảng cáo cũ vào Sheet', rows(env, 'POSTS').length === 3 && rows(env, 'ADS').some((x) => x[3] === 'C9'), rows(env, 'POSTS').length);
+  const b = env.call({ action: 'spBoot', tk: STAFF_TK, from: day(-250), to: day(-150) });
+  check('S-21c spBoot theo khoảng: chỉ bài trong khoảng, số liệu trang đủ mọi ngày, min', b.ok && b.posts.length === 1 && b.posts[0].id === PG + '_2' && b.page.length === pd.length && b.min === minDay && b.from === day(-250), JSON.stringify({ n: b.posts.length, from: b.from, min: b.min }));
+  const b2 = env.call({ action: 'spBoot', tk: STAFF_TK });
+  check('S-21d spBoot mặc định 90 ngày', b2.posts.length === 1 && b2.posts[0].id === PG + '_1');
+  const md = env.call({ action: 'spMedia', tk: STAFF_TK, ids: PG + '_3,' + PG + '_2,abc' });
+  check('S-21e spMedia: ảnh mới cho bài cũ, bỏ id lạ, khoá không lộ', md.ok && md.md[PG + '_3'] && /new_/.test(md.md[PG + '_3'].p) && !md.md.abc && !JSON.stringify(md).includes('EAA'), JSON.stringify(md));
+  const bad = env.call({ action: 'spRun', tk: STAFF_TK, op: 'backfill' });
+  check('S-21f lấy bù chỉ Admin / khoá', !bad.ok && bad.code === 'ADMIN', JSON.stringify(bad));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
