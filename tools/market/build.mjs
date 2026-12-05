@@ -708,7 +708,84 @@ for (const r of FROWS) {
 log('Tự theo dõi (hợp đồng hết hạn ≤ 3 tháng):', AUTO.length, 'dòng ·', new Set(AUTO.map(x => x.inv)).size, 'chủ đầu tư');
 if (MODE !== 'run') AUTO.slice(0, 40).forEach(x => log('  ·', x.pic, '|', x.inv, '|', x.prov, '|', x.grp, '|', x.end, '|', x.st));
 
-const SUMMARY = { brandSrc: globalThis.BRAND_SRC, today: TODAY, items: T.items.rows.length, fac: T.fac.rows.length, ids: T.ids.rows.length, ov: T.ov.rows, drop: DROPN, st: FROWS.reduce((m, r) => (m[r.st] = (m[r.st] || 0) + 1, m), {}),
+/* ══════════ 9. DOANH SỐ 4 TẦNG + THỊ TRƯỜNG CÒN LẠI (05/12/2026, người dùng: email tổng hợp + Tender Map luôn có 1 thanh ngang:
+   chắc chắn · đang dự thầu · kỳ vọng Sales · chưa cập nhật · thị trường còn lại; Sales tuần này cập nhật bao nhiêu kỳ vọng, sản phẩm gì, SL bao nhiêu)
+   USD, tỷ giá cố định 26.000. Toàn bộ thanh = dung lượng thị trường 1 năm (nhu cầu / năm × giá MANI → NPP theo nhóm) ở mọi bệnh viện của địa bàn;
+   phần còn lại = dung lượng − 4 tầng (không âm). Ngoại khoa & Nhãn khoa: 4 tầng theo Follow up by Account (CRM Surgical ▸ fuRevSum, cùng luật Tender Map);
+   Nha khoa: chắc chắn = Thông tin thầu MANI ① (hàng MANI / NPP của MMH trúng, phần rơi vào FY), đang dự = ② Pending, kỳ vọng = cơ hội Sales đang mở (CRM Dental ▸ fuRevSum). ══════════ */
+const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), fy: 'FY' + FY_NOW, rate: RATE, cur: 'USD', lines: {} };
+{
+  const FA2G = { dao: 'MK-DAO', chi: 'MK-CHI', ghim: 'NG-MANIPLER', hook: 'MK-MOC-BE', forcep: 'MK-KEP' };
+  const DM2G = { diaburs: 'NK-MUI-KHOAN', carbide: 'NK-MUI-KHOAN', handfile: 'NK-TRAM-TAY', jizai: 'NK-TRAM-MAY', rotary: 'NK-TRAM-MAY', suture: 'NK-CHI', composite: 'NK-COMPOSITE', bond: 'NK-KEO-DAN', bleach: 'NK-TAY-TRANG' };
+  const TIERS = ['won', 'bid', 'exp', 'no'];
+  const blank = () => ({ won: 0, nw: 0, bid: 0, exp: 0, no: 0, mkt: 0, rest: 0, g: {} });
+  const L = { surg: { tot: blank(), pics: {}, week: { n: 0, exp: 0, q: {}, nHosp: 0 }, weekPics: {} }, dent: { tot: blank(), pics: {}, week: { n: 0, exp: 0, q: {}, nHosp: 0 }, weekPics: {} } };
+  const lineOf = g => isNK(g) ? 'dent' : 'surg';
+  const addT = (ln, pic, g, f, v) => { if (!v) return; for (const o of [L[ln].tot, (L[ln].pics[pic || '—'] = L[ln].pics[pic || '—'] || blank())]) { o[f] += v; const x = o.g[g] = o.g[g] || { won: 0, bid: 0, exp: 0, no: 0, mkt: 0 }; if (f in x) x[f] += v; } };
+  const FY0 = mi((FY_NOW + 1958) + '-09-01'), FY1 = FY0 + 11;
+  const fyShare = (a, dur) => { if (!dur || dur <= 0) dur = 12; const b = a + dur - 1, o = Math.max(0, Math.min(b, FY1) - Math.max(a, FY0) + 1); return o / dur; };
+  /* dung lượng thị trường / năm theo bệnh viện × nhóm SP (kho) */
+  for (const r of FROWS) { const [pr] = priceOf(r.g, '', ''); if (!pr || !r.need) continue; addT(lineOf(r.g), r.pic, r.g, 'mkt', r.need * pr / RATE); }
+  /* Ngoại khoa & Nhãn khoa: Follow up by Account (VND ⇒ USD) */
+  try {
+    const fa = await get('crm-surgical', { action: 'fuRevSum', key: SK('crm-surgical') });
+    if (fa && fa.ok) {
+      const put = (pic, o) => { for (const [k, x] of Object.entries(o.k || {})) for (const f of TIERS) addT('surg', pic, FA2G[k] || 'MK-DAO', f, (x[f] || 0) / RATE);
+        const t = pic === '—' ? L.surg.tot : L.surg.pics[pic]; if (t) t.nw += (o.nw || 0) / RATE; };
+      for (const [pic, o] of Object.entries(fa.pics || {})) put(pic, o);
+      L.surg.tot.nw = (fa.all.nw || 0) / RATE;
+      const wk = fa.all.week || {}; L.surg.week = { n: wk.n || 0, exp: (wk.exp || 0) / RATE, nHosp: wk.nHosp || 0, q: Object.fromEntries(Object.entries(wk.q || {}).map(([k, v]) => [FA2G[k] || k, v])) };
+      for (const [pic, o] of Object.entries(fa.pics || {})) { const w = o.week || {}; if (w.n) L.surg.weekPics[pic] = { n: w.n, exp: (w.exp || 0) / RATE, nHosp: w.nHosp || 0, q: Object.fromEntries(Object.entries(w.q || {}).map(([k, v]) => [FA2G[k] || k, v])) }; }
+      log('Doanh số Ngoại & Nhãn khoa (Follow up by Account):', fa.n, 'dòng');
+    } else log('fuRevSum Surgical lỗi', fa && fa.error);
+  } catch (e) { log('fuRevSum Surgical lỗi', e.message); }
+  /* Nha khoa: Thông tin thầu MANI ① trúng (phần FY) + ② đang dự */
+  try {
+    const W1 = rowsOf(await pages(off => post({ action: 'botMarket', op: 'bk', tab: 'win', off, n: 5000 })));
+    const num = v => +String(v == null ? '' : v).replace(/[^\d.\-]/g, '') || 0, day = v => { const m = /(\d{4})-(\d\d)-(\d\d)/.exec(String(v || '')) || /(\d\d)\/(\d\d)\/(\d{4})/.exec(String(v || '')); return !m ? '' : m[1].length === 4 ? m[0] : m[3] + '-' + m[2] + '-' + m[1]; };
+    for (const r of W1) {
+      if (!/Nha khoa/.test(r['Chuyên khoa'] || '')) continue;
+      const g = grpOfTag(r['Nhóm sản phẩm MMH']) || ''; if (!g) continue;
+      const usdV = num(r['Doanh số MMH ước tính (USD)']); if (!usdV) continue;
+      const a0 = day(r['Ngày phê duyệt kết quả']), e0 = day(r['Hiệu lực HĐ đến (ước tính)']); if (!a0) continue;
+      const a = mi(a0) + 1, dur = e0 ? Math.max(1, mi(e0) - a + 1) : 12, sh = fyShare(a, dur);
+      if (!sh) continue;
+      addT('dent', r['PIC phụ trách'] || picOf(r['Tỉnh thành'], '', g), g, 'won', usdV * sh);
+      if (a >= FY0) { L.dent.tot.nw += usdV * sh; const pp = L.dent.pics[r['PIC phụ trách'] || picOf(r['Tỉnh thành'], '', g)]; if (pp) pp.nw += usdV * sh; }
+    }
+    const seen = new Set(), start = mi(TODAY) + 1;
+    for (const r of NPPBK) {
+      if (!/Nha khoa/.test(r['Chuyên khoa'] || '') || !/^pending/i.test(String(r['Kết quả'] || ''))) continue;
+      const k = String(r['Số TBMT']) + '|' + String(r['Mã phần/lô']) + '|' + String(r['NPP của MMH']); if (seen.has(k)) continue; seen.add(k);
+      const g = grpOfTag(r['Nhóm sản phẩm MMH']) || 'NK-MUI-KHOAN', v = num(r['Doanh số MMH nếu NPP trúng (USD, ước tính)']);
+      addT('dent', r['PIC phụ trách'] || picOf(r['Tỉnh thành'], '', g), g, 'bid', v * fyShare(start, 12));
+    }
+  } catch (e) { log('Doanh số Nha khoa (Thông tin thầu MANI) lỗi', e.message); }
+  /* Nha khoa: kỳ vọng = cơ hội Sales đang mở (giá trị Sales nhập; chỉ SL theo nhóm ⇒ SL × giá TB MMH → NPP của nhóm) */
+  try {
+    const dm = await get('crm-dental', { action: 'fuRevSum', key: SK('crm-dental') });
+    if (dm && dm.ok) {
+      const hosp = new Set(), hw = {};
+      for (const [id, pic, stage, usdV, at, lines, week, acc] of dm.rows) {
+        if (stage === 5) continue;   // đang dự thầu đã tính ở tầng "đang dự" (Thông tin thầu MANI ②)
+        const parts = (lines || []).map(([k, q]) => { const g = DM2G[k] || 'NK-MUI-KHOAN', [pr] = priceOf(g, '', ''); return [g, q, q * pr / RATE]; });
+        const sumL = parts.reduce((a, x) => a + x[2], 0), scale = usdV > 0 && sumL > 0 ? usdV / sumL : 1;
+        if (usdV > 0 && !parts.length) addT('dent', pic, 'NK-MUI-KHOAN', 'exp', usdV); else for (const [g, , v] of parts) addT('dent', pic, g, 'exp', v * scale);
+        if (week) { const w = L.dent.week, v = usdV > 0 ? usdV : sumL; w.n++; w.exp += v; hosp.add(acc); const wp = L.dent.weekPics[pic] = L.dent.weekPics[pic] || { n: 0, exp: 0, q: {}, nHosp: 0 }; wp.n++; wp.exp += v; (hw[pic] = hw[pic] || new Set()).add(acc);
+          for (const [g, q] of parts) { w.q[g] = (w.q[g] || 0) + q; wp.q[g] = (wp.q[g] || 0) + q; } }
+      }
+      L.dent.week.nHosp = hosp.size; for (const [pic, s0] of Object.entries(hw)) L.dent.weekPics[pic].nHosp = s0.size;
+      log('Cơ hội Nha khoa đang mở:', dm.rows.length);
+    } else log('fuRevSum Dental lỗi', dm && dm.error);
+  } catch (e) { log('fuRevSum Dental lỗi', e.message); }
+  const fin = o => { for (const f of ['won', 'nw', 'bid', 'exp', 'no', 'mkt']) o[f] = Math.round(o[f]); o.rest = Math.max(0, o.mkt - o.won - o.bid - o.exp - o.no);
+    for (const x of Object.values(o.g)) { for (const f of Object.keys(x)) x[f] = Math.round(x[f]); x.rest = Math.max(0, x.mkt - x.won - x.bid - x.exp - x.no); } return o; };
+  for (const ln of ['surg', 'dent']) { fin(L[ln].tot); Object.values(L[ln].pics).forEach(fin); L[ln].week.exp = Math.round(L[ln].week.exp); Object.values(L[ln].weekPics).forEach(w => { w.exp = Math.round(w.exp); });
+    L[ln].gname = Object.fromEntries(Object.keys(GRP).filter(g => lineOf(g) === ln).map(g => [g, GRP[g]])); L[ln].unit = Object.fromEntries(Object.keys(GRP).filter(g => lineOf(g) === ln).map(g => [g, UNITOF(g)])); }
+  REVSUM.lines = L;
+  log('Doanh số 4 tầng (USD):', JSON.stringify({ surg: L.surg.tot, dent: L.dent.tot }).slice(0, 600));
+}
+const SUMMARY = { revsum: REVSUM, brandSrc: globalThis.BRAND_SRC, today: TODAY, items: T.items.rows.length, fac: T.fac.rows.length, ids: T.ids.rows.length, ov: T.ov.rows, drop: DROPN, st: FROWS.reduce((m, r) => (m[r.st] = (m[r.st] || 0) + 1, m), {}),
   pr: FROWS.reduce((m, r) => (m[r.pr] = (m[r.pr] || 0) + 1, m), {}), durKnown: Object.values(PK).filter(p => p.dur).length, pk: Object.keys(PK).length, noId: Object.values(PK).filter(p => p.id.startsWith('tên:')).length,
   multiName: T.ids.rows.filter(r => r[3] > 1).length, src: Object.fromEntries(Object.entries(srcCount).map(([k, v]) => [k, [v.n, v.pk.size]])), plan: plan.length, notes: NOTE.length, auto: AUTO.length,
   nppCheck: T.npp.rows.reduce((m, r) => { const k = r[12].split(/[(:]/)[0].trim(); m[k] = (m[k] || 0) + 1; return m; }, {}),
@@ -741,6 +818,7 @@ if (MODE === 'run') {
       if (last) log('ghi', tab, r.rows, 'dòng', r.url);
     }
   }
+  { const r = await post({ action: 'botMarket', op: 'revput', data: REVSUM }); log('Doanh số 4 tầng ⇒ máy chủ:', r.ok ? r.n + ' mảnh' : 'lỗi ' + r.error); }
   { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? r.url : 'lỗi ' + r.error); }   // tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (NOTE.length) { const r = await post({ action: 'botMarket', op: 'notify', items: NOTE.slice(0, 150) }); log('báo trước / đổi nhóm ⇒ RH_Notify:', r.sent, r.error || ''); }
   for (let t = 0; t < 3; t++) {   // tự theo dõi: dùng chung khoá ghi với các luồng tải ⇒ bận thì thử lại

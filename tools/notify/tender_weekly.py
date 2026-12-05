@@ -18,7 +18,8 @@ try:
 except Exception as _e:
     NR = None; print('Không nạp được npp_report (giá MANI → NPP):', _e)
 RATE = 26000
-import mailkit as K  # noqa: E402  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
+import mailkit as K  # noqa: E402
+import revsum as RS  # noqa: E402  05/12/2026: thanh doanh số + gói theo giai đoạn đầu email  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 B = json.load(open(ROOT / 'backends.json', encoding='utf-8'))
 URL = B['tender-info']['url']
@@ -307,7 +308,7 @@ def part_section(rows, n):
     return out
 
 
-def build(d, PEND=None):
+def build(d, PEND=None, SUM=None):
     """04/12/2026 (người dùng): tổng hợp THEO BƯỚC, giảm dần — ① đã đóng thầu (NPP của MMH dự ⇒ nhà thầu + đánh giá sơ bộ cơ hội: giá, cấu hình)
     ② đã ra hồ sơ mời thầu (NPP của MMH dự hay chưa, cấu hình mở / đóng) ③ đã ra kế hoạch LCNT (sản phẩm dao / chỉ…). Ngắn gọn; danh sách đầy đủ ở Excel."""
     PEND = PEND or {}
@@ -330,6 +331,12 @@ def build(d, PEND=None):
                 f'(<b>{len(d.get("part") or [])}</b> gói), sau đó là các gói có sản phẩm MANI theo từng bước:')]
     n = 0
     PR = [r for r in part_rows(d, PEND) if r['items']]
+    # 05/12/2026 (người dùng): đầu email luôn có phần số — thanh doanh số (chắc chắn · đang dự · kỳ vọng · thị trường còn lại),
+    # gói theo giai đoạn, Sales tuần này cập nhật kỳ vọng, gói NPP đang dự + khả năng cao
+    for line, gname in (('surg', 'Nhãn khoa & Ngoại khoa'), ('dent', 'Nha khoa')):
+        L = [r for r in PR if r['grp'] == gname]
+        blk = RS.block((SUM or {}).get(line), n + 1, pend=(len(L), sum(1 for r in L if r['tone'] == 'ok'), sum(r['mmh'] for r in L)))
+        if blk: n += 1; rows += blk
     if PR:
         n += 1
         rows += part_section(PR, n)
@@ -424,7 +431,9 @@ def main():
     print('Gói NPP của MMH đang dự (file NPP):', len(PEND), '· đang dự (gộp):', len(d.get('part') or []), '· đóng thầu trong tuần:', len(d.get('mo') or []))
     if not d['pkgs'] and not d.get('mo') and not d.get('part'):
         print('Không có gói nào trong tuần — không gửi.'); return 0
-    subj, body = build(d, PEND)
+    SUM = {l: RS.fetch(post, l) for l in ('surg', 'dent')}
+    print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
+    subj, body = build(d, PEND, SUM)
     if build.empty:
         print('Không còn gói nào đã đọc được dữ liệu — không gửi.'); return 0
     (OUT / 'weekly.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')

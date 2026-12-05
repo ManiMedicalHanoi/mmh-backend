@@ -119,6 +119,7 @@ function fuRoute_(action, p){
     if(action === 'fuFcDel') return faDel_(p);
     if(action === 'fuFcSync') return faSyncApi_(p);
     if(action === 'fuFcDiag') return faDiag_(p);
+    if(action === 'fuRevSum') return faRevSum_(p);                  /* MMH_FcRevSum.gs — 4 tầng doanh số cho email / Tender Map (chỉ đọc) */
     if(action === 'fuNews') return fuNews_(p);                    /* MMH_FcNews.gs — gói thầu mới / có kết quả (mục Mới cập nhật) */
     if(action === 'fuRecent') return fuRecent_(p);               /* MMH_FcRecent.gs — cập nhật gần đây (chỉ đọc, khoá file / Admin) */
     if(action === 'fuCrm') return fuCrm_(p);

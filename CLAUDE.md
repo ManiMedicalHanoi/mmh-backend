@@ -1224,3 +1224,11 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   đã đóng thầu chỉ gói có bảng nhà thầu (biên bản / Excel), NPP đang dự chỉ gói có mặt hàng (file NPP / biên bản); BỎ danh sách "gói vật tư KH MANI chưa đọc HSMT" (cả sheet Excel); lọc xong không còn gói ⇒ không gửi.
   Email sáng (`MMH_WatchDay.gs` v1.1): kết quả chỉ khi đã có Danh sách hàng hóa. "Gửi email ngay" (`MMH_WatchNow.gs` v1.1): chỉ gói có hồ sơ đọc được có sản phẩm MMH. Kho thị trường: không báo đổi nhóm "có gói mời thầu" (chưa đọc HSMT).
   Thư mở thầu NPP vẫn cần biên bản + bảng nhà thầu như cũ. **Email thầu mới: không đưa gói chưa đọc được hồ sơ vào nội dung.**
+- **05/12/2026 — PHẦN SỐ DOANH SỐ + GÓI THẦU THEO GIAI ĐOẠN ở mọi email tổng hợp thầu + Tender Map (người dùng yêu cầu)**: 4 tầng doanh số MMH (USD, 26.000) so với dung lượng thị trường 1 năm:
+  **Chắc chắn** (hàng MANI / NPP của MMH đã trúng, phát sinh trong FY) · **Đang dự thầu** (nếu trúng) · **Kỳ vọng** (Sales đã cập nhật) · **Chưa cập nhật** (HĐ hết hạn trong FY, Sales chưa cập nhật) · **Thị trường còn lại**
+  = dung lượng (nhu cầu / năm × giá MANI → NPP, mọi bệnh viện × nhóm SP: Ngoại & Nhãn khoa = dao · chỉ · ghim da · kìm vi phẫu · móc mở vùng bè; Nha khoa theo nhóm) − 4 tầng trên. Tính trong bộ dựng kho thị trường
+  (`tools/market/build.mjs` mục 9, 6 lượt / ngày): Ngoại & Nhãn khoa = crm-surgical `fuRevSum` (`MMH_FcRevSum.gs`, Follow up by Account, cùng luật Tender Map FA.split); Nha khoa = Thông tin thầu MANI ① (chắc chắn) + file NPP Pending (đang dự)
+  + crm-dental `fuRevSum` (`MMH_DentMap.gs`, cơ hội đang mở, kỳ vọng) ⇒ `botMarket op=revput` ⇒ Script Property `WTS_REV_*` (tender-info `MMH_WatchSum.gs`). Gói theo giai đoạn (`wtsStages_`, từ 01/09, CHỈ gói đọc được hồ sơ có SP MMH):
+  kế hoạch · mời thầu · mở thầu chờ KQ · có kết quả (MANI / NPP trúng · NPP trượt · hãng khác) + danh sách ≤ 80 gói / giai đoạn. Lệnh: `wSum {tk, line: surg|dent}` (app) · `botSum` (khoá bot).
+  Email: `tools/notify/revsum.py` ▸ `RS.block` = thanh ngang 700 px nhiều màu + chú thích + bảng theo nhóm SP + số gói theo giai đoạn + gói NPP đang dự / khả năng cao + "tuần này Sales cập nhật kỳ vọng bao nhiêu, SP gì, SL"
+  — email tuần (`tender_weekly.py`, cả 2 chuyên khoa) + email sáng theo PIC (`digest_v2.py`, `pics[PIC]`, chỉ khi PIC có trong số liệu). Email tổng hợp mới ⇒ thêm `RS.block`.

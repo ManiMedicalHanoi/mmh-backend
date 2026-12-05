@@ -321,6 +321,11 @@ def main_v2():
     if MODE in ('pend', 'pendry'):
         return send_pend(D, L, now)
     notes = {str(p.get('pic') or '').lower(): p for p in (L.get('people') or [])}
+    SUM = {}
+    for line in ('surg', 'dent'):
+        try:
+            r = ti_post({'action': 'botSum', 'line': line}); SUM[line] = r if r.get('ok') else None
+        except Exception as e: print('botSum lỗi', line, e); SUM[line] = None
     mails, jobs = [], []
     for P in D.get('people') or []:
         nt = notes.get(P['pic'].lower()) or {}
@@ -328,7 +333,7 @@ def main_v2():
         if not (P.get('kq') or P.get('kh') or P.get('tb') or P.get('pend') or other): continue
         # 04/12/2026 (người dùng: "không có gói nào thì đừng gửi như ngày thứ Hai"): chỉ còn danh sách gói NPP đang dự (không có tin mới) ⇒ không gửi, kể cả thứ Hai
         if not (P.get('kq') or P.get('kh') or P.get('tb') or other) and MODE == 'live': continue
-        subj, body, text, n = V2.build(P, other, day, D.get('from'), D.get('to'))
+        subj, body, text, n = V2.build(P, other, day, D.get('from'), D.get('to'), SUM)
         jobs.append((P, nt, subj, body, text))
     OUT.mkdir(exist_ok=True)
     for P, nt, subj, body, text in jobs:
