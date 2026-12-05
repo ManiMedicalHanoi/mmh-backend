@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchPipe.gs v1.0 (04/12/2026, người dùng: "tìm 1 bệnh viện phải ra tất cả: tiềm năng, đang cung cấp, gói thầu đang diễn ra theo từng bước,
+   MMH_WatchPipe.gs v1.1 (05/12/2026: docs có phần s + trang gói pg) · v1.0 (04/12/2026, người dùng: "tìm 1 bệnh viện phải ra tất cả: tiềm năng, đang cung cấp, gói thầu đang diễn ra theo từng bước,
    lịch sử trúng thầu") — TIẾN ĐỘ TỪNG GÓI THẦU của 1 chủ đầu tư cho Tender Map (chi tiết cơ sở, mọi chế độ).
    Mỗi gói 1 thẻ đi qua 4 bước, thông tin bước sau cộng dồn lên bước trước:
      ① Kế hoạch LCNT  ⇒ số KHLCNT, ngày, giá; mặt hàng đọc được trong QĐ phê duyệt KHLCNT (nếu đã đọc)
@@ -10,7 +10,7 @@
    Không mở file Sheet khi trúng đệm: chỉ mục HSMT (wtpi_doc, 15 phút, xoá khi botText ghi đánh giá) · đệm wFac theo chủ đầu tư (3 phút).
    API: wFac trả thêm `pipe` (MMH_WatchFac.gs) · wPipe {nos: IB…,IB…} ⇒ nhà thầu / hạng giá từng phần (đệm 30 phút / gói).
    ════════════════════════════════════════════════════════════════════ */
-const WTPI = { VER: '1.0', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid:', BID_TTL: 1800,
+const WTPI = { VER: '1.1', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid:', BID_TTL: 1800,
   HSMT_RE: /hsmt|hồ sơ mời thầu|chương\s*v\b|yêu cầu kỹ thuật|yêu cầu về kỹ thuật|phạm vi cung cấp|danh mục hàng hóa/i };
 
 /** chỉ mục gói ⇒ tài liệu đã đọc chữ + dòng hàng MANI Claude xác nhận (kèm đánh giá cấu hình) — đệm 15 phút */
@@ -76,7 +76,10 @@ function wtpiPipe_(cols, L, D, bk) {
     o.hs = X.L.some(function (l) { return !/kế hoạch|khlcnt/i.test(l.k); }) ? 'read' : hsD.some(function (d) { return !/^(Chờ|Lỗi)/.test(d[2]); }) ? 'read0'
       : hsF.length || hsD.length ? 'unread' : ag ? 'agent' : 'none';
     o.ag = ag;
-    o.docs = files.slice(0, 14).map(function (f) { return { n: wtS_(f.d || f.n).slice(0, 60), u: wtS_(f.u) }; });
+    /* v1.1 (05/12/2026): s = phần của tài liệu (kh · tbmt · mo · kq) ⇒ Tender Map gắn link đúng tab Kế hoạch / Mời thầu / Mở thầu / Kết quả;
+       pg = trang gói trên muasamcong theo loại tin (khmt · tbmt · kqdt) */
+    o.docs = files.slice(0, 24).map(function (f) { return { n: wtS_(f.d || f.n).slice(0, 60), u: wtS_(f.u), s: wtS_(f.s) }; });
+    o.pg = {}; (docOf[b] || []).forEach(function (r) { if (r.url && r.t && !o.pg[r.t]) o.pg[r.t] = wtS_(r.url); });
     const ev = X.L.map(function (l) { return l.ev; }).filter(Boolean);
     o.ev = { n: ev.length, ok: ev.filter(function (e) { return e.v === 'ok'; }).length, no: ev.filter(function (e) { return e.v === 'no'; }).length, gen: ev.filter(function (e) { return e.v === 'gen'; }).length };
     const N = bkOf('npp', NB, b), W = bkOf('win', WB, b), O = bkOf('open', OB, b);
