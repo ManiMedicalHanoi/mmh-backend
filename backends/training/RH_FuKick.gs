@@ -72,7 +72,14 @@ function fkTick_(force) {
     sc.put('fk:sync', '1', FK.SYNC_GAP_S);
     try { out.sync = fkCall_('action=fuFcSync'); } catch (e) { out.sync = { err: String(e.message || e).slice(0, 200) }; }
     // v3.55 (29/11/2026) — Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (MMH_TenderAuto.gs): Surgical (gói Theo dõi thầu) + Dental (cơ hội thầu)
-    try { var ta = fkTauAll_(); out.auto = ta.auto; out.autoD = ta.autoD; out.ti = ta.ti; } catch (e) { out.auto = { err: String(e.message || e).slice(0, 200) }; }
+    try { var ta = fkTauAll_(); out.auto = ta.auto; out.autoD = ta.autoD; out.ti = ta.ti;
+      /* tender-info quá giờ (lần đầu đọc nhiều file): máy chủ vẫn tính xong + lưu đệm 30 phút ⇒ 4–30 phút sau gọi lại 1 lần, lấy bản đã lưu */
+      if (ta.ti && ta.ti.err) { sc.put('fk:tauRe', '1', 1800); sc.put('fk:tauWait', '1', 240); }
+    } catch (e) { out.auto = { err: String(e.message || e).slice(0, 200) }; }
+    did = true;
+  } else if (!force && sc.get('fk:tauRe') && !sc.get('fk:tauWait')) {
+    sc.remove('fk:tauRe');
+    try { var tb = fkTauAll_(); out.auto = tb.auto; out.autoD = tb.autoD; out.ti = tb.ti; out.retry = 1; } catch (e) { out.auto = { err: String(e.message || e).slice(0, 200) }; }
     did = true;
   }
   if (force === 'daily' || (!force && h >= 7 && h < 11 && dow !== 7 && P.getProperty('FK_DAY') !== day)) {
