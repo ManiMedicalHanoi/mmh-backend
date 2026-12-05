@@ -459,6 +459,12 @@ async function doJob(pg, job, cap) {
       await excels(pg, c, 'kq');
     }
   }
+  // 05/12/2026: trang "kết quả nhập ngoài hệ thống" chỉ có 1 trang = kết quả ⇒ tài liệu đọc ở phần TBMT thực ra là của kết quả
+  if (/type=es-bide-contractor-input-result-other/.test(pk.url)) {
+    const kqT = t => /^Quyết định phê duyệt/.test(t) ? 'Quyết định phê duyệt KQLCNT' : t;
+    [c.files, c.agentFiles, c.docs].forEach(L => L.forEach(x => { if (x.sec === 'tbmt' || x.tab === 'tbmt') { if (x.sec) x.sec = 'kq'; if (x.tab) x.tab = 'kq'; if (x.type) x.type = kqT(x.type); if (x.docType) x.docType = kqT(x.docType); } }));
+    if (!Object.keys(info.kqFields || {}).length) info.kqFields = info.fields;
+  }
   let up = 0;
   for (const f of c.files) {
     const ext = extOf(f.name);
