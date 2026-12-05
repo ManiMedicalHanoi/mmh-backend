@@ -894,7 +894,7 @@ function readMaster(){
     }
   });
   out.nextAction = NEXT_ACTIONS.slice();
-  return out;
+  return (typeof mpEnsure_ === 'function') ? mpEnsure_(out) : out;   /* 05/12/2026 — thêm Product group Micro Forcep, Hook (MMH_MasterProd.gs) */
 }
 
 /* ══════════════════════ BOOT ══════════════════════ */
