@@ -262,7 +262,7 @@ function spRun_(kind, opts) {
     P.setProperty('SP_LAST', JSON.stringify(sum));
     spLog_('run ' + kind, sum.errors.length ? 'Có lỗi' : (sum.left ? 'Còn việc, chạy tiếp sau 1 phút' : 'OK'),
       'Việc xong ' + sum.done + ' · còn ' + sum.left + ' · dòng ' + JSON.stringify(sum.rows) + ' · lệnh Meta ' + sum.calls + ' · ' + sum.sec + ' giây' + (sum.errors.length ? ' · LỖI: ' + sum.errors.join(' | ') : ''));
-    try { CacheService.getScriptCache().remove('spboot_v2'); } catch (e) {}
+    try { P.setProperty('SP_BOOT_GEN', String(Date.now())); } catch (e) {}   // đổi thế hệ đệm spBoot (mọi khoảng thời gian)
     lock.releaseLock();
   }
   return { ok: !sum.errors.length, summary: sum };
@@ -323,7 +323,7 @@ function spInsightDay_(endTime) {
 
 function spTaskPage_(task) {
   const id = task.id, tok = spPageToken_(id), cfg = spCfg_();
-  const today = spToday_(), since = spDayAdd_(today, -task.back), until = today;
+  const today = spToday_(), since = task.since || spDayAdd_(today, -task.back), until = task.until || today;
   const byDay = {};
   const errs = [];
   // Meta giới hạn 93 ngày / lệnh ⇒ chia khúc 30 ngày
@@ -360,11 +360,12 @@ function spTaskPage_(task) {
 function spTaskPosts_(task, deadline) {
   const id = task.id, tok = spPageToken_(id), cfg = spCfg_();
   if (!task.list) {
-    const since = Math.floor((Date.now() - task.days * 86400000) / 1000);
+    const since = task.since ? Math.floor(new Date(task.since + 'T00:00:00+07:00').getTime() / 1000) : Math.floor((Date.now() - task.days * 86400000) / 1000);
+    const until = task.until ? Math.floor(new Date(task.until + 'T00:00:00+07:00').getTime() / 1000) : '';
     const r = spGraphAll_(id + '/posts', {
       fields: 'id,created_time,message,permalink_url,status_type,full_picture,attachments{media_type,type,url,target{id},media{image{src}},subattachments.limit(8){media_type,type,target{id},media{image{src}}}},shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)',
-      since: since, limit: 50
-    }, tok, 600);
+      since: since, until: until, limit: 50
+    }, tok, task.since ? 5000 : 600);
     if (r.error && !r.data.length) return { error: 'Bài đăng: ' + r.error.message };
     task.list = r.data.map(function (x) {
       const att = x.attachments && x.attachments.data && x.attachments.data[0];
@@ -429,8 +430,9 @@ function spCommentCount_(list, pageId, now) {
 // =====================================================================================
 const SP_AD_FIELDS = 'campaign_id,campaign_name,spend,reach,impressions,frequency,clicks,cpm,ctr,actions,cost_per_action_type,account_currency';
 
-function spAdRange_(back) {
+function spAdRange_(back, task) {
   const today = spToday_();
+  if (task && task.since) return JSON.stringify({ since: task.since, until: task.until && task.until < today ? spDayAdd_(task.until, -1) : spDayAdd_(today, -1) });
   return JSON.stringify({ since: spDayAdd_(today, -back), until: spDayAdd_(today, -1) });
 }
 
@@ -445,7 +447,7 @@ function spFreqWarn_(f) { return Number(f) > SPM.FREQ_WARN ? 'Tần suất > ' +
 
 function spTaskAds_(task) {
   const act = 'act_' + task.id, cfg = spCfg_();
-  const r = spGraphAll_(act + '/insights', { level: 'campaign', time_increment: 1, time_range: spAdRange_(task.back), fields: SP_AD_FIELDS, limit: 200 }, spUserToken_(), 20000);
+  const r = spGraphAll_(act + '/insights', { level: 'campaign', time_increment: 1, time_range: spAdRange_(task.back, task), fields: SP_AD_FIELDS, limit: 200 }, spUserToken_(), 20000);
   if (r.error && !r.data.length) return { error: 'Quảng cáo ' + task.id + ': ' + r.error.message };
   const rows = r.data.map(function (x) {
     const res = spAdResult_(x.actions, x.cost_per_action_type);
@@ -459,7 +461,7 @@ function spTaskAds_(task) {
 
 function spTaskAdsBreak_(task) {
   const act = 'act_' + task.id;
-  const r = spGraphAll_(act + '/insights', { level: 'campaign', time_increment: 1, time_range: spAdRange_(task.back), breakdowns: task.b,
+  const r = spGraphAll_(act + '/insights', { level: 'campaign', time_increment: 1, time_range: spAdRange_(task.back, task), breakdowns: task.b,
     fields: 'campaign_id,campaign_name,spend,reach,impressions,clicks,actions', limit: 500 }, spUserToken_(), 50000);
   if (r.error && !r.data.length) return { error: 'Quảng cáo theo ' + task.b + ' ' + task.id + ': ' + r.error.message };
   const grp = task.b === 'region' ? 'Tỉnh' : 'Tuổi · Giới';
@@ -478,11 +480,11 @@ function spTaskAdsBreak_(task) {
 // F2 + F4 · QUẢNG CÁO THEO TỪNG BÀI (v0.2) — bài nào đang / đã chạy quảng cáo, chi phí, tiếp cận trả phí
 // =====================================================================================
 /** Quảng cáo ⇒ bài gốc qua creative.effective_object_story_id (= "trangID_bàiID" như Bài ID của POSTS); số liệu cấp quảng cáo,
- *  cộng dồn 90 ngày mọi tài khoản. Tiếp cận cộng các quảng cáo của cùng 1 bài là số gần đúng (1 người có thể thấy 2 quảng cáo).
+ *  cộng dồn từ mốc SP_FROM (mặc định 90 ngày) mọi tài khoản. Tiếp cận cộng các quảng cáo của cùng 1 bài là số gần đúng (1 người có thể thấy 2 quảng cáo).
  *  Chỉ cập nhật bài đã có trong POSTS; bài không còn quảng cáo ⇒ để trống cột QC. */
 function spTaskPostAds_(task) {
   const cfg = spCfg_(), tok = spUserToken_(), agg = {}, errs = [];
-  const range = JSON.stringify({ since: spDayAdd_(spToday_(), -SPM.POST_DAYS), until: spToday_() });
+  const range = JSON.stringify({ since: spFrom_(), until: spToday_() });     // v0.3: cộng dồn từ mốc lấy bù (SP_FROM), không chỉ 90 ngày
   cfg.ads.forEach(function (acct) {
     const act = 'act_' + acct;
     const ads = spGraphAll_(act + '/ads', { fields: 'id,campaign{name},creative{effective_object_story_id,object_story_id}', limit: 200 }, tok, 3000);
@@ -538,4 +540,59 @@ function spMedia_(x) {
     if (subs.length > 1) o.t = o.t === 'video' ? 'video' : 'album';
   } else if (o.p) o.t = 'photo';
   return JSON.stringify(o);
+}
+
+
+// =====================================================================================
+// v0.3 · LẤY BÙ DỮ LIỆU CŨ + ẢNH BÀI CŨ
+// =====================================================================================
+/** Mốc dữ liệu sớm nhất đã lấy bù (yyyy-MM-dd); chưa lấy bù ⇒ 90 ngày trước. */
+function spFrom_() {
+  const f = spS_(spProps_().getProperty('SP_FROM'));
+  const d90 = spDayAdd_(spToday_(), -SPM.POST_DAYS);
+  return f && f < d90 ? f : d90;
+}
+
+/** Việc lấy bù từ mốc `from` tới 90 ngày trước (phần 90 ngày gần nhất lượt sáng đã lấy): chia khúc 90 ngày
+ *  (chỉ số trang · quảng cáo · quảng cáo theo tuổi / tỉnh), bài đăng 1 việc (tự chạy tiếp khi hết giờ), cuối cùng quảng cáo theo bài. */
+function spBackfillTasks_(from) {
+  const cfg = spCfg_(), pages = Object.keys(cfg.pages), tasks = [];
+  const end = spDayAdd_(spToday_(), -SPM.POST_DAYS + 1);
+  for (let s = from; s < end; s = spDayAdd_(s, 90)) {
+    const u = spDayAdd_(s, 90) < end ? spDayAdd_(s, 90) : end;
+    pages.forEach(function (id) { tasks.push({ t: 'page', id: id, since: s, until: u }); });
+    cfg.ads.forEach(function (a) {
+      tasks.push({ t: 'ads', id: a, since: s, until: u });
+      tasks.push({ t: 'adsBreak', id: a, since: s, until: u, b: 'age,gender' });
+      tasks.push({ t: 'adsBreak', id: a, since: s, until: u, b: 'region' });
+    });
+  }
+  pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, since: from, until: end }); });
+  if (cfg.ads.length) tasks.push({ t: 'postAds' });
+  return tasks;
+}
+
+/** Ảnh / video mới cho bài cũ (link ảnh của Meta hết hạn sau vài ngày). ids ≤ 50, cùng hoặc khác trang ⇒ {id: media}. Đệm 6 giờ / bài. */
+function spMediaFresh_(ids) {
+  const c = CacheService.getScriptCache(), out = {}, need = {};
+  ids.forEach(function (id) {
+    const hit = c.get('spmd_' + id);
+    if (hit) { out[id] = spJson_(hit, null); return; }
+    const pg = id.split('_')[0];
+    if (spCfg_().pages[pg]) (need[pg] = need[pg] || []).push(id);
+  });
+  Object.keys(need).forEach(function (pg) {
+    const tok = spPageToken_(pg);
+    if (!tok) return;
+    const r = spGraph_('', { ids: need[pg].join(','), fields: 'full_picture,attachments{media_type,type,url,target{id},media{image{src}},subattachments.limit(8){media_type,type,target{id},media{image{src}}}}' }, tok);
+    if (!r || r.error) return;
+    need[pg].forEach(function (id) {
+      if (!r[id]) return;
+      const md = spJson_(spMedia_(r[id]), null);
+      if (!md) return;
+      out[id] = md;
+      try { c.put('spmd_' + id, JSON.stringify(md), 21600); } catch (e) {}
+    });
+  });
+  return out;
 }
