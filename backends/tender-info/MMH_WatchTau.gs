@@ -9,9 +9,10 @@
    Gọi: Training Hub (RH_FuKick, mỗi giờ) ⇒ crm `tauRun op=nos` (số TBMT đang theo dõi) ⇒ botTau {key = 8 ký tự cuối Script ID tender-info, nos} ⇒ crm `tauRun` (POST, ext = kết quả).
    v1.1 (05/12/2026, chạy thử thật 24 gói): hạng giá NPP tính trên TOÀN BỘ danh sách nhà thầu (≤ 600 dòng — gói 180 nhà thầu trước chỉ xét 40 dòng đầu ⇒ báo nhầm "không tham dự");
      chỉ đọc dữ liệu Báo Đấu Thầu khi có số chưa từng tải; mỗi lượt mở ≤ 12 file "Nhà thầu tham dự" (đệm 6 giờ).
+   Đệm kết quả 30 phút theo danh sách số: Training Hub gọi quá giờ (lần đầu) ⇒ máy chủ vẫn tính xong, lượt gọi lại 4 phút sau lấy bản đã lưu.
    Chẩn đoán (khoá bot): botTau op=nf = gói tải lỗi "Không tìm thấy số …" (theo hình thức LCNT, số mẫu) · op=stat&nos=IB…,IB… = xem tình trạng (không đặt tải: q=0).
    ════════════════════════════════════════════════════════════════════ */
-const WTSTA = { VER: '1.1', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau:', TTL: 600, CK_BID: 'wtau_b2:' };
+const WTSTA = { VER: '1.1', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau:', TTL: 1800, CK_BID: 'wtau_b2:' };
 
 function wtauKeyOk_(k) { let id = ''; try { id = ScriptApp.getScriptId(); } catch (e) {} return !!id && !!wtS_(k) && wtS_(k) === id.slice(-8); }
 
