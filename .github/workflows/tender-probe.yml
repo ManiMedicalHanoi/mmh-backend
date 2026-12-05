@@ -5,7 +5,7 @@ on:
     inputs:
       nos: { description: 'Các số TBMT cần thử (cách nhau dấu cách)', default: 'IB2600578840 DC2600100862 IB2600560840 IB2600466091' }
       botdry: { description: 'Chạy thử bot tải (không ghi máy chủ) với các số này — để trống nếu không cần', default: '' }
-      p1: { description: '0 = bỏ phần dò lựa chọn (chỉ thử bỏ bộ lọc caseKHKQ + mở trang chi tiết)', default: '0' }
+      p1: { description: '0 = bỏ phần dò lựa chọn (chỉ thử bỏ bộ lọc caseKHKQ + mở trang chi tiết) · 3 = chỉ thử các lựa chọn cạnh ô tìm kiếm (chào giá trực tuyến rút gọn, YCBG…) × bỏ bộ lọc', default: '0' }
 permissions: { contents: read }
 jobs:
   probe:
