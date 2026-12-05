@@ -207,7 +207,7 @@ const WTQS = {
   DAO_BAD: /cắt đốt|đốt điện|mổ điện|điện cực|đơn cực|lưỡng cực|cán dao|tay dao|dao điện/u,
   SCALPEL: /^(lưỡi )?dao (mổ|phẫu thuật)( thường)?( số| các số| các cỡ| cỡ)?\s*\(?\s*(10|11|12|15|20|21|22|23|24)(?![\d])(?!\s*(độ|°|o(?![\p{L}])|mm|,\s*\d+\s*mm))/u,
   KNIFE: /\d+ ?(độ|°)|\d[.,]\d+ ?mm|crescent|slit|mvr|keratome|lưỡi liềm|mộng|side ?port|cổng bên|tạo cổng|tiền phòng|phaco/u,
-  BLADE_MAX: 10000
+  BLADE_MAX: 10000, DAO_MIN: 40000, DAO_MAX: 300000
 };
 /* nhóm SP KHÔNG báo trong tin / email (02/12/2026, người dùng: nhóm Surgical chỉ tập trung dao · chỉ khâu nhãn khoa · ghim da, sau này kìm vi phẫu · móc mở vùng bè).
    Vẫn có trong tab SP liên quan để tra cứu. Đổi: Script Property WTQ_SKIP (mã cách dấu phẩy, "-" = không bỏ nhóm nào). */
@@ -227,6 +227,9 @@ function wtqStrict_(code, name, ex) {
     if (WTQS.DAO_BAD.test(n)) return 'dao điện / cắt đốt';
     if (price > 0 && price < WTQS.BLADE_MAX && !WTQS.KNIFE.test(n) && !WTQS.EYE.test(n)) return 'đơn giá < 10.000 đ: lưỡi dao mổ thường';
     if (WTQS.SCALPEL.test(n) && !WTQS.EYE.test(n)) return 'lưỡi dao mổ thường (số 10–24)';
+    /* 05/12/2026 (người dùng): dao phẫu thuật nhãn khoa trúng thầu > 40.000 đ và < 300.000 đ / cái — đơn giá / cái biết được (ex.pc) mà ngoài khoảng ⇒ không phải dao nhãn khoa */
+    const pc = typeof ex.pc === 'number' ? ex.pc : 0;
+    if (pc > 0 && (pc <= WTQS.DAO_MIN || pc >= WTQS.DAO_MAX)) return 'đơn giá ' + Math.round(pc).toLocaleString('vi-VN') + ' đ / cái — ngoài khoảng dao nhãn khoa (40.000 – 300.000 đ)';
     return '';
   }
   if (WTQS.CHI_BAD.test(n)) return 'không phải chỉ khâu nhãn khoa (van tim, catgut, chỉ thép…)';

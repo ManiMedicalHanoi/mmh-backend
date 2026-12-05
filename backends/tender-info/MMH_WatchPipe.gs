@@ -10,7 +10,7 @@
    Không mở file Sheet khi trúng đệm: chỉ mục HSMT (wtpi_doc, 15 phút, xoá khi botText ghi đánh giá) · đệm wFac theo chủ đầu tư (3 phút).
    API: wFac trả thêm `pipe` (MMH_WatchFac.gs) · wPipe {nos: IB…,IB…} ⇒ nhà thầu / hạng giá từng phần (đệm 30 phút / gói).
    ════════════════════════════════════════════════════════════════════ */
-const WTPI = { VER: '1.1', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid:', BID_TTL: 1800,
+const WTPI = { VER: '1.2', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid:', BID_TTL: 1800,
   HSMT_RE: /hsmt|hồ sơ mời thầu|chương\s*v\b|yêu cầu kỹ thuật|yêu cầu về kỹ thuật|phạm vi cung cấp|danh mục hàng hóa/i };
 
 /** chỉ mục gói ⇒ tài liệu đã đọc chữ + dòng hàng MANI Claude xác nhận (kèm đánh giá cấu hình) — đệm 15 phút */
@@ -86,7 +86,8 @@ function wtpiPipe_(cols, L, D, bk) {
     o.npp = N.map(function (r) { return { npp: wtS_(r[NB['NPP của MMH']]), lot: wtS_(r[NB['Tên phần/lô']]).slice(0, 160), bid: +r[NB['Giá dự thầu (VND)']] || 0, res: wtS_(r[NB['Kết quả']]),
       winner: wtS_(r[NB['Nhà thầu trúng phần này']]).slice(0, 160), why: wtS_(r[NB['Lý do không đáp ứng']]).slice(0, 200), usd: +r[NB['Doanh số MMH nếu NPP trúng (USD, ước tính)']] || 0 }; });
     o.win = W.map(function (r) { return { grp: wtS_(r[WB['Nhóm sản phẩm MMH']]), code: wtS_(r[WB['Ký mã hiệu']]).slice(0, 40), item: wtS_(r[WB['Danh mục hàng hóa']]).slice(0, 120), qty: +r[WB['Số lượng']] || 0,
-      unit: wtS_(r[WB['Đơn vị tính']]), price: +r[WB['Đơn giá trúng (VND)']] || 0, who: wtS_(r[WB['NPP của MMH']] || r[WB['Nhà thầu trúng']]).slice(0, 120), end: wtpiDay_(r[WB['Hiệu lực HĐ đến (ước tính)']]), usd: +r[WB['Doanh số MMH ước tính (USD)']] || 0 }; });
+      unit: wtS_(r[WB['Đơn vị tính']]), price: +r[WB['Đơn giá trúng (VND)']] || 0, who: wtS_(r[WB['NPP của MMH']] || r[WB['Nhà thầu trúng']]).slice(0, 120), end: wtpiDay_(r[WB['Hiệu lực HĐ đến (ước tính)']]), usd: +r[WB['Doanh số MMH ước tính (USD)']] || 0,
+      mani: wtS_(r[WB['Hàng MANI?']]) === 'Có' ? 1 : 0, brand: wtS_(r[WB['Hãng sản xuất']] || r[WB['Nhãn hiệu']]).slice(0, 60), npp: wtS_(r[WB['NPP của MMH']]).slice(0, 40) }; });   /* v1.2: mani / hãng ⇒ app không ghi "MANI trúng" cho hàng hãng khác do NPP của MMH trúng */
     o.open = O.length ? { grp: wtS_(O[0][OB['Nhóm sản phẩm MMH']]), ex: wtS_(O[0][OB['Đoạn trích HSMT / tên hàng']]).slice(0, 240), npp: wtS_(O[0][OB['NPP của MMH đã dự']]) } : null;
     o.rel = !!(o.lines.length || o.npp.length || o.win.length || o.open);
     o.vt = !o.rel && nameOk ? !!nameOk(o.name) : false;

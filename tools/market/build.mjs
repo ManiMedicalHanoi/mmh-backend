@@ -128,8 +128,10 @@ const pcs = (qty, unit, g, text) => {
   return /hop|box|vi\b/.test(fold(unit)) && PACK[g] ? [qty * PACK[g], 'hộp × ' + PACK[g]] : [qty, '']; };
 /* lọc chặt dao / chỉ khâu nhãn khoa (cùng hàm máy chủ) — dòng bị loại ghi vào tab "Dòng loại khỏi kho" */
 const DROPS = [], DROPN = {}, DROPSEEN = new Set();
-function keep(g, name, buyer, cfg, price, qty, src, b, date) {
-  const why = G.wtqStrict_(g, name, { buyer, cfg, price });
+function keep(g, name, buyer, cfg, price, qty, src, b, date, q0) {
+  /* 05/12/2026: đơn giá / cái (= đơn giá × SL gốc ÷ SL quy đổi) ⇒ dao ngoài 40.000 – 300.000 đ / cái không phải dao nhãn khoa */
+  const pc = price && qty ? price * (q0 || qty) / qty : 0;
+  const why = G.wtqStrict_(g, name, { buyer, cfg, price, pc });
   if (!why) return true;
   const dk = [g, b, name, qty, price].join('|'); if (DROPSEEN.has(dk)) return false; DROPSEEN.add(dk);   // cùng dòng ở lịch sử + bot tải ⇒ ghi 1 lần
   const k = g + '|' + why; DROPN[k] = DROPN[k] || { n: 0, q: 0 }; DROPN[k].n++; DROPN[k].q += qty || 0;
@@ -240,7 +242,7 @@ for (const r of hist) {
   const b = bare(r['Mã TBMT']) || ('H|' + r['khoa_dong']), name = String(r['Tên CĐT']).trim(), p0 = prov34(r['Địa điểm']) || prov34(name);
   const date = iso(r['Ngày ban hành quyết định']) || iso(r['Ngày đăng tải KQLCNT']);
   const [q, conv] = pcs(num(r['Khối lượng']), r['Đơn vị tính'], g, [r['Tên thiết bị, vật tư y tế'], r['Ký mã hiệu'], r['Cấu hình, tính năng kỹ thuật cơ bản']].join(' '));
-  if (!keep(g, r['Tên thiết bị, vật tư y tế'], name, r['Cấu hình, tính năng kỹ thuật cơ bản'], num(r['Đơn giá trúng thầu']), q, SRC.H, b, date)) continue;
+  if (!keep(g, r['Tên thiết bị, vật tư y tế'], name, r['Cấu hình, tính năng kỹ thuật cơ bản'], num(r['Đơn giá trúng thầu']), q, SRC.H, b, date, num(r['Khối lượng']))) continue;
   const [id, how] = resolve(b, name, p0, 'KQTT lịch sử', date, r['Địa điểm']);
   const p = pkg(b, { id, how, name, prov: p0, date, txt: r['Địa điểm'] }); p.srcs.add(SRC.H); p.srcMsc = true;
   const brand = r['Hãng sản xuất'] || r['Nhãn hiệu'];
@@ -253,7 +255,7 @@ for (const r of hh) {
   const g = grpOfTag(r['Cùng nhóm SP MMH (khớp quy tắc)']), b = bare(r['Số TBMT']); if (!b || !GRP[g] || histB.has(b)) continue;
   const I = PKI[b] || {}, name = String(r['Chủ đầu tư']).trim(), p0 = prov34(r['Tỉnh thành']) || prov34(name), date = I.approve || I.kqDate || '';
   const [q, conv] = pcs(num(r['Khối lượng']), r['Đơn vị tính'], g, [r['Danh mục hàng hóa'], r['Ký mã hiệu'], r['Cấu hình, tính năng kỹ thuật cơ bản']].join(' '));
-  if (!keep(g, r['Danh mục hàng hóa'], name, r['Cấu hình, tính năng kỹ thuật cơ bản'], num(r['Đơn giá trúng thầu']), q, SRC.BOT, b, date)) continue;
+  if (!keep(g, r['Danh mục hàng hóa'], name, r['Cấu hình, tính năng kỹ thuật cơ bản'], num(r['Đơn giá trúng thầu']), q, SRC.BOT, b, date, num(r['Khối lượng']))) continue;
   const [id, how] = resolve(b, name, p0, 'Bot tải muasamcong', date, '');
   const p = pkg(b, { id, how, name, prov: p0, date, txt: '' }); p.srcs.add(SRC.BOT); p.srcMsc = true;
   const brand = r['Hãng sản xuất'] || r['Nhãn hiệu'];

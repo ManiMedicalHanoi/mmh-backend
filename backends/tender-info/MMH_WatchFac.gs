@@ -8,7 +8,7 @@
             ⇒ { st: auto|ok|ask|no|none, inv, also, cands (khi ask), n {open, kq, kh, tbmt, all}, cols, pkgs, docs, book {win, npp, open}, watch, app }
      wWatch {inv, on: 1|0}  ⇒ đăng ký / bỏ theo dõi chủ đầu tư cho chính người bấm (đủ 3 loại tin, tự tải hồ sơ) — tin mới vào nút "Nhắc tôi" + email sáng "Cập nhật thầu"
    ════════════════════════════════════════════════════════════════════ */
-const WTF = { VER: '1.1', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bk', INV_TTL: 180 };
+const WTF = { VER: '1.1', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bkb', INV_TTL: 180 };
 
 function wtfFac_(me, p) {
   // 01/12/2026: Tender Map ▸ Gói thầu ▸ tìm chủ đầu tư ⇒ tên chủ đầu tư muasamcong có sẵn (không cần đối chiếu khách / cơ sở)
@@ -88,7 +88,7 @@ function wtfWatchOf_(me, keys, out) {
 /* chỉ mục Thông tin thầu MANI theo chủ đầu tư (khoá wtNorm_), đệm 20 phút, xoá khi file được ghi lại (wtfBookBust_ ở wtbkBuild_) */
 const WTF_BK = {
   win: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Số lượng', 'Đơn vị tính', 'Đơn giá trúng (VND)', 'Nhà thầu trúng', 'NPP của MMH',
-    'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?', 'Trang gói', 'Ngày phê duyệt kết quả', 'SL quy đổi (cái)', 'Doanh số MMH ước tính (USD)'],
+    'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?', 'Trang gói', 'Ngày phê duyệt kết quả', 'SL quy đổi (cái)', 'Doanh số MMH ước tính (USD)', 'Hàng MANI?', 'Hãng sản xuất', 'Nhãn hiệu'],   // 05/12/2026: + hãng ⇒ Tender Map ghi đúng "MANI trúng" / "NPP của MMH trúng (hãng …)"
   npp: ['Số TBMT', 'Tên gói thầu', 'Tên phần/lô', 'NPP của MMH', 'Giá dự thầu (VND)', 'Kết quả', 'Nhà thầu trúng phần này', 'Lý do không đáp ứng', 'Ngày phê duyệt kết quả', 'Trang gói', 'Doanh số MMH nếu NPP trúng (USD, ước tính)'],
   open: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Giá gói thầu (VND)', 'Đóng thầu', 'Còn (ngày)', 'Đoạn trích HSMT / tên hàng', 'NPP của MMH đã dự', 'Trang gói']
 };
