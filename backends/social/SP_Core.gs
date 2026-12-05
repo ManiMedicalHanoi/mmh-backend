@@ -1,0 +1,353 @@
+/**
+ * MMH SOCIAL PULSE — máy chủ · lõi (cửa vào, đăng nhập, Google Sheet, nhật ký)
+ * App: ManiMedicalHanoi/MMH-Social-Pulse · hồ sơ: docs/social-pulse/ (spec v0.3, plan v0.2, bộ test v0.1 đã khoá 03/12/2026).
+ *
+ * v0.1 · 05/12/2026 — mốc M1: lấy số liệu trang MANI + quảng cáo Meta vào Google Sheet "MMH Social Pulse" (SP_Meta.gs).
+ *
+ * KHOÁ (chỉ ở Script Properties, KHÔNG bao giờ trả về app / ghi LOG / email):
+ *   SP_META_USER_TOKEN  khoá người dùng dài hạn (Graph API Explorer ▸ Extend). Máy chủ tự đổi sang khoá từng trang (/me/accounts)
+ *                       ⇒ SP_PAGE_TOKENS (khoá trang không hết hạn).
+ *   SP_CLAUDE_KEY       khoá Anthropic (mốc M2).
+ * Cấu hình (Script Properties, có giá trị mặc định trong SP.*): SP_PAGES (id trang, cách dấu phẩy) · SP_ADS (id tài khoản quảng cáo) · SP_GRAPH_V.
+ *
+ * Action (GET / JSONP callback= · hoặc POST JSON text/plain):
+ *   ping (công khai)
+ *   spDiag {key | tk Admin, op: status|me|metrics}  — chẩn đoán, chỉ đọc (key = 8 ký tự cuối Script ID)
+ *   spRun  {key | tk Admin, op: daily|hourly|continue|pages} — chạy ngay 1 lượt lấy số liệu
+ *   spSetup {tk Admin, pages, ads, graphV, metaToken, claudeKey} — lưu cấu hình / khoá (POST)
+ *   spBoot {tk} — dữ liệu mở app (đệm 10 phút)
+ * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
+ */
+
+const SP = {
+  VERSION: '0.1 · 05/12/2026',
+  MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
+  BOOK_NAME: 'MMH Social Pulse',
+  TZ: 'Asia/Ho_Chi_Minh',
+  GRAPH_V: 'v27.0',
+  PAGES: {                                                     // người dùng chọn 05/12/2026: theo dõi 2 trang này (khoá đọc được thêm Myanmar, Thailand)
+    '713970812079942': 'MANI Dental',
+    '102687952050022': 'MANI Ophthalmic'
+  },
+  ADS: ['815578757969266', '1434513577751743'],                // Adsplus 5.3 - Nhakhoamani_1 · MANI Dental (Ads account)
+  BUDGET_MS: 270000,                                           // tự dừng ở 4,5 phút (giới hạn 6 phút / lượt)
+  WHO_TTL: 1800,
+  BOOT_TTL: 600,
+  LOG_MAX: 3000,
+  TABS: {
+    PAGE_DAILY: ['Khoá', 'Ngày', 'Trang ID', 'Trang', 'Người theo dõi', 'Theo dõi mới', 'Bỏ theo dõi', 'Lượt xem', 'Người xem', 'Tương tác', 'Chỉ số gốc (JSON)', 'Phiên bản API', 'Cập nhật lúc'],
+    POSTS: ['Bài ID', 'Trang ID', 'Trang', 'Ngày đăng', 'Loại', 'Nội dung', 'Link', 'Người xem', 'Lượt xem', 'Cảm xúc', 'Bình luận', 'Chia sẻ', 'Nhấp', 'Xem video', 'Có quảng cáo', 'Chỉ số gốc (JSON)', 'Phiên bản API', 'Cập nhật lúc'],
+    COMMENTS_STATS: ['Bài ID', 'Trang ID', 'Tổng bình luận', 'Chưa trả lời', 'Chưa trả lời > 24 giờ', 'Thời gian trả lời TB (giờ)', 'Bình luận mới nhất', 'Cập nhật lúc'],
+    ADS: ['Khoá', 'Ngày', 'Tài khoản', 'Chiến dịch ID', 'Chiến dịch', 'Chi phí', 'Tiền tệ', 'Tiếp cận', 'Hiển thị', 'Tần suất', 'Nhấp', 'CPM', 'CTR (%)', 'Kết quả', 'Loại kết quả', 'Chi phí / kết quả', 'Cảnh báo', 'Hành động (JSON)', 'Phiên bản API', 'Cập nhật lúc'],
+    ADS_BREAKDOWN: ['Khoá', 'Ngày', 'Tài khoản', 'Chiến dịch ID', 'Chiến dịch', 'Nhóm', 'Giá trị', 'Chi phí', 'Tiếp cận', 'Hiển thị', 'Nhấp', 'Kết quả', 'Cập nhật lúc'],
+    WATCHLIST: ['Tên trang', 'Link', 'Loại (đối thủ / BV / KOL / hiệp hội)', 'Nhóm (nha / nhãn khoa)', 'Ghi chú', 'Đang theo dõi', 'Người thêm', 'Thêm lúc'],
+    MARKET_POSTS: ['Link', 'Trang', 'Ngày đăng', 'Nội dung', 'Ảnh (Drive)', 'Cảm xúc', 'Bình luận', 'Chia sẻ', 'Là quảng cáo', 'Ngày bắt đầu chạy', 'Người lưu', 'Lưu lúc', 'Mã gửi (rid)', 'Cập nhật lúc'],
+    AI_LABELS: ['Bài ID / Link', 'Nguồn bài', 'Loại', 'Sản phẩm', 'Ưu đãi', 'Nguồn', 'Cảm xúc', 'Tóm tắt', 'Ý nghĩa với MANI', 'Mức quan trọng', 'Nhắc MANI', 'Sửa tay', 'Người sửa', 'Lần chạy', 'Token vào', 'Token ra', 'Số lần thử', 'Lỗi', 'Cập nhật lúc'],
+    DIGESTS: ['Mã', 'Loại', 'Kỳ', 'Nội dung', 'Đã gửi email', 'Tạo lúc'],
+    LOG: ['Thời điểm', 'Việc', 'Kết quả', 'Chi tiết']
+  }
+};
+
+
+// =====================================================================================
+// CỬA VÀO
+// =====================================================================================
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  return spOut_(spRoute_(p.action || 'ping', p), p.callback);
+}
+
+function doPost(e) {
+  let p = {};
+  try { if (e && e.postData && e.postData.contents) p = JSON.parse(e.postData.contents); } catch (x) { p = {}; }
+  const q = (e && e.parameter) || {};
+  Object.keys(q).forEach(function (k) { if (p[k] === undefined) p[k] = q[k]; });
+  return spOut_(spRoute_(p.action || 'ping', p), q.callback);
+}
+
+function spOut_(o, cb) {
+  const s = JSON.stringify(o);
+  if (cb && /^[A-Za-z_$][\w$.]{0,80}$/.test(cb)) return ContentService.createTextOutput(cb + '(' + s + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.JSON);
+}
+
+function spRoute_(action, p) {
+  try {
+    if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
+    const byKey = spKeyOk_(p.key);
+    let me = null;
+    if (!byKey || action === 'spSetup' || action === 'spBoot') {
+      me = spWho_(p);
+      if (me.err) return { ok: false, code: 'AUTH', error: me.err };
+    }
+    const admin = byKey || (me && me.admin);
+    if (action === 'spBoot') return spBoot_(me, p);
+    if (action === 'spSetup') return me.admin ? spSetup_(me, p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được đổi cài đặt.' };
+    if (action === 'spDiag') return admin ? spDiag_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được xem chẩn đoán.' };
+    if (action === 'spRun') return admin ? spRunApi_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được chạy tay.' };
+    return { ok: false, error: 'Không có lệnh ' + action };
+  } catch (e) {
+    return { ok: false, error: spRedact_(spMsg_(e)) };
+  }
+}
+
+
+// =====================================================================================
+// TIỆN ÍCH
+// =====================================================================================
+function spS_(v) { return v === null || v === undefined ? '' : String(v).trim(); }
+function spMsg_(e) { return spS_(e && e.message ? e.message : e); }
+function spProps_() { return PropertiesService.getScriptProperties(); }
+function spNow_() { return Utilities.formatDate(new Date(), SP.TZ, 'yyyy-MM-dd HH:mm:ss'); }
+function spDay_(v, tz) {
+  if (v instanceof Date) return Utilities.formatDate(v, tz || SP.TZ, 'yyyy-MM-dd');
+  const s = spS_(v); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : s;
+}
+function spDayAdd_(day, n) {
+  const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function spToday_() { return Utilities.formatDate(new Date(), SP.TZ, 'yyyy-MM-dd'); }
+function spNum_(v) { const n = Number(v); return isFinite(n) ? n : ''; }
+
+/** Xoá mọi thứ trông giống khoá (khoá Meta EAA…, khoá Anthropic sk-ant-…, access_token=…) khỏi chữ sắp ghi LOG / trả về. */
+function spRedact_(s) {
+  return spS_(s)
+    .replace(/access_token=[^&\s"']+/gi, 'access_token=***')
+    .replace(/EAA[A-Za-z0-9]{20,}/g, 'EAA***')
+    .replace(/sk-ant-[A-Za-z0-9_\-]{10,}/g, 'sk-ant-***');
+}
+
+function spKeyOk_(k) {
+  k = spS_(k);
+  if (k.length < 8) return false;
+  let id = '';
+  try { id = ScriptApp.getScriptId(); } catch (e) { return false; }
+  return id.slice(-8) === k;
+}
+
+
+// =====================================================================================
+// ĐĂNG NHẬP — phiên email công ty do Training Hub ký (như du-tru-npp ▸ dwWho_)
+// =====================================================================================
+function spLocal_(e) { return spS_(e).toLowerCase().split('@')[0]; }
+function spTrue_(v) { return v === true || /^(true|1|x|yes|có)$/i.test(spS_(v)); }
+function spSame_(a, b) { a = String(a || ''); b = String(b || ''); if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+
+/** ⇒ { local, pic, level, admin, dept, title } hoặc { err } */
+function spWho_(p) {
+  const NEED = 'MMH Social Pulse chỉ dành cho nhân sự MMH — đăng nhập bằng email công ty.';
+  const tk = spS_(p && p.tk), dot = tk.indexOf('.');
+  if (dot < 10) return { err: NEED };
+  const data = tk.substring(0, dot), sig = tk.substring(dot + 1);
+  let t;
+  try { t = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(data)).getDataAsString()); } catch (e) { return { err: 'Phiên đăng nhập không hợp lệ.' }; }
+  if (!t || !t.x || Date.now() > t.x) return { err: 'Phiên đăng nhập đã hết hạn — đăng nhập lại.' };
+  if (t.e && String(t.e).indexOf('@') >= 0 && !/@(manimedicalhanoi\.com|mani\.inc)$/i.test(String(t.e))) return { err: NEED };
+  const c = CacheService.getScriptCache();
+  const key = 'spw_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, tk)).slice(0, 40);
+  try { const hit = c.get(key); if (hit) return JSON.parse(hit); } catch (e) {}
+  let book;
+  try { book = SpreadsheetApp.openById(SP.MASTER_ID); } catch (e) { return { err: 'Máy chủ chưa đọc được Training Master để kiểm phiên đăng nhập.' }; }
+  const sec = book.getSheetByName('RH_Secret'), s = sec ? spS_(sec.getRange(2, 1).getValue()) : '';
+  const want = Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(data, s)).replace(/=+$/, '');
+  if (s.length < 32 || !spSame_(sig, want)) return { err: 'Phiên đăng nhập không hợp lệ.' };
+  const us = book.getSheetByName('RH_Users');
+  const V = us ? us.getRange(2, 1, Math.max(1, us.getLastRow() - 1), 12).getValues() : [];
+  let u = null;
+  V.forEach(function (r) { if (spLocal_(r[0]) && spLocal_(r[0]) === spLocal_(t.e)) u = r; });
+  if (!u) return { err: 'Tài khoản không có trong danh sách người dùng (RH_Users).' };
+  if (!(u[4] === '' || spTrue_(u[4]))) return { err: 'Tài khoản đã bị khoá.' };
+  if ((t.s || 1) !== Math.max(1, parseInt(u[5], 10) || 1)) return { err: 'Phiên đăng nhập đã bị đăng xuất từ xa.' };
+  const me = { local: spLocal_(t.e), pic: spS_(u[1]), level: spS_(u[2]).toLowerCase(), admin: spTrue_(u[3]), dept: spS_(u[10]), title: spS_(u[11]) };
+  try { c.put(key, JSON.stringify(me), SP.WHO_TTL); } catch (e) {}
+  return me;
+}
+
+
+// =====================================================================================
+// GOOGLE SHEET "MMH Social Pulse" — tự tạo lần đầu + đủ 10 tab
+// =====================================================================================
+let SP_BOOK_ = null;
+function spBook_() {
+  if (SP_BOOK_) return SP_BOOK_;
+  const P = spProps_();
+  let id = P.getProperty('SP_BOOK'), ss = null;
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (!ss) {
+    ss = SpreadsheetApp.create(SP.BOOK_NAME);
+    P.setProperty('SP_BOOK', ss.getId());
+    try { ss.setSpreadsheetTimeZone(SP.TZ); } catch (e) {}
+  }
+  spEnsureTabs_(ss);
+  SP_BOOK_ = ss;
+  return ss;
+}
+
+function spEnsureTabs_(ss) {
+  const names = Object.keys(SP.TABS);
+  names.forEach(function (n) {
+    const head = SP.TABS[n];
+    let sh = ss.getSheetByName(n);
+    if (!sh) {
+      sh = ss.insertSheet(n);
+      sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#CFE2F3');
+      sh.setFrozenRows(1);
+      return;
+    }
+    const cur = sh.getRange(1, 1, 1, head.length).getValues()[0];
+    let diff = false;
+    for (let i = 0; i < head.length; i++) if (spS_(cur[i]) !== head[i]) { diff = true; break; }
+    if (diff) sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#CFE2F3');
+  });
+  // bỏ tab trống mặc định của file mới ("Sheet1" / "Trang tính1")
+  ss.getSheets().forEach(function (sh) {
+    if (names.indexOf(sh.getName()) < 0 && /^(Sheet|Trang tính)\s?1$/i.test(sh.getName()) && sh.getLastRow() === 0 && ss.getSheets().length > 1) {
+      try { ss.deleteSheet(sh); } catch (e) {}
+    }
+  });
+}
+
+function spSheet_(name) { return spBook_().getSheetByName(name); }
+
+/** Ghi / cập nhật theo cột khoá (cột 1): khoá đã có ⇒ ghi đè dòng đó, chưa có ⇒ thêm cuối. Không bao giờ trùng khoá. */
+function spUpsert_(name, rows) {
+  if (!rows || !rows.length) return { add: 0, upd: 0 };
+  const sh = spSheet_(name), w = SP.TABS[name].length;
+  const n = sh.getLastRow() - 1;
+  const cur = n > 0 ? sh.getRange(2, 1, n, w).getValues() : [];
+  const at = {};
+  cur.forEach(function (r, i) { const k = spS_(r[0]); if (k) at[k] = i; });
+  let add = 0, upd = 0;
+  const adds = [];
+  rows.forEach(function (r) {
+    r = r.slice(0, w); while (r.length < w) r.push('');
+    const k = spS_(r[0]);
+    if (!k) return;
+    if (at[k] !== undefined) { cur[at[k]] = r; upd++; }
+    else { at[k] = cur.length + adds.length; adds.push(r); add++; }
+  });
+  if (upd && cur.length) sh.getRange(2, 1, cur.length, w).setValues(cur);
+  if (adds.length) sh.getRange(cur.length + 2, 1, adds.length, w).setValues(adds);
+  return { add: add, upd: upd };
+}
+
+function spRead_(name) {
+  const sh = spSheet_(name), w = SP.TABS[name].length, n = sh.getLastRow() - 1;
+  return n > 0 ? sh.getRange(2, 1, n, w).getValues() : [];
+}
+
+function spLog_(job, result, detail) {
+  try {
+    const sh = spSheet_('LOG');
+    sh.appendRow([spNow_(), spS_(job), spRedact_(result).slice(0, 500), spRedact_(detail).slice(0, 5000)]);
+    const n = sh.getLastRow() - 1;
+    if (n > SP.LOG_MAX + 500) sh.deleteRows(2, n - SP.LOG_MAX);
+  } catch (e) {}
+}
+
+
+// =====================================================================================
+// CẤP QUYỀN LẦN ĐẦU + LỊCH CHẠY
+// =====================================================================================
+/** Chủ script chạy 1 lần trong trình soạn: cấp quyền, tạo Sheet, cài lịch chạy. */
+function spCapQuyen() {
+  const ss = spBook_();
+  const t = spEnsureTriggers_();
+  spLog_('spCapQuyen', 'OK', 'Sheet: ' + ss.getUrl() + ' · lịch chạy: ' + t.join(', '));
+  Logger.log('Đã tạo / mở Sheet: ' + ss.getUrl());
+  Logger.log('Lịch chạy: ' + t.join(', '));
+  Logger.log('Khoá Meta: ' + (spProps_().getProperty('SP_META_USER_TOKEN') ? 'có' : 'CHƯA có (Script Properties ▸ SP_META_USER_TOKEN)'));
+  Logger.log('Khoá Claude: ' + (spProps_().getProperty('SP_CLAUDE_KEY') ? 'có' : 'chưa có'));
+  return ss.getUrl();
+}
+
+function spEnsureTriggers_() {
+  const have = {};
+  ScriptApp.getProjectTriggers().forEach(function (t) { have[t.getHandlerFunction()] = true; });
+  if (!have.spDaily) ScriptApp.newTrigger('spDaily').timeBased().atHour(5).nearMinute(30).everyDays(1).inTimezone(SP.TZ).create();
+  if (!have.spHourly) ScriptApp.newTrigger('spHourly').timeBased().everyHours(1).create();
+  return ['spDaily 05:30', 'spHourly mỗi giờ (07:00–22:00)'];
+}
+
+
+// =====================================================================================
+// CÀI ĐẶT (Admin) · CHẨN ĐOÁN · CHẠY TAY
+// =====================================================================================
+function spCfg_() {
+  const P = spProps_();
+  const pagesStr = spS_(P.getProperty('SP_PAGES'));
+  const pages = {};
+  if (pagesStr) pagesStr.split(/[,\s]+/).filter(String).forEach(function (id) { pages[id] = SP.PAGES[id] || ''; });
+  else Object.keys(SP.PAGES).forEach(function (id) { pages[id] = SP.PAGES[id]; });
+  const adsStr = spS_(P.getProperty('SP_ADS'));
+  const ads = adsStr ? adsStr.split(/[,\s]+/).map(function (x) { return x.replace(/^act_/, ''); }).filter(String) : SP.ADS.slice();
+  return { pages: pages, ads: ads, graphV: spS_(P.getProperty('SP_GRAPH_V')) || SP.GRAPH_V };
+}
+
+function spSetup_(me, p) {
+  const P = spProps_(), done = [];
+  if (p.pages !== undefined) { P.setProperty('SP_PAGES', spS_(p.pages)); done.push('trang'); }
+  if (p.ads !== undefined) { P.setProperty('SP_ADS', spS_(p.ads)); done.push('tài khoản quảng cáo'); }
+  if (p.graphV) { P.setProperty('SP_GRAPH_V', spS_(p.graphV)); done.push('phiên bản API'); }
+  if (spS_(p.metaToken)) { P.setProperty('SP_META_USER_TOKEN', spS_(p.metaToken)); P.deleteProperty('SP_PAGE_TOKENS'); done.push('khoá Meta'); }
+  if (spS_(p.claudeKey)) { P.setProperty('SP_CLAUDE_KEY', spS_(p.claudeKey)); done.push('khoá Claude'); }
+  spLog_('spSetup', 'OK', (me.pic || me.local) + ' đổi: ' + done.join(', '));
+  return { ok: true, saved: done, has: { meta: !!P.getProperty('SP_META_USER_TOKEN'), claude: !!P.getProperty('SP_CLAUDE_KEY') }, cfg: spCfg_() };
+}
+
+function spDiag_(p) {
+  const P = spProps_(), op = spS_(p.op) || 'status';
+  const cfg = spCfg_();
+  const out = {
+    ok: true, v: SP.VERSION, cfg: cfg,
+    has: { meta: !!P.getProperty('SP_META_USER_TOKEN'), claude: !!P.getProperty('SP_CLAUDE_KEY'), pageTokens: Object.keys(spJson_(P.getProperty('SP_PAGE_TOKENS'), {})).length },
+    book: P.getProperty('SP_BOOK') ? 'https://docs.google.com/spreadsheets/d/' + P.getProperty('SP_BOOK') + '/edit' : '',
+    triggers: (function () { try { return ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); }); } catch (e) { return ['?']; } })(),
+    last: spJson_(P.getProperty('SP_LAST'), null),
+    queue: (function () { try { const q = spQGet_(); return q ? q.tasks.length : 0; } catch (e) { return '?'; } })(),
+    badMetrics: spJson_(P.getProperty('SP_BAD_METRICS'), {})
+  };
+  if (op === 'me') out.meta = spMetaMe_();
+  if (op === 'metrics') out.metrics = spMetricProbe_(p);
+  if (op === 'rows') {
+    const tabs = {};
+    Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
+    out.rows = tabs;
+  }
+  return out;
+}
+
+function spRunApi_(p) {
+  const op = spS_(p.op) || 'daily';
+  if (op === 'pages') return { ok: true, pages: spPageTokens_(true).list };
+  if (op === 'reset') { spQSet_(null); spProps_().deleteProperty('SP_BAD_METRICS'); return { ok: true, reset: true }; }
+  return spRun_(op === 'continue' ? 'continue' : op === 'hourly' ? 'hourly' : 'daily', { force: true });
+}
+
+function spJson_(s, dflt) { try { return s ? JSON.parse(s) : dflt; } catch (e) { return dflt; } }
+
+
+// =====================================================================================
+// DỮ LIỆU MỞ APP (bản đầu — app M3 sẽ dùng)
+// =====================================================================================
+function spBoot_(me, p) {
+  const c = CacheService.getScriptCache(), key = 'spboot_v1';
+  if (spS_(p.fresh) !== '1') { try { const hit = c.get(key); if (hit) return JSON.parse(hit); } catch (e) {} }
+  const from = spDayAdd_(spToday_(), -90);
+  const page = spRead_('PAGE_DAILY').filter(function (r) { return spDay_(r[1]) >= from; })
+    .map(function (r) { return [spDay_(r[1]), spS_(r[2]), spNum_(r[4]), spNum_(r[5]), spNum_(r[6]), spNum_(r[7]), spNum_(r[8]), spNum_(r[9])]; });
+  const cm = {};
+  spRead_('COMMENTS_STATS').forEach(function (r) { cm[spS_(r[0])] = [spNum_(r[2]), spNum_(r[3]), spNum_(r[4]), spNum_(r[5])]; });
+  const posts = spRead_('POSTS').filter(function (r) { return spDay_(r[3]) >= from; })
+    .map(function (r) {
+      return { id: spS_(r[0]), pg: spS_(r[1]), d: spS_(r[3] instanceof Date ? Utilities.formatDate(r[3], SP.TZ, 'yyyy-MM-dd HH:mm') : r[3]), t: spS_(r[4]),
+        m: spS_(r[5]).slice(0, 400), u: spS_(r[6]), v: spNum_(r[7]), im: spNum_(r[8]), re: spNum_(r[9]), co: spNum_(r[10]), sh: spNum_(r[11]),
+        cl: spNum_(r[12]), vv: spNum_(r[13]), cs: cm[spS_(r[0])] || null };
+    });
+  const ads = spRead_('ADS').filter(function (r) { return spDay_(r[1]) >= from; })
+    .map(function (r) { return [spDay_(r[1]), spS_(r[2]), spS_(r[3]), spS_(r[4]), spNum_(r[5]), spS_(r[6]), spNum_(r[7]), spNum_(r[8]), spNum_(r[9]), spNum_(r[10]), spNum_(r[13]), spS_(r[14]), spS_(r[16])]; });
+  const out = { ok: true, v: SP.VERSION, at: spNow_(), pages: spCfg_().pages, page: page, posts: posts, ads: ads, admin: !!me.admin };
+  try { const s = JSON.stringify(out); if (s.length < 95000) c.put(key, s, SP.BOOT_TTL); } catch (e) {}
+  return out;
+}

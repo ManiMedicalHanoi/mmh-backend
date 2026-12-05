@@ -1232,3 +1232,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   kế hoạch · mời thầu · mở thầu chờ KQ · có kết quả (MANI / NPP trúng · NPP trượt · hãng khác) + danh sách ≤ 80 gói / giai đoạn. Lệnh: `wSum {tk, line: surg|dent}` (app) · `botSum` (khoá bot).
   Email: `tools/notify/revsum.py` ▸ `RS.block` = thanh ngang 700 px nhiều màu + chú thích + bảng theo nhóm SP + số gói theo giai đoạn + gói NPP đang dự / khả năng cao + "tuần này Sales cập nhật kỳ vọng bao nhiêu, SP gì, SL"
   — email tuần (`tender_weekly.py`, cả 2 chuyên khoa) + email sáng theo PIC (`digest_v2.py`, `pics[PIC]`, chỉ khi PIC có trong số liệu). Email tổng hợp mới ⇒ thêm `RS.block`.
+- **05/12/2026 — MMH Social Pulse, backend `social` (script độc lập, chủ mmh.product; hồ sơ `docs/social-pulse/`)**: mốc M1 = lấy số liệu Meta (chỉ đọc) vào Google Sheet "MMH Social Pulse" (tự tạo, Script Property `SP_BOOK`, 10 tab theo plan A6 + tab ẩn `_QUEUE` = hàng chờ).
+  Khoá chỉ ở Script Properties (`SP_META_USER_TOKEN` khoá người dùng dài hạn ⇒ tự lấy khoá trang `SP_PAGE_TOKENS`; `SP_CLAUDE_KEY`) — không trả về app, LOG (`spRedact_`). Không dùng System User (trang chưa ở Business portfolio).
+  Lịch: `spDaily` 05:30 (chỉ số trang + quảng cáo 3 ngày, lần đầu 90 ngày; bài 90 ngày) · `spHourly` 07–22h (bài 14 ngày + đếm bình luận chưa trả lời, không lưu tên). Lượt tự dừng 4,5 phút ⇒ `spContinue` 1 phút sau.
+  Tên chỉ số Page / Post Insights: danh sách ứng viên `SPM.*`, chỉ số Meta báo #100 nhớ ở `SP_BAD_METRICS`; số gốc cột "Chỉ số gốc (JSON)". Đăng nhập app = phiên Training Hub (`spWho_` như `dwWho_`).
+  Lệnh: `spBoot` (tk) · `spSetup` (Admin) · `spDiag` / `spRun` (key = 8 ký tự cuối Script ID hoặc Admin). Test: `node tools/social/test.mjs` (chạy cả ở PR).

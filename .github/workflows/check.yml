@@ -26,6 +26,8 @@ jobs:
         run: node tools/selftest.mjs
       - name: Kiểm cú pháp .gs
         run: node tools/syntax.mjs
+      - name: Test máy chủ Social Pulse (dữ liệu giả)
+        run: node tools/social/test.mjs
   status:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
