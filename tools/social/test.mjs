@@ -194,7 +194,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const want = Object.keys(env.ctx.SP ? env.ctx.SP.TABS : vm.runInContext('SP.TABS', env.ctx));
   const tabs = vm.runInContext('SP.TABS', env.ctx);
   const okTabs = Object.keys(tabs).every((n) => { const sh = b.getSheetByName(n); return sh && tabs[n].every((h, i) => sh.data[0][i] === h); });
-  check('S-01 lần đầu tự tạo Sheet + 11 tab đúng tên cột (v0.5 thêm MSGS)', okTabs && Object.keys(tabs).length === 11 && !b.getSheetByName('Sheet1') && want.length === 11,
+  check('S-01 lần đầu tự tạo Sheet + 12 tab đúng tên cột (v0.5 thêm MSGS, v1.0 thêm CARE)', okTabs && Object.keys(tabs).length === 12 && !b.getSheetByName('Sheet1') && want.length === 12,
     b.sheets.map((s) => s.name).join(','));
   check('S-01b cài lịch spDaily + spHourly (+ spQuick từ v0.4: người dùng yêu cầu cập nhật gần thời gian thực 06/12/2026)', env.triggers.map((t) => t.getHandlerFunction()).sort().join(',') === 'spDaily,spHourly,spQuick');
 }
@@ -626,6 +626,42 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-31b gửi thử 1 người: email vào hàng chờ mmh.notify (@mani.inc), không gửi MailApp; RH_Notify kind week', s1.week.ok && rr.length === 1 && /mmh\.product@mani\.inc/.test(rr[0][8]) && !/thuong/.test(rr[0][8]) && rr[0][2] === 'social-week', JSON.stringify(rr.map((r) => r.slice(0, 10))));
   const tickNoMon = env.ctx.spWeeklyTick_();
   check('S-31c tự gửi chỉ thứ Hai từ 08:00, 1 lần / tuần', env.ctx.spDow_(env.ctx.spToday_()) === 1 ? true : tickNoMon === null);
+}
+
+/* ---------------- S-32: khách hàng + lịch sử chăm sóc (v1.0) ---------------- */
+{
+  const PG = '713970812079942';
+  const t = (h) => new Date(Date.now() - h * 3600000).toISOString().replace('.000Z', '+0000');
+  const conv = (id, h, msgs) => ({ page: PG, obj: { id, updated_time: t(h), messages: { data: msgs.slice().reverse() } } });
+  const state = { convs: [
+    conv('t_1', 1, [
+      { id: 'm0', message: 'Cho em hỏi composite ạ', created_time: t(240), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } },
+      { id: 'm1', message: 'Chào shop, em là Nguyễn Thị Lan, cho hỏi giá trâm JIZAI ạ. SĐT 0912 345 678', created_time: t(5), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } },
+      { id: 'm2', message: 'Dạ MMH gửi chị báo giá ạ', created_time: t(4), from: { id: PG, name: 'MANI Dental' } }]),
+    conv('t_4', 4, [{ id: 'm7', message: 'Sản phẩm này dùng thế nào ạ', created_time: t(4), from: { id: 'PSID4', name: 'Phạm D' } }])
+  ] };
+  state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); if (u) c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.ctx.spRun_('hourly', {});
+  const us = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('RH_Users');
+  us.data[3] = ['ketoan@manimedicalhanoi.com', 'Hoa', 'staff', false, true, 1, '', '', '', '', 'Back office', 'Accountant'];
+  const a = env.call({ action: 'spCust', tk: ADMIN_TK }), k = env.call({ action: 'spCust', tk: tokenFor('ketoan') });
+  const lan = a.list && a.list.find((c) => c.nm === 'Nguyễn Thị Lan');
+  check('S-32a spCust: gộp theo khách, 2 đợt tương tác (cách 10 ngày), có SĐT để lại, phân tích Claude; người không có quyền không có tên', a.ok && a.list.length === 2 && lan && lan.rn === 2 && lan.ph === true && lan.ai && lan.ai.p.length > 0 && k.ok && !k.can && !JSON.stringify(k).includes('Nguyễn') && k.list.length === 2, JSON.stringify(lan).slice(0, 300));
+  const c1 = env.call({ action: 'spCareAdd', tk: STAFF_TK, cu: lan.cu, kind: 'Gọi điện', text: 'Đã gọi, khách hẹn tuần sau', st: 'Đang tư vấn', next: '2026-12-20', contact: '0912 345 678', rid: 'r1' });
+  const c2 = env.call({ action: 'spCareAdd', tk: STAFF_TK, cu: lan.cu, kind: 'Gọi điện', text: 'Đã gọi, khách hẹn tuần sau', rid: 'r1' });
+  const cx = env.call({ action: 'spCareAdd', tk: tokenFor('ketoan'), cu: lan.cu, kind: 'Ghi chú', text: 'x' });
+  const bad = env.call({ action: 'spCareAdd', tk: STAFF_TK, cu: lan.cu, kind: 'Bay', text: 'x' });
+  check('S-32b ghi chăm sóc: lưu tab CARE, gửi trùng rid không ghi 2 lần; người không có quyền / hình thức sai bị từ chối', c1.ok && c1.item.st === 'Đang tư vấn' && c2.ok && c2.dup && rows(env, 'CARE').length === 1 && !cx.ok && cx.code === 'PERM' && !bad.ok, JSON.stringify([c1, c2, cx, bad]).slice(0, 300));
+  const a2 = env.call({ action: 'spCust', tk: ADMIN_TK }), lan2 = a2.list.find((c) => c.cu === lan.cu);
+  check('S-32c danh sách cập nhật ngay: số lần chăm sóc, tình trạng, hẹn lần sau', lan2.cn === 1 && lan2.st === 'Đang tư vấn' && lan2.next === '2026-12-20' && lan2.cl.kind === 'Gọi điện' && lan2.ct === true, JSON.stringify(lan2).slice(0, 300));
+  const g = env.call({ action: 'spCustGet', tk: ADMIN_TK, cu: lan.cu }), gk = env.call({ action: 'spCustGet', tk: tokenFor('ketoan'), cu: lan.cu });
+  check('S-32d hồ sơ khách: cuộc trò chuyện (đã ẩn SĐT), đợt tương tác, lịch sử chăm sóc; người khác bị từ chối', g.ok && g.nm === 'Nguyễn Thị Lan' && g.convs.length === 1 && g.convs[0].rd.length === 2 && g.care.length === 1 && !/0912 345/.test(JSON.stringify(g.convs)) && !gk.ok, JSON.stringify(g).slice(0, 300));
+  const d1 = env.call({ action: 'spCareDel', tk: tokenFor('ketoan'), id: c1.item.id }), d2 = env.call({ action: 'spCareDel', tk: STAFF_TK, id: c1.item.id });
+  const a3 = env.call({ action: 'spCust', tk: ADMIN_TK }), lan3 = a3.list.find((c) => c.cu === lan.cu);
+  check('S-32e xoá: chỉ người ghi / Admin; dòng vẫn còn trong Sheet (đánh dấu Đã xoá), danh sách không còn tính', !d1.ok && d2.ok && rows(env, 'CARE').length === 1 && rows(env, 'CARE')[0][11] === 'x' && !lan3.cn, JSON.stringify([d1, d2, lan3]).slice(0, 300));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
