@@ -454,6 +454,13 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-24g khoá Claude / Meta không lộ', !/SECRETclaude|EAApage|EAAtest/.test(outAll));
   const d = env.call({ action: 'spDiag', key: KEY, op: 'msg' });
   check('S-24h chẩn đoán đếm cuộc trò chuyện, không có tên', d.ok && d.msg[PG].read === 2 && !/Nguyễn|Trần/.test(JSON.stringify(d)), JSON.stringify(d.msg));
+  // S-24i (v0.6.1): Sheet thật tự đổi ô "yyyy-MM-dd HH:mm" thành Date ⇒ spMsgs vẫn phải trả đủ cuộc trò chuyện
+  const VD = vm.runInContext('Date', env.ctx), ms = env.book().getSheetByName('MSGS');
+  ms.data.slice(1).forEach((row) => { if (row && row[0]) { row[3] = new VD(String(row[3]).replace(' ', 'T') + ':00+07:00'); row[4] = new VD(String(row[4]).replace(' ', 'T') + ':00+07:00'); } });
+  env.props.set('SP_BOOT_GEN', 'gen-date-test');
+  const ad = env.call({ action: 'spMsgs', tk: ADMIN_TK }), dc = env.call({ action: 'spDiag', key: KEY, op: 'msgs' });
+  check('S-24i ô Tin đầu / Tin cuối bị Sheet đổi sang ngày ⇒ spMsgs vẫn đủ, a / b là chữ yyyy-MM-dd HH:mm', ad.ok && ad.list.length === a.list.length && a.list.length > 0 && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(ad.list[0].b) && dc.msgs.dateCells > 0 && dc.msgs.list === a.list.length,
+    JSON.stringify([a.list.length, ad.list && ad.list.length, ad.list && ad.list[0] && ad.list[0].b, dc.msgs]));
 }
 
 /* ---------------- S-25: bản tin phân tích (v0.6) ---------------- */

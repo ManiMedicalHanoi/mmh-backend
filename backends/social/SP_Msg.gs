@@ -121,7 +121,7 @@ function spMsgRow_(c, pageId, pageName, oldRow) {
   });
   const last = all[all.length - 1];
   const sig = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, js)).slice(0, 16);
-  return [c.id, pageId, pageName, all[0][1], last[1], all.length, nk, np, firstRe, cnt ? Math.round(sum / cnt) : '', last[0] === 'k' ? 'x' : '',
+  return [c.id, pageId, pageName, "'" + all[0][1], "'" + last[1], all.length, nk, np, firstRe, cnt ? Math.round(sum / cnt) : '', last[0] === 'k' ? 'x' : '',
     psid ? spMsgCode_(psid) : (oldRow ? spS_(oldRow[11]) : ''), "'" + js, sig, spNow_()];
   // cột 16+ (AI) giữ nguyên nhờ opt.keep
 }
@@ -187,7 +187,7 @@ function spTaskMsgAi_(task, deadline) {
   if (spAiUse_().usd >= spAiCap_()) return { error: 'Đã chạm trần chi phí Claude tháng này (' + spAiCap_() + ' USD)' };
   const R = spRead_('MSGS'), todo = [];
   R.forEach(function (r) { if (spS_(r[0]) && Number(r[6]) > 0 && spS_(r[20]) !== spS_(r[13]) && Number(r[22] || 0) < 3) todo.push(r); });
-  todo.sort(function (a, b) { return spS_(b[4]) < spS_(a[4]) ? -1 : 1; });   // mới trước
+  todo.sort(function (a, b) { return spDT_(b[4]) < spDT_(a[4]) ? -1 : 1; });   // mới trước
   const pick = todo.slice(0, SPMS.AI_MAX), out = [];
   let errs = [];
   for (let i = 0; i < pick.length; i += SPMS.AI_BATCH) {
@@ -227,15 +227,15 @@ function spMsgs_(me, p) {
   const re = /^\d{4}-\d\d-\d\d$/, today = spToday_();
   const from = re.test(spS_(p.from)) ? spS_(p.from) : spDayAdd_(today, -27), to = re.test(spS_(p.to)) ? spS_(p.to) : today;
   const can = spMsgCan_(me);
-  const key = 'spmsg_' + (can ? 1 : 0) + '_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-7);
+  const key = 'spmsg2_' + (can ? 1 : 0) + '_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-7);
   try { const hit = spBigGet_(key); if (hit) return JSON.parse(hit); } catch (e) {}
   const list = [];
   spRead_('MSGS').forEach(function (r) {
-    const a = spS_(r[3]).slice(0, 10), b = spS_(r[4]).slice(0, 10);
+    const ta = spDT_(r[3]), tb = spDT_(r[4]), a = ta.slice(0, 10), b = tb.slice(0, 10);
     if (!spS_(r[0]) || b < from || a > to) return;
     const ms = spJson_(spS_(r[12]), []) || [];
     const inR = ms.filter(function (m) { const d = m[1].slice(0, 10); return d >= from && d <= to; });
-    const o = { id: spS_(r[0]), pg: spS_(r[1]), a: spS_(r[3]), b: spS_(r[4]), n: Number(r[5]) || 0, nk: Number(r[6]) || 0, np: Number(r[7]) || 0,
+    const o = { id: spS_(r[0]), pg: spS_(r[1]), a: ta, b: tb, n: Number(r[5]) || 0, nk: Number(r[6]) || 0, np: Number(r[7]) || 0,
       fr: spNum_(r[8]), av: spNum_(r[9]), un: spS_(r[10]) === 'x', cu: spS_(r[11]),
       ink: inR.filter(function (m) { return m[0] === 'k'; }).length, inp: inR.filter(function (m) { return m[0] === 'p'; }).length,
       kt: inR.filter(function (m) { return m[0] === 'k'; }).map(function (m) { return m[1]; }),
@@ -248,6 +248,15 @@ function spMsgs_(me, p) {
   const out = { ok: true, from: from, to: to, can: can, list: list, topics: SPMS.TOPICS, ai: { use: spAiUse_(), cap: spAiCap_(), on: !!P.getProperty('SP_CLAUDE_KEY') } };
   try { spBigPut_(key, JSON.stringify(out), 600); } catch (e) {}
   return out;
+}
+
+/** Chẩn đoán (key / Admin): spMsgs như app thấy (from / to, mặc định 90 ngày) — chỉ số đếm, không nội dung. */
+function spMsgCount_(p) {
+  const R = spRead_('MSGS'), today = spToday_();
+  const r = spMsgs_({ admin: true }, { from: spS_(p.from) || spDayAdd_(today, -89), to: spS_(p.to) || today });
+  const by = {};
+  r.list.forEach(function (c) { const x = by[c.pg] || (by[c.pg] = { conv: 0, khach: 0, ai: 0, call: 0, wait: 0 }); x.conv++; if (c.ink) x.khach++; if (c.ai) x.ai++; if (c.ai && c.ai.call) x.call++; if (c.un) x.wait++; });
+  return { rows: R.length, dateCells: R.filter(function (x) { return x[3] instanceof Date || x[4] instanceof Date; }).length, from: r.from, to: r.to, list: r.list.length, byPage: by, ai: r.ai };
 }
 
 /** spMsgOpen {tk, id} — đọc thẳng từ Meta 1 cuộc trò chuyện (tên khách + nội dung gốc), KHÔNG lưu. Chỉ người có quyền. */

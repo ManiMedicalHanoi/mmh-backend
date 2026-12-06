@@ -40,7 +40,7 @@ function spDigest_(me, p) {
   let data = typeof p.data === 'string' ? p.data : JSON.stringify(p.data || {});
   if (!data || data.length < 20) return { ok: false, error: 'Chưa có số liệu để phân tích' };
   if (data.length > SPDG.MAX_IN) data = data.slice(0, SPDG.MAX_IN);
-  const key = 'spdg_' + from + '_' + to + '_' + page;
+  const key = 'spdg2_' + from + '_' + to + '_' + page;
   const c = CacheService.getScriptCache(), force = spS_(p.force) === '1';
   if (!force) { try { const hit = c.get(key); if (hit) return JSON.parse(hit); } catch (e) {} }
   else {
