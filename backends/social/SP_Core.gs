@@ -58,7 +58,7 @@
  */
 
 const SP = {
-  VERSION: '1.0 · 06/12/2026',
+  VERSION: '1.1 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -406,6 +406,7 @@ function spDiag_(p) {
     out.cust = { n: L.length, rounds2: L.filter(function (c) { return c.rn >= 2; }).length, phone: L.filter(function (c) { return c.ph; }).length, ai: L.filter(function (c) { return c.ai; }).length,
       care: L.filter(function (c) { return c.cn; }).length, multiPage: L.filter(function (c) { return c.pg.length > 1; }).length, multiConv: L.filter(function (c) { return c.ids.length > 1; }).length }; }
   if (op === 'msgsrc') out.src = spMsgSrcProbe_(p);
+  if (op === 'postsrc') out.postsrc = spPostSrcProbe_(p);   // v1.1: dò nguồn bài đăng (chỉ đọc)
   if (op === 'msgai') {   // chạy ngay: đọc lại tin nhắn (nếu cần) + Claude phân tích ≤ 64 cuộc trò chuyện
     const dl = Date.now() + 280000, res = {};
     Object.keys(cfg.pages).forEach(function (id) { try { res[id] = spTaskMsgs_({ t: 'msgs', id: id }, dl - 150000); } catch (e) { res[id] = { error: spMsg_(e) }; } });
