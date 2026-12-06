@@ -18,6 +18,9 @@
  * v0.5 · 06/12/2026 — TIN NHẮN MESSENGER (người dùng yêu cầu; quyền pages_messaging cấp 06/12/2026): SP_Msg.gs, tab MSGS, đọc 15 phút / lần,
  *        Claude Haiku 5.5 phân tích (chủ đề, sản phẩm, nhu cầu, tóm tắt, cần gọi lại). Không lưu tên / ảnh / mã Facebook khách. Khoá trang lấy thêm
  *        theo mã trang khi /me/accounts thiếu (trang thuộc Business portfolio).
+ * v0.6.1 · 06/12/2026 — sửa màn Tin nhắn trống (người dùng báo): Google Sheet tự đổi cột "Tin đầu / Tin cuối" (chữ yyyy-MM-dd HH:mm) của tab MSGS
+ *        sang kiểu ngày ⇒ spMsgs so chuỗi "Sun Dec 06…" với "2026-…" ⇒ bỏ hết 301 cuộc trò chuyện. Nay đọc bằng spDT_ (ngày ⇒ chữ) và ghi 2 cột đó
+ *        dạng chữ ('…). Khoá đệm spMsgs / spDigest đổi (bỏ kết quả trống đã đệm). spDiag op=msgs (đếm, không nội dung) · op=dgtest (thử bản tin).
  *
  * KHOÁ (chỉ ở Script Properties, KHÔNG bao giờ trả về app / ghi LOG / email):
  *   SP_META_USER_TOKEN  khoá người dùng dài hạn (Graph API Explorer ▸ Extend). Máy chủ tự đổi sang khoá từng trang (/me/accounts)
@@ -42,7 +45,7 @@
  */
 
 const SP = {
-  VERSION: '0.6 · 06/12/2026',
+  VERSION: '0.6.1 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -135,6 +138,8 @@ function spDay_(v, tz) {
   if (v instanceof Date) return Utilities.formatDate(v, tz || SP.TZ, 'yyyy-MM-dd');
   const s = spS_(v); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : s;
 }
+/** Ô ngày giờ đọc từ Sheet (Sheet có thể tự đổi chữ "yyyy-MM-dd HH:mm" thành Date) ⇒ luôn chữ yyyy-MM-dd HH:mm. */
+function spDT_(v) { return v instanceof Date ? Utilities.formatDate(v, SP.TZ, 'yyyy-MM-dd HH:mm') : spS_(v); }
 function spDayAdd_(day, n) {
   const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
@@ -351,6 +356,9 @@ function spDiag_(p) {
   if (op === 'me') out.meta = spMetaMe_();
   if (op === 'metrics') out.metrics = spMetricProbe_(p);
   if (op === 'msg') { out.msg = spMsgProbe_(); out.ai = spAiUse_(); }
+  if (op === 'msgs') out.msgs = spMsgCount_(p);
+  if (op === 'dgtest') out.dg = spDigest_({ admin: true, pic: 'Diag', local: 'diag' }, { from: spDayAdd_(spToday_(), -6), to: spToday_(), page: 'all', label: 'Thử',
+    data: JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2], nguoi_xem_bai: [1200, 900], ghi_chu: 'Dữ liệu thử của chẩn đoán' } }), force: spS_(p.force) });
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
