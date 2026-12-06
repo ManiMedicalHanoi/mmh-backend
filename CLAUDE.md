@@ -1262,3 +1262,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   phân tích ở lượt giờ: chủ đề (`SPMS.TOPICS`) · nhóm SP MMH (15 mã, giống app) · nhu cầu cao / vừa / thấp · tóm tắt · cần gọi lại; chỉ chạy lại khi dấu nội dung đổi, trần `SP_AI_CAP` USD / tháng (mặc định 5, đếm `SP_AI_USE`).
   `spMsgs {tk, from, to}` (Admin · Giám đốc · HOD · nhóm Marketing = `spMsgCan_` thấy nội dung đã ẩn; người khác chỉ số liệu + tóm tắt) · `spMsgOpen {tk, id}` (người có quyền: tên + nội dung gốc đọc thẳng Meta, không lưu).
   Khoá trang: /me/accounts thiếu trang thuộc Business portfolio ⇒ hỏi thẳng `{page}?fields=access_token`. Chẩn đoán: ping `social?action=spDiag&key=T9mh4LBI&op=msg&full=1` (chỉ đếm, không tên).
+  **v0.6 (06/12/2026, người dùng: "chỉ cần con bot để summarize, cho người dùng app xem nhanh insight đằng sau các con số")**: `SP_Digest.gs` ▸ `spDigest {tk, from, to, page, label, data, force}` (POST JSON):
+  app gửi bảng số gọn đang hiện trên màn hình (KPI + kỳ trước + mức thường, bài, định dạng, nhóm SP, chiến dịch, tin nhắn = số đếm + tóm tắt Claude đã ẩn tên) ⇒ Claude Haiku 5.5 (effort medium, structured output) viết headline + 4–7 nhận định (kind tot | xau | chu_y, area bai | quang_cao | tin_nhan | trang) + 2–4 việc nên làm.
+  Đệm 2 giờ / khoảng + trang (`spdg_…`, tab DIGESTS), Viết lại ≤ 1 lần / 2 phút / người, chi phí chung `SP_AI_USE` / `SP_AI_CAP`. Không có thông báo đẩy, không trả lời tin nhắn tự động (người dùng chốt 06/12/2026).
+

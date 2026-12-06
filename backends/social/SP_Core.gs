@@ -36,12 +36,13 @@
    spFresh {tk} — lấy bài mới ngay (bài 3 ngày + quảng cáo hôm nay), ≤ 1 lần / 60 giây
    spMedia {tk, ids} — ảnh / video mới của tối đa 50 bài (đệm 6 giờ)
    spMsgs {tk, from, to} — tin nhắn Messenger (v0.5, SP_Msg.gs): số liệu + phân tích Claude; nội dung đã ẩn tên chỉ cho Admin / GĐ / HOD / Marketing
+   spDigest {tk, from, to, page, label, data, force} (POST) — bản tin phân tích (v0.6, SP_Digest.gs): Claude đọc bảng số app gửi ⇒ tóm tắt + nhận định + việc nên làm
    spMsgOpen {tk, id} — đọc thẳng Meta 1 cuộc trò chuyện (tên + nội dung gốc), không lưu, chỉ người có quyền
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '0.5 · 06/12/2026',
+  VERSION: '0.6 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -100,7 +101,7 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen') {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen' || action === 'spDigest') {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
@@ -110,6 +111,7 @@ function spRoute_(action, p) {
     if (action === 'spFresh') return spFresh_(me);
     if (action === 'spAdSum') return spAdSum_(p);
     if (action === 'spMsgs') return spMsgs_(me, p);
+    if (action === 'spDigest') return spDigest_(me, p);
     if (action === 'spMsgOpen') return spMsgOpen_(me, p);
     if (action === 'spMedia') return { ok: true, md: spMediaFresh_(spS_(p.ids).split(',').map(spS_).filter(function (x) { return /^\d+_\d+$/.test(x); }).slice(0, 50)) };
     if (action === 'spSetup') return me.admin ? spSetup_(me, p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được đổi cài đặt.' };
