@@ -135,6 +135,8 @@ function makeMeta(state) {
     state.calls = (state.calls || 0) + 1;
     if (state.fail && state.fail(p, q)) return { error: { code: 2, message: 'Service temporarily unavailable access_token=' + (q.access_token || ''), is_transient: false } };
     let m;
+    if (p === '#claude' && /chuyên viên phân tích/.test(q.system)) { state.dg = (state.dg || 0) + 1; state.dgIn = q;
+      return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 5000, output_tokens: 800 }, content: [{ type: 'text', text: JSON.stringify({ headline: 'Người xem bài tăng 20% nhờ video workshop JIZAI — cần giữ nhịp.', points: [{ kind: 'tot', area: 'bai', title: 'Video kéo người xem', text: 'Video có 4.120 người xem / bài.' }], actions: ['Đăng thêm video hướng dẫn.'] }) }] }; }
     if (p === '#claude') { state.claude = (state.claude || []).concat([q]); const ids = [...q.messages[0].content.matchAll(/### id: (\S+)/g)].map((x) => x[1]);
       return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 1200, output_tokens: 300 }, content: [{ type: 'text', text: JSON.stringify({ items: ids.map((id) => ({ id, topic: 'gia', products: ['NK-TRAM-MAY'], need: 'cao', summary: 'Khách hỏi giá trâm JIZAI — trang đã trả lời.', call: true })) }) }] }; }
     if ((m = /^(\d+)\/conversations$/.exec(p))) return { data: (state.convs || []).filter((c) => c.page === m[1]).map((c) => c.obj) };
@@ -452,6 +454,25 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-24g khoá Claude / Meta không lộ', !/SECRETclaude|EAApage|EAAtest/.test(outAll));
   const d = env.call({ action: 'spDiag', key: KEY, op: 'msg' });
   check('S-24h chẩn đoán đếm cuộc trò chuyện, không có tên', d.ok && d.msg[PG].read === 2 && !/Nguyễn|Trần/.test(JSON.stringify(d)), JSON.stringify(d.msg));
+}
+
+/* ---------------- S-25: bản tin phân tích (v0.6) ---------------- */
+{
+  const state = {};
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  const data = JSON.stringify({ kpi: { posts: [10, 8], reach: [25000, 20000] }, top: [{ m: 'Workshop JIZAI', v: 4820 }] });
+  const n0 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data });
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  const a = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), label: '28 ngày qua', data });
+  const b = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data });
+  check('S-25a chưa có khoá Claude ⇒ báo rõ; có khoá ⇒ tóm tắt + nhận định + việc nên làm, bỏ dấu gạch dài', !n0.ok && n0.code === 'NOAI' && a.ok && a.headline && !/[\u2013\u2014]/.test(a.headline) && a.points.length === 1 && a.actions.length === 1, JSON.stringify([n0, a]).slice(0, 300));
+  check('S-25b lần 2 cùng khoảng ⇒ lấy bản đệm, không gọi Claude lại', b.ok && state.dg === 1);
+  const f1 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data, force: '1' });
+  const f2 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data, force: '1' });
+  check('S-25c Viết lại: gọi Claude mới, bấm tiếp trong 2 phút ⇒ không gọi thêm', f1.ok && f2.ok && state.dg === 2 && state.dgIn.model === 'claude-haiku-5-5' && rows(env, 'DIGESTS').length >= 1, JSON.stringify([f1.ok, f2.ok, state.dg, state.dgIn.model, rows(env, 'DIGESTS').length]));
+  const x = env.call({ action: 'spDigest', from: day(-27), to: day(0), data });
+  check('S-25d không đăng nhập ⇒ từ chối; khoá không lộ', !x.ok && x.code === 'AUTH' && !/SECRETclaude/.test(JSON.stringify([a, f1, rows(env, 'DIGESTS'), rows(env, 'LOG')])));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
