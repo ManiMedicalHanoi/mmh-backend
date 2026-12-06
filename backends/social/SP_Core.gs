@@ -392,6 +392,14 @@ function spDiag_(p) {
         top: L.slice(0, 6), pages: pg.error ? 'LỖI ' + pg.error.message : (pg.data || []).map(function (x) { return x.name; }), err: r.error ? r.error.message : '' };
     });
   }
+  if (op === 'perf') {   // v0.8.1: đo tốc độ (chỉ đọc): mở app lần đầu (fresh) / lần sau (đệm), tin nhắn, quảng cáo cả khoảng
+    const me = { admin: true, pic: 'Diag', local: 'diag', can: true }, T = function (f) { const t = Date.now(); let r; try { r = f(); } catch (e) { r = { error: spMsg_(e) }; } const j = JSON.stringify(r); return { ms: Date.now() - t, kb: Math.round(j.length / 1024), ok: !!(r && r.ok) }; };
+    const f = spDayAdd_(spToday_(), -89), to = spToday_();
+    out.perf = { bootCold: T(function () { return spBoot_(me, { from: f, to: to, fresh: '1' }); }), bootWarm: T(function () { return spBoot_(me, { from: f, to: to }); }),
+      boot365: T(function () { return spBoot_(me, { from: spDayAdd_(to, -364), to: to, fresh: '1' }); }),
+      msgs: T(function () { return spMsgs_(me, { from: f, to: to }); }), adSum: T(function () { return spAdSum_({ from: f, to: to }); }), gen: T(function () { return spGen_(); }),
+      genAt: spS_(spProps_().getProperty('SP_BOOT_GEN')), log: spRead_('LOG').slice(-40).filter(function (r) { return /^run /.test(spS_(r[1])); }).map(function (r) { return spS_(r[0]).slice(16, 24) + ' ' + spS_(r[1]) + ' ' + spS_(r[3]).slice(0, 90); }) };
+  }
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
