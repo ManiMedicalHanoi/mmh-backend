@@ -396,5 +396,17 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-22f không đăng nhập ⇒ từ chối', !bad.ok && bad.code === 'AUTH', JSON.stringify(bad));
 }
 
+/* ---------------- S-23: quảng cáo cả khoảng (MIR đúng) ---------------- */
+{
+  const state = { ads: [{ acct: '815578757969266', obj: { campaign_id: 'C1', campaign_name: '1.12.2026 - Product - JIZAI', spend: '300000', reach: '1000', impressions: '2500', frequency: '2.5', clicks: '40', actions: [{ action_type: 'onsite_conversion.messaging_conversation_started_7d', value: '25' }] } }] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  const r = env.call({ action: 'spAdSum', tk: STAFF_TK, from: day(-27), to: day(0) });
+  const c1 = r.camps && r.camps.find((x) => x.id === 'C1');
+  check('S-23a spAdSum: chiến dịch cả khoảng, có kết quả + tiếp cận để tính MIR, khoá không lộ', r.ok && c1 && c1.n === 25 && c1.re === 1000 && !JSON.stringify(r).includes('EAA'), JSON.stringify(r).slice(0, 300));
+  const bad = env.call({ action: 'spAdSum', from: day(-3) });
+  check('S-23b không đăng nhập ⇒ từ chối', !bad.ok && bad.code === 'AUTH');
+}
+
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
 process.exitCode = fail ? 1 : 0;
