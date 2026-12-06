@@ -35,6 +35,7 @@ const SPM = {
     'link_click', 'landing_page_view', 'video_view', 'post_engagement', 'page_engagement'],
   FREQ_WARN: 3,
   DAYS_BACK: 3,
+  GAP_MAX: 700,                                   // v0.8.1: bù khoảng trống tối đa ~23 tháng (Meta giữ chỉ số trang ~2 năm)
   FIRST_DAYS: 90,
   POST_DAYS: 90,
   HOUR_POST_DAYS: 14,
@@ -213,20 +214,41 @@ function spBuildTasks_(kind) {
   if (kind === 'daily') {
     const first = !P.getProperty('SP_FIRST_DONE');
     const back = first ? SPM.FIRST_DAYS : SPM.DAYS_BACK;
-    pages.forEach(function (id) { tasks.push({ t: 'page', id: id, back: back }); });
+    // v0.8.1: lấy bù khoảng trống (lần lấy thành công cuối ⇒ hôm nay) — trước chỉ lấy 3 ngày ⇒ trang lỗi khoá 1 thời gian bị trống mãi
+    pages.forEach(function (id) { tasks.push({ t: 'page', id: id, back: spGapBack_('page|' + id, back) }); });
     pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: SPM.POST_DAYS }); });
-    cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, back: back }); });
-    cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: back, b: 'age,gender' }); });
-    cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: back, b: 'region' }); });
+    cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, back: spGapBack_('ads|' + a, back) }); });
+    cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: spGapBack_('adsBreak|' + a + '|age,gender', back), b: 'age,gender' }); });
+    cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: spGapBack_('adsBreak|' + a + '|region', back), b: 'region' }); });
     if (cfg.ads.length) tasks.push({ t: 'postAds' });
     tasks.push({ t: 'firstDone' });
   } else {
+    pages.forEach(function (id) { tasks.push({ t: 'page', id: id, back: spGapBack_('page|' + id, 2) }); });   // v0.8.1: chỉ số trang mỗi giờ (hôm qua + hôm nay, bù khoảng trống)
     pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: SPM.HOUR_POST_DAYS, comments: 1 }); });
     if (cfg.ads.length) tasks.push({ t: 'postAds' });                // v0.4: quảng cáo theo bài cập nhật mỗi giờ
   }
   pages.forEach(function (id) { tasks.push({ t: 'msgs', id: id }); }); // v0.5: tin nhắn + Claude phân tích
   tasks.push({ t: 'msgAi' });
   return tasks;
+}
+
+/** v0.8.1: số ngày cần lấy lại = từ lần lấy thành công cuối (Script Property SP_SYNC_OK) tới hôm nay, tối thiểu `min`, tối đa SPM.GAP_MAX.
+    Chưa có mốc ⇒ ngày mới nhất đã lưu trong bảng (PAGE_DAILY / ADS / ADS_BREAKDOWN theo trang / tài khoản). */
+function spGapBack_(key, min) {
+  const ok = spJson_(spProps_().getProperty('SP_SYNC_OK'), {});
+  let last = ok[key] || '';
+  if (!last) {
+    const parts = key.split('|'), tab = parts[0] === 'page' ? 'PAGE_DAILY' : parts[0] === 'ads' ? 'ADS' : 'ADS_BREAKDOWN';
+    try { spRead_(tab).forEach(function (r) { if (spS_(r[2]) !== parts[1]) return; if (tab === 'ADS_BREAKDOWN' && (parts[2] === 'region') !== (spS_(r[5]) === 'Tỉnh')) return;
+      const d = spDay_(r[1]); if (d > last) last = d; }); } catch (e) {}
+    if (!last) return min;
+  }
+  const gap = Math.round((new Date(spToday_() + 'T00:00:00Z') - new Date(last + 'T00:00:00Z')) / 864e5) + 1;
+  return Math.max(min, Math.min(SPM.GAP_MAX, gap));
+}
+function spSyncOk_(key) {
+  const P = spProps_(), ok = spJson_(P.getProperty('SP_SYNC_OK'), {});
+  ok[key] = spToday_(); P.setProperty('SP_SYNC_OK', JSON.stringify(ok));
 }
 
 /** opts.deadline (ms) cho test; opts.force = chạy dù đang có hàng chờ khác (vẫn tiếp hàng chờ trước). */
@@ -257,6 +279,7 @@ function spRun_(kind, opts) {
       if (res && res.rows) Object.keys(res.rows).forEach(function (k) { sum.rows[k] = (sum.rows[k] || 0) + res.rows[k]; });
       if (res && res.error) sum.errors.push(task.t + ' ' + (task.id || '') + ': ' + spRedact_(res.error));
       if (res && res.partial) { spQSet_(q); break; }   // việc dài: đã lưu chỗ dừng trong task
+      if (res && !res.error && !task.since && /^(page|ads|adsBreak)$/.test(task.t)) spSyncOk_(task.t + '|' + task.id + (task.t === 'adsBreak' ? '|' + task.b : ''));
       q.tasks.shift(); sum.done++;
       spQSet_(q);
     }

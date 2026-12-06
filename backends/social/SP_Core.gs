@@ -49,7 +49,7 @@
  */
 
 const SP = {
-  VERSION: '0.8 · 06/12/2026',
+  VERSION: '0.8.1 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
