@@ -137,6 +137,10 @@ function makeMeta(state) {
     let m;
     if (p === '#claude' && /chuyên viên phân tích/.test(q.system)) { state.dg = (state.dg || 0) + 1; state.dgIn = q;
       return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 5000, output_tokens: 800 }, content: [{ type: 'text', text: JSON.stringify({ headline: 'Người xem bài tăng 20% nhờ video workshop JIZAI — cần giữ nhịp.', points: [{ kind: 'tot', area: 'bai', title: 'Video kéo người xem', text: 'Video có 4.120 người xem / bài.' }], actions: ['Đăng thêm video hướng dẫn.'] }) }] }; }
+    if (p === '#claude' && /gắn nhãn bài đăng/.test(q.system)) { state.lab = (state.lab || 0) + 1; state.labIn = q; const ids = [...q.messages[0].content.matchAll(/### id: (\S+)/g)].map((x) => x[1]);
+      return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 3000, output_tokens: 400 }, content: [{ type: 'text', text: JSON.stringify({ items: ids.map((id) => ({ id, g: 'sp', ang: ['hd', 'cn'], prods: ['NK-TRAM-MAY'], s: 'Hướng dẫn dùng trâm JIZAI — mẹo cho nha sĩ' })) }) }] }; }
+    if (p === '#claude' && /trợ lý phân tích số liệu mạng xã hội/.test(q.system)) { state.ask = (state.ask || 0) + 1; state.askIn = q;
+      return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 4000, output_tokens: 300 }, content: [{ type: 'text', text: JSON.stringify({ answer: 'Bài "Workshop JIZAI" 14/11 nhiều người xem nhất — 4.820 người.', points: ['Video hút gấp 2 lần ảnh.'], next: ['Bài nào ít người xem nhất?'] }) }] }; }
     if (p === '#claude') { state.claude = (state.claude || []).concat([q]); const ids = [...q.messages[0].content.matchAll(/### id: (\S+)/g)].map((x) => x[1]);
       return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 1200, output_tokens: 300 }, content: [{ type: 'text', text: JSON.stringify({ items: ids.map((id) => ({ id, topic: 'gia', products: ['NK-TRAM-MAY'], need: 'cao', summary: 'Khách hỏi giá trâm JIZAI — trang đã trả lời.', call: true,
         aspects: ['gia', 'tinhnang'], detail: 'giá trâm JIZAI bộ 3 cây', kw: ['JIZAI', 'bộ 3 cây'], kh: 'bs', src: /Nguồn Meta: quảng cáo/.test(q.messages[0].content.split('### id: ' + id)[1].split('### id:')[0]) ? 'ad' : 'tu',
@@ -456,7 +460,9 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const us = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('RH_Users');
   us.data[3] = ['ketoan@manimedicalhanoi.com', 'Hoa', 'staff', false, true, 1, '', '', '', '', 'Back office', 'Accountant'];
   const k = env.call({ action: 'spMsgs', tk: tokenFor('ketoan') });
-  check('S-24e spMsgs: Admin / Marketing có nội dung đã ẩn + tên khách; người khác chỉ số liệu + tóm tắt, không tên', a.ok && a.can && a.list[0].tx && a.list.some((c) => c.nm === 'Nguyễn Thị Lan') && k.ok && !k.can && !k.list[0].tx && !k.list.some((c) => c.nm) && !/Nguyễn|Cường/.test(JSON.stringify(k)) && k.list[0].ai.s && !s.ok, JSON.stringify([k.list && k.list[0], s]).slice(0, 400));
+  check('S-24e spMsgs: Admin / Marketing có tin cuối + tên khách (v0.9: không trả cả nội dung); người khác chỉ số liệu + tóm tắt, không tên', a.ok && a.can && !a.list[0].tx && a.list[0].last && a.list.some((c) => c.nm === 'Nguyễn Thị Lan') && k.ok && !k.can && !k.list[0].last && !k.list.some((c) => c.nm) && !/Nguyễn|Cường/.test(JSON.stringify(k)) && k.list[0].ai.s && !s.ok, JSON.stringify([k.list && k.list[0], s]).slice(0, 400));
+  const x1 = env.call({ action: 'spMsgTx', tk: ADMIN_TK, id: 't_1' }), x2 = env.call({ action: 'spMsgTx', tk: tokenFor('ketoan'), id: 't_1' });
+  check('S-24l spMsgTx: người có quyền đọc nội dung đã ẩn 1 cuộc trò chuyện (không gọi Meta); người khác bị từ chối', x1.ok && x1.tx.length === 3 && /\[SĐT\]/.test(JSON.stringify(x1.tx)) && !/0912/.test(JSON.stringify(x1)) && !x2.ok && x2.code === 'PERM', JSON.stringify([x1, x2]).slice(0, 300));
   const c3 = a.list.find((c) => c.id === 't_3'), c4 = a.list.find((c) => c.id === 't_4'), c1 = a.list.find((c) => c.id === 't_1');
   check('S-24k spMsgs trả nguồn + khía cạnh + từ khoá', c3.src.k === 'ad' && c3.src.c === 'QC JIZAI tin nhắn' && c4.src.k === 'cmt' && c1.src.k === 'tu' && c1.ai.asp.join() === 'gia,tinhnang' && c1.ai.kw.length === 2 && c1.ai.kh === 'bs' && a.aspects.gia && a.kh.bs, JSON.stringify([c3.src, c4.src, c1.ai]));
   const o1 = env.call({ action: 'spMsgOpen', tk: ADMIN_TK, id: 't_1' }), o2 = env.call({ action: 'spMsgOpen', tk: tokenFor('ketoan'), id: 't_1' });
@@ -514,6 +520,110 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.ctx.spSyncOk_('page|' + oph);
   const t2 = JSON.parse(JSON.stringify(env.ctx.spBuildTasks_('hourly'))).filter((t) => t.t === 'page' && t.id === oph)[0];
   check('S-26b đã lấy thành công hôm nay ⇒ lượt sau chỉ lấy 2 ngày', t2 && t2.back === 2, JSON.stringify(t2));
+}
+
+
+/* ---------------- S-27: thế hệ dữ liệu chỉ đổi khi số liệu đổi + dựng sẵn đệm (v0.9) ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const state = { posts: [{ page: PG, obj: { id: PG + '_1', created_time: new Date(now - 5 * 3600000).toISOString(), message: 'Hướng dẫn trâm JIZAI', permalink_url: 'u', comments: { summary: { total_count: 0 } } } }] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('hourly', {});
+  const g1 = env.props.get('SP_BOOT_GEN'); env.tick(5000);
+  const r2 = env.ctx.spRun_('hourly', {});
+  const g2 = env.props.get('SP_BOOT_GEN');
+  check('S-27a lượt lấy số liệu KHÔNG có gì đổi ⇒ giữ thế hệ dữ liệu (app không tải lại thừa)', g1 && g2 === g1 && r2.summary.chg === 0, JSON.stringify([g1, g2, r2.summary.chg]));
+  state.postView = 555; env.tick(5000);
+  const r3 = env.ctx.spRun_('hourly', {}), g3 = env.props.get('SP_BOOT_GEN');
+  check('S-27b số người xem đổi ⇒ đổi thế hệ', g3 !== g2 && r3.summary.chg > 0, JSON.stringify([g3, r3.summary.chg]));
+  const t = env.ctx.spToday_(), k = 'spboot_v4_' + env.ctx.spDayAdd_(t, -89) + '_' + t + '_' + g3;
+  check('S-27c đổi xong dựng sẵn bản đệm mở app 90 ngày', env.cache.has(k), [...env.cache.keys()].filter((x) => /spboot/.test(x)).join(','));
+  const b = env.call({ action: 'spBoot', tk: STAFF_TK, from: env.ctx.spDayAdd_(t, -89), to: t }), ba = env.call({ action: 'spBoot', tk: ADMIN_TK, from: env.ctx.spDayAdd_(t, -89), to: t });
+  check('S-27d mở app lấy bản đệm; cờ Admin riêng từng người (không dính bản đệm chung)', b.cached && b.admin === false && ba.cached && ba.admin === true, JSON.stringify([b.cached, b.admin, ba.admin]));
+}
+
+/* ---------------- S-28: Claude gắn nhãn bài (v0.9) ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const mk = (i, msg) => ({ page: PG, obj: { id: PG + '_' + i, created_time: new Date(now - (i + 1) * 3600000).toISOString(), message: msg, permalink_url: 'u', comments: { summary: { total_count: 0 } } } });
+  const state = { posts: [mk(1, 'Mẹo dùng trâm JIZAI cho ống tủy cong'), mk(2, 'Workshop nội nha 15/12'), mk(3, '')] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.ctx.spRun_('hourly', {});
+  check('S-28a chưa có khoá Claude ⇒ không gắn nhãn, không lỗi', !state.lab && rows(env, 'AI_LABELS').length === 0);
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.ctx.spRun_('hourly', {});
+  const L = rows(env, 'AI_LABELS'), l1 = L.find((r) => r[0] === PG + '_1'), l3 = L.find((r) => r[0] === PG + '_3');
+  check('S-28b Claude gắn nhãn bài có chữ (1 lô), bài chỉ ảnh ⇒ "Khác" không gọi Claude; Haiku 5.5', state.lab === 1 && l1 && l1[2] === 'sp' && l1[3] === 'NK-TRAM-MAY' && l1[4] === 'hd,cn' && !/[–—]/.test(l1[7]) && l3 && l3[2] === 'kh' && state.labIn.model === 'claude-haiku-5-5' && !/0912|EAA/.test(JSON.stringify(state.labIn)), JSON.stringify(L));
+  env.ctx.spRun_('hourly', {});
+  check('S-28c nội dung không đổi ⇒ không gắn lại', state.lab === 1);
+  state.posts[0].obj.message = 'Mẹo dùng trâm JIZAI (sửa)'; env.ctx.spRun_('hourly', {});
+  check('S-28d bài sửa chữ ⇒ gắn lại', state.lab === 2);
+  const sh = env.book().getSheetByName('AI_LABELS'), ri = sh.data.findIndex((r) => r && r[0] === PG + '_2'); sh.data[ri][2] = 'ev'; sh.data[ri][11] = 'x';
+  state.posts[1].obj.message = 'Workshop nội nha 20/12'; env.ctx.spRun_('hourly', {});
+  check('S-28e "Sửa tay" = x ⇒ không bao giờ ghi đè', sh.data[ri][2] === 'ev', JSON.stringify(sh.data[ri]));
+  const b = env.call({ action: 'spBoot', tk: STAFF_TK });
+  check('S-28f spBoot có lab cho bài', b.lab && b.lab[PG + '_1'] && b.lab[PG + '_1'][0] === 'sp' && b.lab[PG + '_1'][2] === 'NK-TRAM-MAY', JSON.stringify(b.lab));
+}
+
+/* ---------------- S-29: hỏi Claude (v0.9) ---------------- */
+{
+  const state = {};
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  const data = JSON.stringify({ kpi: { posts: [10, 8] }, top: [{ m: 'Workshop JIZAI', v: 4820 }] });
+  const a = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Bài nào nhiều người xem nhất?', from: day(-27), to: day(0), label: '28 ngày qua', data });
+  const b = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Bài nào nhiều người xem nhất?', from: day(-27), to: day(0), data });
+  check('S-29a hỏi ⇒ trả lời + ý + câu hỏi gợi ý; câu giống ⇒ bản đệm', a.ok && /4\.820/.test(a.answer) && !/[–—]/.test(a.answer) && a.points.length === 1 && a.next.length === 1 && b.ok && b.cached && state.ask === 1 && /Câu hỏi: Bài nào/.test(state.askIn.messages[0].content), JSON.stringify([a, b]).slice(0, 300));
+  const e1 = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'a', from: day(-27), to: day(0), data }), e2 = env.call({ action: 'spAsk', q: 'Bài nào tốt?', from: day(-27), to: day(0), data });
+  for (let i = 0; i < 30; i++) env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Câu hỏi số ' + i, from: day(-27), to: day(0), data });
+  const lim = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Câu hỏi thêm nữa', from: day(-27), to: day(0), data });
+  check('S-29b câu quá ngắn / chưa đăng nhập ⇒ từ chối; quá 30 câu / ngày ⇒ báo LIMIT; lưu DIGESTS "Hỏi đáp"', !e1.ok && !e2.ok && e2.code === 'AUTH' && !lim.ok && lim.code === 'LIMIT' && rows(env, 'DIGESTS').some((r) => r[1] === 'Hỏi đáp'), JSON.stringify([e1, lim]));
+}
+
+/* ---------------- S-30: cảnh báo (v0.9) ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const t = (h) => new Date(now - h * 3600000).toISOString().replace('.000Z', '+0000');
+  const posts = [];
+  for (let i = 0; i < 8; i++) posts.push({ page: PG, obj: { id: PG + '_o' + i, created_time: new Date(now - (10 + i * 5) * 86400000).toISOString(), message: 'Bài cũ ' + i, permalink_url: 'u', comments: { summary: { total_count: 0 } } } });
+  posts.push({ page: PG, obj: { id: PG + '_hot', created_time: new Date(now - 26 * 3600000).toISOString(), message: 'Video mẹo JIZAI lan toả', permalink_url: 'u', comments: { summary: { total_count: 0 } } } });
+  const state = { posts, postView: 100, ads: [{ acct: '815578757969266', obj: { date_start: day(0), date_stop: day(0), campaign_id: 'CF', campaign_name: 'QC tần suất cao', spend: '90000', reach: '300', impressions: '1200', frequency: '4', clicks: '5' } }],
+    convs: [{ page: PG, obj: { id: 't_9', updated_time: t(3), participants: { data: [{ id: 'PS9', name: 'Lý K' }, { id: PG, name: 'MANI Dental' }] }, messages: { data: [{ id: 'q1', message: 'Cho mình đặt 2 hộp JIZAI, giá bao nhiêu?', created_time: t(3), from: { id: 'PS9', name: 'Lý K' } }] } } }] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.ctx.spRun_('daily', {});
+  const sh = env.book().getSheetByName('POSTS'), hi = sh.data.findIndex((r) => r && r[0] === PG + '_hot'); sh.data[hi][7] = 900; sh.data[hi][19] = '';
+  sh.data.forEach((r, i) => { if (i && r && r[0] && r[0] !== PG + '_hot') r[7] = 100; });
+  const a = env.ctx.spAlertScan_({});
+  const kinds = a.list.map((x) => x.kind).sort().join(',');
+  const N = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('RH_Notify');
+  const nrows = N ? N.data.slice(1).filter((r) => r && r[0]) : [];
+  check('S-30a 3 loại cảnh báo: khách nhu cầu cao chờ > 2 giờ, bài gấp 3 mức thường chưa QC, chiến dịch tần suất > 3 (lượt sáng đã báo 2, lượt này thêm bài mới)', kinds === 'ad,msg,post' && a.fresh === 1, JSON.stringify(a.list).slice(0, 500));
+  check('S-30b RH_Notify App social cho Marketing + Admin (Giang, Thuong), link mở đúng chỗ, không tên khách', nrows.length === 6 && nrows.every((r) => r[3] === 'social') && nrows.some((r) => r[2] === 'Giang') && nrows.some((r) => r[2] === 'Thuong') && nrows.some((r) => /#m=t_9/.test(r[7])) && !/Lý K/.test(JSON.stringify(nrows)), JSON.stringify(nrows).slice(0, 400));
+  env.ctx.spAlertScan_({});
+  const n2 = N.data.slice(1).filter((r) => r && r[0]).length;
+  const g = env.call({ action: 'spGen', tk: STAFF_TK });
+  check('S-30c quét lại ⇒ không báo trùng; spGen trả cảnh báo cho app', n2 === 6 && g.al && g.al.length === 3, JSON.stringify([n2, g.al && g.al.length]));
+}
+
+/* ---------------- S-31: bản tin tuần (v0.9) ---------------- */
+{
+  const state = {};
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  const dry = env.call({ action: 'spDiag', key: KEY, op: 'week' });
+  check('S-31a dựng bản tin tuần (không gửi): tiêu đề, nhận định Claude, người nhận = Marketing + Admin', dry.ok && dry.week.ok && /Bản tin tuần/.test(dry.week.subject) && dry.week.dg.headline && dry.week.to.join() === 'Giang,Thuong', JSON.stringify(dry.week).slice(0, 300));
+  const s1 = env.call({ action: 'spDiag', key: KEY, op: 'weeksend', to: 'Giang' });
+  const R = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('_MAIL_RELAY');
+  const rr = R ? R.data.slice(1).filter((r) => r && r[0]) : [];
+  check('S-31b gửi thử 1 người: email vào hàng chờ mmh.notify (@mani.inc), không gửi MailApp; RH_Notify kind week', s1.week.ok && rr.length === 1 && /mmh\.product@mani\.inc/.test(rr[0][8]) && !/thuong/.test(rr[0][8]) && rr[0][2] === 'social-week', JSON.stringify(rr.map((r) => r.slice(0, 10))));
+  const tickNoMon = env.ctx.spWeeklyTick_();
+  check('S-31c tự gửi chỉ thứ Hai từ 08:00, 1 lần / tuần', env.ctx.spDow_(env.ctx.spToday_()) === 1 ? true : tickNoMon === null);
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);

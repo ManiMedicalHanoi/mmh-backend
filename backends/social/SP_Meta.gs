@@ -229,6 +229,7 @@ function spBuildTasks_(kind) {
   }
   pages.forEach(function (id) { tasks.push({ t: 'msgs', id: id }); }); // v0.5: tin nhắn + Claude phân tích
   tasks.push({ t: 'msgAi' });
+  tasks.push({ t: 'postAi' });                                        // v0.9: Claude gắn nhãn bài
   return tasks;
 }
 
@@ -259,7 +260,7 @@ function spRun_(kind, opts) {
   const t0 = Date.now(), deadline = t0 + (opts.budget || SP.BUDGET_MS);
   const P = spProps_();
   const sum = { kind: kind, done: 0, left: 0, rows: {}, errors: [], calls: 0 };
-  SP_CALLS_ = 0;
+  SP_CALLS_ = 0; SP_CHG_ = 0;
   try {
     spBook_();
     let q = spQGet_();
@@ -288,15 +289,17 @@ function spRun_(kind, opts) {
   } catch (e) {
     sum.errors.push(spRedact_(spMsg_(e)));
   } finally {
-    sum.calls = SP_CALLS_;
+    sum.calls = SP_CALLS_; sum.chg = SP_CHG_;
     sum.sec = Math.round((Date.now() - t0) / 1000);
     sum.at = spNow_();
     P.setProperty('SP_LAST', JSON.stringify(sum));
     spLog_('run ' + kind, sum.errors.length ? 'Có lỗi' : (sum.left ? 'Còn việc, chạy tiếp sau 1 phút' : 'OK'),
       'Việc xong ' + sum.done + ' · còn ' + sum.left + ' · dòng ' + JSON.stringify(sum.rows) + ' · lệnh Meta ' + sum.calls + ' · ' + sum.sec + ' giây' + (sum.errors.length ? ' · LỖI: ' + sum.errors.join(' | ') : ''));
-    try { P.setProperty('SP_BOOT_GEN', String(Date.now())); } catch (e) {}   // đổi thế hệ đệm spBoot (mọi khoảng thời gian)
     lock.releaseLock();
   }
+  // v0.9: chỉ đổi thế hệ đệm spBoot khi Sheet thật sự đổi (trước: đổi sau MỌI lượt ⇒ app tải lại thừa, đệm luôn nguội ~15 giây)
+  if (sum.chg > 0 || !P.getProperty('SP_BOOT_GEN')) spAfterChange_(kind);
+  if (kind === 'hourly') { try { spWeeklyTick_(); } catch (e) { spLog_('weekly', 'Lỗi', spMsg_(e)); } }
   return { ok: !sum.errors.length, summary: sum };
 }
 
@@ -339,6 +342,7 @@ function spTask_(task, deadline) {
   if (task.t === 'postAds') return spTaskPostAds_(task);
   if (task.t === 'msgs') return spTaskMsgs_(task, deadline);
   if (task.t === 'msgAi') return spTaskMsgAi_(task, deadline);
+  if (task.t === 'postAi') return spTaskPostAi_(task, deadline);
   if (task.t === 'firstDone') {                                // chỉ đánh dấu xong lần đầu khi đã có số liệu trang
     if (spSheet_('PAGE_DAILY').getLastRow() > 1) spProps_().setProperty('SP_FIRST_DONE', spNow_());
     return {};

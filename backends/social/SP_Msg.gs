@@ -333,7 +333,8 @@ function spMsgs_(me, p) {
     const ms0 = spS_(r[24]), sa = spS_(r[25]), camp = spS_(r[26]);
     o.src = { k: /^ad/.test(ms0) ? 'ad' : ms0 || (sa === 'ad' ? 'ad2' : sa), d: /^ad\|/.test(ms0) ? ms0.slice(3) : '', c: camp };
     if (camp && CP[camp]) { o.src.po = CP[camp].id; PO[CP[camp].id] = 1; }
-    if (can) { o.tx = ms.slice(-40).map(function (m) { return [m[0], m[1], m[2]]; }); o.nm = spS_(r[23]); }
+    // v0.9: không trả cả nội dung (661 KB / 90 ngày) — chỉ tin cuối để xem nhanh; mở 1 cuộc trò chuyện ⇒ spMsgTx
+    if (can) { const lm = ms[ms.length - 1]; if (lm) o.last = [lm[0], lm[1], spS_(lm[2]).slice(0, 160)]; o.nm = spS_(r[23]); }
     list.push(o);
   });
   const posts = {};
@@ -345,8 +346,19 @@ function spMsgs_(me, p) {
   list.sort(function (x, y) { return x.b < y.b ? 1 : -1; });
   const P = spProps_();
   const out = { ok: true, v: 2, from: from, to: to, can: can, list: list, topics: SPMS.TOPICS, aspects: SPMS.ASPECTS, kh: SPMS.KH, srcs: SPMS.SRC, camps: CS, posts: posts, ai: { use: spAiUse_(), cap: spAiCap_(), on: !!P.getProperty('SP_CLAUDE_KEY') } };
-  try { spBigPut_(key, JSON.stringify(out), 600); } catch (e) {}
+  try { spBigPut_(key, JSON.stringify(out), 3600); } catch (e) {}
   return out;
+}
+
+/** v0.9: nội dung đã ẩn tên / SĐT của 1 cuộc trò chuyện (≤ 40 tin) — chỉ người có quyền, đọc từ Sheet (không gọi Meta). */
+function spMsgTx_(me, p) {
+  if (!spMsgCan_(me)) return { ok: false, code: 'PERM', error: 'Chỉ Admin, Giám đốc, HOD và nhóm Marketing xem được nội dung tin nhắn.' };
+  const id = spS_(p.id);
+  if (!/^t_[\w-]+$/.test(id)) return { ok: false, error: 'Mã cuộc trò chuyện không hợp lệ' };
+  let tx = null, nm = '';
+  spRead_('MSGS').forEach(function (r) { if (spS_(r[0]) === id) { tx = (spJson_(spS_(r[12]), []) || []).slice(-40).map(function (m) { return [m[0], m[1], m[2]]; }); nm = spS_(r[23]); } });
+  if (!tx) return { ok: false, error: 'Không có cuộc trò chuyện này' };
+  return { ok: true, id: id, tx: tx, nm: nm };
 }
 
 /** Chẩn đoán (key / Admin): spMsgs như app thấy (from / to, mặc định 90 ngày) — chỉ số đếm, không nội dung. */
