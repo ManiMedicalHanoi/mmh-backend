@@ -491,6 +491,10 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const f2 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data, force: '1' });
   check('S-25c Viết lại: gọi Claude mới, bấm tiếp trong 2 phút ⇒ không gọi thêm', f1.ok && f2.ok && state.dg === 2 && state.dgIn.model === 'claude-haiku-5-5' && rows(env, 'DIGESTS').length >= 1, JSON.stringify([f1.ok, f2.ok, state.dg, state.dgIn.model, rows(env, 'DIGESTS').length]));
   const x = env.call({ action: 'spDigest', from: day(-27), to: day(0), data });
+  const s1 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data, subj: 'Sản phẩm: JIZAI' });
+  const s2 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data, subj: 'Sản phẩm: JIZAI' });
+  const msg = state.dgIn && state.dgIn.messages && state.dgIn.messages[0].content || '';
+  check('S-25e phân tích riêng 1 nhóm: đệm riêng (gọi Claude 1 lần), lời dặn có PHÂN TÍCH RIÊNG + ý tưởng bài', s1.ok && s2.ok && s1.subj === 'Sản phẩm: JIZAI' && state.dg === 3 && /PHÂN TÍCH RIÊNG: Sản phẩm: JIZAI/.test(msg) && /Ý TƯỞNG BÀI MỚI/.test(msg), JSON.stringify([s1.ok, s2.ok, state.dg, msg.slice(0, 120)]));
   check('S-25d không đăng nhập ⇒ từ chối; khoá không lộ', !x.ok && x.code === 'AUTH' && !/SECRETclaude/.test(JSON.stringify([a, f1, rows(env, 'DIGESTS'), rows(env, 'LOG')])));
 }
 
