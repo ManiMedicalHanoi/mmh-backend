@@ -216,7 +216,7 @@ function spBuildTasks_(kind) {
     const back = first ? SPM.FIRST_DAYS : SPM.DAYS_BACK;
     // v0.8.1: lấy bù khoảng trống (lần lấy thành công cuối ⇒ hôm nay) — trước chỉ lấy 3 ngày ⇒ trang lỗi khoá 1 thời gian bị trống mãi
     pages.forEach(function (id) { tasks.push({ t: 'page', id: id, back: spGapBack_('page|' + id, back) }); });
-    pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: SPM.POST_DAYS }); });
+    pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: spGapBack_('posts|' + id, SPM.POST_DAYS), full: 1 }); });   // v1.1: lượt lấy đủ bài cuối lỗi ⇒ lấy lại từ đó
     cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, back: spGapBack_('ads|' + a, back) }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: spGapBack_('adsBreak|' + a + '|age,gender', back), b: 'age,gender' }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'adsBreak', id: a, back: spGapBack_('adsBreak|' + a + '|region', back), b: 'region' }); });
@@ -238,6 +238,7 @@ function spBuildTasks_(kind) {
 function spGapBack_(key, min) {
   const ok = spJson_(spProps_().getProperty('SP_SYNC_OK'), {});
   let last = ok[key] || '';
+  if (!last && /^posts\|/.test(key)) return min;
   if (!last) {
     const parts = key.split('|'), tab = parts[0] === 'page' ? 'PAGE_DAILY' : parts[0] === 'ads' ? 'ADS' : 'ADS_BREAKDOWN';
     try { spRead_(tab).forEach(function (r) { if (spS_(r[2]) !== parts[1]) return; if (tab === 'ADS_BREAKDOWN' && (parts[2] === 'region') !== (spS_(r[5]) === 'Tỉnh')) return;
@@ -280,6 +281,7 @@ function spRun_(kind, opts) {
       if (res && res.rows) Object.keys(res.rows).forEach(function (k) { sum.rows[k] = (sum.rows[k] || 0) + res.rows[k]; });
       if (res && res.error) sum.errors.push(task.t + ' ' + (task.id || '') + ': ' + spRedact_(res.error));
       if (res && res.partial) { spQSet_(q); break; }   // việc dài: đã lưu chỗ dừng trong task
+      if (res && task.t === 'posts' && task.full && res.listOk && !task.since) spSyncOk_('posts|' + task.id);   // v1.1: lấy đủ danh sách bài
       if (res && !res.error && !task.since && /^(page|ads|adsBreak)$/.test(task.t)) spSyncOk_(task.t + '|' + task.id + (task.t === 'adsBreak' ? '|' + task.b : ''));
       q.tasks.shift(); sum.done++;
       spQSet_(q);
@@ -400,11 +402,15 @@ function spTaskPosts_(task, deadline) {
   if (!task.list) {
     const since = task.since ? Math.floor(new Date(task.since + 'T00:00:00+07:00').getTime() / 1000) : Math.floor((Date.now() - task.days * 86400000) / 1000);
     const until = task.until ? Math.floor(new Date(task.until + 'T00:00:00+07:00').getTime() / 1000) : '';
-    const r = spGraphAll_(id + '/posts', {
-      fields: 'id,created_time,message,permalink_url,status_type,full_picture,attachments{media_type,type,url,target{id},media{image{src}},subattachments.limit(8){media_type,type,target{id},media{image{src}}}},shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)',
-      since: since, until: until, limit: 50
-    }, tok, task.since ? 5000 : 600);
+    // v1.1: câu hỏi nhiều trường có thể bị Meta từ chối giữa chừng ("giảm lượng dữ liệu") ⇒ trước đây mất im lặng phần còn lại.
+    //       Nay lỗi ⇒ hỏi lại với ít bài / lần (50 ⇒ 25 ⇒ 10); vẫn lỗi ⇒ báo lỗi (không đánh dấu đã lấy đủ).
+    let r;
+    for (let li = 0, lims = [50, 25, 10]; li < lims.length; li++) {
+      r = spGraphAll_(id + '/posts', { fields: SP_POST_FULL_FIELDS, since: since, until: until, limit: lims[li] }, tok, task.since ? 5000 : 1500);
+      if (!r.error) break;
+    }
     if (r.error && !r.data.length) return { error: 'Bài đăng: ' + r.error.message };
+    if (r.error) task.err = 'Bài đăng (lấy được ' + r.data.length + ' bài): ' + r.error.message;
     task.list = r.data.map(function (x) {
       const att = x.attachments && x.attachments.data && x.attachments.data[0];
       return { id: x.id, c: x.created_time, m: spS_(x.message).slice(0, 3000), u: x.permalink_url || '', ty: (att && att.media_type) || x.status_type || '',
@@ -435,7 +441,8 @@ function spTaskPosts_(task, deadline) {
   const w = spUpsert_('POSTS', rows, { keep: true }), w2 = spUpsert_('COMMENTS_STATS', crow);
   const partial = task.i < task.list.length;
   if (!partial) { delete task.list; }
-  return { rows: { POSTS: w.add + w.upd, COMMENTS_STATS: w2.add + w2.upd }, partial: partial, error: errs.join(' | ') };
+  if (!partial && task.err) errs.unshift(task.err);
+  return { rows: { POSTS: w.add + w.upd, COMMENTS_STATS: w2.add + w2.upd }, partial: partial, error: errs.join(' | '), listOk: !task.err };
 }
 
 /** Đếm bình luận gốc của người xem: chưa trả lời, chưa trả lời > 24 giờ, thời gian trả lời TB. Chỉ đọc id người viết để so với id trang. */
