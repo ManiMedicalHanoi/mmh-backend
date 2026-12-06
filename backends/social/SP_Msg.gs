@@ -353,7 +353,8 @@ function spMsgCount_(p) {
   const R = spRead_('MSGS'), today = spToday_();
   const r = spMsgs_({ admin: true }, { from: spS_(p.from) || spDayAdd_(today, -89), to: spS_(p.to) || today });
   const by = {};
-  r.list.forEach(function (c) { const x = by[c.pg] || (by[c.pg] = { conv: 0, khach: 0, ai: 0, call: 0, wait: 0 }); x.conv++; if (c.ink) x.khach++; if (c.ai) x.ai++; if (c.ai && c.ai.call) x.call++; if (c.un) x.wait++; });
+  r.list.forEach(function (c) { const x = by[c.pg] || (by[c.pg] = { conv: 0, khach: 0, ai: 0, ai2: 0, ten: 0, call: 0, wait: 0, src: {} }); x.conv++; if (c.ink) x.khach++; if (c.ai) x.ai++; if (c.ai && c.ai.v2) x.ai2++; if (c.nm) x.ten++;
+    if (c.ai && c.ai.call) x.call++; if (c.un) x.wait++; const k = (c.src && c.src.k) || '-'; x.src[k] = (x.src[k] || 0) + 1; });
   return { rows: R.length, dateCells: R.filter(function (x) { return x[3] instanceof Date || x[4] instanceof Date; }).length, from: r.from, to: r.to, list: r.list.length, byPage: by, ai: r.ai };
 }
 
