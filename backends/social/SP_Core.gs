@@ -29,6 +29,7 @@
  *   spSetup {tk Admin, pages, ads, graphV, metaToken, claudeKey} — lưu cấu hình / khoá (POST)
  *   spBoot {tk, from, to} — dữ liệu mở app (đệm 10 phút / khoảng)
    spGen {tk} — thế hệ dữ liệu + giờ lấy số liệu cuối (app hỏi mỗi phút)
+   spAdSum {tk, from, to} — quảng cáo CẢ KHOẢNG theo chiến dịch + tổng tài khoản (tiếp cận không đếm trùng ⇒ MIR đúng), đệm 20 phút
    spFresh {tk} — lấy bài mới ngay (bài 3 ngày + quảng cáo hôm nay), ≤ 1 lần / 60 giây
    spMedia {tk, ids} — ảnh / video mới của tối đa 50 bài (đệm 6 giờ)
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
@@ -92,7 +93,7 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh') {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum') {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
@@ -100,6 +101,7 @@ function spRoute_(action, p) {
     if (action === 'spBoot') { spTrigTick_(); return spBoot_(me, p); }
     if (action === 'spGen') return spGen_();
     if (action === 'spFresh') return spFresh_(me);
+    if (action === 'spAdSum') return spAdSum_(p);
     if (action === 'spMedia') return { ok: true, md: spMediaFresh_(spS_(p.ids).split(',').map(spS_).filter(function (x) { return /^\d+_\d+$/.test(x); }).slice(0, 50)) };
     if (action === 'spSetup') return me.admin ? spSetup_(me, p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được đổi cài đặt.' };
     if (action === 'spDiag') return admin ? spDiag_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được xem chẩn đoán.' };
@@ -511,4 +513,33 @@ function spTrigTick_() {
     c.put('sp_trig', '1', 21600);
     spEnsureTriggers_();
   } catch (e) {}
+}
+
+/** v0.4: quảng cáo cả khoảng [from, to] gọi thẳng Meta (level campaign + account, không chia ngày) ⇒ tiếp cận / tần suất / MIR đúng như Ads Manager.
+ *  MIR = Kết quả ÷ Tiếp cận (định nghĩa KPI MMH C17-01 / C17-02, MKT_AdsImport.gs). Đệm 20 phút / khoảng + thế hệ dữ liệu. */
+function spAdSum_(p) {
+  const re = /^\d{4}-\d\d-\d\d$/, today = spToday_();
+  let from = re.test(spS_(p.from)) ? spS_(p.from) : spDayAdd_(today, -27), to = re.test(spS_(p.to)) ? spS_(p.to) : today;
+  if (to > today) to = today;
+  if (from > to) return { ok: true, from: from, to: to, camps: [], acct: [] };
+  const key = 'spad_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-6);
+  const c = CacheService.getScriptCache();
+  try { const hit = c.get(key); if (hit) return JSON.parse(hit); } catch (e) {}
+  const cfg = spCfg_(), tok = spUserToken_(), range = JSON.stringify({ since: from, until: to }), camps = [], acct = [], errs = [];
+  const F = 'campaign_id,campaign_name,objective,spend,reach,impressions,frequency,clicks,actions,cost_per_action_type,account_currency';
+  cfg.ads.forEach(function (a) {
+    const r = spGraphAll_('act_' + a + '/insights', { level: 'campaign', time_range: range, fields: F, limit: 200 }, tok, 500);
+    if (r.error && !r.data.length) { errs.push(a + ': ' + r.error.message); return; }
+    r.data.forEach(function (x) {
+      const res = spAdResult_(x.actions, x.cost_per_action_type);
+      camps.push({ acct: a, id: x.campaign_id, name: x.campaign_name || '', obj: x.objective || '', sp: spNum_(x.spend), re: spNum_(x.reach), im: spNum_(x.impressions),
+        fq: spNum_(x.frequency), cl: spNum_(x.clicks), n: spNum_(res.n), type: res.type, cur: x.account_currency || '' });
+    });
+    const t = spGraph_('act_' + a + '/insights', { level: 'account', time_range: range, fields: 'spend,reach,impressions,frequency,clicks,actions' }, tok);
+    if (t && t.data && t.data[0]) { const x = t.data[0], res = spAdResult_(x.actions, null);
+      acct.push({ acct: a, sp: spNum_(x.spend), re: spNum_(x.reach), im: spNum_(x.impressions), fq: spNum_(x.frequency), cl: spNum_(x.clicks), n: spNum_(res.n) }); }
+  });
+  const out = { ok: !errs.length || camps.length > 0, from: from, to: to, camps: camps, acct: acct, error: errs.map(spRedact_).join(' | ') };
+  try { if (out.ok) c.put(key, JSON.stringify(out), 1200); } catch (e) {}
+  return out;
 }
