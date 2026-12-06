@@ -150,7 +150,9 @@ const SPR_SYS = [
   '- points: 3 đến 5 ý chính, mỗi ý 1 câu (≤ 35 từ), có số cụ thể từ bảng; kind = tot (điểm tốt) | xau (chưa tốt) | chu_y (cần chú ý); area = bai | quang_cao | tin_nhan | trang; title = 3 đến 6 từ.',
   '- actions: 1 đến 3 việc nên làm kỳ tới, mỗi việc 1 câu ngắn, cụ thể.',
   'Quy tắc: chỉ dùng số có trong dữ liệu, không bịa; không lặp lại toàn bộ bảng số; không dùng từ "trung vị" (dùng "bài điển hình" hoặc "mức thường");',
-  'người trả lời tin nhắn gọi là "nhân viên"; không dùng emoji, không dùng dấu gạch ngang dài; số viết kiểu Việt Nam (1.234; 12,5%).'
+  'người trả lời tin nhắn gọi là "nhân viên"; không dùng emoji, không dùng dấu gạch ngang dài; số viết kiểu Việt Nam (1.234; 12,5%).',
+  'Cách hiểu số: phan_hoi_dau_phut = thời gian trả lời lần đầu của cuộc trò chuyện điển hình, 0 = dưới 1 phút (thường là tin trả lời tự động), KHÔNG phải "không trả lời"; tra_loi_15p = % cuộc trò chuyện được trả lời trong 15 phút.',
+  'quan_tam_mua = khách hỏi mua / nơi mua, hoặc hỏi giá và để lại số điện thoại (khách 4 đến 5 sao). Chỉ số tăng hoặc cải thiện ⇒ kind tot; giảm hoặc kém ⇒ xau; cần theo dõi ⇒ chu_y.'
 ].join('\n');
 
 /** opt.kind = week | month · opt.to = [{pic,email}] gửi riêng (thử) · opt.dry = chỉ dựng. Trả { ok, sent, subject, html?, dg }. */
@@ -225,7 +227,7 @@ function spRptHtml_(R, data, dg) {
   blocks.push(sec('TƯƠNG TÁC VỚI KHÁCH HÀNG QUA TIN NHẮN'), mstTable_(H, [
     row('Cuộc trò chuyện', M.cuoc), row('Khách nhắn tin', M.khach), row('Khách mới nhắn lần đầu', M.khach_moi), row('Tin khách gửi', M.tin_khach),
     row('Khách có ý định mua (4 đến 5 sao)', M.quan_tam_mua), row('Khách nên gọi lại', M.nen_goi_lai),
-    row('Thời gian trả lời lần đầu (phút, bài điển hình)', M.phan_hoi_dau_phut, nf, function (a) { return a[0] == null || a[1] == null || !a[1] ? '—' : a[0] === a[1] ? '0%' : (a[0] < a[1] ? 'nhanh hơn ' : 'chậm hơn ') + Math.abs(Math.round((a[0] - a[1]) * 100 / a[1])) + '%'; }),
+    row('Thời gian trả lời lần đầu (phút, cuộc trò chuyện điển hình)', M.phan_hoi_dau_phut, function (x) { return x == null ? '—' : x === 0 ? 'dưới 1' : nf(x); }, function (a) { return a[0] == null || a[1] == null || !a[1] ? '—' : a[0] === a[1] ? '0%' : (a[0] < a[1] ? 'nhanh hơn ' : 'chậm hơn ') + Math.abs(Math.round((a[0] - a[1]) * 100 / a[1])) + '%'; }),
     row('Trả lời trong 15 phút', M.tra_loi_15p, function (x) { return pc(x); }, pp)], W));
   const mi = [];
   if (Object.keys(M.chu_de).length) mi.push('Khách hỏi về: ' + lst(M.chu_de, 4) + '.');
