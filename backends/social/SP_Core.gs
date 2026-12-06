@@ -452,7 +452,7 @@ function spDiag_(p) {
     if (SP_CHG_ > 0) spAfterChange_('postai'); }
   if (op === 'alerts') out.alerts = spAlertScan_({ dry: spS_(p.run) !== '1' });
   if (op === 'week' || op === 'month') { const w = spWeeklySend_({ dry: true, kind: op }); out.rpt = { ok: w.ok, error: w.error, aiErr: w.aiErr, subject: w.subject, dg: w.dg, kb: w.html ? Math.round(w.html.length / 1024) : 0,
-    to: spAlertTo_().map(function (u) { return u.pic; }) }; if (spS_(p.html) === '1') out.rpt.html = w.html; if (spS_(p.data) === '1') out.rpt.data = w.data; }
+    to: (function () { const t = spRptTo_(); return { to: t.to.map(function (u) { return u.pic; }), cc: t.cc.map(function (u) { return u.pic; }), miss: t.miss }; })() }; if (spS_(p.html) === '1') out.rpt.html = w.html; if (spS_(p.data) === '1') out.rpt.data = w.data; }
   if (op === 'rptstate' || op === 'rptonce') { const P = spProps_();
     if (op === 'rptonce') {   // hẹn gửi 1 lần: at=yyyy-MM-dd HH:mm, kinds=week,month; hold=1 ⇒ không tự gửi báo cáo tuần hôm nay; clear=1 ⇒ huỷ hẹn
       if (spS_(p.clear) === '1') P.deleteProperty('SP_RPT_ONCE');
@@ -460,8 +460,8 @@ function spDiag_(p) {
       if (spS_(p.hold) === '1') P.setProperty('SP_WEEK_SENT', spToday_()); }
     out.rpt = { today: spToday_(), weekSent: spS_(P.getProperty('SP_WEEK_SENT')), monthSent: spS_(P.getProperty('SP_MONTH_SENT')), once: spJson_(P.getProperty('SP_RPT_ONCE'), null),
       log: spRead_('LOG').slice(-300).filter(function (r) { return /weekly|monthly/.test(spS_(r[1])); }).slice(-8).map(function (r) { return [spS_(r[0]), spS_(r[1]), spS_(r[2]), spS_(r[3]).slice(0, 200)]; }) }; }
-  if (op === 'weeksend' || op === 'monthsend') { const who = spS_(p.to), u = spAlertTo_().filter(function (x) { return x.pic === who; });
-    out.rpt = u.length ? spWeeklySend_({ to: u, kind: op === 'monthsend' ? 'month' : 'week' }) : { ok: false, error: 'Không có ' + who + ' trong danh sách nhận (Marketing + Admin)' }; if (out.rpt.html) delete out.rpt.html; if (out.rpt.data) delete out.rpt.data; }
+  if (op === 'weeksend' || op === 'monthsend') { const who = spS_(p.to), t0 = spRptTo_(), u = t0.to.concat(t0.cc).filter(function (x) { return x.pic === who; });
+    out.rpt = u.length ? spWeeklySend_({ to: u, kind: op === 'monthsend' ? 'month' : 'week' }) : { ok: false, error: 'Không có ' + who + ' trong danh sách nhận báo cáo' }; if (out.rpt.html) delete out.rpt.html; if (out.rpt.data) delete out.rpt.data; }
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });

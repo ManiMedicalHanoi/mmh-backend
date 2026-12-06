@@ -17,6 +17,20 @@ const SPW = { HOUR: 8, MHOUR: 8, MMIN: 30, APP: 'https://manimedicalhanoi.github
   G: { sp: 'Sản phẩm', ev: 'Sự kiện, đào tạo', kh: 'Khác' },
   VS: ['Rất thu hút', 'Thu hút', 'Thu hút vừa', 'Ít thu hút'] };
 
+/** Người nhận báo cáo tuần / tháng: To nhóm Marketing VN · CC HOD + Admin (Script Property SP_RPT_TO = {"to":[PIC…],"cc":[PIC…]} để đổi).
+ *  (trước dùng spAlertTo_ = phòng ban có chữ "marketing" ⇒ lẫn nhóm Thái, thiếu Marketing VN). Trả { to:[{pic,email}], cc:[…], miss:[PIC] }. */
+function spRptTo_() {
+  const cfg = spJson_(spProps_().getProperty('SP_RPT_TO'), null) || { to: ['Thuong', 'Minh Trang', 'Trang', 'Duc Anh'], cc: ['Tuyen', 'Giang'] };
+  const by = {}, out = { to: [], cc: [], miss: [] };
+  try {
+    const us = SpreadsheetApp.openById(SP.MASTER_ID).getSheetByName('RH_Users');
+    (us ? us.getRange(2, 1, Math.max(1, us.getLastRow() - 1), 5).getValues() : []).forEach(function (r) {
+      const pic = spS_(r[1]); if (pic && (r[4] === '' || spTrue_(r[4])) && !by[pic]) by[pic] = spMailAddr_(r[0]); });
+  } catch (e) {}
+  ['to', 'cc'].forEach(function (k) { (cfg[k] || []).forEach(function (pic) { if (by[pic]) out[k].push({ pic: pic, email: by[pic] }); else out.miss.push(pic); }); });
+  return out;
+}
+
 function spDow_(day) { return new Date(day + 'T00:00:00Z').getUTCDay(); }     // 1 = thứ Hai
 function spDdmm_(d) { return d.slice(8, 10) + '/' + d.slice(5, 7); }
 function spDmy_(d) { return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4); }
@@ -170,10 +184,10 @@ function spWeeklySend_(opt) {
   const html = spRptHtml_(R, data, dg);
   const subject = 'MMH Social Pulse · Báo cáo ' + (MO ? 'tháng ' + R.from.slice(5, 7) + '/' + R.from.slice(0, 4) : 'tuần ' + spDdmm_(R.from) + ' - ' + spDmy_(R.to));
   if (opt.dry) return { ok: true, sent: 0, subject: subject, html: html, dg: dg, aiErr: aiErr, data: data };
-  const to = opt.to || spAlertTo_();
-  if (!to.length) return { ok: false, error: 'Không có người nhận' };
-  const emails = to.map(function (u) { return u.email; }).filter(String);
-  const put = emails.length && mmhRelayPut_({ to: emails.join(','), subject: subject, htmlBody: html, name: 'MMH Social Pulse' }, MO ? 'social-month' : 'social-week');
+  const RT = opt.to ? { to: opt.to, cc: [] } : spRptTo_(), to = RT.to.concat(RT.cc);
+  if (!RT.to.length) return { ok: false, error: 'Không có người nhận' };
+  const ad = function (L) { return L.map(function (u) { return u.email; }).filter(String).join(','); }, emails = to.map(function (u) { return u.email; }).filter(String);
+  const put = emails.length && mmhRelayPut_({ to: ad(RT.to), cc: ad(RT.cc), subject: subject, htmlBody: html, name: 'MMH Social Pulse' }, MO ? 'social-month' : 'social-week');
   if (!put) return { ok: false, error: 'Chưa xếp được email vào hàng chờ mmh.notify' };
   spNotify_(to, [{ kind: MO ? 'month' : 'week', title: 'Báo cáo ' + R.label, text: dg.headline || 'Số liệu ' + R.label + ' của 2 trang MANI Dental và MANI Ophthalmic.', url: SPW.APP + '#v=sum', ref: R.kind + '|' + R.from }]);
   try { spUpsert_('DIGESTS', [[spHash_(R.kind + R.from + spNow_()), MO ? 'Báo cáo tháng' : 'Báo cáo tuần', R.from + ' đến ' + R.to, JSON.stringify(dg).slice(0, 45000), emails.length + ' người', spNow_()]]); } catch (e) {}
