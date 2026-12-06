@@ -216,6 +216,7 @@ function spBuildTasks_(kind) {
     tasks.push({ t: 'firstDone' });
   } else {
     pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: SPM.HOUR_POST_DAYS, comments: 1 }); });
+    if (cfg.ads.length) tasks.push({ t: 'postAds' });                // v0.4: quảng cáo theo bài cập nhật mỗi giờ
   }
   return tasks;
 }
@@ -432,6 +433,7 @@ const SP_AD_FIELDS = 'campaign_id,campaign_name,spend,reach,impressions,frequenc
 
 function spAdRange_(back, task) {
   const today = spToday_();
+  if (task && task.live) return JSON.stringify({ since: spDayAdd_(today, -(task.back || 2)), until: today });   // v0.4: gồm cả hôm nay (số tạm)
   if (task && task.since) return JSON.stringify({ since: task.since, until: task.until && task.until < today ? spDayAdd_(task.until, -1) : spDayAdd_(today, -1) });
   return JSON.stringify({ since: spDayAdd_(today, -back), until: spDayAdd_(today, -1) });
 }
