@@ -41,7 +41,8 @@ function spDigest_(me, p) {
   let data = typeof p.data === 'string' ? p.data : JSON.stringify(p.data || {});
   if (!data || data.length < 20) return { ok: false, error: 'Chưa có số liệu để phân tích' };
   if (data.length > SPDG.MAX_IN) data = data.slice(0, SPDG.MAX_IN);
-  const key = 'spdg3_' + from + '_' + to + '_' + page;
+  const subj = spS_(p.subj).slice(0, 80);       // v0.8: phân tích riêng 1 nhóm sản phẩm / chủ đề / góc nội dung ⇒ ý tưởng bài
+  const key = 'spdg3_' + from + '_' + to + '_' + page + (subj ? '_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, subj)).slice(0, 10) : '');
   const c = CacheService.getScriptCache(), force = spS_(p.force) === '1';
   if (!force) { try { const hit = c.get(key); if (hit) return JSON.parse(hit); } catch (e) {} }
   else {
@@ -55,7 +56,10 @@ function spDigest_(me, p) {
   const body = {
     model: SPDG.MODEL, max_tokens: 6000, system: SPDG_SYS,
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: spDgSchema_() } },
-    messages: [{ role: 'user', content: 'Khoảng thời gian: ' + label + ' (' + from + ' đến ' + to + '). Trang: ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)) + '.\nDữ liệu (JSON):\n' + data }]
+    messages: [{ role: 'user', content: 'Khoảng thời gian: ' + label + ' (' + from + ' đến ' + to + '). Trang: ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)) + '.\n' +
+      (subj ? 'PHÂN TÍCH RIÊNG: ' + subj + '. Dữ liệu là các bài thuộc nhóm này, so với mọi bài của trang. points: đánh giá hiệu quả của nhóm (định dạng, góc nội dung, thời điểm đăng, độ dài, quảng cáo, khách nhắn hỏi gì).\n' +
+        'actions: 3 đến 4 Ý TƯỞNG BÀI MỚI cụ thể cho nhóm này, mỗi ý 1 câu theo mẫu "<Chủ đề bài cụ thể> · <định dạng> · <góc nội dung> · <thời điểm đăng>", dựa trên số liệu (định dạng / góc / giờ hiệu quả nhất, câu hỏi khách hay nhắn, góc còn thiếu). Không bịa thông số sản phẩm.\n' : '') +
+      'Dữ liệu (JSON):\n' + data }]
   };
   let res, j;
   try {
@@ -71,11 +75,11 @@ function spDigest_(me, p) {
   const o = spJson_((j.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join(''), null);
   if (!o || !o.headline) return { ok: false, error: 'Không đọc được bản tin' };
   const clean = function (s) { return spS_(s).replace(/[–—]/g, ',').slice(0, 600); };
-  const out = { ok: true, from: from, to: to, page: page, at: spNow_(), by: me.pic || '',
+  const out = { ok: true, from: from, to: to, page: page, subj: subj, at: spNow_(), by: me.pic || '',
     headline: clean(o.headline), points: (o.points || []).slice(0, 8).map(function (x) { return { kind: x.kind, area: x.area, title: clean(x.title), text: clean(x.text) }; }),
     actions: (o.actions || []).slice(0, 5).map(clean) };
   try { c.put(key, JSON.stringify(out), SPDG.TTL); } catch (e) {}
   try { spUpsert_('DIGESTS', [[Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, key + out.at)).slice(0, 12), 'Bản tin phân tích',
-    label + ' · ' + from + ' đến ' + to + ' · ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)), JSON.stringify(out).slice(0, 45000), '', out.at]]); } catch (e) {}
+    (subj ? subj + ' · ' : '') + label + ' · ' + from + ' đến ' + to + ' · ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)), JSON.stringify(out).slice(0, 45000), '', out.at]]); } catch (e) {}
   return out;
 }

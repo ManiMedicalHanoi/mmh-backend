@@ -18,6 +18,7 @@
  * v0.5 · 06/12/2026 — TIN NHẮN MESSENGER (người dùng yêu cầu; quyền pages_messaging cấp 06/12/2026): SP_Msg.gs, tab MSGS, đọc 15 phút / lần,
  *        Claude Haiku 5.5 phân tích (chủ đề, sản phẩm, nhu cầu, tóm tắt, cần gọi lại). Không lưu tên / ảnh / mã Facebook khách. Khoá trang lấy thêm
  *        theo mã trang khi /me/accounts thiếu (trang thuộc Business portfolio).
+ * v0.8 · 06/12/2026 — spDigest nhận subj (nhóm sản phẩm / chủ đề / góc nội dung) ⇒ đánh giá riêng nhóm + 3–4 ý tưởng bài; khoá đệm theo subj.
  * v0.7.1 · 06/12/2026 — người dùng: người trả lời tin nhắn gọi là "nhân viên", không "trang" (lời dặn Claude, AI_VER 3 phân tích lại, khoá đệm bản tin spdg3_).
  * v0.7 · 06/12/2026 — tin nhắn: tên khách (chỉ người có quyền), nguồn (quảng cáo / bình luận / nút trang / tự nhắn) + chiến dịch, bài đăng,
  *        Claude: khía cạnh quan tâm, chi tiết nhu cầu, từ khoá, loại khách (SP_Msg.gs). spDiag op=msgai chạy ngay.
@@ -48,7 +49,7 @@
  */
 
 const SP = {
-  VERSION: '0.7.1 · 06/12/2026',
+  VERSION: '0.8 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
