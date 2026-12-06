@@ -381,6 +381,17 @@ function spDiag_(p) {
     out.pageDaily = by;
     out.log = spRead_('LOG').slice(-12).map(function (r) { return [spS_(r[0]), spS_(r[1]), spS_(r[2]).slice(0, 160), spS_(r[3]).slice(0, 300)]; });
   }
+  if (op === 'adacct') {   // v0.8.1: mọi tài khoản quảng cáo khoá Meta thấy ⇒ chi tiêu 24 tháng + chiến dịch chi nhiều nhất + trang được quảng cáo (chỉ đọc)
+    const t = spUserToken_(), acc = spGraphAll_('me/adaccounts', { fields: 'name,account_id,account_status,currency', limit: 50 }, t, 100);
+    const tr = JSON.stringify({ since: spDayAdd_(spToday_(), -729), until: spToday_() });
+    out.adacct = (acc.data || []).map(function (a) {
+      const r = spGraphAll_('act_' + a.account_id + '/insights', { level: 'campaign', time_range: tr, fields: 'campaign_name,spend', limit: 200 }, t, 400);
+      const L = (r.data || []).map(function (x) { return [x.campaign_name, Math.round(Number(x.spend) || 0)]; }).sort(function (x, y) { return y[1] - x[1]; });
+      const pg = spGraph_('act_' + a.account_id + '/promote_pages', { fields: 'id,name', limit: 20 }, t);
+      return { id: a.account_id, name: a.name, st: a.account_status, cur: a.currency, inCfg: cfg.ads.indexOf(a.account_id) >= 0, spend: L.reduce(function (s, x) { return s + x[1]; }, 0), camps: L.length,
+        top: L.slice(0, 6), pages: pg.error ? 'LỖI ' + pg.error.message : (pg.data || []).map(function (x) { return x.name; }), err: r.error ? r.error.message : '' };
+    });
+  }
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
