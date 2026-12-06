@@ -357,6 +357,7 @@ function spDiag_(p) {
   if (op === 'metrics') out.metrics = spMetricProbe_(p);
   if (op === 'msg') { out.msg = spMsgProbe_(); out.ai = spAiUse_(); }
   if (op === 'msgs') out.msgs = spMsgCount_(p);
+  if (op === 'msgsrc') out.src = spMsgSrcProbe_(p);
   if (op === 'dgtest') out.dg = spDigest_({ admin: true, pic: 'Diag', local: 'diag' }, { from: spDayAdd_(spToday_(), -6), to: spToday_(), page: 'all', label: 'Thử',
     data: JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2], nguoi_xem_bai: [1200, 900], ghi_chu: 'Dữ liệu thử của chẩn đoán' } }), force: spS_(p.force) });
   if (op === 'rows') {
