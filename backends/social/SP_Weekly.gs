@@ -70,7 +70,7 @@ function spWeeklySend_(opt) {
   const rows = [['Bài đăng', nf(B.so_bai[0]), nf(B.so_bai[1]), ch(B.so_bai)], ['Người xem bài', nf(B.nguoi_xem[0]), nf(B.nguoi_xem[1]), ch(B.nguoi_xem)],
     ['Tương tác bài', nf(B.tuong_tac[0]), nf(B.tuong_tac[1]), ch(B.tuong_tac)], ['Chi phí quảng cáo (đ)', nf(Q.chi_phi_d[0]), nf(Q.chi_phi_d[1]), ch(Q.chi_phi_d)],
     ['Kết quả quảng cáo', nf(Q.ket_qua[0]), nf(Q.ket_qua[1]), ch(Q.ket_qua)], ['Cuộc trò chuyện', nf(M.cuoc[0]), nf(M.cuoc[1]), ch(M.cuoc)],
-    ['Khách nhu cầu cao', nf(M.nhu_cau_cao[0]), nf(M.nhu_cau_cao[1]), ch(M.nhu_cau_cao)]];
+    ['Khách quan tâm mua hàng', nf(M.nhu_cau_cao[0]), nf(M.nhu_cau_cao[1]), ch(M.nhu_cau_cao)]];
   Object.keys(data.trang).forEach(function (n) { const t = data.trang[n]; rows.push(['Người xem trang · ' + n.replace('MANI ', ''), nf(t.nguoi_xem[0]), nf(t.nguoi_xem[1]), ch(t.nguoi_xem)]); });
   const subject = 'MMH Social Pulse · Bản tin tuần ' + spDdmm_(mon) + ' - ' + spDdmm_(sun) + '/' + sun.slice(0, 4);
   const tone = function (k) { return k === 'tot' ? 'good' : k === 'xau' ? 'bad' : 'warn'; };

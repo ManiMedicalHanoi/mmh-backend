@@ -27,7 +27,7 @@ function spAlertScan_(opt) {
     const ms = spJson_(spS_(r[12]), []) || [], lm = ms[ms.length - 1];          // v0.9.1: tin cuối chỉ là lời cảm ơn / đồng ý ⇒ không phải chờ trả lời
     if (lm && SPA.THANKS.test(spS_(lm[2]))) return;
     list.push({ k: 'm|' + spS_(r[0]) + '|' + lt, kind: 'msg', pg: spS_(r[1]), at: lt, n: Math.floor(h), ref: spS_(r[0]),
-      title: 'Khách nhu cầu cao chờ trả lời ' + Math.floor(h) + ' giờ', text: spS_(r[18]).slice(0, 160) || 'Khách hỏi mua / hỏi giá, chưa có nhân viên trả lời.' });
+      title: 'Khách quan tâm mua hàng chờ trả lời ' + Math.floor(h) + ' giờ', text: spS_(r[18]).slice(0, 160) || 'Khách hỏi mua / hỏi giá, chưa có nhân viên trả lời.' });
   });
   // ② bài lan toả mạnh chưa chạy quảng cáo
   const PO = spRead_('POSTS'), byPg = {};
