@@ -1290,4 +1290,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   · tin nhắn (số đếm, thời gian trả lời lần đầu, % trả lời ≤ 15 phút, chủ đề / sản phẩm / khía cạnh — không tên khách) · quảng cáo (chiến dịch chi nhiều nhất) · cảnh báo đang mở. Email = khung MMH_MailStyle đúng mẫu "Q1 FY68 WG Summary" người dùng gửi:
   Dear · 1 câu · vào thẳng mục 1, 2, 3… (KHÔNG liệt kê "nội dung gồm"), bảng số không tô màu (thay đổi ghi ▲ / ▼), Ý CHÍNH = 1 câu tóm tắt + bảng "Điểm tốt" / "Cần cải thiện" (Claude Haiku 5.5, `SPR_SYS`; không có khoá / lỗi ⇒ vẫn gửi bảng số), CẦN CHÚ Ý = số thật + việc nên làm.
   Thử: ping `social?action=spDiag&key=T9mh4LBI&op=week|month[&html=1]&full=2` (dựng, không gửi) · `op=weeksend|monthsend&to=<PIC>` (gửi riêng 1 người). Thử cục bộ: harness Node giả lập spRead_ (scratchpad, không có trong repo).
+  "Khách có ý định mua (4 đến 5 sao)" = cùng cổng sao của app (hỏi mua / nơi mua, hoặc hỏi giá + để lại SĐT); "chưa trả lời" chỉ tính cuộc có tin trong 7 ngày gần nhất.
+  **Hẹn gửi 1 lần**: `op=rptonce&at=yyyy-MM-dd%20HH:mm&kinds=week,month[&hold=1]` (Script Property `SP_RPT_ONCE`; hold = không tự gửi báo cáo tuần hôm nay; `clear=1` huỷ) · `op=rptstate` (đã gửi tuần / tháng, hẹn, nhật ký).
+  Đã hẹn 08/12/2026 08:00: báo cáo tuần 30/11 - 06/12 + báo cáo tháng 11/2026 (người dùng yêu cầu).
 
