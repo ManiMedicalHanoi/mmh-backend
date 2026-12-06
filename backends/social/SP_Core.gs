@@ -402,6 +402,9 @@ function spDiag_(p) {
   if (op === 'metrics') out.metrics = spMetricProbe_(p);
   if (op === 'msg') { out.msg = spMsgProbe_(); out.ai = spAiUse_(); }
   if (op === 'msgs') out.msgs = spMsgCount_(p);
+  if (op === 'cust') { const r = spCust_({ admin: true }, { fresh: 1 }), L = r.list;   // v1.0: đếm khách (không tên, không nội dung)
+    out.cust = { n: L.length, rounds2: L.filter(function (c) { return c.rn >= 2; }).length, phone: L.filter(function (c) { return c.ph; }).length, ai: L.filter(function (c) { return c.ai; }).length,
+      care: L.filter(function (c) { return c.cn; }).length, multiPage: L.filter(function (c) { return c.pg.length > 1; }).length, multiConv: L.filter(function (c) { return c.ids.length > 1; }).length }; }
   if (op === 'msgsrc') out.src = spMsgSrcProbe_(p);
   if (op === 'msgai') {   // chạy ngay: đọc lại tin nhắn (nếu cần) + Claude phân tích ≤ 64 cuộc trò chuyện
     const dl = Date.now() + 280000, res = {};
