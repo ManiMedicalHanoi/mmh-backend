@@ -25,6 +25,8 @@
  *        ④ spAsk (SP_Ask.gs): hỏi Claude về số liệu đang xem. ⑤ Cảnh báo (SP_Alert.gs): khách nhu cầu cao chờ trả lời > 2 giờ, bài lan toả gấp 3 mức thường
  *        chưa chạy quảng cáo, chiến dịch tần suất > 3 ⇒ spGen `al` + RH_Notify (App social) cho nhóm Marketing + Admin.
  *        ⑥ Bản tin tuần sáng thứ Hai (SP_Weekly.gs): Claude so tuần trước ⇒ email qua hàng chờ mmh.notify (MMH_MailRelay.gs) + RH_Notify.
+ * v1.0 · 06/12/2026 — KHÁCH HÀNG & LỊCH SỬ CHĂM SÓC (người dùng yêu cầu, SP_Cust.gs): spCust (mọi khách gộp theo Mã khách: đợt tương tác, tín hiệu quan tâm,
+ *        tình trạng chăm sóc) · spCustGet (hồ sơ: mọi cuộc trò chuyện + lịch sử chăm sóc) · spCareAdd / spCareDel (tab CARE, ghi nối tiếp, rid chống trùng).
  * v0.8 · 06/12/2026 — spDigest nhận subj (nhóm sản phẩm / chủ đề / góc nội dung) ⇒ đánh giá riêng nhóm + 3–4 ý tưởng bài; khoá đệm theo subj.
  * v0.7.1 · 06/12/2026 — người dùng: người trả lời tin nhắn gọi là "nhân viên", không "trang" (lời dặn Claude, AI_VER 3 phân tích lại, khoá đệm bản tin spdg3_).
  * v0.7 · 06/12/2026 — tin nhắn: tên khách (chỉ người có quyền), nguồn (quảng cáo / bình luận / nút trang / tự nhắn) + chiến dịch, bài đăng,
@@ -56,7 +58,7 @@
  */
 
 const SP = {
-  VERSION: '0.9.1 · 06/12/2026',
+  VERSION: '1.0 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -84,6 +86,7 @@ const SP = {
       'Mã khách (băm)', 'Nội dung (đã ẩn tên, SĐT · JSON)', 'Dấu nội dung', 'Cập nhật lúc', 'AI · chủ đề', 'AI · sản phẩm', 'AI · nhu cầu', 'AI · tóm tắt', 'AI · cần gọi lại', 'AI · dấu', 'AI · lúc', 'AI · số lần lỗi',
       'Tên khách', 'Nguồn (Meta)', 'AI · nguồn', 'AI · chiến dịch', 'AI · khía cạnh', 'AI · chi tiết nhu cầu', 'AI · từ khoá', 'AI · loại khách'],   // v0.5 · v0.7: tên, nguồn, khía cạnh
     DIGESTS: ['Mã', 'Loại', 'Kỳ', 'Nội dung', 'Đã gửi email', 'Tạo lúc'],
+    CARE: ['Mã', 'Mã khách', 'Hội thoại ID', 'Trang ID', 'Lúc', 'Người ghi', 'Hình thức', 'Nội dung', 'Tình trạng', 'Hẹn lần sau', 'Liên hệ (SĐT / email)', 'Đã xoá', 'Mã gửi (rid)', 'Cập nhật lúc'],   // v1.0: lịch sử chăm sóc khách
     LOG: ['Thời điểm', 'Việc', 'Kết quả', 'Chi tiết']
   }
 };
@@ -116,7 +119,7 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen' || action === 'spDigest' || action === 'spMsgTx' || action === 'spAsk') {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen' || action === 'spDigest' || action === 'spMsgTx' || action === 'spAsk' || /^sp(Cust|Care)/.test(action)) {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
@@ -124,6 +127,10 @@ function spRoute_(action, p) {
     if (action === 'spBoot') { spTrigTick_(); return spBoot_(me, p); }
     if (action === 'spGen') return spGen_(me);
     if (action === 'spMsgTx') return spMsgTx_(me, p);
+    if (action === 'spCust') return spCust_(me, p);
+    if (action === 'spCustGet') return spCustGet_(me, p);
+    if (action === 'spCareAdd') return spCareAdd_(me, p);
+    if (action === 'spCareDel') return spCareDel_(me, p);
     if (action === 'spAsk') return spAsk_(me, p);
     if (action === 'spFresh') return spFresh_(me);
     if (action === 'spAdSum') return spAdSum_(p);
