@@ -106,6 +106,12 @@ function spPageTokens_(force) {
     if (r.error) throw new Error('Không lấy được danh sách trang từ Meta: ' + r.error.message);
     map = {};
     r.data.forEach(function (pg) { if (pg.access_token) map[pg.id] = { t: pg.access_token, n: pg.name || '' }; });
+    // v0.5: trang thuộc Business portfolio có thể không hiện ở /me/accounts ⇒ hỏi thẳng theo mã trang
+    Object.keys(spCfg_().pages).forEach(function (id) {
+      if (map[id]) return;
+      const x = spGraph_(id, { fields: 'id,name,access_token' }, spUserToken_());
+      if (x && !x.error && x.access_token) map[id] = { t: x.access_token, n: x.name || '' };
+    });
     P.setProperty('SP_PAGE_TOKENS', JSON.stringify(map));
   }
   return { map: map, list: Object.keys(map).map(function (id) { return { id: id, name: map[id].n }; }) };
@@ -218,6 +224,8 @@ function spBuildTasks_(kind) {
     pages.forEach(function (id) { tasks.push({ t: 'posts', id: id, days: SPM.HOUR_POST_DAYS, comments: 1 }); });
     if (cfg.ads.length) tasks.push({ t: 'postAds' });                // v0.4: quảng cáo theo bài cập nhật mỗi giờ
   }
+  pages.forEach(function (id) { tasks.push({ t: 'msgs', id: id }); }); // v0.5: tin nhắn + Claude phân tích
+  tasks.push({ t: 'msgAi' });
   return tasks;
 }
 
@@ -306,6 +314,8 @@ function spTask_(task, deadline) {
   if (task.t === 'ads') return spTaskAds_(task);
   if (task.t === 'adsBreak') return spTaskAdsBreak_(task);
   if (task.t === 'postAds') return spTaskPostAds_(task);
+  if (task.t === 'msgs') return spTaskMsgs_(task, deadline);
+  if (task.t === 'msgAi') return spTaskMsgAi_(task, deadline);
   if (task.t === 'firstDone') {                                // chỉ đánh dấu xong lần đầu khi đã có số liệu trang
     if (spSheet_('PAGE_DAILY').getLastRow() > 1) spProps_().setProperty('SP_FIRST_DONE', spNow_());
     return {};

@@ -101,9 +101,10 @@ function makeEnv(meta) {
     ContentService: { createTextOutput: (s) => ({ s, setMimeType() { return this; } }), MimeType: { JSON: 'json', JAVASCRIPT: 'js' } },
     Logger: { log() {} },
     UrlFetchApp: {
-      fetch(url) {
+      fetch(url, opt) {
         clock += 2000; fetched.push(url);
         const u = new URL(url); const q = Object.fromEntries(u.searchParams.entries());
+        if (u.host === 'api.anthropic.com') { const r = meta('#claude', JSON.parse(opt.payload), opt.headers); return { getResponseCode: () => 200, getContentText: () => JSON.stringify(r) }; }
         const pathName = u.pathname.replace(/^\/v[\d.]+\//, '');
         const r = meta(pathName, q);
         return { getResponseCode: () => (r && r.error ? 400 : 200), getContentText: () => JSON.stringify(r) };
@@ -112,6 +113,7 @@ function makeEnv(meta) {
     Utilities: {
       formatDate: fmtDate,
       sleep() {},
+      getUuid: () => crypto.randomUUID(),
       newBlob: (bytes) => ({ getDataAsString: () => Buffer.from(bytes).toString('utf8') }),
       base64DecodeWebSafe: (s) => Array.from(Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64')),
       base64EncodeWebSafe: (b) => b64url(Buffer.isBuffer(b) ? b : Buffer.from(Array.isArray(b) ? b : String(b))),
@@ -132,8 +134,12 @@ function makeMeta(state) {
   return function (p, q) {
     state.calls = (state.calls || 0) + 1;
     if (state.fail && state.fail(p, q)) return { error: { code: 2, message: 'Service temporarily unavailable access_token=' + (q.access_token || ''), is_transient: false } };
-    if (p === 'me/accounts') return { data: [{ id: '713970812079942', name: 'MANI Dental', access_token: PAGE_TOK['713970812079942'] }, { id: '102687952050022', name: 'MANI Ophthalmic', access_token: PAGE_TOK['102687952050022'] }, { id: '999', name: 'Gà Ú', access_token: 'EAAother1234567890abcdefghijklmn' }] };
     let m;
+    if (p === '#claude') { state.claude = (state.claude || []).concat([q]); const ids = [...q.messages[0].content.matchAll(/### id: (\S+)/g)].map((x) => x[1]);
+      return { type: 'message', stop_reason: 'end_turn', usage: { input_tokens: 1200, output_tokens: 300 }, content: [{ type: 'text', text: JSON.stringify({ items: ids.map((id) => ({ id, topic: 'gia', products: ['NK-TRAM-MAY'], need: 'cao', summary: 'Khách hỏi giá trâm JIZAI — trang đã trả lời.', call: true })) }) }] }; }
+    if ((m = /^(\d+)\/conversations$/.exec(p))) return { data: (state.convs || []).filter((c) => c.page === m[1]).map((c) => c.obj) };
+    if ((m = /^(t_\w+)$/.exec(p))) { const c = (state.convs || []).find((x) => x.obj.id === m[1]); return { id: m[1], participants: { data: [{ id: 'PSID1', name: 'Nguyễn Thị Lan' }, { id: c.page, name: 'MANI Dental' }] }, messages: c.obj.messages }; }
+    if (p === 'me/accounts') return { data: [{ id: '713970812079942', name: 'MANI Dental', access_token: PAGE_TOK['713970812079942'] }, { id: '102687952050022', name: 'MANI Ophthalmic', access_token: PAGE_TOK['102687952050022'] }, { id: '999', name: 'Gà Ú', access_token: 'EAAother1234567890abcdefghijklmn' }] };
     if ((m = /^(\d+)\/insights$/.exec(p))) {
       const metrics = q.metric.split(',');
       if (metrics.includes('page_impressions')) return { error: { code: 100, message: '(#100) The value must be a valid insights metric' } };
@@ -180,7 +186,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const want = Object.keys(env.ctx.SP ? env.ctx.SP.TABS : vm.runInContext('SP.TABS', env.ctx));
   const tabs = vm.runInContext('SP.TABS', env.ctx);
   const okTabs = Object.keys(tabs).every((n) => { const sh = b.getSheetByName(n); return sh && tabs[n].every((h, i) => sh.data[0][i] === h); });
-  check('S-01 lần đầu tự tạo Sheet + 10 tab đúng tên cột', okTabs && Object.keys(tabs).length === 10 && !b.getSheetByName('Sheet1') && want.length === 10,
+  check('S-01 lần đầu tự tạo Sheet + 11 tab đúng tên cột (v0.5 thêm MSGS)', okTabs && Object.keys(tabs).length === 11 && !b.getSheetByName('Sheet1') && want.length === 11,
     b.sheets.map((s) => s.name).join(','));
   check('S-01b cài lịch spDaily + spHourly (+ spQuick từ v0.4: người dùng yêu cầu cập nhật gần thời gian thực 06/12/2026)', env.triggers.map((t) => t.getHandlerFunction()).sort().join(',') === 'spDaily,spHourly,spQuick');
 }
@@ -406,6 +412,46 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-23a spAdSum: chiến dịch cả khoảng, có kết quả + tiếp cận để tính MIR, khoá không lộ', r.ok && c1 && c1.n === 25 && c1.re === 1000 && !JSON.stringify(r).includes('EAA'), JSON.stringify(r).slice(0, 300));
   const bad = env.call({ action: 'spAdSum', from: day(-3) });
   check('S-23b không đăng nhập ⇒ từ chối', !bad.ok && bad.code === 'AUTH');
+}
+
+/* ---------------- S-24: tin nhắn Messenger (v0.5) ---------------- */
+{
+  const PG = '713970812079942';
+  const t = (h) => new Date(Date.now() - h * 3600000).toISOString().replace('.000Z', '+0000');
+  const conv = (id, h, msgs) => ({ page: PG, obj: { id, updated_time: t(h), messages: { data: msgs.slice().reverse() } } });
+  const state = { convs: [
+    conv('t_1', 1, [
+      { id: 'm1', message: 'Chào shop, em là Nguyễn Thị Lan, cho hỏi giá trâm JIZAI ạ. SĐT 0912 345 678, mail lan.bs@gmail.com', created_time: t(5), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } },
+      { id: 'm2', message: 'Dạ chào chị Thị Lan, MMH gửi chị báo giá ạ', created_time: t(4), from: { id: PG, name: 'MANI Dental' } },
+      { id: 'm3', message: 'Cảm ơn', created_time: t(1), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
+    conv('t_2', 2, [{ id: 'm4', message: '', sticker: 'x', created_time: t(2), from: { id: 'PSID2', name: 'Trần B' } }])
+  ] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.ctx.spRun_('hourly', {});
+  const R = rows(env, 'MSGS'), r1 = R.find((r) => r[0] === 't_1');
+  const sheetAll = JSON.stringify(env.book().sheets.map((s) => s.data));
+  check('S-24a đọc tin nhắn vào MSGS: số tin, tin khách / trang, phản hồi (phút), chờ trả lời', r1 && r1[5] === 3 && r1[6] === 2 && r1[7] === 1 && r1[8] === 60 && r1[10] === 'x' && R.length === 2, JSON.stringify(r1));
+  check('S-24b Sheet KHÔNG có tên, SĐT, email, mã Facebook của khách', !/Nguyễn Thị Lan|Thị Lan|0912|lan\.bs|PSID1|Trần B/.test(sheetAll) && /\[khách\]/.test(r1[12]) && /\[SĐT\]/.test(r1[12]) && /\[email\]/.test(r1[12]) && /^K/.test(r1[11]), r1 && r1[12]);
+  const sentAi = JSON.stringify(state.claude || []);
+  check('S-24c Claude phân tích; nội dung gửi Claude đã ẩn tên / SĐT; dùng Haiku 5.5', r1[15] === 'gia' && r1[16] === 'NK-TRAM-MAY' && r1[19] === 'x' && r1[20] === r1[13] && !/Nguyễn|0912|PSID/.test(sentAi) && /claude-haiku-5-5/.test(sentAi), sentAi.slice(0, 300));
+  const nAi = (state.claude || []).length;
+  env.ctx.spRun_('hourly', {});
+  check('S-24d nội dung không đổi ⇒ không gọi Claude lại', (state.claude || []).length === nAi && JSON.parse(env.props.get('SP_AI_USE')).n === nAi);
+  const a = env.call({ action: 'spMsgs', tk: ADMIN_TK }), s = env.call({ action: 'spMsgs', tk: tokenFor('khach2') });
+  env.ctx.vmUsersAdd && 0;
+  const us = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('RH_Users');
+  us.data[3] = ['ketoan@manimedicalhanoi.com', 'Hoa', 'staff', false, true, 1, '', '', '', '', 'Back office', 'Accountant'];
+  const k = env.call({ action: 'spMsgs', tk: tokenFor('ketoan') });
+  check('S-24e spMsgs: Admin / Marketing có nội dung đã ẩn; người khác chỉ số liệu + tóm tắt', a.ok && a.can && a.list[0].tx && k.ok && !k.can && !k.list[0].tx && k.list[0].ai.s && !s.ok, JSON.stringify([k.list && k.list[0], s]).slice(0, 400));
+  const o1 = env.call({ action: 'spMsgOpen', tk: ADMIN_TK, id: 't_1' }), o2 = env.call({ action: 'spMsgOpen', tk: tokenFor('ketoan'), id: 't_1' });
+  const after = JSON.stringify(env.book().sheets.map((x) => x.data));
+  check('S-24f spMsgOpen: người có quyền thấy tên + nội dung gốc (đọc thẳng Meta, không lưu); người khác bị từ chối', o1.ok && o1.who[0] === 'Nguyễn Thị Lan' && /0912/.test(JSON.stringify(o1.tx)) && !o2.ok && o2.code === 'PERM' && !/Nguyễn Thị Lan|0912/.test(after), JSON.stringify([o1, o2]).slice(0, 300));
+  const outAll = JSON.stringify([a, k, env.props.get('SP_LAST')]) + JSON.stringify(env.book().getSheetByName('LOG').data);
+  check('S-24g khoá Claude / Meta không lộ', !/SECRETclaude|EAApage|EAAtest/.test(outAll));
+  const d = env.call({ action: 'spDiag', key: KEY, op: 'msg' });
+  check('S-24h chẩn đoán đếm cuộc trò chuyện, không có tên', d.ok && d.msg[PG].read === 2 && !/Nguyễn|Trần/.test(JSON.stringify(d)), JSON.stringify(d.msg));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
