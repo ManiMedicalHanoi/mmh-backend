@@ -498,5 +498,23 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-25d không đăng nhập ⇒ từ chối; khoá không lộ', !x.ok && x.code === 'AUTH' && !/SECRETclaude/.test(JSON.stringify([a, f1, rows(env, 'DIGESTS'), rows(env, 'LOG')])));
 }
 
+/* ---------------- S-26: bù khoảng trống số liệu trang (v0.8.1) ---------------- */
+{
+  const state = {};
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  const pages = Object.keys(env.ctx.spCfg_().pages), oph = pages[1], dent = pages[0];
+  env.ctx.spSheet_('PAGE_DAILY');
+  const sh = env.book().getSheetByName('PAGE_DAILY');
+  sh.appendRow([dent + '|' + day(-1), day(-1), dent, 'D', 10, 1, 0, 5, 4, 3, '', '', '']);
+  sh.appendRow([oph + '|' + day(-90), day(-90), oph, 'O', 10, 1, 0, 5, 4, 3, '', '', '']);
+  const t1 = JSON.parse(JSON.stringify(env.ctx.spBuildTasks_('hourly'))).filter((t) => t.t === 'page');
+  const bo = (t1.find((t) => t.id === oph) || {}).back, bd = (t1.find((t) => t.id === dent) || {}).back;
+  check('S-26a lượt giờ có lấy chỉ số trang; trang trống 90 ngày ⇒ lấy bù 91 ngày, trang đủ ⇒ 2 ngày', t1.length === pages.length && bo === 91 && bd === 2, JSON.stringify(t1));
+  env.ctx.spSyncOk_('page|' + oph);
+  const t2 = JSON.parse(JSON.stringify(env.ctx.spBuildTasks_('hourly'))).filter((t) => t.t === 'page' && t.id === oph)[0];
+  check('S-26b đã lấy thành công hôm nay ⇒ lượt sau chỉ lấy 2 ngày', t2 && t2.back === 2, JSON.stringify(t2));
+}
+
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
 process.exitCode = fail ? 1 : 0;
