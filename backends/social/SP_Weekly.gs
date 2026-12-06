@@ -24,6 +24,16 @@ function spDmy_(d) { return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice
 function spWeeklyTick_() {
   const P = spProps_(), today = spToday_(), now = new Date(), h = Number(Utilities.formatDate(now, SP.TZ, 'H')), mi = Number(Utilities.formatDate(now, SP.TZ, 'm'));
   let r = null;
+  // gửi 1 lần theo hẹn (spDiag op=rptonce): { at: 'yyyy-MM-dd HH:mm', kinds: ['week','month'], done: [] }
+  const once = spJson_(P.getProperty('SP_RPT_ONCE'), null);
+  if (once && once.at && Utilities.formatDate(now, SP.TZ, 'yyyy-MM-dd HH:mm') >= once.at) {
+    (once.kinds || []).forEach(function (k) { if ((once.done || []).indexOf(k) >= 0) return;
+      const x = spWeeklySend_({ kind: k }); once.done = (once.done || []).concat(x.ok ? [k] : []);
+      if (x.ok && k === 'week') P.setProperty('SP_WEEK_SENT', today);
+      if (x.ok && k === 'month') P.setProperty('SP_MONTH_SENT', spRptRange_('month').from.slice(0, 7));
+      spLog_(k === 'month' ? 'monthly' : 'weekly', x.ok ? 'OK' : 'Lỗi', (x.ok ? 'Hẹn gửi ' + once.at + ' · ' + x.subject + ' · ' + x.sent + ' người' : x.error)); r = x; });
+    if ((once.kinds || []).every(function (k) { return (once.done || []).indexOf(k) >= 0; })) P.deleteProperty('SP_RPT_ONCE'); else P.setProperty('SP_RPT_ONCE', JSON.stringify(once));
+  }
   if (spDow_(today) === 1 && h >= SPW.HOUR && spS_(P.getProperty('SP_WEEK_SENT')) !== today) {
     r = spWeeklySend_({ kind: 'week' });
     if (r.ok) P.setProperty('SP_WEEK_SENT', today);
@@ -108,17 +118,20 @@ function spRptData_(R) {
   const M = { cuoc: [0, 0], khach: [0, 0], khach_moi: [0, 0], tin_khach: [0, 0], quan_tam_mua: [0, 0], nen_goi_lai: [0, 0], phan_hoi_dau_phut: [null, null], tra_loi_15p: [null, null],
     dang_cho_tra_loi: 0, cho_quan_tam_mua: 0, chu_de: {}, san_pham: {}, khia_canh: {}, khieu_nai: 0, tom_tat_quan_tam: [] };
   const rt = [[], []], cu = [{}, {}];
-  spRead_('MSGS').forEach(function (r) { const a = spDT_(r[3]).slice(0, 10), b = spDT_(r[4]).slice(0, 10), tp = spS_(r[15]);
+  const buyOf = function (r, tp) { const asp = ',' + spS_(r[27]) + ',', ph = /\[SĐT\]/.test(spS_(r[12]));
+    return tp === 'mua' || tp === 'npp' || asp.indexOf(',muahang,') >= 0 || ((tp === 'gia' || asp.indexOf(',gia,') >= 0) && ph); };
+  const w7 = spDayAdd_(spToday_(), -7);
+  spRead_('MSGS').forEach(function (r) { const a = spDT_(r[3]).slice(0, 10), b = spDT_(r[4]).slice(0, 10), tp = spS_(r[15]), buy = buyOf(r, tp);
     if (tp === 'spam') return;
     [[from, to, 0], [pf, pt, 1]].forEach(function (w) { if (b < w[0] || a > w[1]) return; const k = w[2];
       M.cuoc[k]++; cu[k][spS_(r[11]) || spS_(r[0])] = 1; if (inR(a, w[0], w[1])) M.khach_moi[k]++; M.tin_khach[k] += Number(r[6]) || 0;
-      if (spS_(r[17]) === 'cao') M.quan_tam_mua[k]++; if (spS_(r[19]) === 'x') M.nen_goi_lai[k]++;
+      if (buy) M.quan_tam_mua[k]++; if (spS_(r[19]) === 'x') M.nen_goi_lai[k]++;
       if (spS_(r[8]) !== '' && !isNaN(Number(r[8]))) rt[k].push(Number(r[8]));
       if (!k) { const t = SPMS.TOPICS[tp]; if (t && tp !== 'khac') M.chu_de[t] = (M.chu_de[t] || 0) + 1; if (tp === 'kn') M.khieu_nai++;
         spS_(r[16]).split(',').filter(String).forEach(function (c) { const n = SPMS.PRODS[c] || c; M.san_pham[n] = (M.san_pham[n] || 0) + 1; });
         spS_(r[27]).split(',').filter(String).forEach(function (c) { const n = SPMS.ASPECTS[c] || c; M.khia_canh[n] = (M.khia_canh[n] || 0) + 1; });
-        if (spS_(r[17]) === 'cao' && spS_(r[18]) && M.tom_tat_quan_tam.length < 6) M.tom_tat_quan_tam.push(spS_(r[18]).slice(0, 160)); } });
-    if (spS_(r[10]) === 'x' && tp !== 'hop') { M.dang_cho_tra_loi++; if (spS_(r[17]) === 'cao') M.cho_quan_tam_mua++; }
+        if (buy && spS_(r[18]) && M.tom_tat_quan_tam.length < 6) M.tom_tat_quan_tam.push(spS_(r[18]).slice(0, 160)); } });
+    if (spS_(r[10]) === 'x' && tp !== 'hop' && b >= w7) { M.dang_cho_tra_loi++; if (buy) M.cho_quan_tam_mua++; }   // chỉ cuộc có tin trong 7 ngày gần nhất
   });
   [0, 1].forEach(function (k) { M.khach[k] = Object.keys(cu[k]).length;
     if (rt[k].length) { M.phan_hoi_dau_phut[k] = Math.round(spMed_(rt[k])); M.tra_loi_15p[k] = Math.round(rt[k].filter(function (x) { return x <= 15; }).length * 100 / rt[k].length); } });
@@ -188,7 +201,7 @@ function spRptHtml_(R, data, dg) {
     row('Bài đăng', B.so_bai), row('Người xem các bài', B.nguoi_xem), row('Tương tác với bài (cảm xúc, bình luận, chia sẻ)', B.tuong_tac),
     row('Tỷ lệ tương tác', [er(B.tuong_tac[0], B.nguoi_xem[0]), er(B.tuong_tac[1], B.nguoi_xem[1])], function (x) { return pc(x, 1); }, function (a) { return a[0] == null || a[1] == null ? '—' : (function () { const x = Math.round((a[0] - a[1]) * 10) / 10; return x === 0 ? '0 điểm %' : (x > 0 ? '▲ ' : '▼ ') + String(Math.abs(x)).replace('.', ',') + ' điểm %'; })(); }),
     row('Người xem trang', sumPg('nguoi_xem')), row('Người theo dõi mới', sumPg('theo_doi_moi')),
-    row('Cuộc trò chuyện với khách', M.cuoc), row('Khách có ý định mua', M.quan_tam_mua), row('Chi phí quảng cáo (đ)', Q.chi_phi_d)], W));
+    row('Cuộc trò chuyện với khách', M.cuoc), row('Khách có ý định mua (4 đến 5 sao)', M.quan_tam_mua), row('Chi phí quảng cáo (đ)', Q.chi_phi_d)], W));
   // 2. hoạt động đăng bài
   const tp = B.theo_trang;
   blocks.push(sec('HOẠT ĐỘNG ĐĂNG BÀI'), mstTable_(['Trang', 'Số bài', R.prevLabel, 'Người theo dõi (mới trong kỳ)'], ids.map(function (id) {
@@ -211,7 +224,7 @@ function spRptHtml_(R, data, dg) {
   // 4. tin nhắn khách hàng
   blocks.push(sec('TƯƠNG TÁC VỚI KHÁCH HÀNG QUA TIN NHẮN'), mstTable_(H, [
     row('Cuộc trò chuyện', M.cuoc), row('Khách nhắn tin', M.khach), row('Khách mới nhắn lần đầu', M.khach_moi), row('Tin khách gửi', M.tin_khach),
-    row('Khách có ý định mua', M.quan_tam_mua), row('Khách nên gọi lại', M.nen_goi_lai),
+    row('Khách có ý định mua (4 đến 5 sao)', M.quan_tam_mua), row('Khách nên gọi lại', M.nen_goi_lai),
     row('Thời gian trả lời lần đầu (phút, bài điển hình)', M.phan_hoi_dau_phut, nf, function (a) { return a[0] == null || a[1] == null || !a[1] ? '—' : a[0] === a[1] ? '0%' : (a[0] < a[1] ? 'nhanh hơn ' : 'chậm hơn ') + Math.abs(Math.round((a[0] - a[1]) * 100 / a[1])) + '%'; }),
     row('Trả lời trong 15 phút', M.tra_loi_15p, function (x) { return pc(x); }, pp)], W));
   const mi = [];
@@ -238,7 +251,7 @@ function spRptHtml_(R, data, dg) {
     if (bad.length) blocks.push(mstSub_('Cần cải thiện', 'warn'), tb(bad));
   }
   const watch = [];
-  if (M.dang_cho_tra_loi) watch.push('<b>Tin nhắn chưa trả lời:</b> ' + M.dang_cho_tra_loi + ' cuộc trò chuyện' + (M.cho_quan_tam_mua ? ', trong đó ' + M.cho_quan_tam_mua + ' khách có ý định mua' : '') + '.');
+  if (M.dang_cho_tra_loi) watch.push('<b>Tin nhắn chưa trả lời (7 ngày gần nhất):</b> ' + M.dang_cho_tra_loi + ' cuộc trò chuyện' + (M.cho_quan_tam_mua ? ', trong đó ' + M.cho_quan_tam_mua + ' khách có ý định mua' : '') + '.');
   if (M.khieu_nai) watch.push('<b>Khách phản ánh lỗi sản phẩm / đổi trả:</b> ' + M.khieu_nai + ' cuộc trò chuyện.');
   if (B.it_thu_hut && B.so_bai[0]) watch.push('<b>Bài ít thu hút:</b> ' + B.it_thu_hut + ' / ' + B.so_bai[0] + ' bài thuộc nhóm 1/4 bài ít người xem nhất của trang.');
   data.canh_bao.slice(0, 4).forEach(function (t) { watch.push(mstE_(t)); });
