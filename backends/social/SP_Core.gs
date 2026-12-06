@@ -11,6 +11,10 @@
  * v0.3 · 05/12/2026 — xem theo KHOẢNG THỜI GIAN bất kỳ (người dùng yêu cầu): spRun op=backfill&from=yyyy-MM-dd lấy bù dữ liệu cũ
  *        (mặc định 01/09/2024, Meta giữ chỉ số trang ~2 năm; mốc lưu SP_FROM), spBoot {from, to} = bài trong khoảng + số liệu trang / quảng cáo
  *        mọi ngày (app tự lọc, so kỳ trước), quảng cáo theo tuổi / tỉnh cộng theo tháng; spMedia {ids} = ảnh mới cho bài cũ (link ảnh Meta hết hạn).
+ * v0.4 · 06/12/2026 — gần thời gian thực (người dùng: đăng bài mới mà app chưa thấy): lịch spQuick 15 phút / lần 06–22h (bài 3 ngày + quảng cáo hôm nay,
+ *        chạy thẳng, không qua hàng chờ), spFresh {tk} = người dùng bấm "Lấy bài mới ngay" (≤ 1 lần / 60 giây cả hệ thống), spGen {tk} = thế hệ dữ liệu
+ *        (app hỏi mỗi phút, đổi ⇒ tải lại). spBoot trả thêm `base` (mọi bài 365 ngày, dạng gọn) để app so sánh với mức thường của chính trang,
+ *        `sync` (lượt lấy số liệu cuối) + `gen`. Lịch tự cài khi app mở (spTrigTick_, ≤ 1 lần / 6 giờ).
  *
  * KHOÁ (chỉ ở Script Properties, KHÔNG bao giờ trả về app / ghi LOG / email):
  *   SP_META_USER_TOKEN  khoá người dùng dài hạn (Graph API Explorer ▸ Extend). Máy chủ tự đổi sang khoá từng trang (/me/accounts)
@@ -24,12 +28,14 @@
  *   spRun  {key | tk Admin, op: daily|hourly|continue|pages} — chạy ngay 1 lượt lấy số liệu
  *   spSetup {tk Admin, pages, ads, graphV, metaToken, claudeKey} — lưu cấu hình / khoá (POST)
  *   spBoot {tk, from, to} — dữ liệu mở app (đệm 10 phút / khoảng)
+   spGen {tk} — thế hệ dữ liệu + giờ lấy số liệu cuối (app hỏi mỗi phút)
+   spFresh {tk} — lấy bài mới ngay (bài 3 ngày + quảng cáo hôm nay), ≤ 1 lần / 60 giây
    spMedia {tk, ids} — ảnh / video mới của tối đa 50 bài (đệm 6 giờ)
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '0.3 · 05/12/2026',
+  VERSION: '0.4 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -86,12 +92,14 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia') {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh') {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
     const admin = byKey || (me && me.admin);
-    if (action === 'spBoot') return spBoot_(me, p);
+    if (action === 'spBoot') { spTrigTick_(); return spBoot_(me, p); }
+    if (action === 'spGen') return spGen_();
+    if (action === 'spFresh') return spFresh_(me);
     if (action === 'spMedia') return { ok: true, md: spMediaFresh_(spS_(p.ids).split(',').map(spS_).filter(function (x) { return /^\d+_\d+$/.test(x); }).slice(0, 50)) };
     if (action === 'spSetup') return me.admin ? spSetup_(me, p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được đổi cài đặt.' };
     if (action === 'spDiag') return admin ? spDiag_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được xem chẩn đoán.' };
@@ -285,7 +293,8 @@ function spEnsureTriggers_() {
   ScriptApp.getProjectTriggers().forEach(function (t) { have[t.getHandlerFunction()] = true; });
   if (!have.spDaily) ScriptApp.newTrigger('spDaily').timeBased().atHour(5).nearMinute(30).everyDays(1).inTimezone(SP.TZ).create();
   if (!have.spHourly) ScriptApp.newTrigger('spHourly').timeBased().everyHours(1).create();
-  return ['spDaily 05:30', 'spHourly mỗi giờ (07:00–22:00)'];
+  if (!have.spQuick) ScriptApp.newTrigger('spQuick').timeBased().everyMinutes(15).create();
+  return ['spDaily 05:30', 'spHourly mỗi giờ (07:00–22:00)', 'spQuick 15 phút (06:00–22:00)'];
 }
 
 
@@ -401,8 +410,19 @@ function spBoot_(me, p) {
   const fol = {};
   spRead_('PAGE_DAILY').forEach(function (r) { const n = Number(r[4]); if (n) fol[spS_(r[2])] = n; });
   const last = spJson_(spProps_().getProperty('SP_LAST'), null);
+  // v0.4: nền so sánh = mọi bài 365 ngày, dạng gọn [id, trang, ngày giờ, loại, người xem, cảm xúc, bình luận, chia sẻ, nhấp, xem video, nhóm, QC chi phí, QC tiếp cận, QC kết quả, 400 ký tự đầu]
+  const b365 = spDayAdd_(today, -365), base = [];
+  spRead_('POSTS').forEach(function (r) {
+    const d = r[3] instanceof Date ? Utilities.formatDate(r[3], SP.TZ, 'yyyy-MM-dd HH:mm') : spS_(r[3]);
+    if (d.slice(0, 10) < b365) return;
+    const m = spS_(r[5]), md = spJson_(spS_(r[18]), {}) || {};
+    base.push([spS_(r[0]), spS_(r[1]), d, md.t || spS_(r[4]), spNum_(r[7]) || spNum_(r[8]), spNum_(r[9]), spNum_(r[10]), spNum_(r[11]), spNum_(r[12]), spNum_(r[13]),
+      spGroup_(m), spNum_(r[19]), spNum_(r[20]), spNum_(r[23]), m.slice(0, 400)]);
+  });
+  const last0 = spJson_(spProps_().getProperty('SP_LAST'), null), q0 = spJson_(spProps_().getProperty('SP_QUICK'), null);
+  const sync = { at: last0 && last0.at || '', kind: last0 && last0.kind || '', quick: q0 && q0.at || '' };
   const min = page.reduce(function (m, r) { return r[0] && (!m || r[0] < m) ? r[0] : m; }, '');
-  const out = { ok: true, v: SP.VERSION, at: spNow_(), from: from, to: to, min: min, pages: cfg.pages, fol: fol, page: page, posts: posts, ads: ads,
+  const out = { ok: true, v: SP.VERSION, at: spNow_(), from: from, to: to, min: min, base: base, sync: sync, gen: spS_(spProps_().getProperty('SP_BOOT_GEN')), pages: cfg.pages, fol: fol, page: page, posts: posts, ads: ads,
     br: Object.keys(br).map(function (k) { return br[k]; }), admin: !!me.admin,
     warn: last && last.errors && last.errors.length ? last.errors.map(function (e) { return spRedact_(e); }).slice(0, 5) : [] };
   try { spBigPut_(key, JSON.stringify(out), SP.BOOT_TTL); } catch (e) {}
@@ -427,4 +447,68 @@ function spBigGet_(key) {
   let s = '';
   for (let i = 0; i < h.n; i++) { const part = c.get(key + '_' + i); if (part === null || part === undefined) return null; s += part; }
   return s.length === h.len ? s : null;
+}
+
+
+// =====================================================================================
+// v0.4 · GẦN THỜI GIAN THỰC
+// =====================================================================================
+/** Thế hệ dữ liệu (đổi sau mỗi lượt lấy số liệu) — app hỏi mỗi phút, khác bản đang có ⇒ tải lại spBoot. */
+function spGen_() {
+  const P = spProps_(), last = spJson_(P.getProperty('SP_LAST'), null), q = spJson_(P.getProperty('SP_QUICK'), null);
+  return { ok: true, gen: spS_(P.getProperty('SP_BOOT_GEN')), at: last && last.at || '', quick: q && q.at || '' };
+}
+
+/** Lịch 15 phút (06–22h): bài 3 ngày gần nhất + quảng cáo hôm nay. */
+function spQuick() {
+  const h = Number(Utilities.formatDate(new Date(), SP.TZ, 'H'));
+  if (h < 6 || h > 22) return { ok: true, skip: 'ngoài giờ' };
+  return spQuickRun_('lịch 15 phút', 120000);
+}
+
+/** Người dùng bấm "Lấy bài mới ngay": ≤ 1 lần / 60 giây cho cả hệ thống (lượt vừa chạy ⇒ trả kết quả lượt đó). */
+function spFresh_(me) {
+  const c = CacheService.getScriptCache();
+  if (c.get('sp_fresh')) return { ok: true, recent: true, gen: spS_(spProps_().getProperty('SP_BOOT_GEN')) };
+  c.put('sp_fresh', '1', 60);
+  const r = spQuickRun_('bấm tay · ' + (me && me.pic || ''), 25000);
+  r.gen = spS_(spProps_().getProperty('SP_BOOT_GEN'));
+  return r;
+}
+
+/** Chạy thẳng (không qua hàng chờ của lượt ngày / lấy bù): bài 3 ngày mỗi trang + quảng cáo hôm nay. */
+function spQuickRun_(who, budget) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return { ok: true, busy: true, note: 'Máy chủ đang lấy số liệu (lượt khác), dữ liệu sẽ có sau ít phút.' };
+  const t0 = Date.now(), deadline = t0 + budget, cfg = spCfg_(), rows = {}, errs = [];
+  SP_CALLS_ = 0;
+  try {
+    spBook_();
+    const tasks = [];
+    Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'posts', id: id, days: 3 }); });
+    cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, live: 1, back: 2 }); });
+    for (let i = 0; i < tasks.length; i++) {
+      if (Date.now() > deadline - 4000) { errs.push('Hết giờ, còn ' + (tasks.length - i) + ' việc (lượt 15 phút sau làm tiếp)'); break; }
+      let res;
+      try { res = spTask_(tasks[i], deadline); } catch (e) { res = { error: spMsg_(e) }; }
+      if (res && res.rows) Object.keys(res.rows).forEach(function (k) { rows[k] = (rows[k] || 0) + res.rows[k]; });
+      if (res && res.error) errs.push(tasks[i].t + ' ' + tasks[i].id + ': ' + spRedact_(res.error));
+    }
+  } catch (e) { errs.push(spRedact_(spMsg_(e))); }
+  finally {
+    const sum = { at: spNow_(), who: who, rows: rows, errors: errs, calls: SP_CALLS_, sec: Math.round((Date.now() - t0) / 1000) };
+    try { spProps_().setProperty('SP_QUICK', JSON.stringify(sum)); spProps_().setProperty('SP_BOOT_GEN', String(Date.now())); } catch (e) {}
+    lock.releaseLock();
+    return { ok: !errs.length || !!Object.keys(rows).length, summary: sum };
+  }
+}
+
+/** Cài lịch còn thiếu (spQuick mới có ở v0.4) — gọi khi app mở, ≤ 1 lần / 6 giờ. */
+function spTrigTick_() {
+  try {
+    const c = CacheService.getScriptCache();
+    if (c.get('sp_trig')) return;
+    c.put('sp_trig', '1', 21600);
+    spEnsureTriggers_();
+  } catch (e) {}
 }

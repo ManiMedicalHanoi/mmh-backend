@@ -96,7 +96,7 @@ function makeEnv(meta) {
       getScriptId: () => '1Qu8a4I8J-TWwAKlpF-WHthoY58THT3ZfmmFD94C-WYiKWxgo0mVuHn0Z',
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: (t) => triggers.splice(triggers.indexOf(t), 1),
-      newTrigger(fn) { const b = { timeBased: () => b, atHour: () => b, nearMinute: () => b, everyDays: () => b, everyHours: () => b, inTimezone: () => b, after: () => b, create() { const t = { getHandlerFunction: () => fn }; triggers.push(t); return t; } }; return b; }
+      newTrigger(fn) { const b = { timeBased: () => b, atHour: () => b, nearMinute: () => b, everyDays: () => b, everyHours: () => b, everyMinutes: () => b, inTimezone: () => b, after: () => b, create() { const t = { getHandlerFunction: () => fn }; triggers.push(t); return t; } }; return b; }
     },
     ContentService: { createTextOutput: (s) => ({ s, setMimeType() { return this; } }), MimeType: { JSON: 'json', JAVASCRIPT: 'js' } },
     Logger: { log() {} },
@@ -182,7 +182,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const okTabs = Object.keys(tabs).every((n) => { const sh = b.getSheetByName(n); return sh && tabs[n].every((h, i) => sh.data[0][i] === h); });
   check('S-01 lần đầu tự tạo Sheet + 10 tab đúng tên cột', okTabs && Object.keys(tabs).length === 10 && !b.getSheetByName('Sheet1') && want.length === 10,
     b.sheets.map((s) => s.name).join(','));
-  check('S-01b cài lịch spDaily + spHourly', env.triggers.map((t) => t.getHandlerFunction()).sort().join(',') === 'spDaily,spHourly');
+  check('S-01b cài lịch spDaily + spHourly (+ spQuick từ v0.4: người dùng yêu cầu cập nhật gần thời gian thực 06/12/2026)', env.triggers.map((t) => t.getHandlerFunction()).sort().join(',') === 'spDaily,spHourly,spQuick');
 }
 
 /* ---------------- S-02: phiên đăng nhập ---------------- */
@@ -369,6 +369,31 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-21e spMedia: ảnh mới cho bài cũ, bỏ id lạ, khoá không lộ', md.ok && md.md[PG + '_3'] && /new_/.test(md.md[PG + '_3'].p) && !md.md.abc && !JSON.stringify(md).includes('EAA'), JSON.stringify(md));
   const bad = env.call({ action: 'spRun', tk: STAFF_TK, op: 'backfill' });
   check('S-21f lấy bù chỉ Admin / khoá', !bad.ok && bad.code === 'ADMIN', JSON.stringify(bad));
+}
+
+/* ---------------- S-22: gần thời gian thực + nền so sánh (v0.4) ---------------- */
+{
+  const PG = '713970812079942', now = Date.now();
+  const mk = (i, hAgo, msg) => ({ page: PG, obj: { id: PG + '_' + i, created_time: new Date(now - hAgo * 3600000).toISOString(), message: msg, permalink_url: 'https://fb.com/' + i,
+    full_picture: 'https://scontent/p' + i + '.jpg', attachments: { data: [{ media_type: 'photo' }] }, comments: { summary: { total_count: 0 } } } });
+  const state = { posts: [mk(1, 30, 'Bài cũ trâm JIZAI')], ads: [{ acct: '815578757969266', obj: { date_start: day(0), campaign_id: 'C1', campaign_name: 'Hôm nay', spend: '5000', reach: '50', impressions: '80', clicks: '2' } }] };
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  check('S-22a có lịch spQuick 15 phút', env.triggers.some((t) => t.getHandlerFunction() === 'spQuick'));
+  env.ctx.spRun_('daily', {});
+  const g0 = env.call({ action: 'spGen', tk: STAFF_TK });
+  state.posts.push(mk(2, 0.2, 'Bài vừa đăng hội thảo nội nha'));
+  env.tick(1000);
+  const f = env.call({ action: 'spFresh', tk: STAFF_TK });
+  const g1 = env.call({ action: 'spGen', tk: STAFF_TK });
+  check('S-22b Lấy bài mới ngay: bài vừa đăng vào Sheet, thế hệ dữ liệu đổi', f.ok && rows(env, 'POSTS').some((r) => r[0] === PG + '_2') && g1.gen && g1.gen !== g0.gen, JSON.stringify(f).slice(0, 300));
+  const f2 = env.call({ action: 'spFresh', tk: STAFF_TK });
+  check('S-22c bấm lại trong 60 giây ⇒ không gọi Meta lần nữa', f2.ok && f2.recent, JSON.stringify(f2));
+  const b = env.call({ action: 'spBoot', tk: STAFF_TK });
+  check('S-22d spBoot có bài mới, base 365 ngày, sync, gen', b.posts.some((x) => x.id === PG + '_2') && b.base.length === 2 && b.base[0].length === 15 && b.sync && b.gen === g1.gen, JSON.stringify({ n: b.base.length, sync: b.sync }));
+  check('S-22e quảng cáo hôm nay được lấy (số tạm)', rows(env, 'ADS').some((r) => r[3] === 'C1'));
+  const bad = env.call({ action: 'spFresh' });
+  check('S-22f không đăng nhập ⇒ từ chối', !bad.ok && bad.code === 'AUTH', JSON.stringify(bad));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
