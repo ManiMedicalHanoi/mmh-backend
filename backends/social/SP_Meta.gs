@@ -281,7 +281,7 @@ function spRun_(kind, opts) {
       if (res && res.rows) Object.keys(res.rows).forEach(function (k) { sum.rows[k] = (sum.rows[k] || 0) + res.rows[k]; });
       if (res && res.error) sum.errors.push(task.t + ' ' + (task.id || '') + ': ' + spRedact_(res.error));
       if (res && res.partial) { spQSet_(q); break; }   // việc dài: đã lưu chỗ dừng trong task
-      if (res && task.t === 'posts' && task.full && res.listOk && !task.since) spSyncOk_('posts|' + task.id);   // v1.1: lấy đủ danh sách bài
+      if (res && task.t === 'posts' && task.full && res.listOk) spSyncOk_('posts|' + task.id);   // v1.1: lấy đủ danh sách bài
       if (res && !res.error && !task.since && /^(page|ads|adsBreak)$/.test(task.t)) spSyncOk_(task.t + '|' + task.id + (task.t === 'adsBreak' ? '|' + task.b : ''));
       q.tasks.shift(); sum.done++;
       spQSet_(q);
