@@ -607,6 +607,8 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.ctx.spAlertScan_({});
   const n2 = N.data.slice(1).filter((r) => r && r[0]).length;
   const g = env.call({ action: 'spGen', tk: STAFF_TK });
+  const ms = env.book().getSheetByName('MSGS'), mi = ms.data.findIndex((r) => r && r[0] === 't_9'); const js = JSON.parse(ms.data[mi][12]); js.push(['k', js[js.length - 1][1], 'Dạ cảm ơn ạ']); ms.data[mi][12] = JSON.stringify(js);
+  check('S-30d tin cuối của khách chỉ là "cảm ơn" ⇒ không báo chờ trả lời', !env.ctx.spAlertScan_({ dry: true }).list.some((x) => x.kind === 'msg'));
   check('S-30c quét lại ⇒ không báo trùng; spGen trả cảnh báo cho app', n2 === 6 && g.al && g.al.length === 3, JSON.stringify([n2, g.al && g.al.length]));
 }
 

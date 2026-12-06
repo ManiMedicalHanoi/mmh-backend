@@ -74,7 +74,7 @@ function spTaskPostAi_(task, deadline) {
     todo.push({ id: id, d: d, pg: spS_(r[1]), m: m, run: run, tries: old ? Number(old[16] || 0) : 0 });
   });
   todo.sort(function (a, b) { return a.d < b.d ? 1 : -1; });
-  const pick = todo.slice(0, Math.min(SPL.MAX, Number(task.max) || SPL.MAX)), errs = [];
+  const pick = todo.slice(0, Number(task.max) || SPL.MAX), errs = [];
   for (let i = 0; i < pick.length; i += SPL.BATCH) {
     if (Date.now() > deadline - 20000) break;
     const part = pick.slice(i, i + SPL.BATCH);

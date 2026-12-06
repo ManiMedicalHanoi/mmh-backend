@@ -9,7 +9,7 @@
  * Cảnh báo MỚI ⇒ 1 dòng RH_Notify (App "social") cho nhóm Marketing + Admin (RH_Users; đổi bằng Script Property SP_ALERT_TO = tên PIC cách dấu phẩy),
  * mỗi cảnh báo 1 lần (SP_ALERT_SENT), ≤ 6 cảnh báo / lượt quét. Không email, không gửi gì cho khách (người dùng chốt: không tự trả lời tin nhắn).
  */
-const SPA = { WAIT_H: 2, MAX_AGE_H: 72, POST_X: 3, POST_MIN: 300, POST_DAYS: 4, FREQ: 3, MAX: 15, NOTIFY_MAX: 6, KEEP_DAYS: 10,
+const SPA = { THANKS: /^(\s*(ok|oke|okie|okay|dạ|da|vâng|ừ|uh|ạ|cảm ơn|cám ơn|bạn|em|shop|nhiều|thanks?|thank you|tks|👍|\[nhãn dán\]|\[ảnh\])[\s!.,]*)+$/i, WAIT_H: 2, MAX_AGE_H: 72, POST_X: 3, POST_MIN: 300, POST_DAYS: 4, FREQ: 3, MAX: 15, NOTIFY_MAX: 6, KEEP_DAYS: 10,
   APP: 'https://manimedicalhanoi.github.io/MMH-Social-Pulse/' };
 
 function spTs_(s) { const t = new Date(spS_(s).replace(' ', 'T') + (spS_(s).length <= 10 ? 'T00:00:00+07:00' : ':00+07:00')).getTime(); return isNaN(t) ? 0 : t; }
@@ -24,6 +24,8 @@ function spAlertScan_(opt) {
     if (spS_(r[10]) !== 'x' || !(spS_(r[17]) === 'cao' || spS_(r[19]) === 'x')) return;
     const lt = spDT_(r[4]), h = (now - spTs_(lt)) / 36e5;
     if (!lt || h < SPA.WAIT_H || h > SPA.MAX_AGE_H) return;
+    const ms = spJson_(spS_(r[12]), []) || [], lm = ms[ms.length - 1];          // v0.9.1: tin cuối chỉ là lời cảm ơn / đồng ý ⇒ không phải chờ trả lời
+    if (lm && SPA.THANKS.test(spS_(lm[2]))) return;
     list.push({ k: 'm|' + spS_(r[0]) + '|' + lt, kind: 'msg', pg: spS_(r[1]), at: lt, n: Math.floor(h), ref: spS_(r[0]),
       title: 'Khách nhu cầu cao chờ trả lời ' + Math.floor(h) + ' giờ', text: spS_(r[18]).slice(0, 160) || 'Khách hỏi mua / hỏi giá, chưa có nhân viên trả lời.' });
   });
