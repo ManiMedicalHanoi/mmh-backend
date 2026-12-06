@@ -1265,4 +1265,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **v0.6 (06/12/2026, người dùng: "chỉ cần con bot để summarize, cho người dùng app xem nhanh insight đằng sau các con số")**: `SP_Digest.gs` ▸ `spDigest {tk, from, to, page, label, data, force}` (POST JSON):
   app gửi bảng số gọn đang hiện trên màn hình (KPI + kỳ trước + mức thường, bài, định dạng, nhóm SP, chiến dịch, tin nhắn = số đếm + tóm tắt Claude đã ẩn tên) ⇒ Claude Haiku 5.5 (effort medium, structured output) viết headline + 4–7 nhận định (kind tot | xau | chu_y, area bai | quang_cao | tin_nhan | trang) + 2–4 việc nên làm.
   Đệm 2 giờ / khoảng + trang (`spdg_…`, tab DIGESTS), Viết lại ≤ 1 lần / 2 phút / người, chi phí chung `SP_AI_USE` / `SP_AI_CAP`. Không có thông báo đẩy, không trả lời tin nhắn tự động (người dùng chốt 06/12/2026).
-
+- **06/12/2026 — Social Pulse v0.6.1 / v0.7 tin nhắn (`social/SP_Msg.gs`)**: ① Sheet tự đổi ô "yyyy-MM-dd HH:mm" thành Date ⇒ màn Tin nhắn trống — đọc ô ngày giờ bằng `spDT_`, ghi dạng chữ `'…`.
+  ② người dùng yêu cầu HIỆN TÊN khách (bỏ quy tắc "không lưu tên" của v0.5): cột "Tên khách" (participants), chỉ trả cho `spMsgCan_`; Claude vẫn chỉ nhận nội dung đã ẩn tên / SĐT.
+  Nguồn Meta: tin hệ thống "… replied to an ad." ⇒ `ad|ngày`, nhãn `source:pages:private_reply` ⇒ `cmt`, tin đầu "Bắt đầu" ⇒ `trang` (Meta KHÔNG cho biết quảng cáo nào ⇒ Claude chọn trong chiến dịch có chi phí / kết quả hôm đó ± 1 ngày, tab ADS; chiến dịch ⇒ bài qua POSTS ▸ QC · chiến dịch).
+  Claude thêm khía cạnh (`SPMS.ASPECTS`), chi tiết nhu cầu, từ khoá, loại khách, nguồn (ad2 = lời chào + câu hỏi soạn sẵn). `SPMS.AI_VER` / `READ_VER` đổi ⇒ phân tích / đọc lại toàn bộ 1 lần.
+  Lượt 15 phút phân tích thêm ≤ 16 cuộc. Chạy ngay: ping `social?action=spDiag&key=T9mh4LBI&op=msgai` (quá 60 giây công cụ ngắt chờ, máy chủ vẫn chạy) · đếm: `op=msgs` · dò trường Meta: `op=msgsrc`.
