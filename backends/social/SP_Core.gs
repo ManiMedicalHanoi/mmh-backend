@@ -62,7 +62,7 @@
  */
 
 const SP = {
-  VERSION: '1.1 · 06/12/2026',
+  VERSION: '1.2 · 07/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -451,9 +451,10 @@ function spDiag_(p) {
   if (op === 'postai') { try { out.postai = spTaskPostAi_({ t: 'postAi', max: Number(p.n) || 200 }, Date.now() + 280000); } catch (e) { out.postai = { error: spMsg_(e) }; }
     if (SP_CHG_ > 0) spAfterChange_('postai'); }
   if (op === 'alerts') out.alerts = spAlertScan_({ dry: spS_(p.run) !== '1' });
-  if (op === 'week') { const w = spWeeklySend_({ dry: true }); out.week = { ok: w.ok, error: w.error, subject: w.subject, dg: w.dg, kb: w.html ? Math.round(w.html.length / 1024) : 0, to: spAlertTo_().map(function (u) { return u.pic; }) }; }
-  if (op === 'weeksend') { const who = spS_(p.to), u = spAlertTo_().filter(function (x) { return x.pic === who; });
-    out.week = u.length ? spWeeklySend_({ to: u }) : { ok: false, error: 'Không có ' + who + ' trong danh sách nhận (Marketing + Admin)' }; if (out.week.html) delete out.week.html; }
+  if (op === 'week' || op === 'month') { const w = spWeeklySend_({ dry: true, kind: op }); out.rpt = { ok: w.ok, error: w.error, aiErr: w.aiErr, subject: w.subject, dg: w.dg, kb: w.html ? Math.round(w.html.length / 1024) : 0,
+    to: spAlertTo_().map(function (u) { return u.pic; }) }; if (spS_(p.html) === '1') out.rpt.html = w.html; if (spS_(p.data) === '1') out.rpt.data = w.data; }
+  if (op === 'weeksend' || op === 'monthsend') { const who = spS_(p.to), u = spAlertTo_().filter(function (x) { return x.pic === who; });
+    out.rpt = u.length ? spWeeklySend_({ to: u, kind: op === 'monthsend' ? 'month' : 'week' }) : { ok: false, error: 'Không có ' + who + ' trong danh sách nhận (Marketing + Admin)' }; if (out.rpt.html) delete out.rpt.html; if (out.rpt.data) delete out.rpt.data; }
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
