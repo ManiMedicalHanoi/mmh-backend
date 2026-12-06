@@ -15,6 +15,9 @@
  *        chạy thẳng, không qua hàng chờ), spFresh {tk} = người dùng bấm "Lấy bài mới ngay" (≤ 1 lần / 60 giây cả hệ thống), spGen {tk} = thế hệ dữ liệu
  *        (app hỏi mỗi phút, đổi ⇒ tải lại). spBoot trả thêm `base` (mọi bài 365 ngày, dạng gọn) để app so sánh với mức thường của chính trang,
  *        `sync` (lượt lấy số liệu cuối) + `gen`. Lịch tự cài khi app mở (spTrigTick_, ≤ 1 lần / 6 giờ).
+ * v0.5 · 06/12/2026 — TIN NHẮN MESSENGER (người dùng yêu cầu; quyền pages_messaging cấp 06/12/2026): SP_Msg.gs, tab MSGS, đọc 15 phút / lần,
+ *        Claude Haiku 5.5 phân tích (chủ đề, sản phẩm, nhu cầu, tóm tắt, cần gọi lại). Không lưu tên / ảnh / mã Facebook khách. Khoá trang lấy thêm
+ *        theo mã trang khi /me/accounts thiếu (trang thuộc Business portfolio).
  *
  * KHOÁ (chỉ ở Script Properties, KHÔNG bao giờ trả về app / ghi LOG / email):
  *   SP_META_USER_TOKEN  khoá người dùng dài hạn (Graph API Explorer ▸ Extend). Máy chủ tự đổi sang khoá từng trang (/me/accounts)
@@ -32,11 +35,13 @@
    spAdSum {tk, from, to} — quảng cáo CẢ KHOẢNG theo chiến dịch + tổng tài khoản (tiếp cận không đếm trùng ⇒ MIR đúng), đệm 20 phút
    spFresh {tk} — lấy bài mới ngay (bài 3 ngày + quảng cáo hôm nay), ≤ 1 lần / 60 giây
    spMedia {tk, ids} — ảnh / video mới của tối đa 50 bài (đệm 6 giờ)
+   spMsgs {tk, from, to} — tin nhắn Messenger (v0.5, SP_Msg.gs): số liệu + phân tích Claude; nội dung đã ẩn tên chỉ cho Admin / GĐ / HOD / Marketing
+   spMsgOpen {tk, id} — đọc thẳng Meta 1 cuộc trò chuyện (tên + nội dung gốc), không lưu, chỉ người có quyền
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '0.4 · 06/12/2026',
+  VERSION: '0.5 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -60,6 +65,8 @@ const SP = {
     WATCHLIST: ['Tên trang', 'Link', 'Loại (đối thủ / BV / KOL / hiệp hội)', 'Nhóm (nha / nhãn khoa)', 'Ghi chú', 'Đang theo dõi', 'Người thêm', 'Thêm lúc'],
     MARKET_POSTS: ['Link', 'Trang', 'Ngày đăng', 'Nội dung', 'Ảnh (Drive)', 'Cảm xúc', 'Bình luận', 'Chia sẻ', 'Là quảng cáo', 'Ngày bắt đầu chạy', 'Người lưu', 'Lưu lúc', 'Mã gửi (rid)', 'Cập nhật lúc'],
     AI_LABELS: ['Bài ID / Link', 'Nguồn bài', 'Loại', 'Sản phẩm', 'Ưu đãi', 'Nguồn', 'Cảm xúc', 'Tóm tắt', 'Ý nghĩa với MANI', 'Mức quan trọng', 'Nhắc MANI', 'Sửa tay', 'Người sửa', 'Lần chạy', 'Token vào', 'Token ra', 'Số lần thử', 'Lỗi', 'Cập nhật lúc'],
+    MSGS: ['Hội thoại ID', 'Trang ID', 'Trang', 'Tin đầu', 'Tin cuối', 'Số tin', 'Tin khách', 'Tin trang', 'Phản hồi đầu (phút)', 'Phản hồi TB (phút)', 'Chưa trả lời',
+      'Mã khách (băm)', 'Nội dung (đã ẩn tên, SĐT · JSON)', 'Dấu nội dung', 'Cập nhật lúc', 'AI · chủ đề', 'AI · sản phẩm', 'AI · nhu cầu', 'AI · tóm tắt', 'AI · cần gọi lại', 'AI · dấu', 'AI · lúc', 'AI · số lần lỗi'],   // v0.5
     DIGESTS: ['Mã', 'Loại', 'Kỳ', 'Nội dung', 'Đã gửi email', 'Tạo lúc'],
     LOG: ['Thời điểm', 'Việc', 'Kết quả', 'Chi tiết']
   }
@@ -93,7 +100,7 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum') {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen') {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
@@ -102,6 +109,8 @@ function spRoute_(action, p) {
     if (action === 'spGen') return spGen_();
     if (action === 'spFresh') return spFresh_(me);
     if (action === 'spAdSum') return spAdSum_(p);
+    if (action === 'spMsgs') return spMsgs_(me, p);
+    if (action === 'spMsgOpen') return spMsgOpen_(me, p);
     if (action === 'spMedia') return { ok: true, md: spMediaFresh_(spS_(p.ids).split(',').map(spS_).filter(function (x) { return /^\d+_\d+$/.test(x); }).slice(0, 50)) };
     if (action === 'spSetup') return me.admin ? spSetup_(me, p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được đổi cài đặt.' };
     if (action === 'spDiag') return admin ? spDiag_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin được xem chẩn đoán.' };
@@ -339,6 +348,7 @@ function spDiag_(p) {
   };
   if (op === 'me') out.meta = spMetaMe_();
   if (op === 'metrics') out.metrics = spMetricProbe_(p);
+  if (op === 'msg') { out.msg = spMsgProbe_(); out.ai = spAiUse_(); }
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
@@ -489,6 +499,7 @@ function spQuickRun_(who, budget) {
     const tasks = [];
     Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'posts', id: id, days: 3 }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, live: 1, back: 2 }); });
+    Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'msgs', id: id }); });   // v0.5: tin nhắn mới (phân tích Claude ở lượt giờ)
     for (let i = 0; i < tasks.length; i++) {
       if (Date.now() > deadline - 4000) { errs.push('Hết giờ, còn ' + (tasks.length - i) + ' việc (lượt 15 phút sau làm tiếp)'); break; }
       let res;
