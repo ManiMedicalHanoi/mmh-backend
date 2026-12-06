@@ -27,6 +27,10 @@
  *        ⑥ Bản tin tuần sáng thứ Hai (SP_Weekly.gs): Claude so tuần trước ⇒ email qua hàng chờ mmh.notify (MMH_MailRelay.gs) + RH_Notify.
  * v1.0 · 06/12/2026 — KHÁCH HÀNG & LỊCH SỬ CHĂM SÓC (người dùng yêu cầu, SP_Cust.gs): spCust (mọi khách gộp theo Mã khách: đợt tương tác, tín hiệu quan tâm,
  *        tình trạng chăm sóc) · spCustGet (hồ sơ: mọi cuộc trò chuyện + lịch sử chăm sóc) · spCareAdd / spCareDel (tab CARE, ghi nối tiếp, rid chống trùng).
+ * v1.1 · 06/12/2026 — người dùng báo trang MANI Ophthalmic chỉ có 1 bài / 90 ngày (Meta có 12): lượt sáng + lượt lấy bù lỗi khoá trang ⇒ bài không bao giờ được lấy lại
+ *        (lượt giờ chỉ 14 ngày). Nay lượt sáng lấy bài từ LẦN LẤY ĐỦ CUỐI (SP_SYNC_OK posts|<trang>, ≥ 90 ngày); Meta từ chối giữa chừng ⇒ hỏi lại ít bài / lần.
+ *        spDiag op=postsrc = đối chiếu bài đã lưu với /posts · /published_posts · /feed · /video_reels · /videos (reels có trong /posts).
+ *        spRun op=posts&pg=<id>&from=yyyy-MM-dd = lấy lại toàn bộ bài của trang.
  * v0.8 · 06/12/2026 — spDigest nhận subj (nhóm sản phẩm / chủ đề / góc nội dung) ⇒ đánh giá riêng nhóm + 3–4 ý tưởng bài; khoá đệm theo subj.
  * v0.7.1 · 06/12/2026 — người dùng: người trả lời tin nhắn gọi là "nhân viên", không "trang" (lời dặn Claude, AI_VER 3 phân tích lại, khoá đệm bản tin spdg3_).
  * v0.7 · 06/12/2026 — tin nhắn: tên khách (chỉ người có quyền), nguồn (quảng cáo / bình luận / nút trang / tự nhắn) + chiến dịch, bài đăng,
@@ -44,7 +48,7 @@
  * Action (GET / JSONP callback= · hoặc POST JSON text/plain):
  *   ping (công khai)
  *   spDiag {key | tk Admin, op: status|me|metrics}  — chẩn đoán, chỉ đọc (key = 8 ký tự cuối Script ID)
- *   spRun  {key | tk Admin, op: daily|hourly|continue|pages} — chạy ngay 1 lượt lấy số liệu
+ *   spRun  {key | tk Admin, op: daily|hourly|continue|pages|posts (pg, from)} — chạy ngay 1 lượt lấy số liệu
  *   spSetup {tk Admin, pages, ads, graphV, metaToken, claudeKey} — lưu cấu hình / khoá (POST)
  *   spBoot {tk, from, to} — dữ liệu mở app (đệm 10 phút / khoảng)
    spGen {tk} — thế hệ dữ liệu + giờ lấy số liệu cuối (app hỏi mỗi phút)
@@ -476,6 +480,21 @@ function spRunApi_(p) {
     if (!old || from < old) spProps_().setProperty('SP_FROM', from);
     const r = spRun_('continue', {});
     return { ok: true, from: from, tasks: add.length, run: r.summary || r };
+  }
+  if (op === 'posts') {
+    // v1.1: lấy lại TOÀN BỘ bài của trang từ mốc `from` tới hôm nay (lượt trước lỗi khoá trang ⇒ thiếu bài), rồi quảng cáo theo bài + Claude gắn nhãn
+    let from = spS_(p.from) || '2024-09-01';
+    if (!/^\d{4}-\d\d-\d\d$/.test(from)) return { ok: false, error: 'from phải dạng yyyy-MM-dd' };
+    const cfg = spCfg_(), ids = Object.keys(cfg.pages).filter(function (id) { return !p.pg || p.pg === id; });
+    if (!ids.length) return { ok: false, error: 'Không có trang ' + p.pg };
+    const q = spQGet_() || { kind: 'daily', at: spNow_(), tasks: [] };
+    const add = ids.map(function (id) { return { t: 'posts', id: id, since: from, until: spDayAdd_(spToday_(), 1), full: 1 }; });
+    if (cfg.ads.length) add.push({ t: 'postAds' });
+    add.push({ t: 'postAi' });
+    q.tasks = add.concat(q.tasks);
+    spQSet_(q);
+    const r = spRun_('continue', {});
+    return { ok: true, from: from, pages: ids, run: r.summary || r };
   }
   if (op === 'reset') { spQSet_(null); spProps_().deleteProperty('SP_BAD_METRICS'); return { ok: true, reset: true }; }
   return spRun_(op === 'continue' ? 'continue' : op === 'hourly' ? 'hourly' : 'daily', { force: true });
