@@ -30,7 +30,8 @@ const SPMS = {
   AI_MODEL: 'claude-haiku-5-5',
   AI_BATCH: 8,
   AI_MAX: 64,              // ≤ 64 cuộc trò chuyện / lượt (lượt 15 phút: 16)
-  AI_VER: '2',             // đổi ⇒ phân tích lại mọi cuộc trò chuyện (v0.7: khía cạnh, chi tiết, từ khoá, loại khách, nguồn)
+  AI_VER: '3',             // v0.7.1: tóm tắt gọi người trả lời là "nhân viên" (không "trang")
+  //                         AI_VER đổi ⇒ phân tích lại mọi cuộc trò chuyện (v0.7: khía cạnh, chi tiết, từ khoá, loại khách, nguồn)
   READ_VER: '2',           // đổi ⇒ đọc lại toàn bộ cuộc trò chuyện 90 ngày 1 lần (v0.7: lấy tên khách + nhãn nguồn cho dòng cũ)
   AI_CAP: 5,               // USD / tháng
   PRICE_IN: 0.10, PRICE_OUT: 0.50,   // USD / triệu token (Haiku 5.5, lời nhắc ≤ 100K)
@@ -169,13 +170,13 @@ function spAiCap_() { const v = Number(spProps_().getProperty('SP_AI_CAP')); ret
 
 const SPMS_SYS = [
   'Bạn phân tích tin nhắn Messenger gửi tới trang Facebook của MANI Medical Hanoi (MMH), nhà phân phối dụng cụ nha khoa, nhãn khoa, ngoại khoa của hãng MANI (Nhật Bản) tại Việt Nam.',
-  'Khách nhắn thường là bác sĩ, nha sĩ, phòng khám, đại lý. Dòng "K:" là khách, "MMH:" là trang trả lời. Tên và số điện thoại đã được ẩn ([khách], [SĐT]).',
+  'Khách nhắn thường là bác sĩ, nha sĩ, phòng khám, đại lý. Dòng "K:" là khách, "NV:" là nhân viên MMH trả lời (kể cả tin trả lời tự động). Tên và số điện thoại đã được ẩn ([khách], [SĐT]).',
   'Với mỗi cuộc trò chuyện, trả về:',
   '- topic: một chủ đề chính trong ' + Object.keys(SPMS.TOPICS).map(function (k) { return k + ' = ' + SPMS.TOPICS[k]; }).join('; ') + '.',
   '- products: mã nhóm sản phẩm MMH khách hỏi tới (có thể rỗng): ' + Object.keys(SPMS.PRODS).map(function (k) { return k + ' = ' + SPMS.PRODS[k]; }).join('; ') + '.',
-  '  Chỉ chọn nhóm khi khách hoặc trang nhắc rõ sản phẩm đó. Không đoán.',
+  '  Chỉ chọn nhóm khi khách hoặc nhân viên nhắc rõ sản phẩm đó. Không đoán.',
   '- need: mức nhu cầu mua của khách: cao (muốn mua / hỏi giá cụ thể / hỏi nơi mua), vua (quan tâm, tìm hiểu), thap (không có ý mua).',
-  '- summary: 1 câu tiếng Việt ngắn (≤ 25 từ), nói khách cần gì và trang đã trả lời chưa. Không ghi tên, số điện thoại. Không dùng dấu gạch ngang dài.',
+  '- summary: 1 câu tiếng Việt ngắn (≤ 25 từ), nói khách cần gì và nhân viên đã trả lời chưa. Người trả lời luôn gọi là "nhân viên" (vd. "nhân viên đã gửi báo giá"), KHÔNG gọi là "trang" hay "fanpage". Không ghi tên, số điện thoại. Không dùng dấu gạch ngang dài.',
   '- call: true nếu nên chuyển cho Sales liên hệ lại (khách muốn mua, hỏi giá, hỏi đại lý, khiếu nại chưa xử lý xong).',
   '- aspects: các khía cạnh khách quan tâm (có thể nhiều): ' + Object.keys(SPMS.ASPECTS).map(function (k) { return k + ' = ' + SPMS.ASPECTS[k]; }).join('; ') + '.',
   '  tinhnang = hỏi công nghệ, vật liệu, thông số, độ bền, độ bóng, độ cứng; congdung = dùng cho ca nào, trường hợp nào; cachdung = thao tác, quy trình, kỹ thuật dùng.',
@@ -271,7 +272,7 @@ function spTaskMsgAi_(task, deadline) {
     const part = pick.slice(i, i + SPMS.AI_BATCH);
     const batch = part.map(function (r) {
       const ms = (spJson_(spS_(r[12]), []) || []).slice(-30), src = spS_(r[24]);
-      return { id: spS_(r[0]), text: spMsgHint_(src, spDT_(r[3]).slice(0, 10), AD) + ms.map(function (m) { return (m[0] === 'p' ? 'MMH: ' : 'K: ') + m[2]; }).join('\n').slice(-4000) };
+      return { id: spS_(r[0]), text: spMsgHint_(src, spDT_(r[3]).slice(0, 10), AD) + ms.map(function (m) { return (m[0] === 'p' ? 'NV: ' : 'K: ') + m[2]; }).join('\n').slice(-4000) };
     });
     const res = spClaude_(batch);
     if (res.error) {

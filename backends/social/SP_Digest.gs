@@ -17,6 +17,7 @@ const SPDG_SYS = [
   '- CHỈ dùng số có trong dữ liệu. Không bịa số, không suy ra nguyên nhân không có căn cứ trong dữ liệu. Khi chỉ là khả năng, viết "có thể".',
   '- Mỗi nhận định phải có ít nhất 1 con số dẫn chứng (viết số kiểu Việt Nam: 1.234; 5,6%; 2,1 triệu đ).',
   '- Nhắc bài đăng bằng vài chữ đầu nội dung trong ngoặc kép kèm ngày (dd/mm). Nhắc sản phẩm đúng tên trong dữ liệu.',
+  '- Người trả lời tin nhắn khách gọi là "nhân viên" (vd. "nhân viên trả lời 76% khách trong 15 phút"), KHÔNG gọi là "trang" hay "fanpage". "Trang" chỉ dùng khi nói về trang Facebook (người theo dõi, bài đăng).',
   '- Câu ngắn, tiếng Việt tự nhiên, không thuật ngữ khó (nếu dùng MIR, CTR thì giải thích 1 vế). Không emoji, không dấu gạch ngang dài.',
   '- Dữ liệu ít (vd. dưới 3 bài) thì nói rõ là ít dữ liệu, không kết luận mạnh.',
   '- Việc nên làm: cụ thể, làm được trong 1–2 tuần, gắn với số liệu (vd. "Đăng thêm video hướng dẫn JIZAI: video có người xem gấp 2 lần ảnh").',
@@ -40,7 +41,7 @@ function spDigest_(me, p) {
   let data = typeof p.data === 'string' ? p.data : JSON.stringify(p.data || {});
   if (!data || data.length < 20) return { ok: false, error: 'Chưa có số liệu để phân tích' };
   if (data.length > SPDG.MAX_IN) data = data.slice(0, SPDG.MAX_IN);
-  const key = 'spdg2_' + from + '_' + to + '_' + page;
+  const key = 'spdg3_' + from + '_' + to + '_' + page;
   const c = CacheService.getScriptCache(), force = spS_(p.force) === '1';
   if (!force) { try { const hit = c.get(key); if (hit) return JSON.parse(hit); } catch (e) {} }
   else {

@@ -447,7 +447,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const r3 = R.find((r) => r[0] === 't_3'), r4 = R.find((r) => r[0] === 't_4');
   check('S-24j nguồn Meta: "replied to an ad" ⇒ ad|ngày, private_reply ⇒ cmt; Claude chọn chiến dịch, khía cạnh, chi tiết, từ khoá, loại khách', /^ad\|\d{4}-/.test(r3[24]) && r4[24] === 'cmt' && r3[25] === 'ad' && r3[26] === 'QC JIZAI tin nhắn' && r1[27] === 'gia,tinhnang' && r1[28] === 'giá trâm JIZAI bộ 3 cây' && r1[29] === 'JIZAI | bộ 3 cây' && r1[30] === 'bs', JSON.stringify([r3 && r3.slice(23), r1 && r1.slice(23)]));
   const sentAi = JSON.stringify(state.claude || []);
-  check('S-24c Claude phân tích; nội dung gửi Claude đã ẩn tên / SĐT; dùng Haiku 5.5', r1[15] === 'gia' && r1[16] === 'NK-TRAM-MAY' && r1[19] === 'x' && r1[20] === r1[13] + '|2' && !/Nguyễn|0912|PSID/.test(sentAi) && /claude-haiku-5-5/.test(sentAi), sentAi.slice(0, 300));
+  check('S-24c Claude phân tích; nội dung gửi Claude đã ẩn tên / SĐT; dùng Haiku 5.5', r1[15] === 'gia' && r1[16] === 'NK-TRAM-MAY' && r1[19] === 'x' && r1[20] === r1[13] + '|3' && !/Nguyễn|0912|PSID/.test(sentAi) && /claude-haiku-5-5/.test(sentAi) && /NV: Dạ/.test(sentAi) && /gọi là \\"nhân viên\\"/.test(sentAi), sentAi.slice(0, 300));
   const nAi = (state.claude || []).length;
   env.ctx.spRun_('hourly', {});
   check('S-24d nội dung không đổi ⇒ không gọi Claude lại', (state.claude || []).length === nAi && JSON.parse(env.props.get('SP_AI_USE')).n === nAi);
