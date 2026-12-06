@@ -372,6 +372,15 @@ function spDiag_(p) {
   }
   if (op === 'dgtest') out.dg = spDigest_({ admin: true, pic: 'Diag', local: 'diag' }, { from: spDayAdd_(spToday_(), -6), to: spToday_(), page: 'all', label: 'Thử',
     data: JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2], nguoi_xem_bai: [1200, 900], ghi_chu: 'Dữ liệu thử của chẩn đoán' } }), force: spS_(p.force) });
+  if (op === 'pagedaily') {   // v0.8.1: chẩn đoán số liệu trang đã lưu (chỉ đọc)
+    const by = {};
+    spRead_('PAGE_DAILY').forEach(function (r, i) { const id = spS_(r[2]), d = spDay_(r[1]); const o = by[id] || (by[id] = { n: 0, min: '', max: '', zero: 0, last: [], types: {} });
+      o.n++; if (!o.min || d < o.min) o.min = d; if (!o.max || d > o.max) o.max = d; if (!Number(r[7]) && !Number(r[8])) o.zero++;
+      o.types[(r[1] instanceof Date ? 'date' : typeof r[1]) + '/' + typeof r[2]] = 1;
+      if (d >= spDayAdd_(spToday_(), -6)) o.last.push([i + 2, d, r[4], r[5], r[7], r[8], r[9], spS_(r[12])]); });
+    out.pageDaily = by;
+    out.log = spRead_('LOG').slice(-12).map(function (r) { return [spS_(r[0]), spS_(r[1]), spS_(r[2]).slice(0, 160), spS_(r[3]).slice(0, 300)]; });
+  }
   if (op === 'rows') {
     const tabs = {};
     Object.keys(SP.TABS).forEach(function (n) { try { tabs[n] = Math.max(0, spSheet_(n).getLastRow() - 1); } catch (e) { tabs[n] = '?'; } });
