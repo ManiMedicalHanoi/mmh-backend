@@ -18,6 +18,8 @@
  * v0.5 · 06/12/2026 — TIN NHẮN MESSENGER (người dùng yêu cầu; quyền pages_messaging cấp 06/12/2026): SP_Msg.gs, tab MSGS, đọc 15 phút / lần,
  *        Claude Haiku 5.5 phân tích (chủ đề, sản phẩm, nhu cầu, tóm tắt, cần gọi lại). Không lưu tên / ảnh / mã Facebook khách. Khoá trang lấy thêm
  *        theo mã trang khi /me/accounts thiếu (trang thuộc Business portfolio).
+ * v0.7 · 06/12/2026 — tin nhắn: tên khách (chỉ người có quyền), nguồn (quảng cáo / bình luận / nút trang / tự nhắn) + chiến dịch, bài đăng,
+ *        Claude: khía cạnh quan tâm, chi tiết nhu cầu, từ khoá, loại khách (SP_Msg.gs). spDiag op=msgai chạy ngay.
  * v0.6.1 · 06/12/2026 — sửa màn Tin nhắn trống (người dùng báo): Google Sheet tự đổi cột "Tin đầu / Tin cuối" (chữ yyyy-MM-dd HH:mm) của tab MSGS
  *        sang kiểu ngày ⇒ spMsgs so chuỗi "Sun Dec 06…" với "2026-…" ⇒ bỏ hết 301 cuộc trò chuyện. Nay đọc bằng spDT_ (ngày ⇒ chữ) và ghi 2 cột đó
  *        dạng chữ ('…). Khoá đệm spMsgs / spDigest đổi (bỏ kết quả trống đã đệm). spDiag op=msgs (đếm, không nội dung) · op=dgtest (thử bản tin).
@@ -45,7 +47,7 @@
  */
 
 const SP = {
-  VERSION: '0.6.1 · 06/12/2026',
+  VERSION: '0.7 · 06/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -70,7 +72,8 @@ const SP = {
     MARKET_POSTS: ['Link', 'Trang', 'Ngày đăng', 'Nội dung', 'Ảnh (Drive)', 'Cảm xúc', 'Bình luận', 'Chia sẻ', 'Là quảng cáo', 'Ngày bắt đầu chạy', 'Người lưu', 'Lưu lúc', 'Mã gửi (rid)', 'Cập nhật lúc'],
     AI_LABELS: ['Bài ID / Link', 'Nguồn bài', 'Loại', 'Sản phẩm', 'Ưu đãi', 'Nguồn', 'Cảm xúc', 'Tóm tắt', 'Ý nghĩa với MANI', 'Mức quan trọng', 'Nhắc MANI', 'Sửa tay', 'Người sửa', 'Lần chạy', 'Token vào', 'Token ra', 'Số lần thử', 'Lỗi', 'Cập nhật lúc'],
     MSGS: ['Hội thoại ID', 'Trang ID', 'Trang', 'Tin đầu', 'Tin cuối', 'Số tin', 'Tin khách', 'Tin trang', 'Phản hồi đầu (phút)', 'Phản hồi TB (phút)', 'Chưa trả lời',
-      'Mã khách (băm)', 'Nội dung (đã ẩn tên, SĐT · JSON)', 'Dấu nội dung', 'Cập nhật lúc', 'AI · chủ đề', 'AI · sản phẩm', 'AI · nhu cầu', 'AI · tóm tắt', 'AI · cần gọi lại', 'AI · dấu', 'AI · lúc', 'AI · số lần lỗi'],   // v0.5
+      'Mã khách (băm)', 'Nội dung (đã ẩn tên, SĐT · JSON)', 'Dấu nội dung', 'Cập nhật lúc', 'AI · chủ đề', 'AI · sản phẩm', 'AI · nhu cầu', 'AI · tóm tắt', 'AI · cần gọi lại', 'AI · dấu', 'AI · lúc', 'AI · số lần lỗi',
+      'Tên khách', 'Nguồn (Meta)', 'AI · nguồn', 'AI · chiến dịch', 'AI · khía cạnh', 'AI · chi tiết nhu cầu', 'AI · từ khoá', 'AI · loại khách'],   // v0.5 · v0.7: tên, nguồn, khía cạnh
     DIGESTS: ['Mã', 'Loại', 'Kỳ', 'Nội dung', 'Đã gửi email', 'Tạo lúc'],
     LOG: ['Thời điểm', 'Việc', 'Kết quả', 'Chi tiết']
   }
@@ -358,6 +361,13 @@ function spDiag_(p) {
   if (op === 'msg') { out.msg = spMsgProbe_(); out.ai = spAiUse_(); }
   if (op === 'msgs') out.msgs = spMsgCount_(p);
   if (op === 'msgsrc') out.src = spMsgSrcProbe_(p);
+  if (op === 'msgai') {   // chạy ngay: đọc lại tin nhắn (nếu cần) + Claude phân tích ≤ 64 cuộc trò chuyện
+    const dl = Date.now() + 280000, res = {};
+    Object.keys(cfg.pages).forEach(function (id) { try { res[id] = spTaskMsgs_({ t: 'msgs', id: id }, dl - 150000); } catch (e) { res[id] = { error: spMsg_(e) }; } });
+    try { res.ai = spTaskMsgAi_({ t: 'msgAi' }, dl); } catch (e) { res.ai = { error: spMsg_(e) }; }
+    spProps_().setProperty('SP_BOOT_GEN', String(Date.now()));
+    out.run = res; out.msgs = spMsgCount_(p);
+  }
   if (op === 'dgtest') out.dg = spDigest_({ admin: true, pic: 'Diag', local: 'diag' }, { from: spDayAdd_(spToday_(), -6), to: spToday_(), page: 'all', label: 'Thử',
     data: JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2], nguoi_xem_bai: [1200, 900], ghi_chu: 'Dữ liệu thử của chẩn đoán' } }), force: spS_(p.force) });
   if (op === 'rows') {
@@ -510,7 +520,8 @@ function spQuickRun_(who, budget) {
     const tasks = [];
     Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'posts', id: id, days: 3 }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, live: 1, back: 2 }); });
-    Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'msgs', id: id }); });   // v0.5: tin nhắn mới (phân tích Claude ở lượt giờ)
+    Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'msgs', id: id }); });   // v0.5: tin nhắn mới
+    if (budget >= 60000) tasks.push({ t: 'msgAi', max: 16 });                                 // v0.7: Claude phân tích ngay ≤ 16 cuộc trò chuyện
     for (let i = 0; i < tasks.length; i++) {
       if (Date.now() > deadline - 4000) { errs.push('Hết giờ, còn ' + (tasks.length - i) + ' việc (lượt 15 phút sau làm tiếp)'); break; }
       let res;
