@@ -596,7 +596,7 @@ function ehRoute_(action, user, p){
     if (action === 'ehLink') return ehLinkApi_(p);   /* v1.2 — MKT_EventHubLink.gs */
     if (action === 'ehUnlink') return ehUnlinkApi_(p);   /* 18/11/2026 — ngắt app ⇄ Report Hub, rà / dọn sub-task (MKT_EventHubUnlink.gs) */
     if (action === 'ehDriveDiag') return ehDriveDiag_(p);
-    if (action === 'postFix') return pfApi_(p);   /* 07/12/2026 — sửa link bài đăng lệch dòng theo phiên bản cũ (MKT_PostFix.gs) */
+    if (action === 'ehPostFix') return pfApi_(p);   /* 07/12/2026 — sửa link bài đăng lệch dòng theo phiên bản cũ (MKT_PostFix.gs) */
     if (action === 'ehForm') return ehFormApi_(p);
     if (action === 'ehEvDiag') return ehEvDiagApi_(p);   /* v2.4 — chẩn đoán sự kiện + nguồn (MKT_EventHubFY.gs) */
     if (action === 'ehFolders') return ehFoldersApi_(p);   /* v2.0 — folder sự kiện / báo cáo viên / file mẫu (MKT_EventHubFolder.gs) */   /* v1.9 — mẫu việc Event form_Task + số đăng ký file tổng (MKT_EventHubForm.gs) */

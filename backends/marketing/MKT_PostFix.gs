@@ -4,7 +4,7 @@
  * Ngày điền link đứng yên ⇒ link / ngày đăng gắn nhầm sang bài khác (bài tháng 12 chưa lên đã có link, On-air thực tế + Status tính theo link sai).
  * Cách sửa: lấy 1 PHIÊN BẢN CŨ của file (lịch sử phiên bản Drive) ⇒ mỗi bài (khớp theo nội dung các cột trước On-air thực tế) lấy lại đúng
  * Status · Note · Link report · Ngày điền link của chính nó. Link thêm SAU phiên bản đó (không có ở bản cũ) ⇒ giữ nguyên.
- * action postFix (key = 8 ký tự cuối EH.ROOT):
+ * action ehPostFix (key = 8 ký tự cuối EH.ROOT):
  *   op=revs                          ⇒ các phiên bản gần nhất (id, giờ, người sửa)
  *   op=cmp&rev=<id>[&tab=EVENT REPORT] ⇒ so bản cũ với hiện tại (chỉ đọc): số dòng lệch + danh sách đề xuất
  *   op=apply&rev=<id>[&tab=…]          ⇒ ghi lại (sao lưu cột M:P sang tab ẩn "_Backup link dd-MM HH.mm" trước)
