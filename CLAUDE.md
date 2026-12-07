@@ -1301,4 +1301,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - **07/12/2026 — Social Pulse v1.3 báo cáo tuần / tháng**: cột "Lượt xem TB / bài đăng tháng (tuần) này · 12 tháng" (trung bình); quảng cáo thêm tiếp cận · MIR (kết quả cộng theo chiến dịch ÷ tiếp cận cấp tài khoản) · tần suất · CPM + "Nhận xét quảng cáo" (`spAdNotes_`);
   CC Nguyen Ha; PDF (Utilities getAs) đính kèm + lưu Drive qua Training Hub v3.65 `spArchive` (RH_SpArchive.gs, thư mục "MMH Social Pulse · Báo cáo" ▸ Báo cáo tuần | tháng, Script Property `SPA_FOLDER`).
   Thử: `social?action=spDiag&key=T9mh4LBI&op=week|month&pdf=1` (dựng, không gửi) · `op=weeksend|monthsend&to=<PIC>`.
+- **07/12/2026 — On-air thực tế = ngày bài THẬT SỰ đăng trên Facebook (người dùng yêu cầu, `marketing/MKT_PostMatch.gs`)**: dòng EVENT REPORT / PRODUCT REPORT khớp bài ở tab POSTS của file Social Pulse
+  (trang · chữ trùng với Event / KOL / Type of content / Main content, từ hiếm nặng hơn · ngày đăng trong ±21 ngày quanh On-air dự kiến; mỗi bài 1 dòng) ⇒ "Ngày điền link" = ngày đăng thật (On-air thực tế theo ô này),
+  Link report = link bài khi ô trống / link cũ lệch ngày > 2 ngày; chưa tới ngày mà có link ⇒ xoá link; không link mà Status "On air …" ⇒ bỏ Status; Story bỏ qua.
+  Ping `marketing?action=ehPostMatch&key=<8 ký tự cuối EH.ROOT>&op=dry|run|on|off&full=2` (run = ghi + sao lưu tab ẩn `_Backup khớp bài …`; on = tự chạy trong lượt MKT_SheetAuto ≤ 30 phút, `PM_AUTO`).
 
