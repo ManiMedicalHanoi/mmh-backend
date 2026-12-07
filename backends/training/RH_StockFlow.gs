@@ -26,7 +26,7 @@
  */
 var SF = {
   PIN: 'MMH2026', NAME: 'MMH StockFlow · dữ liệu thử', ROOT: 'MMH StockFlow · Hồ sơ đơn hàng (thử)', WF: 'sf-push.yml',
-  APP: 'https://manimedicalhanoi.github.io/MMH-StockFlow/',
+  APP: 'https://manimedicalhanoi.github.io/MMH-FY67-Turnover/stockflow/',  // đặt tạm; chuyển về MMH-StockFlow khi kho đó cấp quyền
   H: ['Id', 'Json', 'Ver', 'Upd'], EH: ['Seq', 'At', 'Json'], FH: ['At', 'Đơn', 'Bước', 'Tên file', 'Link', 'File ID', 'Người tải'],
   PH: ['Endpoint', 'P256dh', 'Auth', 'Who', 'Role', 'At', 'Fail'], MH: ['At', 'To', 'Tiêu đề', 'Người nhận thật', 'Kết quả'],
   TABS: { o: 'ORDERS', t: 'TASKS', s: 'STAFF' }, KEEP_EV: 400, MAIL_DAY: 60,
