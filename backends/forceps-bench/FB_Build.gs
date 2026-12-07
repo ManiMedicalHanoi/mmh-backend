@@ -38,6 +38,7 @@ function fbBuild_(p) {
   try {
     var s3 = fbSheet_(ss, FBB.S3, 0), s4 = fbSheet_(ss, FBB.S4, 1), s5 = fbSheet_(ss, FBB.S5, 2);
     var n3 = fbBuild3_(s3), n4 = fbBuild4_(s4), r5 = fbBuild5_(s5, n3, n4);
+    if (fbSemi_(ss)) out.sepFixed = [s3, s4, s5].map(fbFixSep_);
     SpreadsheetApp.flush();
     out.check = fbCheck_(s5, r5);
     out.gid = { s3: s3.getSheetId(), s4: s4.getSheetId(), s5: s5.getSheetId() };
@@ -429,4 +430,30 @@ function fbCheck_(s5, r5) {
   var err = s5.getDataRange().getDisplayValues().reduce(function (n, r) { return n + r.filter(function (x) { return /^#(REF|VALUE|N\/A|NAME|DIV|ERROR)/.test(x); }).length; }, 0);
   out.formulaErrors = err;
   return out;
+}
+
+/* File vùng VN dùng ";" ngăn đối số: công thức sheet 1 có ";" ⇒ đổi "," (ngoài chuỗi) sang ";" cho mọi công thức của sheet vừa dựng */
+function fbSemi_(ss) {
+  var sh = ss.getSheetByName(FBB.S1), f = sh ? sh.getRange('F8:H8').getFormulas()[0].join('') : '';
+  if (/;/.test(f)) return true;
+  return !/^en/i.test(ss.getSpreadsheetLocale() || 'en');
+}
+function fbToSemi_(f) {
+  var o = '', q = false;
+  for (var i = 0; i < f.length; i++) { var ch = f[i]; if (ch === '"') q = !q; o += (!q && ch === ',') ? ';' : ch; }
+  return o;
+}
+function fbFixSep_(sh) {
+  var rg = sh.getDataRange(), F = rg.getFormulas(), r0 = rg.getRow(), c0 = rg.getColumn(), n = 0, calls = 0;
+  for (var i = 0; i < F.length; i++) {
+    var j = 0;
+    while (j < F[i].length) {
+      if (!F[i][j] || F[i][j].indexOf(',') < 0) { j++; continue; }
+      var k = j, seg = [];
+      while (k < F[i].length && F[i][k] && F[i][k].indexOf(',') >= 0) { seg.push(fbToSemi_(F[i][k])); k++; }
+      sh.getRange(r0 + i, c0 + j, 1, seg.length).setFormulas([seg]); n += seg.length; calls++;
+      j = k;
+    }
+  }
+  return sh.getName() + ': ' + n + ' công thức / ' + calls + ' lần ghi';
 }
