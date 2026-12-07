@@ -30,6 +30,15 @@
  *  7:00–20:00 chỉ đẩy lv 2. sfTick_ (hwWarm 5 phút, T2–T7 7:00–19:00) nhắc / leo thang theo GIỜ LÀM VIỆC 8:15–12:00 · 13:00–17:00:
  *  ngày giao 20 / 30 phút (P2-02), phản hồi NPP 2 / 3 giờ (P2-03), sắp giao chưa thanh toán, giao hôm nay chưa đóng thùng (13:30),
  *  đã giao chưa HĐ VAT (16:00), việc chưa nhận 15 phút, việc lâu hơn 1,5 lần dự kiến, tổng hợp 17:15 cho GĐ / HOD. Xem trước: sfTick&key=&dry=1.
+ *
+ *  v1.2 (08/12/2026, người dùng rà soát bản thử): theo đúng file "Order Processing Tracking" của Đàm Hà (backend order-ha):
+ *    sfMaster {tk|pin} ⇒ danh mục mã hàng (tab Master A:C = mã · tên · nhóm hàng) + định mức phút / cái (E:G = công đoạn · nhóm · phút),
+ *    đọc thẳng file (SF.MASTER_ID, đổi: Script Property SF_MASTER_ID), đệm 6 giờ; app tính thời gian = SL × định mức theo nhóm × công đoạn.
+ *    Đơn mới lưu o.units = [{k: 'thùng|nhóm', ct, g, qty, m:[lấy, dán tem, kiểm] (phút; 0 = không cần)}]; việc lưu t.units = [[k, phần]].
+ *    Nhân viên xác nhận GIỜ LÀM từ–đến (staff.avail[yyyy-mm-dd] = {s:[[từ,đến]…], conf}) trước tối đa 3 ngày làm việc hoặc đầu ngày.
+ *    sfTick_ thêm: nhắc xác nhận giờ làm (7:45 nhân viên, 8:30 Đàm Hà), việc chưa bắt đầu sau giờ dự kiến 15 phút (nhân viên) / 30 phút
+ *    (Đàm Hà), việc quá giờ dự kiến (nhân viên) / 1,5 lần (Đàm Hà), sự cố chưa xử lý 15 phút (Đàm Hà) / 30 phút (Trưởng phòng),
+ *    sự cố chờ NPP 60 phút (Đàm Việt). Thời gian tính theo giờ làm việc, việc chuyển sang ngày mới tính lại từ 8:15.
  * ============================================================================
  */
 var SF = {
@@ -40,7 +49,8 @@ var SF = {
   H: ['Id', 'Json', 'Ver', 'Upd'], EH: ['Seq', 'At', 'Json'], FH: ['At', 'Đơn', 'Bước', 'Tên file', 'Link', 'File ID', 'Người tải'],
   PH: ['Endpoint', 'P256dh', 'Auth', 'Who', 'Role', 'At', 'Fail'], MH: ['At', 'To', 'Tiêu đề', 'Người nhận thật', 'Kết quả'],
   TABS: { o: 'ORDERS', t: 'TASKS', s: 'STAFF' }, KEEP_EV: 400, MAIL_DAY: 60,
-  MAIL_RE: /@(manimedicalhanoi\.com|mani\.inc)$/i
+  MAIL_RE: /@(manimedicalhanoi\.com|mani\.inc)$/i,
+  MASTER_ID: '17sdhTuhvmdw4IJGqElNqp2iIi5gt03JQj2GEqk4CpM4', MASTER_TAB: 'Master'   // v1.2: file Order Processing Tracking (Đàm Hà)
 };
 var SF_MEM = {};
 function sfBook_() {
@@ -419,9 +429,54 @@ function sfDone_(o, k) {
   return !!(S[k] && S[k].done);
 }
 function sfStageDone_(o, tasks, stage) {
+  if (o.units && o.units.length) {   // v1.2: theo đơn vị thùng × nhóm hàng, việc có thể tách phần
+    var need = o.units.filter(function (u) { return u.m && +u.m[stage] > 0; }); if (!need.length) return true;
+    var got = {}; tasks.forEach(function (t) { if (t.oid === o.id && +t.stage === stage && t.st === 'done') (t.units || []).forEach(function (x) { got[x[0]] = (got[x[0]] || 0) + (+x[1] || 0); }); });
+    return need.every(function (u) { return (got[u.k] || 0) >= 0.999; });
+  }
   var n = 0; (o.lines || []).forEach(function (l) { n += +l.ct || 0; }); if (!n) return false;
   var dn = {}; tasks.forEach(function (t) { if (t.oid === o.id && +t.stage === stage && t.st === 'done') (t.cartons || []).forEach(function (c) { dn[c] = 1; }); });
   return Object.keys(dn).length >= n;
+}
+/* v1.2: đầu giờ làm của 1 người trong ngày (khung giờ đã xác nhận, không có ⇒ 8:15) */
+function sfDayStart_(s, day) {
+  var a = s && s.avail && s.avail[day], m = SFW.S;
+  if (a && a.s && a.s.length) { var p = String(a.s[0][0] || '').split(':'); if (p.length === 2) m = +p[0] * 60 + +p[1]; }
+  return Date.parse(day + 'T00:00:00Z') - SFW.TZ + m * 60000;
+}
+/** v1.2: danh mục mã hàng + định mức phút / cái từ file Order Processing Tracking (tab Master) */
+function sfMasterRead_() {
+  var C = CacheService.getScriptCache();
+  var n = +(C.get('sf:mst:n') || 0);
+  if (n) { var parts = C.getAll(Array.apply(null, Array(n)).map(function (_, i) { return 'sf:mst:' + i; })), str = '', ok = true;
+    for (var i = 0; i < n; i++) { var x = parts['sf:mst:' + i]; if (x == null) { ok = false; break; } str += x; }
+    if (ok) { try { return JSON.parse(str); } catch (e) {} } }
+  var id = PropertiesService.getScriptProperties().getProperty('SF_MASTER_ID') || SF.MASTER_ID;
+  var sh = SpreadsheetApp.openById(id).getSheetByName(SF.MASTER_TAB);
+  if (!sh) throw new Error('Không thấy tab "' + SF.MASTER_TAB + '" trong file Order Processing Tracking.');
+  var last = sh.getLastRow(), V = last >= 1 ? sh.getRange(1, 1, last, 7).getDisplayValues() : [], codes = [], seen = {}, norms = {}, head = -1;
+  V.forEach(function (r, i) {
+    var c = String(r[0]).trim(), nm = String(r[1]).trim(), g = String(r[2]).trim();
+    if (c && g && c !== '`' && !seen[c]) { seen[c] = 1; codes.push([c, nm, g]); }
+    if (String(r[4]).trim() === 'Quy trình') head = i;
+    if (head >= 0 && i > head) {
+      var st = String(r[4]).trim(), ng = String(r[5]).trim(), m = parseFloat(String(r[6]).replace(',', '.')), k = +st.charAt(0);
+      if (ng && k >= 1 && k <= 3 && isFinite(m)) {
+        var key = ng; Object.keys(norms).forEach(function (x) { if (x.toLowerCase() === ng.toLowerCase()) key = x; });
+        (norms[key] = norms[key] || [null, null, null])[k - 1] = m;
+      }
+    }
+  });
+  var out = { codes: codes, norms: norms, at: Date.now(), src: 'Order Processing Tracking ▸ ' + SF.MASTER_TAB };
+  var js = JSON.stringify(out), put = {}, k2 = Math.ceil(js.length / 90000);
+  for (var j = 0; j < k2; j++) put['sf:mst:' + j] = js.substr(j * 90000, 90000);
+  put['sf:mst:n'] = String(k2); try { C.putAll(put, 21600); } catch (e) {}
+  return out;
+}
+function apiSfMaster(p) {
+  if (!sfAuth_(p)) return { ok: false, code: 'AUTH', error: 'Cần đăng nhập.' };
+  try { var m = sfMasterRead_(); return { ok: true, codes: m.codes, norms: m.norms, at: m.at, src: m.src }; }
+  catch (e) { return { ok: false, code: 'NOACCESS', error: 'Chưa đọc được tab Master của file Order Processing Tracking (' + String(e && e.message || e).slice(0, 120) + '). Chia sẻ file cho tài khoản chạy Training Hub.' }; }
 }
 /** Nhắc việc / leo thang tự động (trigger hwWarm 5 phút; hoặc action sfTick&key=…&dry=1 để xem trước). Mỗi lời nhắc 1 lần (khoá rk). */
 function sfTick_(dry) {
@@ -465,10 +520,36 @@ function sfTick_(dry) {
       if (gDay < today || hm >= 16 * 60) add('vat|' + o.id, E(o, 'remind', 'Đã giao, chưa xuất HĐ VAT · ' + o.code, code + ': HĐ VAT xuất trong ngày giao (MMHSOP_002 bước 5).', ['kt'], 2, 'Xuất HĐ VAT'));
     }
   });
+  // 7) v1.2: việc kho — chưa nhận, chưa bắt đầu sau giờ dự kiến, quá giờ, sự cố chưa xử lý (thời gian = giờ làm việc)
+  var staff = sfRows_('STAFF').rows.map(function (x) { return x.o; }).filter(function (s) { return s.active !== false; });
+  var SM = {}; staff.forEach(function (s) { SM[s.name] = s; });
   tasks.forEach(function (t) {
+    if (t.st === 'done' || t.st === 'cancel') return;
     if (t.st === 'new' && t.at && sfWorkMins_(t.at, now) >= 15) add('acc|' + t.id, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Việc chưa nhận · ' + t.code, b: 'Đàm Hà giao việc đã 15 phút, bạn chưa bấm Nhận.', to: [t.who], lv: 2, st: 'Giao việc' });
-    if (t.st === 'run' && t.start && t.plan && (now - t.start) / 60000 > Math.max(t.plan * 1.5, t.plan + 10)) add('run|' + t.id, { k: 'remind', o: t.code, oid: t.oid, t: 'Việc lâu hơn dự kiến · ' + t.code, b: t.who + ' làm đã ' + Math.round((now - t.start) / 60000) + ' phút / dự kiến ' + t.plan + ' phút. Kiểm tra có vướng gì không.', to: ['ql'], lv: 1, st: 'Đóng gói' });
+    if ((t.st === 'new' || t.st === 'queue') && t.date && t.date <= today) {
+      var ps = t.date === today && t.pStart ? +t.pStart : sfDayStart_(SM[t.who], today), lm = sfWorkMins_(ps, now);
+      if (lm >= 30) add('late2|' + t.id + '|' + today, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: t.who + ' chưa bắt đầu việc · ' + t.code, b: 'Dự kiến bắt đầu từ ' + Utilities.formatDate(new Date(ps), 'Asia/Ho_Chi_Minh', 'HH:mm') + ', đã trễ ' + lm + ' phút. Xem lại lịch phân việc.', to: ['ql'], lv: 1, st: 'Đóng gói' });
+      else if (lm >= 15) add('late1|' + t.id + '|' + today, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Đến giờ bắt đầu · ' + t.code, b: 'Việc dự kiến bắt đầu lúc ' + Utilities.formatDate(new Date(ps), 'Asia/Ho_Chi_Minh', 'HH:mm') + ', đã trễ ' + lm + ' phút.', to: [t.who], lv: 2, st: 'Đóng gói' });
+    }
+    if (t.st === 'run' && t.start && t.plan) {
+      var rm = sfWorkMins_(t.start, now);
+      if (rm > Math.max(t.plan * 1.5, t.plan + 10)) add('run|' + t.id, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Việc lâu hơn dự kiến · ' + t.code, b: t.who + ' làm đã ' + rm + ' phút / dự kiến ' + Math.round(t.plan) + ' phút. Kiểm tra có vướng gì không.', to: ['ql'], lv: 2, st: 'Đóng gói' });
+      else if (rm > t.plan + 5) add('over|' + t.id, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Quá giờ dự kiến · ' + t.code, b: 'Bạn đã làm ' + rm + ' phút / dự kiến ' + Math.round(t.plan) + ' phút. Gặp vướng mắc thì bấm Báo sự cố.', to: [t.who], lv: 1, st: 'Đóng gói' });
+    }
+    var is = t.issue;
+    if (t.st === 'issue' && is && is.at) {
+      var im = sfWorkMins_(is.at, now);
+      if (is.st === 'open' && im >= 30) add('iss2|' + t.id + '|' + is.at, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Sự cố chưa xử lý 30 phút · ' + t.code, b: (is.type || '') + ' · ' + t.who + ' đang chờ.', to: ['ql', 'hod'], lv: 2, st: 'Sự cố' });
+      else if (is.st === 'open' && im >= 15) add('iss1|' + t.id + '|' + is.at, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Sự cố chờ bạn xử lý · ' + t.code, b: (is.type || '') + ' · ' + t.who + ' báo ' + im + ' phút trước.', to: ['ql'], lv: 2, st: 'Sự cố' });
+      if (is.st === 'npp' && is.npAt && sfWorkMins_(is.npAt, now) >= 60) add('issn|' + t.id + '|' + is.npAt, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Sự cố chờ NPP trả lời · ' + t.code, b: (is.type || '') + ': cần NPP đồng ý trước khi kho làm tiếp.', to: ['ss'], lv: 2, st: 'Sự cố' });
+    }
   });
+  // 8) v1.2: nhắc xác nhận giờ làm hôm nay (7:45 nhân viên · 8:30 Đàm Hà)
+  if (hm >= 7 * 60 + 45) {
+    var unc = staff.filter(function (s) { return !(s.avail && s.avail[today] && s.avail[today].conf); });
+    unc.forEach(function (s) { add('hrs|' + s.id + '|' + today, { k: 'remind', t: 'Xác nhận giờ làm hôm nay', b: 'Chọn giờ bắt đầu – kết thúc để Đàm Hà phân việc đúng thời gian trống của bạn.', to: [s.name], lv: 2, st: 'Giờ làm' }); });
+    if (hm >= 8 * 60 + 30 && unc.length) add('hrsq|' + today, { k: 'remind', t: unc.length + ' người chưa xác nhận giờ làm hôm nay', b: unc.map(function (s) { return s.name; }).join(', ') + '. Lịch phân việc đang dùng giờ mặc định.', to: ['ql'], lv: 1, st: 'Giờ làm' });
+  }
   // 6) Tổng hợp cuối ngày cho Giám đốc / Trưởng phòng (17:15)
   if (hm >= 17 * 60 + 15 && !rem['dig|' + today]) {
     var open = 0, late = 0, dToday = 0;
@@ -489,7 +570,7 @@ function apiSfTick(p) {
   return { ok: true, r: sfTick_(hubNorm(p.dry) === '1') };
 }
 
-var SF_ROUTES = { sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
+var SF_ROUTES = { sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
 function sfRoute_(action, p) {
   var fn = SF_ROUTES[action]; if (!fn) return { ok: false, error: 'Không tìm thấy chức năng: ' + action };
   try { return fn(p); } catch (e) { return { ok: false, error: String(e && e.message || e).slice(0, 200) }; }
