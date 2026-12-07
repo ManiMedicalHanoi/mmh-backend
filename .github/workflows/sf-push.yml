@@ -1,0 +1,21 @@
+name: MMH StockFlow — thông báo đẩy
+# Training Hub (RH_StockFlow.gs ▸ sfKick_) gọi sau mỗi lần đơn đổi trạng thái ⇒ tools/push/sf-push.mjs gửi Web Push (app MMH-StockFlow).
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: sf-push, cancel-in-progress: false }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backends.json
+            tools/push
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --no-audit --no-fund --prefix tools/push web-push@3.6.7
+      - run: node tools/push/sf-push.mjs
