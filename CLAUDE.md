@@ -1320,3 +1320,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   (dòng 1399 "202612 Internal Report", dòng 1467 "202704 KOL Nhật thăm Việt nam"), mỗi key có sub "1.1" ⇒ app tìm theo số mở nhầm. Nguyên nhân: cột B là công thức, thêm việc ⇒ `ensureRowNo` chép công thức dòng trên, công thức ra số đã có ⇒ giữ luôn.
   Nay `ensureRowNo` (3 `Back end.gs`): số công thức khác số máy chủ tính (`wantNo`) mà đã có ở dòng khác (`wknTaken_`) ⇒ ghi đè bằng `wantNo`. Rà / sửa: ping `<backend>?action=wkNo&key=<8 ký tự cuối SS_ID>&op=diag|dry|run&full=1`
   (diag = mẫu công thức cột B + số trùng; run = key trùng giữ dòng trên cùng, dòng sau nhận số = key lớn nhất + 1, sub trong khối đổi theo; sub trùng trong khối ⇒ số tiếp theo; ghi giá trị, giữ khoá, nhật ký `WKN_LAST`). Management: `wkNo` trong `MGMT_OPEN`.
+  **v1.1 (cùng ngày) — nguyên nhân thật**: cột B Marketing là công thức MAP ở **B31** (không phải dòng 7) và mốc đầu của nó đã thành `#REF!` ⇒ MỌI key ra "1", mọi sub "1.x" (2.447 dòng). `colIsArray` trước chỉ dò dòng 1–7 ⇒ coi cột B là ô thường
+  (nay dò tới dòng 200, 3 `Back end.gs`). `wkNo op=run` từ chối khi cột B có công thức mảng (ghi giá trị vào vùng tràn làm hỏng cả cột); sửa bằng `op=mapdry` (xem trước) / `op=mapfix`: `#REF!:INDEX(C[k]:C[k]` ⇒ `R<dòng công thức>C[k]`,
+  công thức cũ lưu Script Property `WKN_MAP_OLD`.

@@ -253,6 +253,8 @@ function dispatch(action, user, p){
       case 'weekly':        out = { ok:true, keyTasks: (String(p.fresh||'')==='1' ? readWeeklyFresh_() : readWeekly()), v: dataVersion().v }; break;
       case 'healRows':      out = { ok:true, healed: healMissingNo() }; break;
       case 'monthly':       out = { ok:true, rows: readMonthly() }; break;
+      case 'soList':        out = (typeof soList_==='function') ? soList_() : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;   /* ⭐ 07/12/2026: thứ tự sub-task dùng chung */
+      case 'soSet':         out = (typeof soSet_==='function') ? soSet_(user, p) : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;
       case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
@@ -1178,7 +1180,8 @@ function colIsArray(sh, col){
   if(!_ARR_COLS){
     _ARR_COLS = {};
     try{
-      var f = sh.getRange(1, 2, WEEKLY_DATA_ROW, 16).getFormulas();          /* B..Q, 1 lần đọc */
+      var _lr = Math.max(WEEKLY_DATA_ROW, Math.min(sh.getLastRow(), 200));   /* ⭐ 07/12/2026: công thức mảng có thể nằm dưới dòng dữ liệu đầu (Marketing: MAP ở B31) */
+      var f = sh.getRange(1, 2, _lr, 16).getFormulas();          /* B..Q, 1 lần đọc */
       for(var i=0;i<f.length;i++) for(var j=0;j<f[i].length;j++)
         if(/ARRAYFORMULA|BYROW\(|MAP\(|SCAN\(/i.test(String(f[i][j]||''))) _ARR_COLS[j+2] = true;
     }catch(e){}
