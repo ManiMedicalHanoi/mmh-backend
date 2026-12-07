@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const cfg = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const url = cfg.training.url, key = String(cfg.training.scriptId).slice(-8);
 const v = JSON.parse(fs.readFileSync(new URL('./vapid.json', import.meta.url), 'utf8'));
-webpush.setVapidDetails('https://manimedicalhanoi.github.io/MMH-StockFlow/', v.publicKey, v.privateKey);
+webpush.setVapidDetails('https://manimedicalhanoi.github.io/MMH-FY67-Turnover/stockflow/', v.publicKey, v.privateKey);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const t0 = Date.now(); let last = Date.now(), sent = 0, fail = 0, rounds = 0;
 const gone = new Set();
