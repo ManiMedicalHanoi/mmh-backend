@@ -53,6 +53,7 @@ var NBF = { FIRST: 14, LAST: 113, MANI_SHARE: 0.060677, ROWS: [
 
 function nbRoute2_(p) {
   if (p.action === 'nbFill') return nbFill_(p);
+  if (p.action === 'nbSterile') return nbSterile_(p);
   return { ok: false, code: 'ACTION' };
 }
 
