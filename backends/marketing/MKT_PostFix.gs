@@ -6,7 +6,8 @@
  * Status · Note · Link report · Ngày điền link của chính nó. Link thêm SAU phiên bản đó (không có ở bản cũ) ⇒ giữ nguyên.
  * action ehPostFix (key = 8 ký tự cuối EH.ROOT):
  *   op=revs                          ⇒ các phiên bản gần nhất (id, giờ, người sửa)
- *   op=cmp&rev=<id>[&tab=EVENT REPORT] ⇒ so bản cũ với hiện tại (chỉ đọc): số dòng lệch + danh sách đề xuất
+ *   (Sheet chỉ trả phiên bản mới nhất qua API ⇒ dùng src=<link / ID bản sao của phiên bản cũ>: Tệp ▸ Lịch sử phiên bản ▸ ⋮ ▸ Tạo bản sao)
+ *   op=cmp&rev=<id>|src=<file>[&tab=EVENT REPORT] ⇒ so bản cũ với hiện tại (chỉ đọc): số dòng lệch + danh sách đề xuất
  *   op=apply&rev=<id>[&tab=…]          ⇒ ghi lại (sao lưu cột M:P sang tab ẩn "_Backup link dd-MM HH.mm" trước)
  *   op=filter                          ⇒ nới bộ lọc ra hết bảng (mktaFilterFix_)
  */
@@ -18,7 +19,7 @@ function pfApi_(p){
   try {
     if (op === 'revs') return pfRevs_();
     if (op === 'filter'){ var ss = SpreadsheetApp.openById(PF.ID), out = []; ['EVENT REPORT', 'PRODUCT REPORT'].forEach(function(t){ var sh = ss.getSheetByName(t); if (sh) out.push(t + ': ' + mktaFilterFix_(sh)); }); return { ok:true, filter: out }; }
-    if (op === 'cmp' || op === 'apply') return pfRun_(String(p.rev || ''), String(p.tab || PF.TAB), op === 'apply');
+    if (op === 'cmp' || op === 'apply') return pfRun_(String(p.rev || ''), String(p.tab || PF.TAB), op === 'apply', String(p.src || '').replace(/.*\/d\/([\w-]{20,}).*/, '$1'));
     return { ok:false, error:'op = revs | cmp | apply | filter' };
   } catch(e){ return { ok:false, error: String(e && e.message || e) }; }
 }
@@ -79,13 +80,13 @@ function pfRead_(sh){
   return { C:C, rows: out };
 }
 
-function pfRun_(rev, tab, apply){
-  if (!rev) return { ok:false, error:'Thiếu rev (lấy ở op=revs)' };
+function pfRun_(rev, tab, apply, src){
+  if (!rev && !src) return { ok:false, error:'Thiếu rev (op=revs) hoặc src = bản sao phiên bản cũ (Lịch sử phiên bản ▸ Tạo bản sao)' };
   var ss = SpreadsheetApp.openById(PF.ID), sh = ss.getSheetByName(tab);
   if (!sh) return { ok:false, error:'Không thấy tab ' + tab };
-  var tmp = pfOldBook_(rev), old;
+  var tmp = src ? { id: src, rev: { modifiedDate: '' }, keep: true } : pfOldBook_(rev), old;
   try { var osh = SpreadsheetApp.openById(tmp.id).getSheetByName(tab); if (!osh) throw new Error('Bản cũ không có tab ' + tab); old = pfRead_(osh); }
-  finally { try { DriveApp.getFileById(tmp.id).setTrashed(true); } catch(e){} }
+  finally { if (!tmp.keep) try { DriveApp.getFileById(tmp.id).setTrashed(true); } catch(e){} }
   var cur = pfRead_(sh), C = cur.C;
   // bản cũ: 3 tầng chữ ký ⇒ hàng đợi đuôi (trùng chữ ký ⇒ lấy lần lượt)
   var Q = [{}, {}, {}], used = {}, oldLinks = {};
