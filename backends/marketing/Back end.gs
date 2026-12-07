@@ -247,6 +247,7 @@ function dispatch(action, user, p){
       case 'healRows':      out = { ok:true, healed: healMissingNo() }; break;
       case 'monthly':       out = { ok:true, rows: readMonthly() }; break;
       case 'mtnTrain':      out = (typeof mtnTrain_==='function') ? mtnTrain_(p) : { ok:false, error:'Thiếu MMH_MonthTrain.gs' }; break;   /* ⭐ 04/12/2026: báo cáo tháng ▸ mục Đào tạo tự tổng hợp từ Training Master */
+      case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
@@ -1102,6 +1103,10 @@ function ensureRowNo(sh, row, wantNo){
   SpreadsheetApp.flush();
   var cell = sh.getRange(row, 2);
   var no = normNo(cell.getValue());
+  /* ⭐ 07/12/2026 (MMH_WkNo.gs): công thức chép xuống ra số ĐÃ CÓ ở dòng khác (Marketing: 2 key cùng số "1") ⇒ ghi đè bằng số máy chủ tính */
+  if(no && wantNo && no !== String(wantNo) && !colIsArray(sh, 2) && typeof wknTaken_ === 'function' && wknTaken_(sh, row, no)){
+    no = '';
+  }
   if(no) return no;
   if(colIsArray(sh, 2)) return '';             /* công thức mảng tự tính — không được ghi đè */
   /* công thức (copy xuống hoặc có sẵn) vẫn ra ô trống ⇒ ghi thẳng số No để task luôn hiện */
