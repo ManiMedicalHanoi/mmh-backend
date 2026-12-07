@@ -1,3 +1,4 @@
+// Cách dùng: push nhánh claude/** sửa tools/price/** ⇒ workflow "Giá bán lẻ — quét trâm máy NiTi" ghi research/price/shops.json lên nhánh.
 // v5: dò trang nội nha / trâm của nhiều shop nha khoa VN (BFS theo link có chữ tram|file|noi-nha|endo|niti…) ⇒ trang sản phẩm: tên, giá, quy cách.
 import fs from 'fs'; import { chromium } from 'playwright';
 const SITES = {
