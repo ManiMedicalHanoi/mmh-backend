@@ -256,7 +256,7 @@ function fbBuild5_(sh, t3, t4) {
   // danh sách mã (hãng · mã · cỡ) từ 2 sheet
   var key = {}, list = [];
   function add(r, src) {
-    var k = r[2] + '|' + r[3] + '|' + r[6];
+    var k = r[2] + '|' + r[3] + '|' + r[6] + '|' + r[5];
     if (!key[k]) { key[k] = { b: r[2], c: r[3], s: r[6], k: r[5], u: r[7], h: r[8], m: r[9], src: {} }; list.push(key[k]); }
     key[k].src[src] = 1;
   }
@@ -346,7 +346,7 @@ function fbBuild5_(sh, t3, t4) {
     if (secOf(x) !== sec) { closeSec(); sec = secOf(x); secTop = r + 1; }
     r++;
     sh.getRange(r, 3, 1, 6).setValues([[x.b, x.c, x.k, x.u, x.h, x.m]]);
-    var crit = function (F) { return F('D') + ',$C' + r + ',' + F('E') + ',$D' + r + ',' + F('H') + ',' + (x.s ? '"' + x.s + '"' : '""'); };
+    var crit = function (F) { return F('D') + ',$C' + r + ',' + F('E') + ',$D' + r + ',' + F('H') + ',' + (x.s ? '"' + x.s + '"' : '""') + ',' + F('G') + ',$E' + r; };
     var fy = FBB.YT.map(function (y) { return '=SUMIFS(' + T('L') + ',' + crit(T) + ',' + T('B') + ',' + y + ')'; });
     sh.getRange(r, 9, 1, fy.length).setFormulas([fy]);
     sh.getRange(r, 17).setFormula('=SUM(I' + r + ':P' + r + ')');

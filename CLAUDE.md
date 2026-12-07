@@ -1307,3 +1307,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Link report = link bài khi ô trống / link cũ lệch ngày > 2 ngày; chưa tới ngày mà có link ⇒ xoá link; không link mà Status "On air …" ⇒ bỏ Status; Story bỏ qua.
   Ping `marketing?action=ehPostMatch&key=<8 ký tự cuối EH.ROOT>&op=dry|run|on|off&full=2` (run = ghi + sao lưu tab ẩn `_Backup khớp bài …`; on = tự chạy trong lượt MKT_SheetAuto ≤ 30 phút, `PM_AUTO`).
 
+- **07/12/2026 — Kìm vi phẫu: thầu đối thủ + nhập khẩu (`forceps-bench`, script `1D9xsPXJ…` gắn file "Giá Kìm vi phẫu & Móc mở vùng bè theo hãng + đề xuất Hùng Vĩ, iCare (12/2026)" `11v02awf…`, chị Hà yêu cầu)**:
+  thêm sheet **3. Thầu đối thủ** (64 lượt trúng thầu kìm / panh bóc màng dịch kính võng mạc 2019 – 07/2026: KQTT + file Product Team "Panh bóc màng (Vitreous forcep) _Tender" + bot 2026) · **4. Nhập khẩu** (tờ khai HS 90185000 01/2025 – 06/2026: file "Nhãn khoa 2025" người dùng gửi + file Drive "90185000 _2025-01.06.2026"; cùng cột B–K với sheet 3; dòng đã xem nhưng không tính ở cuối) ·
+  **5. Thầu & nhập khẩu theo mã** (toàn công thức: A theo năm × dùng 1 lần / nhiều lần · B theo mã · C đối chiếu sheet 1 — lệch phải = 0). KHÔNG ghi sheet 1–2 (`fbSheet_` chặn tên "1." / "2."). Không làm móc mở vùng bè (chưa có dữ liệu).
+  Dữ liệu `FB_Data.gs` sinh tự động (không sửa tay); phân loại mã (dạng đầu, cỡ, dùng 1 lần / nhiều lần, cán, mã MANI tương đương) theo tài liệu "Kìm vi phẫu MANI so với đối thủ" 03/12/2026.
+  Dựng lại: menu **MMH ▸ Dựng lại sheet 3–5** hoặc ping `forceps-bench?action=fbBuild&key=yD_WMLCU&op=run&full=2` (trả bảng đối chiếu + số lỗi công thức). Đọc file khác (chỉ đọc): `fbDiag&id=` · `fbScan&id=&re=` · `fbFind&q=`.
+  ⚠️ File vùng VN: `setFormula` phải dùng dấu `;` (ghi `,` ⇒ #ERROR!) — `fbFixSep_` tự đổi sau khi dựng.
