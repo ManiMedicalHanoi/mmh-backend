@@ -39,6 +39,8 @@
  *    sfTick_ thêm: nhắc xác nhận giờ làm (7:45 nhân viên, 8:30 Đàm Hà), việc chưa bắt đầu sau giờ dự kiến 15 phút (nhân viên) / 30 phút
  *    (Đàm Hà), việc quá giờ dự kiến (nhân viên) / 1,5 lần (Đàm Hà), sự cố chưa xử lý 15 phút (Đàm Hà) / 30 phút (Trưởng phòng),
  *    sự cố chờ NPP 60 phút (Đàm Việt). Thời gian tính theo giờ làm việc, việc chuyển sang ngày mới tính lại từ 8:15.
+ *  v1.3 (08/12/2026): EVENTS giữ 20.000 dòng (lịch sử đơn + sự cố); sfHist {oid | n, k} đọc lịch sử. Nhắc trước hạn cho nhân viên: sắp đến giờ
+ *    bắt đầu (≤ 5 phút), còn ≤ 10 phút theo định mức (thông báo có nút "Xin thêm 15 phút" — act 'more'). Thông báo của việc mở thẳng việc (#t=).
  * ============================================================================
  */
 var SF = {
@@ -48,7 +50,7 @@ var SF = {
   VAI: { admin: 1, gd: 1, hod: 1, ql: 1, ss: 1, kt: 1, xnk: 1, nv: 1 }, MAIL_REAL_DAY: 40,
   H: ['Id', 'Json', 'Ver', 'Upd'], EH: ['Seq', 'At', 'Json'], FH: ['At', 'Đơn', 'Bước', 'Tên file', 'Link', 'File ID', 'Người tải'],
   PH: ['Endpoint', 'P256dh', 'Auth', 'Who', 'Role', 'At', 'Fail'], MH: ['At', 'To', 'Tiêu đề', 'Người nhận thật', 'Kết quả'],
-  TABS: { o: 'ORDERS', t: 'TASKS', s: 'STAFF' }, KEEP_EV: 400, MAIL_DAY: 60,
+  TABS: { o: 'ORDERS', t: 'TASKS', s: 'STAFF' }, KEEP_EV: 20000,   // v1.3: giữ nhật ký lâu (lịch sử đơn, sự cố) MAIL_DAY: 60,
   MAIL_RE: /@(manimedicalhanoi\.com|mani\.inc)$/i,
   MASTER_ID: '17sdhTuhvmdw4IJGqElNqp2iIi5gt03JQj2GEqk4CpM4', MASTER_TAB: 'Master'   // v1.2: file Order Processing Tracking (Đàm Hà)
 };
@@ -341,7 +343,7 @@ function apiSfPushJobs(p) {
     var lv = e.lv == null ? 1 : +e.lv;
     if (lv < 1 || (quiet && lv < 2)) return;          // lv 0 = chỉ ghi chuông trong app, không đẩy ra màn hình khoá
     subs.forEach(function (s) {
-      if (sfWants_(s, e)) jobs.push({ ep: s.ep, p256dh: s.p256dh, auth: s.auth, title: e.t || 'MMH StockFlow', body: e.b || '', url: SF.APP + (e.oid ? '#o=' + encodeURIComponent(e.oid) : ''), tag: 'sf-' + (e.oid || e.seq) + (e.rk ? '-r' : ''), urgent: lv >= 2 ? 1 : 0 });
+      if (sfWants_(s, e)) jobs.push({ ep: s.ep, p256dh: s.p256dh, auth: s.auth, title: e.t || 'MMH StockFlow', body: e.b || '', act: e.act || '', url: SF.APP + (e.tid && s.role === 'nv' ? '#t=' + encodeURIComponent(e.tid) : e.oid ? '#o=' + encodeURIComponent(e.oid) : ''), tag: 'sf-' + (e.oid || e.seq) + (e.rk ? '-r' : ''), urgent: lv >= 2 ? 1 : 0 });
     });
   });
   var top = evs[evs.length - 1].seq; P.setProperty('SF_PUSH_SEQ', String(top));
@@ -531,8 +533,15 @@ function sfTick_(dry) {
       if (lm >= 30) add('late2|' + t.id + '|' + today, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: t.who + ' chưa bắt đầu việc · ' + t.code, b: 'Dự kiến bắt đầu từ ' + Utilities.formatDate(new Date(ps), 'Asia/Ho_Chi_Minh', 'HH:mm') + ', đã trễ ' + lm + ' phút. Xem lại lịch phân việc.', to: ['ql'], lv: 1, st: 'Đóng gói' });
       else if (lm >= 15) add('late1|' + t.id + '|' + today, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Đến giờ bắt đầu · ' + t.code, b: 'Việc dự kiến bắt đầu lúc ' + Utilities.formatDate(new Date(ps), 'Asia/Ho_Chi_Minh', 'HH:mm') + ', đã trễ ' + lm + ' phút.', to: [t.who], lv: 2, st: 'Đóng gói' });
     }
+    // v1.3: sắp tới giờ bắt đầu (≤ 5 phút) · sắp hết giờ định mức (còn ≤ 10 phút) ⇒ chuông + nút "Xin thêm 15 phút" trên thông báo
+    if ((t.st === 'new' || t.st === 'queue') && t.date === today && t.pStart && t.pStart - now <= 5 * 60000 && t.pStart - now > -5 * 60000)
+      add('start|' + t.id + '|' + t.pStart, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Sắp đến giờ bắt đầu · ' + t.code, b: 'Việc tiếp theo bắt đầu lúc ' + Utilities.formatDate(new Date(+t.pStart), 'Asia/Ho_Chi_Minh', 'HH:mm') + '. Mở app bấm Bắt đầu.', to: [t.who], lv: 2, st: 'Đóng gói' });
     if (t.st === 'run' && t.start && t.plan) {
-      var rm = sfWorkMins_(t.start, now);
+      var left = t.plan - sfWorkMins_(t.start, now) - (+t.prior || 0);
+      if (left <= 10 && left > 0) add('soon|' + t.id + '|' + Math.round(t.plan), { k: 'remind', o: t.code, oid: t.oid, tid: t.id, act: 'more', t: 'Còn ' + Math.max(1, Math.round(left)) + ' phút theo định mức · ' + t.code, b: 'Xong thì bấm Hoàn thành. Cần thêm thời gian ⇒ bấm "Xin thêm 15 phút" (Đàm Hà được báo).', to: [t.who], lv: 2, st: 'Đóng gói' });
+    }
+    if (t.st === 'run' && t.start && t.plan) {
+      var rm = sfWorkMins_(t.start, now) + (+t.prior || 0);
       if (rm > Math.max(t.plan * 1.5, t.plan + 10)) add('run|' + t.id, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Việc lâu hơn dự kiến · ' + t.code, b: t.who + ' làm đã ' + rm + ' phút / dự kiến ' + Math.round(t.plan) + ' phút. Kiểm tra có vướng gì không.', to: ['ql'], lv: 2, st: 'Đóng gói' });
       else if (rm > t.plan + 5) add('over|' + t.id, { k: 'remind', o: t.code, oid: t.oid, tid: t.id, t: 'Quá giờ dự kiến · ' + t.code, b: 'Bạn đã làm ' + rm + ' phút / dự kiến ' + Math.round(t.plan) + ' phút. Gặp vướng mắc thì bấm Báo sự cố.', to: [t.who], lv: 1, st: 'Đóng gói' });
     }
@@ -570,7 +579,21 @@ function apiSfTick(p) {
   return { ok: true, r: sfTick_(hubNorm(p.dry) === '1') };
 }
 
-var SF_ROUTES = { sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
+/** v1.3: lịch sử — mọi sự kiện của 1 đơn (oid) hoặc N sự kiện gần nhất (≤ 600, lọc kind k) */
+function apiSfHist(p) {
+  if (!sfAuth_(p)) return { ok: false, code: 'AUTH', error: 'Cần đăng nhập.' };
+  var sh = sfSh_('EVENTS'), last = sh.getLastRow(); if (last < 2) return { ok: true, events: [] };
+  var oid = hubNorm(p.oid), ks = hubNorm(p.k) ? hubNorm(p.k).split(',') : null, n = Math.min(600, +p.n || 300), out = [];
+  var V = sh.getRange(2, 1, last - 1, 3).getValues();
+  for (var i = V.length - 1; i >= 0 && out.length < (oid ? 2000 : n); i--) {
+    var e = sfJ_(String(V[i][2]), null); if (!e) continue;
+    if (oid && e.oid !== oid) continue;
+    if (ks && ks.indexOf(e.k) < 0) continue;
+    e.seq = +V[i][0]; out.push(e);
+  }
+  return { ok: true, events: out };
+}
+var SF_ROUTES = { sfHist: apiSfHist, sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
 function sfRoute_(action, p) {
   var fn = SF_ROUTES[action]; if (!fn) return { ok: false, error: 'Không tìm thấy chức năng: ' + action };
   try { return fn(p); } catch (e) { return { ok: false, error: String(e && e.message || e).slice(0, 200) }; }
