@@ -225,7 +225,7 @@ function handle(e, method){
   }
   return reply(out, callback);
 }
-var MGMT_OPEN = { ping:1, version:1, wkDiag:1, wkCompact:1, roster:1, myTasks:1, tripSync:1, tfPending:1, tfDecide:1, tfLog:1, tfVer:1, tfTrips:1 };   /* tf*: tự kiểm phiên email (MMH_TripFlow.gs) */
+var MGMT_OPEN = { ping:1, version:1, wkDiag:1, wkNo:1, wkCompact:1, roster:1, myTasks:1, tripSync:1, tfPending:1, tfDecide:1, tfLog:1, tfVer:1, tfTrips:1 };   /* tf*: tự kiểm phiên email (MMH_TripFlow.gs) */
 var RHX_ONCE = { tfDecide:1, tripPropose:1, mailSend:1, tripReport:1, tripReportSent:1, tripUpdate:1, tripDelete:1 };
 var RHX_ACTIONS = { tripSync:1, tripMaster:1, tripPropose:1, mailSend:1, tripInfo:1, tripReport:1, tripReportSent:1, tripUpdate:1, tripDelete:1 };   /* ⭐ v12.8: xem / báo cáo / sửa / xoá công tác */
 function dispatch(action, user, p){
@@ -253,6 +253,7 @@ function dispatch(action, user, p){
       case 'weekly':        out = { ok:true, keyTasks: (String(p.fresh||'')==='1' ? readWeeklyFresh_() : readWeekly()), v: dataVersion().v }; break;
       case 'healRows':      out = { ok:true, healed: healMissingNo() }; break;
       case 'monthly':       out = { ok:true, rows: readMonthly() }; break;
+      case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
@@ -1215,6 +1216,10 @@ function ensureRowNo(sh, row, wantNo){
   SpreadsheetApp.flush();
   var cell = sh.getRange(row, 2);
   var no = normNo(cell.getValue());
+  /* ⭐ 07/12/2026 (MMH_WkNo.gs): công thức chép xuống ra số ĐÃ CÓ ở dòng khác (Marketing: 2 key cùng số "1") ⇒ ghi đè bằng số máy chủ tính */
+  if(no && wantNo && no !== String(wantNo) && !colIsArray(sh, 2) && typeof wknTaken_ === 'function' && wknTaken_(sh, row, no)){
+    no = '';
+  }
   if(no) return no;
   if(colIsArray(sh, 2)) return '';             /* công thức mảng tự tính — không được ghi đè */
   /* công thức (copy xuống hoặc có sẵn) vẫn ra ô trống ⇒ ghi thẳng số No để task luôn hiện */
