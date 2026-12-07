@@ -19,6 +19,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - `script.google.com` bị chặn trong môi trường Claude; GitHub Actions thì gọi được.
 - **Email tới nhân sự MMH gửi tới đuôi `@mani.inc`** (người dùng yêu cầu 20/11/2026; 08/10–19/11/2026 làm ngược lại — đổi sang `@manimedicalhanoi.com`): `mmhAddr_` đổi mọi người nhận `@manimedicalhanoi.com` ⇒ `@mani.inc` (tài khoản gửi = chủ script, không đổi; chia sẻ Drive vẫn dùng tài khoản Google `@manimedicalhanoi.com`). Mỗi backend có
   `MMH_MailDomain.gs` (`mmhMail_` / `mmhGmail_` / `mmhAddr_`) — **không gọi `MailApp.sendEmail` / `GmailApp.sendEmail` trực tiếp**, dùng `mmhMail_`.
+  Ngoại lệ `MMH_MAIL_KEEP` (07/12/2026, người dùng yêu cầu): **vtt.hoa (chị Hòa) nhận ở @manimedicalhanoi.com** — kể cả địa chỉ ghi @mani.inc cũng đổi ngược lại. Thêm người ⇒ sửa mảng ở cả 17 file (GIỐNG HỆT).
   Training Hub `SEND_DOMAIN = 'manimedicalhanoi.com'`. Đăng nhập vẫn nhận cả 2 miền. Marketing áp dụng từ 10/10/2026.
 - **Công tác — `MMH_TripFlow.gs` (10/10/2026)**: file GIỐNG HỆT NHAU ở mọi backend có đề xuất công tác (sửa 1 nơi ⇒ chép sang nơi khác).
   Email xin duyệt / phê duyệt / từ chối đúng mẫu hệ thống Business Trip; người duyệt = Giám đốc (`TF.DIRECTOR`). File Business Trip vẫn là
