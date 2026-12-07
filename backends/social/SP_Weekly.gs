@@ -137,6 +137,8 @@ function spRptData_(R) {
     const QQ = out.quang_cao, sums = [spAdSum_({ from: from, to: to }), spAdSum_({ from: pf, to: pt })];
     sums.forEach(function (x, k) { if (!x || !x.ok || !x.acct || !x.acct.length) return;
       const t = x.acct.reduce(function (o, a) { o.sp += a.sp; o.re += a.re; o.im += a.im; o.cl += a.cl; o.n += a.n; return o; }, { sp: 0, re: 0, im: 0, cl: 0, n: 0 });
+      // kết quả = cộng theo CHIẾN DỊCH (cấp tài khoản Meta không có "kết quả" chung ⇒ đếm sai loại hành động); tiếp cận = cấp tài khoản (không trùng người)
+      if (x.camps && x.camps.length) t.n = x.camps.reduce(function (s0, c) { return s0 + (Number(c.n) || 0); }, 0);
       QQ.chi_phi_d[k] = t.sp; QQ.ket_qua[k] = t.n; QQ.nhap[k] = t.cl; QQ.hien_thi[k] = t.im; QQ.tiep_can[k] = t.re;
       QQ.mir[k] = t.re ? Math.round(t.n / t.re * 10000) / 100 : null; QQ.tan_suat[k] = t.re ? Math.round(t.im / t.re * 100) / 100 : null; });
     if (sums[0] && sums[0].ok && sums[0].camps) QQ.chien_dich = sums[0].camps.filter(function (c) { return c.sp > 0; }).sort(function (a, b) { return b.sp - a.sp; }).slice(0, 8).map(function (c) {

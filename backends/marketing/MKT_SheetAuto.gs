@@ -192,6 +192,23 @@ function mktaAddHeader_(sh, H, text, note, width, hintRow, hintText){
   return col;
 }
 
+/* 07/12/2026 — bộ lọc (Filter) của tab bài đăng chỉ phủ B → M ⇒ sắp xếp theo bộ lọc làm Note / Link report / Ngày điền link đứng yên, lệch sang bài khác.
+   Nới bộ lọc ra hết các cột có tiêu đề (giữ điều kiện lọc đang đặt, giữ thứ tự cột). */
+function mktaFilterFix_(sh){
+  var f = sh.getFilter(); if (!f) return 'không có bộ lọc';
+  var H = mktaHead_(sh, 'On-air thực tế'); if (!H) return 'không thấy tiêu đề';
+  var fr = f.getRange(), want = Math.max(H.last || 0, mktaCol_(H, ['Ngày điền link']), mktaCol_(H, ['Link report']));
+  var c0 = fr.getColumn(), c1 = fr.getLastColumn();
+  if (c1 >= want) return 'đã phủ hết (' + mktaA1_(c0) + ':' + mktaA1_(c1) + ')';
+  var crit = {};
+  for (var c = c0; c <= c1; c++){ try { var k = f.getColumnFilterCriteria(c); if (k) crit[c] = k.copy().build(); } catch(e){} }
+  var r0 = fr.getRow(), nr = Math.max(fr.getNumRows(), sh.getMaxRows() - r0 + 1);
+  f.remove();
+  var nf = sh.getRange(r0, c0, nr, want - c0 + 1).createFilter();
+  Object.keys(crit).forEach(function(c){ try { nf.setColumnFilterCriteria(+c, crit[c]); } catch(e){} });
+  return 'nới bộ lọc ' + mktaA1_(c0) + ':' + mktaA1_(c1) + ' ⇒ ' + mktaA1_(c0) + ':' + mktaA1_(want);
+}
+
 /* ══════════════ ① EVENT REPORT / PRODUCT REPORT ══════════════ */
 function mktaPostFormulas_(K, O, P, r){
   return {
@@ -202,6 +219,7 @@ function mktaPostFormulas_(K, O, P, r){
 function mktaPosts_(sh, kind, rep){
   var H = mktaHead_(sh, 'On-air thực tế');
   if (!H) return rep.errors.push(sh.getName() + ': không thấy hàng tiêu đề');
+  try { var fz = mktaFilterFix_(sh); if (/^nới/.test(fz)) rep.parts.push(sh.getName() + ': ' + fz); } catch(e){}   // 07/12/2026: bộ lọc phải phủ hết bảng
   var C = {
     month: mktaCol_(H, ['Month']), plan: mktaCol_(H, ['On-air dự kiến']), real: mktaCol_(H, ['On-air thực tế']),
     status: mktaCol_(H, ['Status']), link: mktaCol_(H, ['Link report']), stamp: mktaCol_(H, ['Ngày điền link']),
@@ -226,8 +244,8 @@ function mktaPosts_(sh, kind, rep){
     var stamp = v[C.stamp - 1], sDay = mktaDate_(stamp);
     var realManual = !f[C.real - 1] ? mktaDate_(v[C.real - 1]) : null;
     if (link){
-      if (realManual && (!sDay || sDay.getTime() !== realManual.getTime())){ sDay = realManual; mktaPut_(W, r, C.stamp, sDay); stats.stamp++; }
-      else if (!sDay){ sDay = today; mktaPut_(W, r, C.stamp, today); stats.stamp++; }
+      if (realManual && (!sDay || sDay.getTime() !== realManual.getTime())){ sDay = realManual; mktaPut_(W, r, C.stamp, mktaIso_(sDay)); stats.stamp++; }
+      else if (!sDay){ sDay = today; mktaPut_(W, r, C.stamp, mktaIso_(today)); stats.stamp++; }
     } else if (mktaS_(stamp) !== ''){ sDay = null; mktaPut_(W, r, C.stamp, ''); stats.clear++; }
     /* On-air thực tế = công thức */
     if (!mktaOurs_(f[C.real - 1], ['IFERROR(INT(' + Pl + r + ')', 'TRIM(' + Ol + r + ')'])){
