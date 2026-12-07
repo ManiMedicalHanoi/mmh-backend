@@ -1,6 +1,6 @@
 /* ══════════════ MMH_TripDiag.gs — chẩn đoán báo cáo công tác (CHỈ ĐỌC, không ghi / không gửi gì) ══════════════
  * GIỐNG HỆT ở marketing / management (2 backend có quyền đọc Gmail — KHÔNG chép sang backoffice: thêm quyền ⇒ web app hỏng).
- * ?action=tripDiag&key=<8 ký tự cuối SS_ID>[&days=3][&pic=Tuyen][&part=rows|mail|log|all]
+ * ?action=tripDiag&key=<8 ký tự cuối SS_ID>[&days=3][&pic=Tuyen][&part=rows|mail|log|all][&q=<truy vấn Gmail>]
  *   rows : dòng file Business Trip có ngày báo cáo (cột U) trong `days` ngày, hoặc của `pic` (chuyến bắt đầu ≤ 90 ngày trước)
  *          + file trong folder chuyến đi được tạo trong `days` ngày (file Google Doc báo cáo)
  *   mail : thư "Business Trip Report" trong hộp thư của tài khoản chạy backend (đã gửi / nhận) trong `days` ngày + hạn mức email còn lại
@@ -48,11 +48,13 @@ function tripDiag_(p){
     try{ out.quota = MailApp.getRemainingDailyQuota(); }catch(e){}
     try{ out.me = Session.getEffectiveUser().getEmail().split('@')[0]; }catch(e){}
     try{
-      var th = GmailApp.search('subject:"Business Trip Report" newer_than:' + days + 'd', 0, 40), mails = [];
+      /* ⭐ 07/12/2026: &q=<truy vấn Gmail> (vd. in:sent subject:"Report Hoa") — xem thư báo cáo tuần / tháng đã gửi */
+      var qq = String(p.q || '').trim() || 'subject:"Business Trip Report"';
+      var th = GmailApp.search(qq + ' newer_than:' + days + 'd', 0, 40), mails = [];
       th.forEach(function(t){
         t.getMessages().forEach(function(m){
           if(m.getDate() < since) return;
-          mails.push({ at:f(m.getDate()), from:m.getFrom(), to:m.getTo(), cc:m.getCc(), subject:m.getSubject().slice(0, 140) });
+          mails.push({ at:f(m.getDate()), from:m.getFrom(), to:m.getTo(), cc:m.getCc(), subject:m.getSubject().slice(0, 140), att:m.getAttachments().length });
         });
       });
       mails.sort(function(a, b){ return a.at < b.at ? 1 : -1; });
