@@ -66,10 +66,10 @@ function pmMatch_(sh, posts, apply, n){
   var H = mktaHead_(sh, 'On-air thực tế'); if (!H) throw new Error('không thấy tiêu đề');
   var c = function(x){ return mktaCol_(H, x); }, ev = sh.getName() === 'EVENT REPORT';
   var C = { a: c(ev ? ['Event'] : ['Type']), kol: c(['KOL']), fmt: c(['Format']), type: c(ev ? ['Type of content'] : ['Topic']), main: c(['Main content']),
-    page: c(['Page']), plan: c(['On-air dự kiến']), status: c(['Status']), link: c(['Link report']), stamp: c(['Ngày điền link']) };
+    page: c(['Page']), pillar: c(['Pillar']), plan: c(['On-air dự kiến']), status: c(['Status']), link: c(['Link report']), stamp: c(['Ngày điền link']) };
   if (!C.plan || !C.link || !C.stamp || !C.status) throw new Error('thiếu cột On-air dự kiến / Status / Link report / Ngày điền link');
   var first = H.row + 1, nr = sh.getLastRow() - H.row; if (nr <= 0) return { rows: 0 };
-  var lc = Math.max(C.a, C.kol, C.fmt, C.type, C.main, C.page, C.plan, C.status, C.link, C.stamp);
+  var lc = Math.max(C.a, C.kol, C.pillar, C.fmt, C.type, C.main, C.page, C.plan, C.status, C.link, C.stamp);
   var V = sh.getRange(first, 1, nr, lc).getValues(), today = mktaToday_(), from = pmDay_(PM.FROM);
   var g = function(v, col){ return col ? v[col - 1] : ''; };
   // độ hiếm của từ (theo các bài đăng)
@@ -80,8 +80,13 @@ function pmMatch_(sh, posts, apply, n){
     var plan = pmDay_(g(v, C.plan)), a = String(g(v, C.a) || '').replace(/^\s*\d{8}(-\d{2,4})?\s*/, ''), fmt = String(g(v, C.fmt) || '');
     if (!plan && !String(g(v, C.a) || '').trim()) return;
     if (plan && plan < from) return;
+    // ngày sự kiện trong tên (20261113-15 · 20261201-03 · 20261231-0102) ⇒ bài Before event đăng ≤ ngày kết thúc, After event ≥ ngày bắt đầu
+    var em = /^\s*(\d{4})(\d{2})(\d{2})(?:-(\d{2})(\d{2})?)?/.exec(String(g(v, C.a) || '')), evS = null, evE = null;
+    if (em){ evS = new Date(+em[1], +em[2] - 1, +em[3]); evE = !em[4] ? evS : em[5] ? new Date(+em[1] + (+em[4] < +em[2] ? 1 : 0), +em[4] - 1, +em[5]) : new Date(+em[1], +em[2] - 1, +em[4]); if (evE < evS) evE = evS; }
+    var pil = String(g(v, C.pillar) || '').toLowerCase(), bef = /before/.test(pil), aft = /after/.test(pil);
+    var anchor = plan || (evS ? (bef ? new Date(evS.getTime() - 7 * 86400000) : aft ? new Date(evE.getTime() + 2 * 86400000) : evS) : null);
     var pgs = String(g(v, C.page) || ''), pg = /ophthal/i.test(pgs) && !/dental/i.test(pgs) ? 'o' : /dental/i.test(pgs) && !/ophthal/i.test(pgs) ? 'd' : '';
-    rows.push({ r: first + i, plan: plan, pg: pg, story: /story/i.test(fmt), t1: pmTok_(a + ' ' + g(v, C.kol)), t2: pmTok_(g(v, C.type) + ' ' + g(v, C.main)),
+    rows.push({ r: first + i, plan: plan, anchor: anchor, win: plan ? PM.WIN : 30, evS: evS, evE: evE, bef: bef, aft: aft, pg: pg, story: /story/i.test(fmt), t1: pmTok_(a + ' ' + g(v, C.kol)), t2: pmTok_(g(v, C.type) + ' ' + g(v, C.main)),
       link: String(g(v, C.link) || '').trim(), stamp: pmDay_(g(v, C.stamp)), status: String(g(v, C.status) || '').trim(),
       label: [pmIso_(plan), String(g(v, C.a) || '').slice(0, 45), String(g(v, C.type) || '').slice(0, 25)].join(' · ') });
   });
@@ -91,8 +96,10 @@ function pmMatch_(sh, posts, apply, n){
     if (x.story) return;
     posts.forEach(function(p, pi){
       if (x.pg && x.pg !== p.pg) return;
-      var dd = x.plan ? Math.round((p.d - x.plan) / 86400000) : 0;
-      if (x.plan && Math.abs(dd) > PM.WIN) return;
+      var dd = x.anchor ? Math.round((p.d - x.anchor) / 86400000) : 0;
+      if (x.anchor && Math.abs(dd) > x.win) return;
+      if (x.evS && x.bef && p.d > x.evE) return;                 // bài trước sự kiện không thể đăng sau sự kiện
+      if (x.evS && x.aft && p.d < x.evS) return;                 // recap không thể đăng trước sự kiện
       var s1 = 0, s2 = 0, t;
       for (t in x.t1) if (p.tok[t]) s1 += idf(t);
       for (t in x.t2) if (p.tok[t]) s2 += idf(t) * 0.7;
