@@ -14,6 +14,7 @@
  *  (miền công ty), qua hàng chờ mmh.notify (mmhAutoMail_), ≤ SF.MAIL_DAY thư / ngày / địa chỉ.
  *
  *  API (GET hoặc POST payload JSON) — đi thẳng ở doGet / doPost (sfRoute_):
+ *    sfLogin  {pin, mail} ⇒ {mailOk, links}
  *    sfBoot   {since?}  ⇒ {ver, orders, tasks, staff, events, links}   (since = ver đang có ⇒ {same:true})
  *    sfSave   {pin, who, role, items: [{k:'o'|'t'|'s', obj, base?, del?}], evs?: [{k,o,t,b,to:[…],mail?}], mail?, rid}
  *             ⇒ {ver, items}  (base ≠ phiên bản đang lưu ⇒ code STALE + bản mới, KHÔNG ghi gì)
@@ -199,7 +200,14 @@ function apiSfUpload(p) {
   try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
   var id = f.getId(), url = f.getUrl();
   sfSh_('FILES').appendRow([new Date(), order, step, name, url, id, hubNorm(p.who)]);
-  return { ok: true, file: { id: id, url: url, thumb: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800', name: name, mime: mime, folder: dir.getUrl() } };
+  var od = sfSub_(sfRoot_(), order);
+  return { ok: true, file: { id: id, url: url, thumb: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800', name: name, mime: mime, folder: dir.getUrl(), ofolder: od.getUrl() } };
+}
+/** Kiểm mã thử (màn đăng nhập) + email nhận thư thử có thuộc miền công ty không */
+function apiSfLogin(p) {
+  if (hubNorm(p.pin) !== sfPinOk_()) return { ok: false, code: 'PIN', error: 'Mã thử không đúng.' };
+  var m = hubNorm(p.mail).toLowerCase();
+  return { ok: true, mailOk: !m || SF.MAIL_RE.test(m), links: sfLinks_() };
 }
 function apiSfReset(p) {
   if (!sfPin_(p)) return { ok: false, code: 'PIN', error: 'Mã thử không đúng.' };
@@ -292,7 +300,7 @@ function apiSfDiag(p) {
   return out;
 }
 
-var SF_ROUTES = { sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
+var SF_ROUTES = { sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
 function sfRoute_(action, p) {
   var fn = SF_ROUTES[action]; if (!fn) return { ok: false, error: 'Không tìm thấy chức năng: ' + action };
   try { return fn(p); } catch (e) { return { ok: false, error: String(e && e.message || e).slice(0, 200) }; }
