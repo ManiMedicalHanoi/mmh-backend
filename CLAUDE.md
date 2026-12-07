@@ -1332,3 +1332,12 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Dữ liệu = Sheet riêng "MMH StockFlow · dữ liệu thử" (SF_BOOK) — KHÔNG đụng file thật của Đàm Hà (order-ha) / Đàm Việt (order-viet). Đăng nhập thử = mã `SF.PIN` (Script Property SF_PIN) + chọn vai trên app.
   Email thử CHỈ tới email người thử nhập (miền công ty) qua mmhAutoMail_ (mmh.notify), ≤ 60 thư / ngày. Thông báo đẩy: workflow `sf-push.yml` ▸ `tools/push/sf-push.mjs` (như xh-push).
   Bước sau (chờ người dùng duyệt bản thử): nối 2 file thật qua backend order-ha / order-viet, đăng nhập email công ty, người nhận email thật.
+- **07/12/2026 — StockFlow v2.0 / RH_StockFlow v1.1 (HUB v3.67, người dùng yêu cầu)**: app chuyển sang kho riêng **`ManiMedicalHanoi/MMH-StockFlow`** (`SF.APP`; `MMH-FY67-Turnover/stockflow/` = trang tự chuyển).
+  Luồng theo MMHSOP_002 + 2 file thật: bước mới **Gửi xác nhận + PI cho NPP** (`pi`, KPI P2-03 ≤ 3 giờ từ `o.rcv`) tách khỏi **NPP chốt** (`chot`), **Xuất HĐ VAT** (`vat`, Kế toán) tách khỏi giao hàng;
+  `o.amount` + `steps.tt.pays[]` (thanh toán một phần vẫn khoá giao); `o.kind` lon | bs (SOP đặt hàng: ≤ 3 đơn lớn + 5 bổ sung / NPP / tháng). Đơn v1.0 đọc tương thích (`sfDone_`).
+  **Đăng nhập email công ty** (`tk`): `sfAuth_` ⇒ vai theo tab **THAM GIA** của Sheet thử (Pic · Vai · Tên nhân viên kho; Admin phân vai trên app: `sfPeople` / `sfPeopleSave`), Admin đổi vai bằng `as=1`; mã thử (`pin`) giữ nguyên.
+  Sự kiện có **`lv`** 0 · 1 · 2 (`sfPushJobs` bỏ lv 0, 20:00–7:00 chỉ đẩy lv 2; email người thật chỉ lv 2 qua `sfMailReal_` ⇒ mmh.notify, ≤ 40 thư / người / ngày, chỉ người có trong THAM GIA).
+  **`sfTick_`** (hwWarm 5 phút, T2–T7 7:00–19:00) nhắc / leo thang theo **giờ làm việc 8:15–12:00 · 13:00–17:00** (`sfWorkMins_`, GIỐNG `workMins` của app): ngày giao 20 / 30 phút ⇒ Đàm Hà / + HOD,
+  phản hồi NPP 2 / 3 giờ ⇒ Đàm Việt / + HOD, sắp giao (≤ 1 ngày) chưa đủ tiền ⇒ Kế toán + Đàm Việt, giao hôm nay chưa đóng thùng (13:30) ⇒ Đàm Hà, đã giao chưa HĐ VAT (16:00) ⇒ Kế toán,
+  việc chưa nhận 15 phút ⇒ nhân viên, việc > 1,5 lần dự kiến ⇒ Đàm Hà, tổng hợp 17:15 ⇒ GĐ / HOD; mỗi lời nhắc 1 lần (Script Property `SF_REM`). Xem trước: ping `training?action=sfTick&key=<8 ký tự cuối Script ID>&dry=1&full=1`.
+  Rà soát 07/12: 48 đơn thử, 0 máy đăng ký đẩy, 0 email (chưa có nút cài app) — chi tiết `MMH-StockFlow/docs/REVIEW-2026-12-07.md`.

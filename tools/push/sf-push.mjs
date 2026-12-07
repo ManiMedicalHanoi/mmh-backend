@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const cfg = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const url = cfg.training.url, key = String(cfg.training.scriptId).slice(-8);
 const v = JSON.parse(fs.readFileSync(new URL('./vapid.json', import.meta.url), 'utf8'));
-webpush.setVapidDetails('https://manimedicalhanoi.github.io/MMH-FY67-Turnover/stockflow/', v.publicKey, v.privateKey);
+webpush.setVapidDetails('https://manimedicalhanoi.github.io/MMH-StockFlow/', v.publicKey, v.privateKey);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const t0 = Date.now(); let last = Date.now(), sent = 0, fail = 0, rounds = 0;
 const gone = new Set();
@@ -19,7 +19,7 @@ while (Date.now() - t0 < 12 * 60e3 && Date.now() - last < 3 * 60e3) {
     last = Date.now();
     for (const j of d.jobs) {
       if (gone.has(j.ep)) continue;
-      try { await webpush.sendNotification({ endpoint: j.ep, keys: { p256dh: j.p256dh, auth: j.auth } }, JSON.stringify({ title: j.title, body: j.body, url: j.url, tag: j.tag }), { TTL: 3600, urgency: 'high' }); sent++; }
+      try { await webpush.sendNotification({ endpoint: j.ep, keys: { p256dh: j.p256dh, auth: j.auth } }, JSON.stringify({ title: j.title, body: j.body, url: j.url, tag: j.tag, urgent: j.urgent || 0 }), { TTL: 3600, urgency: j.urgent ? 'high' : 'normal' }); sent++; }
       catch (e) { fail++; if (e.statusCode === 404 || e.statusCode === 410) gone.add(j.ep); console.log('Không gửi được tới 1 máy:', e.statusCode || e.message); }
     }
   } else if (d && !d.ok) { console.log('Lỗi máy chủ:', d.error || d.code); break; }
