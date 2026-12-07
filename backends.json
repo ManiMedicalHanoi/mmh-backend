@@ -364,5 +364,13 @@
     "note": "Script độc lập (chủ mmh.product). Tự tạo Google Sheet 'MMH Social Pulse' lần chạy đầu (Script Property SP_BOOK). Khoá Meta / Claude chỉ ở Script Properties, Admin dán qua app. Lần deploy đầu tạo web app ⇒ chủ script chạy spCapQuyen 1 lần trong trình soạn. Hồ sơ: docs/social-pulse/.",
     "deploymentId": "AKfycbw20il5jfJ6KT1IWPI65kyP21CcvQI46sqS4Ne_x_z_i10P5pLNYIQKunZedA8CiOcE9A",
     "url": "https://script.google.com/macros/s/AKfycbw20il5jfJ6KT1IWPI65kyP21CcvQI46sqS4Ne_x_z_i10P5pLNYIQKunZedA8CiOcE9A/exec"
+  },
+  "forceps-bench": {
+    "name": "Kìm vi phẫu — thầu đối thủ + nhập khẩu (file Sheet Giám đốc, 07/12/2026)",
+    "apps": [],
+    "scriptId": "1D9xsPXJOqKb8XXlEQrgYDo39ZwlQbVINeP0ZUcrtbW3ASJntSx71rx-C",
+    "sheetId": "11v02awf-qSlLSrqW4EjBv-ewC5NIhxFUqBQyD_WMLCU",
+    "smoke": false,
+    "note": "File Sheet chị Hà gửi 07/12/2026 (gid 1526782847). Thêm sheet thầu đối thủ (mã, phân loại, dùng 1 lần / nhiều lần, năm) + sheet nhập khẩu cùng bố cục."
   }
 }
