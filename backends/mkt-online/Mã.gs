@@ -642,8 +642,8 @@ function mktaFixRows_(sh, r0, n, cols) {
       if (!link && !String(plan || '').trim() && !String(v[cp - 1] || '').trim()) continue;
       var sDay = mktaD_(v[cp - 1]), man = !f[cl - 1] ? mktaD_(v[cl - 1]) : null;
       if (link) {
-        if (man && (!sDay || sDay.getTime() !== man.getTime())) { sDay = man; sh.getRange(row, cp).setValue(man); }
-        else if (!sDay) { sDay = today; sh.getRange(row, cp).setValue(today); }
+        if (man && (!sDay || sDay.getTime() !== man.getTime())) { sDay = man; sh.getRange(row, cp).setValue(Utilities.formatDate(man, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd')); }   // 07/12/2026: ghi chữ yyyy-mm-dd (Date bị đảo ngày ↔ tháng)
+        else if (!sDay) { sDay = today; sh.getRange(row, cp).setValue(Utilities.formatDate(today, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd')); }
       } else if (String(v[cp - 1] || '').trim() !== '') { sDay = null; sh.getRange(row, cp).setValue(''); }
       if (!mktaHasF_(f[cl - 1], ['IFERROR(INT(' + P + row + ')', 'TRIM(' + O + row + ')']))
         sh.getRange(row, cl).setFormula('=IF(OR(TRIM(' + O + row + ')="",' + P + row + '=""),"",IFERROR(INT(' + P + row + '),""))').setNumberFormat('dd/mm/yyyy');
@@ -663,7 +663,7 @@ function mktaFixRows_(sh, r0, n, cols) {
     for (var j = 0; j < n; j++) {
       var rw = r0 + j, w = V[j];
       if (!String(w[cd - 1] || '').trim() && !(ct && String(w[ct - 1] || '').trim())) continue;
-      if (String(w[cr - 1] || '').trim() && String(w[cq - 1] || '').trim() === '') sh.getRange(rw, cq).setValue(today);
+      if (String(w[cr - 1] || '').trim() && String(w[cq - 1] || '').trim() === '') sh.getRange(rw, cq).setValue(Utilities.formatDate(today, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'));
       if (!mktaHasF_(F[j][cc - 1], ['"On time"', 'INT(' + Q + rw + ')', 'INT(' + D + rw + ')']))
         sh.getRange(rw, cc).setFormula('=IFERROR(IF(' + D + rw + '="","",IF(' + Q + rw + '<>"",IF(INT(' + Q + rw + ')<=INT(' + D + rw + '),"On time","Late"),' +
           'IF(TODAY()>INT(' + D + rw + '),"Late",""))),"")');
