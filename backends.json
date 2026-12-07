@@ -374,5 +374,25 @@
     "note": "File Sheet chị Hà gửi 07/12/2026 (gid 1526782847). Thêm sheet thầu đối thủ (mã, phân loại, dùng 1 lần / nhiều lần, năm) + sheet nhập khẩu cùng bố cục.",
     "deploymentId": "AKfycbxC3nV6Ba28P-xx21dZkVR267zpv5qWoL-OCe5lgW-1-Nw3lXgerfkX-9HLAQppqsNjMQ",
     "url": "https://script.google.com/macros/s/AKfycbxC3nV6Ba28P-xx21dZkVR267zpv5qWoL-OCe5lgW-1-Nw3lXgerfkX-9HLAQppqsNjMQ/exec"
+  },
+  "order-ha": {
+    "name": "Order Processing Tracking — kho (Đàm Hà, Hậu): phân việc lấy hàng · dán tem · kiểm đóng thùng",
+    "apps": [
+      "ManiMedicalHanoi/MMH-StockFlow"
+    ],
+    "scriptId": "1u1txiX72bdnhfocUUFR3qGPHmeBhz9W5va1DLEz30AU13p-h9iiMnt6J",
+    "sheetId": "17sdhTuhvmdw4IJGqElNqp2iIi5gt03JQj2GEqk4CpM4",
+    "smoke": false,
+    "note": "File TEST 07/12/2026 (Đàm Hà gửi). Tab 1.Detail PO · 2. Working time · 3. Detail Action by PIC · Bảng CV · Master (định mức phút/cái theo nhóm hàng × công đoạn) · PIC giao hàng · 5.KPI FY68 (P2-01, P2-02). Nguồn dữ liệu kho cho app MMH StockFlow (đang ở bản xem trước, chưa sửa code)."
+  },
+  "order-viet": {
+    "name": "Distributor Actual and forecast order — hỗ trợ bán hàng (Đàm Việt): theo dõi đơn, xử lý đơn, thanh toán",
+    "apps": [
+      "ManiMedicalHanoi/MMH-StockFlow"
+    ],
+    "scriptId": "1Cxv9kF7PexQOXDBG0ALnqBK3OUhAd8vLTbIEljstbVGUUlY7zTtQXiH-",
+    "sheetId": "1HQhMGADEintu1xbU5gyXzEaFMsGPwDrdy0wBR-t2E4s",
+    "smoke": false,
+    "note": "File TEST 07/12/2026 (Đàm Việt). Tab ORDER TRACKING LIST (Sales support · Stock · Accounting) · Theo dõi thanh toán · KPI FY68 · Actual / Forecast. Nguồn dữ liệu đơn cho app MMH StockFlow (đang ở bản xem trước, chưa sửa code)."
   }
 }
