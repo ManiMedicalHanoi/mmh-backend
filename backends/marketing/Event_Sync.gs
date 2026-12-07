@@ -639,7 +639,7 @@ function evsSync(opt){
 var EVS_LIST_BACK = 4, EVS_LIST_FWD = 9;
 function evsApiList(user, p){
   p = p || {};
-  var c = CacheService.getScriptCache(), ck = 'evs_list_v2';
+  var c = CacheService.getScriptCache(), ck = 'evs_list_v3';
   if (!p.fresh){ var hit = c.get(ck); if (hit){ try { var o = JSON.parse(hit); o.cached = true; return o; } catch(e){} } }
   var events;
   try { events = evsReadEvents_(); } catch(e){ return { ok:false, error:'Không đọc được file MKT Offline: ' + (e.message || e) }; }
@@ -648,7 +648,8 @@ function evsApiList(user, p){
   var loS = evsIso_(lo), hiS = evsIso_(hi);
   var out = events.filter(function(e){ return e.end >= loS && e.start <= hiS; }).map(function(e){
     return { n:e.name, s:e.start, e:e.end, ym:e.ym, t:e.type, sg:e.segment, pd:e.product, pl:e.place, k:e.kol, src:e.src,
-             f:e.folderUrl || (/^https?:/.test(e.folder) ? e.folder : ''), np:(posts[e.nk] || []).length, ax:e.approx ? 1 : undefined };
+             f:e.folderUrl || (/^https?:/.test(e.folder) ? e.folder : ''), np:(posts[e.nk] || []).length, ax:e.approx ? 1 : undefined,
+             ps:e.plan || undefined, as:e.action || undefined, pr:e.partner || undefined };   /* 07/12/2026: Lịch làm việc Report Hub hiện sự kiện */
   }).sort(function(a, b){ return a.s < b.s ? -1 : a.s > b.s ? 1 : 0; });
   try { if (typeof ehEvListExtra_ === 'function') out = ehEvListExtra_(out).filter(function(e){ return e.src !== 'APP' || (e.e >= loS && e.s <= hiS); }); } catch(e){}   /* 18/11/2026: + sự kiện tạo trên app Sự kiện MKT */
   var res = { ok:true, events:out, at:Date.now() };
