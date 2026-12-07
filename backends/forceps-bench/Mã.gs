@@ -6,7 +6,7 @@
  *   ?action=fbDiag&key=…[&sheet=<tên tab>&rng=A1:Z80&f=1]   CHỈ ĐỌC: danh sách tab + vài dòng đầu mỗi tab / nội dung 1 vùng
  * Lần đầu: mở trình soạn Apps Script ▸ chọn hàm fbCapQuyen ▸ Chạy ▸ cấp quyền (tài khoản mmh.product).
  */
-var FB = { ID: '11v02awf-qSlLSrqW4EjBv-ewC5NIhxFUqBQyD_WMLCU', VER: 'fb1.1' };
+var FB = { ID: '11v02awf-qSlLSrqW4EjBv-ewC5NIhxFUqBQyD_WMLCU', VER: 'fb1.2' };
 
 function doGet(e) {
   var p = (e && e.parameter) || {}, out;
@@ -15,6 +15,7 @@ function doGet(e) {
     else if (p.key !== FB.ID.slice(-8)) out = { ok: false, code: 'KEY' };
     else if (p.action === 'fbDiag') out = fbDiag_(p);
     else if (p.action === 'fbFind') out = fbFind_(p);
+    else if (p.action === 'fbScan') out = fbScan_(p);
     else if (typeof fbRoute_ === 'function') out = fbRoute_(p);
     else out = { ok: false, code: 'ACTION' };
   } catch (err) { out = { ok: false, error: String(err && err.message || err) }; }
@@ -33,7 +34,7 @@ function fbRows_(sh, a1, withF) {
 }
 
 function fbDiag_(p) {
-  var ss = fbSs_(), res = { ok: true, name: ss.getName(), tabs: [] };
+  var ss = p.id ? SpreadsheetApp.openById(p.id) : fbSs_(), res = { ok: true, name: ss.getName(), tabs: [] };
   ss.getSheets().forEach(function (s) {
     var lr = s.getLastRow(), lc = s.getLastColumn(), t = { n: s.getName(), gid: s.getSheetId(), size: lr + 'x' + lc, hidden: s.isSheetHidden() };
     if (!p.sheet && lr && lc) t.head = fbRows_(s, s.getRange(1, 1, Math.min(lr, Number(p.h || 6)), Math.min(lc, 40)).getA1Notation(), false);
@@ -87,3 +88,22 @@ function fbFind_(p) {
 
 /* Chạy 1 lần trong trình soạn để cấp quyền cho web app */
 function fbCapQuyen() { Logger.log(JSON.stringify(fbDiag_({ h: 2 })).slice(0, 4000)); Logger.log(DriveApp.getRootFolder().getName()); }
+
+/* CHỈ ĐỌC file bất kỳ: ?action=fbScan&key=…&id=<ID Sheet>&sheet=<tên|gid>&hdr=<dòng tiêu đề>&re=<regex, không phân biệt hoa thường>[&cols=<regex tên cột cần lấy>&off&n]
+ * ⇒ tiêu đề + các dòng có ô khớp re (mặc định trả mọi cột có chữ) */
+function fbScan_(p) {
+  var ss = SpreadsheetApp.openById(p.id || FB.ID);
+  var sh = ss.getSheetByName(p.sheet || '') || ss.getSheets().filter(function (s) { return String(s.getSheetId()) === String(p.sheet); })[0] || ss.getSheets()[0];
+  var hdrRow = Number(p.hdr || 1), lr = sh.getLastRow(), lc = sh.getLastColumn();
+  var hdr = sh.getRange(hdrRow, 1, 1, lc).getDisplayValues()[0];
+  var ci = []; var cre = p.cols ? new RegExp(p.cols, 'i') : null;
+  hdr.forEach(function (h, i) { if (!cre || cre.test(h)) ci.push(i); });
+  var re = new RegExp(p.re || '.', 'i'), off = Number(p.off || 0), n = Number(p.n || 200), out = [], hit = 0;
+  var v = lr > hdrRow ? sh.getRange(hdrRow + 1, 1, lr - hdrRow, lc).getDisplayValues() : [];
+  for (var i = 0; i < v.length; i++) {
+    if (!v[i].some(function (x) { return re.test(x); })) continue;
+    hit++; if (hit <= off || out.length >= n) continue;
+    out.push((hdrRow + 1 + i) + ': ' + ci.map(function (j) { return String(v[i][j]).slice(0, 140); }).join(' ¦ '));
+  }
+  return { ok: true, sheet: sh.getName(), size: lr + 'x' + lc, hdr: ci.map(function (j) { return hdr[j]; }).join(' ¦ '), hits: hit, rows: out };
+}
