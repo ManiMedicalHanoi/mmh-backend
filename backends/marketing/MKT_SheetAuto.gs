@@ -707,6 +707,7 @@ function mktaDigital_(ss, rep, mig){
     try { var sh = ss.getSheetByName(x[0]); if (sh) mktaPosts_(sh, x[1], rep); else rep.errors.push('Không thấy tab ' + x[0]); }
     catch(e){ rep.errors.push(x[0] + ': ' + (e.message || e)); }
   });
+  try { if (typeof pmAuto_ === 'function') pmAuto_(ss, rep); } catch(e){ rep.errors.push('Khớp bài Facebook: ' + (e.message || e)); }   // 07/12/2026: MKT_PostMatch.gs
   try { var so = ss.getSheetByName('ORDER REPORT'); if (so) mktaOrder_(so, rep, mig); } catch(e){ rep.errors.push('ORDER REPORT: ' + (e.message || e)); }
   try { var sa = ss.getSheetByName('ADS REPORT'); if (sa) mktaAds_(sa, rep, mig); } catch(e){ rep.errors.push('ADS REPORT: ' + (e.message || e)); }
   try { if (typeof adsiRun_ === 'function') adsiRun_(ss, rep, {}); } catch(e){ rep.errors.push('Ads Manager (thư mục): ' + (e.message || e)); }   /* ⭐ 15/10/2026: MKT_AdsImport.gs */
