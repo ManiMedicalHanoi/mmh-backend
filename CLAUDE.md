@@ -1325,3 +1325,10 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   công thức cũ lưu Script Property `WKN_MAP_OLD`.
 - **07/12/2026 — MMH StockFlow: app theo dõi đơn hàng Back office (người dùng yêu cầu; kho CÔNG KHAI `ManiMedicalHanoi/MMH-StockFlow`, đang ở bản xem trước giao diện)**: luồng 9 bước theo MMHSOP_002 (PO ⇒ kiểm tồn ⇒ Hà xác nhận ngày giao ≤ 30 phút ⇒ PI · NPP chốt ⇒ kho nhận + Bravo ⇒ lấy hàng · dán tem · kiểm đóng thùng ⇒ thanh toán (khoá giao) ⇒ hải quan nếu xuất khẩu ⇒ giao + HĐ VAT).
   Dữ liệu = 2 file Sheet đã có: `order-ha` (Order Processing Tracking, Đàm Hà) + `order-viet` (Distributor Actual and forecast order, Đàm Việt) — app đọc / ghi qua backend của 2 file, thông báo đẩy + email tới người làm bước kế tiếp. Chưa sửa code 2 backend; giữ nguyên công thức đang có trong 2 file.
+- **07/12/2026 — MMH StockFlow BẢN THỬ (training `RH_StockFlow.gs`, HUB v3.66, app `ManiMedicalHanoi/MMH-StockFlow`, người dùng yêu cầu)**: theo dõi xử lý đơn hàng Back office theo MMHSOP_002
+  (PO ⇒ kiểm tồn ⇒ Đàm Hà xác nhận ngày giao ≤ 30 phút ⇒ NPP chốt · PI ⇒ lấy hàng ⇒ dán tem ⇒ kiểm, đóng thùng ⇒ kế toán xác nhận thanh toán ⇒ hải quan nếu xuất khẩu ⇒ giao + HĐ VAT).
+  Action `sf*` đi thẳng ở doGet / doPost (`sfRoute_`): `sfBoot {since}` · `sfSave {pin, who, role, items:[{k:o|t|s, obj, base, del}], evs:[{k,o,oid,st,t,b,to,mail}], mail, rid}` (base lệch ⇒ STALE, không ghi) ·
+  `sfUpload` (Drive "MMH StockFlow · Hồ sơ đơn hàng (thử)" ▸ mã đơn ▸ bước) · `sfReset` · `sfPush` / `sfPushJobs` / `sfPushGone` / `sfDiag` (key = 8 ký tự cuối Script ID; `op=share|mail`).
+  Dữ liệu = Sheet riêng "MMH StockFlow · dữ liệu thử" (SF_BOOK) — KHÔNG đụng file thật của Đàm Hà (order-ha) / Đàm Việt (order-viet). Đăng nhập thử = mã `SF.PIN` (Script Property SF_PIN) + chọn vai trên app.
+  Email thử CHỈ tới email người thử nhập (miền công ty) qua mmhAutoMail_ (mmh.notify), ≤ 60 thư / ngày. Thông báo đẩy: workflow `sf-push.yml` ▸ `tools/push/sf-push.mjs` (như xh-push).
+  Bước sau (chờ người dùng duyệt bản thử): nối 2 file thật qua backend order-ha / order-viet, đăng nhập email công ty, người nhận email thật.
