@@ -5,10 +5,15 @@
    Đăng nhập vẫn nhận cả 2 miền (so theo phần trước @). Code mới: KHÔNG gọi MailApp.sendEmail trực tiếp — dùng mmhMail_.
    ════════════════════════════════════════════════════════════════════ */
 var MMH_MAIL_DOMAIN = 'mani.inc';
+/* ⭐ 07/12/2026 (người dùng yêu cầu): người trong danh sách này nhận email ở @manimedicalhanoi.com (không đổi sang @mani.inc).
+   Chị Hòa (vtt.hoa) không nhận được báo cáo gửi tới @mani.inc. Ghi phần trước @, chữ thường. */
+var MMH_MAIL_KEEP = ['vtt.hoa'];
 function mmhAddr_(s) {
   if (s == null) return s;
   if (Array.isArray(s)) return s.map(mmhAddr_);
-  return String(s).replace(/@manimedicalhanoi\.com\b/gi, '@' + MMH_MAIL_DOMAIN);
+  return String(s)
+    .replace(/([A-Za-z0-9._%+-]+)@manimedicalhanoi\.com\b/gi, function (m, loc) { return MMH_MAIL_KEEP.indexOf(String(loc).toLowerCase()) >= 0 ? m : loc + '@' + MMH_MAIL_DOMAIN; })
+    .replace(/([A-Za-z0-9._%+-]+)@mani\.inc\b/gi, function (m, loc) { return MMH_MAIL_KEEP.indexOf(String(loc).toLowerCase()) >= 0 ? loc + '@manimedicalhanoi.com' : m; });
 }
 function mmhMailOpts_(o) {
   if (o && typeof o === 'object') ['to', 'cc', 'bcc', 'replyTo'].forEach(function (k) { if (o[k]) o[k] = mmhAddr_(o[k]); });
