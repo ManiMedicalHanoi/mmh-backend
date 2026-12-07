@@ -35,7 +35,8 @@
     "name": "Training Hub",
     "apps": [
       "ManiMedicalHanoi/MMH-Report",
-      "ManiMedicalHanoi/Training-Hub"
+      "ManiMedicalHanoi/Training-Hub",
+      "ManiMedicalHanoi/MMH-StockFlow"
     ],
     "deploymentId": "AKfycbwsX4cQEoH4LNlmcNfe8qWIM9K6EiDEXy7PjhP9bHY2citL6xHn5L1unsAlQJHyL9EP",
     "scriptId": "1JX9FmVlATe8V94lcDgxaNS_njn10_T2-CJ7Syg7O6SOxriIvXIk_fdQ-",
