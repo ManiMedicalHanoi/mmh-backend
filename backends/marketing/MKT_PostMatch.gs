@@ -135,7 +135,7 @@ function pmMatch_(sh, posts, apply, n){
   var res = { rows: rows.length, matched: matched, write: nw, clearLink: cleared, clearStatus: stClear, list: L.slice(0, n || 0) };
   if (apply && (nw || cleared || stClear)){
     if (n) {   // chạy tay ⇒ sao lưu trước (lượt tự động thì không)
-      var bk = sh.getParent().insertSheet('_Backup khớp bài ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM HH.mm'));
+      var bk = sh.getParent().insertSheet('_Backup khớp bài ' + (ev ? 'EVENT ' : 'PRODUCT ') + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM HH.mm'));
       var c0 = Math.min(C.status, C.link, C.stamp), c1 = Math.max(C.status, C.link, C.stamp), lr = sh.getLastRow();
       bk.getRange(1, 1, lr, c1 - c0 + 2).setValues(sh.getRange(1, c0, lr, c1 - c0 + 1).getDisplayValues().map(function(r, i){ return [i + 1].concat(r); }));
       bk.hideSheet(); res.backup = bk.getName();
