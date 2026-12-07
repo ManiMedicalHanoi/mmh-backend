@@ -168,6 +168,7 @@ function runWrite(action, p, fn){
     if(rid){ var prev2 = ridGet(rid); if(prev2){ prev2.dedup = true; return prev2; } }   /* kiểm lại sau khi có khoá */
     var _g = tripGuard(action, p); if(_g) return _g;                                        /* ⭐ v11 */
     out = fn();
+    try{ if(typeof wktAfter_==='function') wktAfter_(action, p, out); }catch(_wt){ if(out) out.tmErr = String(_wt && _wt.message || _wt); }   /* ⭐ 07/12/2026: giờ làm */
     SpreadsheetApp.flush();
   } finally { try{ lock.releaseLock(); }catch(e){} }
   if(out && out.ok){ touchVersion(); out.v = dataVersion().v; }
@@ -252,6 +253,7 @@ function dispatch(action, user, p){
       case 'healRows':      out = { ok:true, healed: healMissingNo() }; break;
       case 'monthly':       out = { ok:true, source:SOURCE, rows: readMonthly(), v: dataVersion().v }; break;
       case 'setup':         out = setupInfo(); break;    /* ⭐ v13.5: kiểm tra cấu hình */
+      case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
       case 'updateResult':  out = updateResultOnly(user, p); break;
@@ -990,6 +992,7 @@ function readWeeklyRaw(){
   /* ⭐ v10.2: hàm ĐỌC tuyệt đối không ghi sheet (bản 10.0 tự vá ở đây ⇒ mỗi lần mở web
      phải vá hàng loạt dòng ⇒ quá 30 giây). Dòng thiếu số No chỉ được vá khi THÊM MỚI,
      hoặc chạy tay hàm healMissingNo trong Apps Script. */
+  try{ if(typeof wktAttach_==='function') wktAttach_(sh, keys); }catch(_wt){}   /* ⭐ 07/12/2026: giờ làm (MMH_WkTime.gs) */
   return keys;
 }
 /* ⭐ v10.2: đọc qua BỘ NHỚ ĐỆM — dữ liệu chỉ đọc lại từ sheet khi "vân tay" thay đổi
@@ -1062,6 +1065,7 @@ function readRowObj(sh, row){
   var r = sh.getRange(row, 2, 1, _vw).getValues()[0];
   var o = rowToObj(r, row, normNo(r[0]), _vk, _vm);
   if(o.no.indexOf('.')>0){ o.parentNo=o.no.split('.')[0]; o.name=o.subTask; } else { o.subs=[]; }
+  try{ if(typeof wktAttach_==='function') wktAttach_(sh, [o]); }catch(_wt){}   /* ⭐ 07/12/2026 */
   return o;
 }
 
@@ -1569,6 +1573,7 @@ function moveSubTask(user, p){
   }
   var wantSub = targetNo + '.' + (info.maxSub + 1);
   ensureRowNo(sh, newRow, wantSub);
+  try{ var _wc=(typeof wktCol_==='function')?wktCol_(sh,false):0; if(_wc){ var _tv=sh.getRange(srcRow,_wc).getValue(); if(_tv!==''&&_tv!==null) sh.getRange(newRow,_wc).setNumberFormat('@').setValue(wktNorm_(_tv)||String(_tv)); } }catch(_wt){}   /* ⭐ 07/12/2026: giữ giờ làm */
 
   /* ── 3) xoá dòng cũ ── */
   sh.deleteRow(srcRow);
