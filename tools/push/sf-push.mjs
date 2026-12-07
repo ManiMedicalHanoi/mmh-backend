@@ -19,7 +19,7 @@ while (Date.now() - t0 < 12 * 60e3 && Date.now() - last < 3 * 60e3) {
     last = Date.now();
     for (const j of d.jobs) {
       if (gone.has(j.ep)) continue;
-      try { await webpush.sendNotification({ endpoint: j.ep, keys: { p256dh: j.p256dh, auth: j.auth } }, JSON.stringify({ title: j.title, body: j.body, url: j.url, tag: j.tag, urgent: j.urgent || 0 }), { TTL: 3600, urgency: j.urgent ? 'high' : 'normal' }); sent++; }
+      try { await webpush.sendNotification({ endpoint: j.ep, keys: { p256dh: j.p256dh, auth: j.auth } }, JSON.stringify({ title: j.title, body: j.body, url: j.url, tag: j.tag, urgent: j.urgent || 0, act: j.act || '' }), { TTL: 3600, urgency: j.urgent ? 'high' : 'normal' }); sent++; }
       catch (e) { fail++; if (e.statusCode === 404 || e.statusCode === 410) gone.add(j.ep); console.log('Không gửi được tới 1 máy:', e.statusCode || e.message); }
     }
   } else if (d && !d.ok) { console.log('Lỗi máy chủ:', d.error || d.code); break; }

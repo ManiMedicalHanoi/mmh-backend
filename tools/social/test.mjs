@@ -129,7 +129,7 @@ function makeEnv(meta) {
 }
 
 /* ---------------- Meta giả ---------------- */
-function day(off) { const d = new Date(); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }
+function day(off) { const d = new Date(Date.now() + 7 * 3600e3); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }   // ngày theo giờ VN (máy chủ tính "hôm nay" theo giờ VN)
 function makeMeta(state) {
   return function (p, q) {
     state.calls = (state.calls || 0) + 1;
