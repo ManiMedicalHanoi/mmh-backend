@@ -1,1980 +1,295 @@
 {
- "at": "2026-12-07T15:15:22.036Z",
+ "at": "2026-12-07T15:18:03.576Z",
  "probe": {
   "49p nha khoa trâm": [],
-  "49p.vn": [],
+  "49p.vn": [
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=bc36fce64097a6a3afce7c3d2c62f21913eb5c34c57cc6bc7d556d6af623ae3cJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9tYXBzLmdvb2dsZS5jb20v&ntb=1",
+    "t": "Google Maps",
+    "sn": "Find local businesses, view maps and get driving directions in Google Maps."
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=51e5eb3b0ecf62dc020b3e986558d7f908a2fd075776ffb823edd63de9bddb70JmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL3NlYXJjaC8_aGw9dmk&ntb=1",
+    "t": "Google Maps",
+    "sn": "Các tuyến phương tiện công cộng Tình trạng giao thông Cháy rừng ‪Tiếng Việt‬ Ý kiến phản hồi"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=8cde90d4ff8ed2fc6209da809d0a4d5676a03290a6a41ff0fc3485b8a47d01d2JmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9hbG9uaGFkYXQuY29tLnZuL25oYS1kYXQvY2FuLWJhbi9uaGEtZGF0L2R1b25nLWxhbS1uaGktcXVhbi1jYW0tbGUtZHAxNzM2MS5odG1s&ntb=1",
+    "t": "Mua bán nhà đất, bất động sản tại Đường Lâm Nhĩ, Quận Cẩm Lệ, Đà Nẵng",
+    "sn": "Bán nhà đất Đường Lâm Nhĩ, bán bất động sản mới nhất tháng 12/2026 chính chủ, giá rẻ, vị trí đẹp, đường rộng. Mua bán nhà đất …Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=1a31176f710ec2842b18c960e3de9de1fa62b1665721110be0cdbf7d32193ba7JmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9hbG9uaGFkYXQuY29tLnZuL2Nhbi1iYW4tbmhhLWR1b25nLWxhbS1uaGktcXVhbi1jYW0tbGUtZDE3MzYxLmh0bQ&ntb=1",
+    "t": "Bán nhà Đường Lâm Nhĩ, Quận Cẩm Lệ tháng 12/2026",
+    "sn": "Bán nhà ở Lâm Nhĩ, Cẩm Lệ có giấy tờ sổ đỏ, sổ hồng, nhiều diện tích, hướng đông, tây, nam, bắc, đáp ứng cho mọi đối tượng...Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=d6c3cdc61edb130236fc66b01d160f756784488032d373c369c2d88e81f3dc8dJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9ndWxhbmQudm4vYmF0LWRvbmctc2FuL2R1b25nLWxhbS1uaGktcXVhbi1jYW0tbGUtZGEtbmFuZw&ntb=1",
+    "t": "Bất động sản Đường Lâm Nhĩ, Quận Cẩm Lệ, Đà Nẵng",
+    "sn": "- Công năng: 4 phòng ngủ (có phòng ngủ tầng 1), phòng sinh hoạt chung, phòng thờ, sân phơi và sân để ô tô. - Full nội thất, thiết bị …Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=3699ffe6be31f325ed2179f1ce2b0da31060265b6f3175b36514bfed15714d18JmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9ndWxhbmQudm4vZGlhLWRhbmgtaGFuaC1jaGluaC9kdW9uZy1sYW0tbmhpLXF1YW4tY2FtLWxlLWRhLW5hbmc&ntb=1",
+    "t": "Đường Lâm Nhĩ, Quận Cẩm Lệ, Đà Nẵng sau sáp nhập",
+    "sn": "Tìm hiểu thông tin Đường Lâm Nhĩ, Quận Cẩm Lệ, Đà Nẵng, bản đồ Đường Lâm Nhĩ, quy hoạch giao thông Đường Lâm Nhĩ, các …Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=b2cca8b130456c19241e20ac4aaf3225dc55ded609ca38af25b1a1fe1d5c128cJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9ob21lZHkuY29tL2Jhbi1uaGEtZGF0LWR1b25nLWxhbS1uaGktcGh1b25nLWhvYS1hbi1xdWFuLWNhbS1sZS1kYS1uYW5n&ntb=1",
+    "t": "Mua bán Nhà đất tại Đường Lâm Nhĩ, Phường Hòa An, Quận Cẩm Lệ, Đà Nẵng ...",
+    "sn": "Bạn đang xem thông tin Bán Nhà đất năm 2026 trên Homedy.com – Nền tảng kết nối bất động sản số 1 Việt Nam. Chúng tôi kết nối …Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=fb0cd96d181b6f88c22bd068109380ad9447c90532480d2bdce248d74b97a300JmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9iYXRkb25nc2FuLmNvbS52bi9uaGEtZGF0LWJhbi1waHVvbmctaG9hLWFu&ntb=1",
+    "t": "Nhà đất bán, bán nhà Phường Hòa An, Quận Cẩm Lệ, Đà Nẵng | Nhà …",
+    "sn": "Nhà đất bán, bán nhà tại Phường Hòa An, Quận Cẩm Lệ, Đà Nẵng: với các loại diện tích, giá bán, địa điểm khác nhau. Nhà đất bán, …Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=ce79908e3f134109574983a9c486297b214f8e55a7e50d582e09c372f8f5f3bbJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly90b29scy52aWV0bWFwLnZuL2xpdmUv&ntb=1",
+    "t": "Vietmap Live Map - Bản đồ Việt Nam",
+    "sn": "Vietmap Live Map — bản đồ trực tuyến và chỉ đường tại Việt Nam Live Map của Vietmap là bản đồ nền do người Việt xây dựng và …Đọc thêm"
+   },
+   {
+    "u": "https://www.bing.com/ck/a?!&&p=b93caaaefcdfc788be38db510572d9ed20ab08857e6597ac67902528c983093dJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly9iYXRkb25nc2FuLmNvbS52bi9iYW4tZGF0LXBodW9uZy1ob2EtYW4&ntb=1",
+    "t": "Mua Bán đất Phường Hòa An, Quận Cẩm Lệ, Đà Nẵng Giá Rẻ T12/2026",
+    "sn": "Mua Bán đất Phường Hòa An, Quận Cẩm Lệ, Đà Nẵng Giá Rẻ T12/2026 - Đa dạng loại hình: đất thổ cư, đất nền, đất nông nghiệp, …Đọc thêm"
+   }
+  ],
   "trâm máy nội nha giá vỉ": [],
-  "trâm máy niti giá": []
+  "trâm máy niti giá": [],
+  "49p trâm nội nha": [],
+  "49p dental": [],
+  "trâm protaper giá vỉ 6 cây": []
  },
  "items": [
   {
    "name": "Reciproc Blue",
    "q": "reciproc blue",
-   "tiki": [
-    {
-     "n": "Blue Period - Tập 07",
-     "p": 43000,
-     "u": "https://tiki.vn/blue-period-tap-07-p207852953.html?spid=207852954"
-    },
-    {
-     "n": "Blue Period - Tập 06",
-     "p": 46000,
-     "u": "https://tiki.vn/blue-period-tap-06-p203954152.html?spid=203954155"
-    },
-    {
-     "n": "Blue Period - Tập 3",
-     "p": 48000,
-     "u": "https://tiki.vn/blue-period-tap-3-p207597239.html?spid=207597240"
-    },
-    {
-     "n": "Blue Period - Tập 11",
-     "p": 43000,
-     "u": "https://tiki.vn/blue-period-tap-11-p225909079.html?spid=225909080"
-    },
-    {
-     "n": "Blue Period - Tập 03",
-     "p": 43000,
-     "u": "https://tiki.vn/blue-period-tap-03-p194960721.html?spid=194960724"
-    },
-    {
-     "n": "Kill Blue (Chọn tập) - Tập 6 Chớ động đến bạn ta",
-     "p": 45000,
-     "u": "https://tiki.vn/kill-blue-chon-tap-p279517693.html?spid=279736233"
-    },
-    {
-     "n": "Blue Period - Tập 08",
-     "p": 44000,
-     "u": "https://tiki.vn/blue-period-tap-08-p210137543.html?spid=210137544"
-    },
-    {
-     "n": "Blue Period - Tập 05",
-     "p": 43000,
-     "u": "https://tiki.vn/blue-period-tap-05-p200694866.html?spid=200694868"
-    }
-   ],
-   "laz": [],
-   "shopee": [
-    {
-     "n": "[Công Ty] Blue Cap Cream 50g, Kem Bôi Giảm Viêm Da, Vảy Nến, Giảm Ngứa, Mẩn Đỏ, Dưỡng Ẩm, Làm Dịu Da - Lumi Skincare",
-     "p": 999000
-    },
-    {
-     "n": "Kem Blue Cap Cream Hỗ Trợ Giảm Viêm Da Cơ Địa, Viêm Da Dị Ứng, Viêm Da Tiết Bã, Vảy Nến 50G - Pancy",
-     "p": 1150000
-    },
-    {
-     "n": "(235ml chiết)Xanh Methylene Blue  Xanh Methylene blue Các Bệnh Ngoài Da Như Nấm Trắng,Ký Sinh Trùng,Và Tắm Cá Vào Hồ",
-     "p": 16000
-    },
-    {
-     "n": "Dầu gội nhuộm tóc tạo bọt, Thuốc nhuộm tóc dạng bọt chiết xuất thiên nhiên | Chenglovehair, Chenglovehairs",
-     "p": 49000
-    },
-    {
-     "n": "Thuốc Nhuộm Tóc Màu XANH DƯƠNG ĐEN KHÓI, Xanh Đen Khói Không Tẩy | Chenglovehair, Chenglovehairs",
-     "p": 89180
-    },
-    {
-     "n": "Combo 3-5-10 Tuýp Kem Xanh Dương Bôi Nấm Ngứa, Hắc Lào, Mề Đay, Á Sừng, Các Bệnh Về Da",
-     "p": 49299
-    },
-    {
-     "n": "Thuốc Nhuộm Tóc RG RightColor | Made in Italy | 100ml",
-     "p": 104999
-    },
-    {
-     "n": "Thuốc Nhuộm Tóc Chính Hãng RG Right Color 100ml – Lên Màu Đẹp, Màu Nhuộm Chuẩn Salon, Mềm Mượt.",
-     "p": 102900
-    },
-    {
-     "n": "[TẶNG HẤP DẦU LẠNH] Dầu Gội Nhuộm Tóc Thời Trang Bunchar Gói 30ml Dạng Bọt Tại Nhà | Thuốc Nhuộm Tóc 20 Màu Hot Trend",
-     "p": 65000
-    },
-    {
-     "n": "Nhuộm tóc KoolPro 100g ( 55 nhuộm màu tóc Cân bằng, Phủ bạn, thời trang, siêu dưỡng, lên màu chuẩn, màu đơn chưa kèm oxy",
-     "p": 34545
-    }
-   ],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Reciproc",
    "q": "reciproc vdw",
-   "tiki": [],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "WaveOne Gold",
    "q": "waveone gold",
-   "tiki": [
-    {
-     "n": "Anime Comics: One Piece Film Gold Tập 2",
-     "p": 73150,
-     "u": "https://tiki.vn/anime-comics-one-piece-film-gold-tap-2-p253107549.html?spid=253107550"
-    },
-    {
-     "n": "Mô hình One Piece : Mô hình Vua Hải Tặc Gold D.Roger",
-     "p": 219000,
-     "u": "https://tiki.vn/mo-hinh-one-piece-mo-hinh-vua-hai-tac-gold-d-roger-p275408409.html?spid=275408410"
-    },
-    {
-     "n": "Tinh dầu Nước Hoa King Oricen 50ml (One Gold Elixir 02)",
-     "p": 345600,
-     "u": "https://tiki.vn/tinh-dau-nuoc-hoa-king-oricen-50ml-p156665110.html?spid=156665111"
-    },
-    {
-     "n": "Tinh dầu Nước Hoa King Oricen 100ml (One Gold Elixir 02)",
-     "p": 475200,
-     "u": "https://tiki.vn/tinh-dau-nuoc-hoa-king-oricen-100ml-p135786563.html?spid=135786564"
-    },
-    {
-     "n": "Dona Gold",
-     "p": 990000,
-     "u": "https://tiki.vn/dona-gold-p111823653.html?spid=111823654"
-    },
-    {
-     "n": "Dirty Gold",
-     "p": 391200,
-     "u": "https://tiki.vn/dirty-gold-p274675057.html?spid=274675059"
-    },
-    {
-     "n": "Xe máy Honda WAVE ALPHA",
-     "p": 23600000,
-     "u": "https://tiki.vn/xe-may-honda-wave-alpha-2023-p271052264.html?spid=271052284"
-    },
-    {
-     "n": "vải TR GOLD- 0302",
-     "p": 189000,
-     "u": "https://tiki.vn/vai-tr-gold-0302-p271495065.html?spid=271495071"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "R-Motion",
    "q": "r-motion fkg",
-   "tiki": [
+   "web": [
     {
-     "n": "Converse Run Star Motion Black High | Giày Thể Thao Đế Cao 171545C",
-     "p": 2600000,
-     "u": "https://tiki.vn/converse-run-star-motion-black-hi-giay-the-thao-de-cao-hang-store-chinh-hang-p263276814.html?spid=273069951"
-    },
-    {
-     "n": "Hộp Cát Tạo Hình Motion Sand MS-800G",
-     "p": 140000,
-     "u": "https://tiki.vn/hop-cat-tao-hinh-motion-sand-ms-800g-p873991.html?spid=874003"
-    },
-    {
-     "n": "ÁO THỂ THAO NAM EXO MOTION TEE M- LC1499500",
-     "p": 2350000,
-     "u": "https://tiki.vn/ao-the-thao-nam-exo-motion-tee-m-lc1499500-p207802438.html?spid=207802444"
-    },
-    {
-     "n": "Bàn Phím dùng cho laptop Samsung R39 R40 R41 R60 R70 R71 R510 R560 P510 P560 R508 R505 R58 R503 R509 X10 X15 X05 X06  - Hàng Nhập Khẩu New Seal",
-     "p": 415821,
-     "u": "https://tiki.vn/ban-phim-dung-cho-laptop-samsung-r39-r40-r41-r60-r70-r71-r510-r560-p510-p560-r508-r505-r58-r503-r509-x10-x15-x05-x06-hang-chinh-hang-mikey1888-p200028798.html?spid=200028799"
-    },
-    {
-     "n": "Bàn Phím dùng cho Laptop Samsung NP-R530 R517 R523 R525 R528 R540 R538 R618 R620 R719 RV510 P530 - Hàng Nhập Khẩu New Seal",
-     "p": 266781,
-     "u": "https://tiki.vn/ban-phim-dung-cho-laptop-samsung-np-r530-r517-r523-r525-r528-r540-r538-r618-r620-r719-rv510-p530-hang-chinh-hang-mikey746-p200030150.html?spid=200030151"
-    },
-    {
-     "n": "Bàn Phím dùng cho laptop Samsung R718 NP-R718 R720 NP-R720 R728 NP-R728 R730 NP-R730 - Hàng Nhập Khẩu New Seal",
-     "p": 633420,
-     "u": "https://tiki.vn/ban-phim-dung-cho-laptop-samsung-r718-np-r718-r720-np-r720-r728-np-r728-r730-np-r730-hang-chinh-hang-mikey2432-p200031927.html?spid=200031928"
-    },
-    {
-     "n": "Combo 3 túi đồ chơi cát Motion sand MS-500G",
-     "p": 210000,
-     "u": "https://tiki.vn/combo-3-tui-do-choi-cat-motion-sand-ms-500g-p50127581.html?spid=50127582"
-    },
-    {
-     "n": "Bộ Chơi Cát Tạo Hình Motion Sand Rạp Xiếc MS-34",
-     "p": 245000,
-     "u": "https://tiki.vn/bo-choi-cat-tao-hinh-motion-sand-rap-xiec-ms-34-p921486.html?spid=923484"
+     "u": "https://www.bing.com/ck/a?!&&p=c786db429f288a1e5f9bc58645e8602efe4f83fa55fc5cd82e1a958785af3172JmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=2225debb-bc08-697d-21de-c693bdce68ed&u=a1aHR0cHM6Ly93d3cuci1wcm9qZWN0Lm9yZy8&ntb=1",
+     "t": "The R Project for Statistical Computing",
+     "sn": "11 thg 3, 2026 · To download R, please choose your preferred CRAN mirror. If you have questions about R like how to download and …Đọc thêm",
+     "title": "R: The R Project for Statistical Computing",
+     "h1": "The R Project for Statistical Computing",
+     "ld": [],
+     "vnd": [],
+     "pk": ""
     }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   ]
   },
   {
    "name": "ProTaper Ultimate",
    "q": "protaper ultimate",
-   "tiki": [
-    {
-     "n": "My Ultimate Picture Dictionary",
-     "p": 187200,
-     "u": "https://tiki.vn/my-ultimate-picture-dictionary-p274676077.html?spid=274676078"
-    },
-    {
-     "n": "Tiktok Famous The Ultimate",
-     "p": 260000,
-     "u": "https://tiki.vn/tiktok-famous-the-ultimate-p270811990.html?spid=270811991"
-    },
-    {
-     "n": "Sách Ultimate Car Colouring Book",
-     "p": 239000,
-     "u": "https://tiki.vn/linhsachnv-sach-ultimate-car-colouring-book-p279605915.html?spid=279605916"
-    },
-    {
-     "n": "Sách Disney Wish: Ultimate Colouring",
-     "p": 71000,
-     "u": "https://tiki.vn/linhsachnv-sach-disney-wish-ultimate-colouring-p279681907.html?spid=279681908"
-    },
-    {
-     "n": "The Ultimate Stained Glass Art",
-     "p": 179000,
-     "u": "https://tiki.vn/the-ultimate-stained-glass-art-p271444166.html?spid=271444167"
-    },
-    {
-     "n": "Sách 100% Cute - Ultimate Sticker Book",
-     "p": 69000,
-     "u": "https://tiki.vn/linhsachnv-sach-100-cute-ultimate-sticker-book-p279681827.html?spid=279681828"
-    },
-    {
-     "n": "Dr.SLUMP Ultimate Edition - Tập 8",
-     "p": 59400,
-     "u": "https://tiki.vn/dr-slump-ultimate-edition-tap-8-p146272003.html?spid=146272004"
-    },
-    {
-     "n": "Dr.SLUMP Ultimate Edition - Tập 10",
-     "p": 58000,
-     "u": "https://tiki.vn/dr-slump-ultimate-edition-tap-10-p167148812.html?spid=167148813"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Neoniti A1",
    "q": "neoniti",
-   "tiki": [],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Race Evo",
    "q": "race evo",
-   "tiki": [
-    {
-     "n": "Race Car",
-     "p": 195600,
-     "u": "https://tiki.vn/race-car-p263085323.html?spid=263085324"
-    },
-    {
-     "n": "CatStronauts 2: Race To Mars",
-     "p": 278400,
-     "u": "https://tiki.vn/product-p117984404.html?spid=117984405"
-    },
-    {
-     "n": "Sách tiếng Anh - Rundown Race Car",
-     "p": 121500,
-     "u": "https://tiki.vn/sach-tieng-anh-rundown-race-car-p57758704.html?spid=57758705"
-    },
-    {
-     "n": "Sách ngoại văn: The Race Across America",
-     "p": 213600,
-     "u": "https://tiki.vn/sach-ngoai-van-the-race-across-america-p279026731.html?spid=279026732"
-    },
-    {
-     "n": "Sách Peppa Pig: Daddy Pig's Big Race",
-     "p": 229000,
-     "u": "https://tiki.vn/linhsach-sach-peppa-pig-daddy-pig-s-big-race-p279858833.html?spid=279858834"
-    },
-    {
-     "n": "Persephone and the Pomegranate Seeds and Atalanta's Race",
-     "p": 115000,
-     "u": "https://tiki.vn/persephone-and-the-pomegranate-seeds-and-atalanta-s-race-p263335693.html?spid=263335694"
-    },
-    {
-     "n": "NEO2 EVO 20L - Máy nước nóng gián tiếp Atlantic NEO2 EVO 20L - HÀNG CHÍNH HÃNG - GIAO HCM",
-     "p": 4990000,
-     "u": "https://tiki.vn/neo2-evo-20l-may-nuoc-nong-gian-tiep-atlantic-neo2-evo-20l-hang-chinh-hang-giao-hcm-p279557293.html?spid=279557294"
-    },
-    {
-     "n": "Ba Lô Fancy Champion Race - Dash Blue - Cleverhippo BC1110/BLUE",
-     "p": 755600,
-     "u": "https://tiki.vn/ba-lo-fancy-champion-race-dash-blue-cleverhippo-bc1110-blue-p279465118.html?spid=279465119"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "One Curve",
    "q": "one curve",
-   "tiki": [
-    {
-     "n": "Sofa góc Royal Curve Tundo KT 3m x 1m6",
-     "p": 20000000,
-     "u": "https://tiki.vn/sofa-goc-royal-curve-tundo-kt-3m-x-1m6-p278843378.html?spid=278843379"
-    },
-    {
-     "n": "Sofa góc Royal Curve Juno Sofa KT 3m x 1m6",
-     "p": 20000000,
-     "u": "https://tiki.vn/sofa-goc-royal-curve-juno-sofa-kt-3m-x-1m6-p278812554.html?spid=278812555"
-    },
-    {
-     "n": "Cọ Dàn Nền Mỏng Nhẹ Lông Cọ Mịn - Cán Hồng Trong Sweet Rabbit Fit Curve Brush",
-     "p": 119000,
-     "u": "https://tiki.vn/co-dan-nen-mong-nhe-long-co-min-can-hong-trong-sweet-rabbit-fit-curve-brush-p279596027.html?spid=279596028"
-    },
-    {
-     "n": "Sách The One Plus One",
-     "p": 199000,
-     "u": "https://tiki.vn/sach-the-one-plus-one-p2430579.html?spid=2455435"
-    },
-    {
-     "n": "ONE PIECE ウソップ - ONE PIECE Usopp",
-     "p": 241900,
-     "u": "https://tiki.vn/one-piece-one-piece-usopp-p276368882.html?spid=276368883"
-    },
-    {
-     "n": "PPF Miếng Dán Màn Hình Cong Cho Tecno Pova Curve 2 5G - Trong Suốt Dẻo Chống Trầy Xước",
-     "p": 50000,
-     "u": "https://tiki.vn/ppf-mieng-dan-man-hinh-cong-cho-tecno-pova-curve-2-5g-trong-suot-deo-chong-tray-xuoc-p279818576.html?spid=279818578"
-    },
-    {
-     "n": "Sách ngoại văn: The One Plus One",
-     "p": 350500,
-     "u": "https://tiki.vn/sach-ngoai-van-the-one-plus-one-p277180779.html?spid=277180780"
-    },
-    {
-     "n": "One Piece 19",
-     "p": 173200,
-     "u": "https://tiki.vn/one-piece-19-p274677286.html?spid=274677287"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Aurum Blue",
    "q": "aurum blue",
-   "tiki": [
-    {
-     "n": "Sách Tumble & Blue Và Lời Nguyền Của Số Mệnh",
-     "p": 84000,
-     "u": "https://tiki.vn/sach-tumble-blue-va-loi-nguyen-cua-so-menh-p68392381.html?spid=68392383"
-    },
-    {
-     "n": "The Mystery Of The Blue Train - Bí Mật Chuyến Tàu Xanh",
-     "p": 145000,
-     "u": "https://tiki.vn/the-mystery-of-the-blue-train-bi-mat-chuyen-tau-xanh-p274846193.html?spid=279811005"
-    },
-    {
-     "n": "The Mystery Of The Blue Train - Bí Mật Chuyến Tàu Xanh - TRE",
-     "p": 145000,
-     "u": "https://tiki.vn/the-mystery-of-the-blue-train-bi-mat-chuyen-tau-xanh-tre-p274936524.html?spid=279810173"
-    },
-    {
-     "n": "Bí Mật Chuyến Tàu Xanh - The Mystery Of The Blue Train (Agatha Christie)",
-     "p": 145000,
-     "u": "https://tiki.vn/bi-mat-chuyen-tau-xanh-the-mystery-of-the-blue-train-agatha-christie-p274803021.html?spid=279811179"
-    },
-    {
-     "n": "Truyện Trinh Thám: The Mystery Of The Blue Train - Bí Mật Chuyến Tàu Xanh",
-     "p": 145000,
-     "u": "https://tiki.vn/truyen-trinh-tham-the-mystery-of-the-blue-train-bi-mat-chuyen-tau-xanh-p274843635.html?spid=279811010"
-    },
-    {
-     "n": "Sách Văn Học Kinh Điển Nhã Nam Bán Chạy - Đốm Xanh Mờ (Pale Blue Dot) (Carl Sagan)",
-     "p": 225000,
-     "u": "https://tiki.vn/sach-van-hoc-kinh-dien-nha-nam-ban-chay-dom-xanh-mo-pale-blue-dot-carl-sagan-p274252963.html?spid=274252964"
-    },
-    {
-     "n": "Tumble &amp; Blue Và Lời Nguyền Của Số Mệnh",
-     "p": 117000,
-     "u": "https://tiki.vn/tumble-amp-blue-va-loi-nguyen-cua-so-menh-p177339255.html?spid=196686844"
-    },
-    {
-     "n": "Sách tiếng Anh - Blue Lily, Lily Blue (The Raven Cycle #3)",
-     "p": 492000,
-     "u": "https://tiki.vn/sach-tieng-anh-blue-lily-lily-blue-the-raven-cycle-3-p279463625.html?spid=279463626"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Endoart Touch Blue",
    "q": "endoart touch blue",
-   "tiki": [
-    {
-     "n": "Sách ngoại văn: Touch [Movie Tie-In]",
-     "p": 435200,
-     "u": "https://tiki.vn/sach-ngoai-van-touch-movie-tie-in-p279045600.html?spid=279045601"
-    },
-    {
-     "n": "Blue Period 7",
-     "p": 424800,
-     "u": "https://tiki.vn/blue-period-7-p263084744.html?spid=263084745"
-    },
-    {
-     "n": "Blue Period 2",
-     "p": 561600,
-     "u": "https://tiki.vn/blue-period-2-p270797329.html?spid=270797330"
-    },
-    {
-     "n": "Blue Period 4",
-     "p": 456000,
-     "u": "https://tiki.vn/blue-period-4-p270797331.html?spid=270797332"
-    },
-    {
-     "n": "Sách ngoại văn: ORUTO―ボルト― 4 ―TWO BLUE VORTEX― - Boruto - Two Blue Voltex 4",
-     "p": 176000,
-     "u": "https://tiki.vn/sach-ngoai-van-oruto-4-two-blue-vortex-boruto-two-blue-voltex-4-p278062891.html?spid=278062892"
-    },
-    {
-     "n": "Blue Lock 26 (Japanese Edition)",
-     "p": 182500,
-     "u": "https://tiki.vn/blue-lock-26-japanese-edition-p274674384.html?spid=274674385"
-    },
-    {
-     "n": "Twice In A Blue Moon",
-     "p": 436800,
-     "u": "https://tiki.vn/twice-in-a-blue-moon-p275890382.html?spid=275890383"
-    },
-    {
-     "n": "Blue Period 5 (English Edition)",
-     "p": 456000,
-     "u": "https://tiki.vn/blue-period-5-english-edition-p274677912.html?spid=274677913"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Super Flexi Files",
    "q": "super flexi file",
-   "tiki": [
-    {
-     "n": "File 40 Lá Deli 5240",
-     "p": 77400,
-     "u": "https://tiki.vn/file-40-la-deli-5240-p48011483.html?spid=48011484"
-    },
-    {
-     "n": "Kệ File Hồ Sơ 1 Ngăn",
-     "p": 20000,
-     "u": "https://tiki.vn/ke-file-ho-so-1-ngan-p80960446.html?spid=103630586"
-    },
-    {
-     "n": "Bìa File MGL - 2500 Two-Color",
-     "p": 43100,
-     "u": "https://tiki.vn/bia-file-mgl-2500-two-color-p33455032.html?spid=33455033"
-    },
-    {
-     "n": "File Tài Liệu File Lá Học Sinh Deli Đa Năng A4 Bìa Kẹp Lá Tệp Đựng Tài Liệu Đựng File Siêu Âm 20 30 40 Lá Màu Pastel",
-     "p": 61000,
-     "u": "https://tiki.vn/file-tai-lieu-file-la-hoc-sinh-deli-da-nang-a4-bia-kep-la-tep-dung-tai-lieu-dung-file-sieu-am-20-30-40-la-mau-pastel-p274947814.html?spid=274947816"
-    },
-    {
-     "n": "File lá file đựng tài liệu A4 30/40/60 lá Deli - Tệp đựng tài liệu học sinh Bìa file lưu trữ nhiều ngăn có thể mở rộng",
-     "p": 87000,
-     "u": "https://tiki.vn/file-la-file-dung-tai-lieu-a4-30-40-60-la-deli-tep-dung-tai-lieu-hoc-sinh-bia-file-luu-tru-nhieu-ngan-co-the-mo-rong-p274947628.html?spid=274947632"
-    },
-    {
-     "n": "File Hồ Sơ 20 Lá  5220 Deli",
-     "p": 40000,
-     "u": "https://tiki.vn/file-ho-so-20-la-5220-deli-p465965.html?spid=2768699"
-    },
-    {
-     "n": "Guangbo - Bìa File 20 Lá Màu A9052",
-     "p": 60000,
-     "u": "https://tiki.vn/guangbo-bia-file-20-la-mau-a9052-p279064509.html?spid=279064510"
-    },
-    {
-     "n": "File Mặt Cười A4 A9034 - Màu Vàng",
-     "p": 42300,
-     "u": "https://tiki.vn/file-mat-cuoi-a4-a9034-mau-vang-p51991614.html?spid=51991615"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "MG3",
    "q": "trâm mg3",
-   "tiki": [
-    {
-     "n": "Combo 2 cuốn sách: Trâm - chim liền cành (tập 4)   + Thăng khúc (tập 3 Mùa Xương)",
-     "p": 285000,
-     "u": "https://tiki.vn/combo-2-cuon-sach-tram-chim-lien-canh-tap-4-thang-khuc-tap-3-mua-xuong-p77942883.html?spid=262387800"
-    },
-    {
-     "n": "Combo 3Q Katanagatari: Đao Ngữ + Trảm Đao + Thiên Đao (Tập 1, 2, 3)",
-     "p": 360000,
-     "u": "https://tiki.vn/combo-3q-katanagatari-dao-ngu-tram-dao-thien-dao-tap-1-2-3-p197925057.html?spid=247328402"
-    },
-    {
-     "n": "Combo Ông Trăm Tuổi Trèo Qua Cửa Sổ Và Biến Mất, Cô Gái Mù Chữ Phá Bom Nguyên Tử Và Ander Sát Thủ Cùng Bè Lũ (3 Cuốn)",
-     "p": 477000,
-     "u": "https://tiki.vn/combo-ong-tram-tuoi-treo-qua-cua-so-va-bien-mat-co-gai-mu-chu-pha-bom-nguyen-tu-va-ander-sat-thu-cung-be-lu-3-cuon-p33807380.html?spid=193639036"
-    },
-    {
-     "n": "Combo Ông Trăm Tuổi Trèo Qua Cửa Sổ Và Biến Mất, Cô Gái Mù Chữ Phá Bom Nguyên Tử Và Ander Sát Thủ Cùng Bè Lũ (3 Cuốn)",
-     "p": 472150,
-     "u": "https://tiki.vn/combo-ong-tram-tuoi-treo-qua-cua-so-va-bien-mat-co-gai-mu-chu-pha-bom-nguyen-tu-va-ander-sat-thu-cung-be-lu-3-cuon-p10226616.html?spid=196382120"
-    },
-    {
-     "n": "Combo 3 Tác Phẩm Của Jonas Jonasson: Ông Trăm Tuổi Trèo Qua Cửa Sổ Và Biến Mất + Cô Gái Mù Chữ Phá Bom Nguyên Tử + Anders Sát Thủ Cùng Bè Lũ - NXB Trẻ - Tặng Kèm Bookmark Bamboo Books",
-     "p": 477000,
-     "u": "https://tiki.vn/combo-3-tac-pham-cua-jonas-jonasson-ong-tram-tuoi-treo-qua-cua-so-va-bien-mat-co-gai-mu-chu-pha-bom-nguyen-tu-anders-sat-thu-cung-be-lu-nxb-tre-tang-kem-bookmark-bamboo-books-p211309079.html?spid=211309080"
-    },
-    {
-     "n": "Sách - Combo 3 cuốn: Xung động diệt vong + Người xạ thủ + Trăm dặm tử thần (Stephen King)",
-     "p": 642750,
-     "u": "https://tiki.vn/sach-combo-3-cuon-xung-dong-diet-vong-nguoi-xa-thu-tram-dam-tu-than-stephen-king-p278894867.html?spid=278894868"
-    },
-    {
-     "n": "Nếu Biết Trăm Năm Là Hữu Hạn (Tái bản năm 2022) (3 Tranh Bìa Rời Tùy Chọn)",
-     "p": 170350,
-     "u": "https://tiki.vn/neu-biet-tram-nam-la-huu-han-tai-ban-nam-2022-3-tranh-bia-roi-tuy-chon-p179550691.html?spid=179550692"
-    },
-    {
-     "n": "Combo 3 cuốn sách:  Chân Trần Chí Thép +Điệp Viên Hoàn Hảo X6 + Một Người Việt Trầm Lặng",
-     "p": 438000,
-     "u": "https://tiki.vn/combo-3-cuon-sach-chan-tran-chi-thep-diep-vien-hoan-hao-x6-mot-nguoi-viet-tram-lang-p224038763.html?spid=277811322"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "SC-PRO",
    "q": "sc-pro soco",
-   "tiki": [
-    {
-     "n": "Social Marketing",
-     "p": 109500,
-     "u": "https://tiki.vn/social-marketing-p272564409.html?spid=273012241"
-    },
-    {
-     "n": "Social Marketing - Gia Tăng Tỷ Lệ Chuyển Đổi Tối Ưu Chi Phí Quảng Cáo",
-     "p": 219000,
-     "u": "https://tiki.vn/social-marketing-gia-tang-ty-le-chuyen-doi-toi-uu-chi-phi-quang-cao-p273237054.html?spid=277162035"
-    },
-    {
-     "n": "Sách Social Marketing - Gia Tăng Tỷ Lệ Chuyển Đổi Tối Ưu Chi Phí Quảng Cáo",
-     "p": 93400,
-     "u": "https://tiki.vn/sach-social-marketing-gia-tang-ty-le-chuyen-doi-toi-uu-chi-phi-quang-cao-p271531608.html?spid=271531609"
-    },
-    {
-     "n": "Budget Like A Pro - Hoạch Định Tài Chính Như Chuyên Gia",
-     "p": 68000,
-     "u": "https://tiki.vn/budget-like-a-pro-hoach-dinh-tai-chinh-nhu-chuyen-gia-p274143472.html?spid=274775024"
-    },
-    {
-     "n": "Sách - The power of social media - Sức mạnh của Truyền thông số trên mạng xã hội",
-     "p": 169000,
-     "u": "https://tiki.vn/sach-the-power-of-social-media-suc-manh-cua-truyen-thong-so-tren-mang-xa-hoi-p276356476.html?spid=276356477"
-    },
-    {
-     "n": "Likeable Social Media - Bí Quyết Làm Hài Lòng Khách Hàng, Tạo Dựng Thương Hiệu Thông Qua Các Mạng Xã Hội",
-     "p": 129000,
-     "u": "https://tiki.vn/likeable-social-media-bi-quyet-lam-hai-long-khach-hang-tao-dung-thuong-hieu-thong-qua-cac-mang-xa-hoi-khac-p214743719.html?spid=277039649"
-    },
-    {
-     "n": "Combo 2 Cuốn Marketing Hay-Social Marketing - Gia Tăng Tỉ Lệ Chuyển Đổi, Tối Ưu Chi Phí Quảng Cáo + Marketing Plan",
-     "p": 340250,
-     "u": "https://tiki.vn/combo-2-cuon-marketing-hay-social-marketing-gia-tang-ti-le-chuyen-doi-toi-uu-chi-phi-quang-cao-marketing-plan-p273645480.html?spid=273645481"
-    },
-    {
-     "n": "Combo 2 Cuốn Sách Marketing Hay- Social Marketing - Gia Tăng Tỉ Lệ Chuyển Đổi, Tối Ưu Chi Phí Quảng Cáo + Marketing Plan",
-     "p": 340250,
-     "u": "https://tiki.vn/combo-2-cuon-sach-marketing-hay-social-marketing-gia-tang-ti-le-chuyen-doi-toi-uu-chi-phi-quang-cao-marketing-plan-p273645483.html?spid=273645484"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "S3 Blue",
    "q": "trâm s3 blue",
-   "tiki": [
-    {
-     "n": "Combo 2 cuốn sách: Trâm - chim liền cành (tập 4)   + Thăng khúc (tập 3 Mùa Xương)",
-     "p": 285000,
-     "u": "https://tiki.vn/combo-2-cuon-sach-tram-chim-lien-canh-tap-4-thang-khuc-tap-3-mua-xuong-p77942883.html?spid=262387800"
-    },
-    {
-     "n": "Sách Combo Omniscient Reader’s Viewpoint - Góc Nhìn Của Độc Giả Toàn Tri (Tập 3+4)",
-     "p": 336750,
-     "u": "https://tiki.vn/sach-combo-omniscient-reader-s-viewpoint-goc-nhin-cua-doc-gia-toan-tri-tap-3-4-p279730664.html?spid=279731429"
-    },
-    {
-     "n": "Sách Combo Omniscient Reader’s Viewpoint - Góc Nhìn Của Độc Giả Toàn Tri (Tập 3+4)",
-     "p": 449000,
-     "u": "https://tiki.vn/vysach-sach-combo-omniscient-reader-s-viewpoint-goc-nhin-cua-doc-gia-toan-tri-tap-3-4-p279856602.html?spid=279856603"
-    },
-    {
-     "n": "[trọn bộ 3 tập văn chương Nobel] Tam bộ ĐẤT LÀNH – Pearl S. Buck – NXB Phụ Nữ",
-     "p": 897000,
-     "u": "https://tiki.vn/tron-bo-3-tap-van-chuong-nobel-tam-bo-dat-lanh-pearl-s-buck-nxb-phu-nu-p274866771.html?spid=274866772"
-    },
-    {
-     "n": "Sách - Combo Omniscient Reader’s Viewpoint: Góc Nhìn Của Độc Giả Toàn Tri - Tập 3 + Tập 4 (Bộ 2 Tập)",
-     "p": 449000,
-     "u": "https://tiki.vn/sach-combo-omniscient-reader-s-viewpoint-goc-nhin-cua-doc-gia-toan-tri-tap-3-tap-4-bo-2-tap-p279885348.html?spid=279885349"
-    },
-    {
-     "n": "[trọn bộ 3 tập văn chương Nobel có tranh minh hoạ] ĐẤT LÀNH ĐỜI CON LY TÁN – Pearl S. Buck – NXB Phụ Nữ",
-     "p": 628000,
-     "u": "https://tiki.vn/tron-bo-3-tap-van-chuong-nobel-co-tranh-minh-hoa-dat-lanh-doi-con-ly-tan-pearl-s-buck-nxb-phu-nu-p274866777.html?spid=274866778"
-    },
-    {
-     "n": "Sách - Bộ Sách Omniscient Reader’s Viewpoint - Góc Nhìn Của Độc Giả Toàn Tri - Tập 3 + Tập 4 (Bộ 2 Tập) - Tặng Kèm 2 Bookmark Bế Hình",
-     "p": 399600,
-     "u": "https://tiki.vn/sach-bo-sach-omniscient-reader-s-viewpoint-goc-nhin-cua-doc-gia-toan-tri-tap-3-tap-4-bo-2-tap-tang-kem-2-bookmark-be-hinh-p279749922.html?spid=279749923"
-    },
-    {
-     "n": "[trọn bộ 3 tập văn chương Nobel tặng postcard] ĐẤT LÀNH ĐỜI CON LY TÁN – Pearl S. Buck Nguyễn Vân Hà, Nguyễn Tuấn Bình, Nguyễn Quang Huy dịch – NXB Phụ Nữ",
-     "p": 599000,
-     "u": "https://tiki.vn/tron-bo-3-tap-van-chuong-nobel-tang-postcchochooard-dat-lanh-doi-con-ly-tan-pearl-s-buck-nguyen-van-ha-nguyen-tuan-binh-nguyen-quang-huy-dich-nxb-phu-nu-p274871562.html?spid=274871563"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "DT-C3",
    "q": "trâm dt-c3",
-   "tiki": [
-    {
-     "n": "Combo 2 cuốn sách: Trâm - chim liền cành (tập 4)   + Thăng khúc (tập 3 Mùa Xương)",
-     "p": 285000,
-     "u": "https://tiki.vn/combo-2-cuon-sach-tram-chim-lien-canh-tap-4-thang-khuc-tap-3-mua-xuong-p77942883.html?spid=262387800"
-    },
-    {
-     "n": "Sách : Trọn bộ 3c - Khanh Khanh Của Tôi ( Phiên bản Phổ thông) - Xuyên Lan - Bách Việt",
-     "p": 426000,
-     "u": "https://tiki.vn/sach-tron-bo-3c-khanh-khanh-cua-toi-phien-ban-pho-thong-xuyen-lan-bach-viet-p278692044.html?spid=278692045"
-    },
-    {
-     "n": "Tiểu thuyết thiếu niên tiếng Pháp: Le journal de Nine Tome 3 - Pourquoi c'est pas juste ?",
-     "p": 456300,
-     "u": "https://tiki.vn/tieu-thuyet-thieu-nien-tieng-phap-le-journal-de-nine-tome-3-pourquoi-c-est-pas-juste-p167374526.html?spid=167374527"
-    },
-    {
-     "n": "(Văn học kinh điển NXB Trẻ 2024 – Combo 3c) XUÂN TÌNH - VẦNG TRĂNG VÀ SÁU XU - SUY ĐỒI VÀ SỤP ĐỔ",
-     "p": 425000,
-     "u": "https://tiki.vn/van-hoc-kinh-dien-nxb-tre-2024-combo-3c-xuan-tinh-vang-trang-va-sau-xu-suy-doi-va-sup-do-p275938983.html?spid=275938984"
-    },
-    {
-     "n": "Combo 3c Chưa Kịp Lớn Đã Phải Trưởng Thành - Quyển 2 - Phiên Bản Mùa Hè (Tiếng Việt, Việt&Anh, Việt&Trung)",
-     "p": 158000,
-     "u": "https://tiki.vn/combo-3c-chua-kip-lon-da-phai-truong-thanh-quyen-2-phien-ban-mua-he-tieng-viet-viet-anh-viet-trung-p271368552.html?spid=274573167"
-    },
-    {
-     "n": "Combo 3c Nguyễn Huy Thiệp: Tướng về hưu & những truyện khác (bìa cứng), Anh hùng còn chi, Những ngọn gió Hua Tát ",
-     "p": 626000,
-     "u": "https://tiki.vn/combo-3c-nguyen-huy-thiep-tuong-ve-huu-nhung-truyen-khac-bia-cung-anh-hung-con-chi-nhung-ngon-gio-hua-tat-p276600869.html?spid=276859760"
-    },
-    {
-     "n": "Combo 3c Sách Song Ngữ: The Journey Of Youth + The Journey Into Summer + The Journal To Grow Up (Song ngữ Anh - Việt)",
-     "p": 158000,
-     "u": "https://tiki.vn/combo-3c-sach-song-ngu-the-journey-of-youth-the-journey-into-summer-the-journal-to-grow-up-song-ngu-anh-viet-p270875719.html?spid=270875727"
-    },
-    {
-     "n": "(combo 3c) (Bìa cứng) CHUYỆN GIẢI BUỒN (Huỳnh Tịnh Của) - CHUYỆN ĐỜI XƯA (Trương Vĩnh Ký) - CHUYỆN CƯỜI CỔ NHÂN (Vương Hồng Sển) - NXB Trẻ",
-     "p": 460000,
-     "u": "https://tiki.vn/combo-3c-bia-cung-chuyen-giai-buon-huynh-tinh-cua-chuyen-doi-xua-truong-vinh-ky-chuyen-cuoi-co-nhan-vuong-hong-sen-nxb-tre-p274285609.html?spid=274299300"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Pro Endo · Super File",
    "q": "trâm super file niti",
-   "tiki": [
-    {
-     "n": "Sách Super Starters 2nd Edition - Pupil's Book (Kèm CD Hoặc File MP3)",
-     "p": 98000,
-     "u": "https://tiki.vn/sach-super-starters-2nd-edition-pupil-s-book-kem-cd-hoac-file-mp3-p48557715.html?spid=48557716"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "M-Pro",
    "q": "trâm m-pro",
-   "tiki": [
-    {
-     "n": "Đặng Thùy Trâm Và Cuốn Nhật Ký Thứ Ba (Tác giả: Đặng Kim Trâm)",
-     "p": 165000,
-     "u": "https://tiki.vn/dang-thuy-tram-va-cuon-nhat-ky-thu-ba-tac-gia-dang-kim-tram-p278979379.html?spid=278979380"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361753.html?spid=274805114"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p191808581.html?spid=199228503"
-    },
-    {
-     "n": "Sách Trâm - Chim Liền Cánh",
-     "p": 133000,
-     "u": "https://tiki.vn/sach-tram-chim-lien-canh-p552179.html?spid=252713744"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361608.html?spid=279786722"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p193003878.html?spid=279785743"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p137406905.html?spid=199228518"
-    },
-    {
-     "n": "Sách - Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/sach-nhat-ky-dang-thuy-tram-p203841126.html?spid=274805108"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Blue Flex I3",
    "q": "blue flex i3",
-   "tiki": [
-    {
-     "n": "Blue Period - Tập 3",
-     "p": 48000,
-     "u": "https://tiki.vn/blue-period-tap-3-p207597239.html?spid=207597240"
-    },
-    {
-     "n": "Sách - Kill Blue - Tập 3 - Death or Kiss",
-     "p": 49500,
-     "u": "https://tiki.vn/sach-kill-blue-tap-3-death-or-kiss-p279641242.html?spid=279641243"
-    },
-    {
-     "n": "Blue Period - Tập 3 - Tặng Kèm Bookmark Giấy",
-     "p": 47500,
-     "u": "https://tiki.vn/blue-period-tap-3-tang-kem-bookmark-giay-p247930825.html?spid=247930826"
-    },
-    {
-     "n": "Vương Quốc Trời Xanh Ariadne - Ariadne In The Blue Sky - Tập 3",
-     "p": 38000,
-     "u": "https://tiki.vn/vuong-quoc-troi-xanh-ariadne-ariadne-in-the-blue-sky-tap-3-p272943510.html?spid=275867496"
-    },
-    {
-     "n": "Blue Box – Tập 3: Ghi Điểm!!! [Tặng Kèm Bìa Áo Hai Mặt]",
-     "p": 65000,
-     "u": "https://tiki.vn/blue-box-tap-3-ghi-diem-tang-kem-bia-ao-hai-mat-p277599007.html?spid=277967280"
-    },
-    {
-     "n": "Bộ Cọ Toilet Joseph Joseph 705072 - Flex Plus Toilet Brush with Storage Caddy Blue",
-     "p": 990000,
-     "u": "https://tiki.vn/bo-co-toilet-joseph-joseph-705072-flex-plus-toilet-brush-with-storage-caddy-blue-p220824028.html?spid=249782627"
-    },
-    {
-     "n": "I Love To Colour My Placemat - Christmas (Blue)",
-     "p": 73200,
-     "u": "https://tiki.vn/i-love-to-colour-my-placemat-christmas-blue-p196220845.html?spid=196220846"
-    },
-    {
-     "n": "Blue Lock 3 (English Edition)",
-     "p": 349500,
-     "u": "https://tiki.vn/blue-lock-3-english-edition-p270053030.html?spid=270053031"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Sup-Taper",
    "q": "sup-taper rogin",
-   "tiki": [
-    {
-     "n": "Sách The Way Of The Superior Man - Lối Đi Của Người Đàn Ông Vượt Trội",
-     "p": 255000,
-     "u": "https://tiki.vn/sach-the-way-of-the-superior-man-loi-di-cua-nguoi-dan-ong-vuot-troi-p279509782.html?spid=279509783"
-    },
-    {
-     "n": "Sách - Nokia Từ Sụp Đổ Đến Hồi Sinh ",
-     "p": 198000,
-     "u": "https://tiki.vn/sach-nokia-tu-sup-do-den-hoi-sinh-p102140975.html?spid=254146687"
-    },
-    {
-     "n": "Tông  WAHL Super Taper Cordless ",
-     "p": 2650000,
-     "u": "https://tiki.vn/tong-do-cat-khung-2021-wahl-super-taper-cordless-chinh-hang-phu-loc-int-phan-phoi-p142872698.html?spid=142872700"
-    },
-    {
-     "n": "Máy Hàn Que Telwin SUPERIOR 250",
-     "p": 31030000,
-     "u": "https://tiki.vn/may-han-que-telwin-superior-250-p248950010.html?spid=248950011"
-    },
-    {
-     "n": "Máy Hàn Que Telwin SUPERIOR 320 CE VRD",
-     "p": 50790000,
-     "u": "https://tiki.vn/may-han-que-telwin-superior-320-ce-vrd-p248956863.html?spid=248956864"
-    },
-    {
-     "n": "Combo Súp Hải Sản + Súp Gà Táo Đỏ ISOUP HUUPS - Súp Ăn Liền Sấy Thăng Hoa",
-     "p": 56000,
-     "u": "https://tiki.vn/combo-sup-hai-san-sup-ga-tao-do-isoup-huups-tang-1-tui-mu-sup-an-lien-say-thang-hoa-p276605201.html?spid=276605202"
-    },
-    {
-     "n": "Combo Súp Gà Táo Đỏ + Súp Nấm Yến Mạch ISOUP HUUPS - Súp Ăn Liền Sấy Thăng Hoa",
-     "p": 56000,
-     "u": "https://tiki.vn/combo-sup-ga-tao-do-sup-nam-yen-mach-isoup-huups-tang-1-tui-mu-sup-an-lien-say-thang-hoa-p276605199.html?spid=276605200"
-    },
-    {
-     "n": "Sách Sụp Đổ",
-     "p": 379500,
-     "u": "https://tiki.vn/sach-sup-do-p67865487.html?spid=68550520"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Pro-Flexi Files",
    "q": "pro-flexi file",
-   "tiki": [
-    {
-     "n": "File 40 Lá Deli 5240",
-     "p": 77400,
-     "u": "https://tiki.vn/file-40-la-deli-5240-p48011483.html?spid=48011484"
-    },
-    {
-     "n": "Kệ File Hồ Sơ 1 Ngăn",
-     "p": 20000,
-     "u": "https://tiki.vn/ke-file-ho-so-1-ngan-p80960446.html?spid=103630586"
-    },
-    {
-     "n": "Bìa File MGL - 2500 Two-Color",
-     "p": 43100,
-     "u": "https://tiki.vn/bia-file-mgl-2500-two-color-p33455032.html?spid=33455033"
-    },
-    {
-     "n": "File Tài Liệu File Lá Học Sinh Deli Đa Năng A4 Bìa Kẹp Lá Tệp Đựng Tài Liệu Đựng File Siêu Âm 20 30 40 Lá Màu Pastel",
-     "p": 61000,
-     "u": "https://tiki.vn/file-tai-lieu-file-la-hoc-sinh-deli-da-nang-a4-bia-kep-la-tep-dung-tai-lieu-dung-file-sieu-am-20-30-40-la-mau-pastel-p274947814.html?spid=274947816"
-    },
-    {
-     "n": "File lá file đựng tài liệu A4 30/40/60 lá Deli - Tệp đựng tài liệu học sinh Bìa file lưu trữ nhiều ngăn có thể mở rộng",
-     "p": 87000,
-     "u": "https://tiki.vn/file-la-file-dung-tai-lieu-a4-30-40-60-la-deli-tep-dung-tai-lieu-hoc-sinh-bia-file-luu-tru-nhieu-ngan-co-the-mo-rong-p274947628.html?spid=274947632"
-    },
-    {
-     "n": "File Hồ Sơ 20 Lá  5220 Deli",
-     "p": 40000,
-     "u": "https://tiki.vn/file-ho-so-20-la-5220-deli-p465965.html?spid=2768699"
-    },
-    {
-     "n": "Guangbo - Bìa File 20 Lá Màu A9052",
-     "p": 60000,
-     "u": "https://tiki.vn/guangbo-bia-file-20-la-mau-a9052-p279064509.html?spid=279064510"
-    },
-    {
-     "n": "File Mặt Cười A4 A9034 - Màu Vàng",
-     "p": 42300,
-     "u": "https://tiki.vn/file-mat-cuoi-a4-a9034-mau-vang-p51991614.html?spid=51991615"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Denco Super Files",
    "q": "denco super file",
-   "tiki": [
-    {
-     "n": "File 40 Lá Deli 5240",
-     "p": 77400,
-     "u": "https://tiki.vn/file-40-la-deli-5240-p48011483.html?spid=48011484"
-    },
-    {
-     "n": "Kệ File Hồ Sơ 1 Ngăn",
-     "p": 20000,
-     "u": "https://tiki.vn/ke-file-ho-so-1-ngan-p80960446.html?spid=103630586"
-    },
-    {
-     "n": "Bìa File MGL - 2500 Two-Color",
-     "p": 43100,
-     "u": "https://tiki.vn/bia-file-mgl-2500-two-color-p33455032.html?spid=33455033"
-    },
-    {
-     "n": "File Tài Liệu File Lá Học Sinh Deli Đa Năng A4 Bìa Kẹp Lá Tệp Đựng Tài Liệu Đựng File Siêu Âm 20 30 40 Lá Màu Pastel",
-     "p": 61000,
-     "u": "https://tiki.vn/file-tai-lieu-file-la-hoc-sinh-deli-da-nang-a4-bia-kep-la-tep-dung-tai-lieu-dung-file-sieu-am-20-30-40-la-mau-pastel-p274947814.html?spid=274947816"
-    },
-    {
-     "n": "File lá file đựng tài liệu A4 30/40/60 lá Deli - Tệp đựng tài liệu học sinh Bìa file lưu trữ nhiều ngăn có thể mở rộng",
-     "p": 87000,
-     "u": "https://tiki.vn/file-la-file-dung-tai-lieu-a4-30-40-60-la-deli-tep-dung-tai-lieu-hoc-sinh-bia-file-luu-tru-nhieu-ngan-co-the-mo-rong-p274947628.html?spid=274947632"
-    },
-    {
-     "n": "File Hồ Sơ 20 Lá  5220 Deli",
-     "p": 40000,
-     "u": "https://tiki.vn/file-ho-so-20-la-5220-deli-p465965.html?spid=2768699"
-    },
-    {
-     "n": "Guangbo - Bìa File 20 Lá Màu A9052",
-     "p": 60000,
-     "u": "https://tiki.vn/guangbo-bia-file-20-la-mau-a9052-p279064509.html?spid=279064510"
-    },
-    {
-     "n": "File Mặt Cười A4 A9034 - Màu Vàng",
-     "p": 42300,
-     "u": "https://tiki.vn/file-mat-cuoi-a4-a9034-mau-vang-p51991614.html?spid=51991615"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "U-Blue · EZ-Pass",
    "q": "u-blue superline",
-   "tiki": [
-    {
-     "n": "Tiểu Long U Ký",
-     "p": 133200,
-     "u": "https://tiki.vn/tieu-long-u-ky-p274178524.html?spid=274178525"
-    },
-    {
-     "n": "Đàn Ông U50 -  Nguyên Thanh",
-     "p": 89000,
-     "u": "https://tiki.vn/dan-ong-u50-nguyen-thanh-p275149897.html?spid=275175719"
-    },
-    {
-     "n": "Tôi Có Triệu Chứng Kém Yêu Ư?",
-     "p": 88000,
-     "u": "https://tiki.vn/toi-co-trieu-chung-kem-yeu-u-p278833498.html?spid=278833499"
-    },
-    {
-     "n": "Sách - U Mê - Tập 1 - AZ Việt Nam",
-     "p": 225000,
-     "u": "https://tiki.vn/sa-ch-u-me-ta-p-1-az-viet-nam-p278092040.html?spid=278092041"
-    },
-    {
-     "n": "Kỹ Năng Học Đường : Mắc Lỗi Ư? Đừng Sợ",
-     "p": 67000,
-     "u": "https://tiki.vn/ky-nang-hoc-duong-mac-loi-u-dung-so-p279840800.html?spid=275760292"
-    },
-    {
-     "n": "Kỹ Năng Học Đường - Căng Thẳng Ư? Đừng Sợ!",
-     "p": 67000,
-     "u": "https://tiki.vn/ky-nang-hoc-duong-cang-thang-u-dung-so-p273246178.html?spid=275760476"
-    },
-    {
-     "n": "Ping - Vượt Ao T.ù Ra Biển Lớn (Tái Bản)",
-     "p": 98000,
-     "u": "https://tiki.vn/ping-vuot-ao-t-u-ra-bien-lon-tai-ban-p279340703.html?spid=279340704"
-    },
-    {
-     "n": "Combo 3 Cuốn Triết Lý S.U.M.O - Vanlangbooks",
-     "p": 240000,
-     "u": "https://tiki.vn/combo-3-cuon-triet-ly-s-u-m-o-vanlangbooks-p273353526.html?spid=273353527"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Endoart Action Blue",
    "q": "endoart action blue",
-   "tiki": [
-    {
-     "n": "Blue Period 7",
-     "p": 424800,
-     "u": "https://tiki.vn/blue-period-7-p263084744.html?spid=263084745"
-    },
-    {
-     "n": "Blue Period 2",
-     "p": 561600,
-     "u": "https://tiki.vn/blue-period-2-p270797329.html?spid=270797330"
-    },
-    {
-     "n": "Blue Period 4",
-     "p": 456000,
-     "u": "https://tiki.vn/blue-period-4-p270797331.html?spid=270797332"
-    },
-    {
-     "n": "Sách ngoại văn: ORUTO―ボルト― 4 ―TWO BLUE VORTEX― - Boruto - Two Blue Voltex 4",
-     "p": 176000,
-     "u": "https://tiki.vn/sach-ngoai-van-oruto-4-two-blue-vortex-boruto-two-blue-voltex-4-p278062891.html?spid=278062892"
-    },
-    {
-     "n": "Blue Period 13 (Japanese Edition)",
-     "p": 264600,
-     "u": "https://tiki.vn/blue-period-13-japanese-edition-p252436177.html?spid=252436178"
-    },
-    {
-     "n": "Blue Period 12 (English Edition)",
-     "p": 439200,
-     "u": "https://tiki.vn/blue-period-12-english-edition-p270845620.html?spid=270845621"
-    },
-    {
-     "n": "Blue Lock 25 (Japanese Edition)",
-     "p": 182500,
-     "u": "https://tiki.vn/blue-lock-25-japanese-edition-p271542221.html?spid=271542222"
-    },
-    {
-     "n": "ブルーロック31 - Blue Lock 31",
-     "p": 193300,
-     "u": "https://tiki.vn/31-blue-lock-31-p276657124.html?spid=276657125"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "VDW.ROTATE",
    "q": "vdw rotate",
-   "tiki": [
-    {
-     "n": "Bao da cho iPad Air 11″ M3/M2 Zaki SlimFit Clear Rotate 360 - Hàng Chính Hãng",
-     "p": 390000,
-     "u": "https://tiki.vn/bao-da-cho-ipad-air-11-m3-m2-zaki-slimfit-clear-rotate-360-hang-chinh-hang-p279293868.html?spid=279293870"
-    },
-    {
-     "n": "KEYBOARD T-WOLF T70 (White/97 key/RED Switch/RGB LED/Bluetooth-Wireless-TypeC USB/Rotate Button/870g/2000mA/1.5m) - Hàng chính hãng",
-     "p": 1159000,
-     "u": "https://tiki.vn/keyboard-t-wolf-t70-white-97-key-red-switch-rgb-led-bluetooth-wireless-typec-usb-rotate-button-870g-2000ma-1-5m-hang-chinh-hang-p278679095.html?spid=278679099"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Mtwo",
    "q": "trâm mtwo",
-   "tiki": [
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p191808581.html?spid=199228503"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361753.html?spid=274805114"
-    },
-    {
-     "n": "Sách Trâm - Chim Liền Cánh",
-     "p": 133000,
-     "u": "https://tiki.vn/sach-tram-chim-lien-canh-p552179.html?spid=252713744"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361608.html?spid=279786722"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p193003878.html?spid=279785743"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p137406905.html?spid=199228518"
-    },
-    {
-     "n": "Sách Nhật ký Đặng Thùy Trâm",
-     "p": 82500,
-     "u": "https://tiki.vn/sach-nhat-ky-dang-thuy-tram-p187843291.html?spid=187843293"
-    },
-    {
-     "n": "(Ấn bản đặc biệt kỷ niệm 20 năm Nhã Nam) Nhật Ký Đặng Thuỳ Trâm - Đặng Thuỳ Trâm – Nhã Nam",
-     "p": 285000,
-     "u": "https://tiki.vn/an-ban-dac-biet-ky-niem-20-nam-nha-nam-nhat-ky-dang-thuy-tram-dang-thuy-tram-nha-nam-p278740211.html?spid=278740212"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "E-Flex",
    "q": "e-flex sifary",
-   "tiki": [
-    {
-     "n": "Sách ngoại văn: Flex Your Feelings",
-     "p": 415300,
-     "u": "https://tiki.vn/sach-ngoai-van-flex-your-feelings-p279042607.html?spid=279042608"
-    },
-    {
-     "n": "Vỏ máy tính laptop - Mặt B vỏ laptop latitude E5420, E5430, E5440, E5450, E5470, E5480- Viền màn hình Latitude E5420, E5430, E5440, E5450, E5470, E5480  - Hàng chính hãng",
-     "p": 305000,
-     "u": "https://tiki.vn/vo-may-tinh-laptop-mat-b-vo-laptop-latitude-e5420-e5430-e5440-e5450-e5470-e5480-vien-man-hinh-latitude-e5420-e5430-e5440-e5450-e5470-e5480-hang-chinh-hang-p275967734.html?spid=275967746"
-    },
-    {
-     "n": "Dấu nhảy tự động Deli E7506 / E7507 / E7508 / E7509 / E7510",
-     "p": 325000,
-     "u": "https://tiki.vn/dau-nhay-tu-dong-deli-e7506-e7507-e7508-e7509-e7510-p147715226.html?spid=201111218"
-    },
-    {
-     "n": "Sạc dành cho Laptop Dell Latitude E6400 E6420 E6430 E6500 E6520 E6530 E6450 hàng nhập khẩu.",
-     "p": 255000,
-     "u": "https://tiki.vn/sac-danh-cho-laptop-dell-latitude-e6420-hang-nhap-khau-p275457585.html?spid=275457586"
-    },
-    {
-     "n": "Đệm Lót Hỗ Trợ Flex Tổ Ong Flex 3D Ghế Lót Ngồi Đệm Chỉnh Hình Chống Trơn Trượt Mềm Massage Ghế Văn Phòng.",
-     "p": 109000,
-     "u": "https://tiki.vn/dem-lot-ho-tro-flex-to-ong-flex-3d-ghe-lot-ngoi-dem-chinh-hinh-chong-tron-truot-mem-massage-ghe-van-phong-p205018280.html?spid=278855024"
-    },
-    {
-     "n": "Bàn Phím dùng cho laptop Dell Latitude E5420 E5430 E6220 E6230 E6320 E6330 E6420 E6430 E6440 XT3 - Hàng Nhập Khẩu New Seal",
-     "p": 434700,
-     "u": "https://tiki.vn/ban-phim-dung-cho-laptop-dell-latitude-e5420-e5430-e6220-e6230-e6320-e6330-e6420-e6430-e6440-xt3-hang-chinh-hang-mikey1971-p200028497.html?spid=200028498"
-    },
-    {
-     "n": "Miếng dán Touchpad dành cho Latitude E6430 - E6420 - E6230 - E6330 - E5430 - E5520 - Hàng chính hãng",
-     "p": 95000,
-     "u": "https://tiki.vn/mieng-dan-touchpad-danh-cho-latitude-e6430-e6420-e6230-e6330-e5430-e5520-hang-chinh-hang-p275959428.html?spid=275959429"
-    },
-    {
-     "n": "Ổ Cứng Di Động Toshiba Canvio Flex Hàng Chính Hãng",
-     "p": 3313787,
-     "u": "https://tiki.vn/o-cung-di-dong-toshiba-canvio-flex-hang-chinh-hang-p190864276.html?spid=190864278"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "M3 UDG",
    "q": "trâm m3 udg",
-   "tiki": [
-    {
-     "n": "Combo 2 cuốn sách: Trâm - chim liền cành (tập 4)   + Thăng khúc (tập 3 Mùa Xương)",
-     "p": 285000,
-     "u": "https://tiki.vn/combo-2-cuon-sach-tram-chim-lien-canh-tap-4-thang-khuc-tap-3-mua-xuong-p77942883.html?spid=262387800"
-    },
-    {
-     "n": "[Tác giả đạt giải Nobel văn chương 2008] (Tủ sách hợp tác với nhà toán học Ngô Bảo Châu và nhà văn Phan Viêt) [In lần thứ 3 năm 2023] CÁNH CỬA MỞ RỘNG - LŨ MỤC ĐỒNG – J.M.G LE CLE'ZIO - Nxb Trẻ – bìa mềm",
-     "p": 149000,
-     "u": "https://tiki.vn/tac-gia-dat-giai-nobel-van-chuong-2008-tu-sach-hop-tac-voi-nha-toan-hoc-ngo-bao-chau-va-nha-van-phan-viet-in-lan-thu-3-nam-2023-canh-cua-mo-rong-lu-muc-dong-j-m-g-le-cle-zio-nxb-tre-bia-mem-p253576336.html?spid=262903512"
-    },
-    {
-     "n": "bìa cứng-LỊCH SỬ VĂN HỌC THẾ GIỚI (tập 3) - bìa cứng - TRUNG TÂM NGHIÊN CỨU QUỐC HỌC - VIỆN HÀN LÂM KHOA HỌC LIÊN XÔ - VIỆN VĂN HỌC THẾ GIỚI A.M GORKY",
-     "p": 250000,
-     "u": "https://tiki.vn/bia-cung-lich-su-van-hoc-the-gioi-tap-3-bia-cung-trung-tam-nghien-cuu-quoc-hoc-vien-han-lam-khoa-hoc-lien-xo-vien-van-hoc-the-gioi-a-m-gorky-p278638449.html?spid=278638450"
-    },
-    {
-     "n": "Phin lọc độc, phin lọc hữu cơ 3M 6001, 3M 6003 ,3M 6004, 3M 6006 và 3M 6007 dành cho mặt nạ 3M",
-     "p": 360000,
-     "u": "https://tiki.vn/phin-loc-doc-phin-loc-huu-co-3m-6001-3m-6003-3m-6004-3m-6006-va-3m-6007-danh-cho-mat-na-3m-p278068447.html?spid=278068449"
-    },
-    {
-     "n": "Chai xịt chống chuột, đuổi chuột chuyên dụng 3M 3M-RRC tặng kèm 1 lá thơm mùi ngẫu nhiên",
-     "p": 375000,
-     "u": "https://tiki.vn/chai-xit-chong-chuot-duoi-chuot-chuyen-dung-3m-3m-rrc-tang-kem-1-la-thom-mui-ngau-nhien-p63818025.html?spid=102740321"
-    },
-    {
-     "n": "Bộ 3 mũi taro tay Volkel M 3 - M 12  loại thẳng",
-     "p": 255200,
-     "u": "https://tiki.vn/bo-3-mui-taro-tay-volkel-m-3-m-12-loai-thang-p235735191.html?spid=235735193"
-    },
-    {
-     "n": "Găng Tay Chống Cắt Cấp Độ 3 3M (Size M) - Xám",
-     "p": 145000,
-     "u": "https://tiki.vn/gang-tay-chong-cat-cap-do-3-3m-size-m-xam-p789437.html?spid=10814695"
-    },
-    {
-     "n": "Mũi taro thẳng Volkel M3 - M16",
-     "p": 107800,
-     "u": "https://tiki.vn/mui-taro-thang-volkel-m3-m16-p225243474.html?spid=225243476"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "ProTaper Gold",
    "q": "protaper gold",
-   "tiki": [
-    {
-     "n": "Dona Gold",
-     "p": 990000,
-     "u": "https://tiki.vn/dona-gold-p111823653.html?spid=111823654"
-    },
-    {
-     "n": "Dirty Gold",
-     "p": 391200,
-     "u": "https://tiki.vn/dirty-gold-p274675057.html?spid=274675059"
-    },
-    {
-     "n": "vải TR GOLD- 0302",
-     "p": 189000,
-     "u": "https://tiki.vn/vai-tr-gold-0302-p271495065.html?spid=271495071"
-    },
-    {
-     "n": "Lô giấy vệ sinh_Bronzed Gold_Moen_ACC1705BZG , màu Bronzed Gold",
-     "p": 1590000,
-     "u": "https://tiki.vn/lo-giay-ve-sinh_bronzed-gold_moen_acc1705bzg-mau-bronzed-gold-p278844817.html?spid=278844818"
-    },
-    {
-     "n": "Claude Claude Going For Gold",
-     "p": 139000,
-     "u": "https://tiki.vn/claude-claude-going-for-gold-p275961161.html?spid=275961162"
-    },
-    {
-     "n": "Nệm foam Đông Á Gold",
-     "p": 4420000,
-     "u": "https://tiki.vn/nem-foam-dong-a-gold-p261944715.html?spid=261944717"
-    },
-    {
-     "n": "Gold Stars Wipe-Clean Reading",
-     "p": 55500,
-     "u": "https://tiki.vn/gold-stars-wipe-clean-reading-p271296030.html?spid=271296031"
-    },
-    {
-     "n": "Red & Gold Gift Wrapping Papers",
-     "p": 195500,
-     "u": "https://tiki.vn/red-gold-gift-wrapping-papers-p272910816.html?spid=272910817"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "ProTaper Universal",
    "q": "protaper universal",
-   "tiki": [
-    {
-     "n": "A Universal History of Iniquity",
-     "p": 359000,
-     "u": "https://tiki.vn/a-universal-history-of-iniquity-p279634803.html?spid=279634804"
-    },
-    {
-     "n": "Universal Principles Of Interior Design",
-     "p": 980000,
-     "u": "https://tiki.vn/universal-principles-of-interior-design-p276641522.html?spid=276641523"
-    },
-    {
-     "n": "Hũ Đựng Thực Phẩm Tupperware Universal",
-     "p": 409000,
-     "u": "https://tiki.vn/hu-dung-thuc-pham-tupperware-universal-p279380910.html?spid=279380914"
-    },
-    {
-     "n": "Universal Methods Of Design Expanded And Revised",
-     "p": 910000,
-     "u": "https://tiki.vn/universal-methods-of-design-expanded-and-revised-p276637755.html?spid=276637756"
-    },
-    {
-     "n": "Bộ bài tarot cơ bản Universal Tarot - TR48 Universal Tarot",
-     "p": 69000,
-     "u": "https://tiki.vn/bo-bai-tarot-co-ban-universal-tarot-p263388070.html?spid=263388074"
-    },
-    {
-     "n": "Nước giặt Passion Gold Universal - chai 4 LÍT",
-     "p": 325000,
-     "u": "https://tiki.vn/nuoc-giat-passion-gold-universal-chai-4-lit-p274970810.html?spid=274970811"
-    },
-    {
-     "n": "Kệ góc HANSGROHE Logis Universal 41710 - Hàng chính hãng",
-     "p": 1470000,
-     "u": "https://tiki.vn/ke-goc-hansgrohe-logis-universal-41710-hang-chinh-hang-p273691018.html?spid=273691019"
-    },
-    {
-     "n": "Vòng treo khăn HANSGROHE Logis Universal 41724 - Hàng chính hãng",
-     "p": 1170000,
-     "u": "https://tiki.vn/vong-treo-khan-hansgrohe-logis-universal-41724-hang-chinh-hang-p273691690.html?spid=273691691"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "ProTaper Next",
    "q": "protaper next",
-   "tiki": [
-    {
-     "n": "Next Move 1 Wb",
-     "p": 342100,
-     "u": "https://tiki.vn/next-move-1-wb-p65589916.html?spid=65589917"
-    },
-    {
-     "n": "Next Move Starter Workbook",
-     "p": 305000,
-     "u": "https://tiki.vn/next-move-starter-workbook-p170828256.html?spid=170828257"
-    },
-    {
-     "n": "Next Move Workbook Level 4",
-     "p": 342100,
-     "u": "https://tiki.vn/next-move-workbook-level-4-p192908910.html?spid=192908911"
-    },
-    {
-     "n": "What Happens Next? - Ines The Princess",
-     "p": 249000,
-     "u": "https://tiki.vn/what-happens-next-ines-the-princess-p274118651.html?spid=274118652"
-    },
-    {
-     "n": "Next Move Starter SB + ebook Pk",
-     "p": 326300,
-     "u": "https://tiki.vn/next-move-starter-sb-ebook-pk-p58711436.html?spid=58711437"
-    },
-    {
-     "n": "Sách Next Move 6: Workbook - Paperback",
-     "p": 342100,
-     "u": "https://tiki.vn/sach-next-move-6-workbook-paperback-p512870.html?spid=22854795"
-    },
-    {
-     "n": "Sách Next Move 2: Workbook - Paperback",
-     "p": 342100,
-     "u": "https://tiki.vn/sach-next-move-2-workbook-paperback-p512911.html?spid=25202713"
-    },
-    {
-     "n": "Next Move 3 Student's Book Pack",
-     "p": 244000,
-     "u": "https://tiki.vn/next-move-3-student-s-book-pack-p170828224.html?spid=170828225"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Unitaper · Uni-Flex",
    "q": "unitaper",
-   "tiki": [],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "MTF · TG6",
    "q": "trâm tg6",
-   "tiki": [
-    {
-     "n": "Trạm Đọc | Điệp Viên Hoàn Hảo X6 (Bìa Mềm)",
-     "p": 178000,
-     "u": "https://tiki.vn/tram-doc-diep-vien-hoan-hao-x6-bia-mem-p273471105.html?spid=277119732"
-    },
-    {
-     "n": "COMBO MỘT NGƯỜI VIỆT TRẦM LẶNG + ĐIỆP VIÊN HOÀN HẢO X6",
-     "p": 256000,
-     "u": "https://tiki.vn/combo-mot-nguoi-viet-tram-lang-diep-vien-hoan-hao-x6-p203401910.html?spid=277912178"
-    },
-    {
-     "n": "Combo Một Người Việt Trầm Lặng + Điệp Viên Hoàn Hảo X6 - Phạm Xuân Ẩn (Bộ 2 Cuốn)",
-     "p": 280000,
-     "u": "https://tiki.vn/combo-mot-nguoi-viet-tram-lang-diep-vien-hoan-hao-x6-pham-xuan-an-bo-2-cuon-p222662808.html?spid=277811302"
-    },
-    {
-     "n": "Combo Một Người Việt Trầm Lặng + Điệp Viên Hoàn Hảo X6 - Phạm Xuân Ẩn (Bộ 2 Cuốn)",
-     "p": 270000,
-     "u": "https://tiki.vn/combo-mot-nguoi-viet-tram-lang-diep-vien-hoan-hao-x6-pham-xuan-an-bo-2-cuon-p222662796.html?spid=273509325"
-    },
-    {
-     "n": "Combo Một Người Việt Trầm Lặng + Điệp Viên Hoàn Hảo X6 - Phạm Xuân Ẩn (Bộ 2 Cuốn)",
-     "p": 270000,
-     "u": "https://tiki.vn/combo-mot-nguoi-viet-tram-lang-diep-vien-hoan-hao-x6-pham-xuan-an-bo-2-cuon-p222662786.html?spid=273509326"
-    },
-    {
-     "n": "Combo Một Người Việt Trầm Lặng + Điệp Viên Hoàn Hảo X6 - Phạm Xuân Ẩn (Bộ 2 Cuốn)",
-     "p": 270000,
-     "u": "https://tiki.vn/combo-mot-nguoi-viet-tram-lang-diep-vien-hoan-hao-x6-pham-xuan-an-bo-2-cuon-p182308556.html?spid=273509319"
-    },
-    {
-     "n": "Combo 3 cuốn sách:  Chân Trần Chí Thép +Điệp Viên Hoàn Hảo X6 + Một Người Việt Trầm Lặng",
-     "p": 438000,
-     "u": "https://tiki.vn/combo-3-cuon-sach-chan-tran-chi-thep-diep-vien-hoan-hao-x6-mot-nguoi-viet-tram-lang-p224038763.html?spid=277811322"
-    },
-    {
-     "n": "Combo 3 cuốn sách:  Chân Trần Chí Thép +Điệp Viên Hoàn Hảo X6 + Một Người Việt Trầm Lặng",
-     "p": 438000,
-     "u": "https://tiki.vn/combo-3-cuon-sach-chan-tran-chi-thep-diep-vien-hoan-hao-x6-mot-nguoi-viet-tram-lang-p224044642.html?spid=277811317"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Endostar E3 Azure",
    "q": "endostar e3",
-   "tiki": [
-    {
-     "n": "Sách ngoại văn: 不滅のあなたへ 3 - Fumetsu No Anata E - To Your Eternity",
-     "p": 193000,
-     "u": "https://tiki.vn/sach-ngoai-van-3-fumetsu-no-anata-e-to-your-eternity-p279027051.html?spid=279027052"
-    },
-    {
-     "n": "Star Wars: The High Republic Vol. 3: Jedi's End",
-     "p": 480000,
-     "u": "https://tiki.vn/star-wars-the-high-republic-vol-3-jedi-s-end-p215293754.html?spid=215293755"
-    },
-    {
-     "n": "Sách ngoại văn: Uma Musume Pretty Derby: Star Blossom 3 (Japanese Edition)",
-     "p": 237600,
-     "u": "https://tiki.vn/sach-ngoai-van-uma-musume-pretty-derby-star-blossom-3-japanese-edition-p279038332.html?spid=279038333"
-    },
-    {
-     "n": "Sách ngoại văn: ウマ娘 プリティーダービー スターブロッサム 3 - Uma Musume Pretty Derby: Star Blossom 4",
-     "p": 226800,
-     "u": "https://tiki.vn/sach-ngoai-van-3-uma-musume-pretty-derby-star-blossom-4-p278051463.html?spid=278051464"
-    },
-    {
-     "n": "Disney Chills Book 3: Second Star To The Fright",
-     "p": 144000,
-     "u": "https://tiki.vn/product-p118522615.html?spid=118522616"
-    },
-    {
-     "n": "Sách ngoại văn: 変な絵 - Henna E 2 (Comic)",
-     "p": 225400,
-     "u": "https://tiki.vn/sach-ngoai-van-henna-e-2-comic-p279038879.html?spid=279038880"
-    },
-    {
-     "n": "Sách ngoại văn: Henna E 1 (Japanese Edition)",
-     "p": 211600,
-     "u": "https://tiki.vn/sach-ngoai-van-henna-e-1-japanese-edition-p279038745.html?spid=279038746"
-    },
-    {
-     "n": "THE LOVE SONGS OF W.E.B. DU BOIS",
-     "p": 349000,
-     "u": "https://tiki.vn/the-love-songs-of-w-e-b-du-bois-p277539613.html?spid=277539614"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "KP files",
    "q": "trâm kp file",
-   "tiki": [
-    {
-     "n": "File 40 Lá Deli 5240",
-     "p": 77400,
-     "u": "https://tiki.vn/file-40-la-deli-5240-p48011483.html?spid=48011484"
-    },
-    {
-     "n": "Kệ File Hồ Sơ 1 Ngăn",
-     "p": 20000,
-     "u": "https://tiki.vn/ke-file-ho-so-1-ngan-p80960446.html?spid=103630586"
-    },
-    {
-     "n": "Bìa File MGL - 2500 Two-Color",
-     "p": 43100,
-     "u": "https://tiki.vn/bia-file-mgl-2500-two-color-p33455032.html?spid=33455033"
-    },
-    {
-     "n": "File Tài Liệu File Lá Học Sinh Deli Đa Năng A4 Bìa Kẹp Lá Tệp Đựng Tài Liệu Đựng File Siêu Âm 20 30 40 Lá Màu Pastel",
-     "p": 61000,
-     "u": "https://tiki.vn/file-tai-lieu-file-la-hoc-sinh-deli-da-nang-a4-bia-kep-la-tep-dung-tai-lieu-dung-file-sieu-am-20-30-40-la-mau-pastel-p274947814.html?spid=274947816"
-    },
-    {
-     "n": "File lá file đựng tài liệu A4 30/40/60 lá Deli - Tệp đựng tài liệu học sinh Bìa file lưu trữ nhiều ngăn có thể mở rộng",
-     "p": 87000,
-     "u": "https://tiki.vn/file-la-file-dung-tai-lieu-a4-30-40-60-la-deli-tep-dung-tai-lieu-hoc-sinh-bia-file-luu-tru-nhieu-ngan-co-the-mo-rong-p274947628.html?spid=274947632"
-    },
-    {
-     "n": "File Hồ Sơ 20 Lá  5220 Deli",
-     "p": 40000,
-     "u": "https://tiki.vn/file-ho-so-20-la-5220-deli-p465965.html?spid=2768699"
-    },
-    {
-     "n": "Guangbo - Bìa File 20 Lá Màu A9052",
-     "p": 60000,
-     "u": "https://tiki.vn/guangbo-bia-file-20-la-mau-a9052-p279064509.html?spid=279064510"
-    },
-    {
-     "n": "File Mặt Cười A4 A9034 - Màu Vàng",
-     "p": 42300,
-     "u": "https://tiki.vn/file-mat-cuoi-a4-a9034-mau-vang-p51991614.html?spid=51991615"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "V-Files",
    "q": "v-files linsky",
-   "tiki": [
-    {
-     "n": "Sách ngoại văn: The Ericka Blackwood Files - Hacker",
-     "p": 276800,
-     "u": "https://tiki.vn/sach-ngoai-van-the-ericka-blackwood-files-hacker-p279033070.html?spid=279033071"
-    },
-    {
-     "n": "Shumatsu No Valkyrie Kitan 1 - The Jack The Ripper Case Files 1",
-     "p": 248400,
-     "u": "https://tiki.vn/shumatsu-no-valkyrie-kitan-1-the-jack-the-ripper-case-files-1-p263082564.html?spid=263082565"
-    },
-    {
-     "n": "Sách - Freeze Frame (The Enzo Files) by Peter May | English Mystery Thriller - Sách ngoại văn",
-     "p": 280000,
-     "u": "https://tiki.vn/sach-freeze-frame-the-enzo-files-by-peter-may-english-mystery-thriller-sach-ngoai-van-p278995294.html?spid=278995295"
-    },
-    {
-     "n": "The Book Of V.",
-     "p": 376800,
-     "u": "https://tiki.vn/the-book-of-v-p102758273.html?spid=102758274"
-    },
-    {
-     "n": "Sách ngoại văn: Fate/Grand Order Material V",
-     "p": 484900,
-     "u": "https://tiki.vn/sach-ngoai-van-fate-grand-order-material-v-p279033362.html?spid=279033363"
-    },
-    {
-     "n": "Granblue Fantasy Graphic Archive V Extra Work (Japanese Edition)",
-     "p": 1096200,
-     "u": "https://tiki.vn/granblue-fantasy-graphic-archive-v-extra-work-japanese-edition-p252557911.html?spid=252557912"
-    },
-    {
-     "n": "Cool Project Files",
-     "p": 210000,
-     "u": "https://tiki.vn/cool-project-files-p198562378.html?spid=198562379"
-    },
-    {
-     "n": "Sách ngoại văn: The Happiness Files",
-     "p": 744400,
-     "u": "https://tiki.vn/sach-ngoai-van-the-happiness-files-p279733098.html?spid=279733099"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "One G · One Flare · 2Shape",
    "q": "2shape micro mega",
-   "tiki": [
-    {
-     "n": "MICRO KARAOKE BLUETOOTH KHÔNG DÂY SD-08S – TÍCH HỢP 2 LOA, HỖ TRỢ THU ÂM, HÁT KARAOKE VÀ GIẢI TRÍ. HÀNG NHẬP KHẨU",
-     "p": 388888,
-     "u": "https://tiki.vn/micro-karaoke-bluetooth-khong-day-sd-08-tich-hop-2-loa-ho-tro-thu-am-hat-karaoke-va-giai-tri-p279813891.html?spid=279813892"
-    },
-    {
-     "n": "Giúp Em Tập Làm Văn 2 (MEGA)",
-     "p": 68000,
-     "u": "https://tiki.vn/giup-em-tap-lam-van-2-mega-p276077801.html?spid=276077805"
-    },
-    {
-     "n": "Play Smart Color & Shape Picture Puzzlers 2+",
-     "p": 168000,
-     "u": "https://tiki.vn/play-smart-color-shape-picture-puzzlers-2-p252580151.html?spid=252580152"
-    },
-    {
-     "n": "Hộp túi đựng 2 micro không dây, micro đa năng cho loa kéo, micro karaoke gia đình, bóp đựng micro, túi đựng micro",
-     "p": 140000,
-     "u": "https://tiki.vn/hop-tui-dung-2-micro-khong-day-micro-da-nang-cho-loa-keo-micro-karaoke-gia-dinh-bop-dung-micro-tui-dung-micro-p107247345.html?spid=107247354"
-    },
-    {
-     "n": "đầu tăm nước 2 chiều h2ofloss u shape",
-     "p": 33000,
-     "u": "https://tiki.vn/dau-tam-nuoc-2-chieu-h2ofloss-u-shape-p279274881.html?spid=279274882"
-    },
-    {
-     "n": "Sách Play Smart Color & Shape Picture Puzzlers 2+",
-     "p": 84000,
-     "u": "https://tiki.vn/sach-play-smart-color-shape-picture-puzzlers-2-p274952025.html?spid=274952030"
-    },
-    {
-     "n": "Đề Ôn Luyện Và Tự Kiểm Tra Toán Lớp 2 - Tập 2 (MEGA)",
-     "p": 39000,
-     "u": "https://tiki.vn/de-on-luyen-va-tu-kiem-tra-toan-lop-2-tap-2-_mega-p272643102.html?spid=272643103"
-    },
-    {
-     "n": "Shape It! Level 2 Student's Book With Practice Extra",
-     "p": 628300,
-     "u": "https://tiki.vn/shape-it-level-2-student-s-book-with-practice-extra-p116567237.html?spid=116567238"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "RCS Ramo",
    "q": "trâm rcs ramo",
-   "tiki": [
-    {
-     "n": "Đặng Thùy Trâm Và Cuốn Nhật Ký Thứ Ba (Tác giả: Đặng Kim Trâm)",
-     "p": 165000,
-     "u": "https://tiki.vn/dang-thuy-tram-va-cuon-nhat-ky-thu-ba-tac-gia-dang-kim-tram-p278979379.html?spid=278979380"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361753.html?spid=274805114"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p191808581.html?spid=199228503"
-    },
-    {
-     "n": "Sách Trâm - Chim Liền Cánh",
-     "p": 133000,
-     "u": "https://tiki.vn/sach-tram-chim-lien-canh-p552179.html?spid=252713744"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361608.html?spid=279786722"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p193003878.html?spid=279785743"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p137406905.html?spid=199228518"
-    },
-    {
-     "n": "Sách - Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/sach-nhat-ky-dang-thuy-tram-p203841126.html?spid=274805108"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "HyFlex EDM",
    "q": "hyflex edm",
-   "tiki": [],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "HyFlex CM",
    "q": "hyflex cm",
-   "tiki": [
-    {
-     "n": "Sách 1cm Giữa Anh Và Em",
-     "p": 140800,
-     "u": "https://tiki.vn/sach-1cm-giua-anh-va-em-p58145328.html?spid=58145330"
-    },
-    {
-     "n": "1cm giữa anh và em - Bản Quyền",
-     "p": 158000,
-     "u": "https://tiki.vn/1cm-giua-anh-va-em-ba-n-quye-n-p253305013.html?spid=254116137"
-    },
-    {
-     "n": "Sách - 1cm giữa anh và em (Nhã Nam HCM)",
-     "p": 160000,
-     "u": "https://tiki.vn/sach-1cm-giua-anh-va-em-nha-nam-hcm-p276659788.html?spid=276926352"
-    },
-    {
-     "n": "Sách 1cm giữa anh và em - Nhã Nam - BẢN QUYỀN",
-     "p": 160000,
-     "u": "https://tiki.vn/sach-1cm-giua-anh-va-em-nha-nam-ban-quyen-p248767679.html?spid=276926207"
-    },
-    {
-     "n": "Sách Không Gia Đình (Bìa Mềm, Khổ 16x24cm)",
-     "p": 160250,
-     "u": "https://tiki.vn/sach-khong-gia-dinh-bia-mem-kho-16x24cm-p4790475.html?spid=111679162"
-    },
-    {
-     "n": "Truyện cổ Grimm (Bìa mềm, khổ 13.5 x 20.5 cm)",
-     "p": 171000,
-     "u": "https://tiki.vn/truyen-co-grimm-bia-mem-kho-13-5-x-20-5-cm-p275511555.html?spid=275511556"
-    },
-    {
-     "n": "Nghìn lẻ một đêm - Những truyện hay chọn lọc (Bìa mềm, khổ 13.5 x 20.5 cm)",
-     "p": 95000,
-     "u": "https://tiki.vn/nghin-le-mot-dem-nhung-truyen-hay-chon-loc-bia-mem-kho-13-5-x-20-5-cm-p275527947.html?spid=275527948"
-    },
-    {
-     "n": "Sách Ta Chỉ Gặp Nhau Vào Ban Đêm (Tặng Kèm 03 postcard (10x15 cm) + 01 bookmark)",
-     "p": 92880,
-     "u": "https://tiki.vn/sach-ta-chi-gap-nhau-vao-ban-dem-tang-kem-03-postcard-10x15-cm-01-bookmark-p179735870.html?spid=179735871"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "Neoniti GPS · C1",
    "q": "neoniti c1",
-   "tiki": [
-    {
-     "n": "Destination C1&C2 - Grammar And Vocabulary with Answer Key - MC",
-     "p": 219000,
-     "u": "https://tiki.vn/destination-c1-c2-grammar-and-vocabulary-with-answer-key-mc-p257901322.html?spid=262745200"
-    },
-    {
-     "n": "Trọn Bộ Giáo Trình Destination Grammar & Vocabulary B1, B2, C1&C2 (Kèm Đáp Án)",
-     "p": 408680,
-     "u": "https://tiki.vn/tro-n-bo-gia-o-tri-nh-destination-grammar-vocabulary-b1-b2-c1-c2-ke-m-da-p-a-n-p253621800.html?spid=274587759"
-    },
-    {
-     "n": "Trọn Bộ Giáo Trình Destination Grammar & Vocabulary B1, B2, C1&C2 (Kèm Đáp Án)",
-     "p": 615000,
-     "u": "https://tiki.vn/tro-n-bo-gia-o-tri-nh-destination-grammar-vocabulary-b1-b2-c1-c2-ke-m-da-p-a-n-p253365432.html?spid=253365433"
-    },
-    {
-     "n": "Trọn Bộ Giáo Trình Destination Grammar & Vocabulary B1, B2, C1&C2 (Kèm Đáp Án) Lẻ/combo",
-     "p": 168300,
-     "u": "https://tiki.vn/tro-n-bo-gia-o-tri-nh-destination-grammar-vocabulary-b1-b2-c1-c2-ke-m-da-p-a-n-le-combo-p253365659.html?spid=275514870"
-    },
-    {
-     "n": "Trọn Bộ Giáo Trình Destination Grammar & Vocabulary B1, B2, C1&C2 (Kèm Đáp Án) Lẻ/combo - Bản Quyền",
-     "p": 198000,
-     "u": "https://tiki.vn/tro-n-bo-gia-o-tri-nh-destination-grammar-vocabulary-b1-b2-c1-c2-ke-m-da-p-a-n-le-combo-ban-quyen-p253068860.html?spid=253068864"
-    },
-    {
-     "n": "Sách The Grammar Files C1 Advanced (Không CD)",
-     "p": 60000,
-     "u": "https://tiki.vn/sach-the-grammar-files-c1-advanced-khong-cd-p430851.html?spid=135640"
-    },
-    {
-     "n": "Sách The Vocabulary Files C1 Advanced (Không CD)",
-     "p": 60000,
-     "u": "https://tiki.vn/sach-the-vocabulary-files-c1-advanced-khong-cd-p430853.html?spid=135642"
-    },
-    {
-     "n": "Sách Collins Work On Your Grammar - Advanced C1",
-     "p": 110000,
-     "u": "https://tiki.vn/sach-collins-work-on-your-grammar-advanced-c1-p437422.html?spid=142866"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "XP-endo Shaper",
    "q": "xp-endo shaper",
-   "tiki": [
-    {
-     "n": "Quạt đứng Sharp PJ-CD404V-W - Hàng chính hãng",
-     "p": 2690000,
-     "u": "https://tiki.vn/quat-dung-sharp-pj-cd404v-w-hang-chinh-hang-p279241398.html?spid=279241400"
-    },
-    {
-     "n": "Quạt đứng Sharp PJ-CD433V-H - Hàng chính hãng",
-     "p": 2690000,
-     "u": "https://tiki.vn/quat-dung-sharp-pj-cd433v-h-hang-chinh-hang-p279241391.html?spid=279241393"
-    },
-    {
-     "n": "Quạt đứng Sharp PJ-CD227V-W - Hàng chính hãng",
-     "p": 1890000,
-     "u": "https://tiki.vn/quat-dung-sharp-pj-cd227v-w-hang-chinh-hang-p279241404.html?spid=279241406"
-    },
-    {
-     "n": "Quạt đứng Sharp PJ-CD114V-C - Hàng chính hãng",
-     "p": 2090000,
-     "u": "https://tiki.vn/quat-dung-sharp-pj-cd114v-c-hang-chinh-hang-p279238267.html?spid=279238269"
-    },
-    {
-     "n": "Quạt đứng Sharp PJ-CD603V-C - Hàng chính hãng",
-     "p": 1990000,
-     "u": "https://tiki.vn/quat-dung-sharp-pj-cd603v-c-hang-chinh-hang-p279241401.html?spid=279241403"
-    },
-    {
-     "n": "AH-XP18DSW- Máy lạnh Sharp Inverter 2 HP AH-XP18DSW - HÀNG CHÍNH HÃNG - GIAO HCM",
-     "p": 11289000,
-     "u": "https://tiki.vn/ah-xp18dsw-may-lanh-sharp-inverter-2-hp-ah-xp18dsw-hang-chinh-hang-giao-hcm-p279536929.html?spid=279536930"
-    },
-    {
-     "n": "AH-XP10DSW - Máy lạnh Sharp Inverter 1 HP AH-XP10DSW - HÀNG CHÍNH HÃNG - GIAO HCM",
-     "p": 6689000,
-     "u": "https://tiki.vn/ah-xp10dsw-may-lanh-sharp-inverter-1-hp-ah-xp10dsw-hang-chinh-hang-giao-hcm-p279534601.html?spid=279534602"
-    },
-    {
-     "n": "Spy X Family - Điệp Vụ Tô Màu - Family - Tatsuya Endo",
-     "p": 55000,
-     "u": "https://tiki.vn/spy-x-family-diep-vu-to-mau-family-tatsuya-endo-p279398991.html?spid=279398992"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "SlimShaper / BlueShaper",
    "q": "blueshaper zarc",
-   "tiki": [
-    {
-     "n": "Blue Ocean Strategy - Chiến Lược Đại Dương Xanh",
-     "p": 239000,
-     "u": "https://tiki.vn/blue-ocean-strategy-chien-luoc-dai-duong-xanh-p273381030.html?spid=274136912"
-    },
-    {
-     "n": "Sách Blue ocean strategy Chiến lược đại dương xanh",
-     "p": 229000,
-     "u": "https://tiki.vn/sach-blue-ocean-strategy-chien-luoc-dai-duong-xanh-p192378545.html?spid=193742884"
-    },
-    {
-     "n": "Blue Ocean Strategy - Chiến Lược Đại Dương Xanh (Bìa Cứng)",
-     "p": 239000,
-     "u": "https://tiki.vn/blue-ocean-strategy-chien-luoc-dai-duong-xanh-bia-cung-p205884147.html?spid=247960950"
-    },
-    {
-     "n": "Blue Ocean Strategy - Chiến Lược Đại Dương Xanh (Bìa Cứng)",
-     "p": 239000,
-     "u": "https://tiki.vn/blue-ocean-strategy-chien-luoc-dai-duong-xanh-bia-cung-p272135643.html?spid=272135644"
-    },
-    {
-     "n": "Sách The Sky Does Not Have To Be Blue (Tái Bản)",
-     "p": 40700,
-     "u": "https://tiki.vn/sach-the-sky-does-not-have-to-be-blue-tai-ban-p27634032.html?spid=27634033"
-    },
-    {
-     "n": "Blue Ocean Strategy - Chiến Lược Đại Dương Xanh (Bìa Cứng) (Tái Bản)",
-     "p": 203000,
-     "u": "https://tiki.vn/blue-ocean-strategy-chien-luoc-dai-duong-xanh-bia-cung-tai-ban-p242663606.html?spid=262036388"
-    },
-    {
-     "n": "Blue Ocean Strategy - Chiến Lược Đại Dương Xanh (Bìa Cứng) (Tái Bản)",
-     "p": 239000,
-     "u": "https://tiki.vn/blue-ocean-strategy-chien-luoc-dai-duong-xanh-bia-cung-tai-ban-p242663626.html?spid=274713210"
-    },
-    {
-     "n": "Blue Ocean Strategy - Chiến Lược Đại Dương Xanh (Bìa Cứng) (Tái Bản)",
-     "p": 239000,
-     "u": "https://tiki.vn/blue-ocean-strategy-chien-luoc-dai-duong-xanh-bia-cung-tai-ban-p242663628.html?spid=273431650"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   },
   {
    "name": "JIZAI",
    "q": "trâm jizai mani",
-   "tiki": [
-    {
-     "n": "Đặng Thùy Trâm Và Cuốn Nhật Ký Thứ Ba (Tác giả: Đặng Kim Trâm)",
-     "p": 165000,
-     "u": "https://tiki.vn/dang-thuy-tram-va-cuon-nhat-ky-thu-ba-tac-gia-dang-kim-tram-p278979379.html?spid=278979380"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361753.html?spid=274805114"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p191808581.html?spid=199228503"
-    },
-    {
-     "n": "Sách Trâm - Chim Liền Cánh",
-     "p": 133000,
-     "u": "https://tiki.vn/sach-tram-chim-lien-canh-p552179.html?spid=252713744"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p253361608.html?spid=279786722"
-    },
-    {
-     "n": "Nhật Ký Đặng Thùy Trâm",
-     "p": 110000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p193003878.html?spid=279785743"
-    },
-    {
-     "n": "Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/nhat-ky-dang-thuy-tram-p137406905.html?spid=199228518"
-    },
-    {
-     "n": "Sách - Nhật ký Đặng Thùy Trâm",
-     "p": 90000,
-     "u": "https://tiki.vn/sach-nhat-ky-dang-thuy-tram-p203841126.html?spid=274805108"
-    }
-   ],
-   "laz": [],
-   "shopee": [],
-   "web": [],
-   "lazErr": "\r\n<script>sessionStorage.x5referer = window.location.href;var url = window.locat"
+   "web": []
   }
  ],
  "stat": {
-  "ddg202": 47,
-  "tiki200": 43,
-  "laz200": 43,
-  "shopee200": 1,
-  "shopee403": 42
+  "ok": 36,
+  "bingErr": 14
  }
 }
