@@ -619,11 +619,13 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.ctx.spCapQuyen();
   env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
   const dry = env.call({ action: 'spDiag', key: KEY, op: 'week' });
-  check('S-31a dựng bản tin tuần (không gửi): tiêu đề, nhận định Claude, người nhận = Marketing + Admin', dry.ok && dry.week.ok && /Bản tin tuần/.test(dry.week.subject) && dry.week.dg.headline && dry.week.to.join() === 'Giang,Thuong', JSON.stringify(dry.week).slice(0, 300));
+  check('S-31a dựng báo cáo tuần (không gửi): tiêu đề, nhận định Claude, To Marketing VN · CC Nguyen Ha / Tuyen / Giang (v1.3)', dry.ok && dry.rpt.ok && /Báo cáo tuần/.test(dry.rpt.subject) && dry.rpt.dg.headline && dry.rpt.to.to.indexOf('Thuong') >= 0 && dry.rpt.to.cc.indexOf('Giang') >= 0 && (dry.rpt.to.cc.indexOf('Nguyen Ha') >= 0 || dry.rpt.to.miss.indexOf('Nguyen Ha') >= 0), JSON.stringify(dry.rpt).slice(0, 300));
+  const hh = env.call({ action: 'spDiag', key: KEY, op: 'week', html: '1' }).rpt.html;
+  check('S-31d cột lượt xem TB / bài đăng tuần này · 12 tháng (không còn "bài điển hình")', /LƯỢT XEM TB \/ BÀI ĐĂNG TUẦN NÀY/.test(hh) && /LƯỢT XEM TB \/ BÀI ĐĂNG 12 THÁNG/.test(hh) && !/ĐIỂN HÌNH/.test(hh), hh.length);
   const s1 = env.call({ action: 'spDiag', key: KEY, op: 'weeksend', to: 'Giang' });
   const R = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('_MAIL_RELAY');
   const rr = R ? R.data.slice(1).filter((r) => r && r[0]) : [];
-  check('S-31b gửi thử 1 người: email vào hàng chờ mmh.notify (@mani.inc), không gửi MailApp; RH_Notify kind week', s1.week.ok && rr.length === 1 && /mmh\.product@mani\.inc/.test(rr[0][8]) && !/thuong/.test(rr[0][8]) && rr[0][2] === 'social-week', JSON.stringify(rr.map((r) => r.slice(0, 10))));
+  check('S-31b gửi thử 1 người: email vào hàng chờ mmh.notify (@mani.inc), không gửi MailApp; RH_Notify kind week', s1.rpt.ok && rr.length === 1 && /mmh\.product@mani\.inc/.test(rr[0][8]) && !/thuong/.test(rr[0][8]) && rr[0][2] === 'social-week', JSON.stringify(rr.map((r) => r.slice(0, 10))));
   const tickNoMon = env.ctx.spWeeklyTick_();
   check('S-31c tự gửi chỉ thứ Hai từ 08:00, 1 lần / tuần', env.ctx.spDow_(env.ctx.spToday_()) === 1 ? true : tickNoMon === null);
 }

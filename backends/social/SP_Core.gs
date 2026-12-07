@@ -62,7 +62,7 @@
  */
 
 const SP = {
-  VERSION: '1.2 · 07/12/2026',
+  VERSION: '1.3 · 07/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -451,7 +451,7 @@ function spDiag_(p) {
   if (op === 'postai') { try { out.postai = spTaskPostAi_({ t: 'postAi', max: Number(p.n) || 200 }, Date.now() + 280000); } catch (e) { out.postai = { error: spMsg_(e) }; }
     if (SP_CHG_ > 0) spAfterChange_('postai'); }
   if (op === 'alerts') out.alerts = spAlertScan_({ dry: spS_(p.run) !== '1' });
-  if (op === 'week' || op === 'month') { const w = spWeeklySend_({ dry: true, kind: op }); out.rpt = { ok: w.ok, error: w.error, aiErr: w.aiErr, subject: w.subject, dg: w.dg, kb: w.html ? Math.round(w.html.length / 1024) : 0,
+  if (op === 'week' || op === 'month') { const w = spWeeklySend_({ dry: true, pdf: spS_(p.pdf) === '1', kind: op }); out.rpt = { ok: w.ok, error: w.error, aiErr: w.aiErr, subject: w.subject, dg: w.dg, kb: w.html ? Math.round(w.html.length / 1024) : 0, pdfKb: w.pdfKb, ads: w.data ? w.data.quang_cao.nhan_xet : null,
     to: (function () { const t = spRptTo_(); return { to: t.to.map(function (u) { return u.pic; }), cc: t.cc.map(function (u) { return u.pic; }), miss: t.miss }; })() }; if (spS_(p.html) === '1') out.rpt.html = w.html; if (spS_(p.data) === '1') out.rpt.data = w.data; }
   if (op === 'rptstate' || op === 'rptonce') { const P = spProps_();
     if (op === 'rptonce') {   // hẹn gửi 1 lần: at=yyyy-MM-dd HH:mm, kinds=week,month; hold=1 ⇒ không tự gửi báo cáo tuần hôm nay; clear=1 ⇒ huỷ hẹn
