@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: node tools/price/scan3.mjs
+      - run: node tools/price/scan4.mjs
       - name: Ghi kết quả lên nhánh (giá công khai)
         if: ${{ !cancelled() && github.ref_name != 'main' }}
         run: |
           git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
-          mkdir -p research/price && cp work/prices.json research/price/prices.json
+          mkdir -p research/price && cp work/prices.json research/price/pages.json
           git add research/price; git commit -m "Giá trâm NiTi: kết quả quét" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
