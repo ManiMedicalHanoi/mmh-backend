@@ -1,0 +1,346 @@
+      SỞ Y TẾ HÀ NỘI         CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                      Độc lập - Tự do - Hạnh phúc
+
+
+                               THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                  Số công bố: 240001867/PCBA-HN
+                  Ngày công bố: 29/08/2024
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501, Nhà 2, 67B Lương Thế Vinh, Phường Trung Văn,
+Quận Nam Từ Liêm, Thành phố Hà Nội
+3. Số văn bản của cơ sở: VOLK/TTC/VBCB Ngày: 26/08/2024
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Thấu kính quan sát dùng trong nhãn khoa
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Khám mắt trực tiếp; Khám mắt bằng sinh hiển vi khám
+mắt; Phẫu thuật nhãn khoa; Điều trị laser võng mạc người, sử dụng kính soi
+đáy mắt gián tiếp hai mắt.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485, DOC
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Volk Optical Inc.
+Địa chỉ chủ sở hữu: 7893 ENTERPRISE DR., Mentor, OH 44060, UNITED
+STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Phòng 501/505, tòa nhà Sông Đà Nhân Chính, 162A Nguyễn Tuân,
+Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội
+Điện thoại cố định: 0435572630 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                           BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                 TÊN CƠ SỞ CHỦ
+                                           ĐƠN                     TÊN CƠ SỞ SẢN
+                                                  CHỦNG LOẠI/ MÃ                 SỞ HỮU/ HÃNG,              TÊN CƠ SỞ BẢO
+ STT             TÊN TRANG THIẾT BỊ Y TẾ    VỊ                      XUẤT/ HÃNG,                                               ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                                    SẢN PHẨM                      NƯỚC CHỦ SỞ                   HÀNH
+                                           TÍNH                    NƯỚC SẢN XUẤT
+                                                                                      HỮU
+Thấu kính quan sát dùng trong nhãn khoa
+  1    Large Clear                         Cái        V14LC
+  2    15D Large Clear                     Cái        V15LC
+  3    20D Large Clear                     Cái        V20LC
+  4    20D Large Clear, Blue Ring          Cái      V20LC-BE
+  5    20D Large Clear, Gold Ring          Cái      V20LC-GD
+  6    20D Large Clear, Green Ring         Cái      V20LC-GN
+  7    20D Large Clear, Purple Ring        Cái      V20LC-PE
+  8    20D Large Clear, Red Ring           Cái      V20LC-RD
+  9    20D Large Clear, Silver Ring        Cái      V20LC-SR
+ 10 20D Large Clear, Custom Color          Cái      V20LC-CC
+ 11 25D Large Clear                        Cái        V25LC
+ 12 28D Large Clear                        Cái        V28LC
+ 13 28D Large Clear, Blue Ring             Cái      V28LC-BE
+ 14 28D Large Clear, Gold Ring             Cái      V28LC-GD
+ 15 28D Large Clear, Green Ring            Cái      V28LC-GN
+                                                                    Volk Optical Inc., Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+ 16 28D Large Clear, Purple Ring           Cái      V28LC-PE
+                                                                   7893 ENTERPRISE 7893 ENTERPRISE          Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+ 17 28D Large Clear, Red Ring              Cái      V28LC-RD
+                                                                    DR., Mentor, OH    DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+ 18 28D Large Clear, Silver Ring           Cái      V28LC-SR          USA 44060          USA 44060                               Xuân, Thành phố Hà Nội
+ 19 30D Large Clear                        Cái        V30LC
+ 20 30D Small Clear                        Cái        V30SC
+ 21 40D Large Clear                        Cái        V40LC
+ 22 Pan Retinal 2.2 Clear                  Cái         VPRC
+ 23 Pan Retinal 2.2 Clear, Blue Ring       Cái      VPRC-BE
+ 24 Pan Retinal 2.2 Clear, Gold Ring       Cái      VPRC-GD
+ 25 Pan Retinal 2.2 Clear, Green Ring      Cái      VPRC-GN
+ 26 Pan Retinal 2.2 Clear, Purple Ring     Cái       VPRC-PE
+ 27 Pan Retinal 2.2 Clear, Red Ring        Cái      VPRC-RD
+ 28 Pan Retinal 2.2 Clear, Silver Ring     Cái       VPRC-SR
+ 29 Macula Plus® 5.5                       Cái        VMP5.5
+ 30 Digital Clear Field                    Cái      VDGTLCF
+ 31 Digital Clear Field, Blue Ring         Cái     VDGTLCF-BK
+ 32 Digital Clear Field, Golden Ring       Cái     VDGTLCF-GD
+ 33 Digital Clear Field, Green Ring        Cái     VDGTLCF-GN
+34   Digital Clear Field, Purple Ring    Cái   VDGTLCF-PE
+35   Digital Clear Field, Red Ring       Cái   VDGTLCF-RD
+36   Digital Clear Field, Silver Ring    Cái   VDGTLCF-SR
+37   Digital ClearMag                    Cái    VDGTLCM
+38   ACS® 20LC PermaView                 Cái   V20LCACSPV
+39   ACS® 28LC PermaView                 Cái   V28LCACSPV
+40   Silver 20D                          Cái     VSLV20
+41   Silver 28D                          Cái     VSLV28
+42   20D Cielo                           Cái       C20
+43   28D Cielo                           Cái       C28
+44   Volk®1 Single Use 20D               Cái     V20LCD
+45   Volk®1 Single Use 20D, Box of 10    Cái    V20LCD10
+46   Volk®1 Single Use 20D, Box of 100   Cái    V20LCD100
+47   Volk®1 Single Use 20D, Box of 400   Cái    V20LCD400
+48   Volk®1 Single Use 28D               Cái     V28LCD
+49   Volk®1 Single Use 28D, Box of 10    Cái    V28LCD10
+50   Volk®1 Single Use 28D, Box of 100   Cái    V28LCD100
+51   Volk®1 Single Use 28D, Box of 400   Cái    V28LCD400
+52   Clear                               Cái      V60C       Volk Optical Inc., Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+53   78D Clear                           Cái      V78C      7893 ENTERPRISE 7893 ENTERPRISE          Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+54   78D Clear, Blue Ring                Cái     V78C-BE     DR., Mentor, OH    DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+55   78D Clear, Golden Ring              Cái     V78C-GD       USA 44060          USA 44060                               Xuân, Thành phố Hà Nội
+56   78D Clear, Green Ring               Cái     V78C-GN
+57   78D Clear, Purple Ring              Cái     V78C-PE
+58   78D Clear, Red Ring                 Cái     V78C-RD
+59   78D Clear, Silver Ring              Cái     V78C-SR
+60   78D Clear, Custom Color             Cái     V78C-CC
+61   90D Clear                           Cái      V90C
+62   90D Clear, Blue Ring                Cái     V90C-BE
+63   90D Clear, Gold Ring                Cái     V90C-GD
+64   90D Clear, Green Ring               Cái     V90C-GN
+65   90D Clear, Purple Ring              Cái     V90C-PE
+66   90D Clear, Red Ring                 Cái     V90C-RD
+67   90D Clear, Silver Ring              Cái     V90C-SR
+68   90D Clear, Custom Color             Cái     V90C-CC
+69   Super 66® Stereo Fundus             Cái      VS66
+70   Super 66®, Blue Ring                Cái     VS66-BE
+71   Super 66®, Gold Ring                Cái     VS66-GD
+72   Super 66®, Green Ring               Cái     VS66-GN
+73   Super 66®, Purple Ring              Cái     VS66-PE
+74    Super 66®, Red Ring                 Cái     VS66-RD
+75    Super 66®, Silver Ring              Cái      VS66-SR
+76    SuperField® NC                      Cái      VSFNC
+77    SuperField® NC, Blue Ring           Cái    VSFNC-BE
+78    SuperField® NC, Gold Ring           Cái    VSFNC-GD
+79    SuperField® NC, Green Ring          Cái    VSFNC-GN
+80    SuperField® NC, Purple Ring         Cái     VSFNC-PE
+81    SuperField® NC, Red Ring            Cái    VSFNC-RD
+82    SuperField® NC, Silver Ring         Cái    VSFNC-SR
+83    SuperField® NC, Custom Color        Cái    VSFNC-CC
+84    SuperPupil® XL                      Cái       VSPXL
+85    Super VitreoFundus®                 Cái       VSVF
+86    Digital 1.0X Mag                    Cái      VDGTL1
+87    Digital Wide Field®                 Cái    VDGTLWF
+88    Digital Wide Field®, Black          Cái   VDGTLWF-BK
+89    Digital Wide Field®, Gold           Cái   VDGTLWF-GD
+90    Digital Wide Field®, Green          Cái   VDGTLWF-GN
+91    Digital Wide Field®, Purple         Cái   VDGTLWF-PE
+92    Digital Wide Field®, Red            Cái   VDGTLWF-RD    Volk Optical Inc., Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+93    Digital Wide Field®, Silver         Cái   VDGTLWF-SR   7893 ENTERPRISE 7893 ENTERPRISE          Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+94    Digital Wide Field®, Custom Color   Cái   VDGTLWF-CC    DR., Mentor, OH    DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+95    Digital High Mag®                   Cái    VDGTLHM        USA 44060          USA 44060                               Xuân, Thành phố Hà Nội
+96    Digital High Mag®, Black            Cái   VDGTLHM-BK
+97    Digital High Mag®, Gold             Cái   VDGTLHM-GD
+98    Digital High Mag®, Green            Cái   VDGTLHM-GN
+99    Digital High Mag®, Purple           Cái   VDGTLHM-PE
+100   Digital High Mag®, Red              Cái   VDGTLHM-RD
+101   Digital High Mag®, Silver           Cái   VDGTLHM-SR
+102   Silver 78D                          Cái      VSLV78
+103   Silver 90D                          Cái      VSLV90
+104   78D Cielo                           Cái        C78
+105   90D Cielo                           Cái        C90
+106   Trabeculum Flange                   Cái        VG1
+107   G-1 Trabeculum NF                   Cái      VG1NF
+108   G-2 Trabeculum Flange               Cái        VG2
+109   G-2 Trabeculum NF                   Cái      VG2NF
+110   G-3 Goniofundus Flange              Cái        VG3
+111   G-3 Goniofundus NF                  Cái      VG3NF
+112   G-3 Goniofundus Mini NF             Cái    VG3MININF
+113   G-4 Goniolaser Flange               Cái        VG4
+114   G-4 Mirror NF Large Ring                       Cái      VG4LNF
+115   G-4 Mirror NF Small Ring                       Cái      VG4SNF
+116   G-4 NF 2in1 Handle                             Cái     VG4HAN2
+117   G-4 HighMag Flange                             Cái      VG4HM
+118   G-4 HighMag Large Ring NF                      Cái    VG4HMLNF
+119   G-4 HighMag Small Ring NF                      Cái    VG4HMSNF
+120   G-4 HighMag 2in1 Handle NF                     Cái   VG4HMHAN2
+121   G-6 Mirror NF Large Ring                       Cái      VG6LNF
+122   G-6 NF 2in1 Handle                             Cái     VG6HAN2
+123   3 Mirror No Flange                             Cái       V3MIR
+124   3 Mirror ANF+                                  Cái   V3MIRANF+
+125   Uncoated 3 Mirror NF                           Cái      VU3MIR
+126   Uncoated 3 Mirror ANF+                         Cái   VU3MIRANF+
+127   Mini 4 Mirror ANF+                             Cái     V4MANF+
+128   SLT                                            Cái       VSLT
+129   Rapid SLT                                      Cái      VMSLT
+130   Surgical Goniotomy                             Cái     VSGACS
+131   Alcon Vold TVG Surgical Gonio Lens             Cái     VTSTVG
+132   Volk Vold Surgical Gonio Lens                  Cái     VTSVVG       Volk Optical
+                                                                                         Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+                                                                            Inc.,7893
+133   Volk®1 Single Use 3-Mirror Gonio               Cái      V3MIRD                    7893 ENTERPRISE       Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+                                                                        ENTERPRISE DR.,
+134   Volk®1 Single Use 3-Mirror Gonio, Box of 10    Cái    V3MIRD10                     DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+                                                                         Mentor, OH USA
+135   Volk®1 Single Use 3-Mirror Gonio, Box of 100   Cái    V3MIRD100                      USA 44060                               Xuân, Thành phố Hà Nội
+                                                                              44060
+136   Volk®1 Single Use 3-Mirror Gonio, Box of 400   Cái    V3MIRD400
+137   Volk®1 Single Use 4-Mirror Gonio               Cái      V4MIRD
+138   Volk®1 Single Use 4-Mirror Gonio, Box of 10    Cái    V4MIRD10
+139   Volk®1 Single Use 4-Mirror Gonio, Box of 100   Cái    V4MIRD100
+140   Volk®1 Single Use 4-Mirror Gonio, Box of 400   Cái    V4MIRD400
+141   Volk®1 Single Use SLT                          Cái      VSLTD
+142   Volk®1 Single Use SLT, Box of 10               Cái     VSLTD10
+143   Volk®1 Single Use SLT, Box of 100              Cái    VSLTD100
+144   Volk®1 Single Use SLT, Box of 400              Cái    VSLTD400
+145   Centralis®                                     Cái        VAC
+146   Area Centralis® NF                             Cái      VACNF
+147   Area Centralis® ANF+                           Cái     VACANF+
+148   Equator Plus® ANF+                             Cái     VEPANF+
+149   Equator Plus® NF                               Cái      VEPNF
+150   HR Centralis                                   Cái       VHRC
+151   HR Wide Field                                  Cái      VHRWF
+152   PDT Laser                                      Cái       VPDT
+153   Quad Pediatric                                 Cái       VQPED
+154   QuadrAspheric®                              Cái         VQFL
+155   QuadrAspheric® NF                           Cái       VQFLNF
+156   QuadrAspheric® ANF+                         Cái      VQFLANF+
+157   Super Macula® 2.2                           Cái      VSMAC2.2
+158   Super Quad® 160                             Cái     VSQUAD160
+159   Super Quad® 160 NF                          Cái    VSQUAD160NF
+160   TransEquator®                               Cái         VTE
+161   TransEquator® NF                            Cái        VTENF
+162   TransEquator® ANF+                          Cái      VTEANF+
+163   Capsulotomy                                 Cái        VCAPS
+164   Centralis Direct®                           Cái         VCD
+165   Centralis Direct ANF+                       Cái      VCDANF+
+166   Fundus                                      Cái      VFUNDUS
+167   Fundus 20mm                                 Cái     VFUNDUS20
+168   Iridectomy                                  Cái         VIRID
+169   Mag Plus Iridectomy                         Cái       VMPIRID
+170   Blumenthal Iridotomy                        Cái        VBIRID
+171   Blumenthal SutureLysis                      Cái         VBSL
+172   Idrees MidVitreous                          Cái         VIMV      Volk Optical Inc., Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+173   Singh MidVitreous                           Cái        VSMV      7893 ENTERPRISE 7893 ENTERPRISE          Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+174   Volk®1 Single Use Capsulotomy               Cái       VCAPSD      DR., Mentor, OH    DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+175   Volk®1 Single Use Capsulotomy, Box of 10    Cái      VCAPSD10       USA 44060          USA 44060                               Xuân, Thành phố Hà Nội
+176   Volk®1 Single Use Capsulotomy, Box of 100   Cái     VCAPSD100
+177   Volk®1 Single Use Capsulotomy, Box of 400   Cái      VCAPSD400
+178   Volk®1 Single Use Iridotomy                 Cái        VIRIDD
+179   Volk®1 Single Use Iridotomy, Box of 10      Cái       VIRIDD10
+180   Volk®1 Single Use Iridotomy, Box of 100     Cái      VIRIDD100
+181   Volk®1 Single Use Iridotomy, Box of 400     Cái      VIRIDD400
+182   Central Retinal Vit                         Cái       VCRLVIT
+183   Central Retinal SSV®                        Cái     VCRLVITSSV
+184   Dynaview 156 VIT                            Cái       VDVVIT
+185   HRX Vit                                     Cái       VHRXVIT
+186   HRX SSV® Vit                                Cái    VHRXVITSSV
+187   Mini Quad® VIT                              Cái       VMQVIT
+188   Mini Quad® SSV®                             Cái     VMQVITSSV
+189   Mini Quad® XL VIT                           Cái      VMQXLVIT
+190   Mini Quad® XL VIT SSV®                      Cái   VMQXLVITSSV
+191   Super Macula® VIT                           Cái      VSMACVIT
+192   Mini Quad® ACS®                             Cái     VMQVITACS
+193   Mini Quad® SSV® ACS®                        Cái   VMQVITSSVACS
+194   Central Retinal ACS®                                   Cái     VCRLVITACS
+195   Central Retinal SSV® ACS®                              Cái   VCRLVITSSVACS
+196   HRX ACS®                                               Cái     VHRXVITACS
+197   HRX SSV® ACS®                                          Cái   VHRXVITSSVACS
+198   HR Direct 1X Vit                                       Cái     VHRD1XACS
+199   HR Direct 1X NSR Vit                                   Cái   VHRD1XNSRACS
+200   HR Direct Bi-Concave                                   Cái     VHRDBCACS
+201   HR Direct HighMag Vit                                  Cái     VHRDHMACS
+202   HR Direct HM NSR Vit                                   Cái   VHRDHMNSRACS
+203   HR Direct 20° Prism Vit                                Cái     VHRD20PACS
+204   15° Prism SSV® ACS®                                    Cái    VPRISMSSVACS
+205   30° Prism SSV® ACS®                                    Cái   V30PRISMSSVACS
+206   45° Prism SSV® ACS®                                    Cái   V45PRISMSSVACS
+207   Air Fluid Exchange SSV® ACS®                           Cái     VAFXSSVACS
+208   Flat SSV® ACS®                                         Cái    VFLATSSVACS
+209   High Mag SSV® ACS®                                     Cái     VFHMSSVACS
+210   Mid Field SSV® ACS®                                    Cái     VMFSSVACS
+211   Volk®1 Single Use Direct Image 1.5x Mag                Cái        VMD
+212   Volk®1 Single Use Direct Image 1.5x Mag, Box of 10     Cái       VMD10         Volk Optical Inc., Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+213   Volk®1 Single Use Direct Image 1.5x Mag, Box of 100    Cái      VMD100        7893 ENTERPRISE 7893 ENTERPRISE          Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+                                                                                     DR., Mentor, OH    DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+214   Volk®1 Single Use Direct Image 1.5x Mag, Box of 800    Cái      VMD800
+                                                                                       USA 44060          USA 44060                               Xuân, Thành phố Hà Nội
+215   Volk®1 Single Use Direct Image 30° Prism               Cái       V30PD
+216   Volk®1 Single Use Direct Image 30° Prism, Box of 10    Cái      V30PD10
+217   Volk®1 Single Use Direct Image 30° Prism, Box of 100   Cái      V30PD100
+218   Volk®1 Single Use Direct Image 30° Prism, Box of 800   Cái      V30PD800
+219   Volk®1 Single Use Direct Image BiConcave               Cái        VBCD
+220   Volk®1 Single Use Direct Image BiConcave, Box of 10    Cái      VBCD10
+221   Volk®1 Single Use Direct Image BiConcave, Box of 100   Cái      VBCD100
+222   Volk®1 Single Use Direct Image BiConcave, Box of 800   Cái      VBCD800
+223   Volk®1 Single Use Direct Image Flat                    Cái         VFD
+224   Volk®1 Single Use Direct Image Flat, Box of 10         Cái       VFD10
+225   Volk®1 Single Use Direct Image Flat, Box of 100        Cái       VFD100
+226   Volk®1 Single Use Direct Image Flat, Box of 800        Cái       VFD800
+227   Volk®1 Single Use Direct Image WideField               Cái       VWFD
+228   Volk®1 Single Use Direct Image WideField, Box of 10    Cái      VWFD10
+229   Volk®1 Single Use Direct Image WideField, Box of 100   Cái      VWFD100
+230   Volk®1 Single Use Direct Image WideField, Box of 800   Cái      VWFD800
+231   Volk®1 Single Use Direct Image Flat SSV®               Cái     VFLATSSVD
+232   Volk®1 Single Use Direct Image Flat SSV®, Box of 10    Cái     VFLATSSVD10
+233   Volk®1 Single Use Direct Image Flat SSV®, Box of 100   Cái     VFLATSSVD100
+234   Volk®1 Single Use Direct Image Flat SSV®, Box of 800   Cái     VFLATSSVD800
+235   Volk®1 Single Use Indirect Wide Field                  Cái       VVITSSVDH
+236   Volk®1 Single Use Indirect Wide Field, Box of 10       Cái      VVITSSVDH10
+237   Volk®1 Single Use Indirect Wide Field, Box of 100      Cái     VVITSSVDH100
+238   Volk®1 Single Use Indirect Wide Field, Box of 400      Cái     VVITSSVDH400
+239   Fundus Lens                                            Cái      V2MFUNDUS
+240   Glass Gonio Lens                                       Cái       V2MGONIO
+241   Volk Infusion Handle                                   Cái        VINFHAN
+242   Vitreo Lens Handle for MQXL                            Cái    VVITHAN-MQXL
+243   Vitreo Lens Handle Long                                Cái      VVITHAN-LG
+244   Standard Suture Ring 2 Posts                           Cái         VSRS2
+245   Volk ClearPod, 78D                                     Cái     VCLEARPOD78D
+246   Volk ClearPod, 90D                                     Cái     VCLEARPOD90D
+247   Volk ClearPod, SFNC                                    Cái    VCLEARPODSFNC
+248   Volk ClearPod, DGTLWF                                  Cái   VCLEARPODDGTLWF
+249   Volk Sterilization Tray Small "A"                      Cái        VSCA          Volk Optical Inc., Volk Optical Inc.,                     Phòng 501/505, tòa nhà Sông Đà -
+250   Volk Sterilization Tray Large "B"                      Cái        VSCB         7893 ENTERPRISE 7893 ENTERPRISE          Công ty Cổ phần   Nhân Chính, 162A Nguyễn Tuân,
+                                                                                      DR., Mentor, OH    DR., Mentor, OH       Thiên Trường     Phường Nhân Chính, Quận Thanh
+251   Volk Steady Mount                                      Cái         VSM            USA 44060          USA 44060                               Xuân, Thành phố Hà Nội
+252   Steady Mount Clipset for VSFNC, V90, V60/78            Cái     VSMCLIPSET
+253   60D/78D Steady Mount Clip                              Cái      VCLIP60/78
+254   90D Steady Mount Clip                                  Cái       VCLIP90
+255   SuperField NC Steady Mount Clip                        Cái      VCLIPSFNC
+256   Eyemount for Slit Lamp                                 Cái     VEYEMOUNT
+257   Double Eyemount for Slit Lamp                          Cái    VEYEMOUNT-DBL
+258   Model Practice Eye 2 mm                                Cái     VEYEBALL2MM
+259   Model Practice Eye 4 mm                                Cái     VEYEBALL4MM
+260   Model Practice Eye 6 mm                                Cái     VEYEBALL6MM
+261   Model Practice Eye 8 mm                                Cái     VEYEBALL8MM
+262   Model Practice Eye 10 mm                               Cái    VEYEBALL10MM
+263   Volk Lens Pen                                          Cái       VLENSPEN
+264   Precision Optical Lens Cleaner                         Cái        VPOLC1
+265   Precision Optical Lens Cleaner - 6 boxes               Cái         VPOLC6
+266   Precision Optical Lens Cleaner - 12 boxes              Cái        VPOLC12
+267   Precision Optical Lens Cleaner - Case                  Cái      VPOLCCASE
+268   Precision Optical Lens Cleaner - 1000pcs               Cái      VPOLCBULK
+

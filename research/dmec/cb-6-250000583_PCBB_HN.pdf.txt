@@ -1,0 +1,156 @@
+      SỞ Y TẾ HÀ NỘI          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                      Độc lập - Tự do - Hạnh phúc
+
+
+                               THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B
+
+                   Số công bố: 250000583/PCBB-HN
+                   Ngày công bố: 06/03/2025
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501, Nhà 2, 67B Lương Thế Vinh, Phường Trung Văn,
+Quận Nam Từ Liêm, Thành phố Hà Nội
+3. Số văn bản của cơ sở: COCULAR/TTC/VBCB Ngày: 06/03/2025
+4. Thiết bị y tế thuộc loại B
+Tên thiết bị y tế: Thấu kính quan sát dùng trong nhãn khoa tiếp xúc nhãn cầu
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Thấu kính có mục đích giúp bác sĩ quan sát cấu trúc bên
+trong mắt dễ dàng hơn khi đặt vào mắt để khám mắt và/hoặc điều trị bằng tia
+laser; thấu kính tiếp xúc với mắt trong thời gian dưới 60 phút.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485, DOC
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Ocular Instrument Inc.
+Địa chỉ chủ sở hữu: 2255 116th Avenue NE Bellevue, WA, 98004, UNITED
+STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Phòng 501/505, tòa nhà Sông Đà Nhân Chính, 162A Nguyễn Tuân,
+Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội
+Điện thoại cố định: 0435572630 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                                 PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+
+                                                                                         QUY CÁCH
+                                                                           MÃ SẢN PHẨM                                                                                 NƯỚC
+STT      TÊN TRANG THIẾT BỊ Y TẾ                   CHỦNG LOẠI                            ĐÓNG GÓI     TÊN CƠ SỞ SẢN XUẤT        ĐỊA CHỈ CƠ SỞ SẢN XUẤT
+                                                                              (Nếu có)                                                                               SẢN XUẤT
+                                                                                          (Nếu có)
+                                           O2M; O2M-2; O2MA; O2MA-2;
+                                           O2MF; O2MFA; O4GF; O4GFA;
+                                           O4GFA-LR; O4GF-LR; O4MAC;
+                                           O4MAC-15; O4MAC-17; O4MAC-
+                                           1X; O4MAC-1X-15; O4MAC-1X-17;
+                                           O4MAC-1X-H; O4MAC-1X-LR;
+                                           O4MAC-1X-LR-15; O4MAC-1X-LR-
+                                           17; O4MAC-H; O4MAC-LR;
+                                           O4MAC-LR-15; O4MAC-LR-17;
+                                           OACF-15; OACF-17; OACF4-15;
+                                           OACF4-17; OADVX-H; OAIA;
+                                           OAIY; OALH2; OARH2; OASG;
+                                           OASG-H; OAYA; OAYAAC; OBVI;
+                                           OCULUS 55110; ODV3P; ODVB;
+                                           ODVF; ODVM; ODVW; OFA1.0;
+                                           OFA2.0; OFA5.4; OFVI; OG3M;
+                                           OG3M-10; OG3M-13; OG3M-2;
+                                           OG3MA; OG3MA-13; OG3MA-2;
+                                           OG3MAC-10; OG3MAC-15;
+                                           OG3MAC-17; OG3MF; OG3MFA;
+                                           OG3MFA-SF; OG3MFA-SF-IR;
+                                           OG3MHD-10; OG3MHD-15;
+      Thấu kính quan sát dùng trong nhãn   OG3MHD-17; OG3MI; OG3MIA;
+                                           OG3MP; OG3MPA; OG3MS;                                                               2255 116th Avenue NE Bellevue,
+ 1    khoa tiếp xúc nhãn cầu                                                                         Ocular Instruments Inc.                                    UNITED STATES
+                                           OG3MS-2; OG3MSA; OG3MSA-2;                                                          WA, 98004
+                                           OG3MSA-2-IR; OG3MSA-IR;
+                                           OG3MSFA-IR; OG4MG; OG4MG-15;
+                                           OG4MG-17; OG4MG-1X; OG4MG-
+                                           1X-15; OG4MG-1X-17; OG4MG-1X-
+                                           H; OG4MG-1X-LR; OG4MG-1X-LR-
+                                           15; OG4MG-1X-LR-17; OG4MG-H;
+                                           OG4MG-LR; OG4MG-LR-15;
+                                           OG4MG-LR-17; OGF OGF-2; OGFA
+                                           OGFA-2; OGP2; OGP2H; OHBG-1;
+                                           OHBG-2; OHBG-3; OHBVE;
+                                           OHFVE; OHLSLT; OHLSLTF;
+                                           OHLSLTF-IR; OHLSLT-IR; OHMVE;
+                                           OHSA; OHSG-LH; OHSG-RH;
+                                           OHSOG-LH; OHSOG-RH; OHWVE;
+                                           OIMLT; OIMLTF; OIV-132; OJK;
+                                           OJK-2S; OJK-3S; OJKA; OJKF;
+                                           OJKFA; OJKPY-25; OJKPY-30;
+                                           OJKY-21; OK2MA; OK4DG;
+                                           OK4DG-1X; OKES-12; OKES-14;
+                                           OKES-16; OKL; OKM; OKS; OKSG;
+                                           OKSMA; OKWB21; OL1PLTF;
+                                           OL5SLT; OL5SLTF; OL5SLTF-IR;
+OL5SLT-IR; OLI-1; OLI-2; OLIV-EQ-
+2; OLIV-EQNA; OLIV-WF; OLIV-
+WFNA; OLSA; OLSLT; OLSLTF;
+OLTCW; OLTK-6.2; OLTK-7.2;
+OLTK-8.2; OLV-2; OLV-2-HRI;
+OLV-3; OLV-3-HRI; OLV-4; OLV-4-
+HRI; OLV-5; OLV-5SR; OLV-6;
+OLV-6-HRI; OLV-7; OLV-7-HRI;
+OLV-8; OLV-9; OLVS-3; OLVS-3N;
+OLVS-HRI; OMIC; OMRA-HM;
+OMRA-HM-2; OMRA-PRP-165;
+OMRA-PRP-165-2; OMRA-S;
+OMRA-S-2; OMRA-WF; OMRA-WF-
+2; OMRA-WFEX; OMSLA; OMUSG;
+OMV2G; OMV2GF; OMVG200;
+OMVG200-2; OMVGF200; OMVGL;
+OMVGL-1.5X; OMVGLF; OMVGLF-
+1.5X; OMVGLF-IR; OMVGLK-2-IR;
+ONT-L; ONT-R; OMVI; OOSGP;
+OPDSG; OPDSG/B; OPDSG/GD;
+OPDSG/GN; OPDSG/P; OPDSG/R;
+OPDSG-2; OPDSG-2/B; OPDSG-
+2/GD; OPDSG-2/GN; OPDSG-2/P;
+OPDSG-2/R; OPDSG-3; OPDSG-3/B;
+OPDSG-3/GD; OPDSG-3/GN;
+OPDSG-3/P; OPDSG-3/R; OPDT
+OPDT-2; OPFVI; OPGVI; OPIG;
+OPPWV; OPR-120; OPR-120-2; OPV-
+B; OPV-F; OPVI-3; OPV-P; OPV-R;
+OPV-S; OPY-12.5; OPY-18; OPY-25;
+OPYG-12-12; ORMR-1X; ORMR-1X-
+2; ORMR-1X-P; ORMR-2X; ORMR-
+2X-2; ORNSA; ORPSG; ORTA;
+OS4M; OS4M/B; OS4M/GD;
+OS4M/GN; OS4M/P; OS4M/R;
+OS4M-2; OS4M-2/B; OS4M-2/GD;
+OS4M-2/GN; OS4M-2/P; OS4M-2/R;
+OSIE-17; OSIE-20; OSJAG; OSJAG8;
+OSMG; OSMG-2; OSMGA; OSMGA-
+2; OSMGF; OSMGFA; OSR230;
+OSR230-13; OTSG; OT4MG;
+OT4MGA; OTB/LH-2; OTB/RH-2;
+OUSG-1.3X-H; OUSG-F; OUV-132-2;
+OWISA; OWIV-HM; OWIV-HMNA;
+OWSM; OYFA
+

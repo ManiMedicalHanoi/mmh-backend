@@ -1,0 +1,308 @@
+     SỞ Y TẾ HÀ NỘI          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                     Độc lập - Tự do - Hạnh phúc
+
+
+                              THÔNG TIN
+  Hồ sơ công bố tiêu chuẩn áp dụng của trang thiết bị y tế thuộc loại A
+
+                  Số công bố: 220001141/PCBA-HN
+                  Ngày công bố: 06/04/2022
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501, Nhà 2, 67B Lương Thế Vinh, Phường Trung Văn,
+Quận Nam Từ Liêm, Thành phố Hà Nội
+3. Số văn bản của cơ sở: 01VOLK/TTC-CBTCA Ngày: 01/04/2022
+4. Trang thiết bị y tế thuộc loại A
+Tên trang thiết bị y tế: Thấu kính quan sát dùng trong nhãn khoa
+Tên thương mại:
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+Mã sản phẩm (nếu có): Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Khám và điều trị bệnh về mắt.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: TCCS
+5. Đối với trang thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu trang thiết bị y tế:
+Tên chủ sở hữu: Volk Optical, Inc.,
+Địa chỉ chủ sở hữu: 7893 Enterprise Drive, Mentor, OH 44060, United States
+of America
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Phòng 501 - 505, tòa nhà Sông Đà Nhân Chính, 162A Nguyễn Tuân,,
+Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội
+Điện thoại cố định: 0435572630 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với trang thiết bị y tế sản xuất trong
+nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng đối với trang thiết bị y tế thuộc      x
+       loại A
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu trang thiết bị y tế                          x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Bản tiêu chuẩn mà chủ sở hữu trang thiết bị y tế công bố áp dụng          x
+  6    Tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của trang thiết bị   x
+       y tế do chủ sở hữu trang thiết bị y tế ban hành
+  7    Tài liệu hướng dẫn sử dụng của trang thiết bị y tế bằng tiếng Việt; đối   x
+       với trang thiết bị y tế nhập khẩu kèm theo bản gốc bằng tiếng Anh do
+       chủ sở hữu trang thiết bị y tế ban hành
+  8    Mẫu nhãn trang thiết bị y tế                                              x
+                                                                      DANH MỤC
+                                    (Kèm theo Bảng kết quả phân loại Trang thiết bị Y tế số 231/170000031/PCBPL-BYT)
+                                                 CHỦNG LOẠI/ MÃ SẢN    HÃNG, NƯỚC      HÃNG/ NƯỚC      TÊN CƠ SỞ
+STT           TÊN TRANG THIẾT BỊ Y TẾ                                                                                     ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                                       PHẨM             SẢN XUẤT       CHỦ SỞ HỮU      BẢO HÀNH
+
+ 1    Kính soi đáy mắt 14 độ rộng                V14LC                     Volk Optical Inc./ USA
+ 2    Kính soi đáy mắt 15 độ rộng                V15LC                     Volk Optical Inc./ USA
+ 3    Kính soi đáy mắt 20 độ rộng                V20LC                     Volk Optical Inc./ USA
+ 4    Kính soi đáy mắt 20 độ màu xanh dương      V20LC-BE                  Volk Optical Inc./ USA
+ 5    Kính soi đáy mắt 20 độ màu vàng            V20LC-GD                  Volk Optical Inc./ USA
+ 6    Kính soi đáy mắt 20 độ màu xanh lá         V20LC-GN                  Volk Optical Inc./ USA
+ 7    Kính soi đáy mắt 20 độ màu tím             V20LC-PE                  Volk Optical Inc./ USA
+ 8    Kính soi đáy mắt 20 độ màu đỏ              V20LC-RD                  Volk Optical Inc./ USA
+ 9    Kính soi đáy mắt 20 độ màu bạc             V20LC-SR                  Volk Optical Inc./ USA
+10 Kính soi đáy mắt 20 độ                        V20LC-CC                  Volk Optical Inc./ USA
+11 Kính soi đáy mắt 20 độ                        K20LC                     Volk Optical Inc./ USA
+                                                                                                                       Phòng 501 - 505, tòa nhà Sông
+12 Kính soi đáy mắt 20 độ                        L20LC                     Volk Optical Inc./ USA      Công ty Cổ
+                                                                                                                       Đà Nhân Chính, 162A Nguyễn
+                                                                                                       phần Thiên
+13 Kính soi đáy mắt 20 độ                        VP20LC-PK                 Volk Optical Inc./ USA                       Tuân, phường Nhân Chính,
+                                                                                                         Trường
+14 Kính soi đáy mắt 25 độ rộng                   L25LC                     Volk Optical Inc./ USA                      quận Thanh Xuân, TP. Hà Nội
+15 Kính soi đáy mắt 28 độ rộng                   L28LC                     Volk Optical Inc./ USA
+16 Kính soi đáy mắt 28 độ màu xanh dương         V28LC-BE                  Volk Optical Inc./ USA
+17 Kính soi đáy mắt 28 độ màu vàng               V28LC-GD                  Volk Optical Inc./ USA
+18 Kính soi đáy mắt 28 độ màu xanh lá            V28LC-GN                  Volk Optical Inc./ USA
+19 Kính soi đáy mắt 28 độ màu tím                V28LC-PE                  Volk Optical Inc./ USA
+20 Kính soi đáy mắt 28 độ màu đỏ                 V28LC-RD                  Volk Optical Inc./ USA
+21 Kính soi đáy mắt 28 độ màu bạc                V28LC-SR                  Volk Optical Inc./ USA
+22 Kính soi đáy mắt 28 độ                        L28LC                     Volk Optical Inc./ USA
+23 Kính soi đáy mắt 30 độ                        V30LC                     Volk Optical Inc./ USA
+24 Kính soi đáy mắt 30 độ                        V30SC                     Volk Optical Inc./ USA
+25 Kính soi đáy mắt 40 độ                     V40LC        Volk Optical Inc./ USA
+26 Kính soi toàn võng mạc                     VPRC         Volk Optical Inc./ USA
+27 Kính soi toàn võng mạc màu xanh dương      VPRC-BE      Volk Optical Inc./ USA
+28 Kính soi toàn võng mạc màu vàng            VPRC-GD      Volk Optical Inc./ USA
+29 Kính soi toàn võng mạc màu xanh lá         VPRC-GN      Volk Optical Inc./ USA
+30 Kính soi toàn võng mạc màu tím             VPRC-PE      Volk Optical Inc./ USA
+31 Kính soi toàn võng mạc màu đỏ              VPRC-RD      Volk Optical Inc./ USA
+32 Kính soi toàn võng mạc màu bạc             VPRC-SR      Volk Optical Inc./ USA
+33 Kính soi toàn võng mạc                     LPRC         Volk Optical Inc./ USA
+34 Kính soi hoàng điểm võng mạc               VMP5.5       Volk Optical Inc./ USA
+35 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF      Volk Optical Inc./ USA
+   cao - đồng tử nhỏ
+36 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF-BK   Volk Optical Inc./ USA
+   cao - đồng tử nhỏ màu đen                                                                     Phòng 501 - 505, tòa nhà Sông
+                                                                                    Công ty Cổ
+37 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF-GD   Volk Optical Inc./ USA                Đà Nhân Chính, 162A Nguyễn
+                                                                                    phần Thiên
+   cao - đồng tử nhỏ màu vàng                                                                     Tuân, phường Nhân Chính,
+                                                                                      Trường
+38 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF-GN   Volk Optical Inc./ USA                quận Thanh Xuân, TP. Hà Nội
+   cao - đồng tử nhỏ màu xanh lá
+39 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF-PE   Volk Optical Inc./ USA
+   cao - đồng tử nhỏ màu tím
+40 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF-RD   Volk Optical Inc./ USA
+   cao - đồng tử nhỏ màu đỏ
+41 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCF-SR   Volk Optical Inc./ USA
+   cao - đồng tử nhỏ màu bạc
+42 Kính soi đáy mắt góc rộng - độ phân giải   VDGTLCM      Volk Optical Inc./ USA
+   cao - đồng tử nhỏ
+43 Kính soi đáy mắt 20D màu bạc               VSLV20       Volk Optical Inc./ USA
+44 Kính soi đáy mắt 28D màu bạc               VSLV28       Volk Optical Inc./ USA
+45 Kính soi đáy mắt 20D Cielo                 C20          Volk Optical Inc./ USA
+46 Kính soi đáy mắt 28D Cielo                 C28          Volk Optical Inc./ USA
+47 Kính soi đáy mắt 20 độ                     V20LCACSPV   Volk Optical Inc./ USA
+48 Kính soi đáy mắt 28 độ               V28LCACSPV   Volk Optical Inc./ USA
+49 Kính soi đáy mắt 60 độ               V60C         Volk Optical Inc./ USA
+50 Kính soi đáy mắt 78 độ               V78C         Volk Optical Inc./ USA
+51 Kính soi đáy mắt 78 độ màu xanh      V78C-BE      Volk Optical Inc./ USA
+52 Kính soi đáy mắt 78 độ màu vàng      V78C-GD      Volk Optical Inc./ USA
+53 Kính soi đáy mắt 78 độ màu xanh lá   V78C-GN      Volk Optical Inc./ USA
+54 Kính soi đáy mắt 78 độ màu tím       V78C-PE      Volk Optical Inc./ USA
+55 Kính soi đáy mắt 78 độ màu đỏ        V78C-RD      Volk Optical Inc./ USA
+56 Kính soi đáy mắt 78 độ màu bạc       V78C-SR      Volk Optical Inc./ USA
+57 Kính soi đáy mắt 78 độ               V78C-CC      Volk Optical Inc./ USA
+58 Kính soi đáy mắt 78 độ               L78C         Volk Optical Inc./ USA
+59 Kính soi đáy mắt 78 độ               VP78C-BE     Volk Optical Inc./ USA
+60 Kính soi đáy mắt 78 độ               VP78C-PK     Volk Optical Inc./ USA
+                                                                                           Phòng 501 - 505, tòa nhà Sông
+61 Kính soi đáy mắt 90 độ               V90C         Volk Optical Inc./ USA   Công ty Cổ
+                                                                                           Đà Nhân Chính, 162A Nguyễn
+                                                                              phần Thiên
+62 Kính soi đáy mắt 90 độ màu xanh      V90C-BE      Volk Optical Inc./ USA                 Tuân, phường Nhân Chính,
+                                                                                Trường
+63 Kính soi đáy mắt 90 độ màu vàng      V90C-GD      Volk Optical Inc./ USA                quận Thanh Xuân, TP. Hà Nội
+64 Kính soi đáy mắt 90 độ màu xanh lá   V90C-GN      Volk Optical Inc./ USA
+65 Kính soi đáy mắt 90 độ màu tím       V90C-PE      Volk Optical Inc./ USA
+66 Kính soi đáy mắt 90 độ màu đỏ        V90C-RD      Volk Optical Inc./ USA
+67 Kính soi đáy mắt 90 độ màu bạc       V90C-SR      Volk Optical Inc./ USA
+68 Kính soi đáy mắt 90 độ               V90C-CC      Volk Optical Inc./ USA
+69 Kính soi đáy mắt 90 độ               L90C         Volk Optical Inc./ USA
+70 Kính soi đáy mắt 90 độ màu xanh      K90C-BE      Volk Optical Inc./ USA
+71 Kính soi đáy mắt 90 độ               VP90C-PK     Volk Optical Inc./ USA
+72 Kính soi đáy mắt 78 độ màu bạc       VSLV78       Volk Optical Inc./ USA
+73 Kính soi đáy mắt 90 độ màu bạc       VSLV90       Volk Optical Inc./ USA
+74 Kính soi đáy mắt 78 độ               C78          Volk Optical Inc./ USA
+75 Kính soi đáy mắt 90 độ               C90          Volk Optical Inc./ USA
+76 Kính soi đáy mắt 66 độ                  VS66         Volk Optical Inc./ USA
+77 Kính soi đáy mắt 66 độ màu xanh dương   VS66-BE      Volk Optical Inc./ USA
+78 Kính soi đáy mắt 66 độ màu vàng         VS66-GD      Volk Optical Inc./ USA
+79 Kính soi đáy mắt 66 độ màu xanh lá      VS66-GN      Volk Optical Inc./ USA
+80 Kính soi đáy mắt 66 độ màu tím          VS66-PE      Volk Optical Inc./ USA
+81 Kính soi đáy mắt 66 độ màu đỏ           VS66-RD      Volk Optical Inc./ USA
+82 Kính soi đáy mắt 66 độ màu bạc          VS66-SR      Volk Optical Inc./ USA
+83 Kính soi đáy mắt góc rộng               VSFNC        Volk Optical Inc./ USA
+84 Kính soi đáy mắt góc rộng               VSFNC-BE     Volk Optical Inc./ USA
+85 Kính soi đáy mắt góc rộng               VSFNC-GD     Volk Optical Inc./ USA
+86 Kính soi đáy mắt góc rộng               VSFNC-GN     Volk Optical Inc./ USA
+87 Kính soi đáy mắt góc rộng               VSFNC-PE     Volk Optical Inc./ USA
+88 Kính soi đáy mắt góc rộng               VSFNC-RD     Volk Optical Inc./ USA
+                                                                                              Phòng 501 - 505, tòa nhà Sông
+89 Kính soi đáy mắt góc rộng màu bạc       VSFNC-SR     Volk Optical Inc./ USA   Công ty Cổ
+                                                                                              Đà Nhân Chính, 162A Nguyễn
+                                                                                 phần Thiên
+90 Kính soi đáy mắt góc rộng               KSFNC-BE     Volk Optical Inc./ USA                 Tuân, phường Nhân Chính,
+                                                                                   Trường
+91 Kính soi đáy mắt góc rộng               VSFNC-PK     Volk Optical Inc./ USA                quận Thanh Xuân, TP. Hà Nội
+92 Kính soi đáy mắt góc rộng               VSPXL        Volk Optical Inc./ USA
+93 Kính soi đáy mắt góc rộng               VSVF         Volk Optical Inc./ USA
+94 Kính soi đáy mắt góc rộng               VDGTL1       Volk Optical Inc./ USA
+95 Kính soi đáy mắt góc siêu rộng          VDGTLWF      Volk Optical Inc./ USA
+96 Kính soi đáy mắt góc siêu rộng          VDGTLWF-BK   Volk Optical Inc./ USA
+97 Kính soi đáy mắt góc siêu rộng          VDGTLWF-GD   Volk Optical Inc./ USA
+98 Kính soi đáy mắt góc siêu rộng          VDGTLWF-GN   Volk Optical Inc./ USA
+99 Kính soi đáy mắt góc siêu rộng          VDGTLWF-PE   Volk Optical Inc./ USA
+100 Kính soi đáy mắt góc siêu rộng         VDGTLWF-RD   Volk Optical Inc./ USA
+101 Kính soi đáy mắt góc siêu rộng         VDGTLWF-RD   Volk Optical Inc./ USA
+102 Kính soi đáy mắt góc siêu rộng         VDGTLWF-CC   Volk Optical Inc./ USA
+103 Kính soi đáy mắt độ phóng đại cao      KDGTLWF      Volk Optical Inc./ USA
+104 Kính soi đáy mắt độ phóng đại cao       KDGTLWF-PK     Volk Optical Inc./ USA
+105 Kính soi đáy mắt độ phóng đại cao       VDGTLHM        Volk Optical Inc./ USA
+106 Kính soi đáy mắt độ phóng đại cao màu đen VDGTLHM-BK   Volk Optical Inc./ USA
+107 Kính soi đáy mắt độ phóng đại cao màu   VDGTLHM-GD     Volk Optical Inc./ USA
+108 vàng
+    Kính soi đáy mắt độ phóng đại cao màu     VDGTLHM-GN   Volk Optical Inc./ USA
+    xanh lá
+109 Kính soi đáy mắt độ phóng đại cao màu tím VDGTLHM-PE   Volk Optical Inc./ USA
+110 Kính soi đáy mắt độ phóng đại cao màu đỏ VDGTLHM-RD    Volk Optical Inc./ USA
+111 Kính soi đáy mắt độ phóng đại cao màu bạc VDGTLHM-SR   Volk Optical Inc./ USA
+112 Kính soi góc tiền phòng 3 mặt gương     V3MIR          Volk Optical Inc./ USA
+113 Kính soi góc tiền phòng 3 mặt gương     V3MIRANF+      Volk Optical Inc./ USA
+114 Kính soi góc tiền phòng 3 mặt gương     VE3MIR         Volk Optical Inc./ USA
+115 Kính soi góc tiền phòng 1 mặt gương     VG1            Volk Optical Inc./ USA
+116 Kính soi góc tiền phòng 1 mặt gương     VG1NF          Volk Optical Inc./ USA
+                                                                                                 Phòng 501 - 505, tòa nhà Sông
+117 Kính soi góc tiền phòng 2 mặt gương     VG2            Volk Optical Inc./ USA   Công ty Cổ
+                                                                                                 Đà Nhân Chính, 162A Nguyễn
+                                                                                    phần Thiên
+118 Kính soi góc tiền phòng 2 mặt gương     VG2NF          Volk Optical Inc./ USA                 Tuân, phường Nhân Chính,
+                                                                                      Trường
+119 Kính soi góc tiền phòng 3 mặt gương     VG3            Volk Optical Inc./ USA                quận Thanh Xuân, TP. Hà Nội
+120 Kính soi góc tiền phòng 3 mặt gương     VG3NF          Volk Optical Inc./ USA
+121 Kính soi góc tiền phòng 3 mặt gương     VG3MININF      Volk Optical Inc./ USA
+122 Kính soi góc tiền phòng 3 mặt gương     VEG3           Volk Optical Inc./ USA
+123 Kính soi góc tiền phòng 4 gương         VG4            Volk Optical Inc./ USA
+124 Kính soi góc tiền phòng 4 gương         VG4LNF         Volk Optical Inc./ USA
+125 Kính soi góc tiền phòng 4 gương         VG4HAN2        Volk Optical Inc./ USA
+126 Kính soi góc tiền phòng 4 gương         VEG4           Volk Optical Inc./ USA
+127 Kính soi góc tiền phòng 4 gương         VG4HM          Volk Optical Inc./ USA
+128 Kính soi góc tiền phòng 4 gương         VG4HMLNF       Volk Optical Inc./ USA
+129 Kính soi góc tiền phòng 4 gương         VG4HMSNF       Volk Optical Inc./ USA
+130 Kính soi góc tiền phòng 4 gương         VG4HMHAN2      Volk Optical Inc./ USA
+131 Kính soi góc tiền phòng 4 gương         VEG4HM         Volk Optical Inc./ USA
+132 Kính soi góc tiền phòng 6 gương               VG6LNF        Volk Optical Inc./ USA
+133 Kính soi góc tiền phòng 6 gương               VG6HAN2       Volk Optical Inc./ USA
+134 Kính soi góc tiền phòng 4 gương               V4MANF+       Volk Optical Inc./ USA
+135 Kính dùng trong điều trị laser cắt bè củng    VSLT          Volk Optical Inc./ USA
+136 mạc
+    Kính dùng trong điều trị laser cắt bè củng    VESLT         Volk Optical Inc./ USA
+137 mạc
+    Kính dùng trong điều trị laser cắt bè củng    VMSLT         Volk Optical Inc./ USA
+138 mạc
+    Kính soi hỗ trợ phẫu thuật mắt                VSGACS        Volk Optical Inc./ USA
+139 Kính soi hỗ trợ phẫu thuật mắt                VESGACS       Volk Optical Inc./ USA
+140 Kính soi hỗ trợ phẫu thuật mắt                VTSTVG        Volk Optical Inc./ USA
+141 Kính soi hỗ trợ phẫu thuật mắt                VTSVVG        Volk Optical Inc./ USA
+142 Kính tiếp xúc soi gián tiếp, khám và điều     VAC           Volk Optical Inc./ USA
+143 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VACNF         Volk Optical Inc./ USA
+144 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VACANF+       Volk Optical Inc./ USA
+                                                                                                      Phòng 501 - 505, tòa nhà Sông
+    trị laser
+145 Kính tiếp xúc soi gián tiếp, khám và điều     VEAC          Volk Optical Inc./ USA   Công ty Cổ
+                                                                                                      Đà Nhân Chính, 162A Nguyễn
+                                                                                         phần Thiên
+146 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VEPNF         Volk Optical Inc./ USA                 Tuân, phường Nhân Chính,
+    trị laser
+                                                                                           Trường
+147 Kính tiếp xúc soi gián tiếp, khám và điều     VEPNF+        Volk Optical Inc./ USA                quận Thanh Xuân, TP. Hà Nội
+148 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VHRC          Volk Optical Inc./ USA
+149 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VEHRC         Volk Optical Inc./ USA
+150 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VHRWF         Volk Optical Inc./ USA
+    trị laser
+151 Kính tiếp xúc soi gián tiếp, khám và điều     VEHRWF        Volk Optical Inc./ USA
+152 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VPDT          Volk Optical Inc./ USA
+153 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VQPED         Volk Optical Inc./ USA
+154 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VQFL          Volk Optical Inc./ USA
+    trị laser
+155 Kính tiếp xúc soi gián tiếp, khám và điều     VQFLNF        Volk Optical Inc./ USA
+156 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VQFLANF+      Volk Optical Inc./ USA
+    trị laser
+157 Kính tiếp xúc soi gián tiếp, khám và điều     VEQFL         Volk Optical Inc./ USA
+158 trị
+    Kínhlaser
+           tiếp xúc soi gián tiếp, khám và điều   VSQUAD160     Volk Optical Inc./ USA
+    trị laser
+159 Kính tiếp xúc soi gián tiếp, khám và điều     VSQUAD160NF   Volk Optical Inc./ USA
+     trị laser
+160 Kính cắt mống chu biên                     VBIRID           Volk Optical Inc./ USA
+161 Kính cắt mống chu biên                     VEBIRID          Volk Optical Inc./ USA
+162 Kính hỗ trợ phẫu thuật có khâu chỉ         VBSL             Volk Optical Inc./ USA
+163 Kính tiếp xúc gián tiếp dùng trong phẫu    VMQVITACS        Volk Optical Inc./ USA
+164 thuật
+    Kính tiếp xúc gián tiếp dùng trong phẫu   VMQVITSSVACS      Volk Optical Inc./ USA
+    thuật
+165 Kính khám và điều trị ngoại biên võng mạc VHRD1XNSRACS      Volk Optical Inc./ USA
+                                                                                                      Phòng 501 - 505, tòa nhà Sông
+166 Kính khám và điều trị ngoại biên võng mạc VHRDHMACS         Volk Optical Inc./ USA   Công ty Cổ
+                                                                                                      Đà Nhân Chính, 162A Nguyễn
+                                                                                         phần Thiên
+167 Kính khám và điều trị ngoại biên võng mạc VHRDHMNSRACS      Volk Optical Inc./ USA                 Tuân, phường Nhân Chính,
+                                                                                           Trường
+168 Lăng kính 15 độ hỗ trợ phẫu thuật mắt có   VPRISMSSVACS     Volk Optical Inc./ USA                quận Thanh Xuân, TP. Hà Nội
+169 khâu
+    Lăng chỉ
+         kính 30 độ hỗ trợ phẫu thuật mắt có   V30PRISMSSVACS   Volk Optical Inc./ USA
+170 khâu
+    Lăng chỉ
+         kính 45 độ hỗ trợ phẫu thuật mắt có   V45PRISMSSVACS   Volk Optical Inc./ USA
+    khâu chỉ
+171 Kính hỗ trợ phẫu thuật mắt có khâu chỉ     VAFXSSVACS       Volk Optical Inc./ USA
+172 Kính hỗ trợ phẫu thuật mắt có khâu chỉ     VFLATSSVACS      Volk Optical Inc./ USA
+173 Kính hỗ trợ phẫu thuật mắt có khâu chỉ     VFHMSSVACS       Volk Optical Inc./ USA
+

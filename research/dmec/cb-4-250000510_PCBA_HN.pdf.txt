@@ -1,0 +1,146 @@
+      SỞ Y TẾ HÀ NỘI          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                       Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                   Số công bố: 250000510/PCBA-HN
+                   Ngày công bố: 11/03/2025
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501, Nhà 2, 67B Lương Thế Vinh, Phường Trung Văn,
+Quận Nam Từ Liêm, Thành phố Hà Nội
+3. Số văn bản của cơ sở: 01IOCULAR/TTC/VBCB Ngày: 10/03/2025
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Thấu kính quan sát dùng trong nhãn khoa không tiếp xúc
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Thấu kính không tiếp xúc nhằm tạo điều kiện thuận lợi cho
+bác sĩ quan sát cấu trúc mắt, cả bên trong và bên ngoài, và/hoặc liệu pháp laser
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485, DOC
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Ocular Instruments Inc.
+Địa chỉ chủ sở hữu: 2255 116th Avenue NE Bellevue, WA, 98004, UNITED
+STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Phòng 501/505, tòa nhà Sông Đà Nhân Chính, 162A Nguyễn Tuân,
+Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội
+Điện thoại cố định: 0435572630 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                 BẢNG KÊ CHI TIẾT THIẾT BỊ Y TẾ
+
+
+                                                             TÊN CƠ SỞ SẢN         TÊN CƠ SỞ CHỦ SỞ
+    TÊN THIẾT BỊ                                                                                    TÊN CƠ SỞ             ĐỊA CHỈ CƠ SỞ
+STT                    CHỦNG LOẠI / MÃ SẢN PHẨM               XUẤT / HÃNG,         HỮU / HÃNG, NƯỚC
+        Y TẾ                                                                                        BẢO HÀNH                BẢO HÀNH
+                                                             NƯỚC SẢN XUẤT           CHỦ SỞ HỮU
+
+
+                       OHLA20; OI-100M; OI-100M/B; OI-
+                      100M/GD; OI-100M/GN; OI-100M/P;
+                     OI-100M/R; OI-120M; OI-120M/B; OI-
+                      120M/GD; OI-120M/GN; OI-120M/P;
+                     OI-120M/R; OI-14; OI-14/B; OI-14/GD;
+                      OI-14/GN; OI-14/P; OI-14/R; OI-14M;
+                      OI-14M/B; OI-14M/GD; OI-14M/GN;
+                     OI-14M/P; OI-14M/R; OI-18; OI-18/B;
+                        OI-18/GD; OI-18/GN; OI-18/P; OI-
+                     18/R; OI-18M; OI-18M/B; OI-18M/GD;
+                     OI-18M/GN; OI-18M/P; OI-18M/R; OI-
+                                                                                                                          Phòng 501/505, tòa
+                     20; OI-20/B; OI-20/GD; OI-20/GN; OI-
+      Thấu kính quan                                      Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+                      20/P; OI-20/R; OI-20A; OI-20AS; OI-                                                   Công ty Cổ
+      sát dùng trong                                      2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+ 1                      20M; OI-20M/B; OI-20M/GD; OI-                                                       phần Thiên
+     nhãn khoa không                                       Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+                       20M/GN; OI-20M/P; OI-20M/R; OI-                                                        Trường
+          tiếp xúc                                                98004                   98004                           Chính, quận Thanh
+                      20MS; OI-222; OI-222/B; OI-222/GD;
+                                                                                                                          Xuân, TP. Hà Nội
+                       OI-222/GN; OI-222/P; OI-222/R; OI-
+                        22M; OI-22M/B; OI-22M/GD; OI-
+                       22M/GN; OI-22M/P; OI-22M/R; OI-
+                        25M; OI-25M/B; OI-25M/GD; OI-
+                     25M/GN; OI-25M/P; OI-25M/R; OI-28;
+                        OI-28/B; OI-28/GD; OI-28/GN; OI-
+                       28/P; OI-28/R; OI-28A; OI-28M; OI-
+                      28M/B; OI-28M/GD; OI-28M/GN; OI-
+                     28M/P; OI-28M/R; OI-30M; OI-30M/B;
+                      OI-30M/GD; OI-30M/GN; OI-30M/P;
+                                   OI-30M/R;
+
+
+
+                                                                     1
+                     OI-35M; OI-35M/B; OI-35M/GD; OI-
+                      35M/GN; OI-35M/P; OI-35M/R; OI-
+                       40M; OI-40M/B; OI-40M/GD; OI-
+                      40M/GN; OI-40M/P; OI-40M/R; OI-
+                       54M; OI-54M/B; OI-54M/GD; OI-
+                      54M/GN; OI-54M/P; OI-54M/R; OI-
+                       60M; OI-60M/B; OI-60M/GD; OI-
+                      60M/GN; OI-60M/P; OI-60M/R; OI-
+                       66M; OI-66M/B; OI-66M/GD; OI-
+                      66M/GN; OI-66M/P; OI-66M/R; OI-
+                       72M; OI-72M/B; OI-72M/GD; OI-
+                      72M/GN; OI-72M/P; OI-72M/R; OI-
+                       78M; OI-78M/B; OI-78M/GD; OI-
+                      78M/GN; OI-78M/P; OI-78M/R; OI-
+                                                                                                                       Phòng 501/505, tòa
+                       84M; OI-84M/B; OI-84M/GD; OI-
+     Thấu kính quan                                    Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+                      84M/GN; OI-84M/P; OI-84M/R; OI-                                                    Công ty Cổ
+     sát dùng trong                                    2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+1                       HM; OI-HM/B; OI-HM/GD; OI-                                                       phần Thiên
+    nhãn khoa không                                     Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+                    HM/GN; OI-HM/P; OI-HM/R; OI-HM-                                                        Trường
+         tiếp xúc                                              98004                   98004                           Chính, quận Thanh
+                    78M; OI-HM-78M/B; OI-HM-78M/GD;
+                                                                                                                       Xuân, TP. Hà Nội
+                     OI-HM-78M/GN; OI-HM-78M/P; OI-
+                      HM-78M/R; OI-SP; OI-SRG428; OI-
+                       SRG520; OI-STD; OI-STD/B; OI-
+                     STD/GD; OI-STD/GN; OI-STD/P; OI-
+                    STD/R; OI-STD-LR; OI-STD-LR/B; OI-
+                    STD-LR/GD; OI-STD-LR/GN; OI-STD-
+                      LR/P; OI-STD-LR/R; OI-STDM; OI-
+                         STDM/B; OI-STDM/GD; OI-
+                    STDM/GN; OI-STDM/P; OI-STDM/R;
+                      OI-STDM-LR; OI-STDM-LR/B; OI-
+                    STDM-LR/GD; OI-STDM-LR/GN; OI-
+                    STDM-LR/P; OI-STDM-LR/R; OI-UM;
+                    OI-UM/B; OI-UM/GD; OI-UM/GN; OI-
+                         UM/P; OI-UM/R; OSLO60-2
+
+
+
+                                                                   2
+

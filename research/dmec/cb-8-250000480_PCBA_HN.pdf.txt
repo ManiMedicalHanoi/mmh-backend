@@ -1,0 +1,630 @@
+      SỞ Y TẾ HÀ NỘI         CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                      Độc lập - Tự do - Hạnh phúc
+
+
+                               THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                  Số công bố: 250000480/PCBA-HN
+                  Ngày công bố: 06/03/2025
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501, Nhà 2, 67B Lương Thế Vinh, Phường Trung Văn,
+Quận Nam Từ Liêm, Thành phố Hà Nội
+3. Số văn bản của cơ sở: IOCULAR/TTC/VBCB Ngày: 06/03/2025
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Thấu kính quan sát dùng trong nhãn khoa không tiếp xúc
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Thấu kính không tiếp xúc nhằm tạo điều kiện thuận lợi cho
+bác sĩ quan sát cấu trúc mắt, cả bên trong và bên ngoài, và/hoặc liệu pháp
+laser.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485, DOC
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Ocular Instruments Inc.
+Địa chỉ chủ sở hữu: 2255 116th Avenue NE Bellevue, WA, 98004, UNITED
+STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Phòng 501/505, tòa nhà Sông Đà Nhân Chính, 162A Nguyễn Tuân,
+Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội
+Điện thoại cố định: 0435572630 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                   BẢNG KÊ CHI TIẾT THIẾT BỊ Y TẾ
+
+
+                                                 CHỦNG          TÊN CƠ SỞ SẢN          TÊN CƠ SỞ CHỦ SỞ
+                                                                                                        TÊN CƠ SỞ              ĐỊA CHỈ CƠ SỞ
+STT           TÊN THIẾT BỊ Y TẾ                 LOẠI / MÃ        XUẤT / HÃNG,          HỮU / HÃNG, NƯỚC
+                                                                                                        BẢO HÀNH                 BẢO HÀNH
+                                                SẢN PHẨM        NƯỚC SẢN XUẤT            CHỦ SỞ HỮU
+      Thấu kính quan sát dùng trong nhãn khoa không tiếp xúc
+ 1    HRA 20D Lens Adapter                     OHLA20
+ 2    MaxField® 100D Slit Lamp Indirect Lens OI-100M
+      MaxField® 100D Slit Lamp Indirect Lens
+ 3                                           OI-100M/B
+      (Blue)
+      MaxField® 100D Slit Lamp Indirect Lens
+ 4                                           OI-100M/GD
+      (Gold)
+      MaxField® 100D Slit Lamp Indirect Lens
+ 5                                           OI-100M/GN
+      (Green)
+      MaxField® 100D Slit Lamp Indirect Lens
+ 6                                           OI-100M/P
+      (Purple)
+      MaxField® 100D Slit Lamp Indirect Lens                                                                                   Phòng 501/505, tòa
+ 7                                           OI-100M/R
+      (Red)                                                    Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+                                                                                                                 Công ty Cổ
+                                                               2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+ 8    MaxField® 120D Slit Lamp Indirect Lens OI-120M                                                             phần Thiên
+                                                                Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+                                                                                                                   Trường
+      MaxField® 120D Slit Lamp Indirect Lens                           98004                   98004                           Chính, quận Thanh
+ 9                                           OI-120M/B
+      (Blue)                                                                                                                   Xuân, TP. Hà Nội
+      MaxField® 120D Slit Lamp Indirect Lens
+10                                           OI-120M/GD
+      (Gold)
+      MaxField® 120D Slit Lamp Indirect Lens
+11                                           OI-120M/GN
+      (Green)
+      MaxField® 120D Slit Lamp Indirect Lens
+12                                           OI-120M/P
+      (Purple)
+      MaxField® 120D Slit Lamp Indirect Lens
+13                                           OI-120M/R
+      (Red)
+14    MaxLight® 14D Binocular Indirect Lens OI-14
+      MaxLight® 14D Binocular Indirect Lens
+15                                           OI-14/B
+      (Blue)
+
+
+
+                                                                         1
+     MaxLight® 14D Binocular Indirect Lens
+16                                           OI-14/GD
+     (Gold)
+     MaxLight® 14D Binocular Indirect Lens
+17                                           OI-14/GN
+     (Green)
+     MaxLight® 14D Binocular Indirect Lens
+18                                           OI-14/P
+     (Purple)
+     MaxLight® 14D Binocular Indirect Lens
+19                                           OI-14/R
+     (Red)
+20   MaxField® 14D Binocular Indirect Lens   OI-14M
+     MaxField® 14D Binocular Indirect Lens
+21                                           OI-14M/B
+     (Blue)
+     MaxField® 14D Binocular Indirect Lens
+22                                           OI-14M/GD
+     (Gold)
+     MaxField® 14D Binocular Indirect Lens
+23                                           OI-14M/GN
+     (Green)
+                                                                                                                         Phòng 501/505, tòa
+     MaxField® 14D Binocular Indirect Lens
+24                                           OI-14M/P    Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+     (Purple)                                                                                              Công ty Cổ
+                                                         2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+     MaxField® 14D Binocular Indirect Lens                                                                 phần Thiên
+25                                           OI-14M/R     Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+     (Red)                                                                                                   Trường
+                                                                 98004                   98004                           Chính, quận Thanh
+26   MaxLight® 18D Binocular Indirect Lens   OI-18
+                                                                                                                         Xuân, TP. Hà Nội
+     MaxLight® 18D Binocular Indirect Lens
+27                                           OI-18/B
+     (Blue)
+     MaxLight® 18D Binocular Indirect Lens
+28                                           OI-18/GD
+     (Gold)
+     MaxLight® 18D Binocular Indirect Lens
+29                                           OI-18/GN
+     (Green)
+     MaxLight® 18D Binocular Indirect Lens
+30                                           OI-18/P
+     (Purple)
+     MaxLight® 18D Binocular Indirect Lens
+31                                           OI-18/R
+     (Red)
+32   MaxField® 18D Binocular Indirect Lens   OI-18M
+     MaxField® 18D Binocular Indirect Lens
+33                                           OI-18M/B
+     (Blue)
+     MaxField® 18D Binocular Indirect Lens
+34                                           OI-18M/GD
+     (Gold)
+
+
+
+                                                                   2
+     MaxField® 18D Binocular Indirect Lens
+35                                          OI-18M/GN
+     (Green)
+     MaxField® 18D Binocular Indirect Lens
+36                                          OI-18M/P
+     (Purple)
+     MaxField® 18D Binocular Indirect Lens
+37                                          OI-18M/R
+     (Red)
+38   MaxLight® 20D Binocular Indirect Lens OI-20
+     MaxLight® 20D Binocular Indirect Lens
+39                                          OI-20/B
+     (Blue)
+     MaxLight® 20D Binocular Indirect Lens
+40                                          OI-20/GD
+     (Gold)
+     MaxLight® 20D Binocular Indirect Lens
+41                                          OI-20/GN
+     (Green)
+     MaxLight® 20D Binocular Indirect Lens
+42                                          OI-20/P
+     (Purple)
+                                                                                                                        Phòng 501/505, tòa
+     MaxLight® 20D Binocular Indirect Lens
+43                                          OI-20/R     Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+     (Red)                                                                                                Công ty Cổ
+                                                        2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+44   MaxAC® 20D Binocular Indirect Lens     OI-20A                                                        phần Thiên
+                                                         Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+     MaxAC® 20D Small Binocular Indirect                                                                    Trường
+45                                          OI-20AS             98004                   98004                           Chính, quận Thanh
+     Lens
+                                                                                                                        Xuân, TP. Hà Nội
+46   MaxField® 20D Binocular Indirect Lens OI-20M
+     MaxField® 20D Binocular Indirect Lens
+47                                          OI-20M/B
+     (Blue)
+     MaxField® 20D Binocular Indirect Lens
+48                                          OI-20M/GD
+     (Gold)
+     MaxField® 20D Binocular Indirect Lens
+49                                          OI-20M/GN
+     (Green)
+     MaxField® 20D Binocular Indirect Lens
+50                                          OI-20M/P
+     (Purple)
+     MaxField® 20D Binocular Indirect Lens
+51                                          OI-20M/R
+     (Red)
+     MaxField® 20D Small Binocular Indirect
+52                                          OI-20MS
+     Lens
+     MaxLight® Triple Two Panfundus
+53                                          OI-222
+     Binocular Indirect Lens
+
+
+
+                                                                  3
+     MaxLight® Triple Two Panfundus
+54                                           OI-222/B
+     Binocular Indirect Lens (Blue)
+     MaxLight® Triple Two Panfundus
+55                                           OI-222/GD
+     Binocular Indirect Lens (Gold)
+     MaxLight® Triple Two Panfundus
+56                                           OI-222/GN
+     Binocular Indirect Lens (Green)
+     MaxLight® Triple Two Panfundus
+57                                           OI-222/P
+     Binocular Indirect Lens (Purple)
+     MaxLight® Triple Two Panfundus
+58                                           OI-222/R
+     Binocular Indirect Lens (Red)
+59   MaxField® 22D Binocular Indirect Lens   OI-22M
+     MaxField® 22D Binocular Indirect Lens
+60                                           OI-22M/B
+     (Blue)
+     MaxField® 22D Binocular Indirect Lens
+61                                           OI-22M/GD
+     (Gold)
+                                                                                                                         Phòng 501/505, tòa
+     MaxField® 22D Binocular Indirect Lens
+62                                           OI-22M/GN   Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+     (Green)                                                                                               Công ty Cổ
+                                                         2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+     MaxField® 22D Binocular Indirect Lens                                                                 phần Thiên
+63                                           OI-22M/P     Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+     (Purple)                                                                                                Trường
+                                                                 98004                   98004                           Chính, quận Thanh
+     MaxField® 22D Binocular Indirect Lens
+64                                           OI-22M/R                                                                    Xuân, TP. Hà Nội
+     (Red)
+65   MaxField® 25D Binocular Indirect Lens   OI-25M
+     MaxField® 25D Binocular Indirect Lens
+66                                           OI-25M/B
+     (Blue)
+     MaxField® 25D Binocular Indirect Lens
+67                                           OI-25M/GD
+     (Gold)
+     MaxField® 25D Binocular Indirect Lens
+68                                           OI-25M/GN
+     (Green)
+     MaxField® 25D Binocular Indirect Lens
+69                                           OI-25M/P
+     (Purple)
+     MaxField® 25D Binocular Indirect Lens
+70                                           OI-25M/R
+     (Red)
+71   MaxLight® 28D Binocular Indirect Lens   OI-28
+     MaxLight® 28D Binocular Indirect Lens
+72                                           OI-28/B
+     (Blue)
+
+
+
+                                                                   4
+     MaxLight® 28D Binocular Indirect Lens
+73                                           OI-28/GD
+     (Gold)
+     MaxLight® 28D Binocular Indirect Lens
+74                                           OI-28/GN
+     (Green)
+     MaxLight® 28D Binocular Indirect Lens
+75                                           OI-28/P
+     (Purple)
+     MaxLight® 28D Binocular Indirect Lens
+76                                           OI-28/R
+     (Red)
+77   MaxAC® 28D Binocular Indirect Lens      OI-28A
+78   MaxField® 28D Binocular Indirect Lens   OI-28M
+     MaxField® 28D Binocular Indirect Lens
+79                                           OI-28M/B
+     (Blue)
+     MaxField® 28D Binocular Indirect Lens
+80                                           OI-28M/GD
+     (Gold)
+     MaxField® 28D Binocular Indirect Lens
+81                                           OI-28M/GN
+     (Green)                                                                                                             Phòng 501/505, tòa
+     MaxField® 28D Binocular Indirect Lens               Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+82                                           OI-28M/P                                                      Công ty Cổ
+     (Purple)                                            2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+                                                                                                           phần Thiên
+     MaxField® 28D Binocular Indirect Lens                Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+83                                           OI-28M/R                                                        Trường
+     (Red)                                                       98004                   98004                           Chính, quận Thanh
+84   MaxField® 30D Binocular Indirect Lens   OI-30M                                                                      Xuân, TP. Hà Nội
+     MaxField® 30D Binocular Indirect Lens
+85                                           OI-30M/B
+     (Blue)
+     MaxField® 30D Binocular Indirect Lens
+86                                           OI-30M/GD
+     (Gold)
+     MaxField® 30D Binocular Indirect Lens
+87                                           OI-30M/GN
+     (Green)
+     MaxField® 30D Binocular Indirect Lens
+88                                           OI-30M/P
+     (Purple)
+     MaxField® 30D Binocular Indirect Lens
+89                                           OI-30M/R
+     (Red)
+90   MaxField® 35D Binocular Indirect Lens   OI-35M
+     MaxField® 35D Binocular Indirect Lens
+91                                           OI-35M/B
+     (Blue)
+     MaxField® 35D Binocular Indirect Lens
+92                                           OI-35M/GD
+     (Gold)
+
+
+                                                                   5
+    MaxField® 35D Binocular Indirect Lens
+93                                          OI-35M/GN
+    (Green)
+    MaxField® 35D Binocular Indirect Lens
+ 94                                         OI-35M/P
+    (Purple)
+    MaxField® 35D Binocular Indirect Lens
+ 95                                         OI-35M/R
+    (Red)
+ 96 MaxField® 40D Binocular Indirect Lens   OI-40M
+    MaxField® 40D Binocular Indirect Lens
+ 97                                         OI-40M/B
+    (Blue)
+    MaxField® 40D Binocular Indirect Lens
+ 98                                         OI-40M/GD
+    (Gold)
+    MaxField® 40D Binocular Indirect Lens
+ 99                                         OI-40M/GN
+    (Green)
+    MaxField® 40D Binocular Indirect Lens
+100                                         OI-40M/P
+    (Purple)
+                                                                                                                        Phòng 501/505, tòa
+    MaxField® 40D Binocular Indirect Lens
+101                                         OI-40M/R    Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+    (Red)                                                                                                 Công ty Cổ
+                                                        2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+102 MaxField® 54D Slit Lamp Indirect Lens   OI-54M                                                        phần Thiên
+                                                         Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+    MaxField® 54D Slit Lamp Indirect Lens                                                                   Trường
+103                                         OI-54M/B            98004                   98004                           Chính, quận Thanh
+    (Blue)
+                                                                                                                        Xuân, TP. Hà Nội
+    MaxField® 54D Slit Lamp Indirect Lens
+104                                         OI-54M/GD
+    (Gold)
+    MaxField® 54D Slit Lamp Indirect Lens
+105                                         OI-54M/GN
+    (Green)
+    MaxField® 54D Slit Lamp Indirect Lens
+106                                         OI-54M/P
+    (Purple)
+    MaxField® 54D Slit Lamp Indirect Lens
+107                                         OI-54M/R
+    (Red)
+108 MaxField® 60D Slit Lamp Indirect Lens   OI-60M
+    MaxField® 60D Slit Lamp Indirect Lens
+109                                         OI-60M/B
+    (Blue)
+    MaxField® 60D Slit Lamp Indirect Lens
+110                                         OI-60M/GD
+    (Gold)
+    MaxField® 60D Slit Lamp Indirect Lens
+111                                         OI-60M/GN
+    (Green)
+
+
+
+                                                                  6
+    MaxField® 60D Slit Lamp Indirect Lens
+112                                        OI-60M/P
+    (Purple)
+    MaxField® 60D Slit Lamp Indirect Lens
+113                                        OI-60M/R
+    (Red)
+114 MaxField® 66D Slit Lamp Indirect Lens OI-66M
+    MaxField® 66D Slit Lamp Indirect Lens
+115                                        OI-66M/B
+    (Blue)
+    MaxField® 66D Slit Lamp Indirect Lens
+116                                        OI-66M/GD
+    (Gold)
+    MaxField® 66D Slit Lamp Indirect Lens
+117                                        OI-66M/GN
+    (Green)
+    MaxField® 66D Slit Lamp Indirect Lens
+118                                        OI-66M/P
+    (Purple)
+    MaxField® 66D Slit Lamp Indirect Lens
+119                                        OI-66M/R
+    (Red)
+120 MaxField® 72D Slit Lamp Indirect Lens OI-72M                                                                       Phòng 501/505, tòa
+    MaxField® 72D Slit Lamp Indirect Lens              Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+121                                        OI-72M/B                                                      Công ty Cổ
+    (Blue)                                             2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+                                                                                                         phần Thiên
+    MaxField® 72D Slit Lamp Indirect Lens               Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+122                                        OI-72M/GD                                                       Trường
+    (Gold)                                                     98004                   98004                           Chính, quận Thanh
+    MaxField® 72D Slit Lamp Indirect Lens                                                                              Xuân, TP. Hà Nội
+123                                        OI-72M/GN
+    (Green)
+    MaxField® 72D Slit Lamp Indirect Lens
+124                                        OI-72M/P
+    (Purple)
+    MaxField® 72D Slit Lamp Indirect Lens
+125                                        OI-72M/R
+    (Red)
+    Osher Maxfield® 78D Slit Lamp Indirect
+126                                        OI-78M
+    Lens
+    Osher Maxfield® 78D Slit Lamp Indirect
+127                                        OI-78M/B
+    Lens (Blue)
+    Osher Maxfield® 78D Slit Lamp Indirect
+128                                        OI-78M/GD
+    Lens (Gold)
+    Osher Maxfield® 78D Slit Lamp Indirect
+129                                        OI-78M/GN
+    Lens (Green)
+    Osher Maxfield® 78D Slit Lamp Indirect
+130                                        OI-78M/P
+    Lens (Purple)
+
+
+                                                                 7
+    Osher Maxfield® 78D Slit Lamp Indirect
+131                                        OI-78M/R
+    Lens (Red)
+132 MaxField® 84D Slit Lamp Indirect Lens OI-84M
+    MaxField® 84D Slit Lamp Indirect Lens
+133                                        OI-84M/B
+    (Blue)
+    MaxField® 84D Slit Lamp Indirect Lens
+134                                        OI-84M/GD
+    (Gold)
+    MaxField® 84D Slit Lamp Indirect Lens
+135                                        OI-84M/GN
+    (Green)
+    MaxField® 84D Slit Lamp Indirect Lens
+136                                        OI-84M/P
+    (Purple)
+    MaxField® 84D Slit Lamp Indirect Lens
+137                                        OI-84M/R
+    (Red)
+    MaxLight® High Mag 78D Slit Lamp
+138                                        OI-HM
+    Indirect Lens
+                                                                                                                       Phòng 501/505, tòa
+    MaxLight® High Mag 78D Slit Lamp
+139                                        OI-HM/B     Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+    Indirect Lens (Blue)                                                                                 Công ty Cổ
+                                                       2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+    MaxLight® High Mag 78D Slit Lamp                                                                     phần Thiên
+140                                        OI-HM/GD     Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+    Indirect Lens (Gold)                                                                                   Trường
+                                                               98004                   98004                           Chính, quận Thanh
+    MaxLight® High Mag 78D Slit Lamp
+141                                        OI-HM/GN                                                                    Xuân, TP. Hà Nội
+    Indirect Lens (Green)
+    MaxLight® High Mag 78D Slit Lamp
+142                                        OI-HM/P
+    Indirect Lens (Purple)
+    MaxLight® High Mag 78D Slit Lamp
+143                                        OI-HM/R
+    Indirect Lens (Red)
+    MaxField® High Mag 78 Slit Lamp
+144                                        OI-HM-78M
+    Indirect Lens
+    MaxField® High Mag 78 Slit Lamp
+145                                        OI-HM-78M/B
+    Indirect Lens (Blue)
+    MaxField® High Mag 78 Slit Lamp        OI-HM-
+146
+    Indirect Lens (Gold)                   78M/GD
+    MaxField® High Mag 78 Slit Lamp        OI-HM-
+147
+    Indirect Lens (Green)                  78M/GN
+    MaxField® High Mag 78 Slit Lamp
+148                                        OI-HM-78M/P
+    Indirect Lens (Purple)
+
+
+
+                                                                   8
+    MaxField® High Mag 78 Slit Lamp
+149                                       OI-HM-78M/R
+    Indirect Lens (Red)
+    Ultra View Small Pupil Slit Lamp
+150                                       OI-SP
+    Binocular Indirect Lens
+151 Saxena Retinal Grid 428               OI-SRG428
+152 Saxena Retinal Grid 520               OI-SRG520
+    MaxLight® Standard 90D Slit Lamp
+153                                       OI-STD
+    Indirect Lens
+    MaxLight® Standard 90D Slit Lamp
+154                                       OI-STD/B
+    Indirect Lens (Blue)
+    MaxLight® Standard 90D Slit Lamp
+155                                       OI-STD/GD
+    Indirect Lens (Gold)
+    MaxLight® Standard 90D Slit Lamp
+156                                       OI-STD/GN
+    Indirect Lens (Green)
+    MaxLight® Standard 90D Slit Lamp
+157                                       OI-STD/P                                                                      Phòng 501/505, tòa
+    Indirect Lens (Purple)
+                                                        Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+    MaxLight® Standard 90D Slit Lamp                                                                      Công ty Cổ
+158                                       OI-STD/R      2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+    Indirect Lens (Red)                                                                                   phần Thiên
+                                                         Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+    MaxLight® Standard 90D Slit Lamp                                                                        Trường
+159                                       OI-STD-LR             98004                   98004                           Chính, quận Thanh
+    Indirect Lens w/Large Ring
+                                                                                                                        Xuân, TP. Hà Nội
+    MaxLight® Standard 90D Slit Lamp
+160                                       OI-STD-LR/B
+    Indirect Lens w/Large Ring (Blue)
+    MaxLight® Standard 90D Slit Lamp      OI-STD-
+161
+    Indirect Lens w/Large Ring (Gold)     LR/GD
+    MaxLight® Standard 90D Slit Lamp      OI-STD-
+162
+    Indirect Lens w/Large Ring (Green)    LR/GN
+    MaxLight® Standard 90D Slit Lamp
+163                                       OI-STD-LR/P
+    Indirect Lens w/Large Ring (Purple)
+    MaxLight® Standard 90D Slit Lamp
+164                                       OI-STD-LR/R
+    Indirect Lens w/Large Ring (Red)
+165 MaxField® Standard 90D Slit Lamp      OI-STDM
+    MaxField® Standard 90D Slit Lamp
+166                                       OI-STDM/B
+    Indirect Lens (Blue)
+    MaxField® Standard 90D Slit Lamp
+167                                       OI-STDM/GD
+    Indirect Lens (Gold)
+
+
+
+                                                                  9
+    MaxField® Standard 90D Slit Lamp
+168                                       OI-STDM/GN
+    Indirect Lens (Green)
+    MaxField® Standard 90D Slit Lamp
+169                                       OI-STDM/P
+    Indirect Lens (Purple)
+    MaxField® Standard 90D Slit Lamp
+170                                       OI-STDM/R
+    Indirect Lens (Red)
+    MaxField® Standard 90D Slit Lamp
+171                                       OI-STDM-LR
+    Indirect Lens w/Large Ring
+    MaxField® Standard 90D Slit Lamp      OI-STDM-
+172
+    Indirect Lens w/Large Ring (Blue)     LR/B
+    MaxField® Standard 90D Slit Lamp      OI-STDM-
+173
+    Indirect Lens w/Large Ring (Gold)     LR/GD
+    MaxField® Standard 90D Slit Lamp      OI-STDM-
+174                                                                                                                    Phòng 501/505, tòa
+    Indirect Lens w/Large Ring (Green)    LR/GN
+                                                       Ocular Instruments Inc. Ocular Instruments Inc.                 nhà Sông Đà Nhân
+    MaxField® Standard 90D Slit Lamp      OI-STDM-                                                       Công ty Cổ
+175                                                    2255 116th Avenue NE 2255 116th Avenue NE                      Chính, 162A Nguyễn
+    Indirect Lens w/Large Ring (Purple)   LR/P                                                           phần Thiên
+                                                        Bellevue, WA, USA       Bellevue, WA, USA                     Tuân, phường Nhân
+    MaxField® Standard 90D Slit Lamp      OI-STDM-                                                         Trường
+176                                                            98004                   98004                           Chính, quận Thanh
+    Indirect Lens w/Large Ring (Red)      LR/R
+                                                                                                                       Xuân, TP. Hà Nội
+    MaxLight® Ultra Mag 60D Slit Lamp
+177                                       OI-UM
+    Indirect Lens
+    MaxLight® Ultra Mag 60D Slit Lamp
+178                                       OI-UM/B
+    Indirect Lens (Blue)
+    MaxLight® Ultra Mag 60D Slit Lamp
+179                                       OI-UM/GD
+    Indirect Lens (Gold)
+    MaxLight® Ultra Mag 60D Slit Lamp
+180                                       OI-UM/GN
+    Indirect Lens (Green)
+    MaxLight® Ultra Mag 60D Slit Lamp
+181                                       OI-UM/P
+    Indirect Lens (Purple)
+    MaxLight® Ultra Mag 60D Slit Lamp
+182                                       OI-UM/R
+    Indirect Lens (Red)
+183 Lee-Mainster SLO 60-2 Retina Lens     OSLO60-2
+
+
+
+
+                                                                10
+
