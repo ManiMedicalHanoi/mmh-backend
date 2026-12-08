@@ -16,10 +16,11 @@ jobs:
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tools/hosp/demo.mjs
+        env: { HOSP_ONLY: 'Mắt Trung ương', HOSP_OUT: demo2 }
       - name: Ghi kết quả lên nhánh
         if: ${{ !cancelled() && github.ref_name != 'main' }}
         run: |
           git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
-          mkdir -p research/hosp && cp work/demo.json work/demo.md research/hosp/ || exit 0
+          mkdir -p research/hosp && cp work/*.json work/*.md research/hosp/ || exit 0
           git add research/hosp; git commit -m "Bệnh viện: kết quả demo cào website" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done

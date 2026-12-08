@@ -2,7 +2,7 @@
 // push nhánh claude/** sửa tools/hosp/** ⇒ workflow "Bệnh viện — demo cào website" ghi research/hosp/demo.json + demo.md lên nhánh.
 // Chỉ đọc trang công khai, chậm (≥ 1,2 giây / trang), ≤ MAXP trang / bệnh viện, tôn trọng robots.txt (Disallow) ở mức cơ bản.
 import fs from 'fs'; import { chromium } from 'playwright';
-const HOSP = JSON.parse(fs.readFileSync(new URL('./demo-hosp.json', import.meta.url)));
+const HOSP = JSON.parse(fs.readFileSync(new URL('./demo-hosp.json', import.meta.url))).filter(h => !process.env.HOSP_ONLY || new RegExp(process.env.HOSP_ONLY, 'i').test(h.name));
 const MAXP = +(process.env.HOSP_MAXP || 70), ART = +(process.env.HOSP_ART || 30);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 const LIST_RE = /tin[- ]?tuc|thong[- ]?bao|hoat[- ]?dong|su[- ]?kien|nghien[- ]?cuu|khoa[- ]?hoc|dao[- ]?tao|hoi[- ]?nghi|hoi[- ]?thao|dau[- ]?thau|moi[- ]?thau|chao[- ]?gia|bao[- ]?gia|mua[- ]?sam|lua[- ]?chon[- ]?nha[- ]?thau|tuyen[- ]?dung|doi[- ]?ngu|bac[- ]?si|chuyen[- ]?gia|lanh[- ]?dao|ban[- ]?giam[- ]?doc|co[- ]?cau|to[- ]?chuc|khoa[- ]?phong|cac[- ]?khoa|ky[- ]?thuat|dich[- ]?vu|news|category|chuyen[- ]?muc/i;
@@ -19,7 +19,8 @@ const STREAM = [
 const streamOf = t => { const f = fold(t); return STREAM.filter(([, r]) => r.test(f)).map(([k]) => k); };
 const DATE_RE = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})|(20\d{2})-(\d{2})-(\d{2})/;
 const isoOf = s => { const m = (s || '').match(DATE_RE); if (!m) return ''; return m[4] ? `${m[4]}-${m[5]}-${m[6]}` : `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`; };
-const TITLE_RE = /((?:GS\.?\s*TS|PGS\.?\s*TS|TS\.?\s*BS|ThS\.?\s*BS|BS\.?\s*CK\s*II|BS\.?\s*CK\s*I|BSCKII|BSCKI|BS\.?\s*CKII|BS\.?\s*CKI|TTƯT|TTND|ThS|TS|BS|ĐD|ĐDCK|CN|KTV)\.?(?:[\s.]*(?:BS|BSCKII|BSCKI|CKII|CKI|ThS|TS))*[\s.]+)((?:[A-ZÀ-Ỹ][a-zà-ỹ]+\s?){2,5})/g;
+const TITLE_RE_OLD = /((?:GS\.?\s*TS|PGS\.?\s*TS|TS\.?\s*BS|ThS\.?\s*BS|BS\.?\s*CK\s*II|BS\.?\s*CK\s*I|BSCKII|BSCKI|BS\.?\s*CKII|BS\.?\s*CKI|TTƯT|TTND|ThS|TS|BS|ĐD|ĐDCK|CN|KTV)\.?(?:[\s.]*(?:BS|BSCKII|BSCKI|CKII|CKI|ThS|TS))*[\s.]+)((?:[A-ZÀ-Ỹ][a-zà-ỹ]+\s?){2,5})/g;
+const TITLE_RE = /((?:GS\.?\s*TS|PGS\.?\s*TS|TS\.?\s*BS|ThS\.?\s*BS|BS\.?\s*CK\s*II|BS\.?\s*CK\s*I|BSCKII|BSCKI|TTƯT|TTND|ThS|TS|BS|ĐD|CN|KTV)\.?(?:[\s.]*(?:BS|BSCKII|BSCKI|CKII|CKI|ThS|TS|PGS|GS))*[\s.]+)((?:\p{Lu}[\p{Ll}]*\s?){2,5}|(?:\p{Lu}{2,}\s?){2,5})(?=[^\p{L}]|\s\p{Ll}|$)/gu;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function raw(u) { try { const r = await fetch(u, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(20000) }); return { ok: r.ok, st: r.status, url: r.url, txt: await r.text() }; } catch (e) { return { ok: false, err: String(e.message || e).slice(0, 120) }; } }
 async function ddg(q) { const r = await raw('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q)); if (!r.ok) return [];
@@ -38,8 +39,11 @@ for (const H of HOSP) {
   }
   if (!R.site) { R.err.push('không vào được website'); continue; }
   const rb = await raw(R.site + '/robots.txt'); R.robots = rb.ok ? rb.txt.slice(0, 600) : String(rb.st || rb.err);
-  const dis = rb.ok ? [...rb.txt.matchAll(/^Disallow:\s*(\S+)/gmi)].map(m => m[1]).filter(p => p && p !== '/') : [];
-  const allowed = u => { try { const p = new URL(u).pathname; return !dis.some(d => p.startsWith(d.replace(/\*.*$/, ''))); } catch { return false; } };
+  // robots.txt: chỉ xét nhóm "User-agent: *", hiểu * và $ như chuẩn Google
+  const star = rb.ok ? (rb.txt.split(/^User-agent:/mi).find(g => /^\s*\*\s*$/m.test(g.split('\n')[0])) || '') : '';
+  const dis = [...star.matchAll(/^Disallow:\s*(\S+)/gmi)].map(m => m[1]).filter(p => p && p !== '/')
+    .map(d => new RegExp('^' + d.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')));
+  const allowed = u => { try { const x = new URL(u); return !dis.some(r => r.test(x.pathname + x.search)); } catch { return false; } };
   const page = await ctx.newPage(); let n = 0;
   const visit = async u => { if (n >= MAXP || !allowed(u)) return null; n++; await sleep(1200);
     try { await page.goto(u, { timeout: 30000, waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1800);
@@ -53,7 +57,7 @@ for (const H of HOSP) {
         return { A, rss, h1, title: document.title, pub: meta.content || meta.getAttribute?.('datetime') || '', body: body.replace(/\s+/g, ' ').slice(0, 4000), len: (document.body.innerText || '').length };
       });
     } catch (e) { R.err.push(u + ' ' + String(e.message).slice(0, 80)); return null; } };
-  const home = await visit(R.site); if (!home) continue;
+  const home = await visit(R.site); if (!home) { R.err.push('không đọc được trang chủ (robots / lỗi tải)'); continue; }
   R.rss = [...new Set(home.rss)].slice(0, 5);
   R.ssr = { rawChars: (R._home?.txt || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').length, renderedChars: home.len }; delete R._home;
   const same = h => { try { return new URL(h).origin === R.site || new URL(h).hostname.replace(/^www\./, '') === new URL(R.site).hostname.replace(/^www\./, ''); } catch { return false; } };
@@ -78,7 +82,7 @@ for (const H of HOSP) {
   R.pages = n; await page.close(); console.log(R.site, 'trang', n, 'bài', R.posts.length, 'nhân sự', R.staff.length);
 }
 await b.close();
-fs.mkdirSync('work', { recursive: true }); fs.writeFileSync('work/demo.json', JSON.stringify(out, null, 1));
+fs.mkdirSync('work', { recursive: true }); const OUT = process.env.HOSP_OUT || 'demo'; fs.writeFileSync(`work/${OUT}.json`, JSON.stringify(out, null, 1));
 // tóm tắt dễ đọc
 const md = ['# Demo cào website bệnh viện — ' + out.at, ''];
 for (const R of out.hosp) {
@@ -89,4 +93,4 @@ for (const R of out.hosp) {
   md.push(`### Nhân sự tìm thấy (${R.staff.length})`); for (const s of R.staff.slice(0, 40)) md.push(`- ${s.hv} ${s.ten} — ${s.trang}`); md.push('');
   if (R.err.length) md.push('Lỗi: ' + R.err.slice(0, 5).join(' ; '), '');
 }
-fs.writeFileSync('work/demo.md', md.join('\n')); console.log('xong');
+fs.writeFileSync(`work/${OUT}.md`, md.join('\n')); console.log('xong');
