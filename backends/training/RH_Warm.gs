@@ -65,6 +65,7 @@ function hwWarm() {
   try { out.dk = dkTick_(); } catch (e) { out.errors.push('dk: ' + e); }
   try { out.dy = dyTick_(); } catch (e) { out.errors.push('dy: ' + e); }
   try { if (typeof sfTick_ === 'function') out.sf = sfTick_(); } catch (e) { out.errors.push('sf: ' + e); }
+  try { if (typeof hsTick_ === 'function') out.hs = hsTick_(); } catch (e) { out.errors.push('hs: ' + e); }   // ★ v3.70 — lượt cào website bệnh viện hằng đêm (RH_Hosp.gs)
   try { if (typeof sfsTick_ === 'function') out.sfs = sfsTick_(); } catch (e) { out.errors.push('sfs: ' + e); }   // ★ v3.69 — StockFlow ghi đơn sang 2 file Sheet thật (RH_StockFlowSheet.gs)   // ★ v3.67 — MMH StockFlow nhắc việc / leo thang (RH_StockFlow.gs)
   try { out.dyp = dypTick_(); } catch (e) { out.errors.push('dyp: ' + e); }        // ★ v3.51 — báo số podcast mới (RH_DailySocial.gs)             // ★ v3.50 — Chíp nhắc học (RH_DailyAcct.gs)            // ★ v3.49 — số MMH Daily Podcast mỗi sáng đúng giờ (RH_DailyKick.gs)
   out.ms = Date.now() - t0;

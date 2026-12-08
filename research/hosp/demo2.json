@@ -1,0 +1,1452 @@
+{
+ "at": "2026-12-08T13:30:57.367Z",
+ "hosp": [
+  {
+   "name": "Bệnh viện Mắt Trung ương",
+   "spec": "Nhãn khoa",
+   "tried": [
+    "https://vnio.vn fetch failed",
+    "https://www.vnio.vn fetch failed",
+    "http://vnio.vn 200"
+   ],
+   "site": "https://vneh.vn",
+   "robots": "# robots.txt\r\nUser-agent: *\r\nDisallow: /Admin/\r\nDisallow: /App_Code/\r\nDisallow: /App_Data/\r\nDisallow: /bin/\r\nDisallow: /Secure/\r\nDisallow: /SiteOffice/\r\nDisallow: /Setup/\r\nDisallow: /aspnet_client/\r\nDisallow: /dang-nhap\r\nDisallow: /dang-ky\r\nDisallow: /login\r\nDisallow: /register\r\nDisallow: /admin\r\nDisallow: /administrator\r\nDisallow: /tai-khoan\r\nDisallow: /SearchResults.aspx\r\nDisallow: /tim-kiem\r\nDisallow: /*?s=\r\nDisallow: /*?q=\r\n\r\nSitemap: https://vneh.vn/sitemap.xml\r\n\r\nUser-agent: AhrefsBot\r\nDisallow: /\r\n\r\nUser-agent: SemrushBot\r\nDisallow: /\r\n\r\nUser-agent: MJ12bot\r\nDisallow: /\r\n\r\nUser-agent: P",
+   "rss": [],
+   "ssr": {
+    "rawChars": 22606,
+    "renderedChars": 6100
+   },
+   "menu": [
+    {
+     "t": "Tin tức",
+     "h": "https://vneh.vn/tin-tuc-su-kien"
+    },
+    {
+     "t": "Hỗ trợ",
+     "h": "https://vneh.vn/ho-tro"
+    },
+    {
+     "t": "Hỏi đáp",
+     "h": "https://vneh.vn/hoi-dap"
+    },
+    {
+     "t": "Tài liệu nhãn khoa",
+     "h": "https://vneh.vn/tap-chi-nhan-khoa-mattw"
+    },
+    {
+     "t": "Thư viện điện tử",
+     "h": "https://vneh.vn/noi-quy-thu-vien-dien-tu"
+    },
+    {
+     "t": "Thư viện ảnh",
+     "h": "https://vneh.vn/thu-vien-anh"
+    },
+    {
+     "t": "Liên hệ",
+     "h": "https://vneh.vn/lien-he"
+    },
+    {
+     "t": "Sơ đồ trang",
+     "h": "https://vneh.vn/SiteMap.aspx"
+    },
+    {
+     "t": "Đăng nhập",
+     "h": "https://vneh.vn/Secure/Login.aspx?returnurl=%2f"
+    },
+    {
+     "t": "Đăng ký",
+     "h": "https://vneh.vn/Secure/Register.aspx?returnurl=%2f"
+    },
+    {
+     "t": "Bỏ qua chuyển hướng",
+     "h": "https://vneh.vn/"
+    },
+    {
+     "t": "BỆNH VIỆN MẮT TRUNG ƯƠNG",
+     "h": "https://vneh.vn/Default.aspx"
+    },
+    {
+     "t": "TRANG CHỦ",
+     "h": "https://vneh.vn/trang-chu"
+    },
+    {
+     "t": "GIỚI THIỆU",
+     "h": "https://vneh.vn/gioi-thieu"
+    },
+    {
+     "t": "CÁC CÂU LẠC BỘ",
+     "h": "https://vneh.vn/cac-cau-lac-bo"
+    },
+    {
+     "t": "KHOA HỌC - ĐÀO TẠO",
+     "h": "https://vneh.vn/khoa-hoc-dao-tao"
+    },
+    {
+     "t": "BAN CHỈ ĐẠO QUỐC GIA PCML",
+     "h": "https://vneh.vn/ban-chi-dao-quoc-gia-pcml"
+    },
+    {
+     "t": "NGÂN HÀNG MẮT",
+     "h": "https://vneh.vn/ngan-hang-mat"
+    },
+    {
+     "t": "DƯỢC LÂM SÀNG",
+     "h": "https://vneh.vn/thong-tin-thuoc"
+    },
+    {
+     "t": "LƯỢC SỬ 100 NĂM",
+     "h": "https://vneh.vn/page-luoc-su-100-nam"
+    },
+    {
+     "t": "TUYỂN DỤNG",
+     "h": "https://vneh.vn/tuyen-dung"
+    },
+    {
+     "t": "Văn Bản Pháp Quy",
+     "h": "https://vneh.vn/van-ban-phap-quy"
+    },
+    {
+     "t": "Công Tác Tổ Chức Cán Bộ",
+     "h": "https://vneh.vn/cong-tac-to-chuc-can-bo"
+    },
+    {
+     "t": "Cấp cứu nhãn khoa",
+     "h": "https://vneh.vn/cap-cuu-nhan-khoa"
+    },
+    {
+     "t": "Nhãn khoa thường thức",
+     "h": "https://vneh.vn/nhan-khoa-thuong-thuc"
+    }
+   ],
+   "lists": [
+    {
+     "t": "Tin tức",
+     "h": "https://vneh.vn/tin-tuc-su-kien",
+     "links": 207
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/so-do-to-chuc",
+     "links": 157
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/ban-giam-doc",
+     "links": 154
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/cac-khoa-lam-sang",
+     "links": 167
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/cac-khoa-can-lam-sang",
+     "links": 161
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/phong-to-chuc-can-bo",
+     "links": 155
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/trung-tam-dao-tao-va-chi-dao-tuyen",
+     "links": 155
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/cac-hoat-dong",
+     "links": 173
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/cac-hoat-dong-clb-khoa-mat-tre-em",
+     "links": 165
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/cac-hoat-dong-clb-giac-mac",
+     "links": 164
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/cac-hoat-dong-clb-glocom",
+     "links": 165
+    },
+    {
+     "t": "KHOA HỌC - ĐÀO TẠO",
+     "h": "https://vneh.vn/khoa-hoc-dao-tao",
+     "links": 164
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/dao-tao-tuyen-sinh",
+     "links": 185
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/de-tai-nghien-cuu",
+     "links": 165
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc",
+     "links": 186
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/tin-hoat-dong-pcml",
+     "links": 182
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/tin-tuc-hoat-dong",
+     "links": 175
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/bang-gia-dich-vu-kham-chua-benh",
+     "links": 180
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/ket-qua-dau-thau",
+     "links": 167
+    },
+    {
+     "t": "TUYỂN DỤNG",
+     "h": "https://vneh.vn/tuyen-dung",
+     "links": 150
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/chuong-trinh-livestream-truc-tiep-so-2-cung-chuyen-gia-khuc-xa-benh-vien-mat-trung-uong-",
+     "links": 187
+    },
+    {
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-ve-viec-cung-cap-bao-gia",
+     "links": 174
+    }
+   ],
+   "posts": [
+    {
+     "d": "2026-12-11",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-moi-tham-du-tuan-dao-tao-thuc-hanh-ve-linh-vuc-vong-mac-ngoai-khoa-tai-benh-vien-mat-trung-uong-1",
+     "s": [
+      "mua_sam",
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo mời tham dự Tuần đào tạo thực hành về lĩnh vực Võng mạc ngoại khoa tại Bệnh viện Mắt Trung ương Từ ngày 07/12 đến 11/12/2026, Bệnh viện Mắt Trung ương phối hợp với Tổ "
+    },
+    {
+     "d": "2026-12-02",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-chuong-trinh-buoi-thu-2-%e2%80%9ccap-nhat-kien-thuc-y-khoa-lien-tuc-ve-phau-thuat-khuc-xa%e2%80%9d",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Tin tức - Sự kiện > Sự kiện Thông báo chương trình buổi thứ 2: “Cập nhật kiến thức y khoa liên tục về phẫu thuật khúc xạ” Bệnh viện Mắt Trung ương và Bệnh viện Mắt TP. Hồ Chí Minh phối hợp cùng Công ty Carl Zeiss tổ chứ"
+    },
+    {
+     "d": "2026-11-30",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-ve-viec-ban-hanh-gia-dich-vu-kham-benh-theo-yeu-cau-tai-benh-vien-mat-trung-uong",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Dịch vụ khám chữa bệnh > Bảng giá dịch vụ khám chữa bệnh Thông báo cập nhật giá mới về dịch vụ khám bệnh và 3 phẫu thuật theo yêu cầu tại Bệnh viện Mắt Trung ương Bệnh viện Mắt Trung ương thông báo về việc ban hành giá "
+    },
+    {
+     "d": "2026-11-27",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/benh-vien-mat-trung-uong-tiep-nhan-he-thong-truyen-hinh-dau-cuoi-do-orbis-tai-tro-nang-cao-chat-luong-dao-tao-thuc-hanh-nhan-khoa",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Tin tức - Sự kiện > Tin hoạt động Bệnh viện Mắt Trung ương tiếp nhận hệ thống truyền hình đầu cuối do Orbis tài trợ, nâng cao chất lượng đào tạo thực hành nhãn khoa Trong khuôn khổ dự án “Nâng cao năng lực quản lý bệnh "
+    },
+    {
+     "d": "2026-11-26",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-hoi-thao-khoa-hoc-truc-tuyen-voi-chu-de-%E2%80%9Clo-hoang-diem-chan-doan-va-dieu-tri%E2%80%9D",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo Hội thảo khoa học trực tuyến với chủ đề “Lỗ hoàng điểm: Chẩn đoán và điều trị” Bệnh viện Mắt Trung ương phối hợp với Tổ chức Orbis Quốc tế tại Việt Nam tổ chức hội thả"
+    },
+    {
+     "d": "2026-11-26",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-hoi-thao-khoa-hoc-truc-tuyen-voi-chu-de-%e2%80%9clo-hoang-diem-chan-doan-va-dieu-tri%e2%80%9d",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo Hội thảo khoa học trực tuyến với chủ đề “Lỗ hoàng điểm: Chẩn đoán và điều trị” Bệnh viện Mắt Trung ương phối hợp với Tổ chức Orbis Quốc tế tại Việt Nam tổ chức hội thả"
+    },
+    {
+     "d": "2026-11-23",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/dang-uy-benh-vien-mat-trung-uong-thuc-hien-cong-tac-ket-nap-dang-vien-theo-quy-dinh-duoc-giao-quyen-cap-tren-co-so",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Tin tức - Sự kiện > Tin hoạt động Đảng ủy Bệnh viện Mắt Trung ương thực hiện công tác kết nạp đảng viên theo quy định được giao quyền cấp trên cơ sở. Sáng ngày 23/11/2026, Chi bộ Hành chính quản trị – Văn phòng, Đảng bộ"
+    },
+    {
+     "d": "2026-11-23",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thu-moi-1599-cung-cap-bao-gia-cac-dich-vu-kiem-dinh-bao-tri-bao-duong-cac-trang-thiet-bi-vat-tu-y-te",
+     "s": [
+      "mua_sam",
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Tin tức - Sự kiện > Sự kiện Thư mời 1599 cung cấp báo giá các dịch vụ kiểm định, bảo trì, bảo dưỡng các trang thiết bị vật tư y tế Bệnh viện Mắt Trung ương đang tiến hành tổ chức lựa chọn nhà thầu, cần thu thập báo giá "
+    },
+    {
+     "d": "2026-11-20",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thu-moi-cung-cap-bao-gia-dich-vu-tham-dinh-gia-tri-tai-san-phuc-vu-cho-cong-tac-thanh-ly-3",
+     "s": [
+      "mua_sam",
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Tin tức - Sự kiện > Sự kiện Thư mời Cung cấp báo giá dịch vụ thẩm định giá trị tài sản phục vụ cho công tác thanh lý Bệnh viện Mắt Trung ương (Bệnh viện) có nhu cầu mời đơn vị “Thẩm định giá trị tài sản: Xác định giá tr"
+    },
+    {
+     "d": "2026-11-12",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/lich-giao-ban-chuyen-mon-va-sinh-hoat-khoa-hoc-nam-2027",
+     "s": [
+      "mua_sam",
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Lịch giao ban chuyên môn và sinh hoạt khoa học năm 2027 Lịch giao ban chuyên môn và sinh hoạt khoa học thứ Sáu hàng tuần tại Hội trường D701, Bệnh viện Mắt Trung ương năm 2027 N"
+    },
+    {
+     "d": "2026-11-11",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/lich-giao-ban-chuyen-mon--sinh-hoat-khoa-hoc-nam-2027",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Sinh hoạt khoa học Lịch giao ban chuyên môn và sinh hoạt khoa học năm 2027 Lịch giao ban chuyên môn và sinh hoạt khoa học năm 2027 Ngày đăng : 11/11/2026 Xem với cỡ chữ Bản in Lần xem: 204 Go top BÀ"
+    },
+    {
+     "d": "2026-11-02",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/viet-nam-tham-du-hoi-nghi-thuong-dinh-toan-cau-ve-suc-khoe-mat-2026",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Ban chỉ đạo quốc gia PCML > Tin hoạt động Việt Nam tham dự Hội nghị Thượng đỉnh Toàn cầu về Sức khỏe Mắt 2026 Ngày 2/11/2026, Hội nghị Thượng đỉnh Toàn cầu về Sức khỏe Mắt 2026 (Global Summit for Eye Health 2026) đã diễ"
+    },
+    {
+     "d": "2026-10-08",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/huong-ung-ngay-thi-giac-the-gioi-2026-va-tuan-le-cham-soc-mat-chau-a-%E2%80%93-thai-binh-duong-lan-thu-16-%E2%80%9Chay-yeu-doi-mat-cua-ban%E2%80%9D--",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Ban chỉ đạo quốc gia PCML > Tin hoạt động Hưởng ứng Ngày Thị giác Thế giới 2026 và Tuần lễ Chăm sóc mắt Châu Á – Thái Bình Dương lần thứ 16: “Hãy yêu đôi mắt của bạn” Chiều ngày 8/10/2026, Bệnh viện Mắt Trung ương tổ ch"
+    },
+    {
+     "d": "2026-10-08",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/huong-ung-ngay-thi-giac-the-gioi-2026-va-tuan-le-cham-soc-mat-chau-a-%e2%80%93-thai-binh-duong-lan-thu-16-%e2%80%9chay-yeu-doi-mat-cua-ban%e2%80%9d--",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Ban chỉ đạo quốc gia PCML > Tin hoạt động Hưởng ứng Ngày Thị giác Thế giới 2026 và Tuần lễ Chăm sóc mắt Châu Á – Thái Bình Dương lần thứ 16: “Hãy yêu đôi mắt của bạn” Chiều ngày 8/10/2026, Bệnh viện Mắt Trung ương tổ ch"
+    },
+    {
+     "d": "2026-09-25",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/huong-dan-cach-su-dung-thuoc-nho-mat",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Kiến thức nhãn khoa > Nhãn khoa thưởng thức Hướng dẫn sử dụng thuốc nhỏ mắt đúng cách Thuốc nhỏ mắt đóng vai trò quan trọng trong điều trị nhiều bệnh lý về mắt. Tuy nhiên, sử dụng thuốc không đúng cách có thể làm giảm h"
+    },
+    {
+     "d": "2026-09-23",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thu-moi-hoi-thao-truc-tuyen-%E2%80%9Clac-trong-chan-doan-va-quan-ly-cap-nhat%E2%80%9D",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thư mời Hội thảo trực tuyến “Lác trong: Chẩn đoán và quản lý cập nhật” Bệnh viện Mắt Trung ương phối hợp với Tổ chức Orbis Quốc tế tại Việt Nam tổ chức hội thảo với chủ đề “Lác "
+    },
+    {
+     "d": "2026-09-23",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thu-moi-hoi-thao-truc-tuyen-%e2%80%9clac-trong-chan-doan-va-quan-ly-cap-nhat%e2%80%9d",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thư mời Hội thảo trực tuyến “Lác trong: Chẩn đoán và quản lý cập nhật” Bệnh viện Mắt Trung ương phối hợp với Tổ chức Orbis Quốc tế tại Việt Nam tổ chức hội thảo với chủ đề “Lác "
+    },
+    {
+     "d": "2026-09-15",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/te-bao-quang-dien-vong-mac-them-hy-vong-cho-nguoi-khiem-thi",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Kiến thức nhãn khoa > Nhãn khoa thưởng thức Tế bào quang điện võng mạc thêm hy vọng cho người khiếm thị Thoái hóa điểm vàng phá hủy các tế bào cảm thụ ánh sáng ở trung tâm võng mạc, mô thần kinh mỏng ở phía sau mắt có c"
+    },
+    {
+     "d": "2026-09-15",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-tuyen-sinh-lop-ban-do-giac-mac-khoa-5-va-lop-cap-nhat-kien-thuc-khuc-xa-khoa-1",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo tuyển sinh lớp Bản đồ giác mạc khóa 5 và lớp Cập nhật kiến thức khúc xạ khóa 1. Bệnh viện Mắt Trung ương thông báo tuyển sinh lớp Bản đồ giác mạc khóa 5 và lớp Cập nhậ"
+    },
+    {
+     "d": "2026-09-15",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-tuyen-sinh-lop-dieu-duong-chuyen-khoa-mat-khoa-48",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo tuyển sinh lớp Điều dưỡng chuyên khoa mắt khóa 48 Bệnh viện Mắt Trung ương thông báo tuyển sinh lớp Điều dưỡng chuyên khoa mắt khóa 48, hình thức xét tuyển, nội dung c"
+    },
+    {
+     "d": "2026-09-14",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-tuyen-sinh-kinh-tiep-xuc-khoa-2-theo-thong-bao-1262",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo tuyển sinh lớp kính tiếp xúc khóa 2 Bệnh viện Mắt Trung ương thông báo tuyển sinh lớp Kính tiếp xúc khóa 2, hình thức xét tuyển, nội dung cụ thể như sau: Ngày đăng : 1"
+    },
+    {
+     "d": "2026-09-14",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-ve-viec-ban-hanh-gias-kham-benh-chua-benh-doi-voi-nguoi-benh-khong-co-bhyt",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Dịch vụ khám chữa bệnh > Bảng giá dịch vụ khám chữa bệnh Thông báo về việc ban hành giá khám bệnh, chữa bệnh đối với người bệnh không có BHYT Ban hành giá khám bệnh, chữa bệnh đối với người bệnh không có BHYT sử dụng cá"
+    },
+    {
+     "d": "2026-09-13",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-bang-gia-dich-vu-kham-chua-benh-ap-dung-tai-benh-vien-mat-trung-uong",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Dịch vụ khám chữa bệnh > Bảng giá dịch vụ khám chữa bệnh Thông báo: Bảng giá dịch vụ khám chữa bệnh áp dụng tại Bệnh viện Mắt Trung ương. Ban hành kèm theo Quyết định này giá dịch vụ khám bệnh, chữa bệnh thuộc danh mục "
+    },
+    {
+     "d": "2026-09-11",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/quyet-dinh-ve-viec-dieu-chinh-bo-sung-du-toan-ngan-sach-nha-nuoc-giao-nam-2026-cua-benh-vien-mat-trung-uong-truc-thuoc-bo-y-te",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Dịch vụ khám chữa bệnh > Bảng giá dịch vụ khám chữa bệnh Quyết định về việc điều chỉnh, bổ sung dự toán ngân sách Nhà nước giao năm 2026 của Bệnh viện Mắt Trung ương trực thuộc Bộ Y tế Bệnh viện Mắt Trung ương công khai"
+    },
+    {
+     "d": "2026-09-11",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/quyet-dinh-gia-dich-vu-kham-benh-chua-benh-ap-dung-tai-benh-vien-mat-trung-uong-1",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Dịch vụ khám chữa bệnh > Bảng giá dịch vụ khám chữa bệnh Quyết định Giá dịch vụ khám bệnh, chữa bệnh áp dụng tại Bệnh viện Mắt Trung ương Ban hành kèm theo Quyết định này giá dịch vụ khám bệnh, chữa bệnh thuộc danh mục "
+    },
+    {
+     "d": "2026-09-09",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-tuyen-sinh-lop-dieu-duong-tro-giup-phau-thuat-nhan-khoa-khoa-3",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo tuyển sinh lớp Điều dưỡng trợ giúp Phẫu thuật Nhãn khoa khóa 3. Bệnh viện Mắt Trung ương thông báo tuyển sinh lớp Điều dưỡng trợ giúp Phẫu thuật Nhãn khoa khóa 3, hình"
+    },
+    {
+     "d": "2026-08-25",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/moc-cau-gay-mu-mat-be-trai-13-tuoi-canh-bao-tai-nan-mat-o-tre-em-truoc-them-nam-hoc-moi",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Kiến thức nhãn khoa > Nhãn khoa thưởng thức Móc câu gây mù mắt bé trai 13 tuổi, cảnh báo tai nạn mắt ở trẻ em trước thềm năm học mới Chỉ một khoảnh khắc bất cẩn khi đi câu, một bé trai 13 tuổi đã phải nhập viện trong tì"
+    },
+    {
+     "d": "2026-07-22",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thuoc-la-anh-huong-den-thi-luc-dung-de-khoi-thuoc-lay-di-anh-sang-doi-mat",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Kiến thức nhãn khoa > Nhãn khoa thưởng thức Thuốc lá ảnh hưởng đến thị lực: Đừng để khói thuốc lấy đi ánh sáng đôi mắt Thực hiện Kế hoạch số 26 ngày 22/7/2026 của Tổng Liên đoàn Lao động Việt Nam về tổ chức Cuộc thi sán"
+    },
+    {
+     "d": "2026-08-14",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-tuyen-sinh-lop-phau-thuat-tao-hinhtham-my-trong-nhan-khoa-khoa-24-tb1125",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo tuyển sinh lớp phẫu thuật Tạo hìnhThẩm mỹ trong nhãn khoa khóa 24 (TB1125) Bệnh viện Mắt Trung ương thông báo tuyển sinh lớp phẫu thuật Tạo hình – Thẩm mỹ trong nhãn k"
+    },
+    {
+     "d": "2026-08-14",
+     "t": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-tuyen-sinh-lop-phau-thuat-glocom-khoa-7-tb-1124",
+     "s": [
+      "nghien_cuu",
+      "nhan_su",
+      "dao_tao",
+      "ky_thuat"
+     ],
+     "tom": "Tin tức | Hỗ trợ | Hỏi đáp | Tài liệu nhãn khoa | Thư viện điện tử | Thư viện ảnh | Liên hệ | Sơ đồ trang Đăng nhập | BỘ Y TẾ BỆNH VIỆN MẮT TRUNG ƯƠNG VIETNAM NATIONAL INSTITUTE OF OPHTHALMOLOGY TRANG CHỦ GIỚI THIỆU CÁC CÂU LẠC BỘ KHOA HỌC - ĐÀO TẠO BAN CHỈ ĐẠO QUỐC GIA PCML NGÂN HÀNG MẮT DỊCH VỤ KHÁM CHỮA BỆNH DƯỢC LÂM SÀNG LƯỢC SỬ 100 NĂM TUYỂN DỤNG Bệnh viện mắt trung ương > Khoa học - Đào tạo > Đào tạo - Tuyển sinh Thông báo tuyển sinh lớp Phẫu thuật glôcôm khóa 7 (TB 1124) Bệnh viện Mắt Trung ương thông báo tuyển sinh lớp lớp Phẫu thuật glôcôm khóa 7, hình thức xét tuyển, nội dung cụ thể "
+    },
+    {
+     "d": "2026-08-14",
+     "t": "Thông báo về việc ban hành giá các dịch vụ theo yêu cầu áp dụng tại Bệnh viện Mắt Trung ương",
+     "h": "https://vneh.vn/thong-bao-ve-viec-ban-hanh-gia-cac-dich-vu-theo-yeu-cau-ap-dung-tai-benh-vien-mat-trung-uong",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-06-13",
+     "t": "Hội nghị Dịch kính - Võng mạc lần thứ 14",
+     "h": "https://vneh.vn/hoi-nghi-dich-kinh-vong-mac-lan-thu-14",
+     "s": [
+      "nghien_cuu",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-06-12",
+     "t": "Thông báo về việc công nhận kết quả xét tuyển lao động hợp đồng đối với vị trí việc làm điều dưỡng dụng cụ khoa Gây mê - Hồi sức",
+     "h": "https://vneh.vn/thong-bao-ve-viec-cong-nhan-ket-qua-xet-tuyen-lao-dong-hop-dong-doi-voi-vi-tri-viec-lam-dieu-duong-dung-cu-khoa-gay-me-hoi-suc",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-06-12",
+     "t": "Thông báo về việc công nhận kết quả xét tuyển lao động hợp đồng đối với vị trí việc làm bác sĩ chuyên khoa mắt",
+     "h": "https://vneh.vn/thong-bao-ve-viec-cong-nhan-ket-qua-xet-tuyen-lao-dong-hop-dong-doi-voi-vi-tri-viec-lam-bac-si-chuyen-khoa-mat-1",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-06-12",
+     "t": "Thông báo về việc công nhận kết quả xét tuyển lao động hợp đồng đối với vị trí việc làm điều dưỡng chuyên khoa mắt tại các khoa lâm sàng",
+     "h": "https://vneh.vn/thong-bao-ve-viec-cong-nhan-ket-qua-xet-tuyen-lao-dong-hop-dong-doi-voi-vi-tri-viec-lam-dieu-duong-chuyen-khoa-mat-tai-cac-khoa-lam-sang",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-06-11",
+     "t": "Niêm yết danh sách đề nghị xét tặng danh hiệu \"Thầy thuốc ưu tú\" lần thứ 15 - năm 2027",
+     "h": "https://vneh.vn/danh-sach-de-nghi-xet-tang-danh-hieu-thay-thuoc-uu-tu-lan-thu-15-nam-2027",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-06-10",
+     "t": "Thông báo: Về việc công nhận kết quả xét tuyển lao động hợp đồng đối với vị trí làm điều dưỡng chuyên khoa mắt, Ngân hàng Mắt",
+     "h": "https://vneh.vn/thong-bao-ve-viec-cong-nhan-ket-qua-xet-tuyen-lao-dong-hop-dong-doi-voi-vi-tri-lam-dieu-duong-chuyen-khoa-mat-ngan-hang-mat",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-04-15",
+     "t": "Báo cáo tự kiểm tra, đánh giá chất lượng bệnh viện Quý I năm 2026",
+     "h": "https://vneh.vn/bao-cao-tu-kiem-tra-danh-gia-chat-luong-benh-vien-quy-i-nam-2026",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-03-11",
+     "t": "Quyết định ban hành giá dịch vụ",
+     "h": "https://vneh.vn/quyet-dinh-ban-hanh-gia-dich-vu-",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2026-01-07",
+     "t": "Quyết định ban hành 04 giá dịch vụ khám bệnh theo yêu cầu",
+     "h": "https://vneh.vn/quyet-dinh-ban-hanh-04-gia-dich-vu-kham-benh-theo-yeu-cau",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-12-29",
+     "t": "Thông báo lịch nghỉ Tết dương lịch 2026",
+     "h": "https://vneh.vn/thong-bao-lich-nghi-tet-duong-lich-2026",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-12-09",
+     "t": "Thông báo: Tạm ngừng app đặt lịch khám online phục vụ nâng cấp hệ thống.",
+     "h": "https://vneh.vn/thong-bao-tam-ngung-app-dat-lich-kham-online-phuc-vu-nang-cap-he-thong",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-10-25",
+     "t": "Chăm sóc sức khỏe miễn phí cho người cao tuổi xã Nam Phù, Hà Nội",
+     "h": "https://vneh.vn/cham-soc-suc-khoe-mien-phi-cho-nguoi-cao-tuoi-xa-nam-phu-ha-noi",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-10-24",
+     "t": "Lễ ra mắt Quỹ “Chạm Yêu Thương” Bệnh viện Mắt Trung ương ký kết hợp tác chiến lược vì cộng",
+     "h": "https://vneh.vn/le-ra-mat-quy-%E2%80%9Ccham-yeu-thuong%E2%80%9D-benh-vien-mat-trung-uong-ky-ket-hop-tac-chien-luoc-vi-cong--",
+     "s": [
+      "su_kien"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-10-21",
+     "t": "Báo cáo đánh giá chất lượng bệnh viện điểm tự chấm theo tiêu chí chất lượng bệnh viện Quý III năm 2025",
+     "h": "https://vneh.vn/bao-cao-danh-gia-chat-luong-benh-vien-diem-tu-cham-theo-tieu-chi-chat-luong-benh-vien-quy-iii-nam-2025",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-10-17",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 17/10/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-17102025-1",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-10-03",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 03/10/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-03102025",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-08-27",
+     "t": "Quyết định ban hành giá dịch vụ Laser femtosecond điều trị tật khúc xạ",
+     "h": "https://vneh.vn/quyet-dinh-ban-hanh-gia-dich-vu-laser-femtosecond-dieu-tri-tat-khuc-xa",
+     "s": [
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-08-26",
+     "t": "BÁO CÁO TỰ KIỂM TRA, ĐÁNH GIÁ CHẤT LƯỢNG BỆNH VIỆN QUÝ 2- 2025",
+     "h": "https://vneh.vn/bao-cao-tu-kiem-tra-danh-gia-chat-luong-benh-vien-quy-2-2025",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-08-19",
+     "t": "Cảnh báo hiện tượng cò mồi, hướng dẫn giả mạo trước cổng bệnh viện",
+     "h": "https://vneh.vn/canh-bao-hien-tuong-co-moi-huong-dan-gia-mao-truoc-cong-benh-vien",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-08-01",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 01/8/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-0182025",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-07-18",
+     "t": "Sinh hoạt khoa học tiếng Việt ngày 18/7/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-1872025-",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-07-11",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 11/7/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-1172025",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-06-18",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 18/6/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-1862025",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-06-04",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 4/6/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-462025",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-05-28",
+     "t": "SHKH chuyên gia ngày 28.5.2025 \"Bệnh lý Glaucoma ở trẻ em\"",
+     "h": "https://vneh.vn/inh-hoat-khoa-hoc-tieng-anh-ngay-2852025",
+     "s": [
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-04-29",
+     "t": "Báo cáo tự kiểm tra, đánh giá chất lượng bệnh viện Qúy 1- 2025",
+     "h": "https://vneh.vn/bao-cao-tu-kiem-tra-danh-gia-chat-luong-benh-vien-quy-1-2025",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-02-26",
+     "t": "Điểm chấm bệnh viện năm 2024",
+     "h": "https://vneh.vn/diem-cham-benh-vien-nam-2024",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-02-12",
+     "t": "Sinh hoạt khoa học Tiếng Việt ngày 12/02/2025",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc-tieng-viet-ngay-12022025",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-02-12",
+     "t": "Quyết định công khai kế hoạch đầu tư vốn ngân sách nhà nước năm 2025",
+     "h": "https://vneh.vn/quyet-dinh-cong-khai-ke-hoach-dau-tu-von-ngan-sach-nha-nuoc-nam-2025",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2025-01-24",
+     "t": "Thành tựu thanh toán bệnh Mắt Hột",
+     "h": "https://vneh.vn/thanh-tuu-thanh-toan-benh-mat-hot",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-06-15",
+     "t": "Thông báo Hội nghị Võng mạc - dịch kính 2024",
+     "h": "https://vneh.vn/thong-bao-hoi-nghi-vong-mac-dich-kinh-2024",
+     "s": [
+      "nghien_cuu",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-05-17",
+     "t": "Thư mời tham dự hội nghị Dịch kính võng mạc Việt Nam năm 2024",
+     "h": "https://vneh.vn/thu-moi-tham-du-hoi-nghi-dich-kinh-vong-mac-viet-nam-nam-2024",
+     "s": [
+      "nghien_cuu",
+      "ky_thuat",
+      "su_kien"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-05-05",
+     "t": "Hội đồng điều dưỡng quốc tế phát hành áp phích, tài nguyên kỹ thuật số cho ngày quốc tế điều dưỡng",
+     "h": "https://vneh.vn/hoi-dong-dieu-duong-quoc-te-phat-hanh-ap-phich-tai-nguyen-ky-thuat-so-cho-ngay-quoc-te-dieu-duong-1",
+     "s": [
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2685&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2918&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=3777&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=3784&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=3791&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=3798&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4208&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4215&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4421&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4443&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4464&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4482&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2870&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2952&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=3850&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=3865&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2898&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=4333&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2842&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=5223&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2925&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-03-13",
+     "t": "Sinh hoạt khoa học ngày 13/3/2024",
+     "h": "https://vneh.vn/VideoIntroduce/DetailVideo.aspx?mid=2938&pageid=497&item=44",
+     "s": [
+      "nghien_cuu"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2024-01-30",
+     "t": "Ngày thế giới phòng chống các bệnh nhiệt đới bị lãng quên tại Việt Nam",
+     "h": "https://vneh.vn/ngay-the-gioi-phong-chong-cac-benh-nhiet-doi-bi-lang-quen-tai-viet-nam",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2023-01-19",
+     "t": "Ấm lòng trước thềm năm mới 2023",
+     "h": "https://vneh.vn/am-long-truoc-them-nam-moi-2023",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2023-01-18",
+     "t": "Chặng đường cuối cùng - Tiến tới thanh toán bệnh mắt hột tại Việt Nam",
+     "h": "https://vneh.vn/chang-duong-cuoi-cung-tien-toi-thanh-toan-benh-mat-hot-tai-viet-nam-",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-12-16",
+     "t": "Bà Vi Thị Nguyệt Hồ, Nguyên chủ tịch hội điều dưỡng Việt Nam qua đời",
+     "h": "https://vneh.vn/ba-vi-thi-nguyet-ho-nguyen-chu-tich-hoi-dieu-duong-viet-nam-qua-doi",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-06-20",
+     "t": "Đại hội đại biểu hội điều dưỡng thành phố Hà Nội nhiệm kỳ 2022 - 2027",
+     "h": "https://vneh.vn/dai-hoi-dai-bieu-hoi-dieu-duong-thanh-pho-ha-noi-nhiem-ky-2022-2027",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-05-17",
+     "t": "Kết quả lựa chọn nhà thầu gói thầu số 1: Mua sắm thủy tinh thể nhân tạo Podeye",
+     "h": "https://vneh.vn/ket-qua-lua-chon-nha-thau-goi-thau-so-1-mua-sam-thuy-tinh-the-nhan-tao-podeye",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-05-11",
+     "t": "ĐIỀU DƯỠNG TIÊN PHONG, HỘI NHẬP, PHÁT TRIỂN",
+     "h": "https://vneh.vn/dieu-duong-tien-phong-hoi-nhap-phat-trien",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-04-05",
+     "t": "Gói số 5: Hóa chất - vật tư y tế cho xét nghiệm thuộc dự án: Mua sắm hóa chât - vật tư y tế năm 2021 bằng nguồn thu dịch vụ kỹ thuật y tế và các nguồn thu hợp pháp khác của Bệnh viện Mắt Trung ương",
+     "h": "https://vneh.vn/goi-so-5-hoa-chat-vat-tu-y-te-cho-xet-nghiem-thuoc-du-an-mua-sam-hoa-chat-vat-tu-y-te-nam-2021-bang-nguon-thu-dich-vu-ky-thuat-y-te-va-cac-nguon-thu-hop-phap-khac-cua-benh-vien-mat-trung-uong-",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-04-05",
+     "t": "Gói số 4: Vật tư tiêu hao trong phẫu thuật thuộc dự án: Mua sắm hóa chất - vật tư y tế năm 2021 bằng nguồn thu dịch vụ kỹ thuật y tế và các nguồn thu hợp pháp khác của Bệnh viện Mắt Trung ương",
+     "h": "https://vneh.vn/goi-so-4-vat-tu-tieu-hao-trong-phau-thuat-thuoc-du-an-mua-sam-hoa-chat-vat-tu-y-te-nam-2021-bang-nguon-thu-dich-vu-ky-thuat-y-te-va-cac-nguon-thu-hop-phap-khac-cua-benh-vien-mat-trung-uong",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-04-05",
+     "t": "Gói thầu số 3: Vật tư tiêu hao trong phẫu thuật khúc xạ thuộc dự án: Mua sắm hóa chất - Vật tư y tế năm 2021 bằng nguồn thu dịch vụ kỹ thuật y tế và các nguồn thu hợp pháp khác của Bệnh viện Mắt Trung ương",
+     "h": "https://vneh.vn/goi-thau-so-3-vat-tu-tieu-hao-trong-phau-thuat-khuc-xa-thuoc-du-an-mua-sam-hoa-chat-vat-tu-y-te-nam-2021-bang-nguon-thu-dich-vu-ky-thuat-y-te-va-cac-nguon-thu-hop-phap-khac-cua-benh-vien-mat-trung-uong",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-04-05",
+     "t": "Gói số 1: Hóa chất - vật tư phù hợp theo máy thuốc dự án: Mua sắm hóa chất - vật tư y tế năm 2021 bằng nguồn thu kỹ thuật y tế và các nguồn thu hợp pháp khác của Bệnh viện Mắt Trung ương",
+     "h": "https://vneh.vn/goi-so-1-hoa-chat-vat-tu-phu-hop-theo-may-thuoc-du-an-mua-sam-hoa-chat-vat-tu-y-te-nam-2021-bang-nguon-thu-ky-thuat-y-te-va-cac-nguon-thu-hop-phap-khac-cua-benh-vien-mat-trung-uong",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-03-30",
+     "t": "Kết quả lựa chọn nhà thầu gói thầu thủy tinh thể nhân tạo mềm loại đặc biệt năm 2021",
+     "h": "https://vneh.vn/ket-qua-lua-chon-nha-thau-goi-thau-thuy-tinh-the-nhan-tao-mem-loai-dac-biet-nam-2021",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-03-18",
+     "t": "Hưởng ứng tham gia Giải báo chí toàn quốc “Vì sức khỏe nhân dân”",
+     "h": "https://vneh.vn/huong-ung-tham-gia--giai-bao-chi-toan-quoc-%e2%80%9cvi-suc-khoe-nhan-dan%e2%80%9d",
+     "s": [
+      "su_kien"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-01-28",
+     "t": "Ngày 30 tháng 1 là Ngày Thế giới Phòng Chống Các Bệnh Nhiệt Đới Bị Lãng Quên được chính thức công nhận",
+     "h": "https://vneh.vn/ngay-30-thang-1-la-ngay-the-gioi-phong-chong-cac-benh-nhiet-doi-bi-lang-quen-duoc-chinh-thuc-cong-nhan",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-01-24",
+     "t": "Thư mời chào giá : Test xét nghiệm định tính phát hiện kháng nguyên Sars-CoV-2",
+     "h": "https://vneh.vn/thu-moi-chao-gia--test-xet-nghiem-dinh-tinh-phat-hien-khang-nguyen-sarscov2",
+     "s": [
+      "mua_sam"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2022-01-04",
+     "t": "Kết quả trúng thầu: Thuỷ tinh thể nhân tạo mềm, đơn tiêu, phi cầu, hai càng, chất liệu Acrylic ngậm nước, lọc ánh sáng xanh",
+     "h": "https://vneh.vn/ket-qua-trung-thau-thuy-tinh-the-nhan-tao-mem-don-tieu-phi-cau-hai-cang-chat-lieu-acrylic-ngam-nuoc-loc-anh-sang-xanh",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2021-12-17",
+     "t": "Kết quả trúng thầu gói thầu: Mua sắm bổ sung dây silicone dùng trong mổ bong võng mạc năm 2021",
+     "h": "https://vneh.vn/ket-qua-trung-thau-goi-thau-mua-sam-bo-sung-day-silicone-dung-trong-mo-bong-vong-mac-nam-2021",
+     "s": [
+      "mua_sam",
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2021-12-02",
+     "t": "Gói thầu mua sắm bổ sung găng tay dùng trong khám bệnh",
+     "h": "https://vneh.vn/goi-thau-mua-sam-bo-sung-gang-tay-dung-trong-kham-benh",
+     "s": [
+      "mua_sam"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2021-07-27",
+     "t": "Người điều dưỡng Áo trắng cổ viền xanh và cuộc chiến chống dịch Covid",
+     "h": "https://vneh.vn/nguoi-dieu-duong-ao-trang-co-vien-xanh-va-cuoc-chien-chong-dich-covid",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-12-04",
+     "t": "Việt Nam đã có 841 người hiến giác mạc từ 17 tỉnh thành trong cả nước",
+     "h": "https://vneh.vn/viet-nam-da-co-841-nguoi-hien-giac-mac-tu-17-tinh-thanh-trong-ca-nuoc",
+     "s": [
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-11-29",
+     "t": "Mang ánh sáng cho người dân vùng lũ Hà Tĩnh",
+     "h": "https://vneh.vn/mang-anh-sang-cho-nguoi-dan-vung-lu-ha-tinh",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-11-23",
+     "t": "Thông báo : Kết quả trúng tuyển Nhân viên tiếp đón thuộc Phòng Công Tác Xã Hội",
+     "h": "https://vneh.vn/thong-bao--ket-qua-trung-tuyen-nhan-vien-tiep-don-thuoc-phong-cong-tac-xa-hoi",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-11-18",
+     "t": "THÔNG BÁO: Lịch phỏng vấn tuyển dụng nhân viên tiếp đón thuộc phòng Công tác xã hội",
+     "h": "https://vneh.vn/thong-bao-lich-phong-van-tuyen-dung-nhan-vien-tiep-don-thuoc-phong-cong-tac-xa-hoi",
+     "s": [
+      "nhan_su"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-10-22",
+     "t": "THÔNG BÁO : Gia hạn thời gian thu hồ sơ tuyến dụng nhân viên tiếp đón thuộc phòng Công tác xã hội",
+     "h": "https://vneh.vn/thong-bao---gia-han-thoi-gian-thu-ho-so-tuyen-dung-nhan-vien-tiep-don-thuoc-phong-cong-tac-xa-hoi",
+     "s": [
+      "nhan_su"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-10-15",
+     "t": "Một tấm lòng nhỏ, một hạnh phúc to",
+     "h": "https://vneh.vn/mot-tam-long-nho-mot-hanh-phuc--to",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-10-09",
+     "t": "Tuyển dụng nhân viên Tiếp đón thuộc phòng Công Tác Xã Hội",
+     "h": "https://vneh.vn/tuyen-dung-nhan-vien-tiep-don-thuoc-phong-cong-tac-xa-hoi",
+     "s": [
+      "nhan_su"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-06-26",
+     "t": "Thông báo - Kết quả trúng tuyển và hoàn thiện hồ sơ đối với thí sinh trúng tuyển kỳ xét tuyển viên chức năm 2020 của Bệnh viện Mắt Trung ương.",
+     "h": "https://vneh.vn/thong-bao-ket-qua-trung-tuyen-va-hoan-thien-ho-so-doi-voi-thi-sinh-trung-tuyen-ky-xet-tuyen-vien-chuc-nam-2020-cua-benh-vien-mat-trung-uong",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-06-26",
+     "t": "Quyết định - Về việc công nhận kết quả trúng tuyển kỳ xét tuyển viên chức Bệnh viện Mắt Trung ương 2020.",
+     "h": "https://vneh.vn/quyet-dinh-ve-viec-cong-nhan-ket-qua-trung-tuyen-ky-xet-tuyen-vien-chuc-benh-vien-mat-trung-uong-2020",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-06-25",
+     "t": "Thông báo - Kết quả xét tuyển viên chức và dự kiến thí sinh trúng tuyển trong kỳ xét tuyển viên chức năm 2020 của Bệnh viện Mắt Trung ương",
+     "h": "https://vneh.vn/thong-bao-ket-qua-xet-tuyen-vien-chuc-va-du-kien-thi-sinh-trung-tuyen-trong-ky-xet-tuyen-vien-chuc-nam-2020-cua-benh-vien-mat-trung-uong",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-06-15",
+     "t": "Nội quy kiểm tra, sát hạch thi tuyển viên chức năm 2020",
+     "h": "https://vneh.vn/noi-quy-kiem-tra-sat-hach-thi-tuyen-vien-chuc-nam-2020",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-06-11",
+     "t": "Điều chỉnh kế hoạch thời gian phỏng vấn",
+     "h": "https://vneh.vn/dieu-chinh-ke-hoach-thoi-gian-phong-van",
+     "s": [],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2020-06-10",
+     "t": "Kế hoạch thời gian phỏng vấn tuyển dụng viên chức năm 2020",
+     "h": "https://vneh.vn/ke-hoach-thoi-gian-phong-van-tuyen-dung-vien-chuc-nam-2020",
+     "s": [
+      "nhan_su"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2019-11-29",
+     "t": "Tôn vinh những người hiến tặng giác mạc năm 2019 tại Ninh Bình",
+     "h": "https://vneh.vn/ton-vinh-nhung-nguoi-hien-tang-giac-mac-nam-2019-tai-ninh-binh",
+     "s": [
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    },
+    {
+     "d": "2019-07-01",
+     "t": "Câu lạc bộ Dịch kính võng mạc sinh hoạt câu lạc bộ lần 9 tại Huế",
+     "h": "https://vneh.vn/cau-lac-bo-dich-kinh-vong-mac-sinh-hoat-cau-lac-bo-lan-9-tai-hue",
+     "s": [
+      "ky_thuat"
+     ],
+     "chi_tieu_de": 1
+    }
+   ],
+   "staff": [
+    {
+     "hv": "BS.",
+     "ten": "Bùi Thị Hương Thảo",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc"
+    },
+    {
+     "hv": "TS.",
+     "ten": "Nguyễn Minh Phú",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc"
+    },
+    {
+     "hv": "BS.",
+     "ten": "Nguyễn Đức Nam",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc"
+    },
+    {
+     "hv": "BS.",
+     "ten": "Ngọc Khánh Sinh",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc"
+    },
+    {
+     "hv": "ThS.",
+     "ten": "Nguyễn Thị Phương Thảo",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/sinh-hoat-khoa-hoc"
+    },
+    {
+     "hv": "TS.BS",
+     "ten": "Trần Khánh Sâm",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/chuong-trinh-livestream-truc-tiep-so-2-cung-chuyen-gia-khuc-xa-benh-vien-mat-trung-uong-"
+    },
+    {
+     "hv": "ThS.",
+     "ten": "BSNT Phạm",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/chuong-trinh-livestream-truc-tiep-so-2-cung-chuyen-gia-khuc-xa-benh-vien-mat-trung-uong-"
+    },
+    {
+     "hv": "PGS.TS.",
+     "ten": "Phạm Ngọc Đông",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/benh-vien-mat-trung-uong-tiep-nhan-he-thong-truyen-hinh-dau-cuoi-do-orbis-tai-tro-nang-cao-chat-luong-dao-tao-thuc-hanh-nhan-khoa",
+     "nguon": "bài viết"
+    },
+    {
+     "hv": "TS.",
+     "ten": "Nguyễn Văn Huy",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-hoi-thao-khoa-hoc-truc-tuyen-voi-chu-de-%E2%80%9Clo-hoang-diem-chan-doan-va-dieu-tri%E2%80%9D",
+     "nguon": "bài viết"
+    },
+    {
+     "hv": "TS.BS.",
+     "ten": "Đặng Trần Đạt",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/thong-bao-hoi-thao-khoa-hoc-truc-tuyen-voi-chu-de-%E2%80%9Clo-hoang-diem-chan-doan-va-dieu-tri%E2%80%9D",
+     "nguon": "bài viết"
+    },
+    {
+     "hv": "TS.",
+     "ten": "Lại Đức Trường",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/huong-ung-ngay-thi-giac-the-gioi-2026-va-tuan-le-cham-soc-mat-chau-a-%E2%80%93-thai-binh-duong-lan-thu-16-%E2%80%9Chay-yeu-doi-mat-cua-ban%E2%80%9D--",
+     "nguon": "bài viết"
+    },
+    {
+     "hv": "TS.",
+     "ten": "Nguyễn Xuân Tịnh",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/huong-ung-ngay-thi-giac-the-gioi-2026-va-tuan-le-cham-soc-mat-chau-a-%E2%80%93-thai-binh-duong-lan-thu-16-%E2%80%9Chay-yeu-doi-mat-cua-ban%E2%80%9D--",
+     "nguon": "bài viết"
+    },
+    {
+     "hv": "TS.BS",
+     "ten": "Thẩm Trương Khánh Vân",
+     "trang": "BỘ Y TẾ",
+     "h": "https://vneh.vn/moc-cau-gay-mu-mat-be-trai-13-tuoi-canh-bao-tai-nan-mat-o-tre-em-truoc-them-nam-hoc-moi",
+     "nguon": "bài viết"
+    }
+   ],
+   "err": [],
+   "pages": 53
+  }
+ ]
+}

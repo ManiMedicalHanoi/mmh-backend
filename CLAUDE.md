@@ -1360,3 +1360,11 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Chạy: `sfsSoon_` sau lệnh lưu (trigger 1 lần ~20 giây) + `sfsTick_` trong hwWarm (6–22h). Tắt: Script Property `SF_SHEET_ON = 0`.
   Action `sfSheet` (phiên email công ty): `op=view&oid` (dòng của đơn trên 2 file + link) · `op=run[&oid]` (Admin / Sales support / Đàm Hà / Kế toán) · `op=status` / `op=dry&oid` / `op=on|off` (key = 8 ký tự cuối Script ID hoặc Admin).
   Kiểm tra quyền mở 2 file: workflow Kiểm tra ▸ ping `training?action=sfSheet&op=status&key=XIk_fdQ-&full=1`. Thử: harness Node giả lập 2 file (scratchpad, không có trong repo).
+- **08/12/2026 — MMH Hospital Intel / Bản đồ bệnh viện (người dùng yêu cầu: cào website bệnh viện khách hàng ⇒ app kiểu đọc báo + bản đồ)**: tài liệu `docs/hosp-intel/README.md`, skill phân tích sâu `.claude/skills/hosp-intel/SKILL.md`.
+  Bộ cào `tools/hosp/` (crawl.mjs · ai.mjs Claude Haiku 5.5 chỉ bài mới · bundle.mjs) + workflow **Bệnh viện — cào website + phân tích** (`hosp-crawl.yml`, 02:13 VN; `only` = mã, `mode=dry`), dữ liệu `research/hosp/db/` (riêng tư).
+  Training Hub v3.70 `RH_Hosp.gs` (tiền tố `hs`, đi thẳng ở doGet / doPost): `hsPut` (key) · `hsData` / `hsFollow` / `hsCrawl` (phiên email công ty) · `hsList` (key) · `hsTick_` trong hwWarm (01:00–06:00 đánh thức lượt cào).
+  App `apps/hosp-portal/` (bản đồ SVG như Tender Map, 1.269 cơ sở csyt, hồ sơ bệnh viện, Tin mới, Xu hướng thủ thuật, Nhân sự, Theo dõi; PWA) — đưa lên kho công khai `territory-data-portal`, KHÔNG kèm dữ liệu.
+  Danh mục ưu tiên `tools/hosp/hospitals.json` (id = mã csyt). Facebook công khai: giai đoạn 2 (chưa làm).
+  **v1.1 (08/12/2026, người dùng yêu cầu)**: HỒ SƠ bệnh viện — crawl.mjs lưu chữ trang giới thiệu / cơ cấu / từng khoa / dịch vụ (`D.pages`, đọc dần) ⇒ `profile.mjs` (Claude Haiku 5.5, chỉ khi chữ đổi) dựng ban lãnh đạo,
+  cơ cấu theo khối, mỗi khoa: lãnh đạo · chức năng · thủ thuật / kỹ thuật · thiết bị · nhóm thủ thuật ⇒ sản phẩm MMH, dịch vụ, công nghệ (CHỈ theo chữ website, không bịa). Luồng tin mới `cong_nghe` (Công nghệ, máy & dịch vụ mới);
+  `mua_sam` = "Thông tin đấu thầu & mua sắm" (gộp tin website + gói muasamcong qua Tender Map) với `han` (hạn nộp) · `hang` · file đính kèm. App v1.1: mục Giới thiệu (sơ đồ tổ chức dạng cây) + Đấu thầu & mua sắm; điện thoại thanh dưới Bản đồ · Giới thiệu · Tin mới · Đấu thầu · Thêm.
