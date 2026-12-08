@@ -5,7 +5,7 @@ import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; impor
 import { PROC, MMH } from './taxonomy.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), DB = path.join(ROOT, 'research/hosp/db');
-const MAX = +(process.env.HOSP_PROF_MAX || 30), VER = 1;
+const MAX = +(process.env.HOSP_PROF_MAX || 30), VER = 2;   // 2 (09/12/2026): tong_quan không viết câu nói về dữ liệu ⇒ dựng lại hồ sơ cũ
 if (!process.env.ANTHROPIC_API_KEY) { console.log('Không có ANTHROPIC_API_KEY — bỏ qua hồ sơ.'); process.exit(0); }
 const client = new Anthropic();
 
@@ -23,7 +23,7 @@ Quy tắc:
   Liệt kê MỌI đơn vị có trong danh sách / menu, kể cả đơn vị chưa có trang chi tiết (khi đó các mảng để rỗng).
 - "chuyen_khoa" = các chuyên khoa / thế mạnh chuyên môn nổi bật của bệnh viện (ngắn).
 - "dich_vu" = dịch vụ khám chữa bệnh trang giới thiệu (dịch vụ theo yêu cầu, gói khám, phẫu thuật…) — mo_ta 1 câu. "cong_nghe" = máy móc, hệ thống, công nghệ, kỹ thuật mới được giới thiệu (loai: may | ky_thuat | he_thong).
-- "tong_quan" = 3–5 câu tiếng Việt: lịch sử thành lập, hạng / tuyến, quy mô, thế mạnh. "quy_mo" = các con số quy mô có trong trang (giường bệnh, nhân lực, lượt khám, phẫu thuật / năm…).`;
+- "tong_quan" = 3–5 câu tiếng Việt viết như lời giới thiệu bệnh viện trên báo: lịch sử thành lập, hạng / tuyến, quy mô, thế mạnh. TUYỆT ĐỐI KHÔNG viết câu nói về dữ liệu / trang web / việc thiếu thông tin (không "Dữ liệu cung cấp…", "chưa có thông tin…", "website có…", "các thông tin khác chưa có"). Chỉ có ít thông tin thì viết 1–2 câu ngắn; không có gì thì để "". "quy_mo" = các con số quy mô có trong trang (giường bệnh, nhân lực, lượt khám, phẫu thuật / năm…).`;
 
 const S = { type: 'string' }, AS = { type: 'array', items: S };
 const PER = { type: 'object', additionalProperties: false, required: ['ten', 'hv', 'chuc_vu'], properties: { ten: S, hv: S, chuc_vu: S } };
