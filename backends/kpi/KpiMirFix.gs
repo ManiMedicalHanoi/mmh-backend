@@ -48,20 +48,8 @@ function kscMirFix_(p) {
       if (!b) { b = ss.insertSheet(KSC.BACKUP); b.getRange(1, 1, 1, 6).setValues([['Thời điểm', 'Nguồn', 'KPI Code', 'Tháng', 'Công thức cũ', 'Giá trị cũ']]).setFontWeight('bold'); try { b.hideSheet(); } catch (e2) {} }
       b.getRange(b.getLastRow() + 1, 1, bk.length, 6).setValues(bk);
     }
-    var n5 = 0, s5 = ss.getSheetByName(RKV.SHEET);
-    try {                  // 5. Member KPI Monthly: Target / Actual dòng Unit "%"
-    if (s5) {
-      var hr = RKV.HEADER_ROW, lr = s5.getLastRow(), lc = s5.getLastColumn();
-      var V = s5.getRange(hr, 1, lr - hr + 1, lc).getValues(), hd = V[0].map(function (x) { return String(x || '').trim(); });
-      var cU = hd.indexOf('Unit'), cols = []; hd.forEach(function (h, i) { if (/ (Target|Actual)$/.test(h)) cols.push(i); });
-      var rows = []; for (var i = 1; i < V.length; i++) if (cU >= 0 && String(V[i][cU] || '').trim() === '%') rows.push(hr + i);
-      var a1 = [];
-      rows.forEach(function (rr) { cols.forEach(function (c) { a1.push(s5.getRange(rr, c + 1).getA1Notation()); }); });
-      for (var k = 0; k < a1.length; k += 400) s5.getRangeList(a1.slice(k, k + 400)).setNumberFormat('0.00%');
-      n5 = a1.length;
-    }
-    } catch (e5) { n5 = 'sheet 5 bị khoá: ' + (e5 && e5.message || e5); }
-    SpreadsheetApp.flush();
+    var n5 = 'bỏ qua (sheet 5 bị khoá — chỉ nt.ha / admin sửa)';
+    try { SpreadsheetApp.flush(); } catch (eFl) { out.flushErr = String(eFl && eFl.message || eFl); }
     out.targets = nT; out.fmtDetail = nF; out.fmtM5 = n5;
   } finally { lock.releaseLock(); }
   try { out.mkt = kscMkt_(kscCtx_(ss), 'manual'); } catch (eM) { out.mkt = 'lỗi: ' + (eM && eM.message || eM); }
