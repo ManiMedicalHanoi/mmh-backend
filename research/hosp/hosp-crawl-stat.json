@@ -1,49 +1,155 @@
 {
- "at": "2026-12-08T13:53:21.200Z",
+ "at": "2026-12-08T16:05:14.082Z",
  "stat": [
   {
-   "id": "Ow842605269",
-   "n": "Bệnh viện Mắt Trung ương",
-   "pages": 60,
-   "newPosts": 32,
-   "staff": 12
-  },
-  {
-   "id": "Ow225209455",
-   "n": "Bệnh viện Mắt TP. Hồ Chí Minh",
-   "pages": 60,
-   "newPosts": 32,
-   "staff": 17
-  },
-  {
-   "id": "Ow703386658",
-   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+   "id": "Ow704147393",
+   "n": "Bệnh viện Mắt Hà Nội",
    "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienmathanoi.vn, https://mathanoi.vn, https://benhvienmathanoi.com.vn)"
+  },
+  {
+   "id": "Ow463034094",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienranghammat.vn, http://www.bvrhmtu.org.vn, https://bvrhmtu.vn)"
+  },
+  {
+   "id": "Ow464313918",
+   "n": "Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh",
+   "pages": 2,
    "newPosts": 0,
    "staff": 0
   },
   {
-   "id": "M_BYT",
-   "n": "Bộ Y tế — Cổng thông tin điện tử",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://moh.gov.vn)"
-  },
-  {
-   "id": "S2d71e89f",
-   "n": "Bệnh viện Bạch Mai",
-   "pages": 57,
+   "id": "M_KCB",
+   "n": "Cục Quản lý Khám, chữa bệnh",
+   "pages": 67,
    "newPosts": 32,
-   "staff": 94
+   "staff": 30
   },
   {
-   "id": "Ow189067578",
-   "n": "Bệnh viện Đại học Y Dược TP. Hồ Chí Minh",
+   "id": "Ow703386657",
+   "n": "Bệnh viện Hữu nghị Việt Đức",
+   "pages": 91,
+   "newPosts": 32,
+   "staff": 105
+  },
+  {
+   "id": "K7487e468",
+   "n": "Bệnh viện Chợ Rẫy",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "không vào được website (thử https://bvdaihoc.com.vn, https://umc.edu.vn)"
+   "err": "không vào được website (thử https://choray.vn, https://bvchoray.vn)"
+  },
+  {
+   "id": "Ow438257497",
+   "n": "Bệnh viện Trung ương Huế",
+   "pages": 84,
+   "newPosts": 15,
+   "staff": 91
+  },
+  {
+   "id": "Ow1208987601",
+   "n": "Bệnh viện Đại học Y Hà Nội",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhviendaihocyhanoi.com, https://hmuh.vn)"
+  },
+  {
+   "id": "M_SYTHN",
+   "n": "Sở Y tế Hà Nội",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://soyte.hanoi.gov.vn)"
+  },
+  {
+   "id": "M_SYTHCM",
+   "n": "Sở Y tế TP. Hồ Chí Minh",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://medinet.gov.vn, https://soyte.hochiminhcity.gov.vn)"
+  },
+  {
+   "id": "Ow218631146",
+   "n": "Bệnh viện Trung ương Quân đội 108",
+   "pages": 92,
+   "newPosts": 32,
+   "staff": 72
+  },
+  {
+   "id": "Ow896079120",
+   "n": "Bệnh viện E",
+   "pages": 52,
+   "newPosts": 32,
+   "staff": 2
+  },
+  {
+   "id": "Ow199148846",
+   "n": "Bệnh viện Nhi Trung ương",
+   "pages": 93,
+   "newPosts": 32,
+   "staff": 101
+  },
+  {
+   "id": "Ow15862080",
+   "n": "Bệnh viện Nhân dân 115",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvien115.com.vn)"
+  },
+  {
+   "id": "Ow198047671",
+   "n": "Bệnh viện Thống Nhất",
+   "pages": 45,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Ow372433638",
+   "n": "Bệnh viện Đà Nẵng",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://dananghospital.org.vn, https://benhviendanang.vn)"
+  },
+  {
+   "id": "Ow1226642040",
+   "n": "Bệnh viện Mắt Huế",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienmathue.vn, https://mathue.vn)"
+  },
+  {
+   "id": "Ow1226642041",
+   "n": "Bệnh viện Răng Hàm Mặt Huế",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://rhmhue.vn, https://benhvienranghammathue.vn)"
+  },
+  {
+   "id": "Ow561996753",
+   "n": "Bệnh viện Mắt Đà Nẵng",
+   "pages": 39,
+   "newPosts": 32,
+   "staff": 11
+  },
+  {
+   "id": "Ow1079659334",
+   "n": "Bệnh viện Mắt Hải Phòng",
+   "pages": 10,
+   "newPosts": 0,
+   "staff": 0
   }
  ]
 }
