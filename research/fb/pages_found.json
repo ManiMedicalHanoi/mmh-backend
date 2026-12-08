@@ -1,0 +1,3667 @@
+{
+ "at": "2026-12-08T23:53:21.050Z",
+ "n": 157,
+ "found": 78,
+ "list": [
+  {
+   "id": "Ow842605269",
+   "n": "Bệnh viện Mắt Trung ương",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://vneh.vn",
+    "http://vnio.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/VNIO.VN",
+     "via": "website vneh.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVNIO.VN"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienmattrunguong",
+     "via": "website vneh.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmattrunguong"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow225209455",
+   "n": "Bệnh viện Mắt TP. Hồ Chí Minh",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmat.com"
+   ],
+   "fb": []
+  },
+  {
+   "id": "Ow704147393",
+   "n": "Bệnh viện Mắt Hà Nội",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmathanoi.vn",
+    "https://mathanoi.vn",
+    "https://benhvienmathanoi.com.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmathanoi2",
+     "via": "website benhvienmathanoi.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "B&#x1ec7;nh Vi&#x1ec7;n M&#x1eaf;t H&#xe0; N&#x1ed9;i 2 | Hanoi ",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/benhvienmathanoi2/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow703386658",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://ranghammat.org.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvranghammat",
+     "via": "website ranghammat.org.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "B&#x1ec7;nh vi&#x1ec7;n R&#x103;ng H&#xe0;m M&#x1eb7;t Trung &#x1b0;&#x1a1;ng H&#xe0; N&#x1ed9;i | Hanoi ",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/bvranghammat/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow463034094",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienranghammat.vn",
+    "http://www.bvrhmtu.org.vn",
+    "https://bvrhmtu.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienranghammattrunguong",
+     "via": "website benhvienranghammat.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienranghammattrunguong%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow464313918",
+   "n": "Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://ranghammat.com.vn",
+    "https://rhmhcm.vn",
+    "https://bvranghammat.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvranghammat.vn",
+     "via": "website bvranghammat.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvranghammat.vn%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1226642040",
+   "n": "Bệnh viện Mắt Huế",
+   "p": "Huế",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmathue.vn",
+    "https://mathue.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatHue",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Huế | Hue - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FbenhvienmatHue%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Chidoanbvmathue",
+     "via": "tìm web",
+     "title": "Chi đoàn Bệnh viện Mắt Huế | Hue - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FChidoanbvmathue%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1226642041",
+   "n": "Bệnh viện Răng Hàm Mặt Huế",
+   "p": "Huế",
+   "field": "nha",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://rhmhue.vn",
+    "https://benhvienranghammathue.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-R%C4%83ng-H%C3%A0m-M%E1%BA%B7t-Hu%E1%BA%BF-61551412284163",
+     "via": "tìm web",
+     "title": "Bệnh viện Răng Hàm Mặt Huế | Hue - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-R%25C4%2583ng-H%25C3%25A0m-M%25E1%25BA%25B7t-Hu%25E1%25BA%25BF-61551412284163%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/RHMBVTWHUE",
+     "via": "tìm web",
+     "title": "Trung Tâm Răng Hàm Mặt Bệnh Viện Trung Ương Huế - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FRHMBVTWHUE%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienranghammathue",
+     "via": "tìm web",
+     "title": "Bệnh viện Răng Hàm Mặt Huế | Hue - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienranghammathue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow561996753",
+   "n": "Bệnh viện Mắt Đà Nẵng",
+   "p": "Đà Nẵng",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatdanang.vn",
+    "https://matdanang.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/@BenhvienMatdanang",
+     "via": "website benhvienmatdanang.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F%40BenhvienMatdanang%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1079659334",
+   "n": "Bệnh viện Mắt Hải Phòng",
+   "p": "Hải Phòng",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmathaiphong.vn",
+    "https://mathaiphong.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvmathaiphong",
+     "via": "website benhvienmathaiphong.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmathaiphong%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1167859927",
+   "n": "Bệnh viện Mắt Nghệ An",
+   "p": "Nghệ An",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatnghean.vn",
+    "https://matnghean.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvmatnghean",
+     "via": "website benhvienmatnghean.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatnghean%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1395268984",
+   "n": "Bệnh viện Răng Hàm Mặt Nghệ An",
+   "p": "Nghệ An",
+   "field": "nha",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienranghammatnghean.vn",
+    "https://rhmnghean.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvrhmna",
+     "via": "website benhvienranghammatnghean.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvrhmna%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1006632758",
+   "n": "Bệnh viện Mắt - Răng Hàm Mặt Cần Thơ",
+   "p": "Cần Thơ",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://matrhmcantho.vn",
+    "https://bvmatrhmct.vn"
+   ],
+   "fb": []
+  },
+  {
+   "id": "K45304fb3",
+   "n": "Bệnh viện Mắt Thanh Hóa",
+   "p": "Thanh Hóa",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatthanhhoa.vn",
+    "https://matthanhhoa.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatthanhan",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Thanh An | Thanh Hóa - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatthanhan%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-Thanh-H%C3%B3a-100071972371865",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Thanh Hóa | Thanh Hóa - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-Thanh-H%25C3%25B3a-100071972371865%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/421225015252364",
+     "via": "tìm web",
+     "title": "BỆNH VIỆN MẮT THANH HÓA | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F421225015252364%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow986605067",
+   "n": "Bệnh viện Mắt Bắc Ninh",
+   "p": "Bắc Ninh",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatbacninh.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-t%E1%BB%89nh-B%E1%BA%AFc-Ninh-100063883036603",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt tỉnh Bắc Ninh | Bac Ninh - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-t%25E1%25BB%2589nh-B%25E1%25BA%25AFc-Ninh-100063883036603%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/1191847830829895",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Bắc Ninh | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F1191847830829895%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienmatsongcau",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Sông Cầu - Bắc Ninh | Bac Ninh - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatsongcau%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1068719146",
+   "n": "Bệnh viện Mắt Thái Bình",
+   "p": "Hưng Yên",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatthaibinh.vn",
+    "https://matthaibinh.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/mathanoithaibinh",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Hà Nội - Thái Bình | Hung Yen - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmathanoithaibinh%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/matthaihahoabinh",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Thái Hà - Hoà Bình | Phu Tho - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatthaihahoabinh%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/100089361370561",
+     "via": "tìm web",
+     "title": "Yêu - Bệnh viện Mắt Thái Bình | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F100089361370561%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow918137541",
+   "n": "Bệnh viện Mắt Nam Định",
+   "p": "Ninh Bình",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatnamdinh.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatnamdinh",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Nam Định | Ninh Bình - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatnamdinh%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Benhvienmathanoinamdinh",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Hà Nội - Nam Định - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmathanoinamdinh%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1282142752",
+   "n": "Bệnh viện Mắt Đắk Lắk",
+   "p": "Đắk Lắk",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatdaklak.vn",
+    "https://matdaklak.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/profile.php?id=61584033397905",
+     "via": "website benhvienmatdaklak.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/profile.php?id=61584033397905"
+     }
+    }
+   ]
+  },
+  {
+   "id": "On4265539889",
+   "n": "Bệnh viện Mắt Sài Gòn",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://matsaigon.com"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvmatsaigon",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatsaigon%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/bvmatsgquynhon",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatsgquynhon%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/pkmatsaigon.bongson",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fpkmatsaigon.bongson%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonkiengiang",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatsaigonkiengiang%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonphuyen",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/bvmatsaigonhaiduong",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/matsaigoncamau",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/MatSaiGonMinhHai",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/msgquangngai",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonngabay",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonhaugiang",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/msghalong",
+     "via": "website matsaigon.com",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "Ow1463633171",
+   "n": "Bệnh viện Chuyên khoa Mắt Cao Thắng",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatcaothang.com",
+    "https://cto.vn"
+   ],
+   "fb": []
+  },
+  {
+   "id": "On11601353636",
+   "n": "Bệnh viện Mắt Kỹ thuật cao Hà Nội",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://benhvienmatkythuatcao.vn",
+    "https://matkythuatcao.vn"
+   ],
+   "fb": []
+  },
+  {
+   "id": "M_DND",
+   "n": "Bệnh viện Mắt Quốc tế DND",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://dnd.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/VienMatQuocTe",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Quốc tế DND | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVienMatQuocTe%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_JIEH",
+   "n": "Bệnh viện Mắt Quốc tế Nhật Bản",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://jieh.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/JIEH32PDC",
+     "via": "website jieh.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FJIEH32PDC%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/messages",
+     "via": "website jieh.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login.php?next=https%3A%2F%2Fwww.facebook.com%2Fmessages"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_NKPARIS",
+   "n": "Nha khoa Paris",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://nhakhoaparis.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/NhaKhoaParis",
+     "via": "website nhakhoaparis.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FNhaKhoaParis"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/messages",
+     "via": "website nhakhoaparis.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login.php?next=https%3A%2F%2Fwww.facebook.com%2Fmessages"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_NKKIM",
+   "n": "Nha khoa Kim",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://nhakhoakim.com"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/NHAKHOAKIM",
+     "via": "website nhakhoakim.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FNHAKHOAKIM%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_NKTHUYDUC",
+   "n": "Nha khoa Thúy Đức",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [
+    "https://nhakhoathuyduc.com.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nhakhoathuyduc64phovong",
+     "via": "website nhakhoathuyduc.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoathuyduc64phovong%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/nhakhoathuyduc",
+     "via": "website nhakhoathuyduc.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoathuyduc%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Niengkhongnhorang",
+     "via": "website nhakhoathuyduc.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FNiengkhongnhorang%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow995546808",
+   "n": "Bệnh viện Mắt - Tai Mũi Họng - Răng Hàm Mặt An Giang",
+   "p": "An Giang",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ow1279555956",
+   "n": "Bệnh viện Mắt - Da liễu tỉnh Cà Mau",
+   "p": "Cà Mau",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ow1458050619",
+   "n": "Bệnh viện Mắt Sài Gòn Cần Thơ",
+   "p": "Cần Thơ",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "K8d76832e",
+   "n": "Bệnh viện Tâm thần – Da liễu – Mắt Sóc Trăng",
+   "p": "Cần Thơ",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "K4b4fc622",
+   "n": "Bệnh viện Mắt Bình Định",
+   "p": "Gia Lai",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmattinhbinhdinh",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt tỉnh Bình Định | Quy Nhon - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmattinhbinhdinh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1236021589",
+   "n": "Bệnh viện Mắt tỉnh Gia Lai",
+   "p": "Gia Lai",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmattinh.gialai",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt tỉnh Gia Lai | Quy Nhon - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmattinh.gialai%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1313139535",
+   "n": "Bệnh viện Mắt Hà Nội (Cơ sở Hà Đông)",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "On12621772111",
+   "n": "Bệnh viện mắt Sài Gòn Hà Nội 1",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "On11625397936",
+   "n": "Bệnh viện Mắt Việt Nhật",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/matvietnhat",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Việt Nhật | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatvietnhat%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienmatvietnhat",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Việt Nhật - 122 Triệu Việt Vương - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatvietnhat"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1226201408",
+   "n": "Bệnh viện Mắt Hà Tĩnh",
+   "p": "Hà Tĩnh",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmathatinh",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Hà Tĩnh | Ha Tinh - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmathatinh%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/298916738085190",
+     "via": "tìm web",
+     "title": "BV Đa khoa Sài Gòn Hà Tĩnh (Mắt Sài Gòn Hà Tĩnh) | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F298916738085190%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow975147031",
+   "n": "Bệnh viện Mắt Hưng Yên",
+   "p": "Hưng Yên",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-H%C6%B0ng-Y%C3%AAn-61573804195808",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Hưng Yên | Hung Yen - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-H%25C6%25B0ng-Y%25C3%25AAn-61573804195808%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-H%E1%BA%A3i-H%C6%B0ng-100091795571565",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Hải Hưng | Hung Yen - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-H%25E1%25BA%25A3i-H%25C6%25B0ng-100091795571565%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/61573804195808",
+     "via": "tìm web",
+     "title": "️ BỆNH VIỆN MẮT HƯNG YÊN ️ ... - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F61573804195808%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K23052442",
+   "n": "Bệnh viện Mắt và Da Liễu Hải Dương",
+   "p": "Hải Phòng",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ow568980592",
+   "n": "Bệnh viện Mắt Bà Rịa - Vũng Tàu",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ow1456717169",
+   "n": "Trung tâm Mắt Kỹ thuật cao Nam Việt",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ke5755ef5",
+   "n": "Bệnh viện Mắt Ninh Thuận",
+   "p": "Khánh Hòa",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatninhthuan",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Ninh Thuận | Phan Rang - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatninhthuan%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K9dd56f7d",
+   "n": "Bệnh viện Mắt Hà Nam",
+   "p": "Ninh Bình",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Benhvienmathanoihanam",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Hà Nội - Hà Nam | Phu Ly - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmathanoihanam%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/bvmathanam",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Hà Nam | Phu Ly - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmathanam%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1220299857",
+   "n": "Bệnh viện Mắt tỉnh Ninh Bình",
+   "p": "Ninh Bình",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/ninhbinh.eye.hospital",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt tỉnh Ninh Bình - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fninhbinh.eye.hospital%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Benhvienmathanhbinh",
+     "via": "tìm web",
+     "title": "Bệnh viện mắt Thanh Bình | Ninh Bình - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmathanhbinh%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "On13458022850",
+   "n": "Bệnh viện mắt Hà Nội - Phú Thọ",
+   "p": "Phú Thọ",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ow1220522127",
+   "n": "Bệnh viện Mắt tỉnh Phú Thọ",
+   "p": "Phú Thọ",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Benhvienmattinhphutho",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Tỉnh Phú Thọ | Viet Tri - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmattinhphutho%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/bvmatphutho",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Tỉnh Phú Thọ | Viet Tri - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatphutho%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1236012438",
+   "n": "Trung tâm Mắt tỉnh Quảng Ngãi",
+   "p": "Quảng Ngãi",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/61560076179195",
+     "via": "tìm web",
+     "title": "Trung tâm Mắt tỉnh Quảng Ngãi | Quang Ngai - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F61560076179195%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1023580842",
+   "n": "Bệnh viện Mắt Bắc Quảng Trị",
+   "p": "Quảng Trị",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-B%E1%BA%AFc-Qu%E1%BA%A3ng-Tr%E1%BB%8B-61561098452282",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Bắc Quảng Trị | Quang Tri - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-B%25E1%25BA%25AFc-Qu%25E1%25BA%25A3ng-Tr%25E1%25BB%258B-61561098452282%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/61561098452282",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Bắc Quảng Trị - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F61561098452282%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1226535624",
+   "n": "Bệnh viện Mắt Nam Quảng Trị",
+   "p": "Quảng Trị",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatnamquangtri",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Quảng Trị | Dong Ha - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatnamquangtri"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-Nam-Qu%E1%BA%A3ng-Tr%E1%BB%8B-61595717630975",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Nam Quảng Trị - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-Nam-Qu%25E1%25BA%25A3ng-Tr%25E1%25BB%258B-61595717630975%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Kbce947b3",
+   "n": "Bệnh viện Mắt Quảng Bình",
+   "p": "Quảng Trị",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/tthquangbinhhospital",
+     "via": "tìm web",
+     "title": "CO QUẮP MI, NHÁY MẮT... - Bệnh viện Đa khoa TTH Quảng Bình | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Ftthquangbinhhospital%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienmatvietanquangbinh",
+     "via": "tìm web",
+     "title": "Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatvietanquangbinh"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1166093815",
+   "n": "Bệnh viện Mắt tỉnh Sơn La",
+   "p": "Sơn La",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatsla",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Sơn La | Son La - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatsla%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "On4140084692",
+   "n": "Bệnh viện Mắt Thái Nguyên",
+   "p": "Thái Nguyên",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/BVMTN",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Thái Nguyên - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBVMTN%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/matthaiha.vn",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Thái Hà | Thái Nguyên - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatthaiha.vn%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/mathanoithainguyen",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt KTC Hà Nội - Thái Nguyên - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmathanoithainguyen%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1058092339",
+   "n": "Bệnh viện Mắt Hà Giang",
+   "p": "Tuyên Quang",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/mathagiang",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Hà Giang - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmathagiang%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/488116278208585",
+     "via": "tìm web",
+     "title": "Bạn bè Bệnh Viện Mắt Hà Giang - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F488116278208585%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K973c5c1c",
+   "n": "Bệnh viện Chuyên khoa Mắt Vĩnh Long",
+   "p": "Vĩnh Long",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Ow1226660052",
+   "n": "Bệnh viện Mắt Quảng Nam",
+   "p": "Đà Nẵng",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatquangnam",
+     "via": "tìm web",
+     "title": "Bệnh viện Mắt Quảng Nam | Tam Ky - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatquangnam%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/2289346537853719",
+     "via": "tìm web",
+     "title": "BỆNH VIỆN MẮT QUẢNG NAM | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F2289346537853719%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow232409135",
+   "n": "Bệnh viện Mắt Phú Yên",
+   "p": "Đắk Lắk",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/BVMPhuYen",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Phú Yên | Tuy Hòa - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBVMPhuYen%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow538534203",
+   "n": "Bệnh viện mắt Tây Nguyên",
+   "p": "Đắk Lắk",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvmattaynguyen",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Tây Nguyên | Buon Ma Thuot - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmattaynguyen%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Ow1372257053",
+   "n": "Bệnh viện Mắt Hà Nội - Đồng Nai",
+   "p": "Đồng Nai",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "K3b3c689d",
+   "n": "Bệnh viện Mắt Đồng Tháp",
+   "p": "Đồng Tháp",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvmsgdongthap",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Sài Gòn Đồng Tháp | Cao Lãnh - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmsgdongthap%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K395baf49",
+   "n": "Bệnh viện Mắt tỉnh Tiền Giang",
+   "p": "Đồng Tháp",
+   "field": "mat",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/matsaigontiengiang",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Sài Gòn Tiền Giang - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatsaigontiengiang%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/CongThongTinTienGiang",
+     "via": "tìm web",
+     "title": "BỆNH VIỆN MẮT TỈNH TIỀN GIANG:... - Cổng Thông Tin Tiền Giang | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FCongThongTinTienGiang%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_VIETNGA",
+   "n": "Bệnh viện Mắt Quốc tế Việt - Nga",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_HITEC",
+   "n": "Bệnh viện Mắt Hitec",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "bv_tu_nhan",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/hethongbenhvienmathitec.",
+     "via": "tìm web",
+     "title": "Hệ thống Bệnh viện Mắt Hitec | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhethongbenhvienmathitec.%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/BenhVienMatKyThuatCaoHaNoi",
+     "via": "tìm web",
+     "title": "Hitec Bệnh viện mắt Kỹ Thuật Cao Hà Nội | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhVienMatKyThuatCaoHaNoi%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienchuyenkhoamathitec",
+     "via": "tìm web",
+     "title": "Hitec Bệnh viện chuyên khoa mắt HITEC | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienchuyenkhoamathitec%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_MATSGHN",
+   "n": "Hệ thống Bệnh viện Mắt Sài Gòn (miền Bắc)",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKDONGNAM",
+   "n": "Nha khoa Đông Nam",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nhakhoadongnam02",
+     "via": "tìm web",
+     "title": "NHA KHOA ĐÔNG NAM - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoadongnam02"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/nhakhoadongnam01",
+     "via": "tìm web",
+     "title": "Nha Khoa Đông Nam | Phú Nhuận - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoadongnam01"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_NKLACVIET",
+   "n": "Nha khoa Lạc Việt Intech",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/lacvietdental.vn",
+     "via": "tìm web",
+     "title": "Nha Khoa Lạc Việt Intech | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Flacvietdental.vn%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/nhakhoalacvietintech.jsc",
+     "via": "tìm web",
+     "title": "Nha Khoa Lạc Việt Intech Hà Nội | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoalacvietintech.jsc%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M_NKIDENT",
+   "n": "Nha khoa I-Dent",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nhakhoaidentvn",
+     "via": "tìm web",
+     "title": "Nha Khoa I-Dent | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoaidentvn%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/nhakhoaident",
+     "via": "tìm web",
+     "title": "NHA KHOA I-DENT - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2Fnhakhoaident%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/550486231646105",
+     "via": "tìm web",
+     "title": "PHẦN MỀM NHA KHOA I-DENTAL PRO+ | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F550486231646105%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A_VOS",
+   "n": "Hội Nhãn khoa Việt Nam (VOS)",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [
+    "https://vos.org.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vthealthcare.vn",
+     "via": "tìm web",
+     "title": "VT healthcare - HỘI NGHỊ NGÀNH NHÃN KHOA VIỆT NAM - VOS... | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvthealthcare.vn%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A_HOINKHN",
+   "n": "Hội Nhãn khoa Hà Nội",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/hoinhankhoahanoi",
+     "via": "tìm web",
+     "title": "Hội Nhãn Khoa Hà Nội | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhoinhankhoahanoi%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A_HOS",
+   "n": "Hội Nhãn khoa TP. Hồ Chí Minh",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "A_VSOPRS",
+   "n": "Hội Tạo hình Thẩm mỹ Nhãn khoa Việt Nam",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "A_VNGLC",
+   "n": "Hội Glôcôm Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "A_VOSA",
+   "n": "Hội Răng Hàm Mặt Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [
+    "https://vosa.org.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/profile.php?id=100063631144487",
+     "via": "website vosa.org.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "H&#x1ed9;i R&#x103;ng H&#xe0;m M&#x1eb7;t Vi&#x1ec7;t Nam - VOSA",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/people/H%E1%BB%99i-R%C4%83ng-H%C3%A0m-M%E1%BA%B7t-Vi%E1%BB%87t-Nam-VOSA/100063631144487/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/v14.0",
+     "via": "website vosa.org.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fv14.0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A_RHMHCM",
+   "n": "Hội Răng Hàm Mặt TP. Hồ Chí Minh",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "A_VAO",
+   "n": "Hội Chỉnh nha Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "A_VNENDO",
+   "n": "Hội Nội nha Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "A_VNPROS",
+   "n": "Hội Phục hình Răng Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_ESCRS",
+   "n": "ESCRS — European Society of Cataract & Refractive Surgeons",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.escrs.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/ESCRS",
+     "via": "website www.escrs.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FESCRS%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_APAO",
+   "n": "APAO — Asia-Pacific Academy of Ophthalmology",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://apaophth.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/APAOphth",
+     "via": "website apaophth.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAPAOphth%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_APACRS",
+   "n": "APACRS — Asia-Pacific Association of Cataract & Refractive Surgeons",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.apacrs.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/apacrs.secretariat",
+     "via": "website www.apacrs.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fapacrs.secretariat%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/APACRS-Asia-Pacific-Association-of-Cataract-Refractive-Surgeons/873183159379200",
+     "via": "website www.apacrs.org",
+     "title": "",
+     "og": {
+      "st": 404,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/APACRS-Asia-Pacific-Association-of-Cataract-Refractive-Surgeons/873183159379200"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_AAO",
+   "n": "AAO — American Academy of Ophthalmology (Annual Meeting)",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.aao.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/American-Academy-of-Ophthalmology",
+     "via": "website www.aao.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAmerican-Academy-of-Ophthalmology%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/AcademyEyeSmart",
+     "via": "website www.aao.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAcademyEyeSmart%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_ASCRS",
+   "n": "ASCRS — American Society of Cataract and Refractive Surgery",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://ascrs.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/MyASCRS",
+     "via": "website ascrs.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FMyASCRS%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_WGA",
+   "n": "World Glaucoma Association — World Glaucoma Congress",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://wga.one"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/worldglaucoma",
+     "via": "website wga.one",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fworldglaucoma%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/785667148268275",
+     "via": "website wga.one",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F785667148268275%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/785667148268275_1490106463261513",
+     "via": "website wga.one",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F785667148268275_1490106463261513"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/785667148268275_1486963420242484",
+     "via": "website wga.one",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F785667148268275_1486963420242484"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/785667148268275_1480479660890860",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/785667148268275_1478361287769364",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/785667148268275_1472279185044241",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/30174435905536697&quot;",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/624805677544822&quot;",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/143859579131769&quot;",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/738267899635823&quot;",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/598113893550575&quot;",
+     "via": "website wga.one",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/150684848427358&quot;",
+     "via": "website wga.one",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "Q_APGS",
+   "n": "Asia-Pacific Glaucoma Society",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_JGS",
+   "n": "Japan Glaucoma Society (日本緑内障学会)",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_JOS",
+   "n": "Japanese Ophthalmological Society (日本眼科学会)",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.nichigan.or.jp"
+   ],
+   "fb": []
+  },
+  {
+   "id": "Q_EURETINA",
+   "n": "EURETINA — European Society of Retina Specialists",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://euretina.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/euretina",
+     "via": "website euretina.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Feuretina%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_APVRS",
+   "n": "APVRS — Asia-Pacific Vitreo-retina Society",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.apvrs.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/apvrs",
+     "via": "website www.apvrs.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fapvrs%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_APSOPRS",
+   "n": "APSOPRS — Asia-Pacific Society of Ophthalmic Plastic & Reconstructive Surgery",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_ICO",
+   "n": "ICO — World Ophthalmology Congress",
+   "p": "",
+   "field": "mat",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://icoph.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/InternationalCouncilOphthalmology",
+     "via": "website icoph.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FInternationalCouncilOphthalmology%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_FDI",
+   "n": "FDI World Dental Congress",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.fdiworlddental.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/FDIWorldDentalFederation",
+     "via": "website www.fdiworlddental.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FFDIWorldDentalFederation%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_IDS",
+   "n": "IDS Cologne — International Dental Show",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.english.ids-cologne.de"
+   ],
+   "fb": []
+  },
+  {
+   "id": "Q_AEEDC",
+   "n": "AEEDC Dubai — Dental Conference & Exhibition",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.aeedc.com"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/AEEDCDubai",
+     "via": "website www.aeedc.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAEEDCDubai%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_APDC",
+   "n": "Asia Pacific Dental Congress",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_ESE",
+   "n": "ESE — European Society of Endodontology",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.e-s-e.eu"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/EuSocEndo",
+     "via": "website www.e-s-e.eu",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FEuSocEndo%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q_AAE",
+   "n": "AAE — American Association of Endodontists",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [
+    "https://www.aae.org"
+   ],
+   "fb": []
+  },
+  {
+   "id": "Q_APEC",
+   "n": "Asian Pacific Endodontic Confederation",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_WFO",
+   "n": "World Federation of Orthodontists",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_APOS",
+   "n": "Asian Pacific Orthodontic Society",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_EPA",
+   "n": "European Prosthodontic Association",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_APP",
+   "n": "Asian Academy of Prosthodontics",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "Q_CADCAM",
+   "n": "International CAD/CAM dental congress (digital dentistry)",
+   "p": "",
+   "field": "nha",
+   "cat": "qt",
+   "own": "",
+   "country": "Quốc tế",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKSHARK",
+   "n": "Nha khoa Shark",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKNHANTAM",
+   "n": "Nha khoa Nhân Tâm",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKVIETPHAP",
+   "n": "Nha khoa Quốc tế Việt Pháp",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKWESTWAY",
+   "n": "Nha khoa Westway",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKMYDENTIST",
+   "n": "Nha khoa My Dentist",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_NKUPDENTAL",
+   "n": "Nha khoa Up Dental",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "M_VIENRHM",
+   "n": "Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "bv_cong_lap",
+   "own": "cl",
+   "country": "Việt Nam",
+   "web": [],
+   "fb": []
+  },
+  {
+   "id": "K_BM_MAT",
+   "n": "Trung tâm Mắt – Bệnh viện Bạch Mai",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bachmai.gov.vn"
+   ],
+   "q": "Khoa Mắt Bệnh viện Bạch Mai",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienbachmai1911",
+     "via": "website bachmai.gov.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienbachmai1911%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/ivf.bvbachmai",
+     "via": "website bachmai.gov.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fivf.bvbachmai%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_CR_MAT",
+   "n": "Khoa Mắt – Bệnh viện Chợ Rẫy",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://choray.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_108_MAT",
+   "n": "Khoa Mắt – Bệnh viện TWQĐ 108",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://benhvien108.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Benhvientwqd108",
+     "via": "website benhvien108.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvientwqd108%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_175_MAT",
+   "n": "Khoa Mắt – Bệnh viện Quân y 175",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://benhvien175.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/BVQY175",
+     "via": "website benhvien175.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBVQY175%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_HUE_MAT",
+   "n": "Trung tâm Mắt – Bệnh viện Trung ương Huế",
+   "p": "Huế",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bvtwhue.com.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvtwhue",
+     "via": "website bvtwhue.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvtwhue%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_NHI_MAT",
+   "n": "Khoa Mắt – Bệnh viện Nhi Trung ương",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://benhviennhitrunguong.gov.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvnhitrunguong",
+     "via": "website benhviennhitrunguong.gov.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvnhitrunguong%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/bvnhitrunguong.cs2",
+     "via": "website benhviennhitrunguong.gov.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvnhitrunguong.cs2%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_TN_MAT",
+   "n": "Khoa Mắt – Bệnh viện Thống Nhất",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bvthongnhat.com.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_DHYHN_MAT",
+   "n": "Khoa Mắt – Bệnh viện Đại học Y Hà Nội",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://benhviendaihocyhanoi.com"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_DHYD_MAT",
+   "n": "Khoa Mắt – Bệnh viện Đại học Y Dược TP.HCM",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bvdaihoc.com.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_DN_MAT",
+   "n": "Khoa Mắt – Bệnh viện Đà Nẵng",
+   "p": "Đà Nẵng",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bvdn.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_ND1_MAT",
+   "n": "Khoa Mắt – Bệnh viện Nhi Đồng 1",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://nhidong.org.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nhidong1.tphcm",
+     "via": "website nhidong.org.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhidong1.tphcm%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_BM_RHM",
+   "n": "Khoa Răng Hàm Mặt – Bệnh viện Bạch Mai",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bachmai.gov.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienbachmai1911",
+     "via": "website bachmai.gov.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienbachmai1911%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/ivf.bvbachmai",
+     "via": "website bachmai.gov.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fivf.bvbachmai%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_CR_RHM",
+   "n": "Khoa Răng Hàm Mặt – Bệnh viện Chợ Rẫy",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://choray.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_108_RHM",
+   "n": "Khoa Răng Hàm Mặt – Bệnh viện TWQĐ 108",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://benhvien108.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Benhvientwqd108",
+     "via": "website benhvien108.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvientwqd108%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_DHYHN_RHM",
+   "n": "Trung tâm Răng Hàm Mặt – Bệnh viện Đại học Y Hà Nội",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://benhviendaihocyhanoi.com"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_DHYD_RHM",
+   "n": "Khoa Răng Hàm Mặt – Đại học Y Dược TP.HCM",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://ump.edu.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "K_HUE_RHM",
+   "n": "Trung tâm Răng Hàm Mặt – Bệnh viện Trung ương Huế",
+   "p": "Huế",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://bvtwhue.com.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvtwhue",
+     "via": "website bvtwhue.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvtwhue%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "K_HMU_RHM",
+   "n": "Bệnh viện Răng Hàm Mặt – Trường Đại học Y Hà Nội (Viện Đào tạo RHM)",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "khoa",
+   "own": "cl",
+   "web": [
+    "https://vienranghammat.edu.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_MATSG",
+   "n": "Hệ thống Bệnh viện Mắt Sài Gòn",
+   "p": "Toàn quốc",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://matsaigon.com"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bvmatsaigon",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatsaigon%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/bvmatsgquynhon",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatsgquynhon%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/pkmatsaigon.bongson",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fpkmatsaigon.bongson%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonkiengiang",
+     "via": "website matsaigon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatsaigonkiengiang%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonphuyen",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/bvmatsaigonhaiduong",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/matsaigoncamau",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/MatSaiGonMinhHai",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/msgquangngai",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonngabay",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/matsaigonhaugiang",
+     "via": "website matsaigon.com",
+     "title": ""
+    },
+    {
+     "url": "https://www.facebook.com/msghalong",
+     "via": "website matsaigon.com",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "C_MATHN",
+   "n": "Hệ thống Bệnh viện Mắt Hà Nội (Hà Nội 2, Đồng Nai, Phú Thọ…)",
+   "p": "Toàn quốc",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://matbenhvienhanoi.vn"
+   ],
+   "q": "Bệnh viện Mắt Hà Nội 2",
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_HITEC",
+   "n": "Bệnh viện Mắt Hitec",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://hitec.vn",
+    "https://mathitec.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/mathitecsaigon",
+     "via": "website mathitec.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmathitecsaigon%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/hethongbenhvienmathitec",
+     "via": "website mathitec.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhethongbenhvienmathitec%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C_APOLLO",
+   "n": "Bệnh viện Mắt Quốc tế Hoàn Mỹ / Apollo",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "q": "Bệnh viện Mắt Quốc tế Sài Gòn",
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_ANSINH",
+   "n": "Bệnh viện Mắt Phương Nam",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://benhvienmatphuongnam.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_MATQTVN",
+   "n": "Bệnh viện Mắt Quốc tế Việt Nam (VIEH)",
+   "p": "Hà Nội",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_EXCELLENT",
+   "n": "Bệnh viện Mắt Kỹ thuật cao Excellent / Mắt Kỹ thuật cao Phạm Ngọc Thạch",
+   "p": "Hồ Chí Minh",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "q": "Bệnh viện Mắt Kỹ thuật cao Phạm Ngọc Thạch",
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_MATTAMANH",
+   "n": "Khoa Mắt – Bệnh viện Đa khoa Tâm Anh",
+   "p": "Toàn quốc",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://tamanhhospital.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvientamanh",
+     "via": "website tamanhhospital.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvientamanh%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C_MATVINMEC",
+   "n": "Khoa Mắt – Hệ thống Y tế Vinmec",
+   "p": "Toàn quốc",
+   "field": "mat",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://www.vinmec.com"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Vinmec",
+     "via": "website www.vinmec.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVinmec%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C_NKPEACE",
+   "n": "Nha khoa Peace Dentistry",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://peacedentistry.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKTAMDUC",
+   "n": "Nha khoa Tâm Đức Smile",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://nhakhoatamducsmile.com"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nhakhoatamducsmile",
+     "via": "website nhakhoatamducsmile.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoatamducsmile%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C_NKDRHUNG",
+   "n": "Nha khoa Dr. Hùng & Cộng sự",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://nhakhoadrhung.com"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienrhmworldwide",
+     "via": "website nhakhoadrhung.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienrhmworldwide"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C_NKSMILECARE",
+   "n": "Nha khoa Smile Care",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKSGST",
+   "n": "Nha khoa Sài Gòn St-Paul",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKSMILEDENTAL",
+   "n": "Hệ thống Nha khoa Smile Dental",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKSAIGONKIM",
+   "n": "Nha khoa Thẩm mỹ Sài Gòn B.H (Saigon BH)",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKVIETMY",
+   "n": "Nha khoa Việt Mỹ",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKNAMSAIGON",
+   "n": "Nha khoa Quốc tế Nam Sài Gòn",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKTAMANH",
+   "n": "Trung tâm Nha khoa – Bệnh viện Đa khoa Tâm Anh",
+   "p": "Toàn quốc",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://tamanhhospital.vn"
+   ],
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvientamanh",
+     "via": "website tamanhhospital.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvientamanh%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C_NKDAISY",
+   "n": "Nha khoa Quốc tế DAISY",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [
+    "https://nhakhoadaisy.com"
+   ],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKHAIAU",
+   "n": "Nha khoa Hải Âu",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKANNA",
+   "n": "Nha khoa Anna",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKMEDIC",
+   "n": "Nha khoa Quốc tế Medic Dental",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "C_NKIMPLANTVN",
+   "n": "Trung tâm Implant Việt Nam",
+   "p": "Hồ Chí Minh",
+   "field": "nha",
+   "cat": "chuoi",
+   "own": "tn",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_GIACMAC",
+   "n": "Hội Giác mạc Việt Nam",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "q": "Hội Giác mạc và Bề mặt nhãn cầu Việt Nam",
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_KHUCXA",
+   "n": "Hội Phẫu thuật Khúc xạ Việt Nam",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_VONGMAC",
+   "n": "Hội Võng mạc Dịch kính Việt Nam",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_NHANNHI",
+   "n": "Hội Nhãn nhi Việt Nam",
+   "p": "",
+   "field": "mat",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_IMPLANT",
+   "n": "Hội Cấy ghép Nha khoa Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "q": "Hội Implant Việt Nam",
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_NHACHU",
+   "n": "Hội Nha chu Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_RHMHN",
+   "n": "Hội Răng Hàm Mặt Hà Nội",
+   "p": "Hà Nội",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "H_NHAKHOATREEM",
+   "n": "Hội Nha khoa Trẻ em Việt Nam",
+   "p": "",
+   "field": "nha",
+   "cat": "hoi",
+   "own": "",
+   "web": [],
+   "country": "Việt Nam",
+   "fb": []
+  }
+ ]
+}
