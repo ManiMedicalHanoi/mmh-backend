@@ -3,7 +3,7 @@
    Màn: Bản đồ · Giới thiệu (hồ sơ, sơ đồ tổ chức, khoa phòng, dịch vụ) · Tin mới · Đấu thầu & mua sắm · Xu hướng · Key stakeholder · Theo dõi. Hồ sơ bệnh viện mở bên phải (máy tính) / toàn màn (điện thoại). */
 (function () {
 "use strict";
-var VER = "1.4";
+var VER = "1.4.1";
 var TH = window.HS_API || "https://script.google.com/macros/s/AKfycbwsX4cQEoH4LNlmcNfe8qWIM9K6EiDEXy7PjhP9bHY2citL6xHn5L1unsAlQJHyL9EP/exec";
 var LS_TK = "mmh_tk", LS_MAIL = "mmh_last_email", LS_DATA = "hs_data_v1", LS_UI = "hs_ui_v1";
 var $ = function (id) { return document.getElementById(id); };
@@ -81,8 +81,9 @@ function gate() {
   else if (lg.step === "pw") h += '<input type="hidden" autocomplete="username" value="' + esc(lg.email) + '"><label for="lg-pw">Mật khẩu của ' + esc(lg.email) + '</label><input id="lg-pw" type="password" autocomplete="current-password" required><button class="btn pri" type="submit">Đăng nhập</button><button class="lnk" type="button" id="lg-code">Quên mật khẩu? Nhận mã qua email</button>';
   else if (lg.step === "code") h += '<label for="lg-c">Mã 6 số đã gửi tới ' + esc(lg.email) + '</label><input id="lg-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button class="btn pri" type="submit">Xác nhận</button>';
   else if (lg.step === "set") h += '<input type="hidden" autocomplete="username" value="' + esc(lg.email) + '"><label for="lg-n1">Tạo mật khẩu (ít nhất 8 ký tự) để lần sau đăng nhập nhanh</label><input id="lg-n1" type="password" autocomplete="new-password" minlength="8"><label for="lg-n2">Nhập lại</label><input id="lg-n2" type="password" autocomplete="new-password"><button class="btn pri" type="submit">Lưu mật khẩu</button><button class="lnk" type="button" id="lg-skip">Để sau</button>';
-  h += (lg.err ? '<div class="err">' + esc(lg.err) + '</div>' : "") + '</form></div>';
+  h += (lg.err ? '<div class="err">' + esc(lg.err) + '</div>' : "") + (standalone() ? '' : '<button class="btn ginst" type="button" id="lg-inst">' + I.phone + 'Cài app lên máy</button>') + '</form></div>';
   document.body.innerHTML = h;
+  if ($("lg-inst")) $("lg-inst").onclick = installApp;
   var f = $("gform"); f.onsubmit = function (e) { e.preventDefault(); lgGo(); };
   if ($("lg-code")) $("lg-code").onclick = function () { lgSend(); };
   if ($("lg-skip")) $("lg-skip").onclick = function () { location.reload(); };
@@ -993,9 +994,18 @@ function meMenu() {
 }
 var deferred = null;
 function standalone() { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
-function wireInstall() { var b = $("inst"); if (standalone() || !b) return; b.classList.remove("hide"); b.onclick = installApp; }
+function wireInstall() { var b = $("inst"); if (standalone() || !b) return; b.classList.remove("hide"); b.onclick = installApp; setTimeout(instBar, 1200); }
+/* v1.4.1: vừa vào app (chưa cài) ⇒ dải mời cài app ở cuối màn hình; "Để sau" ẩn 7 ngày */
+function instBar() {
+  if (standalone() || document.querySelector(".ibar")) return; var t = +(localStorage.getItem("hs_inst_later") || 0); if (Date.now() - t < 7 * 864e5) return;
+  var d = document.createElement("div"); d.className = "ibar"; d.setAttribute("role", "dialog");
+  d.innerHTML = '<img src="icons/icon-192.png" alt=""><div><b>Cài Bản đồ bệnh viện lên máy</b><small>Mở nhanh từ màn hình chính, như ứng dụng</small></div><button class="btn pri" id="ib-ok">Cài app</button><button class="ibx" id="ib-no" aria-label="Để sau">' + I.x + '</button>';
+  document.body.appendChild(d);
+  d.querySelector("#ib-ok").onclick = function () { d.remove(); installApp(); };
+  d.querySelector("#ib-no").onclick = function () { d.remove(); try { localStorage.setItem("hs_inst_later", String(Date.now())); } catch (e) {} };
+}
 window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
-window.addEventListener("appinstalled", function () { deferred = null; var b = $("inst"); if (b) b.classList.add("hide"); toast("Đã cài app. Mở từ màn hình chính."); });
+window.addEventListener("appinstalled", function () { deferred = null; var b = $("inst"); if (b) b.classList.add("hide"); var ib = document.querySelector(".ibar"); if (ib) ib.remove(); toast("Đã cài app. Mở từ màn hình chính."); });
 function installApp() {
   if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); return; }
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
