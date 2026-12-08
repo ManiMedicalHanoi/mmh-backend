@@ -8,8 +8,14 @@ const KW = (process.env.KW || 'soi góc|gonio|Volk|Ocular Instruments|iPrism|Gla
 const DOCS = [
   ['andaman-volk', 'https://imda.moh.gov.vn/documents/10182/79651797/upload_00011075_1770271387366.pdf?version=1.0&fileId=79688138'],
   ['ptn-112403', 'https://imda.moh.gov.vn/documents/10182/12396766/PTN_HOSO_112403_1571364589851.pdf?version=1.0&fileId=12397105'],
-  ['ptn-109819', 'https://vimda.moh.gov.vn/documents/10182/11510757/PTN_HOSO_109819_1566988717634.pdf?version=1.0&fileId=11529381'],
-];
+  ['ptn-93654-volk', 'https://vimda.moh.gov.vn/documents/10182/8410635/PTN_HOSO_93654_1536906424600.pdf?version=1.0&fileId=8415858'],
+  ['ptn-61710-bachquang', 'https://vimda.moh.gov.vn/documents/10182/921058/PTN_HOSO_61710_1500293694606.pdf?version=1.0'],
+  ['ptn-61951', 'https://vimda.moh.gov.vn/documents/10182/921058/PTN_HOSO_61951_1500294859353.pdf?version=1.0'],
+  ['ptn-88335', 'https://imda.moh.gov.vn/documents/10182/7624078/PTN_HOSO_88335_1526518710289.pdf?version=1.0&fileId=7624465'],
+  ['ptn-695217', 'https://imda.moh.gov.vn/documents/10182/81740768/PTN_HOSO_695217_1775707986882.pdf?version=1.0&fileId=81772227'],
+  ['ptn-603703', 'https://vimda.moh.gov.vn/documents/10182/75826884/PTN_HOSO_603703_1762849787328.pdf?version=1.0&fileId=75859271'],
+  ['up-23301', 'https://imda.moh.gov.vn/documents/10182/87036071/upload_00023301_1786423567611.pdf?version=1.0&fileId=87059572'],
+].map(([n, u]) => [n, u.replace('https://imda.', 'https://vimda.')]);
 const PAGES = process.env.HOST ? [] : [];
 const PAGES_OLD = [
   ['vb-297129', 'https://dmec.moh.gov.vn/widget/van-ban-cong-bo?p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=396324&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=297129&_vanbancongbo_WAR_trangthietbiyteportlet_doanhNghiepId=21103&_vanbancongbo_WAR_trangthietbiyteportlet_redirectVanBanURL=/widget/van-ban-cong-bo/-/vanbancongbo_WAR_trangthietbiyteportlet&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=/html/ttbyte/portlet/vanbancongbo/xemhoso_tuybien.jsp'],
@@ -23,7 +29,7 @@ const ctx = await b.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true,
 const page = await ctx.newPage();
 page.setDefaultTimeout(45000);
 
-const HOST = process.env.HOST || 'https://imda.moh.gov.vn';
+const HOST = process.env.HOST || 'https://vimda.moh.gov.vn';
 try { await page.goto(HOST + '/', { waitUntil: 'domcontentloaded', timeout: 90000 }); await page.waitForTimeout(4000); } catch (e) { note('HOST lỗi', e.message.slice(0, 120)); }
 for (const [n, u] of DOCS) {
   try { const r = await ctx.request.get(u, { timeout: 60000, headers: { Referer: HOST + '/' } }); const buf = await r.body(); fs.writeFileSync(`${OUT}/${n}.pdf`, buf); note('PDF', n, r.status(), buf.length); }
