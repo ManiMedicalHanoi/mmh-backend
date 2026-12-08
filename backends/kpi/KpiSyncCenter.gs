@@ -1212,6 +1212,8 @@ function kscKind_(f) {
   return 'other';
 }
 /* data = { code: { yyyymm: value } } */
+/* 08/12/2026 — dòng KPI có Unit là % (tỷ lệ) */
+function kscPctRow_(L, r) { var c = L.H['unit']; return c != null && /%/.test(String(L.V[r][c] || '')); }
 function kscWrite_(ctx, source, data, opts) {
   var L = ctx.L, st = { cells: 0, codes: [], locked: 0, lockList: [], cleared: 0, rollup: 0, replaced: 0, missing: [], future: 0, det: [] }, backups = [];
   var unlock = false; try { unlock = PropertiesService.getScriptProperties().getProperty('KSC_UNLOCK') === '1'; } catch (e) {}
@@ -1233,6 +1235,7 @@ function kscWrite_(ctx, source, data, opts) {
       if (clear) st.cleared++;
       if (kind === 'other') { backups.push([new Date(), source, code, ym, "'" + f, cur]); st.replaced++; }
       ctx.sh.getRange(r + 1, c + 1).setValue(v);
+      if (!clear && kscPctRow_(L, r)) { try { var rg = ctx.sh.getRange(r + 1, c + 1); if (!/%/.test(rg.getNumberFormat())) rg.setNumberFormat('0.00%'); } catch (eF) {} }   // 08/12/2026 — ô tỷ lệ (MIR 0,03%) không bị định dạng "#,##0" hiện thành 0
       L.V[r][c] = v; L.F[r][c] = ''; st.cells++; n++;
       if (st.det.length < 200) st.det.push([code, ym, v]);
     });
@@ -2637,6 +2640,7 @@ function kscMailHtml_(d, f) {
   var e = kscEsc_, mm = kscMon_(d.month), en = f.lang === 'en', W = KSC_FM01[en ? 'en' : 'vi'];
   var td = 'border:1px solid #808080;padding:3px 6px;font-size:10pt;vertical-align:top;', tn = td + 'text-align:right;white-space:nowrap;';
   var pc = function (v) { return v == null ? '' : Math.round(v * 100) + '%'; }, num = function (v) { return v == null ? '' : kscFmtNum_(v); };
+  var pcV = function (v) { if (v == null || v === '') return ''; v = Number(v); var x = Math.abs(v) < 0.1 ? Math.round(v * 10000) / 100 : Math.round(v * 1000) / 10; return x + '%'; };   // 08/12/2026 — Mục tiêu / Thực tế tỷ lệ nhỏ (MIR 0,3%) không làm tròn thành 0%
   var lines = function (t) { return String(t || '').split(/\n/).map(function (x) { return x.replace(/^\s*[-•*·]\s*/, '').trim(); }).filter(function (x) { return x; }); };
   var obj = function (o) { if (!o) return {}; if (typeof o === 'string') { try { return JSON.parse(o) || {}; } catch (er) { return {}; } } return o; };
   var why = obj(f.reasons), nm = obj(f.names);
@@ -2659,7 +2663,7 @@ function kscMailHtml_(d, f) {
     h.push('<tr>');
     if (i === 0) h.push('<td style="' + td + '" rowspan="' + n + '">' + e(d.dept || '') + '</td><td style="' + td + '" rowspan="' + n + '">' + e(d.full || d.pic) + '</td><td style="' + td + '" rowspan="' + n + '">' + e(d.title || '') + '</td>');
     h.push('<td style="' + td + 'white-space:nowrap">' + code + '</td><td style="' + td + '">' + e(name) + (r.unit && !pctU ? ' <span style="color:#666">(' + e(r.unit) + ')</span>' : '') + '</td>',
-      '<td style="' + tn + '">' + (pctU ? pc(r.t) : num(r.t)) + '</td><td style="' + tn + '">' + (pctU ? pc(r.a) : num(r.a)) + '</td>',
+      '<td style="' + tn + '">' + (pctU ? pcV(r.t) : num(r.t)) + '</td><td style="' + tn + '">' + (pctU ? pcV(r.a) : num(r.a)) + '</td>',
       '<td style="' + tn + '">' + pc(r.w) + '</td><td style="' + tn + '">' + pc(r.p) + '</td><td style="' + tn + '">' + pc(r.pw) + '</td>',
       '<td style="' + td + '">' + e(String(why[r.code] || '')).replace(/\n/g, '<br>') + '</td></tr>');
   });
