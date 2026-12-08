@@ -22,6 +22,7 @@ function kscMirFix_(p) {
     out.codes[code] = o;
   });
   if (!run) return out;
+  if (p.nofmt === '1') { try { out.mkt = kscMkt_(kscCtx_(ss), 'manual'); } catch (eM0) { out.mkt = 'lỗi: ' + (eM0 && eM0.message || eM0); } return out; }
   var lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return { ok: false, error: 'busy' };
   try {
     var bk = [], nT = 0, nF = 0;
@@ -52,6 +53,6 @@ function kscMirFix_(p) {
     try { SpreadsheetApp.flush(); } catch (eFl) { out.flushErr = String(eFl && eFl.message || eFl); }
     out.targets = nT; out.fmtDetail = nF; out.fmtM5 = n5;
   } finally { lock.releaseLock(); }
-  try { out.mkt = kscMkt_(kscCtx_(ss), 'manual'); } catch (eM) { out.mkt = 'lỗi: ' + (eM && eM.message || eM); }
+  if (p.nomkt !== '1') try { out.mkt = kscMkt_(kscCtx_(ss), 'manual'); } catch (eM) { out.mkt = 'lỗi: ' + (eM && eM.message || eM); }
   return out;
 }
