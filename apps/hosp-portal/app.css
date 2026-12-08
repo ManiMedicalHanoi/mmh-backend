@@ -454,3 +454,4 @@ svg.mm-moving .mlab{visibility:hidden}
   .olead,.olead.sm{grid-template-columns:1fr}
 }
 @media (max-width:760px){ .ghin{align-items:flex-start} .ghin>div:nth-child(2){min-width:0;flex:1 1 200px} }
+.han{white-space:nowrap}.msd .han{font-size:10px;padding:2px 6px}
