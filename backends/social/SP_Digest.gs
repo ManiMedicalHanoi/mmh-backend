@@ -53,6 +53,7 @@ function spDigest_(me, p) {
   }
   const P = spProps_(), apiKey = spS_(P.getProperty('SP_CLAUDE_KEY'));
   if (!apiKey) return { ok: false, code: 'NOAI', error: 'Máy chủ chưa có khoá Claude.' };
+  if (!spAiOn_()) return { ok: false, code: 'AI_OFF', error: 'Phân tích bằng Claude đang tắt. Bật ở nút AI trên thanh trên cùng.' };   // v1.4
   if (spAiUse_().usd >= spAiCap_()) return { ok: false, code: 'CAP', error: 'Đã dùng hết hạn mức phân tích tháng này (' + spAiCap_() + ' USD).' };
   const body = {
     model: SPDG.MODEL, max_tokens: 6000, system: SPDG_SYS,

@@ -36,6 +36,7 @@ function spLabSchema_() {
 /** Gọi Claude chung (v0.9): structured output ⇒ { o, tin, tout } | { error }. Cộng chi phí vào SP_AI_USE, kiểm trần SP_AI_CAP. */
 function spClaudeCall_(sys, schema, content, maxTok, effort) {
   const P = spProps_(), key = spS_(P.getProperty('SP_CLAUDE_KEY'));
+  if (!spAiOn_()) return { error: 'Phân tích bằng Claude đang tắt.', code: 'AI_OFF' };   // v1.4: công tắc
   if (!key) return { error: 'Chưa có khoá Claude (SP_CLAUDE_KEY).', code: 'NOAI' };
   if (spAiUse_().usd >= spAiCap_()) return { error: 'Đã chạm trần chi phí Claude tháng này (' + spAiCap_() + ' USD)', code: 'CAP' };
   const body = { model: SPMS.AI_MODEL, max_tokens: maxTok || 4000, system: sys,

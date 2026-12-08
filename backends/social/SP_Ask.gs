@@ -37,6 +37,7 @@ function spAsk_(me, p) {
   const key = 'spaq_' + spHash_(q.toLowerCase() + '|' + from + '|' + to + '|' + page + '|' + gen + '|' + spHash_(data));
   const c = CacheService.getScriptCache();
   try { const hit = c.get(key); if (hit) { const o = JSON.parse(hit); o.cached = true; return o; } } catch (e) {}
+  if (!spAiOn_()) return { ok: false, code: 'AI_OFF', error: 'Phân tích bằng Claude đang tắt. Bật ở nút AI trên thanh trên cùng.' };   // v1.4
   const dk = 'spaqn_' + (me.local || '') + '_' + spToday_(), used = Number(c.get(dk)) || 0;
   if (used >= SPAQ.MAX_DAY) return { ok: false, code: 'LIMIT', error: 'Bạn đã hỏi ' + SPAQ.MAX_DAY + ' câu hôm nay. Mai hỏi tiếp nhé.' };
   const res = spClaudeCall_(SPAQ_SYS, spAskSchema_(), 'Khoảng thời gian: ' + label + ' (' + from + ' đến ' + to + '). Trang: ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)) + '.\n' +

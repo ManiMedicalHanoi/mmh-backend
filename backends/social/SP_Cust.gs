@@ -58,7 +58,7 @@ function spCareMap_() {
 /** spCust {tk} — mọi khách đã nhắn tin (mọi thời gian), gộp theo Mã khách, kèm tín hiệu để tính mức quan tâm + tình trạng chăm sóc. */
 function spCust_(me, p) {
   const can = spMsgCan_(me);
-  const key = 'spcu1_' + (can ? 1 : 0) + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-7) + '_' + spCareGen_().slice(-7);
+  const key = 'spcu2_' + (can ? 1 : 0) + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-7) + '_' + spCareGen_().slice(-7);
   if (!spTrue_(p && p.fresh)) { try { const hit = spBigGet_(key); if (hit) return JSON.parse(hit); } catch (e) {} }
   const care = can ? spCareMap_() : {};
   const by = {}, order = [];
@@ -82,6 +82,12 @@ function spCust_(me, p) {
     const ms0 = spS_(r[24]), sa = spS_(r[25]);
     const src = { k: /^ad/.test(ms0) ? 'ad' : ms0 || (sa === 'ad' ? 'ad2' : sa), c: spS_(r[26]) };
     if (!x.src || a <= x.a) x.src = src;                 // nguồn = cuộc trò chuyện đầu tiên
+    if (!spS_(r[15])) {                                  // v1.4: chưa có phân tích Claude ⇒ phân loại theo quy tắc (gộp nhiều cuộc trò chuyện)
+      const rl = spMsgRule_(ms, spS_(r[1])), o0 = x.rl;
+      if (!o0) x.rl = rl;
+      else { o0.p = o0.p.concat(rl.p.filter(function (v) { return o0.p.indexOf(v) < 0; })); o0.asp = o0.asp.concat(rl.asp.filter(function (v) { return o0.asp.indexOf(v) < 0; }));
+        if (rl.need === 'cao' || (rl.need === 'vua' && o0.need === 'thap')) o0.need = rl.need; if (b >= x.b && rl.t !== 'khac') o0.t = rl.t; }
+    }
     if (spS_(r[15])) {
       const ai = { t: spS_(r[15]), p: spS_(r[16]) ? spS_(r[16]).split(',') : [], need: spS_(r[17]), s: spS_(r[18]), call: spS_(r[19]) === 'x',
         asp: spS_(r[27]) ? spS_(r[27]).split(',') : [], dt: spS_(r[28]), kw: spS_(r[29]) ? spS_(r[29]).split(' | ') : [], kh: spS_(r[30]), at: b };
@@ -100,7 +106,8 @@ function spCust_(me, p) {
     const rd = [];                                        // gộp đợt của nhiều cuộc trò chuyện
     x.rd.forEach(function (o) { const l = rd[rd.length - 1]; if (l && spDayDiff_(l.b, o.a) <= SPC.GAP_DAYS) { if (o.b > l.b) l.b = o.b; l.nk += o.nk; l.np += o.np; } else rd.push({ a: o.a, b: o.b, nk: o.nk, np: o.np }); });
     const o = { cu: cu, pg: x.pg, ids: x.ids, a: x.a, b: x.b, nk: x.nk, np: x.np, ph: x.ph, ml: x.mails, un: x.un, rn: rd.length,
-      rd: rd.map(function (z) { return [z.a, z.b, z.nk]; }), src: x.src, ai: x.ai ? { t: x.ai.t, p: x.ai.p, need: x.ai.need, s: x.ai.s, call: x.ai.call, asp: x.ai.asp, dt: x.ai.dt, kw: x.ai.kw, kh: x.ai.kh } : null };
+      rd: rd.map(function (z) { return [z.a, z.b, z.nk]; }), src: x.src, ai: x.ai ? { t: x.ai.t, p: x.ai.p, need: x.ai.need, s: x.ai.s, call: x.ai.call, asp: x.ai.asp, dt: x.ai.dt, kw: x.ai.kw, kh: x.ai.kh }
+        : x.rl ? { t: x.rl.t, p: x.rl.p, need: x.rl.need, s: '', call: x.rl.need === 'cao', asp: x.rl.asp, dt: '', kw: [], kh: 'khac', rule: 1 } : null };
     if (can) {
       o.nm = x.nm;
       const c = care[cu] || [];
