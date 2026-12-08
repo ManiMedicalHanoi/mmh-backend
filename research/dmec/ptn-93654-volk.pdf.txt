@@ -1,0 +1,411 @@
+             SỞ Y TẾ HÀ NỘI                        CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                                           Độc lập - Tự do - Hạnh phúc
+
+         Số: 180001717/PCBA-HN                      Thành phố Hà Nội, ngày 14 tháng 09 năm 2018
+
+                                         PHIẾU TIẾP NHẬN
+             Hồ sơ công bố tiêu chuẩn áp dụng của trang thiết bị y tế thuộc loại A
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501, Nhà 2, 67B Lương Thế Vinh, phường Trung Văn, quận Nam Từ Liêm,
+thành phố Hà Nội, Việt Nam, Phường Trung Văn, Quận Nam Từ Liêm, Thành phố Hà Nội
+3. Số văn bản đề nghị của cơ sở: 0609/HSCB/TTC/2018 Ngày: 07/09/2018
+4. Trang thiết bị y tế thuộc loại A
+Tên trang thiết bị y tế: Thấu kính quan sát dùng trong nhãn khoa
+Chủng loại/mã sản phẩm: Theo phụ lục
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn áp dụng: ISO 13485
+5. Thông tin về chủ sở hữu trang thiết bị y tế :
+Tên chủ sở hữu: Keeler Ltd.
+Địa chỉ chủ sở hữu: Clewer Hill Road, Windsor, Berkshire, United Kingdom
+6. Thông tin về cơ sở bảo hành:
+
+(1) Tên cơ sở: Công ty Cổ phần Thiên Trường
+    Địa chỉ: Phòng 501 - 505, tòa nhà Sông Đà Nhân Chính, 162A Nguyễn Tuân, phường Nhân
+    Chính, quận Thanh Xuân, TP. Hà Nội , Phường Nhân Chính, Quận Thanh Xuân, Thành phố
+    Hà Nội
+    Điện thoại cố định: 0435572630       Điện thoại di động: 0915473155
+7. Thành phần hồ sơ:
+  1     Văn bản công bố tiêu chuẩn áp dụng của trang thiết bị y tế thuộc loại A                   x
+  2     Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng                                         x
+  3     Phụ lục chi tiết trang thiết bị y tế                                                      x
+  4     Bản phân loại trang thiết bị y tế                                                         x
+  5     Phiếu tiếp nhận hồ sơ công bố đủ điều kiện sản xuất trang thiết bị y tế hoặc Giấy chứng   x
+        nhận đạt tiêu chuẩn quản lý chất lượng còn hiệu lực tại thời điểm nộp hồ sơ công bố đối
+        với trang thiết bị y tế nhập khẩu.
+6    Giấy ủy quyền của chủ sở hữu trang thiết bị y tế                                       x
+7    Giấy xác nhận đủ điều kiện bảo hành                                                    x
+8    Tài liệu mô tả tóm tắt kỹ thuật TTBYT                                                  x
+9    Giấy chứng nhận hợp chuẩn hoặc Bản tiêu chuẩn mà chủ sở hữu trang thiết bị y tế công   x
+     bố áp dụng
+10   Tài liệu hướng dẫn sử dụng của trang thiết bị y tế                                     x
+11   Mẫu nhãn sẽ sử dụng khi lưu hành tại Việt Nam của trang thiết bị y tế                  x
+
+
+                                                  NGƯỜI TIẾP NHẬN HỒ SƠ
+                                                   *
+
+
+
+
+                                                           Nguyễn Đức Tuấn
+                                                           Chánh Văn phòng
+                                                 BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                          TÊN CƠ SỞ CHỦ
+                                                                     TÊN CƠ SỞ SẢN
+                                          ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                       SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+ STT        TÊN TRANG THIẾT BỊ Y TẾ                                   XUẤT/ HÃNG,                                                 ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                           TÍNH        PHẨM                                NƯỚC CHỦ SỞ             HÀNH
+                                                                    NƯỚC SẢN XUẤT
+                                                                                               HỮU
+
+Thấu kính quan sát dùng trong nhãn khoa
+  1    20D Cielo                           Cái          C20
+   2   28D Cielo                           Cái          C28
+   3   78D Cielo                           Cái          C78
+   4   90D Cielo                           Cái          C90
+   5   20D Clarity Blue                    Cái        CL20-BE
+   6   20D Clarity Red                     Cái        CL20-RD
+   7   20D Clarity Violet                  Cái        CL20-VT
+   8   28D Clarity Blue                    Cái        CL28-BE
+   9   28D Clarity Red                     Cái        CL28-RD
+  10   28D Clarity Violet                  Cái        CL28-VT
+  11   78D Clarity Blue                    Cái        CL78-BE
+  12   78D Clarity Red                     Cái        CL78-RD
+  13   78D Clarity Violet                  Cái        CL78-VT                                                                    - Phòng 501, nhà 2, 67B Lương Thế
+  14   90D Clarity Blue                    Cái        CL90-BE                                                                    Vinh, phường Trung Văn, quận Nam
+  15   90D Clarity Red                     Cái        CL90-RD                                                                     Từ Liêm, Thành phố Hà Nội, Việt
+  16   90D Clarity Violet                  Cái        CL90-VT        Volk Optical Inc.,                                                         Nam
+                                                                                          Keeler Ltd, United   Công ty Cổ phần
+  17   14D                                 Cái         V14LC          United States of
+                                                                                              Kingdom           Thiên Trường
+  18   15D                                 Cái         V15LC             America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+  19   20D                                 Cái         V20LC                                                                      Nhân Chính, 162A Nguyễn Tuân,
+  20   20D ACS                             Cái      V20LCACSPV                                                                    Phường Nhân Chính, Quận Thanh
+  21   20D, Blue                           Cái       V20LC-BE                                                                         Xuân, Thành phố Hà Nội
+  22   Single-Use 20D                      Cái        V20LCD
+  23   20D, Gold                           Cái       V20LC-GD
+  24   20D, Green                          Cái       V20LC-GN
+  25   20D, Purple                         Cái       V20LC-PE
+  26   20D, Red                            Cái       V20LC-RD
+  27   20D, Silver                         Cái       V20LC-SR
+  28   25D                                 Cái         V25LC
+  29   28D                                 Cái         V28LC
+  30   28D ACS                             Cái      V28LCACSPV
+  31   28D, Blue                           Cái       V28LC-BE
+  32   Single-Use 28D                      Cái        V28LCD
+  33   28D, Gold                           Cái       V28LC-GD
+  34   28D, Green                          Cái       V28LC-GN
+                                                                         1
+                                                                                      TÊN CƠ SỞ CHỦ
+                                                                  TÊN CƠ SỞ SẢN
+                                     ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                        SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+STT        TÊN TRANG THIẾT BỊ Y TẾ                                 XUẤT/ HÃNG,                                                ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                      TÍNH        PHẨM                                 NƯỚC CHỦ SỞ             HÀNH
+                                                                 NƯỚC SẢN XUẤT
+                                                                                           HỮU
+
+35    28D, Purple                     Cái        V28LC-PE
+36    28D, Red                        Cái        V28LC-RD
+37    28D, Silver                     Cái        V28LC-SR
+38    Fundus Lens                     Cái      V2MFUNDUS
+39    Glass Gonio Lens                Cái       V2MGONIO
+40    30D                             Cái          V30LC
+41    Single-Use 30° Prism            Cái         V30PD10
+42    Direct Image 30° Prism (ACS)    Cái    V30PRISMSSVACS
+43    30D Small                       Cái          V30SC
+44    3-Mirror                        Cái          V3MIR
+45    3-Mirror                        Cái       V3MIRANF+
+46    Single-Use 3-Mirror Gonio       Cái         V3MIRD
+47    Single-Use 3-Mirror Gonio       Cái        V3MIRD10
+48    40D                             Cái          V40LC
+49    Direct Image 45° Prism (ACS)    Cái    V45PRISMSSVACS                                                                  - Phòng 501, nhà 2, 67B Lương Thế
+50    Mini 4 Mirror ANF+              Cái        V4MANF+                                                                     Vinh, phường Trung Văn, quận Nam
+51    Single-Use 4-Mirror Gonio       Cái         V4MIRD                                                                      Từ Liêm, Thành phố Hà Nội, Việt
+52    Single-Use 4-Mirror Gonio       Cái        V4MIRD10        Volk Optical Inc.,                                                         Nam
+53    60D                             Cái           V60C                              Keeler Ltd, United   Công ty Cổ phần
+                                                                  United States of
+54    78D                             Cái           V78C                                  Kingdom           Thiên Trường
+                                                                     America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+55    78D Clear, Blue Ring            Cái         V78C-BE
+                                                                                                                              Nhân Chính, 162A Nguyễn Tuân,
+56    78D Clear, Gold Ring            Cái        V78C-GD
+                                                                                                                              Phường Nhân Chính, Quận Thanh
+57    78D Clear, Green Ring           Cái        V78C-GN
+                                                                                                                                  Xuân, Thành phố Hà Nội
+58    78D Clear, Red Ring             Cái         V78C-RD
+59    78D Clear, Silver Ring          Cái         V78C-SR
+60    90D                             Cái           V90C
+61    90D Clear, Blue Ring            Cái         V90C-BE
+62    90D Clear, Gold Ring            Cái        V90C-GD
+63    90D Clear, Green Ring           Cái        V90C-GN
+64    90D Clear, Red Ring             Cái         V90C-RD
+65    90D Clear, Silver Ring          Cái         V90C-SR
+66    Area Centralis                  Cái           VAC
+67    Area Centralis                  Cái        VACANF+
+68    Area Centralis                  Cái          VACNF
+69    16D Power Adapter               Cái       VAD20L-16
+70    28D Power Adapter               Cái       VAD20L-28
+71    Direct Image AFX (ACS)          Cái      VAFXSSVACS
+72    Single-Use Bi-Concave           Cái          VBCD
+                                                                     2
+                                                                                      TÊN CƠ SỞ CHỦ
+                                                                  TÊN CƠ SỞ SẢN
+                                     ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                        SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+STT        TÊN TRANG THIẾT BỊ Y TẾ                                 XUẤT/ HÃNG,                                                ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                      TÍNH        PHẨM                                 NƯỚC CHỦ SỞ             HÀNH
+                                                                 NƯỚC SẢN XUẤT
+                                                                                           HỮU
+
+73    Single-Use Bi-Concave           Cái         VBCD10
+74    Blumenthal Iridotomy            Cái         VBIRID
+75    Blumenthal Suturelysis          Cái          VBSL
+76    Capsulotomy                     Cái          VCAPS
+77    Single-Use Capsulotomy          Cái         VCAPSD
+78    Single-Use Capsulotomy          Cái       VCAPSD10
+79    Centralis Direct                Cái           VCD
+80    Centralis Direct                Cái        VCDANF+
+81    60D/78D Clip                    Cái       VCLIP60/78
+82    90D Clip                        Cái         VCLIP90
+83    Super Field NC Clip             Cái       VCLIPSFNC
+84    Central Retinal Vit             Cái        VCRLVIT
+85    Central Retinal ACS             Cái      VCRLVITACS
+86    Central Retinal SSV             Cái      VCRLVITSSV
+87    Central Retinal ACS             Cái     VCRLVITSSVACS                                                                  - Phòng 501, nhà 2, 67B Lương Thế
+88    Digital 1.0x Imaging Lens       Cái         VDGTL1                                                                     Vinh, phường Trung Văn, quận Nam
+89    Digital Clear Field             Cái        VDGTLCF                                                                      Từ Liêm, Thành phố Hà Nội, Việt
+90    Digital Clear Field, Black      Cái      VDGTLCF-BK        Volk Optical Inc.,                                                         Nam
+91    Digital Clear Field, Gold       Cái      VDGTLCF-GD                             Keeler Ltd, United   Công ty Cổ phần
+                                                                  United States of
+92    Digital Clear Field, Green      Cái      VDGTLCF-GN                                 Kingdom           Thiên Trường
+                                                                     America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+93    Digital Clear Field, Purple     Cái      VDGTLCF-PE
+                                                                                                                              Nhân Chính, 162A Nguyễn Tuân,
+94    Digital Clear Field, Red        Cái      VDGTLCF-RD
+                                                                                                                              Phường Nhân Chính, Quận Thanh
+95    Digital Clear Field, Silver     Cái      VDGTLCF-SR
+                                                                                                                                  Xuân, Thành phố Hà Nội
+96    Digital Clear Mag               Cái       VDGTLCM
+97    Digital High Mag                Cái       VDGTLHM
+98    Digital High Mag, Black         Cái      VDGTLHM-BK
+99    Digital High Mag, Gold          Cái      VDGTLHM-GD
+100   Digital High Mag, Green         Cái      VDGTLHM-GN
+101   Digital High Mag, Purple        Cái      VDGTLHM-PE
+102   Digital High Mag, Red           Cái      VDGTLHM-RD
+103   Digital High Mag, Silver        Cái      VDGTLHM-SR
+104   Digital Wide Field              Cái       VDGTLWF
+105   Digital Wide Field, Black       Cái      VDGTLWF-BK
+106   Digital Wide Field, Gold        Cái      VDGTLWF-GD
+107   Digital Wide Field, Green       Cái      VDGTLWF-GN
+108   Digital Wide Field, Purple      Cái      VDGTLWF-PE
+109   Digital Wide Field, Red         Cái      VDGTLWF-RD
+110   Digital Wide Field, Silver      Cái      VDGTLWF-SR
+                                                                     3
+                                                                                       TÊN CƠ SỞ CHỦ
+                                                                   TÊN CƠ SỞ SẢN
+                                      ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                        SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+STT        TÊN TRANG THIẾT BỊ Y TẾ                                  XUẤT/ HÃNG,                                                ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                       TÍNH        PHẨM                                 NƯỚC CHỦ SỞ             HÀNH
+                                                                  NƯỚC SẢN XUẤT
+                                                                                            HỮU
+
+111   Dyna View                        Cái          VDVVIT
+112   Double Eyemount for Slit Lamp    Cái      VEMOUNT-DBL
+113   Equator Plus                     Cái         VEPANF+
+114   Equator Plus                     Cái          VEPNF
+115   Model Practice Eye               Cái     VEYEBALL10MM
+116   Model Practice Eye               Cái     VEYEBALL2MM
+117   Model Practice Eye               Cái     VEYEBALL4MM
+118   Model Practice Eye               Cái     VEYEBALL6MM
+119   Model Practice Eye               Cái     VEYEBALL8MM
+120   Eyemount for Slit Lamp           Cái       VEYEMOUNT
+121   78D Yellow Filter                Cái            VF78
+122   Single-Use Flat                  Cái            VFD
+123   Single-Use Flat                  Cái           VFD10
+124   Direct Image High Mag (ACS)      Cái      VFHMSSVACS
+125   Direct Image Flat (ACS)          Cái      VFLATSSVACS                                                                   - Phòng 501, nhà 2, 67B Lương Thế
+126   Single-Use Flat                  Cái       VFLATSSVD                                                                    Vinh, phường Trung Văn, quận Nam
+127   Single-Use Flat                  Cái      VFLATSSVD10                                                                    Từ Liêm, Thành phố Hà Nội, Việt
+128   Fundus                           Cái         VFUNDUS        Volk Optical Inc.,                                                         Nam
+129   Fundus 20 mm                     Cái       VFUNDUS20                             Keeler Ltd, United   Công ty Cổ phần
+                                                                   United States of
+130   G-1 Gonio                        Cái            VG1                                  Kingdom           Thiên Trường
+                                                                      America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+131   G-1 Gonio                        Cái          VG1NF
+                                                                                                                               Nhân Chính, 162A Nguyễn Tuân,
+132   G-2 Gonio                        Cái            VG2
+                                                                                                                               Phường Nhân Chính, Quận Thanh
+133   G-2 Gonio                        Cái          VG2NF
+                                                                                                                                   Xuân, Thành phố Hà Nội
+134   G-3 Gonio                        Cái            VG3
+135   G-3 Gonio                        Cái        VG3MININF
+136   G-3 Gonio                        Cái          VG3NF
+137   G-4 Gonio                        Cái            VG4
+138   G-4 Gonio                        Cái         VG4HAN2
+139   G-4 High Mag Gonio               Cái          VG4HM
+140   G-4 High Mag Gonio               Cái       VG4HMHAN2
+141   G-4 High Mag Gonio               Cái        VG4HMLNF
+142   G-4 High Mag Gonio               Cái        VG4HMSNF
+143   G-4 Gonio                        Cái          VG4LNF
+144   G-4 Gonio                        Cái          VG4SNF
+145   G-6 Gonio                        Cái         VG6HAN2
+146   G-6 Gonio                        Cái          VG6LNF
+147   HR Centralis                     Cái           VHRC
+148   HR Direct 1x                     Cái       VHRD1XACS
+                                                                      4
+                                                                                                TÊN CƠ SỞ CHỦ
+                                                                            TÊN CƠ SỞ SẢN
+                                               ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                        SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+STT        TÊN TRANG THIẾT BỊ Y TẾ                                           XUẤT/ HÃNG,                                                ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                                TÍNH        PHẨM                                 NƯỚC CHỦ SỞ             HÀNH
+                                                                           NƯỚC SẢN XUẤT
+                                                                                                     HỮU
+
+149   HR Direct 1x                              Cái     VHRD1XNSRACS
+150   HR Direct 20° Prism                       Cái       VHRD20PACS
+151   HR Direct Bi-Concave                      Cái       VHRDBCACS
+152   HR Direct High Mag                        Cái       VHRDHMACS
+153   HR Direct High Mag                        Cái     VHRDHMNSRACS
+154   HR Wide Field                             Cái          VHRWF
+155   HRX Vit Lens                              Cái         VHRXVIT
+156   HRX ACS                                   Cái       VHRXVITACS
+157   HRX Vit Lens                              Cái      VHRXVITSSV
+158   HRX ACS                                   Cái     VHRXVITSSVACS
+159   Idrees Mid-Vitreous                       Cái           VIMV
+160   Infusion Handle                           Cái         VINFHAN
+161   Iridectomy                                Cái           VIRID
+162   Single-Use Iridotomy                      Cái          VIRIDD
+163   Single-Use Iridotomy                      Cái         VIRIDD10                                                                   - Phòng 501, nhà 2, 67B Lương Thế
+164   Volk Lens Pen                             Cái        VLENSPEN                                                                    Vinh, phường Trung Văn, quận Nam
+165   Lens Forceps                              Cái            VLF                                                                      Từ Liêm, Thành phố Hà Nội, Việt
+166   90A Lid Lens Adapter                      Cái         VLLA90A        Volk Optical Inc.,                                                         Nam
+                                                                                                Keeler Ltd, United   Công ty Cổ phần
+167   90B Lid Lens Adapter                      Cái         VLLA90B         United States of
+                                                                                                    Kingdom           Thiên Trường
+168   SPXL Lid Lens Adapter                     Cái        VLLASPXL            America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+169   SVF Lid Lens Adapter                      Cái         VLLASVF                                                                     Nhân Chính, 162A Nguyễn Tuân,
+170   Mini 4-Mirror                             Cái        VM4ANF+                                                                      Phường Nhân Chính, Quận Thanh
+171   Single-Use Magnifying                     Cái           VMD                                                                           Xuân, Thành phố Hà Nội
+172   Single-Use Magnifying                     Cái          VMD10
+173   Direct Image Mid Field (ACS)              Cái       VMFSSVACS
+174   Macula Plus® 5.5                          Cái          VMP5.5
+175   Mag Plus Iridectomy                       Cái         VMPIRID
+176   Mini Quad                                 Cái         VMQVIT
+177   Mini Quad ACS                             Cái       VMQVITACS
+178   Mini Quad                                 Cái       VMQVITSSV
+179   Mini Quad ACS                             Cái     VMQVITSSVACS
+180   Mini Quad® XL                             Cái        VMQXLVIT
+181   Mini Quad® XL                             Cái      VMQXLVITSSV
+182   McCall Selective Laser Trabeculoplasty    Cái          VMSLT
+183   PDT Laser                                 Cái           VPDT
+184   Precision Optical Lens Cleaner            Cái          VPOLC1
+185   12 boxes Precision Lens Cleaner           Cái         VPOLC12
+186   6 boxes Precision Lens Cleaner            Cái          VPOLC6
+                                                                               5
+                                                                                               TÊN CƠ SỞ CHỦ
+                                                                           TÊN CƠ SỞ SẢN
+                                              ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                        SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+STT        TÊN TRANG THIẾT BỊ Y TẾ                                          XUẤT/ HÃNG,                                                ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                               TÍNH        PHẨM                                 NƯỚC CHỦ SỞ             HÀNH
+                                                                          NƯỚC SẢN XUẤT
+                                                                                                    HỮU
+
+187   Precision Lens Cleaner-1000pcs           Cái      VPOLCBULK
+188   Case Precision Lens Cleaner              Cái      VPOLCCASE
+189   Pan Retinal 2.2                          Cái          VPRC
+190   Pan Retinal 2.2, Blue                    Cái        VPRC-BE
+191   Pan Retinal 2.2, Gold                    Cái        VPRC-GD
+192   Pan Retinal 2.2, Green                   Cái        VPRC-GN
+193   Pan Retinal 2.2, Purple                  Cái        VPRC-PE
+194   Pan Retinal 2.2, Red                     Cái        VPRC-RD
+195   Pan Retinal 2.2, Silver                  Cái        VPRC-SR
+196   Direct Image 15° Prism (ACS)             Cái     VPRISMSSVACS
+197   QuadrAspheric                            Cái          VQFL
+198   QuadrAspheric                            Cái       VQFLANF+
+199   QuadrAspheric                            Cái        VQFLNF
+200   Quad Pediatric                           Cái         VQPED                                                                      - Phòng 501, nhà 2, 67B Lương Thế
+201   Super 66                                 Cái          VS66                                                                      Vinh, phường Trung Văn, quận Nam
+202   Super 66, Blue                           Cái        VS66-BE                                                                      Từ Liêm, Thành phố Hà Nội, Việt
+203   Super 66 ANF+ Contact Adapter            Cái     VS66CONANF+        Volk Optical Inc.,                                                         Nam
+204   Super 66, Gold                           Cái        VS66-GD                              Keeler Ltd, United   Công ty Cổ phần
+                                                                           United States of
+205   Super 66, Green                          Cái        VS66-GN                                  Kingdom           Thiên Trường
+                                                                              America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+206   Super 66, Purple                         Cái        VS66-PE
+                                                                                                                                       Nhân Chính, 162A Nguyễn Tuân,
+207   Super 66, Red                            Cái        VS66-RD
+                                                                                                                                       Phường Nhân Chính, Quận Thanh
+208   Super 66, Silver                         Cái        VS66-SR
+                                                                                                                                           Xuân, Thành phố Hà Nội
+209   High Resolution Contact Adapter          Cái       VSFCONHR
+210   High Resolution ANF+ Contact Adapter     Cái     VSFCONHRANF+
+211   Ultra Field Contact Adapter              Cái       VSFCONUF
+212   Ultra Field ANF+ Contact Adapter         Cái     VSFCONUFANF+
+213   Minus Power Adapter                      Cái       VSFMINUS
+214   Super Field                              Cái         VSFNC
+215   Super Field, Blue                        Cái       VSFNC-BE
+216   Super Field, Gold                        Cái       VSFNC-GD
+217   Super Field, Green                       Cái       VSFNC-GN
+218   Super Field, Purple                      Cái       VSFNC-PE
+219   Super Field, Red                         Cái       VSFNC-RD
+220   Super Field, Silver                      Cái       VSFNC-SR
+221   Plus Power Adapter                       Cái        VSFPLUS
+222   Surgical Gonio Lens                      Cái        VSGACS
+223   Selective Laser Trabeculoplasty (SLT)    Cái          VSLT
+
+                                                                              6
+                                                                                           TÊN CƠ SỞ CHỦ
+                                                                       TÊN CƠ SỞ SẢN
+                                          ĐƠN VỊ CHỦNG LOẠI/ MÃ SẢN                        SỞ HỮU/ HÃNG,        TÊN CƠ SỞ BẢO
+STT        TÊN TRANG THIẾT BỊ Y TẾ                                      XUẤT/ HÃNG,                                                ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                           TÍNH        PHẨM                                 NƯỚC CHỦ SỞ             HÀNH
+                                                                      NƯỚC SẢN XUẤT
+                                                                                                HỮU
+
+224   Single-Use SLT                       Cái          VSLTD
+225   Single-Use SLT                       Cái         VSLTD10
+226   Silver 20D                           Cái          VSLV20
+227   Silver 28D                           Cái          VSLV28
+228   Silver 78D                           Cái          VSLV78
+229   Silver 90D                           Cái          VSLV90
+230   Steady Mount                         Cái            VSM
+231   Super Macula® 2.2                    Cái        VSMAC2.2
+232   Super Macula                         Cái        VSMACVIT
+233   Steady Mount Clipset                 Cái       VSMCLIPSET
+234   Singh Mid-Vitreous                   Cái           VSMV
+235   Super Pupil® XL                      Cái          VSPXL                                                                     - Phòng 501, nhà 2, 67B Lương Thế
+236   Super Quad® 160                      Cái       VSQUAD160                                                                    Vinh, phường Trung Văn, quận Nam
+237   Super Quad® 160                      Cái      VSQUAD160NF                                                                    Từ Liêm, Thành phố Hà Nội, Việt
+238   Suture Ring                          Cái          VSRS2         Volk Optical Inc.,                                                         Nam
+239   Super VitreoFundus                   Cái           VSVF                              Keeler Ltd, United   Công ty Cổ phần
+                                                                       United States of
+240   Trans Equator                        Cái            VTE                                  Kingdom           Thiên Trường
+                                                                          America                                                 - Phòng 501/505, tòa nhà Sông Đà -
+241   Trans Equator                        Cái        VTEANF+
+                                                                                                                                   Nhân Chính, 162A Nguyễn Tuân,
+242   Trans Equator                        Cái          VTENF
+                                                                                                                                   Phường Nhân Chính, Quận Thanh
+243   Alcon Vold Gonio (AVG) Lens          Cái         VTSTVG
+                                                                                                                                       Xuân, Thành phố Hà Nội
+244   3-Mirror                             Cái         VU3MIR
+245   3-Mirror                             Cái      VU3MIRANF+
+246   VitreoLens Handle                    Cái       VVITHAN-LG
+247   VitreoLens Handle                    Cái     VVITHAN-MINI
+248   VitreoLens Handle                    Cái     VVITHAN-MQXL
+249   Single-Use Wide Field                Cái          VWFD
+250   Single-Use Wide Field                Cái         VWFD10
+251   28D Yellow Filter                    Cái          VYF28L
+252   60D Yellow Filter                    Cái          VYF60
+253   Universal Yellow Slit Lamp Filter    Cái           VYFH
+254   S66 Yellow Filter                    Cái          VYFS66
+255   SPXL Yellow Filter                   Cái         VYFSPXL
+256   SVF Yellow Filter                    Cái         VYFSVF
+
+
+
+
+                                                                          7
+

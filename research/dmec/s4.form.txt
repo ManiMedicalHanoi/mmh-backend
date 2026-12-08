@@ -1,0 +1,3 @@
+https://vimda.moh.gov.vn/web/guest/cong-khai-nd-ht-quang-cao-ttbyt
+INPUT type=text name=_congkhaiquangcaottbyt_WAR_lienthongdvcportlet_keyword id=_congkhaiquangcaottbyt_WAR_lienthongdvcportlet_keyword ph=Tìm kiếm theo số văn bản val=
+INPUT type=submit name= id= ph= val=Tìm kiếm

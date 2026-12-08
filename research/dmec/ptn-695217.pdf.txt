@@ -1,0 +1,226 @@
+     SỞ Y TẾ HÀ NỘI         CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                     Độc lập - Tự do - Hạnh phúc
+
+
+                              THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                  Số công bố: 260000610/PCBA-HN
+                  Ngày công bố: 09/04/2026
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH LEGATEK
+2. Địa chỉ: Số nhà 17, ngõ 191, đường Minh Khai, Phường Bạch Mai, Thành
+phố Hà Nội
+3. Số văn bản của cơ sở: LGT-CBA2604-MA01 Ngày: 08/04/2026
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Dụng cụ phẫu thuật nhãn khoa Madhu, Ấn Độ
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Dụng cụ phẫu thuật tái sử dụng trong phẫu thuật nhãn khoa
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485: 2016
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Madhu Instruments Pvt. Ltd
+Địa chỉ chủ sở hữu: A-260, Okhla Industrial Area, Phase-1, New Delhi-110
+020, INDIA
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty TNHH Legatek
+Địa chỉ: 191/17 Minh Khai, Phường Bạch Mai, Thành phố Hà Nội, Việt Nam ,
+Phường Bạch Mai, Thành phố Hà Nội
+Điện thoại cố định: 024 438 228 050           Điện thoại di động: 091 273 2326
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                                 BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                               QUY CÁCH
+      TÊN TRANG THIẾT BỊ                                                              MÃ SẢN                TÊN CƠ SỞ SẢN XUẤT/ HÃNG,              TÊN CƠ SỞ CHỦ SỞ HỮU/
+STT                              ĐƠN VỊ TÍNH      CHỦNG LOẠI SẢN PHẨM                          ĐÓNG GÓI                                                                            TÊN CƠ SỞ BẢO HÀNH      ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+             Y TẾ                                                                     PHẨM                       NƯỚC SẢN XUẤT                    HÃNG, NƯỚC CHỦ SỞ HỮU
+                                                                                                (NẾU CÓ)
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 1    Kính 1 mặt gương                         Single Mirror Gonioscope            MIPL/I1                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 2    Kính 2 mặt gương                         Two Mirror Gonioscope               MIPL/I2                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 3    Kính 3 mặt gương                         Three Mirror Gonioscope             MIPL/I3                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                               Four Mirror Gonioscope (with                                                                                                                               191/17 Minh Khai, Phường Bạch
+ 4    Kính 4 mặt gương                                                             MIPL/I4                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                               detachable handle)                                                                                                                                         Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 5    Kính phi cầu                             20D Aspheric Lens                   MIPL/K1                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 6    Kính phi cầu                             78D Aspheric Lens                   MIPL/K2                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 7    Kính phi cầu                             90D Aspheric Lens                   MIPL/K3                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+ 8    Kính phẫu thuật cắt bao                  YAG Capsulotomy Lens                MIPL/J1                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+      Kính phẫu thuật cắt mống                                                                                                                                                                            191/17 Minh Khai, Phường Bạch
+ 9                                             YAG Iridectomy Lens                 MIPL/J2                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+      mắt                                                                                                                                                                                                 Mai, Thành phố Hà Nội, Việt Nam
+
+      Bộ kính phẫu thuật cắt                   Vitrectomy Lens Set (7 Lenses + 2                                                                                                                          191/17 Minh Khai, Phường Bạch
+10                                                                                 MIPL/L1                 Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+      dịch kính                                Rings )                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+
+      Kính phẫu thuật cắt dịch                                                                                                                                                                            191/17 Minh Khai, Phường Bạch
+11                                             Vitrectomy Lens Central Fundus      MIL1                    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+      kính                                                                                                                                                                                                Mai, Thành phố Hà Nội, Việt Nam
+
+      Kính phẫu thuật cắt dịch                                                                                                                                                                            191/17 Minh Khai, Phường Bạch
+12                                             Vitrectomy Lens Biconcave (-90D)    MIL2                    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+      kính                                                                                                                                                                                                Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+13 Lăng kính                                   Vitrectomy Lens Prism 20°           MIL3                    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+14 Lăng kính                                   Vitrectomy Lens Prism 30°           MIL4                    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+15 Lăng kính                                   Vitrectomy Lens Biconcave Prism     MIL4A                   Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+16 Lăng kính                                   Vitrectomy Lens Magnifying          MIL5                    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                                                          191/17 Minh Khai, Phường Bạch
+17 Lăng kính                                   Vitrectomy Lens Widefield           MIL5A                   Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                                                          Mai, Thành phố Hà Nội, Việt Nam
+                                                                MIPL/L2/BC
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+18 Lăng kính             Irrigating Vitrectomy Lens Set         MIPL/L2/WF     Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+                                                                MIPL/L2/CF
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+19 Thớt Silicone         Teflon Block                           MIPL/D12       Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+20 Dụng cụ               Istand Eyeball Stand                   MIPL/M1        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                         Istand - Eyeball Stand with Fixation                                                                                                                 191/17 Minh Khai, Phường Bạch
+21 Dụng cụ                                                      MIPL/M7        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                         Head                                                                                                                                                 Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+22 Dụng cụ               Laseri Laser Practice Eye              MIPL/M3        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                         Phacoi - Phaco Practice Eye (Pack of                                                                                                                 191/17 Minh Khai, Phường Bạch
+23 Dụng cụ                                                    MIPL/M2          Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                         10 Eyes)                                                                                                                                             Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+24 Dụng cụ               Phaco Practice Eye Fixation Head       MIPL/M6        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+25 Dụng cụ               Occluder Without Pin hole              MIPL/N9        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+26 Dụng cụ               Occluder With Pin hole                 MIPL/N10       Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+27 Dụng cụ               Occluder (Multi Purpose)               MIPL/N10/MP    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+28 Nam châm hút dị vật   Intraocular Magnet                     MIPL/G6/SM     Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+29 Tay cầm rửa hút       Flute Handle (Charles)                 MIPL/N8        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+30 Tiền phòng nhân tạo   Artificial Anterior Chamber            MIPL/N6        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+31 Dụng cụ               Peroperative Keratoscope               MIPL/N5        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+                                                                MIPL/N14/01
+                                                                MIPL/N14/02
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+32 Khay hấp tiệt trùng   Sterilization Tray                     MIPL/N14/03    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+                                                                MIPL/N14/04
+                                                                MIPL/N14/05
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+33 Dụng cụ               Lens Glide                             MIPL/D5        Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+34 Que thấm hút          PVA Sponge Spears                      MIPL/B2/5      Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                              191/17 Minh Khai, Phường Bạch
+35 Que thấm hút          PVA Sponge Spears                      MIPL/B2/5/NE   Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                              Mai, Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                    191/17 Minh Khai, Phường Bạch
+36 Que thấm hút            Cellulose Sponge Spears      MIPL/B1/5    Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                    191/17 Minh Khai, Phường Bạch
+37 Miếng vệ sinh dụng cụ   PVA Instrument Wipe          MIPL/B5      Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                    191/17 Minh Khai, Phường Bạch
+38 Miếng vệ sinh dụng cụ   PVA Segment                  MIPL/B6/01   Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                    191/17 Minh Khai, Phường Bạch
+39 Miếng vệ sinh dụng cụ   PVA Segment                  MIPL/B6/02   Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                    191/17 Minh Khai, Phường Bạch
+40 Miếng thấm              PVA Wick Drain               MIPL/B4      Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+
+                                                                                                                                                                    191/17 Minh Khai, Phường Bạch
+41 Que thấm hút            Cellulose Absorbent Sticks   MIPL/B7      Madhu Instruments Pvt. Ltd, India   Madhu Instruments Pvt. Ltd, India   Công ty TNHH Legatek
+                                                                                                                                                                    Mai, Thành phố Hà Nội, Việt Nam
+

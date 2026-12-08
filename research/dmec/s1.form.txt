@@ -1,0 +1,3 @@
+https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo
+INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_keyword id=_vanbancongbo_WAR_trangthietbiyteportlet_keyword ph=Nhập mã hồ sơ/Số công bố val=
+INPUT type=submit name= id= ph= val=Tìm kiếm

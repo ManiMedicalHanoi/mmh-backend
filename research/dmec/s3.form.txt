@@ -1,0 +1,4 @@
+https://vimda.moh.gov.vn/web/guest/cong-khai-phan-loai-ttbyt
+INPUT type=text name=_vanbancongkhaipl_WAR_trangthietbiyteportlet_keyword id=_vanbancongkhaipl_WAR_trangthietbiyteportlet_keyword ph=Tìm kiếm theo số văn bản ban hành kết quả phân loại val=
+INPUT type=submit name= id= ph= val=Tìm kiếm
+BUTTON type=button name= id= ph= val=Thông tin công khai kết quả phân loại

@@ -1,4 +1,68 @@
-PDF andaman-volk 403 555
-PDF ptn-112403 403 555
-PDF ptn-109819 200 228188
-TRANG CHỦ 0 link, mục tra cứu: 0
+PDF andaman-volk 200 618074
+PDF ptn-112403 200 384489
+PDF ptn-93654-volk 200 460314
+PDF ptn-61710-bachquang 200 901568
+PDF ptn-61951 200 226656
+PDF ptn-88335 200 863777
+PDF ptn-695217 200 287625
+PDF ptn-603703 200 1379843
+PDF up-23301 200 188241
+TRANG CHỦ 335 link, mục tra cứu: 19
+TRA CỨU 1 https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo ô chữ 1
+    soi góc dòng bảng 6
+    gonio dòng bảng 6
+    Volk dòng bảng 6
+    Ocular Instruments dòng bảng 6
+    iPrism dòng bảng 6
+    Glaukos dòng bảng 6
+    Kahook dòng bảng 6
+    Swan dòng bảng 6
+    Tanito dòng bảng 6
+    mở bè dòng bảng 6
+    trabecul dòng bảng 6
+TRA CỨU 2 https://vimda.moh.gov.vn/web/guest/van-ban-thu-hoi ô chữ 1
+    soi góc dòng bảng 6
+    gonio dòng bảng 6
+    Volk dòng bảng 6
+    Ocular Instruments dòng bảng 6
+    iPrism dòng bảng 6
+    Glaukos dòng bảng 6
+    Kahook dòng bảng 6
+    Swan dòng bảng 6
+    Tanito dòng bảng 6
+    mở bè dòng bảng 6
+    trabecul dòng bảng 6
+TRA CỨU 3 https://vimda.moh.gov.vn/web/guest/cong-khai-phan-loai-ttbyt ô chữ 1
+    soi góc dòng bảng 6
+    gonio dòng bảng 6
+    Volk dòng bảng 9
+    Ocular Instruments dòng bảng 6
+    iPrism dòng bảng 6
+    Glaukos dòng bảng 6
+    Kahook dòng bảng 6
+    Swan dòng bảng 10
+    Tanito dòng bảng 6
+    mở bè dòng bảng 6
+    trabecul dòng bảng 6
+TRA CỨU 4 https://vimda.moh.gov.vn/web/guest/cong-khai-nd-ht-quang-cao-ttbyt ô chữ 1
+    soi góc dòng bảng 4
+    gonio dòng bảng 4
+    Volk dòng bảng 4
+    Ocular Instruments dòng bảng 4
+    iPrism dòng bảng 4
+    Glaukos dòng bảng 4
+    Kahook dòng bảng 4
+    Swan dòng bảng 6
+    Tanito dòng bảng 4
+    mở bè dòng bảng 4
+    trabecul dòng bảng 4
+TRA CỨU 5 https://vimda.moh.gov.vn/web/guest/van-ban-phap-quy ô chữ 0
+TRA CỨU 6 https://vimda.moh.gov.vn/web/guest/van-ban-chi-ao-ieu-hanh ô chữ 0
+TRA CỨU lỗi https://vimda.moh.gov.vn/documents/10182/10030597/Quyet-dinh-2075-cong-bo-sua-doi-tthc/49e3e34a-e00b-4213-b4fe-da8dc680bb1d page.goto: net::ERR_ABORTED at https://vimda.moh.gov.vn/documents/10182/10030597/Quyet-dinh-2075-cong-bo-sua-doi-tthc/49
+TRA CỨU lỗi https://vimda.moh.gov.vn/documents/10182/10030597/490qdb_QD-huong-dan-ho-so-csdt-ivd.signed.pdf/267b7c09-ce3a-42c3-8568-88681673c9b1 page.goto: net::ERR_ABORTED at https://vimda.moh.gov.vn/documents/10182/10030597/490qdb_QD-huong-dan-ho-so-csdt-ivd.sign
+TRA CỨU 9 https://vimda.moh.gov.vn/web/guest/cac-so-luu-hanh-ttbyt-theo-thong-tu-13 ô chữ 0
+TRA CỨU lỗi https://vimda.moh.gov.vn/documents/10182/0/CV+gui+SYT_Kiem+tra+don+vi+san+xuat+Gang+tay_07.4.2021.signed.pdf/71efec52-3fdc-4d3b-82d7-d406d86 page.goto: net::ERR_ABORTED at https://vimda.moh.gov.vn/documents/10182/0/CV+gui+SYT_Kiem+tra+don+vi+san+xuat+Gang+tay_0
+TRA CỨU lỗi https://vimda.moh.gov.vn/documents/10182/10030597/3453_BYT-TB-CT_24062020_signed_CV+gui+SYT+ra+soat+hoat+dong+cong+bo.pdf/0ceca4d3-2564-4424 page.goto: net::ERR_ABORTED at https://vimda.moh.gov.vn/documents/10182/10030597/3453_BYT-TB-CT_24062020_signed_CV+gui+S
+TRA CỨU lỗi https://vimda.moh.gov.vn/documents/10182/10030597/QD1353/122c4618-d91a-41f7-a007-ea98e2063488 page.goto: net::ERR_ABORTED at https://vimda.moh.gov.vn/documents/10182/10030597/QD1353/122c4618-d91a-41f7-a007-ea98e206
+TRA CỨU 13 https://vimda.moh.gov.vn/web/guest/van-ban-tong-hop ô chữ 0
+TRA CỨU lỗi https://vimda.moh.gov.vn/documents/10182/10030600/CV-xu-ly-ho-so-NK-truoc112022/017c3b2d-a8ae-4d70-9763-936be88744f6 page.goto: net::ERR_ABORTED at https://vimda.moh.gov.vn/documents/10182/10030600/CV-xu-ly-ho-so-NK-truoc112022/017c3b2d-

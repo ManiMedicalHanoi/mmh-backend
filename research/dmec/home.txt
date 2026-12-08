@@ -1,6 +1,705 @@
-URL https://imda.moh.gov.vn/
+URL https://vimda.moh.gov.vn/
 
-403 Forbidden
-nginx/1.17.6
+Truy cập nội dung luôn
+
+HỆ THỐNG DỊCH VỤ CÔNG TRỰC TUYẾN
+QUẢN LÝ THIẾT BỊ Y TẾ
+
+Hướng dẫn Liên hệ
+TRANG CHỦ
+(CURRENT)
+DỊCH VỤ CÔNG
+KẾT QUẢ DỊCH VỤ CÔNG
+VĂN BẢN THU HỒI
+CÔNG KHAI PHÂN LOẠI TBYT
+CÔNG KHAI ND&HT QUẢNG CÁO TBYT
+ Đăng nhập
+ Đăng ký
+Văn bản pháp quy
+Thông tư 23/2026/TT-BYT ngày 29/06/2026 THÔNG TƯ Hướng dẫn về thiết kế Trạm Y tế xã, phường, đặc khu
+Thông tư 22/2026/TT-BYT ngày 29/06/2026 THÔNG TƯ Hướng dẫn danh mục máy móc, thiết bị cơ bản phục vụ hoạt động chuyên môn của Trạm Y tế xã, phường, đặc khu
+Thông tư 10/2026/TT-BYT ngày 14/05/2026 THÔNG TƯ Quy định chi tiết hướng dẫn về tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng trong lĩnh vực y tế thuộc lĩnh vực quản lý nhà nước của Bộ Y tế và phân cấp thẩm quyền quyết định tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng thuộc phạm vi quản lý của Bộ Y tế
+Thông tư số 44/2025/TT-BYT ngày 22/11/2025 Quy định việc phân cấp thực hiện một số nhiệm vụ, giải quyết một số thủ tục hành chính trong lĩnh vực thiết bị y tế thuộc thẩm quyền của Bộ Y tế và quy định về mẫu văn bản, báo cáo thực hiện quản lý thiết bị y tế
+Văn bản hợp nhất Nghị định số 04/2025/NĐ-CP ngày 01/01/2025 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 98/2021/NĐ-CP ngày 08/11/2021 của Chính phủ về quản lý thiết bị y tế
+Nghị định số 04/2025/NĐ-CP ngày 01/01/2025 Nghị định sửa đổi, bổ sung một số điều của Nghị định 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý thiết bị y tế đã được sửa đổi, bổ sung một số điều theo Nghị định 07/2023/NĐ-CP ngày 03 tháng 3 năm 2023 của Chính phủ.
+Thông tư 19/2024/TT-BYT ngày 01/10/2024 Ban hành Danh mục thiết bị y tế xuất khẩu, nhập khẩu đã được xác định mã số hàng hóa theo danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.
+Quyết định 1705/QĐ-BYT ngày 18/06/2024 Quyết định về việc công bố thủ tục hành chính được sửa đổi, bổ sung trong lĩnh vực Thiết bị y tế thuộc phạm vi quản lý của Bộ Y tế quy định tại Nghị định 96/2023/NĐ-CP ngày 30 tháng 12 năm 2023 của Chính Phủ.
+Thông tư 43/2024/TT-BTC ngày 28/06/2024 Quy định mức thu một số khoản phí, lệ phí nhằm tiếp tục tháo gỡ khó khăn, hỗ trợ cho hoạt động sản xuất kinh doanh
+Thông tư số 05/VBHN-BYT ngày 14/06/2024 Quy định mẫu văn bản, báo cáo thực hiện Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý thiết bị y tế
+Thông tư số 59/2023/TT-BTC ngày 30/8/2023 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí trong lĩnh vực y tế
+Thông tư số 10/2023/TT-BYT ngày 11/5/2023 của Bộ trưởng Bộ Y tế sửa đổi, bổ sung một số điều của Thông tư số 19/2021/TT-BYT ngày 16 tháng 11 năm 2021 của Bộ trưởng Bộ Y tế quy định mẫu văn bản, báo cáo thực hiện Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế
+Nghị định 07/2023/NĐ-CP ngày 03/3/2023 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế
+Thông tư 06/2022/TT-BYT ngày 01/08/2022 Quy định danh mục và cấp số lưu hành trang thiết bị y tế phục vụ phòng, chống dịch COVID-19 trong trường hợp cấp bách.
+Thông tư 05/2022/TT-BYT ngày 01/08/2022 Quy định chi tiết thi hành một số điều của Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế.
+Thông tư 19/2021/TT-BYT ngày 16/11/2021 Quy định mẫu văn bản, báo cáo thực hiện Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế.
+Nghị định về quản lý trang thiết bị y tế số 98/2021/NĐ-CP ngày 08/11/2021.
+Thông tư 13/2021/TT-BYT ngày 16/09/2021 Quy định cấp số lưu hành, nhập khẩu trang thiết bị y tế phục vụ phòng, chống dịch COVID-19 trong trường hợp cấp bách.
+Thông tư 43/2021/TT-BTC ngày 11/06/2021 Sửa đổi bổ sung khoản 11 Điều 10 Thông tư số 219/2013/TT-BTC ngày 31/12/2013 của Bộ Tài chính hướng dẫn thi hành Luật thuế giá trị gia tăng và Nghị định số 209/2013/NĐ-CP ngày 18/12/2013 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều Luật Thuế giá trị gia tăng.
+Quyết định số 2426/QĐ-BYT ngày 15/05/2021 V/v ban hành Hướng dẫn cách chuẩn bị hồ sơ kĩ thuật chung về trang thiết bị y tế theo quy định của ASEAN.
+Thông tư 33/2020/TT-BYT ngày 31/12/2020 Quy định danh mục trang thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật
+Thông tư 28/2020/TT-BYT ngày 31/12/2020 Quy định danh mục trang thiết bị y tế tối thiểu của trạm y tế xã.
+Nghị định 117/2020/NĐ-CP Quy định xử phạt vi phạm hành chính trong lĩnh vực y tế
+Số 20/CT-BYT ngày 01/10/2020  Về việc tăng cường công tác đấu thầu nhằm đảm bảo cạnh tranh, công khai, minh bạch và hiệu quả trong ngành y tế.
+Thông tư số 64/2020/TT-BTC ngày 08/07/2020 của Bộ Tài Chính  Quy định mức thu, nộp phí trong lĩnh vực y tế.
+Thông tư số 14/2020/TT-BYT ngày 10/07/2020 của Bộ Y tế  Quy định một số nội dung trong đấu thầu trang thiết bị y tế tại các cơ sở y tế công lập
+Văn bản số 01/VBHN-BYT  Văn bản hợp nhất về Nghị định quản lý trang thiết bị y tế số 01/VBHN-BYT ngày 16/03/2020
+Nghị định số 03/2020/NĐ-CP  Sửa đổi bổ sung điều 68 Nghị đinh 36/20161ND-CP ngày 15 tháng 5 năm 2016 của Chính phủ về quản lý TTBYT đã được sửa đổi bổ sung tại Nghị định số 169/20181ND-CP ngày 31 tháng 12 năm 2018
+Thông tư số 08/2019/TT-BYT ngày 31/05/2019   Hướng dẫn tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng thuộc lĩnh vực y tế.
+Thông tư số 12   Bãi bỏ một số văn bản quy phạm pháp luật trong lĩnh vực y tế do Bộ trưởng Bộ Y tế ban hành, liên tịch ban hành.
+Nghị định của Chính phủ về Quản lý TTBYT: Văn bản hợp nhất Nghị định 36/2016/NĐ-CP và Nghị định 169/2018/NĐ-CP.
+Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính phủ: Sửa đổi, bổ sung một số điều của Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý trang thiết bị y tế.
+Nghị định số 155/2018/NĐ-CP của Chính phủ: Sửa đổi, bổ sung một số quy định liên quan đến điều kiện đầu tư kinh doanh thuộc phạm vi quản lý nhà nước của Bộ Y tế.
+Nghị định số 36/2016/NĐ-CP ngày 15/05/2016 của Chính phủ: Về quản lý trang thiết bị y tế.
+Thông tư số 14/2018/TT-BYT ngày 15/05/2018 của Bộ Y tế: Ban hành Danh mục trang thiết bị y tế được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam.
+Thông tư số 46/2017/TT-BYT ngày 15/12/2017 của Bộ Y tế: Quy định chi tiết thi hành một số điều của nghị định 36/2016/NĐ-CP ngày 15/05/2016 của Chính phủ về quản lý trang thiết bị y tế.
+Thông tư 278/2016/TT-BTC ngày 14/11/2016 của Bộ Tài chính: Về việc quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí trong lĩnh vực y tế.
+Thông tư 39/2016/TT-BYT ngày 28/10/2016 của Bộ Y tế: Quy định chi tiết về việc phân loại trang thiết bị y tế.
+Thông tư 09/2015/TT-BYT ngày 25/05/2015 của Bộ Y tế: Quy định về xác nhận nội dung quảng cáo đối với sản phẩm, hàng hóa, dịch vụ đặc biệt thuộc lĩnh vực quản lý của Bộ Y tế.
+Văn bản chỉ đạo điều hành
+Quyết định số 3618/QĐ-BYT ngày 23/11/2026 QUYẾT ĐỊNH Về việc ban hành hướng dẫn thẩm định hồ sơ pháp lý đối với hồ sơ đăng ký lưu hành thiết bị y tế
+Quyết định số 3046/QĐ-BYT ngày 30/09/2026 Về việc chỉ định đơn vị thẩm định hồ sơ kỹ thuật chung về thiết bị y tế theo quy định của ASEAN.
+Công văn số 4438/BYT-HTTB ngày 16/6/2026 của Bộ Y tế gửi Sở Y tế các tỉnh, thành phố về việc tăng cường công tác kiểm tra, hậu kiểm thực hiện các thủ tục hành chính thuộc lĩnh vực thiết bị y tế.
+Quyết định số 3830/QĐ-BYT ngày 11 tháng 12 năm 2025. Quyết định về việc ban hành quy trình nội bộ, quy trình điện tử giải quyết thủ tục hành chính lĩnh vực thiết bị y tế thuộc thẩm quyền giải quyết của Bộ Y tế.
+Các Quyết định thu hồi số lưu hành TBYT
+Các Quyết định cấp số lưu hành TBYT
+Các Quyết định cấp giấy chứng nhận đăng ký hoạt động kiểm định TTBYT
+Các Quy trình ISO cấp phép TBYT
+Các Quy trình kiểm định an toàn và tính năng kỹ thuật của TTBYT
+Các Quyết định ban hành tiêu chuẩn định mức sử dụng TBYT của đơn vị thuộc Bộ Y tế
+Quyết định số 2075/QĐ-BYT ngày 24/06/2025 của Bộ Y tế Quyết định về việc công bố thủ tục hành chính mới ban hành, bị bãi bỏ lĩnh vực thiết bị y tế quy định tại Nghị định số 148/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ thuộc phạm vi chức năng quản lý của Bộ Y tế
+Quyết định số 490/QĐ-BYT ngày 01/03/2024 của Bộ Y tế về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ CSDT đối với TBYT chẩn đoán in vitro
+Quyết định số 166/QĐ-BYT ngày 22/01/2024 của Bộ Y tế về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ CSDT đối với TBYT không phải là TBYT in vitro
+Quyết định số 04/QĐ-BYT ngày 02/01/2024 của Bộ Y tế về việc chỉ định đơn vị thẩm định hồ sơ kỹ thuật chung về TTBYT theo quy định của ASEAN (hồ sơ CSDT)
+Văn bản số 4170/BYT-HTTB ngày 04/7/2023 của Bộ Y tế về việc kiểm định trang thiết bị y tế
+Các số lưu hành trang thiết bị y tế theo thông tư 13/2021/TT-BYT
+Các công văn SPCĐ in vitro SARS-CoV-2 đã cấp
+Công văn số 2139/BYT-TB-CT ngày 27/4/2022 về việc bãi bỏ các văn bản có liên quan đến sinh phẩm/trang thiết bị y tế chẩn đoán in vitro xét nghiệm Sars-Cov-2
+Quyết định số 5652/QĐ-BYT ngày 10/12/2021  V/v công bố thủ tục hành chính lĩnh vực trang thiết bị y tế.
+Quyết định số 2992/QĐ-BKHCN ngày 22/11/2021  V/v công bố Tiêu chuẩn quốc gia.
+Quyết định số 5275/QĐ-BYT ngày 12/11/2021  V/v hướng dẫn tạm thời về việc chuyển đổi các chai chứa khí Nitơ, Argon, Oxy công nghiệp, Không khí nén sang chứa khí Oxy y tế phòng, chống dịch COVID-19
+Công văn số 8715/BYT-TB-CT ngày 14/10/2021  V/v trang thiết bị chẩn đoán invitro xét nghiệm SAR-CoV-2.
+Quyết định số 4495/BYT-TB-CT ngày 20/09/2021  V/v công bố thủ tục hành chính mới ban hành lĩnh vực trang thiết bị y tế được quy định tại Thông tư số 13/2021/TT-BYT ngày 16 tháng 9 năm 2021 của Bộ trưởng Bộ Y tế.
+Công văn số 7033/BYT-TB-CT ngày 25/08/2021 V/v rà soát năng lực và đôn đốc tăng cường sản xuất, cung ứng Oxy y tế phục vụ phòng, chống dịch COVID-19
+Công văn số 6619/BYT-TB-CT ngày 13/08/2021 V/v đôn đốc công tác sản xuất, cung ứng trang thiết bị bảo hộ cá nhân - PPE và phối hợp cung cấp thông tin phòng chống dịch COVID-19.
+Công văn số 6547/BYT-TB-CT ngày 11/08/2021 V/v đảm bảo sản xuất, kinh doanh và rà soát công khai giá trang thiết bị y tế trong điều kiện phòng chống dịch COVID-19
+Tăng cường sản xuất, cung ứng và đầu tư, cải tạo mở rộng hệ thống Oxy khí y tế đáp ứng nhu cầu điều trị Covid-19.
+Công văn số 6472/BYT-TB-CT ngày 09/08/2021 V/v thông báo danh sách các đơn vị sản xuất, cung ứng trang thiết bị bảo hộ cá nhân - PPE.
+Công văn số 6075/BYT-TB-CT ngày 28/7/2021 V/v thông báo danh sách các đơn vị sản xuất, cung ứng trang thiết bị bảo hộ cá nhân (PPE)
+Công văn số 5821/BYT-TB-CT ngày 20/7/2021 V/v rà soát, có phương án đảm bảo nguồn cung ứng và sử dụng Oxy y tế cho công tác phòng chống dịch bệnh Covid-19.
+Công văn số 5820/BYT-TB-CT ngày 20/7/2021 V/v đôn đốc tăng cường sản xuất, cung ứng Oxy y tế phục vụ phòng chống dịch Covid-19.
+Công văn số 5753/BYT-MT ngày 19/7/2021 V/v xét nghiệm và tạo điều kiện thuận lợi cho người vận chuyển hàng hóa.
+Công văn số 5776/BYT-TB-CT ngày 20/7/2021 V/v tăng cường đảm bảo công tác sản xuất, cung ứng PPE và phối hợp cung cấp thông tin phục vụ phòng chống dịch COVID-19.
+Công văn số 5650/BYT-TB-CT ngày 15/7/2021 V/v nhập khẩu sinh phẩm chẩn đoán/trang thiết bị y tế chẩn đoán invitro xét nghiệm kháng nguyên SAR-CoV-2 phục vụ phòng chống dịch Covid-19.
+Công văn số 5646/BYT-TB-CT ngày 15/7/2021 V/v cung cấp thông tin phục vụ phòng chống dịch COVID-19.
+Công văn số 5486/BYT-TB-CT ngày 09/7/2021 V/v báo cáo chất lượng, hiệu quả sử dụng trang thiết bị y tế/sinh phẩm chẩn đoán in vitro xét nghiệm SARS-CoV-2
+Công văn số 5414/BYT-TB-CT V/v đăng ký, nhập khẩu sinh phẩm chẩn đoán/trang thiết bị y tế chẩn đoán invitro xét nghiệm vi rút SARS-CoV-2 phục vụ phòng chống dịch Covid-19.
+Quyết định số 3336/QĐ-BYT V/v ban hành danh sách các đơn vị đánh giá chất lượng sinh phẩm chẩn đoán/trang thiết bị y tế chẩn đoán invitro xét nghiệm vi rút SARS-CoV-2.
+Công văn số 2572/BYT-TB-CT ngày 08/4/2021 V/v bổ sung, hoàn thiện các hồ sơ đăng ký lưu hành trang thiết bị y tế
+Công văn số 2547/BYT-TB-CT ngày 07/4/2021 V/v rà soát, kiểm tra các cơ sở sản xuất, kinh doanh găng tay y tế, vật tư y tế phòng, chống dịch Covid-19 trên địa bàn
+Công văn số 1115/BYT-TB-CT ngày 24/02/2021 V/v bảo đảm cung ứng và cập nhật thông tin chính xác về giá vật tư, thiết bị y tế, sinh phẩm xét nghiệm có liên quan đến công tác phòng chống dịch Covid-19
+Công văn số 939/BYT-TB-CT ngày 09/02/2021 V/v hướng dẫn đăng ký lưu hành trang thiết bị y tế sản xuất trong nước và sản phẩm chỉ có 01 mục đích là khử khuẩn trang thiết bị y tế
+Công văn số 724/BYT-TB-CT ngày 29/01/2021 V/v hướng dẫn, đôn đốc thực hiện đăng ký lưu hành trang thiết bị y tế
+Công văn số 207/BYT-KH-TC ngày 12/01/2021  V/v báo cáo việc phân phối, kinh doanh, mua bán, ký kết hợp đồng liên doanh, liên kết của Hệ thống chụp cắt lớp vi tính 128 lát cắt.
+Công văn số 7395/BYT-TB-CT ngày 31/12/2020  V/v hướng dẫn chuẩn bị và nộp hồ sơ đăng ký lưu hành trang thiết bị y tế.
+Công văn số 6355/BYT-TB-CT ngày 18/11/2020  V/v hướng thay đổi, bổ sung hồ sơ đăng ký  Sinh phẩm chẩn đoán in vitro.
+Công văn số 5888/BYT-TB-CT ngày 29/10/2020 V/v hướng dẫn triển khai đấu thầu trang thiết bị y tế theo Thông tư số 14/2020/TT-BYT.
+Công văn số 5581/BYT-TB-CT ngày 14/10/2020  V/v thực hiện Công khai giá trang thiết bị y tế.
+Công văn số 5159/BYT-TB-CT ngày 28/09/2020  V/v Công khai giá Trang thiết bị y tế.
+Công văn số 4428/BYT-PC ngày 20/08/2020  V/v cung cấp thông tin và đề xuất liên quan văn bản QPPL trong lĩnh vực y tế nhằm ứng phó và giảm thiểu tác động của dịch bệnh Covid 19.
+Công văn số 4043/BYT-TB-CT ngày 29/07/2020  V/v danh sách các sinh phẩm/trang thiết bị y tế chẩn đoán in vitro xét nghiệm virút Corona (SARS-CoV-2) đã được cấp số đăng ký, cấp giấy phép nhập khẩu.
+Công văn số 4026/BYT-TB-CT ngày 28/07/2020  V/v tăng cường thanh kiểm tra xử lý vi phạm trên địa bàn.
+Công văn số 3990/BYT-TB-CT ngày 27/07/2020  V/v báo cáo năng lực, mặt hàng TTBYT trong nước đã sản xuất được .
+Quyết định  2597/QĐ-BYT  Quyết định về việc ban hành danh mục 01 trang thiết bị y tế chẩn đoán in vitro xác định kháng thể kháng vi rút Corona (SARS-CoV-2) được cấp số đăng ký .
+Quyết định  2524/QĐ-BYT  Quyết định về việc ban hành danh mục 02 trang thiết bị y tế chẩn đoán in vitro xác định kháng thể kháng vi rút Corona (SARS-CoV-2) được cấp số đăng ký.
+Công văn 3453/BYT-TB-CT Về việc rà soát, kiểm tra các hồ sơ công bố, tiếp nhận công bố và phân loại TTBYT.
+Quyết định 2316/QĐ-BYT Quyết định phân cấp thẩm quyền quyết định pshê duyệt tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng của các cơ quan, đơn vị thuộc phạm vi quản lý của Bộ Y tế.
+Công văn 3013/BYT-TB-CT  Về việc thực hiện cấp số đăng ký lưu hành đối với trang thiết bị y tế trong nước.
+Công văn 2560/BYT-TB-CT  Về việc danh sách các sinh phẩm/trang thiết bị y tế chẩn đoán in vitro xét nghiệm vi rút Corona (SARS-CoV-2) đã được cấp số đăng ký, cấp giấy phép nhập khẩu.
+Công văn 2507/BYT-TB-CT  Về việc triển khai Nghị quyết 60/NQ-CP về công khai danh sách, năng lực sản xuất của các doanh nghiệp và đảm bảo chất lượng khẩu trang y tế.
+Công văn 1951/BYT-PC   Về việc cung cấp thông tin về các vướng mắc liên quan văn bản QPPL trong lĩnh vực y tế.
+Quyết định 1772/QĐ-BYT   Quyết định phân cấp thẩm quyền quyết định mua sắm và phê duyệt kế hoạch lựa chọn nhà thầu các gói thầu mua thuốc, hàng hóa, dịch vụ phục vụ hoạt động thường xuyên của các đơn vị hành chính, sự nghiệp thuộc Bộ Y tế.
+Quyết định 1814/QĐ-BYT   Quyết định phân cấp thẩm quyền quyết định mua sắm và phê duyệt kế hoạch lựa chọn nhà thầu cung cấp tài sản cố định của các đơn vị hành chính, sự nghiệp thuộc Bộ Y tế.
+Công văn 2063/BYT-TB-CT  Về việc báo cáo năng lực và khả năng cung cấp khẩu trang y tế.
+Quyết định 1616/QĐ-BYT   Về việc hướng dẫn tạm thời về kỹ thuật, phân loại và lựa chọn bộ trang phục phòng, chống dịch COVID 19.
+Quyết định 1444/QĐ-BYT   Về việc hướng dẫn tạm thời về lựa chọn và sử dụng khẩu trang trong phòng chống dịch COVID 19.
+Công văn 1908/BYT-TB-CT  Về việc hỗ trợ vận chuyển vật tư, thiết bị, hóa chất, sinh phẩm và thuộc phòng chống dịch
+Công văn 1658/BYT-TB-CT  Về việc thực hiện ý kiến kết luận của TTCP tại Thông báo số 122/TB-VPCP 
+Công văn 1657/BYT-TB-CT  Về việc xuất khẩu khẩu trang y tế 
+Công văn 1417/BYT-TB-CT  Về việc rà soát các đơn vị sản xuất khẩu trang y tế và bộ trang phục phòng chống dịch trên địa bàn 
+Công văn 1777/BYT-TB-CT  Về việc cung cấp nguyên vật liệu để sản xuất khẩu trang y tế 
+Quyết định số 1353/QĐ-BYT  Về việc ban hành danh mục các đơn vị kiểm định/kiểm tra chất lượng sinh phẩm chẩn đoán/TTBYT chẩn đoán vi rút Corona (SARS-CoV-2)
+Công văn số 1592/BYT-TB-CT  Về việc sản xuất, nhập khẩu trang thiết bị y tế/ sinh phẩm chẩn đoán invitro chẩn đoán virus Corona (SAR-Cov-2)
+Công văn số 1486/BYT-TB-CT  Về việc cung cấp báo giá khẩu trang y tế, trang phục phòng, chống dịch
+Công văn số 1485/BYT-TB-CT  Về việc sử dụng vật liệu thay thế lớp màng lọc trong khẩu trang y tế.
+Công văn số 1352/BYT-TB-CT  Về việc cung cấp báo giá khẩu trang y tế cho dự phòng Quốc Gia.
+Quyết định số 774/QĐ-BYT  Về việc ban hành danh mục 02 sinh phẩm chẩn đoán invitro xét nghiệm virut Corona ( SARS-CoV-2) được cấp số đăng ký.
+Công văn số 747/BYT-TB-CT  Về việc kiểm tra hồ sơ công bố đối với sản phẩm, chế phẩm diệt khuẩn tay không dùng nước.
+Công văn số 647/BYT-TB-CT  Về việc đảm bảo cung cấp đủ TTBYT cho phòng, chống dịch bệnh nCoV.
+Công văn số 108/XNK-CN  Về việc đầu mối doanh nghiệp cung cấp nguyên liệu khẩu trang và một số TTBYT.
+Quyết định số 155/QĐ-BTC   Về việc ban hành danh mục các mặt hàng được miễn thuế nhập khẩu.
+Công văn số 797/VPCP-KGVX   Về việc đảm bảo trang thiết bị, vật tư y tế cho phòng, chống dịch nCoV.
+Công văn số 403   Về danh sách các công ty sản xuất khẩu trang y tế, trang phục phòng, chống dịch 2019-nCoV.
+Công văn số 390   Về việc đảm bảo cung cấp đủ vật tư, trang thiết bị cho phòng, chống dịch bệnh nCoV.
+Công văn số 387   Về việc đảm bảo cung cấp đủ TTBYT cho phòng chống dịch bệnh nCoV.
+Công văn số 82   Về việc triển khai nghị định 03/2020/NĐ-CP ngày 01/01/2020 của Chính phủ.
+Quyết định 5074   Về việc áp dụng Cơ chế một cửa quốc gia đối với 04 thủ tục hành chính thuộc lĩnh vực trang thiết bị y tế.
+Công văn số 6840 - Về việc triển khai các thủ tục của Bộ Y tế trên cơ chế một cửa quốc gia.
+Công văn 603 - Về việc triển khai thực hiện Cơ chế một cửa quốc gia đối với 04 thủ tục hành chính lĩnh vực TTBYT
+Công văn 7550 - Về việc triển khai DVCTT mức độ 4 đối với 03 TTHC về quảng cáo TTBYT
+Quyết định 5252 - Về việc triển khai dịch vụ công trực tuyến mức độ 4 đối với 3 thủ tục hành chính thuộc lĩnh vực TTBYT
+Các quyết định cấp số đăng ký lưu hành sinh phẩm chẩn đoán invitro 2014-2019
+Công văn số 4658: V/v Hướng dẫn thủ tục Nhập khẩu TTBYT
+Công văn số 3664: V/v thực hiện cấp đăng ký lưu hành đối với trang thiết bị y tế loại B, C, D
+Nghị quyết số 131/NQ-CP ngày 16/12/2017 của Chính phủ: Nghị quyết phiên họp Chính phủ thường kỳ tháng 11 năm 2017.
+Quyết định số 745/QĐ-BYT ngày 28/02/2019 của Bộ Y tế: Về việc công bố thủ tục hành chính mới được ban hành/ được sửa đổi, bổ sung hoặc thay thế/ bị bãi bỏ lĩnh vực TTBYT thuộc phạm vi quản lý của Bộ Y tế.
+Quyết định số 73/QĐ-BYT ngày 08/01/2019 của Bộ Y tế: Về việc Phê duyệt kế hoạch triển khai nghị định số 169/2018/NĐ-CP ngày 31/12/2018.
+Công văn số 14/BYT-TB-CT ngày 02/01/2019: Gửi Tổng cục Hải quan về việc triển khai Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính Phủ.
+Công văn số 15/BYT-TB-CT ngày 02/01/2019: Gửi các doanh nghiệp về việc triển khai Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính Phủ.
+Quy trình Tiếp nhận, xử lý, thẩm định và xét duyệt hồ sơ cấp số đăng ký lưu hành trang thiết bị y tế: 
+Quyết định số 7673/QĐ-BYT ngày 26/12/2018: Về việc công bố Hệ thống quản lý chất lượng phù hợp tiêu chuẩn quốc gia TCVN ISO 9001:2015 tại Cơ quản Bộ Y tế năm 2018.
+Quy trình Cấp giấy phép nhập khẩu Trang thiết bị y tế (Theo NĐ 36)
+Công văn số 16/BYT-TB-CT ngày 02/01/2019: Gửi các Bộ ngành; UBND các tỉnh, thành phố; các đơn vị trực thuộc Bộ Y tế về việc triển khai Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính Phủ.
+Công văn số 5897/BYT-TB-CT ngày 04/10/2018: Gửi UBND các tỉnh, thành phố về việc tăng cường hậu kiểm, hướng dẫn đối với các cơ sở sản xuất, kinh doanh TTBYT trên địa bàn.
+Công văn số 4196/BYT-TB-CT ngày 23/07/2018: Gửi các doanh nghiệp về việc thực hiện điều chỉnh hiệu lực của giấy phép nhập khẩu TTBYT.
+Công văn số 3949 BYT-TB-CT ngày 11/07/2018: Gửi các đơn vị nhập khẩu TTBYT về việc khắc phục sự cố cấp giấy phép nhập khẩu TTBYT triển khai Cơ chế một cửa quốc gia.
+Công văn số 2493/BYT-TB-CT ngày 08/05/2018: Về việc góp ý dự thảo Nghị định sửa đổi một số quy định liên quan đến điều kiện đầu tư kinh doanh thuộc phạm vi quản lý nhà nước của Bộ Y tế.
+Công văn số 1879/BYT-TB-CT ngày 06/04/2018: Gửi các doanh nghiệp về việc báo cáo chuyên đề về trang thiết y tế nhập khẩu chẩn đoán in vitro.
+Công văn số 1567/BYT-TB-CT ngày 23/03/2018: Gửi các doanh nghiệp về việc thực hiện nhập khẩu đối với TTBYT loại B, C, D.
+Công văn số 7370/BYT-TB-CT ngày 25/12/2017: Gửi các Sở Y tế về việc thực hiện nội dung Nghị Quyết số 131/NQ-CP ngày 06/12/2017 của Chính phủ.
+Công văn số 7371/BYT-TB-CT ngày 25/12/2017: Gửi Tổng cục Hải quan về việc thực hiện nội dung Nghị Quyết số 131/NQ-CP ngày 06/12/2017 của Chính phủ.
+Công văn số 7165/BYT-TB-CT ngày 14/12/2017: Gửi các doanh nghiệp về việc thực hiện nội dung Nghị Quyết số 131/NQ-CP ngày 06/12/2017 của Chính phủ.
+Công văn số 5278/BYT-TB-CT ngày 19/09/2017: Gửi các doanh nghiệp về việc thực hiện đăng ký lưu hành trang thiết bị y tế thuộc loại B, C, D theo nghị định số 36/2016/NĐ-CP của Chính phủ.
+Công văn số 553/BYT-TB-CT ngày 10/02/2017: Gửi các Sở Y tế về việc tập huấn triển khai dịch vụ công trực tuyến thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT.
+Công văn số 9138/BYT-TB-CT ngày 29/12/2016: Gửi các Sở Y tế về việc triển khai ứng dụng CNTT thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT.
+Công văn số 9139/BYT-TB-CT ngày 27/12/2016: Gửi các doanh nghiệp về việc triển khai dịch vụ công trực tuyến thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT.
+Công văn số 8423/BYT-TB-CT ngày 25/11/2016: Gửi các Sở Y tế về việc chuẩn bị điều kiện triển khai ứng dụng CNTT thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT.
+Quyết định số 4554/QĐ-BYT ngày 22/08/2016 của Bộ Y tế: Về việc công bố thủ tục hành chính được ban hành tại Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT.
+Thông báo
+Công văn số 9326/BYT-HTTB ngày 07/12/2026 về việc báo cáo tổng kết việc thi hành Nghị định số 98/2021/NĐ-CP ngày 08/11/2021
+THÔNG TƯ Quy định đặc điểm kinh tế - kỹ thuật của thiết bị y tế thực hiện kê khai giá.
+Kèm theo: TỜ TRÌNH Về việc dự thảo Thông tư quy định đặc điểm kinh tế - kỹ thuật của thiết bị y tế thực hiện kê khai giá
+Kèm theo: BÁO CÁO Về nguyên tắc, tiêu chí xây dựng đặc điểm kinh tế - kỹ thuật của thiết bị y tế thực hiện kê khai giá tại dự thảo Thông tư thay thế Thông tư số 29/2024/TT-BYT
+
+Thông báo số 2454/TB-HTTB ngày 24/11/2026 Về việc mời tham gia lập Hồ sơ yêu cầu và đánh giá Hồ sơ đề xuất gói thầu XD01/2026
+Thông báo số 2453/TB-HTTB ngày 24/11/2026 Về việc mời tham gia thẩm định Hồ sơ yêu cầu và Kết quả lựa chọn nhà thầu gói thầu XD01/2026
+Kèm theo: Thông tin kế hoạch lựa chọn nhà thầu
+
+Các Quyết định xử phạt vi phạm hành chính lĩnh vực thiết bị y tế
+Thông báo số 1730/TB-HTTB ngày 21/9/2026 V/v Về việc mời tham gia lập Báo cáo kinh tế - kỹ thuật
+Thông báo số 1729/TB-HTTB ngày 21/9/2026 V/v Về việc mời tham gia lập Báo cáo kinh tế - kỹ thuật
+Công văn số 1479/HTTB-VPB ngày 17/09/2026 V/v lấy ý kiến các đơn vị, chuyên gia về VBQPPL thuộc lĩnh vực hạ tầng và thiết bị y tế
+Kèm theo: - Phụ lục I
+Kèm theo: - Phụ lục II
+Kèm theo: - Phụ lục III
+Kèm theo: - Phụ lục IV
+
+Đường link tham dự trực tuyến Hội nghị Đối thoại doanh nghiệp thiết bị y tế năm 2026
+- Thời gian bắt đầu: 08h00, Thứ Hai, ngày 13 tháng 7 năm 2026.
+- Đường link tham dự: Tham gia cuộc họp Zoom
++ https://us06web.zoom.us/j/87029335281?pwd=eibiQ0mviuD57I7aP2gkOVWsfpEdJK.1
++ ID cuộc họp: 870 2933 5281
++ Mật mã: 720389
+Đề nghị đại biểu ghi đầy đủ tên Cơ quan, Đơn vị khi tham gia Hội nghị.
+
+Công văn số 5003/BYT-HTTB ngày 06/07/2026 V/v xin ý kiến góp ý Hồ sơ xây dựng Đề án quản lý chuỗi cung ứng thiết bị y tế
+Kèm theo: QUYẾT ĐỊNH Phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035”
+Kèm theo: TỜ TRÌNH Về việc phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035” "
+Kèm theo: ĐỀ ÁN QUẢN LÝ CHUỖI CUNG ỨNG THIẾT BỊ Y TẾ GIAI ĐOẠN 2026 – 2030, ĐỊNH HƯỚNG ĐẾN NĂM 2035"
+
+Công văn số 4552/BYT-HTTB ngày 19/06/2026 V/v xin kiến ý dự thảo Thông tư quy định về xác định mức độ rủi ro, biện pháp quản lý đối với sản phẩm, hàng hóa là thiết bị y tế và tạm ngưng hiệu lực về danh mục thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật thiết bị y tế
+Kèm theo: THÔNG TƯ Quy định về xác định mức độ rủi ro, biện pháp quản lý đối với sản phẩm, hàng hóa là thiết bị y tế và tạm ngưng hiệu lực về danh mục thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật thiết bị y tế
+Kèm theo: TỜ TRÌNH Về việc ban hành Thông tư quy định về xác định mức độ rủi ro, biện pháp quản lý đối với sản phẩm, hàng hóa là thiết bị y tế và tạm ngưng hiệu lực về danh mục thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật thiết bị y tế "
+
+Công văn số 4474/BYT-HTTB của Bộ Y tế ngày 17/06/2026 V/v đề nghị góp ý Hồ sơ xây dựng Đề án quản lý chuỗi cung ứng thiết bị y tế.
+Kèm theo: Dự thảo Đề án "Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026-2030, định hướng đến năm 2035"
+Kèm theo: QUYẾT ĐỊNH Phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035”"
+Kèm theo: TỜ TRÌNH Về việc phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035”
+Công văn số 994/HTTB-VPC ngày 17/06/2026 V/v chào giá dịch vụ tổ chức hội nghị.
+Công văn số 742/HTTB-VPC ngày 18/05/2026 V/v chào giá dịch vụ tư vấn thẩm tra báo cáo kinh tế kỹ thuật.
+Công văn số 720/HTTB-CLSD ngày 14/05/2026 V/v lưu ý cách đặt mật khẩu phức tạp để đăng nhập hệ thống VIMDA nhằm hạn chế nguy cơ lộ lọt tài khoản
+Công văn số 623/HTTB-CLSD ngày 29/04/2026V/v thông báo rà soát, khắc phục lỗ hổng bảo mật hệ thống dịch vụ công trực tuyển Quản lý thiết bị y tế
+Công văn số 579/TB-HTTB ngày 22/04/2026 THÔNG BÁO Thực hiện nộp phí đúng quy định tại Thông tư số 64/2025/TT-BTC ngày 30/6/2025 của Bộ Tài chính về quy định mức thu, miễn một số khoản phí, lệ phí nhằm hỗ trợ cho doanh nghiệp, người dân.
+Công văn số 2833/BYT-HTTB Về việc đảm bảo nguồn cung thiết bị tế phục vụ công tác khám bệnh, chữa bệnh
+Công văn số 1956/BYT-HTTB V/v báo cáo tổng kết việc thi hành Nghị định số 98/2021/NĐ-CP
+Công văn số 333/HTTB-VPC ngày 17/03/2026 V/v thời hạn gửi hồ sơ năng lực để chọn đơn vị tư vấn đấu thầu
+Công văn số 313/HTTB-VPC ngày 13/03/2026 V/v mời gửi hồ sơ năng lực để chọn đơn vị tư vấn đấu thầu
+Công văn số 201/HTTB-VPC ngày 13/02/2026 V/v mời báo giá phần mềm phục vụ quản lý điều hành
+
+KHẨN: Công văn số 1212/HTTB-ĐKKD ngày 16/10/2025 về việc xin ý kiến dự thảo Thông tư quy định việc phân cấp thực hiện một số nhiệm vụ, giải quyết một số TTHC trong lĩnh vực TBYT thuộc thẩm quyền của Bộ Y tế và quy định về mẫu văn bản, báo cáo thực hiện quản lý TBYT.
+Kèm theo: Mau van ban kem theo Thông tư phân cấp XYK, Du thao Thong tu phan cấp lĩnh vực TBYT XYK
+
+Công văn số 984/HTTB-ĐKKD ngày 09/09/2025 V/v danh mục tên thiết bị y tế loại C, D đã cấp số lưu hành
+Công văn số 992/TB-HTTB ngày 09/09/2025 Thông báo về việc mời tham gia lập Báo cáo kinh tế - kỹ thuật
+Công văn số 991/TB-HTTB ngày 09/09/2025 Thông báo về việc mời tham gia thẩm tra Báo cáo kinh tế - kỹ thuật
+Công văn số 886/HTTB-ĐKKD ngày 19/08/2025 V/v mời gửi báo giá dịch vụ tư vấn lập E-HSMT, đánh giá E-HSDT; Tư vấn thẩm định E-HSMT, thẩm định KQLCNT
+Công văn số 5469/BYT-HTTB ngày 18/08/2025 V/v Hướng dẫn doanh nghiệp thực hiện khi thay đổi địa giới hành chính
+Công văn số 863/HTTB-ĐKKD ngày 13/08/2025 V/v mời gửi báo giá dịch vụ cho thuê hội trường, tổ chức Hội Nghị tập huấn phân loại thiết bị y tế tại thành phố Huế và thành phố Hà Nội
+Giấy mời số 539/GM-BYT ngày 29/7/2025 GIẤY MỜI tham gia Hội nghị Đối thoại doanh nghiệp thiết bị y tế năm 2025
+Công văn số 4755/BYT-HTTB ngày 21/07/2025 V/v xin ý kiến góp ý Dự thảo Thông tư ban hành danh mục mua sắm tập trung cấp quốc gia đối với thiết bị y tế, vật tư xét nghiệm
+TỜ TRÌNH Dự thảo Thông tư ban hành danh mục mua sắm tập trung cấp quốc gia đối với thiết bị y tế, vật tư xét nghiệm
+THÔNG TƯ Ban hành danh mục mua sắm tập trung cấp quốc gia đối với thiết bị y tế, vật tư xét nghiệm
+Công văn số 676/TB-HTTB ngày 10/7/2025 Thông báo V/v kê khai giá thiết bị y tế
+Công văn số 638/TB-HTTB ngày 31/12/2024 Thông báo Danh sách doanh nghiệp thực hiện kê khai giá thiết bị y tế tại Bộ Y tế
+Công văn số 645/TB-HTTB ngày 02/7/2025 Thông báo V/v thay đổi mức thu phí các khoản phí lĩnh vực thiết bj y tế
+Công văn số 3776/BYT-HTTB ngày 16/6/2025 V/v chuẩn bị tổ chức Hội nghị đối thoại Doanh nghiệp thiết bị y tế năm 2025 (lần 2)
+Công văn số 387/TB-HTTB ngày 21/05/2025 V/v Thay đổi địa chỉ trụ sở làm việc Cục Hạ tầng và Thiết bị y tế, Bộ Y tế
+Công văn số 32/TB-HTTB ngày 13/03/2025 V/v Thay đổi tên tài khoản thu phí thẩm định cấp giấy phép lưu hành, nhập khẩu, công bố thiết bị y tế
+Công văn số 267/BYT-HTTB ngày 14/01/2025 V/v triển khai Nghị định số 04/2025/NĐ-CP ngày 01/01/2025 của Chính phủ.
+Công văn số 638/TB-HTTB ngày 31/12/2024 Thông báo danh sách doanh nghiệp thực hiện kê khai giá thiết bị y tế tại Bộ Y tế
+Công văn số 7910/BYT-HTTB ngày 21 /12/2024 V/v góp ý dự thảo nghị định sửa đổi, bổ sung nghị định số 98/2021/NĐ-CP. Kèm công văn dự thảo Nghị định
+Công văn số 7614/BYT-HTTB ngày 09/12/2024 V/v đảm bảo nguồn cung thiết bị y tế đối với các giấy phép nhập khẩu hết hạn vào ngày 31/12/2024
+Công văn số 519/HTTB-ĐKKD ngày 19/11/2024 V/v cung cấp thông tin TBYT đã được cấp giấy phép Nhập khẩu hết hạn vào ngày 31/12/2024
+Công văn số 506/HTTB-VPC ngày 13/11/2024 Thư mời tham gia thực hiện tư vấn thẩm định E-HSMT và thẩm định kết quả lựa chọn nhà thầu gói thầu "Thuê đơn vị quản lý, vận hành, duy trì hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế
+Công văn số 507/HTTB-VPC ngày 13/11/2024 Thư mời tham gia thực hiện tư vấn thẩm định E-HSMT và đánh giá E-HSDT gói thầu "Thuê đơn vị quản lý, vận hành, duy trì hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế
+Công văn số 486/BYT-HTTB ngày 05/11/2024 V/v danh mục tên thiết bị y tế loại C, D đã cấp số lưu hành
+Công văn số 459/HTTB-CLSD ngày 22/10/2024 V/v mời báo giá dịch vụ quản trị vận hành hệ thống dịch vụ công trực tuyến về quản lý thiết bị y tế (IMDA)
+Công văn số 6067/BYT-HTTB ngày 04/10/2024 V/v khảo sát thực trạng và thăm dò ý kiến về các chính sách dự kiến của Dự thảo Luật Thiết bị y
+Công văn số 6066/BYT-HTTB ngày 04/10/2024 V/v khảo sát thực trạng và thăm dò ý kiến về các chính sách dự kiến của Dự thảo Luật Thiết bị y tế
+Công văn số 6065/BYT-HTTB ngày 04/10/2024 V/v khảo sát thực trạng và thăm dò ý kiến về các chính sách dự kiến của Dự thảo Luật Thiết bị y tế
+Công văn số 6032/HTTB-ĐKKD ngày 04/10/2024 V/v thực hiện phân loại, công bố tiêu chuẩn áp dụng đối với thiết bị y tế
+Công văn số 6031/BYT-HTTB ngày 04/10/2024 V/v thực hiện phân loại, công bố tiêu chuẩn áp dụng đối với thiết bị y tế
+Công văn số 365/HTTB-ĐKKD ngày 12/09/2024 V/v xử lý hồ sơ nhập khẩu thiết bị y tế nộp trước ngày 01/01/2022
+Công văn số 342/HTTB-ĐKKD ngày 30/08/2024 V/v thay đổi tên miền hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế
+Dự thảo Thông tư Quy định về Kê khai giá thiết bị y tế
+Giấy mời số 333/GM-HTTB ngày 21/08/2024 V/v Tham dự họp về giải quyết hồ sơ nhập khẩu thiết bị y tế đã nộp trước 01 tháng 01 năm 2022
+Giấy mời số 332/GM-HTTB ngày 21/08/2024 V/v Tham dự họp về giải quyết hồ sơ nhập khẩu thiết bị y tế đã nộp trước 01 tháng 01 năm 2022
+Công văn số 317/HTTB-ĐKKD ngày 16/08/2024 V/v cập nhật tài liệu trên Hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế
+Quyết định số 2302/QĐ-BYT ngày 05/08/2024 v/v ban hành hướng dẫn thẩm định hồ sơ pháp lý đối với hồ sơ đăng ký lưu hành thiết bị y tế
+Công văn số 224/HTTB-ĐKKD ngày 24/11/2023 v/v góp ý dự thảo Quyết định về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ kỹ thuật chung về TTBYT theo quy định ASEAN (hồ sơ CSDT) đối với TTBYT chẩn đoán in vitro
+Kèm theo: Dự thảo Quyết định
+Công văn số 200/HTTB-ĐKKD ngày 16/11/2023 v/v góp ý dự thảo Quyết định về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ kỹ thuật chung về TTBYT theo quy định ASEAN (hồ sơ CSDT)
+Kèm theo: Dự thảo Quyết định
+Công văn số 442/TB-HTTB ngày 27/09/2023 của Bộ Y tế (Cục Cơ sở Hạ tầng và Thiết bị Y tế) V/v thay đổi tài khoản thu phí thẩm định cấp giấy phép lưu hành, nhập khẩu, xuất khẩu, công bố trang thiết bị y tế
+Công văn số 5440/BYT-HTTB ngày 28/08/2023 của Bộ Y tế v/v lấy ý kiến góp ý dự thảo Quyết định ban hành 03 Quy trình kiểm định an toàn và tính năng kỹ thuật đối với trang thiết bị y tế
+Công văn số 3764/BYT-HTTB ngày 19/06/2023 của Bộ Y tế v/v xin ý kiến góp ý Dự thảo Thông tư ban hành Danh mục trang thiết bị y tế được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam
+Kèm theo: Dự thảo Thông tư ban hành Danh mục trang thiết bị y tế được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam
+Quyết định số 1345/QĐ-BYT ngày 13/03/2023 v/v ban hành hướng dẫn thẩm định, hậu kiểm hồ sơ kỹ thuật, lâm sàng trong hồ sơ đăng ký lưu hành trang thiết bị y tế không phải trang thiết bị y tế chẩn đoán in vitro (trang thiết bị y tế chung)
+Công văn số 947/BYT-PC ngày 27/02/2023 của Bộ Y tế v/v cung cấp thông tin phục vụ hoạt động hỗ trợ pháp lý doanh nghiệp
+Công văn số 838/BYT-TB-CT ngày 22/02/2023 của Bộ Y tế v/v lấy ý kiến dự thảo Thông tư sửa đổi, bổ sung Thông tư số 19/2021/TT-BYT
+Quyết định số 3435/QĐ-BYT ngày 21/12/2022 v/v ban hành hướng dẫn thẩm định, hậu kiểm hồ sơ kỹ thuật, lâm sàng trong hồ sơ đăng ký lưu hành trang thiết bị y tế chẩn đoán in vitro
+Quyết định số 3007/QĐ-BYT ngày 03/11/2022 v/v ban hành hướng dẫn thẩm định, hậu kiểm hồ sơ pháp lý trong hồ sơ đăng ký lưu hành trang thiết bị y tế
+- Dự thảo Nghị định sửa đổi, bổ sung Nghị định 98/2021/NĐ-CP
+- Dự thảo Thông tư sửa đổi, bổ sung Thông tư 19/2021/TT-BYT
+Công văn số 7183/BYT-TB-CT ngày 13/12/2022 của Bộ Y tế v/v mời doanh nghiệp thẩm định giá
+Công văn số 6698/BYT-TB-CT ngày 21/11/2022 của Bộ Y tế v/v lấy ý kiến dự thảo Nghị định sửa đổi, bổ sung Nghị định số 98/2021/NĐ_CP
+Công văn số 4398/BYT-PCngày 16/8/2022 của Bộ Y tế về việc cung cấp thông tin phục vụ hoạt động hỗ trợ pháp lý doanh nghiệp
+Giấy mời số 203/GM-BYT Tham dự Hội nghị trực tuyến hướng dẫn thực hiện quy định về kê khai, công khai giá trang thiết bị y tế
+Hướng dẫn tham dự Hội nghị trực tuyến ngày 29/03/2022
+Công văn số 913/BYT-TB-CT V/v đảm bảo cung cấp trang thiết bị y tế phục vụ phòng, chống dịch COVID-19
+Công văn số 10725/BYT-TB-CT V/v lấy ý kiến dự thảo Thông tư quy định chi tiết thi hành và biện pháp thực hiện Nghị định số 98/2021/NĐ-CP
+Công văn số 8540/BYT-TB-CT V/v lấy ý kiến dự thảo Thông tư quy định mẫu văn bản báo cáo liên quan đến quản lý TTBYT
+Công văn số 8506/BYT-TB-CT V/v triển khai phần mềm kết nối 5 TTHC lĩnh vực trang thiết bị y tế với Cổng thông tin một cửa quốc gia trên hệ thống DMEC 
+Công văn số 4882/BYT-TB-CT  V/v nghiên cứu, chuẩn bị triển khai áp dụng Hồ sơ kỹ thuật chung ASEAN.
+Công văn số 3749/BYT-TB-CT  V/v góp ý dự thảo Quyết định ban hành hướng dẫn cách chuẩn bị hồ sơ kĩ thuật chung về TTBYT theo quy định của ASEAN kèm theo Quyết định hướng dẫn.
+Công văn số 2271/BYT-TB-CT  V/v lấy ý kiến dự thảo Nghị định về quản lý trang thiết bị y tế.
+Công văn số 1762/BYT-TB-CT  V/v lấy ý kiến dự thảo Quyết định ban hành 03 Quy trình kiểm định an toàn và tính năng kỹ thuật đối với TTBYT (lần 2) kèm theo 03 Quy trình kiểm định.
+Tài liệu hội thảo xây dựng phần mềm quản lý PPE.
+Văn bản số 13303/BTC-TCT  Về việc xin ý kiến về dự thảo Thông tư sửa đổi, bổ sung các thông tư hướng dẫn về thuế GTGT.
+Văn bản số 5112/BYT-TB-CT  Về việc lấy ý kiến dự thảo Thông tư ban hành danh mục trang thiết bị y tế phải kiểm định.
+Văn bản số 3697/BYT-TB-CT  Về việc lấy ý kiến dự thảo Thông tư ban hành 04 Quy trình kiểm định an toàn và tính năng kỹ thuật đối với trang thiết bị y tế . Link Dự thảo thông tư kiểm định TTBYT
+Giấy mời số 455/GM-BYT  Giấy mời Hội thảo "Tăng cường chất lượng, năng lực sản xuất và giải đáp, hỗ trợ xuất khẩu vật tư, trang thiết bị phòng, chống dịch COVID-19". (Khu vực phía Nam).
+Giấy mời số 427/GM-BYT  Giấy mời Hội thảo "Tăng cường chất lượng, năng lực sản xuất và giải đáp, hỗ trợ xuất khẩu vật tư, trang thiết bị phòng, chống dịch COVID-19".
+Danh sách tổ chức chứng nhận tiêu chuẩn ISO đã đăng ký hoạt động chứng nhận tại Việt Nam theo quy định tại Nghị định số 107/2016/NĐ-CP ngày 01/7/2016 của Chính phủ quy định về điều kiện kinh doanh đánh giá sự phù hợp
+Công văn 1957/BYT-TB-CT  Xin ý kiến dự thảo Thông tư quy định một số nội dung trong đấu thầu TTBYT tại các cơ sở y tế Công lập.  Xem file Thông tư quy định đấu thầu TTBYT
+Công văn 312/CV-BM Cung cấp các trang thiết bị phục vụ công tác phòng, chống dịch COVID-19 của BV Bạch Mai .
+Công văn 344/BVCR-TTBYT Cung cấp các trang thiết bị phục vụ công tác phòng, chống dịch COVID-19 của BV Chợ Rẫy .
+Giấy mời số 1254 Tham dự hội nghị đối thoại doanh nghiệp về các quy định trong Quản lý TTBYT - Khu vực Phía Nam.
+Giấy mời số 1111 Tham dự hội nghị đối thoại doanh nghiệp về các quy định trong Quản lý TTBYT - Khu vực Phía Bắc.
+Công văn Thông báo tổ chức hội thảo, hội nghị khu vực ASEAN về TTBYT.
+Giấy mời số 383/GM-BYT ngày 24/05/2019: Gửi các cơ sở đủ điều kiện phân loại TTBYT tham dự Hội nghị phổ biến quán triệt triển khai Nghị định 36/2016/NĐ-CP và Nghị định 169/2018/NĐ-CP (Khu vực phía Bắc).
+Giấy mời số 384/GM-BYT ngày 24/05/2019: Gửi các cơ sở đủ điều kiện phân loại TTBYT tham dự Hội nghị phổ biến quán triệt triển khai Nghị định 36/2016/NĐ-CP và Nghị định 169/2018/NĐ-CP (Khu vực phía Nam).
+Công văn số 1444/BYT-TB-CT ngày 19/03/2019: Gửi các Sở Y tế; các Bệnh viện, các doanh nghiệp về việc thay đổi ngày tổ chức Hội Nghị triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Trung - Tây Nguyên).
+Giấy mời số 153/GM-BYT ngày 05/03/2019: Gửi các Sở Y tế; các Bệnh viện, các doanh nghiệp tham dự Hội nghị phổ biến triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Trung - Tây Nguyên).
+Giấy mời số 113/GM-BYT ngày 19/02/2019: Gửi các Sở Y tế; các Bệnh viện tham dự Hội nghị phổ biến triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Nam).
+Giấy mời số 109/GM-BYT ngày 18/02/2019: Gửi các Sở Y tế; các Bệnh viện tham dự Hội nghị phổ biến triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Bắc).
+Công văn số 202/BYT-TB-CT ngày 14/01/2019: Gửi Bệnh viện Thống Nhất; các doanh nghiệp về việc thay đổi ngày tổ chức Hội nghị phổ biến nội dung Nghị định 169/2018/NĐ-CP  (Khu vực phía Nam)
+Giấy mời số 35/GM-BYT ngày 10/01/2019: Gửi các doanh nghiệp tham dự Hội nghị phổ biến nội dung Nghị định 169/2018/NĐ-CP (Khu vực phía Nam).
+Giấy mời số 30/GM-BYT ngày 09/01/2019: Gửi các doanh nghiệp tham dự Hội nghị phổ biến nội dung Nghị định 169/2018/NĐ-CP (Khu vực Phía Bắc).
+ Tài liệu tham khảo
+Dự thảo 03 Quy trình kiểm định (Lần 4) xin ý kiến kèm theo giấy mời họp ngày 02/10/2023
+- QT Kiểm định an toàn và tính năng kỹ thuật máy phá rung tim
+- QT Kiểm định an toàn và tính năng kỹ thuật máy thận nhân tạo
+- QT Kiểm định an toàn và tính năng kỹ thuật Lồng ấp trẻ sơ sinh
+Dự thảo 03 quy trình kiểm định xin ý kiến kèm theo Công văn số 5440/BYT-HTTB ngày 28/8/2023 của Bộ Y tế
+- QT Kiểm định an toàn và tính năng kỹ thuật máy phá rung tim
+- QT Kiểm định an toàn và tính năng kỹ thuật máy thận nhân tạo
+- QT Kiểm định an toàn và tính năng kỹ thuật Lồng ấp trẻ sơ sinh
+Tài liệu Hội nghị phổ biến Nghị định 98/2021/NĐ-CP - Sở Y tế
+Tài liệu Hội nghị phổ biến Nghị định 98/2021/NĐ-CP - Doanh nghiệp
+CV gửi các đơn vị sản xuất - cung ứng báo cáo năng lực
+Quyết định tạm thời về việc chuyển đổi sang chai chứa khí Oxy y tế
+Tăng cường sản xuất, cung ứng và đầu tư, cải tạo mở rộng hệ thống Oxy khí y tế đáp ứng nhu cầu điều trị Covid-19.
+Một số lưu ý trong đấu thầu Trang thiết bị y tế hiện nay
+Mẫu giấy chứng nhận lưu hành tự do
+Một số quy định mới trong đấu thầu Trang thiết bị y tế
+Quyết định số 322 Hướng dẫn chẩn đoán điều trị viêm đường hô hấp cấp tính do chủng Virus Corona mới (2019-nCoV)
+Quyết định số 225 Thành lập đội cơ động phản ứng nhanh chống dịch viêm đường hô hấp cấp do chủng mới virus corona (nCoV).
+Quyết định 181 Về việc ban hành "Hướng dẫn tạm thời giám sát, phòng, chống bệnh viêm đường hô hấp cấp do chủng mới virus corona".
+Quyết định 156 Về việc ban hành kế hoạch đáp ứng với bệnh viêm phổi cấp do chủng mới của virus Corona .
+Công văn 104/KCB-NV Về việc đảm bảo trang bị TTB- Thuốc-VTTH cho đơn vị cách lý điều trị bệnh viêm đường hô hấp do nCoV.
+Công văn 519/BYT-KCB Hướng dẫn tổ chức tiếp nhận, chẩn đoán, điều trị và quản lý người bệnh viêm đường hô hấp cấp tính do nCoV.
+Số 108/KCB-QLCL&CĐTVề việc hướng dẫn tạm thời về xét nghiệm chủng mới của Virus Corona (nCoV).
+Tài liệu: Hội thảo đối thoại doanh nghiệp khu vực Miền Bắc
+Tài liệu: Hội thảo đối thoại doanh nghiệp khu vực Miền Nam
+Tài liệu: NGHỊ ĐỊNH Sửa đổi, bổ sung một số quy định liên quan đến điều kiện đầu tư kinh doanh lĩnh vực trang thiết bị y tế
+Tài liệu: Hội nghị phổ biến quy định về hoạt động phân loại TTBYT.
+Tài liệu: Hội nghị phổ biến Nghị định 169/2018/NĐ-CP cho các nhà quản lý tại Sở Y tế và các Bệnh viện.
+Tài liệu: Hội nghị phổ biến Nghị định 169/2018/NĐ-CP cho doanh nghiệp.
+Phụ lục: Các nguyên tắc thiết yếu về tính an toàn và tính năng kỹ thuật của TTBYT.
+Tổng hợp: Dự thảo nội dung cắt giảm, sửa đổi, bổ sung quy định tại Nghị định 36/2016/NĐ-CP.
+Dự thảo Thông tư: Quy định chi tiết về hồ sơ kỹ thuật TTBYT.
+Bộ Y Tế
+
+Địa chỉ: 138A Giảng Võ,Phường Giảng Võ, Hà Nội
+Email: dmec@moh.gov.vn
+Điện thoại: 02462732272
+
+Hỗ trợ nghiệp vụ
+
+Bộ Y tế (Cục Hạ tầng và Thiết bị y tế)
+Email: dmec@moh.gov.vn
+Điện thoại: 02462732272
+
+Hotline kỹ thuật
+
+Line 1: 0928982898
+Email: hotrokythuat.dmec@moh.gov.vn
+
+Copyright © 2016 Bộ Y tế
 
 # LINK
+Truy cập nội dung luôn | https://vimda.moh.gov.vn/#main-content
+ | https://vimda.moh.gov.vn/
+Hướng dẫn | https://vimda.moh.gov.vn/huong-dan
+Liên hệ | https://vimda.moh.gov.vn/lien-he
+Hệ thống dịch vụ công trực tuyến Quản lý thiết bị y tế | https://vimda.moh.gov.vn/
+TRANG CHỦ (CURRENT) | https://vimda.moh.gov.vn/web/guest/trangchu
+DỊCH VỤ CÔNG | https://vimda.moh.gov.vn/web/guest/dich-vu-cong
+KẾT QUẢ DỊCH VỤ CÔNG | https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo
+VĂN BẢN THU HỒI | https://vimda.moh.gov.vn/web/guest/van-ban-thu-hoi
+CÔNG KHAI PHÂN LOẠI TBYT | https://vimda.moh.gov.vn/web/guest/cong-khai-phan-loai-ttbyt
+CÔNG KHAI ND&HT QUẢNG CÁO TBYT | https://vimda.moh.gov.vn/web/guest/cong-khai-nd-ht-quang-cao-ttbyt
+Đăng nhập | https://vimda.moh.gov.vn/dangnhap
+Đăng ký | https://vimda.moh.gov.vn/dang-ky
+Văn bản pháp quy | https://vimda.moh.gov.vn/web/guest/van-ban-phap-quy
+Thông tư 23/2026/TT-BYT ngày 29/06/2026 THÔNG TƯ Hướng dẫn về thiết kế Trạm Y tế xã, phường, đặc khu | https://vimda.moh.gov.vn/documents/10182/10030594/CV23.TTBYT/4559a785-dad7-455c-b0e4-437558b58782
+Thông tư 22/2026/TT-BYT ngày 29/06/2026 THÔNG TƯ Hướng dẫn danh mục máy móc, thiết bị cơ bản phục vụ hoạt động chuyên môn của Trạm Y tế xã, phường, đặc khu | https://vimda.moh.gov.vn/documents/10182/10030594/CV22.TTBYT/f504aa98-d360-48a0-b2eb-826beb79cb10
+Thông tư 10/2026/TT-BYT ngày 14/05/2026 THÔNG TƯ Quy định chi tiết hướng dẫn về tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng trong lĩnh vực y tế thuộc lĩnh vực quản lý nhà nước của Bộ Y tế và phân cấp thẩm quyền quyết định tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng thuộc phạm vi quản lý của Bộ Y tế | https://vimda.moh.gov.vn/documents/10182/10030594/TT10.TC/08b124de-5798-494a-b70d-fa4fbbb9e89d
+Thông tư số 44/2025/TT-BYT ngày 22/11/2025 Quy định việc phân cấp thực hiện một số nhiệm vụ, giải quyết một số thủ tục hành chính trong lĩnh vực thiết bị y tế thuộc thẩm quyền của Bộ Y tế và quy định về mẫu văn bản, báo cáo thực hiện quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030594/TT44.2025/49f088be-1134-46fb-a3c1-81de8a1f2215
+Văn bản hợp nhất Nghị định số 04/2025/NĐ-CP ngày 01/01/2025 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 98/2021/NĐ-CP ngày 08/11/2021 của Chính phủ về quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030594/VB05_NDQLTBYT/aa35210b-dd78-489e-a843-8545b0b17926
+Nghị định số 04/2025/NĐ-CP ngày 01/01/2025 Nghị định sửa đổi, bổ sung một số điều của Nghị định 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý thiết bị y tế đã được sửa đổi, bổ sung một số điều theo Nghị định 07/2023/NĐ-CP ngày 03 tháng 3 năm 2023 của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030600/CV042025/7fbafd39-b08f-47a2-8870-11900d37f777
+Thông tư 19/2024/TT-BYT ngày 01/10/2024 Ban hành Danh mục thiết bị y tế xuất khẩu, nhập khẩu đã được xác định mã số hàng hóa theo danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam. | https://vimda.moh.gov.vn/documents/10182/10030594/TT19BYT/5736ff91-0255-47a6-bf36-b4ecf144e0e8
+Quyết định 1705/QĐ-BYT ngày 18/06/2024 Quyết định về việc công bố thủ tục hành chính được sửa đổi, bổ sung trong lĩnh vực Thiết bị y tế thuộc phạm vi quản lý của Bộ Y tế quy định tại Nghị định 96/2023/NĐ-CP ngày 30 tháng 12 năm 2023 của Chính Phủ. | https://vimda.moh.gov.vn/documents/10182/10030594/Q%C4%901705/a8d12ac4-a49f-45b4-8263-bf1cebbd038b
+Thông tư 43/2024/TT-BTC ngày 28/06/2024 Quy định mức thu một số khoản phí, lệ phí nhằm tiếp tục tháo gỡ khó khăn, hỗ trợ cho hoạt động sản xuất kinh doanh | https://vimda.moh.gov.vn/documents/10182/10030594/Thong-tu-432024btc/17f28b2a-11d4-45c5-b051-567706117482
+Thông tư số 05/VBHN-BYT ngày 14/06/2024 Quy định mẫu văn bản, báo cáo thực hiện Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030594/VBHN-05-18062024/a83f4eb2-94c5-4f39-a484-a0c5ff17078f
+Thông tư số 59/2023/TT-BTC ngày 30/8/2023 của Bộ trưởng Bộ Tài chính quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí trong lĩnh vực y tế | https://vimda.moh.gov.vn/documents/10182/10030594/thong-tu-59-2023-tt-btc-muc-thu-che-do-thu-phi-linh-vuc-y-te.pdf/45a5d3f2-89a5-4b96-8d26-430b7f83f72a
+Thông tư số 10/2023/TT-BYT ngày 11/5/2023 của Bộ trưởng Bộ Y tế sửa đổi, bổ sung một số điều của Thông tư số 19/2021/TT-BYT ngày 16 tháng 11 năm 2021 của Bộ trưởng Bộ Y tế quy định mẫu văn bản, báo cáo thực hiện Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030594/Thong+tu+10-2023-TT-BYT/36e15268-31df-4cf1-b441-65d2ffa3d582
+Nghị định 07/2023/NĐ-CP ngày 03/3/2023 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030594/Nghi+dinh+07-2023/99935bb7-b51f-4127-9c6a-58e4b514fbf9
+Thông tư 06/2022/TT-BYT ngày 01/08/2022 Quy định danh mục và cấp số lưu hành trang thiết bị y tế phục vụ phòng, chống dịch COVID-19 trong trường hợp cấp bách. | https://vimda.moh.gov.vn/documents/10182/10030594/06TT.signed.pdf/324b7761-344f-4d0b-96f8-4fb1e20d0240
+Thông tư 05/2022/TT-BYT ngày 01/08/2022 Quy định chi tiết thi hành một số điều của Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/05TT.signed_compress.pdf/35c913bf-b4cd-4b30-b97f-fe12ee9f5d0e
+Thông tư 19/2021/TT-BYT ngày 16/11/2021 Quy định mẫu văn bản, báo cáo thực hiện Nghị định số 98/2021/NĐ-CP ngày 08 tháng 11 năm 2021 của Chính phủ về quản lý trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/0/Thong+tu+19_2021_TT-BYT.pdf/c88d036c-be00-421f-a1d7-10fce0a430f0
+Nghị định về quản lý trang thiết bị y tế số 98/2021/NĐ-CP ngày 08/11/2021. | https://vimda.moh.gov.vn/documents/10182/0/E_1636511534239_98_2021_ND-CP_08112021-signed.pdf/6e96247f-e468-434c-a478-091e7cb159ef
+Thông tư 13/2021/TT-BYT ngày 16/09/2021 Quy định cấp số lưu hành, nhập khẩu trang thiết bị y tế phục vụ phòng, chống dịch COVID-19 trong trường hợp cấp bách. | https://vimda.moh.gov.vn/documents/10182/0/Thong+tu+cap+so+luu+hanh+va+vien+tro+TTBYT.signed.pdf/4cd90be5-6a7c-4aae-8bc6-612fbc473f71
+Thông tư 43/2021/TT-BTC ngày 11/06/2021 Sửa đổi bổ sung khoản 11 Điều 10 Thông tư số 219/2013/TT-BTC ngày 31/12/2013 của Bộ Tài chính hướng dẫn thi hành Luật thuế giá trị gia tăng và Nghị định số 209/2013/NĐ-CP ngày 18/12/2013 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều Luật Thuế giá trị gia tăng. | https://vimda.moh.gov.vn/documents/10182/0/Circula+43.2021.TT-BCT_VATax+Revision_11June21.pdf/51d57c43-68ad-4d83-8922-4019bbf2d271
+Quyết định số 2426/QĐ-BYT ngày 15/05/2021 V/v ban hành Hướng dẫn cách chuẩn bị hồ sơ kĩ thuật chung về trang thiết bị y tế theo quy định của ASEAN. | https://vimda.moh.gov.vn/documents/10182/0/QD+2426_huong+dan+CSDT.pdf/8cb7ca36-fec4-49e6-84b8-08e892d75495
+Thông tư 33/2020/TT-BYT ngày 31/12/2020 Quy định danh mục trang thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật | https://vimda.moh.gov.vn/documents/10182/10030594/Thong+tu+quy+dinh+danh+muc+TTBYT+kiem+dinh.signed.pdf/5a9e9763-2aa3-494a-bac2-b3206b1f1e99
+Thông tư 28/2020/TT-BYT ngày 31/12/2020 Quy định danh mục trang thiết bị y tế tối thiểu của trạm y tế xã. | https://vimda.moh.gov.vn/documents/10182/10030594/Thong+tu+TTB+tram+y+te+xa.signed.pdf/f70e54bb-19cf-45f5-8bbf-8578a9bd45c0
+Nghị định 117/2020/NĐ-CP Quy định xử phạt vi phạm hành chính trong lĩnh vực y tế | https://vimda.moh.gov.vn/documents/10182/10030594/Nghi%CC%A3+%C4%91i%CC%A3nh+117+2020+N%C4%90-CP+Quy+%C4%91i%CC%A3nh+xu%CC%9B%CC%89+pha%CC%A3t+vi+pha%CC%A3m+ha%CC%80nh+chi%CC%81nh+trong+li%CC%83nh+vu%CC%9B%CC%A3c+y+te%CC%82%CC%81.pdf/1f149919-dd41-459b-9ff2-7de9d7f1d486
+Số 20/CT-BYT ngày 01/10/2020 Về việc tăng cường công tác đấu thầu nhằm đảm bảo cạnh tranh, công khai, minh bạch và hiệu quả trong ngành y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Chi+thi_Tangcuongcongtacdauthau.pdf/3af354bd-b3b9-4132-a3be-abc3b23959ae
+Thông tư số 64/2020/TT-BTC ngày 08/07/2020 của Bộ Tài Chính Quy định mức thu, nộp phí trong lĩnh vực y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Thong+tu+64+2020+TT+BTC.pdf/8e6f0096-18aa-4960-a875-239bb0b01388
+Thông tư số 14/2020/TT-BYT ngày 10/07/2020 của Bộ Y tế Quy định một số nội dung trong đấu thầu trang thiết bị y tế tại các cơ sở y tế công lập | https://vimda.moh.gov.vn/documents/10182/10030594/14_2020_TT-BYT_10072020.pdf/976a28e5-84bd-4a50-bfd5-69744ae59c0c
+Văn bản số 01/VBHN-BYT Văn bản hợp nhất về Nghị định quản lý trang thiết bị y tế số 01/VBHN-BYT ngày 16/03/2020 | https://vimda.moh.gov.vn/documents/10182/10030594/Van+ban+hop+nhat+Ngh%E1%BB%8B+dinh+quan+ly+TTBYT+01+2020.pdf/3a33c206-6d3b-4a99-a242-929df65789e7
+Nghị định số 03/2020/NĐ-CP Sửa đổi bổ sung điều 68 Nghị đinh 36/20161ND-CP ngày 15 tháng 5 năm 2016 của Chính phủ về quản lý TTBYT đã được sửa đổi bổ sung tại Nghị định số 169/20181ND-CP ngày 31 tháng 12 năm 2018 | https://vimda.moh.gov.vn/documents/10182/10030594/Nghidinhso032020/ac619899-3566-42e3-9f83-fdbeb615f490
+Thông tư số 08/2019/TT-BYT ngày 31/05/2019 Hướng dẫn tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng thuộc lĩnh vực y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Thongtu082019/5a13efc7-88a8-42bf-8cac-21894e2264a8
+Thông tư số 12 Bãi bỏ một số văn bản quy phạm pháp luật trong lĩnh vực y tế do Bộ trưởng Bộ Y tế ban hành, liên tịch ban hành. | https://vimda.moh.gov.vn/documents/10182/10030594/Thongtu122019BYT/ef7c6374-5e3c-41f7-b3b7-807213d569ae
+Nghị định của Chính phủ về Quản lý TTBYT: Văn bản hợp nhất Nghị định 36/2016/NĐ-CP và Nghị định 169/2018/NĐ-CP. | https://vimda.moh.gov.vn/documents/10182/10030594/Vanbanhopnhatnghidinh36vanghidinh169_23092019/af7f3f8f-7559-429f-b6c0-6ab5325cccbc
+Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính phủ: Sửa đổi, bổ sung một số điều của Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+169.2018.N%C4%90-CP+S%E1%BB%ADa+%C4%91%E1%BB%95i+N%C4%90+36.2016.pdf/0dedc5bd-d058-49ee-bb8e-0fac40c21727
+Nghị định số 155/2018/NĐ-CP của Chính phủ: Sửa đổi, bổ sung một số quy định liên quan đến điều kiện đầu tư kinh doanh thuộc phạm vi quản lý nhà nước của Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+155.2018.N%C4%90-CP+C%E1%BA%AFt+gi%E1%BA%A3m+%C4%91i%E1%BB%81u+ki%E1%BB%87n+kinh+doanh+trong+l%C4%A9nh+v%E1%BB%B1c+y+t%E1%BA%BF.pdf/ab5c0d82-a0f0-4233-adff-c9de092ccc9f
+Nghị định số 36/2016/NĐ-CP ngày 15/05/2016 của Chính phủ: Về quản lý trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+36.2016.N%C4%90-CP+Qu%E1%BA%A3n+l%C3%BD+TTBYT.pdf/e6f528d0-46bc-4a21-b98f-926713a13b01
+Thông tư số 14/2018/TT-BYT ngày 15/05/2018 của Bộ Y tế: Ban hành Danh mục trang thiết bị y tế được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam. | https://vimda.moh.gov.vn/documents/10182/10030594/Th%C3%B4ng+t%C6%B0+14.2018.TT-BYT+Danh+m%E1%BB%A5c+TTBYT+k%C3%A8m+m%C3%A3+HS.pdf/bb50d812-2396-4ce4-8a2f-00f22405f382
+Thông tư số 46/2017/TT-BYT ngày 15/12/2017 của Bộ Y tế: Quy định chi tiết thi hành một số điều của nghị định 36/2016/NĐ-CP ngày 15/05/2016 của Chính phủ về quản lý trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Th%C3%B4ng+t%C6%B0+46.2017.TT-BYT+Quy+%C4%91%E1%BB%8Bnh+1+s%E1%BB%91+%C4%91i%E1%BB%81u+N%C4%90+36.2016.pdf/42fcb16c-8b59-4e83-bd56-e454769a111b
+Thông tư 278/2016/TT-BTC ngày 14/11/2016 của Bộ Tài chính: Về việc quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí trong lĩnh vực y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Th%C3%B4ng+t%C6%B0+278.2016.TT-BTC+Ph%C3%AD+v%C3%A0+l%E1%BB%87+ph%C3%AD+trong+l%C4%A9nh+v%E1%BB%B1c+y+t%E1%BA%BF.pdf/20f2cd3e-e52e-483c-a1af-d06afbba52a5
+Thông tư 39/2016/TT-BYT ngày 28/10/2016 của Bộ Y tế: Quy định chi tiết về việc phân loại trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Th%C3%B4ng+t%C6%B0+39.2016.TT-BYT+Ph%C3%A2n+lo%E1%BA%A1i+TTBYT.pdf/2fc0ef05-7361-4925-8a36-1657a844ab6d
+Thông tư 09/2015/TT-BYT ngày 25/05/2015 của Bộ Y tế: Quy định về xác nhận nội dung quảng cáo đối với sản phẩm, hàng hóa, dịch vụ đặc biệt thuộc lĩnh vực quản lý của Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Th%C3%B4ng+t%C6%B0+09.2015.TT-BYT+Qu%E1%BA%A3ng+c%C3%A1o+trong+l%C4%A9nh+v%E1%BB%B1c+y+t%E1%BA%BF.pdf/81177268-a606-47d3-84c6-dfc238fb2816
+Văn bản chỉ đạo điều hành | https://vimda.moh.gov.vn/web/guest/van-ban-chi-ao-ieu-hanh
+Quyết định số 3618/QĐ-BYT ngày 23/11/2026 QUYẾT ĐỊNH Về việc ban hành hướng dẫn thẩm định hồ sơ pháp lý đối với hồ sơ đăng ký lưu hành thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/QD3618/231458bb-ba12-4c87-8163-d2008bc0a68e
+Quyết định số 3046/QĐ-BYT ngày 30/09/2026 Về việc chỉ định đơn vị thẩm định hồ sơ kỹ thuật chung về thiết bị y tế theo quy định của ASEAN. | https://vimda.moh.gov.vn/documents/10182/10030597/QD3046.CSDT/22bf4d88-e4a5-45f8-9095-0914bd4d9a54
+Công văn số 4438/BYT-HTTB ngày 16/6/2026 của Bộ Y tế gửi Sở Y tế các tỉnh, thành phố về việc tăng cường công tác kiểm tra, hậu kiểm thực hiện các thủ tục hành chính thuộc lĩnh vực thiết bị y tế. | https://vimda.moh.gov.vn/documents//10182/10030597/Cong+van+4438.pdf/6956dd53-775d-4911-a265-8d631523f638
+Quyết định số 3830/QĐ-BYT ngày 11 tháng 12 năm 2025. Quyết định về việc ban hành quy trình nội bộ, quy trình điện tử giải quyết thủ tục hành chính lĩnh vực thiết bị y tế thuộc thẩm quyền giải quyết của Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/0/QD3830.11.12.2025/6099e16d-ac4a-4c62-a0a0-311b645c75a3
+Các Quyết định thu hồi số lưu hành TBYT | https://vimda.moh.gov.vn/web/guest/quyet-dinh-thuhoi-dklh-ttbyt
+Các Quyết định cấp số lưu hành TBYT | https://vimda.moh.gov.vn/web/guest/quyet-dinh-dklh-ttbyt
+Các Quyết định cấp giấy chứng nhận đăng ký hoạt động kiểm định TTBYT | https://vimda.moh.gov.vn/web/guest/quyet-dinh-cap-phep-kiem-dinh-ttbyt
+Các Quy trình ISO cấp phép TBYT | https://vimda.moh.gov.vn/quy-trinh-iso-cap-phep-ttbyt
+Các Quy trình kiểm định an toàn và tính năng kỹ thuật của TTBYT | https://vimda.moh.gov.vn/quy-trinh-kiem-dinh-ttbyt
+Các Quyết định ban hành tiêu chuẩn định mức sử dụng TBYT của đơn vị thuộc Bộ Y tế | https://vimda.moh.gov.vn/web/guest/quyet-inh-tieu-chuan-inh-muc-su-dung-tbyt
+Quyết định số 2075/QĐ-BYT ngày 24/06/2025 của Bộ Y tế Quyết định về việc công bố thủ tục hành chính mới ban hành, bị bãi bỏ lĩnh vực thiết bị y tế quy định tại Nghị định số 148/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ thuộc phạm vi chức năng quản lý của Bộ Y tế | https://vimda.moh.gov.vn/documents/10182/10030597/Quyet-dinh-2075-cong-bo-sua-doi-tthc/49e3e34a-e00b-4213-b4fe-da8dc680bb1d
+Quyết định số 490/QĐ-BYT ngày 01/03/2024 của Bộ Y tế về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ CSDT đối với TBYT chẩn đoán in vitro | https://vimda.moh.gov.vn/documents/10182/10030597/490qdb_QD-huong-dan-ho-so-csdt-ivd.signed.pdf/267b7c09-ce3a-42c3-8568-88681673c9b1
+Quyết định số 166/QĐ-BYT ngày 22/01/2024 của Bộ Y tế về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ CSDT đối với TBYT không phải là TBYT in vitro | https://vimda.moh.gov.vn/documents/10182/10030597/166-bqdb-22.01.2024.signed.pdf/8aa3c2e9-b6bf-4dbb-8106-7f85091d4c47
+Quyết định số 04/QĐ-BYT ngày 02/01/2024 của Bộ Y tế về việc chỉ định đơn vị thẩm định hồ sơ kỹ thuật chung về TTBYT theo quy định của ASEAN (hồ sơ CSDT) | https://vimda.moh.gov.vn/documents/10182/10030597/04qdb.signed+02.01.2023-CSDT.pdf/e5fb8819-52ef-4d8a-a72e-cd56514d1ba9
+Văn bản số 4170/BYT-HTTB ngày 04/7/2023 của Bộ Y tế về việc kiểm định trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/VB4170-BYT-HTTB-2023.07.04/29236671-9083-4ab8-bc3f-129f899af506
+Các số lưu hành trang thiết bị y tế theo thông tư 13/2021/TT-BYT | https://vimda.moh.gov.vn/web/guest/cac-so-luu-hanh-ttbyt-theo-thong-tu-13
+Các công văn SPCĐ in vitro SARS-CoV-2 đã cấp | https://vimda.moh.gov.vn/web/guest/cong-van-sinh-pham
+Công văn số 2139/BYT-TB-CT ngày 27/4/2022 về việc bãi bỏ các văn bản có liên quan đến sinh phẩm/trang thiết bị y tế chẩn đoán in vitro xét nghiệm Sars-Cov-2 | https://vimda.moh.gov.vn/documents/10182/10030597/CV+2139+bai+bo+cac+van+ban+sinh+pham+TTBYT++chan+doan+invitro+xet+nghiem+sars-cov-2/6f56693a-b427-428b-81f5-03c4a2f63b3f
+Quyết định số 5652/QĐ-BYT ngày 10/12/2021 V/v công bố thủ tục hành chính lĩnh vực trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/0/Quy%E1%BA%BFt+%C4%91%E1%BB%8Bnh+s%E1%BB%91+5652+Q%C4%90+BYT+C%C3%B4ng+b%E1%BB%91+TTHC+l%C4%A9nh+v%E1%BB%B1c+TTBYT.pdf/05d8fc66-8a40-4e44-941d-41a80f49247a
+Quyết định số 2992/QĐ-BKHCN ngày 22/11/2021 V/v công bố Tiêu chuẩn quốc gia. | https://vimda.moh.gov.vn/documents/10182/0/QD+2992_QD-BKHCN+ngay+22.11.2021+ve+viec+ban+hanh+TCVN+PPE.pdf/088666c7-964c-4da7-8b12-82c1cbd3abaf
+Quyết định số 5275/QĐ-BYT ngày 12/11/2021 V/v hướng dẫn tạm thời về việc chuyển đổi các chai chứa khí Nitơ, Argon, Oxy công nghiệp, Không khí nén sang chứa khí Oxy y tế phòng, chống dịch COVID-19 | https://vimda.moh.gov.vn/documents/10182/0/Quyet+dinh+tam+thoi+ve+chuyen+doi+sang+chai+chua+khi+oxy+y+te_final.signed.pdf/31eb880b-1e0e-49a8-aba5-9e36094af4f3
+Công văn số 8715/BYT-TB-CT ngày 14/10/2021 V/v trang thiết bị chẩn đoán invitro xét nghiệm SAR-CoV-2. | https://vimda.moh.gov.vn/documents/10182/0/CV+BC+8715+thong+tin+test+SARSCOV2+14.10.21.pdf/5f0ab209-78ec-4953-8e12-11a93c66adea
+Quyết định số 4495/BYT-TB-CT ngày 20/09/2021 V/v công bố thủ tục hành chính mới ban hành lĩnh vực trang thiết bị y tế được quy định tại Thông tư số 13/2021/TT-BYT ngày 16 tháng 9 năm 2021 của Bộ trưởng Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/0/Q%C4%90+4495+cong+bo+TTHC+Thong+tu+13+20.9.21.pdf/e65c66d1-05f2-4a1f-a40f-8bb09932ed34
+Công văn số 7033/BYT-TB-CT ngày 25/08/2021 V/v rà soát năng lực và đôn đốc tăng cường sản xuất, cung ứng Oxy y tế phục vụ phòng, chống dịch COVID-19 | https://vimda.moh.gov.vn/documents/10182/0/CV+gui+cac+don+vi+san+xuat-cung+ung+bao+cao+nang+luc_25.8.2021.signed.pdf/e2ce85d9-92d4-4b9d-992b-fd0ec7cde60c
+Công văn số 6619/BYT-TB-CT ngày 13/08/2021 V/v đôn đốc công tác sản xuất, cung ứng trang thiết bị bảo hộ cá nhân - PPE và phối hợp cung cấp thông tin phòng chống dịch COVID-19. | https://vimda.moh.gov.vn/documents/10182/0/12.8.2021+CV+gui+dvi+DN%2C+SX+cung+ung+COVID-19+-+PPE.signed.pdf/e870564b-366e-4eae-9c54-25081e1a549b
+Công văn số 6547/BYT-TB-CT ngày 11/08/2021 V/v đảm bảo sản xuất, kinh doanh và rà soát công khai giá trang thiết bị y tế trong điều kiện phòng chống dịch COVID-19 | https://vimda.moh.gov.vn/documents/10182/0/Vu%CC%A3+TTB%26CTYT+6547_11.8.2021_Don+doc+DN+SX+NK+KD+TTBYT+cong+khai+gia.signed.pdf/99278ac6-5187-4776-9ff8-003e874d7258
+Tăng cường sản xuất, cung ứng và đầu tư, cải tạo mở rộng hệ thống Oxy khí y tế đáp ứng nhu cầu điều trị Covid-19. | https://vimda.moh.gov.vn/documents/10182/0/Ngmtuan_%C4%90a%CC%89m+ba%CC%89o+O2+y+te%CC%82%CC%81+phu%CC%A3c+vu%CC%A3+%C4%91ie%CC%82%CC%80u+tri%CC%A3+Covid-19+tre%CC%82n+ca%CC%89+nu%CC%9Bo%CC%9B%CC%81c_02.8.2021.pdf/f1d3c815-4b67-4756-a04b-525eda615b13
+Công văn số 6472/BYT-TB-CT ngày 09/08/2021 V/v thông báo danh sách các đơn vị sản xuất, cung ứng trang thiết bị bảo hộ cá nhân - PPE. | https://vimda.moh.gov.vn/documents/10182/0/Cong+van+6472+ngay+09.8.21.pdf/9dee1a15-9a6c-4c69-a7e1-9ff15fe23115
+Công văn số 6075/BYT-TB-CT ngày 28/7/2021 V/v thông báo danh sách các đơn vị sản xuất, cung ứng trang thiết bị bảo hộ cá nhân (PPE) | https://vimda.moh.gov.vn/documents/10182/0/C%C3%B4ng+v%C4%83n+6075+k%C3%A8m+ph%E1%BB%A5+l%E1%BB%A5c+28.07.2021.pdf/913d07dd-ff5e-4f4e-8fed-b7f29e04c11e
+Công văn số 5821/BYT-TB-CT ngày 20/7/2021 V/v rà soát, có phương án đảm bảo nguồn cung ứng và sử dụng Oxy y tế cho công tác phòng chống dịch bệnh Covid-19. | https://vimda.moh.gov.vn/documents/13510/0/BYT_CV+gui+cac+SYT+va+BV+truc+thuoc+Covid-19+chuan+bi+phuong+an+dam+bao+Oxy+_final.signed.pdf/d70bfe09-cd8b-4cf8-b136-465ea2dbc8e1
+Công văn số 5820/BYT-TB-CT ngày 20/7/2021 V/v đôn đốc tăng cường sản xuất, cung ứng Oxy y tế phục vụ phòng chống dịch Covid-19. | https://vimda.moh.gov.vn/documents/13510/0/20.7.2021+CV+gui+dvi+DN%2C+SX+cung+ung+Oxy.signed.pdf/783a5b34-54db-4034-a410-10c7947d5c34
+Công văn số 5753/BYT-MT ngày 19/7/2021 V/v xét nghiệm và tạo điều kiện thuận lợi cho người vận chuyển hàng hóa. | https://vimda.moh.gov.vn/documents/10182/0/FILE_20210719_095142_CV+BYT+tra+loi+Bo+GTVT+Bo+CT_HEMA+Edited_2021.7.19.9h15.signed.pdf/846f76b6-80ca-4f73-a38f-252d7ab548f0
+Công văn số 5776/BYT-TB-CT ngày 20/7/2021 V/v tăng cường đảm bảo công tác sản xuất, cung ứng PPE và phối hợp cung cấp thông tin phục vụ phòng chống dịch COVID-19. | https://vimda.moh.gov.vn/documents/10182/0/15.7.2021+CV+gui+dvi+DN%2C+SX+cung+ung+COVID-19+-+PPE.signed.pdf/2aa6e537-d76c-4968-af86-496c2b485d9a
+Công văn số 5650/BYT-TB-CT ngày 15/7/2021 V/v nhập khẩu sinh phẩm chẩn đoán/trang thiết bị y tế chẩn đoán invitro xét nghiệm kháng nguyên SAR-CoV-2 phục vụ phòng chống dịch Covid-19. | https://vimda.moh.gov.vn/documents/10182/0/CV+gui+Cty+huong+dan+viec+nhap+khau+test+khang+nguyen+SARS-Cov-2+12.7.21.signed.pdf/c4f44b18-50af-4ba0-89a1-b5a88b020e01
+Công văn số 5646/BYT-TB-CT ngày 15/7/2021 V/v cung cấp thông tin phục vụ phòng chống dịch COVID-19. | https://vimda.moh.gov.vn/documents/10182/0/CV+5646+BYT-TB-CT+15.7.21+Cung+c%E1%BA%A5p+th%C3%B4ng+tin+ph%E1%BB%A5c+v%E1%BB%A5+ph%C3%B2ng+ch%E1%BB%91ng+d%E1%BB%8Bch+COVID-19.rar/56311906-4d3c-49cd-bfc4-201e5bfc1426
+Công văn số 5486/BYT-TB-CT ngày 09/7/2021 V/v báo cáo chất lượng, hiệu quả sử dụng trang thiết bị y tế/sinh phẩm chẩn đoán in vitro xét nghiệm SARS-CoV-2 | https://vimda.moh.gov.vn/documents/10195/0/Cong+van+gui+co+so+dang+ky%2C+nhap+khau%2C+co+so+xet+nghiem+ve+viec+bao+cao+chat+luong+TTBYT+xet+nghiem+vi+rut+SARS-CoV-2+09.7.2021.signed.pdf/ab488d34-1e25-4b12-a2d2-198716348902
+Công văn số 5414/BYT-TB-CT V/v đăng ký, nhập khẩu sinh phẩm chẩn đoán/trang thiết bị y tế chẩn đoán invitro xét nghiệm vi rút SARS-CoV-2 phục vụ phòng chống dịch Covid-19. | https://vimda.moh.gov.vn/documents/10182/0/CV+s+a+1592+30.6.2021+ban+trinh.signed.pdf/ab23df8b-3f51-4e70-8508-005c2877c6cb
+Quyết định số 3336/QĐ-BYT V/v ban hành danh sách các đơn vị đánh giá chất lượng sinh phẩm chẩn đoán/trang thiết bị y tế chẩn đoán invitro xét nghiệm vi rút SARS-CoV-2. | https://vimda.moh.gov.vn/documents/10182/0/QD+ban+hanh+co+quan+kiem+tra+chat+luong+TTBYT+xet+nghiem+SARS-CoV-2+30.6.21.signed.pdf/aa6a84c9-19fc-4101-990a-8444ebe87e42
+Công văn số 2572/BYT-TB-CT ngày 08/4/2021 V/v bổ sung, hoàn thiện các hồ sơ đăng ký lưu hành trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/0/Cong+van+gui+Co+so+dang+ky+luu+hanh+TTBYT+san+xuat+trong+nuoc%2C+san+pham+khu+khuan+TTBYT+ngay+08.4.2021.pdf/a1e19846-50ac-4bc4-a0cc-01c14e2e1997
+Công văn số 2547/BYT-TB-CT ngày 07/4/2021 V/v rà soát, kiểm tra các cơ sở sản xuất, kinh doanh găng tay y tế, vật tư y tế phòng, chống dịch Covid-19 trên địa bàn | https://vimda.moh.gov.vn/documents/10182/0/CV+gui+SYT_Kiem+tra+don+vi+san+xuat+Gang+tay_07.4.2021.signed.pdf/71efec52-3fdc-4d3b-82d7-d406d86562fe
+Công văn số 1115/BYT-TB-CT ngày 24/02/2021 V/v bảo đảm cung ứng và cập nhật thông tin chính xác về giá vật tư, thiết bị y tế, sinh phẩm xét nghiệm có liên quan đến công tác phòng chống dịch Covid-19 | https://vimda.moh.gov.vn/documents/10182/0/CV+yeu+cau+DN+dam+bao+cung+ung+va+cap+nhat+gia+TBYT+PCD.signed.pdf/2caa81a6-acf0-46fb-a700-24b838dd12cc
+Công văn số 939/BYT-TB-CT ngày 09/02/2021 V/v hướng dẫn đăng ký lưu hành trang thiết bị y tế sản xuất trong nước và sản phẩm chỉ có 01 mục đích là khử khuẩn trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/Cong+van+gui+Co+so+DKLH+SXTN-KK.signed.pdf/dc50feb6-043e-4ca0-ba9c-d5bbc9589463
+Công văn số 724/BYT-TB-CT ngày 29/01/2021 V/v hướng dẫn, đôn đốc thực hiện đăng ký lưu hành trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/Cong+van+gui+Co+so++ang+ky+luu+hanh+29.01.2021.signed.pdf/23e081f1-23ed-4064-bde9-efa24630d83c
+Công văn số 207/BYT-KH-TC ngày 12/01/2021 V/v báo cáo việc phân phối, kinh doanh, mua bán, ký kết hợp đồng liên doanh, liên kết của Hệ thống chụp cắt lớp vi tính 128 lát cắt | https://vimda.moh.gov.vn/documents/10182/10030597/12Jan2021+Cong+van+207+gui+Doanh+nghiep+bao+cao+gia+cua+01+He+thong+CT128+lat.signed.pdf/2dfa8860-c5d2-4194-a8d4-7240344c2982
+Công văn số 7395/BYT-TB-CT ngày 31/12/2020 V/v hướng dẫn chuẩn bị và nộp hồ sơ đăng ký lưu hành trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/Cong+van+gui+Don+vi++dang+ky+luu+hanh+31.12.2020.signed.pdf/74a0b3bc-c8fc-433c-ba27-a379b5ca9934
+Công văn số 6355/BYT-TB-CT ngày 18/11/2020 V/v hướng thay đổi, bổ sung hồ sơ đăng ký Sinh phẩm chẩn đoán in vitro | https://vimda.moh.gov.vn/documents/10182/10030597/CV+huong+dan+CT+ve+cac+thay+doi%2C+bo+sung+thanh+phan+ho+so+cua+SPC%C4%90+in+vitro+da+dc+BYT+cap+so+luu+hanh.pdf/9f0815eb-ee2f-4ea4-bb0a-43fb7019a386
+Công văn số 5888/BYT-TB-CT ngày 29/10/2020 V/v hướng dẫn triển khai đấu thầu trang thiết bị y tế theo Thông tư số 14/2020/TT-BYT | https://vimda.moh.gov.vn/documents/10182/10030597/cvb-2020-5888-1.pdf/8288f409-903f-453a-ad56-73bed3db2b99
+Công văn số 5581/BYT-TB-CT ngày 14/10/2020 V/v thực hiện Công khai giá trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/CV+5581+v%E1%BB%81+vi%E1%BB%87c+th%E1%BB%B1c+hi%E1%BB%87n+c%C3%B4ng+khai+gi%C3%A1+TTBYT.pdf/47b3f0f8-4d29-475d-ba73-6d95383155b6
+Công văn số 5159/BYT-TB-CT ngày 28/09/2020 V/v Công khai giá Trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030597/2020+CV+gui+doanh+nghiep+de+nghi+phoi+hop+dk+tai+khoan+cong+khai+gia+-+Vu+TTB.signed.pdf/5ef56bac-5501-4e82-af48-92cc8f747d1e
+Công văn số 4428/BYT-PC ngày 20/08/2020 V/v cung cấp thông tin và đề xuất liên quan văn bản QPPL trong lĩnh vực y tế nhằm ứng phó và giảm thiểu tác động của dịch bệnh Covid 19 | https://vimda.moh.gov.vn/documents/10182/10030597/CV+4428+Cung+cap+thong+tin+Hoi+nghi+ho+tro+phap+ly.pdf/d60e96ae-db8d-4249-8703-5ab2f5965689
+Công văn số 4043/BYT-TB-CT ngày 29/07/2020 V/v danh sách các sinh phẩm/trang thiết bị y tế chẩn đoán in vitro xét nghiệm virút Corona (SARS-CoV-2) đã được cấp số đăng ký, cấp giấy phép nhập khẩu | https://vimda.moh.gov.vn/documents/10182/10030597/CV+4043-BYT-TB-CT.pdf/d6b5cb51-8e48-4e5b-bf5f-cf3033840126
+Công văn số 4026/BYT-TB-CT ngày 28/07/2020 V/v tăng cường thanh kiểm tra xử lý vi phạm trên địa bàn | https://vimda.moh.gov.vn/documents/10182/10030597/4026-BYT-TB-CT.pdf/7dc1b365-48e7-4c0d-9352-f133ebc566d0
+Công văn số 3990/BYT-TB-CT ngày 27/07/2020 V/v báo cáo năng lực, mặt hàng TTBYT trong nước đã sản xuất được | https://vimda.moh.gov.vn/documents/10182/10030597/3990-BYT-TB-CT.pdf/30ce000a-ab47-4fdb-b5ff-0b05f33eff1c
+Quyết định 2597/QĐ-BYT Quyết định về việc ban hành danh mục 01 trang thiết bị y tế chẩn đoán in vitro xác định kháng thể kháng vi rút Corona (SARS-CoV-2) được cấp số đăng ký | https://vimda.moh.gov.vn/documents/10182/10030597/2597_QD-BYT_22062020_1-signed.pdf/74c4396d-c872-4ee3-9eaf-2e99b4f4506b
+Quyết định 2524/QĐ-BYT Quyết định về việc ban hành danh mục 02 trang thiết bị y tế chẩn đoán in vitro xác định kháng thể kháng vi rút Corona (SARS-CoV-2) được cấp số đăng ký | https://vimda.moh.gov.vn/documents/10182/10030597/2524_QD-BYT_16062020_1-signed.pdf/80a657cf-b836-4bc7-bea2-b282c7808258
+Công văn 3453/BYT-TB-CT Về việc rà soát, kiểm tra các hồ sơ công bố, tiếp nhận công bố và phân loại TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/3453_BYT-TB-CT_24062020_signed_CV+gui+SYT+ra+soat+hoat+dong+cong+bo.pdf/0ceca4d3-2564-4424-bcc0-2149493f4cd3
+Quyết định 2316/QĐ-BYT Quyết định phân cấp thẩm quyền quyết định pshê duyệt tiêu chuẩn, định mức sử dụng máy móc, thiết bị chuyên dùng của các cơ quan, đơn vị thuộc phạm vi quản lý của Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/2316_QD-BYT_04062020_1-signed.pdf/11be7012-ce07-4a83-8780-8416b3e8f9d4
+Công văn 3013/BYT-TB-CT Về việc thực hiện cấp số đăng ký lưu hành đối với trang thiết bị y tế trong nước. | https://vimda.moh.gov.vn/documents/10182/10030597/3013_BYT-TB-CT_01062020_1-signed.pdf/d5627308-1de3-42ea-8828-40310b57b03c
+Công văn 2560/BYT-TB-CT Về việc danh sách các sinh phẩm/trang thiết bị y tế chẩn đoán in vitro xét nghiệm vi rút Corona (SARS-CoV-2) đã được cấp số đăng ký, cấp giấy phép nhập khẩu. | https://vimda.moh.gov.vn/documents/10182/10030597/2560_BYT-TB-CT_11052020.pdf/936b7b1a-d320-4985-9e0a-06ade75f97c3
+Công văn 2507/BYT-TB-CT Về việc triển khai Nghị quyết 60/NQ-CP về công khai danh sách, năng lực sản xuất của các doanh nghiệp và đảm bảo chất lượng khẩu trang y tế. | https://vimda.moh.gov.vn/documents/10182/0/CV+2507+BYT+TB+CT.pdf/b377b5e3-885e-41ce-bd24-fe6e0670c335
+Công văn 1951/BYT-PC Về việc cung cấp thông tin về các vướng mắc liên quan văn bản QPPL trong lĩnh vực y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/1951_BYT-PC_07042020_4-signed.pdf/ee8a4150-c550-4b57-94ea-affb72321ffa
+Quyết định 1772/QĐ-BYT Quyết định phân cấp thẩm quyền quyết định mua sắm và phê duyệt kế hoạch lựa chọn nhà thầu các gói thầu mua thuốc, hàng hóa, dịch vụ phục vụ hoạt động thường xuyên của các đơn vị hành chính, sự nghiệp thuộc Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/1587366795179597.pdf/a75c3407-f73e-44bd-b773-53c78a0e94b7
+Quyết định 1814/QĐ-BYT Quyết định phân cấp thẩm quyền quyết định mua sắm và phê duyệt kế hoạch lựa chọn nhà thầu cung cấp tài sản cố định của các đơn vị hành chính, sự nghiệp thuộc Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/Quyet+dinh+phan+cap+tai+san.pdf/1568bab5-7cf0-4d9e-8204-7a1c46005536
+Công văn 2063/BYT-TB-CT Về việc báo cáo năng lực và khả năng cung cấp khẩu trang y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+2063+ngay+13.4.2020.pdf/23c30cd7-fe35-4119-9b4d-2128324bf931
+Quyết định 1616/QĐ-BYT Về việc hướng dẫn tạm thời về kỹ thuật, phân loại và lựa chọn bộ trang phục phòng, chống dịch COVID 19. | https://vimda.moh.gov.vn/documents/10182/10030597/1616_QD-BYT_08042020_1-signed.pdf/18326e20-9c84-4b16-bd72-8be2699331c0
+Quyết định 1444/QĐ-BYT Về việc hướng dẫn tạm thời về lựa chọn và sử dụng khẩu trang trong phòng chống dịch COVID 19. | https://vimda.moh.gov.vn/documents/10182/10030597/1444_QD-BYT_29032020_1-signed.pdf/18fb80a0-7993-49b6-85fb-b5ffda50246f
+Công văn 1908/BYT-TB-CT Về việc hỗ trợ vận chuyển vật tư, thiết bị, hóa chất, sinh phẩm và thuộc phòng chống dịch | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1908+2020+h%E1%BB%97+tr%E1%BB%A3+v%E1%BA%ADn+chuy%E1%BB%83n+v%E1%BA%ADt+t%C6%B0+thi%E1%BA%BFt+b%E1%BB%8B+ph%C3%B2ng+ch%E1%BB%91ng+d%E1%BB%8Bch.pdf/46fab427-983e-4a4c-a1df-e85ae06b16f7
+Công văn 1658/BYT-TB-CT Về việc thực hiện ý kiến kết luận của TTCP tại Thông báo số 122/TB-VPCP | https://vimda.moh.gov.vn/documents/10182/10030597/1658_20200403094052.pdf/2e54ab68-c2e0-4b75-86f6-e98506979fb3
+Công văn 1657/BYT-TB-CT Về việc xuất khẩu khẩu trang y tế | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1657+gui+BTC+ve+cap+CFS.pdf/8ff6e2dd-5817-4125-89ea-088ff50d27d0
+Công văn 1417/BYT-TB-CT Về việc rà soát các đơn vị sản xuất khẩu trang y tế và bộ trang phục phòng chống dịch trên địa bàn | https://vimda.moh.gov.vn/documents/10182/10030597/1417_20200403094308.pdf/65865841-33b9-41a9-9524-d57159c36e08
+Công văn 1777/BYT-TB-CT Về việc cung cấp nguyên vật liệu để sản xuất khẩu trang y tế | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1777-2020+Cung+c%E1%BA%A5p+nguy%C3%AAn+li%E1%BB%87u+s%E1%BA%A3n+xu%E1%BA%A5t+kh%E1%BA%A9u+trang+y+t%E1%BA%BF.pdf/9839953c-3986-4c3b-9a63-bf9085d49cb5
+Quyết định số 1353/QĐ-BYT Về việc ban hành danh mục các đơn vị kiểm định/kiểm tra chất lượng sinh phẩm chẩn đoán/TTBYT chẩn đoán vi rút Corona (SARS-CoV-2) | https://vimda.moh.gov.vn/documents/10182/10030597/QD1353/122c4618-d91a-41f7-a007-ea98e2063488
+Công văn số 1592/BYT-TB-CT Về việc sản xuất, nhập khẩu trang thiết bị y tế/ sinh phẩm chẩn đoán invitro chẩn đoán virus Corona (SAR-Cov-2) | https://vimda.moh.gov.vn/documents/10182/10030597/Scan0010.pdf/9dccaf6a-9919-4a86-9727-6d5339db3da2
+Công văn số 1486/BYT-TB-CT Về việc cung cấp báo giá khẩu trang y tế, trang phục phòng, chống dịch | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1486+ngay+22.3.2020.pdf/858a382f-56f9-4a2d-942c-21ee0e559654
+Công văn số 1485/BYT-TB-CT Về việc sử dụng vật liệu thay thế lớp màng lọc trong khẩu trang y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1485+ngay+22.3.2020.pdf/571159c1-3e8c-44d2-84a6-09470bd7cd3e
+Công văn số 1352/BYT-TB-CT Về việc cung cấp báo giá khẩu trang y tế cho dự phòng Quốc Gia. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1352+BYT+TB+CT+ngay+18.03.2020.pdf/0a8828e0-2972-4ef4-9646-c69a36082d39
+Quyết định số 774/QĐ-BYT Về việc ban hành danh mục 02 sinh phẩm chẩn đoán invitro xét nghiệm virut Corona ( SARS-CoV-2) được cấp số đăng ký. | https://vimda.moh.gov.vn/documents/10182/10030597/QD+774_2020-03-04+19.06.17.pdf/04e014dc-e377-4074-8c3b-1b011f3980bf
+Công văn số 747/BYT-TB-CT Về việc kiểm tra hồ sơ công bố đối với sản phẩm, chế phẩm diệt khuẩn tay không dùng nước | https://vimda.moh.gov.vn/documents/10182/10030597/CV747/9b147ee6-df05-4b06-8402-6f564ec84dba
+Công văn số 647/BYT-TB-CT Về việc đảm bảo cung cấp đủ TTBYT cho phòng, chống dịch bệnh nCoV | https://vimda.moh.gov.vn/documents/10182/10030597/CV647/e4aa6878-3ea4-4940-9cff-c11c88e86d95
+Công văn số 108/XNK-CN Về việc đầu mối doanh nghiệp cung cấp nguyên liệu khẩu trang và một số TTBYT | https://vimda.moh.gov.vn/documents/10182/10030597/1581086317483676.pdf/8dd7dae3-7276-4ab0-8af7-0520ab54a3a7
+Quyết định số 155/QĐ-BTC Về việc ban hành danh mục các mặt hàng được miễn thuế nhập khẩu | https://vimda.moh.gov.vn/documents/10182/10030597/QD+155+BTC_07.02.2020.pdf/2e99dd2c-6fcf-4dba-8819-e51d1ddcbf2a
+Công văn số 797/VPCP-KGVX Về việc đảm bảo trang thiết bị, vật tư y tế cho phòng, chống dịch nCoV | https://vimda.moh.gov.vn/documents/10182/10030597/bn-2020-587.pdf/7d19505f-9867-44af-b7df-36c8aefe618f
+Công văn số 403 Về danh sách các công ty sản xuất khẩu trang y tế, trang phục phòng, chống dịch 2019-nCoV | https://vimda.moh.gov.vn/documents/10182/10030597/Congvan403_new/8aa97ca4-6271-4af7-bff0-269d5b28e3e7
+Công văn số 390 Về việc đảm bảo cung cấp đủ vật tư, trang thiết bị cho phòng, chống dịch bệnh nCoV | https://vimda.moh.gov.vn/documents/10182/10030597/CV-390-2020/4108d1e5-d747-462f-99ab-3d8d2dd1f4c5
+Công văn số 387 Về việc đảm bảo cung cấp đủ TTBYT cho phòng chống dịch bệnh nCoV | https://vimda.moh.gov.vn/documents/10182/10030597/CV-387-BYT-Hoatoc/b2a5b7bd-6afa-4cd3-b5a4-59e6a426410a
+Công văn số 82 Về việc triển khai nghị định 03/2020/NĐ-CP ngày 01/01/2020 của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/Congvanguidonvithongbaonghidinh032020/01783db0-b406-4a39-9ea6-0a4b7c830944
+Quyết định 5074 Về việc áp dụng Cơ chế một cửa quốc gia đối với 04 thủ tục hành chính thuộc lĩnh vực trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/10030594/Quyetdinh5074/2c7920c2-f73e-4beb-a182-cefe5fe0650a
+Công văn số 6840 - Về việc triển khai các thủ tục của Bộ Y tế trên cơ chế một cửa quốc gia. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+cua+TCHQ+vv+trien+khai+NSW+v%E1%BB%9Bi+linh+vuc+TTBYT.pdf/20329e45-4732-4d86-9f37-33262eeb3032
+Công văn 603 - Về việc triển khai thực hiện Cơ chế một cửa quốc gia đối với 04 thủ tục hành chính lĩnh vực TTBYT | https://vimda.moh.gov.vn/documents/10182/10030597/da_ky_CV++i+603.pdf/587212d9-c007-4ba1-ad97-5c4a88f36a12
+Công văn 7550 - Về việc triển khai DVCTT mức độ 4 đối với 03 TTHC về quảng cáo TTBYT | https://vimda.moh.gov.vn/documents/10182/10030597/Congvan7550/1a8a1f3f-7a3d-4716-a9ff-4aec06d29072
+Quyết định 5252 - Về việc triển khai dịch vụ công trực tuyến mức độ 4 đối với 3 thủ tục hành chính thuộc lĩnh vực TTBYT | https://vimda.moh.gov.vn/documents/10182/10030597/Quyetdinh525_XNQC+Boyte/65ea1d31-bf85-4790-b55c-26cc53fe6661
+Các quyết định cấp số đăng ký lưu hành sinh phẩm chẩn đoán invitro 2014-2019 | https://vimda.moh.gov.vn/web/guest/van-ban-tong-hop
+Công văn số 4658: V/v Hướng dẫn thủ tục Nhập khẩu TTBYT | https://vimda.moh.gov.vn/documents/10182/10030597/Congvanso4658_Nhapkhau/25e2ad26-1e91-4e70-a8b9-545f94eb4458
+Công văn số 3664: V/v thực hiện cấp đăng ký lưu hành đối với trang thiết bị y tế loại B, C, D | https://vimda.moh.gov.vn/documents/10182/0/Congvan3664-DKLH/4363d67d-3712-4332-aa1e-3e5ae5fefa55
+Nghị quyết số 131/NQ-CP ngày 16/12/2017 của Chính phủ: Nghị quyết phiên họp Chính phủ thường kỳ tháng 11 năm 2017. | https://vimda.moh.gov.vn/documents/10182/10030597/NQ+131-2017+c%E1%BB%A7a+Ch%C3%ADnh+ph%E1%BB%A7.pdf/f261db2f-b4ff-4f8f-bde1-bb48bd0db70f
+Quyết định số 745/QĐ-BYT ngày 28/02/2019 của Bộ Y tế: Về việc công bố thủ tục hành chính mới được ban hành/ được sửa đổi, bổ sung hoặc thay thế/ bị bãi bỏ lĩnh vực TTBYT thuộc phạm vi quản lý của Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/Q%C4%90+745-2019+C%C3%B4ng+b%E1%BB%91+TTHC+B%E1%BB%99+Y+t%E1%BA%BF.pdf/49679dd0-e91d-493c-a4b7-13d9e59e7ec6
+Quyết định số 73/QĐ-BYT ngày 08/01/2019 của Bộ Y tế: Về việc Phê duyệt kế hoạch triển khai nghị định số 169/2018/NĐ-CP ngày 31/12/2018. | https://vimda.moh.gov.vn/documents/10182/10030597/Q%C4%90+73-2019+Ph%C3%AA+duy%E1%BB%87t+k%E1%BA%BF+ho%E1%BA%A1ch+tri%E1%BB%83n+khai+N%C4%90+169.2019.pdf/a4c3287d-04d7-4805-b984-a28f271e0213
+Công văn số 14/BYT-TB-CT ngày 02/01/2019: Gửi Tổng cục Hải quan về việc triển khai Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính Phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+14-2019+g%E1%BB%ADi+HQ+v%E1%BB%81+vi%E1%BB%87c+tri%E1%BB%83n+khai+N%C4%90+169.2018.pdf/f475d523-f6d4-4674-8a6f-8f0a0816331c
+Công văn số 15/BYT-TB-CT ngày 02/01/2019: Gửi các doanh nghiệp về việc triển khai Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính Phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+15-2019+g%E1%BB%ADi+c%C3%A1c+DN+v%E1%BB%81+vi%E1%BB%87c+tri%E1%BB%83n+khai+N%C4%90+169.2018.pdf/d3e15a64-9dac-48cf-8585-89469ca031f7
+Quy trình Tiếp nhận, xử lý, thẩm định và xét duyệt hồ sơ cấp số đăng ký lưu hành trang thiết bị y tế: | https://vimda.moh.gov.vn/documents/10182/10030597/15.+Quy+trinh+ISO+cap+so+DKLH+TTBYT+theo+ND36.pdf/be106a00-cedb-481c-834f-664f2c59359b
+Quyết định số 7673/QĐ-BYT ngày 26/12/2018: Về việc công bố Hệ thống quản lý chất lượng phù hợp tiêu chuẩn quốc gia TCVN ISO 9001:2015 tại Cơ quản Bộ Y tế năm 2018. | https://vimda.moh.gov.vn/documents/10182/10030597/QD+7673+nam+2018.pdf/f39150ca-40dc-4298-af69-499224d0e651
+Quy trình Cấp giấy phép nhập khẩu Trang thiết bị y tế (Theo NĐ 36) | https://vimda.moh.gov.vn/documents/10182/10030597/07.+Quy+trinh+ISO+cap+giay+phep+nhap+khau+TTBYT+theo+ND36.pdf/4e8b1bf0-944d-4c2c-aa72-736e110dada9
+Công văn số 16/BYT-TB-CT ngày 02/01/2019: Gửi các Bộ ngành; UBND các tỉnh, thành phố; các đơn vị trực thuộc Bộ Y tế về việc triển khai Nghị định số 169/2018/NĐ-CP ngày 31/12/2018 của Chính Phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+16-2019+g%E1%BB%ADi+c%C3%A1c+B%E1%BB%99+ng%C3%A0nh+v%E1%BB%81+vi%E1%BB%87c+tri%E1%BB%83n+khai+N%C4%90+169.2018.pdf/15bed062-fffb-44cc-9e62-d1b736f01ae7
+Công văn số 5897/BYT-TB-CT ngày 04/10/2018: Gửi UBND các tỉnh, thành phố về việc tăng cường hậu kiểm, hướng dẫn đối với các cơ sở sản xuất, kinh doanh TTBYT trên địa bàn. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+5897-2018+g%E1%BB%ADi+UBND+t%C4%83ng+c%C6%B0%E1%BB%9Dng+h%E1%BA%ADu+ki%E1%BB%83m+SX+TTBYT.pdf/0d66c017-1f64-4dc5-ba07-0380aaebe032
+Công văn số 4196/BYT-TB-CT ngày 23/07/2018: Gửi các doanh nghiệp về việc thực hiện điều chỉnh hiệu lực của giấy phép nhập khẩu TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+4196-2018+g%E1%BB%ADi+DN+d%E1%BB%ABng+%C4%91i%E1%BB%81u+ch%E1%BB%89nh+hi%E1%BB%87u+l%E1%BB%B1c+GPNK.pdf/8efa5b36-4327-446d-a4ec-00a4d5e7304b
+Công văn số 3949 BYT-TB-CT ngày 11/07/2018: Gửi các đơn vị nhập khẩu TTBYT về việc khắc phục sự cố cấp giấy phép nhập khẩu TTBYT triển khai Cơ chế một cửa quốc gia. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+3949-2018+g%E1%BB%ADi+DN+kh%E1%BA%AFc+ph%E1%BB%A5c+s%E1%BB%B1+c%E1%BB%91+tr%C3%AAn+c%E1%BB%95ng+th%C3%B4ng+tin+1+c%E1%BB%ADa+QG.pdf/4a9e6622-1888-43f5-b15f-01a8303de749
+Công văn số 2493/BYT-TB-CT ngày 08/05/2018: Về việc góp ý dự thảo Nghị định sửa đổi một số quy định liên quan đến điều kiện đầu tư kinh doanh thuộc phạm vi quản lý nhà nước của Bộ Y tế. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+2493-2018+g%C3%B3p+%C3%BD+d%E1%BB%B1+th%E1%BA%A3o+N%C4%90+s%E1%BB%ADa+%C4%91%E1%BB%95i+%C4%90KKD+l%C4%A9nh+v%E1%BB%B1c+y+t%E1%BA%BF.pdf/d2a375a3-5cd8-425d-9b80-10c2bf4eeb99
+Công văn số 1879/BYT-TB-CT ngày 06/04/2018: Gửi các doanh nghiệp về việc báo cáo chuyên đề về trang thiết y tế nhập khẩu chẩn đoán in vitro. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1879-2018+b%C3%A1o+c%C3%A1o+chuy%C3%AAn+%C4%91%E1%BB%81+v%E1%BB%81+TTBYT+IVD+nh%E1%BA%ADp+kh%E1%BA%A9u.pdf/a67e05bd-f5a2-4934-a0e4-8d1559b82b49
+Công văn số 1567/BYT-TB-CT ngày 23/03/2018: Gửi các doanh nghiệp về việc thực hiện nhập khẩu đối với TTBYT loại B, C, D. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+1567-2018+th%E1%BB%B1c+hi%E1%BB%87n+nh%E1%BA%ADp+kh%E1%BA%A9u+TTBYT+lo%E1%BA%A1i+B%2CC%2CD.pdf/e1f0bd56-6ddc-42d4-b30d-2fadc750dd72
+Công văn số 7370/BYT-TB-CT ngày 25/12/2017: Gửi các Sở Y tế về việc thực hiện nội dung Nghị Quyết số 131/NQ-CP ngày 06/12/2017 của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+7370-2017+g%E1%BB%ADi+SYT+th%E1%BB%B1c+hi%E1%BB%87n+NQ+131+c%E1%BB%A7a+CP.pdf/7b063517-fb3f-4b68-abc9-e894caafa9cf
+Công văn số 7371/BYT-TB-CT ngày 25/12/2017: Gửi Tổng cục Hải quan về việc thực hiện nội dung Nghị Quyết số 131/NQ-CP ngày 06/12/2017 của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+7371-2017+g%E1%BB%ADi+HQ+th%E1%BB%B1c+hi%E1%BB%87n+NQ+131+c%E1%BB%A7a+CP.pdf/d229cb8c-ebea-4625-8acd-2074a1e0a558
+Công văn số 7165/BYT-TB-CT ngày 14/12/2017: Gửi các doanh nghiệp về việc thực hiện nội dung Nghị Quyết số 131/NQ-CP ngày 06/12/2017 của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+7165-2017+g%E1%BB%ADi+DN+th%E1%BB%B1c+hi%E1%BB%87n+NQ+131+c%E1%BB%A7a+CP.pdf/603def2c-28a5-4f5e-a7e3-829132d16674
+Công văn số 5278/BYT-TB-CT ngày 19/09/2017: Gửi các doanh nghiệp về việc thực hiện đăng ký lưu hành trang thiết bị y tế thuộc loại B, C, D theo nghị định số 36/2016/NĐ-CP của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+5278-2017+g%E1%BB%ADi+DN+th%E1%BB%B1c+hi%E1%BB%87n+N%C4%90+36.2016.pdf/8d8df02d-bd86-4337-9624-5f05c2452779
+Công văn số 553/BYT-TB-CT ngày 10/02/2017: Gửi các Sở Y tế về việc tập huấn triển khai dịch vụ công trực tuyến thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+553-2017+g%E1%BB%ADi+SYT+t%E1%BA%ADp+hu%E1%BA%A5n+tri%E1%BB%83n+khai+N%C4%90+36.2016.pdf/58033f9b-01a0-45c6-a9b9-66694a015db7
+Công văn số 9138/BYT-TB-CT ngày 29/12/2016: Gửi các Sở Y tế về việc triển khai ứng dụng CNTT thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+9138-2016+g%E1%BB%ADi+SYT+tri%E1%BB%83n+khai+DVC+th%E1%BB%B1c+hi%E1%BB%87n+N%C4%90+36.2016.pdf/aa3bcccf-b97e-42cc-b343-a46f7c0ea446
+Công văn số 9139/BYT-TB-CT ngày 27/12/2016: Gửi các doanh nghiệp về việc triển khai dịch vụ công trực tuyến thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+9139-2016+g%E1%BB%ADi+DN+tri%E1%BB%83n+khai+DVC+th%E1%BB%B1c+hi%E1%BB%87n+N%C4%90+36.2016.pdf/e3783df1-4384-448d-95e0-cdb956f5305a
+Công văn số 8423/BYT-TB-CT ngày 25/11/2016: Gửi các Sở Y tế về việc chuẩn bị điều kiện triển khai ứng dụng CNTT thực hiện Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/CV+8423-2016+g%E1%BB%ADi+SYT+tri%E1%BB%83n+khai+DVC+th%E1%BB%B1c+hi%E1%BB%87n+N%C4%90+36.2016.pdf/911cf66a-0d4c-4726-a23d-af51e42c777d
+Quyết định số 4554/QĐ-BYT ngày 22/08/2016 của Bộ Y tế: Về việc công bố thủ tục hành chính được ban hành tại Nghị định số 36/2016/NĐ-CP ngày 15/5/2016 của Chính phủ về quản lý TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030597/Q%C4%90+4554-2016+C%C3%B4ng+b%E1%BB%91+TTHC+th%E1%BB%B1c+hi%E1%BB%87n+N%C4%90+36.2016.pdf/52a5647f-dda9-471f-9268-3b312a6b83a0
+Thông báo | https://vimda.moh.gov.vn/web/guest/thong-bao
+Công văn số 9326/BYT-HTTB ngày 07/12/2026 về việc báo cáo tổng kết việc thi hành Nghị định số 98/2021/NĐ-CP ngày 08/11/2021 | https://vimda.moh.gov.vn/web/guest/bao-cao-tong-ket-thi-hanh-nghi-dinh98
+THÔNG TƯ Quy định đặc điểm kinh tế - kỹ thuật của thiết bị y tế thực hiện kê khai giá. | https://vimda.moh.gov.vn/documents/10182/10030600/04.12.2026-Du-thao-Thong-tu-KKG-TBYT-2026-Final/baa6e66b-8a37-4972-8857-a7d09d6debf2
+TỜ TRÌNH Về việc dự thảo Thông tư quy định đặc điểm kinh tế - kỹ thuật của thiết bị y tế thực hiện kê khai giá | https://vimda.moh.gov.vn/documents/10182/10030600/To-trinh-LDB-ban-hanh-TT-KKG4.12.2026/096d5604-79ef-46d4-a3de-b84d701c1833
+BÁO CÁO Về nguyên tắc, tiêu chí xây dựng đặc điểm kinh tế - kỹ thuật của thiết bị y tế thực hiện kê khai giá tại dự thảo Thông tư thay thế Thông tư số 29/2024/TT-BYT | https://vimda.moh.gov.vn/documents/10182/10030600/Bao-cao-thuyet-minh-danh-muc-TBYT-ke-khai-gia+CLSD.4.12.2026/2428cf51-e280-43fe-bbc0-6203cb977272
+Thông báo số 2454/TB-HTTB ngày 24/11/2026 Về việc mời tham gia lập Hồ sơ yêu cầu và đánh giá Hồ sơ đề xuất gói thầu XD01/2026 | https://vimda.moh.gov.vn/documents/10182/10030600/Thu-moi-LAP+HSYC_+GHS+X/ab259c1b-2bd1-4c6d-907f-cbba5edbbe90
+Thông báo số 2453/TB-HTTB ngày 24/11/2026 Về việc mời tham gia thẩm định Hồ sơ yêu cầu và Kết quả lựa chọn nhà thầu gói thầu XD01/2026 | https://vimda.moh.gov.vn/documents/10182/10030600/THU-MOI-THAM-NH+HSYC_GHS+X/e25d2e60-6e62-4e4c-884a-136b7e6c0427
+Thông tin kế hoạch lựa chọn nhà thầu | https://vimda.moh.gov.vn/documents/10182/10030600/Thong-tin-KHLCNT/d5b7d637-0415-4310-b139-8c08423a0f64
+Các Quyết định xử phạt vi phạm hành chính lĩnh vực thiết bị y tế | https://vimda.moh.gov.vn/web/guest/cac-quyet-dinh-xu-phat-vi-pham-hanh-chinh-linh-vuc-tbyt
+Thông báo số 1730/TB-HTTB ngày 21/9/2026 V/v Về việc mời tham gia lập Báo cáo kinh tế - kỹ thuật | https://vimda.moh.gov.vn/documents/10182/0/Thu-moi-1730-thamgiabaocaokythuat/53d12c11-26d8-464e-b751-4cc96e58c64a
+Thông báo số 1729/TB-HTTB ngày 21/9/2026 V/v Về việc mời tham gia lập Báo cáo kinh tế - kỹ thuật | https://vimda.moh.gov.vn/documents/10182/0/Thu-moi-1729-thamgiabaocaokythuat/e42b103b-5c92-4616-9f04-a4ddd10d3718
+Công văn số 1479/HTTB-VPB ngày 17/09/2026 V/v lấy ý kiến các đơn vị, chuyên gia về VBQPPL thuộc lĩnh vực hạ tầng và thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV1479.HTTB.VPB/c770b631-d01c-4c37-bbeb-63b818361371
+- Phụ lục I | https://vimda.moh.gov.vn/documents/10182/10030600/PL.I.1479.HTTB/1af70b04-6ad3-4e43-b9b7-1768c5e5dd1f
+- Phụ lục II | https://vimda.moh.gov.vn/documents/10182/10030600/PL.II.1479.HTTB/5319720a-b217-4acb-8956-b6ac9e98c315
+- Phụ lục III | https://vimda.moh.gov.vn/documents/10182/10030600/PL.III.1479.HTTB/69637237-46bc-4935-af0e-20d3eaf366d7
+- Phụ lục IV | https://vimda.moh.gov.vn/documents/10182/10030600/PL.IV.1479.HTTB/f6d4486b-2b57-40da-bd73-ad0745c9850b
+Đường link tham dự trực tuyến Hội nghị Đối thoại doanh nghiệp thiết bị y tế năm 2026 | https://us06web.zoom.us/j/87029335281?pwd=eibiQ0mviuD57I7aP2gkOVWsfpEdJK.1
+Công văn số 5003/BYT-HTTB ngày 06/07/2026 V/v xin ý kiến góp ý Hồ sơ xây dựng Đề án quản lý chuỗi cung ứng thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV5003.BYT.HTTB/0c429293-e734-4837-8c34-3688c349737d
+QUYẾT ĐỊNH Phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035” | https://vimda.moh.gov.vn/documents/10182/10030600/QD.pheduyetdean.5003/c54d6632-5bc7-4854-a70c-2d3f7014486b
+TỜ TRÌNH Về việc phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035” " | https://vimda.moh.gov.vn/documents/10182/10030600/Totrinh.dean.5003/1f4050bc-63e6-4f70-8761-37474075fb26
+ĐỀ ÁN QUẢN LÝ CHUỖI CUNG ỨNG THIẾT BỊ Y TẾ GIAI ĐOẠN 2026 – 2030, ĐỊNH HƯỚNG ĐẾN NĂM 2035" | https://vimda.moh.gov.vn/documents/10182/10030600/Du-thao-de-an-Chuoicungung6.7/ce8ed5a1-2e47-409c-9bdf-e82ada3e1a3b
+Công văn số 4552/BYT-HTTB ngày 19/06/2026 V/v xin kiến ý dự thảo Thông tư quy định về xác định mức độ rủi ro, biện pháp quản lý đối với sản phẩm, hàng hóa là thiết bị y tế và tạm ngưng hiệu lực về danh mục thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV4552.BYT.HTTB/07f97252-ee5c-4918-b3b0-fad9ada1c1ea
+THÔNG TƯ Quy định về xác định mức độ rủi ro, biện pháp quản lý đối với sản phẩm, hàng hóa là thiết bị y tế và tạm ngưng hiệu lực về danh mục thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thongtu.4552/e4306540-20df-4665-afe0-23cf8f4749d8
+TỜ TRÌNH Về việc ban hành Thông tư quy định về xác định mức độ rủi ro, biện pháp quản lý đối với sản phẩm, hàng hóa là thiết bị y tế và tạm ngưng hiệu lực về danh mục thiết bị y tế phải kiểm định an toàn và tính năng kỹ thuật thiết bị y tế " | https://vimda.moh.gov.vn/documents/10182/10030600/Totrinh.4552/3aae40b9-a582-4f9c-bf50-335410876c9e
+Công văn số 4474/BYT-HTTB của Bộ Y tế ngày 17/06/2026 V/v đề nghị góp ý Hồ sơ xây dựng Đề án quản lý chuỗi cung ứng thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/84707090/Cong_van_4474_17062026.pdf/713482aa-8687-46fa-bb4f-b82bf16a1743
+Dự thảo Đề án "Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026-2030, định hướng đến năm 2035" | https://vimda.moh.gov.vn/documents/10182/84707090/Du_thao_de_an_CV4474.pdf/c6c2287b-0cea-4f6b-86b5-e2d61b8e5179
+QUYẾT ĐỊNH Phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035”" | https://vimda.moh.gov.vn/documents/10182/10030600/Duthaoquyetdinh15.06.2026/6eb7602d-d855-489e-81ef-e663fabd5d4a
+TỜ TRÌNH Về việc phê duyệt Đề án “Quản lý chuỗi cung ứng thiết bị y tế giai đoạn 2026 - 2030, định hướng đến năm 2035” | https://vimda.moh.gov.vn/documents/10182/10030600/Duthaototrinh.15.06.2026/db844d21-f1d8-493e-914e-130b24ab9812
+Công văn số 994/HTTB-VPC ngày 17/06/2026 V/v chào giá dịch vụ tổ chức hội nghị. | https://vimda.moh.gov.vn/documents/10182/0/CV994.HTTB/5eb9b446-e37b-41d3-98c6-dd34387c9a5c
+Công văn số 742/HTTB-VPC ngày 18/05/2026 V/v chào giá dịch vụ tư vấn thẩm tra báo cáo kinh tế kỹ thuật. | https://vimda.moh.gov.vn/documents/10182/10030600/CV742/cf46330e-59ee-43be-b7d5-7a4d64d3f3a4
+Công văn số 720/HTTB-CLSD ngày 14/05/2026 V/v lưu ý cách đặt mật khẩu phức tạp để đăng nhập hệ thống VIMDA nhằm hạn chế nguy cơ lộ lọt tài khoản | https://vimda.moh.gov.vn/documents/10182/10030600/CV720/b1321227-6f9c-4c1a-a7c6-d4b25a9d0484
+Công văn số 623/HTTB-CLSD ngày 29/04/2026V/v thông báo rà soát, khắc phục lỗ hổng bảo mật hệ thống dịch vụ công trực tuyển Quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/0/CV623/0a9f63fd-34f5-40e3-9545-6ef2ff3b631f
+Công văn số 579/TB-HTTB ngày 22/04/2026 THÔNG BÁO Thực hiện nộp phí đúng quy định tại Thông tư số 64/2025/TT-BTC ngày 30/6/2025 của Bộ Tài chính về quy định mức thu, miễn một số khoản phí, lệ phí nhằm hỗ trợ cho doanh nghiệp, người dân. | https://vimda.moh.gov.vn/documents/10182/10030600/CV579.Phihs/fa362143-91a1-455b-809a-e1554fc5c1f6
+Công văn số 2833/BYT-HTTB Về việc đảm bảo nguồn cung thiết bị tế phục vụ công tác khám bệnh, chữa bệnh | https://vimda.moh.gov.vn/documents/10182/10030600/Cong-van-2833/906ebed8-b053-45b0-b9d6-7b99453ef8a0
+Công văn số 1956/BYT-HTTB V/v báo cáo tổng kết việc thi hành Nghị định số 98/2021/NĐ-CP | https://vimda.moh.gov.vn/documents/10182/10030600/CV1956-CS/15cc9c4e-c11a-46e2-ac49-3cd176704cd1
+Công văn số 333/HTTB-VPC ngày 17/03/2026 V/v thời hạn gửi hồ sơ năng lực để chọn đơn vị tư vấn đấu thầu | https://vimda.moh.gov.vn/documents/10182/10030600/CV333/4c9b2687-7c6b-4baf-825f-b46799f6c486
+Công văn số 313/HTTB-VPC ngày 13/03/2026 V/v mời gửi hồ sơ năng lực để chọn đơn vị tư vấn đấu thầu | https://vimda.moh.gov.vn/documents/10182/0/CV313.THUMOITHAU13032026/d9ddcf0e-7623-4771-9afb-36f43b67c4bf
+Công văn số 201/HTTB-VPC ngày 13/02/2026 V/v mời báo giá phần mềm phục vụ quản lý điều hành | https://vimda.moh.gov.vn/documents/10182/10030600/CV.201.Chaogia/192e9b4e-3c45-41a2-a785-77b98875dd7d
+KHẨN: Công văn số 1212/HTTB-ĐKKD ngày 16/10/2025 về việc xin ý kiến dự thảo Thông tư quy định việc phân cấp thực hiện một số nhiệm vụ, giải quyết một số TTHC trong lĩnh vực TBYT thuộc thẩm quyền của Bộ Y tế và quy định về mẫu văn bản, báo cáo thực hiện quản lý TBYT. | https://vimda.moh.gov.vn/documents/10182/74852257/CV+g%E1%BB%ADi+xin+%C3%BD+ki%E1%BA%BFn+c%C3%A1c+c%C6%A1+s%E1%BB%9F+d%E1%BB%B1+th%E1%BA%A3o+Th%C3%B4ng+t%C6%B0+ph%C3%A2n+c%E1%BA%A5p+v%C3%A0+c%C3%A1c+bi%E1%BB%83u+m%E1%BA%ABu+16.10.2025.pdf/347bd109-cc7f-4af7-abde-797b19c66463
+: | https://vimda.moh.gov.vn/documents/10182/74852257/CV+g%E1%BB%ADi+xin+%C3%BD+ki%E1%BA%BFn+c%C3%A1c+c%C6%A1+s%E1%BB%9F+d%E1%BB%B1+th%E1%BA%A3o+Th%C3%B4ng+t%C6%B0+ph%C3%A2n+c%E1%BA%A5p+v%C3%A0+c%C3%A1c+bi%E1%BB%83u+m%E1%BA%ABu+16.10.2025.pdf/347bd109-cc7f-4af7-abde-797b19c66463
+Mau van ban kem theo Thông tư phân cấp XYK | https://vimda.moh.gov.vn/documents/10182/74852257/16.10.2025+Mau+van+ban+kem+theo+Th%C3%B4ng+t%C6%B0+ph%C3%A2n+c%E1%BA%A5p+XYK.docx/7de9fc7c-88ba-403b-b44d-cf04f079fef2
+Du thao Thong tu phan cấp lĩnh vực TBYT XYK | https://vimda.moh.gov.vn/documents/10182/74852257/16.10.2025+Du+thao+Thong+tu+phan+c%E1%BA%A5p+l%C4%A9nh+v%E1%BB%B1c+TBYT+XYK.doc/9fe4f4e6-f4d8-453f-8b2c-22304739b5c6
+Công văn số 984/HTTB-ĐKKD ngày 09/09/2025 V/v danh mục tên thiết bị y tế loại C, D đã cấp số lưu hành | https://vimda.moh.gov.vn/documents/10182/10030600/CV984.TBYTdacapdklh/3f7e3c44-37d9-4c5c-a816-594af971ab6f
+Công văn số 992/TB-HTTB ngày 09/09/2025 Thông báo về việc mời tham gia lập Báo cáo kinh tế - kỹ thuật | https://vimda.moh.gov.vn/documents/10182/10030600/Thu-moi-992/ab91e0ee-a0c3-492a-acd7-b633e1517f83?version=1.1
+Công văn số 991/TB-HTTB ngày 09/09/2025 Thông báo về việc mời tham gia thẩm tra Báo cáo kinh tế - kỹ thuật | https://vimda.moh.gov.vn/documents/10182/10030600/Thu-moi-991/a9842725-5e01-4193-80c6-4dc192b641d5?version=1.0
+Công văn số 886/HTTB-ĐKKD ngày 19/08/2025 V/v mời gửi báo giá dịch vụ tư vấn lập E-HSMT, đánh giá E-HSDT; Tư vấn thẩm định E-HSMT, thẩm định KQLCNT | https://vimda.moh.gov.vn/documents/10182/10030600/CV886-Taphuan-phan-loai-tbyt-HN-H/ed64b436-c018-4d31-a8a9-698d311265a8
+Công văn số 5469/BYT-HTTB ngày 18/08/2025 V/v Hướng dẫn doanh nghiệp thực hiện khi thay đổi địa giới hành chính | https://vimda.moh.gov.vn/documents/10182/10030600/CV.BYT-Huong-dan-DN-cap-nhat-dia-gioi-hanh-chinh/e2165939-a858-405c-b9b1-3b7bdfe0c343
+Công văn số 863/HTTB-ĐKKD ngày 13/08/2025 V/v mời gửi báo giá dịch vụ cho thuê hội trường, tổ chức Hội Nghị tập huấn phân loại thiết bị y tế tại thành phố Huế và thành phố Hà Nội | https://vimda.moh.gov.vn/documents/10182/10030600/cong-van-bao-gia/924fbf05-a83a-42a8-a301-edf39e388798
+Giấy mời số 539/GM-BYT ngày 29/7/2025 GIẤY MỜI tham gia Hội nghị Đối thoại doanh nghiệp thiết bị y tế năm 2025 | https://vimda.moh.gov.vn/documents/10182/10030600/GM_539/8efda2ef-9f61-4080-bb15-0a3455b2d86e
+Công văn số 4755/BYT-HTTB ngày 21/07/2025 V/v xin ý kiến góp ý Dự thảo Thông tư ban hành danh mục mua sắm tập trung cấp quốc gia đối với thiết bị y tế, vật tư xét nghiệm | https://vimda.moh.gov.vn/documents/10182/10030600/Xin-y-kien-du-thao-thong-tu-ban-hanh-danh-muc-mua-sam/2a829c5f-fabe-4c0f-97c5-040792a6a75a
+TỜ TRÌNH Dự thảo Thông tư ban hành danh mục mua sắm tập trung cấp quốc gia đối với thiết bị y tế, vật tư xét nghiệm | https://vimda.moh.gov.vn/documents/10182/10030600/Du-thao-thong-tu-ban-hanh-danh-muc-mua-sam/5294010f-5058-4a56-b57a-2231b9f9623b
+THÔNG TƯ Ban hành danh mục mua sắm tập trung cấp quốc gia đối với thiết bị y tế, vật tư xét nghiệm | https://vimda.moh.gov.vn/documents/10182/10030600/Du-thao-thong-tu-mua-sam/199e39ab-2e24-43e7-b9d1-6cb74eeb28ef
+Công văn số 676/TB-HTTB ngày 10/7/2025 Thông báo V/v kê khai giá thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thong-bao-676/6019cf3a-b846-4c7a-b1f1-53293550bee7
+Công văn số 638/TB-HTTB ngày 31/12/2024 Thông báo Danh sách doanh nghiệp thực hiện kê khai giá thiết bị y tế tại Bộ Y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thong-bao-638/8dffa0e5-c3f7-4838-904a-02236a927d09
+Công văn số 645/TB-HTTB ngày 02/7/2025 Thông báo V/v thay đổi mức thu phí các khoản phí lĩnh vực thiết bj y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thong-bao-thay-doi-muc-phi-2025/c0567596-7e1a-4685-b6f0-95aeef471e30
+Công văn số 3776/BYT-HTTB ngày 16/6/2025 V/v chuẩn bị tổ chức Hội nghị đối thoại Doanh nghiệp thiết bị y tế năm 2025 (lần 2) | https://vimda.moh.gov.vn/documents/10182/10030600/CV-gui-dn-tbyt2025%28lan2%29/311471eb-6b35-484e-b5b1-dcdbc396faf3
+Công văn số 387/TB-HTTB ngày 21/05/2025 V/v Thay đổi địa chỉ trụ sở làm việc Cục Hạ tầng và Thiết bị y tế, Bộ Y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thong-bao-doi-dia-chi-Cuc-HT/50bd7b5b-4f07-42c2-bff5-ffebcc0d2ccf
+Công văn số 32/TB-HTTB ngày 13/03/2025 V/v Thay đổi tên tài khoản thu phí thẩm định cấp giấy phép lưu hành, nhập khẩu, công bố thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thongbao-thay-doi-tk-thu-phi/08a67564-0b3e-43bd-8411-f0c5c67fb615
+Công văn số 267/BYT-HTTB ngày 14/01/2025 V/v triển khai Nghị định số 04/2025/NĐ-CP ngày 01/01/2025 của Chính phủ. | https://vimda.moh.gov.vn/documents/10182/10030600/CV267/c027f29b-5072-4a0c-a685-ab00c01ed4c3
+Công văn số 638/TB-HTTB ngày 31/12/2024 Thông báo danh sách doanh nghiệp thực hiện kê khai giá thiết bị y tế tại Bộ Y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV638KKG/4f89fa2e-77d9-4b61-becc-3f40b80ffbbf
+Công văn số 7910/BYT-HTTB ngày 21 /12/2024 V/v góp ý dự thảo nghị định sửa đổi, bổ sung nghị định số 98/2021/NĐ-CP. | https://vimda.moh.gov.vn/documents/10182/10030600/CV7910.HTTB/da2417c3-66be-4090-bec5-f2d744318ac0
+Kèm công văn dự thảo Nghị định | https://vimda.moh.gov.vn/documents/10182/10030600/3.Du-thao-nghi-dinh-sua-doi-bo-sung-nghi-dinh-98-2024/d0362296-2e51-45a0-bd51-f4513d2c2a6d
+Công văn số 7614/BYT-HTTB ngày 09/12/2024 V/v đảm bảo nguồn cung thiết bị y tế đối với các giấy phép nhập khẩu hết hạn vào ngày 31/12/2024 | https://vimda.moh.gov.vn/documents/10182/10030600/7614-CVB/c737f912-655c-4901-b441-2dbbc0633ff7
+Công văn số 519/HTTB-ĐKKD ngày 19/11/2024 V/v cung cấp thông tin TBYT đã được cấp giấy phép Nhập khẩu hết hạn vào ngày 31/12/2024 | https://vimda.moh.gov.vn/documents/10182/10030600/CV519/5bc5f933-08fc-4538-897f-5ae71d25c779
+Công văn số 506/HTTB-VPC ngày 13/11/2024 Thư mời tham gia thực hiện tư vấn thẩm định E-HSMT và thẩm định kết quả lựa chọn nhà thầu gói thầu "Thuê đơn vị quản lý, vận hành, duy trì hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/TM506/ab813866-60e9-436e-a4f7-88b0ba678e75
+Công văn số 507/HTTB-VPC ngày 13/11/2024 Thư mời tham gia thực hiện tư vấn thẩm định E-HSMT và đánh giá E-HSDT gói thầu "Thuê đơn vị quản lý, vận hành, duy trì hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/TM507/d86626c4-7fdd-4daf-82f9-761923eedc33
+Công văn số 486/BYT-HTTB ngày 05/11/2024 V/v danh mục tên thiết bị y tế loại C, D đã cấp số lưu hành | https://vimda.moh.gov.vn/documents/10182/10030600/CV486/70df1287-49e1-4c95-96f3-3ee23e43ccb4
+Công văn số 459/HTTB-CLSD ngày 22/10/2024 V/v mời báo giá dịch vụ quản trị vận hành hệ thống dịch vụ công trực tuyến về quản lý thiết bị y tế (IMDA) | https://vimda.moh.gov.vn/documents/10182/10030600/CV459HTTB.CLSD/c2f128fb-b01e-422a-a885-b68217d93402
+Công văn số 6067/BYT-HTTB ngày 04/10/2024 V/v khảo sát thực trạng và thăm dò ý kiến về các chính sách dự kiến của Dự thảo Luật Thiết bị y | https://vimda.moh.gov.vn/documents/10182/10030600/CV6067/bdd6d5d5-88eb-412b-8abe-c9581715b752
+Công văn số 6066/BYT-HTTB ngày 04/10/2024 V/v khảo sát thực trạng và thăm dò ý kiến về các chính sách dự kiến của Dự thảo Luật Thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV6066/4180b821-7d75-44d9-8623-728b3062f84c
+Công văn số 6065/BYT-HTTB ngày 04/10/2024 V/v khảo sát thực trạng và thăm dò ý kiến về các chính sách dự kiến của Dự thảo Luật Thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV6065/a67a0ef3-21b1-4ea7-9dbb-6f9d91bec6c9
+Công văn số 6032/HTTB-ĐKKD ngày 04/10/2024 V/v thực hiện phân loại, công bố tiêu chuẩn áp dụng đối với thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV6032/778c0c5e-af03-497c-ac81-50b94951a3f3
+Công văn số 6031/BYT-HTTB ngày 04/10/2024 V/v thực hiện phân loại, công bố tiêu chuẩn áp dụng đối với thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV6031/6c53ed47-f4db-40d5-9b7b-2d2802bf08a9
+Công văn số 365/HTTB-ĐKKD ngày 12/09/2024 V/v xử lý hồ sơ nhập khẩu thiết bị y tế nộp trước ngày 01/01/2022 | https://vimda.moh.gov.vn/documents/10182/10030600/CV-xu-ly-ho-so-NK-truoc112022/017c3b2d-a8ae-4d70-9763-936be88744f6
+Công văn số 342/HTTB-ĐKKD ngày 30/08/2024 V/v thay đổi tên miền hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV-thong-bao-chuyen-doi-ten-mien-28082024/0c070b37-b63a-4d3f-bf88-16617836fac8
+Dự thảo Thông tư Quy định về Kê khai giá thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Du-thao-thong-tu-KKG-2024/2b85a07a-aad7-4271-a263-ca00a4856765
+Giấy mời số 333/GM-HTTB ngày 21/08/2024 V/v Tham dự họp về giải quyết hồ sơ nhập khẩu thiết bị y tế đã nộp trước 01 tháng 01 năm 2022 | https://vimda.moh.gov.vn/documents/10182/10030600/GM_Hop-truc-tiep-21082024/e12876dc-558a-425f-a573-866b4fe4c8ce
+Giấy mời số 332/GM-HTTB ngày 21/08/2024 V/v Tham dự họp về giải quyết hồ sơ nhập khẩu thiết bị y tế đã nộp trước 01 tháng 01 năm 2022 | https://vimda.moh.gov.vn/documents/10182/10030600/GM_Hop-truc-tuyen-21082024/1d9890b8-7ac2-4070-88cb-2c75ac4cf283
+Công văn số 317/HTTB-ĐKKD ngày 16/08/2024 V/v cập nhật tài liệu trên Hệ thống dịch vụ công trực tuyến quản lý thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV317_TB/1669d512-f8c8-4ff4-ba67-9f1170b4c56d
+Quyết định số 2302/QĐ-BYT ngày 05/08/2024 v/v ban hành hướng dẫn thẩm định hồ sơ pháp lý đối với hồ sơ đăng ký lưu hành thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Q%C4%902302/06820ffc-6f1b-4441-b5ac-a0dc837480e1
+Công văn số 224/HTTB-ĐKKD ngày 24/11/2023 v/v góp ý dự thảo Quyết định về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ kỹ thuật chung về TTBYT theo quy định ASEAN (hồ sơ CSDT) đối với TTBYT chẩn đoán in vitro | https://vimda.moh.gov.vn/documents/10182/49189400/Cong+van+xin+gop+y+tieu+chi+nguyen+tac+danh+gia+ho+so+CSDT+-IVD+ngay+24.11.2023.signed.pdf/66aaaabb-9ead-4a9c-a782-2c3b4047df64
+Dự thảo Quyết định | https://vimda.moh.gov.vn/documents/10182/49189400/Du+thao+Quyet+dinh+huong+dan+danh+gia+ho+so+CSDT+23.11.2023.docx/655823d5-c1ad-406e-8c5b-b4b0b046de92
+Công văn số 200/HTTB-ĐKKD ngày 16/11/2023 v/v góp ý dự thảo Quyết định về việc ban hành tiêu chí, nguyên tắc đánh giá Hồ sơ kỹ thuật chung về TTBYT theo quy định ASEAN (hồ sơ CSDT) | https://vimda.moh.gov.vn/documents/10182/49189621/Cong+van+xin+gop+y+tieu+chi+nguyen+tac+danh+gia+CSDT+ngay+16.11.2023.signed.pdf/2968bc5c-d6b5-466e-9c58-e3d5c6e6ac37
+Dự thảo Quyết định | https://vimda.moh.gov.vn/documents/10182/49189621/Du+thao+Quyet+dinh+huong+dan+danh+gia+ho+so+CSDT+16.11.2023.docx/708bb213-beb3-4819-b790-51f81d925651
+Công văn số 442/TB-HTTB ngày 27/09/2023 của Bộ Y tế (Cục Cơ sở Hạ tầng và Thiết bị Y tế) V/v thay đổi tài khoản thu phí thẩm định cấp giấy phép lưu hành, nhập khẩu, xuất khẩu, công bố trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/Thong-bao-thay-doi-tai-khoan-thu-phi/dceb28f8-947c-498c-b241-3ac19f39c1df
+Công văn số 5440/BYT-HTTB ngày 28/08/2023 của Bộ Y tế v/v lấy ý kiến góp ý dự thảo Quyết định ban hành 03 Quy trình kiểm định an toàn và tính năng kỹ thuật đối với trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/CV+5440+gui+lay+y+kien+cac+don+vi_28.8.2023.signed.pdf/c7352581-3fee-4a24-acfb-077a5bc57ddb
+Công văn số 3764/BYT-HTTB ngày 19/06/2023 của Bộ Y tế v/v xin ý kiến góp ý Dự thảo Thông tư ban hành Danh mục trang thiết bị y tế được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam | https://vimda.moh.gov.vn/documents/10182/10030600/CV+3764-2023-Cong+van+lay+y+kien+du+thao+Thong+tu+ma+HS.pdf/ee2e8504-267f-44a4-b1bd-1501f85cedcb
+Dự thảo Thông tư ban hành Danh mục trang thiết bị y tế được xác định mã số hàng hóa theo Danh mục hàng hóa xuất khẩu, nhập khẩu Việt Nam | https://vimda.moh.gov.vn/documents/10182/10030600/CV+3764-2023-Du+thao+Thong+tu+ma+HS+ve+TTBYT.pdf/a3a1119f-a1be-4a6e-b4e3-04c87c6a467f
+Quyết định số 1345/QĐ-BYT ngày 13/03/2023 v/v ban hành hướng dẫn thẩm định, hậu kiểm hồ sơ kỹ thuật, lâm sàng trong hồ sơ đăng ký lưu hành trang thiết bị y tế không phải trang thiết bị y tế chẩn đoán in vitro (trang thiết bị y tế chung) | https://vimda.moh.gov.vn/documents/10182/10030600/1345.signed+%28HD+tham-dinh-ho-so-ky-thuat-lam-sang+non+IVD%29.pdf/b7c34f2b-2702-4901-a0f0-e135d8ccc112
+Công văn số 947/BYT-PC ngày 27/02/2023 của Bộ Y tế v/v cung cấp thông tin phục vụ hoạt động hỗ trợ pháp lý doanh nghiệp | https://vimda.moh.gov.vn/documents/10182/10030600/CV+947-BYT-PC-27.02.2023/5fa45877-5e72-4566-bbb6-5504b82cc97d
+Công văn số 838/BYT-TB-CT ngày 22/02/2023 của Bộ Y tế v/v lấy ý kiến dự thảo Thông tư sửa đổi, bổ sung Thông tư số 19/2021/TT-BYT | https://vimda.moh.gov.vn/documents/10182/10030600/CV+838-BYT-TB-CT+lay+y+kien+du+thao+sua+doi+TT19/f91b9069-815c-4441-93ae-a1c53051aace
+Quyết định số 3435/QĐ-BYT ngày 21/12/2022 v/v ban hành hướng dẫn thẩm định, hậu kiểm hồ sơ kỹ thuật, lâm sàng trong hồ sơ đăng ký lưu hành trang thiết bị y tế chẩn đoán in vitro | https://vimda.moh.gov.vn/documents/10182/10030600/Q%C4%90+3435.signed+%2821.12.2022%29-Huong-dan-tham-dinh-ho-so-ky-thuat-lam-sang+IVD.pdf/da862832-203b-44d8-85ef-2b81c406b81f
+Quyết định số 3007/QĐ-BYT ngày 03/11/2022 v/v ban hành hướng dẫn thẩm định, hậu kiểm hồ sơ pháp lý trong hồ sơ đăng ký lưu hành trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/3007.signed+%28QD-Huong-dan-tham-dinh-ho-so-phap-ly%29.pdf/ff369466-b8d6-453f-9001-d40e1906e31f
+Dự thảo Nghị định sửa đổi, bổ sung Nghị định 98/2021/NĐ-CP | https://vimda.moh.gov.vn/documents/10182/10030600/Du+thao+Nghi+dinh+sua+doi+Nghi+dinh+98/e9fe9eb2-f644-4b36-9f83-b90a60b2e980
+Dự thảo Thông tư sửa đổi, bổ sung Thông tư 19/2021/TT-BYT | https://vimda.moh.gov.vn/documents/10182/10030600/Du+thao+thong+tu+sua+doi+Thong+tu+19/5cb9da0b-f51a-4232-90cb-4b6e8091e946
+Công văn số 7183/BYT-TB-CT ngày 13/12/2022 của Bộ Y tế v/v mời doanh nghiệp thẩm định giá | https://vimda.moh.gov.vn/documents/10182/10030600/CV+7183+moi+doanh+nghiep+tham+dinh+gia+2022.12.13/156c384d-30de-40f1-8f0c-e668c112ec80
+Công văn số 6698/BYT-TB-CT ngày 21/11/2022 của Bộ Y tế v/v lấy ý kiến dự thảo Nghị định sửa đổi, bổ sung Nghị định số 98/2021/NĐ_CP | https://vimda.moh.gov.vn/documents/10182/10030600/CV6698_21112022/edc4d63b-565c-419e-9d34-55fdaf2dd11e
+Công văn số 4398/BYT-PCngày 16/8/2022 của Bộ Y tế về việc cung cấp thông tin phục vụ hoạt động hỗ trợ pháp lý doanh nghiệp | https://vimda.moh.gov.vn/documents/10182/10030600/de+nghi+cung+cap+thong+tin+ve+vuong+mac+lien+quan+den+ho+tro+phap+ly+dn+2022.signed/fce1d20d-a50e-4d60-adda-ae25eb749272
+Giấy mời số 203/GM-BYT Tham dự Hội nghị trực tuyến hướng dẫn thực hiện quy định về kê khai, công khai giá trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/0/GM+hoi+thao+huong+dan+ke+khai+gia+SYT%2C+DN+-+Final.signed.pdf/c91d6015-0ee0-42b2-a162-13084556466b
+Hướng dẫn tham dự Hội nghị trực tuyến ngày 29/03/2022 | https://vimda.moh.gov.vn/documents/10182/0/H%C6%B0%E1%BB%9Bng+d%E1%BA%ABn+tham+d%E1%BB%B1+H%E1%BB%99i+ngh%E1%BB%8B+29.3.2022.docx/5618152a-6dda-4c64-ad2f-3d76ee2a3fc9
+Công văn số 913/BYT-TB-CT V/v đảm bảo cung cấp trang thiết bị y tế phục vụ phòng, chống dịch COVID-19 | https://vimda.moh.gov.vn/documents/10182/0/C%C3%B4ng+v%C4%83n+%C4%91%E1%BA%A3m+b%E1%BA%A3o+cung+c%E1%BA%A5p+TTBYT+ph%C3%B2ng+ch%E1%BB%91ng+d%E1%BB%8Bch+COVID-1925.02.2022
+Công văn số 10725/BYT-TB-CT V/v lấy ý kiến dự thảo Thông tư quy định chi tiết thi hành và biện pháp thực hiện Nghị định số 98/2021/NĐ-CP | https://vimda.moh.gov.vn/documents/10182/0/CV+gui+lay+y+kien+du+thao+Thong+tu+quy+dinh+1+so+dieu+ND98.rar/cf940336-172b-42b8-9689-ab12bc300ce0
+Công văn số 8540/BYT-TB-CT V/v lấy ý kiến dự thảo Thông tư quy định mẫu văn bản báo cáo liên quan đến quản lý TTBYT | https://vimda.moh.gov.vn/documents/10182/0/C%C3%B4ng+v%C4%83n+l%E1%BA%A5y+%C3%BD+ki%E1%BA%BFn+d%E1%BB%B1+th%E1%BA%A3o+Th%C3%B4ng+t%C6%B0+quy+%C4%91%E1%BB%8Bnh+m%E1%BA%ABu+v%C4%83n+b%E1%BA%A3n+b%C3%A1o+c%C3%A1o+li%C3%AAn+quan+%C4%91%E1%BA%BFn+qu%E1%BA%A3n+l%C3%BD+TTBYT.rar/98bcf21f-30bc-4f8a-a869-0c6cc4c8a1a5
+Công văn số 8506/BYT-TB-CT V/v triển khai phần mềm kết nối 5 TTHC lĩnh vực trang thiết bị y tế với Cổng thông tin một cửa quốc gia trên hệ thống DMEC | https://vimda.moh.gov.vn/documents/10182/10030600/CV+gui+Doanh+nghiep_Tam+ngung+he+thong+DMEC_ngay+08.10.2021.signed.pdf/3c5a9405-6e8d-4966-aa07-cb47ea1b5b6f
+Công văn số 4882/BYT-TB-CT V/v nghiên cứu, chuẩn bị triển khai áp dụng Hồ sơ kỹ thuật chung ASEAN. | https://vimda.moh.gov.vn/documents/10182/0/Cong+van+thong+bao+CSDT+6.21.signed.pdf/2ad09add-ba71-4eab-83fc-b780a7efa240
+Công văn số 3749/BYT-TB-CT V/v góp ý dự thảo Quyết định ban hành hướng dẫn cách chuẩn bị hồ sơ kĩ thuật chung về TTBYT theo quy định của ASEAN kèm theo Quyết định hướng dẫn. | https://vimda.moh.gov.vn/documents/10182/0/C%C3%B4ng+v%C4%83n+s%E1%BB%91+3749+BYT-TB-CT.rar/f18d6ef1-ea17-4291-8c06-57c972b4476a
+Công văn số 2271/BYT-TB-CT V/v lấy ý kiến dự thảo Nghị định về quản lý trang thiết bị y tế. | https://vimda.moh.gov.vn/documents/10182/0/CV+gui+lay+y+kien+cac+Bo+nganh+don+vi.rar/80bb4e79-6d67-45bd-abf2-f1afaac049fe
+Công văn số 1762/BYT-TB-CT V/v lấy ý kiến dự thảo Quyết định ban hành 03 Quy trình kiểm định an toàn và tính năng kỹ thuật đối với TTBYT (lần 2) kèm theo 03 Quy trình kiểm định. | https://vimda.moh.gov.vn/documents/10182/0/C%C3%B4ng+v%C4%83n+s%E1%BB%91+1762BYT-TB-CT.rar/30b31094-b63b-4a34-b015-a96867b58b0e
+Tài liệu hội thảo xây dựng phần mềm quản lý PPE | https://vimda.moh.gov.vn/documents/10182/10030600/Ta%CC%80i+lie%CC%A3%CC%82u+to%CC%82%CC%89ng+ho%CC%9B%CC%A3p+Ho%CC%A3%CC%82i+tha%CC%89o+PPE.pdf/d2f78667-48d6-4b40-b1cd-d06a39ce22bf
+Văn bản số 13303/BTC-TCT Về việc xin ý kiến về dự thảo Thông tư sửa đổi, bổ sung các thông tư hướng dẫn về thuế GTGT. | https://vimda.moh.gov.vn/documents/10182/10030600/CV+BTC.pdf/11f6dee1-7da9-42d1-ad01-607baf67c006
+Văn bản số 5112/BYT-TB-CT Về việc lấy ý kiến dự thảo Thông tư ban hành danh mục trang thiết bị y tế phải kiểm định. | https://vimda.moh.gov.vn/documents/10182/10030600/CV+gui+lay+y+kien+cac+Bo%2C+nganh%2C+don+vi+lan+2.signed.pdf/63dbd10d-59d3-47b9-b129-58ec5a47b19b
+Văn bản số 3697/BYT-TB-CT Về việc lấy ý kiến dự thảo Thông tư ban hành 04 Quy trình kiểm định an toàn và tính năng kỹ thuật đối với trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030600/3697_BYT-TB-CT_10072020_2-signed.pdf/475fbd09-ddba-4779-8767-3e891b88f9c2
+Link Dự thảo thông tư kiểm định TTBYT | https://vimda.moh.gov.vn/documents/10182/10030600/Du+thao+Thong+tu+kiem+dinh+TTBYT+ngay+2020.7.06.docx/8f87c6b6-b54a-498e-887e-677f81a16fdd
+Giấy mời số 455/GM-BYT Giấy mời Hội thảo "Tăng cường chất lượng, năng lực sản xuất và giải đáp, hỗ trợ xuất khẩu vật tư, trang thiết bị phòng, chống dịch COVID-19". (Khu vực phía Nam) | https://vimda.moh.gov.vn/documents/10182/10030600/455+GM-BYT.pdf/3528de8f-f6d0-4605-9126-0dc7f40f31cc
+Giấy mời số 427/GM-BYT Giấy mời Hội thảo "Tăng cường chất lượng, năng lực sản xuất và giải đáp, hỗ trợ xuất khẩu vật tư, trang thiết bị phòng, chống dịch COVID-19" | https://vimda.moh.gov.vn/documents/10182/10030600/427+GM+BYT.pdf/dba9b086-928c-4a93-9b53-21b79c71720d
+Danh sách tổ chức chứng nhận tiêu chuẩn ISO đã đăng ký hoạt động chứng nhận tại Việt Nam theo quy định tại Nghị định số 107/2016/NĐ-CP ngày 01/7/2016 của Chính phủ quy định về điều kiện kinh doanh đánh giá sự phù hợp | https://tcvn.gov.vn/2018/03/3154/?utm_source=zalo&utm_medium=zalo&utm_campaign=zalo&zarsrc=30
+Công văn 1957/BYT-TB-CT Xin ý kiến dự thảo Thông tư quy định một số nội dung trong đấu thầu TTBYT tại các cơ sở y tế Công lập | https://vimda.moh.gov.vn/documents/10182/10030600/CV+1957_2020+Xin+%C3%BD+ki%E1%BA%BFn+d%E1%BB%B1+th%E1%BA%A3o+Th%C3%B4ng+t%C6%B0+quy+%C4%91%E1%BB%8Bnh+%C4%91%E1%BA%A5u+th%E1%BA%A7u+TTBYT.pdf/64887154-24b2-4103-971e-0cbc06c8debf
+Xem file Thông tư quy định đấu thầu TTBYT | https://vimda.moh.gov.vn/documents/10182/10030600/Thong+tu+quy+dinh+dau+thau+TTBYT+ngay+07.4.2020.docx/4a985488-3eca-4674-859d-04b82bbfaea8
+Công văn 312/CV-BM Cung cấp các trang thiết bị phục vụ công tác phòng, chống dịch COVID-19 của BV Bạch Mai . | https://vimda.moh.gov.vn/documents/10182/10030600/CV+312+Cung+c%E1%BA%A5p+TTB+ph%C3%B2ng+ch%E1%BB%91ng+d%E1%BB%8Bch+Covid19+c%E1%BB%A7a+B%E1%BB%87nh+vi%E1%BB%87n+B%E1%BA%A1ch+Mai.pdf/47d82296-8f43-4735-bc2d-a2c46401b9b7
+Công văn 344/BVCR-TTBYT Cung cấp các trang thiết bị phục vụ công tác phòng, chống dịch COVID-19 của BV Chợ Rẫy . | https://vimda.moh.gov.vn/documents/10182/10030600/Co%CC%82ng+va%CC%86n+344.pdf/f31efd5e-2d04-49f6-9c66-9b2004eac804
+Giấy mời số 1254 Tham dự hội nghị đối thoại doanh nghiệp về các quy định trong Quản lý TTBYT - Khu vực Phía Nam. | https://vimda.moh.gov.vn/documents/10182/10030600/GM+1254+H%E1%BB%99i+ngh%E1%BB%8B+%C4%91%E1%BB%91i+tho%E1%BA%A1i+Mi%E1%BB%81n+Nam.pdf/fbc9258d-dbc4-49a3-999d-f2c6c3e78fc6
+Giấy mời số 1111 Tham dự hội nghị đối thoại doanh nghiệp về các quy định trong Quản lý TTBYT - Khu vực Phía Bắc. | https://vimda.moh.gov.vn/documents/10182/10030600/GM+1111+H%E1%BB%99i+ngh%E1%BB%8B+%C4%91%E1%BB%91i+tho%E1%BA%A1i+Mi%E1%BB%81n+B%E1%BA%AFc.pdf/532a3a03-7514-447f-83c4-961a33c1677d
+Công văn Thông báo tổ chức hội thảo, hội nghị khu vực ASEAN về TTBYT. | https://vimda.moh.gov.vn/documents/10182/0/CongvanthongboASIAN/7163363b-28fa-45f3-b599-8d7be96635b5
+Giấy mời số 383/GM-BYT ngày 24/05/2019: Gửi các cơ sở đủ điều kiện phân loại TTBYT tham dự Hội nghị phổ biến quán triệt triển khai Nghị định 36/2016/NĐ-CP và Nghị định 169/2018/NĐ-CP (Khu vực phía Bắc). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+383-2019+H%E1%BB%99i+ngh%E1%BB%8B+t%E1%BA%ADp+hu%E1%BA%A5n+ph%C3%A2n+lo%E1%BA%A1i+M.B%E1%BA%AFc.pdf/9ed07e8b-a959-4252-8e97-565a607bce66
+Giấy mời số 384/GM-BYT ngày 24/05/2019: Gửi các cơ sở đủ điều kiện phân loại TTBYT tham dự Hội nghị phổ biến quán triệt triển khai Nghị định 36/2016/NĐ-CP và Nghị định 169/2018/NĐ-CP (Khu vực phía Nam). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+384-2019+H%E1%BB%99i+ngh%E1%BB%8B+t%E1%BA%ADp+hu%E1%BA%A5n+ph%C3%A2n+lo%E1%BA%A1i+M.Nam.pdf/e4cd5253-5636-4fae-b5a3-d539e359fa06
+Công văn số 1444/BYT-TB-CT ngày 19/03/2019: Gửi các Sở Y tế; các Bệnh viện, các doanh nghiệp về việc thay đổi ngày tổ chức Hội Nghị triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Trung - Tây Nguyên). | https://vimda.moh.gov.vn/documents/10182/10030600/CV+1444-2019+Thay+%C4%91%E1%BB%95i+ng%C3%A0y+t%E1%BB%95+ch%E1%BB%A9c+H%E1%BB%99i+ngh%E1%BB%8B+theo+GM+153.pdf/911bb240-6c48-4e48-bca4-6c69bcee989e
+Giấy mời số 153/GM-BYT ngày 05/03/2019: Gửi các Sở Y tế; các Bệnh viện, các doanh nghiệp tham dự Hội nghị phổ biến triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Trung - Tây Nguyên). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+153-2019+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+M.Trung.pdf/4efde5fe-bc92-4a83-975d-2876e55d5e30
+Giấy mời số 113/GM-BYT ngày 19/02/2019: Gửi các Sở Y tế; các Bệnh viện tham dự Hội nghị phổ biến triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Nam). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+113-2019+g%E1%BB%ADi+SYT+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+M.Nam.pdf/c9d3c65d-ceb6-405a-9636-2628d4446290
+Giấy mời số 109/GM-BYT ngày 18/02/2019: Gửi các Sở Y tế; các Bệnh viện tham dự Hội nghị phổ biến triển khai Nghị định 169/2018/NĐ-CP (Khu vực Miền Bắc). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+109-2019+g%E1%BB%ADi+SYT+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+M.B%E1%BA%AFc.pdf/19b4d099-2e2b-4b5c-b589-f2d2cf46917d
+Công văn số 202/BYT-TB-CT ngày 14/01/2019: Gửi Bệnh viện Thống Nhất; các doanh nghiệp về việc thay đổi ngày tổ chức Hội nghị phổ biến nội dung Nghị định 169/2018/NĐ-CP (Khu vực phía Nam) | https://vimda.moh.gov.vn/documents/10182/10030600/CV+202-2019+Thay+%C4%91%E1%BB%95i+ng%C3%A0y+t%E1%BB%95+ch%E1%BB%A9c+H%E1%BB%99i+ngh%E1%BB%8B+theo+GM+35.pdf/ee4732b2-ee56-4664-9647-081c1ef2aa83
+Giấy mời số 35/GM-BYT ngày 10/01/2019: Gửi các doanh nghiệp tham dự Hội nghị phổ biến nội dung Nghị định 169/2018/NĐ-CP (Khu vực phía Nam). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+35-2019+g%E1%BB%ADi+DN+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+M.Nam.pdf/6c423e6f-fcec-4a5e-8b54-6ceeb121ee33
+Giấy mời số 30/GM-BYT ngày 09/01/2019: Gửi các doanh nghiệp tham dự Hội nghị phổ biến nội dung Nghị định 169/2018/NĐ-CP (Khu vực Phía Bắc). | https://vimda.moh.gov.vn/documents/10182/10030600/GM+30-2019+g%E1%BB%ADi+DN+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+M.B%E1%BA%AFc.pdf/769b2f66-c824-4511-a090-52bf8b3414ae
+Tài liệu tham khảo | https://vimda.moh.gov.vn/web/guest/tai-lieu-tham-khao
+- QT Kiểm định an toàn và tính năng kỹ thuật máy phá rung tim | https://vimda.moh.gov.vn/documents/10182/10030661/QT-kiem-dinh-an-toan-va-tinh-nang-ky-thuat-may-pha-rung-tim-28-9-2023.docx/a962d860-efe2-4dda-b64d-034f7b45918e
+- QT Kiểm định an toàn và tính năng kỹ thuật máy thận nhân tạo | https://vimda.moh.gov.vn/documents/10182/10030661/QT-kiem-dinh-an-toan-va-tinh-nang-ky-thuat-may-than-nhan-tao-28-9-2023.doc/bc8ebe75-ada3-4689-a8d4-a5cc55656a15
+- QT Kiểm định an toàn và tính năng kỹ thuật Lồng ấp trẻ sơ sinh | https://vimda.moh.gov.vn/documents/10182/10030661/QT-kiem-dinh-an-toan-va-tinh-nang-ky-thuat-long-ap-tre-so-sinh-28-09.docx/3071b343-bb55-44cd-99dc-52f88750e48c
+- QT Kiểm định an toàn và tính năng kỹ thuật máy phá rung tim | https://vimda.moh.gov.vn/documents/10182/46289466/QT-kiem-dinh-an-toan-va-tinh-nang-ky-thuat-may-pha-rung-tim-15-8-2023/e30bbb1f-5d37-4204-a5de-2ed4e4208035
+- QT Kiểm định an toàn và tính năng kỹ thuật máy thận nhân tạo | https://vimda.moh.gov.vn/documents/10182/46289466/QT-kiem-dinh-an-toan-va-tinh-nang-ky-thuat-may-than-nhan-tao-15-8-2023/353cdf44-f0c7-4e2d-8b7d-cd14ab34936f
+- QT Kiểm định an toàn và tính năng kỹ thuật Lồng ấp trẻ sơ sinh | https://vimda.moh.gov.vn/documents/10182/46289466/QT-kiem-dinh-an-toan-va-tinh-nang-ky-thuat-long-ap-tre-so-sinh-15-8-2023/2fbcf64f-4bb7-438e-a91a-14315138f439
+Tài liệu Hội nghị phổ biến Nghị định 98/2021/NĐ-CP - Sở Y tế | https://vimda.moh.gov.vn/documents/10182/0/Tai+lieu+So+Y+te.pdf/3008875c-cc6f-4e2d-825c-34a6c8e83e1e
+Tài liệu Hội nghị phổ biến Nghị định 98/2021/NĐ-CP - Doanh nghiệp | https://vimda.moh.gov.vn/documents/10182/0/Tai+lieu+Doanh+nghiep.pdf/5f47e647-89b6-412f-8844-7be7c8e4557a
+CV gửi các đơn vị sản xuất - cung ứng báo cáo năng lực | https://vimda.moh.gov.vn/documents/10182/0/CV+gui+cac+don+vi+san+xuat-cung+ung+bao+cao+nang+luc_25.8.2021.docx/11e82a16-cb7f-48fe-8436-53e025e5d151
+Quyết định tạm thời về việc chuyển đổi sang chai chứa khí Oxy y tế | https://vimda.moh.gov.vn/documents/10182/0/Quyet+dinh+tam+thoi+ve+chuyen+doi+sang+chai+chua+khi+oxy+y+te-sua_11.8.2021.docx/99722e28-d842-42e2-af84-4c7c93afa21e
+Tăng cường sản xuất, cung ứng và đầu tư, cải tạo mở rộng hệ thống Oxy khí y tế đáp ứng nhu cầu điều trị Covid-19. | https://vimda.moh.gov.vn/documents/10182/0/Ngmtuan_%C4%90a%CC%89m+ba%CC%89o+O2+y+te%CC%82%CC%81+phu%CC%A3c+vu%CC%A3+%C4%91ie%CC%82%CC%80u+tri%CC%A3+Covid-19+tre%CC%82n+ca%CC%89+nu%CC%9Bo%CC%9B%CC%81c_02.8.2021.pdf/f1d3c815-4b67-4756-a04b-525eda615b13
+Một số lưu ý trong đấu thầu Trang thiết bị y tế hiện nay | https://vimda.moh.gov.vn/documents/10182/10030661/2-CLBGD+PN2020_Mot+so+noi+dung+trong+Dau+thau+TTBYT_10.11.2020.pdf/88bdd449-d17c-4224-a580-65a51ee1b3ea
+Mẫu giấy chứng nhận lưu hành tự do | https://vimda.moh.gov.vn/documents/10182/10030661/M%E1%BA%ABu+Gi%E1%BA%A5y+ch%E1%BB%A9ng+nh%E1%BA%ADn+l%C6%B0u+h%C3%A0nh+t%E1%BB%B1+do.pdf/914d40b0-9d3c-434c-9867-80b637f1cc1b
+Một số quy định mới trong đấu thầu Trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030661/Bai+trinh+bay+ve+dau+thau+TTBYT.pdf/6dd610c9-7a6b-4c33-ba11-4c9d7b7d7a39
+Quyết định số 322 Hướng dẫn chẩn đoán điều trị viêm đường hô hấp cấp tính do chủng Virus Corona mới (2019-nCoV) | https://dmec.moh.gov.vn/documents/10182/10030661/quyet-dinh-322-qd-byt-huong-dan-chan-doan-dieu-tri-viem-duong-ho-hap-cap-tinh.pdf/fec4bd49-a872-49f0-b599-d6f3528ec64e
+Quyết định số 225 Thành lập đội cơ động phản ứng nhanh chống dịch viêm đường hô hấp cấp do chủng mới virus corona (nCoV). | https://dmec.moh.gov.vn/documents/10182/10030661/quyet-dinh-225-qd-byt-2020-doi-co-dong-phan-ung-nhanh-chong-dich-viem-duong-ho-hap+%281%29.pdf/757f8d28-54d6-4115-bea8-2d177a1b9eed
+Quyết định 181 Về việc ban hành "Hướng dẫn tạm thời giám sát, phòng, chống bệnh viêm đường hô hấp cấp do chủng mới virus corona". | https://dmec.moh.gov.vn/documents/10182/10030661/quyet-dinh-181-qd-byt-huong-dan-phong-chong-benh-viem-duong-ho-hap-do-virus-corona.pdf/767bbb73-6b30-45cf-9887-dcd917b47bf7
+Quyết định 156 Về việc ban hành kế hoạch đáp ứng với bệnh viêm phổi cấp do chủng mới của virus Corona . | https://dmec.moh.gov.vn/documents/10182/10030661/quyet-dinh-156-qd-byt-2020-ke-hoach-dap-ung-voi-benh-viem-phoi-cap-do-virus-corona.pdf/248066cc-e3b0-49ea-ba21-08087a19600d
+Công văn 104/KCB-NV Về việc đảm bảo trang bị TTB- Thuốc-VTTH cho đơn vị cách lý điều trị bệnh viêm đường hô hấp do nCoV. | https://dmec.moh.gov.vn/documents/10182/10030661/CV+101+Cuc+KCB+dam+bao+thuoc+vat+tu+cho+don+vi+dieu+tri+dich+viem+phoi+do+Corona.pdf/ee84c56c-ea74-47dd-bd8f-cc8a6fcad30d
+Công văn 519/BYT-KCB Hướng dẫn tổ chức tiếp nhận, chẩn đoán, điều trị và quản lý người bệnh viêm đường hô hấp cấp tính do nCoV. | https://dmec.moh.gov.vn/documents/10182/10030661/cong-van-519-byt-kcb-huong-dan-chan-doan-dieu-tri-viem-duong-ho-hap-cap-tinh.pdf/0355b38d-e3fc-4651-b47f-5bdc40ccfccf
+Số 108/KCB-QLCL&CĐTVề việc hướng dẫn tạm thời về xét nghiệm chủng mới của Virus Corona (nCoV). | https://dmec.moh.gov.vn/documents/10182/10030661/365067_108-kcb-qlclcdt.pdf/eed9411b-4651-481f-82c4-3d6678059c07
+Tài liệu: Hội thảo đối thoại doanh nghiệp khu vực Miền Bắc | https://vimda.moh.gov.vn/documents/10182/10030661/T%C3%A0i+li%E1%BB%87u+H%E1%BB%99i+th%E1%BA%A3o+%C4%91%E1%BB%91i+tho%E1%BA%A1i+doanh+nghi%E1%BB%87p+khu+v%E1%BB%B1c+Mi%E1%BB%81n+B%E1%BA%AFc.pdf/8bb6adf7-fc02-411d-9c6f-823bb246d13b
+Tài liệu: Hội thảo đối thoại doanh nghiệp khu vực Miền Nam | https://vimda.moh.gov.vn/documents/10182/10030661/T%C3%A0i+li%E1%BB%87u+H%E1%BB%99i+th%E1%BA%A3o+%C4%91%E1%BB%91i+tho%E1%BA%A1i+doanh+nghi%E1%BB%87p+khu+v%E1%BB%B1c+Mi%E1%BB%81n+Nam.pdf/cbc3e9c9-486c-46f4-b65e-6e5be464854a
+Tài liệu: NGHỊ ĐỊNH Sửa đổi, bổ sung một số quy định liên quan đến điều kiện đầu tư kinh doanh lĩnh vực trang thiết bị y tế | https://vimda.moh.gov.vn/documents/10182/10030661/DuthaonghidinhTTBYT2019/0fc7e2b7-b637-42d8-a64e-fef34957545c
+Tài liệu: Hội nghị phổ biến quy định về hoạt động phân loại TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030661/T%C3%A0i+li%E1%BB%87u+H%E1%BB%99i+ngh%E1%BB%8B+t%E1%BA%ADp+hu%E1%BA%A5n+ph%C3%A2n+lo%E1%BA%A1i+TTBYT.pdf/97679e25-ac9d-42a2-8c8e-a27333628e03
+Tài liệu: Hội nghị phổ biến Nghị định 169/2018/NĐ-CP cho các nhà quản lý tại Sở Y tế và các Bệnh viện. | https://vimda.moh.gov.vn/documents/10182/10030661/T%C3%A0i+li%E1%BB%87u+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+cho+SYT+BV.pdf/0c765d54-b3dc-4f84-a4e0-3bf76ca98232
+Tài liệu: Hội nghị phổ biến Nghị định 169/2018/NĐ-CP cho doanh nghiệp. | https://vimda.moh.gov.vn/documents/10182/10030661/T%C3%A0i+li%E1%BB%87u+H%E1%BB%99i+ngh%E1%BB%8B+ph%E1%BB%95+bi%E1%BA%BFn+N%C4%90169.2018+cho+DN.pdf/63ea519c-960d-409d-b167-c5b00a6b8e5b
+Phụ lục: Các nguyên tắc thiết yếu về tính an toàn và tính năng kỹ thuật của TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030661/Ph%E1%BB%A5+l%E1%BB%A5c+c%C3%A1c+nguy%C3%AAn+t%E1%BA%AFc+thi%E1%BA%BFt+y%E1%BA%BFu+v%E1%BB%81+an+to%C3%A0n+t%C3%ADnh+n%C4%83ng+TTBYT.doc/092f3606-7fa4-43d8-8e7d-5f815c4c0ffd
+Tổng hợp: Dự thảo nội dung cắt giảm, sửa đổi, bổ sung quy định tại Nghị định 36/2016/NĐ-CP. | https://vimda.moh.gov.vn/documents/10182/10030661/T%E1%BB%95ng+h%E1%BB%A3p+d%E1%BB%B1+th%E1%BA%A3o+n%E1%BB%99i+dung+s%E1%BB%ADa+%C4%91%E1%BB%95i+N%C4%9036.2016.docx/edd5f852-caff-4c1d-9c70-fbfbdfbd967c
+Dự thảo Thông tư: Quy định chi tiết về hồ sơ kỹ thuật TTBYT. | https://vimda.moh.gov.vn/documents/10182/10030661/D%E1%BB%B1+th%E1%BA%A3o+Th%C3%B4ng+t%C6%B0+quy+%C4%91%E1%BB%8Bnh+h%E1%BB%93+s%C6%A1+k%E1%BB%B9+thu%E1%BA%ADt+TTBYT.pdf/f1ab56ac-33ac-4303-b55e-1f48050f3499

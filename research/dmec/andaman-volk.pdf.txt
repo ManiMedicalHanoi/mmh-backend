@@ -1,0 +1,577 @@
+CÔNG TY TNHH ANDAMAN MEDICAL VIỆT NAM
+
+
+
+
+            BẢN TIÊU CHUẨN
+CHỦ SỞ HỮU THIẾT BỊ Y TẾ CÔNG BỐ ÁP DỤNG
+
+
+
+
+                       Xác nhận của cơ sở công bố tiêu chuẩn áp dụng
+                                GIÁM ĐỐC ĐIỀU HÀNH
+
+
+
+
+                                   Nguyễn Thị Nhật Lệ
+                               Declaration of Conformity
+
+Manufacturer                                          European Union Authorized Representative
+Volk Optical Inc.                                     Rudolf Riester GmbH
+7893 Enterprise Drive                                 Bruckstraße 31
+Mentor, Ohio 44060                                    72417 Jungingen
+USA                                                   Germany
+Tel: +1 (440) 942-6161                                Tel: (+49) 7477-9270-0
+Fax: +1 (440) 942-2257                                Fax: (+49) 7477-9270-70
+volk@volk.com www.volk.com                            info@riester.de www.riester.de
+SRN: US-MF-000017843                                  SRN: DE-AR-000015844
+Product               Lenses, VistaView, Viva, Merlin & ROLS Surgical Systems, and accessories (see
+                      Appendix A)
+Risk Classification Class I devices per Rules 1 & 13 according to Annex VIII of the MDR
+We hereby declare that this declaration of conformity is issued under the sole responsibility of Volk
+Optical Inc. and that the above-mentioned devices are in conformity with the EU Medical Devices
+Regulation (MDR), Regulation (EU) 2017/745 of the European Parliament and of the Council of 5
+April 2017 on medical devices.
+Conformity Assessment           Annex II, III & IV
+                            Signed for and on the behalf of Volk Optical Inc.
+
+Signature
+
+
+Name                            Peter Chen
+
+Position                        Chief Financial & Operating Officer (CFO & COO)
+
+Date                              March 27, 2025
+Place of Issue of
+                                Mentor, Ohio, USA
+Declaration
+
+
+
+
+       7893 Enterprise Drive, Mentor, OH 44060 USA   |   Phone: +1 440-942-6161   | www.volk.com
+Appendix A:
+                                  Binocular Indirect Ophthalmoscope (BIO) Lenses
+Product Code /
+                   Product Description                          Rule    Basic UDI-DI        Intended Purpose
+Device Name
+V14LC              14D Large Clear                               1
+V15LC              15D Large Clear                               1
+V20LC              20D Large Clear                               1
+V20LC-BE           20D – Blue Ring                               1
+V20LC-GD           20D – Gold Ring                               1
+V20LC-GN           20D – Green Ring                              1
+V20LC-PE           20D – Purple Ring                             1
+V20LC-RD           20D – Red Ring                                1
+V20LC-SR           20D – Silver Ring                             1
+V20LC-CC           20D – Custom Color Ring                       1
+V20LC-LE           20D Limited Edition                           1
+K20LC              20LC (Distributor Version)                    1
+L20LC              20LC (Distributor Version)                    1
+VP20LC-PK          20LC (Distributor Version)                    1
+V25LC              25D Large Clear                               1
+V28LC              28D Large Clear                               1
+V28LC-BE           28D – Blue Ring                               1
+V28LC-GD           28D – Gold Ring                               1
+V28LC-GN           28D – Green Ring                              1
+V28LC-PE           28D – Purple Ring                             1
+V28LC-RD           28D – Red Ring                                1
+V28LC-SR           28D – Silver Ring                             1
+V28LC-LE           28D Limited Edition                           1
+L28LC              28LC (Distributor Version)                    1                      The Volk Optical BIO Lenses
+                                                                                              are intended for
+V30LC              30D Large Clear                               1
+                                                                                            visualization during
+V30SC              30D Small Clear                               1
+                                                                       81160801BIOSE    diagnosis and laser therapy
+V40LC              40D Large Clear                               1
+                                                                                            of the human retina
+VPRC               Pan Retinal 2.2 Clear                         1
+                                                                                         (fundus) using a binocular
+VPRC-BE            Pan Retinal 2.2 – Blue Ring                   1                       indirect ophthalmoscope.
+VPRC-GD            Pan Retinal 2.2 – Gold Ring                   1
+VPRC-GN            Pan Retinal 2.2 – Green Ring                  1
+VPRC-PE            Pan Retinal 2.2 – Purple Ring                 1
+VPRC-RD            Pan Retinal 2.2 – Red Ring                    1
+VPRC-SR            Pan Retinal 2.2 – Silver Ring                 1
+VPRC-LE            Pan Retinal 2.2 Limited Edition               1
+LPRC               Pan Retinal 2.2 (Distributor Version)         1
+VMP5.5             Macula Plus 5.5                               1
+VDGTLCF            Digital ClearField                            1
+VDGTLCF-BK         Digital ClearField – Black Ring               1
+VDGTLCF-GD         Digital ClearField – Gold Ring                1
+VDGTLCF-GN         Digital ClearField – Green Ring               1
+VDGTLCF-PE         Digital ClearField – Purple Ring              1
+VDGTLCF-RD         Digital ClearField – Red Ring                 1
+VDGTLCF-SR         Digital ClearField – Silver Ring              1
+VDGTLCF-LE         Digital ClearField Limited Edition            1
+VDGTLCM            Digital ClearMag                              1
+VSLV20             Silver 20D                                    1
+VSLV28             Silver 28D                                    1
+C20                20D Cielo                                     1
+C28                28D Cielo                                     1
+V20LCACSPV         20D Clear ACS® PermaView                      1
+V28LCACSPV         28D Clear ACS® PermaView                      1
+
+
+      7893 Enterprise Drive, Mentor, OH 44060 USA          |   Phone: +1 440-942-6161   | www.volk.com
+                                           Non-Contact Slit Lamp Lenses
+Product Code /
+                   Product Description                         Rule       Basic UDI-DI       Intended Purpose
+Device Name
+V60C               60D Clear                                    1
+V78C               78D Clear                                    1
+V78C-BE            78D Clear – Blue Ring                        1
+V78C-GD            78D Clear – Gold Ring                        1
+V78C-GN            78D Clear – Green Ring                       1
+V78C-PE            78D Clear – Purple Ring                      1
+V78C-RD            78D Clear – Red Ring                         1
+V78C-SR            78D Clear – Silver Ring                      1
+V78C-CC            78D Clear – Custom Color Ring                1
+V78C-LE            78D Limited Edition                          1
+L78C               78D Clear (Distributor Version)              1
+K78C-BE            78D Clear (Distributor Version)              1
+VP78C-PK           78D Clear (Distributor Version)              1
+V90C               90D Clear                                    1
+V90C-BE            90D Clear – Blue Ring                        1
+V90C-GD            90D Clear – Gold Ring                        1
+V90C-GN            90D Clear – Green Ring                       1
+V90C-PE            90D Clear – Purple Ring                      1
+V90C-RD            90D Clear – Red Ring                         1
+V90C-SR            90D Clear – Silver Ring                      1
+V90C-CC            90D Clear – Custom Color Ring                1
+V90C-LE            90D Limited Edition                          1
+L90C               90D Clear (Distributor Version)              1
+K90C-BE            90D Clear (Distributor Version)              1
+VP90C-PK           90D Clear (Distributor Version)              1                           The Volk Optical Non-
+                                                                                           Contact Slit Lamp Lenses
+VSLV78             Silver 78D                                   1
+                                                                                               are intended for
+VSLV90             Silver 90D                                   1
+                                                                      81160801SLITNG         visualization during
+C78                78D Cielo                                    1
+                                                                                         diagnosis and laser therapy
+C90                90D Cielo                                    1
+                                                                                             of the human retina
+VS66               Super 66® Stereo Fundus                      1                         (fundus) using a slit lamp.
+VS66-BE            Super 66® – Blue Ring                        1
+VS66-GD            Super 66® – Gold Ring                        1
+VS66-GN            Super 66® – Green Ring                       1
+VS66-PE            Super 66® – Purple Ring                      1
+VS66-RD            Super 66® – Red Ring                         1
+VS66-SR            Super 66® – Silver Ring                      1
+VS66-LE            Super 66® Limited Edition                    1
+VSFNC              SuperField® NC                               1
+VSFNC-BE           SuperField® NC – Blue Ring                   1
+VSFNC-GD           SuperField® NC – Gold Ring                   1
+VSFNC-GN           SuperField® NC – Green Ring                  1
+VSFNC-PE           SuperField® NC – Purple Ring                 1
+VSFNC-RD           SuperField® NC – Red Ring                    1
+VSFNC-SR           SuperField® NC – Silver Ring                 1
+VSFNC-CC           SuperField® NC, Custom Color                 1
+VSFNC-LE           SuperField® Limited Edition                  1
+KSFNC-BE           SuperField® NC (Distributor Version)         1
+VPSFNC-PK          SuperField® NC (Distributor Version)         1
+VSPXL              SuperPupil® XL                               1
+VSVF               Super VitreoFundus®                          1
+VDGTL1             Digital 1.0X Imaging                         1
+VDGTLWF            Digital Wide Field®                          1
+VDGTLWF-BK         Digital Wide Field® – Black Ring             1
+VDGTLWF-GD         Digital Wide Field® – Gold Ring              1
+
+
+      7893 Enterprise Drive, Mentor, OH 44060 USA         |   Phone: +1 440-942-6161     | www.volk.com
+VDGTLWF-GN          Digital Wide Field® – Green Ring               1
+VDGTLWF-PE          Digital Wide Field® – Purple Ring              1
+VDGTLWF-RD          Digital Wide Field® – Red Ring                 1
+VDGTLWF-SR          Digital Wide Field® – Silver Ring              1
+VDGTLWF-CC          Digital Wide Field® – Custom Color             1
+VDGTLWF-LE          Digital Wide Field® Limited Edition            1
+KDGTLWF             Digital Wide Field® (Distributor Version)      1
+VPDGTLWF-PK         Digital Wide Field® (Distributor Version)      1
+VDGTLHM             Digital High Mag®                              1
+VDGTLHM-BK          Digital High Mag® – Black Ring                 1
+VDGTLHM-GD          Digital High Mag® – Gold Ring                  1
+VDGTLHM-GN          Digital High Mag® – Green Ring                 1
+VDGTLHM-PE          Digital High Mag® – Purple Ring                1
+VDGTLHM-RD          Digital High Mag® – Red Ring                   1
+VDGTLHM-SR          Digital High Mag® – Silver Ring                1
+VDGTLHM-LE          Digital High Mag® Limited Edition              1
+                                                    Gonioscopy Lenses
+Product Code /
+                    Product Description                         Rule     Basic UDI-DI       Intended Purpose
+Device Name
+V3MIR               3-Mirror Gonio Fundus NF                      1
+V3MIRANF+           3-Mirror Gonio Fundus ANF+                    1
+VU3MIR              3-Mirror Gonio Fundus (Uncoated) NF           1
+VU3MIRANF+          3-Mirror Gonio Fundus (Uncoated) ANF+         1
+VE3MIR              3 Mirror Lens (Distributor Version)           1
+VG1                 G-1 Glass Trabeculum Glass Flange             1
+VG1NF               G-1 Glass Trabeculum No Flange No Fluid       1
+VG2                 G-2 Glass Trabeculum Glass Flange             1
+VG2NF               G-2 Glass Trabeculum No Flange No Fluid       1
+VG3                 G-3 Glass Gonio Fundus Glass Flange           1
+                    G-3 Glass Gonio Fundus No Flange No
+VG3NF                                                             1
+                    Fluid
+                    G-3 Glass Gonio Fundus Mini No Flange
+VG3MININF                                                         1
+                    No Fluid
+VEG3                G-3 Goniofundus (Distributor Version)         1
+                                                                                         Volk Optical’s Gonioscopy
+VG4                 G-4 Glass Gonio Glass Flange Fluid            1
+                                                                                        Lenses are indicated for use
+                    G-4 Glass Hand Held Gonio (Large Ring)
+VG4LNF                                                            1                     as diagnostic contact lenses
+                    No Flange No Fluid
+                                                                                            for eye examinations
+                    G-4 Glass Hand Held Gonio (Small Ring)
+VG4SNF                                                            1     81160801GONIO      (including the anterior
+                    No Flange No Fluid
+                                                                              GU            chamber, trabecular
+                    G-4 Glass 2 in 1 Handle Gonio No Flange
+VG4HAN2                                                           1                      meshwork, central retina,
+                    No Fluid 3.5"
+                                                                                         and peripheral retina) and
+VEG4                G-4 Goniolaser (Distributor Version)          1                         use in the therapy of
+                    G-4 Glass High Mag Gonio Flange (Large                               intraocular abnormalities.
+VG4HM                                                             1
+                    Ring)
+                    G-4 Glass High Mag Gonio No Flange
+VG4HMLNF                                                          1
+                    (Large Ring) No Fluid
+                    G-4 Glass High Mag Gonio No Flange
+VG4HMSNF                                                          1
+                    (Small Ring) No Fluid
+                    G-4 Glass High Mag 2 in 1 Handle Gonio
+VG4HMHAN2                                                         1
+                    No Flange No Fluid
+VEG4HM              G-4 HighMag (Distributor Version)             1
+VG6LNF              G-6 Glass Hand Held Gonio – Large             1
+VG6HAN2             G-6 Glass NF 2 in 1 Handle                    1
+V4MANF+             Mini 4 Mirror ANF+                            1
+VSLT                Selective Laser Trabeculoplasty (SLT)         1
+VESLT               SLT Lens (Distributor Version)                1
+VMSLT               Rapid SLT                                     1
+VSGACS              Surgical Gonio                                1
+
+
+       7893 Enterprise Drive, Mentor, OH 44060 USA        |    Phone: +1 440-942-6161   | www.volk.com
+VESGACS            Surgical Gonio (Distributor Version)          1
+VTSTVG             Alcon Vold TVG Surgical Gonio                 1
+VTSVVG             Volk Vold Surgical Gonio                      1
+                                          Contact Laser & Diagnostic Lenses
+Product Code /
+                   Product Description                         Rule      Basic UDI-DI        Intended Purpose
+Device Name
+VAC                Area Centralis                                1
+VACNF              Area Centralis NF                             1
+VACANF+            Area Centralis ANF+                           1
+VEAC               Area Centralis® (Distributor Version)         1
+VEPNF              Equator Plus® NF                              1
+VEPANF+            Equator Plus® ANF+                            1
+VHRC               HR Centralis                                  1
+VEHRC              HR Centralis (Distributor Version)            1
+VHRWF              High Resolution Wide Field                    1
+                   High Resolution Wide Field (Distributor
+VEHRWF                                                           1
+                   Version)
+VPDT               PDT Lens                                      1
+VQPED              Quad Pediatric                                1
+VQFL               QuadrAspheric®                                1
+VQFLNF             QuadrAspheric® NF                             1
+VQFLANF+           QuadrAspheric® ANF+                           1
+VEQFL              QuadrAspheric® (Distributor Version)          1
+VSMAC2.2           Super Macula® 2.2                             1
+VSQUAD160          Super Quad® 160                               1
+VSQUAD160NF        Super Quad® 160 NF                            1                           Indicated for use as
+VESQUAD160         Super Quad® 160 (Distributor Version)         1                        diagnostic contact lenses
+                                                                       81160801CONTA
+VTE                TransEquator®                                 1                      for eye fundus examinations
+                                                                            CTJR
+VTENF              TransEquator® NF                              1                        and use in the therapy of
+VTEANF+            TransEquator® ANF+                            1                       intraocular abnormalities.
+VETE               TransEquator® (Distributor Version)           1
+VCAPS              Capsulotomy                                   1
+VECAPS             Capsulotomy Lens (Distributor Version)        1
+VCD                Centralis Direct®                             1
+VCDANF+            Centralis Direct® ANF+                        1
+VFUNDUS            Fundus                                        1
+VFUNDUS20          Fundus 20MM                                   1
+VIRID              Iridectomy                                    1
+VEIRID             Iridectomy (Distributor Version)              1
+VMPIRID            MagPlus Iridectomy                            1
+VEMPIRID           MagPlus Iridectomy (Distributor Version)      1
+VBIRID             Blumenthal Iridotomy                          1
+                   Blumenthal Iridotomy (Distributor
+VEBIRID                                                          1
+                   Version)
+VBSL               Blumenthal Suturelysis                        1
+VIMV               Volk Idrees Mid-Vitreous                      1
+VEIMV              Idrees MidVitreous (Distributor Version)      1
+VSMV               Volk Singh Mid-Vitreous                       1
+VESMV              Singh MidVitreous (Distributor Version)       1
+                                                  Vitrectomy Lenses
+Product Code /
+                   Product Description                         Rule      Basic UDI-DI        Intended Purpose
+Device Name
+VCRLVIT            Central Retinal                              1
+                                                                                          Volk Vitrectomy Contact
+VCRLVITSSV         Central Retinal SSV®                         1
+                                                                                        Lenses are indicated for use
+VDVVIT             DynaView 156                                 1      81160801VITVU
+                                                                                        as diagnostic contact lenses
+VHRXVIT            HRX Vit                                      1
+                                                                                        for eye fundus examinations
+VHRXVITSSV         HRX SSV® Vit                                 1
+
+
+
+      7893 Enterprise Drive, Mentor, OH 44060 USA        |   Phone: +1 440-942-6161     | www.volk.com
+VMQVIT             Mini Quad®                                   1                         and use in the therapy of
+VMQVITSSV          Mini Quad® SSV®                              1                        intraocular abnormalities.
+VMQXLVIT           Mini Quad® XL                                1
+VMQXLVITSSV        Mini Quad® XL SSV®                           1
+VSMACVIT           Super Macula®                                1
+VMQVITACS          Mini Quad® ACS®                              1
+VMQVITSSVACS       Mini Quad® SSV® ACS®                         1
+VCRLVITACS         Central Retinal ACS®                         1
+VCRLVITSSVACS      Central Retinal SSV ACS®                     1
+VHRXVITACS         HRX Vit ACS®                                 1
+                                ®   ®
+VHRXVITSSVACS      HRX Vit SSV ACS                              1
+VHRD1XACS          HR Direct 1x Vit                             1
+VHRD1XNSRACS       HR Direct 1x NSR Vit                         1
+VHRDBCACS          HR Direct Bi-concave                         1
+VHRDHMACS          HR Direct HM Vit                             1
+VHRDHMNSRACS       HR Direct HM NSR Vit                         1
+VHRD20PACS         HR Direct 20° Prism Vit                      1
+VPRISMSSVACS       15˚ Prism SSV® ACS®                          1
+V30PRISMSSVACS     30˚ Prism SSV® ACS®                          1
+V45PRISMSSVACS     45˚ Prism SSV® ACS®                          1
+VAFXSSVACS         Air Fluid Exchange SSV® ACS®                 1
+VFLATSSVACS        Flat SSV® ACS®                               1
+VFHMSSVACS         Direct Image High Mag ACS®                   1
+VMFSSVACS          Mid Field SSV® ACS®                          1
+                                             VistaView Retinal Camera
+Product Code /
+                   Product Description                       Rule         Basic UDI-DI       Intended Purpose
+Device Name
+                                                                                           The Volk VistaView is a
+VVISTAVIEW         VistaView                                  13                           mydriatic fundus camera
+                                                                        81160801VVB3     that is intended to capture
+VVISTAVIEW2        VistaView                                  13                           and store images of the
+                                                                                          fundus of the dilated eye.
+                                            Volk Viva Fundus Camera
+Product Code /
+                   Product Description                       Rule         Basic UDI-DI       Intended Purpose
+Device Name
+                                                                                              The Viva device is an
+                                                                                               ophthalmic camera
+                                                                        81160801VIVAN
+VVIVA1B            Volk Viva                                  13                           intended to capture and
+                                                                              P
+                                                                                         store images of the eye and
+                                                                                             the surrounding area.
+                                                Lens Accessories
+Product Code /
+                   Product Description                       Rule         Basic UDI-DI       Intended Purpose
+Device Name
+                                                                                             The Volk VitreoLens®
+VVITHAN-LG         VitreoLens Handle Long                      1                           Handle is an ophthalmic
+                                                                                             forceps device and is
+                                                                        81160801VITHNX
+                                                                                          intended to aid in manual
+VVITHAN-MQXL       VitreoLens Handle for MQXL                  1                              ophthalmic surgical
+                                                                                                  procedures.
+                                                                                         The Volk Infusion Handle is
+                                                                                         an ocular surgery irrigation
+                                                                                             device intended to be
+                                                                        81160801VINFHK
+VINFHAN            Volk Infusion Handle                        1                         suspended over the ocular
+                                                                               Y
+                                                                                            area during ophthalmic
+                                                                                               surgery to deliver
+                                                                                            continuous, controlled
+
+
+
+      7893 Enterprise Drive, Mentor, OH 44060 USA      |    Phone: +1 440-942-6161       | www.volk.com
+                                                                                            irrigation to the surgical
+                                                                                                      field.
+                                                                                          The Volk Suture Ring is an
+                                                                                          ophthalmic ring device and
+                                                                        81160801SRS2N
+VSRS2                Suture Ring                                  1                      is intended to aid in manual
+                                                                              A
+                                                                                               ophthalmic surgical
+                                                                                                   procedures.
+VCLEARPOD90D         Volk ClearPod, 90D                           1                           The Volk ClearPod is
+VCLEARPODSFNC        Volk ClearPod, SFNC                          1                         intended to reduce lens
+                                                                        81160801CLPOD
+                                                                                           fogging while performing
+VCLEARPODDGTLW                                                                EZ
+                     Volk ClearPod, DGTLWF                        1                           eye examinations on
+F                                                                                        patients wearing facemasks.
+                                           Merlin® Rotational Assembly (RA)
+Product Code /
+                     Product Description                         Rule    Basic UDI-DI         Intended Purpose
+Device Name
+                                                                                            Provides attachment
+                                                                        81160801MRAU         assembly for Lens
+11179                Rotational Assembly                          1
+                                                                              4          Positioning Unit with 360°
+                                                                                         rotation about optical axis.
+                                     Merlin® Condenser Lens Assembly (CLA) Auto
+Product Code /
+                     Product Description                         Rule    Basic UDI-DI         Intended Purpose
+Device Name
+11375                Assy, CLA, Auto, 175mm                       13                        Provides attachment
+                                                                        81160801MCLAA        assembly for Lens
+11376                Assy, CLA, Auto, 200mm                       13
+                                                                            UTONM        Positioning Unit with 360°
+11181                Auto CLA (No Condensing Lens)             13                        rotation about optical axis.
+                                   Merlin® Condenser Lens Assembly (CLA) Manual
+Product Code /
+                     Product Description                         Rule    Basic UDI-DI         Intended Purpose
+Device Name
+11377                Assy, CLA, Manual, 175mm                     1                         Provides attachment
+                                                                        81160801MCLA         assembly for Lens
+11378                Assy, CLA, Manual, 200mm                     1
+                                                                           MANFN         Positioning Unit with 360°
+11270                Manual CLA (No Condensing Lens)            1                        rotation about optical axis.
+                                        Merlin® Lens Positioning Unit (LPU)
+Product Code /
+                     Product Description                         Rule    Basic UDI-DI         Intended Purpose
+Device Name
+11171                Assy, LPU, For RA, 175mm                      1
+                                                                                           Holds the lens over the
+11172                Assy, LPU, For RA, 200mm                      1    81160801MLPU
+                                                                                           patient with full-scale
+11173                Assy, LPU, For CLA, 175mm                     1         MV
+                                                                                                adjustment.
+11174                Assy, LPU, For CLA, 200mm                     1
+                                                     Merlin® Lenses
+Product Code /
+                     Product Description                         Rule    Basic UDI-DI         Intended Purpose
+Device Name
+11182                Assy, Mid-Field NC Lens                      1                      The Merlin non-contact lens
+                                                                                             is the optical viewing
+                                                                        81160801MLENS
+11183                Assy, Wide Angle NC Lens                     1                       element which attaches to
+                                                                              HK
+                                                                                         the LPU for viewing the eye
+11184                Assy, Small Orbit Wide Angle NC Lens         1                                 anatomy.
+                                                     ROLS® ∞ Manual
+Product Code /
+                     Product Description                         Rule    Basic UDI-DI         Intended Purpose
+Device Name
+11313                ROLS Infinity, Zeiss – Manual                1                        Provides high resolution
+                                                                        81160801ROLSIN
+                                                                                          reinverted images during
+11315                ROLS Infinity, Leica – Manual                1          FM5G
+                                                                                             vitreoretinal surgery
+
+
+
+
+        7893 Enterprise Drive, Mentor, OH 44060 USA         |   Phone: +1 440-942-6161   | www.volk.com
+                                                      ROLS® ∞ Auto
+Product Code /
+                     Product Description                          Rule    Basic UDI-DI        Intended Purpose
+Device Name
+11363                ROLS Infinity, Zeiss - Auto                   13                       Provides high resolution
+                                                                         81160801ROLSIN
+                                                                                           reinverted images during
+11364                ROLS Infinity, Leica - Auto                   13         FA4Q
+                                                                                              vitreoretinal surgery
+                                       Merlin® Microscope Mounting Adapter Kits
+Product Code /
+                     Product Description                          Rule    Basic UDI-DI        Intended Purpose
+Device Name
+11411                Merlin RA Mount, Leica 690                   1
+11552                Merlin RA Mount, Zeiss MD                    1
+11481                Merlin CLA Mount, Leica 690                  1
+11553                Merlin CLA Mount, Zeiss MD                   1
+11409                Merlin Mount, Leica                          1
+11408                Merlin Mount, Zeiss                          1
+11410                Merlin Mount, Möller-Wedel                   1
+11412                Merlin Mount, Takagi                         1
+11413                Merlin Mount, Topcon                         1
+11654                Merlin Mount, Inami                          1                          Serve as mounting
+                                                                        81160801MMOU
+11732                Merlin Mount, Alcon                          1                       hardware to attach Merlin
+                                                                             NTL2
+11947                Merlin Mount, Topcon OMS90                   1                        devices to a microscope.
+12171                Merlin Mount, Leica M822                     1
+12159                Merlin Mount, Leica M690                     1
+12160                Merlin Mount, L 820/840/841/844              1
+12161                Merlin Mount, MW HS HiR                      1
+12163                Merlin Mount, Zeiss Visu                     1
+12640                Mounting Kit, Alcon Revalia                  1
+12645                Mounting Kit, Takagi OM-9                    1
+12650                Mounting Kit, Takagi OM-19                   1
+11425                Merlin Mount, Spacer Kit                     1
+                                               Merlin® Power Sync Cables
+Product Code /
+                     Product Description                          Rule    Basic UDI-DI        Intended Purpose
+Device Name
+11627                Merlin Power Sync Cable - 18"                 1     81160801MSYNC    Passes power between the
+11669                Merlin Power Sync Cable - 24"                 1           M8         Merlin CLA & ROLS Infinity.
+                                                     ROLS® Reinverter
+Product Code /
+                     Product Description                          Rule    Basic UDI-DI        Intended Purpose
+Device Name
+VROLS-Z              ROLS Reinverter - Zeiss                         1                      The ROLS is an advanced
+VROLS-Z+             ROLS Reinverter - Zeiss +                       1                    panoramic viewing system
+VROLS-L              ROLS Reinverter - Leica                         1                      that provides reinverted
+                                                                         81160801VROLS
+                                                                                          viewing during vitreoretinal
+VROLS-L+             ROLS Reinverter - Leica+                        1         PC
+                                                                                             surgery, delivering high
+VROLS-LX             ROLS Reinverter - Leica, Open Flange            1                        resolution, correctly-
+VROLS-LX+            ROLS Reinverter - Leica+, Open Flange           1                      oriented retinal images.
+
+
+
+
+        7893 Enterprise Drive, Mentor, OH 44060 USA          |   Phone: +1 440-942-6161   | www.volk.com
+Declaration of Conformity_EU MDR_Class
+I_xxMAR2025
+Final Audit Report                                                       2025-03-28
+
+  Created:                2025-03-27
+
+  By:                     Jason Rhine (jason.rhine@volk.com)
+
+  Status:                 Signed
+
+  Transaction ID:         CBJCHBCAABAAVL7XzDPNxSxJlQfAGkE4vmmzATCKTSde
+
+
+
+
+"Declaration of Conformity_EU MDR_Class I_xxMAR2025" Histo
+ry
+    Document created by Jason Rhine (jason.rhine@volk.com)
+    2025-03-27 - 2:35:31 PM GMT
+
+
+    Document emailed to Peter Chen (peter.chen@volk.com) for signature
+    2025-03-27 - 2:35:57 PM GMT
+
+
+    Email viewed by Peter Chen (peter.chen@volk.com)
+    2025-03-28 - 2:06:53 AM GMT
+
+
+    Document e-signed by Peter Chen (peter.chen@volk.com)
+    Signature Date: 2025-03-28 - 2:07:07 AM GMT - Time Source: server
+
+
+    Agreement completed.
+    2025-03-28 - 2:07:07 AM GMT
+
