@@ -67,7 +67,7 @@
  */
 
 const SP = {
-  VERSION: '1.4 · 08/12/2026',
+  VERSION: '1.4.1 · 08/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -547,7 +547,7 @@ function spBoot_(me, p) {
   out.ai = spAiState_(me);                        // v1.4: công tắc phân tích bằng Claude
   return out;
 }
-function spBootKey_(from, to) { return 'spboot_v4_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')); }
+function spBootKey_(from, to) { return 'spboot_v5_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')); }
 
 /** Dựng dữ liệu mở app cho [from, to] + ghi đệm (6 giờ, khoá có thế hệ dữ liệu). Đọc mỗi tab 1 lần. */
 function spBootBuild_(from, to) {
@@ -568,7 +568,7 @@ function spBootBuild_(from, to) {
       ad: spS_(r[19]) === '' ? null : { sp: spNum_(r[19]), re: spNum_(r[20]), im: spNum_(r[21]), cl: spNum_(r[22]), n: spNum_(r[23]), c: spS_(r[24]) } });
     // v0.4: nền so sánh = mọi bài 365 ngày, dạng gọn [id, trang, ngày giờ, loại, người xem, cảm xúc, bình luận, chia sẻ, nhấp, xem video, nhóm, QC chi phí, QC tiếp cận, QC kết quả, 400 ký tự đầu]
     if (d10 >= b365) base.push([spS_(r[0]), spS_(r[1]), d, md.t || spS_(r[4]), spNum_(r[7]) || spNum_(r[8]), spNum_(r[9]), spNum_(r[10]), spNum_(r[11]), spNum_(r[12]), spNum_(r[13]),
-      spGroup_(m), spNum_(r[19]), spNum_(r[20]), spNum_(r[23]), m.slice(0, 400)]);
+      spGroup_(m), spNum_(r[19]), spNum_(r[20]), spNum_(r[23]), m.slice(0, 400), spNum_(r[21])]);   // v1.4.1: [15] = QC hiển thị (tách lượt xem tự nhiên)
   });
   const ids = {}; posts.forEach(function (x) { ids[x.id] = 1; }); base.forEach(function (x) { ids[x[0]] = 1; });
   const ads = spRead_('ADS')
