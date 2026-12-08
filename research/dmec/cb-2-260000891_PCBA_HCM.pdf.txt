@@ -1,0 +1,95 @@
+SỞ Y TẾ TP HỒ CHÍ MINH CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                        Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                   Số công bố: 260000891/PCBA-HCM
+                   Ngày công bố: 29/05/2026
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH THƯƠNG MẠI BÁCH QUANG
+2. Địa chỉ: 33/66 Đường số 1, Phường Tân Thuận, Thành phố Hồ Chí Minh
+3. Số văn bản của cơ sở: 2505/BQ-CBA/2026 Ngày: 25/05/2026
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Dụng cụ soi góc tiền phòng
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Cho phép thấy rõ tiền phòng và góc trong phẫu thuật đặt
+dụng cụ vi thông nối vùng bè iStent
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485:2016
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Glaukos Corporation
+Địa chỉ chủ sở hữu: One Glaukos Way, Aliso Viejo, CA 92656, UNITED
+STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+1   Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+2   Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+3   Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+4   Giấy xác nhận đủ điều kiện bảo hành                                       x
+5   Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+    tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+    do chủ sở hữu thiết bị y tế ban hành.
+6   Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+    bị y tế công bố áp dụng
+7   Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+8   Mẫu nhãn thiết bị y tế                                                    x
+9   Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+    đối với thiết bị y tế nhập khẩu.
+                                                             BẢNG KÊ CHI TIẾT THIẾT BỊ Y TẾ
+
+
+                                                                                           TÊN CƠ SỞ  TÊN CƠ SỞ
+      TÊN TRANG                                                                 QUY CÁCH
+                        ĐƠN VỊ                                                             SẢN XUẤT/ CHỦ SỞ HỮU/ TÊN CƠ SỞ               ĐỊA CHỈ CƠ SỞ
+STT   THIẾT BỊ Y               CHỦNG LOẠI SẢN PHẨM            MÃ SẢN PHẨM       ĐÓNG GÓI
+                         TÍNH                                                             HÃNG, NƯỚC HÃNG, NƯỚC BẢO HÀNH                   BẢO HÀNH
+          TẾ                                                                     (NẾU CÓ)
+                                                                                           SẢN XUẤT CHỦ SỞ HỮU
+
+
+                                iPrism Single Use Surgical
+ 1                       Cái                                   SGL1 iprismS
+                                     Gonioscopic Lens
+
+                                iPrism Single Use Surgical
+ 2                       Hộp                                   SGL5 iprismS
+                                     Gonioscopic Lens
+
+                                iPrism Single Use Surgical
+ 3                       Cái                                   SGR1 iprismS
+                                     Gonioscopic Lens                                    Katena Products
+                                                                                              Inc.,
+                                iPrism Single Use Surgical                                    USA
+ 4                       Hộp                                   SGR5 iprismS                                  Glaukos                    33/66 Đường số 1,
+                                     Gonioscopic Lens                                                                      Công ty TNHH
+      Dụng cụ soi góc                                                                                      Corporation.,                   Phường Tân
+                                                                                                                            Thương mại
+        tiền phòng                                                                                            USA                       Thuận, Thành phố
+                                iPrism Single Use Surgical                                                                  Bách Quang
+ 5                       Cái                                   SX1 iprismSX                                                               Hồ Chí Minh
+                                     Gonioscopic Lens
+
+                                iPrism Single Use Surgical
+ 6                       Hộp                                   SX5 iprismSX
+                                     Gonioscopic Lens
+
+
+ 7                       Hộp       OALH2 - Glaukos®           OALH2 iprism OA                Ocular
+                                 iprism®OA (Left Hand)                                     Instruments
+                                                                                               Inc.,
+ 8                       Hộp       OARH2 - Glaukos®          OARH2 iprism OA                  USA
+                                iprism®OA (Right-Hand)
+

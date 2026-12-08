@@ -1,0 +1,193 @@
+     SỞ Y TẾ HÀ NỘI         CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                     Độc lập - Tự do - Hạnh phúc
+
+
+                              THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                  Số công bố: 250001898/PCBA-HN
+                  Ngày công bố: 08/09/2025
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH LEGATEK
+2. Địa chỉ: Số nhà 17, ngõ 191, đường Minh Khai, Phường Bạch Mai, Thành
+phố Hà Nội
+3. Số văn bản của cơ sở: LGT-CBA2508-CZ01 Ngày: 08/09/2025
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Kính khám và phẫu thuật mắt
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Dùng trong khám và phẫu thuật mắt
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485: 2016 & EN ISO
+13485:2016
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Corza Medical
+Địa chỉ chủ sở hữu: 6 Campus Drive, Suite 310, Parsippany, New Jersey
+07054, United States, UNITED STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty TNHH Legatek
+Địa chỉ: 191/17 Minh Khai, Phường Bạch Mai, Thành phố Hà Nội, Việt Nam ,
+Phường Bạch Mai, Thành phố Hà Nội
+Điện thoại cố định: 024 438 228 050    Điện thoại di động: 091 273 2326
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+  10   Tài liệu khác (nếu có)                                                    x
+                                                                                        BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                               QUY CÁCH                                TÊN CƠ SỞ CHỦ SỞ HỮU/
+                                   ĐƠN VỊ                                             MÃ SẢN                TÊN CƠ SỞ SẢN XUẤT/
+STT TÊN TRANG THIẾT BỊ Y TẾ                     CHỦNG LOẠI SẢN PHẨM                            ĐÓNG GÓI                                 HÃNG, NƯỚC CHỦ SỞ       TÊN CƠ SỞ BẢO HÀNH      ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                    TÍNH                                              PHẨM                 HÃNG, NƯỚC SẢN XUẤT
+                                                                                                (NẾU CÓ)                                       HỮU
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 1   Kính 4 gương                    Cái    4 mirror lens                          K30-1005                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 2   Kính 1 gương                    Cái    Single mirror lens                     K30-1015                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 3   Kính 3 gương                    Cái    3 mirror lens                          K30-1000                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 4   Kính 3 gương loại nhỏ           Cái    Small 3 mirror lens                    K30-1002                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 5   Kính soi đáy mắt Fundus         Cái    Fundus lens                            K30-1110                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 6   Kính Capsulotomy                Cái    Capsulotomy lens                       K30-1120                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 7   Kính cắt mống mắt Iridotomy     Cái    Iridotomy lens                         K30-1130                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 8   Kính Retina 90                  Cái    Retina 90 lens                         K30-1320                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+ 9   Kính Retina 170                 Cái    Retina 170 lens                        K30-1310                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+10 Kính Retina 130                   Cái    Retina 130 lens                        K30-1315                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+11 Kính Retina 180                   Cái    Retina 180 lens                        K30-1300                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+12 Kính Retina 200                   Cái    Retina 200 lens                        K30-1330                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+13 Kính 20D                          Cái    20D lens                               K30-2420                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+14 Kính 28D                          Cái    28D lens                               K30-2415                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+15 Kính 60D                          Cái    60D lens                               K30-2410                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+16 Kính Osher 78D                    Cái    Osher 78D lens                         K30-2405                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+17 Kính 90D                          Cái    90D lens                               K30-2400                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+18 Kính phẫu thuật Gonio             Cái    Surgical gonio prism, right hand       K30-1400                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+19 Kính phẫu thuật Gonio             Cái    Surgical gonio prism, left hand        K30-1405                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+20 Kính Gonio                        Cái    Hands-free gonio lens                  K30-1407                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+21 Kính khâu Suture Lysis            Cái    Suture lysis lens                      K30-1210                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+22 Kính 1 gương có tay cầm           Cái    Single mirror lens with handle         K30-1020                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+23 Kính 4 gương gonio có tay cầm     Cái    4 mirror gonio lens with handle        K30-1010                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+     Kính phẫu thuật trường rộng                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+24                                   Cái    Surgical wide field lens with handle   K30-1520                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+     Widefiled có tay cầm                                                                                                                                                             Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+25 Kính Plano                        Cái    Plano lens                             K30-1440                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+26 Kính Magnifier                    Cái    Magnifier lens                         K30-1435                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                                      191/17 Minh Khai, Phường Bạch Mai,
+27 Kính Bi-concave                   Cái    Bi-concave lens                        K30-1430                Katena Products, Inc., Mỹ   Corza Medical, Mỹ       Công ty TNHH Legatek
+                                                                                                                                                                                      Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+28 Kẹp kính                           Cái   Lens holding forceps               K30-1505   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+29 Vòng khâu                          Cái   Suture ring                        K30-1530   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+30 Vòng khâu có tab                   Cái   Suture ring with tabs              K30-1535   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+31 Lăng kính 20 độ                    Cái   20 degree prism lens               K30-1420   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+32 Lăng kính 30 độ                    Cái   30 degree prism lens               K30-1425   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+33 Kính phẫu thuật Widefield          Cái   Surgical wide field lens           K30-1450   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+34 Kính Diamond 20D                   Cái   20D diamond lens reusable          K31-2370   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+35 Kính Diamond 28D                   Cái   28D diamond lens reusable          K31-2365   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+36 Kính Diamond 60D                   Cái   60D diamond lens reusable          K31-2360   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+37 Kính Diamond 78D                   Cái   78D diamond lens reusable          K31-2355   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+38 Kính Diamond 90D                   Cái   90D diamond lens reusable          K31-2350   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+39 Kính 3 Gương Diamond               Cái   3 mirror diamond reusable lens     K31-1002   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+40 Kính 4 Gương Diamond               Cái   4 mirror diamond reusable lens     K31-1005   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+41 Kính cắt bao Capsulotomy Diamond   Cái   Diamond capsulotomy lens           K31-1120   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+     Kính cắt mống mắt Iridotomy                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+42                                    Cái   Diamond iridotomy lens             K31-1130   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+     Diamond                                                                                                                                                     Thành phố Hà Nội, Việt Nam
+                                                                                                                                                                 191/17 Minh Khai, Phường Bạch Mai,
+43 Kính Retina 200 Diamond            Cái   Retina 200 diamond reusable lens   K31-1330   Katena Products, Inc., Mỹ   Corza Medical, Mỹ   Công ty TNHH Legatek
+                                                                                                                                                                 Thành phố Hà Nội, Việt Nam
+

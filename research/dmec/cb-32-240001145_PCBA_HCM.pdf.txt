@@ -1,0 +1,222 @@
+SỞ Y TẾ TP HỒ CHÍ MINH CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                     Độc lập - Tự do - Hạnh phúc
+
+
+                              THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                  Số công bố: 240001145/PCBA-HCM
+                  Ngày công bố: 29/07/2024
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ KỸ
+THUẬT TÂN LONG
+2. Địa chỉ: 14/7A Thân Nhân Trung, Phường 13, Quận Tân Bình, Thành phố
+Hồ Chí Minh
+3. Số văn bản của cơ sở: KATENA-LENS/CW-0724 Ngày: 25/07/2024
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Kính khám và điều trị mắt
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Dùng để quan sát các bộ phận bên trong mắt mà mắt
+thường không nhìn thấy được trong chẩn đoán và điều trị nhãn khoa.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: KATENA PRODUCTS, INC.
+Địa chỉ chủ sở hữu: 6 Campus Drive, Suite 310, Parsipppany, NJ, 07054,
+UNITED STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ KỸ THUẬT
+TÂN LONG
+Địa chỉ: 14/7A Thân Nhân Trung, Phường 13, Quận Tân Bình, Thành phố Hồ
+Chí Minh
+Điện thoại cố định: 38498888     Điện thoại di động:
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                                           BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                      QUY CÁCH      TÊN CƠ SỞ SẢN    TÊN CƠ SỞ CHỦ SỞ
+                                           ĐƠN VỊ      CHỦNG LOẠI SẢN      MÃ SẢN
+STT    TÊN TRANG THIẾT BỊ Y TẾ                                                        ĐÓNG GÓI    XUẤT/ HÃNG, NƯỚC   HỮU/ HÃNG, NƯỚC     TÊN CƠ SỞ BẢO HÀNH       ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                            TÍNH           PHẨM            PHẨM
+                                                                                       (NẾU CÓ)       SẢN XUẤT         CHỦ SỞ HỮU
+
+ 1    Kính soi góc tiền phòng 3 gương       Cái     3 MIRROR LENS          K30-1000               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng 1 lần)                                                                                     INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 2    Kính soi góc tiền phòng 3 gương       Cái     SMALL 3 MIRROR LENS    K30-1002               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng 1 lần)                                                                                     INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 3    Kính soi góc tiền phòng 4 gương       Cái     4 MIRROR LENS          K30-1005               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng 1 lần)                                                                                     INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 4    Kính soi góc tiền phòng 4 gương       Cái     4 MIRROR GONIO LENS    K30-1010               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      kèm tay cầm (dùng 1 lần)                      WITH HANDLE                                        INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 5    Kính dùng trong điều trị laser cắt    Cái     SINGLE MIRROR LENS     K30-1015               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      bè củng mạc (dùng 1 lần)                                                                         INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 6    Kính soi gián tiếp dùng trong điều    Cái     SINGLE MIRROR LENS     K30-1020               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      trị laser kèm tay cầm (dùng 1 lần)            WITH HANDLE                                        INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 7    Kính soi đáy mắt (dùng 1 lần)         Cái     FUNDUS LENS            K30-1110               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                                                                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 8    Kính phá bao sau (dùng 1 lần)         Cái     CAPSULOTOMY LENS       K30-1120               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                                                                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+ 9    Kính cắt mống mắt chu biên (dùng      Cái     IRIDOTOMY LENS         K30-1130               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      1 lần)                                                                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+10    Kính soi điều trị laser và soi vết    Cái     SUTURE LYSIS LENS      K30-1210               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      khâu (dùng 1 lần)                                                                                INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+11    Kính soi gián tiếp điều trị laser     Cái     RETINA 180 LENS        K30-1300               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      võng mạc (dùng 1 lần)                                                                            INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+12    Kính soi gián tiếp điều trị laser     Cái     RETINA 170 LENS        K30-1310               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      võng mạc và thoái hóa điểm vàng                                                                  INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+13    Kính soi gián tiếp điều trị laser     Cái     RETINA 130 LENS        K30-1315               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      võng mạc (dùng 1 lần)                                                                            INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+14    Kính soi điều trị laser võng mạc      Cái     RETINA 90 LENS         K30-1320               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng 1 lần)                                                                                     INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+15    Kính soi điều trị laser võng mạc      Cái     RETINA 200 LENS        K30-1330               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng 1 lần)                                                                                     INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+16    Kính soi góc tiền phòng kèm tay       Cái     SURGICAL GONIO PRISM   K30-1400               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      cầm (dùng 1 lần)                                                                                 INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+17    Kính soi góc tiền phòng kèm tay       Cái     SURGICAL GONIO PRISM   K30-1405               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      cầm (dùng 1 lần)                                                                                 INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+18    Kính soi góc tiền phòng (dùng 1       Cái     HANDS-FREE GONIO       K30-1407               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                          LENS                                               INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+19    Kính soi đáy mắt 20 độ (dùng 1        Cái     20 DEGREE PRISM LENS   K30-1420               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+                                                                                      QUY CÁCH      TÊN CƠ SỞ SẢN    TÊN CƠ SỞ CHỦ SỞ
+                                          ĐƠN VỊ      CHỦNG LOẠI SẢN       MÃ SẢN
+STT    TÊN TRANG THIẾT BỊ Y TẾ                                                        ĐÓNG GÓI    XUẤT/ HÃNG, NƯỚC   HỮU/ HÃNG, NƯỚC     TÊN CƠ SỞ BẢO HÀNH       ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                           TÍNH           PHẨM             PHẨM
+                                                                                       (NẾU CÓ)       SẢN XUẤT         CHỦ SỞ HỮU
+
+20    Kính soi đáy mắt 30 độ (dùng 1       Cái     30 DEGREE PRISM LENS    K30-1425               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+21    Kính soi điều trị dịch kính võng     Cái     BI-CONCAVE LENS         K30-1430               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      mạc (dùng 1 lần)                                                                                 INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+22    Kính soi điều trị dịch kính võng     Cái     MAGNIFIER LENS          K30-1435               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      mạc (dùng 1 lần)                                                                                 INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+23    Kính soi điều trị dịch kính võng     Cái     PLANO LENS, BOX OF 10   K30-1440               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      mạc (dùng 1 lần)                                                                                 INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+24    Kính soi đáy mắt góc rộng (dùng 1    Cái     SURGICAL WIDE FIELD     K30-1450               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                         LENS                                                INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+25    Kẹp kính (dùng 1 lần)                Cái     LENS HOLDING FORCEPS    K30-1505               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                                                                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+26    Kính soi đáy mắt góc kèm tay cầm     Cái     SURGICAL WIDE FIELD     K30-1520               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng 1 lần)                                 LENS WITH HANDLE                                    INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+27    Vòng đỡ thấu kính (dùng 1 lần)       Cái     SUTURE RING             K30-1530               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                                                                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+28    Vòng đỡ thấu kính (dùng 1 lần)       Cái     SUTURE RING WITH        K30-1535               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                                   TABS                                                INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+29    Kính soi đáy mắt 90 độ (dùng 1       Cái     90D LENS                K30-2400               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+30    Kính soi đáy mắt 78 độ (dùng 1       Cái     OSHER 78D LENS          K30-2405               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+31    Kính soi đáy mắt 60 độ (dùng 1       Cái     6OD LENS                K30-2410               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+32    Kính soi đáy mắt 28 độ (dùng 1       Cái     28D LENS                K30-2415               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+33    Kính soi đáy mắt 28 độ (dùng 1       Cái     20D LENS                K30-2420               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      lần)                                                                                             INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+34    Kính soi góc tiền phòng 3 gương      Cái     3 MIRROR DIAMOND        K31-1002               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng nhiều lần)                             REUSABLE LENS                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+35    Kính soi góc tiền phòng 4 gương      Cái     4 MIRROR DIAMOND        K31-1005               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng nhiều lần)                             REUSABLE LENS                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+36    Kính phá bao sau (dùng nhiều lần)    Cái     DIAMOND                 K31-1120               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                                   CAPSULOTOMY LENS                                    INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+37    Kính cắt mống mắt chu biên (dùng     Cái     DIAMOND IRIDOTOMY       K31-1130               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      nhiều lần)                                   LENS                                                INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+38    Kính soi điều trị laser võng mạc     Cái     RETINA 200 DIAMOND      K31-1330               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      (dùng nhiều lần)                             REUSABLE LENS                                       INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+39    Kính soi đáy mắt 90 độ (dùng         Cái     90D DIAMOND LENS        K31-2350               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      nhiều lần)                                   REUSABLE                                            INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                               TÂN LONG                      TPHCM
+                                                                                QUY CÁCH      TÊN CƠ SỞ SẢN    TÊN CƠ SỞ CHỦ SỞ
+                                     ĐƠN VỊ     CHỦNG LOẠI SẢN       MÃ SẢN
+STT    TÊN TRANG THIẾT BỊ Y TẾ                                                  ĐÓNG GÓI    XUẤT/ HÃNG, NƯỚC   HỮU/ HÃNG, NƯỚC     TÊN CƠ SỞ BẢO HÀNH       ĐỊA CHỈ CƠ SỞ BẢO HÀNH
+                                      TÍNH          PHẨM             PHẨM
+                                                                                 (NẾU CÓ)       SẢN XUẤT         CHỦ SỞ HỮU
+
+40    Kính soi đáy mắt 78 độ (dùng    Cái     78D DIAMOND LENS       K31-2355               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      nhiều lần)                              REUSABLE                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+41    Kính soi đáy mắt 60 độ (dùng    Cái     60D DIAMOND LENS       K31-2360               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      nhiều lần)                              REUSABLE                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+42    Kính soi đáy mắt 28 độ (dùng    Cái     28D DIAMOND LENS       K31-2365               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      nhiều lần)                              REUSABLE                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+43    Kính soi đáy mắt 20 độ (dùng    Cái     20D DIAMOND LENS       K31-2370               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+      nhiều lần)                              REUSABLE                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+44    Hộp đựng thấu kính              Cái     LENS PROTECTIVE CASE   K31-4000               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                              (2-LENS)                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+45    Hộp đựng thấu kính              Cái     LENS PROTECTIVE CASE   K31-4005               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                              (3-LENS)                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+46    Hộp đựng thấu kính              Cái     LENS PROTECTIVE CASE   K31-4010               KATENA PRODUCTS,   KATENA PRODUCTS,    CÔNG TY TNHH THƯƠNG      14/7A Thân Nhân Trung, Phường
+                                              (8-LENS)                                           INC./Mỹ            INC./Mỹ       MẠI VÀ DỊCH VỤ KỸ THUẬT         13, Quận Tân Bình,
+                                                                                                                                         TÂN LONG                      TPHCM
+3,200,000
+   25,600
+
+2,560,000   2,962,962.96
+  204,800        237,037
+2,764,800      3,200,000
+

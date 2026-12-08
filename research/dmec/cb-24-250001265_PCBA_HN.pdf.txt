@@ -1,0 +1,159 @@
+      SỞ Y TẾ HÀ NỘI           CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                        Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                   Số công bố: 250001265/PCBA-HN
+                   Ngày công bố: 19/06/2025
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH KÍNH MẮT THIÊN VŨ
+2. Địa chỉ: Số 23B, ngõ 134, đường Lê Trọng Tấn, Phường Khương Mai,
+Quận Thanh Xuân, Thành phố Hà Nội
+3. Số văn bản của cơ sở: 01/2025-PCBA Ngày: 19/06/2025
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng
+nhựa)
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói: Theo phụ lục
+Mục đích sử dụng: Điều chỉnh độ khúc xạ cận/viễn/loạn thị cho mắt
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485:2016
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: JIANGSU HONGHAO OPTICAL CO., LTD
+Địa chỉ chủ sở hữu: No.88, North Second Ring Road, Glasses Industry Zone,
+Situ Town, Danyang, China, CHINA
+7. Thông tin về cơ sở bảo hành (nếu có):
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1   Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2   Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3   Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4   Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5   Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+      tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+      do chủ sở hữu thiết bị y tế ban hành.
+  6   Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+      bị y tế công bố áp dụng
+  7   Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8   Mẫu nhãn thiết bị y tế                                                    x
+  9   Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+      đối với thiết bị y tế nhập khẩu.
+                                                                                  BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                                                                                                            TÊN CƠ SỞ CHỦ SỞ HỮU/
+                                                                                         CHỦNG LOẠI SẢN                         QUY CÁCH ĐÓNG GÓI TÊN CƠ SỞ SẢN XUẤT/
+STT                  TÊN TRANG THIẾT BỊ Y TẾ                             ĐƠN VỊ TÍNH                              MÃ SẢN PHẨM                                                HÃNG, NƯỚC CHỦ SỞ
+                                                                                             PHẨM                                    (NẾU CÓ)     HÃNG, NƯỚC SẢN XUẤT
+                                                                                                                                                                                    HỮU
+                                                                                                                                Bao bì kích thước
+                                                                                                                                                         JIANGSU HONGHAO
+ 1    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp   1.56 HC                       KH1       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                                                                Bao bì kích thước
+                                                                                                                                                         JIANGSU HONGHAO
+ 2    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp   1.56 SHMC (GREEN/ BLUE)       KH2       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                                                                Bao bì kích thước
+                                                                                        1.56 BLUE CUT SHMC                                               JIANGSU HONGHAO
+ 3    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp                                 KH3       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        (GREEN/ BLUE)                                                    OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                        1.56 BLUE CUT                           Bao bì kích thước
+                                                                                                                                                         JIANGSU HONGHAO
+ 4    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp   PHOTOGREY SHMC                KH4       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        (GREEN/ BLUE)
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                        1.56 PHOTOBROWN/ PINK/                  Bao bì kích thước
+                                                                                        PURPLE/ BLUE/ GREEN/                                             JIANGSU HONGHAO
+ 5    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp                                 KH5       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        YELLOW/ ORANGE SHMC                                              OPTICAL CO., LTD
+                                                                                        (GREEN/ BLUE)                           (tròng kính)
+                                                                                        1.56 BLUE CUT
+                                                                                        PHOTOBROWN/ PINK/                       Bao bì kích thước
+                                                                                                                                                         JIANGSU HONGHAO
+ 6    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp   PURPLE/ BLUE/ GREEN/          KH6       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        YELLOW/ ORANGE SHMC
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+                                                                                        (GREEN/ BLUE)
+                                                                                                                                Bao bì kích thước
+                                                                                        1.591 PC BLUE CUT SHMC                                           JIANGSU HONGHAO
+ 7    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp                                 KH7       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        (GREEN/ BLUE)                                                    OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                        1.591 PC BLUE CUT                       Bao bì kích thước
+                                                                                                                                                         JIANGSU HONGHAO
+ 8    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp   PHOTOGREY SHMC SPIN           KH8       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        (GREEN/ BLUE)
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                                                                Bao bì kích thước
+                                                                                        1.60 ARC SHMC (GREEN/                                            JIANGSU HONGHAO
+ 9    Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)     Miếng/ Hộp                                 KH9       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        BLUE)                                                            OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                                                                Bao bì kích thước
+                                                                                        1.60 ARC BLUE CUT SHMC                                           JIANGSU HONGHAO
+10 Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)        Miếng/ Hộp
+                                                                                        (GREEN/ BLUE)
+                                                                                                                     KH10       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+
+                                                                                        1.60 ARC PHOTOGREY                      Bao bì kích thước
+                                                                                                                                                         JIANGSU HONGHAO
+11 Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)        Miếng/ Hộp   SHMC SPIN (GREEN/            KH11       9cmx9cm đựng thấu kính                       THIENVU OPTICAL CO.,LTD
+                                                                                        BLUE)
+                                                                                                                                                         OPTICAL CO., LTD
+                                                                                                                                (tròng kính)
+                                                                                   1.60 ARC BLUE CUT               Bao bì kích thước
+                                                                                                                                            JIANGSU HONGHAO
+12 Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)   Miếng/ Hộp   PHOTOGREY SHMC SPIN      KH12   9cmx9cm đựng thấu kính                      THIENVU OPTICAL CO.,LTD
+                                                                                   (GREEN/ BLUE)
+                                                                                                                                            OPTICAL CO., LTD
+                                                                                                                   (tròng kính)
+
+                                                                                                                   Bao bì kích thước
+                                                                                   1.60 MR-8 SHMC (GREEN/                                   JIANGSU HONGHAO
+13 Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)   Miếng/ Hộp
+                                                                                   BLUE)
+                                                                                                            KH13   9cmx9cm đựng thấu kính                      THIENVU OPTICAL CO.,LTD
+                                                                                                                                            OPTICAL CO., LTD
+                                                                                                                   (tròng kính)
+
+                                                                                                                   Bao bì kích thước
+                                                                                   1.60 MR-8 BLUE CUT                                       JIANGSU HONGHAO
+14 Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)   Miếng/ Hộp
+                                                                                   SHMC (GREEN/ BLUE)
+                                                                                                            KH14   9cmx9cm đựng thấu kính                      THIENVU OPTICAL CO.,LTD
+                                                                                                                                            OPTICAL CO., LTD
+                                                                                                                   (tròng kính)
+
+                                                                                   1.60 MR-8 PHOTOGREY             Bao bì kích thước
+                                                                                                                                            JIANGSU HONGHAO
+15 Thấu kính cận, viễn, loạn bằng nhựa (Tròng kính thuốc bằng nhựa)   Miếng/ Hộp   SHMC SPIN (GREEN/        KH15   9cmx9cm đựng thấu kính                      THIENVU OPTICAL CO.,LTD
+                                                                                   BLUE)
+                                                                                                                                            OPTICAL CO., LTD
+                                                                                                                   (tròng kính)
+

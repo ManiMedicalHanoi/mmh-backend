@@ -1,0 +1,137 @@
+         SỞ Y TẾ            CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+     TP HỒ CHÍ MINH
+                                    Độc lập - Tự do - Hạnh phúc
+
+
+                             THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B
+
+                 Số công bố: 260002416/PCBB-HCM
+                 Ngày công bố: 27/07/2026
+
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH THIẾT BỊ APCO
+2. Địa chỉ: 197/7 Đường Thoại Ngọc Hầu, Phường Phú Thạnh, Thành phố Hồ
+Chí Minh
+3. Số văn bản của cơ sở: 04-26/AP/EMOS Ngày: 23/07/2026
+4. Thiết bị y tế thuộc loại B
+Tên thiết bị y tế: Ống kính soi cứng các loại, các cỡ
+Tên thương mại (nếu có): Ống kính soi cứng các loại, các cỡ
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói: 1 cái/ gói
+Mục đích sử dụng: Dùng thăm khám, chẩn đón và phẫu thuật trong nhiều
+chuyên khoa nội soi
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485, EU MDR
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: EMOS Technology GmbH
+Địa chỉ chủ sở hữu: Gewerbestraße 10, 88636 Illmensee , GERMANY
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: CÔNG TY TNHH THIẾT BỊ APCO
+Địa chỉ: 197/7 Thoại Ngọc Hầu, Phường Phú Thạnh, Thành phố Hồ Chí Minh
+Điện thoại cố định: 02866894040 Điện thoại di động:
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                               PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                                 Quy cách
+                                                          Mã sản phẩm                         Tên cơ sở      Địa chỉ cơ sở sản   Nước sản
+STT    Tên thiết bị y tế          Chủng loại                                     đóng gói
+                                                           (Nếu có)                           sản xuất             xuất            xuất
+                                                                                 (Nếu có)
+                                                    EX10071F.01,
+                                                    EX10071F.02,
+                                                    EX6337A.01, EX6337A.02,
+                                                                                            EMOS
+                                                    EX6337B.01, EX6337B.02,                               Gewerbestraße 10,      GERMAN
+ 1    Ống kính soi khớp    Arthroscope                                      1 cái/ gói      Technology
+                                                    EX6337B.03, EX6337B.04,                               88636 Illmensee        Y
+                                                                                            GmbH
+                                                    EX6941A.02, EX6941B.01,
+                                                    EX6941B.02, EX6941B.03,
+                                                    EX6941B.04
+                                                    UO40A.01, UO40B.01,
+                                                    UO40C.01,
+                                                    UO40C.02, UO40F.01,
+                                                    UO40F.02,
+                                                    US28A.01, US28B.01,
+                                                    US28F.01,
+                                                    US40A.01, US40B.01,
+                                                    US40B.02,
+                                                                                            EMOS
+      Ống kính soi bàng                             US40B.03, US40C.01,                                   Gewerbestraße 10,      GERMAN
+ 2                         Cystoscope                                      1 cái/ gói       Technology
+      quang                                         US40F.01,                                             88636 Illmensee        Y
+                                                                                            GmbH
+                                                    UW27A.01, UW27B.01,
+                                                    UW40A.01, UW40B.01,
+                                                    UW40C.01, UX4023A.01,
+                                                    UX6850A.01,
+                                                    UX6850A.03,
+                                                    UX7650A.01,
+                                                    UX7650A.03,
+                                                    UX7950A.01, UX7950A.03
+
+      Ống kính soi niệu                             URSLL.01, URSLL.02,                     EMOS          Gewerbestraße 10,      GERMAN
+ 3                         Uretero - Renoscope      URSML.01,                 1 cái/ gói    Technology
+      quản - thận                                                                                         88636 Illmensee        Y
+                                                                          Quy cách
+                                                    Mã sản phẩm                        Tên cơ sở      Địa chỉ cơ sở sản   Nước sản
+STT    Tên thiết bị y tế          Chủng loại                              đóng gói
+                                                     (Nếu có)                          sản xuất             xuất            xuất
+                                                                          (Nếu có)
+                                               URSML.02, URSSL.01,
+                                                                                     GmbH
+                                               URSSL.02
+                                               NPSLL.01, NPSLL.02,
+                                               NPSLM.01,
+                                                                                     EMOS
+                                               NPSLM.02, NPSLRA.01,                                Gewerbestraße 10,      GERMAN
+ 4    Ống soi thận         Nephroscope                               1 cái/ gói      Technology
+                                               NPSLRA.03, NPSMRA.01,                               88636 Illmensee        Y
+                                                                                     GmbH
+                                               NPSMRA.03, NPSSRA.01,
+                                               NPSSRA.03
+                                               LU100A.02, LU100A.03,
+                                               LU100A.04, LU100A.05,
+                                               LU100B.01, LU100B.02,
+                                               LU100B.03, LU100B.04,
+                                               LU100G.01, LU100G.02,
+                                               LU100G.03, LU100G.04,
+                                               LU100G.05, LU20A.01,
+                                               LU20B.01,
+                                               LU50A.01, LU50A.02,
+                                               LU50A.03,                             EMOS
+      Ống kính soi tổng                                                                            Gewerbestraße 10,      GERMAN
+ 5                         Laparoscope         LU50A.04, LU50A.05,     1 cái/ gói    Technology
+      quát (ổ bụng)                                                                                88636 Illmensee        Y
+                                               LU50A.06,                             GmbH
+                                               LU50B.01, LU50B.02,
+                                               LU50B.03,
+                                               LU50B.04, LU50B.05,
+                                               LU50B.06,
+                                               LU50G.01, LU50G.02,
+                                               LU50G.03,
+                                               LU50G.04, LU50G.05,
+                                               LX10061F.01,
+                                               LX10061F.02
+

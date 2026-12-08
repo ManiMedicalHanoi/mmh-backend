@@ -1,0 +1,1310 @@
+   SỞ Y TẾ KHÁNH HÒA          CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+                                       Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                   Số công bố: 250000011/PCBA-KH
+                   Ngày công bố: 08/05/2025
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH LK SKY VISION
+2. Địa chỉ: 80 Hoàng Hoa Thám, Phường Lộc Thọ, Nha Trang, Tỉnh Khánh
+Hòa
+3. Số văn bản của cơ sở: 04/2025/TTBA/LKSV Ngày: 07/05/2025
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Thấu kính cận, viễn, loạn bằng nhựa (tròng kính thuốc bằng
+nhựa)
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói: Bao bì kích thước 8cmx8cm đựng thấu kính (tròng kính)
+Mục đích sử dụng: Dùng cho mục đích hỗ trợ tật khúc xạ (cận, viễn, loạn)
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485:2016
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: CÔNG TY TNHH LK SKY VISION
+Địa chỉ chủ sở hữu: 80 Hoàng Hoa Thám, Phường Lộc Thọ, Thành phố Nha
+Trang, Tỉnh Khánh Hòa, VIET NAM, VIET NAM
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: CÔNG TY TNHH LK SKY VISION
+Địa chỉ: 80 Hoàng Hoa Thám , Phường Lộc Thọ, Nha Trang, Tỉnh Khánh Hòa
+Điện thoại cố định: 0774529430 Điện thoại di động:
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                                         BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+                                                                                                     QUY CÁCH      TÊN CƠ SỞ SẢN     TÊN CƠ SỞ CHỦ SỞ
+      TÊN TRANG THIẾT          ĐƠN VỊ                                                       MÃ SẢN                                                        TÊN CƠ SỞ BẢO    ĐỊA CHỈ CƠ SỞ BẢO
+STT                                                  CHỦNG LOẠI SẢN PHẨM                             ĐÓNG GÓI    XUẤT/ HÃNG, NƯỚC    HỮU/ HÃNG, NƯỚC
+           BỊ Y TẾ              TÍNH                                                        PHẨM                                                              HÀNH               HÀNH
+                                                                                                      (NẾU CÓ)       SẢN XUẤT          CHỦ SỞ HỮU
+
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                FSV-SKY LENS 1.50 HC Cyl (-0.00 to -2.00)                              ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 1    loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH1                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)               (1.50 PREMIUM SPH UV380 HC)                                            LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                FSV-SKY LENS 1.56 UV380 HC Cyl (-0.00 to -2.00)                        ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 2    loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH2                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)               (1.56 PREMIUM ASP UV380 HC)                                            LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                FSV-SKY LENS 1.56 UV380 HC Cyl (-2.25 to -4.00)                        ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 3    loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH3                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)               (1.56 HIGH CYL PREMIUM ASP UV380 HC)                                   LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                FSV-SKY LENS 1.56 UV380 HC Cyl (-4.25 to -6.00)                        ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 4    loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH4                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)               (1.56 HIGH CYL PREMIUM ASP UV380 HC)                                   LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                                                                                       ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 5    loạn bằng nhựa (tròng   Miếng/Hộp   FSV-SKY LENS 1.56 UV380 HC RXSV                   KH5                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)                                                                                      LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                                                                                       ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 6    loạn bằng nhựa (tròng   Miếng/Hộp   FSV-SKY LENS 1.56 UV380 HMC Cyl (-0.00 to -2.00) KH6                   OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)                                                                                      LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 UV380 SHMC Cyl (-0.00 to -                                                                                  80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                                                                                       ZHENJIANG SELECT
+                                          2.00)                                                                                     LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 7    loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH7                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)               (1.56 SV ASP UV380 NANOBLUE SHMC)                                      LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                                                                                       ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 8    loạn bằng nhựa (tròng   Miếng/Hộp   FSV-SKY LENS 1.56 UV380 HMC Cyl (-2.25 to -4.00) KH8                   OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)                                                                                      LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 UV380 SHMC Cyl (-2.25 to -                                                                                  80 Hoàng Hoa Thám,
+      Thấu kính cận, viễn,                                                                                       ZHENJIANG SELECT
+                                          4.00)                                                                                     LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+ 9    loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH9                  OPTICAL MFG CO.,
+                                          (1.56 HIGH CYL SV ASP UV380 NANOBLUE                                                      LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+      kính thuốc bằng nhựa)                                                                                      LTD
+                                          SHMC)                                                                                                                         Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+10 loạn bằng nhựa (tròng      Miếng/Hộp   FSV-SKY LENS 1.56 UV380 HMC Cyl (-4.25 to -6.00) KH10                  OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 UV380 SHMC Cyl (-4.25 to -                                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                   6.00)                                                                  ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+11 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH11                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                  (1.56 HIGH CYL SV ASP UV380 NANOBLUE                                   LTD
+                                          SHMC)                                                                                                                         Khánh Hòa
+
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+12 loạn bằng nhựa (tròng      Miếng/Hộp   FSV-SKY LENS 1.56 UV380 HMC RXSV                  KH12                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+13 loạn bằng nhựa (tròng      Miếng/Hộp   FSV-SKY LENS 1.56 UV380 SHMC RXSV                 KH13                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 HC BLUECUT Cyl (-0.00 to -                                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          2.00)                                                                                     LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+14 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH14                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                  (1.56 PREMIUM ASP BLUECUT HC)                                          LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 HC BLUECUT Cyl (-2.25 to -                                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          4.00)                                                                                     LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+15 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH15                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                  (1.56 HIGH CYL PREMIUM ASP BLUECUT HC)                                 LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+16 loạn bằng nhựa (tròng      Miếng/Hộp   FSV-SKY LENS 1.56 HC BLUECUT RXSV                 KH16                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          FSV-SKY LENS 1.56 HMC BLUECUT (GREEN                                                      LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+17 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH17                 OPTICAL MFG CO.,
+                                          COAT) Cyl (-0.00 to -2.00)                                                                LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 SHMC BLUECUT (GREEN                                                                                         80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          COAT) Cyl (-0.00 to -2.00)                                                                LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+18 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH18                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                  (1.56 PREMIUM ASP BLUECUT SHMC+EMI)                                    LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.56 SHMC BLUECUT (GREEN                                                                                         80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          COAT) Cyl (-2.25 to -4.00)                                                                LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+19 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH19                 OPTICAL MFG CO.,
+                                          (1.56 HIGH CYL PREMIUM ASP BLUECUT                                                        LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                          SHMC+EMI)                                                                                                                     Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+20 loạn bằng nhựa (tròng      Miếng/Hộp   FSV-SKY LENS 1.56 HMC BLUECUT RXSV                KH20                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                                                                                                                    LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+21 loạn bằng nhựa (tròng      Miếng/Hộp   FSV-SKY LENS 1.56 SHMC BLUECUT RXSV               KH21                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          FSV-SKY LENS 1.60 ASP HMC BLUECUT (GREEN                                                  LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+22 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH22                 OPTICAL MFG CO.,
+                                          COAT) Cyl (-0.00 to -2.00)                                                                LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                                         LTD
+                                                                                                                                                                        Khánh Hòa
+                                          FSV-SKY LENS 1.60 ASP SHMC BLUECUT (GREEN                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                                          ZHENJIANG SELECT
+                                          COAT) Cyl (-0.00 to -2.00)                                                                LK SKY VISION       LK SKY VISION   Phường Lộc Thọ, Thành
+23 loạn bằng nhựa (tròng      Miếng/Hộp                                                     KH23                 OPTICAL MFG CO.,
+                                                                                                                                    LIMITED COMPANY     LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                  (1.60 PREMIUM ASP BLUECUT SHMC+EMI)                                    LTD
+                                                                                                                                                                        Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP HMC BLUECUT (GREEN                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+24 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH24   OPTICAL MFG CO.,
+                                       COAT) Cyl (-2.25 to -4.00)                                                  LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                       FSV-SKY LENS 1.60 ASP SHMC BLUECUT (GREEN                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       COAT) Cyl (-2.25 to -4.00)                                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+25 loạn bằng nhựa (tròng   Miếng/Hộp                                             KH25           OPTICAL MFG CO.,
+                                       (1.60 HIGH CYL PREMIUM ASP BLUECUT                                          LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                       SHMC+EMI)                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP HMC BLUECUT (GREEN                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+26 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH26   OPTICAL MFG CO.,
+                                       COAT) Cyl (-4.25 to -6.00)                                                  LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                       FSV-SKY LENS 1.60 ASP SHMC BLUECUT (GREEN                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       COAT) Cyl (-4.25 to -6.00)                                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+27 loạn bằng nhựa (tròng   Miếng/Hộp                                             KH27           OPTICAL MFG CO.,
+                                       (1.56 HIGH CYL PREMIUM ASP BLUECUT                                          LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                       SHMC+EMI)                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                                                                                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+28 loạn bằng nhựa (tròng   Miếng/Hộp   FSV-SKY LENS 1.60 ASP HMC BLUECUT RXSV            KH28   OPTICAL MFG CO.,
+                                                                                                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                                                                                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+29 loạn bằng nhựa (tròng   Miếng/Hộp   FSV-SKY LENS 1.60 ASP SHMC BLUECUT RXSV           KH29   OPTICAL MFG CO.,
+                                                                                                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY HC Cyl                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+30 loạn bằng nhựa (tròng   Miếng/Hộp                                                KH30        OPTICAL MFG CO.,
+                                       (-0.00 to -2.00)                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY HC Cyl                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+31 loạn bằng nhựa (tròng   Miếng/Hộp                                                KH31        OPTICAL MFG CO.,
+                                       (-2.25 to -4.00)                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY HC Cyl                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+32 loạn bằng nhựa (tròng   Miếng/Hộp                                                KH32        OPTICAL MFG CO.,
+                                       (-4.25 to -6.00)                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY HC                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+33 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH33   OPTICAL MFG CO.,
+                                       RXSV                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.56 ASP UV400 PHOTOGREY                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+34 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH34   OPTICAL MFG CO.,
+                                       HMC Cyl (-0.00 to -2.00)                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.56 ASP UV400 PHOTOGREY                                                                         80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         OPTICAL MFG CO.,   LK SKY VISION     LK SKY VISION
+                                       SHMC Cyl (-0.00 to -2.00)                                                                                     Phường Lộc Thọ, Thành
+35 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH35   LTD
+                                                                                                ZHENJIANG SELECT   LIMITED           LIMITED
+                                                                                                                                                     phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.56 ASP UV400 FAST CHANGE SHMC (KHÓI))                 OPTICAL MFG CO.,   COMPANY           COMPANY
+                                                                                                                                                     Khánh Hòa
+                                                                                                LTD
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.56 ASP UV400 PHOTOGREY                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+36 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH36   OPTICAL MFG CO.,
+                                       HMC Cyl (-2.25 to -4.00)                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                       FSV-SKY LENS 1.56 ASP UV400 PHOTOGREY                                                                         80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       SHMC Cyl (-2.25 to -4.00)                                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+37 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH37   OPTICAL MFG CO.,
+                                       (1.56 HIGH CYL ASP UV400 FAST CHANGE BLUE                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                       SHMC (KHÓI))                                                                                                  Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.56 ASP UV400 PHOTOGREY                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+38 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH38   OPTICAL MFG CO.,
+                                       HMC RXSV                                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.56 ASP UV400 PHOTOGREY                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+39 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH39   OPTICAL MFG CO.,
+                                       SHMC RXSV                                                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY HMC                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+40 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH40   OPTICAL MFG CO.,
+                                       Cyl (-0.00 to -2.00)                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY SHMC                                                                    80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       Cyl (-0.00 to -2.00)                                                        LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+41 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH41   OPTICAL MFG CO.,
+                                       (1.60 ASP UV400 FAST PHOTOGREY SHMC                                         LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                       (KHÓI))                                                                                                       Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY HMC                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+42 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH42   OPTICAL MFG CO.,
+                                       RXSV                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.60 ASP UV400 SPIN GREY SHMC                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+43 loạn bằng nhựa (tròng   Miếng/Hộp                                              KH43          OPTICAL MFG CO.,
+                                       RXSV                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.59 PC UV400 HMC Cyl (-0.00 to -                              LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+44 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH44   OPTICAL MFG CO.,
+                                       2.00)                                                                       LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                       FSV-SKY LENS 1.59 PC UV400 SHMC Cyl (-0.00 to -                                                               80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       2.00)                                                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+45 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH45   OPTICAL MFG CO.,
+                                                                                                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.59 PC PREMIUM ASP UV400 SHMC+EMI)                     LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       FSV-SKY LENS 1.59 PC UV400 HMC Cyl (-2.25 to -                              LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+46 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH46   OPTICAL MFG CO.,
+                                       4.00)                                                                       LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                       FSV-SKY LENS 1.59 PC UV400 SHMC Cyl (-2.25 to -                                                               80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                       4.00)                                                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+47 loạn bằng nhựa (tròng   Miếng/Hộp                                                     KH47   OPTICAL MFG CO.,
+                                                                                                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.59 HIGH CYL PC PREMIUM ASP UV400 SHMC)                LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                     80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                         ZHENJIANG SELECT
+                                                                                                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+48 loạn bằng nhựa (tròng   Miếng/Hộp   FSV-SKY LENS 1.59 PC UV400 HMC RXSV               KH48   OPTICAL MFG CO.,
+                                                                                                                   LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                        LTD
+                                                                                                                                                     Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                                                                                                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+49 loạn bằng nhựa (tròng     Miếng/Hộp   FSV-SKY LENS 1.59 PC UV400 SHMC RXSV               KH49   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         FSV-SKY LENS 1.59 PC UV400 HC Cyl (-0.00 to -                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+50 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH50   OPTICAL MFG CO.,
+                                         2.00)                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         FSV-SKY LENS 1.59 PC UV400 HC Cyl (-2.25 to -                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+51 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH51   OPTICAL MFG CO.,
+                                         4.00)                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                                                                                                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+52 loạn bằng nhựa (tròng     Miếng/Hộp   FSV-SKY LENS 1.59 PC UV400 HC RXSV                 KH52   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         FSV-SKY LENS 1.60 ASP UV400 HMC Cyl (-0.00 to -                              LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+53 loạn bằng nhựa (tròng     Miếng/Hộp                                                   KH53      OPTICAL MFG CO.,
+                                         2.00)                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                         FSV-SKY LENS 1.60 ASP UV400 SHMC Cyl (-0.00 to -                                                               80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         2.00)                                                                        LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+54 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH54   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                 (1.60 PREMIUM ASP UV400 SHMC+EMI)                         LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         FSV-SKY LENS 1.60 ASP UV400 HMC Cyl (-2.25 to -                              LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+55 loạn bằng nhựa (tròng     Miếng/Hộp                                                   KH55      OPTICAL MFG CO.,
+                                         4.00)                                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                         FSV-SKY LENS 1.60 ASP UV400 SHMC Cyl (-2.25 to -                                                               80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         4.00)                                                                        LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+56 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH56   OPTICAL MFG CO.,
+                                         (1.60 HIGH CYL PREMIUM ASP UV400                                             LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                         SHMC+EMI)                                                                                                      Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         FSV-SKY LENS 1.67 MR-7 ASP UV400 HMC Cyl (-                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+57 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH57   OPTICAL MFG CO.,
+                                         0.00 to -2.00)                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                         FSV-SKY LENS 1.67 MR-7 ASP UV400 SHMC Cyl (-                                                                   80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         0.00 to -2.00)                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+58 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH58   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                 (1.67 MR-7 PREMIUM ASP UV400 SHMC+EMI)                    LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         FSV-SKY LENS 1.67 MR-7 ASP UV400 HMC Cyl (-                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+59 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH59   OPTICAL MFG CO.,
+                                         2.25 to -4.00)                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                         FSV-SKY LENS 1.67 MR-7 ASP UV400 SHMC Cyl (-                                                                   80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         2.25 to -4.00)                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+60 loạn bằng nhựa (tròng     Miếng/Hộp                                                KH60         OPTICAL MFG CO.,
+                                         (1.67 MR-7 HIGH CYL PREMIUM ASP UV400                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                         SHMC+EMI)                                                                                                      Khánh Hòa
+                                         FSV-SKY LENS 1.74 MR-1.74 ASP UV400 SHMC Cyl
+                                         (-0.00 to -2.00)                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT   LK SKY VISION     LK SKY VISION
+                                                                                                                                                          Phường Lộc Thọ, Thành
+61 loạn bằng nhựa (tròng     Miếng/Hộp   (1.74 PREMIUM ASP UV400 SHMC+EMI)                  KH61   OPTICAL MFG CO.,   LIMITED           LIMITED
+                                                                                                                                                          phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD                COMPANY           COMPANY
+                                                                                                                                                          Khánh Hòa
+
+                                         FSV-SKY LENS 1.74 MR-1.74 ASP UV400 SHMC Cyl                                                                   80 Hoàng Hoa Thám,
+     Thấu kính cận, viễn,                                                                          ZHENJIANG SELECT
+                                         (-2.25 to -4.00)                                                             LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+61-1 loạn bằng nhựa (tròng                                                            KH61-1       OPTICAL MFG CO.,
+                                         (1.74 HIGH CYL PREMIUM ASP UV400                                             LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+     kính thuốc bằng nhựa)                                                                         LTD
+                                         SHMC+EMI)                                                                                                      Khánh Hòa
+                                         FSV-SKY LENS 1.74 MR-1.74 ASP UV400 SHMC                                                                       80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                  RXSV                                                      ZHENJIANG SELECT
+                                                                                                                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+62 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH62   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                 (1.74 RX LENS)                                            LTD
+                                                                                                                                                        Khánh Hòa
+
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                                                                                                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+63 loạn bằng nhựa (tròng     Miếng/Hộp   BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP HC KH63         OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP HC                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+64 loạn bằng nhựa (tròng     Miếng/Hộp                                                KH64         OPTICAL MFG CO.,
+                                         RX                                                                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                  BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE HC               ZHENJIANG SELECT
+                                                                                                                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+65 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH65   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                 (1.56 BIFOCAL INVISIBLE HC)                               LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE HC                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+66 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH66   OPTICAL MFG CO.,
+                                         RX                                                                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+67 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH67   OPTICAL MFG CO.,
+                                         SHMC                                                                         LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+68 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH68   OPTICAL MFG CO.,
+                                         SHMC RX                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                         BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE                                                                       80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         SHMC                                                                         LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+69 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH69   OPTICAL MFG CO.,
+                                                                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                 (1.56 BIFOCAL INVISIBLE NANOBLUE SHMC)                    LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE                                     LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+70 loạn bằng nhựa (tròng     Miếng/Hộp                                                      KH70   OPTICAL MFG CO.,
+                                         SHMC RX                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                            ZHENJIANG SELECT
+                                         BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP HC                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+71 loạn bằng nhựa (tròng     Miếng/Hộp                                                KH71         OPTICAL MFG CO.,
+                                         PHOTOGREY                                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                           LTD
+                                                                                                                                                        Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP HC                            LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+72 loạn bằng nhựa (tròng   Miếng/Hộp                                                KH72    OPTICAL MFG CO.,
+                                       PHOTOGREY RX                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE HC                                                               80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       PHOTOGREY                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+73 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH73   OPTICAL MFG CO.,
+                                                                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.56 FAST PHOTOGREY BIFOCAL INVISIBLE HC)           LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE HC                             LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+74 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH74   OPTICAL MFG CO.,
+                                       PHOTOGREY RX                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+75 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH75   OPTICAL MFG CO.,
+                                       SHMC PHOTOGREY                                                          LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       BFFT- SKY LENS 1.50/1.56 BIFOCAL FLAT TOP                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+76 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH76   OPTICAL MFG CO.,
+                                       SHMC PHOTOGREY RX                                                       LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       BF- SKY LENS 1.50/1.56 BIFOCAL INVISIBLE                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       SHMC PHOTOGREY                                                          LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+77 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH77   OPTICAL MFG CO.,
+                                       (1.56 FAST PHOTOGREY BIFOCAL INVISIBLE                                  LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                       NANOBLUE SHMC)                                                                                            Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       BF- SKY LENS 1.501/56 BIFOCAL INVISIBLE                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+78 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH78   OPTICAL MFG CO.,
+                                       SHMC PHOTOGREY RX                                                       LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE HC          ZHENJIANG SELECT
+                                                                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+79 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH79   OPTICAL MFG CO.,
+                                                                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.56 FREEFORM LENS DIGITAL HC)                      LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE HC                             LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+80 loạn bằng nhựa (tròng   Miếng/Hộp                                               KH80     OPTICAL MFG CO.,
+                                       RX                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       SHMC                                                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+81 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH81   OPTICAL MFG CO.,
+                                       (1.56 FREEFORM LENS DIGITAL PREVENT BLUE                                LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                       LIGHT)                                                                                                    Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+82 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH82   OPTICAL MFG CO.,
+                                       SHMC RX                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE HC                                                               80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       PHOTOGREY                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+83 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH83   OPTICAL MFG CO.,
+                                                                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.56 FAST PGX FREEFORM LENS DIGITAL HC)             LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE HC                             LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+84 loạn bằng nhựa (tròng   Miếng/Hộp                                               KH84     OPTICAL MFG CO.,
+                                       PHOTOGREY RX                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       SHMC PHOTOGREY                                                          LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+85 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH85   OPTICAL MFG CO.,
+                                       (1.56 FAST PGX FREEFORM LENS DIGITAL                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                       PREVENT UV-BLUE LIGHT)                                                                                    Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.50/1.56 PROGRESSIVE                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+86 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH86   OPTICAL MFG CO.,
+                                       SHMC PHOTOGREY RX                                                       LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                FINISHED- SKY LENS 1.56 PROGRESSIVE HC               ZHENJIANG SELECT
+                                                                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+87 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH87   OPTICAL MFG CO.,
+                                                                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.56 FREEFORM LENS DIGITAL HC)                      LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                                                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+88 loạn bằng nhựa (tròng   Miếng/Hộp   FINISHED- SKY LENS 1.56 PROGRESSIVE HC RX     KH88   OPTICAL MFG CO.,
+                                                                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                FINISHED- SKY LENS 1.56 PROGRESSIVE SHMC             ZHENJIANG SELECT
+                                                                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+89 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH89   OPTICAL MFG CO.,
+                                       (1.56 FREEFORM LENS DIGITAL PREVENT BLUE                                LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                       LIGHT)                                                                                                    Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.56 PROGRESSIVE SHMC                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+90 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH90   OPTICAL MFG CO.,
+                                       RX                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       FINISHED- SKY LENS 1.56 PROGRESSIVE HC                                                                    80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       PHOTOGREY                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+91 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH91   OPTICAL MFG CO.,
+                                                                                                               LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)               (1.56 FAST PHOTOGREY BIFOCAL INVISIBLE HC)           LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.56 PROGRESSIVE HC                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+92 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH92   OPTICAL MFG CO.,
+                                       PHOTOGREY RX                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                       FINISHED- SKY LENS 1.56 PROGRESSIVE SHMC                                                                  80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       PHOTOGREY                                                               LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+93 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH93   OPTICAL MFG CO.,
+                                       (1.56 FAST PGX FREEFORM LENS DIGITAL                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                       PREVENT UV-BLUE LIGHT)                                                                                    Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.56 PROGRESSIVE SHMC                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+94 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH94   OPTICAL MFG CO.,
+                                       PHOTOGREY RX                                                            LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                 80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                     ZHENJIANG SELECT
+                                       FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+95 loạn bằng nhựa (tròng   Miếng/Hộp                                                 KH95   OPTICAL MFG CO.,
+                                       HC                                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                    LTD
+                                                                                                                                                 Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                       ZHENJIANG SELECT
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+96 loạn bằng nhựa (tròng    Miếng/Hộp                                              KH96       OPTICAL MFG CO.,
+                                        HC RX                                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                      LTD
+                                                                                                                                                   Khánh Hòa
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                                                   80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                 SHMC                                                  ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+97 loạn bằng nhựa (tròng    Miếng/Hộp                                              KH97       OPTICAL MFG CO.,
+                                        (1.60 BLUECONTROL (LRBx6) PROGRESSIVE                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                      LTD
+                                        EYEMAX 13+3)                                                                                               Khánh Hòa
+
+                                                                                              JIANGSU YOULI                                        80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE              OPTICS             LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+98 loạn bằng nhựa (tròng    Miếng/Hộp                                              KH98
+                                        SHMC RX                                               SPECTACLES CO.,    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)
+                                                                                              LTD                                                  Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+   Thấu kính cận, viễn,                                                                       ZHENJIANG SELECT
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+99 loạn bằng nhựa (tròng    Miếng/Hộp                                              KH99       OPTICAL MFG CO.,
+                                        HC PHOTOGREY                                                             LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+   kính thuốc bằng nhựa)                                                                      LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+100 loạn bằng nhựa (tròng   Miếng/Hộp                                              KH100      OPTICAL MFG CO.,
+                                        HC PHOTOGREY RX                                                          LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        SHMC PHOTOGREY                                                           LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+101 loạn bằng nhựa (tròng   Miếng/Hộp                                              KH101      OPTICAL MFG CO.,
+                                        (1.60 FAST PGX BLUECONTROL (LRBx6)                                       LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                        PROGRESSIVE EYEMAX 13+3)                                                                                   Khánh Hòa
+
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        FINISHED- SKY LENS 1.60 MR-8 PROGRESSIVE                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+102 loạn bằng nhựa (tròng   Miếng/Hộp                                              KH102      OPTICAL MFG CO.,
+                                        SHMC PHOTOGREY RX                                                        LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+103 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 SV ASP UV380 NANOBLUE SHMC            K3         OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K3-HIGH                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+104 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 HIGH CYL SV ASP UV380 NANOBLUE SHMC              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+105 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 SV ASP UV400 NANOBLUE SHMC            K1         OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K1-HIGH                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+106 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 HIGH CYL SV ASP UV400 NANOBLUE SHMC              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+107 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 SV ASP UV400 NANOBLUE SHMC            K2         OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K2-HIGH                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+108 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 HIGH CYL SV ASP UV400 NANOBLUE SHMC              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+109 loạn bằng nhựa (tròng   Miếng/Hộp   1.67 SV ASP UV400 NANOBLUE SHMC            K12        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K12-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+110 loạn bằng nhựa (tròng   Miếng/Hộp   1.67 HIGH CYL SV ASP UV400 NANOBLUE SHMC              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+111 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 SV ASP BLUECONTROL NON-BASE SHMC      K4NB       OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                           K4NB-      ZHENJIANG SELECT
+                                        1.56 HIGH CYL SV ASP BLUECONTROL NON-                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+112 loạn bằng nhựa (tròng   Miếng/Hộp                                              HIGH       OPTICAL MFG CO.,
+                                        BASE SHMC                                                                LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                          CYL        LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+113 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 SV ASP BLUECONTROL NON-BASE SHMC      K5NB       OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                           K5NB-      ZHENJIANG SELECT
+                                        1.60 HIGH CYL SV ASP BLUECONTROL NON-                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+114 loạn bằng nhựa (tròng   Miếng/Hộp                                              HIGH       OPTICAL MFG CO.,
+                                        BASE SHMC                                                                LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                          CYL        LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+115 loạn bằng nhựa (tròng   Miếng/Hộp   1.67 SV ASP BLUECONTROL NON-BASE SHMC      K50NB      OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                           K50NB-     ZHENJIANG SELECT
+                                        1.67 HIGH CYL SV ASP BLUECONTROL NON-                                    LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+116 loạn bằng nhựa (tròng   Miếng/Hộp                                              HIGH       OPTICAL MFG CO.,
+                                        BASE SHMC                                                                LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                          CYL        LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+117 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 SV ASP DRIVE SAFE SHMC                K6         OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K6-HIGH                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+118 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 HIGH CYL SV ASP DRIVE SAFE SHMC                  OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+119 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 SV ASP DRIVE SAFE SHMC                K7         OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K7-HIGH                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+120 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 HIGH CYL SV ASP DRIVE SAFE SHMC                  OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+121 loạn bằng nhựa (tròng   Miếng/Hộp   1.67 SV ASP DRIVE SAFE SHMC                K49        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K49-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+122 loạn bằng nhựa (tròng   Miếng/Hộp   1.67 HIGH CYL SV ASP DRIVE SAFE SHMC                  OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+123 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 SV ASP PREVENT UV SHMC                K31        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K31-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+124 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 HIGH CYL SV ASP PREVENT UV SHMC                  OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+125 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 SV ASP PREVENT UV SHMC                K32        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K32-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+126 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 HIGH CYL SV ASP PREVENT UV SHMC                  OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+127 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 SV ASP PREVENT UV-BLUE LIGHT SHMC     K33        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT                                     Phường Lộc Thọ, Thành
+                                        1.56 HIGH CYL SV ASP PREVENT UV-BLUE LIGHT K33-HIGH                      LK SKY VISION     LK SKY VISION
+128 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,                                     phố Nha Trang, Tỉnh
+                                        SHMC                                       CYL                           LIMITED COMPANY   LIMITED COMPANY 80 Hoàng Hoa Thám,
+    kính thuốc bằng nhựa)                                                                     LTD                                                  Phường Lộc Thọ, Thành
+                                                                                                                                                   phố Nha Trang, Tỉnh
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+129 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 SV ASP PREVENT UV-BLUE LIGHT SHMC     K51        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.60 HIGH CYL SV ASP PREVENT UV-BLUE LIGHT K51-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+130 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC                                       CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+131 loạn bằng nhựa (tròng   Miếng/Hộp   1.71 SV ASP PREVENT UV SHMC                K52        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K52-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+132 loạn bằng nhựa (tròng   Miếng/Hộp   1.71 HIGH CYL SV ASP PREVENT UV SHMC                  OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+133 loạn bằng nhựa (tròng   Miếng/Hộp   1.71 SV ASP PREVENT UV-BLUE LIGHT SHMC     K53        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.71 HIGH CYL SV ASP PREVENT UV-BLUE LIGHT K53-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+134 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC                                       CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+135 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 PREMIUM ASP UV400 SHMC+EMI            K38        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K38-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+136 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 HIGH CYL PREMIUM ASP UV400 SHMC+EMI              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+137 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 PREMIUM ASP UV400 SHMC+EMI            K39        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K39-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+138 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 HIGH CYL PREMIUM ASP UV400 SHMC+EMI              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+139 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 MR-8 PREMIUM ASP UV400 SHMC+EMI       K40        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.60 MR-8 HIGH CYL PREMIUM ASP UV400       K40-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+140 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC+EMI                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+141 loạn bằng nhựa (tròng   Miếng/Hộp   1.67 MR-7 PREMIUM ASP UV400 SHMC+EMI       K41        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.67 MR-7 HIGH CYL PREMIUM ASP UV400       K41-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+142 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC+EMI                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+143 loạn bằng nhựa (tròng   Miếng/Hộp   1.74 PREMIUM ASP UV400 SHMC+EMI            K47        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                   K47-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+144 loạn bằng nhựa (tròng   Miếng/Hộp   1.74 HIGH CYL PREMIUM ASP UV400 SHMC+EMI              OPTICAL MFG CO.,
+                                                                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+145 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 PREMIUM ASP BLUECUT SHMC+EMI          K36        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 HIGH CYL PREMIUM ASP BLUECUT          K36-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+146 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC+EMI                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+147 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 PREMIUM ASP BLUECUT SHMC+EMI          K54        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.60 HIGH CYL PREMIUM ASP BLUECUT          K54-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+148 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC+EMI                                   CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+149 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 TINTED BLUE                           K19        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+150 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 TINTED BROWN                          K20        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+151 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 TINTED BLACK                          K21        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+152 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 TINTED YELLOW                         K22        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+153 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 POLARIZE GREY                         K18        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+154 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 POLARIZE GREEN                        K17        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+155 loạn bằng nhựa (tròng   Miếng/Hộp   1.50 POLARIZE BROWN                        K16        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+156 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 ASP UV400 FAST CHANGE SHMC (KHÓI)     K23        OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 HIGH CYL ASP UV400 FAST CHANGE SHMC   K23-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+157 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        (KHÓI)                                     CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+158 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 ASP UV400 FAST PHOTOBROWN SHMC        K23BR      OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+159 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 ASP UV400 FAST PHOTOBLUE SHMC         K23BL      OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+160 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 ASP UV400 FAST PHOTOPINK SHMC         K23PI      OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+161 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 ASP UV400 FAST PHOTOGREEN SHMC        K23GR      OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+162 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 ASP UV400 FAST PHOTOPURPLE SHMC       K23PP      OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                                                                                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+163 loạn bằng nhựa (tròng   Miếng/Hộp   1.60 ASP UV400 FAST PHOTOGREY SHMC (KHÓI) K24NB       OPTICAL MFG CO.,
+                                                                                                                 LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                           K24NB-     ZHENJIANG SELECT
+                                        1.60 HIGH CYL ASP UV400 FAST PHOTOGREY                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+164 loạn bằng nhựa (tròng   Miếng/Hộp                                              HIGH       OPTICAL MFG CO.,
+                                        SHMC (KHÓI)                                                              LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                          CYL        LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.67 ASP UV400 FAST PHOTOGREY SHMC                                       LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+165 loạn bằng nhựa (tròng   Miếng/Hộp                                              K44        OPTICAL MFG CO.,
+                                        (AGILITY 09)                                                             LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.67 HIGH CYL ASP UV400 FAST PHOTOGREY     K44-HIGH                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+166 loạn bằng nhựa (tròng   Miếng/Hộp                                                         OPTICAL MFG CO.,
+                                        SHMC (AGILITY 09)                          CYL                           LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 ASP UV400 PGX MIRROR GREEN (ĐỔI MÀU                                 LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+167 loạn bằng nhựa (tròng   Miếng/Hộp                                              K13        OPTICAL MFG CO.,
+                                        TRÁNG GƯƠNG)                                                             LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 ASP UV400 PGX MIRROR BROWN-SILVER                                   LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+168 loạn bằng nhựa (tròng   Miếng/Hộp                                              K14        OPTICAL MFG CO.,
+                                        (ĐỔI MÀU TRÁNG GƯƠNG)                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 ASP UV400 PGX MIRROR BLUE (ĐỔI MÀU                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+169 loạn bằng nhựa (tròng   Miếng/Hộp                                              K15        OPTICAL MFG CO.,
+                                        TRÁNG GƯƠNG)                                                             LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 FREEFORM LENS DIGITAL PREVENT BLUE                                  LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+170 loạn bằng nhựa (tròng   Miếng/Hộp                                              K34        OPTICAL MFG CO.,
+                                        LIGHT                                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                                   80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                                      ZHENJIANG SELECT
+                                        1.56 FAST PGX FREEFORM LENS DIGITAL                                      LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+171 loạn bằng nhựa (tròng   Miếng/Hộp                                              K35        OPTICAL MFG CO.,
+                                        PREVENT UV-BLUE LIGHT                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                                     LTD
+                                                                                                                                                   Khánh Hòa
+                                                                                                                                           80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                              ZHENJIANG SELECT
+                                        1.60 BLUECONTROL (LRBx6) PROGRESSIVE                             LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+172 loạn bằng nhựa (tròng   Miếng/Hộp                                           K48   OPTICAL MFG CO.,
+                                        EYEMAX 13+3                                                      LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                             LTD
+                                                                                                                                           Khánh Hòa
+                                                                                                                                           80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                              ZHENJIANG SELECT
+                                                                                                         LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+173 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 BIFOCAL INVISIBLE NANOBLUE SHMC    K45   OPTICAL MFG CO.,
+                                                                                                         LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                             LTD
+                                                                                                                                           Khánh Hòa
+                                                                                                                                           80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                              ZHENJIANG SELECT
+                                        1.56 FAST PHOTOGREY BIFOCAL INVISIBLE                            LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+174 loạn bằng nhựa (tròng   Miếng/Hộp                                           K46   OPTICAL MFG CO.,
+                                        NANOBLUE SHMC                                                    LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                             LTD
+                                                                                                                                           Khánh Hòa
+                                                                                                                                           80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                              ZHENJIANG SELECT
+                                                                                                         LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+175 loạn bằng nhựa (tròng   Miếng/Hộp   1.56 MINORS DEFOCUS MYOPIA CONTROL      K43   OPTICAL MFG CO.,
+                                                                                                         LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                             LTD
+                                                                                                                                           Khánh Hòa
+                                                                                                                                           80 Hoàng Hoa Thám,
+    Thấu kính cận, viễn,                                                              ZHENJIANG SELECT
+                                        1.59PC/1.60 MINORS DEFOCUS MYOPIA                                LK SKY VISION     LK SKY VISION   Phường Lộc Thọ, Thành
+176 loạn bằng nhựa (tròng   Miếng/Hộp                                           K55   OPTICAL MFG CO.,
+                                        CONTROL                                                          LIMITED COMPANY   LIMITED COMPANY phố Nha Trang, Tỉnh
+    kính thuốc bằng nhựa)                                                             LTD
+                                                                                                                                           Khánh Hòa
+

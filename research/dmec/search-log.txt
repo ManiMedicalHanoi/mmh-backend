@@ -1,94 +1,73 @@
-lỗi tb:soi góc elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("soi góc")
-  - attempting fill action
-  -   waiting for element to be vis
-lỗi tb:gonio elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("gonio")
-  - attempting fill action
-  -   waiting for element to be visib
-lỗi tb:Volk elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("Volk")
-  - attempting fill action
-  -   waiting for element to be visibl
-lỗi tb:thấu kính quan sát elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("thấu kính quan sát")
-  - attempting fill action
-  -   waiting for elemen
-lỗi tb:kính phẫu thuật elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("kính phẫu thuật")
-  - attempting fill action
-  -   waiting for element t
-lỗi tb:Kính khám và điều trị mắt elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("Kính khám và điều trị mắt")
-  - attempting fill action
-  -   waiting for
-dn:Andaman dòng 10
-dn:Thiên Trường dòng 10
-dn:Bách Quang dòng 10
-dn:Việt Can dòng 10
-lỗi tb:Ocular elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("Ocular")
-  - attempting fill action
-  -   waiting for element to be visi
-lỗi tb:iPrism elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("iPrism")
-  - attempting fill action
-  -   waiting for element to be visi
-lỗi tb:móc elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("móc")
-  - attempting fill action
-  -   waiting for element to be visible
-lỗi tb:Kahook elementHandle.fill: Timeout 45000ms exceeded.
-Call log:
-  -   fill("Kahook")
-  - attempting fill action
-  -   waiting for element to be visi
-tải cb-1-2603868_KLH_HTTB_KKD 200 47138
-tải cb-2-2603868_KLH_HTTB_KKD 200 833406
-tải cb-3-260004112_PCBB_HCM 200 49417
-tải cb-4-260004112_PCBB_HCM 200 156091
-tải cb-5-2603781_KLH_HTTB_KKD 200 48193
-tải cb-6-2603781_KLH_HTTB_KKD 200 1537865
-tải cb-7-260002217_PCBA_HCM 200 45336
-tải cb-8-260002217_PCBA_HCM 200 212084
-tải cb-9-2603723_KLH_HTTB_KKD 200 43639
-tải cb-10-2603723_KLH_HTTB_KKD 200 1537379
-tải cb-11-2603680_KLH_HTTB_KKD 200 44099
-tải cb-12-2603680_KLH_HTTB_KKD 200 1539159
-tải cb-13-260002073_PCBA_HCM 200 46127
-tải cb-14-260002073_PCBA_HCM 200 159946
-tải cb-15-2603607_KLH_HTTB_KKD 200 44436
-tải cb-16-2603607_KLH_HTTB_KKD 200 1539119
-tải cb-17-260002032_PCBA_HCM 200 44525
-tải cb-18-260002032_PCBA_HCM 200 87089
-tải cb-19-2603598_KLH_HTTB_KKD 200 52245
-tải cb-20-2603598_KLH_HTTB_KKD 200 1545718
-tải cb-21-260004538_PCBB_HN 200 44719
-tải cb-22-260004538_PCBB_HN 200 88126
-tải cb-23-260004537_PCBB_HN 200 48347
-tải cb-24-260004537_PCBB_HN 200 161680
-tải cb-25-260004430_PCBB_HN 200 46903
-tải cb-26-260004430_PCBB_HN 200 163521
-tải cb-27-260004429_PCBB_HN 200 47009
-tải cb-28-260004429_PCBB_HN 200 163617
-tải cb-29-260004428_PCBB_HN 200 47529
-tải cb-30-260004428_PCBB_HN 200 165019
-tải cb-31-260004427_PCBB_HN 200 46951
-tải cb-32-260004427_PCBB_HN 200 163051
-tải cb-33-260002356_PCBA_HN 200 45757
-tải cb-34-260002356_PCBA_HN 200 162587
-tải cb-35-260002238_PCBA_HN 200 44781
-tải cb-36-260002238_PCBA_HN 200 161808
-tải cb-37-260002226_PCBA_HN 200 44486
-tải cb-38-260002226_PCBA_HN 200 88314
-tải cb-39-260001900_PCBA_HN 200 43424
-tải cb-40-260001900_PCBA_HN 200 86858
+kw:260000891/PCBA-HCM dòng 1
+tb:soi góc dòng 4
+tb:gonio dòng 0
+tb:Volk dòng 0
+tb:thấu kính dòng 10
+tb:kính khám dòng 6
+tb:kính tiếp xúc dòng 4
+tb:kính soi dòng 10
+tb:kính quan sát dòng 7
+tb:lăng kính dòng 10
+tb:iPrism dòng 0
+tb:mở bè dòng 10
+tb:trabecul dòng 0
+tải cb-1-260000891_PCBA_HCM 200 45012
+tải cb-2-260000891_PCBA_HCM 200 281351
+tải cb-3-260000232_PCBA_HCM 200 46298
+tải cb-4-260000232_PCBA_HCM 200 170462
+tải cb-5-200000193_PCBA_HCM 200 42730
+tải cb-6-200000193_PCBA_HCM 200 466504
+tải cb-7-190001066_PCBA_HCM 200 44847
+tải cb-8-190001066_PCBA_HCM 200 550373
+tải cb-9-260003632_PCBB_HN 200 43826
+tải cb-10-260003632_PCBB_HN 200 86441
+tải cb-11-260001452_PCBB_HCM 200 45083
+tải cb-12-260001452_PCBB_HCM 200 87417
+tải cb-13-260001451_PCBB_HCM 200 45083
+tải cb-14-260001451_PCBB_HCM 200 87417
+tải cb-15-250000012_PCBA_KH 200 43657
+tải cb-16-250000012_PCBA_KH 200 176617
+tải cb-17-250001026_PCBA_HCM 200 42630
+tải cb-18-250001026_PCBA_HCM 200 667208
+tải cb-19-250001899_PCBB_HCM 200 44397
+tải cb-20-250001899_PCBB_HCM 200 87535
+tải cb-21-250000974_PCBA_HCM 200 42390
+tải cb-22-250000974_PCBA_HCM 200 1219168
+tải cb-23-250001265_PCBA_HN 200 40417
+tải cb-24-250001265_PCBA_HN 200 481230
+tải cb-25-250000011_PCBA_KH 200 42774
+tải cb-26-250000011_PCBA_KH 200 241460
+tải cb-27-250000009_PCBA_KH 200 42797
+tải cb-28-250000009_PCBA_KH 200 241260
+tải cb-29-250001898_PCBA_HN 200 44812
+tải cb-30-250001898_PCBA_HN 200 503442
+tải cb-31-240001145_PCBA_HCM 200 45413
+tải cb-32-240001145_PCBA_HCM 200 302017
+tải cb-33-190001026_PCBA_HCM 200 44823
+tải cb-34-190001026_PCBA_HCM 200 383920
+tải cb-35-190000344_PCBA_HCM 200 44922
+tải cb-36-190000344_PCBA_HCM 200 569932
+tải cb-37-180001590_PCBA_HCM 200 45518
+tải cb-38-180001590_PCBA_HCM 200 394344
+tải cb-39-180001591_PCBA_HCM 200 44102
+tải cb-40-180001591_PCBA_HCM 200 396845
+tải cb-41-260000231_PCBA_HCM 200 47712
+tải cb-42-260000231_PCBA_HCM 200 174303
+tải cb-43-260000228_PCBA_HCM 200 47011
+tải cb-44-260000228_PCBA_HCM 200 279181
+tải cb-45-220000663_PCBB_HN 200 45447
+tải cb-46-220000663_PCBB_HN 200 67976
+tải cb-47-220000303_PCBB_BYT 200 44289
+tải cb-48-220000303_PCBB_BYT 200 67292
+tải cb-49-260003957_PCBB_HN 200 44935
+tải cb-50-260003957_PCBB_HN 200 158611
+tải cb-51-260003002_PCBB_HCM 200 46939
+tải cb-52-260003002_PCBB_HCM 200 157096
+tải cb-53-260002416_PCBB_HCM 200 51918
+tải cb-54-260002416_PCBB_HCM 200 165954
+tải cb-55-260001297_PCBA_HN 200 47173
+tải cb-56-260001297_PCBA_HN 200 177478
+tải cb-57-260000518_PCBB_HCM 200 52364
+tải cb-58-260000518_PCBB_HCM 200 159362
+tải cb-59-260000230_PCBA_HCM 200 44850
+tải cb-60-260000230_PCBA_HCM 200 171485
