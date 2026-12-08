@@ -104,13 +104,13 @@ function fpRoute_(action, p, byKey) {
 
 function fpStat_() {
   const ss = fpBook_(), pg = fpRead_('TRANG'), ps = fpSh_('BÀI').getLastRow() - 1;
-  const on = pg.filter(function (r) { return !/^(không|no|0)$/i.test(spS_(r[8])); });
+  const on = pg.filter(function (r) { return /^(có|yes|x|1|)$/i.test(spS_(r[8])); });
   return { ok: true, url: ss.getUrl(), pages: pg.length, follow: on.length, read: on.filter(function (r) { return spS_(r[11]); }).length, posts: Math.max(0, ps) };
 }
 
 /** Trang cho tiện ích: đang theo dõi, xếp ưu tiên + lần đọc cuối cũ nhất trước. */
 function fpPages_(p) {
-  const rows = fpRead_('TRANG').filter(function (r) { return spS_(r[0]) && !/^(không|no|0)$/i.test(spS_(r[8])); })
+  const rows = fpRead_('TRANG').filter(function (r) { return spS_(r[0]) && /^(có|yes|x|1|)$/i.test(spS_(r[8])); })
     .map(function (r) { return { u: spS_(r[0]), n: spS_(r[1]) || spS_(r[2]), f: spS_(r[4]), c: spS_(r[3]), pri: Number(r[7]) || 3, last: spDT_(r[11]) }; });
   rows.sort(function (a, b) { return (a.last || '').localeCompare(b.last || '') || a.pri - b.pri; });
   return { ok: true, pages: rows, days: Number(p.days) || 30, url: fpBook_().getUrl() };
@@ -131,8 +131,9 @@ function fpPut_(p, who) {
       undefined, undefined, undefined, undefined, undefined, undefined, "'" + now, who, "'" + now]);
   });
   const res = fpUpsert_('BÀI', rows);
-  fpUpsert_('TRANG', [[page, spS_(p.pn) || undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, spS_(p.fol) || undefined,
-    "'" + now, n30, who, undefined, "'" + now]]);
+  const isNew = !m.length;
+  fpUpsert_('TRANG', [[page, spS_(p.pn) || undefined, isNew ? spS_(p.pn) : undefined, isNew ? 'Việt Nam' : undefined, undefined, undefined, undefined, isNew ? 3 : undefined,
+    isNew ? 'Có' : undefined, isNew ? 'Đọc tay bằng tiện ích (' + who + ')' : undefined, spS_(p.fol) || undefined, "'" + now, n30, who, undefined, "'" + now]]);
   fpLog_('đọc trang', who, page + ' · ' + rows.length + ' bài (mới ' + res.add + ')');
   return { ok: true, add: res.add, upd: res.upd, n: rows.length };
 }
@@ -140,12 +141,14 @@ function fpPut_(p, who) {
 function fpPagesPut_(p, who) {
   const rows = (Array.isArray(p.rows) ? p.rows : spJson_(p.rows, [])).map(function (r) {
     const k = fpPageKey_(r[0]); if (!k) return null;
-    return [k, spS_(r[1]) || undefined, spS_(r[2]), spS_(r[3]) || 'Việt Nam', FP.FIELD[r[4]] || spS_(r[4]), FP.LOAI[r[5]] || spS_(r[5]), spS_(r[6]), Number(r[7]) || 3,
+    const o = [k, spS_(r[1]) || undefined, spS_(r[2]), spS_(r[3]) || 'Việt Nam', FP.FIELD[r[4]] || spS_(r[4]), FP.LOAI[r[5]] || spS_(r[5]), spS_(r[6]), Number(r[7]) || 3,
       undefined, spS_(r[8]), spS_(r[9]) || undefined, undefined, undefined, undefined, undefined, "'" + spNow_()];
+    o._f = spS_(r[10]) || 'Có'; o._n = spS_(r[11]);
+    return o;
   }).filter(Boolean);
   // trang mới: Theo dõi = Có (dòng đã có giữ lựa chọn của người dùng)
   const have = {}; fpRead_('TRANG').forEach(function (r) { have[spS_(r[0]).toLowerCase()] = 1; });
-  rows.forEach(function (r) { if (!have[r[0].toLowerCase()]) r[8] = 'Có'; });
+  rows.forEach(function (r) { if (!have[r[0].toLowerCase()]) { r[8] = r._f; if (r._n) r[14] = r._n; } });
   const res = fpUpsert_('TRANG', rows);
   fpLog_('cập nhật danh sách trang', who, 'thêm ' + res.add + ' · sửa ' + res.upd);
   return { ok: true, add: res.add, upd: res.upd, url: fpBook_().getUrl() };

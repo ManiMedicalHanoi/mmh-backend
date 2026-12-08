@@ -6,7 +6,7 @@ on:
       op: { description: 'pages = gửi danh sách trang · pull = kéo bài + gắn chủ đề · push = đẩy phân tích Claude (research/fb/labels_ai.json) · stat', default: 'pull' }
   push:
     branches: ['claude/**', 'ccr-**']
-    paths: ['research/fb/labels_ai.json', 'research/fb/pages_extra.json', 'research/fb/run.txt']
+    paths: ['research/fb/labels_ai.json', 'research/fb/run.txt']
   schedule:
     - cron: '17 15 * * *'   # 22:17 giờ VN: kéo bài trong ngày + gắn chủ đề
 concurrency: { group: fb-sync, cancel-in-progress: false }

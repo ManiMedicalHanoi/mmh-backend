@@ -82,7 +82,7 @@ async function og(url) {
   try {
     const r = await fetch(url, { headers: { 'user-agent': 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)', 'accept-language': 'vi-VN,vi;q=0.9' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
     const t = await r.text(); const g = k => (t.match(new RegExp('<meta[^>]+property="og:' + k + '"[^>]+content="([^"]*)"', 'i')) || [])[1] || '';
-    const dec = s => s.replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, d) => String.fromCharCode(d)).replace(/&quot;/g, '"');
+    const dec = s => s.replace(/&amp;/g, '&').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCharCode(d)).replace(/&quot;/g, '"');
     const title = dec(g('title')), desc = dec(g('description'));
     const fol = (desc.match(/([\d.,]+\s*[KkMmNnTr]*)\s*(?:người theo dõi|followers)/) || [])[1] || '';
     const likes = (desc.match(/([\d.,]+\s*[KkMmNnTr]*)\s*(?:lượt thích|likes)/) || [])[1] || '';

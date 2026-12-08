@@ -25,7 +25,7 @@ POSTS = os.path.join(DATA, 'posts.jsonl')
 TOPICS = os.path.join(SKILL, 'references', 'topics.json')
 VN = timezone(timedelta(hours=7))
 COLS = ['ten_nguon', 'loai_nguon', 'chuyen_khoa', 'khu_vuc', 'muc_do_uu_tien', 'url', 'trang_thai', 'ghi_chu']
-LOAI = {'bo_y_te': 'Bộ Y tế / cơ quan', 'bv_cong_lap': 'BV công lập', 'bv_tu_nhan': 'BV tư nhân',
+LOAI = {'chuoi': 'Chuỗi tư nhân', 'khoa': 'Khoa của BV', 'qt': 'Hội / hội nghị quốc tế', 'hoi': 'Hội chuyên ngành', 'bo_y_te': 'Bộ Y tế / cơ quan', 'bv_cong_lap': 'BV công lập', 'bv_tu_nhan': 'BV tư nhân',
         'rhm_nha_khoa': 'BV / khoa RHM', 'mat_nhan_khoa': 'BV / khoa Mắt', 'phong_kham': 'Phòng khám',
         'hoi_chuyen_nganh': 'Hội chuyên ngành', 'nhom_cong_khai': 'Nhóm công khai', 'npp_dai_ly': 'NPP / đại lý',
         '': 'Chưa phân loại'}
@@ -510,6 +510,58 @@ def cmd_rules(a):
     print(len(out), 'bài ⇒', fp, '·', sum(1 for x in out if x['tp']), 'bài có chủ đề')
 
 
+JUNK = re.compile(r'facebook\.com/(messages|v\d+(\.\d+)?|\d+_\d+|CongThongTin|Chidoan|ivf\.|vthealthcare|AcademyEyeSmart|sharer|watch)', re.I)
+
+
+def cmd_pages_build(a):
+    """research/fb/pages_found.json (+ pages_extra.json) ⇒ pages_rows.json (gửi Sheet) + pages_list.md (xem)."""
+    import html as H
+    F = json.load(open(os.path.join(DATA, 'pages_found.json'), encoding='utf-8'))
+    try:
+        X = json.load(open(os.path.join(DATA, 'pages_extra.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        X = []
+    FL = {'mat': 'Nhãn khoa', 'nha': 'Nha khoa'}
+    by = {}
+    def pri(h):
+        c = h['cat']
+        if c == 'hoi': return 1
+        if c == 'bv_cong_lap' and re.search(r'Trung ương|TP\. Hồ Chí Minh|Mắt Hà Nội$', h['n']): return 1
+        return {'chuoi': 2, 'khoa': 2, 'bv_tu_nhan': 2, 'qt': 3}.get(c, 3)
+    for h in F['list']:
+        fbs = [f for f in h['fb'] if not JUNK.search(f['url']) and not ('/groups/' in f['url'] and h['cat'] != 'hoi')
+               and not ((f.get('og') or {}).get('st', 200) >= 400)]
+        for f in fbs: f['url'] = f['url'].rstrip('.')
+        web = [f for f in fbs if f['via'].startswith('website')]
+        if any(not re.search(r'/\d+$', f['url']) for f in web): web = [f for f in web if not re.search(r'/\d+$', f['url'])]
+        use = (web or fbs)[:2 if web else 1]
+        for f in use:
+            k = f['url'].lower()
+            ok = f['via'].startswith('website')
+            whole = h['cat'] == 'khoa'
+            note = ('Trang chung của bệnh viện (khoa chưa có trang riêng)' if whole else '') if ok else 'Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có'
+            r = by.get(k)
+            if r:
+                if h['n'] not in r[2]: r[2] += ' · ' + h['n']
+                if FL[h['field']] not in r[4]: r[4] += ', ' + FL[h['field']]
+                r[7] = min(r[7], pri(h))
+                continue
+            by[k] = [f['url'], H.unescape((f.get('og') or {}).get('title', '')), h['n'], h.get('country') or 'Việt Nam', FL[h['field']],
+                     'bv_cong_lap' if whole else h['cat'], h.get('p', ''), pri(h), f['via'], (f.get('og') or {}).get('fol', ''), 'Có' if ok else 'Chờ xác nhận', note]
+    for r in X:
+        r = list(r); r[4] = FL.get(r[4], r[4])
+        by.setdefault(r[0].lower(), r)
+    rows = sorted(by.values(), key=lambda r: (r[10] != 'Có', r[4], r[7], r[2]))
+    json.dump(rows, open(os.path.join(DATA, 'pages_rows.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    miss = [h['n'] for h in F['list'] if not any(r[2].find(h['n']) >= 0 for r in rows)]
+    L = ['# FB Pulse — danh sách trang', '', f'{sum(1 for r in rows if r[10] == "Có")} trang đọc ngay · {sum(1 for r in rows if r[10] != "Có")} chờ xác nhận · {len(miss)} cơ sở chưa tìm được trang', '',
+         '| Theo dõi | Lĩnh vực | Loại | Cơ sở | Link page | Nguồn | Ghi chú |', '|---|---|---|---|---|---|---|']
+    L += [f'| {r[10]} | {r[4]} | {LOAI.get(r[5], r[5])} | {r[2]} | {r[0]} | {r[8]} | {r[11]} |' for r in rows]
+    L += ['', '## Chưa tìm được trang', ''] + ['- ' + n for n in miss]
+    open(os.path.join(DATA, 'pages_list.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print(len(rows), 'trang ⇒ pages_rows.json ·', len(miss), 'cơ sở chưa có trang')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
@@ -517,6 +569,7 @@ def main():
     sp.add_parser('topics').set_defaults(fn=cmd_topics)
     sp.add_parser('discover').set_defaults(fn=cmd_discover)
     sp.add_parser('rules').set_defaults(fn=cmd_rules)
+    sp.add_parser('pages-build').set_defaults(fn=cmd_pages_build)
     p = sp.add_parser('apify')
     p.add_argument('--spec', choices=['nha', 'mat'])
     p.add_argument('--days', type=int, default=30)

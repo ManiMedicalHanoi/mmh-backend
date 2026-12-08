@@ -14,14 +14,8 @@ async function call(action, body) {
 const rd = f => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch { return null; } };
 if (OP === 'stat') console.log(JSON.stringify(await call('fpStat')));
 if (OP === 'pages') {
-  const F = rd('pages_found.json') || { list: [] }, X = rd('pages_extra.json') || [];
-  const seen = new Set(), rows = [];
-  const pri = h => h.cat === 'hoi' ? 1 : /Trung ương|TP\. Hồ Chí Minh|Hà Nội$/.test(h.n) && /bv_cong_lap/.test(h.cat) ? 1 : h.cat === 'chuoi' ? 2 : h.cat === 'qt' ? 3 : h.cat === 'khoa' ? 2 : 3;
-  for (const h of F.list) for (const f of (h.fb || []).slice(0, 2)) {
-    if (seen.has(f.url.toLowerCase()) || (f.via === 'tìm web' && f.og && f.og.st && f.og.st >= 400)) continue; seen.add(f.url.toLowerCase());
-    rows.push([f.url, (f.og && f.og.title) || '', h.n, h.country || 'Việt Nam', h.field, h.cat, h.p || '', pri(h), f.via, (f.og && (f.og.fol || f.og.likes)) || '']);
-  }
-  for (const r of X) if (!seen.has(String(r[0]).toLowerCase())) { seen.add(String(r[0]).toLowerCase()); rows.push(r); }
+  // research/fb/pages_rows.json do skill dựng (fb_pulse.py pages-build): [link, tên page, cơ sở, quốc gia, lĩnh vực, loại, khu vực, ưu tiên, nguồn, người theo dõi, theo dõi, ghi chú]
+  const rows = rd('pages_rows.json') || [];
   console.log(rows.length, 'trang ⇒ Sheet'); console.log(JSON.stringify(await call('fpPagesPut', { rows })));
 }
 if (OP === 'pull') {
