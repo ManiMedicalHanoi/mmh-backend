@@ -1,7 +1,7 @@
 {
   "name": "Bản đồ bệnh viện · MMH Hospital Intel",
   "short_name": "Bản đồ BV",
-  "description": "Tin tức, nhân sự, mua sắm và xu hướng thủ thuật của bệnh viện khách hàng MMH.",
+  "description": "Tin tức, key stakeholder, mua sắm và xu hướng thủ thuật của bệnh viện khách hàng MMH.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

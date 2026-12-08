@@ -1365,3 +1365,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Training Hub v3.70 `RH_Hosp.gs` (tiền tố `hs`, đi thẳng ở doGet / doPost): `hsPut` (key) · `hsData` / `hsFollow` / `hsCrawl` (phiên email công ty) · `hsList` (key) · `hsTick_` trong hwWarm (01:00–06:00 đánh thức lượt cào).
   App `apps/hosp-portal/` (bản đồ SVG như Tender Map, 1.269 cơ sở csyt, hồ sơ bệnh viện, Tin mới, Xu hướng thủ thuật, Nhân sự, Theo dõi; PWA) — đưa lên kho công khai `territory-data-portal`, KHÔNG kèm dữ liệu.
   Danh mục ưu tiên `tools/hosp/hospitals.json` (id = mã csyt). Facebook công khai: giai đoạn 2 (chưa làm).
+  **v1.1 (08/12/2026, người dùng yêu cầu)**: HỒ SƠ bệnh viện — crawl.mjs lưu chữ trang giới thiệu / cơ cấu / từng khoa / dịch vụ (`D.pages`, đọc dần) ⇒ `profile.mjs` (Claude Haiku 5.5, chỉ khi chữ đổi) dựng ban lãnh đạo,
+  cơ cấu theo khối, mỗi khoa: lãnh đạo · chức năng · thủ thuật / kỹ thuật · thiết bị · nhóm thủ thuật ⇒ sản phẩm MMH, dịch vụ, công nghệ (CHỈ theo chữ website, không bịa). Luồng tin mới `cong_nghe` (Công nghệ, máy & dịch vụ mới);
+  `mua_sam` = "Thông tin đấu thầu & mua sắm" (gộp tin website + gói muasamcong qua Tender Map) với `han` (hạn nộp) · `hang` · file đính kèm. App v1.1: mục Giới thiệu (sơ đồ tổ chức dạng cây) + Đấu thầu & mua sắm; điện thoại thanh dưới Bản đồ · Giới thiệu · Tin mới · Đấu thầu · Thêm.
