@@ -1,0 +1,27 @@
+name: MMG — quét giá bán lẻ composite · bond · tẩy trắng
+# 08/12/2026: tools/mi/crawl.mjs (shop nha khoa VN: sitemap · ô tìm kiếm · DuckDuckGo · Tiki) ⇒ research/mi/crawl.json.gz lên nhánh (giá công khai).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/mi/**', '.github/workflows/mi-crawl.yml']
+concurrency: { group: mi-crawl, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tools/mi/${MI_SCRIPT:-crawl.mjs}
+        env: { MI_SCRIPT: "${{ vars.MI_SCRIPT }}" }
+      - name: Ghi kết quả lên nhánh (giá công khai)
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p research/mi; for f in work/*.json; do [ -f "$f" ] && gzip -c "$f" > research/mi/$(basename $f).gz; done
+          git add research/mi; git commit -m "MMG MI: kết quả quét $(date -u +%F' '%H:%M)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
