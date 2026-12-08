@@ -3,18 +3,23 @@
 import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; import { fold } from './taxonomy.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), DB = path.join(ROOT, 'research/hosp/db');
 const since = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
-const B = { v: 2, gen: new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12), at: new Date().toISOString(), hosp: [], posts: [], staff: [], people: [] };
+const B = { v: 3, gen: new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12), at: new Date().toISOString(), hosp: [], posts: [], staff: [], people: [] };
+// 09/12/2026 (người dùng): app CHỈ có cơ sở mắt / răng hàm mặt / nha khoa + hội chuyên môn 2 ngành — cơ sở ngoài danh mục (đa khoa, cơ quan quản lý…) không vào gói
+const REG = new Set(JSON.parse(fs.readFileSync(new URL('./hospitals.json', import.meta.url))).list.map(h => h.id));
+const eyeDent = D => REG.has(D.id) || (!D.org && /^(mat|rhm|nk)$/.test(D.sp || '') && /mắt|răng|nha khoa|\brhm\b/i.test(D.n || ''));
+const img = u => !u || /^data:/i.test(u) || u.length > 400 ? '' : u;          // ảnh giữ chỗ (data:…) / địa chỉ quá dài ⇒ bỏ, app tự vẽ logo chữ
 for (const f of fs.readdirSync(DB).filter(f => f.endsWith('.json'))) {
   const D = JSON.parse(fs.readFileSync(path.join(DB, f))), P = D.prof || {};
+  if (!eyeDent(D)) continue;
   let posts = Object.values(D.posts || {}).filter(p => !(p.ai && p.ai.keep === false) && !p.noise && (!p.d || p.d >= since));
   posts.sort((a, b) => (b.d || '').localeCompare(a.d || '')); posts = posts.slice(0, 90);
   B.hosp.push({ id: D.id, n: D.n, p: D.p, sp: D.sp, ck: D.ck || '', org: D.org || 0, chain: D.chain || 0, hang: P.hang || '', own: D.own, pri: D.pri, lat: D.lat, lng: D.lng, fol: D.fol || [], site: D.site || '', ok: D.ok || 0,
-    logo: P.logo || '', icon: P.icon || '', hero: /\/$/.test(P.hero || '') ? '' : (P.hero || ''), desc: P.desc || '', about: (P.about || '').slice(0, 1600), addr: P.addr || '', phone: P.phone || '', email: P.email || '',
+    logo: img(P.logo), icon: img(P.icon), hero: /\/$/.test(P.hero || '') ? '' : (P.hero || ''), desc: P.desc || '', about: (P.about || '').slice(0, 1600), addr: P.addr || '', phone: P.phone || '', email: P.email || '',
     depts: (P.units || P.depts || []).map(x => [x.t, x.h]), orgChart: P.orgChart || '', prof: profOf(D), gal: galOf(D), last: D.last || '', err: (D.err || []).slice(0, 2), nAll: Object.keys(D.posts || {}).length });
   for (const p of posts) { const a = p.ai || {};
-    B.posts.push([D.id, p.d || '', p.t, p.u, p.img || '', a.s || (p.s || [])[0] || '', a.sp || p.sp || [], a.proc || p.proc || [], a.mmh || p.mmh || [], a.sum || '', a.sig ?? -1, a.why || '', a.s ? 1 : 0, (p.lead || '').slice(0, 280), (p.att || []).slice(0, 6).map(x => [x.t, x.u]), a.han || '', a.hang || '', (a.tech || []).map(x => [x.ten, x.loai]), a.ev ? [a.ev.n, a.ev.a, a.ev.b, a.ev.c, a.ev.q, a.ev.f] : 0]);
+    B.posts.push([D.id, p.d || '', p.t, p.u, img(p.img), a.s || (p.s || [])[0] || '', a.sp || p.sp || [], a.proc || p.proc || [], a.mmh || p.mmh || [], a.sum || '', a.sig ?? -1, a.why || '', a.s ? 1 : 0, (p.lead || '').slice(0, 280), (p.att || []).slice(0, 6).map(x => [x.t, x.u]), a.han || '', a.hang || '', (a.tech || []).map(x => [x.ten, x.loai]), a.ev ? [a.ev.n, a.ev.a, a.ev.b, a.ev.c, a.ev.q, a.ev.f] : 0]);
     for (const x of a.people || []) B.people.push([D.id, p.d || '', x.ten, x.chuc_vu, x.su_kien, p.u]); }
-  for (const s of D.staff || []) B.staff.push([D.id, s.hv, s.ten, s.role || '', s.dept || '', s.img || '']);
+  for (const s of D.staff || []) B.staff.push([D.id, s.hv, s.ten, s.role || '', s.dept || '', img(s.img)]);
 }
 // bộ ảnh bệnh viện: ảnh lớn trang chủ + trang giới thiệu / cơ cấu / từng khoa / dịch vụ (ảnh nằm trên website bệnh viện, app hiện trực tiếp)
 function galOf(D) {
