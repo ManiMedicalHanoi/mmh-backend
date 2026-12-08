@@ -3,7 +3,7 @@
 // ⇒ trang danh mục tin ⇒ bài MỚI (chưa thấy) ⇒ trang tổ chức / đội ngũ (cào DẦN, vài trang / lượt) ⇒ research/hosp/db/<id>.json (kho riêng tư).
 // Lịch sự: 1 trình duyệt, tuần tự, nghỉ ≥ 1 giây giữa 2 trang, ≤ MAXP trang / bệnh viện / lượt, tôn trọng robots.txt (nhóm User-agent: *).
 // env: HOSP_ONLY (mã, cách dấu phẩy) · HOSP_N (số bệnh viện / lượt, mặc định 24) · HOSP_MIN (phút tối đa, mặc định 70) · TH_URL / TH_KEY (Training Hub, lấy danh sách theo dõi)
-import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright';
+import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { chromium } from 'playwright';
 import { classify, fold } from './taxonomy.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -54,9 +54,14 @@ async function thList() {
 
 // ── chọn bệnh viện cho lượt này ──
 const TH = await thList(); const F = TH.follow || {}, SITES = TH.sites || {}, ADD = TH.add || {};
-const all = REG.slice(); for (const [id, a] of Object.entries(ADD)) if (!all.some(h => h.id === id)) all.push({ id, n: a.n, p: a.p, sp: a.sp || 'da', own: 'tn', pri: 2, web: [] });
+// 09/12/2026 (người dùng): CHỈ cơ sở mắt / răng hàm mặt / nha khoa — cơ sở người dùng thêm hoặc theo dõi ngoài danh mục cũng phải thuộc 2 ngành này
+const CS = (() => { try { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'apps/hosp-portal/csyt-vn.js'), 'utf8'), c); const m = {}; for (const r of c.WM_DATA.vnCsyt.rows) m[r[0]] = r; return m; } catch { return {}; } })();
+const eyeDent = (n, sp) => /^(mat|rhm|nk)$/.test(sp || '') || /mắt|răng|nha khoa|\brhm\b/i.test(n || '');
+const spOf = (n, sp) => /^(mat|rhm|nk)$/.test(sp || '') ? sp : /mắt/i.test(n || '') ? 'mat' : 'rhm';
+const all = REG.slice(); for (const [id, a] of Object.entries(ADD)) if (!all.some(h => h.id === id) && eyeDent(a.n, a.sp)) all.push({ id, n: a.n, p: a.p, sp: spOf(a.n, a.sp), own: 'tn', pri: 2, web: [] });
 for (const h of all) { if (SITES[h.id]) h.web = [SITES[h.id].web, ...(h.web || []).filter(w => w !== SITES[h.id].web)]; h.fol = F[h.id] ? F[h.id].by : []; }
-for (const id of Object.keys(F)) if (!all.some(h => h.id === id)) all.push({ id, n: id, p: '', sp: 'da', own: '', pri: 2, web: SITES[id] ? [SITES[id].web] : [], fol: F[id].by, csyt: 1 });
+for (const id of Object.keys(F)) { const r = CS[id]; if (all.some(h => h.id === id) || !r || !eyeDent(r[1], r[3])) continue;
+  all.push({ id, n: r[1], p: r[5], sp: spOf(r[1], r[3]), own: r[10], lat: r[8] || undefined, lng: r[9] || undefined, pri: 2, web: SITES[id] ? [SITES[id].web] : [], fol: F[id].by, csyt: 1 }); }
 const load = id => { try { return JSON.parse(fs.readFileSync(path.join(DB, id + '.json'))); } catch { return null; } };
 let pick = all.map(h => ({ h, d: load(h.id) }));
 if (ONLY.length) pick = pick.filter(x => ONLY.includes(x.h.id));

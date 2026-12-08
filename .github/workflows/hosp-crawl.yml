@@ -4,7 +4,7 @@ name: Bệnh viện — cào website + phân tích (MMH Hospital Intel)
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: 'run = cào + Claude + gửi app · dry = cào, không gọi Claude, không gửi', default: 'run' }
+      mode: { description: 'run = cào + Claude + gửi app · dry = cào, không gọi Claude, không gửi · bundle = chỉ gói lại dữ liệu đã có và gửi app (không cào)', default: 'run' }
       only: { description: 'Mã bệnh viện (cách dấu phẩy), trống = theo lịch ưu tiên', default: '' }
       n:    { description: 'Số bệnh viện / lượt', default: '24' }
   push:
@@ -31,17 +31,18 @@ jobs:
           echo "TH_URL=$(node -e 'console.log(require("./backends.json").training.url)')" >> $GITHUB_ENV
           echo "TH_KEY=$(node -e 'console.log(require("./backends.json").training.scriptId.slice(-8))')" >> $GITHUB_ENV
       - name: Cào website
+        if: ${{ github.event.inputs.mode != 'bundle' }}
         run: node tools/hosp/crawl.mjs
         env:
-          HOSP_ONLY: ${{ github.event.inputs.only || (github.event_name == 'push' && 'Ow842605269,A_VOS,Q_APAO,Q_ESCRS,M_VIETNGA,Ow1236021589,M_NKKIM') || '' }}
+          HOSP_ONLY: ${{ github.event.inputs.only || (github.event_name == 'push' && 'Ow842605269,M_NKSHARK,M_MATNHATBAN,A_VOSA,Ow703386658') || '' }}
           HOSP_N: ${{ github.event.inputs.n || '24' }}
           HOSP_MIN: '75'
       - name: Claude đọc bài mới
-        if: ${{ github.event.inputs.mode != 'dry' }}
+        if: ${{ github.event.inputs.mode != 'dry' && github.event.inputs.mode != 'bundle' }}
         run: node tools/hosp/ai.mjs
         env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
       - name: Claude dựng hồ sơ bệnh viện (giới thiệu · cơ cấu · khoa phòng · dịch vụ)
-        if: ${{ github.event.inputs.mode != 'dry' && !cancelled() }}
+        if: ${{ github.event.inputs.mode != 'dry' && github.event.inputs.mode != 'bundle' && !cancelled() }}
         run: node tools/hosp/profile.mjs
         env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
       - name: Gói dữ liệu ⇒ Training Hub
