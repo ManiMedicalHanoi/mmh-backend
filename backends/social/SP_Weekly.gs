@@ -89,12 +89,13 @@ function spRptData_(R) {
   const inR = function (d, a, b) { return d >= a && d <= b; }, k01 = function (d) { return inR(d, from, to) ? 0 : inR(d, pf, pt) ? 1 : -1; };
   const out = { ky: [from, to], ky_truoc: [pf, pt], trang: {}, bai: {}, quang_cao: {}, tin_nhan: {} };
   // trang
-  ids.forEach(function (id) { out.trang[id] = { ten: PAGES[id], nguoi_xem: [0, 0], tuong_tac: [0, 0], theo_doi_moi: [0, 0], bo_theo_doi: [0, 0], theo_doi: 0 }; });
+  ids.forEach(function (id) { out.trang[id] = { ten: PAGES[id], nguoi_xem: [0, 0], so_ngay: [0, 0], tuong_tac: [0, 0], theo_doi_moi: [0, 0], bo_theo_doi: [0, 0], theo_doi: 0 }; });
   let fd = '';
   spRead_('PAGE_DAILY').forEach(function (r) { const d = spDay_(r[1]), x = out.trang[spS_(r[2])]; if (!x) return; const k = k01(d);
-    if (k >= 0) { x.nguoi_xem[k] += Number(r[8]) || 0; x.tuong_tac[k] += Number(r[9]) || 0; x.theo_doi_moi[k] += Number(r[5]) || 0; x.bo_theo_doi[k] += Number(r[6]) || 0; }
+    if (k >= 0) { x.so_ngay[k]++; x.nguoi_xem[k] += Number(r[8]) || 0; x.tuong_tac[k] += Number(r[9]) || 0; x.theo_doi_moi[k] += Number(r[5]) || 0; x.bo_theo_doi[k] += Number(r[6]) || 0; }
     if (d <= to && Number(r[4]) > 0 && (!x._d || d > x._d)) { x._d = d; x.theo_doi = Number(r[4]); } });
-  ids.forEach(function (id) { delete out.trang[id]._d; });
+  // v1.4: người xem trang là số người KHÁC NHAU mỗi ngày ⇒ không cộng các ngày (tháng 11/2026 cộng ra 693.530) ⇒ trung bình / ngày
+  ids.forEach(function (id) { const x = out.trang[id]; delete x._d; x.nguoi_xem_tb_ngay = [0, 1].map(function (k) { return x.so_ngay[k] ? Math.round(x.nguoi_xem[k] / x.so_ngay[k]) : 0; }); delete x.nguoi_xem; delete x.so_ngay; });
   // bài
   const lab = {}; spRead_('AI_LABELS').forEach(function (r) { if (spS_(r[1]) === 'POSTS') lab[spS_(r[0])] = r; });
   const b365 = spDayAdd_(to, -365), base = {}, cur = [], prev = [];
@@ -111,16 +112,16 @@ function spRptData_(R) {
   const BD = {}; Object.keys(base).forEach(function (pg) { BD[pg] = { v: bandOf(base[pg].v), er: bandOf(base[pg].er) }; });
   const vd = function (x) { const b = BD[x.pg] && BD[x.pg].v; if (!b || !x.v) return ''; return x.v >= b[2] ? SPW.VS[0] : x.v >= b[1] ? SPW.VS[1] : x.v >= b[0] ? SPW.VS[2] : SPW.VS[3]; };
   const S = function (a, f) { return a.reduce(function (s, x) { return s + f(x); }, 0); }, cnt = function (a, f) { const o = {}; a.forEach(function (x) { const k = f(x); if (k) o[k] = (o[k] || 0) + 1; }); return o; };
-  out.bai = { so_bai: [cur.length, prev.length], nguoi_xem: [S(cur, function (x) { return x.v; }), S(prev, function (x) { return x.v; })], tuong_tac: [S(cur, function (x) { return x.e; }), S(prev, function (x) { return x.e; })],
+  out.bai = { so_bai: [cur.length, prev.length], luot_xem: [S(cur, function (x) { return x.v; }), S(prev, function (x) { return x.v; })], tuong_tac: [S(cur, function (x) { return x.e; }), S(prev, function (x) { return x.e; })],
     co_quang_cao: [cur.filter(function (x) { return x.ad > 0; }).length, prev.filter(function (x) { return x.ad > 0; }).length],
     theo_trang: {}, theo_hinh_thuc: cnt(cur, function (x) { return SPW.FM[x.fm] || 'Khác'; }), theo_chu_de: cnt(cur, function (x) { return SPW.G[x.g] || ''; }),
     danh_gia: cnt(cur, vd), luot_xem_tb_bai_12_thang: {} };
   ids.forEach(function (id) { const c = cur.filter(function (x) { return x.pg === id; }), p = prev.filter(function (x) { return x.pg === id; });
-    out.bai.theo_trang[id] = { so_bai: [c.length, p.length], nguoi_xem: [S(c, function (x) { return x.v; }), S(p, function (x) { return x.v; })], tuong_tac: [S(c, function (x) { return x.e; }), S(p, function (x) { return x.e; })],
+    out.bai.theo_trang[id] = { so_bai: [c.length, p.length], luot_xem: [S(c, function (x) { return x.v; }), S(p, function (x) { return x.v; })], tuong_tac: [S(c, function (x) { return x.e; }), S(p, function (x) { return x.e; })],
       luot_xem_tb_bai: c.length ? Math.round(S(c, function (x) { return x.v; }) / c.length) : 0 };
     if (base[id] && base[id].v.length) out.bai.luot_xem_tb_bai_12_thang[id] = Math.round(base[id].v.reduce(function (a, b) { return a + b; }, 0) / base[id].v.length); });
   out.bai.top = cur.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, R.kind === 'month' ? 8 : 5).map(function (x) {
-    return { ngay: spDdmm_(x.d), trang: (PAGES[x.pg] || '').replace('MANI ', ''), noi_dung: x.s || x.m, nguoi_xem: x.v, ty_le_tuong_tac: x.v ? Math.round(x.e / x.v * 1000) / 10 : 0,
+    return { ngay: spDdmm_(x.d), trang: (PAGES[x.pg] || '').replace('MANI ', ''), noi_dung: x.s || x.m, luot_xem: x.v, ty_le_tuong_tac: x.v ? Math.round(x.e / x.v * 1000) / 10 : 0,
       danh_gia: vd(x), quang_cao: x.ad > 0, chu_de: SPW.G[x.g] || '', san_pham: x.sp.split(',').filter(String).map(function (c) { return SPMS.PRODS[c] || c; }).join(', ') }; });
   out.bai.it_thu_hut = cur.filter(function (x) { return vd(x) === SPW.VS[3]; }).length;
   out.bai.ngay_khong_dang = (function () { if (R.kind !== 'week') return null; const dd = {}; cur.forEach(function (x) { dd[x.d.slice(0, 10)] = 1; }); let n = 0;
@@ -271,9 +272,9 @@ function spRptHtml_(R, data, dg, arch) {
     mstP_('Hệ thống MMH Social Pulse xin gửi báo cáo ' + mstE_(R.label) + (MO ? ' (' + spDmy_(R.from) + ' - ' + spDmy_(R.to) + ')' : '') + ' của 2 trang Facebook MANI Dental và MANI Ophthalmic, so với ' + (MO ? 'tháng' : 'tuần') + ' trước, như sau:')];
   // 1. tổng quan
   blocks.push(sec('TỔNG QUAN'), mstTable_(H, [
-    row('Bài đăng', B.so_bai), row('Tổng lượt xem các bài', B.nguoi_xem), row('Tương tác với bài (cảm xúc, bình luận, chia sẻ)', B.tuong_tac),
-    row('Tỷ lệ tương tác', [er(B.tuong_tac[0], B.nguoi_xem[0]), er(B.tuong_tac[1], B.nguoi_xem[1])], function (x) { return pc(x, 1); }, function (a) { return a[0] == null || a[1] == null ? '—' : (function () { const x = Math.round((a[0] - a[1]) * 10) / 10; return x === 0 ? '0 điểm %' : (x > 0 ? '▲ ' : '▼ ') + String(Math.abs(x)).replace('.', ',') + ' điểm %'; })(); }),
-    row('Người xem trang', sumPg('nguoi_xem')), row('Người theo dõi mới', sumPg('theo_doi_moi')),
+    row('Bài đăng', B.so_bai), row('Tổng lượt xem các bài', B.luot_xem), row('Tương tác với bài (cảm xúc, bình luận, chia sẻ)', B.tuong_tac),
+    row('Tỷ lệ tương tác', [er(B.tuong_tac[0], B.luot_xem[0]), er(B.tuong_tac[1], B.luot_xem[1])], function (x) { return pc(x, 1); }, function (a) { return a[0] == null || a[1] == null ? '—' : (function () { const x = Math.round((a[0] - a[1]) * 10) / 10; return x === 0 ? '0 điểm %' : (x > 0 ? '▲ ' : '▼ ') + String(Math.abs(x)).replace('.', ',') + ' điểm %'; })(); }),
+    row('Người xem trang trung bình / ngày', sumPg('nguoi_xem_tb_ngay')), row('Người theo dõi mới', sumPg('theo_doi_moi')),
     row('Cuộc trò chuyện với khách', M.cuoc), row('Khách có ý định mua (4 đến 5 sao)', M.quan_tam_mua), row('Chi phí quảng cáo (đ)', Q.chi_phi_d)], W));
   // 2. hoạt động đăng bài
   const tp = B.theo_trang;
@@ -288,12 +289,12 @@ function spRptHtml_(R, data, dg, arch) {
   // 3. hiệu quả bài đăng
   const kyN = MO ? 'tháng này' : 'tuần này';
   blocks.push(sec('HIỆU QUẢ BÀI ĐĂNG'), mstTable_(['Trang', 'Tổng lượt xem các bài', 'Thay đổi', 'Tỷ lệ tương tác', 'Lượt xem TB / bài đăng ' + kyN, 'Lượt xem TB / bài đăng 12 tháng'], ids.map(function (id) {
-    const x = tp[id], m12 = B.luot_xem_tb_bai_12_thang[id]; return [sn(id), nf(x.nguoi_xem[0]), ch(x.nguoi_xem), pc(er(x.tuong_tac[0], x.nguoi_xem[0]), 1), x.so_bai[0] ? nf(x.luot_xem_tb_bai) : '—', m12 ? nf(m12) : '—']; }),
+    const x = tp[id], m12 = B.luot_xem_tb_bai_12_thang[id]; return [sn(id), nf(x.luot_xem[0]), ch(x.luot_xem), pc(er(x.tuong_tac[0], x.luot_xem[0]), 1), x.so_bai[0] ? nf(x.luot_xem_tb_bai) : '—', m12 ? nf(m12) : '—']; }),
     { w: [120, 120, 100, 110, 120, 130], bold: true, center: [1, 2, 3, 4, 5] }));
   const dgc = B.danh_gia, dgl = SPW.VS.filter(function (k) { return dgc[k]; }).map(function (k) { return k + ' ' + dgc[k]; });
   if (dgl.length) blocks.push(mstP_('<b>Đánh giá các bài</b> (so với các bài của chính trang trong 12 tháng): ' + mstE_(dgl.join(' · ')) + '.'));
-  if (B.top.length) blocks.push(mstSub_('Bài nhiều người xem nhất'), mstTable_(['Ngày', 'Trang', 'Nội dung', 'Người xem', 'Tương tác', 'Đánh giá'], B.top.map(function (x) {
-    return [x.ngay, x.trang, mstE_(x.noi_dung) + (x.quang_cao ? ' <i>(có quảng cáo)</i>' : ''), nf(x.nguoi_xem), pc(x.ty_le_tuong_tac, 1), mstE_(x.danh_gia || '—')]; }),
+  if (B.top.length) blocks.push(mstSub_('Bài nhiều lượt xem nhất'), mstTable_(['Ngày', 'Trang', 'Nội dung', 'Lượt xem', 'Tương tác', 'Đánh giá'], B.top.map(function (x) {
+    return [x.ngay, x.trang, mstE_(x.noi_dung) + (x.quang_cao ? ' <i>(có quảng cáo)</i>' : ''), nf(x.luot_xem), pc(x.ty_le_tuong_tac, 1), mstE_(x.danh_gia || '—')]; }),
     { w: [50, 80, 290, 80, 80, 120], center: [0, 3, 4] }));
   // 4. tin nhắn khách hàng
   blocks.push(sec('TƯƠNG TÁC VỚI KHÁCH HÀNG QUA TIN NHẮN'), mstTable_(H, [
@@ -332,7 +333,7 @@ function spRptHtml_(R, data, dg, arch) {
   const watch = [];
   if (M.dang_cho_tra_loi) watch.push('<b>Tin nhắn chưa trả lời (7 ngày gần nhất):</b> ' + M.dang_cho_tra_loi + ' cuộc trò chuyện' + (M.cho_quan_tam_mua ? ', trong đó ' + M.cho_quan_tam_mua + ' khách có ý định mua' : '') + '.');
   if (M.khieu_nai) watch.push('<b>Khách phản ánh lỗi sản phẩm / đổi trả:</b> ' + M.khieu_nai + ' cuộc trò chuyện.');
-  if (B.it_thu_hut && B.so_bai[0]) watch.push('<b>Bài ít thu hút:</b> ' + B.it_thu_hut + ' / ' + B.so_bai[0] + ' bài thuộc nhóm 1/4 bài ít người xem nhất của trang.');
+  if (B.it_thu_hut && B.so_bai[0]) watch.push('<b>Bài ít thu hút:</b> ' + B.it_thu_hut + ' / ' + B.so_bai[0] + ' bài thuộc nhóm 1/4 bài ít lượt xem nhất của trang.');
   data.canh_bao.slice(0, 4).forEach(function (t) { watch.push(mstE_(t)); });
   dg.actions.forEach(function (t) { watch.push('<b>Nên làm:</b> ' + mstE_(t)); });
   blocks.push(sec('CẦN CHÚ Ý'), watch.length ? mstUl_(watch) : mstP_('Không có điểm cần chú ý trong kỳ này.'));

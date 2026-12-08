@@ -21,7 +21,7 @@ const SPDG_SYS = [
   '- Không dùng từ "trung vị" (người đọc không quen); nói "bài điển hình" hoặc "mức thường của trang".',
   '- Câu ngắn, tiếng Việt tự nhiên, không thuật ngữ khó (nếu dùng MIR, CTR thì giải thích 1 vế). Không emoji, không dấu gạch ngang dài.',
   '- Dữ liệu ít (vd. dưới 3 bài) thì nói rõ là ít dữ liệu, không kết luận mạnh.',
-  '- Việc nên làm: cụ thể, làm được trong 1–2 tuần, gắn với số liệu (vd. "Đăng thêm video hướng dẫn JIZAI: video có người xem gấp 2 lần ảnh").',
+  '- Việc nên làm: cụ thể, làm được trong 1–2 tuần, gắn với số liệu (vd. "Đăng thêm video hướng dẫn JIZAI: video có lượt xem gấp 2 lần ảnh").',
   'Trả về: headline (1 câu ≤ 30 từ, ý quan trọng nhất), points (4 đến 7 ý; kind = tot | xau | chu_y; area = bai | quang_cao | tin_nhan | trang),',
   'mỗi ý có title (≤ 10 từ) và text (1–2 câu), actions (2 đến 4 việc nên làm). Nếu có phần tin nhắn trong dữ liệu, có ít nhất 1 ý area = tin_nhan.'
 ].join('\n');

@@ -40,7 +40,7 @@ function spAlertScan_(opt) {
     if (!med || v < SPA.POST_MIN || v < SPA.POST_X * med) return;
     const x = Math.round(v / med * 10) / 10;
     list.push({ k: 'p|' + spS_(r[0]), kind: 'post', pg: pg, at: d, n: v, x: x, ref: spS_(r[0]),
-      title: 'Bài lan toả gấp ' + String(x).replace('.', ',') + ' lần mức thường, chưa chạy quảng cáo', text: '"' + spS_(r[5]).replace(/\s+/g, ' ').slice(0, 90) + '" · ' + v + ' người xem. Nên cân nhắc chạy quảng cáo cho bài này.' });
+      title: 'Bài lan toả gấp ' + String(x).replace('.', ',') + ' lần mức thường, chưa chạy quảng cáo', text: '"' + spS_(r[5]).replace(/\s+/g, ' ').slice(0, 90) + '" · ' + v + ' lượt xem. Nên cân nhắc chạy quảng cáo cho bài này.' });
   });
   // ③ chiến dịch tần suất cao
   const camp = {};
