@@ -5,8 +5,8 @@ import fs from 'fs';
 const OUT = process.env.OUT || 'work/dmec';
 fs.mkdirSync(OUT, { recursive: true });
 const URL = 'https://vimda.moh.gov.vn/web/guest/van-ban-cong-bo';
-const Q = (process.env.Q || 'tb:soi góc|tb:gonio|tb:Volk|tb:thấu kính quan sát|tb:kính phẫu thuật|tb:Kính khám và điều trị mắt|dn:Andaman|dn:Thiên Trường|dn:Bách Quang|dn:Việt Can|tb:Ocular|tb:iPrism|tb:móc|tb:Kahook').split('|');
-const MATCH = /volk|gonio|soi góc|ocular|iprism|glaukos|kahook|tanito|thấu kính|bách quang|andaman|thiên trường/i;
+const Q = (process.env.Q || 'kw:260000891/PCBA-HCM|tb:soi góc|tb:gonio|tb:Volk|tb:thấu kính|tb:kính khám|tb:kính tiếp xúc|tb:kính soi|tb:kính quan sát|tb:lăng kính|tb:iPrism|tb:mở bè|tb:trabecul').split('|');
+const MATCH = /volk|gonio|soi góc|ocular|iprism|glaukos|kahook|tanito|thấu kính|kính khám|kính soi|kính quan sát|kính tiếp xúc|lăng kính|mở bè|trabecul/i;
 const log = [];
 const note = (...a) => { const s = a.join(' '); console.log(s); log.push(s); };
 const safe = k => k.replace(/[^a-z0-9]+/gi, '_');
@@ -23,13 +23,14 @@ for (const q of Q) {
     const adv = await page.$('text=Tìm kiếm nâng cao');
     if (adv) { await adv.click(); await page.waitForTimeout(1500); }
     if (!fs.existsSync(`${OUT}/adv.form.txt`)) fs.writeFileSync(`${OUT}/adv.form.txt`, await page.evaluate(() => [...document.querySelectorAll('input,select')].map(e => `${e.offsetParent ? 'V' : 'h'} ${e.tagName} type=${e.type} name=${e.name} ph=${e.placeholder || ''}`).join('\n')));
-    const sel = kind === 'dn' ? 'input[name*="tenDoanhNghiep" i], input[name*="doanhNghiep" i], input[placeholder*="doanh nghiệp" i]'
-                              : 'input[name*="tenThietBi" i], input[name*="tenTTB" i], input[name*="tenTbyt" i], input[name*="thietBi" i], input[placeholder*="thiết bị" i]';
+    const sel = kind === 'dn' ? 'input[name$="_tenDoanhNghiep"]'
+                              : 'input[name$="_tenTTBYT"]';
     let inp = await page.$(sel);
     if (!inp) { // dự phòng: ô chữ đứng sau nhãn
       const lab = kind === 'dn' ? 'Tên doanh nghiệp' : 'Tên thiết bị y tế';
       inp = await page.$(`xpath=//*[normalize-space(text())="${lab}"]/following::input[@type="text"][1]`);
     }
+    if (kind === 'kw') inp = await page.$('input[name$="_keyword"]');
     if (!inp) { note('không thấy ô', q); continue; }
     await inp.fill(k);
     const btn = await page.$('input[type=submit][value*="Tìm"], button:has-text("Tìm kiếm")');
@@ -37,7 +38,7 @@ for (const q of Q) {
     await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
     await page.waitForTimeout(2500);
     let rows = [];
-    for (let pg = 1; pg <= 5; pg++) {
+    for (let pg = 1; pg <= 8; pg++) {
       const r = await page.$$eval('table tr', trs => trs.filter(tr => tr.cells.length >= 7).map(tr => ({
         cells: [...tr.cells].map(c => c.innerText.trim().replace(/\s+/g, ' ')),
         links: [...tr.querySelectorAll('a')].map(a => a.href).filter(h => h && !h.startsWith('javascript')),
@@ -56,9 +57,9 @@ for (const q of Q) {
 // tải văn bản công bố của dòng khớp (bỏ trùng)
 const seen = new Set();
 for (const r of all) {
-  if (!MATCH.test(r.cells.join(' '))) continue;
+  if (!MATCH.test((r.cells[5] || '') + ' ' + (r.cells[4] || '') ) && r.q.indexOf('kw:') !== 0) continue;
   for (const h of r.links) {
-    if (seen.has(h) || pdfN >= 40) continue; seen.add(h);
+    if (seen.has(h) || pdfN >= 60) continue; seen.add(h);
     try {
       const res = await ctx.request.get(h, { timeout: 60000 });
       const ct = res.headers()['content-type'] || '';
