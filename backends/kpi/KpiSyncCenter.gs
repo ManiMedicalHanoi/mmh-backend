@@ -1235,7 +1235,6 @@ function kscWrite_(ctx, source, data, opts) {
       if (clear) st.cleared++;
       if (kind === 'other') { backups.push([new Date(), source, code, ym, "'" + f, cur]); st.replaced++; }
       ctx.sh.getRange(r + 1, c + 1).setValue(v);
-      if (!clear && kscPctRow_(L, r)) { try { var rg = ctx.sh.getRange(r + 1, c + 1); if (!/%/.test(rg.getNumberFormat())) rg.setNumberFormat('0.00%'); } catch (eF) {} }   // 08/12/2026 — ô tỷ lệ (MIR 0,03%) không bị định dạng "#,##0" hiện thành 0
       L.V[r][c] = v; L.F[r][c] = ''; st.cells++; n++;
       if (st.det.length < 200) st.det.push([code, ym, v]);
     });
