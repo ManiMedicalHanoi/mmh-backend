@@ -1,0 +1,93 @@
+         SỞ Y TẾ              CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+     TP HỒ CHÍ MINH
+                                       Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                   Số công bố: 260002073/PCBA-HCM
+                   Ngày công bố: 22/10/2026
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH ANDAMAN MEDICAL VIỆT
+NAM
+2. Địa chỉ: Tầng 12, Tòa nhà Viettel, 285 Cách Mạng Tháng Tám, Phường
+Hòa Hưng, Thành phố Hồ Chí Minh
+3. Số văn bản của cơ sở: 132/2026/VB-AMV Ngày: 20/10/2026
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Hệ thống hiển thị hình ảnh nội soi
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Bộ xử lý và hiển thị hình ảnh được dùng để xử lý và hiển
+thị hình ảnh từ các thành phần hiển thị nội soi khớp tương thích trong các thủ
+thuật nội soi khớp và nội soi, cho phép quan sát các cấu trúc giải phẫu nhằm
+hỗ trợ chẩn đoán và can thiệp phẫu thuật.
+Đầu camera nội soi được thiết kế để thu nhận và truyền hình ảnh kỹ thuật số
+theo thời gian thực từ một ống nội soi khớp tương thích đến bảng điều khiển
+hiển thị trong các thủ thuật nội soi khớp và nội soi, cho phép hiển thị các cấu
+trúc giải phẫu nhằm hỗ trợ chẩn đoán và can thiệp phẫu thuật.
+Cáp dẫn sáng nội soi được dùng để truyền ánh sáng từ nguồn sáng tương thích
+đến ống nội soi khớp hoặc hệ thống quan sát trong các thủ thuật nội soi khớp
+và nội soi, cho phép quan sát rõ các cấu trúc giải phẫu.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: Tiêu chuẩn của nhà sản xuất
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Healthium Medtech Limited
+Địa chỉ chủ sở hữu: No. 472/D, 13th Cross, 4th Phase, Peenya Industrial Area,
+Bangalore, Karnataka - 560 058, INDIA
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty TNHH Andaman Medical Việt Nam
+Địa chỉ: Tầng 12, Tòa nhà Viettel, 285 Cách Mạng Tháng Tám, Phường Hòa
+Hưng, Thành phố Hồ Chí Minh
+Điện thoại cố định: 02873065005 Điện thoại di động:
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+  10   Tài liệu khác (nếu có)                                                    x
+                                              PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                        Quy cách
+                                                        Mã sản phẩm                  Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế         Chủng loại                             đóng gói
+                                                         (Nếu có)                    sản xuất             xuất              xuất
+                                                                        (Nếu có)
+                                                                                                 No. 472/D, 13th Cross,
+      Bộ xử lý và hiển                                                             Healthium     4th Phase, Peenya
+                           S9E-4K1C-0724
+ 1    thị hình ảnh                                 S9E-4001-T                      Medtech       Industrial Area,         INDIA
+                                                                                   Limited       Bangalore, Karnataka -
+                                                                                                 560 058
+                                                                                                 No. 472/D, 13th Cross,
+                                                                                   Healthium     4th Phase, Peenya
+      Đầu camera nội soi S9E-4K1CH-0724
+ 2                                                 S9E-4002-T                      Medtech       Industrial Area,         INDIA
+                                                                                   Limited       Bangalore, Karnataka -
+                                                                                                 560 058
+                                                                                                 No. 472/D, 13th Cross,
+      Cáp dẫn sáng nội                                                             Healthium     4th Phase, Peenya
+                           S9E-LC-0724
+ 3    soi                                          S9E-4003-T                      Medtech       Industrial Area,         INDIA
+                                                                                   Limited       Bangalore, Karnataka -
+                                                                                                 560 058
+

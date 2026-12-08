@@ -1,0 +1,679 @@
+         SỞ Y TẾ              CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+     TP HỒ CHÍ MINH
+                                      Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                   Số công bố: 260002217/PCBA-HCM
+                   Ngày công bố: 10/11/2026
+
+
+
+1. Tên cơ sở công bố: CÔNG TY TNHH ANDAMAN MEDICAL VIỆT
+NAM
+2. Địa chỉ: Tầng 12, Tòa nhà Viettel, 285 Cách Mạng Tháng Tám, Phường
+Hòa Hưng, Thành phố Hồ Chí Minh
+3. Số văn bản của cơ sở: 161/2026/VB-AMV Ngày: 06/11/2026
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Bộ dụng cụ phẫu thuật chỉnh sửa lõm ngực
+Tên thương mại (nếu có): CastleLoc Pectus Bar System Instrument Set
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Các dụng cụ này là dụng cụ phẫu thuật lồng ngực được
+thiết kế để thực hiện thủ thuật phẫu thuật lồng ngực. Các dụng cụ/sản phẩm tái
+sử dụng có thể được tái sử dụng sau khi được làm sạch và tiệt khuẩn thích
+hợp.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: Tiêu chuẩn của nhà sản xuất
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: L&K Biomed Co., Ltd.
+Địa chỉ chủ sở hữu: #101, 201, 202, 16-25, Dongbaekjungang-ro 16 beon-gil,
+Giheung-gu, Yongin-si, Gyeonggi-do, 17015, KOREA, REPUBLIC OF
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty TNHH xuất nhập khẩu thiết bị y tế HTP Việt Nam
+Địa chỉ: Số 141, tổ 19D, ngách 153 ngõ 34 Vĩnh Tuy, Phường Vĩnh Hưng,
+Thành phố Hà Nội
+Điện thoại cố định: 02436339341 Điện thoại di động:
+Tên cơ sở: Công ty TNHH Lead Run Việt Nam
+Địa chỉ: A30-TT1 – Khu đô thị Văn Quán, Phường Hà Đông, Thành phố Hà
+Nội
+Điện thoại cố định: 02439909369 Điện thoại di động:
+Tên cơ sở: Công ty TNHH Thương Mại Kỹ Thuật An Pha
+Địa chỉ: 25 Đường số 4, Khu đô thị mới Him Lam, Phường Tân Hưng, Thành
+phố Hồ Chí Minh
+Điện thoại cố định: 02822538035 Điện thoại di động:
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                 PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                           Quy cách
+                                                           Mã sản phẩm                  Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                               đóng gói
+                                                            (Nếu có)                    sản xuất             xuất              xuất
+                                                                           (Nếu có)
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ uốn thanh                                                                             25, Dongbaekjungang-     KOREA,
+                        Table Top Bar Bender                                          L&K Biomed
+ 1    để bàn                                          PB01-0001                                     ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ vặn vít      Sternum Elevation Screw                                                  25, Dongbaekjungang-     KOREA,
+                                                                                      L&K Biomed
+ 2    nâng xương ức        Driver                     PB01-0018                                     ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ nâng                                                                                  25, Dongbaekjungang-     KOREA,
+                           EZ Crane System                                            L&K Biomed
+ 3    xương ức                                        PB01-0019                                     ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ ép gù                                                                                 25, Dongbaekjungang-     KOREA,
+                           Rib Hump Compressor                                        L&K Biomed
+ 4    sườn                                            PB01-0020                                     ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Thanh mẫu định                                                                                25, Dongbaekjungang-     KOREA,
+                           Bar Template 9 inch                                        L&K Biomed
+ 5    hình                                            PB01-0090                                     ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+      Thanh mẫu định       Bar Template 9.5 inch                                      L&K Biomed    #101, #201 & #202, 16-   KOREA,
+ 6    hình                                            PB01-0095                                     25, Dongbaekjungang-     REPUBLI
+                                                                                      Co., Ltd.
+                                                                       Quy cách
+                                                         Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                           đóng gói
+                                                          (Nếu có)                  sản xuất             xuất              xuất
+                                                                       (Nếu có)
+                                                                                                ro, 16 beon-gil,
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 10 inch                                   L&K Biomed
+ 7    hình                                          PB01-0100                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 10.5 inch                                 L&K Biomed
+ 8    hình                                          PB01-0105                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 11 inch                                   L&K Biomed
+ 9    hình                                          PB01-0110                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 11.5 inch                                 L&K Biomed
+10    hình                                          PB01-0115                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 12 inch                                   L&K Biomed
+11    hình                                          PB01-0120                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+      Thanh mẫu định       Bar Template 12.5 inch                                 L&K Biomed    #101, #201 & #202, 16-   KOREA,
+12    hình                                          PB01-0125                                   25, Dongbaekjungang-     REPUBLI
+                                                                                  Co., Ltd.
+                                                                       Quy cách
+                                                         Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                           đóng gói
+                                                          (Nếu có)                  sản xuất             xuất              xuất
+                                                                       (Nếu có)
+                                                                                                ro, 16 beon-gil,
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 13 inch                                   L&K Biomed
+13    hình                                          PB01-0130                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 13.5 inch                                 L&K Biomed
+14    hình                                          PB01-0135                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 14 inch                                   L&K Biomed
+15    hình                                          PB01-0140                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 14.5 inch                                 L&K Biomed
+16    hình                                          PB01-0145                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 15 inch                                   L&K Biomed
+17    hình                                          PB01-0150                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+      Thanh mẫu định       Bar Template 15.5 inch                                 L&K Biomed    #101, #201 & #202, 16-   KOREA,
+18    hình                                          PB01-0155                                   25, Dongbaekjungang-     REPUBLI
+                                                                                  Co., Ltd.
+                                                                       Quy cách
+                                                         Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                           đóng gói
+                                                          (Nếu có)                  sản xuất             xuất              xuất
+                                                                       (Nếu có)
+                                                                                                ro, 16 beon-gil,
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 16 inch                                   L&K Biomed
+19    hình                                          PB01-0160                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 16.5 inch                                 L&K Biomed
+20    hình                                          PB01-0165                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Thanh mẫu định                                                                            25, Dongbaekjungang-     KOREA,
+                           Bar Template 17 inch                                   L&K Biomed
+21    hình                                          PB01-0170                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ giữ đầu                                                                           25, Dongbaekjungang-     KOREA,
+                           Connector Holder                                       L&K Biomed
+22    nối                                           PB01-0043                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                                                                                                25, Dongbaekjungang-     KOREA,
+      Móc kéo nắn chỉnh Reduction Hook – I type                                   L&K Biomed
+23                                                  PB01-0044                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+      Dụng cụ uốn thanh French Bar Bender                                         L&K Biomed    #101, #201 & #202, 16-   KOREA,
+24    dạng kìm                                      PB01-0003                                   25, Dongbaekjungang-     REPUBLI
+                                                                                  Co., Ltd.
+                                                                        Quy cách
+                                                          Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                            đóng gói
+                                                           (Nếu có)                  sản xuất             xuất              xuất
+                                                                        (Nếu có)
+                                                                                                 ro, 16 beon-gil,
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Dụng cụ tạo đường                                                                          25, Dongbaekjungang-     KOREA,
+                        Chest Tunneler                                             L&K Biomed
+25    hầm ngực                                       PB01-0004                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Dụng cụ xoay                                                                               25, Dongbaekjungang-     KOREA,
+                           Bar Bending Iron Closed                                 L&K Biomed
+26    thanh                                          PB01-0005                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Dụng cụ giữ đầu                                                                            25, Dongbaekjungang-     KOREA,
+                           Connector Holder                                        L&K Biomed
+27    nối                                            PB01-0007                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+                                                                                                 25, Dongbaekjungang-     KOREA,
+      Móc kéo nắn chỉnh Reduction Hook                                             L&K Biomed
+28                                                   PB01-0008                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Dụng cụ vặn đầu                                                                            25, Dongbaekjungang-     KOREA,
+                           Connector Driver                                        L&K Biomed
+29    nối                                            PB01-0009                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+
+      Thanh dẫn hướng      Introducer Rod                                          L&K Biomed    #101, #201 & #202, 16-   KOREA,
+30                                                   PB01-0011                                   25, Dongbaekjungang-     REPUBLI
+                                                                                   Co., Ltd.
+                                                                         Quy cách
+                                                           Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                             đóng gói
+                                                            (Nếu có)                  sản xuất             xuất              xuất
+                                                                         (Nếu có)
+                                                                                                  ro, 16 beon-gil,
+                                                                                                  Giheung-gu, Yongin-si,   C OF
+                                                                                                  Gyeonggido, 17015
+                                                                                                  #101, #201 & #202, 16-
+      Dụng cụ uốn thanh                                                                           25, Dongbaekjungang-     KOREA,
+                        In-situ Bar Bender Straight                                 L&K Biomed
+31    tại chỗ                                         PB01-0012                                   ro, 16 beon-gil,         REPUBLI
+                                                                                    Co., Ltd.
+                                                                                                  Giheung-gu, Yongin-si,   C OF
+                                                                                                  Gyeonggido, 17015
+                                                                                                  #101, #201 & #202, 16-
+      Dụng cụ uốn thanh                                                                           25, Dongbaekjungang-     KOREA,
+                        In-situ Bar Bender Curved                                   L&K Biomed
+32    tại chỗ                                         PB01-0013                                   ro, 16 beon-gil,         REPUBLI
+                                                                                    Co., Ltd.
+                                                                                                  Giheung-gu, Yongin-si,   C OF
+                                                                                                  Gyeonggido, 17015
+                                                                                                  #101, #201 & #202, 16-
+      Thanh mẫu định                                                                              25, Dongbaekjungang-     KOREA,
+                           Bar Template                                             L&K Biomed
+33    hình                                            PB01-0017                                   ro, 16 beon-gil,         REPUBLI
+                                                                                    Co., Ltd.
+                                                                                                  Giheung-gu, Yongin-si,   C OF
+                                                                                                  Gyeonggido, 17015
+                                                                                                  #101, #201 & #202, 16-
+                                                                                                  25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức Sternum Elevation Screw 8                                   L&K Biomed
+34                                                    PB01-0800                                   ro, 16 beon-gil,         REPUBLI
+                                                                                    Co., Ltd.
+                                                                                                  Giheung-gu, Yongin-si,   C OF
+                                                                                                  Gyeonggido, 17015
+                                                                                                  #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                   25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                             L&K Biomed
+35                      10                            PB01-1000                                   ro, 16 beon-gil,         REPUBLI
+                                                                                    Co., Ltd.
+                                                                                                  Giheung-gu, Yongin-si,   C OF
+                                                                                                  Gyeonggido, 17015
+
+      Vít nâng xương ức Sternum Elevation Screw                                     L&K Biomed    #101, #201 & #202, 16-   KOREA,
+36                      12                            PB01-1200                                   25, Dongbaekjungang-     REPUBLI
+                                                                                    Co., Ltd.
+                                                                       Quy cách
+                                                         Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế        Chủng loại                             đóng gói
+                                                          (Nếu có)                  sản xuất             xuất              xuất
+                                                                       (Nếu có)
+                                                                                                ro, 16 beon-gil,
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+37                      14                          PB01-1400                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+38                      16                          PB01-1600                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                                                                                                25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức Sternum Elevation Screw 8                                 L&K Biomed
+39                                                  PB01-0801                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+40                      10                          PB01-1001                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+41                      12                          PB01-1201                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+
+      Vít nâng xương ức Sternum Elevation Screw                                   L&K Biomed    #101, #201 & #202, 16-   KOREA,
+42                      14                          PB01-1401                                   25, Dongbaekjungang-     REPUBLI
+                                                                                  Co., Ltd.
+                                                                       Quy cách
+                                                         Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                           đóng gói
+                                                          (Nếu có)                  sản xuất             xuất              xuất
+                                                                       (Nếu có)
+                                                                                                ro, 16 beon-gil,
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+43                      16                          PB01-1601                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ nâng                                                                              25, Dongbaekjungang-     KOREA,
+                           CastleLoc Crane System                                 L&K Biomed
+44    xương ức                                      LB01-0019                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ uốn thanh In-Situ Bending Iron                                                    25, Dongbaekjungang-     KOREA,
+                                                                                  L&K Biomed
+45    tại chỗ           Straight                    PB01-0050                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ uốn thanh In-Situ Bending Iron                                                    25, Dongbaekjungang-     KOREA,
+                                                                                  L&K Biomed
+46    tại chỗ           Curved A                    PB01-0051                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ uốn thanh In-Situ Bending Iron                                                    25, Dongbaekjungang-     KOREA,
+                                                                                  L&K Biomed
+47    tại chỗ           Curved B                    PB01-0052                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+
+      Thanh dẫn hướng      Introducer Bar 300 mm                                  L&K Biomed    #101, #201 & #202, 16-   KOREA,
+48                                                  PB01-0053                                   25, Dongbaekjungang-     REPUBLI
+                                                                                  Co., Ltd.
+                                                                           Quy cách
+                                                             Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                               đóng gói
+                                                              (Nếu có)                  sản xuất             xuất              xuất
+                                                                           (Nếu có)
+                                                                                                    ro, 16 beon-gil,
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+                                                                                                    25, Dongbaekjungang-     KOREA,
+      Thanh dẫn hướng      Introducer Bar 400 mm                                      L&K Biomed
+49                                                      PB01-0054                                   ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ giữ đầu      Connector Holder (Unified                                                25, Dongbaekjungang-     KOREA,
+                                                                                      L&K Biomed
+50    nối                  Thread)                      PB01-0055                                   ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ giữ đầu      Connector Holder (Buttress                                               25, Dongbaekjungang-     KOREA,
+                                                                                      L&K Biomed
+51    nối                  Thread)                      PB01-0056                                   ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ uốn thanh End-Holder Lever Bender                                                     25, Dongbaekjungang-     KOREA,
+                                                                                      L&K Biomed
+52    đòn bẩy           Straight                        PB01-0014                                   ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+                                                                                                    #101, #201 & #202, 16-
+      Dụng cụ uốn thanh End-Holder Lever Bender                                                     25, Dongbaekjungang-     KOREA,
+                                                                                      L&K Biomed
+53    đòn bẩy           Curved                          PB01-0015                                   ro, 16 beon-gil,         REPUBLI
+                                                                                      Co., Ltd.
+                                                                                                    Giheung-gu, Yongin-si,   C OF
+                                                                                                    Gyeonggido, 17015
+      Thước đo khoảng      Bar Distance Gauge                                         L&K Biomed    #101, #201 & #202, 16-   KOREA,
+54    cách thanh                                        PB01-0058                                   25, Dongbaekjungang-     REPUBLI
+                                                                                      Co., Ltd.
+                                                                          Quy cách
+                                                            Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                              đóng gói
+                                                             (Nếu có)                  sản xuất             xuất              xuất
+                                                                          (Nếu có)
+                                                                                                   ro, 16 beon-gil,
+                                                                                                   Giheung-gu, Yongin-si,   C OF
+                                                                                                   Gyeonggido, 17015
+                                                                                                   #101, #201 & #202, 16-
+                           Nut Final Tightening Driver                                             25, Dongbaekjungang-     KOREA,
+      Trục siết đai ốc                                                               L&K Biomed
+55                         Shaft                       PB01-0057                                   ro, 16 beon-gil,         REPUBLI
+                                                                                     Co., Ltd.
+                                                                                                   Giheung-gu, Yongin-si,   C OF
+                                                                                                   Gyeonggido, 17015
+                                                                                                   #101, #201 & #202, 16-
+                                                                                                   25, Dongbaekjungang-     KOREA,
+      Kềm tháo thanh       Bar Removal Gripper                                       L&K Biomed
+56                                                   PB01-0059                                     ro, 16 beon-gil,         REPUBLI
+                                                                                     Co., Ltd.
+                                                                                                   Giheung-gu, Yongin-si,   C OF
+                                                                                                   Gyeonggido, 17015
+                                                                                                   #101, #201 & #202, 16-
+      Dụng cụ uốn thanh End-Hole Lever Bender                                                      25, Dongbaekjungang-     KOREA,
+                                                                                     L&K Biomed
+57    đòn bẩy           Straight (Circle 1H)         PB01-0060                                     ro, 16 beon-gil,         REPUBLI
+                                                                                     Co., Ltd.
+                                                                                                   Giheung-gu, Yongin-si,   C OF
+                                                                                                   Gyeonggido, 17015
+                                                                                                   #101, #201 & #202, 16-
+      Dụng cụ uốn thanh End-Hole Lever Bender                                                      25, Dongbaekjungang-     KOREA,
+                                                                                     L&K Biomed
+58    đòn bẩy           Curved(Circle 1H)            PB01-0061                                     ro, 16 beon-gil,         REPUBLI
+                                                                                     Co., Ltd.
+                                                                                                   Giheung-gu, Yongin-si,   C OF
+                                                                                                   Gyeonggido, 17015
+                                                                                                   #101, #201 & #202, 16-
+      Dụng cụ uốn thanh End-Hole Lever Bender                                                      25, Dongbaekjungang-     KOREA,
+                                                                                     L&K Biomed
+59    đòn bẩy           Straight (Circle 2H)         PB01-0062                                     ro, 16 beon-gil,         REPUBLI
+                                                                                     Co., Ltd.
+                                                                                                   Giheung-gu, Yongin-si,   C OF
+                                                                                                   Gyeonggido, 17015
+      Dụng cụ uốn thanh End-Hole Lever Bender                                        L&K Biomed    #101, #201 & #202, 16-   KOREA,
+60    đòn bẩy           Curved (Circle 2H)           PB01-0063                                     25, Dongbaekjungang-     REPUBLI
+                                                                                     Co., Ltd.
+                                                                       Quy cách
+                                                         Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                           đóng gói
+                                                          (Nếu có)                  sản xuất             xuất              xuất
+                                                                       (Nếu có)
+                                                                                                ro, 16 beon-gil,
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ uốn thanh                                                                         25, Dongbaekjungang-     KOREA,
+                        Table Top Bender                                          L&K Biomed
+61    để bàn                                        PB01-0001-J                                 ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+      Dụng cụ tháo đầu                                                                          25, Dongbaekjungang-     KOREA,
+                           Plug Connector Remover                                 L&K Biomed
+62    nối dạng chốt                                 PB01-0068                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                                                                                                25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức Sternum Elevation Screw 8                                 L&K Biomed
+63                                                  PB01-0803                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+64                      10                          PB01-1003                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+                                                                                                #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                 25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                           L&K Biomed
+65                      12                          PB01-1203                                   ro, 16 beon-gil,         REPUBLI
+                                                                                  Co., Ltd.
+                                                                                                Giheung-gu, Yongin-si,   C OF
+                                                                                                Gyeonggido, 17015
+
+      Vít nâng xương ức Sternum Elevation Screw                                   L&K Biomed    #101, #201 & #202, 16-   KOREA,
+66                      14                          PB01-1403                                   25, Dongbaekjungang-     REPUBLI
+                                                                                  Co., Ltd.
+                                                                        Quy cách
+                                                          Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế          Chủng loại                            đóng gói
+                                                           (Nếu có)                  sản xuất             xuất              xuất
+                                                                        (Nếu có)
+                                                                                                 ro, 16 beon-gil,
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                                  25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                            L&K Biomed
+67                      16                           PB01-1603                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Thanh mẫu định                                                                             25, Dongbaekjungang-     KOREA,
+                           Bar Template Cross Type                                 L&K Biomed
+68    hình                                           PB01-0065                                   ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Mẫu định hình bản                                                                          25, Dongbaekjungang-     KOREA,
+                        Bridge Plate Template S                                    L&K Biomed
+69    cầu nối                                        PB01-0069S                                  ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Mẫu định hình bản                                                                          25, Dongbaekjungang-     KOREA,
+                        Bridge Plate Template L                                    L&K Biomed
+70    cầu nối                                        PB01-0069L                                  ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+                                                                                                 #101, #201 & #202, 16-
+      Dụng cụ uốn thanh French Bar Bender                                                        25, Dongbaekjungang-     KOREA,
+                                                                                   L&K Biomed
+71    dạng kìm          (Smaller)                    PB01-0003S                                  ro, 16 beon-gil,         REPUBLI
+                                                                                   Co., Ltd.
+                                                                                                 Giheung-gu, Yongin-si,   C OF
+                                                                                                 Gyeonggido, 17015
+      Dụng cụ giữ vít      Sternum Screw Holder                                    L&K Biomed    #101, #201 & #202, 16-   KOREA,
+72    nâng xương ức                                  PB01-0070                                   25, Dongbaekjungang-     REPUBLI
+                                                                                   Co., Ltd.
+                                                                     Quy cách
+                                                       Mã sản phẩm                Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế        Chủng loại                           đóng gói
+                                                        (Nếu có)                  sản xuất             xuất              xuất
+                                                                     (Nếu có)
+                                                                                              ro, 16 beon-gil,
+                                                                                              Giheung-gu, Yongin-si,   C OF
+                                                                                              Gyeonggido, 17015
+                                                                                              #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                               25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                         L&K Biomed
+73                      8mm                       PB01-0802                                   ro, 16 beon-gil,         REPUBLI
+                                                                                Co., Ltd.
+                                                                                              Giheung-gu, Yongin-si,   C OF
+                                                                                              Gyeonggido, 17015
+                                                                                              #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                               25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                         L&K Biomed
+74                      10mm                      PB01-1002                                   ro, 16 beon-gil,         REPUBLI
+                                                                                Co., Ltd.
+                                                                                              Giheung-gu, Yongin-si,   C OF
+                                                                                              Gyeonggido, 17015
+                                                                                              #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                               25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                         L&K Biomed
+75                      12mm                      PB01-1202                                   ro, 16 beon-gil,         REPUBLI
+                                                                                Co., Ltd.
+                                                                                              Giheung-gu, Yongin-si,   C OF
+                                                                                              Gyeonggido, 17015
+                                                                                              #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                               25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                         L&K Biomed
+76                      14mm                      PB01-1402                                   ro, 16 beon-gil,         REPUBLI
+                                                                                Co., Ltd.
+                                                                                              Giheung-gu, Yongin-si,   C OF
+                                                                                              Gyeonggido, 17015
+                                                                                              #101, #201 & #202, 16-
+                        Sternum Elevation Screw                                               25, Dongbaekjungang-     KOREA,
+      Vít nâng xương ức                                                         L&K Biomed
+77                      16 mm                     PB01-1602                                   ro, 16 beon-gil,         REPUBLI
+                                                                                Co., Ltd.
+                                                                                              Giheung-gu, Yongin-si,   C OF
+                                                                                              Gyeonggido, 17015
+      Dụng cụ uốn thanh Pectus Table Bender                                     L&K Biomed    #101, #201 & #202, 16-   KOREA,
+78    chỉnh sửa lõm                               PB02-0001                                   25, Dongbaekjungang-     REPUBLI
+                                                                                Co., Ltd.
+                                                      Quy cách
+                                        Mã sản phẩm              Tên cơ sở      Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế   Chủng loại                 đóng gói
+                                         (Nếu có)                sản xuất             xuất              xuất
+                                                      (Nếu có)
+                                                                             ro, 16 beon-gil,
+      ngực để bàn
+                                                                             Giheung-gu, Yongin-si,   C OF
+                                                                             Gyeonggido, 17015
+

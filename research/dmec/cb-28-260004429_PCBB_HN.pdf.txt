@@ -1,0 +1,93 @@
+          SỞ Y TẾ             CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+          HÀ NỘI
+                                       Độc lập - Tự do - Hạnh phúc
+
+
+                                THÔNG TIN
+      Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B
+
+                   Số công bố: 260004429/PCBB-HN
+                   Ngày công bố: 27/11/2026
+
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501 Nhà 2 - 67B Lương Thế Vinh, Phường Đại Mỗ, Thành
+phố Hà Nội
+3. Số văn bản của cơ sở: 0926/BIPA/CBB_TTC Ngày: 27/11/2026
+4. Thiết bị y tế thuộc loại B
+Tên thiết bị y tế: Dụng cụ hút rửa ngược dùng trong phẫu thuật dịch kính võng
+mạc
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Dụng cụ Backflush được sử dụng để hút thụ động hoặc chủ
+động dịch nội nhãn và các chất tồn dư trong phẫu thuật dịch kính - võng mạc.
+Việc hút với lực hút thấp, an toàn được thực hiện nhờ vào áp lực nội nhãn
+(IOP) và dòng chảy thông qua lỗ thông khí của đường hồi lưu theo nguyên lý
+sự chênh lệch áp suất. Đôi khi, cần đóng lỗ thông khí, đồng thời tạo áp lực lên
+đường ống để thực hiện các thao tác hút (máu, thuốc nhuộm, v.v.) trên bề mặt
+võng mạc. Sản phẩm có hai loại là dụng cụ hút chủ động và hút thụ động, tùy
+thuộc vào đặc điểm kết nối với thiết bị khác. Cần lưu ý các đặc điểm của các
+sản phẩm khác nhau để sử dụng đúng theo nhu cầu. Kích cỡ của đầu dụng cụ
+sẽ được nhận biết bằng màu của tay cầm.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: Tiêu chuẩn nhà sản xuất
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: TEKNOMEK MEDIKAL MALZEMELERI SAN. VE TIC.
+LTD. ŞTI.
+Địa chỉ chủ sở hữu: Karamehmet Mahallesi, Avrupa Serbest Bölgesi 9.Sk.
+No:14 Ergene/Tekirdağ, TURKEY
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Căn hộ số 501 Nhà 2 - 67B Lương Thế Vinh, Phường Đại Mỗ, Thành
+phố Hà Nội
+Điện thoại cố định: 0962991839 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                             PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                       Quy cách
+                                                       Mã sản phẩm                  Tên cơ sở         Địa chỉ cơ sở sản     Nước sản
+STT    Tên thiết bị y tế        Chủng loại                             đóng gói
+                                                        (Nếu có)                    sản xuất                xuất              xuất
+                                                                       (Nếu có)
+                           VB27DP;
+                           VB27DA;
+                           VBM270DP;
+                           VBM27DA;
+                           VB25DP;
+                           VB25DA;
+      Dụng cụ hút rửa      VBM25DP;                                               TEKNOMEK
+                                                                                                   Karamehmet Mahallesi,
+      ngược dùng trong     VBM25DA;                                               MEDIKAL
+                                                                                                   Avrupa Serbest Bölgesi
+ 1    phẫu thuật dịch      VB23DP;                                                MALZEMELE                                 TURKEY
+                                                                                                   9.Sk. No:14
+      kính võng mạc        VB23DA;                                                RI SAN. VE
+                                                                                                   Ergene/Tekirdağ
+                           VBM23DP;                                               TIC. LTD. ŞTI.
+                           VBM23DA;
+                           VB20DP;
+                           VB20DA;
+                           VBM20DP;
+                           VBM20DA
+

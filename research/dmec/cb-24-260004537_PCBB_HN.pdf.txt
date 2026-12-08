@@ -1,0 +1,83 @@
+          SỞ Y TẾ            CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+          HÀ NỘI
+                                     Độc lập - Tự do - Hạnh phúc
+
+
+                               THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B
+
+                  Số công bố: 260004537/PCBB-HN
+                  Ngày công bố: 02/12/2026
+
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501 Nhà 2 - 67B Lương Thế Vinh, Phường Đại Mỗ, Thành
+phố Hà Nội
+3. Số văn bản của cơ sở: 01BAU-OVD/TTC/VBCB Ngày: 02/12/2026
+4. Thiết bị y tế thuộc loại B
+Tên thiết bị y tế: Chất nhầy bôi trơn dùng trong phẫu thuật nhãn khoa
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: OcuCoat được chỉ định để sử dụng làm chất hỗ trợ phẫu
+thuật nhãn khoa trong các thủ thuật phẫu thuật bán phần trước, bao gồm loại
+bỏ đục thủy tinh thể và cấy ghép thủy tinh thể nhân tạo. OcuCoat duy trì độ
+sâu tiền phòng trong suốt quá trình phẫu thuật bán phần trước và từ đó cho
+phép thao tác hiệu quả hơn và giảm thiểu tổn thương cho lớp nội mô giác mạc
+cũng như các mô nhãn cầu khác.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: ISO 13485
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: Bausch & Lomb Incorporated
+Địa chỉ chủ sở hữu: 1400 North Goodman Street, Rochester, NY 14609 ,
+UNITED STATES
+7. Thông tin về cơ sở bảo hành (nếu có):
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại B.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                              PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                        Quy cách
+                                                        Mã sản phẩm                  Tên cơ sở     Địa chỉ cơ sở sản   Nước sản
+STT    Tên thiết bị y tế         Chủng loại                             đóng gói
+                                                         (Nếu có)                    sản xuất            xuất            xuất
+                                                                        (Nếu có)
+      Chất nhầy bôi trơn OcuCoat Viscoelastic,
+                                                                                   Lifecore
+      dùng trong phẫu    1.0 mL (trên nhãn:                                                      3515 Lyman Boulevard, UNITED
+ 1                                                 CC050S                          Biomedical,
+      thuật nhãn khoa    OcuCoat)                                                                Chaska, MN 55318      STATES
+                                                                                   LLC
+
+      Chất nhầy bôi trơn OcuCoat Viscoelastic,
+                                                                                   Lifecore
+      dùng trong phẫu    2.0 mL (trên nhãn:                                                      3515 Lyman Boulevard, UNITED
+ 2                                                 CC100SL                         Biomedical,
+      thuật nhãn khoa    OcuCoat)                                                                Chaska, MN 55318      STATES
+                                                                                   LLC
+
+      Chất nhầy bôi trơn OcuCoat Viscoelastic,
+                                                                                   Lifecore
+      dùng trong phẫu    1.0 mL Box with 6 (trên                                                 3515 Lyman Boulevard, UNITED
+ 3                                                 CC065S                          Biomedical,
+      thuật nhãn khoa    nhãn: OcuCoat)                                                          Chaska, MN 55318      STATES
+                                                                                   LLC
+

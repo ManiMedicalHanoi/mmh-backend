@@ -1,0 +1,12 @@
+h INPUT type=hidden name=_vanbancongbo_WAR_trangthietbiyteportlet_formDate ph=
+h INPUT type=hidden name=_vanbancongbo_WAR_trangthietbiyteportlet_showHide ph=
+V SELECT type=select-one name=_vanbancongbo_WAR_trangthietbiyteportlet_coQuanQuanLyId ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_tenTTBYT ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_ngayGuiTu ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_ngayGuiDen ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_ngayCongBoTu ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_ngayCongBoDen ph=
+V SELECT type=select-one name=_vanbancongbo_WAR_trangthietbiyteportlet_tthcId ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_tenDoanhNghiep ph=
+V INPUT type=text name=_vanbancongbo_WAR_trangthietbiyteportlet_keyword ph=Nhập mã hồ sơ/Số công bố
+V INPUT type=submit name= ph=

@@ -1,0 +1,94 @@
+          SỞ Y TẾ            CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+          HÀ NỘI
+                                      Độc lập - Tự do - Hạnh phúc
+
+
+                               THÔNG TIN
+     Hồ sơ công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A
+
+                  Số công bố: 260002356/PCBA-HN
+                  Ngày công bố: 11/11/2026
+
+
+
+
+1. Tên cơ sở công bố: CÔNG TY CỔ PHẦN THIÊN TRƯỜNG
+2. Địa chỉ: Căn hộ 501 Nhà 2 - 67B Lương Thế Vinh, Phường Đại Mỗ, Thành
+phố Hà Nội
+3. Số văn bản của cơ sở: 0326/Vis/CBA_TTC Ngày: 11/11/2026
+4. Thiết bị y tế thuộc loại A
+Tên thiết bị y tế: Bảng thử thị lực điện tử
+Tên thương mại (nếu có):
+Mã Global Medical Device Nomenclature – GMDN (nếu có):
+Chủng loại: Theo phụ lục
+
+Mã sản phẩm (nếu có):
+Theo phụ lục
+Quy cách đóng gói:
+Mục đích sử dụng: Vissard được sử dụng để kiểm tra thị lực trong quá trình đo
+khúc xạ chủ quan. Thiết bị cung cấp các phép kiểm tra sau:
+- Kiểm tra thị lực bằng vòng Landolt, chữ số, chữ cái, ký hiệu LEA,…
+- Kiểm tra loạn thị.
+- Kiểm tra tinh chỉnh khúc xạ một mắt và hai mắt.
+- Kiểm tra lác ẩn.
+- Kiểm tra thị giác lập thể.
+- Kiểm tra mắt ưu thế.
+- Sàng lọc sắc giác.
+- Hình ảnh và video định thị.
+- Đánh giá độ nhạy tương phản trong điều kiện ánh sáng ban ngày.
+- Đo khúc xạ trong điều kiện ánh sáng mạnh và yếu, có hoặc không có nguồn
+gây chói.
+Tên cơ sở sản xuất: Theo phụ lục
+Địa chỉ cơ sở sản xuất: Theo phụ lục
+Tiêu chuẩn chất lượng sản phẩm áp dụng: Tiêu chuẩn nhà sản xuất
+5. Đối với thiết bị y tế chứa chất ma túy, tiền chất (nếu có):
+6. Thông tin về chủ sở hữu thiết bị y tế:
+Tên chủ sở hữu: OCULUS Optikgeräte GmbH
+Địa chỉ chủ sở hữu: Münchholzhäuser Str. 29, 35582 Wetzlar, GERMANY
+7. Thông tin về cơ sở bảo hành (nếu có):
+Tên cơ sở: Công ty Cổ phần Thiên Trường
+Địa chỉ: Căn hộ số 501 Nhà 2 - 67B Lương Thế Vinh, Phường Đại Mỗ, Thành
+phố Hà Nội
+Điện thoại cố định: 0962991839 Điện thoại di động: 0915473155
+8. Số công bố đủ điều kiện sản xuất đối với thiết bị y tế sản xuất trong nước:
+9. Thành phần hồ sơ:
+  1    Văn bản công bố tiêu chuẩn áp dụng của thiết bị y tế thuộc loại A.        x
+  2    Giấy chứng nhận đạt tiêu chuẩn quản lý chất lượng ISO 13485               x
+  3    Giấy ủy quyền của chủ sở hữu thiết bị y tế                                x
+  4    Giấy xác nhận đủ điều kiện bảo hành                                       x
+  5    Tài liệu mô tả tóm tắt kỹ thuật thiết bị y tế bằng tiếng Việt, kèm theo   x
+       tài liệu kỹ thuật mô tả chức năng, thông số kỹ thuật của thiết bị y tế
+       do chủ sở hữu thiết bị y tế ban hành.
+  6    Giấy chứng nhận hợp chuẩn hoặc bản tiêu chuẩn mà chủ sở hữu thiết         x
+       bị y tế công bố áp dụng
+  7    Tài liệu hướng dẫn sử dụng của thiết bị y tế                              x
+  8    Mẫu nhãn thiết bị y tế                                                    x
+  9    Giấy chứng nhận lưu hành tự do còn hiệu lực tại thời điểm nộp hồ sơ       x
+       đối với thiết bị y tế nhập khẩu.
+                                                PHỤ LỤC: BẢNG KÊ CHI TIẾT TRANG THIẾT BỊ Y TẾ
+
+                                                                          Quy cách
+                                                           Mã sản phẩm                 Tên cơ sở      Địa chỉ cơ sở sản   Nước sản
+STT    Tên thiết bị y tế           Chủng loại                             đóng gói
+                                                            (Nếu có)                   sản xuất             xuất            xuất
+                                                                          (Nếu có)
+                           Vissard 3D,
+      Bảng thử thị lực                                                               OCULUS
+                           linear polarized (trên nhãn:                                            Münchholzhäuser Str.   GERMAN
+ 1    điện tử                                                                        Optikgeräte
+                           Vissard 3D)                                                             29, 35582 Wetzlar      Y
+                                                                                     GmbH
+
+                           Vissard 3D,
+      Bảng thử thị lực                                                               OCULUS
+                           cicular polarized (trên nhãn:                                           Münchholzhäuser Str.   GERMAN
+ 2    điện tử                                                                        Optikgeräte
+                           Vissard 3D)                                                             29, 35582 Wetzlar      Y
+                                                                                     GmbH
+
+      Bảng thử thị lực                                                               OCULUS
+                           Vissard RG                                                              Münchholzhäuser Str.   GERMAN
+ 3    điện tử                                                                        Optikgeräte
+                                                                                                   29, 35582 Wetzlar      Y
+                                                                                     GmbH
+
