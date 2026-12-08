@@ -1,0 +1,40 @@
+name: FB Pulse — đồng bộ Google Sheet
+# 08/12/2026: tools/fb/sync.mjs — danh sách trang ⇒ Sheet · kéo bài về kho + gắn chủ đề theo từ khoá · đẩy phân tích của Claude lên Sheet
+on:
+  workflow_dispatch:
+    inputs:
+      op: { description: 'pages = gửi danh sách trang · pull = kéo bài + gắn chủ đề · push = đẩy phân tích Claude (research/fb/labels_ai.json) · stat', default: 'pull' }
+  push:
+    branches: ['claude/**', 'ccr-**']
+    paths: ['research/fb/labels_ai.json', 'research/fb/pages_extra.json', 'research/fb/run.txt']
+  schedule:
+    - cron: '17 15 * * *'   # 22:17 giờ VN: kéo bài trong ngày + gắn chủ đề
+concurrency: { group: fb-sync, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Việc cần làm
+        run: |
+          OP="${{ github.event.inputs.op }}"
+          if [ -z "$OP" ] && [ "${{ github.event_name }}" = "push" ]; then OP=$(cat research/fb/run.txt 2>/dev/null | head -1); fi
+          echo "OP=${OP:-pull}" >> $GITHUB_ENV
+      - run: node tools/fb/sync.mjs
+        env: { FB_OP: '${{ env.OP }}' }
+      - name: Gắn chủ đề theo từ khoá
+        if: ${{ env.OP == 'pull' }}
+        run: |
+          python3 .claude/skills/fb-pulse/scripts/fb_pulse.py ingest research/fb/sheet_posts.jsonl
+          python3 .claude/skills/fb-pulse/scripts/fb_pulse.py rules
+          FB_OP=rules node tools/fb/sync.mjs
+      - name: Lưu bài vào kho (riêng tư)
+        if: ${{ env.OP == 'pull' && !cancelled() }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          git add research/fb; git commit -qm "FB Pulse: bài từ Google Sheet $(date -u +%F)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done

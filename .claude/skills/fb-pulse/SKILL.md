@@ -8,38 +8,31 @@ description: Quét bài đăng công khai trên Facebook của các trang nha kh
 Căn cứ tài liệu "Tổng hợp yêu cầu & quy trình thu thập dữ liệu với Claude Code" (người dùng gửi 08/12/2026), mục 3.
 Chỉ đọc **trang và nhóm CÔNG KHAI**. Kết quả chỉ dùng nội bộ (kho riêng tư `mmh-backend`, thư mục `research/fb/`) — không đưa lên kho công khai.
 
-## 1. Dữ liệu
-| File | Nội dung |
-|---|---|
-| `research/fb/sources.csv` | Danh mục nguồn theo đúng cột của tài liệu: `ten_nguon, loai_nguon, chuyen_khoa, khu_vuc, muc_do_uu_tien, url, trang_thai, ghi_chu`. `loai_nguon` ∈ bo_y_te · bv_cong_lap · bv_tu_nhan · rhm_nha_khoa · mat_nhan_khoa · phong_kham · hoi_chuyen_nganh · nhom_cong_khai · npp_dai_ly. `chuyen_khoa` ∈ nha · mat · chung. `trang_thai` ∈ theo_doi · tam_dung · loai |
-| `research/fb/raw/*.jsonl` | Dữ liệu thô từng lượt lấy (mỗi kênh một kiểu) |
-| `research/fb/posts.jsonl` | Bài đã chuẩn hoá, gộp trùng theo link bài (xem `references/collect.md` ▸ Định dạng) |
-| `research/fb/reports/` | Báo cáo `yyyymmdd_<chủ đề>.md` + `.json` (+ `.xlsx`) |
-| `references/topics.json` | Chủ đề ⇒ từ khoá (bỏ dấu khi so) + nhóm SP MMH; nhóm nội dung (ca lâm sàng, khuyến mãi, kiến thức…) |
-
-Công cụ: `python3 -I .claude/skills/fb-pulse/scripts/fb_pulse.py <lệnh>` (chạy ở gốc kho `mmh-backend`):
-`init` (tạo sources.csv mẫu) · `discover` (gợi ý nguồn từ danh mục Bản đồ bệnh viện) · `apify` (lấy bài qua Apify) · `ingest <file>` (chuẩn hoá file thô bất kỳ kênh nào) · `analyze --topic <mã> [--days 30] [--spec nha|mat] [--xlsx]` · `topics` (liệt kê mã chủ đề).
+## 1. Hệ thống (08/12/2026, người dùng chọn cách MIỄN PHÍ)
+- **Lấy bài = tiện ích Chrome "MMH FB Pulse"** (`MMH-Social-Pulse/fb-pulse/ext/`, cài: chrome://extensions ▸ Developer mode ▸ Load unpacked) chạy trên máy người dùng,
+  dùng Facebook ĐÃ ĐĂNG NHẬP (nên là tài khoản riêng cho nghiên cứu) + phiên email công ty (`mmh_tk`, lấy khi mở 1 app MMH). Mỗi 2 giờ (8:00–21:00) hoặc bấm "Đọc ngay":
+  ≤ 8 trang / lượt, ≤ 40 trang / ngày, nghỉ 25–60 giây, chỉ bài 30 ngày; Facebook hỏi đăng nhập / chặn ⇒ tự dừng. Nút "Đọc trang đang mở" = đọc tay 1 trang.
+- **Kho = Google Sheet "MMH FB Pulse — Facebook nhãn khoa & nha khoa"** (backend `social` ▸ `SP_FbPulse.gs`, Script Property `FP_BOOK`):
+  tab **TRANG** (link page · tên · cơ sở · quốc gia · lĩnh vực · loại nguồn · ưu tiên · Theo dõi · người theo dõi · lần đọc cuối · số bài 30 ngày · ghi chú) ·
+  **BÀI** (link bài · ngày đăng · page · quốc gia · lĩnh vực · loại nguồn · hình thức · cảm xúc · bình luận · chia sẻ · lượt xem · điểm tương tác · nội dung · chủ đề / nhóm nội dung (từ khoá) · Claude · chủ đề / tóm tắt / SP MMH) · **NHẬT KÝ**.
+- **Danh sách trang**: `tools/fb/find_pages.mjs` (workflow **FB Pulse — dò trang Facebook bệnh viện / hội**): link Facebook gắn trên website chính thức ⇒ tìm web ⇒ kiểm og: ⇒ `research/fb/pages_found.{json,md}`.
+  Nguồn cơ sở: `tools/hosp/hospitals.json` (bệnh viện mắt / RHM, chuỗi, hội, hội quốc tế) + `tools/fb/extra.json` (khoa Mắt / RHM của BV lớn, chuỗi mắt / nha khoa, hội chuyên sâu). Trang thêm tay: `research/fb/pages_extra.json`
+  (mảng `[link, tên page, cơ sở, quốc gia, lĩnh vực mat|nha, loại, khu vực, ưu tiên, nguồn, theo dõi]`).
+- **Cầu nối kho ⇄ Sheet**: workflow **FB Pulse — đồng bộ Google Sheet** (`tools/fb/sync.mjs`; máy Claude không gọi được Apps Script): `pages` (danh sách trang ⇒ TRANG) · `pull` (BÀI ⇒ `research/fb/posts.jsonl` + gắn chủ đề / nhóm nội dung theo từ khoá ⇒ Sheet; tự chạy 22:17) · `push` (`research/fb/labels_ai.json` ⇒ cột Claude).
+  Chạy từ phiên: ghi việc vào `research/fb/run.txt` (pages | pull) rồi push nhánh, hoặc push `labels_ai.json`.
+- Công cụ phân tích: `python3 -I .claude/skills/fb-pulse/scripts/fb_pulse.py analyze --topic <mã> [--days 30] [--spec nha|mat] [--xlsx]` · `topics` · `rules` · `ingest`. Apify (`apify`) chỉ còn là dự phòng trả phí.
 
 ## 2. Quy trình khi người dùng hỏi một chủ đề
-1. **Xác định chủ đề**: khớp câu hỏi với `topics.json` (`python3 … topics`). Từ khoá lạ ⇒ dùng `--kw "từ 1,từ 2"` và đề xuất thêm vào `topics.json`. Hỏi lại chỉ khi không rõ chuyên khoa / khoảng thời gian (mặc định 30 ngày, mọi loại nguồn của chuyên khoa đó).
-2. **Kiểm dữ liệu đã có**: `analyze` in số bài trong khoảng + ngày lấy gần nhất của từng nguồn. Đủ mới (≤ 3 ngày) ⇒ phân tích luôn. Thiếu ⇒ bước 3.
-3. **Lấy dữ liệu** theo kênh có sẵn (chi tiết `references/collect.md`):
-   - **A. Apify** (nhanh nhất, chạy được ở phiên cloud và GitHub Actions; trả phí theo bài, gói miễn phí ~5 USD / tháng): `fb_pulse.py apify --spec nha --days 30`. Chưa có khoá ⇒ gọi `request_credential` host `api.apify.com` (Bearer) — KHÔNG xin khoá trong chat.
-   - **B. Trình duyệt của chính người dùng** (Claude in Chrome / trình duyệt của app Claude desktop, đã đăng nhập Facebook của họ): đọc từng trang tuần tự theo nhịp người thường (mục 3), ghi bài vào `research/fb/raw/browser_<ngày>.jsonl`, rồi `ingest`.
-   - **C. Người dùng tự gửi** file xuất / bản sao trang ⇒ `ingest`.
-   - **D. (dài hạn) Meta Graph API — Page Public Content Access**: cần app MMH được Meta duyệt tính năng; khi có thì thêm vào backend `social`.
-4. **Phân tích**: `fb_pulse.py analyze --topic noi-nha --days 30 --spec nha --xlsx` ⇒ số liệu: bài khớp chủ đề, nhóm nội dung xếp theo tổng tương tác, bài hot (điểm tương tác + mức vượt trung bình của chính trang), trang đăng nhiều nhất / tương tác cao nhất, theo loại nguồn, theo tuần, cụm từ hay gặp.
-5. **Đọc kỹ top bài** (file `.json` của báo cáo, ≤ 40 bài) rồi viết câu trả lời tiếng Việt:
-   - 3–5 nhóm nội dung hot nhất (mỗi nhóm: số bài, tổng tương tác, 1–2 bài tiêu biểu kèm link, vì sao hút).
-   - Trang / bên đăng nhiều nhất và bên có tương tác cao nhất (khác nhau thì nói rõ).
-   - Loại nguồn nào sôi động (phòng khám tư vs bệnh viện công vs hội chuyên ngành).
-   - Gợi ý cho MMH: nhóm SP liên quan (`topics.json ▸ mmh`), đề tài bài đăng cho trang MANI Dental / MANI Ophthalmic, bên nên tiếp cận (KOL, phòng khám chuỗi).
-   - Ghi rõ giới hạn: số nguồn đã quét, khoảng ngày, kênh lấy dữ liệu; Facebook không cho biết lượt xem bài ảnh ⇒ "nhiều người xem nhất" = nhiều tương tác nhất (video thì có lượt xem).
-   Không bịa: mọi nhận định có số và link bài. Báo cáo dài / gửi người khác ⇒ Word / PPT Style M (skill mmh-brand).
+1. Khớp câu hỏi với `references/topics.json` (`fb_pulse.py topics`); từ khoá lạ ⇒ `--kw "a,b"` và đề xuất thêm vào topics.json.
+2. Lấy bài mới nhất về kho: `echo pull > research/fb/run.txt` ⇒ commit + push ⇒ chờ workflow xong ⇒ `git pull`. Ít bài / trang chưa đọc ⇒ nhắc người dùng bấm "Đọc ngay" trên tiện ích.
+3. `fb_pulse.py analyze --topic … --xlsx` ⇒ đọc file `.json` (≤ 40 bài hot) ⇒ trả lời: 3–5 nhóm nội dung hot (số bài, tương tác, bài tiêu biểu + link), trang đăng nhiều nhất / tương tác cao nhất,
+   loại nguồn sôi động, xu hướng tuần, gợi ý cho MMH (`topics.json ▸ mmh`), giới hạn dữ liệu (số trang đã đọc, khoảng ngày; Facebook chỉ cho lượt xem của video).
+4. **Phân tích dần bằng Claude** (không tốn API): đọc bài chưa có cột Claude trong `posts.jsonl` ⇒ ghi `research/fb/labels_ai.json` = `[{u, at: chủ đề, as: tóm tắt ≤ 2 câu, am: SP MMH liên quan}]` ⇒ commit + push ⇒ workflow đẩy lên Sheet.
+   Không bịa: mọi nhận định có số + link. Báo cáo dài ⇒ Word / PPT Style M (skill mmh-brand).
 
 ## 3. Nguyên tắc an toàn (theo tài liệu mục 3.1, 3.5)
 - Chỉ trang / nhóm công khai. Không đăng nhập hộ, không xin mật khẩu / cookie Facebook trong chat, không vượt checkpoint, không tạo hay "làm ấm" tài khoản tự động.
-- Kênh B: mở từng trang một, nghỉ 20–60 giây giữa các trang, ≤ 40 trang / phiên, chỉ cuộn tới hết khoảng ngày cần (không vét lịch sử nhiều năm), gặp checkpoint / cảnh báo ⇒ DỪNG và báo người dùng.
+- Tiện ích / Claude in Chrome: mở từng trang một, nghỉ 20–60 giây giữa các trang, ≤ 40 trang / phiên, chỉ cuộn tới hết khoảng ngày cần (không vét lịch sử nhiều năm), gặp checkpoint / cảnh báo ⇒ DỪNG và báo người dùng.
 - Không lưu tên / ảnh người bình luận; chỉ lưu số đếm và nội dung bài của trang.
 - Bài nhóm công khai có thể chứa thông tin bệnh nhân ⇒ chỉ tóm tắt chủ đề, không trích tên người.
 

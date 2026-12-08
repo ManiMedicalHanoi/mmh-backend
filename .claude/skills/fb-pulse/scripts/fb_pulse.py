@@ -279,6 +279,7 @@ def norm_post(r, via):
         'shares': num(pick(r, 'shares', 'sharesCount', 'chia_se')),
         'views': num(pick(r, 'views', 'viewsCount', 'videoViewCount', 'luot_xem')) or None,
         'media': len(media) if isinstance(media, list) else num(media),
+        'country': r.get('country') or '', 'field': r.get('field') or '', 'loai': r.get('loai') or '',
         'via': r.get('via') or via,
         'collected_at': r.get('collected_at') or datetime.now(VN).isoformat(timespec='seconds'),
     }
@@ -328,9 +329,9 @@ def cmd_analyze(a):
     allp = list(load_posts().values())
     for p in allp:
         s = srcmap.get(page_key(p['page_url']), {})
-        p['_loai'] = s.get('loai_nguon', '')
-        p['_spec'] = s.get('chuyen_khoa', '')
-        p['_kv'] = s.get('khu_vuc', '')
+        p['_loai'] = s.get('loai_nguon') or p.get('loai', '')
+        p['_spec'] = s.get('chuyen_khoa') or {'Nhãn khoa': 'mat', 'Nha khoa': 'nha'}.get(p.get('field', ''), '')
+        p['_kv'] = s.get('khu_vuc') or p.get('country', '')
         p['_name'] = s.get('ten_nguon') or p['page']
         p['_t'] = parse_time(p['time'])
         p['_f'] = fold(p['text'])
@@ -496,12 +497,26 @@ def cmd_analyze(a):
         print('Không có bài khớp. Kiểm: sources.csv có nguồn đúng chuyên khoa? Dữ liệu đã lấy trong khoảng ngày chưa?')
 
 
+def cmd_rules(a):
+    cfg = json.load(open(TOPICS, encoding='utf-8'))
+    T = [(t['name'], kw_re(t['kw'])) for t in cfg['topics'].values()]
+    A = [(v['name'], kw_re(v['kw'])) for k, v in cfg['angles'].items() if not k.startswith('_')]
+    out = []
+    for p in load_posts().values():
+        f = fold(p.get('text'))
+        out.append({'u': p['post_url'], 'tp': ', '.join(n for n, r in T if r and r.search(f)), 'an': ', '.join(n for n, r in A if r and r.search(f))})
+    fp = os.path.join(DATA, 'labels_rules.json')
+    json.dump(out, open(fp, 'w', encoding='utf-8'), ensure_ascii=False)
+    print(len(out), 'bài ⇒', fp, '·', sum(1 for x in out if x['tp']), 'bài có chủ đề')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('init').set_defaults(fn=cmd_init)
     sp.add_parser('topics').set_defaults(fn=cmd_topics)
     sp.add_parser('discover').set_defaults(fn=cmd_discover)
+    sp.add_parser('rules').set_defaults(fn=cmd_rules)
     p = sp.add_parser('apify')
     p.add_argument('--spec', choices=['nha', 'mat'])
     p.add_argument('--days', type=int, default=30)
