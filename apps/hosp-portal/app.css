@@ -610,3 +610,13 @@ svg.drag .mlab{visibility:hidden}
   .hposts{padding:2px 0 10px}
 }
 @media (max-width:760px){ .hhd span{display:none} }
+/* v1.4.1: nút cài app ở màn đăng nhập + dải mời cài khi vừa vào app */
+.gcard .btn.ginst{background:#fff;color:var(--navy);border-color:var(--line2);margin-top:12px}
+.gcard .btn.ginst svg{width:18px;height:18px}
+.ibar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 12px;box-shadow:0 12px 36px rgba(16,36,58,.18);width:min(520px,calc(100vw - 24px));animation:ibup .3s cubic-bezier(.22,1,.36,1)}
+@keyframes ibup{from{opacity:0;transform:translate(-50%,16px)}}
+.ibar img{width:40px;height:40px;border-radius:10px;flex:none}
+.ibar div{flex:1;min-width:0}.ibar b{display:block;font-size:15px;color:var(--t1)}.ibar small{display:block;font-size:13px;color:var(--t3)}
+.ibar .btn{flex:none}
+.ibx{width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--t3);cursor:pointer;display:grid;place-items:center;flex:none}
+@media (max-width:760px){ .ibar{bottom:calc(72px + env(safe-area-inset-bottom))} }
