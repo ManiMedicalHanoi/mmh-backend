@@ -197,7 +197,7 @@ function kg8Build_(o) {
   var NAVY = '#1F3864', HEAD = '#D9E1F2', PICB = '#E2EFDA', TOT = '#EDEDED', BLUE = '#0000FF', GREY = '#A6A6A6', VAL = '#F3F6FA';
   var mon = o.months.map(function (m) { return 'T' + (m % 100); });
   var isPct = function (u) { return /%/.test(String(u || '')); };
-  var nfOf = function (u) { return isPct(u) ? '0.0%' : '#,##0.##'; };
+  var nfOf = function (u) { return isPct(u) ? '0.00%' : '#,##0.##'; };
   var capF = function (expr) { return 'MIN(' + expr + ',13/10)'; };
 
   var r = row(); put(r, 1, KG8_LAYOUT, { fc: GREY, fs: 7 }); put(r, 2, o.title + tr('  (theo file MMH KPI ') + o.fy + ')', { b: 1, fs: 15, fc: NAVY });
