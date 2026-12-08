@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-08T13:53:21.200Z",
+ "stat": [
+  {
+   "id": "Ow842605269",
+   "n": "Bệnh viện Mắt Trung ương",
+   "pages": 60,
+   "newPosts": 32,
+   "staff": 12
+  },
+  {
+   "id": "Ow225209455",
+   "n": "Bệnh viện Mắt TP. Hồ Chí Minh",
+   "pages": 60,
+   "newPosts": 32,
+   "staff": 17
+  },
+  {
+   "id": "Ow703386658",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "M_BYT",
+   "n": "Bộ Y tế — Cổng thông tin điện tử",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://moh.gov.vn)"
+  },
+  {
+   "id": "S2d71e89f",
+   "n": "Bệnh viện Bạch Mai",
+   "pages": 57,
+   "newPosts": 32,
+   "staff": 94
+  },
+  {
+   "id": "Ow189067578",
+   "n": "Bệnh viện Đại học Y Dược TP. Hồ Chí Minh",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://bvdaihoc.com.vn, https://umc.edu.vn)"
+  }
+ ]
+}
