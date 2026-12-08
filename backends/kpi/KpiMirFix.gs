@@ -31,7 +31,7 @@ function kscMirFix_(p) {
         var c = L.tCol[m], old = L.V[r][c];
         if (L.F[r][c] || kscEq_(old, MIR_FIX.T[code])) return;
         bk.push([new Date(), 'mirFix', code, m + ' Target', '', old]);
-        sh.getRange(r + 1, c + 1).setValue(MIR_FIX.T[code]).setNumberFormat('0.00%'); L.V[r][c] = MIR_FIX.T[code]; nT++;
+        try { sh.getRange(r + 1, c + 1).setValue(MIR_FIX.T[code]).setNumberFormat('0.00%'); L.V[r][c] = MIR_FIX.T[code]; nT++; } catch (eT) { out.tErr = String(eT && eT.message || eT); }
       });
     });
     Object.keys(L.rows).forEach(function (code) {                     // mọi dòng % của 3. Detail KPI
@@ -39,7 +39,7 @@ function kscMirFix_(p) {
       L.months.forEach(function (m) {
         [L.aCol[m]].forEach(function (c) {
           if (c == null) return; var rg = sh.getRange(r + 1, c + 1);
-          if (rg.getNumberFormat() !== '0.00%') { rg.setNumberFormat('0.00%'); nF++; }
+          if (rg.getNumberFormat() !== '0.00%') { try { rg.setNumberFormat('0.00%'); nF++; } catch (eF) { out.fmtErr = (out.fmtErr || 0) + 1; out.fmtErrAt = out.fmtErrAt || (code + ' ' + rg.getA1Notation() + ': ' + (eF && eF.message || eF)); } }
         });
       });
     });
