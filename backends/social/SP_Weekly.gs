@@ -212,7 +212,7 @@ function spWeeklySend_(opt) {
   opt = opt || {};
   const R = spRptRange_(opt.kind === 'month' ? 'month' : 'week'), data = spRptData_(R), MO = R.kind === 'month';
   let dg = { headline: '', points: [], actions: [] }, aiErr = '';
-  if (spS_(spProps_().getProperty('SP_CLAUDE_KEY'))) {
+  if (spS_(spProps_().getProperty('SP_CLAUDE_KEY')) && spAiOn_()) {     // v1.4: công tắc tắt ⇒ báo cáo chỉ có bảng số
     const res = spClaudeCall_(SPR_SYS, spDgSchema_(), (MO ? 'BÁO CÁO THÁNG' : 'BÁO CÁO TUẦN') + ' · ' + R.label + ' (' + R.from + ' đến ' + R.to + '), so với kỳ trước ' + R.pf + ' đến ' + R.pt +
       '. Trang theo mã: ' + JSON.stringify(spCfg_().pages) + '.\nDữ liệu (JSON):\n' + JSON.stringify(data).slice(0, 40000), 4000, 'medium');
     if (res.error) aiErr = res.error;

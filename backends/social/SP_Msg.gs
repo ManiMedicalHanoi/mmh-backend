@@ -203,6 +203,7 @@ function spMsgSchema_() {
 /** Gọi Claude cho 1 lô cuộc trò chuyện [{id, text}] ⇒ { items } | { error }. */
 function spClaude_(batch) {
   const key = spS_(spProps_().getProperty('SP_CLAUDE_KEY'));
+  if (!spAiOn_()) return { error: 'Phân tích bằng Claude đang tắt (trần chi phí).' };     // v1.4: công tắc
   if (!key) return { error: 'Chưa có khoá Claude (SP_CLAUDE_KEY).' };
   const body = {
     model: SPMS.AI_MODEL, max_tokens: 8000, system: SPMS_SYS,
@@ -306,7 +307,7 @@ function spMsgs_(me, p) {
   const re = /^\d{4}-\d\d-\d\d$/, today = spToday_();
   const from = re.test(spS_(p.from)) ? spS_(p.from) : spDayAdd_(today, -27), to = re.test(spS_(p.to)) ? spS_(p.to) : today;
   const can = spMsgCan_(me);
-  const key = 'spmsg3_' + (can ? 1 : 0) + '_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-7);
+  const key = 'spmsg4_' + (can ? 1 : 0) + '_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')).slice(-7);
   try { const hit = spBigGet_(key); if (hit) return JSON.parse(hit); } catch (e) {}
   const list = [], CP = {}, PO = {};
   spRead_('POSTS').forEach(function (r) {          // chiến dịch ⇒ bài mới nhất của chiến dịch
@@ -330,6 +331,7 @@ function spMsgs_(me, p) {
       kt: inR.filter(function (m) { return m[0] === 'k'; }).map(function (m) { return m[1]; }),
       ai: spS_(r[15]) ? { t: spS_(r[15]), p: spS_(r[16]) ? spS_(r[16]).split(',') : [], need: spS_(r[17]), s: spS_(r[18]), call: spS_(r[19]) === 'x',
         v2: /\|/.test(spS_(r[20])), asp: spS_(r[27]) ? spS_(r[27]).split(',') : [], dt: spS_(r[28]), kw: spS_(r[29]) ? spS_(r[29]).split(' | ') : [], kh: spS_(r[30]) } : null };
+    if (!o.ai) { const rl = spMsgRule_(ms, spS_(r[1])); o.rl = { t: rl.t, p: rl.p, asp: rl.asp, need: rl.need }; }   // v1.4: phân loại theo quy tắc khi chưa có phân tích Claude
     const ms0 = spS_(r[24]), sa = spS_(r[25]), camp = spS_(r[26]);
     o.src = { k: /^ad/.test(ms0) ? 'ad' : ms0 || (sa === 'ad' ? 'ad2' : sa), d: /^ad\|/.test(ms0) ? ms0.slice(3) : '', c: camp };
     if (camp && CP[camp]) { o.src.po = CP[camp].id; PO[CP[camp].id] = 1; }
@@ -345,7 +347,7 @@ function spMsgs_(me, p) {
   });
   list.sort(function (x, y) { return x.b < y.b ? 1 : -1; });
   const P = spProps_();
-  const out = { ok: true, v: 2, from: from, to: to, can: can, list: list, topics: SPMS.TOPICS, aspects: SPMS.ASPECTS, kh: SPMS.KH, srcs: SPMS.SRC, camps: CS, posts: posts, ai: { use: spAiUse_(), cap: spAiCap_(), on: !!P.getProperty('SP_CLAUDE_KEY') } };
+  const out = { ok: true, v: 2, from: from, to: to, can: can, list: list, topics: SPMS.TOPICS, aspects: SPMS.ASPECTS, kh: SPMS.KH, srcs: SPMS.SRC, camps: CS, posts: posts, ai: { use: spAiUse_(), cap: spAiCap_(), on: !!P.getProperty('SP_CLAUDE_KEY') && spAiOn_() } };
   try { spBigPut_(key, JSON.stringify(out), 3600); } catch (e) {}
   return out;
 }

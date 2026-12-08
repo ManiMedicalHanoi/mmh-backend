@@ -1368,3 +1368,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **v1.1 (08/12/2026, người dùng yêu cầu)**: HỒ SƠ bệnh viện — crawl.mjs lưu chữ trang giới thiệu / cơ cấu / từng khoa / dịch vụ (`D.pages`, đọc dần) ⇒ `profile.mjs` (Claude Haiku 5.5, chỉ khi chữ đổi) dựng ban lãnh đạo,
   cơ cấu theo khối, mỗi khoa: lãnh đạo · chức năng · thủ thuật / kỹ thuật · thiết bị · nhóm thủ thuật ⇒ sản phẩm MMH, dịch vụ, công nghệ (CHỈ theo chữ website, không bịa). Luồng tin mới `cong_nghe` (Công nghệ, máy & dịch vụ mới);
   `mua_sam` = "Thông tin đấu thầu & mua sắm" (gộp tin website + gói muasamcong qua Tender Map) với `han` (hạn nộp) · `hang` · file đính kèm. App v1.1: mục Giới thiệu (sơ đồ tổ chức dạng cây) + Đấu thầu & mua sắm; điện thoại thanh dưới Bản đồ · Giới thiệu · Tin mới · Đấu thầu · Thêm.
+- **08/12/2026 — Social Pulse v1.4 (người dùng rà soát app)**: ① **TẮT phân tích tự động bằng Claude** (`social/SP_AiSwitch.gs`): Script Property `SP_AI_ON` = '1' mới chạy msgAi / postAi / spDigest / spAsk / nhận định báo cáo tuần
+  (mặc định TẮT, kết quả cũ giữ nguyên); app có nút bật / tắt ⇒ `spAiSet {tk, on}` (Admin · Giám đốc · HOD), trạng thái `ai` trong spBoot / spGen. Khi tắt: phân loại tin nhắn THEO QUY TẮC `spMsgRule_`
+  (chủ đề, nhóm SP — bảng từ khoá GIỐNG app ▸ PRODS, khía cạnh, mức quan tâm) ⇒ spMsgs `rl`, spCust `ai.rule = 1`. ② **Tải lại toàn bộ lịch sử tin nhắn** từ 01/09/2024 (`SP_MsgBack.gs` ▸ việc `msgsBack`,
+  con trỏ `after`, ghi 100 cuộc / lần, xong ⇒ `SP_MSG_BACK_<trang>`; lượt sáng tự thêm tới khi xong; chạy ngay `spRun op=msgback&key=…`). Trước chỉ đọc 90 ngày ⇒ 304 cuộc trò chuyện.
+  ③ spBoot `br` thêm cột 9 = loại chiến dịch (Event / Product / Khác, `spCampKind_` GIỐNG app ▸ campKind). ④ Rà soát số liệu: `spDiag op=audit&ym=yyyy-MM` (chỉ đọc) · `op=msgback` · `op=ai`. Test S-33.
+

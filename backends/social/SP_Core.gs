@@ -58,11 +58,16 @@
    spMsgs {tk, from, to} — tin nhắn Messenger (v0.5, SP_Msg.gs): số liệu + phân tích Claude; nội dung đã ẩn tên chỉ cho Admin / GĐ / HOD / Marketing
    spDigest {tk, from, to, page, label, data, force} (POST) — bản tin phân tích (v0.6, SP_Digest.gs): Claude đọc bảng số app gửi ⇒ tóm tắt + nhận định + việc nên làm
    spMsgOpen {tk, id} — đọc thẳng Meta 1 cuộc trò chuyện (tên + nội dung gốc), không lưu, chỉ người có quyền
+ * v1.4 · 08/12/2026 (người dùng rà soát app): ① TẮT mọi phân tích tự động bằng Claude, app có nút bật / tắt (SP_AiSwitch.gs ▸ spAiSet, Script Property SP_AI_ON,
+ *        mặc định tắt); khi tắt app phân tích theo quy tắc (spMsgRule_ ⇒ spMsgs `rl`, spCust fallback). ② Tải lại TOÀN BỘ lịch sử tin nhắn từ 01/09/2024
+ *        (SP_MsgBack.gs ▸ việc msgsBack; trước chỉ 90 ngày ⇒ 304 cuộc trò chuyện). ③ spBoot `br` thêm loại chiến dịch (Event / Product / Khác) để app đánh giá
+ *        đối tượng quảng cáo theo loại bài. ④ spDiag op=audit (&ym=) rà soát số liệu 1 tháng · op=msgback trạng thái tải lịch sử.
+ *   spAiSet {tk, on} — bật / tắt phân tích bằng Claude (Admin · Giám đốc · HOD)
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '1.3 · 07/12/2026',
+  VERSION: '1.4 · 08/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -123,13 +128,14 @@ function spRoute_(action, p) {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
     let me = null;
-    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen' || action === 'spDigest' || action === 'spMsgTx' || action === 'spAsk' || /^sp(Cust|Care)/.test(action)) {
+    if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen' || action === 'spDigest' || action === 'spMsgTx' || action === 'spAsk' || action === 'spAiSet' || /^sp(Cust|Care)/.test(action)) {
       me = spWho_(p);
       if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     }
     const admin = byKey || (me && me.admin);
     if (action === 'spBoot') { spTrigTick_(); return spBoot_(me, p); }
     if (action === 'spGen') return spGen_(me);
+    if (action === 'spAiSet') return spAiSet_(me, p);
     if (action === 'spMsgTx') return spMsgTx_(me, p);
     if (action === 'spCust') return spCust_(me, p);
     if (action === 'spCustGet') return spCustGet_(me, p);
@@ -410,6 +416,9 @@ function spDiag_(p) {
     out.cust = { n: L.length, rounds2: L.filter(function (c) { return c.rn >= 2; }).length, phone: L.filter(function (c) { return c.ph; }).length, ai: L.filter(function (c) { return c.ai; }).length,
       care: L.filter(function (c) { return c.cn; }).length, multiPage: L.filter(function (c) { return c.pg.length > 1; }).length, multiConv: L.filter(function (c) { return c.ids.length > 1; }).length }; }
   if (op === 'msgsrc') out.src = spMsgSrcProbe_(p);
+  if (op === 'audit') out.audit = spAudit_(p);            // v1.4: rà soát số liệu 1 tháng (chỉ đọc)
+  if (op === 'msgback') out.msgBack = spMsgBackState_();
+  if (op === 'ai') out.ai = spAiState_({ admin: true });
   if (op === 'postsrc') out.postsrc = spPostSrcProbe_(p);   // v1.1: dò nguồn bài đăng (chỉ đọc)
   if (op === 'msgai') {   // chạy ngay: đọc lại tin nhắn (nếu cần) + Claude phân tích ≤ 64 cuộc trò chuyện
     const dl = Date.now() + 280000, res = {};
@@ -504,6 +513,17 @@ function spRunApi_(p) {
     const r = spRun_('continue', {});
     return { ok: true, from: from, pages: ids, run: r.summary || r };
   }
+  if (op === 'msgback') {
+    // v1.4: tải lại toàn bộ lịch sử tin nhắn từ mốc `from` (mặc định 01/09/2024); pg = 1 trang; redo=1 làm lại trang đã xong
+    const from = /^\d{4}-\d\d-\d\d$/.test(spS_(p.from)) ? spS_(p.from) : SPB.FROM;
+    const add = spMsgBackTasks_(from, spS_(p.pg), spS_(p.redo) === '1');
+    if (!add.length) return { ok: true, note: 'Đã tải đủ lịch sử tin nhắn từ ' + from, state: spMsgBackState_() };
+    const q = spQGet_() || { kind: 'daily', at: spNow_(), tasks: [] };
+    q.tasks = add.concat(q.tasks);
+    spQSet_(q);
+    const r = spRun_('continue', {});
+    return { ok: true, from: from, tasks: add.length, run: r.summary || r, state: spMsgBackState_() };
+  }
   if (op === 'reset') { spQSet_(null); spProps_().deleteProperty('SP_BAD_METRICS'); return { ok: true, reset: true }; }
   return spRun_(op === 'continue' ? 'continue' : op === 'hourly' ? 'hourly' : 'daily', { force: true });
 }
@@ -524,6 +544,7 @@ function spBoot_(me, p) {
   if (spS_(p.fresh) !== '1') { try { const hit = spBigGet_(spBootKey_(from, to)); if (hit) { out = JSON.parse(hit); out.cached = true; } } catch (e) {} }
   if (!out) out = spBootBuild_(from, to);
   out.admin = !!(me && me.admin);                 // v0.9: cờ riêng từng người, không nằm trong bản đệm chung
+  out.ai = spAiState_(me);                        // v1.4: công tắc phân tích bằng Claude
   return out;
 }
 function spBootKey_(from, to) { return 'spboot_v4_' + from + '_' + to + '_' + spS_(spProps_().getProperty('SP_BOOT_GEN')); }
@@ -557,8 +578,9 @@ function spBootBuild_(from, to) {
   spRead_('ADS_BREAKDOWN').forEach(function (r) {
     const ym = spDay_(r[1]).slice(0, 7);
     if (!ym) return;
-    const k = ym + '|' + spS_(r[5]) + '|' + spS_(r[6]);
-    const g = br[k] || (br[k] = [ym, spS_(r[5]), spS_(r[6]), 0, 0, 0, 0, 0]);
+    const kd = spCampKind_(r[4]);                  // v1.4: loại chiến dịch (Event / Product / Khác) ⇒ app đánh giá đối tượng theo loại bài
+    const k = ym + '|' + spS_(r[5]) + '|' + spS_(r[6]) + '|' + kd;
+    const g = br[k] || (br[k] = [ym, spS_(r[5]), spS_(r[6]), 0, 0, 0, 0, 0, kd]);
     g[3] += Number(r[7]) || 0; g[4] += Number(r[8]) || 0; g[5] += Number(r[9]) || 0; g[6] += Number(r[10]) || 0; g[7] += Number(r[11]) || 0;
   });
   const fol = {};
@@ -585,6 +607,8 @@ function spAfterChange_(why) {
 const SP_EV_RE = /(hội thảo|hội nghị|workshop|webinar|seminar|sự kiện|triển lãm|khoá học|khóa học|đào tạo|hands[- ]?on|livestream|đăng ký tham dự|báo cáo viên|lớp học|symposium|congress|chuyên đề|tập huấn)/i;
 const SP_SP_RE = /(jizai|trâm|k-?file|h-?file|mũi khoan|dia-?burs|carbide|composite|bond|tẩy trắng|bleach|ipr|dao |dao phẫu|chỉ khâu|suture|eyeless|manipler|kìm|móc mở|sản phẩm|ưu đãi|khuyến mãi|kim khâu)/i;
 function spGroup_(m) { m = spS_(m); if (SP_EV_RE.test(m)) return 'ev'; if (SP_SP_RE.test(m)) return 'sp'; return 'kh'; }
+/** v1.4: loại chiến dịch theo tên (cách đặt tên MMH "d.m.yyyy - Event|Product - …"), GIỐNG app ▸ campKind. */
+function spCampKind_(n) { n = spS_(n); return /\bevent\b|sự kiện|workshop|hội thảo|webinar/i.test(n) ? 'Event' : /\bproduct\b|sản phẩm/i.test(n) ? 'Product' : 'Khác'; }
 
 /** Đệm chuỗi lớn: chia mảnh ≤ 90.000 ký tự (giới hạn 100 KB / khoá của CacheService). */
 function spBigPut_(key, s, ttl) {
@@ -610,6 +634,7 @@ function spGen_(me) {
   const P = spProps_(), last = spJson_(P.getProperty('SP_LAST'), null), q = spJson_(P.getProperty('SP_QUICK'), null);
   const out = { ok: true, gen: spS_(P.getProperty('SP_BOOT_GEN')), at: last && last.at || '', quick: q && q.at || '' };
   out.al = spAlertsFor_(me);   // v0.9: cảnh báo đang mở (nhỏ, đọc từ Script Property)
+  out.ai = spAiState_(me);     // v1.4: công tắc phân tích bằng Claude
   return out;
 }
 
@@ -642,8 +667,8 @@ function spQuickRun_(who, budget) {
     Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'posts', id: id, days: 3 }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, live: 1, back: 2 }); });
     Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'msgs', id: id }); });   // v0.5: tin nhắn mới
-    if (budget >= 60000) tasks.push({ t: 'msgAi', max: 16 });                                 // v0.7: Claude phân tích ngay ≤ 16 cuộc trò chuyện
-    if (budget >= 60000) tasks.push({ t: 'postAi', max: 15 });                                // v0.9: Claude gắn nhãn bài mới
+    if (budget >= 60000 && spAiOn_()) tasks.push({ t: 'msgAi', max: 16 });                    // v0.7: Claude phân tích ngay ≤ 16 cuộc trò chuyện (v1.4: chỉ khi bật)
+    if (budget >= 60000 && spAiOn_()) tasks.push({ t: 'postAi', max: 15 });                   // v0.9: Claude gắn nhãn bài mới (v1.4: chỉ khi bật)
     for (let i = 0; i < tasks.length; i++) {
       if (Date.now() > deadline - 4000) { errs.push('Hết giờ, còn ' + (tasks.length - i) + ' việc (lượt 15 phút sau làm tiếp)'); break; }
       let res;

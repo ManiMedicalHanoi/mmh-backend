@@ -441,7 +441,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); if (u) c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
   const env = setup(state);
   env.ctx.spCapQuyen();
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   env.ctx.spRun_('hourly', {});
   const R = rows(env, 'MSGS'), r1 = R.find((r) => r[0] === 't_1');
   const sheetAll = JSON.stringify(env.book().sheets.map((s) => s.data));
@@ -488,7 +488,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.ctx.spCapQuyen();
   const data = JSON.stringify({ kpi: { posts: [10, 8], reach: [25000, 20000] }, top: [{ m: 'Workshop JIZAI', v: 4820 }] });
   const n0 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data });
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   const a = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), label: '28 ngày qua', data });
   const b = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data });
   check('S-25a chưa có khoá Claude ⇒ báo rõ; có khoá ⇒ tóm tắt + nhận định + việc nên làm, bỏ dấu gạch dài', !n0.ok && n0.code === 'NOAI' && a.ok && a.headline && !/[\u2013\u2014]/.test(a.headline) && a.points.length === 1 && a.actions.length === 1, JSON.stringify([n0, a]).slice(0, 300));
@@ -552,7 +552,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.ctx.spCapQuyen();
   env.ctx.spRun_('hourly', {});
   check('S-28a chưa có khoá Claude ⇒ không gắn nhãn, không lỗi', !state.lab && rows(env, 'AI_LABELS').length === 0);
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   env.ctx.spRun_('hourly', {});
   const L = rows(env, 'AI_LABELS'), l1 = L.find((r) => r[0] === PG + '_1'), l3 = L.find((r) => r[0] === PG + '_3');
   check('S-28b Claude gắn nhãn bài có chữ (1 lô), bài chỉ ảnh ⇒ "Khác" không gọi Claude; Haiku 5.5', state.lab === 1 && l1 && l1[2] === 'sp' && l1[3] === 'NK-TRAM-MAY' && l1[4] === 'hd,cn' && !/[–—]/.test(l1[7]) && l3 && l3[2] === 'kh' && state.labIn.model === 'claude-haiku-5-5' && !/0912|EAA/.test(JSON.stringify(state.labIn)), JSON.stringify(L));
@@ -572,7 +572,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const state = {};
   const env = setup(state);
   env.ctx.spCapQuyen();
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   const data = JSON.stringify({ kpi: { posts: [10, 8] }, top: [{ m: 'Workshop JIZAI', v: 4820 }] });
   const a = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Bài nào nhiều người xem nhất?', from: day(-27), to: day(0), label: '28 ngày qua', data });
   const b = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Bài nào nhiều người xem nhất?', from: day(-27), to: day(0), data });
@@ -594,7 +594,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
     convs: [{ page: PG, obj: { id: 't_9', updated_time: t(3), participants: { data: [{ id: 'PS9', name: 'Lý K' }, { id: PG, name: 'MANI Dental' }] }, messages: { data: [{ id: 'q1', message: 'Cho mình đặt 2 hộp JIZAI, giá bao nhiêu?', created_time: t(3), from: { id: 'PS9', name: 'Lý K' } }] } } }] };
   const env = setup(state);
   env.ctx.spCapQuyen();
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   env.ctx.spRun_('daily', {});
   const sh = env.book().getSheetByName('POSTS'), hi = sh.data.findIndex((r) => r && r[0] === PG + '_hot'); sh.data[hi][7] = 900; sh.data[hi][19] = '';
   sh.data.forEach((r, i) => { if (i && r && r[0] && r[0] !== PG + '_hot') r[7] = 100; });
@@ -617,7 +617,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const state = {};
   const env = setup(state);
   env.ctx.spCapQuyen();
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   const dry = env.call({ action: 'spDiag', key: KEY, op: 'week' });
   check('S-31a dựng báo cáo tuần (không gửi): tiêu đề, nhận định Claude, To Marketing VN · CC Nguyen Ha / Tuyen / Giang (v1.3)', dry.ok && dry.rpt.ok && /Báo cáo tuần/.test(dry.rpt.subject) && dry.rpt.dg.headline && dry.rpt.to.to.indexOf('Thuong') >= 0 && dry.rpt.to.cc.indexOf('Giang') >= 0 && (dry.rpt.to.cc.indexOf('Nguyen Ha') >= 0 || dry.rpt.to.miss.indexOf('Nguyen Ha') >= 0), JSON.stringify(dry.rpt).slice(0, 300));
   const hh = env.call({ action: 'spDiag', key: KEY, op: 'week', html: '1' }).rpt.html;
@@ -645,7 +645,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); if (u) c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
   const env = setup(state);
   env.ctx.spCapQuyen();
-  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
   env.ctx.spRun_('hourly', {});
   const us = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('RH_Users');
   us.data[3] = ['ketoan@manimedicalhanoi.com', 'Hoa', 'staff', false, true, 1, '', '', '', '', 'Back office', 'Accountant'];
@@ -664,6 +664,45 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const d1 = env.call({ action: 'spCareDel', tk: tokenFor('ketoan'), id: c1.item.id }), d2 = env.call({ action: 'spCareDel', tk: STAFF_TK, id: c1.item.id });
   const a3 = env.call({ action: 'spCust', tk: ADMIN_TK }), lan3 = a3.list.find((c) => c.cu === lan.cu);
   check('S-32e xoá: chỉ người ghi / Admin; dòng vẫn còn trong Sheet (đánh dấu Đã xoá), danh sách không còn tính', !d1.ok && d2.ok && rows(env, 'CARE').length === 1 && rows(env, 'CARE')[0][11] === 'x' && !lan3.cn, JSON.stringify([d1, d2, lan3]).slice(0, 300));
+}
+
+/* ---------------- S-33 (v1.4): công tắc Claude mặc định TẮT · phân loại theo quy tắc · tải lại lịch sử tin nhắn · br theo loại chiến dịch ---------------- */
+{
+  const PG = '713970812079942';
+  const t = (h) => new Date(Date.now() - h * 3600000).toISOString().replace('.000Z', '+0000');
+  const conv = (id, h, msgs) => ({ page: PG, obj: { id, updated_time: t(h), messages: { data: msgs.slice().reverse() } } });
+  const state = { convs: [
+    conv('t_1', 1, [{ id: 'm1', message: 'Cho em hỏi giá trâm JIZAI ạ, sđt 0912 345 678', created_time: t(2), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
+    conv('t_old', 24 * 400, [{ id: 'm2', message: 'Mua composite ở đâu ạ', created_time: t(24 * 400), from: { id: 'PSID2', name: 'Trần B' } }]),
+    conv('t_vold', 24 * 900, [{ id: 'm3', message: 'Cũ quá', created_time: t(24 * 900), from: { id: 'PSID3', name: 'Lê C' } }])
+  ], ads: [{ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: 'e1', campaign_name: '1.12.2026 - Event - Hội thảo JIZAI', spend: '100000', reach: '1000', impressions: '1500', frequency: '1.5', clicks: '20', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }] } }] };
+  state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  env.ctx.spRun_('daily', {});
+  let guard = 0; while (env.ctx.spQGet_() && guard++ < 10) env.ctx.spRun_('continue', {});
+  const R = rows(env, 'MSGS'), ids = R.map((r) => r[0]).sort().join(',');
+  check('S-33a mặc định TẮT Claude: lượt sáng không gọi Claude (không tin nhắn, không gắn nhãn bài)', !(state.claude || []).length && !state.lab, JSON.stringify([(state.claude || []).length, state.lab]));
+  check('S-33b tải lại lịch sử: cuộc trò chuyện 400 ngày trước có trong MSGS, cũ hơn 01/09/2024 thì không; đánh dấu đã xong', ids === 't_1,t_old' && JSON.parse(env.props.get('SP_MSG_BACK_' + PG)).from === '2024-09-01', ids + ' ' + env.props.get('SP_MSG_BACK_' + PG));
+  const m = env.call({ action: 'spMsgs', tk: ADMIN_TK, from: day(-500), to: day(0) }), c1 = m.list.find((c) => c.id === 't_1'), c2 = m.list.find((c) => c.id === 't_old');
+  check('S-33c chưa có phân tích Claude ⇒ phân loại theo quy tắc (rl): hỏi giá JIZAI, tìm nơi mua composite', !c1.ai && c1.rl.t === 'gia' && c1.rl.p.join() === 'NK-TRAM-MAY' && c1.rl.need === 'cao' && c2.rl.t === 'npp' && c2.rl.p.join() === 'NK-COMPOSITE', JSON.stringify([c1.rl, c2.rl]));
+  const cu = env.call({ action: 'spCust', tk: ADMIN_TK }), lan = cu.list.find((c) => c.nm === 'Nguyễn Thị Lan');
+  check('S-33d spCust: khách chưa có phân tích Claude dùng phân loại theo quy tắc (rule = 1)', lan && lan.ai && lan.ai.rule === 1 && lan.ai.t === 'gia' && lan.ph === true, JSON.stringify(lan && lan.ai));
+  const dg = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), data: JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2] } }) });
+  const ak = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Bài nào tốt nhất?', from: day(-27), to: day(0), data: JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2] } }) });
+  check('S-33e tắt ⇒ spDigest / spAsk từ chối (AI_OFF), không gọi Claude', !dg.ok && dg.code === 'AI_OFF' && !ak.ok && ak.code === 'AI_OFF' && !state.dg && !state.ask, JSON.stringify([dg, ak]));
+  const b0 = env.call({ action: 'spBoot', tk: STAFF_TK }), s1 = env.call({ action: 'spAiSet', tk: STAFF_TK, on: '1' }), s2 = env.call({ action: 'spAiSet', tk: ADMIN_TK, on: '1' });
+  const b1 = env.call({ action: 'spGen', tk: ADMIN_TK });
+  check('S-33f công tắc: nhân viên không bật được, Admin bật được; spBoot / spGen trả trạng thái', b0.ai && b0.ai.on === false && b0.ai.can === false && !s1.ok && s1.code === 'PERM' && s2.ok && s2.ai.on && b1.ai.on && b1.ai.by === 'Giang' && env.props.get('SP_AI_ON') === '1', JSON.stringify([b0.ai, s1, s2.ai]));
+  env.ctx.spRun_('hourly', {});
+  check('S-33g bật ⇒ lượt giờ gọi Claude phân tích tin nhắn', (state.claude || []).length > 0);
+  env.call({ action: 'spAiSet', tk: ADMIN_TK, on: '0' });
+  check('S-33h tắt lại ⇒ SP_AI_ON xoá', !env.props.has('SP_AI_ON'));
+  const br = (b0.br || []).find((x) => x[8] === 'Event');
+  check('S-33i spBoot br có loại chiến dịch (Event / Product / Khác)', !!br && br.length === 9, JSON.stringify((b0.br || []).slice(0, 2)));
+  const au = env.call({ action: 'spDiag', key: KEY, op: 'audit', ym: day(0).slice(0, 7) });
+  check('S-33j spDiag op=audit: cộng số liệu tháng, đếm cuộc trò chuyện theo tháng, trạng thái tải lịch sử', au.ok && au.audit.pages[PG] && au.audit.msgs_by_month_start && au.audit.msgBack[PG].done, JSON.stringify(au.audit).slice(0, 300));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);
