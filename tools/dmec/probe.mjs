@@ -10,7 +10,8 @@ const DOCS = [
   ['ptn-112403', 'https://imda.moh.gov.vn/documents/10182/12396766/PTN_HOSO_112403_1571364589851.pdf?version=1.0&fileId=12397105'],
   ['ptn-109819', 'https://vimda.moh.gov.vn/documents/10182/11510757/PTN_HOSO_109819_1566988717634.pdf?version=1.0&fileId=11529381'],
 ];
-const PAGES = [
+const PAGES = process.env.HOST ? [] : [];
+const PAGES_OLD = [
   ['vb-297129', 'https://dmec.moh.gov.vn/widget/van-ban-cong-bo?p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_vanbancongbo_WAR_trangthietbiyteportlet_hoSoId=396324&_vanbancongbo_WAR_trangthietbiyteportlet_vanBanId=297129&_vanbancongbo_WAR_trangthietbiyteportlet_doanhNghiepId=21103&_vanbancongbo_WAR_trangthietbiyteportlet_redirectVanBanURL=/widget/van-ban-cong-bo/-/vanbancongbo_WAR_trangthietbiyteportlet&_vanbancongbo_WAR_trangthietbiyteportlet_jspPage=/html/ttbyte/portlet/vanbancongbo/xemhoso_tuybien.jsp'],
   ['pl-11018', 'https://dmec.moh.gov.vn/cong-khai-phan-loai-ttbyt?p_p_id=vanbancongkhaipl_WAR_trangthietbiyteportlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&_vanbancongkhaipl_WAR_trangthietbiyteportlet_jspPage=/html/ttbyte/portlet/vanbancongkhaipl/add_congbo.jsp&_vanbancongkhaipl_WAR_trangthietbiyteportlet_congBoId=11018&_vanbancongkhaipl_WAR_trangthietbiyteportlet_view=true'],
 ];
@@ -22,8 +23,10 @@ const ctx = await b.newContext({ ignoreHTTPSErrors: true, acceptDownloads: true,
 const page = await ctx.newPage();
 page.setDefaultTimeout(45000);
 
+const HOST = process.env.HOST || 'https://imda.moh.gov.vn';
+try { await page.goto(HOST + '/', { waitUntil: 'domcontentloaded', timeout: 90000 }); await page.waitForTimeout(4000); } catch (e) { note('HOST lỗi', e.message.slice(0, 120)); }
 for (const [n, u] of DOCS) {
-  try { const r = await ctx.request.get(u, { timeout: 60000 }); const buf = await r.body(); fs.writeFileSync(`${OUT}/${n}.pdf`, buf); note('PDF', n, r.status(), buf.length); }
+  try { const r = await ctx.request.get(u, { timeout: 60000, headers: { Referer: HOST + '/' } }); const buf = await r.body(); fs.writeFileSync(`${OUT}/${n}.pdf`, buf); note('PDF', n, r.status(), buf.length); }
   catch (e) { note('PDF lỗi', n, e.message.slice(0, 160)); }
 }
 
@@ -40,13 +43,13 @@ for (const [n, u] of PAGES) {
 
 const found = new Set();
 try {
-  await page.goto('https://dmec.moh.gov.vn/', { waitUntil: 'networkidle', timeout: 90000 });
+  await page.goto(HOST + '/', { waitUntil: 'networkidle', timeout: 90000 });
   await dump('home');
   const links = await page.$$eval('a', as => as.map(a => [a.innerText.trim().replace(/\s+/g, ' '), a.href]));
-  for (const [t, h] of links) if (/tra c|cong-bo|cong-khai|so-luu|ho-so|luu-hanh|tim/i.test(t + ' ' + h) && h.startsWith('https://dmec')) found.add(h.split('#')[0]);
+  for (const [t, h] of links) if (/tra c|cong-bo|cong-khai|so-luu|ho-so|luu-hanh|tim|tra-cuu|van-ban/i.test(t + ' ' + h) && h.startsWith(HOST)) found.add(h.split('#')[0]);
   note('TRANG CHỦ', links.length, 'link, mục tra cứu:', found.size);
 } catch (e) { note('TRANG CHỦ lỗi', e.message.slice(0, 160)); }
-for (const x of ['https://dmec.moh.gov.vn/van-ban-cong-bo', 'https://dmec.moh.gov.vn/cong-khai-phan-loai-ttbyt']) found.add(x);
+
 
 let i = 0;
 for (const u of [...found].slice(0, 14)) {
