@@ -9,7 +9,7 @@ on:
       n:    { description: 'Số bệnh viện / lượt', default: '24' }
   push:
     branches: ['claude/**']
-    paths: ['tools/hosp/crawl.mjs', 'tools/hosp/ai.mjs', 'tools/hosp/bundle.mjs', 'tools/hosp/taxonomy.mjs', 'tools/hosp/hospitals.json', '.github/workflows/hosp-crawl.yml']
+    paths: ['tools/hosp/crawl.mjs', 'tools/hosp/ai.mjs', 'tools/hosp/bundle.mjs', 'tools/hosp/profile.mjs', 'tools/hosp/taxonomy.mjs', 'tools/hosp/hospitals.json', '.github/workflows/hosp-crawl.yml']
   schedule:
     - cron: '13 19 * * *'
 concurrency: { group: hosp-crawl, cancel-in-progress: false }
@@ -17,7 +17,7 @@ permissions: { contents: write }
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,12 +30,16 @@ jobs:
       - name: Cào website
         run: node tools/hosp/crawl.mjs
         env:
-          HOSP_ONLY: ${{ github.event.inputs.only || (github.event_name == 'push' && 'Ow842605269,Ow225209455,Ow703386658,Ow189067578,S2d71e89f,M_BYT') || '' }}
+          HOSP_ONLY: ${{ github.event.inputs.only || (github.event_name == 'push' && 'Ow842605269,Ow225209455,Ow703386658,S2d71e89f,On4265539889,Ow1463633171,M_NKKIM') || '' }}
           HOSP_N: ${{ github.event.inputs.n || '24' }}
           HOSP_MIN: '75'
       - name: Claude đọc bài mới
         if: ${{ github.event.inputs.mode != 'dry' }}
         run: node tools/hosp/ai.mjs
+        env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+      - name: Claude dựng hồ sơ bệnh viện (giới thiệu · cơ cấu · khoa phòng · dịch vụ)
+        if: ${{ github.event.inputs.mode != 'dry' && !cancelled() }}
+        run: node tools/hosp/profile.mjs
         env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
       - name: Gói dữ liệu ⇒ Training Hub
         if: ${{ !cancelled() }}

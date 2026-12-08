@@ -6,7 +6,8 @@ export const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, ''
 // Luồng thông tin (người dùng chốt 08/12/2026)
 export const STREAMS = {
   ky_thuat:   { vi: 'Kỹ thuật & xu hướng điều trị', re: /phau thuat|ky thuat moi|trien khai ky thuat|lan dau|thanh cong|dieu tri|can thiep|phaco|ghep|cay|tao hinh|noi soi|robot|laser|femto|smile|implant|ky thuat cao/ },
-  mua_sam:    { vi: 'Mua sắm & đấu thầu', re: /chao gia|bao gia|dau thau|moi thau|lua chon nha thau|ke hoach lua chon|ho so moi|mua sam|goi thau|yeu cau bao gia|trung thau|thanh ly tai san/ },
+  cong_nghe:  { vi: 'Công nghệ, máy & dịch vụ mới', re: /may moi|he thong moi|thiet bi moi|dua vao su dung|dau tien tai|tien phong|cong nghe|dich vu moi|goi kham|ra mat dich vu|uu dai|khuyen mai|bang gia|trang bi/ },
+  mua_sam:    { vi: 'Thông tin đấu thầu & mua sắm', re: /chao gia|bao gia|dau thau|moi thau|lua chon nha thau|ke hoach lua chon|ho so moi|mua sam|goi thau|yeu cau bao gia|trung thau|thanh ly tai san/ },
   nghien_cuu: { vi: 'Nghiên cứu khoa học', re: /nghien cuu|de tai|tap chi|bao cao khoa hoc|sinh hoat khoa hoc|cong bo|thu nghiem lam sang|ca lam sang|y van/ },
   nhan_su:    { vi: 'Nhân sự & tổ chức', re: /bo nhiem|bo nhiem lai|dieu dong|tiep nhan|nghi huu|giam doc|pho giam doc|truong khoa|truong phong|ban giam doc|tuyen dung|kien toan|thanh lap khoa|thanh lap trung tam|to chuc can bo|khen thuong|danh hieu/ },
   dao_tao:    { vi: 'Đào tạo & hội nghị', re: /dao tao|chuyen giao|tap huan|hoi nghi|hoi thao|cme|cap nhat kien thuc|chieu sinh|khoa hoc ngan han|lop hoc|chung chi hanh nghe/ },

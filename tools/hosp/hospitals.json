@@ -44,8 +44,8 @@
   {"id":"M_TAMANH","n":"Hệ thống Bệnh viện Đa khoa Tâm Anh","p":"Hà Nội","sp":"da","own":"tn","pri":2,"lat":21.0367,"lng":105.8780,"web":["https://tamanhhospital.vn"]},
   {"id":"M_HONGNGOC","n":"Bệnh viện Đa khoa Hồng Ngọc","p":"Hà Nội","sp":"da","own":"tn","pri":3,"lat":21.0410,"lng":105.8456,"web":["https://hongngochospital.vn"]},
   {"id":"M_FV","n":"Bệnh viện FV","p":"Hồ Chí Minh","sp":"da","own":"tn","pri":3,"lat":10.7330,"lng":106.7185,"web":["https://www.fvhospital.com"]},
-  {"id":"M_NKPARIS","n":"Nha khoa Paris","p":"Hà Nội","sp":"nk","own":"tn","pri":2,"lat":21.0180,"lng":105.8300,"web":["https://nhakhoaparis.vn"]},
-  {"id":"M_NKKIM","n":"Nha khoa Kim","p":"Hồ Chí Minh","sp":"nk","own":"tn","pri":2,"lat":10.7860,"lng":106.6900,"web":["https://nhakhoakim.com"]},
-  {"id":"M_NKTHUYDUC","n":"Nha khoa Thúy Đức","p":"Hà Nội","sp":"nk","own":"tn","pri":3,"lat":21.0290,"lng":105.8480,"web":["https://nhakhoathuyduc.com.vn"]}
+  {"id":"M_NKPARIS","n":"Nha khoa Paris","p":"Hà Nội","sp":"rhm","own":"tn","pri":2,"lat":21.0180,"lng":105.8300,"web":["https://nhakhoaparis.vn"]},
+  {"id":"M_NKKIM","n":"Nha khoa Kim","p":"Hồ Chí Minh","sp":"rhm","own":"tn","pri":2,"lat":10.7860,"lng":106.6900,"web":["https://nhakhoakim.com"]},
+  {"id":"M_NKTHUYDUC","n":"Nha khoa Thúy Đức","p":"Hà Nội","sp":"rhm","own":"tn","pri":3,"lat":21.0290,"lng":105.8480,"web":["https://nhakhoathuyduc.com.vn"]}
  ]
 }

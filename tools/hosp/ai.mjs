@@ -21,20 +21,24 @@ Quy tắc:
 - "keep" = false nếu là tin nội bộ không liên quan kinh doanh (đoàn thể, chúc mừng, văn nghệ, lịch trực, thư cảm ơn, tuyên truyền chung) hoặc bài tư vấn sức khoẻ phổ thông không có tín hiệu thị trường.
 - "sig" (0–3) = mức cơ hội cho MMH: 3 = mua sắm / mời báo giá vật tư liên quan sản phẩm MMH, triển khai kỹ thuật mới dùng sản phẩm MMH, mở khoa / trung tâm mới đúng chuyên khoa; 2 = xu hướng điều trị, đào tạo, hội nghị đúng chuyên khoa, thay đổi lãnh đạo khoa liên quan; 1 = liên quan gián tiếp; 0 = không.
 - "why" = 1 câu vì sao có cơ hội (để trống nếu sig = 0).
+- stream "cong_nghe" = bệnh viện / phòng khám giới thiệu, quảng bá máy móc, hệ thống, công nghệ, kỹ thuật hay DỊCH VỤ mới triển khai, gói khám, ưu đãi (bệnh viện tư, phòng khám tư thường đăng loại này). "ky_thuat" = ca bệnh, kinh nghiệm, xu hướng điều trị.
+- stream "mua_sam" = thông tin đấu thầu & mua sắm: thư mời chào giá / báo giá, kế hoạch lựa chọn nhà thầu, kết quả, thanh lý. Khi đó "han" = hạn nộp hồ sơ / báo giá dạng yyyy-mm-dd (không có thì ""), "hang" = hàng hoá / dịch vụ cần mua, ngắn gọn (≤ 200 ký tự). Bài khác: han = "", hang = "".
+- "tech" = máy, hệ thống, công nghệ, kỹ thuật, dịch vụ cụ thể được nêu tên trong bài (vd. "Máy phaco Centurion", "Phẫu thuật SMILE Pro", "Gói khám mắt trẻ em"); loai = may | ky_thuat | dich_vu. Không có thì [].
 - "people" = thay đổi nhân sự nêu trong bài (bổ nhiệm, điều động, nghỉ hưu, giải thưởng): tên (giữ học hàm học vị), chức vụ, sự kiện. Không có thì [].`;
 
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['rows'], properties: { rows: { type: 'array', items: {
-  type: 'object', additionalProperties: false, required: ['i', 'keep', 'stream', 'sp', 'proc', 'mmh', 'sum', 'sig', 'why', 'people'],
+  type: 'object', additionalProperties: false, required: ['i', 'keep', 'stream', 'sp', 'proc', 'mmh', 'sum', 'sig', 'why', 'people', 'han', 'hang', 'tech'],
   properties: {
     i: { type: 'integer' }, keep: { type: 'boolean' }, stream: { type: 'string', enum: Object.keys(STREAMS) },
     sp: { type: 'array', items: { type: 'string', enum: ['mat', 'rhm', 'nk'] } }, proc: { type: 'array', items: { type: 'string', enum: Object.keys(PROC) } },
-    mmh: { type: 'array', items: { type: 'string', enum: Object.keys(MMH) } }, sum: { type: 'string' }, sig: { type: 'integer', enum: [0, 1, 2, 3] }, why: { type: 'string' },
+    mmh: { type: 'array', items: { type: 'string', enum: Object.keys(MMH) } }, sum: { type: 'string' }, sig: { type: 'integer', enum: [0, 1, 2, 3] }, why: { type: 'string' }, han: { type: 'string' }, hang: { type: 'string' },
+    tech: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ten', 'loai'], properties: { ten: { type: 'string' }, loai: { type: 'string', enum: ['may', 'ky_thuat', 'dich_vu'] } } } },
     people: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ten', 'chuc_vu', 'su_kien'], properties: { ten: { type: 'string' }, chuc_vu: { type: 'string' }, su_kien: { type: 'string' } } } }
   } } } } };
 
 const files = fs.readdirSync(DB).filter(f => f.endsWith('.json'));
 const todo = [];
-for (const f of files) { const D = JSON.parse(fs.readFileSync(path.join(DB, f))); for (const p of Object.values(D.posts || {})) if (!p.ai && !p.noise && (!p.d || p.d >= since)) todo.push({ f, id: D.id, hn: D.n, u: p.u, t: p.t, d: p.d, lead: (p.lead || '').slice(0, 1400) }); }
+for (const f of files) { const D = JSON.parse(fs.readFileSync(path.join(DB, f))); for (const p of Object.values(D.posts || {})) if ((!p.ai || !('tech' in p.ai)) && !p.noise && (!p.d || p.d >= since)) todo.push({ f, id: D.id, hn: D.n, u: p.u, t: p.t, d: p.d, lead: (p.lead || '').slice(0, 1400) }); }
 todo.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
 const work = todo.slice(0, MAX); console.log('Bài chờ Claude:', todo.length, '· lượt này:', work.length);
 const out = {}; let inTok = 0, outTok = 0, calls = 0;
@@ -42,13 +46,13 @@ for (let k = 0; k < work.length; k += BATCH) {
   const part = work.slice(k, k + BATCH);
   const user = part.map((x, i) => `### Bài ${i}\nCơ sở: ${x.hn}\nNgày: ${x.d || 'không rõ'}\nTiêu đề: ${x.t}\nNội dung: ${x.lead}`).join('\n\n');
   try {
-    const r = await client.messages.create({ model: 'claude-haiku-5-5', max_tokens: 6000, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
+    const r = await client.messages.create({ model: 'claude-haiku-5-5', max_tokens: 9000, system: [{ type: 'text', text: SYS, cache_control: { type: 'ephemeral' } }],
       output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } }, messages: [{ role: 'user', content: user }] });
     calls++; inTok += r.usage.input_tokens + (r.usage.cache_read_input_tokens || 0) + (r.usage.cache_creation_input_tokens || 0); outTok += r.usage.output_tokens;
     if (r.stop_reason === 'refusal') { console.log('Claude từ chối 1 lô — bỏ qua'); continue; }
     const txt = r.content.filter(c => c.type === 'text').map(c => c.text).join('');
     const rows = JSON.parse(txt).rows || [];
-    for (const row of rows) { const x = part[row.i]; if (!x) continue; (out[x.f] = out[x.f] || {})[x.u] = { keep: row.keep, s: row.stream, sp: row.sp, proc: row.proc, mmh: row.mmh, sum: row.sum, sig: row.sig, why: row.why, people: row.people, at: new Date().toISOString().slice(0, 10) }; }
+    for (const row of rows) { const x = part[row.i]; if (!x) continue; (out[x.f] = out[x.f] || {})[x.u] = { keep: row.keep, s: row.stream, sp: row.sp, proc: row.proc, mmh: row.mmh, sum: row.sum, sig: row.sig, why: row.why, people: row.people, han: /^\d{4}-\d\d-\d\d$/.test(row.han) ? row.han : '', hang: row.hang, tech: row.tech, at: new Date().toISOString().slice(0, 10) }; }
   } catch (e) { console.log('Lỗi lô', k, String(e.message || e).slice(0, 200)); if (/credit|billing|quota|limit/i.test(String(e.message))) break; }
 }
 for (const [f, m] of Object.entries(out)) { const p = path.join(DB, f), D = JSON.parse(fs.readFileSync(p)); for (const [u, a] of Object.entries(m)) if (D.posts[u]) D.posts[u].ai = a; fs.writeFileSync(p, JSON.stringify(D)); }

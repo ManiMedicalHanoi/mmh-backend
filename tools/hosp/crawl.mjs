@@ -9,7 +9,7 @@ import { classify, fold } from './taxonomy.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const DB = path.join(ROOT, 'research/hosp/db'); fs.mkdirSync(DB, { recursive: true });
 const REG = JSON.parse(fs.readFileSync(new URL('./hospitals.json', import.meta.url))).list;
-const N = +(process.env.HOSP_N || 24), MINUTES = +(process.env.HOSP_MIN || 70), MAXP = +(process.env.HOSP_MAXP || 60);
+const N = +(process.env.HOSP_N || 24), MINUTES = +(process.env.HOSP_MIN || 70), MAXP = +(process.env.HOSP_MAXP || 95);
 const ONLY = String(process.env.HOSP_ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 const T0 = Date.now(), late = () => Date.now() - T0 > MINUTES * 60e3;
@@ -17,7 +17,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 
 const LIST_RE = /tin[- ]?tuc|thong[- ]?bao|hoat[- ]?dong|su[- ]?kien|nghien[- ]?cuu|khoa[- ]?hoc|dao[- ]?tao|hoi[- ]?nghi|hoi[- ]?thao|dau[- ]?thau|moi[- ]?thau|chao[- ]?gia|bao[- ]?gia|mua[- ]?sam|tuyen[- ]?dung|ky[- ]?thuat|chuyen[- ]?mon|news|category|chuyen[- ]?muc|van[- ]?ban|tin[- ]?y[- ]?te/;
+// trang hồ sơ (08/12/2026 v2): giới thiệu · lãnh đạo · cơ cấu ⇒ 'org'; trang từng khoa / phòng / trung tâm ⇒ 'unit'; dịch vụ · công nghệ · trang thiết bị ⇒ 'svc'.
+// Lưu NGUYÊN chữ trang vào D.pages (kho riêng tư) để Claude dựng hồ sơ (tools/hosp/profile.mjs). Trang đã đọc được đọc lại sau 150 ngày.
+const UNIT_T = /^(khoa|phòng|trung tâm|đơn vị|viện|bộ phận|ban|tổ)\s/i;
+const UNITLIST_RE = /don[- ]?vi|cac[- ]?khoa|chuyen[- ]?khoa|khoa[- ]?phong|phong[- ]?ban|co[- ]?cau|so[- ]?do|to[- ]?chuc/;
+const SVC_RE = /dich[- ]?vu|bang[- ]?gia|gia[- ]?dich[- ]?vu|cong[- ]?nghe|thiet[- ]?bi|ky[- ]?thuat[- ]?cao|ky[- ]?thuat[- ]?moi|goi[- ]?kham|chuyen[- ]?khoa[- ]?sau|may[- ]/;
+const PAGE_DAYS = 150;
 const ORG_RE = /gioi[- ]?thieu|ban[- ]?giam[- ]?doc|lanh[- ]?dao|so[- ]?do|co[- ]?cau|to[- ]?chuc|doi[- ]?ngu|chuyen[- ]?gia|bac[- ]?si|^khoa |\/khoa|^phong |\/phong-|trung[- ]?tam|lich[- ]?su/;
+const ATT_RE = /\.(pdf|docx?|xlsx?|rar|zip|7z)($|\?)/i;
 const DROP = /\.(jpg|jpeg|png|gif|webp|mp4|zip|rar|pdf|docx?|xlsx?)($|\?)|login|dang-nhap|dang-ky|lien-he|contact|javascript:|mailto:|tel:|facebook\.|youtube\.|zalo\.|tiktok\.|\/tag\/|\/search|tim-kiem|print|#$/i;
 const DATE_RE = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})|(20\d{2})-(\d{2})-(\d{2})/;
 const isoOf = s => { const m = String(s || '').match(DATE_RE); if (!m) return ''; const d = m[4] ? `${m[4]}-${m[5]}-${m[6]}` : `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`; return d <= today ? d : ''; };
@@ -66,10 +73,14 @@ const EVAL = () => {
   let best = null, bestN = 0;
   for (const el of document.querySelectorAll('article,main,section,div')) {
     if (el.closest('nav,header,footer,aside')) continue;
-    const ps = [...el.querySelectorAll(':scope > p, :scope > div > p, :scope > div > div > p')]; const n = ps.reduce((s, p) => s + (p.innerText || '').length, 0);
+    const ps = [...el.querySelectorAll(':scope > p, :scope > div > p, :scope > div > div > p, :scope > ul > li, :scope > div > ul > li, :scope > ol > li, :scope > table td, :scope > div > table td')]; const n = ps.reduce((s, p) => s + (p.innerText || '').length, 0);
     if (n > bestN) { bestN = n; best = el; }
   }
   const body = best ? best.innerText.replace(/\s+/g, ' ').trim() : '';
+  // chữ giữ xuống dòng (danh sách kỹ thuật, chức năng) — cho trang hồ sơ
+  const txt = best ? best.innerText.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim().slice(0, 9000) : '';
+  const att = [...(best || document.body).querySelectorAll('a[href]')].filter(a => /\.(pdf|docx?|xlsx?|rar|zip|7z)($|\?)/i.test(a.href) || /drive\.google\.com\/file|docs\.google\.com/.test(a.href))
+    .map(a => ({ t: (a.innerText || a.title || '').replace(/\s+/g, ' ').trim().slice(0, 140), u: a.href })).slice(0, 8);
   let head = '';
   if (best) { let el = best; for (let k = 0; k < 4 && el && !head; k++) { const h = el.querySelector('h1,h2'); if (h && h.innerText.trim().length > 15) head = h.innerText.trim(); el = el.parentElement; } }
   const imgs = best ? [...best.querySelectorAll('img')].map(i => abs(i.getAttribute('data-src') || i.getAttribute('src') || '')).filter(s => s && !/logo|icon|avatar|loading|blank|spacer|\.svg/i.test(s)).slice(0, 6) : [];
@@ -87,7 +98,7 @@ const EVAL = () => {
   }
   const foot = ((document.querySelector('footer') || document.body).innerText || '').replace(/[ \t]+/g, ' ').slice(0, 3000);
   return { A, title: meta('og:title') || document.title || '', head, h1: ((document.querySelector('h1') || {}).innerText || '').trim(), ogimg: abs(meta('og:image')), desc: meta('og:description') || meta('description'),
-    pub: meta('article:published_time') || ((document.querySelector('time[datetime]') || {}).getAttribute?.('datetime')) || '', body: body.slice(0, 6000), imgs, logo: lg[0] || '', icon,
+    txt, att, pub: meta('article:published_time') || ((document.querySelector('time[datetime]') || {}).getAttribute?.('datetime')) || '', body: body.slice(0, 6000), imgs, logo: lg[0] || '', icon,
     people: P.slice(0, 120), foot, len: (document.body.innerText || '').length, site: meta('og:site_name') };
 };
 
@@ -109,8 +120,11 @@ for (const { h, d: old } of pick) {
   const page = await ctx.newPage(); let n = 0;
   const visit = async u => {
     if (n >= MAXP || !allowed(u) || late()) return null; n++; await sleep(1100);
-    try { await page.goto(u, { timeout: 35000, waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1500); return await page.evaluate(EVAL); }
-    catch (e) { D.err.push(u + ' ' + String(e.message).slice(0, 70)); return null; }
+    for (let t = 0; t < 2; t++) {
+      try { await page.goto(u, { timeout: t ? 70000 : 35000, waitUntil: t ? 'commit' : 'domcontentloaded' }); await page.waitForTimeout(t ? 6000 : 1500); return await page.evaluate(EVAL); }
+      catch (e) { if (t || u !== D.site) { D.err.push(u + ' ' + String(e.message).slice(0, 70)); return null; } }
+    }
+    return null;
   };
   const home = await visit(D.site);
   if (!home) { D.err.push('không đọc được trang chủ'); await page.close(); D.last = new Date().toISOString(); fs.writeFileSync(path.join(DB, h.id + '.json'), JSON.stringify(D)); stat.push(st); continue; }
@@ -142,22 +156,38 @@ for (const { h, d: old } of pick) {
     if (fold(t).length < 18 || /^(bo y te|trang chu|tin tuc)$/.test(fold(t))) t = c.t;
     const d = isoOf(pg.pub) || isoOf(pg.body.slice(0, 500)) || c.d || '';
     const cl = classify(t, pg.body.slice(0, 900));
-    D.posts[c.h] = { u: c.h, t: t.slice(0, 240), d, img: pg.ogimg || c.img || pg.imgs[0] || '', imgs: pg.imgs.slice(0, 4), lead: pg.body.slice(0, 1800), seen: today, ...cl };
+    D.posts[c.h] = { u: c.h, t: t.slice(0, 240), d, img: pg.ogimg || c.img || pg.imgs[0] || '', imgs: pg.imgs.slice(0, 4), lead: pg.body.slice(0, 1800), att: pg.att || [], seen: today, ...cl };
     st.newPosts++;
     for (const p of pg.people) for (const m of p.t.matchAll(TITLE_RE)) addStaff(D, m, p, t, c.h, 'bài viết');
   }
   // bài chỉ có tiêu đề (vượt hạn mức lượt này) — ghi nhận tiêu đề, lượt sau đọc tiếp
-  // 4. tổ chức / đội ngũ (cào dần)
-  const orgs = [...new Map(navA.concat(home.A.filter(a => same(a.h) && a.t.length < 70)).filter(a => ORG_RE.test(fold(a.t)) || ORG_RE.test(a.h.toLowerCase())).map(a => [a.h, a])).values()]
-    .filter(a => !D.orgDone.includes(a.h) && !DROP.test(a.h))
-    .sort((a, b) => (/giam doc|lanh dao|so do|co cau|doi ngu|chuyen gia/.test(fold(b.t)) ? 1 : 0) - (/giam doc|lanh dao|so do|co cau|doi ngu|chuyen gia/.test(fold(a.t)) ? 1 : 0));
-  for (const a of orgs.slice(0, old ? 6 : 12)) {
-    const pg = await visit(a.h); D.orgDone.push(a.h); if (!pg) continue;
+  // 4. hồ sơ: giới thiệu · lãnh đạo · cơ cấu (org) ⇒ danh sách khoa phòng ⇒ từng khoa (unit) ⇒ dịch vụ · công nghệ (svc). Đọc dần, trang cũ > 150 ngày đọc lại.
+  D.pages = D.pages || {};
+  const due = u => { const x = D.pages[u]; return !x || !x.at || (Date.now() - Date.parse(x.at)) / 864e5 > PAGE_DAYS; };
+  const pool = navA.concat(home.A.filter(a => same(a.h) && a.t && a.t.length < 90)).filter(a => !DROP.test(a.h));
+  const units = new Map(); for (const d of D.prof.depts || []) units.set(d.h, d.t);
+  const addUnits = pg => { for (const a of pg.A) if (same(a.h) && !DROP.test(a.h) && a.t && a.t.length < 90 && UNIT_T.test(a.t) && !units.has(a.h)) units.set(a.h, a.t.replace(/\s+/g, ' ')); };
+  const keep = (u, k, t, pg) => { D.pages[u] = { k, t: (t || pg.head || pg.h1 || '').replace(/\s+/g, ' ').trim().slice(0, 140), h1: (pg.head || pg.h1 || '').slice(0, 140), txt: pg.txt || pg.body, imgs: pg.imgs.slice(0, 6),
+    ppl: pg.people.slice(0, 60).map(p => ({ t: p.t, img: p.img, ctx: p.ctx.slice(0, 200) })), at: new Date().toISOString() }; };
+  const ORGP = /gioi thieu|ban giam doc|lanh dao|so do|co cau|to chuc|chuc nang|nhiem vu|lich su|doi ngu|chuyen gia/;
+  const orgs = [...new Map(pool.filter(a => !UNIT_T.test(a.t) && (ORGP.test(fold(a.t)) || ORG_RE.test(a.h.toLowerCase()))).map(a => [a.h, a])).values()]
+    .sort((a, b) => (/giam doc|lanh dao|so do|co cau/.test(fold(b.t)) ? 1 : 0) - (/giam doc|lanh dao|so do|co cau/.test(fold(a.t)) ? 1 : 0)).filter(a => due(a.h)).slice(0, old ? 6 : 10);
+  const lists2 = [...new Map(pool.filter(a => UNITLIST_RE.test(fold(a.t)) || UNITLIST_RE.test(a.h.toLowerCase())).map(a => [a.h, a])).values()].filter(a => !orgs.includes(a)).slice(0, 4);
+  for (const a of orgs) {
+    const pg = await visit(a.h); if (!pg) continue; keep(a.h, 'org', a.t, pg); addUnits(pg);
     const dept = (pg.head || pg.h1 || a.t).replace(/\s+/g, ' ').trim().slice(0, 120);
     for (const p of pg.people) for (const m of p.t.matchAll(TITLE_RE)) addStaff(D, m, p, dept, a.h, 'trang tổ chức');
     if (/so do|co cau/.test(fold(a.t)) && pg.imgs.length) D.prof.orgChart = pg.imgs[0];
     if (/gioi thieu|lich su/.test(fold(a.t)) && pg.body.length > 300 && !D.prof.about) D.prof.about = pg.body.slice(0, 2500);
   }
+  for (const a of lists2) { if (D.pages[a.h] && !due(a.h)) continue; const pg = await visit(a.h); if (pg) { addUnits(pg); keep(a.h, 'org', a.t, pg); } }
+  D.prof.units = [...units].map(([h, t]) => ({ t, h })).slice(0, 160);
+  for (const [u, t] of [...units].filter(([u]) => due(u)).slice(0, old ? 14 : 24)) {
+    const pg = await visit(u); if (!pg) continue; keep(u, 'unit', t, pg);
+    for (const p of pg.people) for (const m of p.t.matchAll(TITLE_RE)) addStaff(D, m, p, t, u, 'trang tổ chức');
+  }
+  const svcs = [...new Map(pool.filter(a => (SVC_RE.test(fold(a.t)) || SVC_RE.test(a.h.toLowerCase())) && !units.has(a.h) && !D.posts[a.h]).map(a => [a.h, a])).values()].filter(a => due(a.h)).slice(0, old ? 4 : 8);
+  for (const a of svcs) { const pg = await visit(a.h); if (pg) keep(a.h, 'svc', a.t, pg); }
   await page.close();
   st.pages = n; st.staff = D.staff.length; D.ok = 1; D.last = new Date().toISOString();
   fs.writeFileSync(path.join(DB, h.id + '.json'), JSON.stringify(D));
