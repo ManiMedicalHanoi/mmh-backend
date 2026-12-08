@@ -1351,4 +1351,12 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   cấp mã 6 số; phiên mã (`sc` thay `tk` / `pin`, sai ≥ 40 lần / 10 phút ⇒ khoá tạm): `sfBoot` chỉ trả việc + đơn rút gọn (bỏ tiền, chứng từ) + hồ sơ + thông báo của chính người đó (`sfkBoot_`), `sfSave` chỉ nhận việc của họ (không đổi người / đơn)
   và giờ làm / dừng nhận việc của chính họ (`sfkCheck_` ⇒ `DENY`); việc xong ⇒ máy chủ tự báo khâu xong / đến lượt / chờ tiền (`sfkStageEv_`). Mọi việc xong / báo sự cố ⇒ 1 dòng tab **NHẬT KÝ VIỆC KHO** (`sfkLog_`; `links.log`).
   Giờ làm nhân viên gửi `avail.st = wait` ⇒ Đàm Hà xác nhận (`ok`); `sfTick_` nhắc Đàm Hà khi chờ > 30 phút làm việc (`hrw|`). `sfReset` cấp mã cho nhân viên mẫu.
-
+- **08/12/2026 — StockFlow ghi sang 2 FILE SHEET THẬT (training `RH_StockFlowSheet.gs`, RH_StockFlow v1.5, HUB v3.69, người dùng yêu cầu)**: đơn có cờ `o.sheet = 1` (app: tạo bằng email công ty, tích "Ghi vào file Sheet thật"; dữ liệu mẫu / mã thử không ghi)
+  ⇒ file Đàm Hà (`SFS.HA_ID` = order-ha, Script Property `SF_HA_ID`): **1.Detail PO** (mã × thùng: E đơn · F giờ xin ngày giao · G ngày giao 17:00 · I mã · J SL · K thùng · V giờ Đàm Hà xác nhận · W giờ xong kiểm) +
+  **3. Detail Action by PIC** (thùng × nhóm × công đoạn: B–G như tab ref detail action · I ngày làm · J PIC (cặp kiểm "A,B") · P giờ làm thực tế · R tỉ lệ xong) — CHỈ khi Đàm Hà đã xác nhận ngày giao;
+  file Đàm Việt (`SFS.VIET_ID` = order-viet, `SF_VIET_ID`) ▸ **ORDER TRACKING LIST** (C FY · D Quý · E Tháng · F Segment · G Country · H Distributor · I Order Number · Q link app · R giờ nhận PO · S giờ gửi PI · T On time / Late · Y / Z / AA thanh toán).
+  Luật: cột tìm theo TÊN tiêu đề (thiếu ⇒ không ghi sheet đó); ô có công thức không ghi; ô có chữ khác lần app ghi trước (người dùng sửa tay) ⇒ GIỮ, báo `kept`; dòng mới chép định dạng + ô chọn + công thức từng dòng của dòng trên
+  (không chép ARRAYFORMULA dòng đầu); không xoá dòng (mã bỏ khỏi đơn ⇒ xoá ô app đã ghi). Trạng thái: tab ẩn SHEET SYNC (chữ ký + giá trị đã ghi từng ô) — đơn không đổi ⇒ không mở 2 file.
+  Chạy: `sfsSoon_` sau lệnh lưu (trigger 1 lần ~20 giây) + `sfsTick_` trong hwWarm (6–22h). Tắt: Script Property `SF_SHEET_ON = 0`.
+  Action `sfSheet` (phiên email công ty): `op=view&oid` (dòng của đơn trên 2 file + link) · `op=run[&oid]` (Admin / Sales support / Đàm Hà / Kế toán) · `op=status` / `op=dry&oid` / `op=on|off` (key = 8 ký tự cuối Script ID hoặc Admin).
+  Kiểm tra quyền mở 2 file: workflow Kiểm tra ▸ ping `training?action=sfSheet&op=status&key=XIk_fdQ-&full=1`. Thử: harness Node giả lập 2 file (scratchpad, không có trong repo).
