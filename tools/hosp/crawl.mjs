@@ -142,11 +142,14 @@ for (const { h, d: old } of pick) {
   D.err = []; const st = { id: h.id, n: h.n, pages: 0, newPosts: 0, staff: 0 };
   // 1. địa chỉ website chạy được
   let home0 = null;
-  for (const u of (D.site ? [D.site] : []).concat(h.web || [])) { const r = await raw(u); D.tried = [u + ' ' + (r.st || r.err)].concat(D.tried || []).slice(0, 8); if (r.ok && r.txt.length > 1500) { D.site = new URL(r.url).origin; home0 = r; break; } }
+  // 09/12/2026: địa chỉ đã biết là SAI cơ sở (h.bad, vd. website cá nhân trùng tên) ⇒ bỏ, kể cả địa chỉ đã lưu
+  const badHost = u => { try { const x = new URL(u).hostname.replace(/^www\./, ''); return (h.bad || []).some(b => x === b || x.endsWith('.' + b)); } catch { return false; } };
+  if (D.site && badHost(D.site)) { D.site = ''; D.posts = {}; D.staff = []; D.pages = {}; D.prof = {}; delete D.profAi; }
+  for (const u of (D.site ? [D.site] : []).concat(h.web || []).filter(u => !badHost(u))) { const r = await raw(u); D.tried = [u + ' ' + (r.st || r.err)].concat(D.tried || []).slice(0, 8); if (r.ok && r.txt.length > 1500) { D.site = new URL(r.url).origin; home0 = r; break; } }
   // v1.1: chưa có / sai địa chỉ ⇒ tự tìm website qua công cụ tìm kiếm (≤ 1 lần / 14 ngày / cơ sở), lưu lại địa chỉ chạy được
   if (!home0 && (!D.findAt || (Date.now() - Date.parse(D.findAt)) / 864e5 > 14)) {
     D.findAt = new Date().toISOString(); const cands = await findSite(h); D.found = cands.slice(0, 5);
-    for (const u of cands.slice(0, 4)) { const r = await raw(u); D.tried = [u + ' (tìm) ' + (r.st || r.err)].concat(D.tried || []).slice(0, 8); if (r.ok && r.txt.length > 1500 && nameOk(h, r.txt)) { D.site = new URL(r.url).origin; home0 = r; break; } }
+    for (const u of cands.filter(u => !badHost(u)).slice(0, 4)) { const r = await raw(u); D.tried = [u + ' (tìm) ' + (r.st || r.err)].concat(D.tried || []).slice(0, 8); if (r.ok && r.txt.length > 1500 && nameOk(h, r.txt)) { D.site = new URL(r.url).origin; home0 = r; break; } }
   }
   if (!D.site || !home0) { D.err.push(((h.web || []).length ? 'không vào được website (thử ' + (h.web || []).join(', ') + ')' : 'chưa tìm được website') + (D.found && D.found.length ? ' · kết quả tìm: ' + D.found.slice(0, 2).join(', ') : '')); D.last = new Date().toISOString(); D.ok = 0; fs.writeFileSync(path.join(DB, h.id + '.json'), JSON.stringify(D)); st.err = D.err[0]; stat.push(st); continue; }
   // robots.txt
