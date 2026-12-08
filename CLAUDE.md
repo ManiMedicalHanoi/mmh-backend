@@ -1347,4 +1347,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   **RH_StockFlow v1.3 / app v2.2 (08/12/2026, người dùng: lịch sử hoàn thành + sự cố, thông báo ra ngoài màn hình, chuông trước hạn)**: `sfHist {oid}` (nhật ký 1 đơn) / `{n, k}` (toàn bộ, đọc EVENTS từ cuối; giữ 20.000 dòng).
   `sfPushJobs` trả `act` (`more` = nút "Xin thêm 15 phút" trên thông báo) + link `#t=<việc>` cho nhân viên kho; `sfTick_` thêm `start|` (đến giờ bắt đầu dự kiến ±5 phút) và `soon|` (việc đang làm còn ≤ 10 phút, kèm nút xin thêm giờ).
   `tools/push/sf-push.mjs` chuyển `act`. Widget màn hình chính KHÔNG làm được với web app (PWA) — dùng thông báo đẩy màn hình khoá + số trên biểu tượng (`setAppBadge`).
+  **RH_StockFlow v1.4 + `RH_StockFlowKho.gs` / app v2.5 (08/12/2026, người dùng: quỹ thời gian kho, mã đăng nhập kho, nhật ký việc)**: tab ẩn **MÃ KHO** — `sfCode {op: list|new|off, name, type: full|part|help, reset}` (Đàm Hà / quản lý, hoặc mã thử vai ql)
+  cấp mã 6 số; phiên mã (`sc` thay `tk` / `pin`, sai ≥ 40 lần / 10 phút ⇒ khoá tạm): `sfBoot` chỉ trả việc + đơn rút gọn (bỏ tiền, chứng từ) + hồ sơ + thông báo của chính người đó (`sfkBoot_`), `sfSave` chỉ nhận việc của họ (không đổi người / đơn)
+  và giờ làm / dừng nhận việc của chính họ (`sfkCheck_` ⇒ `DENY`); việc xong ⇒ máy chủ tự báo khâu xong / đến lượt / chờ tiền (`sfkStageEv_`). Mọi việc xong / báo sự cố ⇒ 1 dòng tab **NHẬT KÝ VIỆC KHO** (`sfkLog_`; `links.log`).
+  Giờ làm nhân viên gửi `avail.st = wait` ⇒ Đàm Hà xác nhận (`ok`); `sfTick_` nhắc Đàm Hà khi chờ > 30 phút làm việc (`hrw|`). `sfReset` cấp mã cho nhân viên mẫu.
 

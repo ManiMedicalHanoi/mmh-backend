@@ -41,6 +41,8 @@
  *    sự cố chờ NPP 60 phút (Đàm Việt). Thời gian tính theo giờ làm việc, việc chuyển sang ngày mới tính lại từ 8:15.
  *  v1.3 (08/12/2026): EVENTS giữ 20.000 dòng (lịch sử đơn + sự cố); sfHist {oid | n, k} đọc lịch sử. Nhắc trước hạn cho nhân viên: sắp đến giờ
  *    bắt đầu (≤ 5 phút), còn ≤ 10 phút theo định mức (thông báo có nút "Xin thêm 15 phút" — act 'more'). Thông báo của việc mở thẳng việc (#t=).
+ *  v1.4 (08/12/2026): mã đăng nhập kho (sc) + nhật ký việc kho — RH_StockFlowKho.gs. Giờ làm nhân viên gửi ⇒ Đàm Hà xác nhận (avail.st wait | ok),
+ *    nhắc Đàm Hà khi giờ làm chờ xác nhận quá 30 phút làm việc.
  * ============================================================================
  */
 var SF = {
@@ -111,6 +113,7 @@ function sfPeopleMap_() {
 }
 /** Danh tính của lượt gọi: tk ⇒ người thật (vai theo tab THAM GIA; Admin đổi vai được), không tk ⇒ mã thử (một người nhiều vai) */
 function sfAuth_(p) {
+  if (hubNorm(p.sc)) return sfkAuth_(p);   // v1.4: nhân viên kho / người hỗ trợ vào bằng mã số (RH_StockFlowKho.gs)
   if (hubNorm(p.tk)) {
     var c = rhCheck(p.tk); if (c.err) return { err: c.err, code: 'AUTH' };
     var u = c.u, a = sfPeopleMap_()[u.pic] || null, role = a ? a.role : '', who = a ? (role === 'nv' ? (a.staff || u.pic) : u.pic) : u.pic;
@@ -159,12 +162,13 @@ function sfEvents_(n) {
 }
 function sfLinks_() {
   var P = PropertiesService.getScriptProperties();
-  return { book: 'https://docs.google.com/spreadsheets/d/' + (P.getProperty('SF_BOOK') || '') + '/edit', folder: 'https://drive.google.com/drive/folders/' + (P.getProperty('SF_ROOT') || '') };
+  return { book: 'https://docs.google.com/spreadsheets/d/' + (P.getProperty('SF_BOOK') || '') + '/edit', folder: 'https://drive.google.com/drive/folders/' + (P.getProperty('SF_ROOT') || ''), log: sfkLogLink_() };
 }
 function apiSfBoot(p) {
   sfBook_();
   var v = sfVer_();
   if (hubNorm(p.since) && +p.since === v) return { ok: true, same: true, ver: v };
+  if (hubNorm(p.sc)) { var KA = sfAuth_(p); if (KA.err) return { ok: false, code: KA.code, error: KA.err }; return sfkBoot_(KA, v); }   // v1.4: phiên mã — chỉ việc của mình
   var sc = CacheService.getScriptCache(), hit = sc.get('sf:boot');
   if (hit) { var h = sfJ_(hit, null); if (h && h.ver === v) return h; }
   var out = { ok: true, ver: v, orders: sfRows_('ORDERS').rows.map(function (x) { return x.o; }), tasks: sfRows_('TASKS').rows.map(function (x) { return x.o; }),
@@ -206,6 +210,8 @@ function apiSfSave(p) {
       if (cur && it.base != null && it.base !== '' && +it.base !== cur.o._ver) stale.push({ k: it.k, obj: cur.o });
     });
     if (stale.length) return { ok: false, code: 'STALE', error: 'Dữ liệu vừa được người khác cập nhật.', items: stale, ver: sfVer_() };
+    if (A.code) { for (var j = 0; j < items.length; j++) { var bad = sfkCheck_(A, items[j]); if (bad) return { ok: false, code: 'DENY', error: bad }; } }
+    var prev = {}; items.forEach(function (it) { if (it.k === 't' && it._cur) prev[String(it.obj.id)] = it._cur.o; });
     var saved = [];
     items.forEach(function (it) {
       var tab = SF.TABS[it.k], sh = D[tab].sh, cur = it._cur, o = it.obj;
@@ -217,7 +223,9 @@ function apiSfSave(p) {
       else { sh.appendRow([String(o.id), js, ver, new Date()]); D[tab] = sfRows_(tab); }
       o._ver = ver; saved.push({ k: it.k, obj: o });
     });
-    var seqs = evs.slice(0, 6).map(function (e) { return { seq: sfAddEvent_(sfJ_(JSON.stringify(e), {}), who, role), e: e }; });
+    if (A.code) { try { evs = evs.slice(0, 6).concat(sfkStageEv_(saved, prev)); } catch (e) {} }   // v1.4: máy nhân viên (phiên mã) không thấy cả đơn ⇒ máy chủ báo khâu xong / đến lượt
+    var seqs = evs.slice(0, 10).map(function (e) { return { seq: sfAddEvent_(sfJ_(JSON.stringify(e), {}), who, role), e: e }; });
+    try { sfkLog_(saved, prev, who); } catch (e) {}   // v1.4: nhật ký việc kho (hoàn thành / báo sự cố)
     return { ok: true, ver: sfBump_(), items: saved, seqs: seqs };
   });
   if (out.ok) {
@@ -276,6 +284,11 @@ function apiSfUpload(p) {
 }
 /** Kiểm mã thử (màn đăng nhập) + email nhận thư thử có thuộc miền công ty không */
 function apiSfLogin(p) {
+  if (hubNorm(p.sc)) {   // v1.4: mã đăng nhập kho
+    var k = sfAuth_(p); if (k.err) return { ok: false, code: k.code, error: k.err };
+    sfkTouch_(k);
+    return { ok: true, me: { who: k.who, role: 'nv', type: k.type, code: 1 } };
+  }
   if (hubNorm(p.tk)) {
     var a = sfAuth_(p); if (a.err) return { ok: false, code: a.code, error: a.err };
     return { ok: true, me: { pic: a.pic, who: a.who, role: a.role, admin: a.admin, dept: a.dept }, links: sfLinks_() };
@@ -297,6 +310,7 @@ function apiSfReset(p) {
       if (rows.length) sh.getRange(2, 1, rows.length, 4).setValues(rows);
       n += rows.length;
     });
+    try { sfkSeedCodes_(L.STAFF, who); } catch (e) {}   // v1.4: nhân viên mẫu có sẵn mã đăng nhập
     var es = sfSh_('EVENTS'), el = es.getLastRow(); if (el >= 2) es.deleteRows(2, el - 1);
     sfAddEvent_({ k: 'reset', t: 'Đã tạo lại dữ liệu mẫu', b: who + ' tạo lại dữ liệu thử.', to: [] }, who, hubNorm(p.role));
     PropertiesService.getScriptProperties().setProperty('SF_PUSH_SEQ', '1');
@@ -310,7 +324,7 @@ function apiSfPush(p) {
   var sub = sfJ_(p.sub, null), ep = sub && String(sub.endpoint || '');
   if (!/^https:\/\//.test(ep) || ep.length > 900) return { ok: false, error: 'Đăng ký thông báo không hợp lệ.' };
   var on = hubNorm(p.op) !== 'off', who = hubNorm(p.who).slice(0, 40), role = hubNorm(p.role).slice(0, 20);
-  if (hubNorm(p.tk)) { var A = sfAuth_(p); if (!A.err) { who = A.who; role = A.role; } }
+  if (hubNorm(p.tk) || hubNorm(p.sc)) { var A = sfAuth_(p); if (!A.err) { who = A.who; role = A.role; } }
   hubWithLock(function () {
     var sh = sfSh_('PUSH'), last = sh.getLastRow(), row = 0;
     if (last >= 2) { var V = sh.getRange(2, 1, last - 1, 1).getValues(); for (var i = 0; i < V.length; i++) if (String(V[i][0]) === ep) { row = i + 2; break; } }
@@ -555,10 +569,17 @@ function sfTick_(dry) {
   });
   // 8) v1.2: nhắc xác nhận giờ làm hôm nay (7:45 nhân viên · 8:30 Đàm Hà)
   if (hm >= 7 * 60 + 45) {
-    var unc = staff.filter(function (s) { return !(s.avail && s.avail[today] && s.avail[today].conf); });
+    var unc = staff.filter(function (s) { var a = s.avail && s.avail[today]; return s.type !== 'help' && !(a && (a.conf || a.req)); });
     unc.forEach(function (s) { add('hrs|' + s.id + '|' + today, { k: 'remind', t: 'Xác nhận giờ làm hôm nay', b: 'Chọn giờ bắt đầu – kết thúc để Đàm Hà phân việc đúng thời gian trống của bạn.', to: [s.name], lv: 2, st: 'Giờ làm' }); });
     if (hm >= 8 * 60 + 30 && unc.length) add('hrsq|' + today, { k: 'remind', t: unc.length + ' người chưa xác nhận giờ làm hôm nay', b: unc.map(function (s) { return s.name; }).join(', ') + '. Lịch phân việc đang dùng giờ mặc định.', to: ['ql'], lv: 1, st: 'Giờ làm' });
   }
+  // 9) v1.4: giờ làm / báo nghỉ nhân viên gửi mà Đàm Hà chưa xác nhận (30 phút làm việc) — nhắc 1 lần / người / ngày khai
+  staff.forEach(function (s) {
+    Object.keys(s.avail || {}).forEach(function (d) { var a = s.avail[d];
+      if (d < today || !a || a.st !== 'wait' || !a.req) return;
+      if (sfWorkMins_(+a.req, now) >= 30) add('hrw|' + s.id + '|' + d + '|' + a.req, { k: 'remind', t: 'Chờ bạn xác nhận giờ làm · ' + s.name, b: s.name + ' gửi ' + (a.leave ? 'báo nghỉ' : 'giờ làm') + ' ngày ' + d.slice(8) + '/' + d.slice(5, 7) + '. Mở Quỹ giờ để xác nhận.', to: ['ql'], lv: 1, st: 'Giờ làm' });
+    });
+  });
   // 6) Tổng hợp cuối ngày cho Giám đốc / Trưởng phòng (17:15)
   if (hm >= 17 * 60 + 15 && !rem['dig|' + today]) {
     var open = 0, late = 0, dToday = 0;
@@ -583,17 +604,19 @@ function apiSfTick(p) {
 function apiSfHist(p) {
   if (!sfAuth_(p)) return { ok: false, code: 'AUTH', error: 'Cần đăng nhập.' };
   var sh = sfSh_('EVENTS'), last = sh.getLastRow(); if (last < 2) return { ok: true, events: [] };
+  var A = sfAuth_(p);
   var oid = hubNorm(p.oid), ks = hubNorm(p.k) ? hubNorm(p.k).split(',') : null, n = Math.min(600, +p.n || 300), out = [];
   var V = sh.getRange(2, 1, last - 1, 3).getValues();
   for (var i = V.length - 1; i >= 0 && out.length < (oid ? 2000 : n); i--) {
     var e = sfJ_(String(V[i][2]), null); if (!e) continue;
     if (oid && e.oid !== oid) continue;
     if (ks && ks.indexOf(e.k) < 0) continue;
+    if (A.code && e.by !== A.who && (e.to || []).indexOf(A.who) < 0) continue;   // phiên mã: chỉ việc của mình
     e.seq = +V[i][0]; out.push(e);
   }
   return { ok: true, events: out };
 }
-var SF_ROUTES = { sfHist: apiSfHist, sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
+var SF_ROUTES = { sfCode: function (p) { return apiSfCode(p); }, sfHist: apiSfHist, sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
 function sfRoute_(action, p) {
   var fn = SF_ROUTES[action]; if (!fn) return { ok: false, error: 'Không tìm thấy chức năng: ' + action };
   try { return fn(p); } catch (e) { return { ok: false, error: String(e && e.message || e).slice(0, 200) }; }
