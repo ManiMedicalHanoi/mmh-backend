@@ -9,19 +9,28 @@ for (const f of fs.readdirSync(DB).filter(f => f.endsWith('.json'))) {
   let posts = Object.values(D.posts || {}).filter(p => !(p.ai && p.ai.keep === false) && !p.noise && (!p.d || p.d >= since));
   posts.sort((a, b) => (b.d || '').localeCompare(a.d || '')); posts = posts.slice(0, 90);
   B.hosp.push({ id: D.id, n: D.n, p: D.p, sp: D.sp, own: D.own, pri: D.pri, lat: D.lat, lng: D.lng, fol: D.fol || [], site: D.site || '', ok: D.ok || 0,
-    logo: P.logo || '', icon: P.icon || '', hero: P.hero || '', desc: P.desc || '', about: (P.about || '').slice(0, 1600), addr: P.addr || '', phone: P.phone || '', email: P.email || '',
-    depts: (P.units || P.depts || []).map(x => [x.t, x.h]), orgChart: P.orgChart || '', prof: profOf(D), last: D.last || '', err: (D.err || []).slice(0, 2), nAll: Object.keys(D.posts || {}).length });
+    logo: P.logo || '', icon: P.icon || '', hero: /\/$/.test(P.hero || '') ? '' : (P.hero || ''), desc: P.desc || '', about: (P.about || '').slice(0, 1600), addr: P.addr || '', phone: P.phone || '', email: P.email || '',
+    depts: (P.units || P.depts || []).map(x => [x.t, x.h]), orgChart: P.orgChart || '', prof: profOf(D), gal: galOf(D), last: D.last || '', err: (D.err || []).slice(0, 2), nAll: Object.keys(D.posts || {}).length });
   for (const p of posts) { const a = p.ai || {};
     B.posts.push([D.id, p.d || '', p.t, p.u, p.img || '', a.s || (p.s || [])[0] || '', a.sp || p.sp || [], a.proc || p.proc || [], a.mmh || p.mmh || [], a.sum || '', a.sig ?? -1, a.why || '', a.s ? 1 : 0, (p.lead || '').slice(0, 280), (p.att || []).slice(0, 6).map(x => [x.t, x.u]), a.han || '', a.hang || '', (a.tech || []).map(x => [x.ten, x.loai])]);
     for (const x of a.people || []) B.people.push([D.id, p.d || '', x.ten, x.chuc_vu, x.su_kien, p.u]); }
   for (const s of D.staff || []) B.staff.push([D.id, s.hv, s.ten, s.role || '', s.dept || '', s.img || '']);
 }
+// bộ ảnh bệnh viện: ảnh lớn trang chủ + trang giới thiệu / cơ cấu / từng khoa / dịch vụ (ảnh nằm trên website bệnh viện, app hiện trực tiếp)
+function galOf(D) {
+  const seen = new Set(), out = [], add = (u, a, src) => { if (!u || seen.has(u) || /\/$/.test(u)) return; seen.add(u); out.push([u, a || '', src || '']); };
+  for (const x of (D.prof || {}).gallery || []) add(x.u, x.a, 'Trang chủ');
+  for (const [, pg] of Object.entries(D.pages || {})) for (const x of pg.big || []) add(x.u, x.a, pg.t);
+  for (const [, pg] of Object.entries(D.pages || {})) if (pg.k !== 'unit') for (const u of pg.imgs || []) add(u, '', pg.t);
+  return out.slice(0, 24);
+}
+function unitImg(D, url) { const pg = (D.pages || {})[url]; if (!pg) return ''; return ((pg.big || [])[0] || {}).u || (pg.imgs || [])[0] || ''; }
 function profOf(D) {
   const A = D.profAi; if (!A) return null;
   const img = {}; for (const s of D.staff || []) if (s.img) img[fold(s.ten)] = s.img;
   const pi = x => Object.assign({}, x, { img: img[fold(x.ten)] || '' });
   return { at: A.at, tq: A.tong_quan, nam: A.nam_thanh_lap, hang: A.hang, qm: A.quy_mo, ck: A.chuyen_khoa, ld: A.lanh_dao.map(pi),
-    khoi: A.khoi.map(k => ({ ten: k.ten, dv: k.don_vi.map(u => ({ ten: u.ten, loai: u.loai, url: u.url, ld: u.lanh_dao.map(pi), cn: u.chuc_nang, kt: u.ky_thuat, tb: u.thiet_bi, proc: u.proc })) })),
+    khoi: A.khoi.map(k => ({ ten: k.ten, dv: k.don_vi.map(u => ({ ten: u.ten, loai: u.loai, url: u.url, img: unitImg(D, u.url), ld: u.lanh_dao.map(pi), cn: u.chuc_nang, kt: u.ky_thuat, tb: u.thiet_bi, proc: u.proc })) })),
     dv: A.dich_vu, cng: A.cong_nghe, n: A.n };
 }
 const json = JSON.stringify(B); fs.writeFileSync(path.join(ROOT, 'research/hosp/bundle.json'), json);

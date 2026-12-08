@@ -455,3 +455,18 @@ svg.mm-moving .mlab{visibility:hidden}
 }
 @media (max-width:760px){ .ghin{align-items:flex-start} .ghin>div:nth-child(2){min-width:0;flex:1 1 200px} }
 .han{white-space:nowrap}.msd .han{font-size:10px;padding:2px 6px}
+/* v1.2 · hình ảnh bệnh viện */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gi{position:relative;aspect-ratio:4/3;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--land) center/cover no-repeat;padding:0}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gi:hover img{transform:scale(1.04)}
+.gal .gi:first-child{grid-column:span 2;grid-row:span 2}
+.uimg{width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin:10px 0 0}
+.lb{background:rgba(8,16,26,.9)}
+.lbx{position:relative;max-width:min(1100px,94vw);width:100%}
+.lbx img{width:100%;max-height:80vh;object-fit:contain;border-radius:10px;background:#000}
+.lbc{display:flex;justify-content:space-between;gap:12px;color:#E4E9EF;font-size:13px;padding:8px 2px}
+.lbp,.lbn{position:absolute;top:40%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:26px;line-height:1;cursor:pointer;color:var(--navy)}
+.lbp{left:8px}.lbn{right:8px}
+.lbx .x{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer}
+@media (max-width:760px){ .gal{grid-template-columns:repeat(3,1fr);gap:5px} .gal .gi:first-child{grid-column:span 3;grid-row:auto;aspect-ratio:16/9} }

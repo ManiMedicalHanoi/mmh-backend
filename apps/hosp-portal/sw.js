@@ -1,6 +1,6 @@
 /* Bản đồ bệnh viện — service worker. Tệp có ?v= lấy bản đã lưu (đổi tệp ⇒ tăng ?v= trong index.html); trang chính lấy mạng trước.
    Không lưu Apps Script / ảnh website bệnh viện. Gỡ khẩn cấp: thay nội dung tệp bằng self.registration.unregister(). */
-var V = "hs-1.1";
+var V = "hs-1.2";
 self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(V).then(function (c) { return c.addAll(["./", "app.css?v=1.0", "app.js?v=1.0", "mmh-motion.css?v=1.0", "mmh-motion.js?v=1.0", "geo-vn.js?v=1.0", "csyt-vn.js?v=1.0", "icons/icon-192.png"]).catch(function () {}); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

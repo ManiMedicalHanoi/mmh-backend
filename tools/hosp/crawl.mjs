@@ -31,6 +31,7 @@ const isoOf = s => { const m = String(s || '').match(DATE_RE); if (!m) return ''
 // học hàm học vị + tên người (tiếng Việt viết hoa chữ đầu, hoặc toàn chữ hoa)
 const TITLE_RE = /((?:GS\.?\s*TS|PGS\.?\s*TS|TS\.?\s*BS|ThS\.?\s*BS|BS\.?\s*CK\s*II|BS\.?\s*CK\s*I|BSCKII|BSCKI|BSNT|TTƯT|TTND|ThS|TS|BS|ĐD|CN|KTV|DS)\.?(?:[\s.]*(?:BS|BSCKII|BSCKI|CKII|CKI|ThS|TS|PGS|GS|BSNT))*[\s.]+)((?:\p{Lu}[\p{Ll}]*\s?){2,5}|(?:\p{Lu}{2,}\s?){2,5})(?=[^\p{L}]|\s\p{Ll}|$)/gu;
 const ROLE_RE = /(Phó Giám đốc|Giám đốc|Phó Trưởng khoa|Trưởng khoa|Phó Trưởng phòng|Trưởng phòng|Điều dưỡng trưởng|Kỹ thuật viên trưởng|Phó Viện trưởng|Viện trưởng|Phó Chủ tịch|Chủ tịch|Bí thư|Phó Trưởng trung tâm|Trưởng trung tâm|Phụ trách khoa|Phụ trách)/i;
+const imgOk = u => !!u && /^https?:\/\//.test(u) && (/\.(jpe?g|png|webp|avif)(\?|$)/i.test(u) || /\/(image|img|upload|media|photo|anh)/i.test(u)) && !/\/$/.test(u);
 const cleanName = s => s.replace(/\s+/g, ' ').trim().split(' ').map(w => w.length > 1 && w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w).join(' ');
 
 async function raw(u) {
@@ -96,9 +97,13 @@ const EVAL = () => {
     const ctx = (card && card.innerText || '').replace(/\s+/g, ' ').slice(0, 300);
     P.push({ t, img: /logo|icon|banner/i.test(img) ? '' : img, ctx });
   }
+  // ảnh lớn trên trang (băng chuyền trang chủ, ảnh cơ sở vật chất, ảnh khoa) — bỏ logo / biểu tượng / quảng cáo nhỏ
+  const big = [...document.querySelectorAll('img')].filter(i => !i.closest('header,footer,nav') && (i.naturalWidth >= 560 && i.naturalHeight >= 280 || (i.width >= 560 && i.height >= 280)))
+    .map(i => ({ u: abs(i.currentSrc || i.getAttribute('data-src') || i.getAttribute('src') || ''), a: (i.alt || i.title || '').replace(/\s+/g, ' ').trim().slice(0, 120), w: i.naturalWidth || i.width }))
+    .filter(x => x.u && /^https?:/.test(x.u) && !/logo|icon|avatar|banner-?ads|qrcode|qr-code|\.svg|\.gif/i.test(x.u)).slice(0, 14);
   const foot = ((document.querySelector('footer') || document.body).innerText || '').replace(/[ \t]+/g, ' ').slice(0, 3000);
   return { A, title: meta('og:title') || document.title || '', head, h1: ((document.querySelector('h1') || {}).innerText || '').trim(), ogimg: abs(meta('og:image')), desc: meta('og:description') || meta('description'),
-    txt, att, pub: meta('article:published_time') || ((document.querySelector('time[datetime]') || {}).getAttribute?.('datetime')) || '', body: body.slice(0, 6000), imgs, logo: lg[0] || '', icon,
+    txt, att, big, pub: meta('article:published_time') || ((document.querySelector('time[datetime]') || {}).getAttribute?.('datetime')) || '', body: body.slice(0, 6000), imgs, logo: lg[0] || '', icon,
     people: P.slice(0, 120), foot, len: (document.body.innerText || '').length, site: meta('og:site_name') };
 };
 
@@ -134,7 +139,7 @@ for (const { h, d: old } of pick) {
   const addr = (home.foot.match(/(?:Địa chỉ|Trụ sở|Đ\/c|Address)\s*:?\s*([^\n]{8,140})/i) || [])[1] || '';
   const phone = (home.foot.match(/(?:Điện thoại|Hotline|Tel|ĐT|Tổng đài)[^\d+]{0,12}([+\d][\d .()-]{7,18}\d)/i) || [])[1] || '';
   const email = (home.foot.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0] || '';
-  D.prof = Object.assign(D.prof || {}, { site: D.site, siteName: home.site || '', title: home.title, desc: (home.desc || '').slice(0, 400), logo: home.logo || D.prof?.logo || '', icon: home.icon, hero: home.ogimg || '',
+  D.prof = Object.assign(D.prof || {}, { site: D.site, siteName: home.site || '', title: home.title, desc: (home.desc || '').slice(0, 400), logo: home.logo || D.prof?.logo || '', icon: home.icon, hero: imgOk(home.ogimg) ? home.ogimg : ((home.big || [])[0] || {}).u || D.prof?.hero || '', gallery: (home.big || []).filter(x => imgOk(x.u)).slice(0, 10),
     addr: addr.trim(), phone: phone.trim(), email, depts: depts.length ? depts : (D.prof?.depts || []),
     menu: [...new Map(navA.map(a => [a.h, { t: a.t, h: a.h }])).values()].slice(0, 70) });
   // 3. trang danh mục tin ⇒ bài
@@ -167,7 +172,7 @@ for (const { h, d: old } of pick) {
   const pool = navA.concat(home.A.filter(a => same(a.h) && a.t && a.t.length < 90)).filter(a => !DROP.test(a.h));
   const units = new Map(); for (const d of D.prof.depts || []) units.set(d.h, d.t);
   const addUnits = pg => { for (const a of pg.A) if (same(a.h) && !DROP.test(a.h) && a.t && a.t.length < 90 && UNIT_T.test(a.t) && !units.has(a.h)) units.set(a.h, a.t.replace(/\s+/g, ' ')); };
-  const keep = (u, k, t, pg) => { D.pages[u] = { k, t: (t || pg.head || pg.h1 || '').replace(/\s+/g, ' ').trim().slice(0, 140), h1: (pg.head || pg.h1 || '').slice(0, 140), txt: pg.txt || pg.body, imgs: pg.imgs.slice(0, 6),
+  const keep = (u, k, t, pg) => { D.pages[u] = { k, t: (t || pg.head || pg.h1 || '').replace(/\s+/g, ' ').trim().slice(0, 140), h1: (pg.head || pg.h1 || '').slice(0, 140), txt: pg.txt || pg.body, imgs: pg.imgs.slice(0, 6), big: (pg.big || []).filter(x => imgOk(x.u)).slice(0, 8),
     ppl: pg.people.slice(0, 60).map(p => ({ t: p.t, img: p.img, ctx: p.ctx.slice(0, 200) })), at: new Date().toISOString() }; };
   const ORGP = /gioi thieu|ban giam doc|lanh dao|so do|co cau|to chuc|chuc nang|nhiem vu|lich su|doi ngu|chuyen gia/;
   const orgs = [...new Map(pool.filter(a => !UNIT_T.test(a.t) && (ORGP.test(fold(a.t)) || ORG_RE.test(a.h.toLowerCase()))).map(a => [a.h, a])).values()]
