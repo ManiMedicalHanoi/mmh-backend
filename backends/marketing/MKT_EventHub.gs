@@ -440,7 +440,7 @@ function ehSync_(opt){
     /* ② sự kiện ở file MKT Offline (PLAN_EVENT / REPORT_EVENT) chưa có file kế hoạch */
     var off = preOff || []; if (preOffErr) rep.issues.push('File MKT Offline: ' + preOffErr);
     off.forEach(function(o){
-      if (o.approx || o.start < EH.FY_FROM || o.start > EH.FY_TO) return;
+      if (o.approx || o.nameDate /* 08/12/2026: ngày lấy từ tên (ô Date trống) ⇒ vẫn không tự tạo sự kiện như trước */ || o.start < EH.FY_FROM || o.start > EH.FY_TO) return;
       var ev = events.filter(function(e){ return ehS_(e.offlineName) && evsNorm_(e.offlineName) === o.nk; })[0];
       if (!ev){
         var cand = events.filter(function(e){ return !ehS_(e.offlineName) && !ehS_(e.sample) && ehS_(e.start) === o.start; });

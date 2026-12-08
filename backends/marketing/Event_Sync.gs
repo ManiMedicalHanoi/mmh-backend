@@ -71,12 +71,17 @@ function evsFmt_(iso){ return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '
 function evsMoney_(v){ var n = Math.round(evsNum_(v)); return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' VNĐ'; }
 
 /* "20261026-29" → 26→29/10 · "20261030-1102" → 30/10→02/11 · "20260910" · ô ngày · trống ⇒ theo tháng */
-function evsDates_(dateCell, monthCell){
+function evsDates_(dateCell, monthCell, name){
   var out = { start:'', end:'', approx:false };
+  /* 08/12/2026: ô Date trống (PLAN_EVENT) mà tên bắt đầu bằng ngày "20261201-03 …" ⇒ lấy ngày từ tên (trước: cả tháng ⇒ Lịch Report Hub hiện mọi ngày 01–31) */
+  if (name && (dateCell === '' || dateCell === null || dateCell === undefined)){
+    var nm = /^(\d{8}(?:\s*[-–]\s*(?:\d{4}|\d{2}))?)(?!\d)/.exec(evsS_(name));
+    if (nm && +nm[1].slice(4, 6) >= 1 && +nm[1].slice(4, 6) <= 12) { var o2 = evsDates_(nm[1], monthCell); o2.nameDate = true; return o2; }
+  }
   if (dateCell instanceof Date && !isNaN(dateCell.getTime())){ out.start = out.end = evsIso_(dateCell); return out; }
   var s = evsS_(dateCell);
   if (typeof dateCell === 'number') s = String(Math.round(dateCell));
-  var m = /^(\d{4})(\d{2})(\d{2})(?:\s*[-–]\s*(\d{2}|\d{4}))?/.exec(s.replace(/\s+/g, ''));
+  var m = /^(\d{4})(\d{2})(\d{2})(?:\s*[-–]\s*(\d{4}|\d{2}))?/.exec(s.replace(/\s+/g, ''));
   if (m){
     out.start = m[1] + '-' + m[2] + '-' + m[3];
     if (m[4] && m[4].length === 2) out.end = m[1] + '-' + m[2] + '-' + m[4];
@@ -162,11 +167,11 @@ function evsReadEvents_(){
       var name = evsS_(evsGet_(t, r, ['Event Name'])).replace(/\s+/g, ' ');
       if (!name || /^#|^loading/i.test(name)) return;
       var nk = evsNorm_(name); if (!nk || seen[nk]) return;
-      var d = evsDates_(evsGet_(t, r, ['Date']), evsGet_(t, r, ['Month']));
+      var d = evsDates_(evsGet_(t, r, ['Date']), evsGet_(t, r, ['Month']), name);
       if (!d.start) return;
       seen[nk] = 1;
       out.push({
-        src:src, srow:t.first + i, name:name, nk:nk, start:d.start, end:d.end, approx:d.approx,
+        src:src, srow:t.first + i, name:name, nk:nk, start:d.start, end:d.end, approx:d.approx, nameDate:!!d.nameDate,
         ym: d.start.slice(0, 4) + d.start.slice(5, 7),
         type: evsS_(evsGet_(t, r, ['Type of event'])), product: evsS_(evsGet_(t, r, ['Target product'])),
         segment: evsS_(evsGet_(t, r, ['Segment'])), topic: evsS_(evsGet_(t, r, ['Topic'])),
@@ -639,7 +644,7 @@ function evsSync(opt){
 var EVS_LIST_BACK = 4, EVS_LIST_FWD = 9;
 function evsApiList(user, p){
   p = p || {};
-  var c = CacheService.getScriptCache(), ck = 'evs_list_v3';
+  var c = CacheService.getScriptCache(), ck = 'evs_list_v4';
   if (!p.fresh){ var hit = c.get(ck); if (hit){ try { var o = JSON.parse(hit); o.cached = true; return o; } catch(e){} } }
   var events;
   try { events = evsReadEvents_(); } catch(e){ return { ok:false, error:'Không đọc được file MKT Offline: ' + (e.message || e) }; }
