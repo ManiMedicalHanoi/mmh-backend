@@ -1373,4 +1373,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   (chủ đề, nhóm SP — bảng từ khoá GIỐNG app ▸ PRODS, khía cạnh, mức quan tâm) ⇒ spMsgs `rl`, spCust `ai.rule = 1`. ② **Tải lại toàn bộ lịch sử tin nhắn** từ 01/09/2024 (`SP_MsgBack.gs` ▸ việc `msgsBack`,
   con trỏ `after`, ghi 100 cuộc / lần, xong ⇒ `SP_MSG_BACK_<trang>`; lượt sáng tự thêm tới khi xong; chạy ngay `spRun op=msgback&key=…`). Trước chỉ đọc 90 ngày ⇒ 304 cuộc trò chuyện.
   ③ spBoot `br` thêm cột 9 = loại chiến dịch (Event / Product / Khác, `spCampKind_` GIỐNG app ▸ campKind). ④ Rà soát số liệu: `spDiag op=audit&ym=yyyy-MM` (chỉ đọc) · `op=msgback` · `op=ai`. Test S-33.
+- **08/12/2026 (2) — Bản đồ bệnh viện v1.3 + bộ cào v1.1 (người dùng rà soát)**: danh sách `tools/hosp/hospitals.json` 142 mục = mọi bệnh viện mắt / RHM / tuyến TW trong danh mục csyt + chuỗi tư nhân + **13 hội y khoa VN (`sp: hoi`) + 29 hội / hội nghị / triển lãm quốc tế (`sp: qt`)**; web trống ⇒ `findSite` (DuckDuckGo, `nameOk`). Hạng bệnh viện chỉ lấy khi website tự ghi (`D.prof.hang`).
+  Claude trích `ev` hội nghị (bundle cột 18). Workflow dùng Chrome có sẵn (`channel: 'chrome'`), 2 lượt / ngày. Training Hub v3.71: hsData đệm chia mảnh theo gen, `run` = giờ bắt đầu lượt đọc (hsList ghi `HS_RUN`).
+  App v1.3 (`apps/hosp-portal` = `territory-data-portal`): chữ to hơn, tìm theo đầu từ (gõ có dấu so có dấu), mở app vẽ bản đồ ngay, thẻ "đang đọc lần đầu", chọn bệnh viện ⇒ bay tới vị trí + thẻ hạng / tuyến / đa khoa – chuyên khoa / công lập – tư nhân / chuỗi + Cơ sở lân cận, mục Hội & hội nghị.
 

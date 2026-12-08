@@ -8,7 +8,7 @@ const ids = best.slice(0, 4).map(h => h.id);
 const srv = http.createServer((q, r) => { let f = path.join(APP, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }[path.extname(f)] || 'text/plain' }); r.end(fs.readFileSync(f)); }).listen(8797);
 (async () => {
-  fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(); const log = [];
+  fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()); const log = [];
   const pages = ['#/map'].concat(ids.slice(0, 2).map(id => '#/map/' + id), ['#/gt'], ids.map(id => '#/gt/' + id), [ids[0] && '#/gt/' + ids[0] + '/kp', ids[0] && '#/gt/' + ids[0] + '/dv', '#/news', '#/ms', '#/ppl'].filter(Boolean));
   for (const [tag, opt] of [['desk', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['mob', devices['iPhone 13']]]) {
     const ctx = await b.newContext({ ...opt, locale: 'vi-VN' });

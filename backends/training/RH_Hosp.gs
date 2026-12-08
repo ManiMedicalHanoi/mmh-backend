@@ -57,7 +57,7 @@ function hsPut_(p) {
   parts.concat(del.map(function (f) { return [0, f]; })).forEach(function (x) { try { x[1].setTrashed(true); } catch (e) {} });
   var meta = { gen: gen, at: hsNow_(), size: all.length, stat: p.stat ? JSON.parse(p.stat) : null };
   PropertiesService.getScriptProperties().setProperty('HS_META', JSON.stringify(meta));
-  try { CacheService.getScriptCache().remove('hs_meta'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('hs_meta'); hsGzPut_(gen, all); } catch (e) {}
   return { ok: true, saved: all.length, gen: gen };
 }
 
@@ -65,10 +65,20 @@ function hsPut_(p) {
 function hsData_(p) {
   var u = hsWho_(p); if (!u) return { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' };
   var meta = hsJ_('HS_META', null);
-  if (!meta) return { ok: true, empty: true, follow: hsJ_('HS_FOLLOW', {}) };
+  if (!meta) return { ok: true, empty: true, run: hsRunAt_(), follow: hsJ_('HS_FOLLOW', {}) };
   if (p.since && String(p.since) === meta.gen) return { ok: true, same: true, gen: meta.gen, at: meta.at, follow: hsJ_('HS_FOLLOW', {}) };
-  var it = hsDir_().getFilesByName(HS.FILE); if (!it.hasNext()) return { ok: true, empty: true };
-  return { ok: true, gen: meta.gen, at: meta.at, gz: it.next().getBlob().getDataAsString(), follow: hsJ_('HS_FOLLOW', {}), me: u.pic || '' };
+  var gz = hsGzGet_(meta.gen);   // v3.71: đệm chia mảnh theo gen ⇒ không đọc Drive mỗi lần mở app
+  if (!gz) { var it = hsDir_().getFilesByName(HS.FILE); if (!it.hasNext()) return { ok: true, empty: true, run: hsRunAt_() }; gz = it.next().getBlob().getDataAsString(); hsGzPut_(meta.gen, gz); }
+  return { ok: true, gen: meta.gen, at: meta.at, gz: gz, follow: hsJ_('HS_FOLLOW', {}), me: u.pic || '' };
+}
+function hsRunAt_() { var r = hsJ_('HS_RUN', null); return r && r.at ? r.at : ''; }
+function hsGzGet_(gen) {
+  try { var c = CacheService.getScriptCache(), h = c.get('hsgz_' + gen); if (!h) return ''; var n = +h, keys = []; for (var i = 0; i < n; i++) keys.push('hsgz_' + gen + '_' + i);
+    var m = c.getAll(keys), out = []; for (var j = 0; j < n; j++) { if (m[keys[j]] == null) return ''; out.push(m[keys[j]]); } return out.join(''); } catch (e) { return ''; }
+}
+function hsGzPut_(gen, gz) {
+  try { var c = CacheService.getScriptCache(), o = {}, n = Math.ceil(gz.length / 90000); if (n > 90) return;
+    for (var i = 0; i < n; i++) o['hsgz_' + gen + '_' + i] = gz.slice(i * 90000, (i + 1) * 90000); c.putAll(o, 21600); c.put('hsgz_' + gen, String(n), 21600); } catch (e) {}
 }
 
 /* ── theo dõi bệnh viện ── */
@@ -95,6 +105,7 @@ function hsFollow_(p) {
 
 function hsList_(p) {
   if (!hsKey_(p)) return { ok: false, code: 'KEY', error: 'Sai khoá.' };
+  PropertiesService.getScriptProperties().setProperty('HS_RUN', JSON.stringify({ at: hsNow_() }));   // v3.71: app báo "lượt đọc bắt đầu lúc …"
   return { ok: true, follow: hsJ_('HS_FOLLOW', {}), sites: hsJ_('HS_SITES', {}), add: hsJ_('HS_ADD', {}) };
 }
 

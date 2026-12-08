@@ -16,7 +16,7 @@ const T0 = Date.now(), late = () => Date.now() - T0 > MINUTES * 60e3;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 
-const LIST_RE = /tin[- ]?tuc|thong[- ]?bao|hoat[- ]?dong|su[- ]?kien|nghien[- ]?cuu|khoa[- ]?hoc|dao[- ]?tao|hoi[- ]?nghi|hoi[- ]?thao|dau[- ]?thau|moi[- ]?thau|chao[- ]?gia|bao[- ]?gia|mua[- ]?sam|tuyen[- ]?dung|ky[- ]?thuat|chuyen[- ]?mon|news|category|chuyen[- ]?muc|van[- ]?ban|tin[- ]?y[- ]?te/;
+const LIST_RE = /tin[- ]?tuc|thong[- ]?bao|hoat[- ]?dong|su[- ]?kien|nghien[- ]?cuu|khoa[- ]?hoc|dao[- ]?tao|hoi[- ]?nghi|hoi[- ]?thao|dau[- ]?thau|moi[- ]?thau|chao[- ]?gia|bao[- ]?gia|mua[- ]?sam|tuyen[- ]?dung|ky[- ]?thuat|chuyen[- ]?mon|news|events?|congress|meetings?|conference|press|announcements?|updates?|hoi[- ]?vien|category|chuyen[- ]?muc|van[- ]?ban|tin[- ]?y[- ]?te/;
 // trang hồ sơ (08/12/2026 v2): giới thiệu · lãnh đạo · cơ cấu ⇒ 'org'; trang từng khoa / phòng / trung tâm ⇒ 'unit'; dịch vụ · công nghệ · trang thiết bị ⇒ 'svc'.
 // Lưu NGUYÊN chữ trang vào D.pages (kho riêng tư) để Claude dựng hồ sơ (tools/hosp/profile.mjs). Trang đã đọc được đọc lại sau 150 ngày.
 const UNIT_T = /^(khoa|phòng|trung tâm|đơn vị|viện|bộ phận|ban|tổ)\s/i;
@@ -24,10 +24,18 @@ const UNITLIST_RE = /don[- ]?vi|cac[- ]?khoa|chuyen[- ]?khoa|khoa[- ]?phong|phon
 const SVC_RE = /dich[- ]?vu|bang[- ]?gia|gia[- ]?dich[- ]?vu|cong[- ]?nghe|thiet[- ]?bi|ky[- ]?thuat[- ]?cao|ky[- ]?thuat[- ]?moi|goi[- ]?kham|chuyen[- ]?khoa[- ]?sau|may[- ]/;
 const PAGE_DAYS = 150;
 const ORG_RE = /gioi[- ]?thieu|ban[- ]?giam[- ]?doc|lanh[- ]?dao|so[- ]?do|co[- ]?cau|to[- ]?chuc|doi[- ]?ngu|chuyen[- ]?gia|bac[- ]?si|^khoa |\/khoa|^phong |\/phong-|trung[- ]?tam|lich[- ]?su/;
+// v1.1: trang của hội / hội nghị (chương trình, đăng ký, nộp tóm tắt, triển lãm, địa điểm…) — lấy cả link ngắn trong menu
+const EVT_RE = /program|programme|registration|register|abstract|exhibit|sponsor|venue|congress|annual meeting|important dates|hoi nghi|dai hoi|hoi thao|sinh hoat khoa hoc|chuong trinh|dang ky|trien lam/;
 const ATT_RE = /\.(pdf|docx?|xlsx?|rar|zip|7z)($|\?)/i;
 const DROP = /\.(jpg|jpeg|png|gif|webp|mp4|zip|rar|pdf|docx?|xlsx?)($|\?)|login|dang-nhap|dang-ky|lien-he|contact|javascript:|mailto:|tel:|facebook\.|youtube\.|zalo\.|tiktok\.|\/tag\/|\/search|tim-kiem|print|#$/i;
 const DATE_RE = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})|(20\d{2})-(\d{2})-(\d{2})/;
-const isoOf = s => { const m = String(s || '').match(DATE_RE); if (!m) return ''; const d = m[4] ? `${m[4]}-${m[5]}-${m[6]}` : `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`; return d <= today ? d : ''; };
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+// v1.1 (08/12/2026): ngày kiểu tiếng Anh cho website hội / hội nghị quốc tế ("5 December 2026", "December 5, 2026", "Dec 5–8, 2026")
+const isoEn = s => { s = String(s || ''); let m = s.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(20\d{2})/i), d;
+  if (m) d = [m[3], MON[m[2].toLowerCase()], m[1]]; else { m = s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-–]\s*\d{1,2})?,?\s+(20\d{2})/i); if (m) d = [m[3], MON[m[1].toLowerCase()], m[2]]; }
+  if (!d) return ''; const x = `${d[0]}-${String(d[1]).padStart(2, '0')}-${String(d[2]).padStart(2, '0')}`; return x <= today ? x : ''; };
+const isoOf = s => { const e = isoOf0(s); return e || isoEn(s); };
+const isoOf0 = s => { const m = String(s || '').match(DATE_RE); if (!m) return ''; const d = m[4] ? `${m[4]}-${m[5]}-${m[6]}` : `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`; return d <= today ? d : ''; };
 // học hàm học vị + tên người (tiếng Việt viết hoa chữ đầu, hoặc toàn chữ hoa)
 const TITLE_RE = /((?:GS\.?\s*TS|PGS\.?\s*TS|TS\.?\s*BS|ThS\.?\s*BS|BS\.?\s*CK\s*II|BS\.?\s*CK\s*I|BSCKII|BSCKI|BSNT|TTƯT|TTND|ThS|TS|BS|ĐD|CN|KTV|DS)\.?(?:[\s.]*(?:BS|BSCKII|BSCKI|CKII|CKI|ThS|TS|PGS|GS|BSNT))*[\s.]+)((?:\p{Lu}[\p{Ll}]*\s?){2,5}|(?:\p{Lu}{2,}\s?){2,5})(?=[^\p{L}]|\s\p{Ll}|$)/gu;
 const ROLE_RE = /(Phó Giám đốc|Giám đốc|Phó Trưởng khoa|Trưởng khoa|Phó Trưởng phòng|Trưởng phòng|Điều dưỡng trưởng|Kỹ thuật viên trưởng|Phó Viện trưởng|Viện trưởng|Phó Chủ tịch|Chủ tịch|Bí thư|Phó Trưởng trung tâm|Trưởng trung tâm|Phụ trách khoa|Phụ trách)/i;
@@ -53,12 +61,27 @@ const load = id => { try { return JSON.parse(fs.readFileSync(path.join(DB, id + 
 let pick = all.map(h => ({ h, d: load(h.id) }));
 if (ONLY.length) pick = pick.filter(x => ONLY.includes(x.h.id));
 else pick.sort((a, b) => ((a.d?.last || '') + '').localeCompare((b.d?.last || '') + '') || (b.h.fol.length ? 1 : 0) - (a.h.fol.length ? 1 : 0) || a.h.pri - b.h.pri);
-pick = pick.filter(x => x.h.web && x.h.web.length).slice(0, ONLY.length || N);
+pick = pick.slice(0, ONLY.length || N);
 console.log('Lượt này:', pick.map(x => x.h.n).join(' · '));
 
-const b = await chromium.launch(); const ctx = await b.newContext({ locale: 'vi-VN', userAgent: UA, viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
+// v1.1: dùng Chrome có sẵn trên máy GitHub (bỏ bước tải Chromium ~12 phút); không có thì Chromium của Playwright
+const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch()); const ctx = await b.newContext({ locale: 'vi-VN', userAgent: UA, viewport: { width: 1366, height: 900 }, ignoreHTTPSErrors: true });
 await ctx.route(/\.(mp4|webm|woff2?|ttf)(\?|$)/i, r => r.abort());
 const stat = [];
+
+// v1.1: tìm website chính thức qua DuckDuckGo (bản HTML) — bỏ báo, mạng xã hội, trang danh bạ / đặt lịch
+const NOT_SITE = /facebook\.|youtube\.|tiktok\.|zalo\.|wikipedia\.|google\.|bing\.|linkedin\.|instagram\.|twitter\.|x\.com|vnexpress|dantri|tuoitre|thanhnien|vietnamnet|baomoi|laodong|nld\.com|suckhoedoisong|vtv\.vn|vov\.vn|zingnews|znews|kenh14|24h\.com|cafef|hellobacsi|youmed|bookingcare|isofhcare|medlatec|alobacsi|vinmec\.com\/vi\/tin|timdiadiem|trangvang|yellowpages|foody|batdongsan|thuvienphapluat|luatvietnam|tripadvisor|agoda|booking\.com|maps\./i;
+async function findSite(h) {
+  const q = h.n + (h.sp === 'qt' ? ' official website' : (h.p ? ' ' + h.p : '') + ' trang chủ'); const out = [];
+  try { const r = await fetch('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q), { headers: { 'user-agent': UA, 'accept-language': h.sp === 'qt' ? 'en' : 'vi' }, signal: AbortSignal.timeout(20000) });
+    const t = await r.text(); for (const m of t.matchAll(/uddg=([^&"]+)/g)) { let u = ''; try { u = decodeURIComponent(m[1]); } catch { continue; }
+      if (!/^https?:\/\//.test(u) || NOT_SITE.test(u)) continue; const o = new URL(u).origin; if (!out.includes(o)) out.push(o); if (out.length >= 6) break; } }
+  catch (e) { console.log('tìm website lỗi', h.n, e.message); }
+  await sleep(1500); return out;
+}
+// trang tìm được phải nhắc tên cơ sở (≥ 2/3 số từ chính, bỏ "Bệnh viện", "Hội"…)
+function nameOk(h, html) { const t = fold(String(html).replace(/<[^>]+>/g, ' ')), w = fold(h.n).replace(/\b(benh vien|hoi|viet nam|thanh pho|tinh|tp|cong ty|he thong)\b/g, ' ').split(/[^a-z0-9]+/).filter(x => x.length > 1);
+  if (!w.length) return true; return w.filter(x => t.includes(x)).length >= Math.ceil(w.length * 2 / 3); }
 
 // đọc 1 trang trong trình duyệt
 const EVAL = () => {
@@ -110,12 +133,17 @@ const EVAL = () => {
 for (const { h, d: old } of pick) {
   if (late()) { console.log('Hết giờ lượt — dừng.'); break; }
   const D = old || { id: h.id, posts: {}, staff: [], orgDone: [], tried: [] };
-  Object.assign(D, { id: h.id, n: h.n, p: h.p, sp: h.sp, own: h.own, pri: h.pri, lat: h.lat, lng: h.lng, fol: h.fol });
+  Object.assign(D, { id: h.id, n: h.n, p: h.p, sp: h.sp, ck: h.ck || '', org: h.sp === 'hoi' ? 1 : h.sp === 'qt' ? 2 : 0, chain: h.chain || 0, ev: h.ev || null, own: h.own, pri: h.pri, lat: h.lat, lng: h.lng, fol: h.fol });
   D.err = []; const st = { id: h.id, n: h.n, pages: 0, newPosts: 0, staff: 0 };
   // 1. địa chỉ website chạy được
   let home0 = null;
   for (const u of (D.site ? [D.site] : []).concat(h.web || [])) { const r = await raw(u); D.tried = [u + ' ' + (r.st || r.err)].concat(D.tried || []).slice(0, 8); if (r.ok && r.txt.length > 1500) { D.site = new URL(r.url).origin; home0 = r; break; } }
-  if (!D.site || !home0) { D.err.push('không vào được website (thử ' + (h.web || []).join(', ') + ')'); D.last = new Date().toISOString(); D.ok = 0; fs.writeFileSync(path.join(DB, h.id + '.json'), JSON.stringify(D)); st.err = D.err[0]; stat.push(st); continue; }
+  // v1.1: chưa có / sai địa chỉ ⇒ tự tìm website qua công cụ tìm kiếm (≤ 1 lần / 14 ngày / cơ sở), lưu lại địa chỉ chạy được
+  if (!home0 && (!D.findAt || (Date.now() - Date.parse(D.findAt)) / 864e5 > 14)) {
+    D.findAt = new Date().toISOString(); const cands = await findSite(h); D.found = cands.slice(0, 5);
+    for (const u of cands.slice(0, 4)) { const r = await raw(u); D.tried = [u + ' (tìm) ' + (r.st || r.err)].concat(D.tried || []).slice(0, 8); if (r.ok && r.txt.length > 1500 && nameOk(h, r.txt)) { D.site = new URL(r.url).origin; home0 = r; break; } }
+  }
+  if (!D.site || !home0) { D.err.push(((h.web || []).length ? 'không vào được website (thử ' + (h.web || []).join(', ') + ')' : 'chưa tìm được website') + (D.found && D.found.length ? ' · kết quả tìm: ' + D.found.slice(0, 2).join(', ') : '')); D.last = new Date().toISOString(); D.ok = 0; fs.writeFileSync(path.join(DB, h.id + '.json'), JSON.stringify(D)); st.err = D.err[0]; stat.push(st); continue; }
   // robots.txt
   const rb = await raw(D.site + '/robots.txt');
   const star = rb.ok ? (rb.txt.split(/^User-agent:/mi).find(g => /^\s*\*\s*$/m.test(g.split('\n')[0])) || '') : '';
@@ -145,7 +173,7 @@ for (const { h, d: old } of pick) {
   // 3. trang danh mục tin ⇒ bài
   const cand = new Map();
   const harvest = (pg) => { for (const a of pg.A) {
-    if (!same(a.h) || DROP.test(a.h) || a.nav || a.t.length < 22 || a.t.length > 280) continue;
+    if (!same(a.h) || DROP.test(a.h) || (a.nav && !(D.org && EVT_RE.test(fold(a.t)))) || a.t.length < (D.org ? (EVT_RE.test(fold(a.t)) ? 4 : 14) : 22) || a.t.length > 280) continue;
     const pth = new URL(a.h).pathname; if (pth.split('/').filter(Boolean).length < 1 || /\/(page|trang)\/\d+\/?$/.test(pth)) continue;
     if (!cand.has(a.h)) cand.set(a.h, { t: a.t, h: a.h, d: isoOf(a.ctx), img: a.img });
   } };
@@ -167,6 +195,9 @@ for (const { h, d: old } of pick) {
   }
   // bài chỉ có tiêu đề (vượt hạn mức lượt này) — ghi nhận tiêu đề, lượt sau đọc tiếp
   // 4. hồ sơ: giới thiệu · lãnh đạo · cơ cấu (org) ⇒ danh sách khoa phòng ⇒ từng khoa (unit) ⇒ dịch vụ · công nghệ (svc). Đọc dần, trang cũ > 150 ngày đọc lại.
+  // v1.1: hạng bệnh viện (theo chữ website tự ghi, vd. "Bệnh viện hạng I") — không đoán
+  { const hg = (home.body + ' ' + (D.prof.about || '')).match(/(?:bệnh viện|là)\s+(?:được xếp\s+)?hạng\s+(đặc biệt|I{1,3}|[123])(?![\p{L}])/iu); if (hg) D.prof.hang = /đặc/i.test(hg[1]) ? 'Đặc biệt' : ({ 1: 'I', 2: 'II', 3: 'III' }[hg[1]] || hg[1].toUpperCase()); }
+  if (!D.org) {
   D.pages = D.pages || {};
   const due = u => { const x = D.pages[u]; return !x || !x.at || (Date.now() - Date.parse(x.at)) / 864e5 > PAGE_DAYS; };
   const pool = navA.concat(home.A.filter(a => same(a.h) && a.t && a.t.length < 90)).filter(a => !DROP.test(a.h));
@@ -193,6 +224,7 @@ for (const { h, d: old } of pick) {
   }
   const svcs = [...new Map(pool.filter(a => (SVC_RE.test(fold(a.t)) || SVC_RE.test(a.h.toLowerCase())) && !units.has(a.h) && !D.posts[a.h]).map(a => [a.h, a])).values()].filter(a => due(a.h)).slice(0, old ? 4 : 8);
   for (const a of svcs) { const pg = await visit(a.h); if (pg) keep(a.h, 'svc', a.t, pg); }
+  } // hết phần hồ sơ (hội / hội nghị không đọc khoa phòng)
   await page.close();
   st.pages = n; st.staff = D.staff.length; D.ok = 1; D.last = new Date().toISOString();
   fs.writeFileSync(path.join(DB, h.id + '.json'), JSON.stringify(D));

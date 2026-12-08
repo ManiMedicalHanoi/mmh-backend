@@ -30,8 +30,18 @@ Bộ cào lưu NGUYÊN chữ các trang hồ sơ vào `D.pages` (`org` giới th
 mỗi lượt đọc thêm ≤ 24 khoa (lần đầu) / 14 (lần sau), trang cũ > 150 ngày đọc lại. `profile.mjs` ⇒ `D.profAi`. App: mục **Giới thiệu** (danh bạ hồ sơ ⇒ trang hồ sơ: giới thiệu & sơ đồ tổ chức dạng cây ·
 khoa phòng (lọc khối, tìm kỹ thuật) · chuyên khoa & dịch vụ · key stakeholder · đấu thầu & mua sắm · tin) và mục **Đấu thầu & mua sắm** (mọi bệnh viện, xếp theo hạn nộp; nút Tender Map = gói thầu muasamcong).
 
-## Chi phí
-GitHub Actions: miễn phí (kho riêng tư dùng phút miễn phí của tổ chức). Claude Haiku 5.5: ≈ 0,0003 USD / bài mới ⇒ vài USD / tháng cho ~1.000 bệnh viện theo dõi.
+## Chi phí (đo thật lượt 08/12/2026)
+- **Claude API** (khoá `ANTHROPIC_API_KEY` của GitHub, tính theo token, KHÔNG dùng gói thuê bao Claude): Claude Haiku 5.5 ($0,10 / $0,50 mỗi triệu token đọc / viết).
+  Lượt 08/12: 260 bài = 0,065 USD (≈ 0,00025 USD / bài) · 8 hồ sơ bệnh viện = 0,068 USD (≈ 0,0085 USD / hồ sơ, chỉ dựng lại khi chữ website đổi).
+  Ước tính 142 cơ sở + 42 hội: tháng đầu ≈ 3–5 USD (đọc lần đầu), các tháng sau ≈ 1,5–3 USD. Dùng chung trần chi tiêu của tổ chức Anthropic với hệ thống thầu và Social Pulse.
+- **GitHub Actions**: kho riêng tư ⇒ trừ phút miễn phí của tổ chức. Từ v1.1 dùng Chrome có sẵn (bỏ 12 phút cài trình duyệt / lượt); mỗi lượt ≤ 75 phút cào + vài phút Claude, 2 lượt / ngày.
+- Phân tích sâu theo yêu cầu (skill `hosp-intel` trong phiên Claude Code) dùng gói thuê bao của người hỏi, không tốn API.
+
+## Hội y khoa & hội nghị (v1.1, 08/12/2026)
+`hospitals.json` có thêm `sp: "hoi"` (hội y khoa Việt Nam, `ck` = chuyên khoa) và `sp: "qt"` (hội / hội nghị / triển lãm quốc tế). Bộ cào bỏ phần khoa phòng với các trang này, đọc cả link ngắn trong menu
+(chương trình, đăng ký, triển lãm…), hiểu ngày tiếng Anh. Claude trích thêm `ev` (tên, từ ngày – đến ngày, thành phố, nước, hình thức). App: mục **Hội & hội nghị** (Sắp diễn ra · Hội trong nước · Quốc tế),
+hội nghị tại Việt Nam có ô vuông tím trên bản đồ, bấm ⇒ bay tới thành phố. Bản đồ thế giới cho hội nghị quốc tế: giai đoạn 2.
+Cơ sở chưa có / sai địa chỉ website ⇒ bộ cào tự tìm (DuckDuckGo, bỏ báo / mạng xã hội / danh bạ, trang phải nhắc tên cơ sở), 1 lần / 14 ngày.
 
 ## Việc người dùng làm 1 lần
 1. Cho Claude quyền ghi kho `territory-data-portal` (Claude GitHub App ▸ chọn thêm kho đó), rồi bảo Claude đưa app lên + bật GitHub Pages.

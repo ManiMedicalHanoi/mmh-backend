@@ -24,21 +24,24 @@ Quy tắc:
 - stream "cong_nghe" = bệnh viện / phòng khám giới thiệu, quảng bá máy móc, hệ thống, công nghệ, kỹ thuật hay DỊCH VỤ mới triển khai, gói khám, ưu đãi (bệnh viện tư, phòng khám tư thường đăng loại này). "ky_thuat" = ca bệnh, kinh nghiệm, xu hướng điều trị.
 - stream "mua_sam" = thông tin đấu thầu & mua sắm: thư mời chào giá / báo giá, kế hoạch lựa chọn nhà thầu, kết quả, thanh lý. Khi đó "han" = hạn nộp hồ sơ / báo giá dạng yyyy-mm-dd (không có thì ""), "hang" = hàng hoá / dịch vụ cần mua, ngắn gọn (≤ 200 ký tự). Bài khác: han = "", hang = "".
 - "tech" = máy, hệ thống, công nghệ, kỹ thuật, dịch vụ cụ thể được nêu tên trong bài (vd. "Máy phaco Centurion", "Phẫu thuật SMILE Pro", "Gói khám mắt trẻ em"); loai = may | ky_thuat | dich_vu. Không có thì [].
+- v1.1 — HỘI NGHỊ / SỰ KIỆN: nếu bài nói về một hội nghị, đại hội, hội thảo, khoá đào tạo, triển lãm (kể cả sắp diễn ra) thì "ev" = { ten: tên sự kiện ngắn gọn (giữ tên riêng / viết tắt, vd. "VOS 2026", "APAO 2027", "IDS 2027"), tu / den: ngày bắt đầu / kết thúc yyyy-mm-dd (không rõ ngày thì yyyy-mm-01 nếu biết tháng, không biết thì ""), thanh_pho: thành phố tổ chức bằng tiếng Việt thông dụng (Hà Nội, Đà Nẵng, Hải Phòng, TP. Hồ Chí Minh, Singapore, Tokyo, Kyoto, Seoul, Bangkok, Dubai, Cologne, Barcelona…), nuoc: tên nước tiếng Việt (Việt Nam, Singapore, Nhật Bản…), hinh_thuc: "truc_tiep" | "truc_tuyen" | "" }. Không phải sự kiện ⇒ mọi trường "".
+- Bài của HỘI Y KHOA hoặc trang hội nghị / triển lãm quốc tế (có thể tiếng Anh, Nhật): "sum" vẫn viết tiếng Việt; "keep" = true cho tin khoa học, hội nghị, hướng dẫn điều trị, xu hướng, chính sách hội viên; "keep" = false cho tin hành chính hội (bầu cử nội bộ, chúc mừng, tưởng niệm).
 - "people" = thay đổi nhân sự nêu trong bài (bổ nhiệm, điều động, nghỉ hưu, giải thưởng): tên (giữ học hàm học vị), chức vụ, sự kiện. Không có thì [].`;
 
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['rows'], properties: { rows: { type: 'array', items: {
-  type: 'object', additionalProperties: false, required: ['i', 'keep', 'stream', 'sp', 'proc', 'mmh', 'sum', 'sig', 'why', 'people', 'han', 'hang', 'tech'],
+  type: 'object', additionalProperties: false, required: ['i', 'keep', 'stream', 'sp', 'proc', 'mmh', 'sum', 'sig', 'why', 'people', 'han', 'hang', 'tech', 'ev'],
   properties: {
     i: { type: 'integer' }, keep: { type: 'boolean' }, stream: { type: 'string', enum: Object.keys(STREAMS) },
     sp: { type: 'array', items: { type: 'string', enum: ['mat', 'rhm', 'nk'] } }, proc: { type: 'array', items: { type: 'string', enum: Object.keys(PROC) } },
     mmh: { type: 'array', items: { type: 'string', enum: Object.keys(MMH) } }, sum: { type: 'string' }, sig: { type: 'integer', enum: [0, 1, 2, 3] }, why: { type: 'string' }, han: { type: 'string' }, hang: { type: 'string' },
     tech: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ten', 'loai'], properties: { ten: { type: 'string' }, loai: { type: 'string', enum: ['may', 'ky_thuat', 'dich_vu'] } } } },
+    ev: { type: 'object', additionalProperties: false, required: ['ten', 'tu', 'den', 'thanh_pho', 'nuoc', 'hinh_thuc'], properties: { ten: { type: 'string' }, tu: { type: 'string' }, den: { type: 'string' }, thanh_pho: { type: 'string' }, nuoc: { type: 'string' }, hinh_thuc: { type: 'string', enum: ['truc_tiep', 'truc_tuyen', ''] } } },
     people: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ten', 'chuc_vu', 'su_kien'], properties: { ten: { type: 'string' }, chuc_vu: { type: 'string' }, su_kien: { type: 'string' } } } }
   } } } } };
 
 const files = fs.readdirSync(DB).filter(f => f.endsWith('.json'));
 const todo = [];
-for (const f of files) { const D = JSON.parse(fs.readFileSync(path.join(DB, f))); for (const p of Object.values(D.posts || {})) if ((!p.ai || !('tech' in p.ai)) && !p.noise && (!p.d || p.d >= since)) todo.push({ f, id: D.id, hn: D.n, u: p.u, t: p.t, d: p.d, lead: (p.lead || '').slice(0, 1400) }); }
+for (const f of files) { const D = JSON.parse(fs.readFileSync(path.join(DB, f))); for (const p of Object.values(D.posts || {})) if ((!p.ai || !('tech' in p.ai) || (D.org && !('ev' in p.ai))) && !p.noise && (!p.d || p.d >= since)) todo.push({ f, id: D.id, org: D.org || 0, hn: D.n + (D.org === 1 ? ' (hội y khoa Việt Nam)' : D.org === 2 ? ' (hội / hội nghị / triển lãm quốc tế)' : ''), u: p.u, t: p.t, d: p.d, lead: (p.lead || '').slice(0, 1400) }); }
 todo.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
 const work = todo.slice(0, MAX); console.log('Bài chờ Claude:', todo.length, '· lượt này:', work.length);
 const out = {}; let inTok = 0, outTok = 0, calls = 0;
@@ -52,7 +55,7 @@ for (let k = 0; k < work.length; k += BATCH) {
     if (r.stop_reason === 'refusal') { console.log('Claude từ chối 1 lô — bỏ qua'); continue; }
     const txt = r.content.filter(c => c.type === 'text').map(c => c.text).join('');
     const rows = JSON.parse(txt).rows || [];
-    for (const row of rows) { const x = part[row.i]; if (!x) continue; (out[x.f] = out[x.f] || {})[x.u] = { keep: row.keep, s: row.stream, sp: row.sp, proc: row.proc, mmh: row.mmh, sum: row.sum, sig: row.sig, why: row.why, people: row.people, han: /^\d{4}-\d\d-\d\d$/.test(row.han) ? row.han : '', hang: row.hang, tech: row.tech, at: new Date().toISOString().slice(0, 10) }; }
+    for (const row of rows) { const x = part[row.i]; if (!x) continue; (out[x.f] = out[x.f] || {})[x.u] = { keep: row.keep, s: row.stream, sp: row.sp, proc: row.proc, mmh: row.mmh, sum: row.sum, sig: row.sig, why: row.why, people: row.people, han: /^\d{4}-\d\d-\d\d$/.test(row.han) ? row.han : '', hang: row.hang, tech: row.tech, ev: row.ev && row.ev.ten ? { n: row.ev.ten, a: /^\d{4}-\d\d-\d\d$/.test(row.ev.tu) ? row.ev.tu : '', b: /^\d{4}-\d\d-\d\d$/.test(row.ev.den) ? row.ev.den : '', c: row.ev.thanh_pho, q: row.ev.nuoc, f: row.ev.hinh_thuc } : null, at: new Date().toISOString().slice(0, 10) }; }
   } catch (e) { console.log('Lỗi lô', k, String(e.message || e).slice(0, 200)); if (/credit|billing|quota|limit/i.test(String(e.message))) break; }
 }
 for (const [f, m] of Object.entries(out)) { const p = path.join(DB, f), D = JSON.parse(fs.readFileSync(p)); for (const [u, a] of Object.entries(m)) if (D.posts[u]) D.posts[u].ai = a; fs.writeFileSync(p, JSON.stringify(D)); }
