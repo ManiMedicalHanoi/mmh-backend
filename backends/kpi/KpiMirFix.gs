@@ -1,6 +1,8 @@
 /* ════════════════ SỬA KPI MIR C17-01 / C17-02 — 08/12/2026 (Minh Trang báo lệch) ════════════════
    Nguyên nhân: ① 3. Detail KPI Target từng tháng = 0,25% / 0,35% (Target FY và Rule = 0,30% / 0,40%);
    ② ô Actual tháng định dạng "#,##0" ⇒ MIR 0,03% hiện thành "0"; sheet 5 định dạng "0.0%" ⇒ 0,25% hiện thành 0,3%.
+   ⚠️ 08/12/2026: 3. Detail KPI + sheet 5 bị Giám đốc khoá — tài khoản chạy máy chủ KHÔNG đổi được Target lẫn định dạng ô (Google báo lỗi lúc lưu dồn).
+   Muốn chạy run: nt.ha / admin thêm tài khoản chạy máy chủ vào người được sửa vùng khoá, hoặc tự sửa tay.
    ?action=mirFix&key=<8 ký tự cuối ID file KPI>&op=status|run
      status: Target / Actual / định dạng hiện tại của 2 mã (chỉ đọc)
      run   : định dạng 0.00% cho ô Actual tháng của mọi dòng Unit "%" ở 3. Detail KPI · đọc lại ADS REPORT (kscMkt_).
@@ -22,6 +24,7 @@ function kscMirFix_(p) {
     out.codes[code] = o;
   });
   if (!run) return out;
+  if (p.force !== '1') return { ok: false, error: 'Vùng Target / định dạng bị khoá — chỉ nt.ha / admin sửa (xem đầu file). Thêm &force=1 sau khi được mở khoá.' };
   if (p.nofmt === '1') { try { out.mkt = kscMkt_(kscCtx_(ss), 'manual'); } catch (eM0) { out.mkt = 'lỗi: ' + (eM0 && eM0.message || eM0); } return out; }
   var lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return { ok: false, error: 'busy' };
   try {
