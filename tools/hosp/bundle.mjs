@@ -1,0 +1,34 @@
+// MMH Hospital Intel — gói dữ liệu cho app (08/12/2026): research/hosp/db/*.json ⇒ bundle (gọn) ⇒ gzip + base64 ⇒ Training Hub hsPut (từng phần ≤ 2,4 MB).
+// Bản gói cũng lưu research/hosp/bundle.json (kho riêng tư) để thử app trên máy. KHÔNG đưa bản gói lên kho công khai.
+import fs from 'fs'; import path from 'path'; import zlib from 'zlib';
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), DB = path.join(ROOT, 'research/hosp/db');
+const since = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+const B = { v: 1, gen: new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12), at: new Date().toISOString(), hosp: [], posts: [], staff: [], people: [] };
+for (const f of fs.readdirSync(DB).filter(f => f.endsWith('.json'))) {
+  const D = JSON.parse(fs.readFileSync(path.join(DB, f))), P = D.prof || {};
+  let posts = Object.values(D.posts || {}).filter(p => !(p.ai && p.ai.keep === false) && !p.noise && (!p.d || p.d >= since));
+  posts.sort((a, b) => (b.d || '').localeCompare(a.d || '')); posts = posts.slice(0, 90);
+  B.hosp.push({ id: D.id, n: D.n, p: D.p, sp: D.sp, own: D.own, pri: D.pri, lat: D.lat, lng: D.lng, fol: D.fol || [], site: D.site || '', ok: D.ok || 0,
+    logo: P.logo || '', icon: P.icon || '', hero: P.hero || '', desc: P.desc || '', about: (P.about || '').slice(0, 1600), addr: P.addr || '', phone: P.phone || '', email: P.email || '',
+    depts: (P.depts || []).map(x => [x.t, x.h]), orgChart: P.orgChart || '', last: D.last || '', err: (D.err || []).slice(0, 2), nAll: Object.keys(D.posts || {}).length });
+  for (const p of posts) { const a = p.ai || {};
+    B.posts.push([D.id, p.d || '', p.t, p.u, p.img || '', a.s || (p.s || [])[0] || '', a.sp || p.sp || [], a.proc || p.proc || [], a.mmh || p.mmh || [], a.sum || '', a.sig ?? -1, a.why || '', a.s ? 1 : 0, (p.lead || '').slice(0, 280)]);
+    for (const x of a.people || []) B.people.push([D.id, p.d || '', x.ten, x.chuc_vu, x.su_kien, p.u]); }
+  for (const s of D.staff || []) B.staff.push([D.id, s.hv, s.ten, s.role || '', s.dept || '', s.img || '']);
+}
+const json = JSON.stringify(B); fs.writeFileSync(path.join(ROOT, 'research/hosp/bundle.json'), json);
+const gz = zlib.gzipSync(Buffer.from(json), { level: 9 }).toString('base64');
+const stat = { hosp: B.hosp.length, ok: B.hosp.filter(h => h.ok).length, posts: B.posts.length, ai: B.posts.filter(p => p[12]).length, staff: B.staff.length, people: B.people.length, kb: Math.round(gz.length / 1024) };
+console.log('Bản gói:', JSON.stringify(stat));
+if (!process.env.TH_URL || !process.env.TH_KEY || process.env.HOSP_DRY) { console.log('Không gửi Training Hub (thiếu TH_URL / TH_KEY hoặc HOSP_DRY).'); process.exit(0); }
+const SZ = 2400000, parts = []; for (let i = 0; i < gz.length; i += SZ) parts.push(gz.slice(i, i + SZ));
+for (let i = 0; i < parts.length; i++) {
+  const body = new URLSearchParams({ action: 'hsPut', payload: JSON.stringify({ key: process.env.TH_KEY, gen: B.gen, i, n: parts.length, part: parts[i], stat: JSON.stringify(stat) }) });
+  let ok = false;
+  for (let t = 0; t < 4 && !ok; t++) {
+    try { const r = await fetch(process.env.TH_URL, { method: 'POST', body, redirect: 'follow', signal: AbortSignal.timeout(180000) }); const j = await r.json(); ok = !!j.ok; console.log('hsPut', i + 1, '/', parts.length, JSON.stringify(j).slice(0, 160)); }
+    catch (e) { console.log('hsPut lỗi', e.message); }
+    if (!ok) await new Promise(r => setTimeout(r, 8000 * (t + 1)));
+  }
+  if (!ok) { console.log('Gửi Training Hub thất bại.'); process.exit(1); }
+}
