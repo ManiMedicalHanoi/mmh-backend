@@ -3,8 +3,9 @@
    ② ô Actual tháng định dạng "#,##0" ⇒ MIR 0,03% hiện thành "0"; sheet 5 định dạng "0.0%" ⇒ 0,25% hiện thành 0,3%.
    ?action=mirFix&key=<8 ký tự cuối ID file KPI>&op=status|run
      status: Target / Actual / định dạng hiện tại của 2 mã (chỉ đọc)
-     run   : Target 12 tháng = MIR_FIX.T (giá trị cũ ghi sheet backup) · định dạng 0.00% cho ô Target / Actual
-             của mọi dòng Unit "%" (3. Detail KPI + 5. Member KPI Monthly) · đọc lại ADS REPORT (kscMkt_). */
+     run   : định dạng 0.00% cho ô Actual tháng của mọi dòng Unit "%" ở 3. Detail KPI · đọc lại ADS REPORT (kscMkt_).
+             &target=1 ⇒ thêm Target 12 tháng = MIR_FIX.T — vùng Target bị Giám đốc khoá ("chỉ nt.ha, system, admin sửa"):
+             chỉ chạy khi Giám đốc / Admin đã đồng ý và mở khoá cho tài khoản chạy máy chủ. Sheet 5 cũng bị khoá ⇒ chỉ thử, lỗi bỏ qua. */
 var MIR_FIX = { T: { 'C17-01': 0.003, 'C17-02': 0.004 } };
 function kscMirFix_(p) {
   var KEY = '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0';
@@ -24,7 +25,7 @@ function kscMirFix_(p) {
   var lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return { ok: false, error: 'busy' };
   try {
     var bk = [], nT = 0, nF = 0;
-    Object.keys(MIR_FIX.T).forEach(function (code) {
+    if (p.target === '1') Object.keys(MIR_FIX.T).forEach(function (code) {
       var r = L.rows[code]; if (r == null) return;
       L.months.forEach(function (m) {
         var c = L.tCol[m], old = L.V[r][c];
@@ -36,7 +37,7 @@ function kscMirFix_(p) {
     Object.keys(L.rows).forEach(function (code) {                     // mọi dòng % của 3. Detail KPI
       var r = L.rows[code]; if (!kscPctRow_(L, r)) return;
       L.months.forEach(function (m) {
-        [L.tCol[m], L.aCol[m]].forEach(function (c) {
+        [L.aCol[m]].forEach(function (c) {
           if (c == null) return; var rg = sh.getRange(r + 1, c + 1);
           if (rg.getNumberFormat() !== '0.00%') { rg.setNumberFormat('0.00%'); nF++; }
         });
@@ -47,7 +48,8 @@ function kscMirFix_(p) {
       if (!b) { b = ss.insertSheet(KSC.BACKUP); b.getRange(1, 1, 1, 6).setValues([['Thời điểm', 'Nguồn', 'KPI Code', 'Tháng', 'Công thức cũ', 'Giá trị cũ']]).setFontWeight('bold'); try { b.hideSheet(); } catch (e2) {} }
       b.getRange(b.getLastRow() + 1, 1, bk.length, 6).setValues(bk);
     }
-    var n5 = 0, s5 = ss.getSheetByName(RKV.SHEET);                  // 5. Member KPI Monthly: Target / Actual dòng Unit "%"
+    var n5 = 0, s5 = ss.getSheetByName(RKV.SHEET);
+    try {                  // 5. Member KPI Monthly: Target / Actual dòng Unit "%"
     if (s5) {
       var hr = RKV.HEADER_ROW, lr = s5.getLastRow(), lc = s5.getLastColumn();
       var V = s5.getRange(hr, 1, lr - hr + 1, lc).getValues(), hd = V[0].map(function (x) { return String(x || '').trim(); });
@@ -58,6 +60,7 @@ function kscMirFix_(p) {
       for (var k = 0; k < a1.length; k += 400) s5.getRangeList(a1.slice(k, k + 400)).setNumberFormat('0.00%');
       n5 = a1.length;
     }
+    } catch (e5) { n5 = 'sheet 5 bị khoá: ' + (e5 && e5.message || e5); }
     SpreadsheetApp.flush();
     out.targets = nT; out.fmtDetail = nF; out.fmtM5 = n5;
   } finally { lock.releaseLock(); }
