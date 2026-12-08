@@ -64,7 +64,8 @@ function hwWarm() {
   try { out.mkk = mkkTick_(); } catch (e) { out.errors.push('mkk: ' + e); }      // ★ v3.60 — dựng kho Thị trường thầu mỗi sáng (RH_MkKick.gs)   // ★ v3.56 — đánh thức email sáng Cập nhật thầu (RH_NotifyMail.gs)
   try { out.dk = dkTick_(); } catch (e) { out.errors.push('dk: ' + e); }
   try { out.dy = dyTick_(); } catch (e) { out.errors.push('dy: ' + e); }
-  try { if (typeof sfTick_ === 'function') out.sf = sfTick_(); } catch (e) { out.errors.push('sf: ' + e); }   // ★ v3.67 — MMH StockFlow nhắc việc / leo thang (RH_StockFlow.gs)
+  try { if (typeof sfTick_ === 'function') out.sf = sfTick_(); } catch (e) { out.errors.push('sf: ' + e); }
+  try { if (typeof sfsTick_ === 'function') out.sfs = sfsTick_(); } catch (e) { out.errors.push('sfs: ' + e); }   // ★ v3.69 — StockFlow ghi đơn sang 2 file Sheet thật (RH_StockFlowSheet.gs)   // ★ v3.67 — MMH StockFlow nhắc việc / leo thang (RH_StockFlow.gs)
   try { out.dyp = dypTick_(); } catch (e) { out.errors.push('dyp: ' + e); }        // ★ v3.51 — báo số podcast mới (RH_DailySocial.gs)             // ★ v3.50 — Chíp nhắc học (RH_DailyAcct.gs)            // ★ v3.49 — số MMH Daily Podcast mỗi sáng đúng giờ (RH_DailyKick.gs)
   out.ms = Date.now() - t0;
   try { PropertiesService.getScriptProperties().setProperty('HW_LAST', JSON.stringify({ at: new Date().toISOString(), r: out })); } catch (e) {}

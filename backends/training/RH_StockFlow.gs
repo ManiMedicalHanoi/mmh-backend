@@ -43,6 +43,7 @@
  *    bắt đầu (≤ 5 phút), còn ≤ 10 phút theo định mức (thông báo có nút "Xin thêm 15 phút" — act 'more'). Thông báo của việc mở thẳng việc (#t=).
  *  v1.4 (08/12/2026): mã đăng nhập kho (sc) + nhật ký việc kho — RH_StockFlowKho.gs. Giờ làm nhân viên gửi ⇒ Đàm Hà xác nhận (avail.st wait | ok),
  *    nhắc Đàm Hà khi giờ làm chờ xác nhận quá 30 phút làm việc.
+ *  v1.5 (08/12/2026): ghi đơn có cờ o.sheet sang 2 file Sheet thật + đọc lại trạng thái — RH_StockFlowSheet.gs (action sfSheet, sfsSoon_ sau lệnh lưu, sfsTick_ trong hwWarm).
  * ============================================================================
  */
 var SF = {
@@ -239,6 +240,7 @@ function apiSfSave(p) {
     delete out.seqs;
     if (evs.length) { try { out.kick = sfKick_(); } catch (e) { out.kick = 'lỗi'; } }
   }
+  if (out.ok) { try { if (typeof sfsSoon_ === 'function') sfsSoon_(out.items); } catch (e) {} }   // v1.5: ghi sang 2 file Sheet thật (RH_StockFlowSheet.gs)
   if (rid && out.ok) sc.put('sf:rid:' + rid, JSON.stringify(out), 900);
   return out;
 }
@@ -616,7 +618,7 @@ function apiSfHist(p) {
   }
   return { ok: true, events: out };
 }
-var SF_ROUTES = { sfCode: function (p) { return apiSfCode(p); }, sfHist: apiSfHist, sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
+var SF_ROUTES = { sfSheet: function (p) { return apiSfSheet(p); }, sfCode: function (p) { return apiSfCode(p); }, sfHist: apiSfHist, sfMaster: apiSfMaster, sfPeople: apiSfPeople, sfPeopleSave: apiSfPeopleSave, sfTick: apiSfTick, sfLogin: apiSfLogin, sfBoot: apiSfBoot, sfSave: apiSfSave, sfUpload: apiSfUpload, sfReset: apiSfReset, sfPush: apiSfPush, sfPushJobs: apiSfPushJobs, sfPushGone: apiSfPushGone, sfDiag: apiSfDiag };
 function sfRoute_(action, p) {
   var fn = SF_ROUTES[action]; if (!fn) return { ok: false, error: 'Không tìm thấy chức năng: ' + action };
   try { return fn(p); } catch (e) { return { ok: false, error: String(e && e.message || e).slice(0, 200) }; }
