@@ -1,0 +1,84 @@
+/* mmh-motion.css — bộ chuyển động dùng chung cho app MMH (skill mmh-ui-polish).
+   An toàn khi hỏng: hiệu ứng hiện dần chỉ chạy khi JS đã thêm lớp html.mm-on; giảm chuyển động ⇒ tắt hết.
+   Màu lấy từ biến của app nếu có (--t-pri, --steel, --navy…), không thì dùng màu Style M. */
+:root{
+  --mm-ease:cubic-bezier(.22,1,.36,1);      /* ra nhanh, dừng êm: mặc định */
+  --mm-ease-io:cubic-bezier(.65,0,.35,1);   /* đi qua lại: tab, lật tháng */
+  --mm-fast:140ms; --mm-mid:240ms; --mm-slow:420ms;
+  --mm-accent:var(--t-pri,var(--steel,#5A84A6));
+  --mm-hi:var(--cream,#FBE9B7);              /* ô đổi số: nền kem rồi tắt dần */
+  --mm-skel:#E7ECF1; --mm-skel2:#F3F6F9;
+  --mm-shadow:0 8px 24px rgba(31,52,66,.14);
+}
+
+/* R01 bấm lún */
+.mm-press{transition:transform var(--mm-fast) var(--mm-ease)}
+.mm-press:active{transform:scale(.97)}
+
+/* R19 hiện dần (chỉ mức C, hoặc lần mở đầu tiên) */
+html.mm-on [data-mm-reveal]:not(.mm-in){opacity:0;transform:translateY(10px);filter:blur(4px)}
+html.mm-on [data-mm-reveal]{transition:opacity 520ms var(--mm-ease),transform 520ms var(--mm-ease),filter 520ms var(--mm-ease);
+  transition-delay:calc(var(--mm-i,0) * 60ms)}
+
+/* R02 khung xương */
+.mm-skel{display:block;border-radius:6px;min-height:.9em;
+  background:linear-gradient(90deg,var(--mm-skel) 0,var(--mm-skel2) 40%,var(--mm-skel) 80%) 0 0/300% 100%;
+  animation:mm-sh 1.3s linear infinite}
+.mm-skel.l{height:12px;margin:8px 0}.mm-skel.l:nth-child(3n){width:72%}.mm-skel.t{height:22px;width:46%}
+@keyframes mm-sh{to{background-position:-300% 0}}
+
+/* R03 ô có số mới */
+.mm-flash{animation:mm-fl 1.6s var(--mm-ease)}
+@keyframes mm-fl{0%,18%{background-color:var(--mm-hi)}100%{background-color:transparent}}
+
+/* số không nhảy chiều rộng khi chạy */
+.mm-num{font-variant-numeric:tabular-nums}
+
+/* R06 thanh chọn có nền trượt: <div class="mm-seg"><i class="mm-seg-ind"></i><button aria-pressed>…</button>…</div> */
+.mm-seg{position:relative;display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--mm-skel2)}
+.mm-seg>button{position:relative;z-index:1;border:0;background:none;padding:6px 12px;border-radius:8px;font:inherit;cursor:pointer;color:inherit}
+.mm-seg-ind{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:8px;background:#fff;
+  box-shadow:0 1px 2px rgba(31,52,66,.12);transition:transform var(--mm-mid) var(--mm-ease-io),width var(--mm-mid) var(--mm-ease-io)}
+
+/* R09 thanh dính có bóng khi đã cuộn (MM.stuck) */
+.mm-stuck{box-shadow:0 1px 0 rgba(31,52,66,.08),0 6px 14px -10px rgba(31,52,66,.35);transition:box-shadow var(--mm-mid)}
+
+/* R10 thông báo */
+.mm-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;transform:translate(-50%,16px);opacity:0;
+  background:#1F3442;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:var(--mm-shadow);
+  transition:transform var(--mm-mid) var(--mm-ease),opacity var(--mm-mid) var(--mm-ease);pointer-events:none}
+.mm-toast.on{transform:translate(-50%,0);opacity:1}
+
+/* R15 vòng lan (tối đa 3 lần) cho phần tử SVG hoặc HTML */
+.mm-ping{transform-box:fill-box;transform-origin:center;animation:mm-ping 1.4s var(--mm-ease) 3}
+@keyframes mm-ping{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+
+/* R18 ảnh hiện mờ khi tải xong (giữ chỗ bằng aspect-ratio ở app) */
+img.mm-img{opacity:0;transition:opacity 360ms var(--mm-ease)}img.mm-img.ok{opacity:1}
+
+/* R12 sparkline */
+.mm-spark{display:block;overflow:visible}
+.mm-spark path.ln{fill:none;stroke:var(--mm-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mm-spark path.ar{fill:var(--mm-accent);opacity:.12;stroke:none}
+.mm-spark .dot{fill:var(--mm-accent)}
+
+/* R08 thẻ trượt từ dưới (điện thoại) */
+.mm-sheet-bg{position:fixed;inset:0;background:rgba(20,32,42,.35);opacity:0;transition:opacity var(--mm-mid);z-index:900}
+.mm-sheet{position:fixed;left:0;right:0;bottom:0;z-index:901;max-height:88vh;overflow:auto;background:#fff;border-radius:16px 16px 0 0;
+  padding:8px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform 300ms var(--mm-ease);
+  box-shadow:0 -8px 30px rgba(31,52,66,.18);overscroll-behavior:contain;touch-action:pan-y}
+.mm-sheet:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#C9D3DC;margin:0 auto 10px}
+.mm-sheet.on{transform:translateY(0)}.mm-sheet-bg.on{opacity:1}
+
+/* R05 / R22 View Transitions (Chrome, Edge, Safari 18+). Trình duyệt cũ ⇒ đổi tức thì. */
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms;animation-timing-function:var(--mm-ease)}
+::view-transition-group(*){animation-duration:320ms;animation-timing-function:var(--mm-ease)}
+
+@media (prefers-reduced-motion:reduce){
+  html.mm-on [data-mm-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .mm-skel,.mm-ping,.mm-flash{animation:none!important}
+  .mm-flash{background-color:var(--mm-hi)}
+  .mm-press:active{transform:none}
+  .mm-seg-ind,.mm-sheet,.mm-sheet-bg,.mm-toast,img.mm-img{transition:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

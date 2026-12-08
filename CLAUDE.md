@@ -1360,3 +1360,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Chạy: `sfsSoon_` sau lệnh lưu (trigger 1 lần ~20 giây) + `sfsTick_` trong hwWarm (6–22h). Tắt: Script Property `SF_SHEET_ON = 0`.
   Action `sfSheet` (phiên email công ty): `op=view&oid` (dòng của đơn trên 2 file + link) · `op=run[&oid]` (Admin / Sales support / Đàm Hà / Kế toán) · `op=status` / `op=dry&oid` / `op=on|off` (key = 8 ký tự cuối Script ID hoặc Admin).
   Kiểm tra quyền mở 2 file: workflow Kiểm tra ▸ ping `training?action=sfSheet&op=status&key=XIk_fdQ-&full=1`. Thử: harness Node giả lập 2 file (scratchpad, không có trong repo).
+- **08/12/2026 — MMH Hospital Intel / Bản đồ bệnh viện (người dùng yêu cầu: cào website bệnh viện khách hàng ⇒ app kiểu đọc báo + bản đồ)**: tài liệu `docs/hosp-intel/README.md`, skill phân tích sâu `.claude/skills/hosp-intel/SKILL.md`.
+  Bộ cào `tools/hosp/` (crawl.mjs · ai.mjs Claude Haiku 5.5 chỉ bài mới · bundle.mjs) + workflow **Bệnh viện — cào website + phân tích** (`hosp-crawl.yml`, 02:13 VN; `only` = mã, `mode=dry`), dữ liệu `research/hosp/db/` (riêng tư).
+  Training Hub v3.70 `RH_Hosp.gs` (tiền tố `hs`, đi thẳng ở doGet / doPost): `hsPut` (key) · `hsData` / `hsFollow` / `hsCrawl` (phiên email công ty) · `hsList` (key) · `hsTick_` trong hwWarm (01:00–06:00 đánh thức lượt cào).
+  App `apps/hosp-portal/` (bản đồ SVG như Tender Map, 1.269 cơ sở csyt, hồ sơ bệnh viện, Tin mới, Xu hướng thủ thuật, Nhân sự, Theo dõi; PWA) — đưa lên kho công khai `territory-data-portal`, KHÔNG kèm dữ liệu.
+  Danh mục ưu tiên `tools/hosp/hospitals.json` (id = mã csyt). Facebook công khai: giai đoạn 2 (chưa làm).

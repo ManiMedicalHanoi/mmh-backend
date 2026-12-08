@@ -24,7 +24,7 @@ export const PROC = {
   gm:   { sp: 'mat', vi: 'Giác mạc – bề mặt nhãn cầu', re: /giac mac|ghep giac mac|mong thit|mong mat|kho mat|ket mac|bo mat nhan cau|keratoconus|cross ?link/, mmh: ['chi_nk', 'dao_nk'] },
   kx:   { sp: 'mat', vi: 'Khúc xạ', re: /khuc xa|can thi|vien thi|loan thi|lasik|smile|femto|phakic|icl|ortho-?k|kinh ap trong/, mmh: ['dao_nk'] },
   thm:  { sp: 'mat', vi: 'Tạo hình mi – lệ – hốc mắt', re: /mi mat|sup mi|le dao|tui le|hoc mat|tao hinh mat|quam mi|u mi/, mmh: ['chi_nk'] },
-  mn:   { sp: 'mat', vi: 'Mắt nhi – lác', re: /mat nhi|lac|nhuoc thi|rop|vong mac tre de non|mat tre em/, mmh: ['chi_nk'] },
+  mn:   { sp: 'mat', vi: 'Mắt nhi – lác', re: /mat nhi|mat lac|lac mat|benh lac|phau thuat lac|lac ngoai|lac trong|nhuoc thi|vong mac tre de non|\brop\b|mat tre em/, mmh: ['chi_nk'] },
   // Nha khoa
   nn:   { sp: 'rhm', vi: 'Nội nha', re: /noi nha|dieu tri tuy|ong tuy|chua tuy|tuy rang|tram may|endo/, mmh: ['tram_tay', 'jizai'] },
   ph:   { sp: 'rhm', vi: 'Phục hình – thẩm mỹ răng', re: /phuc hinh|rang su|veneer|mao rang|cau rang|tram rang|composite|tay trang|tham my rang|dan su/, mmh: ['diaburs', 'composite', 'bond', 'bleach'] },
