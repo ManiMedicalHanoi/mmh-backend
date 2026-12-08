@@ -19,8 +19,8 @@ jobs:
       - run: npm i --no-save playwright@1.48.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Tra cứu
-        env: { KW: '${{ inputs.kw }}', OUT: work/dmec }
-        run: node tools/dmec/probe.mjs
+        env: { Q: '${{ inputs.kw }}', OUT: work/dmec }
+        run: node tools/dmec/search.mjs
       - name: PDF ⇒ chữ
         if: ${{ !cancelled() }}
         run: for f in work/dmec/*.pdf; do [ -s "$f" ] && pdftotext -layout "$f" "$f.txt" || true; done
