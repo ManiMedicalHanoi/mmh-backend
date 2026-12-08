@@ -404,7 +404,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const f2 = env.call({ action: 'spFresh', tk: STAFF_TK });
   check('S-22c bấm lại trong 60 giây ⇒ không gọi Meta lần nữa', f2.ok && f2.recent, JSON.stringify(f2));
   const b = env.call({ action: 'spBoot', tk: STAFF_TK });
-  check('S-22d spBoot có bài mới, base 365 ngày, sync, gen', b.posts.some((x) => x.id === PG + '_2') && b.base.length === 2 && b.base[0].length === 15 && b.sync && b.gen === g1.gen, JSON.stringify({ n: b.base.length, sync: b.sync }));
+  check('S-22d spBoot có bài mới, base 365 ngày, sync, gen', b.posts.some((x) => x.id === PG + '_2') && b.base.length === 2 && b.base[0].length === 16 && b.sync && b.gen === g1.gen, JSON.stringify({ n: b.base.length, sync: b.sync }));
   check('S-22e quảng cáo hôm nay được lấy (số tạm)', rows(env, 'ADS').some((r) => r[3] === 'C1'));
   const bad = env.call({ action: 'spFresh' });
   check('S-22f không đăng nhập ⇒ từ chối', !bad.ok && bad.code === 'AUTH', JSON.stringify(bad));
@@ -537,7 +537,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   state.postView = 555; env.tick(5000);
   const r3 = env.ctx.spRun_('hourly', {}), g3 = env.props.get('SP_BOOT_GEN');
   check('S-27b số người xem đổi ⇒ đổi thế hệ', g3 !== g2 && r3.summary.chg > 0, JSON.stringify([g3, r3.summary.chg]));
-  const t = env.ctx.spToday_(), k = 'spboot_v4_' + env.ctx.spDayAdd_(t, -89) + '_' + t + '_' + g3;
+  const t = env.ctx.spToday_(), k = 'spboot_v5_' + env.ctx.spDayAdd_(t, -89) + '_' + t + '_' + g3;
   check('S-27c đổi xong dựng sẵn bản đệm mở app 90 ngày', env.cache.has(k), [...env.cache.keys()].filter((x) => /spboot/.test(x)).join(','));
   const b = env.call({ action: 'spBoot', tk: STAFF_TK, from: env.ctx.spDayAdd_(t, -89), to: t }), ba = env.call({ action: 'spBoot', tk: ADMIN_TK, from: env.ctx.spDayAdd_(t, -89), to: t });
   check('S-27d mở app lấy bản đệm; cờ Admin riêng từng người (không dính bản đệm chung)', b.cached && b.admin === false && ba.cached && ba.admin === true, JSON.stringify([b.cached, b.admin, ba.admin]));
