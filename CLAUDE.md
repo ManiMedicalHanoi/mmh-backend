@@ -1385,3 +1385,5 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   trang bệnh viện kiểu trang Facebook (ảnh bìa chỉ nhận ảnh ngang ≥ 500 px, không chữ đè; logo tròn; thẻ; nút Theo dõi · Bản đồ · Website); ảnh bệnh viện = lưới 3 cột, bỏ ảnh trùng / nhỏ / quá dọc / băng rôn; ảnh bài giữ tỉ lệ + nền mờ (không cắt mặt);
   Key stakeholder theo từng bệnh viện, lọc Lãnh đạo · Trưởng khoa · Bác sĩ. Dữ liệu: `hospitals.json` trường `bad` = tên miền SAI cơ sở (crawl bỏ, xoá dữ liệu đã cào từ đó — BV RHM TP.HCM từng nhận nhầm ranghammat.com.vn là website cá nhân);
   `profile.mjs` VER 2: "tong_quan" không viết câu nói về dữ liệu (app cũng lọc `cleanTq`).
+
+- **09/12/2026 — Bản đồ bệnh viện v1.6 (người dùng)**: Hồ sơ bệnh viện trên máy tính = danh sách DỌC chia 4 nhóm (Nhãn khoa · Công lập / Tư nhân, Nha khoa · Công lập / Tư nhân; `GGRP`, `gGrp`) + khung tham chiếu bên phải (`gSel`: thông tin liên hệ, 6 số, giới thiệu, ban lãnh đạo, công nghệ, tin mới, nút Mở hồ sơ đầy đủ · Theo dõi · Bản đồ · Website; phím ↑ ↓ chuyển bệnh viện). Bộ lọc chuyên khoa + công / tư + 4 ô số nhóm (bấm lần nữa = tất cả). Điện thoại: chỉ danh sách, chạm ⇒ trang bệnh viện.
