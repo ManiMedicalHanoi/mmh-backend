@@ -8,11 +8,11 @@ for (const f of fs.readdirSync(DB).filter(f => f.endsWith('.json'))) {
   const D = JSON.parse(fs.readFileSync(path.join(DB, f))), P = D.prof || {};
   let posts = Object.values(D.posts || {}).filter(p => !(p.ai && p.ai.keep === false) && !p.noise && (!p.d || p.d >= since));
   posts.sort((a, b) => (b.d || '').localeCompare(a.d || '')); posts = posts.slice(0, 90);
-  B.hosp.push({ id: D.id, n: D.n, p: D.p, sp: D.sp, own: D.own, pri: D.pri, lat: D.lat, lng: D.lng, fol: D.fol || [], site: D.site || '', ok: D.ok || 0,
+  B.hosp.push({ id: D.id, n: D.n, p: D.p, sp: D.sp, ck: D.ck || '', org: D.org || 0, chain: D.chain || 0, hang: P.hang || '', own: D.own, pri: D.pri, lat: D.lat, lng: D.lng, fol: D.fol || [], site: D.site || '', ok: D.ok || 0,
     logo: P.logo || '', icon: P.icon || '', hero: /\/$/.test(P.hero || '') ? '' : (P.hero || ''), desc: P.desc || '', about: (P.about || '').slice(0, 1600), addr: P.addr || '', phone: P.phone || '', email: P.email || '',
     depts: (P.units || P.depts || []).map(x => [x.t, x.h]), orgChart: P.orgChart || '', prof: profOf(D), gal: galOf(D), last: D.last || '', err: (D.err || []).slice(0, 2), nAll: Object.keys(D.posts || {}).length });
   for (const p of posts) { const a = p.ai || {};
-    B.posts.push([D.id, p.d || '', p.t, p.u, p.img || '', a.s || (p.s || [])[0] || '', a.sp || p.sp || [], a.proc || p.proc || [], a.mmh || p.mmh || [], a.sum || '', a.sig ?? -1, a.why || '', a.s ? 1 : 0, (p.lead || '').slice(0, 280), (p.att || []).slice(0, 6).map(x => [x.t, x.u]), a.han || '', a.hang || '', (a.tech || []).map(x => [x.ten, x.loai])]);
+    B.posts.push([D.id, p.d || '', p.t, p.u, p.img || '', a.s || (p.s || [])[0] || '', a.sp || p.sp || [], a.proc || p.proc || [], a.mmh || p.mmh || [], a.sum || '', a.sig ?? -1, a.why || '', a.s ? 1 : 0, (p.lead || '').slice(0, 280), (p.att || []).slice(0, 6).map(x => [x.t, x.u]), a.han || '', a.hang || '', (a.tech || []).map(x => [x.ten, x.loai]), a.ev ? [a.ev.n, a.ev.a, a.ev.b, a.ev.c, a.ev.q, a.ev.f] : 0]);
     for (const x of a.people || []) B.people.push([D.id, p.d || '', x.ten, x.chuc_vu, x.su_kien, p.u]); }
   for (const s of D.staff || []) B.staff.push([D.id, s.hv, s.ten, s.role || '', s.dept || '', s.img || '']);
 }

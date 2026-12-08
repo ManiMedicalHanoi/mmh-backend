@@ -11,7 +11,8 @@ on:
     branches: ['claude/**']
     paths: ['tools/hosp/crawl.mjs', 'tools/hosp/ai.mjs', 'tools/hosp/bundle.mjs', 'tools/hosp/profile.mjs', 'tools/hosp/shots.cjs', 'tools/hosp/taxonomy.mjs', 'tools/hosp/hospitals.json', '.github/workflows/hosp-crawl.yml']
   schedule:
-    - cron: '13 19 * * *'
+    - cron: '13 19 * * *'   # 02:13 giờ VN
+    - cron: '43 6 * * *'    # 13:43 giờ VN — lượt thứ 2 / ngày (142 cơ sở ⇒ đọc hết 1 vòng trong ~3 ngày)
 concurrency: { group: hosp-crawl, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -22,7 +23,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npm i --no-save playwright@1 @anthropic-ai/sdk && npx playwright install --with-deps chromium
+      # v1.1: dùng Google Chrome có sẵn trên máy GitHub (bỏ bước tải Chromium + thư viện hệ thống ~12 phút / lượt)
+      - run: npm i --no-save playwright@1 @anthropic-ai/sdk
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
       - name: Địa chỉ Training Hub
         run: |
           echo "TH_URL=$(node -e 'console.log(require("./backends.json").training.url)')" >> $GITHUB_ENV
@@ -30,7 +33,7 @@ jobs:
       - name: Cào website
         run: node tools/hosp/crawl.mjs
         env:
-          HOSP_ONLY: ${{ github.event.inputs.only || (github.event_name == 'push' && 'Ow842605269,Ow225209455,Ow703386658,S2d71e89f,On4265539889,Ow1463633171,M_NKKIM') || '' }}
+          HOSP_ONLY: ${{ github.event.inputs.only || (github.event_name == 'push' && 'Ow842605269,A_VOS,Q_APAO,Q_ESCRS,M_VIETNGA,Ow1236021589,M_NKKIM') || '' }}
           HOSP_N: ${{ github.event.inputs.n || '24' }}
           HOSP_MIN: '75'
       - name: Claude đọc bài mới
