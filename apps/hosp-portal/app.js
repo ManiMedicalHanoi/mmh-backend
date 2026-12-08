@@ -3,7 +3,7 @@
    Màn: Bản đồ · Giới thiệu (hồ sơ, sơ đồ tổ chức, khoa phòng, dịch vụ) · Tin mới · Đấu thầu & mua sắm · Xu hướng · Key stakeholder · Theo dõi. Hồ sơ bệnh viện mở bên phải (máy tính) / toàn màn (điện thoại). */
 (function () {
 "use strict";
-var VER = "1.2";
+var VER = "1.2.1";
 var TH = window.HS_API || "https://script.google.com/macros/s/AKfycbwsX4cQEoH4LNlmcNfe8qWIM9K6EiDEXy7PjhP9bHY2citL6xHn5L1unsAlQJHyL9EP/exec";
 var LS_TK = "mmh_tk", LS_MAIL = "mmh_last_email", LS_DATA = "hs_data_v1", LS_UI = "hs_ui_v1";
 var $ = function (id) { return document.getElementById(id); };
@@ -125,7 +125,7 @@ function load(force) {
       if (!d || !d.ok) { if (d && d.code === "AUTH") { ls(LS_TK, null); gate(); return; } toast((d && d.error) || "Chưa tải được dữ liệu."); return; }
       S.me = d.me || S.me;
       if (d.same) { S.follow = d.follow || S.follow; if (c) { c.follow = S.follow; ls(LS_DATA, c); } render(); return; }
-      if (d.empty) { S.follow = d.follow || {}; S.empty = true; render(); return; }
+      if (d.empty) { if (!S.loaded) ingest({ at: "", hosp: [], posts: [], staff: [], people: [] }, d.follow || {}); S.empty = true; render(); toast("Dữ liệu bệnh viện đang được nạp lần đầu, vài giờ nữa mở lại sẽ có. Sau đó cập nhật mỗi đêm."); return; }
       return gunzipB64(d.gz).then(function (B) { ingest(B, d.follow); try { ls(LS_DATA, { gen: d.gen, gz: d.gz, follow: d.follow }); } catch (e) {} render(); if (c && c.gen !== d.gen) toast("Vừa có dữ liệu mới."); });
     }, function () { if (!S.loaded) toast("Không kết nối được máy chủ. Đang xem dữ liệu lưu trên máy."); });
   });
