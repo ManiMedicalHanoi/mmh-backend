@@ -1,15 +1,4 @@
 PDF andaman-volk 403 555
 PDF ptn-112403 403 555
 PDF ptn-109819 200 228188
-TRANG lỗi vb-297129 page.goto: net::ERR_NAME_NOT_RESOLVED at https://dmec.moh.gov.vn/widget/van-ban-cong-bo?p_p_id=vanbancongbo_WAR_trangthietbiyteportlet&p_p_lifecycle=0&p_p_state
-TRANG lỗi pl-11018 page.goto: net::ERR_NAME_NOT_RESOLVED at https://dmec.moh.gov.vn/cong-khai-phan-loai-ttbyt?p_p_id=vanbancongkhaipl_WAR_trangthietbiyteportlet&p_p_lifecycle=0&p_
-TRANG CHỦ lỗi page.goto: net::ERR_NAME_NOT_RESOLVED at https://dmec.moh.gov.vn/
-Call log:
-  - navigating to "https://dmec.moh.gov.vn/", waiting until "networkidle"
-
-TRA CỨU lỗi https://dmec.moh.gov.vn/van-ban-cong-bo page.goto: net::ERR_NAME_NOT_RESOLVED at https://dmec.moh.gov.vn/van-ban-cong-bo
-Call log:
-  - navigating to "https://dm
-TRA CỨU lỗi https://dmec.moh.gov.vn/cong-khai-phan-loai-ttbyt page.goto: net::ERR_NAME_NOT_RESOLVED at https://dmec.moh.gov.vn/cong-khai-phan-loai-ttbyt
-Call log:
-  - navigating to "
+TRANG CHỦ 0 link, mục tra cứu: 0
