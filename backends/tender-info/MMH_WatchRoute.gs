@@ -727,7 +727,8 @@ function wtrPkgData_(b, C) {
 }
 /** đưa phần còn thiếu của gói vào hàng đợi tải (bot cloud): gói chưa có ⇒ thêm; KHLCNT chưa có ⇒ thêm */
 function wtrPkgQueue_(D, me) {
-  const want = D.missing.filter(function (x, i, a) { return a.indexOf(x) === i; }).concat(D.missing.indexOf('kq') >= 0 ? ['nt', 'hh'] : []);
+  let want = D.missing.filter(function (x, i, a) { return a.indexOf(x) === i; }).concat(D.missing.indexOf('kq') >= 0 ? ['nt', 'hh'] : []);
+  if (want.length && (D.hs || []).length) want = wtqTrim_(D.hs, want, 6, false).want;   // 09/12/2026: bỏ phần cần Agent / chưa tới giờ mở thầu, giãn cách 6 giờ (MMH_WatchNpp.gs)
   const q = [];
   if (!want.length && !D.needKh) return q;
   const c = CacheService.getScriptCache(), ck = 'wtrPq:' + D.b;
