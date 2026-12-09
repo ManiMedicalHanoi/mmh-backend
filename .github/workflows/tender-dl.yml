@@ -9,7 +9,7 @@ name: Theo dõi gói thầu — tải hồ sơ
 # hỏi tender-info wPing, còn gói chờ + không có lượt nào đang chạy ⇒ workflow_dispatch). Mỗi lượt tải tới 40 phút rồi TỰ GỌI LƯỢT KẾ khi hàng đợi còn gói.
 on:
   schedule:
-    - cron: '*/5 0-14 * * 1-6'
+    - cron: '*/5 * * * *'   # 10/12/2026: 24/7 (người dùng yêu cầu)
   workflow_dispatch:
     inputs:
       requeue:

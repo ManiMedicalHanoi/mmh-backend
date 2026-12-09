@@ -23,7 +23,8 @@ function wtkGh_(method, path, body, tok) {
 function wtkTick_(force) {
   var sc = CacheService.getScriptCache(), P = PropertiesService.getScriptProperties();
   var now = new Date(), h = +Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'H');
-  if (!force && (h < 6 || h >= 22)) return { skip: 'ngoài giờ' };
+  // 10/12/2026 (người dùng: bot tải hồ sơ chạy 24/7): bỏ giới hạn 6h–22h; Script Property WTK_NIGHT = '0' ⇒ quay lại chỉ chạy 6h–22h
+  if (!force && P.getProperty('WTK_NIGHT') === '0' && (h < 6 || h >= 22)) return { skip: 'ngoài giờ' };
   if (sc.get(force ? 'wtk:f' : 'wtk')) return { skip: 'vừa kiểm' };
   sc.put(force ? 'wtk:f' : 'wtk', '1', force ? 60 : WTK.GAP_S);
   var tok = wtkTok_(), out = { at: Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss') };
