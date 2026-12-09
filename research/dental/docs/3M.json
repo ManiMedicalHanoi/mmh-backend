@@ -3,7 +3,7 @@
  "base": [
   "https://www.solventum.com/"
  ],
- "sitemapUrls": 39948,
+ "sitemapUrls": 39949,
  "lines": [
   {
    "model": "filtekbulkfill",
@@ -11,9 +11,7 @@
    "kw": [
     "filtek",
     "bulk",
-    "fill",
-    "espe",
-    "5mm"
+    "fill"
    ]
   },
   {
@@ -22,8 +20,7 @@
    "kw": [
     "filtek",
     "bulk",
-    "fill",
-    "a1"
+    "fill"
    ]
   },
   {
@@ -32,8 +29,7 @@
    "kw": [
     "filtek",
     "z250",
-    "xt",
-    "solventum"
+    "xt"
    ]
   },
   {
@@ -98,7 +94,6 @@
    "name": "Sealant trám bít hố rãnh ESPE ™ Clinpro ™ - 3M",
    "kw": [
     "sealant",
-    "espe",
     "clinpro"
    ]
   },

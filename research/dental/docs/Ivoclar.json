@@ -3,7 +3,7 @@
  "base": [
   "https://www.ivoclar.com/en_li/"
  ],
- "sitemapUrls": 10013,
+ "sitemapUrls": 10538,
  "lines": [
   {
    "model": "tetricnflowbulkfill",
@@ -24,7 +24,7 @@
     "ceram",
     "bulk",
     "fill",
-    "4mm"
+    "polymer"
    ]
   },
   {
@@ -34,8 +34,7 @@
     "te",
     "econom",
     "plus",
-    "pack",
-    "vivadent"
+    "pack"
    ]
   },
   {
@@ -43,9 +42,7 @@
    "name": "Bộ Kit composite trám thẩm mỹ - Empress Direct Basic Kit Ivoclar Vivadent",
    "kw": [
     "empress",
-    "direct",
-    "basic",
-    "vivadent"
+    "direct"
    ]
   },
   {
@@ -55,8 +52,7 @@
     "te",
     "econom",
     "plus",
-    "into",
-    "vivadent"
+    "into"
    ]
   },
   {
@@ -64,8 +60,7 @@
    "name": "Composite đặc Tetric N-Ceram 2 - Ivoclar Vivadent",
    "kw": [
     "tetric",
-    "ceram",
-    "vivadent"
+    "ceram"
    ]
   },
   {
@@ -73,8 +68,7 @@
    "name": "Composite đặc trám nguyên khối Tetric N-PowerFill 2 - Ivoclar Vivadent",
    "kw": [
     "tetric",
-    "powerfill",
-    "vivadent"
+    "powerfill"
    ]
   },
   {
@@ -91,9 +85,7 @@
    "model": "optrasculpt",
    "name": "Optrasculpt Starter kit - bộ điêu khắc composite Ivoclar Vivadent",
    "kw": [
-    "optrasculpt",
-    "starter",
-    "vivadent"
+    "optrasculpt"
    ]
   },
   {
@@ -102,8 +94,7 @@
    "kw": [
     "te",
     "econom",
-    "flow",
-    "vivadent"
+    "flow"
    ]
   },
   {
@@ -111,8 +102,7 @@
    "name": "Composite lỏng Tetric N-Flow 2 - Ivoclar Vivadent",
    "kw": [
     "tetric",
-    "flow",
-    "vivadent"
+    "flow"
    ]
   },
   {
@@ -120,8 +110,7 @@
    "name": "Composite lỏng trám nguyên khối Tetric N-PowerFlow 2 - Ivoclar Vivadent",
    "kw": [
     "tetric",
-    "powerflow",
-    "vivadent"
+    "powerflow"
    ]
   },
   {
@@ -130,8 +119,7 @@
    "kw": [
     "empress",
     "direct",
-    "effect",
-    "vivadent"
+    "effect"
    ]
   },
   {
@@ -147,8 +135,7 @@
    "name": "Keo trám dạng nhộng -Helioseal F Plus Ivoclar Vivadent",
    "kw": [
     "helioseal",
-    "plus",
-    "vivadent"
+    "plus"
    ]
   },
   {
@@ -156,8 +143,7 @@
    "name": "Súng bắn nhộng composite dùng được nhộng tất cả các hãng CAVIFIL INJECTOR Ivoclar Vivadent",
    "kw": [
     "cavifil",
-    "injector",
-    "vivadent"
+    "injector"
    ]
   },
   {
@@ -166,9 +152,7 @@
    "kw": [
     "che",
     "empress",
-    "direct",
-    "opaque",
-    "vivadent"
+    "direct"
    ]
   },
   {
@@ -195,8 +179,7 @@
    "model": "helioseal",
    "name": "Trám bít hố rãnh Helioseal Ivoclar Vivadent",
    "kw": [
-    "helioseal",
-    "vivadent"
+    "helioseal"
    ]
   },
   {
@@ -204,8 +187,7 @@
    "name": "Keo dán - Syntac Adhesive Ivoclar Vivadent",
    "kw": [
     "syntac",
-    "adhesive",
-    "vivadent"
+    "adhesive"
    ]
   },
   {
@@ -213,16 +195,14 @@
    "name": "Keo dán - Syntac Primer Ivoclar Vivadent",
    "kw": [
     "syntac",
-    "primer",
-    "vivadent"
+    "primer"
    ]
   },
   {
    "model": "heliobond",
    "name": "Keo dán Heliobond - Ivoclar Vivadent",
    "kw": [
-    "heliobond",
-    "vivadent"
+    "heliobond"
    ]
   },
   {
@@ -230,8 +210,7 @@
    "name": "Keo dán Tetric N-bond Universal - Ivoclar Vivadent",
    "kw": [
     "tetric",
-    "universal",
-    "vivadent"
+    "universal"
    ]
   },
   {
@@ -250,8 +229,7 @@
    "kw": [
     "tetric",
     "universal",
-    "vivapen",
-    "vivadent"
+    "vivapen"
    ]
   },
   {
@@ -266,8 +244,7 @@
    "name": "Keo dán công nghệ nano Tetric N-bond - Ivoclar Vivadent",
    "kw": [
     "nano",
-    "tetric",
-    "vivadent"
+    "tetric"
    ]
   },
   {
@@ -276,16 +253,14 @@
    "kw": [
     "etching",
     "email",
-    "blue",
-    "vivadent"
+    "blue"
    ]
   },
   {
    "model": "etching37%",
    "name": "Etching Gel 37% Ivoclar Vivadent - chuẩn bị bề mặt răng",
    "kw": [
-    "etching",
-    "vivadent"
+    "etching"
    ]
   },
   {
@@ -294,7 +269,6 @@
    "kw": [
     "etching",
     "etch",
-    "vivadent",
     "phosphoric",
     "acid"
    ]
@@ -305,24 +279,21 @@
    "kw": [
     "etching",
     "eco",
-    "etch",
-    "vivadent"
+    "etch"
    ]
   },
   {
    "model": "etchingnetching",
    "name": "Etching răng N-etching - Ivoclar Vivadent",
    "kw": [
-    "etching",
-    "vivadent"
+    "etching"
    ]
   },
   {
    "model": "monobondn",
    "name": "Monobond N - Ivoclar Vivadent",
    "kw": [
-    "monobond",
-    "vivadent"
+    "monobond"
    ]
   },
   {
@@ -331,8 +302,7 @@
    "kw": [
     "monobond",
     "etch",
-    "primer",
-    "vivadent"
+    "primer"
    ]
   },
   {
@@ -340,8 +310,7 @@
    "name": "Vật liệu hỗ trợ dán - Multilink Primer A/B Ivoclar Vivadent",
    "kw": [
     "multilink",
-    "primer",
-    "vivadent"
+    "primer"
    ]
   },
   {
@@ -349,8 +318,7 @@
    "name": "Chống ê buốt - Systemp Desensitizer Ivoclar Vivadent",
    "kw": [
     "systemp",
-    "desensitizer",
-    "vivadent"
+    "desensitizer"
    ]
   },
   {
@@ -358,8 +326,7 @@
    "name": "Chống ê buốt - Telio.Cs Desesitizer Ivoclar Vivadent",
    "kw": [
     "teliocs",
-    "desesitizer",
-    "vivadent"
+    "desesitizer"
    ]
   },
   {
@@ -375,90 +342,806 @@
    "kw": [
     "vivasens",
     "sau",
-    "cao",
-    "vivadent"
+    "cao"
    ]
   }
  ],
  "pages": [
   {
-   "url": "https://www.ivoclar.com/cs_cz/products/composites/ips-empress-direct-effect-opaque-color",
-   "title": "IPS Empress Direct Effect, Opaque and Color | Kompozit | Ivoclar CZ",
-   "h1": "IPS Empress® Direct Effect, Opaque and Color",
+   "url": "https://www.ivoclar.com/en_us/products/composites/tetric-powerflow",
+   "title": "Tetric PowerFlow | Dental Composites | Ivoclar USA",
+   "h1": "Tetric® PowerFlow",
    "models": [
-    "ipsempressdirectcolor"
+    "tetricnflowbulkfill",
+    "tetricnflow",
+    "tetricnpowerflow"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/cs_CZ/downloadcenter/#dc=atee&lang=en&search-text=12733&details=12733",
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/composites/tetric-evoceram",
+   "title": "Tetric EvoCeram | Dental Composites | Ivoclar AU",
+   "h1": "Tetric EvoCeram",
+   "models": [
+    "tetricncerambulkfill",
+    "tetricnceram"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu?document-id=36622&show-detail=1",
+     "t": "Instructions for use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/composites/tetric-evoceram",
+   "title": "The classical universal composite | Ivoclar USA",
+   "h1": "Tetric EvoCeram®",
+   "models": [
+    "tetricncerambulkfill",
+    "tetricnceram"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/composites/tetric-evoceram",
+   "title": "The classical universal composite | Ivoclar",
+   "h1": "Tetric EvoCeram",
+   "models": [
+    "tetricncerambulkfill",
+    "tetricnceram"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_asia/products/adhesives/te-econom-bond",
+   "title": "Te-Econom Bond",
+   "h1": "Te-Econom Bond",
+   "models": [
+    "teeconom",
+    "teeconominto",
+    "teeconomflow"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_asia/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/composites/te-econom-plus",
+   "title": "Te-Econom Plus | Dental Adhesive | Ivoclar",
+   "h1": "Te-Econom Plus®",
+   "models": [
+    "teeconom",
+    "teeconominto",
+    "teeconomflow"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_asia/products/composites/te-econom-plus",
+   "title": "Te-Econom Plus | Dental Adhesive | Ivoclar",
+   "h1": "Te-Econom Plus®",
+   "models": [
+    "teeconom",
+    "teeconominto",
+    "teeconomflow"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_asia/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/composites/ips-empress-direct",
+   "title": "IPS Empress Direct | Dental Composites | Ivoclar AU",
+   "h1": "IPS Empress® Direct ",
+   "models": [
+    "empressdirect",
+    "ipsempressdirectcolor",
+    "empressdirecteffect"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/downloadcenter/#dc=au&lang=en&search-text=12733&details=12733",
      "t": "Brochure",
      "k": "Brochure / catalogue"
     },
     {
-     "u": "https://www.ivoclar.com/cs_cz/eifu",
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/composites/ips-empress-direct",
+   "title": "IPS Empress Direct | Dental Composites | Ivoclar US",
+   "h1": "IPS Empress Direct®",
+   "models": [
+    "empressdirect",
+    "ipsempressdirectcolor",
+    "empressdirecteffect"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_us/downloadcenter/#dc=us&lang=en&search-text=12733&details=12733",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/composites/ips-empress-direct",
+   "title": "IPS Empress Direct | Dental Composites | Ivoclar EME",
+   "h1": "IPS Empress® Direct ",
+   "models": [
+    "empressdirect",
+    "ipsempressdirectcolor",
+    "empressdirecteffect"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en&search-text=12733&details=12733",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/composites/tetric-powerfill",
+   "title": "Tetric PowerFill | Dental Composites | Ivoclar USA",
+   "h1": "Tetric® PowerFill",
+   "models": [
+    "tetricnpowerfill"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/accessories/optrasculpt",
+   "title": "OptraSculpt | Dental Composite Modelling | Ivoclar AU",
+   "h1": "OptraSculpt®",
+   "models": [
+    "optrasculpt"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu?brand=OptraSculpt+%28OptraSculpt+Pad+%26+OptraSculpt+NG%29",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/accessories/optrasculpt",
+   "title": "OptraSculpt | Dental Composite Modelling | Ivoclar US",
+   "h1": "OptraSculpt®",
+   "models": [
+    "optrasculpt"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu?brand=OptraSculpt+%28OptraSculpt+Pad+%26+OptraSculpt+NG%29",
      "t": "Instructions for Use (eIfU)",
      "k": "IFU"
     }
    ]
   },
   {
-   "url": "https://www.ivoclar.com/de_at/products/composites/ips-empress-direct-effect-opaque-color",
-   "title": "IPS Empress Direct Effect, Opaque und Color | Dentalcomposites | Ivoclar AT",
-   "h1": "IPS Empress® Direct Effect, Opaque und Color ",
+   "url": "https://www.ivoclar.com/en_eme/products/accessories/optrasculpt",
+   "title": "OptraSculpt | Dental Composite Modelling | Ivoclar EME",
+   "h1": "OptraSculpt®",
    "models": [
-    "ipsempressdirectcolor"
+    "optrasculpt"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/de_at/downloadcenter/#dc=at&lang=de",
-     "t": "Downloadcenter",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.ivoclar.com/de_at/eifu",
-     "t": "Gebrauchsinformation (eIFU)",
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
      "k": "IFU"
     },
     {
-     "u": "https://www.ivoclar.com/de_at/links/download-center",
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu?brand=OptraSculpt+%28OptraSculpt+Pad+%26+OptraSculpt+NG%29",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
      "t": "Downloadcenter",
      "k": "PDF"
     }
    ]
   },
   {
-   "url": "https://www.ivoclar.com/de_ch/products/composites/ips-empress-direct-effect-opaque-color",
-   "title": "IPS Empress Direct Effect, Opaque und Color | Dentalcomposites | Ivoclar",
-   "h1": "IPS Empress® Direct Effect, Opaque und Color ",
+   "url": "https://www.ivoclar.com/en_au/products/prevention-and-care/helioseal-f-plus",
+   "title": "Helioseal F Plus | Composite-Based Fissure Sealant | Ivoclar AU",
+   "h1": "Helioseal F Plus",
    "models": [
-    "ipsempressdirectcolor"
+    "heliosealf",
+    "helioseal"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/de_CH/downloadcenter/#dc=ch&lang=de",
-     "t": "Downloadcenter",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.ivoclar.com/de_ch/eifu",
-     "t": "Gebrauchsinformation (eIFU)",
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
      "k": "IFU"
     },
     {
-     "u": "https://www.ivoclar.com/de_ch/links/download-center",
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu?document-id=37372&show-detail=1",
+     "t": "Instructions For Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en&search-info-212=289122%2Ctrue",
+     "t": "Download Materials",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/prevention-and-care/helioseal-f-plus",
+   "title": "Helioseal F Plus | Composite-Based Fissure Sealant | Ivoclar USA",
+   "h1": "Helioseal® F Plus",
+   "models": [
+    "heliosealf"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/prevention-and-care/helioseal-f-plus",
+   "title": "Helioseal F Plus",
+   "h1": "Helioseal F Plus",
+   "models": [
+    "heliosealf"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
      "t": "Downloadcenter",
      "k": "PDF"
     }
    ]
   },
   {
-   "url": "https://www.ivoclar.com/cs_cz/products/adhesives/excite-f",
-   "title": "Excite F | Dental Adhesives | Ivoclar CZ",
-   "h1": "Excite F",
+   "url": "https://www.ivoclar.com/en_us/products/prevention-and-care/helioseal-clear",
+   "title": "Helioseal Clear | Dental Fissure Sealant | Ivoclar USA",
+   "h1": "Helioseal® Clear",
+   "models": [
+    "helioseal"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_us/downloadcenter/#dc=us&lang=en&",
+     "t": "Download Materials",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/prevention-and-care/helioseal-clear",
+   "title": "Helioseal Clear",
+   "h1": "Helioseal Clear",
+   "models": [
+    "helioseal"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/adhesives/syntac",
+   "title": "Syntac | Dental Adhesives | Ivoclar AU",
+   "h1": "Syntac®",
+   "models": [
+    "syntacadhesive"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu?document-id=36663&show-detail=1",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/adhesives/syntac",
+   "title": "Syntac | Dental Adhesives | Ivoclar USA",
+   "h1": "Syntac®",
+   "models": [
+    "syntacadhesive"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/adhesives/syntac",
+   "title": "Syntac | Dental Adhesives | Ivoclar",
+   "h1": "Syntac®",
+   "models": [
+    "syntacadhesive"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/adhesives/heliobond",
+   "title": "Heliobond | Dental Adhesives | Ivoclar AU",
+   "h1": "Heliobond",
+   "models": [
+    "heliobond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu?document-id=36662&show-detail=1",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/adhesives/heliobond",
+   "title": "Heliobond | Dental Adhesives | Ivoclar USA",
+   "h1": "Heliobond®",
+   "models": [
+    "heliobond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/adhesives/heliobond",
+   "title": "Heliobond | Dental Adhesives | Ivoclar",
+   "h1": "Heliobond",
+   "models": [
+    "heliobond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/adhesives/tetric-n-bond-universal",
+   "title": "Tetric N-Bond Universal | Ivoclar",
+   "h1": "Tetric® N-Bond Universal",
+   "models": [
+    "tetricnbonduniversal",
+    "tetricnbonduniversalveneervivapen",
+    "tetricnbonduniversalvivapen"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=global&lang=en&search-text=17213&details=17213",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_asia/products/adhesives/tetric-n-bond-universal",
+   "title": "Tetric N-Bond Universal | Ivoclar",
+   "h1": "Tetric® N-Bond Universal",
+   "models": [
+    "tetricnbonduniversal",
+    "tetricnbonduniversalveneervivapen",
+    "tetricnbonduniversalvivapen"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_asia/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/#dc=global&lang=en&search-text=17213&details=17213",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/adhesives/excite-f",
+   "title": "Excite F | Dental Adhesives | Ivoclar AU",
+   "h1": "ExciTE F",
    "models": [
     "excitenbond"
    ],
    "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu?document-id=36660&show-detail=1",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/adhesives/excite-f",
+   "title": "Excite F | Dental Adhesives | Ivoclar USA",
+   "h1": "Excite® F",
+   "models": [
+    "excitenbond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
     {
      "u": "https://www.ivoclar.com/en_li/eifu",
      "t": "Instructions for Use (eIfU)",
@@ -467,96 +1150,206 @@
    ]
   },
   {
-   "url": "https://www.ivoclar.com/de_at/products/adhesives/excite-f",
-   "title": "Excite F | Ivoclar AT",
+   "url": "https://www.ivoclar.com/en_asia/products/adhesives/excite-f",
+   "title": "Excite F | Dental Adhesives | Ivoclar",
    "h1": "Excite F",
    "models": [
     "excitenbond"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/de_at/downloadcenter/#dc=at&lang=de",
-     "t": "Downloadcenter",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.ivoclar.com/de_li/eifu",
-     "t": "Gebrauchsinformation (eIFU)",
+     "u": "https://www.ivoclar.com/en_asia/eifu",
+     "t": "Instruction for Use",
      "k": "IFU"
     },
     {
-     "u": "https://www.ivoclar.com/de_at/links/download-center",
-     "t": "Downloadcenter",
-     "k": "PDF"
-    }
-   ]
-  },
-  {
-   "url": "https://www.ivoclar.com/de_ch/products/adhesives/excite-f",
-   "title": "Excite F",
-   "h1": "Excite F",
-   "models": [
-    "excitenbond"
-   ],
-   "docs": [
-    {
-     "u": "https://www.ivoclar.com/de_CH/downloadcenter/#dc=ch&lang=de",
-     "t": "Downloadcenter",
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/",
+     "t": "Download Center",
      "k": "PDF"
     },
     {
-     "u": "https://www.ivoclar.com/de_li/eifu",
-     "t": "Gebrauchsinformation (eIFU)",
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIfU)",
      "k": "IFU"
     },
     {
-     "u": "https://www.ivoclar.com/de_ch/links/download-center",
+     "u": "https://www.ivoclar.com/en_asia/links/download-center",
      "t": "Downloadcenter",
      "k": "PDF"
     }
    ]
   },
   {
-   "url": "https://www.ivoclar.com/es_latam/products/cementation/systemp.link",
-   "title": "Systemp.link | Ivoclar LATAM",
-   "h1": "Systemp.link",
+   "url": "https://www.ivoclar.com/en_eme/products/cementation/monobond-n",
+   "title": "Monobond N",
+   "h1": "Monobond N",
    "models": [
-    "systemp"
+    "monobondn"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/es_latam/links/download-center",
-     "t": "Download Materials",
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instructions for use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
      "k": "PDF"
     }
    ]
   },
   {
-   "url": "https://www.ivoclar.com/es_latam/products/cementation/systemp.c-b-ii",
-   "title": "Systemp.c&b II | Ivoclar LATAM",
-   "h1": "Systemp.c&b II",
+   "url": "https://www.ivoclar.com/en_asia/products/cementation/monobond-n",
+   "title": "Monobond N",
+   "h1": "Monobond N",
    "models": [
-    "systemp"
+    "monobondn"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/es_latam/links/download-center",
-     "t": "Download Materials",
+     "u": "https://www.ivoclar.com/en_asia/eifu",
+     "t": "Instructions for use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/links/download-center",
+     "t": "Downloadcenter",
      "k": "PDF"
     }
    ]
   },
   {
-   "url": "https://www.ivoclar.com/es_latam/products/cementation/systemp.desensitizer",
-   "title": "Systemp.desensitizer | Ivoclar LATAM",
-   "h1": "Systemp.desensitizer",
+   "url": "https://www.ivoclar.com/en_au/products/cementation/monobond-plus",
+   "title": "Monobond Plus | Universal Primer | Ivoclar AU",
+   "h1": "Monobond Plus",
    "models": [
-    "systemp"
+    "monobondn"
    ],
    "docs": [
     {
-     "u": "https://www.ivoclar.com/es_latam/links/download-center",
-     "t": "Download Materials",
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/?dc=au&lang=en#dc=au&lang=en&search-text=5873&details=5873",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu?document-id=24010&show-detail=1",
+     "t": "Instructions for use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_au/products/cementation/monobond-etch-prime",
+   "title": "Monobond Etch & Prime | Ceramic Primer | Ivoclar",
+   "h1": "Monobond®\nEtch & Prime",
+   "models": [
+    "monobondnetchprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/?dc=au&lang=en#dc=au&lang=en&search-text=17435&details=17435",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu?document-id=11991&show-detail=1",
+     "t": "Instructions for use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/cementation/monobond-etch-prime",
+   "title": "Monobond Etch & Prime | Ceramic Primer | Ivoclar USA",
+   "h1": "Monobond\nEtch & Prime®",
+   "models": [
+    "monobondnetchprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_us/downloadcenter/#dc=us&lang=en&search-text=17441&details=17441",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/cementation/monobond-etch-prime",
+   "title": "Monobond Etch & Prime | Ceramic Primer | Ivoclar",
+   "h1": "Monobond®\nEtch & Prime",
+   "models": [
+    "monobondnetchprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_EME/downloadcenter/#dc=eme&lang=en&search-text=17435&details=17435",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
      "k": "PDF"
     }
    ]

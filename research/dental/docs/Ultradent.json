@@ -86,7 +86,6 @@
    "model": "dentinsealant",
    "name": "Điều trị nhạy cảm cổ răng tức thì Dentin Sealant - Ultradent",
    "kw": [
-    "dentin",
     "sealant"
    ]
   },
@@ -189,7 +188,6 @@
    "model": "15%trongkhayopalescencego",
    "name": "Chất tẩy trắng răng 15%  có sẵn trong khay OPALESCENCE GO - Ultradent",
    "kw": [
-    "trong",
     "khay",
     "opalescence",
     "go"
@@ -210,8 +208,7 @@
    "kw": [
     "opalescence",
     "pf",
-    "khay",
-    "trong"
+    "khay"
    ]
   },
   {
@@ -489,7 +486,8 @@
    "title": "PermaFlo™ DC -Dual-Cure Composite Luting/Restorative Resin",
    "h1": "PermaFlo™ DC",
    "models": [
-    "permaflo"
+    "permaflo",
+    "permaflodcpermaflodcprimer"
    ],
    "docs": [
     {
@@ -560,21 +558,30 @@
    ]
   },
   {
-   "url": "https://www.ultradent.com/products/categories/composites/sealants/universal-dentin-sealant",
-   "title": "Ultradent™ Universal Dentin Sealant-For Transient Root Sensitivity",
-   "h1": "Ultradent™ Universal Dentin Sealant",
+   "url": "https://www.ultradent.com/products/categories/composites/sealants",
+   "title": "Product Category Page",
+   "h1": "Sealants",
+   "models": [
+    "dentinsealant"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/sealants/primadry",
+   "title": "PrimaDry™-Drying Agent",
+   "h1": "PrimaDry™",
    "models": [
     "dentinsealant"
    ],
    "docs": [
     {
-     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1059563f-4a6e-492f-b7d8-9afcf39855bd/cd4b74ddad4cfd15d5b60aa4a701eeb2/Ultradent-Universal-Dentin-Sealant-IFU-1012599AR02.pdf",
-     "t": "Ultradent™ Universal Dentin Sealant Protective Barrier IFU",
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2JhxG7iTqscyAXlJHRftMj/225eb0427e867e31f6770152d61ff394/UltraSeal-XT-plus-UltraSeal-XT-hydro-PrimaDry-IFU-1008544AR06.pdf",
+     "t": "UltraSeal XT™ plus / UltraSeal XT hydro™ Pit & Fissure Sealants and PrimaDry™ Drying Agent IFU",
      "k": "IFU"
     },
     {
-     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6c8MQmodvr6OsdxUtCA6by/ff842afd4cd109dc5f6eafe93c7757d8/Sensitivity-Sales-Sheet-31221AR19.pdf",
-     "t": "Sensitivity Sales Sheet 31221AR19",
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6CDOVq0rW3Ia1bBseRnDYG/201b6efa7fa97a9c9c7da974bd00a827/UltraSeal-XT-Sealant-Family-Sales-Sheet-1007280-PKAR04.pdf",
+     "t": "UltraSeal XT Sealant Family Sales Sheet 1007280-PKAR04",
      "k": "PDF"
     }
    ]
@@ -584,7 +591,9 @@
    "title": "UltraSeal XT™ plus-Hydrophobic Pit and Fissure Sealant",
    "h1": "UltraSeal XT™ plus",
    "models": [
-    "ultrasealxt"
+    "dentinsealant",
+    "ultrasealxt",
+    "ultrasealxthydro"
    ],
    "docs": [
     {
@@ -666,6 +675,33 @@
    ]
   },
   {
+   "url": "https://www.ultradent.com/products/categories/bond-etch",
+   "title": "Product Category Page",
+   "h1": "Bond / Etch",
+   "models": [
+    "ultraetchab35%phosphoricacidetchingsolutionwithantibacterial"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/bond-etch/etchants",
+   "title": "Product Category Page",
+   "h1": "Etchants",
+   "models": [
+    "ultraetchab35%phosphoricacidetchingsolutionwithantibacterial"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/bond-etch/adhesives",
+   "title": "Product Category Page",
+   "h1": "Adhesives",
+   "models": [
+    "ultraetchab35%phosphoricacidetchingsolutionwithantibacterial"
+   ],
+   "docs": []
+  },
+  {
    "url": "https://www.ultradent.com/products/categories/orthodontics/adhesives/etchants/porcelain-etch-silane",
    "title": "Ultradent™ Porcelain Etch and Silane",
    "h1": "Ultradent™ Porcelain Etch and Silane",
@@ -686,6 +722,100 @@
     {
      "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2nWPthaaMIU0ELG5ai72hZ/a9eb6c9bf6ad8014ddbc764ffac1f732/Ultradent-Porcelain-Etch-and-Silane-Sales-Sheet-68303AR15.pdf",
      "t": "Ultradent Porcelain Etch and Silane Sales Sheet 68303AR15",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/support/Venezuela",
+   "title": "International Resources-Venezuela",
+   "h1": "Venezuela",
+   "models": [
+    "ultraez"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/endodontics/sealing/endorez",
+   "title": "EndoREZ™-Root Canal Sealer",
+   "h1": "EndoREZ™",
+   "models": [
+    "ultraez"
+   ],
+   "docs": [
+    {
+     "u": "https://downloads.ctfassets.net/wfptrcrbtkd0/c737e626-355a-4eb2-b3c1-17f5873e7391/e6d5e7b7e41dff542cb06820e2cab5b7/EndoREZ-Root-Canal-Sealer-and-EndoREZ-Accelerator-Canal-Sealer-IFU-11595AR14.pdf",
+     "t": "EndoREZ™ Root Canal Sealer and EndoREZ™ Accelerator Canal Sealer IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6nJ0C77dj5III611cEh0BD/25a0eb38e2ac8c107a2d01a2af919701/Antibacterial_Activity_of_Endodontic_Sealers_by_Modified.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/3aECtN81is3nBcyjrOQoun/734033493734e754b69a2e1be1315168/Apical_quality_and_adaption_of_resilon__EndoRez___resultados_positivos_.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/33bUlTaq5nc3yU7sHbotTX/79debd01ee547a289e7b3f5f5ca2d3c0/Bone_Tissue_Response_to_a_MethacrylateBased.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/4wPBI83Vr4ORkBvIWOyMI3/d9c7e0ba96275e6402e43c743f99123c/Clinical_and_Radiographic_Evaluation_of_a_Resin-based_Root.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6TLnOdrHd0oLg5FgHQjVlz/7b067d1f706847b879d6f7924e452b37/Clinical_and_Radiographical_Evaluation_of_a_Resinbased_5_years.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/voS2CgtcFco5YMk2PlA2J/a5fb5ab13a1bfe5efbc1f141eba55d94/Effect_of_New_Obturating_Materials_on_Vertical_Root.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/hdfIBNQJNW8oq40VIOM5E/57846d6f9a05d5a921df31a980e34aa1/EI-Ramos.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5ciVe5KqnXsF8CZ8eHfO3x/6eff08827ad4cbd566f1770e4db5050a/EndoREZ_moist_canals_Zmener_08.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5iaRHSQpzv93kjbvX0I8vq/c5c476f490c193bb0b7caa86acea036b/MBRS_bookformat_8_09.pdf",
+     "t": "PDF",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/whitening/desensitizing-gel/ultraez",
+   "title": "UltraEZ™-Desensitizing Gel with Potassium Nitrate and Fluoride",
+   "h1": "UltraEZ™",
+   "models": [
+    "ultraez"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6jdE30pbMbbQxNXnPOkqzS/7dc791caaa543e04e4e50966f1d88330/UltraEZ-Syringe-Kits-IFU-1010761AR03.pdf",
+     "t": "UltraEZ™ Desensitizing Gel Syringe Kits IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6Tf0x3lWkJhR1kxDvjFF96/af39d903730a42ffc75b319cd8079497/UltraEZ-Prefilled-Trays-IFU-1010762AR02.pdf",
+     "t": "UltraEZ™ Desensitizing Gel Prefilled Trays IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6c8MQmodvr6OsdxUtCA6by/ff842afd4cd109dc5f6eafe93c7757d8/Sensitivity-Sales-Sheet-31221AR19.pdf",
+     "t": "Sensitivity Sales Sheet 31221AR19",
      "k": "PDF"
     }
    ]
@@ -755,6 +885,7 @@
    "title": "Opalescence™ Custom 10% (Non-PF)-Take-Home Whitening Gel for Custom Trays",
    "h1": "Opalescence™ Custom 10% (Non-PF)",
    "models": [
+    "opalescencepfkhaytrong",
     "opalescencepf"
    ],
    "docs": [
@@ -766,6 +897,26 @@
     {
      "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1SKo2kDJy2m1SIVrh2SYE4/81ea7ae316ae50b423de44de4981c98a/Opalescence-Custom-Teeth-Whitening-Sales-Sheet-1013408-PKAR01-NOA.pdf",
      "t": "Opalescence Custom Whitening Sales Sheet 1013408-PKAR01-NOA",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/whitening/tray-fabrication/soft-tray-sheets",
+   "title": "Sof-Tray™ Classic Sheets-Sheet Material for Vacuum-Forming of Trays",
+   "h1": "Sof-Tray™ Classic Sheets",
+   "models": [
+    "softtrayclassicsheets"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/54e64VQFya8nYljsKYCSS5/5ffdc496a8f6c5bee31f3a4a57b7396e/Ultradent-Tray-Fabrication-IFU-1010039AR01.pdf",
+     "t": "Sof-Tray™ Classic Sheets/Ultradent™ Tray Fabrication IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/3PdW8sgKCQoUkzKX5jcGJM/274ba8caed65512485047f6d1cb2c717/Whitening-Tray-Lab-Sales-Sheet-68491AR15.pdf",
+     "t": "Whitening Tray/Lab Sales Sheet 68491AR15",
      "k": "PDF"
     }
    ]

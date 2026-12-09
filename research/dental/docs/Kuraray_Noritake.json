@@ -142,11 +142,15 @@
    "title": "CLEARFIL AP-X | light-curing, radiopaque universal composite",
    "h1": "CLEARFIL AP-X",
    "models": [
-    "clearfilapx"
+    "clearfilapx",
+    "clearfilapxes2universal",
+    "clearfilapxes2",
+    "clearfilapxestheticflow",
+    "clearfilapxflow"
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.1.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -177,11 +181,15 @@
    "title": "CLEARFIL AP-X",
    "h1": "CLEARFIL AP-X",
    "models": [
-    "clearfilapx"
+    "clearfilapx",
+    "clearfilapxes2universal",
+    "clearfilapxes2",
+    "clearfilapxestheticflow",
+    "clearfilapxflow"
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.2.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -212,11 +220,15 @@
    "title": "CLEARFIL AP-X | composite universel photopolymérisable et radio-opaque",
    "h1": "CLEARFIL AP-X",
    "models": [
-    "clearfilapx"
+    "clearfilapx",
+    "clearfilapxes2universal",
+    "clearfilapxes2",
+    "clearfilapxestheticflow",
+    "clearfilapxflow"
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.3.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.3.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -238,208 +250,6 @@
    ]
   },
   {
-   "url": "https://www.kuraraynoritake.eu/fi/newsroom/kliininen-tapaus-clearfil-majesty-es-2-universal-dr-luca-dusi",
-   "title": "Kliininen tapaus CLEARFIL MAJESTY ES-2 UNIVERSAL",
-   "h1": "CLEARFIL MAJESTY ES-2 UNIVERSAL tekijä tohtori Dr. Luca Dusi",
-   "models": [
-    "clearfilapxes2universal"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.4.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/fi/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
-     "t": "Tuoteluettelo laboratorioille",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.eu/lt/newsroom/interview-daktaras-adham-elsayed-aptaria-clearfil-majesty-es-2-universal",
-   "title": "Adham Elsayed aptaria CLEARFIL MAJESTY ES-2 Universal",
-   "h1": "Interviu: daktaras Adham Elsayed aptaria CLEARFIL MAJESTY ES-2 Universal",
-   "models": [
-    "clearfilapxes2universal"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.5.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/lt/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
-     "t": "Produktų katalogas laboratorijoms",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.eu/ro/newsroom/de-ce-clearfil-majesty-es-flow-universal-a-primit-cele-mai-prestigioase-distinctii",
-   "title": "CLEARFIL MAJESTY ES Flow Universal câștigă premiul de top",
-   "h1": "De ce CLEARFIL MAJESTY™ ES Flow Universal a primit cele mai prestigioase distincții?",
-   "models": [
-    "clearfilapxes2universal",
-    "clearfilapxflow"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.6.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/ro/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
-     "t": "Catalog produse Labside",
-     "k": "IFU"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.eu/es/clearfil-ap-x",
-   "title": "CLEARFIL AP-X | composite radiopaco universal",
-   "h1": "CLEARFIL AP-X",
-   "models": [
-    "clearfilapxes2"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-hr-sl-11",
-     "t": "PDF IFU CLEARFIL™ AP-X v.01.12.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - HR - SL)",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-plt-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-et-lv-lt-18",
-     "t": "PDF IFU CLEARFIL™ AP-X PLT v.01.11.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - ET - LV - LT)",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/es/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
-     "t": "Catálogo de productos Labside",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.eu/es/clearfil-sa-primer",
-   "title": "CLEARFIL SA PRIMER | mejora la fuerza de adhesión",
-   "h1": "CLEARFIL SA PRIMER",
-   "models": [
-    "clearfilapxes2"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.8.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-sa-primer-v-01-01-2024-en-fr-es-it-nl-de-11",
-     "t": "PDF IFU CLEARFIL™ SA Primer v.01.05.2026 (EN - FR - ES - IT - NL - DE)",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.eu/es/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
-     "t": "Catálogo de productos Labside",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.com.br/clearfil-ap-x-es-2",
-   "title": "CLEARFIL AP-X ES-2 Seringa Introductory Kit",
-   "h1": "",
-   "models": [
-    "clearfilapxes2"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/downloads",
-     "t": "Outros downloads",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/media/pdfs/IFU-AP-X_ES-2_SA_.pdf",
-     "t": "LER MAIS",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
-     "t": "Catálogo de produtos",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.com.br/clearfil-ap-x-esthetics-flow",
-   "title": "CLEARFIL AP-X Esthetics Flow | Universal radiopaco fotopolimerizável",
-   "h1": "",
-   "models": [
-    "clearfilapxestheticflow",
-    "clearfilapxflow"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/downloads",
-     "t": "Outros downloads",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/media/pdfs/81777919004_-_Instruc_o_es_de_uso_-_CLEARFIL_AP-X_Esthetics_Flow.pdf",
-     "t": "LER MAIS",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
-     "t": "Catálogo de produtos",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
-   "url": "https://www.kuraraynoritake.com.br/clearfil-ap-x-es-flow",
-   "title": "CLEARFIL™ AP-X ES Flow (novo design)",
-   "h1": "",
-   "models": [
-    "clearfilapxflow"
-   ],
-   "docs": [
-    {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
-     "t": "eIFU",
-     "k": "IFU"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/downloads",
-     "t": "Outros downloads",
-     "k": "PDF"
-    },
-    {
-     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
-     "t": "Catálogo de produtos",
-     "k": "Brochure / catalogue"
-    }
-   ]
-  },
-  {
    "url": "https://www.kuraraynoritake.eu/en/clearfil-porcelain-bond-activator",
    "title": "CLEARFIL PORCELAIN BOND ACTIVATOR | To create a silane adhesive layer",
    "h1": "CLEARFIL PORCELAIN BOND ACTIVATOR",
@@ -448,7 +258,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.9.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.4.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -478,7 +288,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.10.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.5.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -508,7 +318,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.11.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -533,7 +343,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.12.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.7.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -558,7 +368,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.13.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.8.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -588,7 +398,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.14.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.9.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -630,6 +440,26 @@
    ]
   },
   {
+   "url": "https://www.kuraraynoritake.eu/lv/newsroom/godalgotais-clearfil-majesty-es-flow-tagad-vel-daudzpusigaks-ar-tris-veidu-plusmam",
+   "title": "GODALGOTAIS CLEARFIL MAJESTY ES FLOW – TAGAD VĒL DAUDZPUSĪGĀKS, AR TRĪS VEIDU PLŪSMĀM",
+   "h1": "GODALGOTAIS CLEARFIL MAJESTY ES FLOW – TAGAD VĒL DAUDZPUSĪGĀKS, AR TRĪS VEIDU PLŪSMĀM.",
+   "models": [
+    "clearfiltrisuniversalquick"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.10.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/lv/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Produktu katalogs Laboratorijā",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
    "url": "https://www.kuraraynoritake.eu/en/k-etchant-gel",
    "title": "K-ETCHANT GEL | etching gel",
    "h1": "K-ETCHANT GEL",
@@ -638,7 +468,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.11.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -668,7 +498,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.16.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.12.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -698,7 +528,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.17.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.13.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -723,7 +553,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.14.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -753,7 +583,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.19.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.15.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -783,7 +613,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.20.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.16.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -808,7 +638,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.21.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.17.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -838,7 +668,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.22.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.18.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -868,7 +698,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.23.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.19.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -898,7 +728,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.24.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.20.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -923,7 +753,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.25.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.21.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },
@@ -953,7 +783,7 @@
    ],
    "docs": [
     {
-     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.26.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.0695d87c85c9edfe680b1ff0b6d6f635.1796832998008.1796832998008.1796832998008.1&__hssc=89768004.22.1796832998008&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
      "t": "eIFU",
      "k": "IFU"
     },

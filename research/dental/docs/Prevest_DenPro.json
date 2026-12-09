@@ -62,7 +62,6 @@
    "kw": [
     "shield",
     "active",
-    "dentin",
     "desensitizer"
    ]
   }
@@ -143,6 +142,246 @@
     },
     {
      "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/11/Fusion-Self-Lute-IFU.pdf",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.prevestdenpro.com/self-etch-bonding-agent-fusion-bond-7-prevest-denpro/",
+   "title": "Self-Etch Bonding Agent - Fusion Bond 7",
+   "h1": "Self-Etch Bonding Agent - Fusion Bond 7 | Prevest DenPro",
+   "models": [
+    "fusionselflute"
+   ],
+   "docs": [
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/12/Prevest-Denpro-Product-Catalog.pdf",
+     "t": "Dental Materials",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Resins-Catalog-2026.pdf",
+     "t": "3D Dental Resins",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/DISINFECTANT-CATALOG.pdf",
+     "t": "Disinfectants",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Oradox-Catalog-2026-updated.pdf",
+     "t": "Oral Care",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/10/Corporate-Profile-of-the-Company-.pdf",
+     "t": "Investor Grievance Redressal Details",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/07/3D-Printing-Dental-Resins-Printing-Specifications.pdf",
+     "t": "3D Printing Dental Resins Printing Specifications",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/05/Prevest-3D-Printer-Settings.pdf",
+     "t": "Prevest 3D Printer Settings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/06/prevest_unpaid-dividend-account-1.pdf",
+     "t": "List of shareholders who didn't claim the dividend amount for the financial year 2022-23",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/09/19f711a1-2c10-4060-97cd-c1ea2f6dd8a0.pdf",
+     "t": "AGM 2024 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/08/AGM-NOTICE.pdf",
+     "t": "26th AGM Notice",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025-proceeding.pdf",
+     "t": "AGM 2026 Proceedings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025_-voting-results.pdf",
+     "t": "AGM 2026 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2021/07/Catalog-website.pdf",
+     "t": "Click Here",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.prevestdenpro.com/tag/self-etch-bonding-agent-fusion-bond-7-prevest-denpro/",
+   "title": "Self-Etch Bonding Agent - Fusion Bond 7 | Prevest DenPro Archives - Prevest DenPro Limited",
+   "h1": "",
+   "models": [
+    "fusionselflute"
+   ],
+   "docs": [
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/12/Prevest-Denpro-Product-Catalog.pdf",
+     "t": "Dental Materials",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Resins-Catalog-2026.pdf",
+     "t": "3D Dental Resins",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/DISINFECTANT-CATALOG.pdf",
+     "t": "Disinfectants",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Oradox-Catalog-2026-updated.pdf",
+     "t": "Oral Care",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/10/Corporate-Profile-of-the-Company-.pdf",
+     "t": "Investor Grievance Redressal Details",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/07/3D-Printing-Dental-Resins-Printing-Specifications.pdf",
+     "t": "3D Printing Dental Resins Printing Specifications",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/05/Prevest-3D-Printer-Settings.pdf",
+     "t": "Prevest 3D Printer Settings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/06/prevest_unpaid-dividend-account-1.pdf",
+     "t": "List of shareholders who didn't claim the dividend amount for the financial year 2022-23",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/09/19f711a1-2c10-4060-97cd-c1ea2f6dd8a0.pdf",
+     "t": "AGM 2024 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/08/AGM-NOTICE.pdf",
+     "t": "26th AGM Notice",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025-proceeding.pdf",
+     "t": "AGM 2026 Proceedings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025_-voting-results.pdf",
+     "t": "AGM 2026 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2021/07/Catalog-website.pdf",
+     "t": "Click Here",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.prevestdenpro.com/product/actino-liquid/",
+   "title": "Actino Liquid - Prevest DenPro Limited",
+   "h1": "Actino Liquid",
+   "models": [
+    "actinoliquidetchantxanhphosphoric37%benzalkoniumcholoride"
+   ],
+   "docs": [
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/12/Prevest-Denpro-Product-Catalog.pdf",
+     "t": "Dental Materials",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Resins-Catalog-2026.pdf",
+     "t": "3D Dental Resins",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/DISINFECTANT-CATALOG.pdf",
+     "t": "Disinfectants",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Oradox-Catalog-2026-updated.pdf",
+     "t": "Oral Care",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/10/Corporate-Profile-of-the-Company-.pdf",
+     "t": "Investor Grievance Redressal Details",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/07/3D-Printing-Dental-Resins-Printing-Specifications.pdf",
+     "t": "3D Printing Dental Resins Printing Specifications",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/05/Prevest-3D-Printer-Settings.pdf",
+     "t": "Prevest 3D Printer Settings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/06/prevest_unpaid-dividend-account-1.pdf",
+     "t": "List of shareholders who didn't claim the dividend amount for the financial year 2022-23",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/09/19f711a1-2c10-4060-97cd-c1ea2f6dd8a0.pdf",
+     "t": "AGM 2024 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/08/AGM-NOTICE.pdf",
+     "t": "26th AGM Notice",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025-proceeding.pdf",
+     "t": "AGM 2026 Proceedings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025_-voting-results.pdf",
+     "t": "AGM 2026 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2021/07/Actino-Liquid-IFU-1.pdf",
      "t": "Instructions for Use",
      "k": "IFU"
     }

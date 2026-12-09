@@ -1,7 +1,8 @@
 {
  "brand": "Coltene",
  "base": [
-  "https://global.coltene.com/"
+  "https://global.coltene.com/",
+  "https://www.coltene.com/"
  ],
  "sitemapUrls": 0,
  "lines": [

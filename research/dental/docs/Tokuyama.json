@@ -4,7 +4,7 @@
   "https://www.tokuyama-dental.com/",
   "https://www.tokuyama-us.com/"
  ],
- "sitemapUrls": 160,
+ "sitemapUrls": 197,
  "lines": [
   {
    "model": "estelitabulkfillflow",
@@ -392,6 +392,96 @@
    ]
   },
   {
+   "url": "https://www.tokuyama-us.com/estelite-sigma-quick-dental-composite/",
+   "title": "ESTELITE SIGMA QUICK® - Supra-Nano Universal Composite",
+   "h1": "ESTELITE SIGMA QUICK®",
+   "models": [
+    "estelitesigmaquick"
+   ],
+   "docs": [
+    {
+     "u": "https://www.tokuyama-us.com/book-viewer/?file=Catalog_2025_TDA.pdf",
+     "t": "CATALOG",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/IADR2011Dr.Armstrong-Omega-5.pdf",
+     "t": "polishability",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/docs/estelitebrochure2024_cb_web.pdf",
+     "t": "Download",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/docs/Estelite-Sigma-Quick-Presentation-2018.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/Technical-Report_ESQ-3.pdf",
+     "t": "Download",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/SigmaQuickIFU.pdf",
+     "t": "Download",
+     "k": "IFU"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/015-USA-HCS-ESTELITE_SIGMA_QUICK-rev3.pdf",
+     "t": "Download",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/015-CA_EN-HPR-ESTELITE_SIGMA_QUICK-rev1.pdf",
+     "t": "Download",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/015-CA_FR-HPR-ESTELITE_SIGMA_QUICK-rev1.pdf",
+     "t": "Download",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/LT-Reprint_EsteliteSigmaQuick-5yr-unprotected-14.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/Journal-of-Oral-Science-2010.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/DMJ-Vol3321-11.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/DM-Vol288118-128.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/LT-Reprint_EsteliteSigmaQuick-5yr-unprotected-14-1.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/wp-content/uploads/resources/CCR31-EsteliteSigmaQuick_2.pdf",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.tokuyama-us.com/book-viewer/?file=2022_TDA19_04Catalog_r29.pdf",
+     "t": "CATALOG",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
    "url": "https://tokuyama-dental.com/?product_category=palfique-lx5",
    "title": "PALFIQUE™ LX5 – Tokuyama Dental Corporation",
    "h1": "製品カテゴリ: PALFIQUE™ LX5",
@@ -413,6 +503,8 @@
    "h1": "PALFIQUE™ LX5",
    "models": [
     "palfiquelx5",
+    "palfiqueuniversalflowsuperlow",
+    "palfiqueuniversalflow",
     "palfiqueuniversal"
    ],
    "docs": [
@@ -448,7 +540,9 @@
    "title": "PALFIQUE OMNICHROMA™ – Tokuyama Dental Corporation",
    "h1": "製品カテゴリ: PALFIQUE OMNICHROMA™",
    "models": [
-    "palfiqueomnichroma"
+    "palfiqueomnichroma",
+    "palfiqueomnichromaflow",
+    "palfiqueomnichromablocker"
    ],
    "docs": [
     {
@@ -464,7 +558,8 @@
    "h1": "製品カテゴリ: PALFIQUE OMNICHROMA™ FLOW",
    "models": [
     "palfiqueomnichroma",
-    "palfiqueomnichromaflow"
+    "palfiqueomnichromaflow",
+    "palfiqueomnichromablocker"
    ],
    "docs": [
     {
@@ -479,13 +574,185 @@
    "title": "PALFIQUE OMNICHROMA™ BLOCKER – Tokuyama Dental Corporation",
    "h1": "製品カテゴリ: PALFIQUE OMNICHROMA™ BLOCKER",
    "models": [
-    "palfiqueomnichroma"
+    "palfiqueomnichroma",
+    "palfiqueomnichromaflow",
+    "palfiqueomnichromablocker"
    ],
    "docs": [
     {
      "u": "https://tokuyama-dental.com/downloads/",
      "t": "Download",
      "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://tokuyama-dental.com/sds/estelite-posterior/",
+   "title": "ESTELITE® POSTERIOR – SDS – Tokuyama Dental Corporation",
+   "h1": "ESTELITE® POSTERIOR",
+   "models": [
+    "esteliteposterior"
+   ],
+   "docs": [
+    {
+     "u": "https://tokuyama-dental.com/downloads/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-BG-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Български 016-BG-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-CZ-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Čeština 016-CZ-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-DA-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Dansk 016-DA-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-DE-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Deutsch 016-DE-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-ES-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Español 016-ES-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-ET-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Eesti 016-ET-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-EU-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "English EU 016-EU-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-FI-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Suomi 016-FI-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-FR-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Français 016-FR-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-GR-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Ελληνικά 016-GR-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-HU-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Magyar 016-HU-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-IT-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Italiano 016-IT-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-LT-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Lietuvių 016-LT-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-LV-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Latviešu 016-LV-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-NL-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Nederlands 016-NL-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-NO-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Norsk 016-NO-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-PL-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Polski 016-PL-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-PT-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Português 016-PT-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-RO-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Română 016-RO-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-RU-ESTELITE_POSTERIOR-rev3.pdf",
+     "t": "Русский 016-RU-ESTELITE_POSTERIOR-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-SK-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Slovenčina 016-SK-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-SW-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Svenska 016-SW-CLP-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/016-TR-ESTELITE_POSTERIOR-rev4.pdf",
+     "t": "Türkçe 016-TR-ESTELITE_POSTERIOR-rev4.pdf",
+     "k": "SDS"
+    }
+   ]
+  },
+  {
+   "url": "https://tokuyama-dental.com/?product_category=estelite-posterior",
+   "title": "ESTELITE™ POSTERIOR – Tokuyama Dental Corporation",
+   "h1": "製品カテゴリ: ESTELITE™ POSTERIOR",
+   "models": [
+    "esteliteposterior"
+   ],
+   "docs": [
+    {
+     "u": "https://tokuyama-dental.com/downloads/",
+     "t": "Download",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://tokuyama-dental.com/products/composites/universal/estelite-posterior/",
+   "title": "ESTELITE™ POSTERIOR – Tokuyama Dental Corporation",
+   "h1": "ESTELITE™ POSTERIOR",
+   "models": [
+    "esteliteposterior"
+   ],
+   "docs": [
+    {
+     "u": "https://tokuyama-dental.com/downloads/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/EstelitePosterior-110907.pdf",
+     "t": "Product Sheet",
+     "k": "PDF"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/P256642409-PQ-DN.pdf",
+     "t": "Instruction Manual",
+     "k": "IFU"
     }
    ]
   },
@@ -920,45 +1187,11 @@
    ]
   },
   {
-   "url": "https://tokuyama-dental.com/?product_category=palfique-omnichroma-blocker-flow",
-   "title": "PALFIQUE OMNICHROMA™ BLOCKER FLOW – Tokuyama Dental Corporation",
-   "h1": "製品カテゴリ: PALFIQUE OMNICHROMA™ BLOCKER FLOW",
-   "models": [
-    "palfiqueomnichromaflow"
-   ],
-   "docs": [
-    {
-     "u": "https://tokuyama-dental.com/downloads/",
-     "t": "Download",
-     "k": "PDF"
-    }
-   ]
-  },
-  {
-   "url": "https://tokuyama-dental.com/products/composites/flowable/palfique-omnichroma-flow/",
-   "title": "PALFIQUE OMNICHROMA FLOW",
-   "h1": "PALFIQUE OMNICHROMA™ FLOW",
-   "models": [
-    "palfiqueomnichromaflow"
-   ],
-   "docs": [
-    {
-     "u": "https://tokuyama-dental.com/downloads/",
-     "t": "Download",
-     "k": "PDF"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/5255552107-PFOCF.pdf",
-     "t": "Instruction Manual",
-     "k": "IFU"
-    }
-   ]
-  },
-  {
    "url": "https://tokuyama-dental.com/?product_category=palfique-universal-flow",
    "title": "PALFIQUE™ UNIVERSAL FLOW – Tokuyama Dental Corporation",
    "h1": "製品カテゴリ: PALFIQUE™ UNIVERSAL FLOW",
    "models": [
+    "palfiqueuniversalflowsuperlow",
     "palfiqueuniversalflow",
     "palfiqueuniversal"
    ],
@@ -971,41 +1204,18 @@
    ]
   },
   {
-   "url": "https://tokuyama-dental.com/products/composites/flowable/palfique-universal-flow/",
-   "title": "PALFIQUE™ UNIVERSAL FLOW – Tokuyama Dental Corporation",
-   "h1": "PALFIQUE™ UNIVERSAL FLOW",
+   "url": "https://tokuyama-dental.com/?product_category=palfique-universal-bond",
+   "title": "PALFIQUE™ UNIVERSAL BOND – Tokuyama Dental Corporation",
+   "h1": "製品カテゴリ: PALFIQUE™ UNIVERSAL BOND",
    "models": [
-    "palfiqueuniversalflow"
+    "palfiqueuniversalflowsuperlow",
+    "palfiqueuniversalflow",
+    "palfiqueuniversal"
    ],
    "docs": [
     {
      "u": "https://tokuyama-dental.com/downloads/",
      "t": "Download",
-     "k": "PDF"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/PALFIQUE-UNIVERSAL-FLOW_catalog.pdf",
-     "t": "Product Sheet",
-     "k": "Brochure / catalogue"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/P254672401-PUF.pdf",
-     "t": "Instruction Manual",
-     "k": "IFU"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/PALFIQUE_UNIVERSAL_FLOW_technical_report_ver.1_20180219.pdf",
-     "t": "Technical Report",
-     "k": "Tài liệu kỹ thuật"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/PALFIQUE-UNIVERSAL-FLOW_ClinicalReport.pdf",
-     "t": "Clinical Report 1",
-     "k": "PDF"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/02_PUF_Clinical_case_report_2024_OCT.pdf",
-     "t": "Clinical Report 2",
      "k": "PDF"
     }
    ]
@@ -1031,9 +1241,9 @@
    ]
   },
   {
-   "url": "https://tokuyama-dental.com/sds/estelite-flow-quick-high-flow/",
-   "title": "ESTELITE® FLOW QUICK HIGH FLOW – SDS – Tokuyama Dental Corporation",
-   "h1": "ESTELITE® FLOW QUICK HIGH FLOW",
+   "url": "https://tokuyama-dental.com/sds/estelite-universal-flow/",
+   "title": "ESTELITE® UNIVERSAL FLOW – SDS – Tokuyama Dental Corporation",
+   "h1": "ESTELITE® UNIVERSAL FLOW",
    "models": [
     "esteliteflowquick"
    ],
@@ -1044,8 +1254,278 @@
      "k": "PDF"
     },
     {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/025-RU-ESTELITE_FLOW_QUICK_HIGH_FLOW-rev3.pdf",
-     "t": "Русский 025-RU-ESTELITE_FLOW_QUICK_HIGH_FLOW-rev3.pdf",
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-BG-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Български 058-BG-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-CA_EN-HPR-ESTELITE_UNIVERSAL_FLOW-rev1.pdf",
+     "t": "English Canada 058-CA_EN-HPR-ESTELITE_UNIVERSAL_FLOW-rev1.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-CA_FR-HPR-ESTELITE_UNIVERSAL_FLOW-rev1.pdf",
+     "t": "Français Canada 058-CA_FR-HPR-ESTELITE_UNIVERSAL_FLOW-rev1.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-CZ-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Čeština 058-CZ-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-DA-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Dansk 058-DA-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-DE-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Deutsch 058-DE-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-ES-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Español 058-ES-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-ET-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Eesti 058-ET-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-EU-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "English EU 058-EU-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-FI-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Suomi 058-FI-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-FR-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Français 058-FR-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-GR-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Ελληνικά 058-GR-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-HU-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Magyar 058-HU-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-IT-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Italiano 058-IT-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-LT-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Lietuvių 058-LT-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-LV-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Latviešu 058-LV-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-NL-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Nederlands 058-NL-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-NO-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Norsk 058-NO-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-PL-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Polski 058-PL-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-PT-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Português 058-PT-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-RO-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Română 058-RO-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-RU-ESTELITE_UNIVERSAL_FLOW-rev1.pdf",
+     "t": "Русский 058-RU-ESTELITE_UNIVERSAL_FLOW-rev1.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-SK-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Slovenčina 058-SK-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-SW-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "t": "Svenska 058-SW-CLP-ESTELITE_UNIVERSAL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-TR-ESTELITE_UNIVERSAL_FLOW-rev4.pdf",
+     "t": "Türkçe 058-TR-ESTELITE_UNIVERSAL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/058-USA-HCS-ESTELITE_UNIVERSAL_FLOW-rev2.pdf",
+     "t": "English USA 058-USA-HCS-ESTELITE_UNIVERSAL_FLOW-rev2.pdf",
+     "k": "SDS"
+    }
+   ]
+  },
+  {
+   "url": "https://tokuyama-dental.com/sds/estelite-bulk-fill-flow/",
+   "title": "ESTELITE® BULK FILL FLOW – SDS – Tokuyama Dental Corporation",
+   "h1": "ESTELITE® BULK FILL FLOW",
+   "models": [
+    "esteliteflowquick"
+   ],
+   "docs": [
+    {
+     "u": "https://tokuyama-dental.com/downloads/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-BG-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Български 054-BG-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-CA_EN-HPR-ESTELITE_BULK_FILL_FLOW-rev1.pdf",
+     "t": "English Canada 054-CA_EN-HPR-ESTELITE_BULK_FILL_FLOW-rev1.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-CA_FR-HPR-ESTELITE_BULK_FILL_FLOW-rev1.pdf",
+     "t": "Français Canada 054-CA_FR-HPR-ESTELITE_BULK_FILL_FLOW-rev1.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-CZ-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Čeština 054-CZ-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-DA-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Dansk 054-DA-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-DE-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Deutsch 054-DE-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-ES-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Español 054-ES-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-ET-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Eesti 054-ET-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-EU-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "English EU 054-EU-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-FI-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Suomi 054-FI-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-FR-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Français 054-FR-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-GR-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Ελληνικά 054-GR-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-HU-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Magyar 054-HU-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-IT-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Italiano 054-IT-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-LT-CLP-ESTELITE_BULK_FILL_Flow-rev4.pdf",
+     "t": "Lietuvių 054-LT-CLP-ESTELITE_BULK_FILL_Flow-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-LV-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Latviešu 054-LV-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-NL-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Nederlands 054-NL-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-NO-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Norsk 054-NO-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-PL-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Polski 054-PL-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-PT-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Português 054-PT-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-RO-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Română 054-RO-CLP-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-RU-ESTELITE_BULK_FILL_FLOW-rev3.pdf",
+     "t": "Русский 054-RU-ESTELITE_BULK_FILL_FLOW-rev3.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-SK-CLP-ESTELITE_BULK_FILL_Flow-rev4.pdf",
+     "t": "Slovenčina 054-SK-CLP-ESTELITE_BULK_FILL_Flow-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-SW-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "t": "Svenska 054-SW-CLP-ESTELITE_BULK_FILL_FLOW-rev5.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-TR-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "t": "Türkçe 054-TR-ESTELITE_BULK_FILL_FLOW-rev4.pdf",
+     "k": "SDS"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/sds/054-USA-HCS-ESTELITE_BULK_FILL_FLOW-rev2.pdf",
+     "t": "English USA 054-USA-HCS-ESTELITE_BULK_FILL_FLOW-rev2.pdf",
      "k": "SDS"
     }
    ]
@@ -1101,16 +1581,76 @@
    ]
   },
   {
-   "url": "https://tokuyama-dental.com/?product_category=palfique-universal-bond",
-   "title": "PALFIQUE™ UNIVERSAL BOND – Tokuyama Dental Corporation",
-   "h1": "製品カテゴリ: PALFIQUE™ UNIVERSAL BOND",
+   "url": "https://tokuyama-dental.com/?product_category=self-etching_bonding_system",
+   "title": "Self-Etching Bonding System – Tokuyama Dental Corporation",
+   "h1": "製品カテゴリ: Self-Etching Bonding System",
    "models": [
-    "palfiqueuniversal"
+    "selfetching"
    ],
    "docs": [
     {
      "u": "https://tokuyama-dental.com/downloads/",
      "t": "Download",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://tokuyama-dental.com/products/bonding-agents/self-etching_bonding_system/palfique-bond/",
+   "title": "PALFIQUE™ BOND – Tokuyama Dental Corporation",
+   "h1": "PALFIQUE™ BOND",
+   "models": [
+    "selfetching"
+   ],
+   "docs": [
+    {
+     "u": "https://tokuyama-dental.com/downloads/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/catalog_PALFIQUEBond.pdf",
+     "t": "Product Sheet",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/P254312305-PFB.pdf",
+     "t": "Instruction Manual",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://tokuyama-dental.com/products/bonding-agents/self-etching_bonding_system/palfique-universal-bond/",
+   "title": "PALFIQUE™ UNIVERSAL BOND – Tokuyama Dental Corporation",
+   "h1": "PALFIQUE™ UNIVERSAL BOND",
+   "models": [
+    "selfetching"
+   ],
+   "docs": [
+    {
+     "u": "https://tokuyama-dental.com/downloads/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/PALFIQUE_UNIVERSAL_BOND_catalog.pdf",
+     "t": "Product Sheet",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/P254602305-PUB.pdf",
+     "t": "Instruction Manual",
+     "k": "IFU"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/PALFIQUE_UNIVERSAL_BOND_technical_report_170720.pdf",
+     "t": "Technical Report",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/01_PUB_Clinical_case_report_2024_JUNE.pdf",
+     "t": "Clinical Report",
      "k": "PDF"
     }
    ]
@@ -1261,6 +1801,15 @@
    ]
   },
   {
+   "url": "https://www.tokuyama-us.com/shield-force-plus-desensitizer/",
+   "title": "Just a moment...",
+   "h1": "www.tokuyama-us.com",
+   "models": [
+    "shieldforce"
+   ],
+   "docs": []
+  },
+  {
    "url": "https://tokuyama-dental.com/?product_category=tokuyama-shield-force-plus",
    "title": "TOKUYAMA SHIELD FORCE™ PLUS – Tokuyama Dental Corporation",
    "h1": "製品カテゴリ: TOKUYAMA SHIELD FORCE™ PLUS",
@@ -1271,36 +1820,6 @@
     {
      "u": "https://tokuyama-dental.com/downloads/",
      "t": "Download",
-     "k": "PDF"
-    }
-   ]
-  },
-  {
-   "url": "https://tokuyama-dental.com/products/oral-care/sealant-desensitizer/tokuyama-shield-force-plus/",
-   "title": "TOKUYAMA SHIELD FORCE™ PLUS – Tokuyama Dental Corporation",
-   "h1": "TOKUYAMA SHIELD FORCE™ PLUS",
-   "models": [
-    "shieldforce"
-   ],
-   "docs": [
-    {
-     "u": "https://tokuyama-dental.com/downloads/",
-     "t": "Download",
-     "k": "PDF"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/SF20240527.pdf",
-     "t": "Product Sheet",
-     "k": "PDF"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/Shield_Force_Plus-pg.pdf",
-     "t": "Clinical Procedure Guide",
-     "k": "PDF"
-    },
-    {
-     "u": "https://tokuyama-dental.com/cms/wp-content/uploads/Field_Evaluation.pdf",
-     "t": "The Field Evaluation",
      "k": "PDF"
     }
    ]

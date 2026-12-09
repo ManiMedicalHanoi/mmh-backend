@@ -16,7 +16,6 @@
    "model": "trongdesensibilizekf2%",
    "name": "Chất chống ê buốt trong tẩy trắng Desensibilize KF 2%",
    "kw": [
-    "trong",
     "desensibilize",
     "kf"
    ]
@@ -86,6 +85,33 @@
    "docs": []
   },
   {
+   "url": "https://fgmdentalgroup.com/bg/izbelvane/desensibilize-kf/",
+   "title": "Desensibilize KF - FGM Dental Group",
+   "h1": "Desensibilize KF",
+   "models": [
+    "trongdesensibilizekf2%"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://fgmdentalgroup.com/pl/wybielanie/desensibilize-kf/",
+   "title": "Desensibilize KF - FGM Dental Group",
+   "h1": "Desensibilize KF",
+   "models": [
+    "trongdesensibilizekf2%"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://fgmdentalgroup.com/sv/tandblekning/desensibilize-kf/",
+   "title": "Desensibilize KF - FGM Dental Group",
+   "h1": "Desensibilize KF",
+   "models": [
+    "trongdesensibilizekf2%"
+   ],
+   "docs": []
+  },
+  {
    "url": "https://fgmdentalgroup.com/bg/izbelvane/whiteness-perfect/",
    "title": "Домашен избелващ гел за зъби Whiteness Perfect - FGM Dental Group",
    "h1": "Whiteness Perfect",
@@ -116,28 +142,31 @@
    "docs": []
   },
   {
-   "url": "https://fgmdentalgroup.com/bg/izbelvane/whiteness-hp-maxx/",
-   "title": "Whiteness HP Maxx - FGM Dental Group",
-   "h1": "Whiteness HP Maxx",
+   "url": "https://fgmdentalgroup.com/bg/izbelvane/whiteness-hp/",
+   "title": "Whiteness HP - FGM Dental Group",
+   "h1": "Whiteness HP",
    "models": [
+    "whitenesshpmaxxmini35%",
     "whitenesshpmax35%"
    ],
    "docs": []
   },
   {
-   "url": "https://fgmdentalgroup.com/pl/wybielanie/whiteness-hp-maxx/",
-   "title": "Whiteness HP Maxx - FGM Dental Group",
-   "h1": "Whiteness HP Maxx",
+   "url": "https://fgmdentalgroup.com/pl/wybielanie/whiteness-hp/",
+   "title": "Whiteness HP - FGM Dental Group",
+   "h1": "Whiteness HP",
    "models": [
+    "whitenesshpmaxxmini35%",
     "whitenesshpmax35%"
    ],
    "docs": []
   },
   {
-   "url": "https://fgmdentalgroup.com/sv/tandblekning/whiteness-hp-maxx/",
-   "title": "Tandblekning Whiteness HP Maxx - FGM Dental Group",
-   "h1": "Whiteness HP Maxx",
+   "url": "https://fgmdentalgroup.com/hr/izbjeljivanje/whiteness-hp/",
+   "title": "Whiteness HP - FGM Dental Group",
+   "h1": "Whiteness HP",
    "models": [
+    "whitenesshpmaxxmini35%",
     "whitenesshpmax35%"
    ],
    "docs": []

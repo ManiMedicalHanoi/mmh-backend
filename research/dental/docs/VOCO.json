@@ -1,7 +1,8 @@
 {
  "brand": "VOCO",
  "base": [
-  "https://www.voco.dental/en/"
+  "https://www.voco.dental/en/",
+  "https://www.voco.dental/"
  ],
  "sitemapUrls": 0,
  "lines": [
@@ -20,8 +21,7 @@
     "nano",
     "hybrid",
     "polofil",
-    "nht",
-    "a1"
+    "nht"
    ]
   },
   {
@@ -38,7 +38,6 @@
    "name": "Silicone đổ mẫu dùng cho phục hồi composite gián tiếp trong 1 lần hẹn Die Silicone Voco",
    "kw": [
     "silicone",
-    "trong",
     "die"
    ]
   },

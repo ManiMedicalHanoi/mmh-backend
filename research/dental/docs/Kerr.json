@@ -1,7 +1,8 @@
 {
  "brand": "Kerr",
  "base": [
-  "https://www.kerrdental.com/"
+  "https://www.kerrdental.com/",
+  "https://www.kerrdental.com/en-us"
  ],
  "sitemapUrls": 0,
  "lines": [
@@ -26,16 +27,14 @@
    "model": "harmonizedentin",
    "name": "Composite đặc đa năng thế hệ mới Harmonize Dentin Kerr",
    "kw": [
-    "harmonize",
-    "dentin"
+    "harmonize"
    ]
   },
   {
    "model": "harmonizeenamel",
    "name": "Composite đặc đa năng thế hệ mới Harmonize Enamel Kerr",
    "kw": [
-    "harmonize",
-    "enamel"
+    "harmonize"
    ]
   },
   {
@@ -53,8 +52,7 @@
    "kw": [
     "nano",
     "herculite",
-    "precis",
-    "dentin"
+    "precis"
    ]
   },
   {
@@ -63,8 +61,7 @@
    "kw": [
     "nano",
     "herculite",
-    "precis",
-    "enamel"
+    "precis"
    ]
   },
   {
