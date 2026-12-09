@@ -1,1148 +1,184 @@
 {
  "pages": {
-  "mani3": {
-   "https://mani.co.jp/en/product/micro_forceps/": {
-    "u": "https://mani.co.jp/en/product/micro_forceps/",
+  "zeissfci": {
+   "https://med-shop.zeiss.ca/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x": {
+    "u": "https://med-shop.zeiss.ca/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
     "ok": true,
     "status": 404,
-    "final": "https://mani.co.jp/en/product/micro_forceps/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/micro_forceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/micro_forceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_1_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_1_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_1_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   },
-   "https://mani.co.jp/en/product/microforceps/": {
-    "u": "https://mani.co.jp/en/product/microforceps/",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/product/microforceps/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/microforceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/microforceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_2_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_2_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_2_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   },
-   "https://mani.co.jp/en/product/micro-forceps/": {
-    "u": "https://mani.co.jp/en/product/micro-forceps/",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/product/micro-forceps/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/micro-forceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro-forceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/micro-forceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro-forceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro-forceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_3_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_3_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_3_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   },
-   "https://mani.co.jp/en/product/forceps/": {
-    "u": "https://mani.co.jp/en/product/forceps/",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/product/forceps/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/forceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/forceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/forceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/forceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/forceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_4_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_4_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_4_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   },
-   "https://mani.co.jp/en/product/": {
-    "u": "https://mani.co.jp/en/product/",
-    "ok": true,
-    "status": 403,
-    "final": "https://mani.co.jp/en/product/",
-    "title": "403 Forbidden",
+    "final": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
+    "title": "Medical Technology Online Shop",
     "og": null,
-    "imgs": [],
-    "links": []
-   },
-   "https://mani.co.jp/product/micro_forceps/": {
-    "u": "https://mani.co.jp/product/micro_forceps/",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/product/micro_forceps/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
     "imgs": [
      {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
+      "s": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg",
+      "w": 300,
+      "h": 200,
+      "a": "This page is out of sight, but not out of mind"
      },
      {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
+      "a": ""
      }
     ],
     "links": [
      {
-      "h": "https://mani.co.jp/product/micro_forceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/micro_forceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/product/micro_forceps/#flag-pagetop",
-      "t": ""
+      "h": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#",
+      "t": "Sign in"
      }
     ],
-    "dl_img_6_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_6_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_6_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+    "dl_img_1_0.jpg": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg => ok",
+    "dl_img_1_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
    },
-   "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop": {
-    "u": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/micro_forceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/micro_forceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_7_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_7_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_7_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   },
-   "https://mani.co.jp/product/microforceps/": {
-    "u": "https://mani.co.jp/product/microforceps/",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/product/microforceps/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/microforceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/microforceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/product/microforceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_8_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_8_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_8_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   },
-   "https://mani.co.jp/en/product/microforceps/#flag-pagetop": {
-    "u": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
-    "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "マニー株式会社"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/product/microforceps/",
-      "t": "JA"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/",
-      "t": "EN"
-     },
-     {
-      "h": "https://mani.co.jp/product/microforceps/",
-      "t": "Japanese"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/",
-      "t": "English"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
-      "t": ""
-     }
-    ],
-    "dl_img_9_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_9_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_9_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
-   }
-  },
-  "fci3": {
-   "https://fci-ophthalmics.com/?s=forceps&post_type=product": {
-    "u": "https://fci-ophthalmics.com/?s=forceps&post_type=product",
+   "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23": {
+    "u": "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23",
     "ok": true,
     "status": 200,
-    "final": "https://fci-ophthalmics.com/?s=forceps&post_type=product",
-    "title": "",
-    "og": null,
-    "imgs": [],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-      "t": "Search results"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
-      "t": "Bloomberg-Pierse Capsulorhexis Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
-      "t": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
-      "t": "Fechtner Conjunctiva Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
-      "t": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
-      "t": "Straight Jeweler Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
-      "t": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
-      "t": "Hofmann-Polack Corneal Suturing Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
-      "t": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
-      "t": "Castroviejo Tying Forceps, 5.0 mm tying platforms\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
-      "t": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-plat"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/nugent-utility-forceps-stainless-steel/",
-      "t": "Nugent Utility Forceps – STAINLESS STEEL\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/nugent-utility-forceps-stainless-steel/",
-      "t": "https://fci-ophthalmics.com/products/nugent-utility-forceps-stainless-steel/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/kelman-mcpherson-forceps-45-angled-shafts-7-5-mm-smooth-jaws/",
-      "t": "Kelman-McPherson Forceps, 45° angled shafts, 7.5 mm smooth jaws\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/kelman-mcpherson-forceps-45-angled-shafts-7-5-mm-smooth-jaws/",
-      "t": "https://fci-ophthalmics.com/products/kelman-mcpherson-forceps-45-angled-shafts-7"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/polack-corneal-suturing-forceps/",
-      "t": "Polack Corneal Suturing Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/polack-corneal-suturing-forceps/",
-      "t": "https://fci-ophthalmics.com/products/polack-corneal-suturing-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/ogawa-utrata-capsulorhexis-forceps-fine-tips-cystotome-teeth/",
-      "t": "O’Gawa-Utrata Capsulorhexis Forceps, fine tips, cystotome teeth\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/ogawa-utrata-capsulorhexis-forceps-fine-tips-cystotome-teeth/",
-      "t": "https://fci-ophthalmics.com/products/ogawa-utrata-capsulorhexis-forceps-fine-tip"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/",
-      "t": "Nucleus Fragment Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/",
-      "t": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
-      "t": "2"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/3/?s=forceps&post_type=product#038;post_type=product",
-      "t": "3"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/8/?s=forceps&post_type=product#038;post_type=product",
-      "t": "8"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#top",
-      "t": ""
-     }
-    ]
-   },
-   "https://fci-ophthalmics.com/?s=forceps": {
-    "u": "https://fci-ophthalmics.com/?s=forceps",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/?s=forceps",
-    "title": "",
-    "og": null,
-    "imgs": [],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps#",
-      "t": "Search results"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
-      "t": "Colibri Conjunctiva Forceps, 1 x 2 teeth, 5 mm tying platforms\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
-      "t": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-m"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
-      "t": "Angled Jeweler Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
-      "t": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
-      "t": "Cilia Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
-      "t": "https://fci-ophthalmics.com/products/cilia-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
-      "t": "Colibri Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
-      "t": "https://fci-ophthalmics.com/products/colibri-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
-      "t": "Watzke Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
-      "t": "https://fci-ophthalmics.com/products/watzke-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
-      "t": "Angled Kelman-McPherson Suturing Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
-      "t": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
-      "t": "McPherson Angled Tying Forceps, 45º angled shafts, 4 mm smooth jaws\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
-      "t": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-s"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
-      "t": "Scleral Plug/Cannula Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
-      "t": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
-      "t": "Pierse-Colibri Corneal Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
-      "t": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/2/?s=forceps",
-      "t": "2"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/3/?s=forceps",
-      "t": "3"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/8/?s=forceps",
-      "t": "8"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/2/?s=forceps",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps#top",
-      "t": ""
-     }
-    ]
-   },
-   "https://fci-ophthalmics.com/product-category/vitreoretinal/": {
-    "u": "https://fci-ophthalmics.com/product-category/vitreoretinal/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/",
-    "title": "",
+    "final": "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23",
+    "title": "Medical Technology Online Shop",
     "og": null,
     "imgs": [
      {
-      "s": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-MEDICAL-RETINA.png",
-      "w": 475,
-      "h": 297,
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
       "a": ""
      },
      {
-      "s": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-RETINA-GENERAL.png",
-      "w": 475,
-      "h": 297,
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
       "a": ""
+     }
+    ],
+    "links": [
+     {
+      "h": "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23#",
+      "t": "Sign in"
+     }
+    ],
+    "dl_img_2_0.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok",
+    "dl_img_2_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
+   },
+   "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/c/FCI_Vitreoretinal": {
+    "u": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/c/FCI_Vitreoretinal",
+    "ok": true,
+    "status": 404,
+    "final": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/c/FCI_Vitreoretinal",
+    "title": "Medical Technology Online Shop",
+    "og": null,
+    "imgs": [
+     {
+      "s": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg",
+      "w": 300,
+      "h": 200,
+      "a": "This page is out of sight, but not out of mind"
      },
      {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png",
-      "w": 600,
-      "h": 400,
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
       "a": ""
      }
     ],
     "links": [],
-    "dl_img_3_0.png": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-MEDICAL-RETINA.png => ok",
-    "dl_img_3_1.png": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-RETINA-GENERAL.png => ok",
-    "dl_img_3_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png => ok"
+    "dl_img_3_0.jpg": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg => ok",
+    "dl_img_3_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
    },
-   "https://fci-ophthalmics.com/?s=forceps&post_type=product#": {
-    "u": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+   "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#": {
+    "u": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#",
     "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-    "title": "",
-    "og": null,
-    "imgs": [],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
-      "t": "Search results"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
-      "t": "Colibri Conjunctiva Forceps, 1 x 2 teeth, 5 mm tying platforms\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
-      "t": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-m"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
-      "t": "Angled Jeweler Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
-      "t": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
-      "t": "Cilia Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
-      "t": "https://fci-ophthalmics.com/products/cilia-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
-      "t": "Colibri Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
-      "t": "https://fci-ophthalmics.com/products/colibri-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
-      "t": "Watzke Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
-      "t": "https://fci-ophthalmics.com/products/watzke-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
-      "t": "Angled Kelman-McPherson Suturing Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
-      "t": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
-      "t": "McPherson Angled Tying Forceps, 45º angled shafts, 4 mm smooth jaws\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
-      "t": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-s"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
-      "t": "Scleral Plug/Cannula Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
-      "t": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
-      "t": "Pierse-Colibri Corneal Forceps\nPRODUCT"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
-      "t": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
-      "t": "2"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/3/?s=forceps&post_type=product#038;post_type=product",
-      "t": "3"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/8/?s=forceps&post_type=product#038;post_type=product",
-      "t": "8"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#top",
-      "t": ""
-     }
-    ]
-   },
-   "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/": {
-    "u": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
-    "title": "",
+    "status": 404,
+    "final": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
+    "title": "Medical Technology Online Shop",
     "og": null,
     "imgs": [
      {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionParacentesisSapphireKnifeTraightTrifacet-600x253.jpg",
-      "w": 600,
-      "h": 253,
-      "a": "GEMCISION™ Paracentesis Sapphire Knife, 1 mm Wide, Straight, Trifacet"
+      "s": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg",
+      "w": 300,
+      "h": 200,
+      "a": "This page is out of sight, but not out of mind"
      },
      {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Morcher10-423x400.jpg",
-      "w": 423,
-      "h": 400,
-      "a": "MORCHER® Henderson Type 10C CTR"
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
+      "a": ""
      }
     ],
     "links": [
      {
-      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#",
-      "t": "REQUEST INFO"
-     },
-     {
-      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fbloomberg-pierse-capsulorhexis-forceps%2F",
-      "t": ""
-     },
-     {
-      "h": "https://twitter.com/intent/tweet?text=Bloomberg-Pierse+Capsulorhexis+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fbloomberg-pierse-capsulorhexis-forceps%2F&via=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fbloomberg-pierse-capsulorhexis-forceps%2F&title=Bloomberg-Pierse+Capsulorhexis+Forceps&source=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/colibri-corneal-forceps/",
-      "t": "Colibri Corneal Forceps"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#top",
-      "t": ""
+      "h": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#",
+      "t": "Sign in"
      }
     ],
-    "dl_img_5_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionParacentesisSapphireKnifeTraightTrifacet-600x253.jpg => ok",
-    "dl_img_5_1.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Morcher10-423x400.jpg => ok"
+    "dl_img_4_0.jpg": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg => ok",
+    "dl_img_4_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
    },
-   "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/": {
-    "u": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
+   "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23#": {
+    "u": "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23#",
     "ok": true,
     "status": 200,
-    "final": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
-    "title": "",
-    "og": null,
-    "imgs": [],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Fechtner-Conjunctiva-Forceps-1024x132.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Fechtner-Conjunctiva-Forceps-1024x132.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Fechtner-Conjunctiva-Forceps-1024x132.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#",
-      "t": "REQUEST INFO"
-     },
-     {
-      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Ffechtner-conjunctiva-forceps%2F",
-      "t": ""
-     },
-     {
-      "h": "https://twitter.com/intent/tweet?text=Fechtner+Conjunctiva+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Ffechtner-conjunctiva-forceps%2F&via=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Ffechtner-conjunctiva-forceps%2F&title=Fechtner+Conjunctiva+Forceps&source=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/conjunctiva-forceps/",
-      "t": "Conjunctiva Forceps"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/",
-      "t": "Nucleus Fragment Forceps"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
-      "t": "Angled Jeweler Forceps"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#top",
-      "t": ""
-     }
-    ]
-   },
-   "https://fci-ophthalmics.com/products/straight-jeweler-forceps/": {
-    "u": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
-    "title": "",
+    "final": "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23",
+    "title": "Medical Technology Online Shop",
     "og": null,
     "imgs": [
      {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/07/ViscoelasticInjectionCannula-600x188.jpg",
-      "w": 600,
-      "h": 188,
-      "a": "Viscoelastic Injection Cannula"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Straight-Jeweler-Forceps-1024x108.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Straight-Jeweler-Forceps-1024x108.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Straight-Jeweler-Forceps-1024x108.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#",
-      "t": "REQUEST INFO"
-     },
-     {
-      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fstraight-jeweler-forceps%2F",
-      "t": ""
-     },
-     {
-      "h": "https://twitter.com/intent/tweet?text=Straight+Jeweler+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fstraight-jeweler-forceps%2F&via=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fstraight-jeweler-forceps%2F&title=Straight+Jeweler+Forceps&source=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/corydon-capsulorhexis-forceps-fine-sharp-tips-cystotome-teeth/",
-      "t": "Corydon Capsulorhexis Forceps, fine sharp tips, cystotome teeth"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
-      "t": "McPherson Angled Tying Forceps, 45º angled shafts, 4 mm smooth jaws"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#top",
-      "t": ""
-     }
-    ],
-    "dl_img_7_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/07/ViscoelasticInjectionCannula-600x188.jpg => ok"
-   },
-   "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/": {
-    "u": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalScleralBlade-600x258.jpg",
-      "w": 600,
-      "h": 258,
-      "a": "GEMCISION™ Dhaliwal Scleral Buckle Knife"
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/AHMED-Segment.jpg",
-      "w": 403,
-      "h": 400,
-      "a": "MORCHER® Ahmed Segment"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Hofmann-Polack-Corneal-Suturing-Forceps-1024x175.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Hofmann-Polack-Corneal-Suturing-Forceps-1024x175.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Hofmann-Polack-Corneal-Suturing-Forceps-1024x175.jpg",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#",
-      "t": "REQUEST INFO"
-     },
-     {
-      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fhofmann-polack-corneal-suturing-forceps%2F",
-      "t": ""
-     },
-     {
-      "h": "https://twitter.com/intent/tweet?text=Hofmann-Polack+Corneal+Suturing+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fhofmann-polack-corneal-suturing-forceps%2F&via=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fhofmann-polack-corneal-suturing-forceps%2F&title=Hofmann-Polack+Corneal+Suturing+Forceps&source=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#top",
-      "t": ""
-     }
-    ],
-    "dl_img_8_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalScleralBlade-600x258.jpg => ok",
-    "dl_img_8_1.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/AHMED-Segment.jpg => ok"
-   },
-   "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/": {
-    "u": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png",
-      "w": 600,
-      "h": 262,
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
       "a": ""
      },
      {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png",
-      "w": 600,
-      "h": 262,
+      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+      "w": 2042,
+      "h": 280,
       "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png",
-      "w": 600,
-      "h": 262,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/K-6000-KITARO-COMPLEX-LAB-Kit-1-314x400.jpg",
-      "w": 314,
-      "h": 400,
-      "a": "KITARO Complex Lab Kit 1 and Parts and Consumables"
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/GeuderPupil-SQUARE.jpg",
-      "w": 527,
-      "h": 350,
-      "a": "Geuder® Pupil Dilator Injector"
      }
     ],
     "links": [
      {
-      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-1024x447.png",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-1024x447.png",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-1024x447.png",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#",
-      "t": "REQUEST INFO"
-     },
-     {
-      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fcastroviejo-tying-forceps-5-0-mm-tying-platforms%2F",
-      "t": ""
-     },
-     {
-      "h": "https://twitter.com/intent/tweet?text=Castroviejo+Tying+Forceps%2C+5.0+mm+tying+platforms%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fcastroviejo-tying-forceps-5-0-mm-tying-platforms%2F&via=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fcastroviejo-tying-forceps-5-0-mm-tying-platforms%2F&title=Castroviejo+Tying+Forceps%2C+5.0+mm+tying+platforms&source=FCI",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#top",
-      "t": ""
+      "h": "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23#",
+      "t": "Sign in"
      }
     ],
-    "dl_img_9_0.png": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png => ok",
-    "dl_img_9_1.png": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png => ok",
-    "dl_img_9_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png => ok",
-    "dl_img_9_3.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/K-6000-KITARO-COMPLEX-LAB-Kit-1-314x400.jpg => ok",
-    "dl_img_9_4.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/GeuderPupil-SQUARE.jpg => ok"
+    "dl_img_5_0.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok",
+    "dl_img_5_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
    }
   },
-  "bing_alcon": {
-   "_ddg": []
-  },
-  "bing_fci": {
-   "_ddg": []
-  },
-  "bing_mani": {
-   "_ddg": []
-  },
-  "bing_aktive": {
-   "_ddg": []
+  "revmed": {
+   "https://revmedconnect.com/device/alcon-laboratories-inc/705-44p/07612717070622": {
+    "u": "https://revmedconnect.com/device/alcon-laboratories-inc/705-44p/07612717070622",
+    "ok": true,
+    "status": 403,
+    "final": "https://revmedconnect.com/device/alcon-laboratories-inc/705-44p/07612717070622",
+    "title": "Just a moment...",
+    "og": null,
+    "imgs": [],
+    "links": []
+   },
+   "https://revmedconnect.com/device/fci-s-a-s-fci-20-22/s9-6012-23/13700773721266": {
+    "u": "https://revmedconnect.com/device/fci-s-a-s-fci-20-22/s9-6012-23/13700773721266",
+    "ok": true,
+    "status": 403,
+    "final": "https://revmedconnect.com/device/fci-s-a-s-fci-20-22/s9-6012-23/13700773721266",
+    "title": "Just a moment...",
+    "og": null,
+    "imgs": [],
+    "links": []
+   },
+   "https://revmedconnect.com/device/aktive-srl/ak-1670/08052276028167": {
+    "u": "https://revmedconnect.com/device/aktive-srl/ak-1670/08052276028167",
+    "ok": true,
+    "status": 403,
+    "final": "https://revmedconnect.com/device/aktive-srl/ak-1670/08052276028167",
+    "title": "Just a moment...",
+    "og": null,
+    "imgs": [],
+    "links": []
+   }
   }
  },
- "pdfs": {
-  "geuder_forceps": {
-   "u": "https://cdn.sanity.io/files/a6nnlofq/production/e688f11502a05ffc383fa08057dc5be08c259cf0.pdf",
-   "st": "ok",
-   "pages": [],
-   "np": 15
-  },
-  "geuder_single": {
-   "u": "https://cdn.sanity.io/files/a6nnlofq/production/4e8cd81cb2188d2e931981a17e3207ba0ddce7f2.pdf",
-   "st": "ok",
-   "pages": [
-    4
-   ],
-   "np": 14
-  }
- }
+ "pdfs": {}
 }
