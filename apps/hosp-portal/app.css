@@ -749,20 +749,13 @@ main{overflow-x:clip}
 .phd>.mono,.phd>img{flex:none}
 @media (max-width:760px){ .fbt,.fbacts{margin-top:0} }
 /* v1.6 — Hồ sơ bệnh viện: danh sách dọc chia nhóm + khung tham chiếu */
-.gsum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
-.gsc{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;cursor:pointer;font:inherit;color:var(--t1)}
-.gsc i{width:4px;align-self:stretch;border-radius:3px;background:var(--c)}
-.gsc span{display:flex;flex-direction:column;font-size:13.5px;color:var(--t2);line-height:1.3}.gsc b{font-size:20px;color:var(--t1);font-weight:600}
-.gsc.off{opacity:.5}.gsc:hover{border-color:var(--line2)}
 .gtl{display:grid;grid-template-columns:minmax(380px,460px) 1fr;gap:16px;align-items:start}
 .gll{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:calc(100vh - var(--top) - 96px);position:sticky;top:calc(var(--top) + 78px)}
-.ggr>header{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;align-items:center;padding:10px 14px 8px;background:color-mix(in srgb,var(--c) 7%,#fff);border-bottom:1px solid var(--line)}
-.ggr>header i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.ggr>header b{font-size:14.5px;color:var(--t1)}.ggr>header span{font-size:13px;color:var(--t2);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 8px}
-.ggr>header small{grid-column:2/4;font-size:12.5px;color:var(--t3)}
-.grw{display:flex;align-items:center;gap:11px;width:100%;padding:10px 14px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:var(--t1);cursor:pointer}
+.ggr>header{position:sticky;top:0;z-index:2;display:flex;align-items:baseline;gap:8px;padding:14px 16px 6px;background:#fff}
+.ggr>header b{font-size:14px;font-weight:600;color:var(--t2)}.ggr>header span{font-size:13px;color:var(--t3)}
+.grw{display:flex;align-items:center;gap:11px;width:100%;padding:9px 16px;background:none;border:0;text-align:left;font:inherit;color:var(--t1);cursor:pointer}
 .grw:hover{background:var(--pale)}
-.grw.on{background:color-mix(in srgb,var(--c) 10%,#fff);box-shadow:inset 3px 0 0 var(--c)}
+.grw.on{background:var(--pale)}.grw.on .gnm b{color:var(--navy)}
 .grw .glg,.grw .mono{width:38px;height:38px;flex:none;border-radius:9px;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .gnm{flex:1;min-width:0;display:flex;flex-direction:column}
 .gnm b{font-size:14.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -770,16 +763,14 @@ main{overflow-x:clip}
 .gmt{flex:none;text-align:right;display:flex;flex-direction:column;min-width:56px}.gmt b{font-size:15px;color:var(--navy)}.gmt small{font-size:11.5px;color:var(--t3)}
 .gfv{flex:none;color:#C9971C;display:flex}.gfv svg{width:15px;height:15px}
 .gpn{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:calc(100vh - var(--top) - 96px);position:sticky;top:calc(var(--top) + 78px)}
-.gph{position:relative;height:120px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#fff),color-mix(in srgb,var(--c) 6%,#fff))}
+.gph{position:relative;height:120px;background:var(--pale)}
 .gpc{position:absolute;inset:0;overflow:hidden;border-radius:14px 14px 0 0}.gpc .cvi{width:100%;height:100%;object-fit:cover}
 .gph .lg,.gph .mono{position:absolute;left:20px;bottom:-28px;width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #fff;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .gpb{padding:38px 22px 22px}.gpb h2{margin:0 0 8px;font-size:21px;line-height:1.3;color:var(--t1)}
 .gpa{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
-.gps{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.gps>div{padding:9px 6px;text-align:center;border-right:1px solid var(--line)}.gps>div:last-child{border-right:0}
-.gps b{display:block;font-size:18px;color:var(--navy)}.gps span{font-size:12px;color:var(--t2)}.gps .z b{color:var(--t3)}
+.gps{margin:0 0 14px;font-size:14px;color:var(--t2)}.gps b{color:var(--t1);font-weight:600}.gps i{font-style:normal;margin:0 8px;color:var(--t3)}
 .gpi{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0 0 6px;font-size:14px}.gpi dt{color:var(--t3)}.gpi dd{margin:0;color:var(--t1)}.gpi a{color:var(--sky)}
-.gpb h4{margin:16px 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
+.gpb h4{margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--t1)}
 .gpt{margin:0;font-size:14.5px;line-height:1.55;color:var(--t1);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .gpl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gpk{display:flex;flex-wrap:wrap;gap:6px}.gpk span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--t1)}
@@ -788,11 +779,9 @@ main{overflow-x:clip}
 .gpn2 button:last-child{border-bottom:0}.gpn2 button:hover{background:var(--pale)}.gpn2 small{font-size:12px;color:var(--t3)}.gpn2 b{font-size:14px;font-weight:500;color:var(--t1)}
 @media (max-width:979px){
   .gtl{grid-template-columns:1fr}.gpn{display:none}.gll{max-height:none;position:static;overflow:visible}.ggr>header{position:static}
-  .gsum{grid-template-columns:1fr 1fr}
 }
-@media (max-width:760px){ .gsc b{font-size:18px} .gsc span{font-size:12.5px} .ggr>header small{display:none} }
 @media (max-width:979px){ .grw.on{background:none;box-shadow:none} }
 @media (max-width:760px){ .gtw .fbar{flex-wrap:wrap;overflow:visible} .gtw .fbar #gq{flex:1 1 100%} .gtw .fbar .seg{flex:1}.gtw .fbar .seg button{flex:1} }
 .gtl>*{min-width:0}
 @media (max-width:979px){ .gtl{grid-template-columns:minmax(0,1fr)} }
-@media (max-width:760px){ .gtw .fbar .seg{display:none} }
+@media (max-width:760px){ .gtw .fbar{gap:6px} .gtw .fbar .seg{flex:1 1 100%;display:flex} .gtw .fbar .seg button{flex:1;white-space:nowrap} }
