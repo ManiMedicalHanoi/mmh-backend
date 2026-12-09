@@ -1,1204 +1,12 @@
 {
  "pages": {
-  "rumex2": {
-   "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps": {
-    "u": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps",
+  "mani3": {
+   "https://mani.co.jp/en/product/micro_forceps/": {
+    "u": "https://mani.co.jp/en/product/micro_forceps/",
     "ok": true,
-    "status": 200,
-    "final": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps",
-    "title": "12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel, 6 per Box — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/12-410-25D_2048x630.png?v=1774914401",
-    "imgs": [
-     {
-      "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
-      "w": 1023,
-      "h": 300,
-      "a": ""
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/files/12-410-25D_589x182.png?v=1774914401",
-      "w": 589,
-      "h": 181,
-      "a": "999R 12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel,"
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_589x354.png?v=1640332272",
-      "w": 589,
-      "h": 353,
-      "a": "999R 12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel,"
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395",
-      "w": 1241,
-      "h": 1754,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395",
-      "w": 1241,
-      "h": 1754,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Vitreoretinal_products-web.png?v=1726152304",
-      "w": 905,
-      "h": 1280,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
-      "w": 905,
-      "h": 1280,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
-      "w": 875,
-      "h": 1241,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
-      "w": 1241,
-      "h": 874,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     }
-    ],
-    "links": [],
-    "dl_img_1_0.png": "https://rumex.com/cdn/shop/files/12-410-25D_2048x630.png?v=1774914401 => ok",
-    "dl_img_1_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_1_2.png": "https://rumex.com/cdn/shop/files/12-410-25D_589x182.png?v=1774914401 => ok",
-    "dl_img_1_3.png": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_589x354.png?v=1640332272 => ok",
-    "dl_img_1_4.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_1_5.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
-    "dl_img_1_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395 => ok",
-    "dl_img_1_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395 => ok"
-   },
-   "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps": {
-    "u": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps",
-    "ok": true,
-    "status": 200,
-    "final": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps",
-    "title": "12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, Plastic Handle 360ᵒ, 6 per Box — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_1200x1200.jpg?v=1637759939",
-    "imgs": [
-     {
-      "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
-      "w": 1023,
-      "h": 300,
-      "a": ""
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_589x589.jpg?v=1637759939",
-      "w": 589,
-      "h": 589,
-      "a": "999R 12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, P"
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-410-25DPblue_589x589.jpg?v=1637759939",
-      "w": 589,
-      "h": 589,
-      "a": "999R 12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, P"
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/files/12-410-tip_03076c17-9c4f-42f5-a7d4-7d7465bd0d43_589x589.png?v=1707902732",
-      "w": 589,
-      "h": 589,
-      "a": "999R 12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, P"
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Variety_of_Capsulorhexis_forceps_web.png?v=1753787767",
-      "w": 874,
-      "h": 1241,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
-      "w": 905,
-      "h": 1280,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
-      "w": 875,
-      "h": 1241,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
-      "w": 1241,
-      "h": 874,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='362'></svg>",
-      "w": 512,
-      "h": 362,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='288'></svg>",
-      "w": 512,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     }
-    ],
-    "links": [],
-    "dl_img_2_0.jpg": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_1200x1200.jpg?v=1637759939 => ok",
-    "dl_img_2_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_2_2.jpg": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_589x589.jpg?v=1637759939 => ok",
-    "dl_img_2_3.jpg": "https://rumex.com/cdn/shop/products/12-410-25DPblue_589x589.jpg?v=1637759939 => ok",
-    "dl_img_2_4.png": "https://rumex.com/cdn/shop/files/12-410-tip_03076c17-9c4f-42f5-a7d4-7d7465bd0d43_589x589.png?v=1707902732 => ok",
-    "dl_img_2_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_2_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Variety_of_Capsulorhexis_forceps_web.png?v=1753787767 => ok",
-    "dl_img_2_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png => ok"
-   },
-   "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps": {
-    "u": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps",
-    "ok": true,
-    "status": 200,
-    "final": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps",
-    "title": "12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Platform\", 25 Ga, Plastic Handle 360ᵒ, 6 per Box — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_1200x1200.jpg?v=1637759927",
-    "imgs": [
-     {
-      "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
-      "w": 1023,
-      "h": 300,
-      "a": ""
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_589x589.jpg?v=1637759927",
-      "w": 589,
-      "h": 589,
-      "a": "999R 12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Pla"
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-304-25DPblue_589x589.jpg?v=1637759927",
-      "w": 589,
-      "h": 589,
-      "a": "999R 12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Pla"
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-304k_bfb78610-1490-4b97-80a6-5a48674d872e_589x354.png?v=1637759927",
-      "w": 589,
-      "h": 353,
-      "a": "999R 12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Pla"
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Disposable_Vitreo_360-lq.png?v=1737541722",
-      "w": 875,
-      "h": 1241,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
-      "w": 905,
-      "h": 1280,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
-      "w": 875,
-      "h": 1241,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
-      "w": 1241,
-      "h": 874,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='362'></svg>",
-      "w": 512,
-      "h": 362,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='288'></svg>",
-      "w": 512,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
-      "w": 512,
-      "h": 512,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     }
-    ],
-    "links": [],
-    "dl_img_3_0.jpg": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_1200x1200.jpg?v=1637759927 => ok",
-    "dl_img_3_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_3_2.jpg": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_589x589.jpg?v=1637759927 => ok",
-    "dl_img_3_3.jpg": "https://rumex.com/cdn/shop/products/12-304-25DPblue_589x589.jpg?v=1637759927 => ok",
-    "dl_img_3_4.png": "https://rumex.com/cdn/shop/products/12-304k_bfb78610-1490-4b97-80a6-5a48674d872e_589x354.png?v=1637759927 => ok",
-    "dl_img_3_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_3_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Disposable_Vitreo_360-lq.png?v=1737541722 => ok",
-    "dl_img_3_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png => ok"
-   },
-   "https://rumex.com/products/12-304-25d_disposable_gripping_forceps": {
-    "u": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps",
-    "ok": true,
-    "status": 200,
-    "final": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps",
-    "title": "12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, Stainless Steel, 6 per Box — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/12-304-25D_2048x630.png?v=1774914378",
-    "imgs": [
-     {
-      "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
-      "w": 1023,
-      "h": 300,
-      "a": ""
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/files/12-304-25D_589x182.png?v=1774914378",
-      "w": 589,
-      "h": 181,
-      "a": "999R 12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, "
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-304K_fd3047c3-0eb1-4320-96d4-89b58e2b1281_589x354.png?v=1640331993",
-      "w": 589,
-      "h": 353,
-      "a": "999R 12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, "
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395",
-      "w": 1241,
-      "h": 1754,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395",
-      "w": 1241,
-      "h": 1754,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Vitreoretinal_products-web.png?v=1726152304",
-      "w": 905,
-      "h": 1280,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
-      "w": 905,
-      "h": 1280,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
-      "w": 875,
-      "h": 1241,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
-      "w": 1241,
-      "h": 874,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
-      "w": 512,
-      "h": 158,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     }
-    ],
-    "links": [],
-    "dl_img_4_0.png": "https://rumex.com/cdn/shop/files/12-304-25D_2048x630.png?v=1774914378 => ok",
-    "dl_img_4_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_4_2.png": "https://rumex.com/cdn/shop/files/12-304-25D_589x182.png?v=1774914378 => ok",
-    "dl_img_4_3.png": "https://rumex.com/cdn/shop/products/12-304K_fd3047c3-0eb1-4320-96d4-89b58e2b1281_589x354.png?v=1640331993 => ok",
-    "dl_img_4_4.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_4_5.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
-    "dl_img_4_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395 => ok",
-    "dl_img_4_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395 => ok"
-   }
-  },
-  "fci2": {
-   "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/": {
-    "u": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
-    "title": "",
-    "og": null,
-    "imgs": [],
-    "links": []
-   }
-  },
-  "geuder2": {
-   "https://geuder.de/en/all-instruments": {
-    "u": "https://geuder.de/en/all-instruments",
-    "ok": true,
-    "status": 200,
-    "final": "https://geuder.de/en/all-instruments",
-    "title": "All Ophthalmic Instruments | Geuder AG",
-    "og": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop",
-    "imgs": [
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/4122b7f2ba8a2190632b4223c7aba55aef576121-4000x2250.jpg?auto=format&fit=max&q=75&w=1440",
-      "w": 1366,
-      "h": 768,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/8ade7f6c5056017960ccc335d491d9e92bb70266-1200x1600.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 1821,
-      "a": "Geuder Instruments catalogue"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/3f18fa54d43fa74893a1d66b2e0059bd0dd41514-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "01 Eye Specula"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/d2c8d26aad3399cda07941b26287f044baec8bac-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "02 Retractors"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/2b494a0e0da35eb2c3c56a036b7bc7007aa8e4eb-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "03 Calipers"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/53d9ab589a97c4f2389dbacf3eed1ed3fcc5bbfa-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "04 Curettes"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/fac963e40a5b4c3efdf8d073e7c783153c103342-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "05 Foreign Body Tools"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/5d0781ac132dc03405f5bb173d55f2925bfa8df2-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "06 Knives"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/48fd4fe97daa94cd9b65cfa55eacb5a318c99276-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "07 Glaukoma Punches"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/05d031d74e1a7f5f06abbcd983f20c78418ac5ce-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "08 Scissors"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/883579265279238578e3f4132249e79e0f31e5ca-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "09 Forceps"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/df0ce57d91e46352cd7ef881f8a5ced6552633fe-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "10 Needle Holders"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/f4897e72ff43d11cc076dcf392433bf7985ff45c-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "11 Manipulators"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/7d492beda6fe4caa67ae4966f814944f1d912b8d-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "12 Scleral Depressors"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/ddf72e3ce0ef77e2261c5be1974d09f830444224-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "13 Probes"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/f65121f6a1c9709a8b8f4a2607066ca9ce13915c-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "14 Cannulas"
-     },
-     {
-      "s": "https://cdn.sanity.io/images/a6nnlofq/production/81a5c182e20cc1492fe90a707a655d8b750cf589-1200x800.png?auto=format&fit=max&q=75&w=800",
-      "w": 1366,
-      "h": 910,
-      "a": "15 Single Use Instruments"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://cdn.sanity.io/files/a6nnlofq/production/e688f11502a05ffc383fa08057dc5be08c259cf0.pdf",
-      "t": "09 Forceps\n\nEN\nDownload →"
-     },
-     {
-      "h": "https://cdn.sanity.io/files/a6nnlofq/production/4e8cd81cb2188d2e931981a17e3207ba0ddce7f2.pdf",
-      "t": "15 Single Use Instruments\n\nEN\nDownload →"
-     }
-    ],
-    "dl_img_1_0.png": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop => ok",
-    "dl_img_1_1.jpg": "https://cdn.sanity.io/images/a6nnlofq/production/4122b7f2ba8a2190632b4223c7aba55aef576121-4000x2250.jpg?auto=format&fit=max&q=75&w=1440 => ok",
-    "dl_img_1_2.png": "https://cdn.sanity.io/images/a6nnlofq/production/8ade7f6c5056017960ccc335d491d9e92bb70266-1200x1600.png?auto=format&fit=max&q=75&w=800 => ok",
-    "dl_img_1_3.png": "https://cdn.sanity.io/images/a6nnlofq/production/3f18fa54d43fa74893a1d66b2e0059bd0dd41514-1200x800.png?auto=format&fit=max&q=75&w=800 => ok",
-    "dl_img_1_4.png": "https://cdn.sanity.io/images/a6nnlofq/production/d2c8d26aad3399cda07941b26287f044baec8bac-1200x800.png?auto=format&fit=max&q=75&w=800 => ok",
-    "dl_img_1_5.png": "https://cdn.sanity.io/images/a6nnlofq/production/2b494a0e0da35eb2c3c56a036b7bc7007aa8e4eb-1200x800.png?auto=format&fit=max&q=75&w=800 => ok",
-    "dl_img_1_6.png": "https://cdn.sanity.io/images/a6nnlofq/production/53d9ab589a97c4f2389dbacf3eed1ed3fcc5bbfa-1200x800.png?auto=format&fit=max&q=75&w=800 => ok",
-    "dl_img_1_7.png": "https://cdn.sanity.io/images/a6nnlofq/production/fac963e40a5b4c3efdf8d073e7c783153c103342-1200x800.png?auto=format&fit=max&q=75&w=800 => ok"
-   }
-  },
-  "mani2": {
-   "https://mani.co.jp/en/": {
-    "u": "https://mani.co.jp/en/",
-    "ok": true,
-    "status": 200,
-    "final": "https://mani.co.jp/en/",
-    "title": "MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_04.webp",
-      "w": 2720,
-      "h": 1190,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_05.webp",
-      "w": 4080,
-      "h": 1800,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_01.webp",
-      "w": 5440,
-      "h": 2380,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_02.webp",
-      "w": 2720,
-      "h": 1200,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_03.webp",
-      "w": 5440,
-      "h": 2380,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_04.webp",
-      "w": 2720,
-      "h": 1190,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_05.webp",
-      "w": 4080,
-      "h": 1800,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_01.webp",
-      "w": 5440,
-      "h": 2380,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/kv/en/slide_02.webp",
-      "w": 2720,
-      "h": 1200,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/img1.png",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/Img-1.png",
-      "w": 540,
-      "h": 304,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/img3.png",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/top-pickup04.png",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-aboutus01.webp",
-      "w": 1600,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-aboutus02.webp",
-      "w": 1600,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-aboutus03.webp",
-      "w": 1600,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-aboutus04.webp",
-      "w": 1600,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs03.webp",
-      "w": 804,
-      "h": 804,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs04.webp",
-      "w": 611,
-      "h": 611,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs01.webp",
-      "w": 694,
-      "h": 694,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs02.webp",
-      "w": 802,
-      "h": 802,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs03.webp",
-      "w": 804,
-      "h": 804,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs04.webp",
-      "w": 611,
-      "h": 611,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/top/top-ourstrength-imgs01.webp",
-      "w": 694,
-      "h": 694,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/en/company/business/",
-      "t": "Business & Products"
-     },
-     {
-      "h": "https://mani.co.jp/en/company/business/",
-      "t": "Business & Products"
-     },
-     {
-      "h": "https://mani.co.jp/en/form/product/",
-      "t": "Product Inquiry"
-     },
-     {
-      "h": "https://mani.co.jp/en/company/business/",
-      "t": "Business & Products"
-     }
-    ],
-    "dl_img_1_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_1_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_1_2.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_04.webp => ok",
-    "dl_img_1_3.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_05.webp => ok",
-    "dl_img_1_4.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_01.webp => ok",
-    "dl_img_1_5.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_02.webp => ok",
-    "dl_img_1_6.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_03.webp => ok",
-    "dl_img_1_7.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_04.webp => ok"
-   },
-   "https://mani.co.jp/en/company/business/": {
-    "u": "https://mani.co.jp/en/company/business/",
-    "ok": true,
-    "status": 200,
-    "final": "https://mani.co.jp/en/company/business/",
-    "title": "Business & Products ｜MANI, INC.",
-    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
-    "imgs": [
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     },
-     {
-      "s": "https://mani.co.jp/en/company/business/assets/img/company-business_intro.svg",
-      "w": 400,
-      "h": 180,
-      "a": "Used more than 120 countries worldwide, Export ratio More than 80%"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "Diamond Burs"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "JIZAI"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "Diamond Burs"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "JIZAI"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "Diamond Burs"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "JIZAI"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "Diamond Burs"
-     },
-     {
-      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
-      "w": 870,
-      "h": 228,
-      "a": "JIZAI"
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-01.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-02.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-03.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-04.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-05.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-06.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-07.webp",
-      "w": 405,
-      "h": 228,
-      "a": ""
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-08.webp",
-      "w": 405,
-      "h": 228,
-      "a": "NiTiロータリーファイル"
-     },
-     {
-      "s": "https://mani.co.jp/company/business/assets/img/business-product-09.webp",
-      "w": 405,
-      "h": 228,
-      "a": "歯科修復材"
-     },
-     {
-      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
-      "w": 560,
-      "h": 241,
-      "a": "MANI"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://mani.co.jp/en/company/business/",
-      "t": "Business & Products"
-     },
-     {
-      "h": "https://mani.co.jp/en/company/business/#ires",
-      "t": "Eyeless Needle"
-     },
-     {
-      "h": "https://mani.co.jp/en/product/dia_burs/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/jizai/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/dia_burs/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/jizai/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/dia_burs/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/jizai/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/dia_burs/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/product/jizai/",
-      "t": ""
-     },
-     {
-      "h": "https://mani.co.jp/en/company/business/",
-      "t": "Business & Products"
-     }
-    ],
-    "dl_img_2_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
-    "dl_img_2_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_2_2.jpg": "https://mani.co.jp/en/company/business/assets/img/company-business_intro.svg => ok",
-    "dl_img_2_3.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png => ok",
-    "dl_img_2_4.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png => ok",
-    "dl_img_2_5.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png => ok",
-    "dl_img_2_6.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png => ok",
-    "dl_img_2_7.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png => ok"
-   },
-   "https://mani.co.jp/en/form/product/": {
-    "u": "https://mani.co.jp/en/form/product/",
-    "ok": true,
-    "status": 200,
-    "final": "https://mani.co.jp/en/form/product/",
-    "title": "Product Inquiry ｜MANI, INC.",
+    "status": 404,
+    "final": "https://mani.co.jp/en/product/micro_forceps/",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
     "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
     "imgs": [
      {
@@ -1216,50 +24,1125 @@
     ],
     "links": [
      {
-      "h": "https://mani.co.jp/form/product/",
+      "h": "https://mani.co.jp/product/micro_forceps/",
       "t": "JA"
      },
      {
-      "h": "https://mani.co.jp/en/form/product/",
+      "h": "https://mani.co.jp/en/product/micro_forceps/",
       "t": "EN"
      },
      {
-      "h": "https://mani.co.jp/form/product/",
+      "h": "https://mani.co.jp/product/micro_forceps/",
       "t": "Japanese"
      },
      {
-      "h": "https://mani.co.jp/en/form/product/",
+      "h": "https://mani.co.jp/en/product/micro_forceps/",
       "t": "English"
      },
      {
-      "h": "https://mani.co.jp/en/form/product/#flag-pagetop",
+      "h": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
       "t": ""
+     }
+    ],
+    "dl_img_1_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_1_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_1_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/en/product/microforceps/": {
+    "u": "https://mani.co.jp/en/product/microforceps/",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/en/product/microforceps/",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
      },
      {
-      "h": "https://mani.co.jp/en/company/business/",
-      "t": "Business & Products"
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/microforceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/microforceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
+      "t": ""
+     }
+    ],
+    "dl_img_2_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_2_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_2_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/en/product/micro-forceps/": {
+    "u": "https://mani.co.jp/en/product/micro-forceps/",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/en/product/micro-forceps/",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
+     },
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/micro-forceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro-forceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/micro-forceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro-forceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro-forceps/#flag-pagetop",
+      "t": ""
      }
     ],
     "dl_img_3_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
     "dl_img_3_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
     "dl_img_3_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/en/product/forceps/": {
+    "u": "https://mani.co.jp/en/product/forceps/",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/en/product/forceps/",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
+     },
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/forceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/forceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/forceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/forceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/forceps/#flag-pagetop",
+      "t": ""
+     }
+    ],
+    "dl_img_4_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_4_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_4_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/en/product/": {
+    "u": "https://mani.co.jp/en/product/",
+    "ok": true,
+    "status": 403,
+    "final": "https://mani.co.jp/en/product/",
+    "title": "403 Forbidden",
+    "og": null,
+    "imgs": [],
+    "links": []
+   },
+   "https://mani.co.jp/product/micro_forceps/": {
+    "u": "https://mani.co.jp/product/micro_forceps/",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/product/micro_forceps/",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
+     },
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/micro_forceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro_forceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/micro_forceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro_forceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/product/micro_forceps/#flag-pagetop",
+      "t": ""
+     }
+    ],
+    "dl_img_6_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_6_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_6_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop": {
+    "u": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
+     },
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/micro_forceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro_forceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/micro_forceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro_forceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/micro_forceps/#flag-pagetop",
+      "t": ""
+     }
+    ],
+    "dl_img_7_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_7_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_7_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/product/microforceps/": {
+    "u": "https://mani.co.jp/product/microforceps/",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/product/microforceps/",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
+     },
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/microforceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/microforceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/product/microforceps/#flag-pagetop",
+      "t": ""
+     }
+    ],
+    "dl_img_8_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_8_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_8_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+   },
+   "https://mani.co.jp/en/product/microforceps/#flag-pagetop": {
+    "u": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
+    "ok": true,
+    "status": 404,
+    "final": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
+    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
+    "imgs": [
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "マニー株式会社"
+     },
+     {
+      "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
+      "w": 560,
+      "h": 241,
+      "a": "MANI"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://mani.co.jp/product/microforceps/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/product/microforceps/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/microforceps/#flag-pagetop",
+      "t": ""
+     }
+    ],
+    "dl_img_9_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
+    "dl_img_9_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
+    "dl_img_9_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
    }
   },
-  "ddg_alcon": {
+  "fci3": {
+   "https://fci-ophthalmics.com/?s=forceps&post_type=product": {
+    "u": "https://fci-ophthalmics.com/?s=forceps&post_type=product",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/?s=forceps&post_type=product",
+    "title": "",
+    "og": null,
+    "imgs": [],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+      "t": "Search results"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
+      "t": "Bloomberg-Pierse Capsulorhexis Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
+      "t": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
+      "t": "Fechtner Conjunctiva Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
+      "t": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
+      "t": "Straight Jeweler Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
+      "t": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
+      "t": "Hofmann-Polack Corneal Suturing Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
+      "t": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
+      "t": "Castroviejo Tying Forceps, 5.0 mm tying platforms\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
+      "t": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-plat"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/nugent-utility-forceps-stainless-steel/",
+      "t": "Nugent Utility Forceps – STAINLESS STEEL\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/nugent-utility-forceps-stainless-steel/",
+      "t": "https://fci-ophthalmics.com/products/nugent-utility-forceps-stainless-steel/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/kelman-mcpherson-forceps-45-angled-shafts-7-5-mm-smooth-jaws/",
+      "t": "Kelman-McPherson Forceps, 45° angled shafts, 7.5 mm smooth jaws\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/kelman-mcpherson-forceps-45-angled-shafts-7-5-mm-smooth-jaws/",
+      "t": "https://fci-ophthalmics.com/products/kelman-mcpherson-forceps-45-angled-shafts-7"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/polack-corneal-suturing-forceps/",
+      "t": "Polack Corneal Suturing Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/polack-corneal-suturing-forceps/",
+      "t": "https://fci-ophthalmics.com/products/polack-corneal-suturing-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/ogawa-utrata-capsulorhexis-forceps-fine-tips-cystotome-teeth/",
+      "t": "O’Gawa-Utrata Capsulorhexis Forceps, fine tips, cystotome teeth\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/ogawa-utrata-capsulorhexis-forceps-fine-tips-cystotome-teeth/",
+      "t": "https://fci-ophthalmics.com/products/ogawa-utrata-capsulorhexis-forceps-fine-tip"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/",
+      "t": "Nucleus Fragment Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/",
+      "t": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
+      "t": "2"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/3/?s=forceps&post_type=product#038;post_type=product",
+      "t": "3"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/8/?s=forceps&post_type=product#038;post_type=product",
+      "t": "8"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#top",
+      "t": ""
+     }
+    ]
+   },
+   "https://fci-ophthalmics.com/?s=forceps": {
+    "u": "https://fci-ophthalmics.com/?s=forceps",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/?s=forceps",
+    "title": "",
+    "og": null,
+    "imgs": [],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps#",
+      "t": "Search results"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
+      "t": "Colibri Conjunctiva Forceps, 1 x 2 teeth, 5 mm tying platforms\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
+      "t": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-m"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
+      "t": "Angled Jeweler Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
+      "t": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
+      "t": "Cilia Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
+      "t": "https://fci-ophthalmics.com/products/cilia-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
+      "t": "Colibri Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
+      "t": "https://fci-ophthalmics.com/products/colibri-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
+      "t": "Watzke Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
+      "t": "https://fci-ophthalmics.com/products/watzke-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
+      "t": "Angled Kelman-McPherson Suturing Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
+      "t": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
+      "t": "McPherson Angled Tying Forceps, 45º angled shafts, 4 mm smooth jaws\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
+      "t": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-s"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
+      "t": "Scleral Plug/Cannula Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
+      "t": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
+      "t": "Pierse-Colibri Corneal Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
+      "t": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/2/?s=forceps",
+      "t": "2"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/3/?s=forceps",
+      "t": "3"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/8/?s=forceps",
+      "t": "8"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/2/?s=forceps",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps#top",
+      "t": ""
+     }
+    ]
+   },
+   "https://fci-ophthalmics.com/product-category/vitreoretinal/": {
+    "u": "https://fci-ophthalmics.com/product-category/vitreoretinal/",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/",
+    "title": "",
+    "og": null,
+    "imgs": [
+     {
+      "s": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-MEDICAL-RETINA.png",
+      "w": 475,
+      "h": 297,
+      "a": ""
+     },
+     {
+      "s": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-RETINA-GENERAL.png",
+      "w": 475,
+      "h": 297,
+      "a": ""
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png",
+      "w": 600,
+      "h": 400,
+      "a": ""
+     }
+    ],
+    "links": [],
+    "dl_img_3_0.png": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-MEDICAL-RETINA.png => ok",
+    "dl_img_3_1.png": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-RETINA-GENERAL.png => ok",
+    "dl_img_3_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png => ok"
+   },
+   "https://fci-ophthalmics.com/?s=forceps&post_type=product#": {
+    "u": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+    "title": "",
+    "og": null,
+    "imgs": [],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#",
+      "t": "Search results"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
+      "t": "Colibri Conjunctiva Forceps, 1 x 2 teeth, 5 mm tying platforms\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-mm-tying-platforms/",
+      "t": "https://fci-ophthalmics.com/products/colibri-conjunctiva-forceps-1-x-2-teeth-5-m"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
+      "t": "Angled Jeweler Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
+      "t": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
+      "t": "Cilia Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/cilia-forceps/",
+      "t": "https://fci-ophthalmics.com/products/cilia-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
+      "t": "Colibri Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-forceps/",
+      "t": "https://fci-ophthalmics.com/products/colibri-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
+      "t": "Watzke Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/watzke-forceps/",
+      "t": "https://fci-ophthalmics.com/products/watzke-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
+      "t": "Angled Kelman-McPherson Suturing Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/",
+      "t": "https://fci-ophthalmics.com/products/angled-kelman-mcpherson-suturing-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
+      "t": "McPherson Angled Tying Forceps, 45º angled shafts, 4 mm smooth jaws\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
+      "t": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-s"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
+      "t": "Scleral Plug/Cannula Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/",
+      "t": "https://fci-ophthalmics.com/products/scleral-plug-cannula-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
+      "t": "Pierse-Colibri Corneal Forceps\nPRODUCT"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/",
+      "t": "https://fci-ophthalmics.com/products/pierse-colibri-corneal-forceps/"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
+      "t": "2"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/3/?s=forceps&post_type=product#038;post_type=product",
+      "t": "3"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/8/?s=forceps&post_type=product#038;post_type=product",
+      "t": "8"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/page/2/?s=forceps&post_type=product#038;post_type=product",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/?s=forceps&post_type=product#top",
+      "t": ""
+     }
+    ]
+   },
+   "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/": {
+    "u": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/",
+    "title": "",
+    "og": null,
+    "imgs": [
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionParacentesisSapphireKnifeTraightTrifacet-600x253.jpg",
+      "w": 600,
+      "h": 253,
+      "a": "GEMCISION™ Paracentesis Sapphire Knife, 1 mm Wide, Straight, Trifacet"
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Morcher10-423x400.jpg",
+      "w": 423,
+      "h": 400,
+      "a": "MORCHER® Henderson Type 10C CTR"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#",
+      "t": "REQUEST INFO"
+     },
+     {
+      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fbloomberg-pierse-capsulorhexis-forceps%2F",
+      "t": ""
+     },
+     {
+      "h": "https://twitter.com/intent/tweet?text=Bloomberg-Pierse+Capsulorhexis+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fbloomberg-pierse-capsulorhexis-forceps%2F&via=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fbloomberg-pierse-capsulorhexis-forceps%2F&title=Bloomberg-Pierse+Capsulorhexis+Forceps&source=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/colibri-corneal-forceps/",
+      "t": "Colibri Corneal Forceps"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/bloomberg-pierse-capsulorhexis-forceps/#top",
+      "t": ""
+     }
+    ],
+    "dl_img_5_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionParacentesisSapphireKnifeTraightTrifacet-600x253.jpg => ok",
+    "dl_img_5_1.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Morcher10-423x400.jpg => ok"
+   },
+   "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/": {
+    "u": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/",
+    "title": "",
+    "og": null,
+    "imgs": [],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Fechtner-Conjunctiva-Forceps-1024x132.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Fechtner-Conjunctiva-Forceps-1024x132.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Fechtner-Conjunctiva-Forceps-1024x132.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#",
+      "t": "REQUEST INFO"
+     },
+     {
+      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Ffechtner-conjunctiva-forceps%2F",
+      "t": ""
+     },
+     {
+      "h": "https://twitter.com/intent/tweet?text=Fechtner+Conjunctiva+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Ffechtner-conjunctiva-forceps%2F&via=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Ffechtner-conjunctiva-forceps%2F&title=Fechtner+Conjunctiva+Forceps&source=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/conjunctiva-forceps/",
+      "t": "Conjunctiva Forceps"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/nucleus-fragment-forceps/",
+      "t": "Nucleus Fragment Forceps"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/angled-jeweler-forceps/",
+      "t": "Angled Jeweler Forceps"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/fechtner-conjunctiva-forceps/#top",
+      "t": ""
+     }
+    ]
+   },
+   "https://fci-ophthalmics.com/products/straight-jeweler-forceps/": {
+    "u": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/",
+    "title": "",
+    "og": null,
+    "imgs": [
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/07/ViscoelasticInjectionCannula-600x188.jpg",
+      "w": 600,
+      "h": 188,
+      "a": "Viscoelastic Injection Cannula"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Straight-Jeweler-Forceps-1024x108.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Straight-Jeweler-Forceps-1024x108.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Straight-Jeweler-Forceps-1024x108.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#",
+      "t": "REQUEST INFO"
+     },
+     {
+      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fstraight-jeweler-forceps%2F",
+      "t": ""
+     },
+     {
+      "h": "https://twitter.com/intent/tweet?text=Straight+Jeweler+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fstraight-jeweler-forceps%2F&via=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fstraight-jeweler-forceps%2F&title=Straight+Jeweler+Forceps&source=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/corydon-capsulorhexis-forceps-fine-sharp-tips-cystotome-teeth/",
+      "t": "Corydon Capsulorhexis Forceps, fine sharp tips, cystotome teeth"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/mcpherson-angled-tying-forceps-45o-angled-shafts-4-mm-smooth-jaws/",
+      "t": "McPherson Angled Tying Forceps, 45º angled shafts, 4 mm smooth jaws"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/straight-jeweler-forceps/#top",
+      "t": ""
+     }
+    ],
+    "dl_img_7_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/07/ViscoelasticInjectionCannula-600x188.jpg => ok"
+   },
+   "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/": {
+    "u": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/",
+    "title": "",
+    "og": null,
+    "imgs": [
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalScleralBlade-600x258.jpg",
+      "w": 600,
+      "h": 258,
+      "a": "GEMCISION™ Dhaliwal Scleral Buckle Knife"
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/AHMED-Segment.jpg",
+      "w": 403,
+      "h": 400,
+      "a": "MORCHER® Ahmed Segment"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Hofmann-Polack-Corneal-Suturing-Forceps-1024x175.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Hofmann-Polack-Corneal-Suturing-Forceps-1024x175.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/Hofmann-Polack-Corneal-Suturing-Forceps-1024x175.jpg",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#",
+      "t": "REQUEST INFO"
+     },
+     {
+      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fhofmann-polack-corneal-suturing-forceps%2F",
+      "t": ""
+     },
+     {
+      "h": "https://twitter.com/intent/tweet?text=Hofmann-Polack+Corneal+Suturing+Forceps%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fhofmann-polack-corneal-suturing-forceps%2F&via=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fhofmann-polack-corneal-suturing-forceps%2F&title=Hofmann-Polack+Corneal+Suturing+Forceps&source=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/hofmann-polack-corneal-suturing-forceps/#top",
+      "t": ""
+     }
+    ],
+    "dl_img_8_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalScleralBlade-600x258.jpg => ok",
+    "dl_img_8_1.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/AHMED-Segment.jpg => ok"
+   },
+   "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/": {
+    "u": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
+    "ok": true,
+    "status": 200,
+    "final": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/",
+    "title": "",
+    "og": null,
+    "imgs": [
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png",
+      "w": 600,
+      "h": 262,
+      "a": ""
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png",
+      "w": 600,
+      "h": 262,
+      "a": ""
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png",
+      "w": 600,
+      "h": 262,
+      "a": ""
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/K-6000-KITARO-COMPLEX-LAB-Kit-1-314x400.jpg",
+      "w": 314,
+      "h": 400,
+      "a": "KITARO Complex Lab Kit 1 and Parts and Consumables"
+     },
+     {
+      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/GeuderPupil-SQUARE.jpg",
+      "w": 527,
+      "h": 350,
+      "a": "Geuder® Pupil Dilator Injector"
+     }
+    ],
+    "links": [
+     {
+      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#",
+      "t": "{title}"
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-1024x447.png",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-1024x447.png",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-1024x447.png",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#",
+      "t": "REQUEST INFO"
+     },
+     {
+      "h": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fcastroviejo-tying-forceps-5-0-mm-tying-platforms%2F",
+      "t": ""
+     },
+     {
+      "h": "https://twitter.com/intent/tweet?text=Castroviejo+Tying+Forceps%2C+5.0+mm+tying+platforms%20https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fcastroviejo-tying-forceps-5-0-mm-tying-platforms%2F&via=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Ffci-ophthalmics.com%2Fproducts%2Fcastroviejo-tying-forceps-5-0-mm-tying-platforms%2F&title=Castroviejo+Tying+Forceps%2C+5.0+mm+tying+platforms&source=FCI",
+      "t": ""
+     },
+     {
+      "h": "https://fci-ophthalmics.com/products/castroviejo-tying-forceps-5-0-mm-tying-platforms/#top",
+      "t": ""
+     }
+    ],
+    "dl_img_9_0.png": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png => ok",
+    "dl_img_9_1.png": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png => ok",
+    "dl_img_9_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2023/08/CastroviejoTyingForceps5mm-600x262.png => ok",
+    "dl_img_9_3.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/K-6000-KITARO-COMPLEX-LAB-Kit-1-314x400.jpg => ok",
+    "dl_img_9_4.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/GeuderPupil-SQUARE.jpg => ok"
+   }
+  },
+  "bing_alcon": {
    "_ddg": []
   },
-  "ddg_geuder": {
+  "bing_fci": {
    "_ddg": []
   },
-  "ddg_fci": {
+  "bing_mani": {
    "_ddg": []
   },
-  "ddg_aktive": {
-   "_ddg": []
-  },
-  "ddg_mani": {
+  "bing_aktive": {
    "_ddg": []
   }
  },
- "pdfs": {}
+ "pdfs": {
+  "geuder_forceps": {
+   "u": "https://cdn.sanity.io/files/a6nnlofq/production/e688f11502a05ffc383fa08057dc5be08c259cf0.pdf",
+   "st": "ok",
+   "pages": [],
+   "np": 15
+  },
+  "geuder_single": {
+   "u": "https://cdn.sanity.io/files/a6nnlofq/production/4e8cd81cb2188d2e931981a17e3207ba0ddce7f2.pdf",
+   "st": "ok",
+   "pages": [
+    4
+   ],
+   "np": 14
+  }
+ }
 }
