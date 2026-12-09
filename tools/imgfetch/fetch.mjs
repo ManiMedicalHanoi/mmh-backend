@@ -32,6 +32,9 @@ for (const t of T.pages){
       const hs = await p.evaluate(()=>[...document.querySelectorAll('a.result__a')].map(a=>a.href));
       us = hs.map(h=>{try{const x=new URL(h);return x.searchParams.get('uddg')||h}catch(e){return h}}).filter(h=>!/\.pdf($|\?)/i.test(h)&&!/duckduckgo|youtube|linkedin|facebook/.test(h)).slice(0,6);
       rep.pages[t.k]._ddg = us; }catch(e){ rep.pages[t.k]._ddgerr=String(e).slice(0,150); } }
+  if(t.bing){ try{ await p.goto('https://www.bing.com/search?q='+encodeURIComponent(t.bing),{waitUntil:'domcontentloaded',timeout:40000}); await p.waitForTimeout(2000);
+      us = (await p.evaluate(()=>[...document.querySelectorAll('li.b_algo h2 a')].map(a=>a.href))).filter(h=>!/\.pdf($|\?)/i.test(h)&&!/bing\.com|youtube|linkedin|facebook/.test(h)).slice(0,6);
+      rep.pages[t.k]._ddg = us; }catch(e){ rep.pages[t.k]._ddgerr=String(e).slice(0,150); } }
   if(!us.length){ await p.close(); continue; }
   const q=[...us.map(u=>[u,0])];
   while(q.length && seen.size<9){

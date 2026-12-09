@@ -1,62 +1,57 @@
 {
  "pages": [
   {
-   "k": "rumex2",
+   "k": "mani3",
    "u": [
-    "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps",
-    "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps",
-    "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps",
-    "https://rumex.com/products/12-304-25d_disposable_gripping_forceps"
+    "https://mani.co.jp/en/product/micro_forceps/",
+    "https://mani.co.jp/en/product/microforceps/",
+    "https://mani.co.jp/en/product/micro-forceps/",
+    "https://mani.co.jp/en/product/forceps/",
+    "https://mani.co.jp/en/product/"
    ],
-   "kw": "zzzz",
-   "nofollow": 1
+   "kw": "forcep|vitreo|ophthal|product/",
+   "nofollow": 0
   },
   {
-   "k": "fci2",
+   "k": "fci3",
    "u": [
-    "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/"
+    "https://fci-ophthalmics.com/?s=forceps&post_type=product",
+    "https://fci-ophthalmics.com/?s=forceps",
+    "https://fci-ophthalmics.com/product-category/vitreoretinal/"
    ],
-   "kw": "forcep|pince|grasp|maculorhexis|serrated|super"
+   "kw": "forcep|pince|grasp|maculorhexis|serrated|super-grip"
   },
   {
-   "k": "geuder2",
-   "u": [
-    "https://geuder.de/en/all-instruments"
-   ],
-   "kw": "forcep|vitreo|single|disposable|pinzette"
-  },
-  {
-   "k": "mani2",
-   "u": [
-    "https://mani.co.jp/en/"
-   ],
-   "kw": "ophthal|product|eye"
-  },
-  {
-   "k": "ddg_alcon",
-   "ddg": "Alcon Grieshaber REVOLUTION DSP ILM forceps",
+   "k": "bing_alcon",
+   "bing": "Alcon REVOLUTION DSP ILM forceps 25+ Grieshaber",
    "kw": "zzzz"
   },
   {
-   "k": "ddg_geuder",
-   "ddg": "Geuder single-use vitreous forceps endgripping 23G",
+   "k": "bing_fci",
+   "bing": "FCI disposable end-grasping forceps 23G S9.6013",
    "kw": "zzzz"
   },
   {
-   "k": "ddg_fci",
-   "ddg": "FCI ophthalmics disposable forceps 23G end-grasping Maculorhexis",
+   "k": "bing_mani",
+   "bing": "MANI Inc Micro Forceps vitreoretinal Wide Grip Slim Grip",
    "kw": "zzzz"
   },
   {
-   "k": "ddg_aktive",
-   "ddg": "AKTIVE srl tweezer grip vitreoretinal forceps single use",
-   "kw": "zzzz"
-  },
-  {
-   "k": "ddg_mani",
-   "ddg": "MANI micro forceps vitreoretinal 25G 27G wide grip",
+   "k": "bing_aktive",
+   "bing": "AKTIVE Tweezer Grip 23G AK-1670G",
    "kw": "zzzz"
   }
  ],
- "pdfs": []
+ "pdfs": [
+  {
+   "k": "geuder_forceps",
+   "u": "https://cdn.sanity.io/files/a6nnlofq/production/e688f11502a05ffc383fa08057dc5be08c259cf0.pdf",
+   "kw": "46341|46541|46343|46041"
+  },
+  {
+   "k": "geuder_single",
+   "u": "https://cdn.sanity.io/files/a6nnlofq/production/4e8cd81cb2188d2e931981a17e3207ba0ddce7f2.pdf",
+   "kw": "46341|46541|46343|46041|vitreous forceps"
+  }
+ ]
 }
