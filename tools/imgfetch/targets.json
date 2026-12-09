@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {"k":"alcon","u":["https://www.myalcon.com/professional/retina/","https://www.alcon.com/eye-care-products/retina","https://www.myalcon.com/international/professional/retina/vitreoretinal-instruments/","https://www.myalcon.com/professional/retina/surgical-instruments/"],"kw":"revolution|forcep|grieshaber|dsp"},
+    {"k":"vortex","u":["https://vortexsurgical.com/","https://vortexsurgical.com/products/","https://vortexsurgical.com/actu8/","https://corza.com/uk/products/vortex-surgical"],"kw":"actu8|forcep"},
+    {"k":"rumex","u":["https://www.rumex.com/search?q=12-410-25D","https://www.rumex.com/search?q=12-304-25D","https://www.rumex.com/search?q=12-410-23DP"],"kw":"12-410|12-304|forcep"},
+    {"k":"geuder","u":["https://geuder.de/en/pages/all-instruments","https://geuder.de/en/search?q=single-use+forceps","https://geuder.de/en/search?q=46341"],"kw":"46341|46541|46343|forcep|single-use"},
+    {"k":"fci","u":["https://med-shop.zeiss.ca/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x","https://www.fci-ophthalmics.com/","https://www.fci-ophthalmics.com/en/products/"],"kw":"forcep|s9\\.601|vitreoretinal"},
+    {"k":"aktive","u":["https://www.aktive.it/","https://www.aktive.it/en/","https://www.aktive.it/en/products/"],"kw":"tweezer|forcep|vitreo"},
+    {"k":"mani","u":["https://www.mani.co.jp/en/","https://www.mani.co.jp/en/products/","https://www.mani.co.jp/en/products/ophthalmic/"],"kw":"micro.?forcep|forcep|vitreo"},
+    {"k":"cilita","u":["https://cilita.com/","https://cilita.ru/en/"],"kw":"forcep|vitreo"},
+    {"k":"geuder_brochure_page","u":[],"kw":""}
+  ],
+  "pdfs": [
+    {"k":"rumex_best","u":"https://cdn.shopify.com/s/files/1/0512/1710/5045/files/RUMEX_BestSelling.pdf","kw":"12-410-2|12-304-2"},
+    {"k":"rumex_vr","u":"https://cdn.shopify.com/s/files/1/0512/1710/5045/files/RUMEX_Options_for_Vitreoretinal_surgery_full.pdf","kw":"12-410|12-304"},
+    {"k":"vortex_brochure","u":"https://corza.com/uk/wp-content/uploads/sites/7/2024/02/Vortex-Brochure-2023.pdf","kw":"ACTU8|VS074"},
+    {"k":"vortex_catalog","u":"https://corza.com/uk/wp-content/uploads/sites/7/2026/08/1795-Vortex-Catalog_A4_Visual-O.pdf","kw":"ACTU8|VS074"},
+    {"k":"geuder_forceps","u":"https://cdn.shopify.com/s/files/1/0788/9652/9720/files/09_forceps-ophthalmic-surgery-geuder-brochure.pdf","kw":"46341|46541|46343|single.?use"},
+    {"k":"aktive_cat","u":"https://storage.aico.swiss/19849_61ea05/videos/Katalog-Aktive-2025-26-ENG%20MC_37f7feeb8f6d726270e76005e54f3288.pdf","kw":"1670|TWEEZER"}
+  ]
+}

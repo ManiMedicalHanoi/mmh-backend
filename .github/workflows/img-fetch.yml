@@ -1,0 +1,26 @@
+name: Ảnh & link sản phẩm — tải cho báo cáo thị trường
+# 09/12/2026: tools/imgfetch/fetch.mjs (Playwright) ⇒ research/img/<chủ đề>/ trên nhánh claude (ảnh công khai từ web hãng / catalogue).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/imgfetch/**', '.github/workflows/img-fetch.yml']
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get install -y poppler-utils >/dev/null
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tools/imgfetch/fetch.mjs
+      - name: Ghi kết quả lên nhánh
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p research/img && rm -rf research/img/forceps && cp -r work/img research/img/forceps
+          git add research/img; git commit -m "Ảnh sản phẩm kìm vi phẫu: kết quả tải" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
