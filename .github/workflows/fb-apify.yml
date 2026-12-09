@@ -1,0 +1,33 @@
+name: FB Pulse — lấy bài qua Apify
+# 09/12/2026: tools/fb/apify.mjs — Apify (apify/facebook-posts-scraper) ⇒ Google Sheet "MMH FB Pulse" (social ▸ fpPut). Khoá: secret APIFY_TOKEN.
+# Chạy tay (mode info | run) hoặc push nhánh claude/** / ccr-** sửa research/fb/apify.txt (dòng 1: "mode n max days cap").
+# CHƯA có lịch tự chạy — chờ người dùng chốt trần chi phí / tháng.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'info = xem số dư / bảng giá · run = lấy bài', default: 'info' }
+      n: { description: 'Số trang (trang đọc lâu nhất trước)', default: '5' }
+      max: { description: 'Tối đa bài / trang', default: '20' }
+      days: { description: 'Lấy bài trong bao nhiêu ngày', default: '30' }
+      cap: { description: 'Trần chi phí lượt này (USD)', default: '1' }
+  push:
+    branches: ['claude/**', 'ccr-**']
+    paths: ['research/fb/apify.txt']
+concurrency: { group: fb-apify, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Tham số
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then read M N X D C < <(head -1 research/fb/apify.txt); else
+            M="${{ github.event.inputs.mode }}"; N="${{ github.event.inputs.n }}"; X="${{ github.event.inputs.max }}"; D="${{ github.event.inputs.days }}"; C="${{ github.event.inputs.cap }}"; fi
+          echo "FB_MODE=${M:-info}" >> $GITHUB_ENV; echo "FB_N=${N:-5}" >> $GITHUB_ENV; echo "FB_MAX=${X:-20}" >> $GITHUB_ENV
+          echo "FB_DAYS=${D:-30}" >> $GITHUB_ENV; echo "FB_CAP=${C:-1}" >> $GITHUB_ENV
+      - run: node tools/fb/apify.mjs
+        env: { APIFY_TOKEN: '${{ secrets.APIFY_TOKEN }}' }
