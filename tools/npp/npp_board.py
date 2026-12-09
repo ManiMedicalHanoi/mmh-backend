@@ -312,7 +312,10 @@ def queue_missing(x, files, agent=()):
     if x['res'] and 'P' not in x['res'] and not ks & {'ds', 'kq'}: need += ['kq', 'nt', 'hh']
     if not need: return ''
     try:
-        r = N.post({'action': 'botNpp', 'op': 'queue', 'no': x['no'], 'want': ','.join(need), 'hold': 24, 'by': 'Đánh giá gói thầu'}, tries=2, timeout=120)
+        for k in range(4):                                  # máy chủ bận (bot đang giữ khoá) ⇒ thử lại sau 20 / 40 / 60 giây
+            r = N.post({'action': 'botNpp', 'op': 'queue', 'no': x['no'], 'want': ','.join(need), 'hold': 24, 'by': 'Đánh giá gói thầu'}, tries=2, timeout=120)
+            if r.get('error') != 'busy': break
+            import time; time.sleep(20 * (k + 1))
         log(f"  {x['no']}: đặt tải {','.join(need)} ⇒ {r.get('why') or r.get('error') or ''}")
         return ', '.join(need) if r.get('queued') else ''
     except Exception as e: log(f"  {x['no']}: đặt tải lỗi {e}"); return ''

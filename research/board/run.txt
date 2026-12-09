@@ -1,3 +1,2 @@
 NPPB_LINE=all
-NPPB_DIAG=1
-NPPB_OLDQ=12
+# lượt 4: nhãn hình thức + đặt tải
