@@ -61,6 +61,7 @@ function nppmAction_(p) {
   if (op === 'queue') return nppmQueue_(p);
   if (op === 'follows') return wtffAll_();
   if (op === 'est') return nppmEst_(p);
+  if (op === 'board') return nppmBoard_(p);   // 09/12/2026: PDF đánh giá gói thầu NPP (tools/npp/npp_board.py) — chỉ đọc
   if (op === 'wkstate') {
     const wk = wtS_(p.wk); if (!/^\d{4}-\d{2}-\d{2}$/.test(wk)) return { ok: false, error: 'thiếu wk' };
     const st = wtJson_(P.getProperty((wtS_(p.test) ? 'NPPMT_W' : 'NPPM_W') + wk), {}) || {};
@@ -318,4 +319,35 @@ function nppmEst_(p) {
     const e = grp ? wtpEst_(T, grp, text, '', wtS_(r[1]), r[2], '') : { l2: '', pcs: 0, usd: 0, how: '' };
     return { grp: grp, grpName: grp ? (G[grp] || {}).name || grp : '', l2: e.l2, pcs: e.pcs, usd: e.usd, how: e.how };
   }) };
+}
+
+
+/** 09/12/2026 (người dùng: PDF "đánh giá gói thầu" — mỗi gói NPP / đại lý MMH dự 1 khối, các bước KH · HSMT · mở thầu · kết quả) — CHỈ ĐỌC.
+ *  n=1 ⇒ `N` = tab "NPP của MMH dự thầu" của Thông tin thầu MANI (dạng gọn, cột `cols`, mọi chuyên khoa, cả 6 NPP / đại lý)
+ *  nos=IB…,IB… ⇒ `docs[số]` = dòng danh mục HSMT / QĐ KHLCNT Claude đã xác nhận (MMH_WatchText.gs), kèm tên file để tải + cắt ảnh. */
+function nppmBoard_(p) {
+  const out = { ok: true };
+  if (wtTrue_(p.n)) {
+    try { const base = wtmtBase_(wtTrue_(p.fresh)); out.cols = WTMT.COLS.N; out.N = base.N || []; out.at = base.at || ''; }
+    catch (e) { out.nErr = String(e.message || e).slice(0, 200); }
+  }
+  const want = {}; wtS_(p.nos).split(/[,\s]+/).forEach(function (x) { const b = wtBare_(String(x || '').toUpperCase()); if (b) want[b] = 1; });
+  if (Object.keys(want).length) {
+    out.docs = {};
+    try {
+      const D = wteHitsBy_();
+      Object.keys(want).forEach(function (b) {
+        const L = [];
+        (D[b] || []).forEach(function (dc) {
+          (dc.hits || []).forEach(function (h) {
+            if (L.length >= 24) return;
+            L.push({ file: dc.id, kind: dc.kind, name: dc.name, url: dc.url, line: wtS_(h.snip).slice(0, 700), head: wtS_(h.h).slice(0, 160),
+              item: wtS_(h.item).slice(0, 90), grp: wtS_(h.grp), high: wtS_(h.high), ev: h.ev || null });
+          });
+        });
+        if (L.length) out.docs[b] = L;
+      });
+    } catch (e) { out.dErr = String(e.message || e).slice(0, 200); }
+  }
+  return out;
 }
