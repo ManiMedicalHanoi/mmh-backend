@@ -1,5 +1,6 @@
 name: Bệnh viện — cào website + phân tích (MMH Hospital Intel)
 # 08/12/2026: tools/hosp/crawl.mjs (Playwright) ⇒ ai.mjs (Claude Haiku 5.5, chỉ bài mới) ⇒ bundle.mjs ⇒ Training Hub hsPut (app đọc khi đã đăng nhập).
+# 10/12/2026: + tools/radar/build.mjs ⇒ hsPut kind=mr (app MMH Market Radar, territory-data-portal ▸ radar/).
 # Dữ liệu từng bệnh viện lưu research/hosp/db/ (kho riêng tư). Lịch: 02:13 giờ VN mỗi đêm + Training Hub hsTick_ đánh thức khi lịch GitHub trễ + nút "Cào ngay" trên app (hsCrawl).
 on:
   workflow_dispatch:
@@ -9,7 +10,7 @@ on:
       n:    { description: 'Số bệnh viện / lượt', default: '24' }
   push:
     branches: ['claude/**']
-    paths: ['tools/hosp/crawl.mjs', 'tools/hosp/ai.mjs', 'tools/hosp/bundle.mjs', 'tools/hosp/profile.mjs', 'tools/hosp/shots.cjs', 'tools/hosp/taxonomy.mjs', 'tools/hosp/hospitals.json', '.github/workflows/hosp-crawl.yml']
+    paths: ['tools/radar/build.mjs', 'tools/hosp/crawl.mjs', 'tools/hosp/ai.mjs', 'tools/hosp/bundle.mjs', 'tools/hosp/profile.mjs', 'tools/hosp/shots.cjs', 'tools/hosp/taxonomy.mjs', 'tools/hosp/hospitals.json', '.github/workflows/hosp-crawl.yml']
   schedule:
     - cron: '13 19 * * *'   # 02:13 giờ VN
     - cron: '43 6 * * *'    # 13:43 giờ VN — lượt thứ 2 / ngày (142 cơ sở ⇒ đọc hết 1 vòng trong ~3 ngày)
@@ -49,6 +50,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: node tools/hosp/bundle.mjs
         env: { HOSP_DRY: "${{ (github.event.inputs.mode == 'dry' || github.event_name == 'push') && '1' || '' }}" }
+      - name: Gói dữ liệu MMH Market Radar (website + Facebook + thầu theo hãng, không dùng API trả phí) ⇒ Training Hub
+        if: ${{ !cancelled() }}
+        run: node tools/radar/build.mjs
+        env: { RADAR_DRY: "${{ (github.event.inputs.mode == 'dry' || github.event_name == 'push') && '1' || '' }}" }
       - name: Chụp màn hình app với dữ liệu thật (chỉ khi thử trên nhánh)
         if: ${{ github.event_name == 'push' && !cancelled() }}
         run: node tools/hosp/shots.cjs || true
