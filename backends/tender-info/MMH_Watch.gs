@@ -499,17 +499,38 @@ function wtReq_(sh, h, me, want, force, noWatch) {
 }
 
 /* ══════════ GÓI TÌM THẤY ══════════ */
+/* 09/12/2026 (người dùng: tải hồ sơ chậm, "máy chủ bận"): mỗi lần gửi 1 file / báo xong 1 gói trước đây đọc lại TOÀN BỘ sheet GÓI TÌM THẤY
+   (hàng nghìn dòng có JSON ~19.000 file "cần Agent") 2–4 lần trong khoá ghi chung ⇒ mọi bot / tiện ích xếp hàng chờ khoá.
+   wtHitOne_ / wtHitsNo_ = tìm đúng dòng bằng TextFinder (cột Khoá / cột Số) rồi chỉ đọc các dòng đó. */
+function wtHitOne_(ss, key) {
+  key = wtS_(key); if (!key) return null;
+  const sh = wtSheet_(ss, WT.SH_H, WT.HH), last = sh.getLastRow();
+  if (last < 2) return null;
+  const c = sh.getRange(2, 1, last - 1, 1).createTextFinder(key).matchEntireCell(true).matchCase(true).findNext();
+  if (!c) return null;
+  const row = c.getRow(), h = wtHitOf_(sh.getRange(row, 1, 1, WT.HH.length).getValues()[0], row);
+  return h.key === key ? h : null;
+}
+function wtHitsNo_(ss, no) {
+  const b = wtBare_(no); if (!b) return [];
+  const sh = wtSheet_(ss, WT.SH_H, WT.HH), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 3, last - 1, 1).createTextFinder(b).matchCase(false).findAll().map(function (c) {
+    const row = c.getRow(); return wtHitOf_(sh.getRange(row, 1, 1, WT.HH.length).getValues()[0], row);
+  }).filter(function (h) { return h.key && wtBare_(h.no) === b; });
+}
 function wtHits_(ss) {
   const sh = wtSheet_(ss, WT.SH_H, WT.HH);
-  return wtRows_(sh, WT.HH.length).map(function (r, i) {
+  return wtRows_(sh, WT.HH.length).map(function (r, i) { return wtHitOf_(r, i + 2); }).filter(function (h) { return h.key; });
+}
+function wtHitOf_(r, row) {
     return {
-      row: i + 2, key: wtS_(r[0]), type: wtS_(r[1]), no: wtS_(r[2]), investor: wtS_(r[3]), invKey: wtS_(r[4]), name: wtS_(r[5]),
+      row: row, key: wtS_(r[0]), type: wtS_(r[1]), no: wtS_(r[2]), investor: wtS_(r[3]), invKey: wtS_(r[4]), name: wtS_(r[5]),
       info: wtJson_(wtS_(r[6]), {}), date: wtDay_(r[7]), found: wtTs_(r[8]),
       watchers: wtS_(r[9]).split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(String),
       status: wtS_(r[10]), files: wtJson_(wtS_(r[11]), []), tries: parseInt(r[12], 10) || 0, last: wtTs_(r[13]), note: wtS_(r[14]),
       done: wtTs_(r[15]), src: wtS_(r[16])
     };
-  }).filter(function (h) { return h.key; });
 }
 
 /** Quét: gói của chủ đầu tư đang theo dõi ⇒ thêm vào GÓI TÌM THẤY; gói mới (không phải lượt đầu) ⇒ thông báo */
@@ -740,7 +761,7 @@ function wtSub_(parent, name) {
 }
 
 function wtBotFile_(p) {
-  const ss = wtBook_(), h = wtHits_(ss).filter(function (x) { return x.key === wtS_(p.hit); })[0];
+  const ss = wtBook_(), h = wtHitOne_(ss, p.hit);
   if (!h) return { ok: false, error: 'Không có gói ' + p.hit };
   const b64 = wtS_(p.b64);
   if (!b64) return { ok: false, error: 'Thiếu nội dung file.' };
@@ -756,7 +777,7 @@ function wtBotFile_(p) {
   const lock = LockService.getScriptLock();
   if (lock.tryLock(20000)) {
     try {
-      const sh = wtSheet_(ss, WT.SH_H, WT.HH), cur = wtHits_(ss).filter(function (x) { return x.key === h.key; })[0];
+      const sh = wtSheet_(ss, WT.SH_H, WT.HH), cur = wtHitOne_(ss, h.key) || h;
       const files = (cur.files || []).filter(function (x) { return x.name !== name && x.name !== sv.name; });
       files.push({ name: sv.name, url: f.getUrl(), id: f.getId(), size: bytes.length, kind: wtS_(p.kind), sec: sec, gsheet: sv.gsheet });
       sh.getRange(cur.row, 12).setValue(JSON.stringify(files));
@@ -775,7 +796,7 @@ function wtBotDone_(p) {
   let h;
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH);
-    h = wtHits_(ss).filter(function (x) { return x.key === wtS_(p.hit); })[0];
+    h = wtHitOne_(ss, p.hit);
     if (!h) return { ok: false, error: 'Không có gói ' + p.hit };
     const info = Object.assign({}, h.info, typeof p.info === 'string' ? wtJson_(p.info, {}) : (p.info || {}));
     // tài liệu cần Agent mà người dùng đã tự tải lên (wUpload) ⇒ giữ dấu done + link khi bot chạy lại
@@ -796,7 +817,7 @@ function wtBotDone_(p) {
     h.status = st;
     // dòng khác cùng số gói (TBMT ⇄ Kết quả) đang chờ / đang tải ⇒ nhận cùng kết quả + file
     const files = JSON.stringify(h.files || []);
-    wtHits_(ss).forEach(function (x) {
+    wtHitsNo_(ss, h.no).forEach(function (x) {
       if (x.key === h.key || wtBare_(x.no) !== wtBare_(h.no) || [WT.ST.WAIT, WT.ST.WORK, WT.ST.ERR].indexOf(x.status) < 0) return;
       sh.getRange(x.row, 7).setValue(JSON.stringify(Object.assign({}, x.info, info)));
       sh.getRange(x.row, 11, 1, 2).setValues([[st, files]]);
@@ -811,7 +832,7 @@ function wtBotDone_(p) {
     sumN = wtdSumWrite_(h, inf, docs);
   } catch (e) { Logger.log('wtdSumWrite_: ' + e.message); wtBotLog_(ss, p.bot, h.key, 'sum', 'lỗi', e.message); }
   if (st === WT.ST.DONE) {
-    const fresh = wtHits_(ss).filter(function (x) { return x.key === h.key; })[0] || h;
+    const fresh = wtHitOne_(ss, h.key) || h;
     const W = wtWatches_(ss), feed = [];
     fresh.watchers.forEach(function (m) {
       const w = W.filter(function (x) { return x.mail === m; })[0];

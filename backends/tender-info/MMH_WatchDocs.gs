@@ -476,7 +476,7 @@ function wtdAll_(me, p) {
    ghi files của gói, đánh dấu agentFiles[orig].done, dòng Sheet tổng hợp (cùng khoá số | loại | tên gốc ⇒ thay dòng "cần Agent").
    ════════════════════════════════════════════════════════════════════ */
 function wtdUpload_(me, p) {
-  const ss = wtBook_(), h = wtHits_(ss).filter(function (x) { return x.key === wtS_(p.key); })[0];
+  const ss = wtBook_(), h = me.h || wtHitOne_(ss, p.key);
   if (!h) return { ok: false, error: 'Không tìm thấy gói.' };
   if (!me.boss && !h.watchers.some(function (m) { return wtLocal_(m) === me.local; })) return { ok: false, error: 'Bạn không theo dõi gói này.' };
   const b64 = wtS_(p.b64); if (!b64) return { ok: false, error: 'Thiếu nội dung file.' };
@@ -494,7 +494,7 @@ function wtdUpload_(me, p) {
   if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
   let cur;
   try {
-    const sh = wtSheet_(ss, WT.SH_H, WT.HH); cur = wtHits_(ss).filter(function (x) { return x.key === h.key; })[0];
+    const sh = wtSheet_(ss, WT.SH_H, WT.HH); cur = wtHitOne_(ss, h.key) || h;
     const files = (cur.files || []).filter(function (x) { return x.name !== sv.name; });
     files.push({ name: sv.name, url: sv.url, id: sv.id, size: bytes.length, kind: docType, sec: sec, gsheet: sv.gsheet, by: me.pic });
     const info = Object.assign({}, cur.info);
@@ -507,7 +507,8 @@ function wtdUpload_(me, p) {
   try { wtdSumWrite_(cur, Object.assign({}, cur.info), [{ sec: sec, docType: docType, name: orig || sv.name, url: sv.url }]); } catch (e) { Logger.log('wUpload sum: ' + e.message); }
   wtBotLog_(ss, 'app · ' + me.pic, h.key, 'upload', sv.name, orig);
   wtdDocsBust_();
-  return { ok: true, name: sv.name, url: sv.url, gsheet: sv.gsheet, folder: folder.getUrl(), hit: wtHitOut_(wtHits_(ss).filter(function (x) { return x.key === h.key; })[0]) };
+  // máy tải (tiện ích) không cần trả lại cả gói ⇒ bớt 1 lần đọc
+  return { ok: true, name: sv.name, url: sv.url, gsheet: sv.gsheet, folder: folder.getUrl(), hit: me.quick ? null : wtHitOut_(wtHitOne_(ss, h.key) || cur) };
 }
 
 
