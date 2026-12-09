@@ -1,193 +1,179 @@
 {
- "at": "2026-12-09T18:13:28.528Z",
+ "at": "2026-12-09T22:20:12.174Z",
  "stat": [
   {
-   "id": "Ow1236012438",
-   "n": "Trung tâm Mắt tỉnh Quảng Ngãi",
-   "pages": 0,
+   "id": "Q_JGS",
+   "n": "Japan Glaucoma Society (日本緑内障学会)",
+   "pages": 1,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1023580842",
-   "n": "Bệnh viện Mắt Bắc Quảng Trị",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1226535624",
-   "n": "Bệnh viện Mắt Nam Quảng Trị",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Kbce947b3",
-   "n": "Bệnh viện Mắt Quảng Bình",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1166093815",
-   "n": "Bệnh viện Mắt tỉnh Sơn La",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "On4140084692",
-   "n": "Bệnh viện Mắt Thái Nguyên",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1058092339",
-   "n": "Bệnh viện Mắt Hà Giang",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "K973c5c1c",
-   "n": "Bệnh viện Chuyên khoa Mắt Vĩnh Long",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1226660052",
-   "n": "Bệnh viện Mắt Quảng Nam",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow232409135",
-   "n": "Bệnh viện Mắt Phú Yên",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow538534203",
-   "n": "Bệnh viện mắt Tây Nguyên",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1372257053",
-   "n": "Bệnh viện Mắt Hà Nội - Đồng Nai",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "K3b3c689d",
-   "n": "Bệnh viện Mắt Đồng Tháp",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "K395baf49",
-   "n": "Bệnh viện Mắt tỉnh Tiền Giang",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "M_HITEC",
-   "n": "Bệnh viện Mắt Hitec",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "M_MATSGHN",
-   "n": "Hệ thống Bệnh viện Mắt Sài Gòn (miền Bắc)",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "M_NKDONGNAM",
-   "n": "Nha khoa Đông Nam",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "M_NKLACVIET",
-   "n": "Nha khoa Lạc Việt Intech",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "M_NKIDENT",
-   "n": "Nha khoa I-Dent",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Q_APACRS",
-   "n": "APACRS — Asia-Pacific Association of Cataract & Refractive Surgeons",
-   "pages": 22,
-   "newPosts": 17,
    "staff": 0
   },
   {
-   "id": "Q_AAO",
-   "n": "AAO — American Academy of Ophthalmology (Annual Meeting)",
-   "pages": 48,
-   "newPosts": 31,
-   "staff": 0
-  },
-  {
-   "id": "Q_ASCRS",
-   "n": "ASCRS — American Society of Cataract and Refractive Surgery",
-   "pages": 43,
+   "id": "Q_JOS",
+   "n": "Japanese Ophthalmological Society (日本眼科学会)",
+   "pages": 49,
    "newPosts": 32,
-   "staff": 2
-  },
-  {
-   "id": "Q_WGA",
-   "n": "World Glaucoma Association — World Glaucoma Congress",
-   "pages": 19,
-   "newPosts": 14,
    "staff": 0
   },
   {
-   "id": "Q_APGS",
-   "n": "Asia-Pacific Glaucoma Society",
+   "id": "Q_EURETINA",
+   "n": "EURETINA — European Society of Retina Specialists",
+   "pages": 32,
+   "newPosts": 20,
+   "staff": 0
+  },
+  {
+   "id": "Q_APVRS",
+   "n": "APVRS — Asia-Pacific Vitreo-retina Society",
+   "pages": 7,
+   "newPosts": 3,
+   "staff": 0
+  },
+  {
+   "id": "Q_APSOPRS",
+   "n": "APSOPRS — Asia-Pacific Society of Ophthalmic Plastic & Reconstructive Surgery",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
+  },
+  {
+   "id": "Q_ICO",
+   "n": "ICO — World Ophthalmology Congress",
+   "pages": 14,
+   "newPosts": 8,
+   "staff": 0
+  },
+  {
+   "id": "Q_FDI",
+   "n": "FDI World Dental Congress",
+   "pages": 21,
+   "newPosts": 13,
+   "staff": 1
+  },
+  {
+   "id": "Q_AEEDC",
+   "n": "AEEDC Dubai — Dental Conference & Exhibition",
+   "pages": 42,
+   "newPosts": 29,
+   "staff": 11
+  },
+  {
+   "id": "Q_APDC",
+   "n": "Asia Pacific Dental Congress",
+   "pages": 13,
+   "newPosts": 12,
+   "staff": 0
+  },
+  {
+   "id": "Q_ESE",
+   "n": "ESE — European Society of Endodontology",
+   "pages": 49,
+   "newPosts": 32,
+   "staff": 0
+  },
+  {
+   "id": "Q_AAE",
+   "n": "AAE — American Association of Endodontists",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://www.aae.org)"
+  },
+  {
+   "id": "Q_APEC",
+   "n": "Asian Pacific Endodontic Confederation",
+   "pages": 2,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Q_WFO",
+   "n": "World Federation of Orthodontists",
+   "pages": 45,
+   "newPosts": 24,
+   "staff": 0
+  },
+  {
+   "id": "Q_APOS",
+   "n": "Asian Pacific Orthodontic Society",
+   "pages": 42,
+   "newPosts": 32,
+   "staff": 0
+  },
+  {
+   "id": "Q_EPA",
+   "n": "European Prosthodontic Association",
+   "pages": 8,
+   "newPosts": 6,
+   "staff": 0
+  },
+  {
+   "id": "Q_APP",
+   "n": "Asian Academy of Prosthodontics",
+   "pages": 13,
+   "newPosts": 2,
+   "staff": 0
+  },
+  {
+   "id": "Q_CADCAM",
+   "n": "International CAD/CAM dental congress (digital dentistry)",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow842605269",
+   "n": "Bệnh viện Mắt Trung ương",
+   "pages": 55,
+   "newPosts": 18,
+   "staff": 29
+  },
+  {
+   "id": "Ow225209455",
+   "n": "Bệnh viện Mắt TP. Hồ Chí Minh",
+   "pages": 63,
+   "newPosts": 18,
+   "staff": 30
+  },
+  {
+   "id": "Ow703386658",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+   "pages": 45,
+   "newPosts": 18,
+   "staff": 24
+  },
+  {
+   "id": "Ow704147393",
+   "n": "Bệnh viện Mắt Hà Nội",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienmathanoi.vn, https://mathanoi.vn, https://benhvienmathanoi.com.vn)"
+  },
+  {
+   "id": "Ow463034094",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienranghammat.vn, http://www.bvrhmtu.org.vn, https://bvrhmtu.vn)"
+  },
+  {
+   "id": "Ow1226642040",
+   "n": "Bệnh viện Mắt Huế",
+   "pages": 38,
+   "newPosts": 18,
+   "staff": 6
+  },
+  {
+   "id": "Ow1226642041",
+   "n": "Bệnh viện Răng Hàm Mặt Huế",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://rhmhue.vn, https://benhvienranghammathue.vn)"
   }
  ]
 }
