@@ -1,7 +1,7 @@
 {
- "at": "2026-12-09T00:36:59.097Z",
+ "at": "2026-12-09T02:14:23.125Z",
  "n": 222,
- "found": 127,
+ "found": 132,
  "list": [
   {
    "id": "Ow842605269",
@@ -76,7 +76,7 @@
      "og": {
       "st": 200,
       "title": "Bệnh Viện Mắt Hà Nội 2 | Hanoi ",
-      "fol": "96.072 ",
+      "fol": "96.076 ",
       "likes": "",
       "final": "https://www.facebook.com/benhvienmathanoi2/"
      }
@@ -102,7 +102,7 @@
      "og": {
       "st": 200,
       "title": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội | Hanoi ",
-      "fol": "46.017 ",
+      "fol": "46.018 ",
       "likes": "",
       "final": "https://www.facebook.com/bvranghammat/"
      }
@@ -130,7 +130,7 @@
      "og": {
       "st": 200,
       "title": "Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh | Ho Chi Minh City ",
-      "fol": "41.536 ",
+      "fol": "41.535 ",
       "likes": "",
       "final": "https://www.facebook.com/benhvienranghammattrunguong/"
      }
@@ -146,19 +146,17 @@
    "own": "cl",
    "country": "Việt Nam",
    "web": [
-    "https://ranghammat.com.vn",
-    "https://rhmhcm.vn",
-    "https://bvranghammat.vn"
+    "https://bvranghammat.com"
    ],
    "fb": [
     {
      "url": "https://www.facebook.com/bvranghammat.vn",
-     "via": "website bvranghammat.vn",
+     "via": "website bvranghammat.com",
      "title": "",
      "og": {
       "st": 200,
       "title": "Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh | Ho Chi Minh City ",
-      "fol": "28.411 ",
+      "fol": "28.412 ",
       "likes": "",
       "final": "https://www.facebook.com/bvranghammat.vn/"
      }
@@ -185,7 +183,7 @@
      "og": {
       "st": 200,
       "title": "Bệnh viện Mắt Huế | Hue ",
-      "fol": "6.951 ",
+      "fol": "6.950 ",
       "likes": "",
       "final": "https://www.facebook.com/benhvienmatHue/"
      }
@@ -235,10 +233,10 @@
      "title": "Trung Tâm Răng Hàm Mặt Bệnh Viện Trung Ương Huế - Facebook",
      "og": {
       "st": 200,
-      "title": "Trung Tâm Răng Hàm Mặt Bệnh Viện Trung Ương Huế",
-      "fol": "3.623 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/RHMBVTWHUE/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FRHMBVTWHUE%2F"
      }
     },
     {
@@ -274,10 +272,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Bệnh viện Mắt Thành phố Đà Nẵng | Da Nang ",
-      "fol": "6.552 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/@BenhvienMatdanang/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F%40BenhvienMatdanang%2F"
      }
     }
    ]
@@ -301,10 +299,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Bệnh viện Mắt Hải Phòng | Hai Phong ",
-      "fol": "50.852 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/bvmathaiphong/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmathaiphong%2F"
      }
     }
    ]
@@ -355,10 +353,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Bệnh viện Răng Hàm Mặt Nghệ An | Vin ",
-      "fol": "33.408 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/bvrhmna/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvrhmna%2F"
      }
     }
    ]
@@ -437,6 +435,7 @@
    "own": "cl",
    "country": "Việt Nam",
    "web": [
+    "https://emr-moh.isofh.com",
     "https://benhvienmatbacninh.vn"
    ],
    "fb": [
@@ -453,6 +452,18 @@
      }
     },
     {
+     "url": "https://www.facebook.com/groups/1191847830829895",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Bắc Ninh | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F1191847830829895%2F"
+     }
+    },
+    {
      "url": "https://www.facebook.com/benhvienmatsongcau",
      "via": "tìm web",
      "title": "Bệnh viện Mắt Sông Cầu - Bắc Ninh | Bac Ninh - Facebook",
@@ -462,18 +473,6 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatsongcau%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/benhvienmathanoibacninh",
-     "via": "tìm web",
-     "title": "Bệnh viện Mắt Hà Nội - Bắc Ninh | Bac Giang - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmathanoibacninh%2F"
      }
     }
    ]
@@ -600,10 +599,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Hệ Thống Bệnh Viện Mắt Sài Gòn",
-      "fol": "150.242 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/bvmatsaigon/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatsaigon%2F"
      }
     },
     {
@@ -612,10 +611,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Bệnh Viện Mắt Sài Gòn Quy Nhơn | Quy Nhon ",
-      "fol": "5.528 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/bvmatsgquynhon/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatsgquynhon%2F"
      }
     },
     {
@@ -624,10 +623,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Phòng Khám Mắt Sài Gòn Bồng Sơn | Binh Dinh ",
-      "fol": "253 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/pkmatsaigon.bongson/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fpkmatsaigon.bongson%2F"
      }
     },
     {
@@ -636,10 +635,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Bệnh Viện Mắt Sài Gòn Kiên Giang | Rach Gia ",
-      "fol": "3.385 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/matsaigonkiengiang/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatsaigonkiengiang%2F"
      }
     },
     {
@@ -730,22 +729,10 @@
      "title": "Bệnh viện Mắt Quốc tế DND | Hanoi - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện Mắt Quốc tế DND | Hanoi ",
+      "fol": "114.269 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVienMatQuocTe%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/HaiDuong.matquocte.vn",
-     "via": "tìm web",
-     "title": "Bệnh viện Mắt Quốc tế DND Hải Dương | Hai Phong - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FHaiDuong.matquocte.vn%2F"
+      "final": "https://www.facebook.com/VienMatQuocTe/"
      }
     }
    ]
@@ -768,10 +755,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện mắt Quốc tế Nhật Bản | Hanoi ",
+      "fol": "109.023 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FJIEH32PDC%2F"
+      "final": "https://www.facebook.com/JIEH32PDC/"
      }
     },
     {
@@ -967,6 +954,18 @@
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmattinhbinhdinh"
      }
+    },
+    {
+     "url": "https://www.facebook.com/benhvienbinhdinh2",
+     "via": "tìm web",
+     "title": "⭐CHÀO MỪNG KHAI TRƯƠNG TRUNG TÂM MẮT... - Bệnh Viện Bình Định | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienbinhdinh2%2F"
+     }
     }
    ]
   },
@@ -993,15 +992,15 @@
      }
     },
     {
-     "url": "https://www.facebook.com/benhvienmatgl",
+     "url": "https://www.facebook.com/benhvienmat.gialai",
      "via": "tìm web",
-     "title": "Bệnh viện mắt Gia Lai | Pleiku - Facebook",
+     "title": "Bệnh Viện Mắt. GiaLai (@benhvienmat.gialai) - Facebook",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatgl%2F"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmat.gialai%2F"
      }
     }
    ]
@@ -1080,10 +1079,10 @@
      "title": "Bệnh Viện Mắt Hà Tĩnh | Ha Tinh - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh Viện Mắt Hà Tĩnh | Ha Tinh ",
+      "fol": "4.330 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmathatinh%2F"
+      "final": "https://www.facebook.com/benhvienmathatinh/"
      }
     },
     {
@@ -1197,10 +1196,10 @@
      "title": "Bệnh Viện Mắt Ninh Thuận | Phan Rang - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh Viện Mắt Ninh Thuận | Phan Rang ",
+      "fol": "281 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatninhthuan%2F"
+      "final": "https://www.facebook.com/benhvienmatninhthuan/"
      }
     }
    ]
@@ -1216,27 +1215,27 @@
    "web": [],
    "fb": [
     {
-     "url": "https://www.facebook.com/Benhvienmathanoihanam",
-     "via": "tìm web",
-     "title": "Bệnh Viện Mắt Hà Nội - Hà Nam | Phu Ly - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmathanoihanam%2F"
-     }
-    },
-    {
      "url": "https://www.facebook.com/bvmathanam",
      "via": "tìm web",
      "title": "Bệnh viện Mắt Hà Nam | Phu Ly - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện Mắt Hà Nam | Phu Ly ",
+      "fol": "884 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmathanam%2F"
+      "final": "https://www.facebook.com/bvmathanam/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Benhvienmathanoihanam",
+     "via": "tìm web",
+     "title": "Bệnh Viện Mắt Hà Nội - Hà Nam | Phu Ly - Facebook",
+     "og": {
+      "st": 200,
+      "title": "Bệnh Viện Mắt Hà Nội - Hà Nam | Phu Ly ",
+      "fol": "6.444 ",
+      "likes": "",
+      "final": "https://www.facebook.com/Benhvienmathanoihanam/"
      }
     }
    ]
@@ -1257,10 +1256,10 @@
      "title": "Bệnh viện Mắt tỉnh Ninh Bình - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện Mắt tỉnh Ninh Bình | Ninh Bình ",
+      "fol": "2.358 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fninhbinh.eye.hospital%2F"
+      "final": "https://www.facebook.com/ninhbinh.eye.hospital/"
      }
     },
     {
@@ -1269,10 +1268,10 @@
      "title": "Bệnh viện mắt Thanh Bình | Ninh Bình - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện mắt Thanh Bình | Ninh Bình ",
+      "fol": "3.009 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmathanhbinh%2F"
+      "final": "https://www.facebook.com/Benhvienmathanhbinh/"
      }
     }
    ]
@@ -1304,10 +1303,10 @@
      "title": "Bệnh viện Mắt Tỉnh Phú Thọ | Viet Tri - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện Mắt Tỉnh Phú Thọ | Viet Tri ",
+      "fol": "1.495 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FBenhvienmattinhphutho%2F"
+      "final": "https://www.facebook.com/Benhvienmattinhphutho/"
      }
     },
     {
@@ -1316,10 +1315,10 @@
      "title": "Bệnh viện Mắt Tỉnh Phú Thọ - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện Mắt Tỉnh Phú Thọ | Viet Tri ",
+      "fol": "3.074 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbvmatphutho%2F"
+      "final": "https://www.facebook.com/bvmatphutho/"
      }
     }
    ]
@@ -1417,18 +1416,6 @@
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FB%25E1%25BB%2587nh-vi%25E1%25BB%2587n-M%25E1%25BA%25AFt-Nam-Qu%25E1%25BA%25A3ng-Tr%25E1%25BB%258B-61595717630975%2F"
      }
-    },
-    {
-     "url": "https://www.facebook.com/61595717630975",
-     "via": "tìm web",
-     "title": "Bệnh viện Mắt Nam Quảng Trị - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F61595717630975%2F"
-     }
     }
    ]
   },
@@ -1443,15 +1430,15 @@
    "web": [],
    "fb": [
     {
-     "url": "https://www.facebook.com/tthquangbinhhospital",
+     "url": "https://www.facebook.com/benhvienmatvietanquangbinh",
      "via": "tìm web",
-     "title": "CO QUẮP MI, NHÁY MẮT... - Bệnh viện Đa khoa TTH Quảng Bình | Facebook",
+     "title": "Facebook",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Ftthquangbinhhospital%2F"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatvietanquangbinh"
      }
     }
    ]
@@ -1476,18 +1463,6 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatsla%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/100063181573037",
-     "via": "tìm web",
-     "title": "THÔNG BÁO BỆNH VIỆN MẮT... - Bệnh Viện Mắt Sơn La | Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F100063181573037%2F"
      }
     }
    ]
@@ -1525,18 +1500,6 @@
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmatthaiha.vn%2F"
      }
-    },
-    {
-     "url": "https://www.facebook.com/mathanoithainguyen",
-     "via": "tìm web",
-     "title": "Bệnh Viện Mắt KTC Hà Nội - Thái Nguyên - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmathanoithainguyen%2F"
-     }
     }
    ]
   },
@@ -1556,22 +1519,22 @@
      "title": "Bệnh Viện Mắt Hà Giang - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh Viện Mắt  Hà Giang | Hà Giang ",
+      "fol": "2.162 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmathagiang%2F"
+      "final": "https://www.facebook.com/mathagiang/"
      }
     },
     {
-     "url": "https://www.facebook.com/groups/488116278208585",
+     "url": "https://www.facebook.com/benhvienmathanoibacninh",
      "via": "tìm web",
-     "title": "Bạn bè Bệnh Viện Mắt Hà Giang - Facebook",
+     "title": "Bệnh viện Mắt Hà Nội - Bắc Ninh | Bac Giang - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Bệnh viện Mắt Hà Nội - Bắc Ninh | Bac Giang ",
+      "fol": "1.294 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F488116278208585%2F"
+      "final": "https://www.facebook.com/benhvienmathanoibacninh/"
      }
     }
    ]
@@ -1762,8 +1725,23 @@
    "cat": "bv_tu_nhan",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
-   "fb": []
+   "web": [
+    "https://matvietnga.com"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/benhvienmatquoctevietnga",
+     "via": "website matvietnga.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmatquoctevietnga%2F"
+     }
+    }
+   ]
   },
   {
    "id": "M_HITEC",
@@ -1776,18 +1754,6 @@
    "web": [],
    "fb": [
     {
-     "url": "https://www.facebook.com/hethongbenhvienmathitec",
-     "via": "tìm web",
-     "title": "Hệ thống Bệnh viện Mắt Hitec | Hanoi - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhethongbenhvienmathitec%2F"
-     }
-    },
-    {
      "url": "https://www.facebook.com/benhvienchuyenkhoamathitec",
      "via": "tìm web",
      "title": "Hitec Bệnh viện chuyên khoa mắt HITEC | Hanoi - Facebook",
@@ -1797,6 +1763,18 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienchuyenkhoamathitec%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/hethongbenhvienmathitec.",
+     "via": "tìm web",
+     "title": "Hệ thống Bệnh viện Mắt Hitec | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhethongbenhvienmathitec.%2F"
      }
     },
     {
@@ -1835,18 +1813,6 @@
    "web": [],
    "fb": [
     {
-     "url": "https://www.facebook.com/nhakhoadongnam01",
-     "via": "tìm web",
-     "title": "Nha Khoa Đông Nam | Phú Nhuận - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoadongnam01"
-     }
-    },
-    {
      "url": "https://www.facebook.com/nhakhoadongnam02",
      "via": "tìm web",
      "title": "NHA KHOA ĐÔNG NAM - Facebook",
@@ -1856,6 +1822,18 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoadongnam02"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/nhakhoadongnam01",
+     "via": "tìm web",
+     "title": "Nha Khoa Đông Nam | Phú Nhuận - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoadongnam01"
      }
     },
     {
@@ -1883,27 +1861,27 @@
    "web": [],
    "fb": [
     {
-     "url": "https://www.facebook.com/nhakhoalacvietintech.jsc",
-     "via": "tìm web",
-     "title": "Nha Khoa Lạc Việt Intech Hà Nội | Hanoi - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoalacvietintech.jsc%2F"
-     }
-    },
-    {
      "url": "https://www.facebook.com/lacvietdental.vn",
      "via": "tìm web",
      "title": "Nha Khoa Lạc Việt Intech | Hanoi - Facebook",
      "og": {
       "st": 200,
-      "title": "",
-      "fol": "",
+      "title": "Nha Khoa Lạc Việt Intech | Hanoi ",
+      "fol": "126.423 ",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Flacvietdental.vn%2F"
+      "final": "https://www.facebook.com/lacvietdental.vn/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/nhakhoalacvietintech.jsc",
+     "via": "tìm web",
+     "title": "Nha Khoa Lạc Việt Intech Hà Nội | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "Nha Khoa Lạc Việt Intech Hà Nội | Hanoi ",
+      "fol": "12.736 ",
+      "likes": "",
+      "final": "https://www.facebook.com/nhakhoalacvietintech.jsc/"
      }
     }
    ]
@@ -1931,6 +1909,18 @@
      }
     },
     {
+     "url": "https://www.facebook.com/nhakhoaniengrangident",
+     "via": "tìm web",
+     "title": "Nha khoa I-Dent - Trung Tâm Niềng Răng Công Nghệ Cao - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoaniengrangident%2F"
+     }
+    },
+    {
      "url": "https://www.facebook.com/groups/nhakhoaident",
      "via": "tìm web",
      "title": "NHA KHOA I-DENT - Facebook",
@@ -1940,18 +1930,6 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2Fnhakhoaident%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/groups/550486231646105",
-     "via": "tìm web",
-     "title": "PHẦN MỀM NHA KHOA I-DENTAL PRO+ | Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F550486231646105%2F"
      }
     }
    ]
@@ -1990,7 +1968,9 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://hoinghikhucxa.hoinhankhoavietnam.vn"
+   ],
    "fb": [
     {
      "url": "https://www.facebook.com/hoinhankhoahanoi",
@@ -2003,18 +1983,6 @@
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhoinhankhoahanoi%2F"
      }
-    },
-    {
-     "url": "https://www.facebook.com/benhvienmathanoi2",
-     "via": "tìm web",
-     "title": "HỘI NGHỊ NGÀNH NHÃN KHOA VIỆT NAM... - Bệnh Viện Mắt Hà Nội 2 | Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvienmathanoi2%2F"
-     }
     }
    ]
   },
@@ -2026,7 +1994,9 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://hoinhankhoatphcm.com"
+   ],
    "fb": []
   },
   {
@@ -2037,7 +2007,9 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://www.hoitaohinhthammynhankhoa.vn"
+   ],
    "fb": []
   },
   {
@@ -2048,7 +2020,9 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://hoinhankhoavietnam.vn"
+   ],
    "fb": [
     {
      "url": "https://www.facebook.com/groups/1043691659020616",
@@ -2083,7 +2057,7 @@
      "og": {
       "st": 200,
       "title": "Hội Răng Hàm Mặt Việt Nam - VOSA",
-      "fol": "16.225 ",
+      "fol": "16.226 ",
       "likes": "",
       "final": "https://www.facebook.com/people/H%E1%BB%99i-R%C4%83ng-H%C3%A0m-M%E1%BA%B7t-Vi%E1%BB%87t-Nam-VOSA/100063631144487/"
      }
@@ -2110,8 +2084,35 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
-   "fb": []
+   "web": [
+    "https://www.vosa.org.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/profile.php?id=100063631144487",
+     "via": "website www.vosa.org.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "Hội Răng Hàm Mặt Việt Nam - VOSA",
+      "fol": "16.226 ",
+      "likes": "",
+      "final": "https://www.facebook.com/people/H%E1%BB%99i-R%C4%83ng-H%C3%A0m-M%E1%BA%B7t-Vi%E1%BB%87t-Nam-VOSA/100063631144487/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/v14.0",
+     "via": "website www.vosa.org.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fv14.0"
+     }
+    }
+   ]
   },
   {
    "id": "A_VAO",
@@ -2121,18 +2122,20 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://vietnamortho.org"
+   ],
    "fb": [
     {
-     "url": "https://www.facebook.com/chinhnha.vietnam",
-     "via": "tìm web",
-     "title": "HỘI THẢO CHỈNH NHA 2026 Ngày:... - Chỉnh Nha Việt Nam | Facebook",
+     "url": "https://www.facebook.com/hoinanchinhrangvietnam",
+     "via": "website vietnamortho.org",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fchinhnha.vietnam%2F"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhoinanchinhrangvietnam%2F"
      }
     }
    ]
@@ -2145,18 +2148,32 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://vanvn.vn"
+   ],
    "fb": [
     {
-     "url": "https://www.facebook.com/hoinhabaovietnamx",
-     "via": "tìm web",
-     "title": "HỘI NHÀ BÁO VIỆT NAM | Hanoi - Facebook",
+     "url": "https://www.facebook.com/ongoi.org",
+     "via": "website vanvn.vn",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhoinhabaovietnamx%2F"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fongoi.org"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/vanvn.vn",
+     "via": "website vanvn.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvanvn.vn%2F"
      }
     }
    ]
@@ -2169,8 +2186,23 @@
    "cat": "hoi",
    "own": "",
    "country": "Việt Nam",
-   "web": [],
-   "fb": []
+   "web": [
+    "https://vietnamortho.org"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/hoinanchinhrangvietnam",
+     "via": "website vietnamortho.org",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fhoinanchinhrangvietnam%2F"
+     }
+    }
+   ]
   },
   {
    "id": "Q_ESCRS",
@@ -2645,7 +2677,20 @@
    "web": [
     "https://www.english.ids-cologne.de"
    ],
-   "fb": []
+   "fb": [
+    {
+     "url": "https://www.facebook.com/groups/539057149487237",
+     "via": "tìm web",
+     "title": "IDS 2025 Cologne | IDS 2025 International Dental Show. - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F539057149487237%2F"
+     }
+    }
+   ]
   },
   {
    "id": "Q_AEEDC",
@@ -2705,18 +2750,6 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAPDCongress%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/pdgipusat",
-     "via": "tìm web",
-     "title": "PB PDGI - APDC 2027 - 48th Asia Pacific Dental Congress... | Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fpdgipusat%2F"
      }
     }
    ]
@@ -2861,10 +2894,10 @@
      "title": "Asian Pacific Orthodontic Society - Facebook",
      "og": {
       "st": 200,
-      "title": "Asian Pacific Orthodontic Society",
-      "fol": "204 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/p/Asian-Pacific-Orthodontic-Society-100091406118515/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FAsian-Pacific-Orthodontic-Society-100091406118515%2F"
      }
     },
     {
@@ -2892,18 +2925,6 @@
    "web": [],
    "fb": [
     {
-     "url": "https://www.facebook.com/EuroProstho",
-     "via": "tìm web",
-     "title": "EPA (European Prosthodontic Association) - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FEuroProstho%2F"
-     }
-    },
-    {
      "url": "https://www.facebook.com/epadental",
      "via": "tìm web",
      "title": "European Prosthodontic Association - EPA - Facebook",
@@ -2913,6 +2934,18 @@
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fepadental%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/EuroProstho",
+     "via": "tìm web",
+     "title": "EPA (European Prosthodontic Association) - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FEuroProstho%2F"
      }
     }
    ]
@@ -2997,42 +3030,20 @@
    "cat": "chuoi",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://nhakhoashark.vn"
+   ],
    "fb": [
     {
      "url": "https://www.facebook.com/nhakhoashark",
-     "via": "tìm web",
-     "title": "Nha Khoa Shark | Ho Chi Minh City - Facebook",
+     "via": "website nhakhoashark.vn",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoashark%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/bocrangsu.nhakhoashark",
-     "via": "tìm web",
-     "title": "Bọc Răng Sứ - Nha Khoa Shark | Ho Chi Minh City - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbocrangsu.nhakhoashark%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/nhakhoashark.hanoi",
-     "via": "tìm web",
-     "title": "Nha Khoa Shark Hà Nội | Hanoi - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoashark.hanoi%2F"
      }
     }
    ]
@@ -3045,24 +3056,14 @@
    "cat": "chuoi",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://nhakhoanhantam.com"
+   ],
    "fb": [
     {
-     "url": "https://www.facebook.com/nhantamcenter",
-     "via": "tìm web",
-     "title": "Nha khoa Nhân Tâm | Ho Chi Minh City - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhantamcenter%2F"
-     }
-    },
-    {
      "url": "https://www.facebook.com/nhantamdental",
-     "via": "tìm web",
-     "title": "Nha khoa Nhân Tâm - Dental Clinic | Ho Chi Minh City - Facebook",
+     "via": "website nhakhoanhantam.com",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
@@ -3072,15 +3073,15 @@
      }
     },
     {
-     "url": "https://www.facebook.com/nhantamdentalclinic",
-     "via": "tìm web",
-     "title": "Nhan Tam Dental Clinic | Quận 10 - Facebook",
+     "url": "https://www.facebook.com/nhantamcenter",
+     "via": "website nhakhoanhantam.com",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhantamdentalclinic%2F"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhantamcenter%2F"
      }
     }
    ]
@@ -3093,7 +3094,9 @@
    "cat": "chuoi",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://nhakhoaquoctevietphap.vn"
+   ],
    "fb": [
     {
      "url": "https://www.facebook.com/VietPhapinternational",
@@ -3106,18 +3109,6 @@
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVietPhapinternational%2F"
      }
-    },
-    {
-     "url": "https://www.facebook.com/VietPhap29",
-     "via": "tìm web",
-     "title": "Nha Khoa Quốc Tế Việt Pháp | Hanoi - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVietPhap29%2F"
-     }
     }
    ]
   },
@@ -3129,30 +3120,20 @@
    "cat": "chuoi",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://nhakhoaparkway.com"
+   ],
    "fb": [
     {
-     "url": "https://www.facebook.com/nhakhoawestwaydental",
-     "via": "tìm web",
-     "title": "Westway Dental | Ho Chi Minh City - Facebook",
+     "url": "https://www.facebook.com/nhakhoapw",
+     "via": "website nhakhoaparkway.com",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoawestwaydental%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/nhakhoawestway",
-     "via": "tìm web",
-     "title": "Viện nha khoa quốc tế Westway - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoawestway"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoapw%2F"
      }
     }
    ]
@@ -3165,7 +3146,9 @@
    "cat": "chuoi",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://mydentist.com.vn"
+   ],
    "fb": [
     {
      "url": "https://www.facebook.com/mydentist.178",
@@ -3213,42 +3196,20 @@
    "cat": "chuoi",
    "own": "tn",
    "country": "Việt Nam",
-   "web": [],
+   "web": [
+    "https://updental.vn"
+   ],
    "fb": [
     {
      "url": "https://www.facebook.com/niengranghoupdental",
-     "via": "tìm web",
-     "title": "Niềng Răng Hô Up Dental | Ho Chi Minh City - Facebook",
+     "via": "website updental.vn",
+     "title": "",
      "og": {
       "st": 200,
       "title": "",
       "fol": "",
       "likes": "",
       "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fniengranghoupdental%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/nhakhoa.updental",
-     "via": "tìm web",
-     "title": "Nha Khoa UP Dental - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoa.updental%2F"
-     }
-    },
-    {
-     "url": "https://www.facebook.com/niengranglechlacUpDental",
-     "via": "tìm web",
-     "title": "Niềng Răng Lệch Lạc Up Dental | Ho Chi Minh City - Facebook",
-     "og": {
-      "st": 200,
-      "title": "",
-      "fol": "",
-      "likes": "",
-      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FniengranglechlacUpDental%2F"
      }
     }
    ]
@@ -3261,8 +3222,23 @@
    "cat": "bv_cong_lap",
    "own": "cl",
    "country": "Việt Nam",
-   "web": [],
-   "fb": []
+   "web": [
+    "https://cme.vrhm.edu.vn"
+   ],
+   "fb": [
+    {
+     "url": "https://www.facebook.com/VienDaoTaoRangHamMat",
+     "via": "website cme.vrhm.edu.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVienDaoTaoRangHamMat%2F"
+     }
+    }
+   ]
   },
   {
    "id": "K_BM_MAT",
@@ -3873,10 +3849,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Bệnh viện Đa khoa Tâm Anh | Ho Chi Minh City ",
-      "fol": "319.665 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/benhvientamanh/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbenhvientamanh%2F"
      }
     }
    ]
@@ -3899,10 +3875,10 @@
      "title": "",
      "og": {
       "st": 200,
-      "title": "Vinmec Health Care System | Hanoi ",
-      "fol": "368.568 ",
+      "title": "",
+      "fol": "",
       "likes": "",
-      "final": "https://www.facebook.com/Vinmec/"
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FVinmec%2F"
      }
     }
    ]

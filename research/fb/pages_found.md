@@ -1,41 +1,41 @@
 # Trang Facebook tìm được
 
-127/222 cơ sở có trang
+132/222 cơ sở có trang
 
 | Cơ sở | Lĩnh vực | Loại | Trang | Nguồn | Tên trang (og) | Theo dõi |
 |---|---|---|---|---|---|---|
 | Bệnh viện Mắt Trung ương | mat | bv_cong_lap | https://www.facebook.com/VNIO.VN | website vneh.vn |  |  |
 | Bệnh viện Mắt Trung ương | mat | bv_cong_lap | https://www.facebook.com/benhvienmattrunguong | website vneh.vn |  |  |
 | Bệnh viện Mắt TP. Hồ Chí Minh | mat | bv_cong_lap | — |  |  |  |
-| Bệnh viện Mắt Hà Nội | mat | bv_cong_lap | https://www.facebook.com/benhvienmathanoi2 | website benhvienmathanoi.com.vn | Bệnh Viện Mắt Hà Nội 2 / Hanoi  | 96.072  |
-| Bệnh viện Răng Hàm Mặt Trung ương Hà Nội | nha | bv_cong_lap | https://www.facebook.com/bvranghammat | website ranghammat.org.vn | Bệnh viện Răng Hàm Mặt Trung ương Hà Nội / Hanoi  | 46.017  |
-| Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh | nha | bv_cong_lap | https://www.facebook.com/benhvienranghammattrunguong | website benhvienranghammat.vn | Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh / Ho Chi Minh City  | 41.536  |
-| Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh | nha | bv_cong_lap | https://www.facebook.com/bvranghammat.vn | website bvranghammat.vn | Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh / Ho Chi Minh City  | 28.411  |
-| Bệnh viện Mắt Huế | mat | bv_cong_lap | https://www.facebook.com/benhvienmatHue | tìm web | Bệnh viện Mắt Huế / Hue  | 6.951  |
+| Bệnh viện Mắt Hà Nội | mat | bv_cong_lap | https://www.facebook.com/benhvienmathanoi2 | website benhvienmathanoi.com.vn | Bệnh Viện Mắt Hà Nội 2 / Hanoi  | 96.076  |
+| Bệnh viện Răng Hàm Mặt Trung ương Hà Nội | nha | bv_cong_lap | https://www.facebook.com/bvranghammat | website ranghammat.org.vn | Bệnh viện Răng Hàm Mặt Trung ương Hà Nội / Hanoi  | 46.018  |
+| Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh | nha | bv_cong_lap | https://www.facebook.com/benhvienranghammattrunguong | website benhvienranghammat.vn | Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh / Ho Chi Minh City  | 41.535  |
+| Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh | nha | bv_cong_lap | https://www.facebook.com/bvranghammat.vn | website bvranghammat.com | Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh / Ho Chi Minh City  | 28.412  |
+| Bệnh viện Mắt Huế | mat | bv_cong_lap | https://www.facebook.com/benhvienmatHue | tìm web | Bệnh viện Mắt Huế / Hue  | 6.950  |
 | Bệnh viện Mắt Huế | mat | bv_cong_lap | https://www.facebook.com/Chidoanbvmathue | tìm web | Chi đoàn Bệnh viện Mắt Huế / Hue  | 138  |
 | Bệnh viện Răng Hàm Mặt Huế | nha | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-R%C4%83ng-H%C3%A0m-M%E1%BA%B7t-Hu%E1%BA%BF-61551412284163 | tìm web | BV Răng Hàm Mặt Huế / Hue  | 554  |
-| Bệnh viện Răng Hàm Mặt Huế | nha | bv_cong_lap | https://www.facebook.com/RHMBVTWHUE | tìm web | Trung Tâm Răng Hàm Mặt Bệnh Viện Trung Ương Huế | 3.623  |
+| Bệnh viện Răng Hàm Mặt Huế | nha | bv_cong_lap | https://www.facebook.com/RHMBVTWHUE | tìm web |  |  |
 | Bệnh viện Răng Hàm Mặt Huế | nha | bv_cong_lap | https://www.facebook.com/benhvienranghammathue | tìm web |  |  |
-| Bệnh viện Mắt Đà Nẵng | mat | bv_cong_lap | https://www.facebook.com/@BenhvienMatdanang | website benhvienmatdanang.vn | Bệnh viện Mắt Thành phố Đà Nẵng / Da Nang  | 6.552  |
-| Bệnh viện Mắt Hải Phòng | mat | bv_cong_lap | https://www.facebook.com/bvmathaiphong | website benhvienmathaiphong.vn | Bệnh viện Mắt Hải Phòng / Hai Phong  | 50.852  |
+| Bệnh viện Mắt Đà Nẵng | mat | bv_cong_lap | https://www.facebook.com/@BenhvienMatdanang | website benhvienmatdanang.vn |  |  |
+| Bệnh viện Mắt Hải Phòng | mat | bv_cong_lap | https://www.facebook.com/bvmathaiphong | website benhvienmathaiphong.vn |  |  |
 | Bệnh viện Mắt Nghệ An | mat | bv_cong_lap | https://www.facebook.com/bvmatnghean | website benhvienmatnghean.vn |  |  |
-| Bệnh viện Răng Hàm Mặt Nghệ An | nha | bv_cong_lap | https://www.facebook.com/bvrhmna | website benhvienranghammatnghean.vn | Bệnh viện Răng Hàm Mặt Nghệ An / Vin  | 33.408  |
+| Bệnh viện Răng Hàm Mặt Nghệ An | nha | bv_cong_lap | https://www.facebook.com/bvrhmna | website benhvienranghammatnghean.vn |  |  |
 | Bệnh viện Mắt - Răng Hàm Mặt Cần Thơ | mat | bv_cong_lap | — |  |  |  |
 | Bệnh viện Mắt Thanh Hóa | mat | bv_cong_lap | https://www.facebook.com/benhvienmatthanhan | tìm web |  |  |
 | Bệnh viện Mắt Thanh Hóa | mat | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-Thanh-H%C3%B3a-100071972371865 | tìm web |  |  |
 | Bệnh viện Mắt Thanh Hóa | mat | bv_cong_lap | https://www.facebook.com/groups/421225015252364 | tìm web |  |  |
 | Bệnh viện Mắt Bắc Ninh | mat | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-t%E1%BB%89nh-B%E1%BA%AFc-Ninh-100063883036603 | tìm web |  |  |
+| Bệnh viện Mắt Bắc Ninh | mat | bv_cong_lap | https://www.facebook.com/groups/1191847830829895 | tìm web |  |  |
 | Bệnh viện Mắt Bắc Ninh | mat | bv_cong_lap | https://www.facebook.com/benhvienmatsongcau | tìm web |  |  |
-| Bệnh viện Mắt Bắc Ninh | mat | bv_cong_lap | https://www.facebook.com/benhvienmathanoibacninh | tìm web |  |  |
 | Bệnh viện Mắt Thái Bình | mat | bv_cong_lap | https://www.facebook.com/messages | website benhvienmatthaibinh.vn |  |  |
 | Bệnh viện Mắt Thái Bình | mat | bv_cong_lap | https://www.facebook.com/profile.php?id=100065120704635 | website benhvienmatthaibinh.vn |  |  |
 | Bệnh viện Mắt Nam Định | mat | bv_cong_lap | https://www.facebook.com/benhvienmatnamdinh | tìm web |  |  |
 | Bệnh viện Mắt Nam Định | mat | bv_cong_lap | https://www.facebook.com/Benhvienmathanoinamdinh | tìm web |  |  |
 | Bệnh viện Mắt Đắk Lắk | mat | bv_cong_lap | https://www.facebook.com/profile.php?id=61584033397905 | website benhvienmatdaklak.vn |  |  |
-| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/bvmatsaigon | website matsaigon.com | Hệ Thống Bệnh Viện Mắt Sài Gòn | 150.242  |
-| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/bvmatsgquynhon | website matsaigon.com | Bệnh Viện Mắt Sài Gòn Quy Nhơn / Quy Nhon  | 5.528  |
-| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/pkmatsaigon.bongson | website matsaigon.com | Phòng Khám Mắt Sài Gòn Bồng Sơn / Binh Dinh  | 253  |
-| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/matsaigonkiengiang | website matsaigon.com | Bệnh Viện Mắt Sài Gòn Kiên Giang / Rach Gia  | 3.385  |
+| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/bvmatsaigon | website matsaigon.com |  |  |
+| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/bvmatsgquynhon | website matsaigon.com |  |  |
+| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/pkmatsaigon.bongson | website matsaigon.com |  |  |
+| Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/matsaigonkiengiang | website matsaigon.com |  |  |
 | Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/matsaigonphuyen | website matsaigon.com |  |  |
 | Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/bvmatsaigonhaiduong | website matsaigon.com |  |  |
 | Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/matsaigoncamau | website matsaigon.com |  |  |
@@ -46,9 +46,8 @@
 | Bệnh viện Mắt Sài Gòn | mat | bv_tu_nhan | https://www.facebook.com/msghalong | website matsaigon.com |  |  |
 | Bệnh viện Chuyên khoa Mắt Cao Thắng | mat | bv_tu_nhan | — |  |  |  |
 | Bệnh viện Mắt Kỹ thuật cao Hà Nội | mat | bv_tu_nhan | — |  |  |  |
-| Bệnh viện Mắt Quốc tế DND | mat | bv_tu_nhan | https://www.facebook.com/VienMatQuocTe | tìm web |  |  |
-| Bệnh viện Mắt Quốc tế DND | mat | bv_tu_nhan | https://www.facebook.com/HaiDuong.matquocte.vn | tìm web |  |  |
-| Bệnh viện Mắt Quốc tế Nhật Bản | mat | bv_tu_nhan | https://www.facebook.com/JIEH32PDC | website jieh.vn |  |  |
+| Bệnh viện Mắt Quốc tế DND | mat | bv_tu_nhan | https://www.facebook.com/VienMatQuocTe | tìm web | Bệnh viện Mắt Quốc tế DND / Hanoi  | 114.269  |
+| Bệnh viện Mắt Quốc tế Nhật Bản | mat | bv_tu_nhan | https://www.facebook.com/JIEH32PDC | website jieh.vn | Bệnh viện mắt Quốc tế Nhật Bản / Hanoi  | 109.023  |
 | Bệnh viện Mắt Quốc tế Nhật Bản | mat | bv_tu_nhan | https://www.facebook.com/messages | website jieh.vn |  |  |
 | Nha khoa Paris | nha | chuoi | https://www.facebook.com/NhaKhoaParis | website nhakhoaparis.vn |  |  |
 | Nha khoa Paris | nha | chuoi | https://www.facebook.com/messages | website nhakhoaparis.vn |  |  |
@@ -61,13 +60,14 @@
 | Bệnh viện Mắt Sài Gòn Cần Thơ | mat | bv_tu_nhan | — |  |  |  |
 | Bệnh viện Tâm thần – Da liễu – Mắt Sóc Trăng | mat | bv_cong_lap | — |  |  |  |
 | Bệnh viện Mắt Bình Định | mat | bv_cong_lap | https://www.facebook.com/benhvienmattinhbinhdinh | tìm web |  |  |
+| Bệnh viện Mắt Bình Định | mat | bv_cong_lap | https://www.facebook.com/benhvienbinhdinh2 | tìm web |  |  |
 | Bệnh viện Mắt tỉnh Gia Lai | mat | bv_cong_lap | https://www.facebook.com/benhvienmattinh.gialai | tìm web |  |  |
-| Bệnh viện Mắt tỉnh Gia Lai | mat | bv_cong_lap | https://www.facebook.com/benhvienmatgl | tìm web |  |  |
+| Bệnh viện Mắt tỉnh Gia Lai | mat | bv_cong_lap | https://www.facebook.com/benhvienmat.gialai | tìm web |  |  |
 | Bệnh viện Mắt Hà Nội (Cơ sở Hà Đông) | mat | bv_cong_lap | — |  |  |  |
 | Bệnh viện mắt Sài Gòn Hà Nội 1 | mat | bv_tu_nhan | — |  |  |  |
 | Bệnh viện Mắt Việt Nhật | mat | bv_tu_nhan | https://www.facebook.com/matvietnhat | tìm web |  |  |
 | Bệnh viện Mắt Việt Nhật | mat | bv_tu_nhan | https://www.facebook.com/benhvienmatvietnhat | tìm web |  |  |
-| Bệnh viện Mắt Hà Tĩnh | mat | bv_cong_lap | https://www.facebook.com/benhvienmathatinh | tìm web |  |  |
+| Bệnh viện Mắt Hà Tĩnh | mat | bv_cong_lap | https://www.facebook.com/benhvienmathatinh | tìm web | Bệnh Viện Mắt Hà Tĩnh / Ha Tinh  | 4.330  |
 | Bệnh viện Mắt Hà Tĩnh | mat | bv_cong_lap | https://www.facebook.com/groups/298916738085190 | tìm web |  |  |
 | Bệnh viện Mắt Hưng Yên | mat | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-H%C6%B0ng-Y%C3%AAn-61573804195808 | tìm web |  |  |
 | Bệnh viện Mắt Hưng Yên | mat | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-H%E1%BA%A3i-H%C6%B0ng-100091795571565 | tìm web |  |  |
@@ -75,28 +75,25 @@
 | Bệnh viện Mắt và Da Liễu Hải Dương | mat | bv_cong_lap | — |  |  |  |
 | Bệnh viện Mắt Bà Rịa - Vũng Tàu | mat | bv_cong_lap | — |  |  |  |
 | Trung tâm Mắt Kỹ thuật cao Nam Việt | mat | bv_tu_nhan | — |  |  |  |
-| Bệnh viện Mắt Ninh Thuận | mat | bv_cong_lap | https://www.facebook.com/benhvienmatninhthuan | tìm web |  |  |
-| Bệnh viện Mắt Hà Nam | mat | bv_cong_lap | https://www.facebook.com/Benhvienmathanoihanam | tìm web |  |  |
-| Bệnh viện Mắt Hà Nam | mat | bv_cong_lap | https://www.facebook.com/bvmathanam | tìm web |  |  |
-| Bệnh viện Mắt tỉnh Ninh Bình | mat | bv_cong_lap | https://www.facebook.com/ninhbinh.eye.hospital | tìm web |  |  |
-| Bệnh viện Mắt tỉnh Ninh Bình | mat | bv_cong_lap | https://www.facebook.com/Benhvienmathanhbinh | tìm web |  |  |
+| Bệnh viện Mắt Ninh Thuận | mat | bv_cong_lap | https://www.facebook.com/benhvienmatninhthuan | tìm web | Bệnh Viện Mắt Ninh Thuận / Phan Rang  | 281  |
+| Bệnh viện Mắt Hà Nam | mat | bv_cong_lap | https://www.facebook.com/bvmathanam | tìm web | Bệnh viện Mắt Hà Nam / Phu Ly  | 884  |
+| Bệnh viện Mắt Hà Nam | mat | bv_cong_lap | https://www.facebook.com/Benhvienmathanoihanam | tìm web | Bệnh Viện Mắt Hà Nội - Hà Nam / Phu Ly  | 6.444  |
+| Bệnh viện Mắt tỉnh Ninh Bình | mat | bv_cong_lap | https://www.facebook.com/ninhbinh.eye.hospital | tìm web | Bệnh viện Mắt tỉnh Ninh Bình / Ninh Bình  | 2.358  |
+| Bệnh viện Mắt tỉnh Ninh Bình | mat | bv_cong_lap | https://www.facebook.com/Benhvienmathanhbinh | tìm web | Bệnh viện mắt Thanh Bình / Ninh Bình  | 3.009  |
 | Bệnh viện mắt Hà Nội - Phú Thọ | mat | bv_tu_nhan | — |  |  |  |
-| Bệnh viện Mắt tỉnh Phú Thọ | mat | bv_cong_lap | https://www.facebook.com/Benhvienmattinhphutho | tìm web |  |  |
-| Bệnh viện Mắt tỉnh Phú Thọ | mat | bv_cong_lap | https://www.facebook.com/bvmatphutho | tìm web |  |  |
+| Bệnh viện Mắt tỉnh Phú Thọ | mat | bv_cong_lap | https://www.facebook.com/Benhvienmattinhphutho | tìm web | Bệnh viện Mắt Tỉnh Phú Thọ / Viet Tri  | 1.495  |
+| Bệnh viện Mắt tỉnh Phú Thọ | mat | bv_cong_lap | https://www.facebook.com/bvmatphutho | tìm web | Bệnh viện Mắt Tỉnh Phú Thọ / Viet Tri  | 3.074  |
 | Trung tâm Mắt tỉnh Quảng Ngãi | mat | bv_cong_lap | https://www.facebook.com/61560076179195 | tìm web |  |  |
 | Bệnh viện Mắt Bắc Quảng Trị | mat | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-B%E1%BA%AFc-Qu%E1%BA%A3ng-Tr%E1%BB%8B-61561098452282 | tìm web |  |  |
 | Bệnh viện Mắt Bắc Quảng Trị | mat | bv_cong_lap | https://www.facebook.com/61561098452282 | tìm web |  |  |
 | Bệnh viện Mắt Nam Quảng Trị | mat | bv_cong_lap | https://www.facebook.com/benhvienmatnamquangtri | tìm web |  |  |
 | Bệnh viện Mắt Nam Quảng Trị | mat | bv_cong_lap | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-Nam-Qu%E1%BA%A3ng-Tr%E1%BB%8B-61595717630975 | tìm web |  |  |
-| Bệnh viện Mắt Nam Quảng Trị | mat | bv_cong_lap | https://www.facebook.com/61595717630975 | tìm web |  |  |
-| Bệnh viện Mắt Quảng Bình | mat | bv_cong_lap | https://www.facebook.com/tthquangbinhhospital | tìm web |  |  |
+| Bệnh viện Mắt Quảng Bình | mat | bv_cong_lap | https://www.facebook.com/benhvienmatvietanquangbinh | tìm web |  |  |
 | Bệnh viện Mắt tỉnh Sơn La | mat | bv_cong_lap | https://www.facebook.com/benhvienmatsla | tìm web |  |  |
-| Bệnh viện Mắt tỉnh Sơn La | mat | bv_cong_lap | https://www.facebook.com/100063181573037 | tìm web |  |  |
 | Bệnh viện Mắt Thái Nguyên | mat | bv_cong_lap | https://www.facebook.com/BVMTN | tìm web |  |  |
 | Bệnh viện Mắt Thái Nguyên | mat | bv_cong_lap | https://www.facebook.com/matthaiha.vn | tìm web |  |  |
-| Bệnh viện Mắt Thái Nguyên | mat | bv_cong_lap | https://www.facebook.com/mathanoithainguyen | tìm web |  |  |
-| Bệnh viện Mắt Hà Giang | mat | bv_cong_lap | https://www.facebook.com/mathagiang | tìm web |  |  |
-| Bệnh viện Mắt Hà Giang | mat | bv_cong_lap | https://www.facebook.com/groups/488116278208585 | tìm web |  |  |
+| Bệnh viện Mắt Hà Giang | mat | bv_cong_lap | https://www.facebook.com/mathagiang | tìm web | Bệnh Viện Mắt  Hà Giang / Hà Giang  | 2.162  |
+| Bệnh viện Mắt Hà Giang | mat | bv_cong_lap | https://www.facebook.com/benhvienmathanoibacninh | tìm web | Bệnh viện Mắt Hà Nội - Bắc Ninh / Bac Giang  | 1.294  |
 | Bệnh viện Chuyên khoa Mắt Vĩnh Long | mat | bv_tu_nhan | — |  |  |  |
 | Bệnh viện Mắt Quảng Nam | mat | bv_cong_lap | https://www.facebook.com/benhvienmatquangnam | tìm web |  |  |
 | Bệnh viện Mắt Quảng Nam | mat | bv_cong_lap | https://www.facebook.com/groups/2289346537853719 | tìm web |  |  |
@@ -107,31 +104,32 @@
 | Bệnh viện Mắt Đồng Tháp | mat | bv_cong_lap | https://www.facebook.com/bvmsgdongthap | tìm web |  |  |
 | Bệnh viện Mắt tỉnh Tiền Giang | mat | bv_cong_lap | https://www.facebook.com/matsaigontiengiang | tìm web |  |  |
 | Bệnh viện Mắt tỉnh Tiền Giang | mat | bv_cong_lap | https://www.facebook.com/CongThongTinTienGiang | tìm web |  |  |
-| Bệnh viện Mắt Quốc tế Việt - Nga | mat | bv_tu_nhan | — |  |  |  |
-| Bệnh viện Mắt Hitec | mat | bv_tu_nhan | https://www.facebook.com/hethongbenhvienmathitec | tìm web |  |  |
+| Bệnh viện Mắt Quốc tế Việt - Nga | mat | bv_tu_nhan | https://www.facebook.com/benhvienmatquoctevietnga | website matvietnga.com |  |  |
 | Bệnh viện Mắt Hitec | mat | bv_tu_nhan | https://www.facebook.com/benhvienchuyenkhoamathitec | tìm web |  |  |
+| Bệnh viện Mắt Hitec | mat | bv_tu_nhan | https://www.facebook.com/hethongbenhvienmathitec. | tìm web |  |  |
 | Bệnh viện Mắt Hitec | mat | bv_tu_nhan | https://www.facebook.com/BenhVienMatKyThuatCaoHaNoi | tìm web |  |  |
 | Hệ thống Bệnh viện Mắt Sài Gòn (miền Bắc) | mat | chuoi | — |  |  |  |
-| Nha khoa Đông Nam | nha | chuoi | https://www.facebook.com/nhakhoadongnam01 | tìm web |  |  |
 | Nha khoa Đông Nam | nha | chuoi | https://www.facebook.com/nhakhoadongnam02 | tìm web |  |  |
+| Nha khoa Đông Nam | nha | chuoi | https://www.facebook.com/nhakhoadongnam01 | tìm web |  |  |
 | Nha khoa Đông Nam | nha | chuoi | https://www.facebook.com/nk.dongnama | tìm web |  |  |
-| Nha khoa Lạc Việt Intech | nha | chuoi | https://www.facebook.com/nhakhoalacvietintech.jsc | tìm web |  |  |
-| Nha khoa Lạc Việt Intech | nha | chuoi | https://www.facebook.com/lacvietdental.vn | tìm web |  |  |
+| Nha khoa Lạc Việt Intech | nha | chuoi | https://www.facebook.com/lacvietdental.vn | tìm web | Nha Khoa Lạc Việt Intech / Hanoi  | 126.423  |
+| Nha khoa Lạc Việt Intech | nha | chuoi | https://www.facebook.com/nhakhoalacvietintech.jsc | tìm web | Nha Khoa Lạc Việt Intech Hà Nội / Hanoi  | 12.736  |
 | Nha khoa I-Dent | nha | chuoi | https://www.facebook.com/nhakhoaidentvn | tìm web |  |  |
+| Nha khoa I-Dent | nha | chuoi | https://www.facebook.com/nhakhoaniengrangident | tìm web |  |  |
 | Nha khoa I-Dent | nha | chuoi | https://www.facebook.com/groups/nhakhoaident | tìm web |  |  |
-| Nha khoa I-Dent | nha | chuoi | https://www.facebook.com/groups/550486231646105 | tìm web |  |  |
 | Hội Nhãn khoa Việt Nam (VOS) | mat | hoi | https://www.facebook.com/vthealthcare.vn | tìm web |  |  |
 | Hội Nhãn khoa Hà Nội | mat | hoi | https://www.facebook.com/hoinhankhoahanoi | tìm web |  |  |
-| Hội Nhãn khoa Hà Nội | mat | hoi | https://www.facebook.com/benhvienmathanoi2 | tìm web |  |  |
 | Hội Nhãn khoa TP. Hồ Chí Minh | mat | hoi | — |  |  |  |
 | Hội Tạo hình Thẩm mỹ Nhãn khoa Việt Nam | mat | hoi | — |  |  |  |
 | Hội Glôcôm Việt Nam | nha | hoi | https://www.facebook.com/groups/1043691659020616 | tìm web |  |  |
-| Hội Răng Hàm Mặt Việt Nam | nha | hoi | https://www.facebook.com/profile.php?id=100063631144487 | website vosa.org.vn | Hội Răng Hàm Mặt Việt Nam - VOSA | 16.225  |
+| Hội Răng Hàm Mặt Việt Nam | nha | hoi | https://www.facebook.com/profile.php?id=100063631144487 | website vosa.org.vn | Hội Răng Hàm Mặt Việt Nam - VOSA | 16.226  |
 | Hội Răng Hàm Mặt Việt Nam | nha | hoi | https://www.facebook.com/v14.0 | website vosa.org.vn |  |  |
-| Hội Răng Hàm Mặt TP. Hồ Chí Minh | nha | hoi | — |  |  |  |
-| Hội Chỉnh nha Việt Nam | nha | hoi | https://www.facebook.com/chinhnha.vietnam | tìm web |  |  |
-| Hội Nội nha Việt Nam | nha | hoi | https://www.facebook.com/hoinhabaovietnamx | tìm web |  |  |
-| Hội Phục hình Răng Việt Nam | nha | hoi | — |  |  |  |
+| Hội Răng Hàm Mặt TP. Hồ Chí Minh | nha | hoi | https://www.facebook.com/profile.php?id=100063631144487 | website www.vosa.org.vn | Hội Răng Hàm Mặt Việt Nam - VOSA | 16.226  |
+| Hội Răng Hàm Mặt TP. Hồ Chí Minh | nha | hoi | https://www.facebook.com/v14.0 | website www.vosa.org.vn |  |  |
+| Hội Chỉnh nha Việt Nam | nha | hoi | https://www.facebook.com/hoinanchinhrangvietnam | website vietnamortho.org |  |  |
+| Hội Nội nha Việt Nam | nha | hoi | https://www.facebook.com/ongoi.org | website vanvn.vn |  |  |
+| Hội Nội nha Việt Nam | nha | hoi | https://www.facebook.com/vanvn.vn | website vanvn.vn |  |  |
+| Hội Phục hình Răng Việt Nam | nha | hoi | https://www.facebook.com/hoinanchinhrangvietnam | website vietnamortho.org |  |  |
 | ESCRS — European Society of Cataract & Refractive Surgeons | mat | qt | https://www.facebook.com/ESCRS | website www.escrs.org |  |  |
 | APAO — Asia-Pacific Academy of Ophthalmology | mat | qt | https://www.facebook.com/APAOphth | website apaophth.org |  |  |
 | APACRS — Asia-Pacific Association of Cataract & Refractive Surgeons | mat | qt | https://www.facebook.com/apacrs.secretariat | website www.apacrs.org |  |  |
@@ -161,42 +159,34 @@
 | APSOPRS — Asia-Pacific Society of Ophthalmic Plastic & Reconstructive Surgery | mat | qt | — |  |  |  |
 | ICO — World Ophthalmology Congress | mat | qt | https://www.facebook.com/InternationalCouncilOphthalmology | website icoph.org |  |  |
 | FDI World Dental Congress | nha | qt | https://www.facebook.com/FDIWorldDentalFederation | website www.fdiworlddental.org |  |  |
-| IDS Cologne — International Dental Show | nha | qt | — |  |  |  |
+| IDS Cologne — International Dental Show | nha | qt | https://www.facebook.com/groups/539057149487237 | tìm web |  |  |
 | AEEDC Dubai — Dental Conference & Exhibition | nha | qt | https://www.facebook.com/AEEDCDubai | website www.aeedc.com |  |  |
 | Asia Pacific Dental Congress | nha | qt | https://www.facebook.com/apdc2026 | tìm web |  |  |
 | Asia Pacific Dental Congress | nha | qt | https://www.facebook.com/APDCongress | tìm web |  |  |
-| Asia Pacific Dental Congress | nha | qt | https://www.facebook.com/pdgipusat | tìm web |  |  |
 | ESE — European Society of Endodontology | nha | qt | https://www.facebook.com/EuSocEndo | website www.e-s-e.eu |  |  |
 | AAE — American Association of Endodontists | nha | qt | https://www.facebook.com/endodontists | tìm web |  |  |
 | AAE — American Association of Endodontists | nha | qt | https://www.facebook.com/American-Association-of-Endodontists/103203749733289 | tìm web |  |  |
 | Asian Pacific Endodontic Confederation | nha | qt | https://www.facebook.com/groups/1654423151522200 | tìm web |  |  |
 | Asian Pacific Endodontic Confederation | nha | qt | https://www.facebook.com/19thAPEC | tìm web |  |  |
 | World Federation of Orthodontists | nha | qt | https://www.facebook.com/wfo95 | tìm web |  |  |
-| Asian Pacific Orthodontic Society | nha | qt | https://www.facebook.com/p/Asian-Pacific-Orthodontic-Society-100091406118515 | tìm web | Asian Pacific Orthodontic Society | 204  |
+| Asian Pacific Orthodontic Society | nha | qt | https://www.facebook.com/p/Asian-Pacific-Orthodontic-Society-100091406118515 | tìm web |  |  |
 | Asian Pacific Orthodontic Society | nha | qt | https://www.facebook.com/Asian-Pacific-Orthodontic-Society-103984152085416 | tìm web |  |  |
-| European Prosthodontic Association | nha | qt | https://www.facebook.com/EuroProstho | tìm web |  |  |
 | European Prosthodontic Association | nha | qt | https://www.facebook.com/epadental | tìm web |  |  |
+| European Prosthodontic Association | nha | qt | https://www.facebook.com/EuroProstho | tìm web |  |  |
 | Asian Academy of Prosthodontics | nha | qt | https://www.facebook.com/aaprostho | tìm web |  |  |
 | Asian Academy of Prosthodontics | nha | qt | https://www.facebook.com/AsianAcademyofProsthodonticsPhilippines | tìm web |  |  |
 | Asian Academy of Prosthodontics | nha | qt | https://www.facebook.com/groups/5134198896615218 | tìm web |  |  |
 | International CAD/CAM dental congress (digital dentistry) | nha | qt | https://www.facebook.com/IndianDentalAssociation | tìm web |  |  |
-| Nha khoa Shark | nha | chuoi | https://www.facebook.com/nhakhoashark | tìm web |  |  |
-| Nha khoa Shark | nha | chuoi | https://www.facebook.com/bocrangsu.nhakhoashark | tìm web |  |  |
-| Nha khoa Shark | nha | chuoi | https://www.facebook.com/nhakhoashark.hanoi | tìm web |  |  |
-| Nha khoa Nhân Tâm | nha | chuoi | https://www.facebook.com/nhantamcenter | tìm web |  |  |
-| Nha khoa Nhân Tâm | nha | chuoi | https://www.facebook.com/nhantamdental | tìm web |  |  |
-| Nha khoa Nhân Tâm | nha | chuoi | https://www.facebook.com/nhantamdentalclinic | tìm web |  |  |
+| Nha khoa Shark | nha | chuoi | https://www.facebook.com/nhakhoashark | website nhakhoashark.vn |  |  |
+| Nha khoa Nhân Tâm | nha | chuoi | https://www.facebook.com/nhantamdental | website nhakhoanhantam.com |  |  |
+| Nha khoa Nhân Tâm | nha | chuoi | https://www.facebook.com/nhantamcenter | website nhakhoanhantam.com |  |  |
 | Nha khoa Quốc tế Việt Pháp | nha | chuoi | https://www.facebook.com/VietPhapinternational | tìm web |  |  |
-| Nha khoa Quốc tế Việt Pháp | nha | chuoi | https://www.facebook.com/VietPhap29 | tìm web |  |  |
-| Nha khoa Westway | nha | chuoi | https://www.facebook.com/nhakhoawestwaydental | tìm web |  |  |
-| Nha khoa Westway | nha | chuoi | https://www.facebook.com/nhakhoawestway | tìm web |  |  |
+| Nha khoa Westway | nha | chuoi | https://www.facebook.com/nhakhoapw | website nhakhoaparkway.com |  |  |
 | Nha khoa My Dentist | nha | chuoi | https://www.facebook.com/mydentist.178 | tìm web |  |  |
 | Nha khoa My Dentist | nha | chuoi | https://www.facebook.com/nhakhoamynha.vn | tìm web |  |  |
 | Nha khoa My Dentist | nha | chuoi | https://www.facebook.com/nhakhoamydent | tìm web |  |  |
-| Nha khoa Up Dental | nha | chuoi | https://www.facebook.com/niengranghoupdental | tìm web |  |  |
-| Nha khoa Up Dental | nha | chuoi | https://www.facebook.com/nhakhoa.updental | tìm web |  |  |
-| Nha khoa Up Dental | nha | chuoi | https://www.facebook.com/niengranglechlacUpDental | tìm web |  |  |
-| Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội | nha | bv_cong_lap | — |  |  |  |
+| Nha khoa Up Dental | nha | chuoi | https://www.facebook.com/niengranghoupdental | website updental.vn |  |  |
+| Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội | nha | bv_cong_lap | https://www.facebook.com/VienDaoTaoRangHamMat | website cme.vrhm.edu.vn |  |  |
 | Trung tâm Mắt – Bệnh viện Bạch Mai | mat | khoa | https://www.facebook.com/benhvienbachmai1911 | website bachmai.gov.vn |  |  |
 | Trung tâm Mắt – Bệnh viện Bạch Mai | mat | khoa | https://www.facebook.com/ivf.bvbachmai | website bachmai.gov.vn |  |  |
 | Khoa Mắt – Bệnh viện Chợ Rẫy | mat | khoa | — |  |  |  |
@@ -237,8 +227,8 @@
 | Bệnh viện Mắt Phương Nam | mat | chuoi | — |  |  |  |
 | Bệnh viện Mắt Quốc tế Việt Nam (VIEH) | mat | chuoi | — |  |  |  |
 | Bệnh viện Mắt Kỹ thuật cao Excellent / Mắt Kỹ thuật cao Phạm Ngọc Thạch | mat | chuoi | — |  |  |  |
-| Khoa Mắt – Bệnh viện Đa khoa Tâm Anh | mat | chuoi | https://www.facebook.com/benhvientamanh | website tamanhhospital.vn | Bệnh viện Đa khoa Tâm Anh / Ho Chi Minh City  | 319.665  |
-| Khoa Mắt – Hệ thống Y tế Vinmec | mat | chuoi | https://www.facebook.com/Vinmec | website www.vinmec.com | Vinmec Health Care System / Hanoi  | 368.568  |
+| Khoa Mắt – Bệnh viện Đa khoa Tâm Anh | mat | chuoi | https://www.facebook.com/benhvientamanh | website tamanhhospital.vn |  |  |
+| Khoa Mắt – Hệ thống Y tế Vinmec | mat | chuoi | https://www.facebook.com/Vinmec | website www.vinmec.com |  |  |
 | Nha khoa Peace Dentistry | nha | chuoi | — |  |  |  |
 | Nha khoa Tâm Đức Smile | nha | chuoi | https://www.facebook.com/nhakhoatamducsmile | website nhakhoatamducsmile.com |  |  |
 | Nha khoa Dr. Hùng & Cộng sự | nha | chuoi | https://www.facebook.com/benhvienrhmworldwide | website nhakhoadrhung.com |  |  |
