@@ -1,186 +1,30 @@
 {
- "at": "2026-12-08T18:25:31.646Z",
+ "at": "2026-12-09T00:39:23.014Z",
  "stat": [
   {
-   "id": "Ow1167859927",
-   "n": "Bệnh viện Mắt Nghệ An",
-   "pages": 51,
-   "newPosts": 23,
-   "staff": 20
-  },
-  {
-   "id": "Ow1395268984",
-   "n": "Bệnh viện Răng Hàm Mặt Nghệ An",
-   "pages": 6,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Ow1006632758",
-   "n": "Bệnh viện Mắt - Răng Hàm Mặt Cần Thơ",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://matrhmcantho.vn, https://bvmatrhmct.vn)"
-  },
-  {
-   "id": "K45304fb3",
-   "n": "Bệnh viện Mắt Thanh Hóa",
-   "pages": 82,
-   "newPosts": 32,
-   "staff": 2
-  },
-  {
-   "id": "On4265539889",
-   "n": "Bệnh viện Mắt Sài Gòn",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://matsaigon.com)"
-  },
-  {
-   "id": "Ow1463633171",
-   "n": "Bệnh viện Chuyên khoa Mắt Cao Thắng",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmatcaothang.com, https://cto.vn)"
-  },
-  {
-   "id": "M_DND",
-   "n": "Bệnh viện Mắt Quốc tế DND",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://dnd.vn)"
-  },
-  {
-   "id": "M_VINMEC",
-   "n": "Hệ thống Y tế Vinmec",
+   "id": "Ow842605269",
+   "n": "Bệnh viện Mắt Trung ương",
    "pages": 54,
    "newPosts": 18,
-   "staff": 9
+   "staff": 28
   },
   {
-   "id": "M_TAMANH",
-   "n": "Hệ thống Bệnh viện Đa khoa Tâm Anh",
-   "pages": 73,
+   "id": "Ow703386658",
+   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+   "pages": 45,
+   "newPosts": 18,
+   "staff": 24
+  },
+  {
+   "id": "A_VOSA",
+   "n": "Hội Răng Hàm Mặt Việt Nam",
+   "pages": 49,
    "newPosts": 32,
-   "staff": 70
+   "staff": 30
   },
   {
-   "id": "M_NKPARIS",
-   "n": "Nha khoa Paris",
-   "pages": 57,
-   "newPosts": 32,
-   "staff": 20
-  },
-  {
-   "id": "M_NKKIM",
-   "n": "Nha khoa Kim",
-   "pages": 46,
-   "newPosts": 32,
-   "staff": 22
-  },
-  {
-   "id": "Ow118916456",
-   "n": "Bệnh viện Đa khoa Trung ương Cần Thơ",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1189302419",
-   "n": "Bệnh viện Trường Đại học Y Dược Cần Thơ",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "K62aae8d5",
-   "n": "Bệnh viện Trường Đại học Y - Dược Huế",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Kb03ddb0e",
-   "n": "Bệnh viện đa khoa Xanh Pôn",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow591338735",
-   "n": "Bệnh viện Đại học Y Dược",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow703386650",
-   "n": "Bệnh viện K",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow891004233",
-   "n": "Bệnh viện Nội tiết Trung ương",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1192868593",
-   "n": "Bệnh viện Tai-Mũi-Họng Trung ương",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow863796136",
-   "n": "Bệnh viện Thanh Nhàn",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow1026034739",
-   "n": "Bệnh viện Đại học Y Dược Thái Bình",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow240781518",
-   "n": "Bệnh viện Đại học Y Hải Phòng",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow463034095",
-   "n": "Bệnh viện Đại học Y Dược - Cơ sở 2",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow993212481",
-   "n": "Bệnh viện 71 Trung ương",
+   "id": "M_NKSHARK",
+   "n": "Nha khoa Shark",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
