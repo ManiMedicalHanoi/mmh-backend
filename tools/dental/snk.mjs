@@ -34,7 +34,7 @@ function parse(u, h) {
     vars.push({ v: txt(t.find('.td.item').text()), unit: txt(t.find('.td.unit').text()), price: num(t.find('.special-price .price').first().text()) || num(t.find('.price').first().text()),
       old: num(t.find('.old-price .price').first().text()), vid: t.find('[data-variant-id]').attr('data-variant-id') || '' }); });
   const tiers = []; $('.snk-tier-table tbody tr').each((_, tr) => tiers.push(txt($(tr).text())));
-  const faq = ((ld.FAQPage || {}).mainEntity || []).map(q => [txt(q.name), txt(((q.acceptedAnswer || {}).text || '').replace(/^Dạ em chào Bác,?/i, ''))]);
+  const faq = [].concat((ld.FAQPage || {}).mainEntity || []).map(q => [txt(q.name), txt(((q.acceptedAnswer || {}).text || '').replace(/^Dạ em chào Bác,?/i, ''))]);
   const desc = $('#tab-description .description'); const specs = {};
   desc.find('table tr').each((_, tr) => { const k = txt($(tr).find('th').text()).replace(/[^\p{L}\p{N} ]/gu, '').trim(); if (k) specs[k] = txt($(tr).find('td').text()); });
   const body = txt(desc.text());
@@ -65,5 +65,5 @@ const arg = process.argv[2] || 'all'; if (arg !== 'all') urls = urls.filter(u =>
 const done = new Set(); if (fs.existsSync(OUT) && process.env.FORCE !== '1') for (const l of fs.readFileSync(OUT, 'utf8').split('\n')) { try { const j = JSON.parse(l); if (j.at === TODAY || j.gone) done.add(j.url); } catch (e) {} }
 const todo = urls.filter(u => !done.has(u)); console.log('sannhakhoa:', urls.length, 'trang, còn', todo.length);
 let k = 0, err = 0; const w = fs.createWriteStream(OUT, { flags: 'a' });
-async function worker() { while (todo.length) { const u = todo.shift(); try { const h = await get(u); w.write(JSON.stringify(h ? parse(u, h) : { url: u, gone: 1, at: TODAY }) + '\n'); } catch (e) { err++; } if (++k % 200 === 0) console.log(k, 'xong, lỗi', err); await sleep(250); } }
+async function worker() { while (todo.length) { const u = todo.shift(); try { const h = await get(u); w.write(JSON.stringify(h ? parse(u, h) : { url: u, gone: 1, at: TODAY }) + '\n'); } catch (e) { err++; if (err < 4) console.log("ERR", u, e.message); } if (++k % 200 === 0) console.log(k, 'xong, lỗi', err); await sleep(250); } }
 await Promise.all(Array.from({ length: CONC }, worker)); w.end(); console.log('Xong', k, 'lỗi', err);

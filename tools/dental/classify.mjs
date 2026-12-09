@@ -14,8 +14,8 @@ function endoMat(n) {
   if (has(n, /sealer|ah plus|ah 26|topseal|adseal|endomethasone|sealapex|apexit|guttaflow|tram bit ong tuy/)) return ['Trám bít ống tủy', 'Xi măng trám bít (Sealer)', 'Xi măng trám bít'];
   return null;
 }
-function classify(n, c, m) {
-  m = m || n;
+function classify(n, c, m, raw) {
+  m = m || n; raw = String(raw || n).toLowerCase();
   const t = n + ' | ' + c;
   // --- TẨY TRẮNG --- (theo TÊN sản phẩm m; tên màu "Bleach" của composite không tính)
   const TT = /tay trang|bleach|whiten|opalescence|pola ?(office|day|night)|zoom|nitewhite|carbamide|hydrogen peroxide|whitesmile|beyond (max|solo|blast)|lapiss|endo-?white|icon vestibular|corewhite|the smile/;
@@ -60,13 +60,13 @@ function classify(n, c, m) {
   }
   // --- TRÂM / NỘI NHA ---
   const endo = has(t, /noi nha|ong tuy|endo|file|tram|reamer|broach|niti|protaper|waveone|reciproc/);
-  if (endo && has(n, /tram|file|reamer|broach|rua|protaper|waveone|reciproc|hyflex|jizai|mtwo|race|rogin|neolix|s3|shaper|gates|peeso|glide|pathfile|proglider|mani /) && !has(n, /^may|may noi nha|dinh vi chop|hop dung|thuoc do|cong|con |gutta|giay|ke |gia do|thuoc|ruler|stopper|vong cao su|nong may dau|kep|cay tham/)) {
+  if (endo && /trâm|file|reamer|broach|giũa|dũa|protaper|niti/.test(raw) && !/trám|bơm rửa|dung dịch|khuôn|mắc cài|lồng ngâm|hộp|thám trâm|palete|xi măng|cement|kim bơm|ống tiêm|côn|gel|xương|bone|lò nung|giá cắm|kìm|giữ trâm|làm sạch|clean pot|bộ đồ khám|file gãy|profiler|bôi trơn|dầu|vệ sinh/.test(raw) && has(n, /tram|file|reamer|broach|rua|protaper|waveone|reciproc|hyflex|jizai|mtwo|race|rogin|neolix|s3|shaper|gates|peeso|glide|pathfile|proglider|mani /) && !has(n, /^may|may noi nha|dinh vi chop|hop dung|thuoc do|cong|con |gutta|giay|ke |gia do|thuoc|ruler|stopper|vong cao su|nong may dau|kep|cay tham/)) {
     const mach = has(t, /tram may|may|rotary|niti|protaper (next|gold|universal|ultimate)(?! tay)|waveone|reciproc|hyflex|jizai|mtwo|race|neolix|xp.?endo|shaper|one ?curve|2shape|edm|r-?motion|s-?one|coxo|tf adaptive|w1|pliancy|gates|peeso|glide ?path|proglider|pathfile|engine|orifice|mo mieng|sx|sup-?taper|rogin|endostar|v ?taper|f360|easy|blue|gold/) && !has(n, /tram tay|hand|k-?file|h-?file|k ?file|h ?file|reamer|trâm gai|broach|c\+|c-pilot|flexofile/);
     if (!mach) {
       if (has(n, /broach|tram gai|gai/)) return ['Trâm tay', 'Trâm gai (Barbed broach)', 'Trâm gai'];
-      if (has(n, /h-?file|h ?file|hedstrom|\bh\b/)) return ['Trâm tay', 'H-File', 'H-File'];
+      if (has(n, /h-?file|h ?file|hedstr[oe]+m|\bh\b/)) return ['Trâm tay', 'H-File', 'H-File'];
       if (has(n, /reamer|k-?reamer/)) return ['Trâm tay', 'Reamer', 'Reamer'];
-      if (has(n, /c\+|c-?pilot|c pilot|d ?finder|tim ong|scout|pathfinder|micro.?open/)) return ['Trâm tay', 'Trâm tìm ống tủy (C+, D-Finder…)', 'Trâm tìm / thông ống tủy'];
+      if (has(n, /c\+|c-?pilot|c pilot|d.?finder|glider? ?finder|tim ong|scout|pathfinder|micro.?open/)) return ['Trâm tay', 'Trâm tìm ống tủy (C+, D-Finder…)', 'Trâm tìm / thông ống tủy'];
       if (has(n, /k-?file|k ?file|flexofile|k-?flex|nitiflex|k file/)) return ['Trâm tay', 'K-File', has(n, /niti/) ? 'K-File NiTi' : 'K-File'];
       if (has(n, /protaper|tay|hand/)) return ['Trâm tay', 'Trâm tay tạo hình (ProTaper tay…)', 'Trâm tay tạo hình'];
       if (has(n, /lentulo|len|spreader|plugger|leng/)) return ['Trám bít ống tủy', 'Dụng cụ trám bít', 'Lentulo / cây lèn'];
@@ -87,16 +87,23 @@ function classify(n, c, m) {
     if (has(n, /calci|canxi|ca\(oh\)|hydroxide|metapex|vitapex|calasept|ultracal|apexcal|hydrocal/)) return ['Trám bít ống tủy', 'Canxi hydroxit', 'Canxi hydroxit'];
     if (has(n, /sealer|ah plus|ah 26|topseal|adseal|endomethasone|sealapex|tubli|ox?ide|zoe|apexit|guttaflow|n2|tram bit|endo ?fill|kem oxit|zinc oxide|eugenol|cortisomol|resilon|endosealer|mtaflow|diaroot/)) return ['Trám bít ống tủy', 'Xi măng trám bít (Sealer)', 'Xi măng trám bít'];
     if (has(n, /lentulo|lentullo|spreader|plugger|cay len|len ngang|len doc|leng/)) return ['Trám bít ống tủy', 'Dụng cụ trám bít', 'Lentulo / cây lèn'];
+    if (has(n, /tay khoan|ve sinh dung cu|may rung/)) return null;
     if (has(n, /edta|boi tron|glyde|rc-?prep|file-?eze|bom rua|naocl|hypoclorit|chlorhexidin|chx|nuoc rua/)) return ['Trám bít ống tủy', 'Bơm rửa & bôi trơn ống tủy', 'Bơm rửa / bôi trơn'];
   }
-  // --- MŨI KHOAN ---
-  if (has(t, /mui khoan|mui mai|\bbur|kim cuong|carbide|tungsten|mui cat|mui mo tuy|endo.?z|dia-?burs/) && !has(t, /implant|labo|tay khoan|hop dung|ve sinh|may |dia cat|cat xuong(?! nha)|mui khoan xuong|mui khoan chot|post drill/)) {
-    if (has(t, /danh bong|polish|cao su|silicon/)) return ['Mũi khoan', 'Mũi đánh bóng', 'Mũi đánh bóng'];
-    if (has(t, /phau thuat|surgical|xuong|cat xuong|1557|1558|1559|lindemann|zekrya|tieu phau/)) return ['Mũi khoan', 'Mũi khoan phẫu thuật', 'Mũi khoan phẫu thuật'];
-    if (has(t, /carbide|tungsten|\btc\b/)) return ['Mũi khoan', 'Mũi khoan Carbide', has(t, /cat mao|crown cutter|cat cau/) ? 'Carbide cắt mão' : 'Mũi Carbide'];
-    if (has(t, /kim cuong|diamond|dia-?burs/)) return ['Mũi khoan', 'Mũi khoan kim cương', has(t, /endo|mo tuy|access/) ? 'Kim cương mở tủy' : 'Mũi kim cương'];
-    if (has(t, /thep|stainless|steel|inox/)) return ['Mũi khoan', 'Mũi khoan thép không gỉ', 'Mũi thép'];
-    if (has(t, /mo tuy|endo|access|ong tuy/)) return ['Mũi khoan', 'Mũi mở tủy / nội nha', 'Mũi mở tủy'];
+  // --- MŨI KHOAN --- (loại mũi theo TÊN trước, danh mục sàn chỉ để nhận là mũi khoan)
+  if (has(t, /mui khoan|mui mai|\bburs?\b|kim cuong|carbide|carbbur|tungsten|mui cat|mui mo tuy|endo.?z|dia-?burs|mui nao nga|zekrya|lindemann|linderman/) && !has(n, /implant|labo|tay khoan|hop dung|ve sinh|lam sach|dung dich|^may |dia cat|kem|plier|minivis|optrastick|skyce|dinh rang|cha lang|hop|gia cam|khoan chot|post drill|gbr|guide pin|huong dan|dinh vi|paste|bot danh bong|thu.?c|mai nhua|thach cao|giay nham|dia nhom|dao khac|mai ben|\\bpin\\b|chot|long ngam|chuck|bup sen|truc lap|roland|da (cat|hong|xanh)|mui mai da|post space|root canal drill|calibration|penetration|easypost|ham khung|hoan tat khay/)) {
+    if (has(n, /gates?[ -]?(glidden|drill)|largo|peeso/)) return ['Mũi khoan', 'Mũi mở tủy / nội nha', 'Gates / Peeso / Largo'];
+    if (has(n, /phau thuat|surgical|surgery|xuong|zekrya|lindemann|linderman|1557|1558|1559|cat rang|cat nuou|tissue/)) return ['Mũi khoan', 'Mũi khoan phẫu thuật', 'Mũi khoan phẫu thuật'];
+    if (has(n, /stainless|thep khong gi|\bthep\b|steel|inox|\bss\b burs?/) && !has(n, /cat thep/)) return ['Mũi khoan', 'Mũi khoan thép không gỉ', 'Mũi thép không gỉ'];
+    if (has(n, /danh bong|polish|cao su|silicone|dai danh|banh xe|\bda\b mai|arkansas/)) return ['Mũi khoan', 'Mũi đánh bóng', 'Mũi đánh bóng'];
+    if (has(n, /carbide|carbbur|tungsten|\btc\b(?!.*kim cuong)|cat (cau|mao|kim loai|thep)|transmetal|cavity burs|h1sem|h32|debonding/) && !has(n, /kim cuong|diamond/)) return ['Mũi khoan', 'Mũi khoan Carbide', has(n, /cat (cau|mao|kim loai|thep)|transmetal|crown/) ? 'Carbide cắt mão / kim loại' : 'Mũi Carbide'];
+    if (has(n, /kim cuong|diamond|dia-?burs|\bdc\b|diaswiss|zirco|mai cui|veneer|inlay|onlay|son ?mai|komet|horico|\btzf\b/)) return ['Mũi khoan', 'Mũi khoan kim cương', has(n, /endo|mo tuy|access/) ? 'Kim cương mở tủy' : 'Mũi kim cương'];
+    if (has(n, /mo tuy|endo|access|gates?[ -]?(glidden|drill)|largo|peeso|ong tuy/)) return ['Mũi khoan', 'Mũi mở tủy / nội nha', 'Mũi mở tủy / nội nha'];
+    if (has(n, /ipr|mai ke/)) return ['Mũi khoan', 'Mũi khoan kim cương', 'Mũi mài kẽ (IPR)'];
+    if (has(c, /kim cuong/)) return ['Mũi khoan', 'Mũi khoan kim cương', 'Mũi kim cương'];
+    if (has(c, /carbide|tungsten/)) return ['Mũi khoan', 'Mũi khoan Carbide', 'Mũi Carbide'];
+    if (has(c, /danh bong/)) return ['Mũi khoan', 'Mũi đánh bóng', 'Mũi đánh bóng'];
+    if (has(c, /phau thuat/)) return ['Mũi khoan', 'Mũi khoan phẫu thuật', 'Mũi khoan phẫu thuật'];
     return ['Mũi khoan', 'Mũi khoan khác', 'Mũi khoan khác'];
   }
   return null;
@@ -125,7 +132,7 @@ for (const x of snk) {
     raw.push({ src: 'sannhakhoa.vn', url: x.url, pid: x.id, name: x.name, brand: brandFix(x.brand, x.name, x.desc), country, cat: x.path, variant: v.v || '', unit: v.unit || '',
       pack: (x.specs || {})['Quy cách'] || '', sku: '', price: pr, old: od, promo: [od ? 'Giảm ' + Math.round(100 - pr / od * 100) + '%' : '', v.promo || '', v.bm || ''].filter(Boolean).join(' · '),
       stock: v.stock === 0 ? 'Hết hàng' : (x.stock === 'OutOfStock' ? 'Hết hàng' : 'Còn hàng'), vat: x.vat, faq: (x.faq || []).filter(f => /quy cách|đóng gói|size|loại|màu|hãng/i.test(f[0] + f[1])).map(f => f[1]).join(' | ').slice(0, 300),
-      desc: x.desc, img: x.img, at: x.at, cls: classify(na(x.name + ' ' + (v.v || '')), c, na(x.name)) });
+      desc: x.desc, img: x.img, at: x.at, cls: classify(na(x.name + ' ' + (v.v || '')), c, na(x.name), x.name + ' ' + (v.v || '')) });
   }
 }
 for (const x of p49) {
@@ -136,7 +143,7 @@ for (const x of p49) {
   for (const v of x.vars) { const pr = PRICE(v.price), od = v.old && pr && v.old > pr ? v.old : null;
     raw.push({ src: '49p.vn', url: x.url, pid: x.id, name: x.name, brand: brandFix(x.brand, x.name, desc), country, cat: [x.type, ...(x.cols || [])].filter(Boolean).join(' > '), variant: v.v || '', unit: '',
     pack, sku: v.sku || '', price: pr, old: od, promo: [od ? 'Giảm ' + Math.round(100 - pr / od * 100) + '%' : '', promoCol].filter(Boolean).join(' · '),
-    stock: v.ok ? 'Còn hàng' : 'Hết / đang nhập', vat: '', faq: '', desc, img: x.img, at: x.at, cls: classify(na(x.name + ' ' + ((v.v || '').length < 30 ? v.v : '')), c, na(x.name)) }); }
+    stock: v.ok ? 'Còn hàng' : 'Hết / đang nhập', vat: '', faq: '', desc, img: x.img, at: x.at, cls: classify(na(x.name + ' ' + ((v.v || '').length < 30 ? v.v : '')), c, na(x.name), x.name + ' ' + (v.v || '')) }); }
 }
 // Quy cách: bỏ phần màu / size khỏi chuỗi (vd. "Ống 3.5g / A1" ⇒ "Ống 3.5g"); khoá so sánh = các con số + đơn vị (4g, 2ml, 15 nhộng…)
 const SHADE = /\b(m[aà]u\s*)?(o?[abcd]\d(\.5|5)?|bl\d?|xl|xw|uo|wb|inc|trans\w*|t\b|enamel|dentin\w*|universal|opaque|bleach\w*|clear|white|gray|brown|yellow|orange)\b/gi;

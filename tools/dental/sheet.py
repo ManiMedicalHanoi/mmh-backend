@@ -5,8 +5,10 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 D = os.path.join(os.path.dirname(__file__), '../../research/dental/out')
 R = json.load(open(os.path.join(D, 'rows.json'))); RAW = json.load(open(os.path.join(D, 'raw.json')))
-GR = sys.argv[2].split(',') if len(sys.argv) > 2 else ['Composite', 'Keo dán (Bond)', 'Tẩy trắng']
-R = [r for r in R if r['g1'] in GR]; RAW = [r for r in RAW if r['cls'] and r['cls'][0] in GR]
+ALL = ['Composite', 'Keo dán (Bond)', 'Tẩy trắng', 'Trâm tay', 'Trâm máy', 'Trám bít ống tủy', 'Mũi khoan']
+GR = sys.argv[2].split(',') if len(sys.argv) > 2 else ALL
+ORD = {g: i for i, g in enumerate(ALL)}
+R = sorted([r for r in R if r['g1'] in GR], key=lambda r: (ORD.get(r['g1'], 9), r['g2'], r['brand'].lower(), r['name'], r['pack'])); RAW = [r for r in RAW if r['cls'] and r['cls'][0] in GR]
 NAVY, STEEL, LINE, CREAM = '2C4A5E', '5A84A6', 'BCD4E6', 'FBE9B7'
 F = 'Aptos'; th = Side(style='thin', color=LINE); B = Border(top=th, bottom=th, left=th, right=th)
 HF = Font(name=F, bold=True, color='FFFFFF', size=10); HFill = PatternFill('solid', fgColor=NAVY)
@@ -54,18 +56,18 @@ body(w2, out, money=(5, 6, 7))
 w3 = wb.create_sheet('Chi tiết theo nguồn')
 head(w3, ['Nguồn', 'Nhóm SP MMH', 'Nhóm con', 'Hãng', 'Tên sản phẩm (trên sàn)', 'Biến thể (màu / size)', 'Đơn vị / quy cách', 'SKU', 'Giá bán', 'Giá gốc', 'Khuyến mãi', 'Tình trạng', 'Link', 'Ngày cào'], [12, 13, 22, 13, 46, 26, 18, 16, 12, 12, 26, 11, 40, 11])
 body(w3, [[x['src'], x['cls'][0], x['cls'][1], x['brand'], x['name'], x['variant'], x['packN'], x['sku'], x['price'] or 'Liên hệ', x['old'] or '', x['promo'], x['stock'], x['url'], x['at']]
-          for x in sorted(RAW, key=lambda x: (x['cls'][0], x['cls'][1], x['brand'], x['name'], x['variant']))], money=(9, 10), link=(13,))
+          for x in sorted(RAW, key=lambda x: (ORD.get(x['cls'][0], 9), x['cls'][1], x['brand'], x['name'], x['variant']))], money=(9, 10), link=(13,))
 # 4. Cách đọc
 w4 = wb.create_sheet('Cách đọc')
 txt = [['BẢNG GIÁ BÁN LẺ SẢN PHẨM NHA KHOA — SÀN NHA KHOA (sannhakhoa.vn) · 49P (49p.vn)'], [''],
- ['Phạm vi', 'Bản này: ' + ' · '.join(GR) + '. Các nhóm nội nha (trâm tay, trâm máy, trám bít ống tủy) và mũi khoan bổ sung ở bản sau.'],
+ ['Phạm vi', ' · '.join(GR) + '. Đã cào toàn bộ sản phẩm của 2 sàn, chỉ giữ các dòng liên quan sản phẩm MMH.'],
  ['Nguồn', 'sannhakhoa.vn: mọi trang sản phẩm trong sitemap (giá từng màu / size đọc từ trang). 49p.vn: toàn bộ danh mục sản phẩm của cửa hàng (giá từng biến thể, mã SKU, giá gạch).'],
  ['Bảng giá', 'Mỗi dòng = 1 sản phẩm × 1 quy cách đóng gói. Cùng hãng + cùng dòng sản phẩm + cùng quy cách xuất hiện ở nhiều trang / 2 sàn ⇒ gộp 1 dòng; giá khác nhau ⇒ lấy GIÁ CAO NHẤT, cột bên cạnh ghi giá thấp nhất ghi nhận. Các màu (A1, A2…) cùng quy cách gom vào cột "Màu / size / biến thể".'],
  ['Liên hệ', 'Sàn để giá 1.001đ = chưa công bố giá (liên hệ) ⇒ ghi "Liên hệ".'],
  ['Khuyến mãi', 'Giảm x% = so với giá gạch của sàn; "Mua 2 giá còn…" / "Từ n: giá" = ưu đãi mua nhiều của sannhakhoa; tên chương trình (11.11, Big Sale…) = bộ sưu tập khuyến mãi của 49p.'],
  ['Giá', 'Giá niêm yết công khai trên web tại ngày cào, VNĐ (sannhakhoa ghi thêm VAT 5% riêng ở trang). Chưa gồm ưu đãi thành viên / mã giảm giá.'],
  ['Chi tiết theo nguồn', 'Từng biến thể trên từng trang, chưa gộp — dùng để đối chiếu.'],
- ['Nhóm sản phẩm', 'Composite: đặc (Universal / nano), lỏng (Flow), Bulk Fill, nhộng, gia cường sợi, phối màu / che màu, trám bít hố rãnh. Keo dán: Universal, tự xoi mòn (thế hệ 6, 7), xoi mòn toàn phần (thế hệ 4, 5), Etching, Primer / Silane. Tẩy trắng: tại phòng, tại nhà, chống ê buốt, che nướu, thiết bị & phụ kiện.']]
+ ['Nhóm sản phẩm', 'Composite: đặc (Universal / nano), lỏng (Flow), Bulk Fill, nhộng, gia cường sợi, phối màu / che màu, trám bít hố rãnh. Keo dán: Universal, tự xoi mòn (thế hệ 6, 7), xoi mòn toàn phần (thế hệ 4, 5), Etching, Primer / Silane. Tẩy trắng: tại phòng, tại nhà, chống ê buốt, che nướu, thiết bị & phụ kiện. Trâm tay: K-File, H-File, Reamer, trâm gai, trâm tìm ống tủy, trâm tay tạo hình. Trâm máy: NiTi quay liên tục, chuyển động qua lại, tạo đường trượt, mở miệng ống tủy, điều trị lại. Trám bít ống tủy: côn gutta, côn giấy, xi măng trám bít, MTA / bioceramic, canxi hydroxit, dụng cụ trám bít (lentulo, lèn), bơm rửa & bôi trơn. Mũi khoan: kim cương, Carbide, thép không gỉ, phẫu thuật, mở tủy / nội nha, đánh bóng.']]
 for i, r in enumerate(txt, 1):
     for j, v in enumerate(r, 1):
         x = w4.cell(row=i, column=j, value=v); x.font = Font(name=F, size=11 if i > 1 else 14, bold=(j == 1), color=NAVY if j == 1 else '000000'); x.alignment = Alignment(wrap_text=True, vertical='top')
