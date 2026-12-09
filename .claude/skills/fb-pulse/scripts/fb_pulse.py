@@ -511,7 +511,7 @@ def cmd_rules(a):
     print(len(out), 'bài ⇒', fp, '·', sum(1 for x in out if x['tp']), 'bài có chủ đề')
 
 
-JUNK = re.compile(r'facebook\.com/(messages|v\d+(\.\d+)?|\d+_\d+|CongThongTin|Chidoan|ivf\.|vthealthcare|AcademyEyeSmart|sharer|watch)', re.I)
+JUNK = re.compile(r'&quot;|\\$|facebook\.com/(policy\.php|public$|messages|v\d+(\.\d+)?|\d+_\d+|CongThongTin|Chidoan|ivf\.|vthealthcare|AcademyEyeSmart|sharer|watch)', re.I)
 
 
 def cmd_pages_build(a):
@@ -523,6 +523,12 @@ def cmd_pages_build(a):
     except FileNotFoundError:
         X = []
     FL = {'mat': 'Nhãn khoa', 'nha': 'Nha khoa'}
+    BPICK = {}   # tools/fb/brands.json ▸ pick: trang chọn tay cho hãng / sàn
+    try:
+        for x in json.load(open(os.path.join(ROOT, 'tools', 'fb', 'brands.json'), encoding='utf-8'))['list']:
+            BPICK.update(x.get('pick') or {})
+    except (FileNotFoundError, OSError):
+        pass
     by = {}
     def pri(h):
         c = h['cat']
@@ -533,9 +539,11 @@ def cmd_pages_build(a):
         fbs = [f for f in h['fb'] if not JUNK.search(f['url']) and not ('/groups/' in f['url'] and h['cat'] != 'hoi')
                and not ((f.get('og') or {}).get('st', 200) >= 400)]
         for f in fbs: f['url'] = f['url'].rstrip('.')
+        pk = (BPICK.get(h['id']) if h['id'] in BPICK else None)
+        if pk is not None: fbs = [f for f in fbs if f['url'] in pk]
         web = [f for f in fbs if f['via'].startswith('website')]
         if any(not re.search(r'/\d+$', f['url']) for f in web): web = [f for f in web if not re.search(r'/\d+$', f['url'])]
-        use = (web or fbs)[:2 if web else 1]
+        use = (web or fbs)[:2 if web else (2 if pk else 1)]
         for f in use:
             k = f['url'].lower()
             ok = f['via'].startswith('website')
