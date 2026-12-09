@@ -1,0 +1,31 @@
+{
+ "brand": "Schuetz Dental",
+ "doms": [
+  "schuetz-dental.de"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "caposlowflow",
+   "name": "Composite lỏng CAPO SLOW FLOW Schuetz Dental",
+   "kw": [
+    "capo",
+    "slow",
+    "flow"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "bleachnsmileautomix",
+   "name": "Tẩy trắng tại phòng Bleach'n Smile Automix",
+   "kw": [
+    "bleachn",
+    "smile",
+    "automix"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

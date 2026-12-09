@@ -1,0 +1,51 @@
+{
+ "brand": "Philips Zoom",
+ "doms": [
+  "philips.com",
+  "usa.philips.com",
+  "documents.philips.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "nitewhite22%",
+   "name": "Gel tẩy trắng răng NiteWhite 22% Philips Zoom, không gây ê buốt",
+   "kw": [
+    "nitewhite"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "zoomnitewhite",
+   "name": "Tẩy trắng tại nhà Zoom NiteWhite - Phillips",
+   "kw": [],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "whitespeedsled",
+   "name": "Tẩy trắng răng Philips Zoom Whitespeeds: công nghệ LED",
+   "kw": [
+    "whitespeeds",
+    "led"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "dentaytrangzoomphilips",
+   "name": "Đèn tẩy trắng ZOOM PHILIPS",
+   "kw": [],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "zoomwhitespeed",
+   "name": "Đèn tẩy trắng Zoom Whitespeed - Philips",
+   "kw": [],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "brand": "Zhermack",
+ "doms": [
+  "zhermack.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "zmack",
+   "name": "Composite Zmack - Zmack composite system",
+   "kw": [
+    "zmack",
+    "system"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "elite",
+   "name": "Keo dán cho Elite - Primer for elite soft, super soft, hard",
+   "kw": [
+    "elite",
+    "primer",
+    "for",
+    "soft",
+    "super"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

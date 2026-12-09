@@ -1,0 +1,49 @@
+{
+ "brand": "ITENA",
+ "doms": [
+  "itena-clinical.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "reflectysflow",
+   "name": "REFLECTYS FLOW - Composite lỏng ITENA",
+   "kw": [
+    "reflectys",
+    "flow"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "reflectys",
+   "name": "REFLECTYS - Composite đặc dạng nhộng ITENA",
+   "kw": [
+    "reflectys"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "preventseal",
+   "name": "PREVENT SEAL - Sealant trám bít hố rãnh ITENA",
+   "kw": [
+    "prevent",
+    "seal",
+    "sealant"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "iperbondultra",
+   "name": "IPERBOND ULTRA - keo dán thế hệ mới ITENA",
+   "kw": [
+    "iperbond",
+    "ultra"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

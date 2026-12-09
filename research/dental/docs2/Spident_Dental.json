@@ -1,0 +1,45 @@
+{
+ "brand": "Spident Dental",
+ "doms": [
+  "spident.com",
+  "spident.co.kr"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "escom",
+   "name": "Composite đặc Escom 250 - Spident",
+   "kw": [
+    "escom"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "escom100",
+   "name": "Composite đặc EScom100 Spident",
+   "kw": [],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "esflow",
+   "name": "Composite lỏng EsFlow - Spident",
+   "kw": [
+    "esflow"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "esflowxanh",
+   "name": "Composite lỏng EsFlow Màu Xanh - Spident",
+   "kw": [
+    "esflow",
+    "xanh"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

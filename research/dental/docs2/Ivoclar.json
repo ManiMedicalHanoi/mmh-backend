@@ -1,0 +1,464 @@
+{
+ "brand": "Ivoclar",
+ "doms": [
+  "ivoclar.com",
+  "ivoclarvivadent.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "tetricnflowbulkfill",
+   "name": "Composite lỏng Tetric N-Flow Bulk Fill - màu IVA, IVB, IVW",
+   "kw": [
+    "tetric",
+    "flow",
+    "bulk",
+    "fill",
+    "iva"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricncerambulkfill",
+   "name": "Composite Tetric N-Ceram Bulk Fill - trám 4mm, Polymer hóa nhanh",
+   "kw": [
+    "tetric",
+    "ceram",
+    "bulk",
+    "fill",
+    "4mm"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "teeconom",
+   "name": "Bộ composite trám răng Te-econom Plus Intro Pack - Ivoclar Vivadent",
+   "kw": [
+    "te",
+    "econom",
+    "plus",
+    "pack",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "empressdirect",
+   "name": "Bộ Kit composite trám thẩm mỹ - Empress Direct Basic Kit Ivoclar Vivadent",
+   "kw": [
+    "empress",
+    "direct",
+    "basic",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "teeconominto",
+   "name": "Bộ kit trám răng - Te-Econom Plus Into Kit Ivoclar Vivadent",
+   "kw": [
+    "te",
+    "econom",
+    "plus",
+    "into",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnceram",
+   "name": "Composite đặc Tetric N-Ceram 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "ceram",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnpowerfill",
+   "name": "Composite đặc trám nguyên khối Tetric N-PowerFill 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "powerfill",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "ipsempressdirectcolor",
+   "name": "Composite IPS Empress Direct Color - phục hồi màu răng chính xác",
+   "kw": [
+    "ips",
+    "empress",
+    "direct",
+    "color"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "optrasculpt",
+   "name": "Optrasculpt Starter kit - bộ điêu khắc composite Ivoclar Vivadent",
+   "kw": [
+    "optrasculpt",
+    "starter",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "teeconomflow",
+   "name": "Composite lỏng Te-econom Flow - Ivoclar Vivadent",
+   "kw": [
+    "te",
+    "econom",
+    "flow",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnflow",
+   "name": "Composite lỏng Tetric N-Flow 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "flow",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnpowerflow",
+   "name": "Composite lỏng trám nguyên khối Tetric N-PowerFlow 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "powerflow",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "empressdirecteffect",
+   "name": "Ống composite thẩm mỹ dạng lỏng - Empress Direct Effect Ivoclar Vivadent",
+   "kw": [
+    "empress",
+    "direct",
+    "effect",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricn",
+   "name": "Composite lỏng Tetric N Ivoclar (nhộng)- độ bền cao",
+   "kw": [
+    "tetric",
+    "cao"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "heliosealf",
+   "name": "Keo trám dạng nhộng -Helioseal F Plus Ivoclar Vivadent",
+   "kw": [
+    "helioseal",
+    "plus",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "cavifilinjector",
+   "name": "Súng bắn nhộng composite dùng được nhộng tất cả các hãng CAVIFIL INJECTOR Ivoclar Vivadent",
+   "kw": [
+    "cavifil",
+    "injector",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "cheempressdirectopaque",
+   "name": "Composite che màu cùi Empress Direct Opaque Ivoclar Vivadent",
+   "kw": [
+    "che",
+    "empress",
+    "direct",
+    "opaque",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "chemenempressdirectcolor",
+   "name": "Composite che màu và tái tạo màu men trên miếng trám composite hoặc phục hình sứ Empress Direct Color - Ivoclar Vivadent",
+   "kw": [
+    "che",
+    "men",
+    "empress",
+    "direct",
+    "color"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "sealantheliosealf",
+   "name": "Sealant Helioseal F Plus Ivoclar - trám bít hố rãnh hiệu quả",
+   "kw": [
+    "sealant",
+    "helioseal",
+    "plus"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "helioseal",
+   "name": "Trám bít hố rãnh Helioseal Ivoclar Vivadent",
+   "kw": [
+    "helioseal",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "syntacadhesive",
+   "name": "Keo dán - Syntac Adhesive Ivoclar Vivadent",
+   "kw": [
+    "syntac",
+    "adhesive",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "syntacprimer",
+   "name": "Keo dán - Syntac Primer Ivoclar Vivadent",
+   "kw": [
+    "syntac",
+    "primer",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "heliobond",
+   "name": "Keo dán Heliobond - Ivoclar Vivadent",
+   "kw": [
+    "heliobond",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnbonduniversal",
+   "name": "Keo dán Tetric N-bond Universal - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "universal",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnbonduniversalveneervivapen",
+   "name": "Keo dán Tetric N-Bond Universal cho veneer với VivaPen",
+   "kw": [
+    "tetric",
+    "universal",
+    "veneer",
+    "vivapen"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnbonduniversalvivapen",
+   "name": "Keo dán Tetric N-bond Universal dạng bút Vivapen - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "universal",
+    "vivapen",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "excitenbond",
+   "name": "Keo dán 2 bước thế hệ mới Excite N-bond",
+   "kw": [
+    "excite"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "tetricnbond",
+   "name": "Keo dán công nghệ nano Tetric N-bond - Ivoclar Vivadent",
+   "kw": [
+    "nano",
+    "tetric",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etchingemailblue",
+   "name": "Etching Email Blue Ivoclar Vivadent",
+   "kw": [
+    "etching",
+    "email",
+    "blue",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etching37%",
+   "name": "Etching Gel 37% Ivoclar Vivadent - chuẩn bị bề mặt răng",
+   "kw": [
+    "etching",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etchingnetch",
+   "name": "Etching N-Etch 2g Ivoclar Vivadent - Gel 37% Phosphoric Acid",
+   "kw": [
+    "etching",
+    "etch",
+    "vivadent",
+    "phosphoric",
+    "acid"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etching37%ecoetch",
+   "name": "Etching răng dạng gel 37% Eco etch - Ivoclar Vivadent.",
+   "kw": [
+    "etching",
+    "eco",
+    "etch",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etchingnetching",
+   "name": "Etching răng N-etching - Ivoclar Vivadent",
+   "kw": [
+    "etching",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "monobondn",
+   "name": "Monobond N - Ivoclar Vivadent",
+   "kw": [
+    "monobond",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "monobondnetchprimer",
+   "name": "Monobond N Etch & Primer Ivoclar Vivadent",
+   "kw": [
+    "monobond",
+    "etch",
+    "primer",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "multilinkprimerab",
+   "name": "Vật liệu hỗ trợ dán - Multilink Primer A/B Ivoclar Vivadent",
+   "kw": [
+    "multilink",
+    "primer",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "systempdesensitizer",
+   "name": "Chống ê buốt - Systemp Desensitizer Ivoclar Vivadent",
+   "kw": [
+    "systemp",
+    "desensitizer",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "teliocsdesesitizer",
+   "name": "Chống ê buốt - Telio.Cs Desesitizer Ivoclar Vivadent",
+   "kw": [
+    "teliocs",
+    "desesitizer",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "systemp",
+   "name": "Vật liệu chống nhạy cảm ngà răng Systemp",
+   "kw": [
+    "systemp"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "vivasens",
+   "name": "Vivasens - vật liệu chống ê sau tẩy trắng, cao vôi, điều trị răng nhạy cảm Ivoclar Vivadent",
+   "kw": [
+    "vivasens",
+    "sau",
+    "cao",
+    "vivadent"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}
