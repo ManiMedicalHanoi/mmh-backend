@@ -1,7 +1,7 @@
 {
- "at": "2026-12-08T23:53:21.050Z",
- "n": 157,
- "found": 78,
+ "at": "2026-12-09T00:11:23.931Z",
+ "n": 222,
+ "found": 136,
  "list": [
   {
    "id": "Ow842605269",
@@ -3662,6 +3662,2105 @@
    "web": [],
    "country": "Việt Nam",
    "fb": []
+  },
+  {
+   "id": "B_VERICOM",
+   "n": "Vericom",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Hàn Quốc",
+   "web": [
+    "https://www.vericom.co.kr"
+   ],
+   "why": "Composite 97 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vericom-927904527415422",
+     "via": "website www.vericom.co.kr",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvericom-927904527415422%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_VIGODENT",
+   "n": "Vigodent",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Brazil",
+   "web": [
+    "https://www.vigodent.com.br"
+   ],
+   "why": "Composite 97 · bond 17 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vigodent",
+     "via": "website www.vigodent.com.br",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "C.O. VigoDent | Arequipa ",
+      "fol": "310 ",
+      "likes": "",
+      "final": "https://www.facebook.com/Vigodent/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_PREVEST",
+   "n": "Prevest DenPro",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.prevestdenpro.com"
+   ],
+   "why": "Composite 91 · tẩy trắng 6 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/prevestdenpro",
+     "via": "website www.prevestdenpro.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "Prevest DenPro Limited | Jammu City ",
+      "fol": "10.144 ",
+      "likes": "",
+      "final": "https://www.facebook.com/prevestdenpro/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_IVOCLAR",
+   "n": "Ivoclar",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Liechtenstein",
+   "web": [
+    "https://www.ivoclar.com"
+   ],
+   "vn": "Ivoclar Việt Nam",
+   "why": "Composite 82 · bond 29 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/policy.php",
+     "via": "website www.ivoclar.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "Chính sách quyền riêng tư của Meta - Cách Meta thu thập và sử dụng dữ liệu người dùng",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Ivoclar.NA",
+     "via": "website www.ivoclar.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "Ivoclar (US - English)",
+      "fol": "290.543 ",
+      "likes": "",
+      "final": "https://www.facebook.com/ivoclar.NA/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_IVOCLAR_VN",
+   "n": "Ivoclar Việt Nam",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "Ivoclar Việt Nam",
+   "why": "Composite 82 · bond 29 dòng KQTT",
+   "q": "Ivoclar Việt Nam",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/ivoclar.vn",
+     "via": "tìm web",
+     "title": "Ivoclar - Facebook",
+     "og": {
+      "st": 200,
+      "title": "Ivoclar",
+      "fol": "290.543 ",
+      "likes": "",
+      "final": "https://www.facebook.com/ivoclar.vn/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/ivoclarVietnam",
+     "via": "tìm web",
+     "title": "Ivoclar VIỆT NAM - Facebook",
+     "og": {
+      "st": 200,
+      "title": "Ivoclar VIỆT NAM",
+      "fol": "13 ",
+      "likes": "",
+      "final": "https://www.facebook.com/ivoclarVietnam/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/ivoclarvivadentvietnam",
+     "via": "tìm web",
+     "title": "Ivoclar - Việt Nam Community - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fivoclarvivadentvietnam"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_GC",
+   "n": "GC Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Nhật Bản",
+   "web": [
+    "https://www.gc.dental/asia"
+   ],
+   "vn": "GC Việt Nam nha khoa",
+   "why": "Composite 62 · bond 10 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/gcdentalcenter",
+     "via": "tìm web",
+     "title": "GC Dental Center | Manila - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgcdentalcenter%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/gc.dental",
+     "via": "tìm web",
+     "title": "Gc Dental - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgc.dental%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/GCdentalArg",
+     "via": "tìm web",
+     "title": "GC Dental - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FGCdentalArg%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_GC_VN",
+   "n": "GC Dental Việt Nam",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "GC Việt Nam nha khoa",
+   "why": "Composite 62 · bond 10 dòng KQTT",
+   "q": "GC Việt Nam nha khoa",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/gcVietnamDental",
+     "via": "tìm web",
+     "title": "GC Vietnam | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FgcVietnamDental%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_3M",
+   "n": "Solventum (3M Oral Care)",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.solventum.com"
+   ],
+   "vn": "3M nha khoa Việt Nam Filtek",
+   "why": "Composite 52 · bond 39 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/solventumhealth",
+     "via": "website www.solventum.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsolventumhealth%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/solventumhealth&quot;%7D%7D",
+     "via": "website www.solventum.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsolventumhealth%26quot%3B%257D%257D"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_3M_VN",
+   "n": "Solventum (3M Oral Care) Việt Nam",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "3M nha khoa Việt Nam Filtek",
+   "why": "Composite 52 · bond 39 dòng KQTT",
+   "q": "3M nha khoa Việt Nam Filtek",
+   "p": "",
+   "fb": []
+  },
+  {
+   "id": "B_METABIOMED",
+   "n": "Meta Biomed",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Hàn Quốc",
+   "web": [
+    "https://www.meta-biomed.com"
+   ],
+   "why": "Composite 33 dòng KQTT · trâm NiTi Aurum Blue (nhập khẩu 1,2%)",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Metabiomed.Endodontics",
+     "via": "website www.meta-biomed.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FMetabiomed.Endodontics%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_SPIDENT",
+   "n": "Spident",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Hàn Quốc",
+   "web": [
+    "https://www.spident.com"
+   ],
+   "why": "Composite 21 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/spidentcoltd",
+     "via": "tìm web",
+     "title": "Spident CO.,LTD | Incheon - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fspidentcoltd%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Spidentusainc",
+     "via": "tìm web",
+     "title": "Spident USA, Inc. | Little Ferry NJ - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FSpidentusainc%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Spident.Cambodia",
+     "via": "tìm web",
+     "title": "Spident-Cambodia | Phnom Penh - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FSpident.Cambodia%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_KERR",
+   "n": "Kerr Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.kerrdental.com"
+   ],
+   "why": "Composite 20 · bond 8 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/KerrDentalNA",
+     "via": "website www.kerrdental.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FKerrDentalNA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_SDI",
+   "n": "SDI Limited",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Úc",
+   "web": [
+    "https://www.sdi.com.au"
+   ],
+   "why": "Composite 17 · tẩy trắng 16 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/SDIAustralia",
+     "via": "tìm web",
+     "title": "SDI Australia - SDI Limited is a world leader in the... | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FSDIAustralia%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/sdivn.sdivn",
+     "via": "tìm web",
+     "title": "SDI Investment Company Limited | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsdivn.sdivn%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/ScottishDental",
+     "via": "tìm web",
+     "title": "Scottish Dental - Introducing SDI Limited, one of our... | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FScottishDental%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_COLTENE",
+   "n": "Coltene",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.coltene.com"
+   ],
+   "why": "Bond 9 dòng KQTT · trâm NiTi HyFlex",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/coltene.whaledent.14",
+     "via": "tìm web",
+     "title": "COLTENE.US | Cuyahoga Falls OH - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fcoltene.whaledent.14%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/coltene.group",
+     "via": "tìm web",
+     "title": "COLTENE - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fcoltene.group%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ULTRADENT",
+   "n": "Ultradent",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.ultradent.com"
+   ],
+   "vn": "Ultradent Việt Nam Opalescence",
+   "why": "Tẩy trắng 35 · bond 4 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/ultradent",
+     "via": "website www.ultradent.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fultradent%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ULTRADENT_VN",
+   "n": "Ultradent Việt Nam",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "Ultradent Việt Nam Opalescence",
+   "why": "Tẩy trắng 35 · bond 4 dòng KQTT",
+   "q": "Ultradent Việt Nam Opalescence",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/ultradentvietnam",
+     "via": "tìm web",
+     "title": "Tẩy trắng tại nhà dễ dàng hơn với... - Ultradent Vietnam | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fultradentvietnam%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_DENTSPLY",
+   "n": "Dentsply Sirona",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.dentsplysirona.com"
+   ],
+   "vn": "Dentsply Sirona Việt Nam",
+   "why": "Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/dentsplysirona",
+     "via": "website www.dentsplysirona.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fdentsplysirona%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_DENTSPLY_VN",
+   "n": "Dentsply Sirona Việt Nam",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "Dentsply Sirona Việt Nam",
+   "why": "Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu",
+   "q": "Dentsply Sirona Việt Nam",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/408202862690001",
+     "via": "tìm web",
+     "title": "Dentsply Sirona - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F408202862690001%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/dentsplysirona.asia",
+     "via": "tìm web",
+     "title": "Dentsply Sirona - Công ty TNHH Dentsply Sirona Việt Nam... | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fdentsplysirona.asia%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_UDG",
+   "n": "United Dental Group (UDG)",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Trung Quốc",
+   "web": [
+    "https://www.udg-dental.com"
+   ],
+   "why": "Trâm tay 75 · trâm máy 13 · trâm bít 13 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/uniteddental",
+     "via": "tìm web",
+     "title": "United Dental Group - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Funiteddental%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/udg.uniteddentalgroup",
+     "via": "tìm web",
+     "title": "United Dental Group | Los Angeles CA - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fudg.uniteddentalgroup%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/udg46street",
+     "via": "tìm web",
+     "title": "United Dental Group Manhattan | New York NY - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fudg46street%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_FKG",
+   "n": "FKG Dentaire",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.fkg.ch"
+   ],
+   "why": "Trâm tay 29 · trâm máy 9 dòng KQTT; Race Evo, R-Motion nhập khẩu",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/FKGDentaire",
+     "via": "website www.fkg.ch",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FFKGDentaire%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_VDW",
+   "n": "VDW Endodontics",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.vdw-dental.com"
+   ],
+   "why": "Reciproc / Reciproc Blue: nhập khẩu trâm NiTi ~1,9%",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vdwdental",
+     "via": "website www.vdw-dental.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvdwdental%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_MICROMEGA",
+   "n": "Micro-Mega",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Pháp",
+   "web": [
+    "https://micro-mega.com"
+   ],
+   "why": "One Curve: nhập khẩu trâm NiTi ~0,9%",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/micromegasa",
+     "via": "website micro-mega.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fmicromegasa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_NEOLIX",
+   "n": "Neolix",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Pháp",
+   "web": [
+    "https://www.neolix.eu"
+   ],
+   "why": "Neoniti: nhập khẩu trâm NiTi ~3,2%",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/NeolixEndo",
+     "via": "website www.neolix.eu",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FNeolixEndo%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/NeolixOfficial",
+     "via": "website www.neolix.eu",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FNeolixOfficial"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ROGIN",
+   "n": "Rogin Medical",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Trung Quốc",
+   "web": [],
+   "q": "ROGIN Super Flexi Files trâm",
+   "why": "Super Flexi Files: nhập khẩu trâm NiTi ~14% (lớn nhất)",
+   "p": "",
+   "fb": []
+  },
+  {
+   "id": "B_INCI",
+   "n": "Inci Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thổ Nhĩ Kỳ",
+   "web": [
+    "https://www.incidental.com.tr"
+   ],
+   "why": "Endoart: nhập khẩu trâm NiTi ~5,2%",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/incidental.turkiye",
+     "via": "website www.incidental.com.tr",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fincidental.turkiye%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_FEIHUAN",
+   "n": "Shenzhen Feihuan",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Trung Quốc",
+   "web": [],
+   "q": "Feihuan dental files",
+   "why": "Trâm tay 40 · trâm máy 5 dòng KQTT",
+   "p": "",
+   "fb": []
+  },
+  {
+   "id": "B_NTI",
+   "n": "NTI-Kahla",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.nti.de"
+   ],
+   "why": "Mũi khoan 86 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nti.kahla.gmbh",
+     "via": "website www.nti.de",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnti.kahla.gmbh%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_SSWHITE",
+   "n": "SS White Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.sswhiteburs.com"
+   ],
+   "why": "Mũi khoan 45 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/SSWhite1844",
+     "via": "tìm web",
+     "title": "SS White | Lakewood NJ - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FSSWhite1844%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/sswhitedental",
+     "via": "tìm web",
+     "title": "SS White Dental Pvt Ltd | New Delhi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsswhitedental%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/classicstatenisland",
+     "via": "tìm web",
+     "title": "The old S.S. White Dental... - Classic Staten Island | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fclassicstatenisland%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_KOMET",
+   "n": "Komet Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.kometdental.com"
+   ],
+   "why": "Mũi khoan 10 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/kometdentalglobal",
+     "via": "website www.kometdental.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkometdentalglobal%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_HORICO",
+   "n": "Hopf, Ringleb & Co (HORICO)",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.horico.de"
+   ],
+   "why": "Mũi khoan 19 dòng KQTT",
+   "p": "",
+   "fb": []
+  },
+  {
+   "id": "B_EDENTA",
+   "n": "Edenta",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.edenta.ch"
+   ],
+   "why": "Mũi khoan 12 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/edenta.clinicadental",
+     "via": "tìm web",
+     "title": "Edenta Clinica Dental - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fedenta.clinicadental%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/public",
+     "via": "tìm web",
+     "title": "Edenta Profiles - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fpublic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_DFS",
+   "n": "DFS-Diamon",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.dfs-diamon.com"
+   ],
+   "why": "Mũi khoan 23 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/DFS-Diamon-691345747626187",
+     "via": "tìm web",
+     "title": "DFS-Diamon - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/pages/DFS-Diamon/691345747626187/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/DFS-DIAMON-536554769791301",
+     "via": "tìm web",
+     "title": "DFS-DIAMON - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/pages/DFS-DIAMON/536554769791301/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/dfs.diamond.9",
+     "via": "tìm web",
+     "title": "Dfs Diamond - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fdfs.diamond.9%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_SURGISTAR",
+   "n": "Surgistar",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.surgistar.com"
+   ],
+   "why": "Dao nhãn khoa 132 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Surgistar-inc-109665538503691",
+     "via": "tìm web",
+     "title": "Surgistar inc - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/pages/Surgistar%20inc/109665538503691/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/Surgistar-Instruments-100066514786657",
+     "via": "tìm web",
+     "title": "Surgistar Instruments | Sialkot - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FSurgistar-Instruments-100066514786657%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_OASIS",
+   "n": "Oasis Medical",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.oasismedical.com"
+   ],
+   "why": "Dao nhãn khoa 75 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/OASISMedicalInc",
+     "via": "tìm web",
+     "title": "OASIS Medical - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FOASISMedicalInc%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/oasiscr",
+     "via": "tìm web",
+     "title": "Oasis Medical | Santa Ana - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Foasiscr%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/Oasis-Medical-Solutions-61567779386482",
+     "via": "tìm web",
+     "title": "Oasis Medical Solutions - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FOasis-Medical-Solutions-61567779386482%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_KAI",
+   "n": "Kai Medical",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Nhật Bản",
+   "web": [
+    "https://www.kai-group.com/global/products/medical/"
+   ],
+   "why": "Dao nhãn khoa 62 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/kaimedicals",
+     "via": "tìm web",
+     "title": "Kai Medical Ltd | Lagos - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkaimedicals%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/kaimedicallab",
+     "via": "tìm web",
+     "title": "Kai Medical Laboratory | Dallas TX - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkaimedicallab%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/kaimedicalaesthetic",
+     "via": "tìm web",
+     "title": "Kai Medical Clinic | Singapore Singapore - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fkaimedicalaesthetic%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ISCON",
+   "n": "Iscon Surgicals",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.isconsurgicals.com"
+   ],
+   "why": "Dao nhãn khoa 62 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/iscon.surgicals",
+     "via": "tìm web",
+     "title": "Iscon Surgicals (@iscon.surgicals) • Facebook, Connect with friends",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fiscon.surgicals%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/isconsurgicalsltd",
+     "via": "tìm web",
+     "title": "Iscon Surgicals Ltd. - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fisconsurgicalsltd%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/Iscon-Surgicals-61553204888351",
+     "via": "tìm web",
+     "title": "Iscon Surgicals - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FIscon-Surgicals-61553204888351%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_AUROLAB",
+   "n": "Aurolab",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.aurolab.com"
+   ],
+   "why": "Dao 54 · chỉ 44 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/AurolabIND",
+     "via": "tìm web",
+     "title": "Aurolab | Madurai - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAurolabIND%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Aurolab",
+     "via": "tìm web",
+     "title": "Auro Lab - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAurolab%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_RUMEX",
+   "n": "Rumex International",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.rumex.com"
+   ],
+   "why": "Dao 52 · kìm 10 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/rumex.net",
+     "via": "website www.rumex.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Frumex.net"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_FEATHER",
+   "n": "Feather Safety Razor",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Nhật Bản",
+   "web": [
+    "https://www.feather.co.jp/en/"
+   ],
+   "why": "Dao nhãn khoa 50 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/safetyrazors",
+     "via": "tìm web",
+     "title": "Safety Razor - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsafetyrazors%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_OPHTECH",
+   "n": "Ophtechnics",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.ophtechnics.com"
+   ],
+   "why": "Dao nhãn khoa 41 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/ophtechnics",
+     "via": "website www.ophtechnics.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fophtechnics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_BVI",
+   "n": "BVI Medical (Beaver-Visitec)",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://bvimedical.com"
+   ],
+   "why": "Dao nhãn khoa (Beaver) — đối thủ toàn cầu",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/BVI-Medical-Beaver-Visitec-International-Sales-Ltd-104066797708412",
+     "via": "tìm web",
+     "title": "BVI Medical / Beaver-Visitec International Sales Ltd. - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/pages/BVI-Medical-Beaver-Visitec-International-Sales-Ltd-104066797708412/104066797708412/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ALCON",
+   "n": "Alcon",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.alcon.com"
+   ],
+   "vn": "Alcon Việt Nam",
+   "why": "Trocar 5 · kìm 4 dòng KQTT; dao ClearCut",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/AlconEyeCare",
+     "via": "website www.alcon.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAlconEyeCare%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ALCON_VN",
+   "n": "Alcon Việt Nam",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "Alcon Việt Nam",
+   "why": "Trocar 5 · kìm 4 dòng KQTT; dao ClearCut",
+   "q": "Alcon Việt Nam",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Alconextvietnam",
+     "via": "tìm web",
+     "title": "Alconext Viet Nam | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAlconextvietnam%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/AlconEyeCare",
+     "via": "tìm web",
+     "title": "Alcon - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FAlconEyeCare%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/SeeBrilliantly",
+     "via": "tìm web",
+     "title": "See Brilliantly - CLAREON - THỦY TINH THỂ NHÂN TẠO ALCON... | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FSeeBrilliantly%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_FCI",
+   "n": "FCI Ophthalmics",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Pháp",
+   "web": [
+    "https://www.fciworldwide.com"
+   ],
+   "why": "Kìm 11 · trocar 3 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/FCIOphthalmics",
+     "via": "tìm web",
+     "title": "Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FFCIOphthalmics"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/p/FCI-Ophthalmics-61556713198488",
+     "via": "tìm web",
+     "title": "FCI Ophthalmics - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fp%2FFCI-Ophthalmics-61556713198488%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_GEUDER",
+   "n": "Geuder",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.geuder.de"
+   ],
+   "why": "Kìm vi phẫu 6 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/policy.php",
+     "via": "website www.geuder.de",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "Chính sách quyền riêng tư của Meta - Cách Meta thu thập và sử dụng dữ liệu người dùng",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/profile.php?id=61583927944227",
+     "via": "website www.geuder.de",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "Geuder AG",
+      "fol": "21 ",
+      "likes": "",
+      "final": "https://www.facebook.com/people/Geuder-AG/61583927944227/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/profile.php?id=61583927944227\\",
+     "via": "website www.geuder.de",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_VORTEX",
+   "n": "Vortex Surgical",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.vortexsurgical.com"
+   ],
+   "why": "Kìm vi phẫu 7 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vortexsurgical",
+     "via": "website www.vortexsurgical.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvortexsurgical%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_DORC",
+   "n": "D.O.R.C.",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Hà Lan",
+   "web": [
+    "https://dorcglobal.com"
+   ],
+   "why": "Trocar / kìm dịch kính võng mạc (KQTT)",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/zeissmedicaltechnologyglobal",
+     "via": "website dorcglobal.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fzeissmedicaltechnologyglobal%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_CPT",
+   "n": "Chỉ phẫu thuật CPT",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [
+    "https://cpt.com.vn"
+   ],
+   "q": "Chỉ phẫu thuật CPT",
+   "why": "Chỉ nhãn khoa 263 dòng KQTT (lớn nhất)",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/cptmedical",
+     "via": "tìm web",
+     "title": "Công Ty TNHH Chỉ Phẫu Thuật CPT | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fcptmedical%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_SMI",
+   "n": "SMI AG (Surgical Materials International)",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Bỉ",
+   "web": [
+    "https://www.smi-ag.de"
+   ],
+   "why": "Chỉ nhãn khoa 129 dòng KQTT",
+   "p": "",
+   "fb": []
+  },
+  {
+   "id": "B_USM",
+   "n": "USM Healthcare",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [
+    "https://usmhealthcare.com.vn"
+   ],
+   "q": "USM Healthcare chỉ phẫu thuật",
+   "why": "Chỉ nhãn khoa 99 · nha khoa 12 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/usmhealthcare",
+     "via": "tìm web",
+     "title": "USM Healthcare - CHỈ PHẪU THUẬT TỰ TIÊU TỔNG HỢP ARES ... | Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fusmhealthcare%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ORION",
+   "n": "Orion Sutures",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.orionsutures.com"
+   ],
+   "why": "Chỉ nhãn khoa 63 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/OrionSuturesIndia",
+     "via": "website www.orionsutures.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FOrionSuturesIndia%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ETHICON",
+   "n": "Ethicon (Johnson & Johnson MedTech)",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.jnjmedtech.com"
+   ],
+   "vn": "Johnson & Johnson MedTech Việt Nam",
+   "why": "Chỉ nhãn khoa 62 · nha khoa 55 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Ethicon-Johnson-Johnson-154612871250587",
+     "via": "tìm web",
+     "title": "Ethicon Johnson & Johnson - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/pages/Ethicon%20Johnson%20&%20Johnson/154612871250587/"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/Ethicon-Johnson-Johnson/154612871250587",
+     "via": "tìm web",
+     "title": "Ethicon Johnson & Johnson | Facebook",
+     "og": {
+      "st": 404,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/Ethicon-Johnson-Johnson/154612871250587"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_ETHICON_VN",
+   "n": "Ethicon (Johnson & Johnson MedTech) Việt Nam",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "Johnson & Johnson MedTech Việt Nam",
+   "why": "Chỉ nhãn khoa 62 · nha khoa 55 dòng KQTT",
+   "q": "Johnson & Johnson MedTech Việt Nam",
+   "p": "",
+   "fb": []
+  },
+  {
+   "id": "B_BBRAUN",
+   "n": "B. Braun",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.bbraun.com"
+   ],
+   "vn": "B. Braun Việt Nam",
+   "why": "Chỉ nhãn khoa 36 dòng KQTT",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bbrauninternational",
+     "via": "website www.bbraun.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbbrauninternational%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_BBRAUN_VN",
+   "n": "B. Braun Việt Nam",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [],
+   "vn": "B. Braun Việt Nam",
+   "why": "Chỉ nhãn khoa 36 dòng KQTT",
+   "q": "B. Braun Việt Nam",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/bbraunvn",
+     "via": "tìm web",
+     "title": "B. Braun | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fbbraunvn%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/BBraunVietnam",
+     "via": "tìm web",
+     "title": "BBraun Việt Nam - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2FBBraunVietnam%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/701552212707754",
+     "via": "tìm web",
+     "title": "Medical Representative ETC Vietnam | **B Braun Việt Nam ... - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2F701552212707754%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B_HEALTHIUM",
+   "n": "Healthium Medtech",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.healthiummedtech.com"
+   ],
+   "why": "Ghim da 4 dòng KQTT (đối thủ Manipler)",
+   "p": "",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Healthium-Medtech-1494408950833763",
+     "via": "website www.healthiummedtech.com",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FHealthium-Medtech-1494408950833763"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_49P",
+   "n": "49P (49p.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://49p.vn"
+   ],
+   "why": "Bán lẻ vật liệu nha khoa — nguồn giá trâm NiTi",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/49pdentalmarket",
+     "via": "website 49p.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2F49pdentalmarket%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_SANNHAKHOA",
+   "n": "Sàn Nha Khoa (sannhakhoa.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://sannhakhoa.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá composite, trâm NiTi",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/sannhakhoa",
+     "via": "website sannhakhoa.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fsannhakhoa%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_NKMALL",
+   "n": "Nha Khoa Mall (nhakhoamall.com)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://nhakhoamall.com"
+   ],
+   "why": "Bán lẻ — nguồn giá trâm NiTi",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/nhakhoamall",
+     "via": "tìm web",
+     "title": "Nha Khoa Mall - Siêu Thị Vật Liệu Nha Khoa Online - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fnhakhoamall%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_THFAMILY",
+   "n": "TH Family (thfamily.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://thfamily.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá trâm NiTi",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/THFAMILY340",
+     "via": "tìm web",
+     "title": "Thfamily Hadish - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FTHFAMILY340%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/thucanchomeocaocap",
+     "via": "tìm web",
+     "title": "Petfamily.vn | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fthucanchomeocaocap%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/groups/BOYMENTHFamilyCommunity",
+     "via": "tìm web",
+     "title": "[Community] BOYS AND MEN THFamily - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fgroups%2FBOYMENTHFamilyCommunity%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_VNQ10",
+   "n": "VNQ10 (vnq10.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://www.vnq10.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá trâm NiTi",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": []
+  },
+  {
+   "id": "S_DENTALUCK",
+   "n": "Dentaluck (dentaluck.com.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://dentaluck.com.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá composite",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Dentaluck147",
+     "via": "website dentaluck.com.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FDentaluck147%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_THIENMINH",
+   "n": "Thiên Minh Dental (thienminhdental.com)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://thienminhdental.com"
+   ],
+   "why": "Bán lẻ — nguồn giá composite",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vatlieunhakhoathienminh",
+     "via": "tìm web",
+     "title": "Thiên Minh Dental Supply | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvatlieunhakhoathienminh%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/ThienMinhDental",
+     "via": "tìm web",
+     "title": "Thiên Minh Medical Investment - Thiết Bị & Vật Liệu Nha Khoa",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FThienMinhDental%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/vlnk.thienminhdental",
+     "via": "tìm web",
+     "title": "Thiên Minh Dental (@vlnk.thienminhdental) - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvlnk.thienminhdental%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_VIETNHA",
+   "n": "Việt Nha (vietnha.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://vietnha.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá composite",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/vietnha.vn",
+     "via": "tìm web",
+     "title": "VIỆT NHA group | Hanoi - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvietnha.vn%2F"
+     }
+    },
+    {
+     "url": "https://www.facebook.com/vietnhadental.net",
+     "via": "tìm web",
+     "title": "Công Ty TNHH Thiết Bị Y tế Việt Nha | Ho Chi Minh City - Facebook",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fvietnhadental.net%2F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S_CUAHANGNK",
+   "n": "Cửa Hàng Nha Khoa (cuahangnhakhoa.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://cuahangnhakhoa.vn"
+   ],
+   "why": "Sàn thiết bị, vật liệu nha khoa online",
+   "p": "",
+   "country": "Việt Nam",
+   "fb": [
+    {
+     "url": "https://www.facebook.com/Cuahangnhakhoa.vn",
+     "via": "website cuahangnhakhoa.vn",
+     "title": "",
+     "og": {
+      "st": 200,
+      "title": "",
+      "fol": "",
+      "likes": "",
+      "final": "https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2FCuahangnhakhoa.vn%2F"
+     }
+    }
+   ]
   }
  ]
 }

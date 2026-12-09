@@ -1,6 +1,6 @@
 # Trang Facebook tìm được
 
-78/157 cơ sở có trang
+136/222 cơ sở có trang
 
 | Cơ sở | Lĩnh vực | Loại | Trang | Nguồn | Tên trang (og) | Theo dõi |
 |---|---|---|---|---|---|---|
@@ -238,3 +238,109 @@
 | Hội Nha chu Việt Nam | nha | hoi | — |  |  |  |
 | Hội Răng Hàm Mặt Hà Nội | nha | hoi | — |  |  |  |
 | Hội Nha khoa Trẻ em Việt Nam | nha | hoi | — |  |  |  |
+| Vericom | nha | hang | https://www.facebook.com/vericom-927904527415422 | website www.vericom.co.kr |  |  |
+| Vigodent | nha | hang | https://www.facebook.com/vigodent | website www.vigodent.com.br | C.O. VigoDent / Arequipa  | 310  |
+| Prevest DenPro | nha | hang | https://www.facebook.com/prevestdenpro | website www.prevestdenpro.com | Prevest DenPro Limited / Jammu City  | 10.144  |
+| Ivoclar | nha | hang | https://www.facebook.com/policy.php | website www.ivoclar.com | Chính sách quyền riêng tư của Meta - Cách Meta thu thập và sử dụng dữ liệu người dùng |  |
+| Ivoclar | nha | hang | https://www.facebook.com/Ivoclar.NA | website www.ivoclar.com | Ivoclar (US - English) | 290.543  |
+| Ivoclar Việt Nam | nha | hang | https://www.facebook.com/ivoclar.vn | tìm web | Ivoclar | 290.543  |
+| Ivoclar Việt Nam | nha | hang | https://www.facebook.com/ivoclarVietnam | tìm web | Ivoclar VIỆT NAM | 13  |
+| Ivoclar Việt Nam | nha | hang | https://www.facebook.com/ivoclarvivadentvietnam | tìm web |  |  |
+| GC Dental | nha | hang | https://www.facebook.com/gcdentalcenter | tìm web |  |  |
+| GC Dental | nha | hang | https://www.facebook.com/gc.dental | tìm web |  |  |
+| GC Dental | nha | hang | https://www.facebook.com/GCdentalArg | tìm web |  |  |
+| GC Dental Việt Nam | nha | hang | https://www.facebook.com/gcVietnamDental | tìm web |  |  |
+| Solventum (3M Oral Care) | nha | hang | https://www.facebook.com/solventumhealth | website www.solventum.com |  |  |
+| Solventum (3M Oral Care) | nha | hang | https://www.facebook.com/solventumhealth&quot;%7D%7D | website www.solventum.com |  |  |
+| Solventum (3M Oral Care) Việt Nam | nha | hang | — |  |  |  |
+| Meta Biomed | nha | hang | https://www.facebook.com/Metabiomed.Endodontics | website www.meta-biomed.com |  |  |
+| Spident | nha | hang | https://www.facebook.com/spidentcoltd | tìm web |  |  |
+| Spident | nha | hang | https://www.facebook.com/Spidentusainc | tìm web |  |  |
+| Spident | nha | hang | https://www.facebook.com/Spident.Cambodia | tìm web |  |  |
+| Kerr Dental | nha | hang | https://www.facebook.com/KerrDentalNA | website www.kerrdental.com |  |  |
+| SDI Limited | nha | hang | https://www.facebook.com/SDIAustralia | tìm web |  |  |
+| SDI Limited | nha | hang | https://www.facebook.com/sdivn.sdivn | tìm web |  |  |
+| SDI Limited | nha | hang | https://www.facebook.com/ScottishDental | tìm web |  |  |
+| Coltene | nha | hang | https://www.facebook.com/coltene.whaledent.14 | tìm web |  |  |
+| Coltene | nha | hang | https://www.facebook.com/coltene.group | tìm web |  |  |
+| Ultradent | nha | hang | https://www.facebook.com/ultradent | website www.ultradent.com |  |  |
+| Ultradent Việt Nam | nha | hang | https://www.facebook.com/ultradentvietnam | tìm web |  |  |
+| Dentsply Sirona | nha | hang | https://www.facebook.com/dentsplysirona | website www.dentsplysirona.com |  |  |
+| Dentsply Sirona Việt Nam | nha | hang | https://www.facebook.com/408202862690001 | tìm web |  |  |
+| Dentsply Sirona Việt Nam | nha | hang | https://www.facebook.com/dentsplysirona.asia | tìm web |  |  |
+| United Dental Group (UDG) | nha | hang | https://www.facebook.com/uniteddental | tìm web |  |  |
+| United Dental Group (UDG) | nha | hang | https://www.facebook.com/udg.uniteddentalgroup | tìm web |  |  |
+| United Dental Group (UDG) | nha | hang | https://www.facebook.com/udg46street | tìm web |  |  |
+| FKG Dentaire | nha | hang | https://www.facebook.com/FKGDentaire | website www.fkg.ch |  |  |
+| VDW Endodontics | nha | hang | https://www.facebook.com/vdwdental | website www.vdw-dental.com |  |  |
+| Micro-Mega | nha | hang | https://www.facebook.com/micromegasa | website micro-mega.com |  |  |
+| Neolix | nha | hang | https://www.facebook.com/NeolixEndo | website www.neolix.eu |  |  |
+| Neolix | nha | hang | https://www.facebook.com/NeolixOfficial | website www.neolix.eu |  |  |
+| Rogin Medical | nha | hang | — |  |  |  |
+| Inci Dental | nha | hang | https://www.facebook.com/incidental.turkiye | website www.incidental.com.tr |  |  |
+| Shenzhen Feihuan | nha | hang | — |  |  |  |
+| NTI-Kahla | nha | hang | https://www.facebook.com/nti.kahla.gmbh | website www.nti.de |  |  |
+| SS White Dental | nha | hang | https://www.facebook.com/SSWhite1844 | tìm web |  |  |
+| SS White Dental | nha | hang | https://www.facebook.com/sswhitedental | tìm web |  |  |
+| SS White Dental | nha | hang | https://www.facebook.com/classicstatenisland | tìm web |  |  |
+| Komet Dental | nha | hang | https://www.facebook.com/kometdentalglobal | website www.kometdental.com |  |  |
+| Hopf, Ringleb & Co (HORICO) | nha | hang | — |  |  |  |
+| Edenta | nha | hang | https://www.facebook.com/edenta.clinicadental | tìm web |  |  |
+| Edenta | nha | hang | https://www.facebook.com/public | tìm web |  |  |
+| DFS-Diamon | nha | hang | https://www.facebook.com/DFS-Diamon-691345747626187 | tìm web |  |  |
+| DFS-Diamon | nha | hang | https://www.facebook.com/DFS-DIAMON-536554769791301 | tìm web |  |  |
+| DFS-Diamon | nha | hang | https://www.facebook.com/dfs.diamond.9 | tìm web |  |  |
+| Surgistar | mat | hang | https://www.facebook.com/Surgistar-inc-109665538503691 | tìm web |  |  |
+| Surgistar | mat | hang | https://www.facebook.com/p/Surgistar-Instruments-100066514786657 | tìm web |  |  |
+| Oasis Medical | mat | hang | https://www.facebook.com/OASISMedicalInc | tìm web |  |  |
+| Oasis Medical | mat | hang | https://www.facebook.com/oasiscr | tìm web |  |  |
+| Oasis Medical | mat | hang | https://www.facebook.com/p/Oasis-Medical-Solutions-61567779386482 | tìm web |  |  |
+| Kai Medical | mat | hang | https://www.facebook.com/kaimedicals | tìm web |  |  |
+| Kai Medical | mat | hang | https://www.facebook.com/kaimedicallab | tìm web |  |  |
+| Kai Medical | mat | hang | https://www.facebook.com/kaimedicalaesthetic | tìm web |  |  |
+| Iscon Surgicals | mat | hang | https://www.facebook.com/iscon.surgicals | tìm web |  |  |
+| Iscon Surgicals | mat | hang | https://www.facebook.com/isconsurgicalsltd | tìm web |  |  |
+| Iscon Surgicals | mat | hang | https://www.facebook.com/p/Iscon-Surgicals-61553204888351 | tìm web |  |  |
+| Aurolab | mat | hang | https://www.facebook.com/AurolabIND | tìm web |  |  |
+| Aurolab | mat | hang | https://www.facebook.com/Aurolab | tìm web |  |  |
+| Rumex International | mat | hang | https://www.facebook.com/rumex.net | website www.rumex.com |  |  |
+| Feather Safety Razor | mat | hang | https://www.facebook.com/safetyrazors | tìm web |  |  |
+| Ophtechnics | mat | hang | https://www.facebook.com/ophtechnics | website www.ophtechnics.com |  |  |
+| BVI Medical (Beaver-Visitec) | mat | hang | https://www.facebook.com/BVI-Medical-Beaver-Visitec-International-Sales-Ltd-104066797708412 | tìm web |  |  |
+| Alcon | mat | hang | https://www.facebook.com/AlconEyeCare | website www.alcon.com |  |  |
+| Alcon Việt Nam | mat | hang | https://www.facebook.com/Alconextvietnam | tìm web |  |  |
+| Alcon Việt Nam | mat | hang | https://www.facebook.com/AlconEyeCare | tìm web |  |  |
+| Alcon Việt Nam | mat | hang | https://www.facebook.com/SeeBrilliantly | tìm web |  |  |
+| FCI Ophthalmics | mat | hang | https://www.facebook.com/FCIOphthalmics | tìm web |  |  |
+| FCI Ophthalmics | mat | hang | https://www.facebook.com/p/FCI-Ophthalmics-61556713198488 | tìm web |  |  |
+| Geuder | mat | hang | https://www.facebook.com/policy.php | website www.geuder.de | Chính sách quyền riêng tư của Meta - Cách Meta thu thập và sử dụng dữ liệu người dùng |  |
+| Geuder | mat | hang | https://www.facebook.com/profile.php?id=61583927944227 | website www.geuder.de | Geuder AG | 21  |
+| Geuder | mat | hang | https://www.facebook.com/profile.php?id=61583927944227\ | website www.geuder.de |  |  |
+| Vortex Surgical | mat | hang | https://www.facebook.com/vortexsurgical | website www.vortexsurgical.com |  |  |
+| D.O.R.C. | mat | hang | https://www.facebook.com/zeissmedicaltechnologyglobal | website dorcglobal.com |  |  |
+| Chỉ phẫu thuật CPT | mat | hang | https://www.facebook.com/cptmedical | tìm web |  |  |
+| SMI AG (Surgical Materials International) | mat | hang | — |  |  |  |
+| USM Healthcare | mat | hang | https://www.facebook.com/usmhealthcare | tìm web |  |  |
+| Orion Sutures | mat | hang | https://www.facebook.com/OrionSuturesIndia | website www.orionsutures.com |  |  |
+| Ethicon (Johnson & Johnson MedTech) | mat | hang | https://www.facebook.com/Ethicon-Johnson-Johnson-154612871250587 | tìm web |  |  |
+| Ethicon (Johnson & Johnson MedTech) | mat | hang | https://www.facebook.com/Ethicon-Johnson-Johnson/154612871250587 | tìm web |  |  |
+| Ethicon (Johnson & Johnson MedTech) Việt Nam | mat | hang | — |  |  |  |
+| B. Braun | mat | hang | https://www.facebook.com/bbrauninternational | website www.bbraun.com |  |  |
+| B. Braun Việt Nam | mat | hang | https://www.facebook.com/bbraunvn | tìm web |  |  |
+| B. Braun Việt Nam | mat | hang | https://www.facebook.com/groups/BBraunVietnam | tìm web |  |  |
+| B. Braun Việt Nam | mat | hang | https://www.facebook.com/groups/701552212707754 | tìm web |  |  |
+| Healthium Medtech | mat | hang | https://www.facebook.com/Healthium-Medtech-1494408950833763 | website www.healthiummedtech.com |  |  |
+| 49P (49p.vn) | nha | san | https://www.facebook.com/49pdentalmarket | website 49p.vn |  |  |
+| Sàn Nha Khoa (sannhakhoa.vn) | nha | san | https://www.facebook.com/sannhakhoa | website sannhakhoa.vn |  |  |
+| Nha Khoa Mall (nhakhoamall.com) | nha | san | https://www.facebook.com/nhakhoamall | tìm web |  |  |
+| TH Family (thfamily.vn) | nha | san | https://www.facebook.com/THFAMILY340 | tìm web |  |  |
+| TH Family (thfamily.vn) | nha | san | https://www.facebook.com/thucanchomeocaocap | tìm web |  |  |
+| TH Family (thfamily.vn) | nha | san | https://www.facebook.com/groups/BOYMENTHFamilyCommunity | tìm web |  |  |
+| VNQ10 (vnq10.vn) | nha | san | — |  |  |  |
+| Dentaluck (dentaluck.com.vn) | nha | san | https://www.facebook.com/Dentaluck147 | website dentaluck.com.vn |  |  |
+| Thiên Minh Dental (thienminhdental.com) | nha | san | https://www.facebook.com/vatlieunhakhoathienminh | tìm web |  |  |
+| Thiên Minh Dental (thienminhdental.com) | nha | san | https://www.facebook.com/ThienMinhDental | tìm web |  |  |
+| Thiên Minh Dental (thienminhdental.com) | nha | san | https://www.facebook.com/vlnk.thienminhdental | tìm web |  |  |
+| Việt Nha (vietnha.vn) | nha | san | https://www.facebook.com/vietnha.vn | tìm web |  |  |
+| Việt Nha (vietnha.vn) | nha | san | https://www.facebook.com/vietnhadental.net | tìm web |  |  |
+| Cửa Hàng Nha Khoa (cuahangnhakhoa.vn) | nha | san | https://www.facebook.com/Cuahangnhakhoa.vn | website cuahangnhakhoa.vn |  |  |
