@@ -90,7 +90,8 @@ function fpRoute_(action, p, byKey) {
   if (!byKey) { me = spWho_(p); if (me.err) return { ok: false, code: 'AUTH', error: me.err }; }
   const who = me ? me.pic : 'key', admin = byKey || (me && me.admin);
   const lock = LockService.getScriptLock();
-  if (action === 'fpStat') return fpStat_();
+  if (action === 'fpStat') { const st = fpStat_(); if (admin && (p.share || !spProps_().getProperty('FP_SHARED'))) st.share = fpShare_(p); return st; }
+  if (action === 'fpShare') return admin ? fpShare_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin.' };
   if (action === 'fpPages') return fpPages_(p);
   if (action === 'fpPosts') return admin ? fpPosts_(p) : { ok: false, code: 'ADMIN', error: 'Chỉ Admin.' };
   if (!lock.tryLock(30000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận, thử lại sau.' };
@@ -106,6 +107,26 @@ function fpStat_() {
   const ss = fpBook_(), pg = fpRead_('TRANG'), ps = fpSh_('BÀI').getLastRow() - 1;
   const on = pg.filter(function (r) { return /^(có|yes|x|1|)$/i.test(spS_(r[8])); });
   return { ok: true, url: ss.getUrl(), pages: pg.length, follow: on.length, read: on.filter(function (r) { return spS_(r[11]); }).length, posts: Math.max(0, ps) };
+}
+
+/** Chia sẻ quyền SỬA Sheet (tài khoản Google @manimedicalhanoi.com): nhóm nhận báo cáo Social Pulse (spRptTo_ — Marketing VN + Tuyen, Giang, Nguyen Ha)
+ *  + p.to = tên PIC thêm (cách dấu phẩy). SpreadsheetApp.addEditors — không thêm quyền mới. Ghi Script Property FP_SHARED (danh sách đã chia sẻ). */
+function fpShare_(p) {
+  const r = spRptTo_(), ss = fpBook_(), out = [], miss = r.miss.slice();
+  let list = r.to.concat(r.cc);
+  const extra = spS_((p || {}).to).split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+  if (extra.length) { try {
+    const us = SpreadsheetApp.openById(SP.MASTER_ID).getSheetByName('RH_Users');
+    const by = {}; us.getRange(2, 1, Math.max(1, us.getLastRow() - 1), 2).getValues().forEach(function (x) { if (spS_(x[1])) by[spS_(x[1])] = x[0]; });
+    extra.forEach(function (pic) { if (by[pic]) list.push({ pic: pic, email: by[pic] }); else miss.push(pic); });
+  } catch (e) {} }
+  const done = {};
+  list.forEach(function (u) {
+    const l = spLocal_(u.email); if (!l || done[l]) return; done[l] = 1;
+    try { ss.addEditor(l + '@manimedicalhanoi.com'); out.push(u.pic); } catch (e) { miss.push(u.pic + ' (' + String(e.message || e).slice(0, 60) + ')'); }
+  });
+  spProps_().setProperty('FP_SHARED', JSON.stringify({ at: new Date().toISOString(), who: out }));
+  return { ok: true, shared: out, miss: miss };
 }
 
 /** Trang cho tiện ích: đang theo dõi, xếp ưu tiên + lần đọc cuối cũ nhất trước. */
