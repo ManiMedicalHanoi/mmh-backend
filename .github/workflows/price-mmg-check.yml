@@ -14,11 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tools/pricecheck/check.mjs
       - name: Ghi kết quả lên nhánh (giá công khai)
         if: ${{ !cancelled() && github.ref_name != 'main' }}
         run: |
           git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
-          mkdir -p research/pricecheck && cp work/pricecheck.json research/pricecheck/result.json
+          mkdir -p research/pricecheck && f=result.json; [ -f tools/pricecheck/retry.json ] && f=result2.json; cp work/pricecheck.json research/pricecheck/$f
           git add research/pricecheck; git commit -m "Giá MMG: kết quả kiểm tra link" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
