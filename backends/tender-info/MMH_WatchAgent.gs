@@ -86,7 +86,7 @@ function wtaList_(p) {
 function wtaPut_(p) {
   wtaSeen_(p);
   const key = wtS_(p.hit), orig = wtS_(p.orig);
-  const ss = wtBook_(), h = wtHits_(ss).filter(function (x) { return x.key === key; })[0];
+  const ss = wtBook_(), h = wtHitOne_(ss, key);
   if (!h) return { ok: false, error: 'Không tìm thấy gói ' + key };
   const a = ((h.info || {}).agentFiles || []).filter(function (x) { return x && x.name === orig; })[0];
   if (!a) return { ok: false, error: 'Gói không có tài liệu "' + orig + '"' };
@@ -96,7 +96,7 @@ function wtaPut_(p) {
     const lock = LockService.getScriptLock();
     if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận.' };
     try {
-      const cur = wtHits_(ss).filter(function (x) { return x.key === key; })[0], info = Object.assign({}, cur.info);
+      const cur = wtHitOne_(ss, key) || h, info = Object.assign({}, cur.info);
       const net = WTA_NET_RE.test(wtS_(p.err));
       info.agentFiles = (info.agentFiles || []).map(function (x) {
         if (!(x && x.name === orig)) return x;
@@ -113,7 +113,7 @@ function wtaPut_(p) {
   }
   const docType = wtS_(a.type) || wtS_(orig).replace(/\.[a-z0-9]{2,5}$/i, '');
   const sec = WTA.SEC[wtS_(a.tab)] || '';
-  const r = wtdUpload_({ boss: true, pic: 'Máy tải Agent', local: '' }, { key: key, b64: p.b64, name: wtS_(p.name) || orig, docType: docType, sec: sec, orig: orig, mime: wtS_(p.mime) });
+  const r = wtdUpload_({ boss: true, pic: 'Máy tải Agent', local: '', h: h, quick: wtTrue_(p.quick) }, { key: key, b64: p.b64, name: wtS_(p.name) || orig, docType: docType, sec: sec, orig: orig, mime: wtS_(p.mime) });
   if (r && r.ok) P.setProperty('WT_AGW_LAST', JSON.stringify({ at: wtNow_(), no: h.no, name: r.name, ok: true }));
   return r;
 }
