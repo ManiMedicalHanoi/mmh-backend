@@ -1,2 +1,2 @@
 NPPB_LINE=all
-# lượt 2: đủ gói, đặt tải hồ sơ thiếu
+NPPB_DIAG=1

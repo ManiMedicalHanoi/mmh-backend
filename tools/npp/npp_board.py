@@ -59,11 +59,12 @@ def crop_marked(pdf, P, p, y0, y1, out, box=True):
         t = nk(w[4]).replace(' ', ''); nx = nk(band[i + 1][4]) if i + 1 < len(band) else ''
         bx = [(w[0] - x0) * K - 4, (w[1] - oy) * K - 3, (w[2] - x0) * K + 4, (w[3] - oy) * K + 3]
         if re.match(UNITS, t) and re.match(r'^\d[\d.,]*$', nx) and not (t == 'lo' and w[4].lower() != 'lọ'):        # đơn vị + số lượng ⇒ khung cam bao cả 2 chữ
-            w2 = band[i + 1]; d.rectangle([bx[0], bx[1], (w2[2] - x0) * K + 4, bx[3]], outline=(230, 120, 0), width=4); continue
+            w2 = band[i + 1]; xa, xb = sorted([bx[0], (w2[2] - x0) * K + 4]); ya, yb = sorted([bx[1], max(bx[3], (w2[3] - oy) * K + 3)])
+            d.rectangle([xa, ya, max(xb, xa + 2), max(yb, ya + 2)], outline=(230, 120, 0), width=4); continue
         if not t: continue
         num_only = re.match(r'^\d+(?:[.,]\d+)?$', t)
         if num_only and not re.match(r'^(mm|cm|do|g|micron|um|0)$', nx.replace(' ', '')): continue   # số trơn (STT, tiền) ⇒ bỏ
-        if any(re.match(rx, t) for rx in REQ): d.ellipse(bx, outline=(214, 40, 40), width=3)
+        if any(re.match(rx, t) for rx in REQ) and bx[2] > bx[0] and bx[3] > bx[1]: d.ellipse(bx, outline=(214, 40, 40), width=3)
     if box: d.rectangle([1, 1, c.width - 2, c.height - 2], outline=(150, 160, 170), width=2)
     if c.width > 1300: c = c.resize((1300, int(c.height * 1300 / c.width)))
     c.save(out, quality=80); return out
@@ -575,8 +576,48 @@ def board(line='surg', out_dir=None):
     shutil.copy(out, os.path.join(W.OUTD, os.path.basename(out)))
     return out, cnt
 
+def kind_of(f):
+    s = nk((f.get('kind') or '') + ' ' + (f.get('name') or ''))
+    for k, rx in (('bb', r'bien ban mo thau'), ('nt', r'nha thau tham du'), ('ky', r'yeu cau ve ky thuat|chuong v\b|hsmt|ho so moi thau|ho so yeu cau|yeu cau bao gia'),
+                  ('tb', r'thong bao moi thau|tbmt'), ('kq', r'ket qua lua chon|kqlcnt'), ('ds', r'danh sach nha thau'), ('hh', r'hang hoa'), ('qd', r'quyet dinh')):
+        if re.search(rx, s): return k
+    return 'khac'
+
+def diag():
+    """NPPB_DIAG=1: thống kê tải hồ sơ của gói NPP (đầu FY + gói cũ từ 2025) — không dựng PDF"""
+    import collections as C
+    rows = W.load_rows(); WP = W.pkgs_of(rows)
+    A = load_all_hits()
+    by = C.defaultdict(lambda: C.Counter())
+    for p in WP.values():
+        d = p['bidClose'] or p['bidOpen'] or p['approve'] or p['signed']
+        y = (d.strftime('%Y') + ('a' if d.month < 9 else 'b')) if d else '?'
+        live = bool(p['end'] and p['end'] > TODAY)
+        c = by[y]; c['goi'] += 1
+        if p['win']: c['trung'] += 1
+        if live and p['win']: c['con_hieu_luc'] += 1
+        if not re.match(r'^IB\d{8,12}$', p['no']): c['khong_so_TBMT'] += 1; continue
+        hs = A.get(p['no'], [])
+        if not hs: c['chua_vao_hang_tai'] += 1; continue
+        ks = {kind_of(f) for h in hs for f in h.get('files', [])}
+        for k in ('tb', 'ky', 'bb', 'nt', 'kq', 'ds', 'hh'):
+            if k in ks: c['co_' + k] += 1
+        st = {h.get('status') for h in hs}
+        for t in st: c['tt_' + str(t)] += 1
+        if any(not a.get('done') for h in hs for a in h.get('agent', [])): c['cho_Agent'] += 1
+    for y in sorted(by): log(f'DIAG {y}: ' + ' · '.join(f'{k}={v}' for k, v in sorted(by[y].items())))
+    P = collect(os.environ.get('NPPB_LINE') or 'all')
+    for x in sorted(P.values(), key=lambda x: x['no']):
+        hs = A.get(x['no'], [])
+        log(f"PKG {x['no']} · {x['hospital'][:34]} · {','.join(sorted(x['npps']))} · KQ={''.join(sorted(x['res']))} · form={(info_of(hs).get('form') or '')[:40]}")
+        for h in hs:
+            ks = C.Counter(kind_of(f) for f in h.get('files', []))
+            ag = [a.get('name', '')[:40] + ('✓' if a.get('done') else '') for a in h.get('agent', [])]
+            log(f"   {h.get('type')} · {h.get('status')} · want={','.join(h.get('want') or [])} · pri={h.get('pri')} · tìm thấy {str(h.get('found'))[:16]} · xong {str(h.get('done'))[:16]} · file {dict(ks)}" + (f" · Agent {ag[:4]}" if ag else ''))
+
 def main():
     if not N.KEY: log('Thiếu WT_BOT_KEY'); sys.exit(1)
+    if os.environ.get('NPPB_DIAG') == '1': diag(); return
     line = os.environ.get('NPPB_LINE') or 'all'
     pdf, cnt = board(line)
     if not pdf: log('Không có gói nào.'); return
