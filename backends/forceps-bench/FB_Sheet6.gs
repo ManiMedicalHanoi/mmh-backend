@@ -50,6 +50,10 @@ function fbS6_(p) {
     B37: sh.getRange('B37').getDisplayValue(), B49: sh.getRange('B49').getDisplayValue(), O4: sh.getRange('O4').getDisplayValue(), R4: sh.getRange('R4').getDisplayValue() };
   var okLayout = /Mã tra/.test(chk.E30) && chk.D31 === '705.43P' && chk.D48 === 'AK-1670G' && /^Tổng/.test(chk.B37) && /^Tổng/.test(chk.B49);
   var out = { ok: true, op: op, sheet: sh.getName(), layout: okLayout, chk: chk };
+  if (op === 'b1') {
+    var lk = LockService.getScriptLock(); if (!lk.tryLock(20000)) return { ok: false, code: 'BUSY' };
+    try { return fbS6B1_(ss, sh, out); } finally { lk.releaseLock(); }
+  }
   if (op === 'dry') {
     out.text = ['C5', 'B51', 'C64', 'C65', 'C66', 'C67', 'C68'].map(function (a) { return a + ': ' + sh.getRange(a).getDisplayValue(); });
     out.vals = fbS6Vals_(sh);
@@ -117,4 +121,80 @@ function fbS6Txt_(sh, p, out) {
 function fbS6Vals_(sh) {
   var pick = function (a1) { return sh.getRange(a1).getDisplayValues().map(function (r, i) { return (sh.getRange(a1).getRow() + i) + ': ' + r.join(' ¦ '); }); };
   return { r4: pick('B4:T4'), a: pick('B9:N9'), b1: pick('B15:T27'), b2: pick('B31:T49'), d: pick('B55:L61') };
+}
+
+/* fb1.5 (09/12/2026, người dùng yêu cầu): XOÁ từ "C. BẢNG 2" trở xuống (bảng 2, mục D, mục E) + thêm 2 cột SL trúng thầu 2025 / 2026 vào bảng 1.
+ * Bảng 1 (dòng 20–27) và mục A (L9 / M9) trước lấy số từ bảng 2 ⇒ chuyển công thức đọc thẳng sheet 3 / sheet 5 theo mã ở cột C (cùng lọc P4 / S4).
+ * ?action=fbS6&key=…&op=b1 */
+function fbS6B1_(ss, sh, out) {
+  var T = FB6.T, S5 = "'5. Thầu & nhập khẩu theo mã'!", c = function (x) { return T + '$' + x + '$7:$' + x; };
+  if (!/^C\. BẢNG 2/.test(sh.getRange('B29').getDisplayValue())) return { ok: false, code: 'LAYOUT_B2', B29: sh.getRange('B29').getDisplayValue() };
+  // sheet khác có công thức trỏ vào sheet 6 từ dòng 29 trở xuống ⇒ dừng
+  var refs = [];
+  ss.getSheets().forEach(function (s) {
+    if (s.getSheetId() === sh.getSheetId() || /^_Backup/.test(s.getName())) return;
+    s.getDataRange().getFormulas().forEach(function (r, i) { r.forEach(function (f, j) {
+      if (f && f.indexOf('6. So sánh') >= 0) { var m = f.match(/6\. So sánh giá & đề xuất'!\$?[A-Z]+\$?(\d+)/g) || []; m.forEach(function (x) { if (Number(x.match(/(\d+)$/)[1]) >= 29) refs.push(s.getName() + '!' + s.getRange(i + 1, j + 1).getA1Notation() + ' ' + x); }); }
+    }); });
+  });
+  if (refs.length) return { ok: false, code: 'REFS', refs: refs };
+  var bk = sh.copyTo(ss).setName('_Backup 6 b1 ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM HH.mm')); bk.hideSheet(); out.backup = bk.getName();
+  // bảng 1 dòng 20–27 → mã tra ở bảng 2
+  var map = { 20: 31, 21: 32, 22: 33, 23: 34, 24: 35, 25: 36, 27: 38 };
+  var tails = { 22: ". Lưu ý: tên HSMT 2024 ghi 'đầu vát', cần xác nhận mã", 23: ". Lưu ý: tên HSMT 2025 ghi 'đầu vát', cần xác nhận mã", 27: '. Dòng thầu chung 23G và 25G, không tính vào bình quân' };
+  Object.keys(map).forEach(function (k) {
+    var r = Number(k), b = map[k];
+    var v = sh.getRange(r, 2, 1, 3).getDisplayValues()[0], key = sh.getRange(b, 5).getDisplayValue();
+    sh.getRange(r, 2, 1, 3).setValues([[v[0], key, v[2]]]);
+    var sel = '(' + c('E') + '=$C' + r + ')*(' + c('B') + '>=$P$4)*(1-ISNUMBER(SEARCH(' + c('Q') + ';$S$4))*(LEN(' + c('Q') + ')>5))';
+    var L = 'ARRAYFORMULA(LET(s;' + sel + ';k;SUM(s);';
+    var imp = '=IFERROR(LET(v;VALUE(INDEX(' + S5 + '$V:$V;MATCH($C' + r + ';' + S5 + '$D:$D;0)));IF(v=0;"";v));"")';
+    sh.getRange(r, 5).setFormula(imp);
+    sh.getRange(r, 7).setFormula('=E' + r);
+    sh.getRange(r, 9, 1, 4).setFormulas([[
+      '=' + L + 'IF(k=0;"";INDEX(FILTER(' + c('M') + ';s);k)/$M$4)))',
+      '=' + L + 'IF(k=0;"";MIN(FILTER(' + c('M') + ';s))/$M$4)))',
+      '=' + L + 'IF(k=0;"";MAX(FILTER(' + c('M') + ';s))/$M$4)))',
+      '=' + L + 'IF(k=0;"";SUM(FILTER(' + c('N') + ';s))/SUM(FILTER(' + c('L') + ';s))/$M$4)))'
+    ]]);
+    sh.getRange(r, 16).setFormula('=' + L + 'IF(k=0;"";INDEX(FILTER(' + c('P') + ';s);k))))');
+    sh.getRange(r, 17).setFormula('=ARRAYFORMULA(LET(s;' + sel + ';k;SUM(s);a;COUNTIF(' + c('E') + ';$C' + r + ');n;IF(k=0;0;SUM(FILTER(' + c('L') + ';s)));' +
+      'IF(k=0;"Thầu: chưa có lượt từ "&$P$4;"Thầu từ "&$P$4&": "&COUNTUNIQUE(FILTER(' + c('O') + ';s))&" BV · "&k&" gói · "&n&" cái. "&' +
+      'TEXTJOIN("; ";TRUE;FILTER(' + c('O') + '&" "&' + c('B') + '&": "&TEXT(' + c('M') + '/$M$4;"0.0")&" USD × "&' + c('L') + '&" cái";s)))' +
+      '&IF(a>k;". Không tính "&(a-k)&" lượt cũ hơn "&$P$4&" hoặc chờ xác minh";"")' + (tails[r] ? '&"' + tails[r] + '"' : '') + '))');
+    sh.getRange(r, 18, 1, 2).setFormulas([[2025, 2026].map(function (y) { return '=SUMIFS(' + c('L') + ';' + c('E') + ';$C' + r + ';' + c('B') + ';' + y + ')'; })]);
+  });
+  // dòng 26: bình quân 6 mã 25G (dòng 20–25)
+  var sel6 = 'ISNUMBER(MATCH(' + c('E') + ';$C$20:$C$25;0))*(' + c('B') + '>=$P$4)*(1-ISNUMBER(SEARCH(' + c('Q') + ';$S$4))*(LEN(' + c('Q') + ')>5))';
+  var L6 = '=ARRAYFORMULA(LET(s;' + sel6 + ';k;SUM(s);';
+  var q6 = 'IFERROR(VALUE(XLOOKUP($C$20:$C$25;' + S5 + '$D:$D;' + S5 + '$U:$U;0));0)';
+  sh.getRange('E26').setFormula('=ARRAYFORMULA(IFERROR(SUMPRODUCT(IFERROR($E$20:$E$25*1;0);' + q6 + ')/SUMPRODUCT((IFERROR($E$20:$E$25*1;0)>0)*' + q6 + ');""))');
+  sh.getRange('G26').setFormula('=E26');
+  sh.getRange('J26:L26').setFormulas([[
+    L6 + 'IF(k=0;"";MIN(FILTER(' + c('M') + ';s))/$M$4)))',
+    L6 + 'IF(k=0;"";MAX(FILTER(' + c('M') + ';s))/$M$4)))',
+    L6 + 'IF(k=0;"";SUM(FILTER(' + c('N') + ';s))/SUM(FILTER(' + c('L') + ';s))/$M$4)))'
+  ]]);
+  sh.getRange('R26:S26').setFormulas([['=SUM(R20:R25)', '=SUM(S20:S25)']]);
+  sh.getRange('Q26').setValue('Giá nhập BQ theo SL nhập; giá thầu BQ theo SL trúng thầu (lượt từ năm ở ô P4, bỏ TBMT ở ô S4)');
+  // tiêu đề + định dạng 2 cột mới
+  sh.getRange('N14').copyTo(sh.getRange('R14:S14'), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  sh.getRange('R14:S14').setValues([['SL trúng thầu\n2025\n(cái)', 'SL trúng thầu\n2026\n(cái)']]);
+  sh.getRange('N15:N27').copyTo(sh.getRange('R15:S27'), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  sh.getRange('R15:S27').setNumberFormat('#,##0;-#,##0;"–"').setHorizontalAlignment('right');
+  sh.getRange('R26:S26').setFontWeight('bold');
+  sh.setColumnWidths(18, 2, 92);
+  // mục A lấy từ dòng bình quân của bảng 1
+  sh.getRange('L9').setFormula('=K26'); sh.getRange('M9').setFormula('=L26');
+  SpreadsheetApp.flush();
+  // xoá từ bảng 2 trở xuống
+  var last = sh.getMaxRows();
+  sh.getRange(29, 1, last - 28, sh.getMaxColumns()).breakApart();
+  sh.deleteRows(29, last - 28);
+  sh.insertRowsAfter(28, 5);
+  SpreadsheetApp.flush();
+  out.vals = { r4: sh.getRange('B4:T4').getDisplayValues(), a: sh.getRange('B9:N9').getDisplayValues(), b1: sh.getRange('B14:S28').getDisplayValues().map(function (r, i) { return (14 + i) + ': ' + r.join(' ¦ '); }) };
+  out.rows = sh.getMaxRows();
+  out.errors = sh.getDataRange().getDisplayValues().reduce(function (n, r) { return n + r.filter(function (x) { return /^#(REF|VALUE|N\/A|NAME|DIV|ERROR)/.test(x); }).length; }, 0);
+  return out;
 }
