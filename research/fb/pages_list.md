@@ -1,6 +1,6 @@
 # FB Pulse — danh sách trang
 
-75 trang đọc ngay · 64 chờ xác nhận · 87 cơ sở chưa tìm được trang
+75 trang đọc ngay · 53 chờ xác nhận · 94 cơ sở chưa tìm được trang
 
 | Theo dõi | Lĩnh vực | Loại | Cơ sở | Link page | Nguồn | Ghi chú |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,6 @@
 | Có | Nha khoa | Chuỗi tư nhân | Nha khoa Dr. Hùng & Cộng sự | https://www.facebook.com/benhvienrhmworldwide | website nhakhoadrhung.com |  |
 | Có | Nha khoa | Chuỗi tư nhân | Nha khoa Kim | https://www.facebook.com/NHAKHOAKIM | website nhakhoakim.com |  |
 | Có | Nha khoa | Chuỗi tư nhân | Nha khoa Paris | https://www.facebook.com/NhaKhoaParis | website nhakhoaparis.vn |  |
-| Có | Nha khoa | Chuỗi tư nhân | Nha khoa Shark | https://www.facebook.com/nhakhoashark | website nhakhoashark.vn |  |
 | Có | Nha khoa | Chuỗi tư nhân | Nha khoa Thúy Đức | https://www.facebook.com/nhakhoathuyduc64phovong | website nhakhoathuyduc.com.vn |  |
 | Có | Nha khoa | Chuỗi tư nhân | Nha khoa Thúy Đức | https://www.facebook.com/nhakhoathuyduc | website nhakhoathuyduc.com.vn |  |
 | Có | Nha khoa | Chuỗi tư nhân | Nha khoa Tâm Đức Smile | https://www.facebook.com/nhakhoatamducsmile | website nhakhoatamducsmile.com |  |
@@ -69,6 +68,7 @@
 | Có | Nhãn khoa | Hội / hội nghị quốc tế | ASCRS — American Society of Cataract and Refractive Surgery | https://www.facebook.com/MyASCRS | website ascrs.org |  |
 | Có | Nhãn khoa | BV công lập | Bệnh viện Mắt Hải Phòng | https://www.facebook.com/bvmathaiphong | website benhvienmathaiphong.vn |  |
 | Có | Nhãn khoa | BV công lập | Bệnh viện Mắt Nghệ An | https://www.facebook.com/bvmatnghean | website benhvienmatnghean.vn |  |
+| Có | Nhãn khoa | BV công lập | Bệnh viện Mắt Thái Bình | https://www.facebook.com/profile.php?id=100065120704635 | website benhvienmatthaibinh.vn |  |
 | Có | Nhãn khoa | BV công lập | Bệnh viện Mắt Đà Nẵng | https://www.facebook.com/@BenhvienMatdanang | website benhvienmatdanang.vn |  |
 | Có | Nhãn khoa | BV công lập | Bệnh viện Mắt Đắk Lắk | https://www.facebook.com/profile.php?id=61584033397905 | website benhvienmatdaklak.vn |  |
 | Có | Nhãn khoa | Hội / hội nghị quốc tế | ESCRS — European Society of Cataract & Refractive Surgeons | https://www.facebook.com/ESCRS | website www.escrs.org |  |
@@ -79,45 +79,33 @@
 | Có | Nhãn khoa, Nha khoa | Chuỗi tư nhân | Khoa Mắt – Bệnh viện Đa khoa Tâm Anh · Trung tâm Nha khoa – Bệnh viện Đa khoa Tâm Anh | https://www.facebook.com/benhvientamanh | website tamanhhospital.vn |  |
 | Có | Nhãn khoa, Nha khoa | BV công lập | Trung tâm Mắt – Bệnh viện Bạch Mai · Khoa Răng Hàm Mặt – Bệnh viện Bạch Mai | https://www.facebook.com/benhvienbachmai1911 | website bachmai.gov.vn | Trang chung của bệnh viện (khoa chưa có trang riêng) |
 | Có | Nhãn khoa, Nha khoa | BV công lập | Trung tâm Mắt – Bệnh viện Trung ương Huế · Trung tâm Răng Hàm Mặt – Bệnh viện Trung ương Huế | https://www.facebook.com/bvtwhue | website bvtwhue.com.vn | Trang chung của bệnh viện (khoa chưa có trang riêng) |
+| Chờ xác nhận | Nha khoa | Hội chuyên ngành | Hội Chỉnh nha Việt Nam | https://www.facebook.com/chinhnha.vietnam | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội chuyên ngành | Hội Glôcôm Việt Nam | https://www.facebook.com/groups/1043691659020616 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội chuyên ngành | Hội Nội nha Việt Nam | https://www.facebook.com/hoinhabaovietnamx | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Khoa của BV | Khoa Răng Hàm Mặt – Đại học Y Dược TP.HCM | https://www.facebook.com/dent.ump.edu.vn | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Coltene | https://www.facebook.com/coltene.group | tìm web | Bond 9 dòng KQTT · trâm NiTi HyFlex · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | DFS-Diamon | https://www.facebook.com/DFS-Diamon-691345747626187 | tìm web | Mũi khoan 23 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Dentsply Sirona Việt Nam | https://www.facebook.com/408202862690001 | tìm web | Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Dentsply Sirona Việt Nam | https://www.facebook.com/dentsplysirona.asia | tìm web | Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | GC Dental | https://www.facebook.com/gc.dental | tìm web | Composite 62 · bond 10 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | GC Dental Việt Nam | https://www.facebook.com/gcVietnamDental | tìm web | Composite 62 · bond 10 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Ivoclar Việt Nam | https://www.facebook.com/ivoclarVietnam | tìm web | Composite 82 · bond 29 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Ivoclar Việt Nam | https://www.facebook.com/ivoclarvivadentvietnam | tìm web | Composite 82 · bond 29 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Nha Khoa Mall (nhakhoamall.com) | https://www.facebook.com/nhakhoamall | tìm web | Bán lẻ — nguồn giá trâm NiTi · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa I-Dent | https://www.facebook.com/nhakhoaidentvn | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Lạc Việt Intech | https://www.facebook.com/lacvietdental.vn | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Đông Nam | https://www.facebook.com/nhakhoadongnam02 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | SDI Limited | https://www.facebook.com/SDIAustralia | tìm web | Composite 17 · tẩy trắng 16 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | SDI Limited | https://www.facebook.com/sdivn.sdivn | tìm web | Composite 17 · tẩy trắng 16 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | SS White Dental | https://www.facebook.com/SSWhite1844 | tìm web | Mũi khoan 45 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Spident | https://www.facebook.com/spidentcoltd | tìm web | Composite 21 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | TH Family (thfamily.vn) | https://www.facebook.com/THFAMILY340 | tìm web | Bán lẻ — nguồn giá trâm NiTi · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Thiên Minh Dental (thienminhdental.com) | https://www.facebook.com/vatlieunhakhoathienminh | tìm web | Bán lẻ — nguồn giá composite · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Thiên Minh Dental (thienminhdental.com) | https://www.facebook.com/ThienMinhDental | tìm web | Bán lẻ — nguồn giá composite · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | Ultradent Việt Nam | https://www.facebook.com/ultradentvietnam | tìm web | Tẩy trắng 35 · bond 4 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Hãng đối thủ | United Dental Group (UDG) | https://www.facebook.com/udg.uniteddentalgroup | tìm web | Trâm tay 75 · trâm máy 13 · trâm bít 13 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Việt Nha (vietnha.vn) | https://www.facebook.com/vietnha.vn | tìm web | Bán lẻ — nguồn giá composite · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Lạc Việt Intech | https://www.facebook.com/nhakhoalacvietintech.jsc | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa My Dentist | https://www.facebook.com/mydentist.178 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Nhân Tâm | https://www.facebook.com/nhantamcenter | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Quốc tế Việt Pháp | https://www.facebook.com/VietPhapinternational | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Shark | https://www.facebook.com/nhakhoashark | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Up Dental | https://www.facebook.com/niengranghoupdental | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Westway | https://www.facebook.com/nhakhoawestwaydental | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Đông Nam | https://www.facebook.com/nhakhoadongnam01 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | AAE — American Association of Endodontists | https://www.facebook.com/endodontists | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | Asia Pacific Dental Congress | https://www.facebook.com/apdc2026 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | Asian Academy of Prosthodontics | https://www.facebook.com/aaprostho | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | Asian Pacific Endodontic Confederation | https://www.facebook.com/19thAPEC | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | Asian Pacific Orthodontic Society | https://www.facebook.com/p/Asian-Pacific-Orthodontic-Society-100091406118515 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | BV công lập | Bệnh viện Răng Hàm Mặt Huế | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-R%C4%83ng-H%C3%A0m-M%E1%BA%B7t-Hu%E1%BA%BF-61551412284163 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | European Prosthodontic Association | https://www.facebook.com/EuroProstho | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | International CAD/CAM dental congress (digital dentistry) | https://www.facebook.com/IndianDentalAssociation | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | World Federation of Orthodontists | https://www.facebook.com/wfo95 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | Hội chuyên ngành | Hội Nhãn khoa Hà Nội | https://www.facebook.com/hoinhankhoahanoi | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Alcon Việt Nam | https://www.facebook.com/Alconextvietnam | tìm web | Trocar 5 · kìm 4 dòng KQTT; dao ClearCut · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Aurolab | https://www.facebook.com/AurolabIND | tìm web | Dao 54 · chỉ 44 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | B. Braun Việt Nam | https://www.facebook.com/bbraunvn | tìm web | Chỉ nhãn khoa 36 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | BVI Medical (Beaver-Visitec) | https://www.facebook.com/BVI-Medical-Beaver-Visitec-International-Sales-Ltd-104066797708412 | tìm web | Dao nhãn khoa (Beaver) — đối thủ toàn cầu · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV tư nhân | Bệnh viện Mắt Hitec | https://www.facebook.com/hethongbenhvienmathitec | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV tư nhân | Bệnh viện Mắt Quốc tế DND | https://www.facebook.com/VienMatQuocTe | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV tư nhân | Bệnh viện Mắt Việt Nhật | https://www.facebook.com/matvietnhat | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Chỉ phẫu thuật CPT | https://www.facebook.com/cptmedical | tìm web | Chỉ nhãn khoa 263 dòng KQTT (lớn nhất) · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Ethicon (Johnson & Johnson MedTech) | https://www.facebook.com/Ethicon-Johnson-Johnson-154612871250587 | tìm web | Chỉ nhãn khoa 62 · nha khoa 55 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | FCI Ophthalmics | https://www.facebook.com/FCIOphthalmics | tìm web | Kìm 11 · trocar 3 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Iscon Surgicals | https://www.facebook.com/iscon.surgicals | tìm web | Dao nhãn khoa 62 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Oasis Medical | https://www.facebook.com/OASISMedicalInc | tìm web | Dao nhãn khoa 75 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Surgistar | https://www.facebook.com/Surgistar-inc-109665538503691 | tìm web | Dao nhãn khoa 132 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | USM Healthcare | https://www.facebook.com/usmhealthcare | tìm web | Chỉ nhãn khoa 99 · nha khoa 12 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hội / hội nghị quốc tế | Asia-Pacific Glaucoma Society | https://www.facebook.com/apglaucomasociety | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Bình Định | https://www.facebook.com/benhvienmattinhbinhdinh | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Bắc Ninh | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-t%E1%BB%89nh-B%E1%BA%AFc-Ninh-100063883036603 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Bắc Quảng Trị | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-B%E1%BA%AFc-Qu%E1%BA%A3ng-Tr%E1%BB%8B-61561098452282 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
@@ -133,7 +121,6 @@
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Quảng Bình | https://www.facebook.com/tthquangbinhhospital | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Quảng Nam | https://www.facebook.com/benhvienmatquangnam | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Thanh Hóa | https://www.facebook.com/benhvienmatthanhan | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
-| Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Thái Bình | https://www.facebook.com/mathanoithaibinh | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Thái Nguyên | https://www.facebook.com/BVMTN | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt tỉnh Gia Lai | https://www.facebook.com/benhvienmattinh.gialai | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt tỉnh Ninh Bình | https://www.facebook.com/ninhbinh.eye.hospital | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
@@ -142,6 +129,8 @@
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt tỉnh Tiền Giang | https://www.facebook.com/matsaigontiengiang | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Đồng Tháp | https://www.facebook.com/bvmsgdongthap | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện mắt Tây Nguyên | https://www.facebook.com/bvmattaynguyen | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hội / hội nghị quốc tế | Japan Glaucoma Society (日本緑内障学会) | https://www.facebook.com/BRIBOW.tech | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hội / hội nghị quốc tế | Japanese Ophthalmological Society (日本眼科学会) | https://www.facebook.com/swelbook | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Trung tâm Mắt tỉnh Quảng Ngãi | https://www.facebook.com/61560076179195 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 
 ## Chưa tìm được trang
@@ -166,29 +155,10 @@
 - Hội Nhãn khoa Việt Nam (VOS)
 - Hội Nhãn khoa TP. Hồ Chí Minh
 - Hội Tạo hình Thẩm mỹ Nhãn khoa Việt Nam
-- Hội Glôcôm Việt Nam
 - Hội Răng Hàm Mặt TP. Hồ Chí Minh
-- Hội Chỉnh nha Việt Nam
-- Hội Nội nha Việt Nam
 - Hội Phục hình Răng Việt Nam
-- Asia-Pacific Glaucoma Society
-- Japan Glaucoma Society (日本緑内障学会)
-- Japanese Ophthalmological Society (日本眼科学会)
 - APSOPRS — Asia-Pacific Society of Ophthalmic Plastic & Reconstructive Surgery
 - IDS Cologne — International Dental Show
-- Asia Pacific Dental Congress
-- AAE — American Association of Endodontists
-- Asian Pacific Endodontic Confederation
-- World Federation of Orthodontists
-- Asian Pacific Orthodontic Society
-- European Prosthodontic Association
-- Asian Academy of Prosthodontics
-- International CAD/CAM dental congress (digital dentistry)
-- Nha khoa Nhân Tâm
-- Nha khoa Quốc tế Việt Pháp
-- Nha khoa Westway
-- Nha khoa My Dentist
-- Nha khoa Up Dental
 - Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội
 - Khoa Mắt – Bệnh viện Chợ Rẫy
 - Khoa Mắt – Bệnh viện Thống Nhất
@@ -223,13 +193,39 @@
 - Hội Nha chu Việt Nam
 - Hội Răng Hàm Mặt Hà Nội
 - Hội Nha khoa Trẻ em Việt Nam
+- Ivoclar Việt Nam
+- GC Dental
+- GC Dental Việt Nam
 - Solventum (3M Oral Care) Việt Nam
+- Spident
+- SDI Limited
+- Coltene
+- Ultradent Việt Nam
+- Dentsply Sirona Việt Nam
+- United Dental Group (UDG)
 - Rogin Medical
 - Shenzhen Feihuan
+- SS White Dental
 - Hopf, Ringleb & Co (HORICO)
 - Edenta
+- DFS-Diamon
+- Surgistar
+- Oasis Medical
 - Kai Medical
+- Iscon Surgicals
+- Aurolab
 - Feather Safety Razor
+- BVI Medical (Beaver-Visitec)
+- Alcon Việt Nam
+- FCI Ophthalmics
+- Chỉ phẫu thuật CPT
 - SMI AG (Surgical Materials International)
+- USM Healthcare
+- Ethicon (Johnson & Johnson MedTech)
 - Ethicon (Johnson & Johnson MedTech) Việt Nam
+- B. Braun Việt Nam
+- Nha Khoa Mall (nhakhoamall.com)
+- TH Family (thfamily.vn)
 - VNQ10 (vnq10.vn)
+- Thiên Minh Dental (thienminhdental.com)
+- Việt Nha (vietnha.vn)
