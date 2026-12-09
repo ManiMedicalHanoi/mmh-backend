@@ -103,6 +103,12 @@ def main():
     title = f'Tổng hợp thầu NPP Hùng Vĩ, iCare · FY{FYC} đến {d2(TODAY)}'
     pdf = N.make_pdf(title, body, os.path.join(W.WORK, f'Tong hop thau NPP FY{FYC} - {TODAY.strftime("%Y%m%d")}.pdf'))
     shutil.copy(pdf, os.path.join(W.OUTD, os.path.basename(pdf)))
+    att = [pdf]
+    try:                                   # 09/12/2026: kèm PDF đánh giá gói thầu (mỗi gói NPP dự 1 trang)
+        import npp_board
+        bp, _ = npp_board.board('surg', W.WORK)
+        if bp and os.path.getsize(bp) < 18 * 1024 * 1024: att.append(bp)
+    except Exception as e: log('Lỗi dựng PDF đánh giá gói thầu:', e)
     if MODE == 'dry': log('(dry) không gửi'); return
     q = {'action': 'botNpp', 'op': 'prep', 'stage': 'wk', 'wk': W.WK, 'mode': 'live', 'force': 1}
     if MODE != 'live': q['testTo'] = TO          # live = cả team (To PIC địa bàn · CC quản lý, như tổng hợp tuần); không ghi trạng thái
@@ -112,9 +118,9 @@ def main():
     K_ = N.K   # 01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
     mail = K_.doc([K_.p(f'Dear {H(", ".join(pr.get("toNames") or [TO]))},'),
                    K_.p(f'Hệ thống Theo dõi thầu gửi tổng hợp thầu của NPP Hùng Vĩ, iCare từ đầu FY{FYC} đến <b>{d2(TODAY)}</b>. Nội dung gồm:'),
-                   K_.ul(['Chỉ số chính theo NPP', 'Số lượng theo nhóm sản phẩm']), K_.p('Hợp đồng còn hiệu lực và các gói tham dự từ đầu FY trong file PDF đính kèm.'),
+                   K_.ul(['Chỉ số chính theo NPP', 'Số lượng theo nhóm sản phẩm']), K_.p('Hợp đồng còn hiệu lực và các gói tham dự từ đầu FY trong file PDF đính kèm; file "Đánh giá gói thầu" có từng gói: hồ sơ mời thầu, biên bản mở thầu, kết quả và kết luận.'),
                    K_.h(1, 'Chỉ số chính theo NPP'), K_.raw(K_.from_html(tbl(head, rws))), K_.h(2, 'Số lượng theo nhóm sản phẩm'), K_.raw(K_.from_html(qhtml)), K_.sign()])
-    N.NM.send(pr['to'], pr.get('cc') or [], f'[Thầu] Tổng hợp thầu NPP Hùng Vĩ, iCare – FY{FYC} đến {d2(TODAY)}', mail, attach=[pdf], name=f'(Tổng hợp FY{FYC}) Thầu NPP Hùng Vĩ, iCare')
+    N.NM.send(pr['to'], pr.get('cc') or [], f'[Thầu] Tổng hợp thầu NPP Hùng Vĩ, iCare – FY{FYC} đến {d2(TODAY)}', mail, attach=att, name=f'(Tổng hợp FY{FYC}) Thầu NPP Hùng Vĩ, iCare')
     log('Đã gửi tới', ', '.join(pr['to']), '· CC', ', '.join(pr.get('cc') or []))
 
 if __name__ == '__main__':
