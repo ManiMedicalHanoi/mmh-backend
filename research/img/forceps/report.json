@@ -1,394 +1,13 @@
 {
  "pages": {
-  "alcon": {
-   "https://www.myalcon.com/professional/retina/": {
-    "u": "https://www.myalcon.com/professional/retina/",
-    "ok": true,
-    "status": 404,
-    "final": "https://www.myalcon.com/professional/retina/",
-    "title": "Page not Found 404 | MyAlcon",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://www.myalcon.com/sites/g/files/rbvwei2521/files/2026-07/ma-mi2-card1.png",
-      "w": 264,
-      "h": 200,
-      "a": "ma-mi2-card1"
-     }
-    ],
-    "links": [],
-    "dl_img_1_0.png": "https://www.myalcon.com/sites/g/files/rbvwei2521/files/2026-07/ma-mi2-card1.png => ok"
-   },
-   "https://www.alcon.com/eye-care-products/retina": {
-    "u": "https://www.alcon.com/eye-care-products/retina",
-    "ok": true,
-    "status": 404,
-    "final": "https://www.alcon.com/eye-care-products/retina",
-    "title": "Page Not Found | Alcon",
-    "og": null,
-    "imgs": [],
-    "links": []
-   },
-   "https://www.myalcon.com/international/professional/retina/vitreoretinal-instruments/": {
-    "u": "https://www.myalcon.com/international/professional/retina/vitreoretinal-instruments/",
-    "ok": true,
-    "status": 404,
-    "final": "https://www.myalcon.com/international/professional/retina/vitreoretinal-instruments/",
-    "title": "PAGE NOT FOUND | MyAlcon | International",
-    "og": null,
-    "imgs": [],
-    "links": []
-   },
-   "https://www.myalcon.com/professional/retina/surgical-instruments/": {
-    "u": "https://www.myalcon.com/professional/retina/surgical-instruments/",
-    "ok": true,
-    "status": 404,
-    "final": "https://www.myalcon.com/professional/retina/surgical-instruments/",
-    "title": "Page not Found 404 | MyAlcon",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://www.myalcon.com/sites/g/files/rbvwei2521/files/2026-07/ma-mi2-card1.png",
-      "w": 264,
-      "h": 200,
-      "a": "ma-mi2-card1"
-     }
-    ],
-    "links": [],
-    "dl_img_4_0.png": "https://www.myalcon.com/sites/g/files/rbvwei2521/files/2026-07/ma-mi2-card1.png => ok"
-   }
-  },
-  "vortex": {
-   "https://vortexsurgical.com/": {
-    "u": "https://vortexsurgical.com/",
+  "rumex2": {
+   "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps": {
+    "u": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps",
     "ok": true,
     "status": 200,
-    "final": "https://www.vortexsurgical.com/",
-    "title": "Surgical Retina | Vortex Surgical Inc | Chesterfield",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://static.wixstatic.com/media/11f902ad7192432d9077eca45c51d72a.jpg/v1/fill/w_1366,h_323,al_c,q_90,enc_avif,quality_auto/11f902ad7192432d9077eca45c51d72a.jpg",
-      "w": 1366,
-      "h": 323,
-      "a": "Stack of Magazines"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "Disposable Instrumentation"
-     },
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "ACTU8"
-     }
-    ],
-    "dl_img_1_0.jpg": "https://static.wixstatic.com/media/11f902ad7192432d9077eca45c51d72a.jpg/v1/fill/w_1366,h_323,al_c,q_90,enc_avif,quality_auto/11f902ad7192432d9077eca45c51d72a.jpg => ok"
-   },
-   "https://vortexsurgical.com/products/": {
-    "u": "https://vortexsurgical.com/products/",
-    "ok": true,
-    "status": 200,
-    "final": "https://www.vortexsurgical.com/products",
-    "title": "Products | vortexsurgical-new",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://static.wixstatic.com/media/65a890_deb30c65af674e6eb1dbf7dcb5c5733c~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_deb30c65af674e6eb1dbf7dcb5c5733c~mv2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "ACTU8 Forceps"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_8631b6cd43c64e0bb2ded8f2f7a86b9f~mv2.png/v1/fill/w_459,h_225,al_c,q_95,enc_avif,quality_auto/65a890_8631b6cd43c64e0bb2ded8f2f7a86b9f~mv2.png",
-      "w": 459,
-      "h": 225,
-      "a": "Illuminated Depressors"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_b43a35c0c6af48a1b1eeaa0f45561f91~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_b43a35c0c6af48a1b1eeaa0f45561f91~mv2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Ocular Oncology"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_a9b6662e8e08450d9cd89de5a12b005d~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_a9b6662e8e08450d9cd89de5a12b005d~mv2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Laser Probes"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_73644c06c1c748a3b45ee09a2fcd6959~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_73644c06c1c748a3b45ee09a2fcd6959~mv2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Drainage Devices"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_fb175d98326142639c063ab7abbbc5c3~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_fb175d98326142639c063ab7abbbc5c3~mv2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Irrigation/Injection Devices"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_c9acec60a63349d686c76ed003cb17a6~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_c9acec60a63349d686c76ed003cb17a6~mv2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Membrane Scrapers"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_870bbc298e6a45a3891796d7805efd49~mv2_d_1672_2508_s_2.png/v1/fill/w_459,h_225,al_c,q_95,enc_avif,quality_auto/65a890_870bbc298e6a45a3891796d7805efd49~mv2_d_1672_2508_s_2.png",
-      "w": 459,
-      "h": 225,
-      "a": "Intravitreal Injection Kits"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_ff20a4347bee417da532725c97f18b46~mv2_d_3888_2592_s_4_2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_ff20a4347bee417da532725c97f18b46~mv2_d_3888_2592_s_4_2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Procedural Convenience Kits"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_a573a550c2d945f6a5dbbbdba267db85~mv2_d_1484_1218_s_2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_a573a550c2d945f6a5dbbbdba267db85~mv2_d_1484_1218_s_2.jpg",
-      "w": 459,
-      "h": 225,
-      "a": "Disposable Lenses"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/c422c3_7fe2c574e2484d3ba3b3fe2ede9c58c2~mv2.png/v1/fill/w_459,h_225,al_c,q_95,enc_avif,quality_auto/c422c3_7fe2c574e2484d3ba3b3fe2ede9c58c2~mv2.png",
-      "w": 459,
-      "h": 225,
-      "a": "Foxman Scleral Depressor"
-     }
-    ],
-    "links": [
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "Disposable Instrumentation"
-     },
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "ACTU8 Forceps\n\nFoxman Scleral Depressor"
-     },
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "ACTU8"
-     }
-    ],
-    "dl_img_2_0.jpg": "https://static.wixstatic.com/media/65a890_deb30c65af674e6eb1dbf7dcb5c5733c~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_deb30c65af674e6eb1dbf7dcb5c5733c~mv2.jpg => ok",
-    "dl_img_2_1.png": "https://static.wixstatic.com/media/65a890_8631b6cd43c64e0bb2ded8f2f7a86b9f~mv2.png/v1/fill/w_459,h_225,al_c,q_95,enc_avif,quality_auto/65a890_8631b6cd43c64e0bb2ded8f2f7a86b9f~mv2.png => ok",
-    "dl_img_2_2.jpg": "https://static.wixstatic.com/media/65a890_b43a35c0c6af48a1b1eeaa0f45561f91~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_b43a35c0c6af48a1b1eeaa0f45561f91~mv2.jpg => ok",
-    "dl_img_2_3.jpg": "https://static.wixstatic.com/media/65a890_a9b6662e8e08450d9cd89de5a12b005d~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_a9b6662e8e08450d9cd89de5a12b005d~mv2.jpg => ok",
-    "dl_img_2_4.jpg": "https://static.wixstatic.com/media/65a890_73644c06c1c748a3b45ee09a2fcd6959~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_73644c06c1c748a3b45ee09a2fcd6959~mv2.jpg => ok",
-    "dl_img_2_5.jpg": "https://static.wixstatic.com/media/65a890_fb175d98326142639c063ab7abbbc5c3~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_fb175d98326142639c063ab7abbbc5c3~mv2.jpg => ok",
-    "dl_img_2_6.jpg": "https://static.wixstatic.com/media/65a890_c9acec60a63349d686c76ed003cb17a6~mv2.jpg/v1/fill/w_459,h_225,al_c,q_90,enc_avif,quality_auto/65a890_c9acec60a63349d686c76ed003cb17a6~mv2.jpg => ok",
-    "dl_img_2_7.png": "https://static.wixstatic.com/media/65a890_870bbc298e6a45a3891796d7805efd49~mv2_d_1672_2508_s_2.png/v1/fill/w_459,h_225,al_c,q_95,enc_avif,quality_auto/65a890_870bbc298e6a45a3891796d7805efd49~mv2_d_1672_2508_s_2.png => ok"
-   },
-   "https://vortexsurgical.com/actu8/": {
-    "u": "https://vortexsurgical.com/actu8/",
-    "ok": true,
-    "status": 200,
-    "final": "https://www.vortexsurgical.com/actu8",
-    "title": "Disposable Instrumentation | vortexsurgical-new",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://static.wixstatic.com/media/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg/v1/fill/w_331,h_186,al_c,q_90,enc_avif,quality_auto/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg",
-      "w": 331,
-      "h": 186,
-      "a": ""
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg/v1/fill/w_504,h_326,al_c,q_80,usm_0.33_1.00_0.00,enc_avif,quality_auto/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg",
-      "w": 504,
-      "h": 326,
-      "a": ""
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_35ee08ca40de420aae32283355ac6187~mv2.jpg/v1/crop/x_0,y_3,w_787,h_611/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4626%202%20(2)_edited_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_4626 2 (2)_edited_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_a2de2594ab814fb69814a5a1da292fd5~mv2.jpg/v1/crop/x_0,y_65,w_1282,h_995/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_7839%202%20(1)_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_7839 2 (1)_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_2728e4c9d34d4dc6b171a0d080696644~mv2.jpg/v1/crop/x_47,y_0,w_953,h_743/fill/w_290,h_226,al_c,q_90,enc_avif,quality_auto/IMG_7306%203_edited.jpg",
-      "w": 290,
-      "h": 226,
-      "a": "IMG_7306 3_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_e072666449ac481faf1334303fd7d883~mv2.jpg/v1/crop/x_100,y_0,w_736,h_571/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_6519%203_edited_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_6519 3_edited_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_4432 2 (1)_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_4432 2 (1)_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_29e55b7d81d343c290dac71d3c6e6b81~mv2_d_2508_1672_s_2.png/v1/fill/w_671,h_447,al_c,q_95,enc_avif,quality_auto/65a890_29e55b7d81d343c290dac71d3c6e6b81~mv2_d_2508_1672_s_2.png",
-      "w": 671,
-      "h": 447,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "Disposable Instrumentation"
-     },
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "ACTU8"
-     }
-    ],
-    "dl_img_3_0.jpg": "https://static.wixstatic.com/media/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg/v1/fill/w_331,h_186,al_c,q_90,enc_avif,quality_auto/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg => ok",
-    "dl_img_3_1.jpg": "https://static.wixstatic.com/media/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg/v1/fill/w_504,h_326,al_c,q_80,usm_0.33_1.00_0.00,enc_avif,quality_auto/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg => ok",
-    "dl_img_3_2.jpg": "https://static.wixstatic.com/media/65a890_35ee08ca40de420aae32283355ac6187~mv2.jpg/v1/crop/x_0,y_3,w_787,h_611/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4626%202%20(2)_edited_edited.jpg => ok",
-    "dl_img_3_3.jpg": "https://static.wixstatic.com/media/65a890_a2de2594ab814fb69814a5a1da292fd5~mv2.jpg/v1/crop/x_0,y_65,w_1282,h_995/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_7839%202%20(1)_edited.jpg => ok",
-    "dl_img_3_4.jpg": "https://static.wixstatic.com/media/65a890_2728e4c9d34d4dc6b171a0d080696644~mv2.jpg/v1/crop/x_47,y_0,w_953,h_743/fill/w_290,h_226,al_c,q_90,enc_avif,quality_auto/IMG_7306%203_edited.jpg => ok",
-    "dl_img_3_5.jpg": "https://static.wixstatic.com/media/65a890_e072666449ac481faf1334303fd7d883~mv2.jpg/v1/crop/x_100,y_0,w_736,h_571/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_6519%203_edited_edited.jpg => ok",
-    "dl_img_3_6.jpg": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg => ok",
-    "dl_img_3_7.jpg": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg => ok"
-   },
-   "https://corza.com/uk/products/vortex-surgical": {
-    "u": "https://corza.com/uk/products/vortex-surgical",
-    "ok": true,
-    "status": 200,
-    "final": "https://corza.com/uk/products/vortex-surgical/",
-    "title": "Vortex - Corza Medical UK",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://corza.com/uk/wp-content/uploads/sites/7/2023/08/Vortex_Forceps_banner_1440.png",
-      "w": 1440,
-      "h": 800,
-      "a": ""
-     },
-     {
-      "s": "https://corza.com/uk/wp-content/uploads/sites/7/2023/08/Vortex-ACTU8-Forceps_Mid_image_800.png",
-      "w": 800,
-      "h": 750,
-      "a": ""
-     },
-     {
-      "s": "https://corza.com/uk/wp-content/uploads/sites/7/2023/08/Vortex_magazine_800.png",
-      "w": 800,
-      "h": 749,
-      "a": ""
-     }
-    ],
-    "links": [],
-    "dl_img_4_0.png": "https://corza.com/uk/wp-content/uploads/sites/7/2023/08/Vortex_Forceps_banner_1440.png => ok",
-    "dl_img_4_1.png": "https://corza.com/uk/wp-content/uploads/sites/7/2023/08/Vortex-ACTU8-Forceps_Mid_image_800.png => ok",
-    "dl_img_4_2.png": "https://corza.com/uk/wp-content/uploads/sites/7/2023/08/Vortex_magazine_800.png => ok"
-   },
-   "https://www.vortexsurgical.com/actu8": {
-    "u": "https://www.vortexsurgical.com/actu8",
-    "ok": true,
-    "status": 200,
-    "final": "https://www.vortexsurgical.com/actu8",
-    "title": "Disposable Instrumentation | vortexsurgical-new",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://static.wixstatic.com/media/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg/v1/fill/w_331,h_186,al_c,q_90,enc_avif,quality_auto/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg",
-      "w": 331,
-      "h": 186,
-      "a": ""
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg/v1/fill/w_504,h_326,al_c,q_80,usm_0.33_1.00_0.00,enc_avif,quality_auto/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg",
-      "w": 504,
-      "h": 326,
-      "a": ""
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_35ee08ca40de420aae32283355ac6187~mv2.jpg/v1/crop/x_0,y_3,w_787,h_611/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4626%202%20(2)_edited_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_4626 2 (2)_edited_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_a2de2594ab814fb69814a5a1da292fd5~mv2.jpg/v1/crop/x_0,y_65,w_1282,h_995/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_7839%202%20(1)_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_7839 2 (1)_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_2728e4c9d34d4dc6b171a0d080696644~mv2.jpg/v1/crop/x_47,y_0,w_953,h_743/fill/w_290,h_226,al_c,q_90,enc_avif,quality_auto/IMG_7306%203_edited.jpg",
-      "w": 290,
-      "h": 226,
-      "a": "IMG_7306 3_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_e072666449ac481faf1334303fd7d883~mv2.jpg/v1/crop/x_100,y_0,w_736,h_571/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_6519%203_edited_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_6519 3_edited_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_4432 2 (1)_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg",
-      "w": 290,
-      "h": 225,
-      "a": "IMG_4432 2 (1)_edited.jpg"
-     },
-     {
-      "s": "https://static.wixstatic.com/media/65a890_29e55b7d81d343c290dac71d3c6e6b81~mv2_d_2508_1672_s_2.png/v1/fill/w_671,h_447,al_c,q_95,enc_avif,quality_auto/65a890_29e55b7d81d343c290dac71d3c6e6b81~mv2_d_2508_1672_s_2.png",
-      "w": 671,
-      "h": 447,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "Disposable Instrumentation"
-     },
-     {
-      "h": "https://www.vortexsurgical.com/actu8",
-      "t": "ACTU8"
-     }
-    ],
-    "dl_img_5_0.jpg": "https://static.wixstatic.com/media/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg/v1/fill/w_331,h_186,al_c,q_90,enc_avif,quality_auto/c422c3_53c562bd4f7a48ff98b6617f9f02cbc0f000.jpg => ok",
-    "dl_img_5_1.jpg": "https://static.wixstatic.com/media/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg/v1/fill/w_504,h_326,al_c,q_80,usm_0.33_1.00_0.00,enc_avif,quality_auto/65a890_8eb47cfedaa0405ea0f6880b1693e25ff000.jpg => ok",
-    "dl_img_5_2.jpg": "https://static.wixstatic.com/media/65a890_35ee08ca40de420aae32283355ac6187~mv2.jpg/v1/crop/x_0,y_3,w_787,h_611/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4626%202%20(2)_edited_edited.jpg => ok",
-    "dl_img_5_3.jpg": "https://static.wixstatic.com/media/65a890_a2de2594ab814fb69814a5a1da292fd5~mv2.jpg/v1/crop/x_0,y_65,w_1282,h_995/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_7839%202%20(1)_edited.jpg => ok",
-    "dl_img_5_4.jpg": "https://static.wixstatic.com/media/65a890_2728e4c9d34d4dc6b171a0d080696644~mv2.jpg/v1/crop/x_47,y_0,w_953,h_743/fill/w_290,h_226,al_c,q_90,enc_avif,quality_auto/IMG_7306%203_edited.jpg => ok",
-    "dl_img_5_5.jpg": "https://static.wixstatic.com/media/65a890_e072666449ac481faf1334303fd7d883~mv2.jpg/v1/crop/x_100,y_0,w_736,h_571/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_6519%203_edited_edited.jpg => ok",
-    "dl_img_5_6.jpg": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg => ok",
-    "dl_img_5_7.jpg": "https://static.wixstatic.com/media/65a890_0a29247255284944b5f4a25b4485ab1c~mv2.jpg/v1/crop/x_20,y_0,w_1397,h_1084/fill/w_290,h_225,al_c,q_90,enc_avif,quality_auto/IMG_4432%202%20(1)_edited.jpg => ok"
-   }
-  },
-  "rumex": {
-   "https://www.rumex.com/search?q=12-410-25D": {
-    "u": "https://www.rumex.com/search?q=12-410-25D",
-    "ok": true,
-    "status": 200,
-    "final": "https://rumex.com/search?q=12-410-25D",
-    "title": "Search: 2 results found for \"12-410-25D\" — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980",
+    "final": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps",
+    "title": "12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel, 6 per Box — Rumex.COM",
+    "og": "https://rumex.com/cdn/shop/files/12-410-25D_2048x630.png?v=1774914401",
     "imgs": [
      {
       "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
@@ -397,9 +16,129 @@
       "a": ""
      },
      {
-      "s": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_269x161.png?v=1640332272",
-      "w": 268,
-      "h": 161,
+      "s": "https://rumex.com/cdn/shop/files/12-410-25D_589x182.png?v=1774914401",
+      "w": 589,
+      "h": 181,
+      "a": "999R 12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel,"
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_589x354.png?v=1640332272",
+      "w": 589,
+      "h": 353,
+      "a": "999R 12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel,"
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395",
+      "w": 1241,
+      "h": 1754,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395",
+      "w": 1241,
+      "h": 1754,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Vitreoretinal_products-web.png?v=1726152304",
+      "w": 905,
+      "h": 1280,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
+      "w": 905,
+      "h": 1280,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
+      "w": 875,
+      "h": 1241,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
+      "w": 1241,
+      "h": 874,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
       "a": ""
      },
      {
@@ -421,142 +160,23 @@
       "a": ""
      }
     ],
-    "links": [
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com",
-      "t": "Rumex US Store"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#site-main",
-      "t": "Skip to content"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#site-header-nav",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": "12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel, 6 pe"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": "View full details"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": "12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, Plasti"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": "View full details"
-     }
-    ],
-    "dl_img_1_0.png": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980 => ok",
+    "links": [],
+    "dl_img_1_0.png": "https://rumex.com/cdn/shop/files/12-410-25D_2048x630.png?v=1774914401 => ok",
     "dl_img_1_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_1_2.png": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_269x161.png?v=1640332272 => ok",
-    "dl_img_1_3.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_1_4.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
-    "dl_img_1_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok"
+    "dl_img_1_2.png": "https://rumex.com/cdn/shop/files/12-410-25D_589x182.png?v=1774914401 => ok",
+    "dl_img_1_3.png": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_589x354.png?v=1640332272 => ok",
+    "dl_img_1_4.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
+    "dl_img_1_5.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
+    "dl_img_1_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395 => ok",
+    "dl_img_1_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395 => ok"
    },
-   "https://www.rumex.com/search?q=12-304-25D": {
-    "u": "https://www.rumex.com/search?q=12-304-25D",
+   "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps": {
+    "u": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps",
     "ok": true,
     "status": 200,
-    "final": "https://rumex.com/search?q=12-304-25D",
-    "title": "Search: 2 results found for \"12-304-25D\" — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980",
+    "final": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps",
+    "title": "12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, Plastic Handle 360ᵒ, 6 per Box — Rumex.COM",
+    "og": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_1200x1200.jpg?v=1637759939",
     "imgs": [
      {
       "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
@@ -565,9 +185,117 @@
       "a": ""
      },
      {
-      "s": "https://rumex.com/cdn/shop/products/12-304K_fd3047c3-0eb1-4320-96d4-89b58e2b1281_269x161.png?v=1640331993",
-      "w": 268,
-      "h": 161,
+      "s": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_589x589.jpg?v=1637759939",
+      "w": 589,
+      "h": 589,
+      "a": "999R 12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, P"
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/products/12-410-25DPblue_589x589.jpg?v=1637759939",
+      "w": 589,
+      "h": 589,
+      "a": "999R 12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, P"
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/files/12-410-tip_03076c17-9c4f-42f5-a7d4-7d7465bd0d43_589x589.png?v=1707902732",
+      "w": 589,
+      "h": 589,
+      "a": "999R 12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, P"
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Variety_of_Capsulorhexis_forceps_web.png?v=1753787767",
+      "w": 874,
+      "h": 1241,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
+      "w": 905,
+      "h": 1280,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
+      "w": 875,
+      "h": 1241,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
+      "w": 1241,
+      "h": 874,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='362'></svg>",
+      "w": 512,
+      "h": 362,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='288'></svg>",
+      "w": 512,
+      "h": 288,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
       "a": ""
      },
      {
@@ -583,153 +311,184 @@
       "a": ""
      },
      {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
       "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
       "w": 447,
       "h": 441,
       "a": ""
      }
     ],
-    "links": [
-     {
-      "h": "https://rumex.us/search?q=12-304-25D&geopro_redirect=popup&geopro_from=rumex.com",
-      "t": "Rumex US Store"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#site-main",
-      "t": "Skip to content"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#site-header-nav",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-304-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps?_pos=1&_sid=7c72b4e58&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps?_pos=1&_sid=7c72b4e58&_ss=r",
-      "t": "12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, Stain"
-     },
-     {
-      "h": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps?_pos=1&_sid=7c72b4e58&_ss=r",
-      "t": "View full details"
-     },
-     {
-      "h": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps?_pos=2&_sid=7c72b4e58&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps?_pos=2&_sid=7c72b4e58&_ss=r",
-      "t": "12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Platform"
-     },
-     {
-      "h": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps?_pos=2&_sid=7c72b4e58&_ss=r",
-      "t": "View full details"
-     }
-    ],
-    "dl_img_2_0.png": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980 => ok",
+    "links": [],
+    "dl_img_2_0.jpg": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_1200x1200.jpg?v=1637759939 => ok",
     "dl_img_2_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_2_2.png": "https://rumex.com/cdn/shop/products/12-304K_fd3047c3-0eb1-4320-96d4-89b58e2b1281_269x161.png?v=1640331993 => ok",
-    "dl_img_2_3.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_2_4.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
-    "dl_img_2_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok"
+    "dl_img_2_2.jpg": "https://rumex.com/cdn/shop/products/12-410-25DPblue1_589x589.jpg?v=1637759939 => ok",
+    "dl_img_2_3.jpg": "https://rumex.com/cdn/shop/products/12-410-25DPblue_589x589.jpg?v=1637759939 => ok",
+    "dl_img_2_4.png": "https://rumex.com/cdn/shop/files/12-410-tip_03076c17-9c4f-42f5-a7d4-7d7465bd0d43_589x589.png?v=1707902732 => ok",
+    "dl_img_2_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
+    "dl_img_2_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Variety_of_Capsulorhexis_forceps_web.png?v=1753787767 => ok",
+    "dl_img_2_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png => ok"
    },
-   "https://www.rumex.com/search?q=12-410-23DP": {
-    "u": "https://www.rumex.com/search?q=12-410-23DP",
+   "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps": {
+    "u": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps",
     "ok": true,
     "status": 200,
-    "final": "https://rumex.com/search?q=12-410-23DP",
-    "title": "Search: 2 results found for \"12-410-23DP\" — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980",
+    "final": "https://rumex.com/products/12-304-25dp-disposable_vitreoretinal_gripping_forceps",
+    "title": "12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Platform\", 25 Ga, Plastic Handle 360ᵒ, 6 per Box — Rumex.COM",
+    "og": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_1200x1200.jpg?v=1637759927",
     "imgs": [
      {
       "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
       "w": 1023,
       "h": 300,
+      "a": ""
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_589x589.jpg?v=1637759927",
+      "w": 589,
+      "h": 589,
+      "a": "999R 12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Pla"
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/products/12-304-25DPblue_589x589.jpg?v=1637759927",
+      "w": 589,
+      "h": 589,
+      "a": "999R 12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Pla"
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/products/12-304k_bfb78610-1490-4b97-80a6-5a48674d872e_589x354.png?v=1637759927",
+      "w": 589,
+      "h": 353,
+      "a": "999R 12-304-25DP Disposable Vitreoretinal Gripping Forceps with a \"Crocodile Pla"
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Disposable_Vitreo_360-lq.png?v=1737541722",
+      "w": 875,
+      "h": 1241,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
+      "w": 905,
+      "h": 1280,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
+      "w": 875,
+      "h": 1241,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
+      "w": 1241,
+      "h": 874,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='362'></svg>",
+      "w": 512,
+      "h": 362,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='288'></svg>",
+      "w": 512,
+      "h": 288,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'></svg>",
+      "w": 512,
+      "h": 512,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
       "a": ""
      },
      {
@@ -739,294 +498,23 @@
       "a": ""
      }
     ],
-    "links": [
-     {
-      "h": "https://rumex.us/search?q=12-410-23DP&geopro_redirect=popup&geopro_from=rumex.com",
-      "t": "Rumex US Store"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#site-main",
-      "t": "Skip to content"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#site-header-nav",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-23dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=1&_sid=29a5c1d7f&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-23dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=1&_sid=29a5c1d7f&_ss=r",
-      "t": "12-410-23DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 23 Ga, Plasti"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-23dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=1&_sid=29a5c1d7f&_ss=r",
-      "t": "View full details"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-23DP#",
-      "t": ""
-     }
-    ],
-    "dl_img_3_0.png": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980 => ok",
+    "links": [],
+    "dl_img_3_0.jpg": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_1200x1200.jpg?v=1637759927 => ok",
     "dl_img_3_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_3_2.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok"
+    "dl_img_3_2.jpg": "https://rumex.com/cdn/shop/products/12-304-25DPblue1_589x589.jpg?v=1637759927 => ok",
+    "dl_img_3_3.jpg": "https://rumex.com/cdn/shop/products/12-304-25DPblue_589x589.jpg?v=1637759927 => ok",
+    "dl_img_3_4.png": "https://rumex.com/cdn/shop/products/12-304k_bfb78610-1490-4b97-80a6-5a48674d872e_589x354.png?v=1637759927 => ok",
+    "dl_img_3_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
+    "dl_img_3_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Disposable_Vitreo_360-lq.png?v=1737541722 => ok",
+    "dl_img_3_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png => ok"
    },
-   "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com": {
-    "u": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com",
+   "https://rumex.com/products/12-304-25d_disposable_gripping_forceps": {
+    "u": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps",
     "ok": true,
     "status": 200,
-    "final": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com",
-    "title": "12-410-25D - Rumex US",
-    "og": "http://rumex.us/cdn/shop/files/Logo_5000x987_5b7d4c05-c439-4f17-8a82-67d96e0c6a7e_1024x.png?v=1614316218",
-    "imgs": [
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/products/21-R7004_ef078972-8c5d-4fb3-84ba-ed02aa9c8e77_large.png?v=1756683439",
-      "w": 480,
-      "h": 288,
-      "a": "Lacrimal Intubation Set"
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/21-R2225_large.png?v=1775196654",
-      "w": 480,
-      "h": 288,
-      "a": "Viscoelastic Cannula"
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/715_3406_large.png?v=1775196653",
-      "w": 480,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/14-0221S_large.png?v=1775196356",
-      "w": 480,
-      "h": 288,
-      "a": "14-0221S Barraquer Speculum with Solid Blades, Temporal, Adult Size, 14.00 mm Bl"
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/14-028S_large.png?v=1775196373",
-      "w": 480,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/14-028NEW2_large.png?v=1775196370",
-      "w": 480,
-      "h": 288,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://rumex.us/collections/all-reusable-forceps",
-      "t": "Forceps"
-     },
-     {
-      "h": "https://rumex.us/collections/vitreoretinal-forceps",
-      "t": "Forceps"
-     },
-     {
-      "h": "https://rumex.us/collections/all-disposable-forceps",
-      "t": "Forceps"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "Smart Premium"
-     },
-     {
-      "h": "https://rumex.us/collections/capsulorhexis-forceps",
-      "t": "Capsulorhexis Forceps"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "About us"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "Service"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "Docs"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "New"
-     },
-     {
-      "h": "https://rumex.us/collections/all-reusable-forceps",
-      "t": "Forceps"
-     },
-     {
-      "h": "https://rumex.us/collections/vitreoretinal-forceps",
-      "t": "Forceps"
-     },
-     {
-      "h": "https://rumex.us/collections/all-disposable-forceps",
-      "t": "Forceps"
-     },
-     {
-      "h": "https://rumex.us/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/collections/vitreoretinal-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "Smart Premium"
-     },
-     {
-      "h": "https://rumex.us/collections/capsulorhexis-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "About us"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "Service"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "Docs"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": "New"
-     },
-     {
-      "h": "https://rumex.us/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=0b4a7c143&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=0b4a7c143&_ss=r",
-      "t": "12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel, 6 pe"
-     },
-     {
-      "h": "https://rumex.us/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=0b4a7c143&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=0b4a7c143&_ss=r",
-      "t": "12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, Plasti"
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#",
-      "t": ""
-     }
-    ],
-    "dl_img_4_0.png": "http://rumex.us/cdn/shop/files/Logo_5000x987_5b7d4c05-c439-4f17-8a82-67d96e0c6a7e_1024x.png?v=1614316218 => ok",
-    "dl_img_4_1.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/products/21-R7004_ef078972-8c5d-4fb3-84ba-ed02aa9c8e77_large.png?v=1756683439 => ok",
-    "dl_img_4_2.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/21-R2225_large.png?v=1775196654 => ok",
-    "dl_img_4_3.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/715_3406_large.png?v=1775196653 => ok",
-    "dl_img_4_4.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/14-0221S_large.png?v=1775196356 => ok",
-    "dl_img_4_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/14-028S_large.png?v=1775196373 => ok",
-    "dl_img_4_6.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/14-028NEW2_large.png?v=1775196370 => ok"
-   },
-   "https://rumex.com/search?q=12-410-25D#site-main": {
-    "u": "https://rumex.com/search?q=12-410-25D#site-main",
-    "ok": true,
-    "status": 200,
-    "final": "https://rumex.com/search?q=12-410-25D#site-main",
-    "title": "Search: 2 results found for \"12-410-25D\" — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980",
+    "final": "https://rumex.com/products/12-304-25d_disposable_gripping_forceps",
+    "title": "12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, Stainless Steel, 6 per Box — Rumex.COM",
+    "og": "https://rumex.com/cdn/shop/files/12-304-25D_2048x630.png?v=1774914378",
     "imgs": [
      {
       "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
@@ -1035,9 +523,129 @@
       "a": ""
      },
      {
-      "s": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_269x161.png?v=1640332272",
-      "w": 268,
-      "h": 161,
+      "s": "https://rumex.com/cdn/shop/files/12-304-25D_589x182.png?v=1774914378",
+      "w": 589,
+      "h": 181,
+      "a": "999R 12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, "
+     },
+     {
+      "s": "https://rumex.com/cdn/shop/products/12-304K_fd3047c3-0eb1-4320-96d4-89b58e2b1281_589x354.png?v=1640331993",
+      "w": 589,
+      "h": 353,
+      "a": "999R 12-304-25D Disposable Gripping Forceps with a \"Crocodile\" Platform, 25 Ga, "
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395",
+      "w": 1241,
+      "h": 1754,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395",
+      "w": 1241,
+      "h": 1754,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Vitreoretinal_products-web.png?v=1726152304",
+      "w": 905,
+      "h": 1280,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/VITREO_2026_rebrand_web.png",
+      "w": 905,
+      "h": 1280,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/Best_Selling_11_2024.png?v=1722527875",
+      "w": 875,
+      "h": 1241,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/RUMEX_Featured_Sets.png?v=1753786284",
+      "w": 1241,
+      "h": 874,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='158'></svg>",
+      "w": 512,
+      "h": 158,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
+      "w": 447,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
+      "w": 448,
+      "h": 441,
+      "a": ""
+     },
+     {
+      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
+      "w": 512,
+      "h": 308,
       "a": ""
      },
      {
@@ -1059,617 +667,32 @@
       "a": ""
      }
     ],
-    "links": [
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#site-main",
-      "t": "Rumex US Store"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#site-main",
-      "t": "Skip to content"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#site-header-nav",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": "12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel, 6 pe"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": "View full details"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": "12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, Plasti"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": "View full details"
-     }
-    ],
-    "dl_img_5_0.png": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980 => ok",
-    "dl_img_5_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_5_2.png": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_269x161.png?v=1640332272 => ok",
-    "dl_img_5_3.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_5_4.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
-    "dl_img_5_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok"
-   },
-   "https://rumex.com/search?q=12-410-25D#": {
-    "u": "https://rumex.com/search?q=12-410-25D#",
-    "ok": true,
-    "status": null,
-    "final": "https://rumex.com/search?q=12-410-25D#",
-    "title": "Search: 2 results found for \"12-410-25D\" — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980",
-    "imgs": [
-     {
-      "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
-      "w": 1023,
-      "h": 300,
-      "a": ""
-     },
-     {
-      "s": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_269x161.png?v=1640332272",
-      "w": 268,
-      "h": 161,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166",
-      "w": 448,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://rumex.us/search?q=12-410-25D&geopro_redirect=popup&geopro_from=rumex.com#site-main",
-      "t": "Rumex US Store"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#site-main",
-      "t": "Skip to content"
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#site-header-nav",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/search?q=12-410-25D#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": "12-410-25D Disposable Eckardt End-Gripping Forceps, 25 Ga, Stainless Steel, 6 pe"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25d_disposable_eckardt_end_gripping_forceps?_pos=1&_sid=971663032&_ss=r",
-      "t": "View full details"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": "12-410-25DP Disposable Vitreoretinal Eckardt End-Gripping Forceps, 25 Ga, Plasti"
-     },
-     {
-      "h": "https://rumex.com/products/12-410-25dp-disposable_vitreoretinal_eckardt_end_gripping_forceps?_pos=2&_sid=971663032&_ss=r",
-      "t": "View full details"
-     }
-    ],
-    "dl_img_6_0.png": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980 => ok",
-    "dl_img_6_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_6_2.png": "https://rumex.com/cdn/shop/products/12-410K_de7530c3-e537-4221-ba35-76b2aa8d559c_269x161.png?v=1640332272 => ok",
-    "dl_img_6_3.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_6_4.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
-    "dl_img_6_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok"
-   },
-   "https://rumex.com/collections/all-reusable-forceps": {
-    "u": "https://rumex.com/collections/all-reusable-forceps",
+    "links": [],
+    "dl_img_4_0.png": "https://rumex.com/cdn/shop/files/12-304-25D_2048x630.png?v=1774914378 => ok",
+    "dl_img_4_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
+    "dl_img_4_2.png": "https://rumex.com/cdn/shop/files/12-304-25D_589x182.png?v=1774914378 => ok",
+    "dl_img_4_3.png": "https://rumex.com/cdn/shop/products/12-304K_fd3047c3-0eb1-4320-96d4-89b58e2b1281_589x354.png?v=1640331993 => ok",
+    "dl_img_4_4.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
+    "dl_img_4_5.png": "https://cdn.shopify.com/s/files/1/0040/4504/5869/files/CE.png?v=1721998166 => ok",
+    "dl_img_4_6.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_eng_web.png?v=1739376395 => ok",
+    "dl_img_4_7.png": "https://cdn.shopify.com/s/files/1/0605/8249/4420/files/SSDispInstr_-_esp_web.png?v=1739376395 => ok"
+   }
+  },
+  "fci2": {
+   "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/": {
+    "u": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
     "ok": true,
     "status": 200,
-    "final": "https://rumex.com/collections/all-reusable-forceps",
-    "title": "Ophthalmic Reusable Forceps – Rumex COM — Rumex.COM",
-    "og": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980",
-    "imgs": [
-     {
-      "s": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584",
-      "w": 1023,
-      "h": 300,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='285'></svg>",
-      "w": 512,
-      "h": 285,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='268'></svg>",
-      "w": 512,
-      "h": 268,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     },
-     {
-      "s": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg>",
-      "w": 512,
-      "h": 308,
-      "a": ""
-     },
-     {
-      "s": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222",
-      "w": 447,
-      "h": 441,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://rumex.us/collections/all-reusable-forceps?geopro_redirect=popup&geopro_from=rumex.com",
-      "t": "Rumex US Store"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#site-main",
-      "t": "Skip to content"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#site-header-nav",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/reusable-posterior-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-disposable-forceps",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps#",
-      "t": ""
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps/new-instrument_yes",
-      "t": "Yes\n                (3)"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps/group_reusable-anterior",
-      "t": "Reusable Anterior\n                (186)"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps/type_capsulorhexis-forceps",
-      "t": "Capsulorhexis Forceps\n                (64)"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps/type_forceps",
-      "t": "Forceps\n                (122)"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps/procedure_cataract",
-      "t": "Cataract\n                (76)"
-     },
-     {
-      "h": "https://rumex.com/collections/all-reusable-forceps/procedure_corneal",
-      "t": "Corneal\n                (10)"
-     }
-    ],
-    "dl_img_7_0.png": "https://rumex.com/cdn/shop/files/R_logo_1200x628_7fd1abd6-859e-47ad-84b3-7ea278dd838f_1204x630.png?v=1791961980 => ok",
-    "dl_img_7_1.png": "https://rumex.com/cdn/shop/files/Logo_NY2627_cut_1024x300.png?v=1796106584 => ok",
-    "dl_img_7_2.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_7_3.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_7_4.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_7_5.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok",
-    "dl_img_7_6.jpg": "data:image/svg+xml;utf8,<svg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='308'></svg> => ok",
-    "dl_img_7_7.png": "https://cdn.shopify.com/s/files/1/0116/8411/8594/files/FDA_b0617e97-9007-42cc-9dd5-784e65b940f6.png?v=1721920222 => ok"
-   },
-   "https://rumex.com/collections/reusable-posterior-forceps": {
-    "u": "https://rumex.com/collections/reusable-posterior-forceps",
-    "ok": true,
-    "status": 429,
-    "final": "https://rumex.com/collections/reusable-posterior-forceps",
-    "title": "Just a moment...",
-    "og": null,
-    "imgs": [],
-    "links": []
-   },
-   "https://rumex.com/collections/all-disposable-forceps": {
-    "u": "https://rumex.com/collections/all-disposable-forceps",
-    "ok": true,
-    "status": 429,
-    "final": "https://rumex.com/collections/all-disposable-forceps",
-    "title": "Just a moment...",
+    "final": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
+    "title": "",
     "og": null,
     "imgs": [],
     "links": []
    }
   },
-  "geuder": {
-   "https://geuder.de/en/pages/all-instruments": {
-    "u": "https://geuder.de/en/pages/all-instruments",
+  "geuder2": {
+   "https://geuder.de/en/all-instruments": {
+    "u": "https://geuder.de/en/all-instruments",
     "ok": true,
     "status": 200,
     "final": "https://geuder.de/en/all-instruments",
@@ -1783,6 +806,10 @@
      {
       "h": "https://cdn.sanity.io/files/a6nnlofq/production/e688f11502a05ffc383fa08057dc5be08c259cf0.pdf",
       "t": "09 Forceps\n\nEN\nDownload →"
+     },
+     {
+      "h": "https://cdn.sanity.io/files/a6nnlofq/production/4e8cd81cb2188d2e931981a17e3207ba0ddce7f2.pdf",
+      "t": "15 Single Use Instruments\n\nEN\nDownload →"
      }
     ],
     "dl_img_1_0.png": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop => ok",
@@ -1793,813 +820,11 @@
     "dl_img_1_5.png": "https://cdn.sanity.io/images/a6nnlofq/production/2b494a0e0da35eb2c3c56a036b7bc7007aa8e4eb-1200x800.png?auto=format&fit=max&q=75&w=800 => ok",
     "dl_img_1_6.png": "https://cdn.sanity.io/images/a6nnlofq/production/53d9ab589a97c4f2389dbacf3eed1ed3fcc5bbfa-1200x800.png?auto=format&fit=max&q=75&w=800 => ok",
     "dl_img_1_7.png": "https://cdn.sanity.io/images/a6nnlofq/production/fac963e40a5b4c3efdf8d073e7c783153c103342-1200x800.png?auto=format&fit=max&q=75&w=800 => ok"
-   },
-   "https://geuder.de/en/search?q=single-use+forceps": {
-    "u": "https://geuder.de/en/search?q=single-use+forceps",
-    "ok": true,
-    "status": 404,
-    "final": "https://geuder.de/en/search?q=single-use+forceps",
-    "title": "",
-    "og": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop",
-    "imgs": [],
-    "links": [],
-    "dl_img_2_0.png": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop => ok"
-   },
-   "https://geuder.de/en/search?q=46341": {
-    "u": "https://geuder.de/en/search?q=46341",
-    "ok": true,
-    "status": 404,
-    "final": "https://geuder.de/en/search?q=46341",
-    "title": "",
-    "og": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop",
-    "imgs": [],
-    "links": [],
-    "dl_img_3_0.png": "https://cdn.sanity.io/images/a6nnlofq/production/7339399a0e9e17630a49097f70cc7d5c7a378538-2200x2200.png?rect=0,525,2200,1150&w=1200&h=627&fit=crop => ok"
    }
   },
-  "fci": {
-   "https://med-shop.zeiss.ca/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x": {
-    "u": "https://med-shop.zeiss.ca/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
-    "ok": true,
-    "status": 404,
-    "final": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
-    "title": "Medical Technology Online Shop",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg",
-      "w": 300,
-      "h": 200,
-      "a": "This page is out of sight, but not out of mind"
-     },
-     {
-      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
-      "w": 2042,
-      "h": 280,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#",
-      "t": "Sign in"
-     }
-    ],
-    "dl_img_1_0.jpg": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg => ok",
-    "dl_img_1_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
-   },
-   "https://www.fci-ophthalmics.com/": {
-    "u": "https://www.fci-ophthalmics.com/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2026/12/Christmas-website-news-1024x1024.png",
-      "w": 1024,
-      "h": 1024,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2026/11/Eyeplastics-2.png",
-      "w": 500,
-      "h": 500,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/LacriJet_1-596x400.png",
-      "w": 596,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Stoploss_systeme-anti-reflux.jpg",
-      "w": 379,
-      "h": 379,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2022/07/Ezypor-Image-1.png",
-      "w": 350,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/Dry-Eye-Temporary.jpg",
-      "w": 475,
-      "h": 297,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/RealisticTemplate2.png",
-      "w": 475,
-      "h": 297,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/Eye-Lid-Temporary.jpg",
-      "w": 475,
-      "h": 297,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/Orbital-Realistic-product-page.jpg",
-      "w": 475,
-      "h": 344,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/FCI-Cataract-product-page.jpg",
-      "w": 475,
-      "h": 339,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/",
-      "t": "VITREORETINAL"
-     }
-    ],
-    "dl_img_2_0.png": "https://fci-ophthalmics.com/wp-content/uploads/2026/12/Christmas-website-news-1024x1024.png => ok",
-    "dl_img_2_1.png": "https://fci-ophthalmics.com/wp-content/uploads/2026/11/Eyeplastics-2.png => ok",
-    "dl_img_2_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/LacriJet_1-596x400.png => ok",
-    "dl_img_2_3.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Stoploss_systeme-anti-reflux.jpg => ok",
-    "dl_img_2_4.png": "https://fci-ophthalmics.com/wp-content/uploads/2022/07/Ezypor-Image-1.png => ok",
-    "dl_img_2_5.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/Dry-Eye-Temporary.jpg => ok",
-    "dl_img_2_6.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/RealisticTemplate2.png => ok",
-    "dl_img_2_7.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/04/Eye-Lid-Temporary.jpg => ok"
-   },
-   "https://www.fci-ophthalmics.com/en/products/": {
-    "u": "https://www.fci-ophthalmics.com/en/products/",
-    "ok": true,
-    "status": 404,
-    "final": "https://fci-ophthalmics.com/en/products/",
-    "title": "",
-    "og": null,
-    "imgs": [],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     }
-    ]
-   },
-   "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#": {
-    "u": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#",
-    "ok": true,
-    "status": 404,
-    "final": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
-    "title": "Medical Technology Online Shop",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg",
-      "w": 300,
-      "h": 200,
-      "a": "This page is out of sight, but not out of mind"
-     },
-     {
-      "s": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
-      "w": 2042,
-      "h": 280,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x#",
-      "t": "Sign in"
-     }
-    ],
-    "dl_img_4_0.jpg": "https://assets.zeiss.com/illustrations/desktop/404PageNotFound.svg => ok",
-    "dl_img_4_1.png": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png => ok"
-   },
-   "https://fci-ophthalmics.com/category/vitreoretinal/": {
-    "u": "https://fci-ophthalmics.com/category/vitreoretinal/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/category/vitreoretinal/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg",
-      "w": 600,
-      "h": 270,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg",
-      "w": 600,
-      "h": 270,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png",
-      "w": 600,
-      "h": 335,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png",
-      "w": 600,
-      "h": 335,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg",
-      "w": 600,
-      "h": 275,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg",
-      "w": 600,
-      "h": 275,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg",
-      "w": 459,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg",
-      "w": 459,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/sponges-1.jpg",
-      "w": 432,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/sponges-1.jpg",
-      "w": 432,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2014/12/Trocarts-Retilock-non-valve-e1474033258171-600x229.jpg",
-      "w": 600,
-      "h": 229,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2014/12/Trocarts-Retilock-non-valve-e1474033258171-600x229.jpg",
-      "w": 600,
-      "h": 229,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2015/06/Lentille-plan-concave-autostable-1-400x400.jpg",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2015/06/Lentille-plan-concave-autostable-1-400x400.jpg",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Three-mirror-lens-2-478x400.jpg",
-      "w": 478,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Three-mirror-lens-2-478x400.jpg",
-      "w": 478,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Retracteur-%C3%A0-Iris-400x400.png",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Retracteur-%C3%A0-Iris-400x400.png",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Fixation-Sleeve-600x363.jpg",
-      "w": 600,
-      "h": 363,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Fixation-Sleeve-600x363.jpg",
-      "w": 600,
-      "h": 363,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Vitreoretinal"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/scleral-buckles/",
-      "t": "Scleral Buckles"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/",
-      "t": "Accessories"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/trocars/",
-      "t": "Trocars"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/disposable-vitrectomy-lenses/",
-      "t": "Disposable Vitrectomy lenses"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
-      "t": "Vitreoretinal Instruments"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/page/2/",
-      "t": "2"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/page/2/",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/#top",
-      "t": ""
-     }
-    ],
-    "dl_img_5_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg => ok",
-    "dl_img_5_1.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg => ok",
-    "dl_img_5_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png => ok",
-    "dl_img_5_3.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png => ok",
-    "dl_img_5_4.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg => ok",
-    "dl_img_5_5.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg => ok",
-    "dl_img_5_6.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg => ok",
-    "dl_img_5_7.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg => ok"
-   },
-   "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/": {
-    "u": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png",
-      "w": 600,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png",
-      "w": 600,
-      "h": 400,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Vitreoretinal"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Vitreoretinal"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/scleral-buckles/",
-      "t": "Scleral Buckles"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/",
-      "t": "Accessories"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/trocars/",
-      "t": "Trocars"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/disposable-vitrectomy-lenses/",
-      "t": "Disposable Vitrectomy lenses"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
-      "t": "Vitreoretinal Instruments"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "RESET"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/#top",
-      "t": ""
-     }
-    ],
-    "dl_img_6_0.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png => ok",
-    "dl_img_6_1.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png => ok"
-   },
-   "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/": {
-    "u": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg",
-      "w": 600,
-      "h": 270,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg",
-      "w": 600,
-      "h": 270,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png",
-      "w": 600,
-      "h": 335,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png",
-      "w": 600,
-      "h": 335,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg",
-      "w": 600,
-      "h": 275,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg",
-      "w": 600,
-      "h": 275,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg",
-      "w": 459,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg",
-      "w": 459,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/sponges-1.jpg",
-      "w": 432,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/sponges-1.jpg",
-      "w": 432,
-      "h": 288,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2014/12/Trocarts-Retilock-non-valve-e1474033258171-600x229.jpg",
-      "w": 600,
-      "h": 229,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2014/12/Trocarts-Retilock-non-valve-e1474033258171-600x229.jpg",
-      "w": 600,
-      "h": 229,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2015/06/Lentille-plan-concave-autostable-1-400x400.jpg",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2015/06/Lentille-plan-concave-autostable-1-400x400.jpg",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Three-mirror-lens-2-478x400.jpg",
-      "w": 478,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Three-mirror-lens-2-478x400.jpg",
-      "w": 478,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Retracteur-%C3%A0-Iris-400x400.png",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Retracteur-%C3%A0-Iris-400x400.png",
-      "w": 400,
-      "h": 400,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Fixation-Sleeve-600x363.jpg",
-      "w": 600,
-      "h": 363,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Fixation-Sleeve-600x363.jpg",
-      "w": 600,
-      "h": 363,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Vitreoretinal"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Vitreoretinal"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/scleral-buckles/",
-      "t": "Scleral Buckles"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/",
-      "t": "Accessories"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/trocars/",
-      "t": "Trocars"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/accessories/disposable-vitrectomy-lenses/",
-      "t": "Disposable Vitrectomy lenses"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/vitreoretinal-instruments/",
-      "t": "Vitreoretinal Instruments"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "RESET"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/page/2/",
-      "t": "2"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/page/2/",
-      "t": ""
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/#top",
-      "t": ""
-     }
-    ],
-    "dl_img_7_0.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg => ok",
-    "dl_img_7_1.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2023/06/GemcisionDhaliwalBlade-600x270.jpg => ok",
-    "dl_img_7_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png => ok",
-    "dl_img_7_3.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-bands-600x335.png => ok",
-    "dl_img_7_4.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg => ok",
-    "dl_img_7_5.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Strips-600x275.jpg => ok",
-    "dl_img_7_6.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg => ok",
-    "dl_img_7_7.jpg": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Silicone-Tires-459x400.jpg => ok"
-   },
-   "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/": {
-    "u": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/",
-    "ok": true,
-    "status": 200,
-    "final": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/",
-    "title": "",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-MEDICAL-RETINA.png",
-      "w": 475,
-      "h": 297,
-      "a": ""
-     },
-     {
-      "s": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-RETINA-GENERAL.png",
-      "w": 475,
-      "h": 297,
-      "a": ""
-     },
-     {
-      "s": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png",
-      "w": 600,
-      "h": 400,
-      "a": ""
-     }
-    ],
-    "links": [
-     {
-      "h": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/#",
-      "t": "{title}"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/",
-      "t": "Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-medical-retina/",
-      "t": "Medical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/category/vitreoretinal/vitreoreoretinal-surgical-retina/",
-      "t": "Surgical Retina"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/",
-      "t": "VITREORETINAL"
-     },
-     {
-      "h": "https://fci-ophthalmics.com/homepage-professionnels/vitreoretinal/#top",
-      "t": ""
-     }
-    ],
-    "dl_img_8_0.png": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-MEDICAL-RETINA.png => ok",
-    "dl_img_8_1.png": "https://www.fciworldwide.com/wp-content/uploads/2021/06/RealisticTemplate-RETINA-GENERAL.png => ok",
-    "dl_img_8_2.png": "https://fci-ophthalmics.com/wp-content/uploads/2021/06/Precivia_1-600x400.png => ok"
-   }
-  },
-  "aktive": {
-   "https://www.aktive.it/": {
-    "u": "https://www.aktive.it/",
-    "ok": true,
-    "status": 200,
-    "final": "https://parking.nidoma.com/www.aktive.it/",
-    "title": "Domain information aktive.it - Nidoma",
-    "og": null,
-    "imgs": [],
-    "links": []
-   },
-   "https://www.aktive.it/en/": {
-    "u": "https://www.aktive.it/en/",
-    "ok": true,
-    "status": 403,
-    "final": "https://parking.nidoma.com/www.aktive.it/en/",
-    "title": "Just a moment...",
-    "og": null,
-    "imgs": [],
-    "links": []
-   },
-   "https://www.aktive.it/en/products/": {
-    "u": "https://www.aktive.it/en/products/",
-    "ok": true,
-    "status": 403,
-    "final": "https://parking.nidoma.com/www.aktive.it/en/products/",
-    "title": "Just a moment...",
-    "og": null,
-    "imgs": [],
-    "links": []
-   }
-  },
-  "mani": {
-   "https://www.mani.co.jp/en/": {
-    "u": "https://www.mani.co.jp/en/",
+  "mani2": {
+   "https://mani.co.jp/en/": {
+    "u": "https://mani.co.jp/en/",
     "ok": true,
     "status": 200,
     "final": "https://mani.co.jp/en/",
@@ -2757,7 +982,24 @@
       "a": ""
      }
     ],
-    "links": [],
+    "links": [
+     {
+      "h": "https://mani.co.jp/en/company/business/",
+      "t": "Business & Products"
+     },
+     {
+      "h": "https://mani.co.jp/en/company/business/",
+      "t": "Business & Products"
+     },
+     {
+      "h": "https://mani.co.jp/en/form/product/",
+      "t": "Product Inquiry"
+     },
+     {
+      "h": "https://mani.co.jp/en/company/business/",
+      "t": "Business & Products"
+     }
+    ],
     "dl_img_1_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
     "dl_img_1_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
     "dl_img_1_2.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_04.webp => ok",
@@ -2767,19 +1009,127 @@
     "dl_img_1_6.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_03.webp => ok",
     "dl_img_1_7.webp": "https://mani.co.jp/assets/img/top/kv/en/slide_04.webp => ok"
    },
-   "https://www.mani.co.jp/en/products/": {
-    "u": "https://www.mani.co.jp/en/products/",
+   "https://mani.co.jp/en/company/business/": {
+    "u": "https://mani.co.jp/en/company/business/",
     "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/products/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "status": 200,
+    "final": "https://mani.co.jp/en/company/business/",
+    "title": "Business & Products ｜MANI, INC.",
     "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
     "imgs": [
      {
       "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
       "w": 560,
       "h": 241,
-      "a": "マニー株式会社"
+      "a": "MANI"
+     },
+     {
+      "s": "https://mani.co.jp/en/company/business/assets/img/company-business_intro.svg",
+      "w": 400,
+      "h": 180,
+      "a": "Used more than 120 countries worldwide, Export ratio More than 80%"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "Diamond Burs"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "JIZAI"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "Diamond Burs"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "JIZAI"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "Diamond Burs"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "JIZAI"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "Diamond Burs"
+     },
+     {
+      "s": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png",
+      "w": 870,
+      "h": 228,
+      "a": "JIZAI"
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-01.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-02.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-03.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-04.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-05.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-06.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-07.webp",
+      "w": 405,
+      "h": 228,
+      "a": ""
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-08.webp",
+      "w": 405,
+      "h": 228,
+      "a": "NiTiロータリーファイル"
+     },
+     {
+      "s": "https://mani.co.jp/company/business/assets/img/business-product-09.webp",
+      "w": 405,
+      "h": 228,
+      "a": "歯科修復材"
      },
      {
       "s": "https://mani.co.jp/assets/img/common/corporate-logo.svg",
@@ -2788,17 +1138,67 @@
       "a": "MANI"
      }
     ],
-    "links": [],
+    "links": [
+     {
+      "h": "https://mani.co.jp/en/company/business/",
+      "t": "Business & Products"
+     },
+     {
+      "h": "https://mani.co.jp/en/company/business/#ires",
+      "t": "Eyeless Needle"
+     },
+     {
+      "h": "https://mani.co.jp/en/product/dia_burs/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/jizai/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/dia_burs/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/jizai/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/dia_burs/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/jizai/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/dia_burs/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/product/jizai/",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/company/business/",
+      "t": "Business & Products"
+     }
+    ],
     "dl_img_2_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
     "dl_img_2_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
-    "dl_img_2_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
+    "dl_img_2_2.jpg": "https://mani.co.jp/en/company/business/assets/img/company-business_intro.svg => ok",
+    "dl_img_2_3.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png => ok",
+    "dl_img_2_4.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png => ok",
+    "dl_img_2_5.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png => ok",
+    "dl_img_2_6.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider01-1.png => ok",
+    "dl_img_2_7.png": "https://mani.co.jp/wp/wp-content/uploads/2026/06/company-business_slider02-1.png => ok"
    },
-   "https://www.mani.co.jp/en/products/ophthalmic/": {
-    "u": "https://www.mani.co.jp/en/products/ophthalmic/",
+   "https://mani.co.jp/en/form/product/": {
+    "u": "https://mani.co.jp/en/form/product/",
     "ok": true,
-    "status": 404,
-    "final": "https://mani.co.jp/en/products/ophthalmic/",
-    "title": "お探しのページは見つかりませんでした。 ｜MANI, INC.",
+    "status": 200,
+    "final": "https://mani.co.jp/en/form/product/",
+    "title": "Product Inquiry ｜MANI, INC.",
     "og": "https://mani.co.jp/assets/img/common/share/ogp.png",
     "imgs": [
      {
@@ -2814,149 +1214,52 @@
       "a": "MANI"
      }
     ],
-    "links": [],
+    "links": [
+     {
+      "h": "https://mani.co.jp/form/product/",
+      "t": "JA"
+     },
+     {
+      "h": "https://mani.co.jp/en/form/product/",
+      "t": "EN"
+     },
+     {
+      "h": "https://mani.co.jp/form/product/",
+      "t": "Japanese"
+     },
+     {
+      "h": "https://mani.co.jp/en/form/product/",
+      "t": "English"
+     },
+     {
+      "h": "https://mani.co.jp/en/form/product/#flag-pagetop",
+      "t": ""
+     },
+     {
+      "h": "https://mani.co.jp/en/company/business/",
+      "t": "Business & Products"
+     }
+    ],
     "dl_img_3_0.png": "https://mani.co.jp/assets/img/common/share/ogp.png => ok",
     "dl_img_3_1.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok",
     "dl_img_3_2.jpg": "https://mani.co.jp/assets/img/common/corporate-logo.svg => ok"
    }
   },
-  "cilita": {
-   "https://cilita.com/": {
-    "u": "https://cilita.com/",
-    "ok": true,
-    "status": 200,
-    "final": "https://cilita.com/",
-    "title": "Цилита",
-    "og": null,
-    "imgs": [
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/1-d.jpg",
-      "w": 640,
-      "h": 640,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/2.jpg",
-      "w": 640,
-      "h": 640,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/02/4.jpg",
-      "w": 340,
-      "h": 340,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/02/3.jpg",
-      "w": 340,
-      "h": 340,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/svidtovznak.jpg",
-      "w": 800,
-      "h": 1128,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/ISO13485_rus_2020_page-0001-1.jpg",
-      "w": 1240,
-      "h": 1755,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/logotip-STM.jpg",
-      "w": 280,
-      "h": 214,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/logotip-STM.jpg",
-      "w": 280,
-      "h": 214,
-      "a": ""
-     },
-     {
-      "s": "https://cilita.com/wp-content/uploads/2021/01/logotip-STM.jpg",
-      "w": 280,
-      "h": 214,
-      "a": ""
-     }
-    ],
-    "links": [],
-    "dl_img_1_0.jpg": "https://cilita.com/wp-content/uploads/2021/01/1-d.jpg => ok",
-    "dl_img_1_1.jpg": "https://cilita.com/wp-content/uploads/2021/01/2.jpg => ok",
-    "dl_img_1_2.jpg": "https://cilita.com/wp-content/uploads/2021/02/4.jpg => ok",
-    "dl_img_1_3.jpg": "https://cilita.com/wp-content/uploads/2021/02/3.jpg => ok",
-    "dl_img_1_4.jpg": "https://cilita.com/wp-content/uploads/2021/01/svidtovznak.jpg => ok",
-    "dl_img_1_5.jpg": "https://cilita.com/wp-content/uploads/2021/01/ISO13485_rus_2020_page-0001-1.jpg => ok",
-    "dl_img_1_6.jpg": "https://cilita.com/wp-content/uploads/2021/01/logotip-STM.jpg => ok",
-    "dl_img_1_7.jpg": "https://cilita.com/wp-content/uploads/2021/01/logotip-STM.jpg => ok"
-   },
-   "https://cilita.ru/en/": {
-    "u": "https://cilita.ru/en/",
-    "ok": false,
-    "err": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://cilita.ru/en/\nCall log:\n  - navigating to \"https://cilita.ru/en/\", waiting until \"domcontentloaded\"\n"
-   }
+  "ddg_alcon": {
+   "_ddg": []
+  },
+  "ddg_geuder": {
+   "_ddg": []
+  },
+  "ddg_fci": {
+   "_ddg": []
+  },
+  "ddg_aktive": {
+   "_ddg": []
+  },
+  "ddg_mani": {
+   "_ddg": []
   }
  },
- "pdfs": {
-  "rumex_best": {
-   "u": "https://cdn.shopify.com/s/files/1/0512/1710/5045/files/RUMEX_BestSelling.pdf",
-   "st": "ok",
-   "pages": [
-    5,
-    24,
-    29
-   ],
-   "np": 32
-  },
-  "rumex_vr": {
-   "u": "https://cdn.shopify.com/s/files/1/0512/1710/5045/files/RUMEX_Options_for_Vitreoretinal_surgery_full.pdf",
-   "st": "ok",
-   "pages": [
-    1
-   ],
-   "np": 2
-  },
-  "vortex_brochure": {
-   "u": "https://corza.com/uk/wp-content/uploads/sites/7/2024/02/Vortex-Brochure-2023.pdf",
-   "st": "ok",
-   "pages": [
-    1,
-    2,
-    3
-   ],
-   "np": 3
-  },
-  "vortex_catalog": {
-   "u": "https://corza.com/uk/wp-content/uploads/sites/7/2026/08/1795-Vortex-Catalog_A4_Visual-O.pdf",
-   "st": "ok",
-   "pages": [
-    3,
-    4,
-    5,
-    6,
-    7,
-    12
-   ],
-   "np": 16
-  },
-  "geuder_forceps": {
-   "u": "https://cdn.shopify.com/s/files/1/0788/9652/9720/files/09_forceps-ophthalmic-surgery-geuder-brochure.pdf",
-   "st": "HTTP 404",
-   "pages": []
-  },
-  "aktive_cat": {
-   "u": "https://storage.aico.swiss/19849_61ea05/videos/Katalog-Aktive-2025-26-ENG%20MC_37f7feeb8f6d726270e76005e54f3288.pdf",
-   "st": "ok",
-   "pages": [
-    4,
-    6,
-    7
-   ],
-   "np": 40
-  }
- }
+ "pdfs": {}
 }
