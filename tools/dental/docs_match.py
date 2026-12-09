@@ -16,7 +16,7 @@ for f in glob.glob(f'{D}/docs/*.json'):
     for l in j.get('lines', []): KW[(na(j['brand']), l['model'])] = l.get('kw') or []
 KINDS = ['IFU', 'Brochure / catalogue', 'Tài liệu kỹ thuật', 'SDS']
 PAT = [('SDS', r'\bsds\b|msds|safety.?data|sicherheitsdaten'), ('IFU', r'ifu|instruction|directions|gebrauch|manual|hdsd|hướng dẫn sử dụng'),
-       ('Tài liệu kỹ thuật', r'technical|scientific|tpp|product.?profile|documentation|report|study|data.?sheet|whitepaper'),
+       ('Tài liệu kỹ thuật', r'technical|test|scientific|tpp|product.?profile|documentation|report|study|data.?sheet|whitepaper'),
        ('Brochure / catalogue', r'brochure|catalog|flyer|leaflet|prospekt|sales?.?sheet|sell.?sheet|product.?sheet|presentation|portfolio|guide|card|folleto')]
 def kind(s, k0=''):
     for k, p in PAT:
@@ -37,10 +37,33 @@ from collections import Counter
 USE = Counter()
 for bk, j in web.items():
     for u in {(d['u'], m) for p in j['pages'] for d in (p.get('docs') or []) for m in (p.get('models') or [])}: USE[(bk, u[0])] += 1
+# catalogue chung của hãng trên Drive MMH (dự phòng khi dòng SP không có brochure riêng)
+CATB = {}
+for f in drive:
+    t = f['title']
+    if not re.search(r'catalog', t, re.I) or re.search(r'endo|burs|ortho|mui khoan|mũi khoan', t, re.I): continue
+    for bkey, pat in [('voco', 'voco'), ('tokuyama', 'tokuyama'), ('gc', r'(^|[^a-z])gc([^a-z]|$)'), ('coltene', 'coltene'), ('ivoclar', 'ivoclar'), ('shofu', 'shofu'), ('3m', r'(^|[^a-z0-9])3m'),
+                      ('fgm', 'fgm'), ('metabiomed', 'meta biomed'), ('vericom', 'vericom'), ('spidentdental', 'spident'), ('sdi', r'(^|[^a-z])sdi'), ('dentsplysirona', 'densply|dentsply'), ('dmg', r'(^|[^a-z])dmg')]:
+        if re.search(pat, t.lower()) and bkey not in CATB: CATB[bkey] = f
+COMMON = set('bulk fill flow flo universal nano micro composite bond injectable kit plus one ii iii x xt a1 a2 a3 b1 se up high low gel ml pack refill syringe the new'.split())
+def toks(t):
+    t = re.sub(r'([a-z])([A-Z])', r'\1 \2', t); t = re.sub(r'(?i)composite', ' composite', t)
+    w = [x for x in re.split(r'[^a-z0-9]+', unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()) if x]
+    return set(w) | {a + b for a, b in zip(w, w[1:])}
+def drive_ok(title, kw, brand, NAME=''):
+    if not kw or re.search(r'benh.?vien|cong.?ty|bao.?gia|quotation|de.?xuat|^viet_', na(title).replace('',''), re.I) or re.search(r'bệnh viện|công ty|báo giá|^viet_', title.lower()): return False
+    T = toks(title)
+    ks = kw[:3]
+    words = lambda t: set(re.split(r'[^a-z0-9]+', unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()))
+    if {'gingiva','enamel','lx5','flow','injectable','bulk','sculpt','posterior','anterior','one','quick','stains','primer','core'} & words(title) - words(NAME): return False
+    if not all(k in T for k in ks): return False
+    bt = {na(x) for x in re.split(r'\W+', brand) if len(x) > 1} | ({'mani', 'mmh'} if na(brand) == 'mani' else set())
+    if na(brand) == 'mani': return bool(bt & T)
+    return bool(bt & T) or any(k not in COMMON and len(k) >= 4 for k in ks)
 out = []
 for l in lines:
     bk = na(l['brand']); kw = [na(k) for k in (KW.get((bk, l['model'])) or [])] or ([na(l['model'])] if l['model'] else [])
-    kw = [k for k in kw if len(k) > 1]
+    kw = [k for k in kw if len(k) > 1 and not re.fullmatch(r'\d+(g|ml|gr|mm)?|vivadent|espe|solventum|kit|set|refill|pack|intro|starter|syringe|tube|mau|màu', k)]
     cand = []
     j = web.get(bk)
     if j:
@@ -60,9 +83,12 @@ for l in lines:
         k = kind(h['t'] + ' ' + h['u'], h.get('k'))
         if k: cand.append((k, h['t'] or os.path.basename(h['u']), h['u'], 'Web hãng', h.get('page', '')))
     for f in drive:
-        if kw and all(k in na(f['title']) for k in kw[:3]):
+        NAME = l['name']
+        if drive_ok(f['title'], kw, l['brand'], NAME):
             k = kind(f['title']) or 'Brochure / catalogue'; cand.append((k, f['title'], f['url'], 'Drive MMH', ''))
     for m in manual.get(f"{l['brand']}|{l['model']}", []): cand.append((m['k'], m['t'], m['u'], m.get('src', 'Web hãng'), m.get('page', '')))
+    if not any(c[0] == 'Brochure / catalogue' for c in cand) and bk in CATB:
+        f = CATB[bk]; cand.append(('Brochure / catalogue', 'Catalogue chung của hãng: ' + f['title'], f['url'], 'Drive MMH', ''))
     row = {k: v for k, v in l.items()}; row['docs'] = {}; row['page'] = next((c[4] for c in cand if c[4]), '')
     for k in KINDS:
         cs = sorted([c for c in cand if c[0] == k], key=lambda c: -score(c[1], c[2], kw, c[3]))
