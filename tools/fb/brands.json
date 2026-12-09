@@ -1,0 +1,757 @@
+{
+ "_ghi_chu": "FB Pulse — hãng đối thủ của MANI tại Việt Nam + sàn / cửa hàng nha khoa online (09/12/2026). Danh sách hãng lấy từ DỮ LIỆU THẬT, không tìm rộng: kết quả trúng thầu 2023–10/2026 (Tender-Result ▸ processed/KQTT, đếm dòng theo nhóm SP, hãng chuẩn hoá như tools/market/build.mjs ▸ BRANDS), tờ khai nhập khẩu trâm NiTi 01/2025–05/2026 (niti-benchmark ▸ NBF.ROWS, thị phần), kìm vi phẫu (forceps-bench). Sàn = nơi MMH đã lấy giá bán lẻ (niti-benchmark, composite-data). cat: hang | san. field: mat | nha. vn: true ⇒ thêm 1 lượt tìm trang Việt Nam của hãng (q). why = căn cứ đưa vào danh sách (ghi vào cột Ghi chú của Sheet). pick = {mã: [link]} trang đã chọn tay sau khi xem kết quả dò (trống = kết quả dò sai, bỏ).",
+ "list": [
+  {
+   "id": "B_VERICOM",
+   "n": "Vericom",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Hàn Quốc",
+   "web": [
+    "https://www.vericom.co.kr"
+   ],
+   "why": "Composite 97 dòng KQTT"
+  },
+  {
+   "id": "B_VIGODENT",
+   "n": "Vigodent",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Brazil",
+   "web": [
+    "https://www.vigodent.com.br"
+   ],
+   "why": "Composite 97 · bond 17 dòng KQTT"
+  },
+  {
+   "id": "B_PREVEST",
+   "n": "Prevest DenPro",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.prevestdenpro.com"
+   ],
+   "why": "Composite 91 · tẩy trắng 6 dòng KQTT"
+  },
+  {
+   "id": "B_IVOCLAR",
+   "n": "Ivoclar",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Liechtenstein",
+   "web": [
+    "https://www.ivoclar.com"
+   ],
+   "vn": "Ivoclar Việt Nam",
+   "why": "Composite 82 · bond 29 dòng KQTT",
+   "pick": {
+    "B_IVOCLAR": [
+     "https://www.facebook.com/Ivoclar.NA"
+    ],
+    "B_IVOCLAR_VN": [
+     "https://www.facebook.com/ivoclarVietnam",
+     "https://www.facebook.com/ivoclarvivadentvietnam"
+    ]
+   }
+  },
+  {
+   "id": "B_GC",
+   "n": "GC Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Nhật Bản",
+   "web": [
+    "https://www.gc.dental/asia"
+   ],
+   "vn": "GC Việt Nam nha khoa",
+   "why": "Composite 62 · bond 10 dòng KQTT",
+   "pick": {
+    "B_GC": [
+     "https://www.facebook.com/gc.dental"
+    ]
+   }
+  },
+  {
+   "id": "B_3M",
+   "n": "Solventum (3M Oral Care)",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.solventum.com"
+   ],
+   "vn": "3M nha khoa Việt Nam Filtek",
+   "why": "Composite 52 · bond 39 dòng KQTT",
+   "pick": {
+    "B_3M": [
+     "https://www.facebook.com/solventumhealth"
+    ]
+   }
+  },
+  {
+   "id": "B_METABIOMED",
+   "n": "Meta Biomed",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Hàn Quốc",
+   "web": [
+    "https://www.meta-biomed.com"
+   ],
+   "why": "Composite 33 dòng KQTT · trâm NiTi Aurum Blue (nhập khẩu 1,2%)"
+  },
+  {
+   "id": "B_SPIDENT",
+   "n": "Spident",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Hàn Quốc",
+   "web": [
+    "https://www.spident.com"
+   ],
+   "why": "Composite 21 dòng KQTT",
+   "pick": {
+    "B_SPIDENT": [
+     "https://www.facebook.com/spidentcoltd"
+    ]
+   }
+  },
+  {
+   "id": "B_KERR",
+   "n": "Kerr Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.kerrdental.com"
+   ],
+   "why": "Composite 20 · bond 8 dòng KQTT"
+  },
+  {
+   "id": "B_SDI",
+   "n": "SDI Limited",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Úc",
+   "web": [
+    "https://www.sdi.com.au"
+   ],
+   "why": "Composite 17 · tẩy trắng 16 dòng KQTT",
+   "pick": {
+    "B_SDI": [
+     "https://www.facebook.com/SDIAustralia",
+     "https://www.facebook.com/sdivn.sdivn"
+    ]
+   }
+  },
+  {
+   "id": "B_COLTENE",
+   "n": "Coltene",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.coltene.com"
+   ],
+   "why": "Bond 9 dòng KQTT · trâm NiTi HyFlex",
+   "pick": {
+    "B_COLTENE": [
+     "https://www.facebook.com/coltene.group"
+    ]
+   }
+  },
+  {
+   "id": "B_ULTRADENT",
+   "n": "Ultradent",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.ultradent.com"
+   ],
+   "vn": "Ultradent Việt Nam Opalescence",
+   "why": "Tẩy trắng 35 · bond 4 dòng KQTT"
+  },
+  {
+   "id": "B_DENTSPLY",
+   "n": "Dentsply Sirona",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.dentsplysirona.com"
+   ],
+   "vn": "Dentsply Sirona Việt Nam",
+   "why": "Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu",
+   "pick": {
+    "B_DENTSPLY_VN": [
+     "https://www.facebook.com/dentsplysirona.asia",
+     "https://www.facebook.com/408202862690001"
+    ]
+   }
+  },
+  {
+   "id": "B_UDG",
+   "n": "United Dental Group (UDG)",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Trung Quốc",
+   "web": [
+    "https://www.udg-dental.com"
+   ],
+   "why": "Trâm tay 75 · trâm máy 13 · trâm bít 13 dòng KQTT",
+   "pick": {
+    "B_UDG": [
+     "https://www.facebook.com/udg.uniteddentalgroup"
+    ]
+   }
+  },
+  {
+   "id": "B_FKG",
+   "n": "FKG Dentaire",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.fkg.ch"
+   ],
+   "why": "Trâm tay 29 · trâm máy 9 dòng KQTT; Race Evo, R-Motion nhập khẩu"
+  },
+  {
+   "id": "B_VDW",
+   "n": "VDW Endodontics",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.vdw-dental.com"
+   ],
+   "why": "Reciproc / Reciproc Blue: nhập khẩu trâm NiTi ~1,9%"
+  },
+  {
+   "id": "B_MICROMEGA",
+   "n": "Micro-Mega",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Pháp",
+   "web": [
+    "https://micro-mega.com"
+   ],
+   "why": "One Curve: nhập khẩu trâm NiTi ~0,9%"
+  },
+  {
+   "id": "B_NEOLIX",
+   "n": "Neolix",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Pháp",
+   "web": [
+    "https://www.neolix.eu"
+   ],
+   "why": "Neoniti: nhập khẩu trâm NiTi ~3,2%"
+  },
+  {
+   "id": "B_ROGIN",
+   "n": "Rogin Medical",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Trung Quốc",
+   "web": [],
+   "q": "ROGIN Super Flexi Files trâm",
+   "why": "Super Flexi Files: nhập khẩu trâm NiTi ~14% (lớn nhất)"
+  },
+  {
+   "id": "B_INCI",
+   "n": "Inci Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thổ Nhĩ Kỳ",
+   "web": [
+    "https://www.incidental.com.tr"
+   ],
+   "why": "Endoart: nhập khẩu trâm NiTi ~5,2%"
+  },
+  {
+   "id": "B_FEIHUAN",
+   "n": "Shenzhen Feihuan",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Trung Quốc",
+   "web": [],
+   "q": "Feihuan dental files",
+   "why": "Trâm tay 40 · trâm máy 5 dòng KQTT"
+  },
+  {
+   "id": "B_NTI",
+   "n": "NTI-Kahla",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.nti.de"
+   ],
+   "why": "Mũi khoan 86 dòng KQTT"
+  },
+  {
+   "id": "B_SSWHITE",
+   "n": "SS White Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.sswhiteburs.com"
+   ],
+   "why": "Mũi khoan 45 dòng KQTT",
+   "pick": {
+    "B_SSWHITE": [
+     "https://www.facebook.com/SSWhite1844"
+    ]
+   }
+  },
+  {
+   "id": "B_KOMET",
+   "n": "Komet Dental",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.kometdental.com"
+   ],
+   "why": "Mũi khoan 10 dòng KQTT"
+  },
+  {
+   "id": "B_HORICO",
+   "n": "Hopf, Ringleb & Co (HORICO)",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.horico.de"
+   ],
+   "why": "Mũi khoan 19 dòng KQTT"
+  },
+  {
+   "id": "B_EDENTA",
+   "n": "Edenta",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.edenta.ch"
+   ],
+   "why": "Mũi khoan 12 dòng KQTT",
+   "pick": {
+    "B_EDENTA": []
+   }
+  },
+  {
+   "id": "B_DFS",
+   "n": "DFS-Diamon",
+   "field": "nha",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.dfs-diamon.com"
+   ],
+   "why": "Mũi khoan 23 dòng KQTT",
+   "pick": {
+    "B_DFS": [
+     "https://www.facebook.com/DFS-Diamon-691345747626187"
+    ]
+   }
+  },
+  {
+   "id": "B_SURGISTAR",
+   "n": "Surgistar",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.surgistar.com"
+   ],
+   "why": "Dao nhãn khoa 132 dòng KQTT",
+   "pick": {
+    "B_SURGISTAR": [
+     "https://www.facebook.com/Surgistar-inc-109665538503691"
+    ]
+   }
+  },
+  {
+   "id": "B_OASIS",
+   "n": "Oasis Medical",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.oasismedical.com"
+   ],
+   "why": "Dao nhãn khoa 75 dòng KQTT",
+   "pick": {
+    "B_OASIS": [
+     "https://www.facebook.com/OASISMedicalInc"
+    ]
+   }
+  },
+  {
+   "id": "B_KAI",
+   "n": "Kai Medical",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Nhật Bản",
+   "web": [
+    "https://www.kai-group.com/global/products/medical/"
+   ],
+   "why": "Dao nhãn khoa 62 dòng KQTT",
+   "pick": {
+    "B_KAI": []
+   }
+  },
+  {
+   "id": "B_ISCON",
+   "n": "Iscon Surgicals",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.isconsurgicals.com"
+   ],
+   "why": "Dao nhãn khoa 62 dòng KQTT",
+   "pick": {
+    "B_ISCON": [
+     "https://www.facebook.com/iscon.surgicals"
+    ]
+   }
+  },
+  {
+   "id": "B_AUROLAB",
+   "n": "Aurolab",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.aurolab.com"
+   ],
+   "why": "Dao 54 · chỉ 44 dòng KQTT",
+   "pick": {
+    "B_AUROLAB": [
+     "https://www.facebook.com/AurolabIND"
+    ]
+   }
+  },
+  {
+   "id": "B_RUMEX",
+   "n": "Rumex International",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.rumex.com"
+   ],
+   "why": "Dao 52 · kìm 10 dòng KQTT"
+  },
+  {
+   "id": "B_FEATHER",
+   "n": "Feather Safety Razor",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Nhật Bản",
+   "web": [
+    "https://www.feather.co.jp/en/"
+   ],
+   "why": "Dao nhãn khoa 50 dòng KQTT",
+   "pick": {
+    "B_FEATHER": []
+   }
+  },
+  {
+   "id": "B_OPHTECH",
+   "n": "Ophtechnics",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.ophtechnics.com"
+   ],
+   "why": "Dao nhãn khoa 41 dòng KQTT"
+  },
+  {
+   "id": "B_BVI",
+   "n": "BVI Medical (Beaver-Visitec)",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://bvimedical.com"
+   ],
+   "why": "Dao nhãn khoa (Beaver) — đối thủ toàn cầu"
+  },
+  {
+   "id": "B_ALCON",
+   "n": "Alcon",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Thụy Sĩ",
+   "web": [
+    "https://www.alcon.com"
+   ],
+   "vn": "Alcon Việt Nam",
+   "why": "Trocar 5 · kìm 4 dòng KQTT; dao ClearCut",
+   "pick": {
+    "B_ALCON_VN": [
+     "https://www.facebook.com/Alconextvietnam"
+    ]
+   }
+  },
+  {
+   "id": "B_FCI",
+   "n": "FCI Ophthalmics",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Pháp",
+   "web": [
+    "https://www.fciworldwide.com"
+   ],
+   "why": "Kìm 11 · trocar 3 dòng KQTT",
+   "pick": {
+    "B_FCI": [
+     "https://www.facebook.com/FCIOphthalmics"
+    ]
+   }
+  },
+  {
+   "id": "B_GEUDER",
+   "n": "Geuder",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.geuder.de"
+   ],
+   "why": "Kìm vi phẫu 6 dòng KQTT",
+   "pick": {
+    "B_GEUDER": [
+     "https://www.facebook.com/profile.php?id=61583927944227"
+    ]
+   }
+  },
+  {
+   "id": "B_VORTEX",
+   "n": "Vortex Surgical",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.vortexsurgical.com"
+   ],
+   "why": "Kìm vi phẫu 7 dòng KQTT"
+  },
+  {
+   "id": "B_DORC",
+   "n": "D.O.R.C.",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Hà Lan",
+   "web": [
+    "https://dorcglobal.com"
+   ],
+   "why": "Trocar / kìm dịch kính võng mạc (KQTT)"
+  },
+  {
+   "id": "B_CPT",
+   "n": "Chỉ phẫu thuật CPT",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [
+    "https://cpt.com.vn"
+   ],
+   "q": "Chỉ phẫu thuật CPT",
+   "why": "Chỉ nhãn khoa 263 dòng KQTT (lớn nhất)"
+  },
+  {
+   "id": "B_SMI",
+   "n": "SMI AG (Surgical Materials International)",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Bỉ",
+   "web": [
+    "https://www.smi-ag.de"
+   ],
+   "why": "Chỉ nhãn khoa 129 dòng KQTT"
+  },
+  {
+   "id": "B_USM",
+   "n": "USM Healthcare",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Việt Nam",
+   "web": [
+    "https://usmhealthcare.com.vn"
+   ],
+   "q": "USM Healthcare chỉ phẫu thuật",
+   "why": "Chỉ nhãn khoa 99 · nha khoa 12 dòng KQTT"
+  },
+  {
+   "id": "B_ORION",
+   "n": "Orion Sutures",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.orionsutures.com"
+   ],
+   "why": "Chỉ nhãn khoa 63 dòng KQTT"
+  },
+  {
+   "id": "B_ETHICON",
+   "n": "Ethicon (Johnson & Johnson MedTech)",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Mỹ",
+   "web": [
+    "https://www.jnjmedtech.com"
+   ],
+   "vn": "Johnson & Johnson MedTech Việt Nam",
+   "why": "Chỉ nhãn khoa 62 · nha khoa 55 dòng KQTT",
+   "pick": {
+    "B_ETHICON": [
+     "https://www.facebook.com/Ethicon-Johnson-Johnson-154612871250587"
+    ]
+   }
+  },
+  {
+   "id": "B_BBRAUN",
+   "n": "B. Braun",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Đức",
+   "web": [
+    "https://www.bbraun.com"
+   ],
+   "vn": "B. Braun Việt Nam",
+   "why": "Chỉ nhãn khoa 36 dòng KQTT",
+   "pick": {
+    "B_BBRAUN_VN": [
+     "https://www.facebook.com/bbraunvn"
+    ]
+   }
+  },
+  {
+   "id": "B_HEALTHIUM",
+   "n": "Healthium Medtech",
+   "field": "mat",
+   "cat": "hang",
+   "country": "Ấn Độ",
+   "web": [
+    "https://www.healthiummedtech.com"
+   ],
+   "why": "Ghim da 4 dòng KQTT (đối thủ Manipler)"
+  },
+  {
+   "id": "S_49P",
+   "n": "49P (49p.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://49p.vn"
+   ],
+   "why": "Bán lẻ vật liệu nha khoa — nguồn giá trâm NiTi"
+  },
+  {
+   "id": "S_SANNHAKHOA",
+   "n": "Sàn Nha Khoa (sannhakhoa.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://sannhakhoa.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá composite, trâm NiTi"
+  },
+  {
+   "id": "S_NKMALL",
+   "n": "Nha Khoa Mall (nhakhoamall.com)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://nhakhoamall.com"
+   ],
+   "why": "Bán lẻ — nguồn giá trâm NiTi"
+  },
+  {
+   "id": "S_THFAMILY",
+   "n": "TH Family (thfamily.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://thfamily.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá trâm NiTi",
+   "pick": {
+    "S_THFAMILY": [
+     "https://www.facebook.com/THFAMILY340"
+    ]
+   }
+  },
+  {
+   "id": "S_VNQ10",
+   "n": "VNQ10 (vnq10.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://www.vnq10.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá trâm NiTi"
+  },
+  {
+   "id": "S_DENTALUCK",
+   "n": "Dentaluck (dentaluck.com.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://dentaluck.com.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá composite"
+  },
+  {
+   "id": "S_THIENMINH",
+   "n": "Thiên Minh Dental (thienminhdental.com)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://thienminhdental.com"
+   ],
+   "why": "Bán lẻ — nguồn giá composite",
+   "pick": {
+    "S_THIENMINH": [
+     "https://www.facebook.com/ThienMinhDental",
+     "https://www.facebook.com/vatlieunhakhoathienminh"
+    ]
+   }
+  },
+  {
+   "id": "S_VIETNHA",
+   "n": "Việt Nha (vietnha.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://vietnha.vn"
+   ],
+   "why": "Bán lẻ — nguồn giá composite",
+   "pick": {
+    "S_VIETNHA": [
+     "https://www.facebook.com/vietnha.vn"
+    ]
+   }
+  },
+  {
+   "id": "S_CUAHANGNK",
+   "n": "Cửa Hàng Nha Khoa (cuahangnhakhoa.vn)",
+   "field": "nha",
+   "cat": "san",
+   "web": [
+    "https://cuahangnhakhoa.vn"
+   ],
+   "why": "Sàn thiết bị, vật liệu nha khoa online"
+  }
+ ]
+}

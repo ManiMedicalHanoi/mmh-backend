@@ -1,0 +1,443 @@
+{
+ "_ghi_chu": "Từ khoá so KHÔNG DẤU, chữ thường, theo nguyên từ (cụm nhiều từ được). spec: nha | mat. mmh = nhóm sản phẩm MMH liên quan. Thêm chủ đề mới: thêm 1 mục, giữ mã không dấu.",
+ "topics": {
+  "noi-nha": {
+   "name": "Nội nha (điều trị tủy)",
+   "spec": "nha",
+   "kw": [
+    "noi nha",
+    "dieu tri tuy",
+    "chua tuy",
+    "lay tuy",
+    "dieu tri ong tuy",
+    "dieu tri lai ong tuy",
+    "ong tuy",
+    "viem tuy",
+    "tuy rang",
+    "chet tuy",
+    "root canal",
+    "endodontic",
+    "endo",
+    "tram tay",
+    "tram may",
+    "niti",
+    "jizai",
+    "protaper",
+    "reciproc",
+    "mta",
+    "bit ong tuy",
+    "cuong tuy",
+    "tai tao tuy",
+    "regenerative endodontic",
+    "kinh hien vi noi nha",
+    "microscope"
+   ],
+   "mmh": [
+    "Trâm tay MANI",
+    "JIZAI",
+    "Mũi khoan mở tủy (EA)"
+   ]
+  },
+  "implant": {
+   "name": "Implant (cấy ghép)",
+   "spec": "nha",
+   "kw": [
+    "implant",
+    "cay ghep",
+    "trong rang implant",
+    "all on 4",
+    "all on 6",
+    "ghep xuong",
+    "nang xoang",
+    "abutment",
+    "tru implant"
+   ],
+   "mmh": [
+    "Mũi khoan phẫu thuật (Surgical burs)",
+    "Chỉ khâu nha khoa"
+   ]
+  },
+  "chinh-nha": {
+   "name": "Chỉnh nha (niềng răng)",
+   "spec": "nha",
+   "kw": [
+    "chinh nha",
+    "nieng rang",
+    "mac cai",
+    "khay trong suot",
+    "invisalign",
+    "clear aligner",
+    "minivis",
+    "ipr",
+    "mai ke"
+   ],
+   "mmh": [
+    "IPR-01EF (mài kẽ)"
+   ]
+  },
+  "phuc-hinh": {
+   "name": "Phục hình, răng sứ, veneer",
+   "spec": "nha",
+   "kw": [
+    "rang su",
+    "boc su",
+    "mao su",
+    "cau rang",
+    "veneer",
+    "dan su",
+    "inlay",
+    "onlay",
+    "phuc hinh",
+    "zirconia",
+    "emax",
+    "cad cam",
+    "mai cui"
+   ],
+   "mmh": [
+    "DIA-BURS (sửa soạn cùi răng làm mão, veneer)"
+   ]
+  },
+  "tram-rang": {
+   "name": "Trám răng, composite, dán",
+   "spec": "nha",
+   "kw": [
+    "tram rang",
+    "composite",
+    "tram tham my",
+    "han rang",
+    "dan rang",
+    "bond",
+    "keo dan",
+    "sau rang",
+    "rang sau",
+    "tram bit ho ranh",
+    "phuc hoi truc tiep"
+   ],
+   "mmh": [
+    "Composite MMG",
+    "Mani Bond",
+    "DIA-BURS"
+   ]
+  },
+  "tay-trang": {
+   "name": "Tẩy trắng răng",
+   "spec": "nha",
+   "kw": [
+    "tay trang",
+    "lam trang rang",
+    "whitening",
+    "bleaching",
+    "trang rang"
+   ],
+   "mmh": [
+    "Mani Bleach"
+   ]
+  },
+  "nho-rang": {
+   "name": "Nhổ răng khôn, tiểu phẫu",
+   "spec": "nha",
+   "kw": [
+    "rang khon",
+    "nho rang",
+    "tieu phau",
+    "rang moc lech",
+    "rang ngam",
+    "piezo"
+   ],
+   "mmh": [
+    "Mũi khoan phẫu thuật",
+    "Chỉ khâu nha khoa"
+   ]
+  },
+  "nha-chu": {
+   "name": "Nha chu (lợi, cạo vôi)",
+   "spec": "nha",
+   "kw": [
+    "nha chu",
+    "viem loi",
+    "viem quanh rang",
+    "cao voi",
+    "voi rang",
+    "chay mau loi",
+    "tui nha chu",
+    "lam dai than rang",
+    "cuoi ho loi"
+   ],
+   "mmh": []
+  },
+  "nha-tre-em": {
+   "name": "Nha khoa trẻ em",
+   "spec": "nha",
+   "kw": [
+    "nha khoa tre em",
+    "rang sua",
+    "tre em",
+    "tram rang sua",
+    "nho rang sua",
+    "sau rang sua",
+    "chinh nha som"
+   ],
+   "mmh": [
+    "Composite MMG",
+    "Trâm tay MANI"
+   ]
+  },
+  "glocom": {
+   "name": "Glôcôm (thiên đầu thống)",
+   "spec": "mat",
+   "kw": [
+    "glocom",
+    "glaucoma",
+    "thien dau thong",
+    "nhan ap",
+    "cat be",
+    "mo be",
+    "trabeculotomy",
+    "trabeculectomy",
+    "migs",
+    "goc mo",
+    "goc dong",
+    "van dan luu"
+   ],
+   "mmh": [
+    "Móc mở vùng bè MANI",
+    "Dao phẫu thuật nhãn khoa",
+    "Chỉ khâu nhãn khoa"
+   ]
+  },
+  "duc-ttt": {
+   "name": "Đục thủy tinh thể, phaco",
+   "spec": "mat",
+   "kw": [
+    "duc thuy tinh the",
+    "cuom kho",
+    "phaco",
+    "thay thuy tinh the",
+    "thuy tinh the nhan tao",
+    "iol",
+    "da tieu cu",
+    "multifocal",
+    "edof",
+    "toric"
+   ],
+   "mmh": [
+    "Dao phẫu thuật nhãn khoa (dao rạch, dao chọc tiền phòng)"
+   ]
+  },
+  "khuc-xa": {
+   "name": "Khúc xạ, Lasik, SMILE",
+   "spec": "mat",
+   "kw": [
+    "can thi",
+    "vien thi",
+    "loan thi",
+    "lasik",
+    "smile",
+    "relex",
+    "femto",
+    "phakic",
+    "icl",
+    "mo can",
+    "khuc xa",
+    "ortho k",
+    "kinh ap trong"
+   ],
+   "mmh": [
+    "Dao phẫu thuật nhãn khoa"
+   ]
+  },
+  "vong-mac": {
+   "name": "Võng mạc, dịch kính",
+   "spec": "mat",
+   "kw": [
+    "vong mac",
+    "dich kinh",
+    "bong vong mac",
+    "hoang diem",
+    "tieu duong",
+    "duc dich kinh",
+    "cat dich kinh",
+    "vitrectomy",
+    "tiem noi nhan",
+    "anti vegf",
+    "mang truoc vong mac"
+   ],
+   "mmh": [
+    "Kìm vi phẫu MANI",
+    "Trocar Kit"
+   ]
+  },
+  "giac-mac": {
+   "name": "Giác mạc, mộng, ghép",
+   "spec": "mat",
+   "kw": [
+    "giac mac",
+    "ghep giac mac",
+    "mong mat",
+    "mong thit",
+    "keratoconus",
+    "giac mac hinh chop",
+    "cxl",
+    "kho mat"
+   ],
+   "mmh": [
+    "Dao golf / dao cắt mộng (MGL)",
+    "Chỉ khâu nhãn khoa"
+   ]
+  },
+  "mat-tre-em": {
+   "name": "Mắt trẻ em, lác, nhược thị",
+   "spec": "mat",
+   "kw": [
+    "mat tre em",
+    "lac mat",
+    "nhuoc thi",
+    "can thi hoc duong",
+    "atropine",
+    "ortho k",
+    "mat bam sinh"
+   ],
+   "mmh": [
+    "Chỉ khâu nhãn khoa"
+   ]
+  }
+ },
+ "angles": {
+  "_ghi_chu": "Nhóm nội dung (một bài có thể thuộc nhiều nhóm). Thứ tự = ưu tiên khi chọn nhóm chính.",
+  "khuyen-mai": {
+   "name": "Khuyến mãi, ưu đãi, giá",
+   "kw": [
+    "uu dai",
+    "khuyen mai",
+    "giam gia",
+    "giam ngay",
+    "mien phi",
+    "chi tu",
+    "chi con",
+    "voucher",
+    "tra gop",
+    "gia chi",
+    "free",
+    "sale",
+    "combo",
+    "qua tang",
+    "tang kem"
+   ]
+  },
+  "ca-lam-sang": {
+   "name": "Ca lâm sàng, trước – sau",
+   "kw": [
+    "ca lam sang",
+    "truoc va sau",
+    "truoc sau",
+    "before after",
+    "benh nhan",
+    "ca benh",
+    "case",
+    "ket qua sau",
+    "hanh trinh",
+    "chia se cua"
+   ]
+  },
+  "kien-thuc": {
+   "name": "Kiến thức, giải đáp cho người bệnh",
+   "kw": [
+    "vi sao",
+    "tai sao",
+    "co nen",
+    "bao lau",
+    "co dau khong",
+    "luu y",
+    "dau hieu",
+    "nguyen nhan",
+    "nhung dieu",
+    "ban co biet",
+    "giai dap",
+    "hoi dap",
+    "kien thuc",
+    "phan biet",
+    "sai lam",
+    "cach cham soc",
+    "cach phong"
+   ]
+  },
+  "cong-nghe": {
+   "name": "Công nghệ, thiết bị mới",
+   "kw": [
+    "cong nghe",
+    "thiet bi",
+    "he thong",
+    "hien dai",
+    "dau tien",
+    "tien tien",
+    "robot",
+    "ky thuat so",
+    "3d",
+    "laser",
+    "kinh hien vi",
+    "cbct",
+    "scan",
+    "tri tue nhan tao",
+    "may moi",
+    "trang bi"
+   ]
+  },
+  "chuyen-mon": {
+   "name": "Đào tạo, hội thảo, hội nghị chuyên môn",
+   "kw": [
+    "hoi thao",
+    "hoi nghi",
+    "khoa hoc",
+    "dao tao",
+    "khoa dao tao",
+    "chuyen giao",
+    "workshop",
+    "seminar",
+    "bao cao vien",
+    "cme",
+    "hands on",
+    "tap huan",
+    "sinh hoat khoa hoc"
+   ]
+  },
+  "bac-si": {
+   "name": "Giới thiệu bác sĩ, đội ngũ",
+   "kw": [
+    "bac si",
+    "ths bs",
+    "ts bs",
+    "pgs",
+    "chuyen gia",
+    "doi ngu",
+    "bsckii",
+    "bscki",
+    "truong khoa"
+   ]
+  },
+  "su-kien": {
+   "name": "Sự kiện, khai trương, cộng đồng",
+   "kw": [
+    "khai truong",
+    "su kien",
+    "kham mien phi",
+    "thien nguyen",
+    "cong dong",
+    "chuong trinh",
+    "ky niem",
+    "minigame",
+    "livestream"
+   ]
+  },
+  "tuyen-dung": {
+   "name": "Tuyển dụng",
+   "kw": [
+    "tuyen dung",
+    "viec lam",
+    "ung tuyen",
+    "cv",
+    "tuyen bac si",
+    "tuyen tro thu"
+   ]
+  }
+ }
+}

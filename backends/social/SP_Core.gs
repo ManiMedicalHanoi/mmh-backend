@@ -67,7 +67,7 @@
  */
 
 const SP = {
-  VERSION: '1.4.1 · 08/12/2026',
+  VERSION: '1.5 · 08/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -127,6 +127,7 @@ function spRoute_(action, p) {
   try {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
     const byKey = spKeyOk_(p.key);
+    if (/^fp[A-Z]/.test(action)) return fpRoute_(action, p, byKey);   // FB Pulse (SP_FbPulse.gs)
     let me = null;
     if (!byKey || action === 'spSetup' || action === 'spBoot' || action === 'spMedia' || action === 'spGen' || action === 'spFresh' || action === 'spAdSum' || action === 'spMsgs' || action === 'spMsgOpen' || action === 'spDigest' || action === 'spMsgTx' || action === 'spAsk' || action === 'spAiSet' || /^sp(Cust|Care)/.test(action)) {
       me = spWho_(p);
