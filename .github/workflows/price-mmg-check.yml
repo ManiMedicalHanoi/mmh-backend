@@ -1,0 +1,24 @@
+name: Giá MMG — kiểm tra lại link giá composite / bond / tẩy trắng
+# 09/12/2026: tools/pricecheck/check.mjs đọc lại giá hiện tại của từng link trong file Price calculation MMG ⇒ research/pricecheck/result.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/pricecheck/**', '.github/workflows/price-mmg-check.yml']
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/pricecheck/check.mjs
+      - name: Ghi kết quả lên nhánh (giá công khai)
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p research/pricecheck && cp work/pricecheck.json research/pricecheck/result.json
+          git add research/pricecheck; git commit -m "Giá MMG: kết quả kiểm tra link" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
