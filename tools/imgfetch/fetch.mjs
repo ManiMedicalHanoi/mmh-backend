@@ -26,12 +26,18 @@ async function dl(url, file){
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer())); return 'ok'; }catch(e){ return String(e).slice(0,120); }
 }
 for (const t of T.pages){
-  if(!t.u.length) continue; rep.pages[t.k]={}; const p = await ctx.newPage(); const seen=new Set();
-  const q=[...t.u.map(u=>[u,0])];
+  rep.pages[t.k]={}; const p = await ctx.newPage(); const seen=new Set();
+  let us = t.u||[];
+  if(t.ddg){ try{ await p.goto('https://html.duckduckgo.com/html/?q='+encodeURIComponent(t.ddg),{waitUntil:'domcontentloaded',timeout:40000});
+      const hs = await p.evaluate(()=>[...document.querySelectorAll('a.result__a')].map(a=>a.href));
+      us = hs.map(h=>{try{const x=new URL(h);return x.searchParams.get('uddg')||h}catch(e){return h}}).filter(h=>!/\.pdf($|\?)/i.test(h)&&!/duckduckgo|youtube|linkedin|facebook/.test(h)).slice(0,6);
+      rep.pages[t.k]._ddg = us; }catch(e){ rep.pages[t.k]._ddgerr=String(e).slice(0,150); } }
+  if(!us.length){ await p.close(); continue; }
+  const q=[...us.map(u=>[u,0])];
   while(q.length && seen.size<9){
     const [u,d]=q.shift(); if(seen.has(u)) continue; seen.add(u);
     const r = await grab(p,t.k,u,d,t.kw); rep.pages[t.k][u]=r;
-    if(r.ok && d===0) for(const l of r.links) if(!seen.has(l.h) && /^https?:/.test(l.h) && !/\.pdf($|\?)/i.test(l.h)) q.push([l.h,1]);
+    if(r.ok && d===0 && !t.nofollow) for(const l of r.links) if(!seen.has(l.h) && /^https?:/.test(l.h) && !/\.pdf($|\?)/i.test(l.h)) q.push([l.h,1]);
     const dir = path.join(OUT,t.k); let n=0;
     for (const s of [r.og, ...(r.imgs||[]).map(i=>i.s)].filter(Boolean).slice(0,8)){
       const ext=(s.split('?')[0].match(/\.(jpe?g|png|webp|gif)$/i)||['','jpg'])[1];
