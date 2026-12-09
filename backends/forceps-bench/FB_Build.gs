@@ -17,6 +17,7 @@ var FBB = {
 
 function fbRoute_(p) {
   if (p.action === 'fbBuild') return fbBuild_(p);
+  if (p.action === 'fbS6') return fbS6_(p);
   return { ok: false, code: 'ACTION' };
 }
 
