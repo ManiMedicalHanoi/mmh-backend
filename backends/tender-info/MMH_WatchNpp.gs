@@ -226,6 +226,38 @@ function nppmMark_(p) {
   return { ok: true, stage: c.stage, rec: c.st[c.stage] };
 }
 
+/* 09/12/2026 (người dùng: "tải tự động KQTT không cần Agent thì sao") — rà 13 giờ bot GitHub: 352 lượt nhưng chỉ 107 gói khác nhau, 245 lượt (70%) là
+   CÙNG các gói NPP / theo dõi bị đưa lại đầu hàng mỗi ~1 giờ để tải HSMT (file "cần Agent" — bot GitHub không bao giờ tải được) hoặc biên bản mở thầu
+   (chưa tới giờ đóng thầu) ⇒ 0 file, gói kết quả (2 file Excel) phải chờ. Khoá chống lặp cũ ở CacheService theo từng bộ `want` (tbmt,hsmt,mo ≠ hsmt ≠ kq,nt,hh) và hay bị xoá sớm.
+   Nay (wtqTrim_): ① bỏ khỏi yêu cầu cho bot GitHub phần chỉ máy Agent tải được (hsmt, qd) — chỉ nâng ưu tiên agPri cho tiện ích;
+   ② bỏ 'mo' khi chưa qua giờ đóng thầu; ③ giãn cách BỀN theo cột "Lần thử cuối" của MỌI dòng cùng số gói: đã thử trong `hold` giờ ⇒ không xếp lại. */
+const WTQ_AG_ONLY = ['hsmt', 'qd'];
+function wtqClose_(I) {
+  I = I || {};
+  const s = wtS_(I.close || (I.fields || {})['Thời điểm đóng thầu'] || (I.fields || {})['Thời điểm mở thầu']);
+  const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\D+(\d{1,2}):(\d{2}))?/) || s.match(/(\d{4})-(\d{2})-(\d{2})(?:\D+(\d{1,2}):(\d{2}))?/);
+  if (!m) return 0;
+  const iso = m[1].length === 4 ? m[1] + '-' + m[2] + '-' + m[3] : m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  const t = Date.parse(iso + 'T' + ('0' + (m[4] || '23')).slice(-2) + ':' + (m[5] || '59') + ':00+07:00');
+  return isFinite(t) ? t : 0;
+}
+function wtqTrim_(H, want, hold, force) {
+  const now = Date.now(), I = (H.filter(function (x) { return x.type === 'tbmt'; })[0] || H[0] || {}).info || {};
+  const cl = wtqClose_(I);
+  let w = want.filter(function (x) { return WTQ_AG_ONLY.indexOf(x) < 0; });
+  if (cl && now < cl + 2 * 3600e3) w = w.filter(function (x) { return x !== 'mo'; });   // biên bản mở thầu chỉ có sau giờ đóng thầu
+  const agOnly = want.length > 0 && !w.length;
+  if (!force && w.length) {
+    const recent = H.some(function (h) {
+      if (h.status === WT.ST.WORK || h.status === WT.ST.WAIT) return false;    // wtReq_ tự xử lý
+      const t = Date.parse(String(wtTs_(h.last) || '').replace(' ', 'T') + '+07:00');
+      return isFinite(t) && now - t < hold * 3600e3;
+    });
+    if (recent) return { want: [], why: 'đã thử trong ' + hold + ' giờ qua', agOnly: agOnly };
+  }
+  return { want: w, why: !w.length ? (agOnly ? 'chỉ còn file cần Agent — để tiện ích tải' : 'chưa tới giờ đóng thầu') : '', agOnly: agOnly };
+}
+
 /* ⭐ v1.4 — gói NPP Pending: đưa lên ĐẦU hàng đợi tải (info.pri = -1), chỉ loại tài liệu còn thiếu */
 function nppmQueue_(p) {
   const b = wtBare_(String(p.no || '').toUpperCase()); if (!/^IB\d{8,12}$/.test(b)) return { ok: false, error: 'thiếu no (IB…)' };
@@ -246,7 +278,13 @@ function nppmQueue_(p) {
     } else {
       const p0 = Math.min(pri, typeof (h.info || {}).pri === 'number' ? h.info.pri : 0);
       h.info = Object.assign({}, h.info || {}, { pri: p0, agPri: Math.min(p0, (h.info || {}).agPri == null ? 99 : +h.info.agPri), npp: 1 });   // agPri: máy có VNeGP Agent (tiện ích) tải file HSMT "cần Agent" của gói NPP trước
-      const r = wtReq_(sh, h, me, want, true, true);
+      const T = wtqTrim_(H, want, hold, wtTrue_(p.force));
+      if (!T.want.length) {   // 09/12/2026: không đưa bot GitHub đi tải lại vô ích — chỉ nâng ưu tiên cho máy Agent
+        if (T.agOnly && h.status !== WT.ST.WORK) sh.getRange(h.row, 7).setValue(JSON.stringify(h.info));
+        c.put(ck, Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM'), hold * 3600);
+        return { ok: true, no: b, queued: false, why: T.why };
+      }
+      const r = wtReq_(sh, h, me, T.want, true, true);
       why = r.skip === 'work' ? 'đang tải' : r.skip === 'wait' ? 'đã trong hàng đợi (đưa lên đầu)' : 'vào hàng đợi';
       if (r.skip === 'work') return { ok: true, no: b, queued: false, why: why };
     }

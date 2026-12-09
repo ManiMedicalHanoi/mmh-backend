@@ -740,6 +740,9 @@ function wtBotNext_(p) {
       const info = Object.assign({}, h.info); if (want.length) info.want = want; else delete info.want;
       jobs.push({ key: h.key, type: h.type, no: h.no, investor: h.investor, name: h.name, info: info, date: h.date, sib: sib.map(function (x) { return x.key; }) });
     });
+    // 09/12/2026: ghi "Đang tải" xuống Sheet TRƯỚC khi nhả khoá — trước đây lượt botNext kế (luồng bot khác, ~30 giây sau) có lúc còn đọc thấy "Chờ tải"
+    // ⇒ 2 luồng nhận cùng 1 gói (28 / 360 lượt ngày 09/12)
+    if (jobs.length) SpreadsheetApp.flush();
     return { ok: true, jobs: jobs };
   } finally { lock.releaseLock(); }
 }
