@@ -1,0 +1,774 @@
+{
+ "brand": "Ultradent",
+ "base": [
+  "https://www.ultradent.com/"
+ ],
+ "sitemapUrls": 563,
+ "lines": [
+  {
+   "model": "amelogen",
+   "name": "Composite trám thẩm mỹ Amelogen - Amelogen Plus",
+   "kw": [
+    "amelogen",
+    "plus"
+   ]
+  },
+  {
+   "model": "transcenduniversal",
+   "name": "Transcend™ Universal Composite - Ultradent",
+   "kw": [
+    "transcend",
+    "universal"
+   ]
+  },
+  {
+   "model": "vitlescence",
+   "name": "Vitlescence composite - Composite trám thẩm mỹ",
+   "kw": [
+    "vitlescence"
+   ]
+  },
+  {
+   "model": "copermaseal",
+   "name": "Chất bù trừ sự co rút của composite Permaseal - Ultradent",
+   "kw": [
+    "co",
+    "permaseal"
+   ]
+  },
+  {
+   "model": "wetting",
+   "name": "Composite ướt - Wetting resine",
+   "kw": [
+    "wetting",
+    "resine"
+   ]
+  },
+  {
+   "model": "permaseal",
+   "name": "Permaseal Ultradent - chất bảo vệ composite giảm hở bờ",
+   "kw": [
+    "permaseal"
+   ]
+  },
+  {
+   "model": "permaflo",
+   "name": "Composite lỏng  Permaflo - Ultradent",
+   "kw": [
+    "permaflo"
+   ]
+  },
+  {
+   "model": "permaflopink",
+   "name": "Composite lỏng màu hồng Permaflo pink - Ultradent",
+   "kw": [
+    "permaflo",
+    "pink"
+   ]
+  },
+  {
+   "model": "permaflopurple",
+   "name": "Composite lỏng nhận diện Permaflo Purple - Ultradent",
+   "kw": [
+    "permaflo",
+    "purple"
+   ]
+  },
+  {
+   "model": "dentinesealant",
+   "name": "Dentine Sealant Ultradent - chất trám chống nhạy cảm",
+   "kw": [
+    "dentine",
+    "sealant"
+   ]
+  },
+  {
+   "model": "dentinsealant",
+   "name": "Điều trị nhạy cảm cổ răng tức thì Dentin Sealant - Ultradent",
+   "kw": [
+    "dentin",
+    "sealant"
+   ]
+  },
+  {
+   "model": "ultrasealxt",
+   "name": "Ultraseal XT chất trám bít hố rãnh - Ultradent",
+   "kw": [
+    "ultraseal",
+    "xt"
+   ]
+  },
+  {
+   "model": "ultrasealxthydro",
+   "name": "UltraSeal XT Hydro - Composite lỏng trám bít hố rãnh",
+   "kw": [
+    "ultraseal",
+    "xt",
+    "hydro"
+   ]
+  },
+  {
+   "model": "peakuniversal75%",
+   "name": "Chất kết dính Peak Universal Bond Ultradent với 7.5% hạt độn",
+   "kw": [
+    "peak",
+    "universal"
+   ]
+  },
+  {
+   "model": "etchingultraetchab35%",
+   "name": "Etching Ultra Etch AB 35%",
+   "kw": [
+    "etching",
+    "ultra",
+    "etch",
+    "ab"
+   ]
+  },
+  {
+   "model": "ultraetchab35%phosphoricacidetchingsolutionwithantibacterial",
+   "name": "Ultra-Etch AB 35% Phosphoric Acid Etching Solution with Antibacterial",
+   "kw": [
+    "ultra",
+    "etch",
+    "ab",
+    "phosphoric",
+    "acid"
+   ]
+  },
+  {
+   "model": "permaflodcpermaflodcprimer",
+   "name": "Bộ tái tạo cùi composite lưỡng trùng hợp - Permaflo DC & Permaflo DC Primer",
+   "kw": [
+    "permaflo",
+    "dc",
+    "primer"
+   ]
+  },
+  {
+   "model": "etchingpocerlain",
+   "name": "Etching sứ Pocerlain - Ultradent",
+   "kw": [
+    "etching",
+    "pocerlain"
+   ]
+  },
+  {
+   "model": "silane",
+   "name": "Silane Ultradent - chất lót nền chuyên dụng cho sứ 1.2ml",
+   "kw": [
+    "silane"
+   ]
+  },
+  {
+   "model": "khayopalescencego",
+   "name": "Khay ngậm tẩy trắng Opalescence go - giảm nhạy cảm, phòng sâu răng",
+   "kw": [
+    "khay",
+    "opalescence",
+    "go"
+   ]
+  },
+  {
+   "model": "ultraez",
+   "name": "Ultra Ez Ultradent - Gel chống ê buốt sau tẩy trắng",
+   "kw": [
+    "ultra",
+    "ez",
+    "sau"
+   ]
+  },
+  {
+   "model": "opalescence",
+   "name": "Tẩy trắng tại nhà Opalescence - Ultradent",
+   "kw": [
+    "opalescence"
+   ]
+  },
+  {
+   "model": "15%trongkhayopalescencego",
+   "name": "Chất tẩy trắng răng 15%  có sẵn trong khay OPALESCENCE GO - Ultradent",
+   "kw": [
+    "trong",
+    "khay",
+    "opalescence",
+    "go"
+   ]
+  },
+  {
+   "model": "comboopalescence20%ledh",
+   "name": "Combo 2 hộp Gel tẩy trắng răng Opalescence 20% + đèn trám LED-H Ultradent",
+   "kw": [
+    "combo",
+    "opalescence",
+    "led"
+   ]
+  },
+  {
+   "model": "opalescencepfkhaytrong",
+   "name": "Tẩy trắng OPALESCENCE PF cho Chỉnh nha/ niềng răng với khay trong suốt - Ultradent",
+   "kw": [
+    "opalescence",
+    "pf",
+    "khay",
+    "trong"
+   ]
+  },
+  {
+   "model": "opalescencepf",
+   "name": "Tẩy trắng Opalescence PF cho người chỉnh nha",
+   "kw": [
+    "opalescence",
+    "pf"
+   ]
+  },
+  {
+   "model": "opalescencequickpf45%",
+   "name": "Chất tẩy trắng răng tại phòng mạch - Opalescence Quick PF 45% Ultradent",
+   "kw": [
+    "opalescence",
+    "quick",
+    "pf"
+   ]
+  },
+  {
+   "model": "opalescenceboost",
+   "name": "Chất tẩy trắng răng tại phòng mạch OPALESCENCE BOOST - Ultradent",
+   "kw": [
+    "opalescence",
+    "boost"
+   ]
+  },
+  {
+   "model": "opalescence35%20%",
+   "name": "Gel tẩy trắng răng Opalescence 35%/20% - Ultradent",
+   "kw": [
+    "opalescence"
+   ]
+  },
+  {
+   "model": "opalescenceboost40%",
+   "name": "Opalescence Boost 40% Ultradent - Gel tẩy trắng răng nhanh",
+   "kw": [
+    "opalescence",
+    "boost",
+    "nhanh"
+   ]
+  },
+  {
+   "model": "opalescenceendo35%",
+   "name": "Opalescence Endo 35% - tẩy trắng răng chết tủy hiệu quả",
+   "kw": [
+    "opalescence",
+    "endo"
+   ]
+  },
+  {
+   "model": "opalescenceendo",
+   "name": "Tẩy trắng răng chết tuỷ OPALESCENCE ENDO - Ultradent",
+   "kw": [
+    "opalescence",
+    "endo"
+   ]
+  },
+  {
+   "model": "softtrayclassicsheets",
+   "name": "Soft-tray classic sheets - miếng nhựa làm khay tẩy trắng răng",
+   "kw": [
+    "soft",
+    "tray",
+    "classic",
+    "sheets",
+    "khay"
+   ]
+  },
+  {
+   "model": "khaysofttray",
+   "name": "Tấm nhựa ép khay tẩy trắng răng Soft Tray - Ultradent",
+   "kw": [
+    "khay",
+    "soft",
+    "tray"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/paste-type-composite/amelogen-plus",
+   "title": "Amelogen™ Plus-Composite Restorative Material",
+   "h1": "Amelogen™ Plus",
+   "models": [
+    "amelogen"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/7d495004-256c-4100-9c4d-bedb272215f4/f914d8fcf5d3e22eb644c5ae0b0dfc6e/Amelogen-Plus-Composite-Singles-IFU-13019AR15.pdf",
+     "t": "Amelogen™ Plus Composite Restorative Material IFU (Singles)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/de49c38c-245e-4161-bd5c-3296149228f6/e51f6aeaab6257aacf10a4b034e087f9/Amelogen-Plus-Composite-Syringes-IFU-13018AR15.pdf",
+     "t": "Amelogen™ Plus Composite Restorative Material IFU (Syringe Refills)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6536af3b-b558-4a2b-bc0a-ddf5cef486fa/3204fcdcc8184325574eca7e7dc97af7/Quad_Key.pdf",
+     "t": "Quad Key IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/try-transcend-universal-dental-composite",
+   "title": "Transcend™ Composite Universal Shade System",
+   "h1": "About Backordered Status",
+   "models": [
+    "transcenduniversal"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/25CzMw47uaG1TzABRSjmV8/6a6abe999270c47df402ed8c9f2f47e9/Transcend-Universal-Composite-Brochure-1012509AR01.pdf",
+     "t": "Download Now",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/paste-type-composite/transcend-universal-composite",
+   "title": "Transcend™-Universal Composite",
+   "h1": "Transcend™",
+   "models": [
+    "transcenduniversal"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/49zSMd9VLU7N3oFkR6pvwW/cc10de3a5c76973b9e412dd092a26061/Transcend-Universal-Composite-IFU-1009065AR07.pdf",
+     "t": "Transcend™ Universal Composite IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5unyFLOfDZN5rLqjiWqwMp/ac1c734972978abf6ba230b3ba4cc6ea/Transcend-Composite-Shade-Reference-Guide-1008391AR02.pdf",
+     "t": "Download Now",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/18T8xjny6aGZ0MQjwiYohv/3615659c7cfddc2f10ce08cbadd002a6/Transcend-Composites-Sales-Sheet-1009173-PKAR04.pdf",
+     "t": "Transcend Composites Sales Sheet 1009173-PKAR04",
+     "k": "PDF"
+    },
+    {
+     "u": "https://downloads.ctfassets.net/wfptrcrbtkd0/25CzMw47uaG1TzABRSjmV8/38d0c889d2b7852d7c080d4d1e84fd3a/Transcend-Composites-Brochure-1012509AR04.pdf",
+     "t": "Transcend Composites Brochure 1012509AR04",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/7o5lKiQ76OE8fR11T2dg8/eda5a8ae277401d616b77787772949b4/Transcend-Composite-Clinical-Book-11.2024.pdf",
+     "t": "Transcend™ Universal Composite Clinical Book 112024",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/7sMzAZmtxNrEJdvvKN9eV/2ece9a8091f1418615e2922c5df3d560/Transcend-Composite-Halo-Matrix-System-Clinical-Guide-Dr-Garofalo.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite + Halo Sectional Matrix System Dr. José Carlos Garófalo",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1MW6p2PqV4CWkdpCqDAXrm/2a79acaf1815a0f65fd6f3ee46ef6d60/Transcend-Composite-Halo-Matrix-System-Clinical-Guide-Dr-Richins.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite + Halo Sectional Matrix System Dr. Brett Richins",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1U1K8ExhtBbu3QAPWOagFQ/ccc84071c603a5f863dc5ba940c80bea/Transcend-Universal-Composite-Clinical-Guide-Dr-Franzo.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite Dr. Andrea Franzò",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1BOeNMLVprJJIhy4dB0YND/a05e9c0f553a287b3afb8801ecb7eb31/Transcend-Universal-Composite-Clinical-Guide-Dr-Mascetti.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite Dr. Tommaso Mascetti",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/7f41BZ6FOPOCuXGQkgwqnX/1425edd268296a36ed19f1ab7bb9d540/Transcend-Universal-Composite-Clinical-Dr-Paolone.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite Dr. Gaetano Paolone",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2A3BgDv9cbIcPcokBYn2gJ/546c0d5482a2d05a63f73167cf176b21/Transcend-Universal-Composite-Clinical-Guide-Dr-Beolchi.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite Dr. Rafael Beolchi",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2n5tIuehWI9rBZfLvrmAzt/0e4587cc17077ad0fb772a93b2b555d5/Transcend-Universal-Composite-Clinical-Guide-Dr-Fischer-Jessop.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite Dr. Jaleena Fischer-Jessop",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5DKstTydVpjZiWgCReVgAJ/54c13e33b5715d824cb759f75b0448af/Transcend-Universal-Composite-Clinical-Guide-Dr-Calixito.pdf",
+     "t": "Clinical Guide: Transcend Universal Composite Dr. Rafael Calixto",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/paste-type-composite/vit-l-escence",
+   "title": "Vit-l-escence™ Syringes and Singles-Esthetic Restorative Material",
+   "h1": "Vit-l-escence™ Syringes and Singles",
+   "models": [
+    "vitlescence"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/34xO637dEyTCYUOhx7l3Qb/81e1964f2621fc0aa15f06179a68e287/Vit-l-escence-Composite-IFU-20850AR22.pdf",
+     "t": "Vit-l-escence™ Esthetic Restorative Composite Material IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/4TsWfQsEs1ZWQeDnNyQC8k/9523cac8a4f4d3bbd3020ed1dcde22f3/Vit-l-escence-Composite-Brochure-70012AR12.pdf",
+     "t": "Vit-l-escence Esthetic Restorative Composite Brochure 70012AR12",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/w2eGeFIZ0gg1QTRTNpQaU/166f5b178e93d0011ee1eaf2daefba76/Vit-l-escence-Composite-Layering-Guide-072024.pdf",
+     "t": "Vit-l-escence Composite Layering Guide 072024",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6KdMMURAVqwhnbNzYZNDB7/e009492d0779fb7f5649ec0692a98076/Vit-l-escence-Composite-Digital-Shade-Guide-1011505AR01.pdf",
+     "t": "Vit-l-escence Composite Shade Reference Guide 1011505AR01",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/paste-type-composite/vit-l-escence-ad",
+   "title": "Vit-l-escence™ Esthetic Composite Material",
+   "h1": "About Backordered Status",
+   "models": [
+    "vitlescence"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/finish/composite-finishing/permaseal",
+   "title": "PermaSeal™-Penetrating Composite Sealer",
+   "h1": "PermaSeal™",
+   "models": [
+    "copermaseal",
+    "permaseal"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6e08259f-7255-4d60-8040-ae4e64ce71bb/98c97c8bafd7d1f77501a78ddf17c2da/PermaSeal-Composite-Sealer-IFU-1010819AR05.pdf",
+     "t": "PermaSeal™ Composite Sealer IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6KAGHsxNV88A9QM7wo3UUX/37e1637398a0e0061662095f8afa3504/PermaSeal-Composite-Sealer-Sales-Sheet-84055AR16.pdf",
+     "t": "PermaSeal Composite Sealer Sales Sheet 84055AR16",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/endodontics/sealing/permaflo-purple",
+   "title": "PermaFlo™ Purple-Light-Cured Anatomical Indicating Composite",
+   "h1": "PermaFlo™ Purple",
+   "models": [
+    "permaflo",
+    "permaflopurple"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/V07981orJKRB7OT0ErVF9/8dff9d9a206a686bd50257ee991ba4fb/PermaFlo-Purple-IFU-1010820AR04.pdf",
+     "t": "PermaFlo™ Purple Anatomical Indicating Composite IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/crown-bridge/permanent-cements/permaflo-dc",
+   "title": "PermaFlo™ DC -Dual-Cure Composite Luting/Restorative Resin",
+   "h1": "PermaFlo™ DC",
+   "models": [
+    "permaflo"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5f50fdcb-c36a-4a08-90ba-62c20e6ca75e/5a80d84ce1a4e832b1dd125db32a8cc7/PermaFlo-DC-Dual-Cure-Composite-Luting-Restorative-Resin-IFU-Sheet-1-of-2-1012947AR01.pdf",
+     "t": "PermaFlo™ DC Dual-Cure Composite Luting/Restorative Resin IFU (Sheet 1 of 2)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/19I0ItAIDRXfmTZuPn084M/87b86de7fc33901e729e7586bd33405c/PermaFlo-DC-Dual-Cure-Composite-Luting-Restorative-Resin-IFU-Sheet-2-of-2-1012948AR03.pdf",
+     "t": "PermaFlo™ DC Dual-Cure Composite Luting/Restorative Resin IFU (Sheet 2 of 2)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/OPABQjRMTvMGSGHPbezT6/528b435db0b1939c200db7036e9b853c/PermaFlo-DC-Luting-Resin-Endodontic-Post-Cementation-Guide-68482AR09.pdf",
+     "t": "PermaFlo DC Luting Resin Endodontic Post Cementation Guide 68482AR09",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1qRcvRUG3qq4Ym2saOOAKA/e4d1ff7a30cc241f2032023c8066629d/PermaFlo-DC-Luting-Guide-68483AR09.pdf",
+     "t": "PermaFlo DC Luting Guide 68483AR09",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/4150XM9H2UUDe18HwwnzJC/77c06dcf5901cf2650a0cb8cd073ef7a/Cementation-Guide-1009158AR02.pdf",
+     "t": "Cementation Guide 1009158AR02",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/direct-restorative/flowable-composite/permaflo",
+   "title": "PermaFlo™-Flowable Composite",
+   "h1": "PermaFlo™",
+   "models": [
+    "permaflo"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6abb2b24-4c0d-47ab-acae-5c381441653d/42e70b15351d62cb62bf77b49bfbaa54/PermaFlo-Flowable-Composite-IFU-1010821AR03.pdf",
+     "t": "PermaFlo™ Flowable Composite IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/0WBpk3nbXXY3ZmV8k4rPf/2f5620a0257d43289dd81382d912c1bd/PermaFlo-and-PermaFlo-Pink-SalesSheet-1009428-PKAR01.pdf",
+     "t": "PermaFlo and PermaFlo Pink Flowable Composite Sales Sheet 1009428-PKAR01",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/direct-restorative/flowable-composite/permaflo-pink",
+   "title": "PermaFlo™ Pink-Alternative to Gingival Grafting",
+   "h1": "PermaFlo™ Pink",
+   "models": [
+    "permaflopink"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/D22QfwNJ5hBFMuwtpBUjM/d874d3fd3818c9e13211bf0d35cc879b/PermaFlo-Pink-Flowable-Composite-1010822AR03.pdf",
+     "t": "PermaFlo™ Pink Flowable Composite IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/0WBpk3nbXXY3ZmV8k4rPf/2f5620a0257d43289dd81382d912c1bd/PermaFlo-and-PermaFlo-Pink-SalesSheet-1009428-PKAR01.pdf",
+     "t": "PermaFlo and PermaFlo Pink Flowable Composite Sales Sheet 1009428-PKAR01",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/sealants/universal-dentin-sealant",
+   "title": "Ultradent™ Universal Dentin Sealant-For Transient Root Sensitivity",
+   "h1": "Ultradent™ Universal Dentin Sealant",
+   "models": [
+    "dentinsealant"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1059563f-4a6e-492f-b7d8-9afcf39855bd/cd4b74ddad4cfd15d5b60aa4a701eeb2/Ultradent-Universal-Dentin-Sealant-IFU-1012599AR02.pdf",
+     "t": "Ultradent™ Universal Dentin Sealant Protective Barrier IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6c8MQmodvr6OsdxUtCA6by/ff842afd4cd109dc5f6eafe93c7757d8/Sensitivity-Sales-Sheet-31221AR19.pdf",
+     "t": "Sensitivity Sales Sheet 31221AR19",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/sealants/ultraseal-xt-plus",
+   "title": "UltraSeal XT™ plus-Hydrophobic Pit and Fissure Sealant",
+   "h1": "UltraSeal XT™ plus",
+   "models": [
+    "ultrasealxt"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2JhxG7iTqscyAXlJHRftMj/225eb0427e867e31f6770152d61ff394/UltraSeal-XT-plus-UltraSeal-XT-hydro-PrimaDry-IFU-1008544AR06.pdf",
+     "t": "UltraSeal XT™ plus / UltraSeal XT hydro™ Pit & Fissure Sealants and PrimaDry™ Drying Agent IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5ZytlYy06Wckiiuuu0saa2/d444bb695087b5c40301184bf5bfa98f/Ultradent-Products-BPA-Letter-2025.pdf",
+     "t": "Read Ultradent's statement on BPA.",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6CDOVq0rW3Ia1bBseRnDYG/201b6efa7fa97a9c9c7da974bd00a827/UltraSeal-XT-Sealant-Family-Sales-Sheet-1007280-PKAR04.pdf",
+     "t": "UltraSeal XT Sealant Family Sales Sheet 1007280-PKAR04",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/composites/sealants/ultraseal-xt-hydro",
+   "title": "UltraSeal XT™ hydro™-Hydrophilic Pit and Fissure Sealant",
+   "h1": "UltraSeal XT™ hydro™",
+   "models": [
+    "ultrasealxt",
+    "ultrasealxthydro"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2JhxG7iTqscyAXlJHRftMj/225eb0427e867e31f6770152d61ff394/UltraSeal-XT-plus-UltraSeal-XT-hydro-PrimaDry-IFU-1008544AR06.pdf",
+     "t": "UltraSeal XT™ plus / UltraSeal XT hydro™ Pit & Fissure Sealants and PrimaDry™ Drying Agent IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5ZytlYy06Wckiiuuu0saa2/d444bb695087b5c40301184bf5bfa98f/Ultradent-Products-BPA-Letter-2025.pdf",
+     "t": "Read Ultradent's statement on BPA.",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6CDOVq0rW3Ia1bBseRnDYG/201b6efa7fa97a9c9c7da974bd00a827/UltraSeal-XT-Sealant-Family-Sales-Sheet-1007280-PKAR04.pdf",
+     "t": "UltraSeal XT Sealant Family Sales Sheet 1007280-PKAR04",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/direct-restorative/etchants-adhesives/peak-universal-bond",
+   "title": "Peak™ Universal Bond-Light-Cured Adhesive with Chlorhexidine (0.2%)",
+   "h1": "Peak™ Universal Bond",
+   "models": [
+    "peakuniversal75%"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/x0ZHnRPpvwgojWHSpDZIi/141371e9fa6be79929216db88ef4d8a4/Peak-Universal-Bond-Adhesive-Peak-SE-Self-Etching-Primer-IFU-Sheet-1-1011547AR05.pdf",
+     "t": "Peak™ Universal Bond Light-Cure Adhesive & Peak™ SE Primer IFU (Sheet 1 of 2)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/246CXNubfsZhd3Q2KwZFPc/5e4e9dfb5fd9c9a73888da3ccd9ffd6e/Peak-Universal-Bond-Adhesive-Peak-SE-Self-Etching-Primer-IFU-Sheet-2-1011709AR04.pdf",
+     "t": "Peak™ Universal Bond Light-Cure Adhesive & Peak™ SE Primer IFU (Sheet 2 of 2)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6neBye4lNlIIRsnEa3pifV/9b2efa4a8a26802c34397fd389cbb70b/Peak-Universal-Adhesive-System-Brochure-1009858AR03.pdf",
+     "t": "Peak Universal Adhesive System Brochure 1009858AR03",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5g4w4XrSnpdJACf9JnEWnQ/1d30b4acbdb85c224f618a1456b51c47/Peak-Universal-Bond-Adhesive-Sales-Sheet-68335-PKAR03.pdf",
+     "t": "Peak Universal Bond Adhesive System Sales Sheet 68335-PKAR03",
+     "k": "PDF"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/93bdbe04-113e-4bd5-b1ed-a21b648a6c60/ad22baabd9a6f6359906cc5d3cb956b4/Peak-Universal-Bond-SBS-Technique-Guide-Total-Etch-Self-Etch-1011928AR01.pdf",
+     "t": "Peak Universal Bond Adhesive System Technique Guide 1011928AR01",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/orthodontics/adhesives/etchants/porcelain-etch-silane",
+   "title": "Ultradent™ Porcelain Etch and Silane",
+   "h1": "Ultradent™ Porcelain Etch and Silane",
+   "models": [
+    "silane"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/19DyheIAjMyhWtxExZuLJn/52beae834ac8970572cca207cf693f9d/Ultradent-Porcelain-Etch-and-Silane-IFU-1011791AR04.pdf",
+     "t": "Ultradent™ Porcelain Etch & Silane IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/b5ab5f9d-d402-4fe7-b19e-302fd63ff8ab/5ad6abe5d32554b8b1d658f28425b9f6/Ultradent-Porcelain-Repair-Kit-IFU-10098AR14.pdf",
+     "t": "Ultradent™ Porcelain Repair Kit IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2nWPthaaMIU0ELG5ai72hZ/a9eb6c9bf6ad8014ddbc764ffac1f732/Ultradent-Porcelain-Etch-and-Silane-Sales-Sheet-68303AR15.pdf",
+     "t": "Ultradent Porcelain Etch and Silane Sales Sheet 68303AR15",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/whitening/in-office/opalescence-pro",
+   "title": "Opalescence™ Pro-In-Office Teeth Whitening",
+   "h1": "Opalescence™ Pro",
+   "models": [
+    "opalescence",
+    "opalescence35%20%"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/3NoyU6n2dZcisywNG5mj9Y/a0f2c1fd6b9fac43a3b0c8e0f9bd5c7b/Opalescence-Pro-In-Office-Teeth-Whitening-IFU-1013243AR02.pdf",
+     "t": "Opalescence™ Pro Teeth Whitening IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/5mQ38CzTCVikCkLtY33WoU/66b9576dbba419cb7eae558693357265/Opalescence-Pro-Sales_Sheet-1013407-PKAR01-NOA.pdf",
+     "t": "Opalescence Pro Whitening Sales Sheet 1013407-PKAR01-NOA",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/whitening/in-office/opalescence-endo",
+   "title": "Opalescence™ Endo-Non-Vital \"Walking Bleach\"",
+   "h1": "Opalescence™ Endo",
+   "models": [
+    "opalescence",
+    "opalescence35%20%",
+    "opalescenceendo35%",
+    "opalescenceendo"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/4f5315e7-4ae1-4e5b-8c8c-810800284efe/f1f3a004087aaae81cec684ee4c41b26/Opalescence-Endo-IFU-1011620AR03.pdf",
+     "t": "Opalescence™ Endo Non-Vital \"Walking Bleach\" IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/whitening/take-home/opalescence-custom",
+   "title": "Opalescence™ Custom 10%, 15%, 20%, 35%, and 45%-Take-Home Whitening Gel for Custom Trays",
+   "h1": "Opalescence™ Custom 10%, 15%, 20%, 35%, and 45%",
+   "models": [
+    "opalescence",
+    "opalescence35%20%"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6CpaP9Ys5RLGKTghrNs8bc/817f5e1a40f3799d973e07fa6af6a599/Opalescence-Custom-Whitening-IFU-1012961AR02.pdf",
+     "t": "Opalescence™ Custom Teeth Whitening IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1SKo2kDJy2m1SIVrh2SYE4/81ea7ae316ae50b423de44de4981c98a/Opalescence-Custom-Teeth-Whitening-Sales-Sheet-1013408-PKAR01-NOA.pdf",
+     "t": "Opalescence Custom Whitening Sales Sheet 1013408-PKAR01-NOA",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/whitening/take-home/opalescence-custom-non-pf",
+   "title": "Opalescence™ Custom 10% (Non-PF)-Take-Home Whitening Gel for Custom Trays",
+   "h1": "Opalescence™ Custom 10% (Non-PF)",
+   "models": [
+    "opalescencepf"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/4biH4lIN95HkqM5vV8iqgr/0db033a055ade472c32a35da090a1872/Opalescence-Custom-Whitening-Non-PF-1013290AR02.pdf",
+     "t": "Opalescence™ Custom 10% (Non-PF) Teeth Whitening IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1SKo2kDJy2m1SIVrh2SYE4/81ea7ae316ae50b423de44de4981c98a/Opalescence-Custom-Teeth-Whitening-Sales-Sheet-1013408-PKAR01-NOA.pdf",
+     "t": "Opalescence Custom Whitening Sales Sheet 1013408-PKAR01-NOA",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

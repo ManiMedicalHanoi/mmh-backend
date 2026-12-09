@@ -1,0 +1,152 @@
+{
+ "brand": "Prevest DenPro",
+ "base": [
+  "https://prevestdenpro.com/"
+ ],
+ "sitemapUrls": 571,
+ "lines": [
+  {
+   "model": "fusionselflute",
+   "name": "Composite tự cứng - Fusion Self Lute - Prevest",
+   "kw": [
+    "fusion",
+    "self",
+    "lute"
+   ]
+  },
+  {
+   "model": "fusionflo",
+   "name": "Composite lỏng nano quang trùng hợp Fusion Flo - Prevest",
+   "kw": [
+    "nano",
+    "quang",
+    "fusion",
+    "flo"
+   ]
+  },
+  {
+   "model": "actino37%",
+   "name": "Actino Gel 37% PREVEST - Etching Solution with Phosphoric Acid",
+   "kw": [
+    "actino",
+    "etching",
+    "solution",
+    "with",
+    "phosphoric"
+   ]
+  },
+  {
+   "model": "actinoliquidetchantxanhphosphoric37%benzalkoniumcholoride",
+   "name": "Actino Liquid (dung dịch etchant nhờn màu xanh chứa phosphoric 37% và benzalkonium choloride) - prevest",
+   "kw": [
+    "actino",
+    "liquid",
+    "dung",
+    "etchant",
+    "xanh"
+   ]
+  },
+  {
+   "model": "etching37%acidphotphoricactino",
+   "name": "Etching dạng gel 37% acid photphoric Actino - Prevest",
+   "kw": [
+    "etching",
+    "acid",
+    "photphoric",
+    "actino"
+   ]
+  },
+  {
+   "model": "shieldactivedentindesensitizer",
+   "name": "Shield active Dentin Desensitizer - giảm nhạy cảm hiệu quả",
+   "kw": [
+    "shield",
+    "active",
+    "dentin",
+    "desensitizer"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.prevestdenpro.com/product/fusion-self-lute/",
+   "title": "Fusion Self Lute - Prevest DenPro Limited",
+   "h1": "Fusion Self Lute",
+   "models": [
+    "fusionselflute"
+   ],
+   "docs": [
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/12/Prevest-Denpro-Product-Catalog.pdf",
+     "t": "Dental Materials",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Resins-Catalog-2026.pdf",
+     "t": "3D Dental Resins",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/DISINFECTANT-CATALOG.pdf",
+     "t": "Disinfectants",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/10/Oradox-Catalog-2026-updated.pdf",
+     "t": "Oral Care",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/10/Corporate-Profile-of-the-Company-.pdf",
+     "t": "Investor Grievance Redressal Details",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2023/07/3D-Printing-Dental-Resins-Printing-Specifications.pdf",
+     "t": "3D Printing Dental Resins Printing Specifications",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/05/Prevest-3D-Printer-Settings.pdf",
+     "t": "Prevest 3D Printer Settings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/06/prevest_unpaid-dividend-account-1.pdf",
+     "t": "List of shareholders who didn't claim the dividend amount for the financial year 2022-23",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2024/09/19f711a1-2c10-4060-97cd-c1ea2f6dd8a0.pdf",
+     "t": "AGM 2024 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/08/AGM-NOTICE.pdf",
+     "t": "26th AGM Notice",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025-proceeding.pdf",
+     "t": "AGM 2026 Proceedings",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2025/09/26th-agm-2025_-voting-results.pdf",
+     "t": "AGM 2026 Voting Results",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.prevestdenpro.com/wp-content/uploads/2026/11/Fusion-Self-Lute-IFU.pdf",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    }
+   ]
+  }
+ ]
+}

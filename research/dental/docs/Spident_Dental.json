@@ -1,0 +1,39 @@
+{
+ "brand": "Spident Dental",
+ "base": [
+  "https://www.spident.com/"
+ ],
+ "sitemapUrls": 1,
+ "lines": [
+  {
+   "model": "escom",
+   "name": "Composite đặc Escom 250 - Spident",
+   "kw": [
+    "escom"
+   ]
+  },
+  {
+   "model": "escom100",
+   "name": "Composite đặc EScom100 Spident",
+   "kw": [
+    "escom100"
+   ]
+  },
+  {
+   "model": "esflow",
+   "name": "Composite lỏng EsFlow - Spident",
+   "kw": [
+    "esflow"
+   ]
+  },
+  {
+   "model": "esflowxanh",
+   "name": "Composite lỏng EsFlow Màu Xanh - Spident",
+   "kw": [
+    "esflow",
+    "xanh"
+   ]
+  }
+ ],
+ "pages": []
+}

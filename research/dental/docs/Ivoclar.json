@@ -1,0 +1,565 @@
+{
+ "brand": "Ivoclar",
+ "base": [
+  "https://www.ivoclar.com/en_li/"
+ ],
+ "sitemapUrls": 10013,
+ "lines": [
+  {
+   "model": "tetricnflowbulkfill",
+   "name": "Composite lỏng Tetric N-Flow Bulk Fill - màu IVA, IVB, IVW",
+   "kw": [
+    "tetric",
+    "flow",
+    "bulk",
+    "fill",
+    "iva"
+   ]
+  },
+  {
+   "model": "tetricncerambulkfill",
+   "name": "Composite Tetric N-Ceram Bulk Fill - trám 4mm, Polymer hóa nhanh",
+   "kw": [
+    "tetric",
+    "ceram",
+    "bulk",
+    "fill",
+    "4mm"
+   ]
+  },
+  {
+   "model": "teeconom",
+   "name": "Bộ composite trám răng Te-econom Plus Intro Pack - Ivoclar Vivadent",
+   "kw": [
+    "te",
+    "econom",
+    "plus",
+    "pack",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "empressdirect",
+   "name": "Bộ Kit composite trám thẩm mỹ - Empress Direct Basic Kit Ivoclar Vivadent",
+   "kw": [
+    "empress",
+    "direct",
+    "basic",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "teeconominto",
+   "name": "Bộ kit trám răng - Te-Econom Plus Into Kit Ivoclar Vivadent",
+   "kw": [
+    "te",
+    "econom",
+    "plus",
+    "into",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricnceram",
+   "name": "Composite đặc Tetric N-Ceram 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "ceram",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricnpowerfill",
+   "name": "Composite đặc trám nguyên khối Tetric N-PowerFill 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "powerfill",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "ipsempressdirectcolor",
+   "name": "Composite IPS Empress Direct Color - phục hồi màu răng chính xác",
+   "kw": [
+    "ips",
+    "empress",
+    "direct",
+    "color"
+   ]
+  },
+  {
+   "model": "optrasculpt",
+   "name": "Optrasculpt Starter kit - bộ điêu khắc composite Ivoclar Vivadent",
+   "kw": [
+    "optrasculpt",
+    "starter",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "teeconomflow",
+   "name": "Composite lỏng Te-econom Flow - Ivoclar Vivadent",
+   "kw": [
+    "te",
+    "econom",
+    "flow",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricnflow",
+   "name": "Composite lỏng Tetric N-Flow 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "flow",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricnpowerflow",
+   "name": "Composite lỏng trám nguyên khối Tetric N-PowerFlow 2 - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "powerflow",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "empressdirecteffect",
+   "name": "Ống composite thẩm mỹ dạng lỏng - Empress Direct Effect Ivoclar Vivadent",
+   "kw": [
+    "empress",
+    "direct",
+    "effect",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricn",
+   "name": "Composite lỏng Tetric N Ivoclar (nhộng)- độ bền cao",
+   "kw": [
+    "tetric",
+    "cao"
+   ]
+  },
+  {
+   "model": "heliosealf",
+   "name": "Keo trám dạng nhộng -Helioseal F Plus Ivoclar Vivadent",
+   "kw": [
+    "helioseal",
+    "plus",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "cavifilinjector",
+   "name": "Súng bắn nhộng composite dùng được nhộng tất cả các hãng CAVIFIL INJECTOR Ivoclar Vivadent",
+   "kw": [
+    "cavifil",
+    "injector",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "cheempressdirectopaque",
+   "name": "Composite che màu cùi Empress Direct Opaque Ivoclar Vivadent",
+   "kw": [
+    "che",
+    "empress",
+    "direct",
+    "opaque",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "chemenempressdirectcolor",
+   "name": "Composite che màu và tái tạo màu men trên miếng trám composite hoặc phục hình sứ Empress Direct Color - Ivoclar Vivadent",
+   "kw": [
+    "che",
+    "men",
+    "empress",
+    "direct",
+    "color"
+   ]
+  },
+  {
+   "model": "sealantheliosealf",
+   "name": "Sealant Helioseal F Plus Ivoclar - trám bít hố rãnh hiệu quả",
+   "kw": [
+    "sealant",
+    "helioseal",
+    "plus"
+   ]
+  },
+  {
+   "model": "helioseal",
+   "name": "Trám bít hố rãnh Helioseal Ivoclar Vivadent",
+   "kw": [
+    "helioseal",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "syntacadhesive",
+   "name": "Keo dán - Syntac Adhesive Ivoclar Vivadent",
+   "kw": [
+    "syntac",
+    "adhesive",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "syntacprimer",
+   "name": "Keo dán - Syntac Primer Ivoclar Vivadent",
+   "kw": [
+    "syntac",
+    "primer",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "heliobond",
+   "name": "Keo dán Heliobond - Ivoclar Vivadent",
+   "kw": [
+    "heliobond",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricnbonduniversal",
+   "name": "Keo dán Tetric N-bond Universal - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "universal",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "tetricnbonduniversalveneervivapen",
+   "name": "Keo dán Tetric N-Bond Universal cho veneer với VivaPen",
+   "kw": [
+    "tetric",
+    "universal",
+    "veneer",
+    "vivapen"
+   ]
+  },
+  {
+   "model": "tetricnbonduniversalvivapen",
+   "name": "Keo dán Tetric N-bond Universal dạng bút Vivapen - Ivoclar Vivadent",
+   "kw": [
+    "tetric",
+    "universal",
+    "vivapen",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "excitenbond",
+   "name": "Keo dán 2 bước thế hệ mới Excite N-bond",
+   "kw": [
+    "excite"
+   ]
+  },
+  {
+   "model": "tetricnbond",
+   "name": "Keo dán công nghệ nano Tetric N-bond - Ivoclar Vivadent",
+   "kw": [
+    "nano",
+    "tetric",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "etchingemailblue",
+   "name": "Etching Email Blue Ivoclar Vivadent",
+   "kw": [
+    "etching",
+    "email",
+    "blue",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "etching37%",
+   "name": "Etching Gel 37% Ivoclar Vivadent - chuẩn bị bề mặt răng",
+   "kw": [
+    "etching",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "etchingnetch",
+   "name": "Etching N-Etch 2g Ivoclar Vivadent - Gel 37% Phosphoric Acid",
+   "kw": [
+    "etching",
+    "etch",
+    "vivadent",
+    "phosphoric",
+    "acid"
+   ]
+  },
+  {
+   "model": "etching37%ecoetch",
+   "name": "Etching răng dạng gel 37% Eco etch - Ivoclar Vivadent.",
+   "kw": [
+    "etching",
+    "eco",
+    "etch",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "etchingnetching",
+   "name": "Etching răng N-etching - Ivoclar Vivadent",
+   "kw": [
+    "etching",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "monobondn",
+   "name": "Monobond N - Ivoclar Vivadent",
+   "kw": [
+    "monobond",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "monobondnetchprimer",
+   "name": "Monobond N Etch & Primer Ivoclar Vivadent",
+   "kw": [
+    "monobond",
+    "etch",
+    "primer",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "multilinkprimerab",
+   "name": "Vật liệu hỗ trợ dán - Multilink Primer A/B Ivoclar Vivadent",
+   "kw": [
+    "multilink",
+    "primer",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "systempdesensitizer",
+   "name": "Chống ê buốt - Systemp Desensitizer Ivoclar Vivadent",
+   "kw": [
+    "systemp",
+    "desensitizer",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "teliocsdesesitizer",
+   "name": "Chống ê buốt - Telio.Cs Desesitizer Ivoclar Vivadent",
+   "kw": [
+    "teliocs",
+    "desesitizer",
+    "vivadent"
+   ]
+  },
+  {
+   "model": "systemp",
+   "name": "Vật liệu chống nhạy cảm ngà răng Systemp",
+   "kw": [
+    "systemp"
+   ]
+  },
+  {
+   "model": "vivasens",
+   "name": "Vivasens - vật liệu chống ê sau tẩy trắng, cao vôi, điều trị răng nhạy cảm Ivoclar Vivadent",
+   "kw": [
+    "vivasens",
+    "sau",
+    "cao",
+    "vivadent"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.ivoclar.com/cs_cz/products/composites/ips-empress-direct-effect-opaque-color",
+   "title": "IPS Empress Direct Effect, Opaque and Color | Kompozit | Ivoclar CZ",
+   "h1": "IPS Empress® Direct Effect, Opaque and Color",
+   "models": [
+    "ipsempressdirectcolor"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/cs_CZ/downloadcenter/#dc=atee&lang=en&search-text=12733&details=12733",
+     "t": "Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.ivoclar.com/cs_cz/eifu",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/de_at/products/composites/ips-empress-direct-effect-opaque-color",
+   "title": "IPS Empress Direct Effect, Opaque und Color | Dentalcomposites | Ivoclar AT",
+   "h1": "IPS Empress® Direct Effect, Opaque und Color ",
+   "models": [
+    "ipsempressdirectcolor"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/de_at/downloadcenter/#dc=at&lang=de",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_at/eifu",
+     "t": "Gebrauchsinformation (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_at/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/de_ch/products/composites/ips-empress-direct-effect-opaque-color",
+   "title": "IPS Empress Direct Effect, Opaque und Color | Dentalcomposites | Ivoclar",
+   "h1": "IPS Empress® Direct Effect, Opaque und Color ",
+   "models": [
+    "ipsempressdirectcolor"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/de_CH/downloadcenter/#dc=ch&lang=de",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_ch/eifu",
+     "t": "Gebrauchsinformation (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_ch/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/cs_cz/products/adhesives/excite-f",
+   "title": "Excite F | Dental Adhesives | Ivoclar CZ",
+   "h1": "Excite F",
+   "models": [
+    "excitenbond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_li/eifu",
+     "t": "Instructions for Use (eIfU)",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/de_at/products/adhesives/excite-f",
+   "title": "Excite F | Ivoclar AT",
+   "h1": "Excite F",
+   "models": [
+    "excitenbond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/de_at/downloadcenter/#dc=at&lang=de",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_li/eifu",
+     "t": "Gebrauchsinformation (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_at/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/de_ch/products/adhesives/excite-f",
+   "title": "Excite F",
+   "h1": "Excite F",
+   "models": [
+    "excitenbond"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/de_CH/downloadcenter/#dc=ch&lang=de",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_li/eifu",
+     "t": "Gebrauchsinformation (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/de_ch/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/es_latam/products/cementation/systemp.link",
+   "title": "Systemp.link | Ivoclar LATAM",
+   "h1": "Systemp.link",
+   "models": [
+    "systemp"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/es_latam/links/download-center",
+     "t": "Download Materials",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/es_latam/products/cementation/systemp.c-b-ii",
+   "title": "Systemp.c&b II | Ivoclar LATAM",
+   "h1": "Systemp.c&b II",
+   "models": [
+    "systemp"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/es_latam/links/download-center",
+     "t": "Download Materials",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/es_latam/products/cementation/systemp.desensitizer",
+   "title": "Systemp.desensitizer | Ivoclar LATAM",
+   "h1": "Systemp.desensitizer",
+   "models": [
+    "systemp"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/es_latam/links/download-center",
+     "t": "Download Materials",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

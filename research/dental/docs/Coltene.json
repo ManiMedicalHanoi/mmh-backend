@@ -1,0 +1,146 @@
+{
+ "brand": "Coltene",
+ "base": [
+  "https://global.coltene.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "fillup",
+   "name": "Composite trám khối Fill-up Coltene",
+   "kw": [
+    "fill",
+    "up"
+   ]
+  },
+  {
+   "model": "brilliantng",
+   "name": "Bộ Composite Brilliant NG Coltene",
+   "kw": [
+    "brilliant",
+    "ng"
+   ]
+  },
+  {
+   "model": "ntpremium",
+   "name": "Composite đặc NT Premium màu nướu - Coltene",
+   "kw": [
+    "nt",
+    "premium"
+   ]
+  },
+  {
+   "model": "veneercomponeerbrilliant",
+   "name": "Bộ vật liệu làm veneer composite –Componeer Brilliant",
+   "kw": [
+    "veneer",
+    "componeer",
+    "brilliant"
+   ]
+  },
+  {
+   "model": "briliianteverglow",
+   "name": "Composite - Briliiant Ever Glow Coltene",
+   "kw": [
+    "briliiant",
+    "ever",
+    "glow"
+   ]
+  },
+  {
+   "model": "brilliantbrilliantngflow",
+   "name": "Composite lỏng Brilliant Brilliant NG Flow Coltene",
+   "kw": [
+    "brilliant",
+    "ng",
+    "flow"
+   ]
+  },
+  {
+   "model": "ntpremiumntpremiumflow",
+   "name": "Composite lỏng NT Premium NT Premium Flow Coltene",
+   "kw": [
+    "nt",
+    "premium",
+    "flow"
+   ]
+  },
+  {
+   "model": "veneerpaintoncolor",
+   "name": "Vật liệu điểm màu cho veneer và Composite Paint on Color Coltene",
+   "kw": [
+    "veneer",
+    "paint",
+    "on",
+    "color"
+   ]
+  },
+  {
+   "model": "onecoatsl",
+   "name": "Chất kết dính One Coat SL - Swisstech Bond SL (one coat)",
+   "kw": [
+    "one",
+    "coat",
+    "sl",
+    "swisstech"
+   ]
+  },
+  {
+   "model": "onecoatactivatoronecoatuniversal",
+   "name": "Chất xúc tác One Coat 7.0 Activator cho One Coat 7 Universal Coltene",
+   "kw": [
+    "one",
+    "coat",
+    "activator",
+    "universal"
+   ]
+  },
+  {
+   "model": "parabondadhensivearedbyellow2x3",
+   "name": "Parabond Adhensive A (Red) & B (Yellow) Set (2x3 ml) - bộ keo dán paracore hóa trùng hợp",
+   "kw": [
+    "parabond",
+    "adhensive",
+    "red",
+    "yellow",
+    "2x3"
+   ]
+  },
+  {
+   "model": "onecoatuniversal",
+   "name": "Keo dán One Coat 7 Universal - Coltene",
+   "kw": [
+    "one",
+    "coat",
+    "universal"
+   ]
+  },
+  {
+   "model": "magicgen",
+   "name": "Magic Bond Coltene Gen 5 - keo dán kết dính cao cho phục hồi răng",
+   "kw": [
+    "magic",
+    "gen",
+    "cao"
+   ]
+  },
+  {
+   "model": "acidetching37%",
+   "name": "Acid Etching răng 37% - Coltene",
+   "kw": [
+    "acid",
+    "etching"
+   ]
+  },
+  {
+   "model": "axitacid37%",
+   "name": "Axit xoi mòn ACID 37% Coltene",
+   "kw": [
+    "axit",
+    "xoi",
+    "acid"
+   ]
+  }
+ ],
+ "pages": []
+}

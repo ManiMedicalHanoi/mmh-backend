@@ -1,0 +1,600 @@
+{
+ "brand": "SDI",
+ "base": [
+  "https://www.sdi.com.au/"
+ ],
+ "sitemapUrls": 1328,
+ "lines": [
+  {
+   "model": "luna",
+   "name": "Composite đặc Luna Sdi",
+   "kw": [
+    "luna"
+   ]
+  },
+  {
+   "model": "che",
+   "name": "Chất che nướu - Gingival Barrier Sdi",
+   "kw": [
+    "che",
+    "gingival",
+    "barrier"
+   ]
+  },
+  {
+   "model": "khi",
+   "name": "Thuốc chống ê khi tẩy trắng - Soothe Sdi",
+   "kw": [
+    "khi",
+    "soothe"
+   ]
+  },
+  {
+   "model": "polanight22%",
+   "name": "Tẩy trắng tại nhà Pola night 22% Sdi",
+   "kw": [
+    "pola",
+    "night"
+   ]
+  },
+  {
+   "model": "polaoffice35%",
+   "name": "Pola Office 35% SDI - Gel tẩy trắng răng",
+   "kw": [
+    "pola",
+    "office"
+   ]
+  },
+  {
+   "model": "polaoffice375%",
+   "name": "Tẩy trắng tại phòng Pola office+ 37.5% - SDI",
+   "kw": [
+    "pola",
+    "office"
+   ]
+  },
+  {
+   "model": "radii",
+   "name": "ĐÈN TẨY TRẮNG RADII PLUS Sdi",
+   "kw": [
+    "radii",
+    "plus"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.sdi.com.au/au/product/luna/",
+   "title": "luna - SDI",
+   "h1": "Luna",
+   "models": [
+    "luna"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/product/luna/#download_intro_description",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/luna_sdi_instructions_au.pdf",
+     "t": "Download lunaau",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2022/07/Global-Sell-Sheet-Composite-warmers-2026.pdf",
+     "t": "Composite warmers & SDI Complets",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/instructions/",
+     "t": "Instructions",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/luna2_sdi_instructions_au.pdf",
+     "t": "Download luna2au",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/lunaflow_sdi_instructions_au.pdf",
+     "t": "Download lunaflowau",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/luna%202_sdi_sds_au.pdf",
+     "t": "Download luna 2au",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/luna%20flow_sdi_sds_au.pdf",
+     "t": "Download luna flowau",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/luna_sdi_sds_au.pdf",
+     "t": "Download lunaau",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/brochure-library/",
+     "t": "Brochures",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/luna2_sdi_brochures_au.pdf",
+     "t": "Download luna2au",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/luna_sdi_brochures_au.pdf",
+     "t": "Download lunaau",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/lunaflow_sdi_brochures_au.pdf",
+     "t": "Download lunaflowau",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2021/02/2021-Luna-CR-Clinical-evaluation.pdf",
+     "t": "2021 Luna CR Clinical evaluation",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/image-library/",
+     "t": "Download and view our products image collections",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/product/luna-2/",
+   "title": "luna 2 - SDI",
+   "h1": "Luna 2NEW",
+   "models": [
+    "luna"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/product/luna-2/#download_intro_description",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2021/12/SDI-Translucency-Guide.pdf",
+     "t": "Download Luna 2 Translucency Clinical Guide",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/luna2_sdi_instructions_au.pdf",
+     "t": "Download Luna 2 Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2022/07/Global-Sell-Sheet-Composite-warmers-2026.pdf",
+     "t": "Download Composite warmers & SDI Complets",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/luna2_sdi_brochures_au.pdf",
+     "t": "Download Luna 2 Brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2022/07/AU_Luna-family-bleach-shades-and-Vita%C2%AE-portrait.pdf",
+     "t": "Download Luna family bleach shades and Vita® equivalence – portrait",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/luna2_sdi_sds_au.pdf",
+     "t": "Download Luna 2 Safety Data Sheet",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/luna2/Case-Study-Replacement-of-Amalgam-Restorations-with-Direct-Composite-Resin.pdf",
+     "t": "Case Study: Replacement of Amalgam Restorations on Teeth 46 and 47 with Direct Composite Resin",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/luna2/composites-case-study.pdf",
+     "t": "Case Study: Smile Harmonisation with Gingivoplasty and Direct Composite Resin Veneers",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/luna2/2023-DPS-Luna2.pdf",
+     "t": "Luna 2 Product Spotlight. Dental Product Shopper, 2023",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/luna2/2022-product-review-luna2-luna-flow-zipbond.pdf",
+     "t": "Luna 2, Luna Flow and Zipbond Product Review. Dental Product Shopper, 2022",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/luna2/2022-luna2-product-focus.pdf",
+     "t": "Luna 2 Product Focus. Dental Product Shopper, 2022",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2019/04/Luna-2-December-2022.pdf",
+     "t": "Reality Now review – Luna 2 – 4.5 stars. December 2022",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/case-study/IADR2022_Luna2-Advanced-Shading-System-In-Luna-2-A-New-Universal-Composite.pdf",
+     "t": "Advanced shading system in Luna 2, A new universal composite. Meaghan Keating, Paul Farrar, Suelen Cella. 2022",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/case-study/IADR2022_Luna2-Handling-and-Aesthetics-of-Luna2-A-Blind-Study.pdf",
+     "t": "Handling and aesthetics of Luna 2: A blind study. Suelen Cella, Meaghan Keating, Paul Farrar, Gillian Kapurubandara. 202",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/wp-content/uploads/2019/09/Luna2_LunaFlow-productreview.pdf",
+     "t": "Luna 2, Luna Flow and Zipbond Product Review. Dental Product Shopper, 2022",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/product/luna-brux/",
+   "title": "Luna Brux - SDI",
+   "h1": "Luna Brux",
+   "models": [
+    "luna"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/product/poladay-polanight/",
+   "title": "pola day / pola night - SDI",
+   "h1": "Pola Day / Pola Night",
+   "models": [
+    "polanight22%"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/product/poladay-polanight/#download_intro_description",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/poladay%20polanight_sdi_instructions_au.pdf",
+     "t": "For detailed instructions please click here to download pdf",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/polacollection_sdi_brochures_au.pdf",
+     "t": "Download the Pola collection brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/image-library/",
+     "t": "Download and view our products image collections",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downlaods/articles/pola/pola-top-innovations-article-dentistry-today.pdf",
+     "t": "Pola: Top Innovations – Dentistry Today (2026)",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/CAN-Talking-to-Patients-about-Cosmetic-Dental-Treatment-Article.pdf",
+     "t": "Better Communication: How To Talk To Your Patients About Teeth Whitening And Other Cosmetic Dental Treatment Options – D",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/Whitening_Article2_DrSalehi-ENG.pdf",
+     "t": "Home Whitening: Why Dentists Should Choose Professional Whitening Products for their Patients – Dr. Ali Salehi",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/CAN_WhiteningArticle-%20DrSalehi_ENG.pdf",
+     "t": "Home Whitening: Efficiency Comes with Case Selection and Applying the Proper Protocol – Dr. Ali Salehi",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/case-study/clinical-case_Pola%20Night_16_ProfDubravka_Case1.pdf",
+     "t": "Case Study: Teeth Whitening: Pola Night 16% – Tetracycline Discolouration – Prof. Dubravka Knezović Zlatarić",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/case-study/clinical-case_Pola%20Night_16_ProfDubravka_Case2.pdf",
+     "t": "Case Study: Teeth Whitening: Pola Night 16% – Cosmetic Whitening – Prof. Dubravka Knezović Zlatarić",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/articles/Dr.MilesCone-Diverse%20applications%20of%2010%20carbamide%20peroxide.pdf",
+     "t": "Dr. Miles Cone – Diverse applications of 10 carbamide peroxide",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/pola-day-night-instruction-videos/",
+   "title": "Pola Day / Night instruction videos - SDI",
+   "h1": "Pola Day / Night instruction videos",
+   "models": [
+    "polanight22%"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/downloads/research-abstracts/research-abstracts-pola-day-pola-night/",
+   "title": "Research Abstracts - Pola Day / Pola Night - SDI",
+   "h1": "Pola Day / Pola Night research",
+   "models": [
+    "polanight22%"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/pola-office-demo/",
+   "title": "pola office demo - SDI",
+   "h1": "",
+   "models": [
+    "polaoffice35%",
+    "polaoffice375%"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/product/polaoffice/",
+   "title": "pola office - SDI",
+   "h1": "Pola Office",
+   "models": [
+    "polaoffice35%",
+    "polaoffice375%"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/product/polaoffice/#download_intro_description",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/polaoffice_sdi_instructions_au.pdf",
+     "t": "For detailed instructions please click here to download pdf",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/polacollection_sdi_brochures_au.pdf",
+     "t": "Please click here to download the Pola collection brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/pola%20office%20powder_sdi_sds_au.pdf",
+     "t": "Download Pola Office Powder SDS",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/pola%20office%20liquid_sdi_sds_au.pdf",
+     "t": "Download Pola Office Liquid SDS",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/image-library/",
+     "t": "Download and view our products image collections",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/product/polaoffice-plus/",
+   "title": "pola office+ - SDI",
+   "h1": "Pola Office+",
+   "models": [
+    "polaoffice35%",
+    "polaoffice375%"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/product/polaoffice-plus/#download_intro_description",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/polaoffice%20plus_sdi_instructions_au.pdf",
+     "t": "For detailed instructions please click here to download pdf",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/polacollection_sdi_brochures_au.pdf",
+     "t": "Please click here to download the Pola collection brochure",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/sds/au/pola%20office+_sdi_sds_au.pdf",
+     "t": "Download pola office+au",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/image-library/",
+     "t": "Download and view our products image collections",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/product/radii-plus/",
+   "title": "radii plus - SDI",
+   "h1": "Radii Plus",
+   "models": [
+    "radii"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/product/radii-plus/#download_intro_description",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/radii%20plus%20attachment_sdi_instructions_au.pdf",
+     "t": "Download radii plus attachmentau",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/radii%20plus%20bleach%20arch_sdi_instructions_au.pdf",
+     "t": "Download radii plus bleach archau",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/instructions/au/radii%20plus_sdi_instructions_au.pdf",
+     "t": "Download radii plusau",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/brochure-library/",
+     "t": "Brochures",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/radii%20plus%20led_sdi_brochures_au.pdf",
+     "t": "Download radii plus ledau",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/pdfs/brochures/au/radii%20plus_sdi_brochures_au.pdf",
+     "t": "Download radii plusau",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/instructions/",
+     "t": "Instructions",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.sdi.com.au/au/downloads/image-library/",
+     "t": "Download and view our products image collections",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sdi.com.au/au/downloads/research-abstracts/research-abstracts-radii-plus/",
+   "title": "Research Abstracts - Radii Plus - SDI",
+   "h1": "Radii Plus research",
+   "models": [
+    "radii"
+   ],
+   "docs": [
+    {
+     "u": "https://www.sdi.com.au/au/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.sdi.com.au/downloads/privacy/sdi_privacy_policy_2024.pdf",
+     "t": "Privacy Policy",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

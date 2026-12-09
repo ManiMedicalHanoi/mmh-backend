@@ -1,0 +1,36 @@
+{
+ "brand": "Reliance",
+ "base": [
+  "https://www.relianceorthodontics.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "ledproseal",
+   "name": "Chất trám bít hố rãnh và bề mặt răng - L.E.D Pro Seal",
+   "kw": [
+    "led",
+    "pro",
+    "seal"
+   ]
+  },
+  {
+   "model": "assure",
+   "name": "Keo dán Resin Assure Plus",
+   "kw": [
+    "resin",
+    "assure",
+    "plus"
+   ]
+  },
+  {
+   "model": "liquidetchant",
+   "name": "Liquid Etchant - Reliance",
+   "kw": [
+    "liquid",
+    "etchant"
+   ]
+  }
+ ],
+ "pages": []
+}

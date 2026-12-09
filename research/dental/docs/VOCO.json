@@ -1,0 +1,75 @@
+{
+ "brand": "VOCO",
+ "base": [
+  "https://www.voco.dental/en/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "xtrabase",
+   "name": "Composite lỏng trám khối XTRA Base Voco",
+   "kw": [
+    "xtra",
+    "base"
+   ]
+  },
+  {
+   "model": "polofilnht",
+   "name": "Composite nano-hybrid Polofil NHT - màu A1 Voco",
+   "kw": [
+    "nano",
+    "hybrid",
+    "polofil",
+    "nht",
+    "a1"
+   ]
+  },
+  {
+   "model": "polofilsupra",
+   "name": "Composite quang trùng hợp Polofil Supra",
+   "kw": [
+    "quang",
+    "polofil",
+    "supra"
+   ]
+  },
+  {
+   "model": "siliconetrongdiesilicone",
+   "name": "Silicone đổ mẫu dùng cho phục hồi composite gián tiếp trong 1 lần hẹn Die Silicone Voco",
+   "kw": [
+    "silicone",
+    "trong",
+    "die"
+   ]
+  },
+  {
+   "model": "grandioheavyflow",
+   "name": "Composite lỏng nano-hybrid Grandio SO Heavy Flow Voco",
+   "kw": [
+    "nano",
+    "hybrid",
+    "grandio",
+    "so",
+    "heavy"
+   ]
+  },
+  {
+   "model": "amarisflow",
+   "name": "Composite thẩm mỹ trám màu nướu Amaris Flow Voco",
+   "kw": [
+    "amaris",
+    "flow"
+   ]
+  },
+  {
+   "model": "grandioso",
+   "name": "Composite nano-hybrid siêu cứng GrandioSO Voco",
+   "kw": [
+    "nano",
+    "hybrid",
+    "grandioso"
+   ]
+  }
+ ],
+ "pages": []
+}

@@ -1,0 +1,968 @@
+{
+ "brand": "Kuraray Noritake",
+ "base": [
+  "https://www.kuraraynoritake.eu/",
+  "https://kuraraydental.com/"
+ ],
+ "sitemapUrls": 15623,
+ "lines": [
+  {
+   "model": "clearfilapx",
+   "name": "Composite đặc CLEARFIL™ AP-X - Kuraray",
+   "kw": [
+    "clearfil",
+    "ap"
+   ]
+  },
+  {
+   "model": "clearfilapxes2universal",
+   "name": "Composite đặc CLEARFIL™ AP-X ES-2  UNIVERSAL - Kuraray",
+   "kw": [
+    "clearfil",
+    "ap",
+    "es",
+    "universal"
+   ]
+  },
+  {
+   "model": "clearfilapxes2",
+   "name": "Composite đặc CLEARFIL™ AP-X ES-2 - Kuraray",
+   "kw": [
+    "clearfil",
+    "ap",
+    "es"
+   ]
+  },
+  {
+   "model": "clearfilapxestheticflow",
+   "name": "Composite lỏng CLEARFIL™ AP-X ESTHETIC FLOW - Kuraray",
+   "kw": [
+    "clearfil",
+    "ap",
+    "esthetic",
+    "flow"
+   ]
+  },
+  {
+   "model": "clearfilapxflow",
+   "name": "Composite lỏng CLEARFIL™ AP-X FLOW - Kuraray",
+   "kw": [
+    "clearfil",
+    "ap",
+    "flow"
+   ]
+  },
+  {
+   "model": "clearfilporcelainactivator",
+   "name": "Chất hoạt hóa liên kết sứ CLEARFIL™ PORCELAIN  BOND ACTIVATOR - Kuraray",
+   "kw": [
+    "clearfil",
+    "porcelain",
+    "activator"
+   ]
+  },
+  {
+   "model": "clearfilse",
+   "name": "Keo dán CLEARFIL™ SE BOND 2 - Kuraray",
+   "kw": [
+    "clearfil",
+    "se"
+   ]
+  },
+  {
+   "model": "clearfiltrisuniversalquick",
+   "name": "Keo dán CLEARFIL™ TRI-S BOND  UNIVERSAL QUICK - Kuraray",
+   "kw": [
+    "clearfil",
+    "tri",
+    "universal",
+    "quick"
+   ]
+  },
+  {
+   "model": "ketchant",
+   "name": "K-ETCHANT - Kuraray",
+   "kw": [
+    "etchant"
+   ]
+  },
+  {
+   "model": "alloyprimer",
+   "name": "ALLOY PRIMER - Kuraray",
+   "kw": [
+    "alloy",
+    "primer"
+   ]
+  },
+  {
+   "model": "clearfilceramicprimer",
+   "name": "CLEARFIL™ CERAMIC PRIMER PLUS - Kuraray",
+   "kw": [
+    "clearfil",
+    "ceramic",
+    "primer",
+    "plus"
+   ]
+  },
+  {
+   "model": "panaviatoothprimer",
+   "name": "PANAVIA™ TOOTH  PRIMER - Kuraray",
+   "kw": [
+    "panavia",
+    "tooth",
+    "primer"
+   ]
+  },
+  {
+   "model": "xiprimerpanaviav5lutingmultihandmix",
+   "name": "Xi măng nhựa tự dán không cần Primer PANAVIA V5™ Luting Multi (handmix)",
+   "kw": [
+    "xi",
+    "primer",
+    "panavia",
+    "v5",
+    "luting"
+   ]
+  },
+  {
+   "model": "xiprimerpanaviasalutingmulti",
+   "name": "Xi măng nhựa tự dán không cần Primer PANAVIA™ SA LUTING  MULTI - Kuraray",
+   "kw": [
+    "xi",
+    "primer",
+    "panavia",
+    "sa",
+    "luting"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.kuraraynoritake.eu/en/clearfil-ap-x",
+   "title": "CLEARFIL AP-X | light-curing, radiopaque universal composite",
+   "h1": "CLEARFIL AP-X",
+   "models": [
+    "clearfilapx"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/downloads",
+     "t": "Other downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-hr-sl-11",
+     "t": "PDF IFU CLEARFIL™ AP-X v.01.12.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - HR - SL)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-plt-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-et-lv-lt-11",
+     "t": "PDF IFU CLEARFIL™ AP-X PLT v.01.11.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - ET - LV - LT)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Product Catalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/at/clearfil-ap-x",
+   "title": "CLEARFIL AP-X",
+   "h1": "CLEARFIL AP-X",
+   "models": [
+    "clearfilapx"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/downloads",
+     "t": "Weitere downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-hr-sl-11",
+     "t": "PDF IFU CLEARFIL™ AP-X v.01.12.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - HR - SL)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-plt-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-et-lv-lt-7",
+     "t": "PDF IFU CLEARFIL™ AP-X PLT v.01.11.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - ET - LV - LT)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/pub/media/pdfs/LabSide_Catalog_D_2024_RZ_6.pdf",
+     "t": "Produktkatalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/fr/clearfil-ap-x",
+   "title": "CLEARFIL AP-X | composite universel photopolymérisable et radio-opaque",
+   "h1": "CLEARFIL AP-X",
+   "models": [
+    "clearfilapx"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.3.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-hr-sl-11",
+     "t": "PDF IFU CLEARFIL™ AP-X v.01.12.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - HR - SL)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-plt-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-et-lv-lt-4",
+     "t": "PDF IFU CLEARFIL™ AP-X PLT v.01.11.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - ET - LV - LT)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/fr/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catalogue produits Laboratoires",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/fi/newsroom/kliininen-tapaus-clearfil-majesty-es-2-universal-dr-luca-dusi",
+   "title": "Kliininen tapaus CLEARFIL MAJESTY ES-2 UNIVERSAL",
+   "h1": "CLEARFIL MAJESTY ES-2 UNIVERSAL tekijä tohtori Dr. Luca Dusi",
+   "models": [
+    "clearfilapxes2universal"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.4.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/fi/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Tuoteluettelo laboratorioille",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/lt/newsroom/interview-daktaras-adham-elsayed-aptaria-clearfil-majesty-es-2-universal",
+   "title": "Adham Elsayed aptaria CLEARFIL MAJESTY ES-2 Universal",
+   "h1": "Interviu: daktaras Adham Elsayed aptaria CLEARFIL MAJESTY ES-2 Universal",
+   "models": [
+    "clearfilapxes2universal"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.5.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/lt/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Produktų katalogas laboratorijoms",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/ro/newsroom/de-ce-clearfil-majesty-es-flow-universal-a-primit-cele-mai-prestigioase-distinctii",
+   "title": "CLEARFIL MAJESTY ES Flow Universal câștigă premiul de top",
+   "h1": "De ce CLEARFIL MAJESTY™ ES Flow Universal a primit cele mai prestigioase distincții?",
+   "models": [
+    "clearfilapxes2universal",
+    "clearfilapxflow"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.6.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/ro/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catalog produse Labside",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/es/clearfil-ap-x",
+   "title": "CLEARFIL AP-X | composite radiopaco universal",
+   "h1": "CLEARFIL AP-X",
+   "models": [
+    "clearfilapxes2"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-hr-sl-11",
+     "t": "PDF IFU CLEARFIL™ AP-X v.01.12.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - HR - SL)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-plt-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-et-lv-lt-18",
+     "t": "PDF IFU CLEARFIL™ AP-X PLT v.01.11.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - ET - LV - LT)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/es/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catálogo de productos Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/es/clearfil-sa-primer",
+   "title": "CLEARFIL SA PRIMER | mejora la fuerza de adhesión",
+   "h1": "CLEARFIL SA PRIMER",
+   "models": [
+    "clearfilapxes2"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.8.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-sa-primer-v-01-01-2024-en-fr-es-it-nl-de-11",
+     "t": "PDF IFU CLEARFIL™ SA Primer v.01.05.2026 (EN - FR - ES - IT - NL - DE)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/es/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catálogo de productos Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.com.br/clearfil-ap-x-es-2",
+   "title": "CLEARFIL AP-X ES-2 Seringa Introductory Kit",
+   "h1": "",
+   "models": [
+    "clearfilapxes2"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/downloads",
+     "t": "Outros downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/media/pdfs/IFU-AP-X_ES-2_SA_.pdf",
+     "t": "LER MAIS",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
+     "t": "Catálogo de produtos",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.com.br/clearfil-ap-x-esthetics-flow",
+   "title": "CLEARFIL AP-X Esthetics Flow | Universal radiopaco fotopolimerizável",
+   "h1": "",
+   "models": [
+    "clearfilapxestheticflow",
+    "clearfilapxflow"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/downloads",
+     "t": "Outros downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/media/pdfs/81777919004_-_Instruc_o_es_de_uso_-_CLEARFIL_AP-X_Esthetics_Flow.pdf",
+     "t": "LER MAIS",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
+     "t": "Catálogo de produtos",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.com.br/clearfil-ap-x-es-flow",
+   "title": "CLEARFIL™ AP-X ES Flow (novo design)",
+   "h1": "",
+   "models": [
+    "clearfilapxflow"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/downloads",
+     "t": "Outros downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
+     "t": "Catálogo de produtos",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/en/clearfil-porcelain-bond-activator",
+   "title": "CLEARFIL PORCELAIN BOND ACTIVATOR | To create a silane adhesive layer",
+   "h1": "CLEARFIL PORCELAIN BOND ACTIVATOR",
+   "models": [
+    "clearfilporcelainactivator"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.9.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/downloads",
+     "t": "Other downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-porcelain-bond-activator-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU CLEARFIL™ PORCELAIN BOND ACTIVATOR v.01.04.2024 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Product Catalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/at/clearfil-porcelain-bond-activator",
+   "title": "CLEARFIL PORCELAIN BOND ACTIVATOR",
+   "h1": "CLEARFIL PORCELAIN BOND ACTIVATOR",
+   "models": [
+    "clearfilporcelainactivator"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.10.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/downloads",
+     "t": "Weitere downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-porcelain-bond-activator-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-7",
+     "t": "PDF IFU CLEARFIL™ PORCELAIN BOND ACTIVATOR v.01.04.2024 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/pub/media/pdfs/LabSide_Catalog_D_2024_RZ_6.pdf",
+     "t": "Produktkatalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/fr/clearfil-porcelain-bond-activator",
+   "title": "CLEARFIL PORCELAIN BOND ACTIVATOR | couche adhésive de silane",
+   "h1": "CLEARFIL PORCELAIN BOND ACTIVATOR",
+   "models": [
+    "clearfilporcelainactivator"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.11.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-porcelain-bond-activator-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-4",
+     "t": "PDF IFU CLEARFIL™ PORCELAIN BOND ACTIVATOR v.01.04.2024 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/fr/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catalogue produits Laboratoires",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/se/clearfil-core",
+   "title": "CLEARFIL CORE New Bond | självhärdande komposit för pelaruppbyggnad",
+   "h1": "CLEARFIL CORE",
+   "models": [
+    "clearfilse"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.12.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-core-new-bond-v-01-03-2025-en-fr-es-it-nl-de-5",
+     "t": "PDF IFU CLEARFIL™ CORE NEW BOND v.01.11.2025 (EN - FR - ES - IT - NL - DE)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/se/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Produktkatalog Labbsida",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/se/clearfil-ap-x",
+   "title": "CLEARFIL AP-X | ljushärdande, röntgenkontrasterande universalkomposit",
+   "h1": "CLEARFIL AP-X",
+   "models": [
+    "clearfilse"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.13.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-hr-sl-11",
+     "t": "PDF IFU CLEARFIL™ AP-X v.01.12.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - HR - SL)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ap-x-plt-v-01-11-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-et-lv-lt-12",
+     "t": "PDF IFU CLEARFIL™ AP-X PLT v.01.11.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - ET - LV - LT)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/se/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Produktkatalog Labbsida",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/ro/clearfil-se-bond",
+   "title": "CLEARFIL SE BOND | adeziv autodemineralizant în doi timpi",
+   "h1": "",
+   "models": [
+    "clearfilse"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.14.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-se-bond-v-01-10-2025-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt",
+     "t": "PDF IFU CLEARFIL™ SE BOND v.01.10.2025 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/ro/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catalog produse Labside",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.com.br/universal-excellence/clearfil-tri-s-bond-universal-quick",
+   "title": "CLEARFIL UNIVERSAL BOND QUICK",
+   "h1": "CLEARFIL™\nTRI-S BOND\nUNIVERSAL QUICK",
+   "models": [
+    "clearfiltrisuniversalquick"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/downloads",
+     "t": "Outros downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.com.br/media/pdfs/Catalogo_Kuraray_2026.pdf",
+     "t": "Catálogo de produtos",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/en/k-etchant-gel",
+   "title": "K-ETCHANT GEL | etching gel",
+   "h1": "K-ETCHANT GEL",
+   "models": [
+    "ketchant"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/downloads",
+     "t": "Other downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-k-etchant-gel-v-01-10-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU K-ETCHANT Gel v.01.10.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - HU -",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Product Catalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/at/k-etchant-gel",
+   "title": "K-ETCHANT GEL",
+   "h1": "K-ETCHANT GEL",
+   "models": [
+    "ketchant"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.16.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/downloads",
+     "t": "Weitere downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-k-etchant-gel-v-01-10-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-7",
+     "t": "PDF IFU K-ETCHANT Gel v.01.10.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - HU -",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/pub/media/pdfs/LabSide_Catalog_D_2024_RZ_6.pdf",
+     "t": "Produktkatalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/fr/k-etchant-gel",
+   "title": "K-ETCHANT GEL | gel de mordançage",
+   "h1": "K-ETCHANT GEL",
+   "models": [
+    "ketchant"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.17.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-k-etchant-gel-v-01-10-2023-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-4",
+     "t": "PDF IFU K-ETCHANT Gel v.01.10.2023 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - HU -",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/fr/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catalogue produits Laboratoires",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/en/alloy-primer",
+   "title": "ALLOY PRIMER | primer for excellent bonding to metal surfaces",
+   "h1": "ALLOY PRIMER",
+   "models": [
+    "alloyprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/downloads",
+     "t": "Other downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-alloy-primer-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU ALLOY PRIMER v.01.01.2026 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - HU - ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Product Catalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/at/alloy-primer",
+   "title": "ALLOY PRIMER",
+   "h1": "ALLOY PRIMER",
+   "models": [
+    "alloyprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.19.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/downloads",
+     "t": "Weitere downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-alloy-primer-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU ALLOY PRIMER v.01.01.2026 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - HU - ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/pub/media/pdfs/LabSide_Catalog_D_2024_RZ_6.pdf",
+     "t": "Produktkatalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/fr/alloy-primer",
+   "title": "ALLOY PRIMER | primer pour une excellente adhésion au métal",
+   "h1": "ALLOY PRIMER",
+   "models": [
+    "alloyprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.20.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-alloy-primer-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU ALLOY PRIMER v.01.01.2026 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL - RO - HR - HU - ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/fr/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Catalogue produits Laboratoires",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/en/clearfil-ceramic-primer-plus",
+   "title": "CLEARFIL CERAMIC PRIMER PLUS | primer for cement & repair indications",
+   "h1": "",
+   "models": [
+    "clearfilceramicprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.21.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/downloads",
+     "t": "Other downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ceramic-primer-plus-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU CLEARFIL™ CERAMIC PRIMER PLUS v.01.01.2026 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/en/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Product Catalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/at/clearfil-ceramic-primer-plus",
+   "title": "CLEARFIL CERAMIC PRIMER PLUS",
+   "h1": "",
+   "models": [
+    "clearfilceramicprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.22.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/downloads",
+     "t": "Weitere downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ceramic-primer-plus-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU CLEARFIL™ CERAMIC PRIMER PLUS v.01.01.2026 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/at/pub/media/pdfs/LabSide_Catalog_D_2024_RZ_6.pdf",
+     "t": "Produktkatalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/de/clearfil-ceramic-primer-plus",
+   "title": "CLEARFIL CERAMIC PRIMER PLUS Vorbehandlung: Befestigung und Reparatur",
+   "h1": "",
+   "models": [
+    "clearfilceramicprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.23.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/de/downloads",
+     "t": "Weitere downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/file/ifu-clearfiltm-ceramic-primer-plus-v-01-04-2024-en-fr-es-it-nl-de-sv-no-fi-da-pt-el-tr-pl-ro-hr-hu-sl-cs-sk-bg-uk-et-lv-lt-11",
+     "t": "PDF IFU CLEARFIL™ CERAMIC PRIMER PLUS v.01.01.2026 (EN - FR - ES - IT - NL - DE - SV - NO - FI - DA - PT - EL - TR - PL ",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/de/pub/media/pdfs/LabSide_Catalog_D_2024_RZ_6.pdf",
+     "t": "Produktkatalog Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/nl/newsroom/work-flow-panavia-veneer-lc-with-panavia-v5-tooth-primer",
+   "title": "Work flow video PANAVIA Veneer LC with PANAVIA V5 primer",
+   "h1": "Work flow PANAVIA Veneer LC with PANAVIA V5 Tooth primer",
+   "models": [
+    "panaviatoothprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.24.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/nl/downloads",
+     "t": "Overige downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/nl/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Product Catalogus Labside",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/dk/newsroom/work-flow-panavia-veneer-lc-with-panavia-v5-tooth-primer",
+   "title": "Work flow video PANAVIA Veneer LC with PANAVIA V5 primer",
+   "h1": "Work flow PANAVIA Veneer LC with PANAVIA V5 Tooth primer",
+   "models": [
+    "panaviatoothprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.25.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/dk/downloads",
+     "t": "Andre downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/dk/downloads/",
+     "t": "Andre downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/dk/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Produktkatalog til laboratorier",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuraraynoritake.eu/ee/newsroom/work-flow-panavia-veneer-lc-with-panavia-v5-tooth-primer",
+   "title": "Work flow video PANAVIA Veneer LC with PANAVIA V5 primer",
+   "h1": "Work flow PANAVIA Veneer LC with PANAVIA V5 Tooth primer",
+   "models": [
+    "panaviatoothprimer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.kuraraynoritake.com/resources/eifu?__hstc=89768004.ac0b058cde277754ba69d9be08d87568.1796828479759.1796828479759.1796828479759.1&__hssc=89768004.26.1796828479759&__hsfp=6baf45bd6a62d348e9855cddd35e2b28",
+     "t": "eIFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.kuraraynoritake.eu/ee/pub/media/pdfs/2524883_Lab-Side_catalog_Update_Q3_2025_LR.pdf",
+     "t": "Tootekataloog, labor",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  }
+ ]
+}
