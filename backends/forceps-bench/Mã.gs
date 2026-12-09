@@ -6,7 +6,7 @@
  *   ?action=fbDiag&key=…[&sheet=<tên tab>&rng=A1:Z80&f=1]   CHỈ ĐỌC: danh sách tab + vài dòng đầu mỗi tab / nội dung 1 vùng
  * Lần đầu: mở trình soạn Apps Script ▸ chọn hàm fbCapQuyen ▸ Chạy ▸ cấp quyền (tài khoản mmh.product).
  */
-var FB = { ID: '11v02awf-qSlLSrqW4EjBv-ewC5NIhxFUqBQyD_WMLCU', VER: 'fb1.6' };
+var FB = { ID: '11v02awf-qSlLSrqW4EjBv-ewC5NIhxFUqBQyD_WMLCU', VER: 'fb1.7' };
 
 function doGet(e) {
   var p = (e && e.parameter) || {}, out;

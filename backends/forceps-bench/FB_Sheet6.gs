@@ -50,6 +50,10 @@ function fbS6_(p) {
     B37: sh.getRange('B37').getDisplayValue(), B49: sh.getRange('B49').getDisplayValue(), O4: sh.getRange('O4').getDisplayValue(), R4: sh.getRange('R4').getDisplayValue() };
   var okLayout = /Mã tra/.test(chk.E30) && chk.D31 === '705.43P' && chk.D48 === 'AK-1670G' && /^Tổng/.test(chk.B37) && /^Tổng/.test(chk.B49);
   var out = { ok: true, op: op, sheet: sh.getName(), layout: okLayout, chk: chk };
+  if (op === 'b1del') {
+    var ld = LockService.getScriptLock(); if (!ld.tryLock(20000)) return { ok: false, code: 'BUSY' };
+    try { return fbS6Del_(sh, out); } finally { ld.releaseLock(); }
+  }
   if (op === 'b1add') {
     var la = LockService.getScriptLock(); if (!la.tryLock(20000)) return { ok: false, code: 'BUSY' };
     try { return fbS6Add_(ss, sh, out); } finally { la.releaseLock(); }
@@ -235,6 +239,18 @@ function fbS6Add_(ss, sh, out) {
   SpreadsheetApp.flush();
   out.added = added;
   out.vals = sh.getRange('B20:S' + Math.max(r, 27)).getDisplayValues().map(function (x, i) { return (20 + i) + ': ' + x.join(' ¦ '); });
+  out.errors = sh.getDataRange().getDisplayValues().reduce(function (n, x) { return n + x.filter(function (y) { return /^#(REF|VALUE|N\/A|NAME|DIV|ERROR)/.test(y); }).length; }, 0);
+  return out;
+}
+
+/* fb1.7 (09/12/2026): người dùng đổi ý — các dòng TP.HCM 2026 không cùng loại 25G ⇒ gỡ (xoá sạch dòng có mã trong FB6_ADD ở dưới dòng 27). ?action=fbS6&key=…&op=b1del */
+function fbS6Del_(sh, out) {
+  var codes = FB6_ADD.map(function (a) { return a[1]; }), del = [];
+  var v = sh.getRange('C28:C40').getDisplayValues();
+  v.forEach(function (r, i) { if (codes.indexOf(r[0]) >= 0) { var row = 28 + i; sh.getRange(row, 2, 1, 18).clear(); sh.getRange(row, 2, 1, 18).clearDataValidations(); del.push(row + ': ' + r[0]); } });
+  SpreadsheetApp.flush();
+  out.removed = del;
+  out.vals = sh.getRange('B20:S31').getDisplayValues().map(function (x, i) { return (20 + i) + ': ' + x.join(' ¦ '); });
   out.errors = sh.getDataRange().getDisplayValues().reduce(function (n, x) { return n + x.filter(function (y) { return /^#(REF|VALUE|N\/A|NAME|DIV|ERROR)/.test(y); }).length; }, 0);
   return out;
 }
