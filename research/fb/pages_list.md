@@ -1,6 +1,6 @@
 # FB Pulse — danh sách trang
 
-75 trang đọc ngay · 53 chờ xác nhận · 94 cơ sở chưa tìm được trang
+75 trang đọc ngay · 77 chờ xác nhận · 74 cơ sở chưa tìm được trang
 
 | Theo dõi | Lĩnh vực | Loại | Cơ sở | Link page | Nguồn | Ghi chú |
 |---|---|---|---|---|---|---|
@@ -83,6 +83,13 @@
 | Chờ xác nhận | Nha khoa | Hội chuyên ngành | Hội Glôcôm Việt Nam | https://www.facebook.com/groups/1043691659020616 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Hội chuyên ngành | Hội Nội nha Việt Nam | https://www.facebook.com/hoinhabaovietnamx | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Khoa của BV | Khoa Răng Hàm Mặt – Đại học Y Dược TP.HCM | https://www.facebook.com/dent.ump.edu.vn | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | Coltene | https://www.facebook.com/coltene.group | chọn tay | Bond 9 dòng KQTT · trâm NiTi HyFlex · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | DFS-Diamon | https://www.facebook.com/DFS-Diamon-691345747626187 | chọn tay | Mũi khoan 23 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | Dentsply Sirona Việt Nam | https://www.facebook.com/dentsplysirona.asia | chọn tay | Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | Dentsply Sirona Việt Nam | https://www.facebook.com/408202862690001 | chọn tay | Trâm tay 53 · trâm máy 35 · mũi khoan 66 dòng KQTT; ProTaper / WaveOne nhập khẩu · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | GC Dental | https://www.facebook.com/gc.dental | chọn tay | Composite 62 · bond 10 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | Ivoclar Việt Nam | https://www.facebook.com/ivoclarVietnam | chọn tay | Composite 82 · bond 29 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | Ivoclar Việt Nam | https://www.facebook.com/ivoclarvivadentvietnam | chọn tay | Composite 82 · bond 29 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa I-Dent | https://www.facebook.com/nhakhoaidentvn | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Lạc Việt Intech | https://www.facebook.com/nhakhoalacvietintech.jsc | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa My Dentist | https://www.facebook.com/mydentist.178 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
@@ -92,6 +99,15 @@
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Up Dental | https://www.facebook.com/niengranghoupdental | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Westway | https://www.facebook.com/nhakhoawestwaydental | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Chuỗi tư nhân | Nha khoa Đông Nam | https://www.facebook.com/nhakhoadongnam01 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | SDI Limited | https://www.facebook.com/SDIAustralia | chọn tay | Composite 17 · tẩy trắng 16 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | SDI Limited | https://www.facebook.com/sdivn.sdivn | chọn tay | Composite 17 · tẩy trắng 16 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | SS White Dental | https://www.facebook.com/SSWhite1844 | chọn tay | Mũi khoan 45 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | Spident | https://www.facebook.com/spidentcoltd | chọn tay | Composite 21 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | TH Family (thfamily.vn) | https://www.facebook.com/THFAMILY340 | chọn tay | Bán lẻ — nguồn giá trâm NiTi · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Thiên Minh Dental (thienminhdental.com) | https://www.facebook.com/ThienMinhDental | chọn tay | Bán lẻ — nguồn giá composite · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Thiên Minh Dental (thienminhdental.com) | https://www.facebook.com/vatlieunhakhoathienminh | chọn tay | Bán lẻ — nguồn giá composite · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Hãng đối thủ | United Dental Group (UDG) | https://www.facebook.com/udg.uniteddentalgroup | chọn tay | Trâm tay 75 · trâm máy 13 · trâm bít 13 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nha khoa | Sàn / cửa hàng nha khoa online | Việt Nha (vietnha.vn) | https://www.facebook.com/vietnha.vn | chọn tay | Bán lẻ — nguồn giá composite · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | AAE — American Association of Endodontists | https://www.facebook.com/endodontists | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | Asia Pacific Dental Congress | https://www.facebook.com/apdc2026 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | Asian Academy of Prosthodontics | https://www.facebook.com/aaprostho | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
@@ -102,9 +118,17 @@
 | Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | International CAD/CAM dental congress (digital dentistry) | https://www.facebook.com/IndianDentalAssociation | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nha khoa | Hội / hội nghị quốc tế | World Federation of Orthodontists | https://www.facebook.com/wfo95 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | Hội chuyên ngành | Hội Nhãn khoa Hà Nội | https://www.facebook.com/hoinhankhoahanoi | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Alcon Việt Nam | https://www.facebook.com/Alconextvietnam | chọn tay | Trocar 5 · kìm 4 dòng KQTT; dao ClearCut · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Aurolab | https://www.facebook.com/AurolabIND | chọn tay | Dao 54 · chỉ 44 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | B. Braun Việt Nam | https://www.facebook.com/bbraunvn | chọn tay | Chỉ nhãn khoa 36 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV tư nhân | Bệnh viện Mắt Hitec | https://www.facebook.com/hethongbenhvienmathitec | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV tư nhân | Bệnh viện Mắt Quốc tế DND | https://www.facebook.com/VienMatQuocTe | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV tư nhân | Bệnh viện Mắt Việt Nhật | https://www.facebook.com/matvietnhat | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Ethicon (Johnson & Johnson MedTech) | https://www.facebook.com/Ethicon-Johnson-Johnson-154612871250587 | chọn tay | Chỉ nhãn khoa 62 · nha khoa 55 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | FCI Ophthalmics | https://www.facebook.com/FCIOphthalmics | chọn tay | Kìm 11 · trocar 3 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Iscon Surgicals | https://www.facebook.com/iscon.surgicals | chọn tay | Dao nhãn khoa 62 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Oasis Medical | https://www.facebook.com/OASISMedicalInc | chọn tay | Dao nhãn khoa 75 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
+| Chờ xác nhận | Nhãn khoa | Hãng đối thủ | Surgistar | https://www.facebook.com/Surgistar-inc-109665538503691 | chọn tay | Dao nhãn khoa 132 dòng KQTT · Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | Hội / hội nghị quốc tế | Asia-Pacific Glaucoma Society | https://www.facebook.com/apglaucomasociety | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Bình Định | https://www.facebook.com/benhvienmattinhbinhdinh | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
 | Chờ xác nhận | Nhãn khoa | BV công lập | Bệnh viện Mắt Bắc Ninh | https://www.facebook.com/p/B%E1%BB%87nh-vi%E1%BB%87n-M%E1%BA%AFt-t%E1%BB%89nh-B%E1%BA%AFc-Ninh-100063883036603 | tìm web | Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có |
@@ -193,39 +217,19 @@
 - Hội Nha chu Việt Nam
 - Hội Răng Hàm Mặt Hà Nội
 - Hội Nha khoa Trẻ em Việt Nam
-- Ivoclar Việt Nam
-- GC Dental
 - GC Dental Việt Nam
 - Solventum (3M Oral Care) Việt Nam
-- Spident
-- SDI Limited
-- Coltene
 - Ultradent Việt Nam
-- Dentsply Sirona Việt Nam
-- United Dental Group (UDG)
 - Rogin Medical
 - Shenzhen Feihuan
-- SS White Dental
 - Hopf, Ringleb & Co (HORICO)
 - Edenta
-- DFS-Diamon
-- Surgistar
-- Oasis Medical
 - Kai Medical
-- Iscon Surgicals
-- Aurolab
 - Feather Safety Razor
 - BVI Medical (Beaver-Visitec)
-- Alcon Việt Nam
-- FCI Ophthalmics
 - Chỉ phẫu thuật CPT
 - SMI AG (Surgical Materials International)
 - USM Healthcare
-- Ethicon (Johnson & Johnson MedTech)
 - Ethicon (Johnson & Johnson MedTech) Việt Nam
-- B. Braun Việt Nam
 - Nha Khoa Mall (nhakhoamall.com)
-- TH Family (thfamily.vn)
 - VNQ10 (vnq10.vn)
-- Thiên Minh Dental (thienminhdental.com)
-- Việt Nha (vietnha.vn)

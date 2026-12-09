@@ -540,7 +540,8 @@ def cmd_pages_build(a):
                and not ((f.get('og') or {}).get('st', 200) >= 400)]
         for f in fbs: f['url'] = f['url'].rstrip('.')
         pk = (BPICK.get(h['id']) if h['id'] in BPICK else None)
-        if pk is not None: fbs = [f for f in fbs if f['url'] in pk]
+        if pk is not None:   # trang chọn tay giữ nguyên dù lượt dò sau không ra (tìm web hay bị giới hạn)
+            fbs = [f for f in fbs if f['url'] in pk] + [{'url': u, 'via': 'chọn tay', 'og': {}} for u in pk if u not in {f['url'] for f in fbs}]
         web = [f for f in fbs if f['via'].startswith('website')]
         if any(not re.search(r'/\d+$', f['url']) for f in web): web = [f for f in web if not re.search(r'/\d+$', f['url'])]
         use = (web or fbs)[:2 if web else (2 if pk else 1)]
