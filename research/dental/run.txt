@@ -1,1 +1,1 @@
-# chạy tay: node tools/dental/snk.mjs all | node tools/dental/p49.mjs
+none — máy phiên Claude cào trực tiếp (xem README)

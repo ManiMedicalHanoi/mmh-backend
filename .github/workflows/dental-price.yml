@@ -19,7 +19,7 @@ jobs:
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - name: Chạy việc
         run: |
-          OP=$(head -1 research/dental/run.txt 2>/dev/null | tr -d '\r' | awk '{print $1}'); OP=${OP:-probe}; echo "OP=$OP"
+          OP=$(head -1 research/dental/run.txt 2>/dev/null | tr -d '\r' | awk '{print $1}'); OP=${OP:-none}; echo "OP=$OP"; if [ ! -f "tools/dental/$OP.mjs" ]; then echo "Không có việc"; exit 0; fi
           echo "TH_URL=https://script.google.com/macros/s/$(node -e 'console.log(require("./backends.json").training.deploymentId)')/exec" >> $GITHUB_ENV
           echo "TH_KEY=$(node -e 'console.log(require("./backends.json").training.scriptId.slice(-8))')" >> $GITHUB_ENV
           echo "OP=$OP" >> $GITHUB_ENV
