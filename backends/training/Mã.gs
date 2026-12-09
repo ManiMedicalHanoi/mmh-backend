@@ -161,7 +161,8 @@ const CC_EMAIL_LIST = [
   'mmh.backoffice1@mani.inc',
   'mmh.order@mani.inc',
   'mmh.backoffice@mani.inc',
-  'manithailand3@mani.inc'
+  'manithailand3@mani.inc',
+  'mmh.account@mani.inc'
 ];
 
 // ★ v3.8: EMAIL_MAPPING - ONLY @mani.inc domain
@@ -186,7 +187,8 @@ const EMAIL_MAPPING = {
   'Ngoc': 'mmh.hanoi1@mani.inc',
   'Hau': 'mmh.backoffice1@mani.inc ',
   'Dam Viet': 'mmh.order@mani.inc',
-  'Dam Ha': 'mmh.backoffice@mani.inc'
+  'Dam Ha': 'mmh.backoffice@mani.inc',
+  'Mai': 'mmh.account@mani.inc'
 };
 
 // ============================================
