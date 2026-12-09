@@ -1,1 +1,1 @@
-probe
+# chạy tay: node tools/dental/snk.mjs all | node tools/dental/p49.mjs
