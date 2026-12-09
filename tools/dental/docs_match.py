@@ -1,42 +1,77 @@
-# Ghép tài liệu (web hãng: research/dental/docs/<hãng>.json · Drive MMH: research/dental/docs/drive_hits.json) vào dòng SP (out/lines_mat.json)
-# ⇒ research/dental/out/docs_rows.json: 1 dòng / dòng SP, cột IFU · Brochure / catalogue · Tài liệu kỹ thuật · SDS · Trang SP hãng · Nguồn.
+# Ghép tài liệu (web hãng: research/dental/docs/<hãng>.json · Drive MMH: docs/drive_hits.json · tra tay: docs/manual.json) vào dòng SP (out/lines_mat.json)
+# ⇒ out/docs_rows.json: mỗi dòng SP, mỗi loại tài liệu (IFU · Brochure / catalogue · Tài liệu kỹ thuật · SDS) 1 link tốt nhất + link phụ.
 import json, os, re, glob, unicodedata
 D = os.path.join(os.path.dirname(__file__), '../../research/dental')
 na = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', str(s or '')).encode('ascii', 'ignore').decode().lower())
 lines = json.load(open(f'{D}/out/lines_mat.json'))
 drive = json.load(open(f'{D}/docs/drive_hits.json')) if os.path.exists(f'{D}/docs/drive_hits.json') else []
-web = {}
+manual = json.load(open(f'{D}/docs/manual.json')) if os.path.exists(f'{D}/docs/manual.json') else {}
+web, KW, W2 = {}, {}, {}
+for f in glob.glob(f'{D}/docs2/*.json'):
+    j = json.load(open(f))
+    for l in j['lines']: W2[(na(j['brand']), l['model'])] = l['hits']
 for f in glob.glob(f'{D}/docs/*.json'):
-    if f.endswith('drive_hits.json'): continue
+    if os.path.basename(f) in ('drive_hits.json', 'manual.json'): continue
     j = json.load(open(f)); web[na(j['brand'])] = j
-KIND = [('IFU', r'ifu|instruction|directions|gebrauch|hdsd|use'), ('Brochure / catalogue', r'brochure|catalog|flyer|leaflet|prospekt|sales.?sheet|presentation|guide|card'),
-        ('Tài liệu kỹ thuật', r'technical|scientific|tpp|profile|data|documentation|report|study'), ('SDS', r'sds|msds|safety')]
-def kind(s):
-    for k, p in KIND:
+    for l in j.get('lines', []): KW[(na(j['brand']), l['model'])] = l.get('kw') or []
+KINDS = ['IFU', 'Brochure / catalogue', 'Tài liệu kỹ thuật', 'SDS']
+PAT = [('SDS', r'\bsds\b|msds|safety.?data|sicherheitsdaten'), ('IFU', r'ifu|instruction|directions|gebrauch|manual|hdsd|hướng dẫn sử dụng'),
+       ('Tài liệu kỹ thuật', r'technical|scientific|tpp|product.?profile|documentation|report|study|data.?sheet|whitepaper'),
+       ('Brochure / catalogue', r'brochure|catalog|flyer|leaflet|prospekt|sales?.?sheet|sell.?sheet|product.?sheet|presentation|portfolio|guide|card|folleto')]
+def kind(s, k0=''):
+    for k, p in PAT:
         if re.search(p, s, re.I): return k
-    return 'PDF khác'
+    return k0 if k0 in KINDS else ''
+GENERIC = re.compile(r'downloads?/?$|download-?cent|downloadcenter|/eifu/?$|/links/|solved.?with|privacy|terms|cookie|catalogue-?general|price.?list', re.I)
+def score(t, u, kw, src):
+    s, x = 0, na(t + ' ' + u)
+    if kw and all(k in x for k in kw[:2]): s += 6
+    elif kw and kw[0] in x: s += 3
+    if re.search(r'(^|[^a-z])(en|eng|english|us|en_li|en-us|int)([^a-z]|$)', (t + ' ' + u).lower()): s += 2
+    if re.search(r'[-_/ ](de|fr|es|it|pl|nl|el|pt|ru|cz|cs|tr|jp|ja|kr|ko)([-_/. ]|$)|deutsch|franz|span|ital|poln|griech|niederl', (t + ' ' + u).lower()) and not re.search(r'englis', (t + u).lower()): s -= 3
+    if src == 'Drive MMH': s += 1
+    if u.lower().split('?')[0].endswith('.pdf'): s += 1
+    return s
+# link chung: cùng URL xuất hiện ở ≥ 3 dòng SP của 1 hãng
+from collections import Counter
+USE = Counter()
+for bk, j in web.items():
+    for u in {(d['u'], m) for p in j['pages'] for d in (p.get('docs') or []) for m in (p.get('models') or [])}: USE[(bk, u[0])] += 1
 out = []
 for l in lines:
-    kw = [na(k) for k in l.get('kw') or []] or [na(l['model'])]
+    bk = na(l['brand']); kw = [na(k) for k in (KW.get((bk, l['model'])) or [])] or ([na(l['model'])] if l['model'] else [])
     kw = [k for k in kw if len(k) > 1]
-    row = {**l, 'docs': {}, 'page': '', 'src': []}
-    if not kw: out.append(row); continue
-    # web hãng
-    j = web.get(na(l['brand']))
+    cand = []
+    j = web.get(bk)
     if j:
         for p in j['pages']:
             if l['model'] not in (p.get('models') or []): continue
-            row['page'] = row['page'] or p['url']
             for d in p.get('docs') or []:
-                k = d.get('k') if d.get('k') in ('IFU', 'Brochure / catalogue', 'Tài liệu kỹ thuật', 'SDS') else kind(d['t'] + ' ' + d['u'])
-                row['docs'].setdefault(k, [])
-                if d['u'] not in [x[1] for x in row['docs'][k]]: row['docs'][k].append((d['t'] or os.path.basename(d['u']), d['u'], 'Web hãng'))
-    # Drive MMH: tên file chứa mọi từ khoá model
+                t, u = d.get('t') or '', d['u']
+                if GENERIC.search(u) or GENERIC.search(t): continue
+                if USE[(bk, u)] >= 3 and not (kw and all(k in na(t + u) for k in kw[:2])): continue
+                k = kind(t + ' ' + u, d.get('k'))
+                if not k: continue
+                if not (kw and kw[0] in na(t + u)):   # link không mang tên SP ⇒ chỉ nhận nếu trang chỉ có 1 dòng SP và là PDF
+                    if len(p.get('models') or []) > 1 or not u.lower().split('?')[0].endswith('.pdf'): continue
+                cand.append((k, t or os.path.basename(u), u, 'Web hãng', p['url']))
+    for h in W2.get((bk, l['model']), []):
+        if not (kw and kw[0] in na(h['t'] + h['u'])) and h.get('via') == 'page' and not (kw and kw[0] in na(h.get('ptitle', ''))): continue
+        k = kind(h['t'] + ' ' + h['u'], h.get('k'))
+        if k: cand.append((k, h['t'] or os.path.basename(h['u']), h['u'], 'Web hãng', h.get('page', '')))
     for f in drive:
-        t = na(f['title'])
-        if all(k in t for k in kw[:2]):
-            k = kind(f['title']); row['docs'].setdefault(k, [])
-            row['docs'][k].append((f['title'], f['url'], 'Drive MMH'))
+        if kw and all(k in na(f['title']) for k in kw[:3]):
+            k = kind(f['title']) or 'Brochure / catalogue'; cand.append((k, f['title'], f['url'], 'Drive MMH', ''))
+    for m in manual.get(f"{l['brand']}|{l['model']}", []): cand.append((m['k'], m['t'], m['u'], m.get('src', 'Web hãng'), m.get('page', '')))
+    row = {k: v for k, v in l.items()}; row['docs'] = {}; row['page'] = next((c[4] for c in cand if c[4]), '')
+    for k in KINDS:
+        cs = sorted([c for c in cand if c[0] == k], key=lambda c: -score(c[1], c[2], kw, c[3]))
+        seen = []; [seen.append(c) for c in cs if c[2] not in [x[2] for x in seen]]
+        if seen: row['docs'][k] = [{'t': c[1], 'u': c[2], 'src': c[3]} for c in seen[:3]]
     out.append(row)
 json.dump(out, open(f'{D}/out/docs_rows.json', 'w'), ensure_ascii=False)
-n = sum(1 for r in out if r['docs']); print('Dòng SP:', len(out), '· có tài liệu:', n, '· có IFU:', sum(1 for r in out if r['docs'].get('IFU')))
+need = [{'brand': r['brand'], 'model': r['model'], 'name': r['name'], 'kw': KW.get((na(r['brand']), r['model'])) or []} for r in out if not r['docs'].get('IFU')]
+json.dump(need, open(f'{D}/out/need_docs.json', 'w'), ensure_ascii=False)
+print('Cần tìm thêm (chưa có IFU):', len(need))
+print('Dòng SP:', len(out), '· có tài liệu:', sum(1 for r in out if r['docs']), '· IFU:', sum(1 for r in out if r['docs'].get('IFU')),
+      '· Brochure:', sum(1 for r in out if r['docs'].get('Brochure / catalogue')), '· Kỹ thuật:', sum(1 for r in out if r['docs'].get('Tài liệu kỹ thuật')))
