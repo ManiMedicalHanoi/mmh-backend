@@ -7,7 +7,8 @@
    "ivoclarvivadent.com",
    "ivoclar.com"
   ],
-  "q": "Ivoclar"
+  "q": "Ivoclar",
+  "path": "/en_(li|us|eme|asia|au)/products/"
  },
  "Ultradent": {
   "base": [
@@ -44,7 +45,8 @@
  },
  "Coltene": {
   "base": [
-   "https://global.coltene.com/"
+   "https://global.coltene.com/",
+   "https://www.coltene.com/"
   ],
   "dom": [
    "coltene.com"
@@ -52,7 +54,8 @@
  },
  "Dentsply Sirona": {
   "base": [
-   "https://www.dentsplysirona.com/en-us"
+   "https://www.dentsplysirona.com/en-us",
+   "https://www.dentsplysirona.com/en"
   ],
   "dom": [
    "dentsplysirona.com",
@@ -87,7 +90,8 @@
  },
  "Kerr": {
   "base": [
-   "https://www.kerrdental.com/"
+   "https://www.kerrdental.com/",
+   "https://www.kerrdental.com/en-us"
   ],
   "dom": [
    "kerrdental.com",
@@ -109,7 +113,8 @@
  },
  "VOCO": {
   "base": [
-   "https://www.voco.dental/en/"
+   "https://www.voco.dental/en/",
+   "https://www.voco.dental/"
   ],
   "dom": [
    "voco.dental",

@@ -9,7 +9,9 @@ const LINES = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/dental/out/li
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const sleep = ms => new Promise(r => setTimeout(r, ms)), na = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const only = (process.argv[2] || '').split(',').filter(Boolean);
-async function get(u) { try { const r = await fetch(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) }); return r.ok ? await r.text() : ''; } catch (e) { return ''; } }
+let BP = null;
+async function get(u) { try { const r = await fetch(u, { headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.text(); } catch (e) {}
+  try { if (!BP) BP = await ctx.newPage(); const r = await BP.goto(u, { timeout: 40000, waitUntil: 'domcontentloaded' }); if (r && r.ok()) return await r.text(); } catch (e) {} return ''; }
 async function sitemap(bases, cap = 60000) {
   const todo = [], seen = new Set(), out = [];
   for (const b of bases) { const rb = await get(new URL('/robots.txt', b).href); todo.push(...[...rb.matchAll(/^sitemap:\s*(\S+)/gim)].map(m => m[1]), new URL('/sitemap.xml', b).href, new URL('/sitemap_index.xml', b).href); }
@@ -18,8 +20,8 @@ async function sitemap(bases, cap = 60000) {
   return [...new Set(out)];
 }
 // từ khoá của 1 dòng SP: tên model (từ trong tên SP không phải tiếng Việt, bỏ hãng / từ chung)
-const GEN = new Set('composite compozit keo dan bond nha khoa tay trang rang gel the he chinh hang cho va voi cua tai phong nha mau hop lo chai ong tuyp kit set refill intro dental ml g syringe'.split(' '));
-function kws(l, brand) { const b = new Set(na(brand).split(/\W+/)); const w = String(l.name).split(/[\s\-–,()/|+:™®]+/).filter(x => x && !/[̀-ͯđĐ]/.test(x.normalize('NFD'))).map(x => na(x).replace(/[^a-z0-9]/g, '')).filter(x => x.length > 1 && !GEN.has(x) && !b.has(x) && !/^\d+(g|ml)?$/.test(x));
+const GEN = new Set('vivadent espe solventum sirona noritake dentsply ivoclar kuraray universal4 refill syr ref intro basic starter mau shade a1 a2 a3 a3.5 b1 b2 c2 opaque enamel dentin trong suot ml 2.5ml 5ml 4mm 4g 2g 3g composite compozit keo dan bond nha khoa tay trang rang gel the he chinh hang cho va voi cua tai phong nha mau hop lo chai ong tuyp kit set refill intro dental ml g syringe'.split(' '));
+function kws(l, brand) { const b = new Set(na(brand).split(/\W+/)); const w = String(l.name).split(/[\s\-–,()/|+:™®]+/).filter(x => x && !/[̀-ͯđĐ]/.test(x.normalize('NFD'))).map(x => na(x).replace(/[^a-z0-9]/g, '')).filter(x => x.length > 1 && !GEN.has(x) && !b.has(x) && !/^\d+([.,]\d+)?(g|ml|mm|gr)?$/.test(x));
   return [...new Set(w)].slice(0, 5); }
 const KIND = [['IFU', /ifu|instruction|directions|gebrauch|mode d.emploi|instrucciones|use\b|hdsd/i], ['Brochure / catalogue', /brochure|catalog|flyer|leaflet|folder|product (info|guide)|prospekt/i], ['Tài liệu kỹ thuật', /technical|scientific|documentation|data ?sheet|tds|product profile|whitepaper|study|ftp|spec/i], ['SDS', /sds|msds|safety data|sicherheitsdaten/i]];
 const kindOf = s => (KIND.find(k => k[1].test(s)) || ['PDF'])[0];
@@ -33,7 +35,7 @@ for (const [brand, cfg] of Object.entries(BR)) {
   const pat = cfg.path ? new RegExp(cfg.path, 'i') : null;
   const cand = new Map(); // url ⇒ dòng SP khớp
   for (const l of lines) { l.kw = kws(l, brand); if (!l.kw.length) continue;
-    const hit = urls.filter(u => (!pat || pat.test(u)) && l.kw.every(k => na(decodeURIComponent(u)).replace(/[^a-z0-9]/g, '').includes(k)) && !/\/(blog|news|events?|press|career|jobs)\//i.test(u));
+    const hit = urls.filter(u => (!pat || pat.test(u)) && l.kw.slice(0, 2).every(k => na(decodeURIComponent(u)).replace(/[^a-z0-9]/g, '').includes(k)) && !/\/(blog|news|events?|press|career|jobs)\//i.test(u));
     const best = hit.sort((a, c) => a.length - c.length).slice(0, 3);
     for (const u of best) (cand.get(u) || cand.set(u, []).get(u)).push(l.model); }
   const pages = []; const page = await ctx.newPage();
