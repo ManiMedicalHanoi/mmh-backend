@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   RH_Hosp.gs v1.0 (08/12/2026, HUB v3.70) — kho dữ liệu app MMH Hospital Intel (Bản đồ bệnh viện)
+   RH_Hosp.gs v1.1 (10/12/2026, HUB v3.70 · v1.0 08/12/2026) — kho dữ liệu app MMH Hospital Intel (Bản đồ bệnh viện)
    Dữ liệu cào từ website bệnh viện (GitHub Actions ▸ mmh-backend ▸ hosp-crawl.yml, tools/hosp/) KHÔNG để ở kho công khai:
    workflow gửi bản gói (JSON nén gzip, base64) lên đây ⇒ lưu 1 file Drive (thư mục "MMH Hospital Intel · dữ liệu") ⇒ app đọc khi đã đăng nhập
    email công ty (phiên tk, như Report Hub / CRM / Tender Map).
@@ -11,6 +11,8 @@
      hsList   {key}                    ⇒ {follow, sites, add} cho workflow (bệnh viện ưu tiên + đang theo dõi)
      hsCrawl  {tk, ids}                ⇒ gọi workflow hosp-crawl.yml chạy ngay cho các bệnh viện vừa theo dõi (token WT_GH_TOKEN, ≤ 1 lần / 3 phút / người)
      hsStatus {key|tk}                 ⇒ lần nhận dữ liệu cuối, dung lượng, số bệnh viện theo dõi
+   v1.1 (10/12/2026): hsPut / hsData nhận kind=mr ⇒ gói riêng của app MMH Market Radar (tools/radar/build.mjs: tin website + Facebook + thầu theo hãng),
+     file "radar-bundle.gz.b64", Script Property HS_META_MR, đệm mrgz_. Không có kind ⇒ như cũ (Bản đồ bệnh viện).
    Lịch: hwWarm ▸ hsTick_ — 01:00–06:00 giờ VN chưa có lượt cào hôm nay ⇒ workflow_dispatch (cron GitHub hay trễ).
    ════════════════════════════════════════════════════════════════════ */
 var HS = { DIR: 'MMH Hospital Intel · dữ liệu', FILE: 'hosp-bundle.gz.b64', WF: 'hosp-crawl.yml', TICK_FROM: 100, TICK_TO: 600 };
@@ -37,6 +39,7 @@ function hsDir_() {
   if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
   var f2 = DriveApp.createFolder(HS.DIR); P.setProperty('HS_DIR', f2.getId()); return f2;
 }
+function hsK_(p) { return String(p && p.kind || '') === 'mr' ? { file: 'radar-bundle.gz.b64', meta: 'HS_META_MR', part: 'mr_part_', gz: 'mrgz_' } : { file: HS.FILE, meta: 'HS_META', part: 'hs_part_', gz: 'hsgz_' }; }
 function hsJ_(k, d) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || '') || d; } catch (e) { return d; } }
 
 /* ── workflow gửi dữ liệu ── */
@@ -44,41 +47,43 @@ function hsPut_(p) {
   if (!hsKey_(p)) return { ok: false, code: 'KEY', error: 'Sai khoá.' };
   var gen = String(p.gen || '').replace(/[^\w-]/g, ''), i = +p.i || 0, n = +p.n || 1, part = String(p.part || '');
   if (!gen || !part) return { ok: false, error: 'Thiếu gen / part.' };
-  var dir = hsDir_();
-  dir.createFile('hs_part_' + gen + '_' + ('00' + i).slice(-3), part, 'text/plain');
+  var K = hsK_(p), dir = hsDir_();
+  dir.createFile(K.part + gen + '_' + ('00' + i).slice(-3), part, 'text/plain');
   if (i < n - 1) return { ok: true, got: i };
   var parts = [], it = dir.getFiles(), del = [];
-  while (it.hasNext()) { var f = it.next(), nm = f.getName(); if (nm.indexOf('hs_part_' + gen + '_') === 0) { parts.push([nm, f]); } else if (/^hs_part_/.test(nm)) del.push(f); }
+  while (it.hasNext()) { var f = it.next(), nm = f.getName(); if (nm.indexOf(K.part + gen + '_') === 0) { parts.push([nm, f]); } else if (nm.indexOf(K.part) === 0) del.push(f); }
   if (parts.length !== n) return { ok: false, error: 'Thiếu phần: có ' + parts.length + ' / ' + n };
   parts.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
   var all = parts.map(function (x) { return x[1].getBlob().getDataAsString(); }).join('');
-  var it2 = dir.getFilesByName(HS.FILE), main = it2.hasNext() ? it2.next() : null;
-  if (main) main.setContent(all); else main = dir.createFile(HS.FILE, all, 'text/plain');
+  var it2 = dir.getFilesByName(K.file), main = it2.hasNext() ? it2.next() : null;
+  if (main) main.setContent(all); else main = dir.createFile(K.file, all, 'text/plain');
   parts.concat(del.map(function (f) { return [0, f]; })).forEach(function (x) { try { x[1].setTrashed(true); } catch (e) {} });
   var meta = { gen: gen, at: hsNow_(), size: all.length, stat: p.stat ? JSON.parse(p.stat) : null };
-  PropertiesService.getScriptProperties().setProperty('HS_META', JSON.stringify(meta));
-  try { CacheService.getScriptCache().remove('hs_meta'); hsGzPut_(gen, all); } catch (e) {}
+  PropertiesService.getScriptProperties().setProperty(K.meta, JSON.stringify(meta));
+  try { CacheService.getScriptCache().remove('hs_meta'); hsGzPut_(gen, all, K.gz); } catch (e) {}
   return { ok: true, saved: all.length, gen: gen };
 }
 
 /* ── app đọc dữ liệu ── */
 function hsData_(p) {
   var u = hsWho_(p); if (!u) return { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' };
-  var meta = hsJ_('HS_META', null);
+  var K = hsK_(p), meta = hsJ_(K.meta, null);
   if (!meta) return { ok: true, empty: true, run: hsRunAt_(), follow: hsJ_('HS_FOLLOW', {}) };
   if (p.since && String(p.since) === meta.gen) return { ok: true, same: true, gen: meta.gen, at: meta.at, follow: hsJ_('HS_FOLLOW', {}) };
-  var gz = hsGzGet_(meta.gen);   // v3.71: đệm chia mảnh theo gen ⇒ không đọc Drive mỗi lần mở app
-  if (!gz) { var it = hsDir_().getFilesByName(HS.FILE); if (!it.hasNext()) return { ok: true, empty: true, run: hsRunAt_() }; gz = it.next().getBlob().getDataAsString(); hsGzPut_(meta.gen, gz); }
+  var gz = hsGzGet_(meta.gen, K.gz);   // v3.71: đệm chia mảnh theo gen ⇒ không đọc Drive mỗi lần mở app
+  if (!gz) { var it = hsDir_().getFilesByName(K.file); if (!it.hasNext()) return { ok: true, empty: true, run: hsRunAt_() }; gz = it.next().getBlob().getDataAsString(); hsGzPut_(meta.gen, gz, K.gz); }
   return { ok: true, gen: meta.gen, at: meta.at, gz: gz, follow: hsJ_('HS_FOLLOW', {}), me: u.pic || '' };
 }
 function hsRunAt_() { var r = hsJ_('HS_RUN', null); return r && r.at ? r.at : ''; }
-function hsGzGet_(gen) {
-  try { var c = CacheService.getScriptCache(), h = c.get('hsgz_' + gen); if (!h) return ''; var n = +h, keys = []; for (var i = 0; i < n; i++) keys.push('hsgz_' + gen + '_' + i);
+function hsGzGet_(gen, pf) {
+  pf = pf || 'hsgz_';
+  try { var c = CacheService.getScriptCache(), h = c.get(pf + gen); if (!h) return ''; var n = +h, keys = []; for (var i = 0; i < n; i++) keys.push(pf + gen + '_' + i);
     var m = c.getAll(keys), out = []; for (var j = 0; j < n; j++) { if (m[keys[j]] == null) return ''; out.push(m[keys[j]]); } return out.join(''); } catch (e) { return ''; }
 }
-function hsGzPut_(gen, gz) {
+function hsGzPut_(gen, gz, pf) {
+  pf = pf || 'hsgz_';
   try { var c = CacheService.getScriptCache(), o = {}, n = Math.ceil(gz.length / 90000); if (n > 90) return;
-    for (var i = 0; i < n; i++) o['hsgz_' + gen + '_' + i] = gz.slice(i * 90000, (i + 1) * 90000); c.putAll(o, 21600); c.put('hsgz_' + gen, String(n), 21600); } catch (e) {}
+    for (var i = 0; i < n; i++) o[pf + gen + '_' + i] = gz.slice(i * 90000, (i + 1) * 90000); c.putAll(o, 21600); c.put(pf + gen, String(n), 21600); } catch (e) {}
 }
 
 /* ── theo dõi bệnh viện ── */
@@ -125,7 +130,7 @@ function hsCrawl_(p) {
 function hsStatus_(p) {
   if (!hsKey_(p) && !hsWho_(p)) return { ok: false, code: 'AUTH' };
   var F = hsJ_('HS_FOLLOW', {});
-  return { ok: true, meta: hsJ_('HS_META', null), follow: Object.keys(F).length, last: hsJ_('HS_LAST', null) };
+  return { ok: true, meta: hsJ_('HS_META', null), radar: hsJ_('HS_META_MR', null), follow: Object.keys(F).length, last: hsJ_('HS_LAST', null) };
 }
 
 /* ── hwWarm: lượt cào hằng đêm ── */
