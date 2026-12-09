@@ -1,5 +1,5 @@
 /**
- * FB Pulse v1.0 (08/12/2026) — nghe ngóng Facebook ngành nhãn khoa / nha khoa (người dùng yêu cầu, tài liệu "Tổng hợp yêu cầu & quy trình thu thập dữ liệu với Claude Code").
+ * FB Pulse v1.1 (09/12/2026: trang Facebook báo không xem được ⇒ gone, thôi đọc; bỏ tên trang đọc nhầm "Đoạn chat") · v1.0 (08/12/2026) — nghe ngóng Facebook ngành nhãn khoa / nha khoa (người dùng yêu cầu, tài liệu "Tổng hợp yêu cầu & quy trình thu thập dữ liệu với Claude Code").
  * 1 file Google Sheet RIÊNG "MMH FB Pulse — Facebook nhãn khoa & nha khoa" (Script Property FP_BOOK, tự tạo lần đầu):
  *   TRANG  = danh sách trang công khai cần đọc (bệnh viện công / tư, chuỗi, khoa, hội chuyên ngành, quốc tế) — skill fb-pulse ghi (fpPagesPut), người dùng sửa cột Theo dõi / Ghi chú.
  *   BÀI    = 1 dòng / bài (khoá = link bài): tiện ích Chrome "MMH FB Pulse" đọc trang bằng Facebook ĐÃ ĐĂNG NHẬP của người dùng ⇒ fpPut;
@@ -25,8 +25,12 @@ const FP = {
   },
   LOAI: { bv_cong_lap: 'BV công lập', bv_tu_nhan: 'BV tư nhân', chuoi: 'Chuỗi tư nhân', khoa: 'Khoa của BV', hoi: 'Hội chuyên ngành', qt: 'Hội / hội nghị quốc tế', nhom: 'Nhóm công khai', khac: 'Khác' },
   FIELD: { mat: 'Nhãn khoa', nha: 'Nha khoa', khac: 'Khác' },
-  MAX_POSTS: 60, MAX_TEXT: 3000
+  MAX_POSTS: 60, MAX_TEXT: 3000,
+  // v1.1 (09/12/2026): chữ giao diện Facebook bị tiện ích v0.1 đọc nhầm thành tên trang (h1 đầu tiên = khung chat) ⇒ không ghi làm tên
+  BADNAME: /^(\(\d+\)\s*)?(facebook|đoạn chat|chats?|messenger|thông báo|notifications?|bảng feed|feed|trang chủ|home|bạn bè|friends|watch|marketplace|nhóm|groups?|đăng nhập|log ?in|)$/i,
+  GONE: 'Không xem được'
 };
+function fpName_(s) { s = spS_(s).replace(/^\(\d+\)\s*/, '').replace(/\s*[|·]\s*Facebook\s*$/i, '').trim(); return FP.BADNAME.test(s) ? '' : s; }
 
 let FP_BOOK_ = null;
 function fpBook_() {
@@ -140,8 +144,18 @@ function fpPages_(p) {
 function fpPut_(p, who) {
   const page = fpPageKey_(p.page), posts = Array.isArray(p.posts) ? p.posts : spJson_(p.posts, []);
   if (!page) return { ok: false, error: 'Thiếu link page.' };
+  fpHealNames_();
   const meta = {}; fpRead_('TRANG').forEach(function (r) { const k = fpPageKey_(r[0]); if (k) meta[k.toLowerCase()] = r; });
   const m = meta[page.toLowerCase()] || [];
+  p.pn = fpName_(p.pn);
+  // v1.1: Facebook báo "Bạn hiện không xem được nội dung này" (link sai / trang bị hạn chế / đã xoá) ⇒ thôi đọc, ghi chú để người dùng sửa link
+  if (p.gone) {
+    const note = 'Tiện ích ' + spNow_().slice(0, 10) + ': Facebook báo không xem được trang (link sai, trang đã xoá hoặc hạn chế) — sửa Link page rồi đặt Theo dõi = Có';
+    fpUpsert_('TRANG', [[page, undefined, m.length ? undefined : page, m.length ? undefined : 'Việt Nam', undefined, undefined, undefined, m.length ? undefined : 3,
+      FP.GONE, m.length ? undefined : 'Đọc tay bằng tiện ích (' + who + ')', undefined, "'" + spNow_(), 0, who, note, "'" + spNow_()]]);
+    fpLog_('trang không xem được', who, page);
+    return { ok: true, gone: true, add: 0, upd: 0, n: 0 };
+  }
   const now = spNow_(), rows = [], since = Date.now() - 30 * 864e5; let n30 = 0;
   posts.slice(0, FP.MAX_POSTS).forEach(function (o) {
     const u = fpNorm_(o.u); if (!u) return;
@@ -197,4 +211,20 @@ function fpLabelPut_(p, who) {
   const res = fpUpsert_('BÀI', rows.filter(function (r) { return have[r[0].toLowerCase()]; }));
   fpLog_('gắn nhãn', who, res.upd + ' bài');
   return { ok: true, upd: res.upd };
+}
+
+/** v1.1: tiện ích v0.1 ghi "Đoạn chat" (khung chat của Facebook) làm tên trang ⇒ trả lại tên theo cột Cơ sở (TRANG) và tên trang đúng cho BÀI. 1 lần (Script Property FP_HEAL1). */
+function fpHealNames_() {
+  const P = spProps_(); if (P.getProperty('FP_HEAL1')) return;
+  const pg = fpRead_('TRANG'), nm = {}; let a = 0, b = 0;
+  pg.forEach(function (r) {
+    if (spS_(r[1]) && !fpName_(r[1])) { r[1] = spS_(r[2]); a++; }
+    const k = fpPageKey_(r[0]); if (k) nm[k.toLowerCase()] = spS_(r[1]) || spS_(r[2]);
+  });
+  if (a) fpSh_('TRANG').getRange(2, 1, pg.length, FP.TABS['TRANG'].length).setValues(pg);
+  const ps = fpRead_('BÀI');
+  ps.forEach(function (r) { if (!fpName_(r[2])) { const n = nm[spS_(r[3]).toLowerCase()]; if (n) { r[2] = n; b++; } } });
+  if (b) fpSh_('BÀI').getRange(2, 3, ps.length, 1).setValues(ps.map(function (r) { return [r[2]]; }));
+  P.setProperty('FP_HEAL1', JSON.stringify({ at: spNow_(), pages: a, posts: b }));
+  fpLog_('sửa tên trang đọc nhầm', 'hệ thống', 'trang ' + a + ' · bài ' + b);
 }

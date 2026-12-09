@@ -1388,6 +1388,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   (hãng đối thủ MANI lấy từ KQTT + nhập khẩu, sàn nha khoa online; `pick` = trang chọn tay) ⇒ `fb_pulse.py pages-build` ⇒ `research/fb/pages_rows.json` ⇒ workflow fb-sync (`research/fb/run.txt` dòng đầu = op: pages · pull · rules · push · stat;
   22:17 hằng tối pull + gắn chủ đề theo từ khoá). Claude đọc / tóm tắt bài ⇒ `research/fb/labels_ai.json` ⇒ push. Trang người dùng gửi thêm ⇒ `research/fb/pages_extra.json` (Theo dõi = Có) ⇒ pages-build ⇒ op pages.
   Bảng hãng cạnh tranh theo dòng SP: `research/fb/competitors.md`. Không xin mật khẩu / cookie Facebook, chỉ trang / nhóm công khai, không lưu tên / bình luận người khác.
+  **v1.1 máy chủ / tiện ích v0.2.0 (09/12/2026, người dùng báo tiện ích "đứng hình", ghi tên trang "Đoạn chat")**: Chrome tắt service worker MV3 khi rảnh 30 giây / lệnh > 5 phút ⇒ lượt đọc chết giữa chừng; cửa sổ thu nhỏ ⇒ Facebook không tải bài.
+  Tiện ích: giữ service worker sống trong lượt, mỗi lệnh vào trang 1 bước ngắn (`__fpInit` / `__fpStep` / `__fpResult`, không hẹn giờ trong trang), mỗi trang ≤ 5 phút, khởi động lại thấy lượt cũ còn "đang đọc" ⇒ dọn cửa sổ + báo; mặc định hiện cửa sổ đọc nhỏ.
+  Trang Facebook báo "Bạn hiện không xem được nội dung này" ⇒ `fpPut {gone:1}` ⇒ TRANG cột Theo dõi = "Không xem được" + ghi chú (fpPages bỏ qua). `fpName_` bỏ tên giao diện Facebook (Đoạn chat, Thông báo…); `fpHealNames_` sửa 1 lần dữ liệu cũ (`FP_HEAL1`).
 
 - **09/12/2026 — Bản đồ bệnh viện v1.5 (người dùng: ảnh lộn xộn, KOL không bố cục, điện thoại không gọn ⇒ học Facebook / Instagram)**: Tin mới = bảng tin (vòng tròn bệnh viện mới đăng ⇒ lọc, bài kiểu Facebook, cột phải Chủ đề hot);
   trang bệnh viện kiểu trang Facebook (ảnh bìa chỉ nhận ảnh ngang ≥ 500 px, không chữ đè; logo tròn; thẻ; nút Theo dõi · Bản đồ · Website); ảnh bệnh viện = lưới 3 cột, bỏ ảnh trùng / nhỏ / quá dọc / băng rôn; ảnh bài giữ tỉ lệ + nền mờ (không cắt mặt);
