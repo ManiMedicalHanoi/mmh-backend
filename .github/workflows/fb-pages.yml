@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: 'Mã cơ sở (cách dấu phẩy), trống = tất cả', default: '' }
+      set: { description: 'all | brands (hãng đối thủ + sàn nha khoa) | hosp', default: 'all' }
   push:
     branches: ['claude/**', 'ccr-**']
     paths: ['tools/fb/**', '.github/workflows/fb-pages.yml']
@@ -20,7 +21,7 @@ jobs:
       - run: npm i --no-save playwright@1
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
       - run: node tools/fb/find_pages.mjs
-        env: { FB_ONLY: '${{ github.event.inputs.only }}' }
+        env: { FB_ONLY: '${{ github.event.inputs.only }}', FB_SET: "${{ github.event.inputs.set || (contains(github.event.head_commit.message, '[brands]') && 'brands') || 'all' }}" }
       - name: Lưu kết quả vào kho (riêng tư)
         if: ${{ !cancelled() }}
         run: |

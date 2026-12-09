@@ -10,6 +10,7 @@ const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'research', 'fb');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const ONLY = (process.env.FB_ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
+const SET = process.env.FB_SET || 'all';   // all | brands (hãng đối thủ + sàn nha khoa, tools/fb/brands.json) | hosp (bệnh viện / hội)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
 
@@ -22,6 +23,14 @@ const site = id => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 're
 let all = H.map(h => ({ id: h.id, n: h.n, p: h.p || '', field: fieldOf(h.n, h.sp), cat: catOf(h), own: h.own || '', country: h.sp === 'qt' ? 'Quốc tế' : 'Việt Nam',
   web: [...new Set([site(h.id), ...(h.web || [])].filter(Boolean))] }))
   .concat(X.map(x => ({ ...x, country: x.country || 'Việt Nam', web: x.web || [] })));
+// 09/12/2026: hãng đối thủ + sàn nha khoa. Hãng có "vn" ⇒ thêm 1 lượt tìm trang Việt Nam của hãng (id + "_VN").
+const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/fb/brands.json'), 'utf8')).list;
+const BR = [];
+for (const x of B) {
+  BR.push({ ...x, p: '', country: x.country || 'Việt Nam', web: x.web || [] });
+  if (x.vn) BR.push({ ...x, id: x.id + '_VN', n: x.n + ' Việt Nam', q: x.vn, p: '', country: 'Việt Nam', web: [] });
+}
+all = SET === 'brands' ? BR : SET === 'hosp' ? all : all.concat(BR);
 if (ONLY.length) all = all.filter(h => ONLY.includes(h.id));
 
 // ---------- chuẩn hoá link Facebook ----------
@@ -104,6 +113,14 @@ for (const h of all) {
 }
 await b.close();
 fs.mkdirSync(OUT, { recursive: true });
+// chạy 1 phần (FB_ONLY / FB_SET) ⇒ gộp vào kết quả cũ, không xoá cơ sở đã dò lần trước
+if (ONLY.length || SET !== 'all') {
+  try {
+    const old = JSON.parse(fs.readFileSync(path.join(OUT, 'pages_found.json'), 'utf8')).list || [];
+    const ids = new Set(out.map(x => x.id));
+    out.unshift(...old.filter(x => !ids.has(x.id)));
+  } catch {}
+}
 fs.writeFileSync(path.join(OUT, 'pages_found.json'), JSON.stringify({ at: new Date().toISOString(), n: out.length, found: out.filter(x => x.fb.length).length, list: out }, null, 1));
 const md = ['# Trang Facebook tìm được', '', `${out.filter(x => x.fb.length).length}/${out.length} cơ sở có trang`, '', '| Cơ sở | Lĩnh vực | Loại | Trang | Nguồn | Tên trang (og) | Theo dõi |', '|---|---|---|---|---|---|---|'];
 for (const x of out) for (const f of (x.fb.length ? x.fb : [{}])) md.push(`| ${x.n} | ${x.field} | ${x.cat} | ${f.url || '—'} | ${f.via || ''} | ${(f.og?.title || '').replace(/\|/g, '/')} | ${f.og?.fol || f.og?.likes || ''} |`);

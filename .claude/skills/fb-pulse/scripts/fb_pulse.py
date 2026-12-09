@@ -28,6 +28,7 @@ COLS = ['ten_nguon', 'loai_nguon', 'chuyen_khoa', 'khu_vuc', 'muc_do_uu_tien', '
 LOAI = {'chuoi': 'Chuỗi tư nhân', 'khoa': 'Khoa của BV', 'qt': 'Hội / hội nghị quốc tế', 'hoi': 'Hội chuyên ngành', 'bo_y_te': 'Bộ Y tế / cơ quan', 'bv_cong_lap': 'BV công lập', 'bv_tu_nhan': 'BV tư nhân',
         'rhm_nha_khoa': 'BV / khoa RHM', 'mat_nhan_khoa': 'BV / khoa Mắt', 'phong_kham': 'Phòng khám',
         'hoi_chuyen_nganh': 'Hội chuyên ngành', 'nhom_cong_khai': 'Nhóm công khai', 'npp_dai_ly': 'NPP / đại lý',
+        'hang': 'Hãng đối thủ', 'san': 'Sàn / cửa hàng nha khoa online',
         '': 'Chưa phân loại'}
 
 
@@ -527,7 +528,7 @@ def cmd_pages_build(a):
         c = h['cat']
         if c == 'hoi': return 1
         if c == 'bv_cong_lap' and re.search(r'Trung ương|TP\. Hồ Chí Minh|Mắt Hà Nội$', h['n']): return 1
-        return {'chuoi': 2, 'khoa': 2, 'bv_tu_nhan': 2, 'qt': 3}.get(c, 3)
+        return {'chuoi': 2, 'khoa': 2, 'bv_tu_nhan': 2, 'qt': 3, 'hang': 2, 'san': 2}.get(c, 3)
     for h in F['list']:
         fbs = [f for f in h['fb'] if not JUNK.search(f['url']) and not ('/groups/' in f['url'] and h['cat'] != 'hoi')
                and not ((f.get('og') or {}).get('st', 200) >= 400)]
@@ -540,6 +541,7 @@ def cmd_pages_build(a):
             ok = f['via'].startswith('website')
             whole = h['cat'] == 'khoa'
             note = ('Trang chung của bệnh viện (khoa chưa có trang riêng)' if whole else '') if ok else 'Tìm qua web — mở trang kiểm tra rồi đổi Theo dõi = Có'
+            if h.get('why'): note = ' · '.join(x for x in [h['why'], note] if x)
             r = by.get(k)
             if r:
                 if h['n'] not in r[2]: r[2] += ' · ' + h['n']
