@@ -1,57 +1,25 @@
 {
  "pages": [
   {
-   "k": "mani3",
+   "k": "zeissfci",
    "u": [
-    "https://mani.co.jp/en/product/micro_forceps/",
-    "https://mani.co.jp/en/product/microforceps/",
-    "https://mani.co.jp/en/product/micro-forceps/",
-    "https://mani.co.jp/en/product/forceps/",
-    "https://mani.co.jp/en/product/"
+    "https://med-shop.zeiss.ca/FCI-Products/Vitreoretinal/Forceps-zid000000-0624-141x",
+    "https://med-shop.zeiss.ca/en-CA/search?text=S9.6012.23",
+    "https://med-shop.zeiss.ca/en-CA/FCI-Products/Vitreoretinal/c/FCI_Vitreoretinal"
    ],
-   "kw": "forcep|vitreo|ophthal|product/",
+   "kw": "forcep|S9\\.601",
    "nofollow": 0
   },
   {
-   "k": "fci3",
+   "k": "revmed",
    "u": [
-    "https://fci-ophthalmics.com/?s=forceps&post_type=product",
-    "https://fci-ophthalmics.com/?s=forceps",
-    "https://fci-ophthalmics.com/product-category/vitreoretinal/"
+    "https://revmedconnect.com/device/alcon-laboratories-inc/705-44p/07612717070622",
+    "https://revmedconnect.com/device/fci-s-a-s-fci-20-22/s9-6012-23/13700773721266",
+    "https://revmedconnect.com/device/aktive-srl/ak-1670/08052276028167"
    ],
-   "kw": "forcep|pince|grasp|maculorhexis|serrated|super-grip"
-  },
-  {
-   "k": "bing_alcon",
-   "bing": "Alcon REVOLUTION DSP ILM forceps 25+ Grieshaber",
-   "kw": "zzzz"
-  },
-  {
-   "k": "bing_fci",
-   "bing": "FCI disposable end-grasping forceps 23G S9.6013",
-   "kw": "zzzz"
-  },
-  {
-   "k": "bing_mani",
-   "bing": "MANI Inc Micro Forceps vitreoretinal Wide Grip Slim Grip",
-   "kw": "zzzz"
-  },
-  {
-   "k": "bing_aktive",
-   "bing": "AKTIVE Tweezer Grip 23G AK-1670G",
-   "kw": "zzzz"
+   "kw": "zzzz",
+   "nofollow": 1
   }
  ],
- "pdfs": [
-  {
-   "k": "geuder_forceps",
-   "u": "https://cdn.sanity.io/files/a6nnlofq/production/e688f11502a05ffc383fa08057dc5be08c259cf0.pdf",
-   "kw": "46341|46541|46343|46041"
-  },
-  {
-   "k": "geuder_single",
-   "u": "https://cdn.sanity.io/files/a6nnlofq/production/4e8cd81cb2188d2e931981a17e3207ba0ddce7f2.pdf",
-   "kw": "46341|46541|46343|46041|vitreous forceps"
-  }
- ]
+ "pdfs": []
 }
