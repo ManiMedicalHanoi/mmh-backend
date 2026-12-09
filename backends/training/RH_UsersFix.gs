@@ -14,7 +14,7 @@
  */
 
 var RH_ENSURE = {
-  VER: 'th2',
+  VER: 'th3',
   /** [phần trước @, PIC (đúng tên trong CRM / Report Hub), level, Dept, Title] */
   USERS: [
     ['manithailand',  'Dao',  'lead', 'Sales & Marketing TH', 'Thailand Surgical Team Leader'],
@@ -23,7 +23,9 @@ var RH_ENSURE = {
     ['manithailand3', 'Man',  'pic',  'Sales & Marketing TH', 'Thailand Dental - Training & Education Lead'],
     ['manithailand1', 'Sui',  'pic',  'Sales & Marketing TH', 'Thailand Dental - Marketing Lead'],
     /* 17/11/2026 — Owen san: manager of the Thailand Dental team (e-mail @mani.inc ⇒ full address) */
-    ['owen-yth@mani.inc', 'Owen', 'lead', 'Sales & Marketing TH', 'Thailand Dental Manager']
+    ['owen-yth@mani.inc', 'Owen', 'lead', 'Sales & Marketing TH', 'Thailand Dental Manager'],
+    /* 09/12/2026 — Mai (Kế toán, Back office): có trong SEED nhưng SEED chỉ dùng khi tạo sheet ⇒ thêm nếu thiếu */
+    ['mmh.account', 'Mai', 'pic', 'Back-office', 'Accounting PIC']
   ]
 };
 
@@ -49,16 +51,16 @@ function rhEnsureUsers_() {
         if (!hubNorm(r[1])) sh.getRange(row, 2).setValue(pic);
         if (!act) {
           sh.getRange(row, 5).setValue(true);
-          sh.getRange(row, 10).setValue('Mở lại quyền (nhóm Thái) · ' + hubFmt(new Date(), 'dd/MM/yyyy HH:mm'));
+          sh.getRange(row, 10).setValue('Mở lại quyền (RH_UsersFix) · ' + hubFmt(new Date(), 'dd/MM/yyyy HH:mm'));
           out.unlocked.push(pic);
         } else out.ok.push(pic);
         return;
       }
       if (picOther) { out.skipped.push(pic + ' (tên đã dùng cho ' + picOther + ')'); return; }
       sh.appendRow([(local.indexOf('@') > 0 ? local : local + '@' + HUB.SEND_DOMAIN), pic, e[2], false, true, 1, '', 0, '',
-        'Cấp quyền nhóm Thái · ' + hubFmt(new Date(), 'dd/MM/yyyy HH:mm'), e[3], e[4], '{}']);
+        'Cấp quyền (RH_UsersFix) · ' + hubFmt(new Date(), 'dd/MM/yyyy HH:mm'), e[3], e[4], '{}']);
       try { sh.getRange(sh.getLastRow(), 4, 1, 2).insertCheckboxes(); } catch (er) {}
-      vals.push([local + '@' + HUB.SEND_DOMAIN, pic]);
+      vals.push([(local.indexOf('@') > 0 ? local : local + '@' + HUB.SEND_DOMAIN), pic]);
       out.added.push(pic);
     });
   });
@@ -103,4 +105,38 @@ function apiRhUsersDiag(p) {
     total: list.length, active: list.filter(function(u){ return u.active; }).length,
     missing: missing, locked: locked, duplicate: dup,
     cols: ['local', 'pic', 'level', 'active', 'dept', 'lastLogin', 'logins'], users: users};
+}
+
+/* ============================================================================
+ *  ★ 09/12/2026 — thêm người còn thiếu vào HUB_Users (danh bạ Training Hub: tạo buổi, mời học, chứng chỉ)
+ *  HUB_DIRECTORY chỉ được nạp khi chạy tay setupTrainingHub() ⇒ người mới trong danh bạ không tự có trong HUB_Users.
+ *  hubDirTick_() (gọi đầu hubDispatch, 1 lần cho mỗi giá trị HUB_DIR_ADD.VER): thêm người trong HUB_DIR_ADD.LOCALS
+ *  còn thiếu theo dòng của họ trong HUB_DIRECTORY (không sửa người đã có), rồi chạy rhEnsureUsers_() nếu RH_ENSURE đổi.
+ *  Thêm người mới: thêm vào HUB_DIRECTORY + HUB_DIR_ADD.LOCALS, đổi VER.
+ * ============================================================================ */
+var HUB_DIR_ADD = { VER: 'mai-20261209', LOCALS: ['mmh.account'] };
+
+function hubDirTick_() {
+  var P = PropertiesService.getScriptProperties();
+  if (P.getProperty('HUB_DIR_V') === HUB_DIR_ADD.VER) return null;
+  var out = {added: [], ok: []};
+  hubWithLock(function(){
+    var sh = hubUsersSheet(), last = sh.getLastRow();
+    var have = {};
+    if (last >= 2) sh.getRange(2, 1, last - 1, 1).getValues().forEach(function(r){ var l = hubPrefix(r[0]); if (l) have[l] = 1; });
+    HUB_DIR_ADD.LOCALS.forEach(function(local){
+      local = hubPrefix(local);
+      if (have[local]) { out.ok.push(local); return; }
+      var d = HUB_DIRECTORY.filter(function(x){ return hubPrefix(x.email) === local; })[0];
+      if (!d) return;
+      sh.appendRow([hubMailOf(d.email), d.name, d.role, d.dept, d.position, hubMailOf(d.manager), '', true, new Date(), '']);
+      have[local] = 1;
+      out.added.push(d.name);
+    });
+  });
+  hubCacheClear('users');
+  try { if (P.getProperty('RH_ENSURE_V') !== RH_ENSURE.VER) out.rh = rhEnsureUsers_(); } catch (e) { out.rhErr = String(e); }
+  P.setProperty('HUB_DIR_V', HUB_DIR_ADD.VER);
+  hubLog('INFO', 'hubDirTick', 'HUB_Users thêm: ' + (out.added.join(', ') || '-') + ' · đã có: ' + (out.ok.join(', ') || '-'), '');
+  return out;
 }
