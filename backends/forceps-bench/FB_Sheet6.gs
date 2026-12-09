@@ -50,6 +50,10 @@ function fbS6_(p) {
     B37: sh.getRange('B37').getDisplayValue(), B49: sh.getRange('B49').getDisplayValue(), O4: sh.getRange('O4').getDisplayValue(), R4: sh.getRange('R4').getDisplayValue() };
   var okLayout = /Mã tra/.test(chk.E30) && chk.D31 === '705.43P' && chk.D48 === 'AK-1670G' && /^Tổng/.test(chk.B37) && /^Tổng/.test(chk.B49);
   var out = { ok: true, op: op, sheet: sh.getName(), layout: okLayout, chk: chk };
+  if (op === 'b1add') {
+    var la = LockService.getScriptLock(); if (!la.tryLock(20000)) return { ok: false, code: 'BUSY' };
+    try { return fbS6Add_(ss, sh, out); } finally { la.releaseLock(); }
+  }
   if (op === 'b1') {
     var lk = LockService.getScriptLock(); if (!lk.tryLock(20000)) return { ok: false, code: 'BUSY' };
     try { return fbS6B1_(ss, sh, out); } finally { lk.releaseLock(); }
@@ -196,5 +200,41 @@ function fbS6B1_(ss, sh, out) {
   out.vals = { r4: sh.getRange('B4:T4').getDisplayValues(), a: sh.getRange('B9:N9').getDisplayValues(), b1: sh.getRange('B14:S28').getDisplayValues().map(function (r, i) { return (14 + i) + ': ' + r.join(' ¦ '); }) };
   out.rows = sh.getMaxRows();
   out.errors = sh.getDataRange().getDisplayValues().reduce(function (n, r) { return n + r.filter(function (x) { return /^#(REF|VALUE|N\/A|NAME|DIV|ERROR)/.test(x); }).length; }, 0);
+  return out;
+}
+
+/* fb1.6 (09/12/2026, người dùng yêu cầu): bảng 1 thêm các dòng kìm gói BV Mắt TP.HCM 2026 (IB2500489278) còn thiếu — tham khảo, không tính BQ 25G.
+ * Chép nguyên dòng 27 (công thức + định dạng) xuống dòng mới rồi đổi hãng / mã / dạng + ghi chú. Sửa giá nhập dòng FCI (tra sheet 5 bằng S9.6018.25).
+ * ?action=fbS6&key=…&op=b1add */
+var FB6_ADD = [
+  ['Rumex', '12-304-25DP', 'Kẹp gắp đầu nhám 25G (MANI không có)', '. Tham khảo: MANI không có đầu nhám, không tính vào bình quân 25G'],
+  ['Rumex', '12-304-23DP', 'Kẹp gắp đầu nhám 23G (MANI không có)', '. Tham khảo: MANI không có đầu nhám và cỡ 23G, không tính vào bình quân 25G'],
+  ['AKTIVE', 'AK-1670G', 'Tweezer Grip (kẹp đầu) 23G', '. Tham khảo: MANI không có cỡ 23G, không tính vào bình quân 25G']
+];
+function fbS6Add_(ss, sh, out) {
+  var T = FB6.T, S5 = "'5. Thầu & nhập khẩu theo mã'!", c = function (x) { return T + '$' + x + '$7:$' + x; };
+  if (!/^FCI$/.test(sh.getRange('B27').getDisplayValue()) || !/^Bình quân/.test(sh.getRange('B26').getDisplayValue())) return { ok: false, code: 'LAYOUT', B27: sh.getRange('B27').getDisplayValue() };
+  var have = sh.getRange('C20:C40').getDisplayValues().map(function (r) { return r[0]; });
+  var bk = sh.copyTo(ss).setName('_Backup 6 add ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM HH.mm')); bk.hideSheet(); out.backup = bk.getName();
+  sh.getRange('E27').setFormula('=IFERROR(LET(v;VALUE(INDEX(' + S5 + '$V:$V;MATCH("S9.6018.25";' + S5 + '$D:$D;0)));IF(v=0;"";v));"")');
+  var r = 27, added = [];
+  FB6_ADD.forEach(function (a) {
+    if (have.indexOf(a[1]) >= 0) return;
+    r++;
+    while (sh.getRange(r, 2).getDisplayValue() !== '') r++;
+    sh.getRange('B27:S27').copyTo(sh.getRange(r, 2, 1, 18));
+    sh.getRange(r, 2, 1, 3).setValues([[a[0], a[1], a[2]]]);
+    sh.getRange(r, 5).setFormula('=IFERROR(LET(v;VALUE(INDEX(' + S5 + '$V:$V;MATCH($C' + r + ';' + S5 + '$D:$D;0)));IF(v=0;"";v));"")');
+    var sel = '(' + c('E') + '=$C' + r + ')*(' + c('B') + '>=$P$4)*(1-ISNUMBER(SEARCH(' + c('Q') + ';$S$4))*(LEN(' + c('Q') + ')>5))';
+    sh.getRange(r, 17).setFormula('=ARRAYFORMULA(LET(s;' + sel + ';k;SUM(s);a;COUNTIF(' + c('E') + ';$C' + r + ');n;IF(k=0;0;SUM(FILTER(' + c('L') + ';s)));' +
+      'IF(k=0;"Thầu: chưa có lượt từ "&$P$4;"Thầu từ "&$P$4&": "&COUNTUNIQUE(FILTER(' + c('O') + ';s))&" BV · "&k&" gói · "&n&" cái. "&' +
+      'TEXTJOIN("; ";TRUE;FILTER(' + c('O') + '&" "&' + c('B') + '&": "&TEXT(' + c('M') + '/$M$4;"0.0")&" USD × "&' + c('L') + '&" cái";s)))' +
+      '&IF(a>k;". Không tính "&(a-k)&" lượt cũ hơn "&$P$4&" hoặc chờ xác minh";"")&"' + a[3] + '"))');
+    added.push(r + ': ' + a[1]);
+  });
+  SpreadsheetApp.flush();
+  out.added = added;
+  out.vals = sh.getRange('B20:S' + Math.max(r, 27)).getDisplayValues().map(function (x, i) { return (20 + i) + ': ' + x.join(' ¦ '); });
+  out.errors = sh.getDataRange().getDisplayValues().reduce(function (n, x) { return n + x.filter(function (y) { return /^#(REF|VALUE|N\/A|NAME|DIV|ERROR)/.test(y); }).length; }, 0);
   return out;
 }
