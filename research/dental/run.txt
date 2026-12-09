@@ -1,1 +1,1 @@
-none — máy phiên Claude cào trực tiếp (xem README)
+docs
