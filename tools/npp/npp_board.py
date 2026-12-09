@@ -41,8 +41,8 @@ def d2(d): return d.strftime('%d/%m/%Y') if d else ''
 # ───────────── ảnh: khoanh yêu cầu kỹ thuật trong dòng HSMT
 REQ = [r'^\d{1,2}\s?[-/]\s?0$', r'^\d+(?:[.,]\d+)?(mm|cm|um|micron|g|do)$', r'^(mm|cm|micron|um)$', r'^\d+(?:[.,]\d+)?$',
        r'^(nylon|polypropylene|polyamide|polyamid|polyglactin|polyglycolic|polyglicolic|pga|vicryl|silk|to|polyester|prolene|monofilament|multifilament|da|soi)$',
-       r'^(spatula|tam|giac|tron|cat|thang|nhon|cong|thang|dao|luoi|goc|vat|an|toan|tiet|trung|thep|khong|gi|carbon|titanium|kim|cuong)$',
-       r'^(iso|13485|9001|ce|fda|cfs|g7|eu|nhat|ban|my|duc|phap|thuy|si|anh|xuat|xu|tieu|chuan|astm|usp)$', r'^(≥|≤|>|<|±)$']
+       r'^(spatula|tam|giac|tron|cat|nhon|cong|goc|vat|an|toan|tiet|trung|thep|khong|gi|carbon|titanium|kim|cuong|silicon|silicone|1/2|3/8|5/8|1/4)$',
+       r'^(iso|13485|9001|ce|fda|cfs|g7|eu|nhat|my|duc|phap|xuat|xu|tieu|chuan|astm|usp)$', r'^(≥|≤|>|<|±)$']
 UNITS = r'^(soi|cai|chiec|hop|vi|bo|cay|tep|goi|tuyp|mui|lo|chai|ong|tui)$'
 def crop_marked(pdf, P, p, y0, y1, out, box=True):
     """thay N.crop_band trong lúc dựng bảng: khung xám mảnh quanh dòng + khoanh ĐỎ từng yêu cầu kỹ thuật + khung CAM số lượng"""
@@ -58,7 +58,7 @@ def crop_marked(pdf, P, p, y0, y1, out, box=True):
     for i, w in enumerate(band):
         t = nk(w[4]).replace(' ', ''); nx = nk(band[i + 1][4]) if i + 1 < len(band) else ''
         bx = [(w[0] - x0) * K - 4, (w[1] - oy) * K - 3, (w[2] - x0) * K + 4, (w[3] - oy) * K + 3]
-        if re.match(UNITS, t) and re.match(r'^\d[\d.,]*$', nx):        # đơn vị + số lượng ⇒ khung cam bao cả 2 chữ
+        if re.match(UNITS, t) and re.match(r'^\d[\d.,]*$', nx) and not (t == 'lo' and w[4].lower() != 'lọ'):        # đơn vị + số lượng ⇒ khung cam bao cả 2 chữ
             w2 = band[i + 1]; d.rectangle([bx[0], bx[1], (w2[2] - x0) * K + 4, bx[3]], outline=(230, 120, 0), width=4); continue
         if not t: continue
         num_only = re.match(r'^\d+(?:[.,]\d+)?$', t)
@@ -90,6 +90,20 @@ def crop_line(pdf, test, out, before=50, after=40, mark=None):
         d.rectangle([(min(w[0] for w in v) - x0) * K - 5, (min(w[1] for w in v) - top) * K - 4, (max(w[2] for w in v) - x0) * K + 5, (max(w[3] for w in v) - top) * K + 4], outline=(214, 40, 40), width=4)
     if c.width > 1300: c = c.resize((1300, int(c.height * 1300 / c.width)))
     c.save(out, quality=80); return out
+
+_SF = N.spec_find
+def spec_find_ext(P, lot_name, pdf=None, d=None, code=None):
+    """như N.spec_find; dòng tìm được quá ngắn (chỉ dòng tiêu đề "Phần lô 14: …") ⇒ nối thêm các dòng ngay bên dưới tới phần kế tiếp (≤ 260 pt)"""
+    r = _SF(P, lot_name, pdf, d, code)
+    if not r or len(nk(r[3])) >= 90: return r
+    p, y0, y1, txt = r
+    allw = P[p - 1]; xs = min(w[0] for w in allw) if allw else 0
+    add, ny = [], y1
+    for w in sorted([w for w in allw if w[1] >= y1 - 0.5], key=lambda w: (round(w[1]), w[0])):
+        if w[1] > y1 + 260: break
+        if add and (re.match(r'^PP\d{8,12}$', w[4]) or (w[0] < xs + 25 and re.match(r'^\d{1,3}$', w[4]) and w[1] > ny + 2)): break
+        add.append(w); ny = max(ny, w[3])
+    return (p, y0, ny + 2, txt + ' ' + ' '.join(w[4] for w in add)) if add else r
 
 def small(p):
     """ảnh trong PDF: rộng ≤ 1000 px, JPEG ~72 ⇒ file PDF gọn để gửi email"""
@@ -183,12 +197,12 @@ def conclude(lot, ents, level='', npre=N.NPP_ANY):
         return True, f'{len(lower)} nhà thầu giá thấp hơn bị loại ({rs}) ⇒ {who} đạt kỹ thuật, TRÚNG dù giá xếp hạng {pr.index(m) + 1 if m in pr else "?"}/{n}'
     w = win[0] if win else None
     cat = why_cat(m[2])
-    gap = pct(m[1], w[1]) if w and w[1] and m[1] else ''
+    gap = (f"{(1 - w[1] / m[1]) * 100:.1f}%".replace('.', ',')) if w and w[1] and m[1] else ''
     if cat == 'kỹ thuật': return False, f'{who} không đạt kỹ thuật ({m[2][:140]}) ⇒ trượt' + (f'; trúng: {short(w[0])}' if w else '')
     if cat and cat != 'giá': return False, f'{who} bị loại về {cat} ({m[2][:140]}) ⇒ trượt' + (f'; trúng: {short(w[0])}' if w else '')
     if w and w[1] and m[1] and w[1] < m[1]:
-        opn = 'Thông số kỹ thuật mở (mô tả chung), ' if level.startswith('Chung') else 'Thông số kỹ thuật nhiều hãng đáp ứng, ' if not level.startswith('Chi tiết') else ''
-        return False, f'{opn}{n} nhà thầu tham dự, {short(w[0])} giá thấp hơn {gap.lstrip("+")} ⇒ {who} trượt về giá'
+        opn = 'Thông số kỹ thuật mở (mô tả chung), ' if level.startswith('Chung') else 'Thông số kỹ thuật có vài chỉ tiêu cụ thể, nhiều hãng đáp ứng, ' if level.startswith('Trung bình') else ''
+        return False, f'{opn}{n} nhà thầu tham dự, {short(w[0])} giá thấp hơn {who} {gap} ⇒ {who} trượt về giá'
     return False, f'{who} không trúng' + (f' — {m[2][:140]}' if m[2] else '') + (f'; trúng: {short(w[0])}' if w else '')
 
 def chance_bb(l):
@@ -300,6 +314,11 @@ def one(x, A, DOCS):
         k = N.post({'action': 'botNpp', 'op': 'kq', 'no': no}, tries=2)
         if k.get('ok') and k.get('hasKq') and k.get('lots'): S['kq'] = k
     except Exception as e: log(f'  {no}: kết quả lỗi {e}')
+    if os.environ.get('NPPB_QUEUE', '1') == '1' and not S['R']:    # thiếu biên bản / HSMT ⇒ đặt bot tải (máy chủ: ≤ 1 lần / 6 giờ / gói, bỏ phần cần Agent)
+        try:
+            q = N.post({'action': 'botRoute', 'op': 'pkg', 'no': no, 'dry': '1'}, tries=1, timeout=200)
+            if q.get('queued'): S['note'].append('Đã đặt tải phần hồ sơ còn thiếu: ' + ', '.join(str(v) for v in q.get('missing') or []))
+        except Exception as e: log(f'  {no}: đặt tải lỗi {e}')
     if S['kq']:
         ents = [e for v in S['kq']['lots'].values() for e in v]
         S['kqimg'] = kq_img(x, files, ents)
@@ -328,6 +347,8 @@ table.ix th{background:#E7E6E6;font-size:11px;text-transform:uppercase}
 table.st{border-collapse:collapse;width:100%;table-layout:fixed}table.st>tbody>tr>td{border:1px solid #BCD4E6;padding:6px 8px;vertical-align:top}
 table.st tr{break-inside:avoid}td.sl{width:120px;background:#F4F8FB;font-weight:bold;color:#2C4A5E}td.sl .m{font-weight:normal}
 td.si{width:56%}td.si img{display:block;max-width:100%;max-height:330px;border:1px solid #D5DDE5;margin:0 0 4px}td.si .cap{font-size:10.5px;color:#6B7785;margin:0 0 6px}
+table.kq{border-collapse:collapse;width:100%;margin:0 0 8px;font-size:11px}table.kq td,table.kq th{border:1px solid #D5DDE5;padding:2px 5px;vertical-align:top;text-align:left}
+table.kq th{background:#EEF3F8;color:#2C4A5E}table.kq tr.me td{background:#FFF4D6;border-top:2px solid #D62828;border-bottom:2px solid #D62828}
 td.sx p{margin:0 0 4px}td.sx ul{margin:2px 0 4px;padding-left:16px}td.na{color:#8A949E;font-style:italic}
 .ev{margin:6px 0 0;border:1px solid #BCD4E6;border-left:4px solid #2C4A5E;padding:6px 10px;background:#F7FAFD}.ev b{color:#2C4A5E}
 .lg{font-size:11px;color:#44515C;margin:2px 0 8px}.lg i{display:inline-block;width:18px;height:10px;margin:0 3px -1px 8px;border-radius:50%;border:2px solid #D62828}.lg i.o{border-radius:0;border-color:#E67800}.lg i.r{border-radius:0;border-color:#D62828}"""
@@ -357,7 +378,7 @@ def block(S):
     head = (f'<div class="ph"><div><div class="pt">{H(inv)}{" · " + H(x["city"]) if x["city"] else ""}</div><div class="pm">{H(name[:220])}</div>'
             f'<div class="m">TBMT {H(x["no"]) if x["no"].startswith("IB") else "—"} · NPP / đại lý MMH: <b>{H(npps)}</b>'
             + (f' · giá gói {N.ty(price)}' if price else '') + (f' · đóng thầu {d2(close)}' if close else '')
-            + (f' · <a href="{H(I["url"])}">trang gói muasamcong</a>' if I.get('url') else '') + '</div></div>' + tag(S) + '</div>')
+            + (f' · <a href="{H(I["url"])}">trang gói muasamcong</a>' if I.get('url') else '') + '</div></div>' + '\x00TAG\x00' + '</div>')
     rows = []
     # 1 Kế hoạch LCNT (có thì hiện)
     if S['kh'] or S['pl']:
@@ -384,6 +405,10 @@ def block(S):
     sub2 = (f'đăng {H(F.get("Ngày đăng tải") or "")}' if F.get('Ngày đăng tải') else '')
     rows.append(row('2. Hồ sơ mời thầu', sub2, ''.join(ims), ''.join(tx)) if (ims or tx) else row('2. Hồ sơ mời thầu', '', '', ''))
     # 3 Biên bản mở thầu
+    kqlots = {}
+    if S['kq']:
+        for lot, ents in S['kq']['lots'].items():
+            if not lot.startswith('n:') and any(re.search(N.NPP_ANY, nk(e[0])) for e in ents): kqlots[lot] = ents
     if R:
         mine = [l for l in R['rel'] if l['mine'] >= 0]
         evb = {e[0]: e for e in R['ev']}
@@ -397,37 +422,59 @@ def block(S):
             ok, s = chance_bb(l)
             tx.append(f'<p><b>{H(l["code"] or "Cả gói")}</b> · {H(l["name"][:70])}<br>{top}<br><span class="{"ok" if ok else "wn" if ok is None else "no"}">{H(s)}</span></p>')
         rows.append(row('3. Biên bản mở thầu', d2(R['opened']), ims, ''.join(tx)))
+    elif kqlots:          # chưa tải biên bản ⇒ xếp hạng giá theo danh sách nhà thầu của kết quả (muasamcong)
+        tx = ['<p class="m">Chưa tải biên bản mở thầu — xếp hạng theo giá dự thầu trong danh sách nhà thầu của kết quả.</p>']
+        for lot, ents in list(kqlots.items())[:5]:
+            pr = sorted([e for e in ents if e[1]], key=lambda e: e[1]); me = next((e for e in pr if re.search(N.NPP_ANY, nk(e[0]))), None)
+            top = '<br>'.join(('<b>' if e is me else '') + f'{i + 1}. {H(short(e[0]))} — {vnd(e[1])} đ' + ('</b>' if e is me else '') for i, e in enumerate(pr[:4]) ) if pr else ''
+            if me and me not in pr[:4]: top += f'<br><b>{pr.index(me) + 1}. {H(short(me[0]))} — {vnd(me[1])} đ</b>'
+            tx.append(f'<p><b>{H("Cả gói" if lot == "*" else lot.upper())}</b> · {len(ents)} nhà thầu<br>{top}</p>')
+        rows.append(row('3. Biên bản mở thầu', H(d2(close)) if close else '', '', ''.join(tx)))
     else:
         note = ('Đã qua giờ đóng thầu, chưa có biên bản' if close and close <= TODAY else (f'Đóng thầu {d2(close)}' if close else ''))
         rows.append(row('3. Biên bản mở thầu', H(note), '', ''))
     # 4 Kết quả
-    if S['kq']:
-        k = S['kq']; tx = []; res = []
+    S['win'] = None
+    if kqlots:
+        k = S['kq']; tx = []; res = []; tabs = []
         lv = {l['code'].upper(): l.get('level', '') for l in (R['rel'] if R else [])}
-        for lot, ents in k['lots'].items():
-            if lot.startswith('n:'): continue
-            ok, s = conclude(lot, ents, lv.get(lot.upper(), ''))
+        if not lv and S.get('ky') and S['ky']['lots']: lv = {'*': S['ky']['lots'][0].get('level', '')}
+        for lot, ents in kqlots.items():
+            ok, s = conclude(lot, ents, lv.get(lot.upper(), lv.get('*', '')))
             if ok is None: continue
             res.append(ok)
             w = [e for e in ents if e[3]]
-            tx.append(f'<p><b>{H("Cả gói" if lot == "*" else lot.upper())}</b> · trúng: {H("; ".join(short(e[0]) + " — " + vnd(e[1]) + " đ" for e in w) or "Không rõ")}<br>'
+            lab = 'Cả gói' if lot == '*' else lot.upper()
+            tx.append(f'<p><b>{H(lab)}</b> · trúng: {H("; ".join(short(e[0]) + " — " + vnd(e[1]) + " đ" for e in w) or "Không rõ")}<br>'
                       f'<span class="{"ok" if ok else "no"}">Kết luận: {H(s)}</span></p>')
-        if not res:
-            tx.append('<p>Kết quả không có tên NPP / đại lý MMH ở phần nào.</p>')
+            if len(tabs) < 4: tabs.append(kq_table(lab, ents))
         S['win'] = (True if any(res) else False) if res else None
-        rows.append(row('4. Kết quả LCNT', H(k.get('kqDate') or ''), img(S.get('kqimg'), 'Kết quả lựa chọn nhà thầu · khung đỏ = nhà thầu trúng / NPP') if S.get('kqimg') else '', ''.join(tx)))
+        ims = img(S.get('kqimg'), 'Kết quả lựa chọn nhà thầu · khung đỏ = nhà thầu trúng / NPP') if S.get('kqimg') else ''
+        ims += ''.join(tabs)
+        rows.append(row('4. Kết quả LCNT', H(k.get('kqDate') or ''), ims, ''.join(tx)))
     elif x['res'] and 'P' not in x['res']:
         tx = []
         for r in x['rows']:
             tx.append(f'<p><b>{H(r["code"])}</b> · {H(r["npp"])}: <span class="{"ok" if r["res"] == "Win" else "no"}">{"TRÚNG" if r["res"] == "Win" else "Không trúng"}</span>'
                       + (f' — {H(r["note"][:140])}' if r.get('note') else '') + '</p>')
+        for r in x['nrows']:
+            tx.append(f'<p><b>{H(r.get("lot") or "")}</b> · {H(r.get("npp") or "")}: <span class="{"ok" if r.get("res") == "W" else "no"}">{"TRÚNG" if r.get("res") == "W" else "Không trúng"}</span>'
+                      + (f' — trúng: {H(short(r.get("winner")))}' if r.get('winner') and r.get('res') != 'W' else '') + (f' — {H(str(r.get("why"))[:140])}' if r.get('why') else '') + '</p>')
         S['win'] = 'W' in x['res']
         rows.append(row('4. Kết quả LCNT', 'theo file thầu NPP', '', ''.join(tx) + '<p class="m">Chưa tải kết quả trên muasamcong — kết luận chi tiết cập nhật sau.</p>'))
     else:
         rows.append(row('4. Kết quả LCNT', '', '', ''))
     # đánh giá ngắn
     ev = assess(S)
+    head = head.replace('\x00TAG\x00', tag(S))
     return f'<div class="pk" id="p{H(x["no"])}">{head}<table class="st"><tbody>{"".join(rows)}</tbody></table><div class="ev"><b>Đánh giá:</b> {ev}</div></div>'
+
+def kq_table(lab, ents):
+    """bảng nhà thầu của 1 phần theo kết quả muasamcong (khi không có ảnh quyết định) — dòng NPP viền đỏ"""
+    pr = sorted(ents, key=lambda e: (0 if e[3] else 1, e[1] or 9e18))[:7]
+    trs = ''.join(f'<tr{" class=me" if re.search(N.NPP_ANY, nk(e[0])) else ""}><td>{H(short(e[0]))}</td><td style="text-align:right">{vnd(e[1]) if e[1] else "—"}</td>'
+                  f'<td>{"<b class=ok>Trúng</b>" if e[3] else "Không trúng"}</td><td class="m">{H((e[2] or "")[:110])}</td></tr>' for e in pr)
+    return (f'<p class="cap"><b>{H(lab)}</b> · danh sách nhà thầu (kết quả muasamcong)</p><table class="kq"><tr><th>Nhà thầu</th><th>Giá dự thầu (đ)</th><th>Kết quả</th><th>Lý do</th></tr>{trs}</table>')
 
 def ky_txt(l, R):
     t = [f'<p><b>{H(l.get("code") or "")}{" · " if l.get("code") else ""}{H((l.get("name") or "")[:80])}</b>'
@@ -503,6 +550,7 @@ def board(line='surg', out_dir=None):
     items = sorted(P.values(), key=lambda x: x['date'] or datetime.date(1900, 1, 1), reverse=True)
     if MAXP: items = items[:MAXP]
     _cb = N.crop_band; N.crop_band = crop_marked          # khoanh yêu cầu kỹ thuật trong ảnh HSMT của build_mo
+    N.spec_find = spec_find_ext
     SS = []
     try:
         with CF.ThreadPoolExecutor(PAR) as ex:
@@ -513,7 +561,7 @@ def board(line='surg', out_dir=None):
                 except Exception as e: log(f'  {x["no"]}: lỗi {e}'); S = {'x': x, 'I': {}, 'files': [], 'R': None, 'ky': None, 'kq': None, 'kh': None, 'pl': '', 'note': ['Lỗi đọc hồ sơ'], 'F': {}, 'agent': []}
                 S['stage'] = stage_of(S); SS.append(S)
                 log(f'  {x["no"]} · {x["hospital"][:40]} · {S["stage"]}')
-    finally: N.crop_band = _cb
+    finally: N.crop_band = _cb; N.spec_find = _SF
     O = {k: i for i, (k, _) in enumerate(STG)}
     SS.sort(key=lambda S: (O[S['stage']], -((S['x']['date'] or datetime.date(1900, 1, 1)).toordinal())))
     blocks = ''.join(block(S) for S in SS)      # block() điền S['win'] trước khi in mục lục

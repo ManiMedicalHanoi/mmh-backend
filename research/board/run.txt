@@ -1,2 +1,2 @@
 NPPB_LINE=all
-NPPB_MAX=14
+# lượt 2: đủ gói, đặt tải hồ sơ thiếu
