@@ -364,7 +364,7 @@ def email_body(parts, rows, tot, hl):
     secs = ['Chỉ số chính theo NPP'] + (['Mã bán chạy nhất (đang cung cấp)'] if bh else []) + (['Các điểm cần chú ý'] if hl else [])
     rr = [K_.p('Dear Viet Ha, Khang,'),
           K_.p(f'Hệ thống Theo dõi thầu gửi tổng hợp thầu của NPP Hùng Vĩ, iCare tuần <b>{d2(WSTART)} – {d2(WEND)}</b>: doanh số MMH ước tính FY{FYC} <b>{usd(tot["fy"])}</b>. Nội dung gồm:'),
-          K_.ul([H(x) for x in secs]), K_.p('Chi tiết từng NPP (hợp đồng còn hiệu lực, hết hạn, chờ kết quả, kết quả mới) trong file PDF đính kèm.'),
+          K_.ul([H(x) for x in secs]), K_.p('Chi tiết từng NPP (hợp đồng còn hiệu lực, hết hạn, chờ kết quả, kết quả mới) trong file PDF đính kèm; file "Đánh giá gói thầu" có từng gói NPP dự: hồ sơ mời thầu, biên bản mở thầu, kết quả và kết luận.'),
           K_.h(1, 'Chỉ số chính theo NPP'), K_.raw(K_.from_html(tbl(['Chỉ số', 'Hùng Vĩ', 'iCare', 'Tổng'], rows)))]
     k = 1
     if bh: k += 1; rr += [K_.h(k, 'Mã bán chạy nhất (đang cung cấp, 2 NPP)'), K_.raw(K_.from_html(bh.replace('<p><b></b></p>', '')))]
@@ -396,6 +396,14 @@ def main():
         pdf = N.make_pdf(f'Tổng hợp gói thầu {npp} · tuần {d2(WSTART)} – {d2(WEND)}', body, os.path.join(WORK, f'Tong hop thau {safe} - tuan {WSTART.strftime("%Y%m%d")}.pdf'))
         shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))
         pdfs.append(pdf); parts.append((npp, T))
+    # 09/12/2026 (người dùng): kèm PDF ĐÁNH GIÁ GÓI THẦU — mỗi gói NPP dự 1 trang: KH · HSMT (khoanh yêu cầu kỹ thuật) · biên bản (xếp hạng giá) · kết quả + kết luận
+    if os.environ.get('NPPW_BOARD', '1') == '1':
+        try:
+            import npp_board
+            bp, _ = npp_board.board('surg', WORK)
+            if bp and os.path.getsize(bp) < 18 * 1024 * 1024: pdfs.append(bp)
+            elif bp: log('PDF đánh giá gói thầu quá lớn để đính kèm:', os.path.getsize(bp) // 1024, 'KB')
+        except Exception as e: log('Lỗi dựng PDF đánh giá gói thầu (vẫn gửi tổng hợp tuần):', e)
     K = [kpis(T) for _, T in parts]
     tot = {'fy': sum(T['fy'] for _, T in parts)}
     rows = []
