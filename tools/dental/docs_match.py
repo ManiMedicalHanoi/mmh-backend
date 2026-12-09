@@ -36,7 +36,7 @@ def score(t, u, kw, src):
 from collections import Counter
 USE = Counter()
 for bk, j in web.items():
-    for u in {(d['u'], m) for p in j['pages'] for d in (p.get('docs') or []) for m in (p.get('models') or [])}: USE[(bk, u[0])] += 1
+    for u in {(d['u'], p['url'].rstrip('/').split('/')[-1]) for p in j['pages'] for d in (p.get('docs') or [])}: USE[(bk, u[0])] += 1
 # catalogue chung của hãng trên Drive MMH (dự phòng khi dòng SP không có brochure riêng)
 CATB = {}
 for f in drive:
@@ -64,19 +64,20 @@ out = []
 for l in lines:
     bk = na(l['brand']); kw = [na(k) for k in (KW.get((bk, l['model'])) or [])] or ([na(l['model'])] if l['model'] else [])
     kw = [k for k in kw if len(k) > 1 and not re.fullmatch(r'\d+(g|ml|gr|mm)?|vivadent|espe|solventum|kit|set|refill|pack|intro|starter|syringe|tube|mau|màu', k)]
-    cand = []
+    cand = []; PG = []
     j = web.get(bk)
     if j:
         for p in j['pages']:
             if l['model'] not in (p.get('models') or []): continue
+            PG.append(p['url'])
             for d in p.get('docs') or []:
                 t, u = d.get('t') or '', d['u']
-                if GENERIC.search(u) or GENERIC.search(t): continue
+                if (GENERIC.search(u) or GENERIC.search(t)) and 'details=' not in u: continue
                 if USE[(bk, u)] >= 3 and not (kw and all(k in na(t + u) for k in kw[:2])): continue
                 k = kind(t + ' ' + u, d.get('k'))
                 if not k: continue
                 if not (kw and kw[0] in na(t + u)):   # link không mang tên SP ⇒ chỉ nhận nếu trang chỉ có 1 dòng SP và là PDF
-                    if len(p.get('models') or []) > 1 or not u.lower().split('?')[0].endswith('.pdf'): continue
+                    if (len(p.get('models') or []) > 1 or not u.lower().split('?')[0].endswith('.pdf')) and 'details=' not in u: continue
                 cand.append((k, t or os.path.basename(u), u, 'Web hãng', p['url']))
     for h in W2.get((bk, l['model']), []):
         if not (kw and kw[0] in na(h['t'] + h['u'])) and h.get('via') == 'page' and not (kw and kw[0] in na(h.get('ptitle', ''))): continue
@@ -89,7 +90,7 @@ for l in lines:
     for m in manual.get(f"{l['brand']}|{l['model']}", []): cand.append((m['k'], m['t'], m['u'], m.get('src', 'Web hãng'), m.get('page', '')))
     if not any(c[0] == 'Brochure / catalogue' for c in cand) and bk in CATB:
         f = CATB[bk]; cand.append(('Brochure / catalogue', 'Catalogue chung của hãng: ' + f['title'], f['url'], 'Drive MMH', ''))
-    row = {k: v for k, v in l.items()}; row['docs'] = {}; row['page'] = next((c[4] for c in cand if c[4]), '')
+    row = {k: v for k, v in l.items()}; row['docs'] = {}; row['page'] = next((c[4] for c in cand if c[4]), '') or (sorted(PG, key=lambda u: (not re.search(r'/en[_-](us|li|eme)|/en/', u), len(u)))[0] if PG else '')
     for k in KINDS:
         cs = sorted([c for c in cand if c[0] == k], key=lambda c: -score(c[1], c[2], kw, c[3]))
         seen = []; [seen.append(c) for c in cs if c[2] not in [x[2] for x in seen]]
