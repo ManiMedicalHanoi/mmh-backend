@@ -64,6 +64,7 @@ function rkvRoute0_(p) {
   if (a === 'kbiMiss') return kdkApi_(p);                         /* 02/12/2026: trễ hạn Report Hub ⇒ trừ điểm KBI (KpiDeadlineKbi.gs) */
   if (a === 'thevTab') return kttApi_(p);                        /* 02/12/2026: tab KPI của file sự kiện Thái (KpiThaiEventsTab.gs) */
   if (a === 'mirFix') return kscMirFix_(p);                      /* 08/12/2026: Target MIR C17-01 / C17-02 + định dạng % (KpiMirFix.gs) */
+  if (a === 'mirDiag') return kscMirDiag_(p);                    /* 10/12/2026: chẩn đoán MIR, chỉ đọc (KpiMirFix.gs) */
   if (a === 'capDiag') return kscCapDiag_(p);                    /* 19/11/2026: chẩn đoán giới hạn 130% (chỉ đọc, KpiCapDiag.gs) */
   if (a === 'trDiag') return kscTrainDiag_(p);                   /* 09/11/2026: chẩn đoán KPI đào tạo (chỉ đọc, KpiTrainDiag.gs) */
   if (a === 'rpLog') return rplApi_(p);                           /* ⭐ 23/10/2026: thống kê gửi báo cáo (MMH_ReportLog.gs) */
@@ -92,7 +93,7 @@ function rkvNum_(v) {
   if (v === '' || v === null || v === undefined) return null;
   var n = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, ''));
   if (isNaN(n)) return null;
-  return Math.round(n * 10000) / 10000;
+  return n === 0 ? 0 : Number(n.toPrecision(10));   // 10/12/2026: giữ số thật (trước làm tròn 4 chữ số ⇒ MIR 0,0297% thành 0,03%); app tự làm tròn khi hiển thị
 }
 function rkvKey_(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
