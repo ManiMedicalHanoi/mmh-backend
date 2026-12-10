@@ -1017,6 +1017,8 @@ function kscMkt_(ctx, why) {
   var tabMsg = '';                                                   // 13/10/2026 — tab "KPI MKT Online" trong file Digital Marketing & Design (KpiGroupSheets.gs)
   try { var tb = kscMktSheet_(mss, ctx, X, why === 'manual'); tabMsg = ' · tab "' + tb.tab + '" ' + (tb.changed ? 'đã cập nhật' : 'không đổi'); }
   catch (eTab) { tabMsg = ' · ⚠ chưa ghi được tab KPI MKT Online: ' + (eTab && eTab.message || eTab); }
+  try { var mt = kscMirTab_(mss, ctx); if (mt.changed) tabMsg += ' · tab "KPI MIR report" đã dựng lại theo FY (' + mt.rows + ' dòng)'; else if (mt.msg) tabMsg += ' · KPI MIR report: ' + mt.msg; }   // 10/12/2026 (KpiMirFix.gs)
+  catch (eMir) { tabMsg += ' · ⚠ chưa ghi được tab KPI MIR report: ' + (eMir && eMir.message || eMir); }
   var show = function (c, m, pct) { var v = data[c] && data[c][m]; return v == null ? '(trống)' : pct ? (Math.round(v * 10000) / 100) + '%' : Math.round(v * 100) / 100; };
   var txt = months.slice(-2).map(function (m) {
     return m + ': MIR Event ' + show(K.mirEvent, m, 1) + ', MIR Product ' + show(K.mirProduct, m, 1) + ', đăng đúng hạn ' + show(K.postOnTime, m, 1) +
