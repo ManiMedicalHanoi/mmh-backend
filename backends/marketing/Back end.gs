@@ -151,6 +151,7 @@ function runWrite(action, p, fn){
     var _g = tripGuard(action, p); if(_g) return _g;                                        /* ⭐ v11 */
     out = fn();
     try{ if(typeof wktAfter_==='function') wktAfter_(action, p, out); }catch(_wt){ if(out) out.tmErr = String(_wt && _wt.message || _wt); }   /* ⭐ 07/12/2026: giờ làm */
+    try{ if(typeof wcoAfter_==='function') wcoAfter_(action, p, out); }catch(_wc){ if(out) out.coErr = String(_wc && _wc.message || _wc); }   /* ⭐ 10/12/2026: việc chung nhiều người (MMH_WkCo.gs) */
     SpreadsheetApp.flush();
   } finally { try{ lock.releaseLock(); }catch(e){} }
   if(out && out.ok){ touchVersion(); out.v = dataVersion().v; }
@@ -251,6 +252,7 @@ function dispatch(action, user, p){
       case 'soSet':         out = (typeof soSet_==='function') ? soSet_(user, p) : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;
       case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
+      case 'wcoDiag':       out = (typeof wcoDiag_==='function') ? wcoDiag_(p) : { ok:false, error:'Thiếu MMH_WkCo.gs' }; break;   /* ⭐ 10/12/2026: việc chung */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
       case 'updateResult':  out = updateResultOnly(user, p); break;
@@ -978,7 +980,7 @@ function readWeeklyRaw(){
   /* ⭐ v10.2: hàm ĐỌC tuyệt đối không ghi sheet (bản 10.0 tự vá ở đây ⇒ mỗi lần mở web
      phải vá hàng loạt dòng ⇒ quá 30 giây). Dòng thiếu số No chỉ được vá khi THÊM MỚI,
      hoặc chạy tay hàm healMissingNo trong Apps Script. */
-  try{ if(typeof wktAttach_==='function') wktAttach_(sh, keys); }catch(_wt){}   /* ⭐ 07/12/2026: giờ làm (MMH_WkTime.gs) */
+  try{ if(typeof wktAttach_==='function') wktAttach_(sh, keys); }catch(_wt){}  try{ if(typeof wcoAttach_==='function') wcoAttach_(sh, keys); }catch(_wc){}   /* ⭐ 07/12/2026: giờ làm (MMH_WkTime.gs) */
   return keys;
 }
 /* ⭐ v10.2: đọc qua BỘ NHỚ ĐỆM — dữ liệu chỉ đọc lại từ sheet khi "vân tay" thay đổi
@@ -1051,7 +1053,7 @@ function readRowObj(sh, row){
   var r = sh.getRange(row, 2, 1, _vw).getValues()[0];
   var o = rowToObj(r, row, normNo(r[0]), _vk, _vm);
   if(o.no.indexOf('.')>0){ o.parentNo=o.no.split('.')[0]; o.name=o.subTask; } else { o.subs=[]; }
-  try{ if(typeof wktAttach_==='function') wktAttach_(sh, [o]); }catch(_wt){}   /* ⭐ 07/12/2026 */
+  try{ if(typeof wktAttach_==='function') wktAttach_(sh, [o]); }catch(_wt){}  try{ if(typeof wcoAttach_==='function') wcoAttach_(sh, [o]); }catch(_wc){}   /* ⭐ 07/12/2026 */
   return o;
 }
 
@@ -1216,7 +1218,8 @@ function updateWeeklyRow(user, p){
   var pic = String(sh.getRange(row, 8).getValue()||'');
   if(_vsLocked(sh, row)) return { ok:false, error:_vsMsg() };   /* ⭐ v9 */
   var _evKey = (typeof evsIsEventKeyRow==='function') && evsIsEventKeyRow(sh, row);   /* ⭐ 13/10/2026: key sự kiện — giữ tên / loại */
-  if(!canEditPic(user, pic) && !(_evKey && canAssignUser(user))) return { ok:false, error:'Bạn chỉ được sửa task của mình ('+pic+' không phải bạn).' };
+  var _coOnly = false;   /* ⭐ 10/12/2026: người cùng tham gia việc chung (MMH_WkCo.gs) */
+  if(!canEditPic(user, pic) && !(_evKey && canAssignUser(user))){ if(typeof wcoIs_==='function' && wcoIs_(sh, row, user)) _coOnly = true; else return { ok:false, error:'Bạn chỉ được sửa task của mình ('+pic+' không phải bạn).' }; }
   var _prevSt = String(sh.getRange(row,14).getValue()||'');   /* ⭐ v12.4: trạng thái TRƯỚC khi sửa */
   var u = p.updates;
   if(typeof u === 'string'){ try{ u = JSON.parse(u); }catch(e){ u = null; } }
@@ -1225,6 +1228,7 @@ function updateWeeklyRow(user, p){
     start:p.start, revised:p.revised, planned:p.planned, result:p.result,
     keyTask:p.keyTask, type:p.type
   };
+  if(_coOnly) u = wcoLimit_(p, u);   /* chỉ trạng thái / % / kết quả */
   var COL = { result:9, start:10, planned:11, revised:12, status:14, progress:15,
               pic:8, keyTask:6, subTask:7, type:5, name:7 };
   if(_evKey){ delete u.keyTask; delete u.type; delete u.name; delete u.subTask; }
@@ -1257,7 +1261,7 @@ function updateResultOnly(user, p){
   if(!row) return { ok:false, stale:true, error:'Không tìm thấy task '+(p.no||'')+STALE_MSG };
   var pic = String(sh.getRange(row, 8).getValue()||'');
   if(_vsLocked(sh, row)) return { ok:false, error:_vsMsg() };   /* ⭐ v9 */
-  if(!canEditPic(user, pic)) return { ok:false, error:'Bạn chỉ được sửa task của mình.' };
+  if(!canEditPic(user, pic) && !(typeof wcoIs_==='function' && wcoIs_(sh, row, user))) return { ok:false, error:'Bạn chỉ được sửa task của mình.' };
   sh.getRange(row, 9).setValue(String(p.result==null?'':p.result));
   var nm=String(sh.getRange(row,7).getValue()||sh.getRange(row,6).getValue()||'');
   logActivity(user.pic,'update','cập nhật kết quả "'+nm+'"','',String(sh.getRange(row,2).getValue()||''));
@@ -1312,7 +1316,7 @@ function updateProgressQuick(user, p){
   if(!row) return { ok:false, stale:true, error:'Không tìm thấy task '+(p.no||'')+STALE_MSG };
   var pic=String(sh.getRange(row,8).getValue()||'');
   if(_vsLocked(sh, row)) return { ok:false, error:_vsMsg() };   /* ⭐ v9 */
-  if(!canEditPic(user,pic)) return { ok:false, error:'Bạn chỉ sửa task của mình.' };
+  if(!canEditPic(user,pic) && !(typeof wcoIs_==='function' && wcoIs_(sh, row, user))) return { ok:false, error:'Bạn chỉ sửa task của mình.' };
   var newPct=pct100(p.progress);
   sh.getRange(row,15).setValue(pctToCell(p.progress));
   var curStatus=String(sh.getRange(row,14).getValue()||'');
@@ -1334,7 +1338,7 @@ function updateStatusQuick(user, p){
   if(!row) return { ok:false, stale:true, error:'Không tìm thấy task '+(p.no||'')+STALE_MSG };
   var pic=String(sh.getRange(row,8).getValue()||'');
   if(_vsLocked(sh, row)) return { ok:false, error:_vsMsg() };   /* ⭐ v9 */
-  if(!canEditPic(user,pic)) return { ok:false, error:'Bạn chỉ sửa task của mình.' };
+  if(!canEditPic(user,pic) && !(typeof wcoIs_==='function' && wcoIs_(sh, row, user))) return { ok:false, error:'Bạn chỉ sửa task của mình.' };
   var st=String(p.status||'').trim();
   var _prevSt=String(sh.getRange(row,14).getValue()||'');
   sh.getRange(row,14).setValue(st);
