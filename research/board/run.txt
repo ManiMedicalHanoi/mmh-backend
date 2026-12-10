@@ -1,2 +1,4 @@
 NPPB_LINE=all
-# lượt 4: nhãn hình thức + đặt tải
+NPPB_DIAG=1
+NPPB_OLDQ=12
+# kiểm tra 10/12: gói cũ 2025 + gói FY đã tải đủ chưa
