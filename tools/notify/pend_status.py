@@ -176,18 +176,37 @@ def enrich(pends):
             x['top'] = top
         else:
             nm = ', '.join(n for n in (x.get('npp') or []) if n) or 'NPP của MMH'
-            # 03/12/2026 (người dùng: "check lại dữ liệu biên bản các gói đang dự"): NPP dự trong LIÊN DANH ⇒ biên bản chỉ ghi tên liên danh, không có tên NPP
+            # 03/12/2026: NPP dự trong LIÊN DANH ⇒ biên bản chỉ ghi tên liên danh, không có tên NPP.
+            # 10/12/2026 (người dùng): phần chứa hàng MMH (tên phần HOẶC dòng HSMT, vd. dao nằm trong phần "Thủy tinh thể") vẫn đánh giá theo các nhà thầu dự;
+            # liên danh có NPP chỉ nhận khi có bằng chứng (ghi chú / giá khớp file thầu NPP), không thì "Chưa xác định được liên danh có <NPP> tham dự"
+            J = []
+            if not seen_npp:
+                try:
+                    J = NR.jv_eval(lots, x.get('items') or [], '', rx, NR.jv_docs([no]).get(no, []),
+                                   NR.LINE.get(nm) or (NR.LINE_DENT if nm in ('Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái') else None), nm)
+                except Exception as e: print('  không đánh giá được liên danh', no, e)
             lj = []
-            for l in lots:
-                lt = NR.lot_type(l['name'])
-                if not (lt in MMH_LT or re.search(r'vật tư y tế|vat tu y te', l['name'], re.I)): continue
-                bids = [b for b in l['bids'] if b.get('name')]
-                for k, b in enumerate(bids):
-                    if re.match(r'\s*liên\s*danh', b['name'], re.I):
-                        lj.append({'lot': l['code'], 'name': l['name'][:60], 'who': short(b['name'])[:40], 'rank': k + 1 if b.get('price') else 0, 'n': len(bids)})
-            x['lj'] = lj[:4]
-            x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + (' · %s chỉ dự phần không phải hàng MANI' % nm if seen_npp else
-                ' · biên bản không ghi tên %s — nhiều khả năng dự trong liên danh' % nm if lj else ' · biên bản mở thầu KHÔNG có tên %s' % nm)
+            for j in J:
+                lab = (j['code'] or 'cả gói') + (' · ' + j['name'][:40] if j['name'] else '')
+                if j['k'] >= 0:
+                    b = j['bids'][j['k']]
+                    R.append({'lot': j['code'] or 'cả gói', 'name': j['name'][:60] or 'Cả gói', 'who': '%s (trong %s)' % (nm, short(b['name'])[:40]), 'rank': j['rank'], 'n': j['n'],
+                              'gap': 'xác định theo ' + j['how'], 'code': ''})
+                    continue
+                lj.append({'lot': j['code'], 'name': lab, 'hs': j['hs'][:2], 'n': j['n'], 'npp': nm, 'cands': [short(c)[:40] for c in j['cands']][:3],
+                           'bids': [(short(b['name'])[:34], b.get('price') or 0) for b in j['bids'][:4]]})
+            x['lj'] = lj[:4]; x['lots_r'] = R
+            if R:
+                x['top'] = sum(1 for r in R if r['rank'] == 1)
+                x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + ' · %s dự trong liên danh' % nm + (' · hạng %d/%d' % (R[0]['rank'], R[0]['n']) if len(R) == 1 and R[0]['rank'] else '')
+            else:
+                x['st'] = 'Đã mở thầu' + ((' ' + close.strftime('%d/%m')) if close else '') + (' · %s chỉ dự phần không phải hàng MANI' % nm if seen_npp else
+                    ' · biên bản không ghi tên %s — chưa xác định được liên danh có %s tham dự' % (nm, nm) if any(r['cands'] for r in lj) else
+                    ' · biên bản mở thầu KHÔNG có tên %s' % nm)
+
+def _ty(v):
+    if not v: return ''
+    return ('%.2f tỷ' % (v / 1e9)).replace('.', ',') if v >= 1e9 else ('%.0f tr' % (v / 1e6))
 
 
 def cell(x, K, max_lots=4):
@@ -201,8 +220,10 @@ def cell(x, K, max_lots=4):
         rk = ('hạng <b>%d/%d</b>' % (r['rank'], r['n'])) if r['rank'] else 'chưa rõ giá'
         if r['n'] == 1: rk = '<b>duy nhất</b>'
         out.append('%s · %s%s%s' % (K.esc(lab), K.esc(r['who']) + ' ' if r['who'] else '', rk, (' ' + K.mute(r['gap'])) if r['gap'] else ''))
-    for r in (x.get('lj') or []):
-        out.append('%s · %s %s' % (K.esc(r['name'][:45]), K.esc(r['who']), ('hạng <b>%d/%d</b>' % (r['rank'], r['n'])) if r['n'] > 1 and r['rank'] else '<b>duy nhất</b>' if r['n'] == 1 else ''))
+    for r in (x.get('lj') or []):   # phần có hàng MMH, biên bản không ghi tên NPP: nhà thầu + giá để đánh giá, liên danh có NPP chưa xác định được
+        bl = ' · '.join('%d. %s %s' % (i + 1, K.esc(n), K.mute(_ty(p))) for i, (n, p) in enumerate(r.get('bids') or []))
+        out.append('%s%s · %d nhà thầu: %s%s' % (K.esc(r['name'][:45]), K.mute(' (HSMT: ' + '; '.join(r['hs'])[:80] + ')') if r.get('hs') else '', r['n'], bl,
+                   ' · ' + K.color('Chưa xác định được liên danh có %s tham dự' % (r.get('npp') or 'NPP'), 'warn', bold=False) if r.get('cands') else ' · ' + K.mute('không có liên danh')))
     n = len(x.get('lots_r') or [])
     if n > max_lots: out.append(K.mute('+ %d phần khác' % (n - max_lots)))
     if x.get('lots_r'):

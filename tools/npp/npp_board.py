@@ -329,9 +329,9 @@ def one(x, A, DOCS):
     if not no.startswith('IB'): S['note'].append('File NPP không ghi số TBMT ⇒ không tra được hồ sơ muasamcong'); return S
     if not hs: S['note'].append('Chưa có gói trong danh sách tải hồ sơ của hệ thống')
     pk = {'no': no, 'npp': x['npp'] if x['npp'] in N.NPPRE else '', 'hospital': x['hospital'], 'city': x['city'], 'tender': x['tender'], 'items': x['items'],
-          'pending': True, 'dur': x.get('dur'), 'follow': True}
+          'pending': True, 'dur': x.get('dur'), 'follow': True, 'nppName': x.get('npp') or ''}
     try:
-        R, why = N.build_mo(pk, hs)
+        R, why = N.build_mo(pk, hs, docs=DOCS.get(no, []))
         if R: S['R'] = R; S['F'] = R['F']
         elif why: S['note'].append(why[0].upper() + why[1:])
     except Exception as e: log(f'  {no}: đọc biên bản lỗi {e}'); S['note'].append('Đọc biên bản mở thầu lỗi')
@@ -472,7 +472,9 @@ def block(S):
         ims = ''.join(img(evb['bb%s' % l['code']][1], f'{l["code"]} · khung đỏ = {l.get("who") or "NPP"}') for l in mine[:5] if 'bb%s' % l['code'] in evb)
         tx = []
         nb = max((len(l['bids']) for l in R['lots']), default=0)
-        tx.append(f'<p>{nb} nhà thầu tham dự · {len(mine)} phần có NPP / đại lý MMH</p>' if mine else f'<p><b>Biên bản không ghi tên NPP / đại lý MMH</b> ({nb} nhà thầu) — có thể dự trong liên danh, kiểm tra lại.</p>')
+        tx.append(f'<p>{nb} nhà thầu tham dự · {len(mine)} phần có NPP / đại lý MMH</p>' if mine else f'<p><b>Biên bản không ghi tên NPP / đại lý MMH</b> ({nb} nhà thầu).</p>')
+        for j in (R.get('jv') or [])[:4]:   # 10/12/2026: NPP dự trong liên danh — xác định được thì ghi liên danh + cách xác định, không thì "Chưa xác định được"
+            tx.append(f'<p class="{"m" if j["k"] >= 0 else "wn"}">{H(N.jv_text(j, R["nppl"]))}</p>')
         for l in mine[:5]:
             b = l['bids']; k = l['mine']
             top = '<br>'.join(('<b>' if i == k else '') + f'{i + 1}. {H(short(b[i]["name"]))} — {vnd(b[i]["price"])} đ' + ('</b>' if i == k else '') for i in sorted(set(list(range(min(3, len(b)))) + [k])))
@@ -561,7 +563,11 @@ def assess(S):
         return 'Đã có kết quả nhưng không thấy tên NPP / đại lý MMH.'
     if st == 'mo' and R:
         mine = [l for l in R['rel'] if l['mine'] >= 0]
-        if not mine: return '<span class="wn">Biên bản không ghi tên NPP / đại lý MMH</span> — kiểm tra NPP có dự trong liên danh không. Bước kết quả: cập nhật sau.'
+        if not mine:
+            ju = [j for j in (R.get('jv') or []) if j['cands']]
+            if ju: return (f'<span class="wn">Biên bản không ghi tên {H(R["nppl"])} — chưa xác định được liên danh có {H(R["nppl"])} tham dự</span> '
+                           f'({len(ju)} phần có hàng MMH có liên danh dự, xem bước 3). Bước kết quả: cập nhật sau.')
+            return '<span class="wn">Biên bản không ghi tên NPP / đại lý MMH</span> và không có liên danh nào dự phần có hàng MMH. Bước kết quả: cập nhật sau.'
         cs = [chance_bb(l) for l in mine]; hi = sum(1 for ok, _ in cs if ok); lo = sum(1 for ok, _ in cs if ok is False)
         lvl = 'CAO' if hi == len(cs) else 'THẤP' if lo == len(cs) else 'TRUNG BÌNH'
         return f'Cơ hội trúng <b>{lvl}</b> — giá thấp nhất ở {hi}/{len(cs)} phần NPP dự. Bước kết quả: chưa có, cập nhật sau.'
