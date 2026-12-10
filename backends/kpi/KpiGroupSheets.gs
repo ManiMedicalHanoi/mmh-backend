@@ -542,7 +542,7 @@ function kscMktSheet_(mss, ctx, X, force) {
   });
   var mrows = months.filter(function (m) { return m <= cur; }).map(function (m) {
     var e = X.ads['event|' + m] || { reach: 0, inbox: 0 }, p = X.ads['product|' + m] || { reach: 0, inbox: 0 };
-    return { v: [m, e.reach, e.inbox, e.reach > 0 ? e.inbox / e.reach : '', p.reach, p.inbox, p.reach > 0 ? p.inbox / p.reach : '',
+    return { v: [m, e.reach, e.inbox, (e.rs || []).length ? kscAvg_(e.rs) : '', p.reach, p.inbox, (p.rs || []).length ? kscAvg_(p.rs) : '',
       X.plan[m] || 0, X.onTime[m] || 0, X.plan[m] > 0 ? X.onTime[m] / X.plan[m] : '', X.links[m] || 0,
       X.hasOrder ? X.req[m] || 0 : '', X.hasOrder ? X.ok[m] || 0 : '', X.hasOrder && X.req[m] > 0 ? X.ok[m] / X.req[m] : '', X.hasOrder ? X.pts[m] || 0 : ''],
       nf: { 1: '#,##0', 2: '#,##0', 3: '0.00%', 4: '#,##0', 5: '#,##0', 6: '0.00%', 7: '#,##0', 8: '#,##0', 9: '0.0%', 10: '#,##0', 11: '#,##0', 12: '#,##0', 13: '0.0%', 14: '#,##0.##' } };
