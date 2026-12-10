@@ -248,8 +248,8 @@ var KSC_TURNOVER = [
 ];
 
 /* MKT online & Design (file 3. Vietnam - Digital Marketing & Design FY68) · cách tính theo team Marketing:
-   C17-01 MIR Event   = Σ Kết quả (Inbox) ÷ Σ Tiếp cận của ADS REPORT, Type = Event, theo Month
-   C17-02 MIR Product = như trên, Type = Product
+   C17-01 MIR Event   = TRUNG BÌNH MIR từng dòng quảng cáo (Kết quả Inbox ÷ Tiếp cận) của ADS REPORT, Type = Event, theo Month
+   C17-02 MIR Product = như trên, Type = Product   (10/12/2026 người dùng: tính trung bình theo bài, không lấy tổng ÷ tổng)
    C17-03 Bài đăng đúng tiến độ = bài có Link report VÀ ngày điền link ≤ On-air dự kiến (deadline)
                                   ÷ bài kế hoạch trong tháng (EVENT REPORT + PRODUCT REPORT, bỏ Status Cancel)
    C17-04 Online content (Facebook, Zalo OA) = số link trong các cột Link report (EVENT + PRODUCT REPORT) theo Month, 1 ô 2 link tính 2
@@ -268,8 +268,8 @@ var KSC_MKT = {
   ADS       : 'ADS REPORT',
   CODES     : { mirEvent: 'C17-01', mirProduct: 'C17-02', postOnTime: 'C17-03', content: 'C17-04', designOnTime: 'C17-05', score: 'C17-06' },
   RULES     : {
-    'C17-01': 'MIR Event = Σ Kết quả (Inbox) ÷ Σ Tiếp cận của ADS REPORT, Type = Event, theo Month (không có quảng cáo trong tháng thì để trống).',
-    'C17-02': 'MIR Product = Σ Kết quả (Inbox) ÷ Σ Tiếp cận của ADS REPORT, Type = Product, theo Month.',
+    'C17-01': 'MIR Event = trung bình MIR của từng bài quảng cáo (Kết quả Inbox ÷ Tiếp cận mỗi dòng) ở ADS REPORT, Type = Event, theo Month (dòng chưa có Tiếp cận bỏ qua; không có quảng cáo trong tháng thì để trống).',
+    'C17-02': 'MIR Product = trung bình MIR của từng bài quảng cáo (Kết quả Inbox ÷ Tiếp cận mỗi dòng) ở ADS REPORT, Type = Product, theo Month.',
     'C17-03': 'Bài đăng đúng tiến độ = bài có Link report và ngày điền link ≤ On-air dự kiến ÷ bài kế hoạch trong tháng (EVENT REPORT + PRODUCT REPORT, bỏ Status Cancel). Ngày điền link lấy ở cột "Ngày điền link (auto)".',
     'C17-04': 'Online content (Facebook, Zalo OA) = số link (http…) trong các cột Link report của EVENT REPORT + PRODUCT REPORT, theo Month (1 ô có 2 link tính 2).',
     'C17-05': 'Thiết kế đúng tiến độ = số yêu cầu có Check deadline report = On time ÷ số yêu cầu trong tháng (ORDER REPORT, theo Tháng hoàn thành, bỏ Status Cancel).',
@@ -1006,13 +1006,15 @@ function kscMkt_(ctx, why) {
     out.codeUrls[K.designOnTime] = uO; out.codeUrls[K.score] = uO;
   } catch (eu) {}
   months.forEach(function (m) {
-    ['event', 'product'].forEach(function (t) { var a = X.ads[t + '|' + m]; if (a && a.reach > 0) data[t === 'event' ? K.mirEvent : K.mirProduct][m] = a.inbox / a.reach; });
+    ['event', 'product'].forEach(function (t) { var a = X.ads[t + '|' + m]; if (a && a.rs && a.rs.length) data[t === 'event' ? K.mirEvent : K.mirProduct][m] = kscAvg_(a.rs); });   // 10/12/2026: trung bình MIR từng bài
     data[K.content][m] = X.links[m];
     if (X.plan[m] > 0) data[K.postOnTime][m] = X.onTime[m] / X.plan[m];
     if (X.hasOrder) { data[K.score][m] = X.pts[m]; if (X.req[m] > 0) data[K.designOnTime][m] = X.ok[m] / X.req[m]; }
   });
   Object.keys(data).forEach(function (c) { if (ctx.L.rows[c] == null) delete data[c]; });
-  var st = kscWrite_(ctx, 'mkt', data, { why: why });
+  var mirP = PropertiesService.getScriptProperties(), mirRe = mirP.getProperty('KSC_MIR_AVG') === '1' ? null : /^C17-0[12]$/;   // 1 lần: ghi lại MIR các tháng đã chốt theo cách tính mới
+  var st = kscWrite_(ctx, 'mkt', data, { why: why, forceRe: mirRe });
+  if (mirRe && st && !st.err) try { mirP.setProperty('KSC_MIR_AVG', '1'); } catch (eMp) {}
   if (X.miss.length) out.status = 'error';
   var tabMsg = '';                                                   // 13/10/2026 — tab "KPI MKT Online" trong file Digital Marketing & Design (KpiGroupSheets.gs)
   try { var tb = kscMktSheet_(mss, ctx, X, why === 'manual'); tabMsg = ' · tab "' + tb.tab + '" ' + (tb.changed ? 'đã cập nhật' : 'không đổi'); }
@@ -1039,8 +1041,10 @@ function kscMktCollect_(mss, months) {
     var cMo = ads.col(/^month$/), cTy = ads.col(/^type$/), cRe = ads.col(/^tiep can/), cIn = ads.col(/^ket qua/);
     ads.rows.forEach(function (r) {
       var m = kscYm_(kscIsDate_(r[cMo]) ? r[cMo] : null, r[cMo]), t = kscNorm_(r[cTy]); if (!inM(m) || (t !== 'event' && t !== 'product')) return;   // 10/12/2026: ô Month dạng ngày cũng đọc được
-      var k = t + '|' + m; X.ads[k] = X.ads[k] || { reach: 0, inbox: 0, n: 0 };
-      X.ads[k].reach += kscCount_(r[cRe]); X.ads[k].inbox += kscCount_(r[cIn]); X.ads[k].n++;
+      var k = t + '|' + m; X.ads[k] = X.ads[k] || { reach: 0, inbox: 0, n: 0, rs: [] };
+      var re1 = kscCount_(r[cRe]), ib1 = kscCount_(r[cIn]);
+      X.ads[k].reach += re1; X.ads[k].inbox += ib1; X.ads[k].n++;
+      if (re1 > 0) X.ads[k].rs.push(ib1 / re1);   // MIR từng bài (dòng)
     });
   }
   KSC_MKT.POSTS.forEach(function (p) {
@@ -2142,9 +2146,9 @@ function kscExplain_(ctx, X, R, E) {
     var setSh = function (n) { X.sheet = n; try { X.url = kscUrl_(MX.ss, MX.ss.getSheetByName(n)); } catch (e) {} };
     if (code === KM.mirEvent || code === KM.mirProduct) {
       setSh(KSC_MKT.ADS);
-      var ty = code === KM.mirEvent ? 'event' : 'product', re = 0, ib = 0;
-      eff.forEach(function (m) { var z = MX.ads[ty + '|' + m]; if (z) { re += z.reach; ib += z.inbox; } });
-      return re ? ['Quảng cáo ' + (ty === 'event' ? 'sự kiện' : 'sản phẩm') + ' tiếp cận ' + kscFmtNum_(re) + ' người, nhận ' + kscFmtNum_(ib) + ' tin nhắn, tỷ lệ ' + kscFmtPct_(ib / re, 2) + reach + '.']
+      var ty = code === KM.mirEvent ? 'event' : 'product', re = 0, ib = 0, rs = [];
+      eff.forEach(function (m) { var z = MX.ads[ty + '|' + m]; if (z) { re += z.reach; ib += z.inbox; rs = rs.concat(z.rs || []); } });
+      return rs.length ? ['Quảng cáo ' + (ty === 'event' ? 'sự kiện' : 'sản phẩm') + ': ' + rs.length + ' bài, tiếp cận ' + kscFmtNum_(re) + ' người, nhận ' + kscFmtNum_(ib) + ' tin nhắn, MIR trung bình mỗi bài ' + kscFmtPct_(kscAvg_(rs), 2) + reach + '.']
                 : ['Không chạy quảng cáo ' + (ty === 'event' ? 'sự kiện' : 'sản phẩm') + ' trong kỳ.'];
     }
     if (code === KM.content) {
@@ -3013,3 +3017,5 @@ var KSC_HTML = [
 'start();',
 '</script></body></html>'
 ].join('\n');
+/* trung bình cộng (MIR theo bài, 10/12/2026) */
+function kscAvg_(a) { var n = 0, t = 0; (a || []).forEach(function (v) { v = Number(v); if (isFinite(v)) { t += v; n++; } }); return n ? t / n : ''; }

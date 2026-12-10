@@ -130,7 +130,8 @@ function kscMirTab_(mss, ctx) {
       put(cM, m); put(cC, t[0]);
       put(cR, '=SUMIFS(' + ads + Lt(aRe) + ':' + Lt(aRe) + crit);
       put(cI, '=SUMIFS(' + ads + Lt(aIn) + ':' + Lt(aIn) + crit);
-      put(cMir, '=IF(' + Lt(cR) + r + '>0,' + Lt(cI) + r + '/' + Lt(cR) + r + ',"")');
+      var Re = ads + Lt(aRe) + ':' + Lt(aRe), In = ads + Lt(aIn) + ':' + Lt(aIn);   // 10/12/2026: MIR = trung bình MIR từng bài (dòng có Tiếp cận > 0)
+      put(cMir, '=IFERROR(AVERAGE(FILTER(IFERROR(' + In + '/' + Re + ',0),' + ads + Lt(aMo) + ':' + Lt(aMo) + '=' + Lt(cM) + r + ',' + ads + Lt(aTy) + ':' + Lt(aTy) + '=' + Lt(cC) + r + ',ISNUMBER(' + Re + '),' + Re + '>0)),"")');
       put(cK, tgt(t[1], m));
       if (cP != null) put(cP, '=IF(OR(' + Lt(cMir) + r + '="",' + Lt(cK) + r + '=""),"",' + Lt(cMir) + r + '/' + Lt(cK) + r + ')');
       if (cS != null && cP != null) put(cS, '=IF(' + Lt(cP) + r + '="","",IF(' + Lt(cP) + r + '>=1,"Pass","Failed"))');
