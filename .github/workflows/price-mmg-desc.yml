@@ -1,0 +1,25 @@
+name: Giá MMG — đọc quy cách sản phẩm từ trang bán lẻ
+# 10/12/2026: tools/pricecheck/desc.mjs đọc mô tả (quy cách) các link trong tools/pricecheck/desc.json ⇒ research/pricecheck/desc.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/pricecheck/desc.json', 'tools/pricecheck/desc.mjs', '.github/workflows/price-mmg-desc.yml']
+permissions: { contents: write }
+jobs:
+  desc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tools/pricecheck/desc.mjs
+      - name: Ghi kết quả lên nhánh (mô tả công khai)
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p research/pricecheck && cp work/desc.json research/pricecheck/desc.json
+          git add research/pricecheck; git commit -m "Giá MMG: mô tả quy cách sản phẩm" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
