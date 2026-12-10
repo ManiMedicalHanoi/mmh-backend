@@ -63,6 +63,8 @@ function wtDo_(a, p) {
   }
   // 05/12/2026 — MMH_WatchTau.gs: Training Hub (khoá = 8 ký tự cuối Script ID tender-info) hỏi tiến độ thật của các số TBMT đang theo dõi (Theo dõi thầu / cơ hội thầu)
   if (a === 'botTau' && !wtBotOk_(p.key) && wtauKeyOk_(p.key)) return wtauStat_(p);
+  // 10/12/2026 — MMH_SheetReplace.gs: ghi đè nội dung 1 Google Sheet bằng file .xlsx (giữ link), khoá = 8 ký tự cuối Script ID
+  if (a === 'botSheetReplace') return wtauKeyOk_(p.key) ? wtsrDo_(p) : { ok: false, code: 'KEY', error: 'Khoá không đúng.' };
   if (/^bot/.test(a)) {
     if (!wtBotOk_(p.key)) {
       // v1.9 — tiện ích Chrome / Edge "MMH Tải hồ sơ thầu" dùng PHIÊN EMAIL của người cài (không cần khoá bot), chỉ các lệnh tải (MMH_WatchExt.gs)

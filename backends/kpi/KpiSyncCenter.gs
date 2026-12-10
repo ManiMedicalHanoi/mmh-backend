@@ -1017,6 +1017,8 @@ function kscMkt_(ctx, why) {
   var tabMsg = '';                                                   // 13/10/2026 — tab "KPI MKT Online" trong file Digital Marketing & Design (KpiGroupSheets.gs)
   try { var tb = kscMktSheet_(mss, ctx, X, why === 'manual'); tabMsg = ' · tab "' + tb.tab + '" ' + (tb.changed ? 'đã cập nhật' : 'không đổi'); }
   catch (eTab) { tabMsg = ' · ⚠ chưa ghi được tab KPI MKT Online: ' + (eTab && eTab.message || eTab); }
+  try { var mt = kscMirTab_(mss, ctx); if (mt.changed) tabMsg += ' · tab "KPI MIR report" đã dựng lại theo FY (' + mt.rows + ' dòng)'; else if (mt.msg) tabMsg += ' · KPI MIR report: ' + mt.msg; }   // 10/12/2026 (KpiMirFix.gs)
+  catch (eMir) { tabMsg += ' · ⚠ chưa ghi được tab KPI MIR report: ' + (eMir && eMir.message || eMir); }
   var show = function (c, m, pct) { var v = data[c] && data[c][m]; return v == null ? '(trống)' : pct ? (Math.round(v * 10000) / 100) + '%' : Math.round(v * 100) / 100; };
   var txt = months.slice(-2).map(function (m) {
     return m + ': MIR Event ' + show(K.mirEvent, m, 1) + ', MIR Product ' + show(K.mirProduct, m, 1) + ', đăng đúng hạn ' + show(K.postOnTime, m, 1) +
@@ -1036,9 +1038,9 @@ function kscMktCollect_(mss, months) {
   else {
     var cMo = ads.col(/^month$/), cTy = ads.col(/^type$/), cRe = ads.col(/^tiep can/), cIn = ads.col(/^ket qua/);
     ads.rows.forEach(function (r) {
-      var m = kscYm_(null, r[cMo]), t = kscNorm_(r[cTy]); if (!inM(m) || (t !== 'event' && t !== 'product')) return;
-      var k = t + '|' + m; X.ads[k] = X.ads[k] || { reach: 0, inbox: 0 };
-      X.ads[k].reach += Number(r[cRe]) || 0; X.ads[k].inbox += Number(r[cIn]) || 0;
+      var m = kscYm_(kscIsDate_(r[cMo]) ? r[cMo] : null, r[cMo]), t = kscNorm_(r[cTy]); if (!inM(m) || (t !== 'event' && t !== 'product')) return;   // 10/12/2026: ô Month dạng ngày cũng đọc được
+      var k = t + '|' + m; X.ads[k] = X.ads[k] || { reach: 0, inbox: 0, n: 0 };
+      X.ads[k].reach += kscCount_(r[cRe]); X.ads[k].inbox += kscCount_(r[cIn]); X.ads[k].n++;
     });
   }
   KSC_MKT.POSTS.forEach(function (p) {
@@ -1088,6 +1090,14 @@ function kscMktCollect_(mss, months) {
   return X;
 }
 
+/* 10/12/2026 — số đếm (tiếp cận, inbox) gõ tay dạng chữ "10,246" / "10.246" ⇒ 10246 (trước Number() ra NaN ⇒ 0) */
+function kscCount_(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  var s = String(v == null ? '' : v).trim(); if (!s) return 0;
+  if (/^-?\d{1,3}([.,]\d{3})+$/.test(s)) s = s.replace(/[.,]/g, '');
+  else s = s.replace(/,/g, '.').replace(/[^\d.\-]/g, '');
+  var n = parseFloat(s); return isNaN(n) ? 0 : n;
+}
 /* đọc 1 bảng theo dòng tiêu đề (tìm trong 10 dòng đầu) */
 function kscMktTable_(ss, name, must) {
   var s = ss.getSheetByName(name); if (!s) return null;
@@ -1226,11 +1236,11 @@ function kscWrite_(ctx, source, data, opts) {
       var ym = Number(k), c = L.aCol[ym]; if (c == null) return;
       if (ym > ctx.curYm) { st.future++; return; }
       var clear = data[code][k] === KSC_CLEAR;
-      var v = clear ? '' : Math.round(Number(data[code][k]) * 1e6) / 1e6; if (!clear && isNaN(v)) return;
+      var v = clear ? '' : kscExact_(data[code][k]); if (!clear && isNaN(v)) return;   // 10/12/2026: ghi số thật (trước làm tròn 6 chữ số ⇒ MIR 0,02974% thành 0,0297%)
       var f = L.F[r][c], kind = kscKind_(f), cur = L.V[r][c];
       if (kind === 'calc') { st.rollup++; return; }
       var emptyLike = kind === 'placeholder' || cur === '' || cur === null;
-      if (clear ? emptyLike : (!emptyLike && kscEq_(cur, v))) return;
+      if (clear ? emptyLike : (!emptyLike && kscSame_(cur, v))) return;
       if (!emptyLike && !unlock && !(opts && opts.force) && !(opts && opts.forceRe && opts.forceRe.test(code)) && !(late && late.open && String(ym) === late.month) && kscLocked_(ym)) { st.locked++; if (st.lockList.length < 40) st.lockList.push([code, ym, cur, clear ? '(trống)' : v]); return; }
       if (clear) st.cleared++;
       if (kind === 'other') { backups.push([new Date(), source, code, ym, "'" + f, cur]); st.replaced++; }
@@ -2934,6 +2944,9 @@ function kscNorm_(v) {
 }
 function kscIsDate_(d) { return Object.prototype.toString.call(d) === '[object Date]'; }
 function kscNum_(v) { if (v === '' || v === null || v === undefined) return null; var n = Number(v); return isNaN(n) ? null : n; }
+/* 10/12/2026 — số ghi vào file KPI: giữ đủ độ chính xác, chỉ bỏ nhiễu dấu phẩy động (12 chữ số có nghĩa). Hiển thị làm tròn ở định dạng ô / app. */
+function kscExact_(v) { var n = Number(v); return isNaN(n) || !isFinite(n) || n === 0 ? n : Number(n.toPrecision(12)); }
+function kscSame_(a, b) { var x = kscNum_(a), y = kscNum_(b); if (x == null || y == null) return x == null && y == null; return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y)); }
 function kscEq_(a, b) { var x = kscNum_(a), y = kscNum_(b); if (x == null || y == null) return x == null && y == null; return Math.abs(x - y) < 1e-6; }
 function kscYm_(d, month) {
   if (kscIsDate_(d) && !isNaN(d.getTime())) return Number(Utilities.formatDate(d, KSC.TZ, 'yyyyMM'));

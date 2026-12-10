@@ -216,7 +216,7 @@ function adsiCols_(sh, H){
     no: mktaCol_(H, ['No']), month: mktaCol_(H, ['Month']), type: mktaCol_(H, ['Type']), page: mktaCol_(H, ['Page']),
     name: mktaCol_(H, ['Event / Product', 'Event/Product']), status: mktaCol_(H, ['Status']),
     reach: mktaCol_(H, ['Tiếp cận']), impr: mktaCol_(H, ['Lượt hiển thị']), click: mktaCol_(H, ['Click quan tâm', 'Click']),
-    res: mktaCol_(H, ['Kết quả (Inbox)', 'Kết quả']), mir: mktaCol_(H, ['MIR']), cpr: mktaCol_(H, ['CPR']),
+    res: mktaCol_(H, ['Kết quả (Inbox)', 'Kết quả']), mir: mktaCol_(H, ['MIR', 'Conversion Rate']), cpr: mktaCol_(H, ['CPR']),
     spend: mktaCol_(H, ['Ngân sách đã chi tiêu', 'Ngân sách']), start: mktaCol_(H, ['Ngày bắt đầu']), end: mktaCol_(H, ['Ngày kết thúc']),
     note: mktaCol_(H, ['Note'])
   };

@@ -1,194 +1,177 @@
 {
- "at": "2026-12-09T04:18:18.499Z",
+ "at": "2026-12-10T08:42:42.550Z",
  "stat": [
   {
-   "id": "Ow918137541",
-   "n": "Bệnh viện Mắt Nam Định",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmatnamdinh.vn)"
-  },
-  {
-   "id": "Ow1282142752",
-   "n": "Bệnh viện Mắt Đắk Lắk",
-   "pages": 42,
-   "newPosts": 17,
-   "staff": 0
-  },
-  {
-   "id": "On11601353636",
-   "n": "Bệnh viện Mắt Kỹ thuật cao Hà Nội",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmatkythuatcao.vn, https://matkythuatcao.vn)"
-  },
-  {
-   "id": "M_JIEH",
-   "n": "Bệnh viện Mắt Quốc tế Nhật Bản",
-   "pages": 37,
-   "newPosts": 23,
-   "staff": 2
-  },
-  {
-   "id": "M_NKTHUYDUC",
-   "n": "Nha khoa Thúy Đức",
-   "pages": 51,
-   "newPosts": 30,
+   "id": "Ow561996753",
+   "n": "Bệnh viện Mắt Đà Nẵng",
+   "pages": 8,
+   "newPosts": 3,
    "staff": 11
   },
   {
-   "id": "Ow995546808",
-   "n": "Bệnh viện Mắt - Tai Mũi Họng - Răng Hàm Mặt An Giang",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "id": "Ow1079659334",
+   "n": "Bệnh viện Mắt Hải Phòng",
+   "pages": 63,
+   "newPosts": 18,
+   "staff": 6
   },
   {
-   "id": "Ow1279555956",
-   "n": "Bệnh viện Mắt - Da liễu tỉnh Cà Mau",
-   "pages": 0,
+   "id": "Ow1167859927",
+   "n": "Bệnh viện Mắt Nghệ An",
+   "pages": 17,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 20
   },
   {
-   "id": "Ow1458050619",
-   "n": "Bệnh viện Mắt Sài Gòn Cần Thơ",
-   "pages": 0,
+   "id": "Ow1395268984",
+   "n": "Bệnh viện Răng Hàm Mặt Nghệ An",
+   "pages": 4,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 0
   },
   {
-   "id": "K8d76832e",
-   "n": "Bệnh viện Tâm thần – Da liễu – Mắt Sóc Trăng",
+   "id": "Ow1006632758",
+   "n": "Bệnh viện Mắt - Răng Hàm Mặt Cần Thơ",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "chưa tìm được website"
+   "err": "không vào được website (thử https://matrhmcantho.vn, https://bvmatrhmct.vn)"
   },
   {
-   "id": "K4b4fc622",
-   "n": "Bệnh viện Mắt Bình Định",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "id": "K45304fb3",
+   "n": "Bệnh viện Mắt Thanh Hóa",
+   "pages": 42,
+   "newPosts": 18,
+   "staff": 4
   },
   {
-   "id": "Ow1236021589",
-   "n": "Bệnh viện Mắt tỉnh Gia Lai",
+   "id": "On4265539889",
+   "n": "Bệnh viện Mắt Sài Gòn",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "chưa tìm được website"
+   "err": "không vào được website (thử https://matsaigon.com)"
   },
   {
-   "id": "Ow1313139535",
-   "n": "Bệnh viện Mắt Hà Nội (Cơ sở Hà Đông)",
+   "id": "Ow1463633171",
+   "n": "Bệnh viện Chuyên khoa Mắt Cao Thắng",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "chưa tìm được website"
+   "err": "không vào được website (thử https://benhvienmatcaothang.com, https://cto.vn)"
   },
   {
-   "id": "On12621772111",
-   "n": "Bệnh viện mắt Sài Gòn Hà Nội 1",
+   "id": "M_DND",
+   "n": "Bệnh viện Mắt Quốc tế DND",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "chưa tìm được website"
+   "err": "không vào được website (thử https://dnd.vn)"
   },
   {
-   "id": "On11625397936",
-   "n": "Bệnh viện Mắt Việt Nhật",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "id": "M_NKPARIS",
+   "n": "Nha khoa Paris",
+   "pages": 34,
+   "newPosts": 18,
+   "staff": 20
   },
   {
-   "id": "Ow1226201408",
-   "n": "Bệnh viện Mắt Hà Tĩnh",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "id": "M_NKKIM",
+   "n": "Nha khoa Kim",
+   "pages": 25,
+   "newPosts": 18,
+   "staff": 22
   },
   {
-   "id": "Ow975147031",
-   "n": "Bệnh viện Mắt Hưng Yên",
-   "pages": 0,
+   "id": "Ow464313918",
+   "n": "Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh",
+   "pages": 27,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 2
   },
   {
-   "id": "K23052442",
-   "n": "Bệnh viện Mắt và Da Liễu Hải Dương",
-   "pages": 0,
+   "id": "M_VIETNGA",
+   "n": "Bệnh viện Mắt Quốc tế Việt - Nga",
+   "pages": 1,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 16
   },
   {
-   "id": "Ow568980592",
-   "n": "Bệnh viện Mắt Bà Rịa - Vũng Tàu",
-   "pages": 0,
+   "id": "A_VOS",
+   "n": "Hội Nhãn khoa Việt Nam (VOS)",
+   "pages": 10,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 4
   },
   {
-   "id": "Ow1456717169",
-   "n": "Trung tâm Mắt Kỹ thuật cao Nam Việt",
-   "pages": 0,
+   "id": "A_HOINKHN",
+   "n": "Hội Nhãn khoa Hà Nội",
+   "pages": 1,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 0
   },
   {
-   "id": "Ke5755ef5",
-   "n": "Bệnh viện Mắt Ninh Thuận",
-   "pages": 0,
+   "id": "A_HOS",
+   "n": "Hội Nhãn khoa TP. Hồ Chí Minh",
+   "pages": 17,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 0
   },
   {
-   "id": "K9dd56f7d",
-   "n": "Bệnh viện Mắt Hà Nam",
-   "pages": 0,
+   "id": "A_VSOPRS",
+   "n": "Hội Tạo hình Thẩm mỹ Nhãn khoa Việt Nam",
+   "pages": 2,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 0
   },
   {
-   "id": "Ow1220299857",
-   "n": "Bệnh viện Mắt tỉnh Ninh Bình",
-   "pages": 0,
+   "id": "A_VNGLC",
+   "n": "Hội Glôcôm Việt Nam",
+   "pages": 10,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 4
   },
   {
-   "id": "On13458022850",
-   "n": "Bệnh viện mắt Hà Nội - Phú Thọ",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "id": "A_VOSA",
+   "n": "Hội Răng Hàm Mặt Việt Nam",
+   "pages": 35,
+   "newPosts": 18,
+   "staff": 55
   },
   {
-   "id": "Ow1220522127",
-   "n": "Bệnh viện Mắt tỉnh Phú Thọ",
+   "id": "A_RHMHCM",
+   "n": "Hội Răng Hàm Mặt TP. Hồ Chí Minh",
+   "pages": 35,
+   "newPosts": 18,
+   "staff": 55
+  },
+  {
+   "id": "A_VAO",
+   "n": "Hội Chỉnh nha Việt Nam",
    "pages": 0,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 0
+  },
+  {
+   "id": "A_VNENDO",
+   "n": "Hội Nội nha Việt Nam",
+   "pages": 34,
+   "newPosts": 18,
+   "staff": 3
+  },
+  {
+   "id": "A_VNPROS",
+   "n": "Hội Phục hình Răng Việt Nam",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Q_ESCRS",
+   "n": "ESCRS — European Society of Cataract & Refractive Surgeons",
+   "pages": 27,
+   "newPosts": 18,
+   "staff": 0
   }
  ]
 }

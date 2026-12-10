@@ -26,6 +26,8 @@ MODE = os.environ.get('NPP_MODE', 'plan')
 ONLY = [re.sub(r'-\d+$', '', x) for x in re.split(r'[,\s]+', (os.environ.get('NPP_NO') or '').strip().upper()) if x]
 VN_HOUR = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)).hour   # 29/11/2026: giờ Việt Nam (kiểm kết quả 1 lần / ngày lượt 18h)
 TEST_TO = (os.environ.get('NPP_TEST_TO') or 'Giang').strip()
+if MODE == 'live' and not 7 <= VN_HOUR < 22 and os.environ.get('NPP_NIGHT') != '1':
+    MODE = 'plan'      # 10/12/2026: bot tải hồ sơ chạy 24/7 ⇒ đêm chỉ đặt tải, email mở thầu / kết quả để sáng mới gửi
 FORCE = os.environ.get('NPP_FORCE') == '1'
 RATE = 26000
 WORK = os.environ.get('NPP_WORK', '/tmp/npp')

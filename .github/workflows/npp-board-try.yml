@@ -1,0 +1,45 @@
+name: Đánh giá gói thầu NPP — dựng thử (phiên Claude)
+# 09/12/2026: dựng thử PDF đánh giá gói thầu (tools/npp/npp_board.py, dry — không gửi) ⇒ mã hoá bằng research/board/pub.pem ⇒ commit lên nhánh phiên Claude.
+# Chạy khi sửa research/board/run.txt trên nhánh claude/** (dòng: biến=giá trị, vd. NPPB_LINE=all, NPPB_MAX=12, NPPB_NO=IB…).
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['research/board/run.txt']
+concurrency: { group: npp-board-try, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  try:
+    if: ${{ github.ref_name != 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      NPPB_MODE: dry
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Công cụ đọc / cắt tài liệu, dựng PDF
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils libreoffice-writer-nogui libreoffice-calc-nogui 7zip unar fonts-dejavu fonts-noto-core >/dev/null
+          pip install -q pillow numpy playwright==1.48.0
+          python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Dựng PDF
+        run: |
+          set -a; grep -E '^[A-Z_]+=' research/board/run.txt > /tmp/env.txt || true; . /tmp/env.txt; set +a
+          python3 tools/npp/npp_board.py
+      - name: Ghi kết quả (mã hoá) lên nhánh
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p work; cp npp-out/*.pdf npp-out/board-log.txt work/ 2>/dev/null || true
+          for f in work/*.pdf; do [ -f "$f" ] && pdftoppm -r 45 -jpeg -l 14 "$f" "work/pg" || true; done
+          if [ -n "$(ls -A work)" ]; then
+            mkdir -p research/board/enc; TS=$(date -u +%Y%m%d-%H%M%S)
+            tar -czf /tmp/w.tgz work; openssl rand -out /tmp/k.bin 32
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/w.tgz -out research/board/enc/$TS.tgz.enc -pass file:/tmp/k.bin
+            openssl pkeyutl -encrypt -pubin -inkey research/board/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out research/board/enc/$TS.key.enc
+          fi
+          git add -A research/board
+          git commit -m "Đánh giá gói thầu: bản dựng thử $(date -u +%F' '%H:%M)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
