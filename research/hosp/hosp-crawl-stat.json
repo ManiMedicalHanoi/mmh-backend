@@ -1,179 +1,193 @@
 {
- "at": "2026-12-10T18:21:34.287Z",
+ "at": "2026-12-10T23:33:37.445Z",
  "stat": [
   {
-   "id": "Q_APAO",
-   "n": "APAO — Asia-Pacific Academy of Ophthalmology",
-   "pages": 7,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_IDS",
-   "n": "IDS Cologne — International Dental Show",
-   "pages": 35,
-   "newPosts": 18,
-   "staff": 0
-  },
-  {
-   "id": "M_NKSHARK",
-   "n": "Nha khoa Shark",
-   "pages": 10,
-   "newPosts": 0,
-   "staff": 8
-  },
-  {
-   "id": "M_NKNHANTAM",
-   "n": "Nha khoa Nhân Tâm",
-   "pages": 45,
-   "newPosts": 18,
-   "staff": 7
-  },
-  {
-   "id": "M_NKVIETPHAP",
-   "n": "Nha khoa Quốc tế Việt Pháp",
-   "pages": 36,
-   "newPosts": 18,
-   "staff": 0
-  },
-  {
-   "id": "M_NKWESTWAY",
-   "n": "Nha khoa Westway",
-   "pages": 12,
-   "newPosts": 5,
-   "staff": 1
-  },
-  {
-   "id": "M_NKMYDENTIST",
-   "n": "Nha khoa My Dentist",
-   "pages": 2,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "M_NKUPDENTAL",
-   "n": "Nha khoa Up Dental",
-   "pages": 5,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "M_VIENRHM",
-   "n": "Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội",
-   "pages": 5,
-   "newPosts": 0,
-   "staff": 91
-  },
-  {
-   "id": "Ow986605067",
-   "n": "Bệnh viện Mắt Bắc Ninh",
-   "pages": 9,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Ow1068719146",
-   "n": "Bệnh viện Mắt Thái Bình",
-   "pages": 23,
-   "newPosts": 13,
-   "staff": 1
-  },
-  {
-   "id": "Ow918137541",
-   "n": "Bệnh viện Mắt Nam Định",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmatnamdinh.vn)"
-  },
-  {
-   "id": "Ow1282142752",
-   "n": "Bệnh viện Mắt Đắk Lắk",
-   "pages": 11,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "On11601353636",
-   "n": "Bệnh viện Mắt Kỹ thuật cao Hà Nội",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmatkythuatcao.vn, https://matkythuatcao.vn)"
-  },
-  {
-   "id": "M_JIEH",
-   "n": "Bệnh viện Mắt Quốc tế Nhật Bản",
-   "pages": 9,
-   "newPosts": 1,
-   "staff": 2
-  },
-  {
-   "id": "M_NKTHUYDUC",
-   "n": "Nha khoa Thúy Đức",
-   "pages": 13,
-   "newPosts": 1,
-   "staff": 11
-  },
-  {
-   "id": "Ow995546808",
-   "n": "Bệnh viện Mắt - Tai Mũi Họng - Răng Hàm Mặt An Giang",
+   "id": "On11625397936",
+   "n": "Bệnh viện Mắt Việt Nhật",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "Ow1279555956",
-   "n": "Bệnh viện Mắt - Da liễu tỉnh Cà Mau",
+   "id": "Ow1226201408",
+   "n": "Bệnh viện Mắt Hà Tĩnh",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "Ow1458050619",
-   "n": "Bệnh viện Mắt Sài Gòn Cần Thơ",
+   "id": "Ow975147031",
+   "n": "Bệnh viện Mắt Hưng Yên",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "K8d76832e",
-   "n": "Bệnh viện Tâm thần – Da liễu – Mắt Sóc Trăng",
+   "id": "K23052442",
+   "n": "Bệnh viện Mắt và Da Liễu Hải Dương",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "K4b4fc622",
-   "n": "Bệnh viện Mắt Bình Định",
+   "id": "Ow568980592",
+   "n": "Bệnh viện Mắt Bà Rịa - Vũng Tàu",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "Ow1236021589",
-   "n": "Bệnh viện Mắt tỉnh Gia Lai",
+   "id": "Ow1456717169",
+   "n": "Trung tâm Mắt Kỹ thuật cao Nam Việt",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "Ow1313139535",
-   "n": "Bệnh viện Mắt Hà Nội (Cơ sở Hà Đông)",
+   "id": "Ke5755ef5",
+   "n": "Bệnh viện Mắt Ninh Thuận",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "On12621772111",
-   "n": "Bệnh viện mắt Sài Gòn Hà Nội 1",
+   "id": "K9dd56f7d",
+   "n": "Bệnh viện Mắt Hà Nam",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1220299857",
+   "n": "Bệnh viện Mắt tỉnh Ninh Bình",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "On13458022850",
+   "n": "Bệnh viện mắt Hà Nội - Phú Thọ",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1220522127",
+   "n": "Bệnh viện Mắt tỉnh Phú Thọ",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1236012438",
+   "n": "Trung tâm Mắt tỉnh Quảng Ngãi",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1023580842",
+   "n": "Bệnh viện Mắt Bắc Quảng Trị",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1226535624",
+   "n": "Bệnh viện Mắt Nam Quảng Trị",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Kbce947b3",
+   "n": "Bệnh viện Mắt Quảng Bình",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1166093815",
+   "n": "Bệnh viện Mắt tỉnh Sơn La",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "On4140084692",
+   "n": "Bệnh viện Mắt Thái Nguyên",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1058092339",
+   "n": "Bệnh viện Mắt Hà Giang",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "K973c5c1c",
+   "n": "Bệnh viện Chuyên khoa Mắt Vĩnh Long",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1226660052",
+   "n": "Bệnh viện Mắt Quảng Nam",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow232409135",
+   "n": "Bệnh viện Mắt Phú Yên",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow538534203",
+   "n": "Bệnh viện mắt Tây Nguyên",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1372257053",
+   "n": "Bệnh viện Mắt Hà Nội - Đồng Nai",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "K3b3c689d",
+   "n": "Bệnh viện Mắt Đồng Tháp",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
