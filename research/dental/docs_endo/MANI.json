@@ -1,0 +1,605 @@
+{
+ "brand": "MANI",
+ "base": [
+  "https://www.mani.co.jp/en/"
+ ],
+ "sitemapUrls": 155,
+ "lines": [
+  {
+   "model": "peesoreamer",
+   "name": "Mũi Peeso Reamer Mani - dụng cụ mở tuỷ chính xác",
+   "kw": [
+    "peeso",
+    "reamer"
+   ]
+  },
+  {
+   "model": "peesoreamers",
+   "name": "Mũi Peeso Reamers - Mani",
+   "kw": [
+    "peeso",
+    "reamers"
+   ]
+  },
+  {
+   "model": "u",
+   "name": "Mũi trâm siêu âm U Files Mani cho nội nha",
+   "kw": []
+  },
+  {
+   "model": "gai",
+   "name": "Trâm gai - Mani",
+   "kw": [
+    "gai"
+   ]
+  },
+  {
+   "model": "gaibarbedbroaches",
+   "name": "Trâm gai Mani Barbed Broaches - trong điều trị tủy",
+   "kw": [
+    "gai",
+    "barbed",
+    "broaches"
+   ]
+  },
+  {
+   "model": "nongrt",
+   "name": "Trâm nong dẻo Mani RT Files - dụng cụ lấy tủy hiệu quả",
+   "kw": [
+    "nong",
+    "rt"
+   ]
+  },
+  {
+   "model": "ultrasonic",
+   "name": "Trâm siêu âm Ultrasonic Files - Mani",
+   "kw": [
+    "ultrasonic"
+   ]
+  },
+  {
+   "model": "h",
+   "name": "Trâm tay H File - Mani",
+   "kw": []
+  },
+  {
+   "model": "k",
+   "name": "Trâm tay K File - Mani",
+   "kw": []
+  },
+  {
+   "model": "kfile",
+   "name": "Trâm tay K-File Mani",
+   "kw": []
+  },
+  {
+   "model": "reamer",
+   "name": "Trâm tay Reamer Mani - thép Hard Fiber cho điều trị tủy",
+   "kw": [
+    "reamer",
+    "hard",
+    "fiber"
+   ]
+  },
+  {
+   "model": "hfile",
+   "name": "Trâm tay nội nha H-File Mani",
+   "kw": []
+  },
+  {
+   "model": "dfinders",
+   "name": "Trâm thông tắc ống tủy D-Finders - Mani",
+   "kw": [
+    "finders"
+   ]
+  },
+  {
+   "model": "gliderfinders",
+   "name": "Trâm tạo đường trượt ống tủy Glider finders- Mani",
+   "kw": [
+    "glider",
+    "finders"
+   ]
+  },
+  {
+   "model": "jizai",
+   "name": "Trâm máy Mani Jizai File - NiTi, cắt trơn Tru, An toàn",
+   "kw": [
+    "jizai",
+    "tru",
+    "an"
+   ]
+  },
+  {
+   "model": "nitijizai",
+   "name": "Trâm máy dẻo Niti Jizai Files - Mani",
+   "kw": [
+    "jizai"
+   ]
+  },
+  {
+   "model": "jizaiglider",
+   "name": "Trâm tạo đường trượt Jizai Glider - Mani",
+   "kw": [
+    "jizai",
+    "glider"
+   ]
+  },
+  {
+   "model": "ipr01ef",
+   "name": "IPR-01EF - mũi khoan mài kẽ Mani",
+   "kw": [
+    "ipr",
+    "01ef"
+   ]
+  },
+  {
+   "model": "carbideburs",
+   "name": "Mũi cắt cầu mão - Carbide Burs Mani",
+   "kw": []
+  },
+  {
+   "model": "carbide",
+   "name": "Mũi Carbide Mani cắt cầu mão",
+   "kw": []
+  },
+  {
+   "model": "gatesdrillsendo",
+   "name": "Mũi Gates Drills Mani số 1-6 dùng cho máy Endo",
+   "kw": [
+    "gates",
+    "drills",
+    "endo"
+   ]
+  },
+  {
+   "model": "khoanbc",
+   "name": "Mũi khoan Mani BC - dành cho nha khoa",
+   "kw": [
+    "bc"
+   ]
+  },
+  {
+   "model": "khoancrinlayburs",
+   "name": "Mũi khoan Mani CR Inlay Burs",
+   "kw": [
+    "cr",
+    "inlay"
+   ]
+  },
+  {
+   "model": "khoanrs",
+   "name": "Mũi khoan Mani RS",
+   "kw": [
+    "rs"
+   ]
+  },
+  {
+   "model": "khoansr",
+   "name": "Mũi khoan SR trụ đầu tròn Mani - ISO",
+   "kw": [
+    "sr",
+    "iso"
+   ]
+  },
+  {
+   "model": "khoanchiacarbidebur1559l",
+   "name": "Mũi khoan chia cắt răng ngầm CARBIDE BUR 1559L",
+   "kw": [
+    "chia",
+    "1559l"
+   ]
+  },
+  {
+   "model": "khoancarbideburs",
+   "name": "Mũi khoan cắt thép (Carbide Burs )- Mani",
+   "kw": []
+  },
+  {
+   "model": "khoankimcrinlaycrinlayburs",
+   "name": "Mũi khoan kim cương CR Inlay (CR Inlay Burs)- Mani",
+   "kw": [
+    "cr",
+    "inlay"
+   ]
+  },
+  {
+   "model": "khoankimcd",
+   "name": "Mũi khoan kim cương Mani CD - cho nha khoa Nhi",
+   "kw": [
+    "cd",
+    "nhi"
+   ]
+  },
+  {
+   "model": "khoankimexpro",
+   "name": "Mũi khoan kim cương Mani EX / Pro",
+   "kw": [
+    "ex",
+    "pro"
+   ]
+  },
+  {
+   "model": "khoankimfo",
+   "name": "Mũi khoan kim cương Mani FO (búp lửa)",
+   "kw": [
+    "fo"
+   ]
+  },
+  {
+   "model": "khoankimsf",
+   "name": "Mũi khoan kim cương Mani SF trụ đầu bằng",
+   "kw": [
+    "sf"
+   ]
+  },
+  {
+   "model": "khoankimoval",
+   "name": "Mũi khoan kim cương Mani SO trụ đầu Oval",
+   "kw": [
+    "so",
+    "oval"
+   ]
+  },
+  {
+   "model": "khoankimtf",
+   "name": "Mũi khoan kim cương Mani TF trụ thuôn đầu bằng",
+   "kw": [
+    "tf"
+   ]
+  },
+  {
+   "model": "khoankimtr",
+   "name": "Mũi khoan kim cương Mani TR (thuôn đầu tròn)",
+   "kw": [
+    "tr"
+   ]
+  },
+  {
+   "model": "khoankimpro",
+   "name": "Mũi khoan kim cương PRO - Mani",
+   "kw": [
+    "pro"
+   ]
+  },
+  {
+   "model": "khoankimxewrwheelroundend",
+   "name": "Mũi khoan kim cương bánh xe WR (Wheel Round End)- Mani",
+   "kw": [
+    "xe",
+    "wr",
+    "wheel",
+    "round",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimvairsroundshoulderend",
+   "name": "Mũi khoan kim cương bờ vai RS (Round Shoulder End)- Mani",
+   "kw": [
+    "vai",
+    "rs",
+    "round",
+    "shoulder",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimcereccerecrelatedburs",
+   "name": "Mũi khoan kim cương chuyên dụng cho CEREC (CEREC related burs)- Mani",
+   "kw": [
+    "cerec",
+    "related"
+   ]
+  },
+  {
+   "model": "khoankimemcdchildrensdentistrybur",
+   "name": "Mũi khoan kim cương chuyên dụng cho răng trẻ em CD (Children's Dentistry Bur)- Mani",
+   "kw": [
+    "em",
+    "cd",
+    "childrens",
+    "dentistry"
+   ]
+  },
+  {
+   "model": "khoankimspeacialshape",
+   "name": "Mũi khoan kim cương có hình dạng đặc biệt (Speacial Shape)- Mani",
+   "kw": [
+    "speacial",
+    "shape"
+   ]
+  },
+  {
+   "model": "khoankimballround",
+   "name": "Mũi khoan kim cương dành cho tay khuỷu đầu tròn (Ball Round)- Mani",
+   "kw": [
+    "ball",
+    "round"
+   ]
+  },
+  {
+   "model": "khoankimfoflameogival",
+   "name": "Mũi khoan kim cương hình ngọn lửa FO (Flame Ogival)- Mani",
+   "kw": [
+    "fo",
+    "flame",
+    "ogival"
+   ]
+  },
+  {
+   "model": "khoankimtftaperflatend",
+   "name": "Mũi khoan kim cương trụ thuôn đầu bằng TF (Taper Flat End)- Mani",
+   "kw": [
+    "tf",
+    "taper",
+    "flat",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimtrtaperroundend",
+   "name": "Mũi khoan kim cương trụ thuôn đầu tròn TR (Taper Round End)- Mani",
+   "kw": [
+    "tr",
+    "taper",
+    "round",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimsfstraightflatend",
+   "name": "Mũi khoan kim cương trụ thẳng đầu bằng SF (Straight Flat End)- Mani",
+   "kw": [
+    "sf",
+    "straight",
+    "flat",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimstraightogivalend",
+   "name": "Mũi khoan kim cương trụ thẳng đầu nhọn SO (Straight Ogival End)- Mani",
+   "kw": [
+    "so",
+    "straight",
+    "ogival",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimsrstraightroundend",
+   "name": "Mũi khoan kim cương trụ thẳng đầu tròn SR (Straight Round End)- Mani",
+   "kw": [
+    "sr",
+    "straight",
+    "round",
+    "end"
+   ]
+  },
+  {
+   "model": "khoankimminimallyinvarsiveburs",
+   "name": "Mũi khoan kim cương xâm lấn tối thiểu (Minimally Invarsive Burs)- Mani",
+   "kw": [
+    "minimally",
+    "invarsive"
+   ]
+  },
+  {
+   "model": "khoankimveneerdeptmarkerbur",
+   "name": "Mũi khoan kim cương đánh dấu độ sâu mài Veneer (Dept Marker Bur)- Mani",
+   "kw": [
+    "veneer",
+    "dept",
+    "marker"
+   ]
+  },
+  {
+   "model": "khoankim",
+   "name": "Mũi khoan kim cương đầu tròn - Mani",
+   "kw": []
+  },
+  {
+   "model": "khoanmp",
+   "name": "Mũi khoan mài cùi, phục hình Mani MP",
+   "kw": [
+    "mp"
+   ]
+  },
+  {
+   "model": "khoanmistainlessburs",
+   "name": "Mũi khoan nạo ngà tay chậm MI STAINLESS BURS - Mani",
+   "kw": [
+    "mi",
+    "stainless"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Mũi khoan phẫu thuật - Mani Surgical Burs",
+   "kw": [
+    "surgical"
+   ]
+  },
+  {
+   "model": "khoansurgicalburs",
+   "name": "Mũi khoan phẫu thuật Surgical Burs - Mani",
+   "kw": [
+    "surgical"
+   ]
+  },
+  {
+   "model": "martinea13ea40",
+   "name": "Mũi martin EA-13, EA-40 Mani",
+   "kw": [
+    "martin",
+    "ea"
+   ]
+  },
+  {
+   "model": "kimm15zb",
+   "name": "Mũi mài kim cương Mani M15ZB cho răng số 8",
+   "kw": [
+    "m15zb"
+   ]
+  },
+  {
+   "model": "kim",
+   "name": "Mũi mài kim cương Mani Nhật Bản",
+   "kw": []
+  },
+  {
+   "model": "kimveneerxanh",
+   "name": "Mũi mài kim cương Mani cho veneer xanh dương",
+   "kw": [
+    "veneer",
+    "xanh"
+   ]
+  },
+  {
+   "model": "endozm15ez",
+   "name": "Mũi mở tủy Endo Z M15EZ Mani - cắt",
+   "kw": [
+    "endo",
+    "m15ez"
+   ]
+  },
+  {
+   "model": "mistainlessburs",
+   "name": "Mũi nạo ngà tay chậm MI Stainless Burs Mani",
+   "kw": [
+    "mi",
+    "stainless"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://mani.co.jp/ir/stock/",
+   "title": "株主・株式情報 ｜MANI, INC.",
+   "h1": "株主・株式情報",
+   "models": [
+    "khoanrs"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/en/ir/stock/",
+   "title": "Shareholder & Stock Information ｜MANI, INC.",
+   "h1": "Shareholder & Stock Information",
+   "models": [
+    "khoanrs"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/form/ir/submit/",
+   "title": "IR情報に関するお問い合わせ ｜MANI, INC.",
+   "h1": "IR情報に関するお問い合わせ",
+   "models": [
+    "khoanrs"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/form/",
+   "title": "お問い合わせ ｜MANI, INC.",
+   "h1": "お問い合わせ",
+   "models": [
+    "khoankimfo"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/form/ir/",
+   "title": "IR情報に関するお問い合わせ ｜MANI, INC.",
+   "h1": "IR情報に関するお問い合わせ",
+   "models": [
+    "khoankimfo"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/en/form/",
+   "title": "Inquiries ｜MANI, INC.",
+   "h1": "Inquiries",
+   "models": [
+    "khoankimfo"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/research/strategy/",
+   "title": "研究開発方針 ｜MANI, INC.",
+   "h1": "研究開発方針",
+   "models": [
+    "khoankimtr"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/form/transparency/",
+   "title": "支払内容の詳細閲覧申請 ｜MANI, INC.",
+   "h1": "支払内容の詳細閲覧申請",
+   "models": [
+    "khoankimtr"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/en/research/strategy/",
+   "title": "R&D Policy ｜MANI, INC.",
+   "h1": "R&D Policy",
+   "models": [
+    "khoankimtr"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/form/product/",
+   "title": "製品に関するお問い合わせ ｜MANI, INC.",
+   "h1": "製品に関するお問い合わせ",
+   "models": [
+    "khoankimpro",
+    "khoanmp"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/en/form/product/",
+   "title": "Product Inquiry ｜MANI, INC.",
+   "h1": "Product Inquiry",
+   "models": [
+    "khoankimpro"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/form/product/submit/",
+   "title": "製品に関するお問い合わせ ｜MANI, INC.",
+   "h1": "製品に関するお問い合わせ",
+   "models": [
+    "khoankimpro"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/company/",
+   "title": "企業情報 ｜MANI, INC.",
+   "h1": "企業情報",
+   "models": [
+    "khoanmp"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://mani.co.jp/en/company/",
+   "title": "About Us ｜MANI, INC.",
+   "h1": "About Us",
+   "models": [
+    "khoanmp"
+   ],
+   "docs": []
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "brand": "MDT",
+ "base": [
+  "https://www.mdt-dental.com/",
+  "https://www.mdtdental.com/"
+ ],
+ "sitemapUrls": 25,
+ "lines": [
+  {
+   "model": "khoancarbidedomedfissureplaincut",
+   "name": "Mũi khoan Carbide Domed Fissure Plain cut 010mm - MDT",
+   "kw": [
+    "domed",
+    "fissure",
+    "plain",
+    "cut"
+   ]
+  },
+  {
+   "model": "khoanendoz",
+   "name": "Mũi khoan Endo Z cán trắng - MDT",
+   "kw": [
+    "endo"
+   ]
+  },
+  {
+   "model": "khoanlindermanfgtc0162",
+   "name": "Mũi khoan Linderman FGTC0162 - MDT",
+   "kw": [
+    "linderman",
+    "fgtc0162"
+   ]
+  },
+  {
+   "model": "khoantungstencarbidebursamalgamprep",
+   "name": "Mũi khoan Tungsten Carbide Burs AMALGAM PREP MDT",
+   "kw": [
+    "tungsten",
+    "amalgam",
+    "prep"
+   ]
+  },
+  {
+   "model": "khoantungstencarbideburspear",
+   "name": "Mũi khoan Tungsten Carbide Burs PEAR MDT",
+   "kw": [
+    "tungsten",
+    "pear"
+   ]
+  },
+  {
+   "model": "khoantungstencarbidebursround",
+   "name": "Mũi khoan Tungsten Carbide Burs ROUND MDT",
+   "kw": [
+    "tungsten",
+    "round"
+   ]
+  },
+  {
+   "model": "khoantungstencarbideburssurgicaldomedtaperfissurecrosscut",
+   "name": "Mũi khoan Tungsten Carbide Burs SURGICAL DOMED TAPER FISSURE Cross Cut MDT",
+   "kw": [
+    "tungsten",
+    "surgical",
+    "domed",
+    "taper",
+    "fissure"
+   ]
+  },
+  {
+   "model": "khoantungstencarbideburstaperedstraightfissurecrosscut",
+   "name": "Mũi khoan Tungsten Carbide Burs TAPERED/STRAIGHT FISSURE Cross Cut MDT",
+   "kw": [
+    "tungsten",
+    "tapered",
+    "straight",
+    "fissure",
+    "cross"
+   ]
+  },
+  {
+   "model": "khoantungstencarbide",
+   "name": "Mũi khoan Tungsten Carbide MDT 12 lưỡi mài đa năng",
+   "kw": [
+    "tungsten"
+   ]
+  },
+  {
+   "model": "khoanveneer",
+   "name": "Mũi khoan Veneer - MDT",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "khoankim",
+   "name": "Mũi khoan kim cương 141 - 881 ROUND END CYLINDER MDT",
+   "kw": [
+    "round",
+    "end",
+    "cylinder"
+   ]
+  },
+  {
+   "model": "khoankimfg",
+   "name": "Mũi khoan kim cương FG 170 - 845 FLAT END TAPER MDT",
+   "kw": [
+    "flat",
+    "end",
+    "taper"
+   ]
+  },
+  {
+   "model": "khoankimfg801lround",
+   "name": "Mũi khoan kim cương FG 697 -801L ROUND MDT",
+   "kw": [
+    "801l",
+    "round"
+   ]
+  },
+  {
+   "model": "khoankimra",
+   "name": "Mũi khoan kim cương RA 130 - 885 BEVELED CYLINDER MDT",
+   "kw": [
+    "beveled",
+    "cylinder"
+   ]
+  },
+  {
+   "model": "khoankimtwisterflatendcylinder",
+   "name": "Mũi khoan kim cương Twister 111 FLAT END CYLINDER MDT",
+   "kw": [
+    "twister",
+    "flat",
+    "end",
+    "cylinder"
+   ]
+  },
+  {
+   "model": "khoankimtwisterbeveledcylinder",
+   "name": "Mũi khoan kim cương Twister 131 BEVELED CYLINDER MDT",
+   "kw": [
+    "twister",
+    "beveled",
+    "cylinder"
+   ]
+  },
+  {
+   "model": "khoankimxe",
+   "name": "Mũi khoan kim cương bánh xe - MDT",
+   "kw": [
+    "xe"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Mũi khoan quả lê - MDT",
+   "kw": []
+  },
+  {
+   "model": "khoanroundball",
+   "name": "Mũi khoan đầu tròn (Round/ball) MDT",
+   "kw": [
+    "round",
+    "ball"
+   ]
+  },
+  {
+   "model": "e164endoaccessdiamonds",
+   "name": "Mũi nội nha E164 ENDO ACCESS DIAMONDS MDT",
+   "kw": [
+    "e164",
+    "endo",
+    "access",
+    "diamonds"
+   ]
+  },
+  {
+   "model": "tungstencarbidebursestheticfinishersblades",
+   "name": "Tungsten Carbide Burs ESTHETIC FINISHERS 12 Blades MDT",
+   "kw": [
+    "tungsten",
+    "esthetic",
+    "finishers",
+    "blades"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.mdtdental.com/ENDO-BURS",
+   "title": "Endo Burs",
+   "h1": "ENDO BURS",
+   "models": [
+    "khoanendoz"
+   ],
+   "docs": [
+    {
+     "u": "https://www.mdtdental.com/ifu",
+     "t": "TECHNICAL INFORMATION",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.mdtdental.com/Media/Doc/Endo%20specials.pdf",
+     "t": "click here to open the catalog",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  }
+ ]
+}

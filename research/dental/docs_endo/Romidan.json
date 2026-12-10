@@ -1,0 +1,51 @@
+{
+ "brand": "Romidan",
+ "base": [
+  "https://www.romidan.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "khoanveneer",
+   "name": "Mũi khoan Veneer - Romidan",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "khoan830r",
+   "name": "Mũi khoan quả lê 830R - Romidan",
+   "kw": [
+    "830r"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Mũi khoan trụ thuôn đầu bằng - Romidan",
+   "kw": []
+  },
+  {
+   "model": "khoan845kr",
+   "name": "Mũi khoan trụ thuôn đầu bằng 845KR - Romidan",
+   "kw": [
+    "845kr"
+   ]
+  },
+  {
+   "model": "khoantorpedo",
+   "name": "Mũi khoan trụ đầu nhọn Torpedo - Romidan",
+   "kw": [
+    "torpedo"
+   ]
+  },
+  {
+   "model": "bestsellerkhoankim",
+   "name": "[BEST SELLER] Mũi khoan kim cương đánh bóng đa năng - ROMIDAN",
+   "kw": [
+    "best",
+    "seller"
+   ]
+  }
+ ],
+ "pages": []
+}

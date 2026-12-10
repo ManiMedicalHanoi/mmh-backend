@@ -1,0 +1,747 @@
+{
+ "brand": "NTI",
+ "base": [
+  "https://www.nti.de/en/"
+ ],
+ "sitemapUrls": 5289,
+ "lines": [
+  {
+   "model": "nitibarbedbroachespacked",
+   "name": "Mũi Niti Barbed Broaches Packed",
+   "kw": [
+    "barbed",
+    "broaches",
+    "packed"
+   ]
+  },
+  {
+   "model": "khoannitigates",
+   "name": "Mũi khoan Niti Gates",
+   "kw": [
+    "gates"
+   ]
+  },
+  {
+   "model": "khoantungsten",
+   "name": "Bộ mũi khoan Tungsten - Tugsten carbide burs",
+   "kw": [
+    "tungsten",
+    "tugsten"
+   ]
+  },
+  {
+   "model": "khoaninlayonlay",
+   "name": "Bộ mũi khoan dùng cho INLAY/ONLAY NTI",
+   "kw": [
+    "inlay",
+    "onlay"
+   ]
+  },
+  {
+   "model": "ceraglazeporcelainpolishersforceramiccrown",
+   "name": "Bộ đánh bóng cho răng sứ Ceraglaze Porcelain polishers for ceramic crown",
+   "kw": [
+    "ceraglaze",
+    "porcelain",
+    "polishers",
+    "for",
+    "ceramic"
+   ]
+  },
+  {
+   "model": "ceraglaze",
+   "name": "Bộ đánh bóng sứ NTI CeraGlaze",
+   "kw": [
+    "ceraglaze"
+   ]
+  },
+  {
+   "model": "diagloss",
+   "name": "Bộ đánh bóng sứ NTI DiaGloss",
+   "kw": [
+    "diagloss"
+   ]
+  },
+  {
+   "model": "unique",
+   "name": "Bộ đánh bóng sứ NTI Unique",
+   "kw": [
+    "unique"
+   ]
+  },
+  {
+   "model": "flexipol",
+   "name": "Bộ đĩa đánh bóng composite - Flexipol",
+   "kw": [
+    "flexipol"
+   ]
+  },
+  {
+   "model": "khaysoftpol",
+   "name": "Dụng cụ làm mượt đường viền khay chỉnh nha SOFTPOL - NTI",
+   "kw": [
+    "khay",
+    "softpol"
+   ]
+  },
+  {
+   "model": "khoanopposite",
+   "name": "Kit Composite - bộ mũi khoan trám Opposite NTI",
+   "kw": [
+    "opposite"
+   ]
+  },
+  {
+   "model": "silicone",
+   "name": "Mũi Silicone NTI đánh bóng sứ độ bóng cao",
+   "kw": [
+    "silicone",
+    "cao"
+   ]
+  },
+  {
+   "model": "siliconeeveecoceram",
+   "name": "Mũi Silicone đánh bóng sứ EVE ECOCERAM NTI",
+   "kw": [
+    "silicone",
+    "eve",
+    "ecoceram"
+   ]
+  },
+  {
+   "model": "tungstencarbide",
+   "name": "Mũi Tungsten carbide, cắt mão - Tungsten Carbide Burs, Crown cutters",
+   "kw": [
+    "tungsten",
+    "crown",
+    "cutters"
+   ]
+  },
+  {
+   "model": "zirconia",
+   "name": "Mũi cắt Zirconia - Trimming of Sintered Zirconia",
+   "kw": [
+    "zirconia",
+    "trimming",
+    "of",
+    "sintered"
+   ]
+  },
+  {
+   "model": "tissuetrimmer",
+   "name": "Mũi cắt nướu Tissue trimmer NTI",
+   "kw": [
+    "tissue",
+    "trimmer"
+   ]
+  },
+  {
+   "model": "khoaninprep",
+   "name": "Mũi khoan Inprep NTI",
+   "kw": [
+    "inprep"
+   ]
+  },
+  {
+   "model": "khoantungstencarbidecutter",
+   "name": "Mũi khoan Tungsten Carbide Cutter Tròn Lớn - NTI",
+   "kw": [
+    "tungsten",
+    "cutter"
+   ]
+  },
+  {
+   "model": "khoantrong",
+   "name": "Mũi khoan dùng trong nội nha NTI",
+   "kw": []
+  },
+  {
+   "model": "khoan",
+   "name": "Mũi khoan hoàn tất - Finishing Carbide Burs - NTI",
+   "kw": [
+    "finishing"
+   ]
+  },
+  {
+   "model": "khoankim",
+   "name": "Mũi khoan nhiều lớp kim cương - Diamond Instruments",
+   "kw": [
+    "instruments"
+   ]
+  },
+  {
+   "model": "khoansurgeryburs",
+   "name": "Mũi khoan phẫu thuật Surgery Burs - NTI",
+   "kw": [
+    "surgery"
+   ]
+  },
+  {
+   "model": "khoantungstencarbide",
+   "name": "Mũi khoan phẫu thuật Tungsten Carbide -NTI",
+   "kw": [
+    "tungsten"
+   ]
+  },
+  {
+   "model": "khoanem",
+   "name": "Mũi khoan sủa soạn mão trẻ em",
+   "kw": [
+    "em"
+   ]
+  },
+  {
+   "model": "khoansealantem",
+   "name": "Mũi khoan trám sealant cho trẻ em",
+   "kw": [
+    "sealant",
+    "em"
+   ]
+  },
+  {
+   "model": "cavityremoval",
+   "name": "Mũi lấy ngà sâu - Cavity Removal",
+   "kw": [
+    "cavity",
+    "removal"
+   ]
+  },
+  {
+   "model": "endodontics",
+   "name": "Mũi nội nha Endodontics",
+   "kw": [
+    "endodontics"
+   ]
+  },
+  {
+   "model": "muidamaiminnticompositedanhchotaykhuyu",
+   "name": "Mũi đá mài mịn NTI Composite - dành cho tay khuỷu",
+   "kw": []
+  },
+  {
+   "model": "thanhkim",
+   "name": "Thanh mài kẽ tráng kim cương một mặt",
+   "kw": [
+    "thanh"
+   ]
+  },
+  {
+   "model": "diacuadainti",
+   "name": "Đĩa cưa đai NTI",
+   "kw": []
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.nti.de/en/barbed-broaches-p9388/",
+   "title": "Barbed broaches - nti.de",
+   "h1": "Barbed broaches 9107.11.654.020",
+   "models": [
+    "nitibarbedbroachespacked"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/gates-p9150/",
+   "title": "Gates - nti.de",
+   "h1": "Gates 180.15.050",
+   "models": [
+    "khoannitigates"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/es/gates-p13807/",
+   "title": "Gates - nti.de",
+   "h1": "Gates 180.15.050",
+   "models": [
+    "khoannitigates"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.nti.de/pt/gates-p27777/",
+   "title": "Gates - nti.de",
+   "h1": "Gates 180.15.050",
+   "models": [
+    "khoannitigates"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/de/ceraglaze-sortiment-p5251/",
+   "title": "CeraGlaze Sortiment - nti.de",
+   "h1": "CeraGlaze, Sortiment, 12 Polierer SET-1588",
+   "models": [
+    "ceraglaze"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/ceraglaze-assortment-p9910/",
+   "title": "CeraGlaze assortment - nti.de",
+   "h1": "CeraGlaze assortment SET-1588",
+   "models": [
+    "ceraglaze"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/es/ceraglaze-sortimento-p14567/",
+   "title": "CeraGlaze Sortimento - nti.de",
+   "h1": "Sortimento - CeraGlaze SET-1588",
+   "models": [
+    "ceraglaze"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.nti.de/de/diagloss-sortiment-p5255/",
+   "title": "DiaGloss Sortiment - nti.de",
+   "h1": "DiaGloss Sortiment SET-1729",
+   "models": [
+    "diagloss"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/diagloss-assortment-p9914/",
+   "title": "DiaGloss assortment - nti.de",
+   "h1": "DiaGloss assortment SET-1729",
+   "models": [
+    "diagloss"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/es/diagloss-sortimento-p14571/",
+   "title": "DiaGloss Sortimento - nti.de",
+   "h1": "Sortimento - DiaGloss SET-1729",
+   "models": [
+    "diagloss"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.nti.de/en/mandrel-for-flexipol-p9798/",
+   "title": "Mandrel for FlexiPol - nti.de",
+   "h1": "Mandrel for Flexipol M4038B",
+   "models": [
+    "flexipol"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/de/mandrell-fuer-flexipol-polierer-ra-p5139/",
+   "title": "M4038 Träger für Flexipol Polierscheiben RA - nti.de",
+   "h1": "M4038B Mandrell für Flexipol Polierer RA M4038B",
+   "models": [
+    "flexipol"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/pt/mandril-para-flexipol-discos-de-polir-p28425/",
+   "title": "Mandril para FlexiPol discos de polir - nti.de",
+   "h1": "Mandrell M4038B",
+   "models": [
+    "flexipol"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/pt/reposicao-suporte-silicone-p28557/",
+   "title": "Reposição Suporte Silicone - nti.de",
+   "h1": "Reposição Suporte Silicone azul FG SH406BL-FGD",
+   "models": [
+    "silicone"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/tissuetrimmer-p9942/",
+   "title": "TissueTrimmer - nti.de",
+   "h1": "TissueTrimmer 249-016-FG",
+   "models": [
+    "tissuetrimmer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/fr/tissuetrimmer-p19256/",
+   "title": "TissueTrimmer - nti.de",
+   "h1": "TissueTrimmer 249-016-FG",
+   "models": [
+    "tissuetrimmer"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.nti.de/pt/tissue-trimmer-p28569/",
+   "title": "Tissue Trimmer - nti.de",
+   "h1": "Tissue Trimmer 249-016-FG",
+   "models": [
+    "tissuetrimmer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/de/inprep-p4601/",
+   "title": "836KRS Diamantbohrer für die Kavitätenpräparation in 30 Sekunden - nti.de",
+   "h1": "InPrep zur Kavitätenpräparation in 30 Sekunden 836KRS-014C-FG",
+   "models": [
+    "khoaninprep"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/de/inprep-p4620/",
+   "title": "845KRS Diamantbohrer für die Kavitätenpräparation in 30 Sekunden - nti.de",
+   "h1": "InPrep zur Kavitätenpräparation in 30 Sekunden 845KRS-017C-FG",
+   "models": [
+    "khoaninprep"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/de/inprep-p4624/",
+   "title": "846KRS Diamantbohrer für die Kavitätenpräparation in 30 Sekunden - nti.de",
+   "h1": "InPrep zur Kavitätenpräparation in 30 Sekunden 846KRS-019C-FG",
+   "models": [
+    "khoaninprep"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/tungsten-carbide-cutter-for-milling-technique-p9745/",
+   "title": "Tungsten carbide cutter for Milling technique - nti.de",
+   "h1": "Tungsten carbide cutter for Milling technique HF364KRF-060",
+   "models": [
+    "khoantungstencarbidecutter"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/tungsten-carbide-cutter-for-milling-technique-p9746/",
+   "title": "Tungsten carbide cutter for Milling technique - nti.de",
+   "h1": "Tungsten carbide cutter for Milling technique HF364KRNP-060",
+   "models": [
+    "khoantungstencarbidecutter"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/finishing-burs/",
+   "title": "Finishing Carbide Burs - nti.de",
+   "h1": "Finishing Carbide Burs",
+   "models": [
+    "khoan"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/finishing-burs-hp/",
+   "title": "Finishing Carbide Burs - nti.de",
+   "h1": "Finishing Carbide Burs",
+   "models": [
+    "khoan"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/de/push-finishing-kit-p5267/",
+   "title": "PUSH finishing kit - nti.de",
+   "h1": "PUSH finishing kit SET-1995",
+   "models": [
+    "khoan"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/de/service/download-doc-de/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/diamondinstruments/",
+   "title": "Diamond Instruments - nti.de",
+   "h1": "Diamond Instruments",
+   "models": [
+    "khoankim"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/surgery-instruments/",
+   "title": "Surgery Instruments - nti.de",
+   "h1": "Surgery Instruments",
+   "models": [
+    "khoankim",
+    "khoansurgeryburs"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/diamondinstrumentshp/",
+   "title": "HP Diamonds - nti.de",
+   "h1": "HP Diamonds",
+   "models": [
+    "khoankim"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/pt/brocas-tungstenio/",
+   "title": "Brocas de Tungstênio - nti.de",
+   "h1": "Brocas de Tungstênio",
+   "models": [
+    "khoantungstencarbide"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/pt/fresas-tungsteniohmf/",
+   "title": "Fresas de Tungstênio - nti.de",
+   "h1": "Fresas de Tungstênio",
+   "models": [
+    "khoantungstencarbide"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/pt/brocas-tungstenio-hb/",
+   "title": "Brocas de Tungstênio - nti.de",
+   "h1": "Brocas de Tungstênio",
+   "models": [
+    "khoantungstencarbide"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/es/empresa/",
+   "title": "Empresa - nti.de",
+   "h1": "",
+   "models": [
+    "khoanem"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.nti.de/pt/empresa/",
+   "title": "Empresa - nti.de",
+   "h1": "",
+   "models": [
+    "khoanem"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/pt/info-hub/download-doc-pt/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/it/gemma-p23147/",
+   "title": "Gemma - nti.de",
+   "h1": "Gemma 368-010F-FG",
+   "models": [
+    "khoanem"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/it/info-hub/download-doc-it/",
+     "t": "Download",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/endodontics/",
+   "title": "Endodontics - nti.de",
+   "h1": "Endodontics",
+   "models": [
+    "endodontics"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.nti.de/en/tungsten-carbide-round-bur-for-endodontics-p9650/",
+   "title": "Tungsten carbide round bur for endodontics - nti.de",
+   "h1": "Tungsten carbide round bur for endodontics H1SEB-004-RAL",
+   "models": [
+    "endodontics"
+   ],
+   "docs": [
+    {
+     "u": "https://www.nti.de/en/info-hub/download-doc-en/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "brand": "Kerr",
+ "base": [
+  "https://www.kerrdental.com/",
+  "https://www.kerrdental.com/en-us"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "stainlesssteel",
+   "name": "Trâm tay nội nha Stainless Steel Kerr",
+   "kw": [
+    "stainless",
+    "steel"
+   ]
+  },
+  {
+   "model": "tramtaynoinhasybronendo",
+   "name": "Trâm tay nội nha SybronEndo",
+   "kw": [
+    "sybronendo"
+   ]
+  },
+  {
+   "model": "tfadaptive",
+   "name": "Trâm máy TF ADAPTIVE FILE SybronEndo",
+   "kw": [
+    "tf",
+    "adaptive",
+    "sybronendo"
+   ]
+  },
+  {
+   "model": "khoanaxxess",
+   "name": "Bộ mũi khoan mở tủy LA AXXESS 2.0 - 12 mũi khoan SybronEndo",
+   "kw": [
+    "la",
+    "axxess",
+    "sybronendo"
+   ]
+  }
+ ],
+ "pages": []
+}

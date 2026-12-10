@@ -1,0 +1,49 @@
+{
+ "brand": "Helmut Zepf",
+ "base": [
+  "https://www.zepf-dental.com/en/"
+ ],
+ "sitemapUrls": 103,
+ "lines": [
+  {
+   "model": "muicatnuou35mm40mm50mmhelmutzepf",
+   "name": "Mũi cắt nướu -3.5MM/-4.0MM/-5.0MM Helmut Zepf",
+   "kw": []
+  },
+  {
+   "model": "trephineinside",
+   "name": "Mũi cắt xương Trephine Inside -3/-5MM Helmut Zepf",
+   "kw": [
+    "trephine",
+    "inside"
+   ]
+  },
+  {
+   "model": "trephineinsidesize",
+   "name": "Mũi cắt xương Trephine Inside size 1.7-9mm Helmut Zepf",
+   "kw": [
+    "trephine",
+    "inside",
+    "size"
+   ]
+  },
+  {
+   "model": "khoankim023c029c",
+   "name": "Mũi khoan kim cương 023C/029C Helmut Zepf",
+   "kw": [
+    "023c",
+    "029c"
+   ]
+  },
+  {
+   "model": "khoan014c016c018c",
+   "name": "Mũi khoan trụ tròn 014C/016C/018C Helmut Zepf",
+   "kw": [
+    "014c",
+    "016c",
+    "018c"
+   ]
+  }
+ ],
+ "pages": []
+}

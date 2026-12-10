@@ -1,0 +1,39 @@
+{
+ "brand": "YDM",
+ "base": [
+  "https://www.ydm.co.jp/en/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "jawopeningtrainer",
+   "name": "Cục cắn phẫu thuật Jaw Opening Trainer YDM",
+   "kw": [
+    "jaw",
+    "opening",
+    "trainer"
+   ]
+  },
+  {
+   "model": "sonde",
+   "name": "Dụng cụ phẫu thuật Sonde YDM",
+   "kw": [
+    "sonde"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Rọ đựng mũi khoan để hấp YDM 66mm",
+   "kw": []
+  },
+  {
+   "model": "sharpeningstone",
+   "name": "Đá mài dụng cụ Sharpening Stone YDM",
+   "kw": [
+    "sharpening",
+    "stone"
+   ]
+  }
+ ],
+ "pages": []
+}

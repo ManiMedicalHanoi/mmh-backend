@@ -1,0 +1,41 @@
+{
+ "brand": "Osung",
+ "base": [
+  "https://www.osungmnd.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "broachholder",
+   "name": "Broach Holder Osung",
+   "kw": [
+    "broach",
+    "holder"
+   ]
+  },
+  {
+   "model": "veneerchi",
+   "name": "Bộ mũi mài veneer 7 chi tiết - Osung",
+   "kw": [
+    "veneer",
+    "chi"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Mũi khoan xương - Trephin Bur Osung",
+   "kw": [
+    "trephin"
+   ]
+  },
+  {
+   "model": "tissuepunch",
+   "name": "Mũi phẫu thuật nướu - Tissue Punch Osung",
+   "kw": [
+    "tissue",
+    "punch"
+   ]
+  }
+ ],
+ "pages": []
+}
