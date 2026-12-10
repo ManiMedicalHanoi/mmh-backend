@@ -1,15 +1,16 @@
-# Tab "Tài liệu sản phẩm" (luồng 2) từ research/dental/out/docs_rows.json ⇒ xlsx 1 tab.  python3 tools/dental/docs_sheet.py <out.xlsx>
+# Tab "Tài liệu sản phẩm" (luồng 2) từ research/dental/out/docs_rows[_<set>].json ⇒ xlsx 1 tab.  python3 tools/dental/docs_sheet.py <out.xlsx> [endo]
 import json, sys, os, re
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 D = os.path.join(os.path.dirname(__file__), '../../research/dental/out')
-R = json.load(open(os.path.join(D, 'docs_rows.json')))
+SET = sys.argv[2] if len(sys.argv) > 2 else ''
+R = json.load(open(os.path.join(D, f"docs_rows{'_' + SET if SET else ''}.json")))
 ORD = {g: i for i, g in enumerate(['Composite', 'Keo dán (Bond)', 'Tẩy trắng', 'Trâm tay', 'Trâm máy', 'Trám bít ống tủy', 'Mũi khoan'])}
 R.sort(key=lambda r: (not r['docs'], ORD.get(r['g1'], 9), r['g2'], r['brand'].lower(), r['name']))
 KINDS = ['IFU', 'Brochure / catalogue', 'Tài liệu kỹ thuật', 'SDS']
 NAVY, LINE = '2C4A5E', 'BCD4E6'; F = 'Aptos'; th = Side(style='thin', color=LINE); B = Border(top=th, bottom=th, left=th, right=th)
-wb = Workbook(); ws = wb.active; ws.title = 'Tài liệu sản phẩm'
+wb = Workbook(); ws = wb.active; ws.title = 'Tài liệu SP · Trâm & mũi khoan' if SET == 'endo' else 'Tài liệu sản phẩm'
 cols = ['STT', 'Nhóm SP MMH', 'Nhóm con', 'Hãng', 'Dòng sản phẩm (tên trên sàn)', 'Số dòng trong Bảng giá', 'IFU (hướng dẫn sử dụng)', 'Brochure / catalogue',
         'Tài liệu kỹ thuật', 'SDS (an toàn hoá chất)', 'Trang sản phẩm của hãng', 'Nguồn', 'Link khác (cùng loại)', 'Tình trạng']
 W = [5, 13, 22, 14, 44, 9, 34, 34, 34, 30, 34, 14, 50, 22]

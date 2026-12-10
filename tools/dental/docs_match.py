@@ -44,16 +44,24 @@ for bk, j in web.items():
 CATB = {}
 for f in drive:
     t = f['title']
-    if not re.search(r'catalog', t, re.I) or re.search(r'ortho' if SET else r'endo|burs|ortho|mui khoan|mũi khoan', t, re.I): continue
+    if not re.search(r'catalog|^nti\.pdf', t, re.I) or re.search(r'ortho|restoration' if SET else r'endo|burs|ortho|mui khoan|mũi khoan', t, re.I): continue
     for bkey, pat in [('voco', 'voco'), ('tokuyama', 'tokuyama'), ('gc', r'(^|[^a-z])gc([^a-z]|$)'), ('coltene', 'coltene'), ('ivoclar', 'ivoclar'), ('shofu', 'shofu'), ('3m', r'(^|[^a-z0-9])3m'),
-                      ('fgm', 'fgm'), ('metabiomed', 'meta biomed'), ('vericom', 'vericom'), ('spidentdental', 'spident'), ('sdi', r'(^|[^a-z])sdi'), ('dentsplysirona', 'densply|dentsply'), ('dmg', r'(^|[^a-z])dmg'), ('kerr', 'kerr'), ('fkg', 'fkg'), ('micromega', 'micro mega|micro-mega'), ('diadent', 'diadent|dia fil'), ('mani', r'general mani|mani general'), ('komet', 'komet')]:
+                      ('fgm', 'fgm'), ('metabiomed', 'meta biomed'), ('vericom', 'vericom'), ('spidentdental', 'spident'), ('sdi', r'(^|[^a-z])sdi'), ('dentsplysirona', 'densply|dentsply'), ('dmg', r'(^|[^a-z])dmg'), ('kerr', 'kerr'), ('fkg', 'fkg'), ('micromega', 'micro mega|micro-mega'), ('diadent', 'diadent|dia fil'), ('mani', r'general mani|mani general'), ('komet', 'komet'), ('perfectendo', 'perfect'), ('sswhite', 'sswhite|ss white'), ('nti', r'^nti')]:
         if re.search(pat, t.lower()) and bkey not in CATB: CATB[bkey] = f
 COMMON = set('file files bur burs niti k h rotary hand diamond carbide bulk fill flow flo universal nano micro composite bond injectable kit plus one ii iii x xt a1 a2 a3 b1 se up high low gel ml pack refill syringe the new'.split())
 def toks(t):
     t = re.sub(r'([a-z])([A-Z])', r'\1 \2', t); t = re.sub(r'(?i)composite', ' composite', t)
     w = [x for x in re.split(r'[^a-z0-9]+', unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()) if x]
     return set(w) | {a + b for a, b in zip(w, w[1:])}
+FAM = [('mani', r'mani|mmh|jizai|compath|glide ?finder|d ?finder|rt ?file|dia-?burs|^k-files _|^medium k-files|^3carbide|^36stainless'), ('dentsplysirona', r'protaper|trunatomy|waveone|dentsply|densply|ceram ?x|sdr|spectrum|prime ?& ?bond'),
+       ('coltene', r'hyflex|coltene|brilliant|one coat|nt-premium'), ('3m', r'filtek|clinpro|single bond|3m'), ('ivoclar', r'tetric|ivoclar|empress|heliobond'),
+       ('gc', r'g-?aenial|solare|everx|g-?bond|gc '), ('shofu', r'beautifil|shofu'), ('tokuyama', r'palfique|estelite|omnichroma|tokuyama'), ('kerr', r'kerr|optibond|harmonize|sonicfill'),
+       ('fkg', r'fkg|race|xp-?endo'), ('micromega', r'micro ?mega|one ?curve'), ('diadent', r'diadent|dia fil'), ('vericom', r'vericom|denfil'), ('metabiomed', r'meta biomed|nexcomp')]
+def fam_of(title):
+    t = title.lower(); return {b for b, p in FAM if re.search(p, t)}
 def drive_ok(title, kw, brand, NAME=''):
+    f = fam_of(title)
+    if f and na(brand) not in f and not (na(brand) == 'dentsplysirona' and 'dentsplysirona' in f): return False
     if not kw or re.search(r'benh.?vien|cong.?ty|bao.?gia|quotation|de.?xuat|^viet_', na(title).replace('',''), re.I) or re.search(r'bệnh viện|công ty|báo giá|^viet_', title.lower()): return False
     T = toks(title)
     ks = kw[:3]
@@ -61,7 +69,7 @@ def drive_ok(title, kw, brand, NAME=''):
     if {'gingiva','enamel','lx5','flow','injectable','bulk','sculpt','posterior','anterior','one','quick','stains','primer','core'} & words(title) - words(NAME): return False
     if not all(k in T for k in ks): return False
     bt = {na(x) for x in re.split(r'\W+', brand) if len(x) > 1} | ({'mani', 'mmh'} if na(brand) == 'mani' else set())
-    if na(brand) == 'mani': return bool(bt & T)
+    if na(brand) == 'mani': return bool(bt & T) or any(k in ('jizai','endocompath','compath','glidefinder','dfinder','rtfile','diaburs') for k in ks)
     return bool(bt & T) or any(k not in COMMON and len(k) >= 4 for k in ks)
 out = []
 for l in lines:
@@ -91,6 +99,8 @@ for l in lines:
         if drive_ok(f['title'], kw, l['brand'], NAME):
             k = kind(f['title']) or 'Brochure / catalogue'; cand.append((k, f['title'], f['url'], 'Drive MMH', ''))
     for m in manual.get(f"{l['brand']}|{l['model']}", []): cand.append((m['k'], m['t'], m['u'], m.get('src', 'Web hãng'), m.get('page', '')))
+    if not any(c[0] == 'Brochure / catalogue' for c in cand):
+        for m in manual.get(f"{l['brand']}|_brand", []): cand.append((m['k'], m['t'], m['u'], m.get('src', 'Web hãng'), ''))
     if not any(c[0] == 'Brochure / catalogue' for c in cand) and bk in CATB:
         f = CATB[bk]; cand.append(('Brochure / catalogue', 'Catalogue chung của hãng: ' + f['title'], f['url'], 'Drive MMH', ''))
     row = {k: v for k, v in l.items()}; row['docs'] = {}; row['page'] = next((c[4] for c in cand if c[4]), '') or (sorted(PG, key=lambda u: (not re.search(r'/en[_-](us|li|eme)|/en/', u), len(u)))[0] if PG else '')
