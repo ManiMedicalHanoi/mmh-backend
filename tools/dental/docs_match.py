@@ -1,16 +1,19 @@
 # Ghép tài liệu (web hãng: research/dental/docs/<hãng>.json · Drive MMH: docs/drive_hits.json · tra tay: docs/manual.json) vào dòng SP (out/lines_mat.json)
 # ⇒ out/docs_rows.json: mỗi dòng SP, mỗi loại tài liệu (IFU · Brochure / catalogue · Tài liệu kỹ thuật · SDS) 1 link tốt nhất + link phụ.
 import json, os, re, glob, unicodedata
+import sys
 D = os.path.join(os.path.dirname(__file__), '../../research/dental')
+SET = (sys.argv[1] if len(sys.argv) > 1 else '')
+SFX = ('_' + SET) if SET else ''
 na = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', str(s or '')).encode('ascii', 'ignore').decode().lower())
-lines = json.load(open(f'{D}/out/lines_mat.json'))
+lines = json.load(open(f'{D}/out/lines_{SET or "mat"}.json'))
 drive = json.load(open(f'{D}/docs/drive_hits.json')) if os.path.exists(f'{D}/docs/drive_hits.json') else []
-manual = json.load(open(f'{D}/docs/manual.json')) if os.path.exists(f'{D}/docs/manual.json') else {}
+manual = json.load(open(f'{D}/docs{SFX}/manual.json')) if os.path.exists(f'{D}/docs{SFX}/manual.json') else {}
 web, KW, W2 = {}, {}, {}
-for f in glob.glob(f'{D}/docs2/*.json'):
+for f in glob.glob(f'{D}/docs2{SFX}/*.json'):
     j = json.load(open(f))
     for l in j['lines']: W2[(na(j['brand']), l['model'])] = l['hits']
-for f in glob.glob(f'{D}/docs/*.json'):
+for f in glob.glob(f'{D}/docs{SFX}/*.json'):
     if os.path.basename(f) in ('drive_hits.json', 'manual.json'): continue
     j = json.load(open(f)); web[na(j['brand'])] = j
     for l in j.get('lines', []): KW[(na(j['brand']), l['model'])] = l.get('kw') or []
@@ -41,11 +44,11 @@ for bk, j in web.items():
 CATB = {}
 for f in drive:
     t = f['title']
-    if not re.search(r'catalog', t, re.I) or re.search(r'endo|burs|ortho|mui khoan|mũi khoan', t, re.I): continue
+    if not re.search(r'catalog', t, re.I) or re.search(r'ortho' if SET else r'endo|burs|ortho|mui khoan|mũi khoan', t, re.I): continue
     for bkey, pat in [('voco', 'voco'), ('tokuyama', 'tokuyama'), ('gc', r'(^|[^a-z])gc([^a-z]|$)'), ('coltene', 'coltene'), ('ivoclar', 'ivoclar'), ('shofu', 'shofu'), ('3m', r'(^|[^a-z0-9])3m'),
-                      ('fgm', 'fgm'), ('metabiomed', 'meta biomed'), ('vericom', 'vericom'), ('spidentdental', 'spident'), ('sdi', r'(^|[^a-z])sdi'), ('dentsplysirona', 'densply|dentsply'), ('dmg', r'(^|[^a-z])dmg')]:
+                      ('fgm', 'fgm'), ('metabiomed', 'meta biomed'), ('vericom', 'vericom'), ('spidentdental', 'spident'), ('sdi', r'(^|[^a-z])sdi'), ('dentsplysirona', 'densply|dentsply'), ('dmg', r'(^|[^a-z])dmg'), ('kerr', 'kerr'), ('fkg', 'fkg'), ('micromega', 'micro mega|micro-mega'), ('diadent', 'diadent|dia fil'), ('mani', r'general mani|mani general'), ('komet', 'komet')]:
         if re.search(pat, t.lower()) and bkey not in CATB: CATB[bkey] = f
-COMMON = set('bulk fill flow flo universal nano micro composite bond injectable kit plus one ii iii x xt a1 a2 a3 b1 se up high low gel ml pack refill syringe the new'.split())
+COMMON = set('file files bur burs niti k h rotary hand diamond carbide bulk fill flow flo universal nano micro composite bond injectable kit plus one ii iii x xt a1 a2 a3 b1 se up high low gel ml pack refill syringe the new'.split())
 def toks(t):
     t = re.sub(r'([a-z])([A-Z])', r'\1 \2', t); t = re.sub(r'(?i)composite', ' composite', t)
     w = [x for x in re.split(r'[^a-z0-9]+', unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()) if x]
@@ -96,9 +99,9 @@ for l in lines:
         seen = []; [seen.append(c) for c in cs if c[2] not in [x[2] for x in seen]]
         if seen: row['docs'][k] = [{'t': c[1], 'u': c[2], 'src': c[3]} for c in seen[:3]]
     out.append(row)
-json.dump(out, open(f'{D}/out/docs_rows.json', 'w'), ensure_ascii=False)
+json.dump(out, open(f'{D}/out/docs_rows{SFX}.json', 'w'), ensure_ascii=False)
 need = [{'brand': r['brand'], 'model': r['model'], 'name': r['name'], 'kw': KW.get((na(r['brand']), r['model'])) or []} for r in out if not r['docs'].get('IFU')]
-json.dump(need, open(f'{D}/out/need_docs.json', 'w'), ensure_ascii=False)
+json.dump(need, open(f'{D}/out/need_docs{SFX}.json', 'w'), ensure_ascii=False)
 print('Cần tìm thêm (chưa có IFU):', len(need))
 print('Dòng SP:', len(out), '· có tài liệu:', sum(1 for r in out if r['docs']), '· IFU:', sum(1 for r in out if r['docs'].get('IFU')),
       '· Brochure:', sum(1 for r in out if r['docs'].get('Brochure / catalogue')), '· Kỹ thuật:', sum(1 for r in out if r['docs'].get('Tài liệu kỹ thuật')))

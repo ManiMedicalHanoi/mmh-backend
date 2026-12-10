@@ -3,12 +3,13 @@
 // Chạy trên GitHub Actions (máy phiên Claude bị chặn trang hãng). node tools/dental/docs.mjs [hãng,hãng]  ⇒ work/docs/<hãng>.json
 import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const OUT = path.join(ROOT, 'work/docs'); fs.mkdirSync(OUT, { recursive: true });
+const ARGS = process.argv.slice(2).join(' ').split(/[\s,]+/).filter(Boolean); const SET = (ARGS.find(a => a.startsWith('set=')) || 'set=').slice(4);
+const OUT = path.join(ROOT, 'work/docs' + (SET ? '_' + SET : '')); fs.mkdirSync(OUT, { recursive: true });
 const BR = JSON.parse(fs.readFileSync(new URL('./brands.json', import.meta.url)));
-const LINES = JSON.parse(fs.readFileSync(path.join(ROOT, 'research/dental/out/lines_mat.json')));
+const LINES = JSON.parse(fs.readFileSync(path.join(ROOT, `research/dental/out/lines_${SET || 'mat'}.json`)));
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const sleep = ms => new Promise(r => setTimeout(r, ms)), na = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const only = (process.argv[2] || '').split(',').filter(Boolean);
+const only = ARGS.filter(a => !a.startsWith('set='));
 let BP = null;
 async function get(u) { try { const r = await fetch(u, { headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.text(); } catch (e) {}
   try { if (!BP) BP = await ctx.newPage(); const r = await BP.goto(u, { timeout: 40000, waitUntil: 'domcontentloaded' }); if (r && r.ok()) return await r.text(); } catch (e) {} return ''; }
@@ -20,7 +21,7 @@ async function sitemap(bases, cap = 60000) {
   return [...new Set(out)];
 }
 // từ khoá của 1 dòng SP: tên model (từ trong tên SP không phải tiếng Việt, bỏ hãng / từ chung)
-const GEN = new Set('vivadent espe solventum sirona noritake dentsply ivoclar kuraray universal4 refill syr ref intro basic starter mau shade a1 a2 a3 a3.5 b1 b2 c2 opaque enamel dentin trong suot ml 2.5ml 5ml 4mm 4g 2g 3g composite compozit keo dan bond nha khoa tay trang rang gel the he chinh hang cho va voi cua tai phong nha mau hop lo chai ong tuyp kit set refill intro dental ml g syringe'.split(' '));
+const GEN = new Set('tram tay may mui khoan kim cuong file files nitni niti noi nha rotary hand bur burs diamond carbide fg ra hp mm vi hop cay cai sterile tiet trung vivadent espe solventum sirona noritake dentsply ivoclar kuraray universal4 refill syr ref intro basic starter mau shade a1 a2 a3 a3.5 b1 b2 c2 opaque enamel dentin trong suot ml 2.5ml 5ml 4mm 4g 2g 3g composite compozit keo dan bond nha khoa tay trang rang gel the he chinh hang cho va voi cua tai phong nha mau hop lo chai ong tuyp kit set refill intro dental ml g syringe'.split(' '));
 function kws(l, brand) { const b = new Set(na(brand).split(/\W+/)); const w = String(l.name).split(/[\s\-–,()/|+:™®]+/).filter(x => x && !/[̀-ͯđĐ]/.test(x.normalize('NFD'))).map(x => na(x).replace(/[^a-z0-9]/g, '')).filter(x => x.length > 1 && !GEN.has(x) && !b.has(x) && !/^\d+([.,]\d+)?(g|ml|mm|gr)?$/.test(x));
   return [...new Set(w)].slice(0, 5); }
 const KIND = [['IFU', /ifu|instruction|directions|gebrauch|mode d.emploi|instrucciones|use\b|hdsd/i], ['Brochure / catalogue', /brochure|catalog|flyer|leaflet|folder|product (info|guide)|prospekt/i], ['Tài liệu kỹ thuật', /technical|scientific|documentation|data ?sheet|tds|product profile|whitepaper|study|ftp|spec/i], ['SDS', /sds|msds|safety data|sicherheitsdaten/i]];

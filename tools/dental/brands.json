@@ -97,6 +97,11 @@
    "kerrdental.com",
    "kerrdental.eu",
    "kavokerr.com"
+  ],
+  "alias": [
+   "Kerr",
+   "SybronEndo",
+   "Kerr Endo"
   ]
  },
  "Shofu": {
@@ -345,6 +350,169 @@
   ],
   "dom": [
    "unicagroup.it"
+  ]
+ },
+ "MANI": {
+  "base": [
+   "https://www.mani.co.jp/en/"
+  ],
+  "dom": [
+   "mani.co.jp"
+  ]
+ },
+ "Komet": {
+  "base": [
+   "https://www.kometdental.com/",
+   "https://www.komet.de/en/"
+  ],
+  "dom": [
+   "kometdental.com",
+   "komet.de",
+   "kometusa.com"
+  ]
+ },
+ "NTI": {
+  "base": [
+   "https://www.nti.de/en/"
+  ],
+  "dom": [
+   "nti.de"
+  ]
+ },
+ "STRAUSS": {
+  "base": [
+   "https://www.strauss-diamond.com/"
+  ],
+  "dom": [
+   "strauss-diamond.com"
+  ],
+  "alias": [
+   "STRAUSS",
+   "Strauss"
+  ]
+ },
+ "MDT": {
+  "base": [
+   "https://www.mdt-dental.com/",
+   "https://www.mdtdental.com/"
+  ],
+  "dom": [
+   "mdt-dental.com",
+   "mdtdental.com"
+  ]
+ },
+ "FKG": {
+  "base": [
+   "https://www.fkg.ch/"
+  ],
+  "dom": [
+   "fkg.ch"
+  ],
+  "alias": [
+   "FKG",
+   "FKG Dentaire SA"
+  ]
+ },
+ "VDW": {
+  "base": [
+   "https://www.vdw-dental.com/en/"
+  ],
+  "dom": [
+   "vdw-dental.com"
+  ]
+ },
+ "Micro-Mega": {
+  "base": [
+   "https://micro-mega.com/"
+  ],
+  "dom": [
+   "micro-mega.com"
+  ]
+ },
+ "Diaswiss": {
+  "base": [
+   "https://www.diaswiss.ch/"
+  ],
+  "dom": [
+   "diaswiss.ch"
+  ],
+  "alias": [
+   "Diaswiss",
+   "DIASWISS"
+  ]
+ },
+ "Edenta": {
+  "base": [
+   "https://www.edenta.com/"
+  ],
+  "dom": [
+   "edenta.com",
+   "edenta.ch"
+  ]
+ },
+ "Helmut Zepf": {
+  "base": [
+   "https://www.zepf-dental.com/en/"
+  ],
+  "dom": [
+   "zepf-dental.com"
+  ]
+ },
+ "Woodpecker": {
+  "base": [
+   "https://www.glwoodpecker.com/"
+  ],
+  "dom": [
+   "glwoodpecker.com"
+  ]
+ },
+ "Diadent": {
+  "base": [
+   "https://www.diadent.com/"
+  ],
+  "dom": [
+   "diadent.com",
+   "diadent.co.kr"
+  ]
+ },
+ "YDM": {
+  "base": [
+   "https://www.ydm.co.jp/en/"
+  ],
+  "dom": [
+   "ydm.co.jp"
+  ]
+ },
+ "Bowon Dental": {
+  "base": [
+   "https://www.bowondental.com/"
+  ],
+  "dom": [
+   "bowondental.com"
+  ]
+ },
+ "DFS": {
+  "base": [
+   "https://www.dfs-diamon.com/en/"
+  ],
+  "dom": [
+   "dfs-diamon.com"
+  ]
+ },
+ "Romidan": {
+  "base": [
+   "https://www.romidan.com/"
+  ],
+  "dom": [
+   "romidan.com"
+  ]
+ },
+ "Osung": {
+  "base": [
+   "https://www.osungmnd.com/"
+  ],
+  "dom": [
+   "osungmnd.com"
   ]
  }
 }
