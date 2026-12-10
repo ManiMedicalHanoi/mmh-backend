@@ -1420,4 +1420,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Danh sách nhà thầu: mọi dòng của phần đều không trúng; `wtrLose_` thêm phần tử [4] = tên phần; đệm `wtau3:`). `wtmtBidders_` (wPipe / wMeet / email tuần) mỗi phần thêm `w` (số nhà thầu trúng, -1 = chưa rõ) · `nm` · `why` (đệm `wtpi_bid3:`).
   `MMH_TenderAuto.gs` v1.4 (crm-surgical + crm-dental): NPP dự phần không ai trúng ⇒ vẫn 8 Trượt, ghi chú "trượt cả lô…"; NPP không dự mà gói có phần không ai trúng ⇒ `nowin`: GIỮ bước (không chuyển 10), chỉ ghi chú.
   Tender Map v61: thẻ dòng hàng ghi "không trúng: trượt cả lô, không nhà thầu nào trúng" + hướng dẫn Sales cập nhật bước Tiếp cận & thuyết phục cho lần thầu lại (KHÔNG phải Duy trì — Duy trì chỉ sau khi trúng).
+- **10/12/2026 — Giá bán lẻ + tài liệu sản phẩm nha khoa (sannhakhoa.vn · 49p.vn, người dùng yêu cầu; app khác kết nối được)**: cào + phân nhóm ở `tools/dental/` (workflow **Giá nha khoa — cào sàn nha khoa · 49p**, việc = dòng đầu `research/dental/run.txt`),
+  dữ liệu `research/dental/` (README). Kết quả: Google Sheet `1iQI7f81DHUuw2-6RevnI2p_p5GkrZAIP8BaImLHI574` (tab Bảng giá · Tổng hợp theo nhóm · Chi tiết theo nguồn · Tài liệu sản phẩm · Tài liệu SP · Trâm & mũi khoan; 7 nhóm MMH,
+  trùng ⇒ 1 dòng giá cao nhất). **App đọc qua Training Hub** `training ▸ RH_DentalPrice.gs` (HUB v3.73): `dpMeta` · `dpPrices {g1,g2,brand,q,off,n}` · `dpDocs {set: mat|endo}` (ô link `{t,u}`),
+  cần phiên `tk` hoặc `key` = 8 ký tự cuối Script ID; đệm 30 phút theo giờ sửa file. Dựng lại tab = xlsx ⇒ Drive tạm ⇒ copy sheet vào file (giữ link) ⇒ xoá tab cũ, đổi tên.
 

@@ -1,0 +1,35 @@
+name: Giá nha khoa — cào sàn nha khoa · 49p
+# 09/12/2026: tools/dental/ (Playwright) ⇒ research/dental/ (giá công khai) ⇒ Training Hub dpPut ⇒ Google Sheet tổng hợp.
+# research/dental/run.txt dòng đầu = việc: probe | crawl | push (push nhánh claude/** hoặc ccr-** sửa tools/dental/** hay run.txt).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**', 'ccr-**']
+    paths: ['tools/dental/**', 'research/dental/run.txt', '.github/workflows/dental-price.yml']
+permissions: { contents: write }
+concurrency:
+  group: dental-price-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Chạy việc
+        run: |
+          OP=$(head -1 research/dental/run.txt 2>/dev/null | tr -d '\r' | awk '{print $1}'); OP=${OP:-none}; echo "OP=$OP"; if [ ! -f "tools/dental/$OP.mjs" ]; then echo "Không có việc"; exit 0; fi
+          echo "TH_URL=https://script.google.com/macros/s/$(node -e 'console.log(require("./backends.json").training.deploymentId)')/exec" >> $GITHUB_ENV
+          echo "TH_KEY=$(node -e 'console.log(require("./backends.json").training.scriptId.slice(-8))')" >> $GITHUB_ENV
+          echo "OP=$OP" >> $GITHUB_ENV
+          node tools/dental/$OP.mjs $(head -1 research/dental/run.txt 2>/dev/null | cut -s -d' ' -f2-)
+      - name: Ghi kết quả lên nhánh
+        if: ${{ !cancelled() && github.ref_name != 'main' }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p research/dental && cp -r work/* research/dental/ 2>/dev/null || true
+          git add research/dental; git commit -m "Giá nha khoa: kết quả $OP" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done

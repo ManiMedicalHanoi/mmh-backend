@@ -1,0 +1,91 @@
+{
+ "brand": "Beyond",
+ "base": [
+  "https://www.beyonddent.com/"
+ ],
+ "sitemapUrls": 54,
+ "lines": [
+  {
+   "model": "chebluesealgingival",
+   "name": "Vật liệu che nướu Beyond BlueSeal Gingival",
+   "kw": [
+    "che",
+    "blueseal",
+    "gingival"
+   ]
+  },
+  {
+   "model": "corewhitetakehomewhitening",
+   "name": "Vật liệu tẩy trắng tại nhà Corewhite Take-Home Whitening Kit Beyond",
+   "kw": [
+    "corewhite",
+    "take",
+    "home",
+    "whitening"
+   ]
+  },
+  {
+   "model": "max",
+   "name": "Beyond Max 5 Kit - tẩy trắng răng 35% Hydrogen peroxide",
+   "kw": [
+    "max",
+    "hydrogen",
+    "peroxide"
+   ]
+  },
+  {
+   "model": "maxtreatment",
+   "name": "Bộ tẩy trắng răng Beyond Max 5 Treatment Kit - Beyond",
+   "kw": [
+    "max",
+    "treatment"
+   ]
+  },
+  {
+   "model": "solosingletreatment",
+   "name": "Bộ tẩy trắng răng Beyond Solo Single Treatment Kit - Beyond",
+   "kw": [
+    "solo",
+    "single",
+    "treatment"
+   ]
+  },
+  {
+   "model": "blasttreatment",
+   "name": "Vật liệu tẩy trắng răng Beyond Blast Treatment Kit",
+   "kw": [
+    "blast",
+    "treatment"
+   ]
+  },
+  {
+   "model": "iiultrawhiteningaccelerator",
+   "name": "Đèn tẩy trắng răng Beyond II Ultra Whitening Accelerator",
+   "kw": [
+    "ii",
+    "ultra",
+    "whitening",
+    "accelerator"
+   ]
+  },
+  {
+   "model": "polusadvanced",
+   "name": "Đèn tẩy trắng răng Beyond Polus Advanced",
+   "kw": [
+    "polus",
+    "advanced"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://beyonddent.com/the-future-of-teeth-whitening-the-beyond-polus-advanced-teeth-whitening-accelerator/",
+   "title": "The Future of Teeth Whitening: The BEYOND Polus Advanced Teeth Whitening Accelerator – BEYOND INTERNATIONAL INC.",
+   "h1": "",
+   "models": [
+    "polusadvanced"
+   ],
+   "docs": []
+  }
+ ]
+}

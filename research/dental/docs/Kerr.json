@@ -1,0 +1,110 @@
+{
+ "brand": "Kerr",
+ "base": [
+  "https://www.kerrdental.com/",
+  "https://www.kerrdental.com/en-us"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "sonicfill",
+   "name": "Composite trám khối SONICFILL - KERR",
+   "kw": [
+    "sonicfill"
+   ]
+  },
+  {
+   "model": "xisonicfillsonicfill",
+   "name": "Xi măng hàn răng Sonic Fill (Composite trám khối SonicFill) Kerr",
+   "kw": [
+    "xi",
+    "sonic",
+    "fill",
+    "sonicfill"
+   ]
+  },
+  {
+   "model": "harmonizedentin",
+   "name": "Composite đặc đa năng thế hệ mới Harmonize Dentin Kerr",
+   "kw": [
+    "harmonize"
+   ]
+  },
+  {
+   "model": "harmonizeenamel",
+   "name": "Composite đặc đa năng thế hệ mới Harmonize Enamel Kerr",
+   "kw": [
+    "harmonize"
+   ]
+  },
+  {
+   "model": "harmonizetranslucentincisal",
+   "name": "Composite đặc đa năng thế hệ mới Harmonize Translucent, Incisal Kerr",
+   "kw": [
+    "harmonize",
+    "translucent",
+    "incisal"
+   ]
+  },
+  {
+   "model": "herculiteprecisdentin",
+   "name": "Composite hạt độn nano - Herculite Precis Dentin Kerr",
+   "kw": [
+    "nano",
+    "herculite",
+    "precis"
+   ]
+  },
+  {
+   "model": "herculiteprecisenamel",
+   "name": "Composite hạt độn nano Herculite Precis Enamel Kerr",
+   "kw": [
+    "nano",
+    "herculite",
+    "precis"
+   ]
+  },
+  {
+   "model": "neofil",
+   "name": "Composite Nanohybrid Neofil Kerr - cứng và thẩm mỹ cao",
+   "kw": [
+    "nanohybrid",
+    "neofil",
+    "cao"
+   ]
+  },
+  {
+   "model": "dyadflow",
+   "name": "Composite lỏng tự dán Dyad Flow Kerr",
+   "kw": [
+    "dyad",
+    "flow"
+   ]
+  },
+  {
+   "model": "optibonds",
+   "name": "Keo dán Optibond S - KERR",
+   "kw": [
+    "optibond"
+   ]
+  },
+  {
+   "model": "veneeroptibondversa",
+   "name": "Keo gắn veneer Optibond Versa Kerr",
+   "kw": [
+    "veneer",
+    "optibond",
+    "versa"
+   ]
+  },
+  {
+   "model": "optibonduniversal",
+   "name": "Keo Optibond Universal Kerr",
+   "kw": [
+    "optibond",
+    "universal"
+   ]
+  }
+ ],
+ "pages": []
+}

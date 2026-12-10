@@ -1,0 +1,53 @@
+{
+ "brand": "Bisco",
+ "doms": [
+  "bisco.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "allbonduniversal",
+   "name": "Keo dán đa năng All-Bond Universal Refill BISCO 6ml",
+   "kw": [
+    "all",
+    "universal"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "selecthvetch35%",
+   "name": "Gel xoi mòn răng Select HV Etch 35% - Bisco",
+   "kw": [
+    "xoi",
+    "select",
+    "hv",
+    "etch"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "men32%unietch",
+   "name": "Men ngà 32% UNI-ETCH BISCO",
+   "kw": [
+    "men",
+    "uni",
+    "etch"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "zirconiazprime",
+   "name": "Vật liệu xử lý bề mặt Zirconia Z-Prime Plus BISCO 2ml",
+   "kw": [
+    "zirconia",
+    "prime",
+    "plus"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

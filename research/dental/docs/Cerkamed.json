@@ -1,0 +1,28 @@
+{
+ "brand": "Cerkamed",
+ "base": [
+  "https://cerkamed.com/"
+ ],
+ "sitemapUrls": 297,
+ "lines": [
+  {
+   "model": "protectseal",
+   "name": "Dung dịch chống ê buốt PROTECT LIGHT SEAL Cerkamed 1ml",
+   "kw": [
+    "dung",
+    "protect",
+    "light",
+    "seal"
+   ]
+  },
+  {
+   "model": "endowhite",
+   "name": "Tẩy trắng ống tủy bị đổi màu ENDO-WHITE Cerkamed 1.2ml",
+   "kw": [
+    "endo",
+    "white"
+   ]
+  }
+ ],
+ "pages": []
+}

@@ -1,0 +1,81 @@
+{
+ "brand": "MDCLUS",
+ "doms": [
+  "mdclus.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "anycom",
+   "name": "Composite đặc - ANY-COM MDCLUS",
+   "kw": [
+    "any",
+    "com"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "anycomflow",
+   "name": "Composite lỏng - ANY-COM FLOW MDCLUS",
+   "kw": [
+    "any",
+    "com",
+    "flow"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "anybond",
+   "name": "Keo dán thế hệ thứ 5 - ANYBOND MDCLUS",
+   "kw": [
+    "anybond"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "anyetching",
+   "name": "ANY-ETCHING MDCLUS",
+   "kw": [
+    "any",
+    "etching"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "chedenttodam",
+   "name": "Che nướu DENTTO DAM MDCLUS",
+   "kw": [
+    "che",
+    "dentto",
+    "dam"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "anyflu",
+   "name": "ANY-FLU - Gel giảm ê sau tẩy trắng MDCLUS",
+   "kw": [
+    "any",
+    "flu",
+    "sau"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "wgel35%cam",
+   "name": "Gel tẩy trắng W-GEL 35% nồng độ cao, vị cam",
+   "kw": [
+    "cao",
+    "cam"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

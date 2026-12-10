@@ -1,0 +1,308 @@
+{
+ "brand": "FKG",
+ "base": [
+  "https://www.fkg.ch/"
+ ],
+ "sitemapUrls": 488,
+ "lines": [
+  {
+   "model": "gaibarbedbroaches",
+   "name": "Mũi trâm gai Barbed Broaches FKG",
+   "kw": [
+    "gai",
+    "barbed",
+    "broaches"
+   ]
+  },
+  {
+   "model": "hfile",
+   "name": "Trâm nội nha H-File FKG",
+   "kw": []
+  },
+  {
+   "model": "icfiller",
+   "name": "Trâm nội nha IC-FILLER FKG",
+   "kw": [
+    "ic",
+    "filler"
+   ]
+  },
+  {
+   "model": "kfile",
+   "name": "Trâm nội nha K-File FKG",
+   "kw": []
+  },
+  {
+   "model": "glidepathscoutrace",
+   "name": "Mũi trâm hướng dẫn GLIDEPATH SCOUT RACE - FKG",
+   "kw": [
+    "glidepath",
+    "scout",
+    "race"
+   ]
+  },
+  {
+   "model": "drace",
+   "name": "Trâm D-Race FKG",
+   "kw": [
+    "race"
+   ]
+  },
+  {
+   "model": "rmotion",
+   "name": "Trâm R-MOTION - RECIPROCATION FKG",
+   "kw": [
+    "motion",
+    "reciprocation"
+   ]
+  },
+  {
+   "model": "xpendoshaper",
+   "name": "Trâm XP-endo Shaper FKG",
+   "kw": [
+    "xp",
+    "endo",
+    "shaper"
+   ]
+  },
+  {
+   "model": "glidepathraceiso",
+   "name": "Trâm hướng dẫn GLIDEPATH RACE ISO 10 FKG",
+   "kw": [
+    "glidepath",
+    "race",
+    "iso"
+   ]
+  },
+  {
+   "model": "3dxpendoshaper",
+   "name": "Trâm nội nha 3D Xp-Endo Shaper FKG - hiệu quả trong điều trị tủy",
+   "kw": [
+    "3d",
+    "xp",
+    "endo",
+    "shaper"
+   ]
+  },
+  {
+   "model": "raceevo",
+   "name": "Trâm nội nha RACE® EVO FKG - tốc độ cao",
+   "kw": [
+    "race",
+    "evo",
+    "cao"
+   ]
+  },
+  {
+   "model": "raceiso",
+   "name": "Trâm nội nha máy - Race ISO 10 FKG",
+   "kw": [
+    "race",
+    "iso"
+   ]
+  },
+  {
+   "model": "iracequick",
+   "name": "Trâm nội nha máy - iRace Quick FKG",
+   "kw": [
+    "irace",
+    "quick"
+   ]
+  },
+  {
+   "model": "racenitishapingrace",
+   "name": "Trâm nội nha race niti Shaping Race FKG",
+   "kw": [
+    "race",
+    "shaping"
+   ]
+  },
+  {
+   "model": "3dxpdrace",
+   "name": "Trâm nội nha 3D XP nội nha lại D-RACE - FKG",
+   "kw": [
+    "3d",
+    "xp",
+    "race"
+   ]
+  },
+  {
+   "model": "3dxp",
+   "name": "Trâm nội nha 3D XP sửa soạn - ENDO SHAPER - FKG",
+   "kw": [
+    "3d",
+    "xp",
+    "endo",
+    "shaper"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://fkg.ch/d-race/",
+   "title": "D-Race – FKG Dentaire",
+   "h1": "",
+   "models": [
+    "drace"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/prerace/",
+   "title": "PreRace – FKG Dentaire",
+   "h1": "",
+   "models": [
+    "drace"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/race-evo/",
+   "title": "RACE EVO – FKG Dentaire",
+   "h1": "",
+   "models": [
+    "drace",
+    "raceevo"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/xp-endo-rise/",
+   "title": "XP-endo Rise – FKG Dentaire",
+   "h1": "",
+   "models": [
+    "xpendoshaper"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/file/xp-endo-shaper-flyer/",
+   "title": "XP-endo Shaper Flyer – FKG Dentaire",
+   "h1": "XP-endo Shaper Flyer",
+   "models": [
+    "xpendoshaper"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/product-file/xp-endo-rise/",
+   "title": "XP-endo Rise – FKG Dentaire",
+   "h1": "product file: XP-endo Rise",
+   "models": [
+    "xpendoshaper"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/file/race-evo-qna-de/",
+   "title": "RACE EVO QnA DE – FKG Dentaire",
+   "h1": "RACE EVO QnA DE",
+   "models": [
+    "raceevo"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/file/race-evo-qna-en/",
+   "title": "RACE EVO QnA EN – FKG Dentaire",
+   "h1": "RACE EVO QnA EN",
+   "models": [
+    "raceevo"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/product-file/race-iso-10/",
+   "title": "Race ISO 10 – FKG Dentaire",
+   "h1": "product file: Race ISO 10",
+   "models": [
+    "raceiso"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/file/race-iso-10-flyer-de/",
+   "title": "RACE ISO 10 Flyer DE – FKG Dentaire",
+   "h1": "RACE ISO 10 Flyer DE",
+   "models": [
+    "raceiso"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://fkg.ch/file/race-iso-10-flyer-en/",
+   "title": "RACE ISO 10 Flyer EN – FKG Dentaire",
+   "h1": "RACE ISO 10 Flyer EN",
+   "models": [
+    "raceiso"
+   ],
+   "docs": [
+    {
+     "u": "https://fkg.ch/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

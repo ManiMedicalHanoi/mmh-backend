@@ -1,0 +1,72 @@
+{
+ "brand": "Shofu",
+ "doms": [
+  "shofu.com",
+  "shofu.de",
+  "shofu.co.jp",
+  "shofu.com.sg"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "rangnhuacompositeshofu",
+   "name": "Răng nhựa Composite SHOFU",
+   "kw": [],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "beautifiliiflow",
+   "name": "Composite lỏng  Beautifil II Flow - Shofu",
+   "kw": [
+    "beautifil",
+    "ii",
+    "flow"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "beautifilinjectablex",
+   "name": "Composite lỏng Beautifil Injectable X - Shofu",
+   "kw": [
+    "beautifil",
+    "injectable"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "chebeautifilopaquer",
+   "name": "Composite lỏng che cùi Beautifil Opaquer Shofu",
+   "kw": [
+    "che",
+    "beautifil",
+    "opaquer"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "coatit",
+   "name": "Nhựa phủ bảo vệ phục hình Coat It - Shofu",
+   "kw": [
+    "coat",
+    "it"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "universalbeautibondxtreme",
+   "name": "Bộ keo dán Universal BEAUTIBOND XTREME",
+   "kw": [
+    "universal",
+    "beautibond",
+    "xtreme"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

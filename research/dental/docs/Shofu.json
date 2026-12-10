@@ -1,0 +1,1848 @@
+{
+ "brand": "Shofu",
+ "base": [
+  "https://www.shofu.com/",
+  "https://www.shofu.de/en/"
+ ],
+ "sitemapUrls": 897,
+ "lines": [
+  {
+   "model": "beautifilbulk",
+   "name": "Composite đặc Beautifil-Bulk Restorative Shofu",
+   "kw": [
+    "beautifil",
+    "bulk",
+    "restorative"
+   ]
+  },
+  {
+   "model": "beautifiliils",
+   "name": "Composite đặc Beautifil II LS  - Shofu",
+   "kw": [
+    "beautifil",
+    "ii",
+    "ls"
+   ]
+  },
+  {
+   "model": "beautifilii",
+   "name": "Composite đặc Beautifil II Shofu",
+   "kw": [
+    "beautifil",
+    "ii"
+   ]
+  },
+  {
+   "model": "menbeautifiliienamel",
+   "name": "Composite đặc màu men Beautifil II Enamel- Shofu",
+   "kw": [
+    "men",
+    "beautifil",
+    "ii"
+   ]
+  },
+  {
+   "model": "rangnhuacompositeshofu",
+   "name": "Răng nhựa Composite SHOFU",
+   "kw": []
+  },
+  {
+   "model": "beautifiliiflow",
+   "name": "Composite lỏng  Beautifil II Flow - Shofu",
+   "kw": [
+    "beautifil",
+    "ii",
+    "flow"
+   ]
+  },
+  {
+   "model": "beautifilinjectablex",
+   "name": "Composite lỏng Beautifil Injectable X - Shofu",
+   "kw": [
+    "beautifil",
+    "injectable"
+   ]
+  },
+  {
+   "model": "chebeautifilopaquer",
+   "name": "Composite lỏng che cùi Beautifil Opaquer Shofu",
+   "kw": [
+    "che",
+    "beautifil",
+    "opaquer"
+   ]
+  },
+  {
+   "model": "beautifiliigingiva",
+   "name": "Composite đặc màu nướu Beautifil II Gingiva - Shofu",
+   "kw": [
+    "beautifil",
+    "ii",
+    "gingiva"
+   ]
+  },
+  {
+   "model": "coatit",
+   "name": "Nhựa phủ bảo vệ phục hình Coat It - Shofu",
+   "kw": [
+    "coat",
+    "it"
+   ]
+  },
+  {
+   "model": "universalbeautibondxtreme",
+   "name": "Bộ keo dán Universal BEAUTIBOND XTREME",
+   "kw": [
+    "universal",
+    "beautibond",
+    "xtreme"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.shofu.de/produkte/beautifil-bulk/",
+   "title": "BEAUTIFIL-Bulk - SHOFU Dental",
+   "h1": "BEAUTIFIL-Bulk",
+   "models": [
+    "beautifilbulk"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-DE-633-637.pdf",
+     "t": "Deutsch DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-DA-633-637.pdf",
+     "t": "Dänisch DA",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-EN-633-637.pdf",
+     "t": "Englisch EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-FI-633-637.pdf",
+     "t": "Finnisch FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-FR-633-637.pdf",
+     "t": "Französisch FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-EL-633-637.pdf",
+     "t": "Griechisch EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-IT-633-637.pdf",
+     "t": "Italienisch IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-LT-633-637.pdf",
+     "t": "Litauisch LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-NL-633-637.pdf",
+     "t": "Niederländisch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-NO-633-637.pdf",
+     "t": "Norwegisch NO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-PL-633-637.pdf",
+     "t": "Polnisch PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-PT-633-637.pdf",
+     "t": "Portugiesisch PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-RO-633-637.pdf",
+     "t": "Rumänisch RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-RU-633-637.pdf",
+     "t": "Russisch RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-SV-633-637.pdf",
+     "t": "Schwedisch SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-SL-633-637.pdf",
+     "t": "Slowenisch SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-ES-633-637.pdf",
+     "t": "Spanisch ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-HU-633-637.pdf",
+     "t": "Ungarisch HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-PT-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-SV-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-ES-633.pdf",
+     "t": "Spanisch ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-PT-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/en/products/beautifil-bulk/",
+   "title": "BEAUTIFIL-Bulk - SHOFU Dental",
+   "h1": "BEAUTIFIL-Bulk",
+   "models": [
+    "beautifilbulk"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/en/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-EN-633-637.pdf",
+     "t": "English EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-DA-633-637.pdf",
+     "t": "Danish DA",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-NL-633-637.pdf",
+     "t": "Dutch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-FI-633-637.pdf",
+     "t": "Finnish FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-FR-633-637.pdf",
+     "t": "French FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-DE-633-637.pdf",
+     "t": "German DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-EL-633-637.pdf",
+     "t": "Greek EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-HU-633-637.pdf",
+     "t": "Hungarian HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-IT-633-637.pdf",
+     "t": "Italian IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-LT-633-637.pdf",
+     "t": "Lithuanian LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-NO-633-637.pdf",
+     "t": "Norwegian NO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-PL-633-637.pdf",
+     "t": "Polish PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-PT-633-637.pdf",
+     "t": "Portuguese PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-RO-633-637.pdf",
+     "t": "Romanian RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-RU-633-637.pdf",
+     "t": "Russian RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-SL-633-637.pdf",
+     "t": "Slovenian SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-ES-633-637.pdf",
+     "t": "Spanish ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Version-6-SDS-SV-633-637.pdf",
+     "t": "Swedish SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-EN-633.pdf",
+     "t": "English EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-FR-633.pdf",
+     "t": "French FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-DE-633.pdf",
+     "t": "German DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-EL-633.pdf",
+     "t": "Greek EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-PL-633.pdf",
+     "t": "Polish PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-PT-633.pdf",
+     "t": "Portuguese PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-RO-633.pdf",
+     "t": "Romanian RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-RU-633.pdf",
+     "t": "Russian RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-ES-633.pdf",
+     "t": "Spanish ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Syringe-IFU-SV-633.pdf",
+     "t": "Swedish SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-EN-633.pdf",
+     "t": "English EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-FR-633.pdf",
+     "t": "French FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-DE-633.pdf",
+     "t": "German DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-EL-633.pdf",
+     "t": "Greek EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-PL-633.pdf",
+     "t": "Polish PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-PT-633.pdf",
+     "t": "Portuguese PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0032/BEAUTIFIL-Bulk-Flowable-Tips-IFU-RO-633.pdf",
+     "t": "Romanian RO",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.com/en/beautifil-bulk-flowable/beautifil-bulk-flowable/",
+   "title": "Beautifil-Bulk Flowable – Shofu USA",
+   "h1": "Beautifil-Bulk Flowable",
+   "models": [
+    "beautifilbulk"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.com/en/download/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Giomer-Brochure.pdf",
+     "t": "",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-Sell-Sheet.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-Syringe-IFU-US-71648-03.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-Syringe-IFU-ES-71648-03-1.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-Tips-IFU-US-71647-04.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-Tips-IFU-ES-71647-04.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-SDS-US-Version-7.pdf",
+     "t": "",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Article-US-AGD-Impact.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Bioactive-Materials-Stacking-the-Deck-in-Our-Favor-Parag-R.-Kachalia-DDS.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Article-US-Dental-Economics-The-Bulk-of-the-Matter-in-Composite-Restorations.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Inside-Dentistry-Tooth-Repair-the-Bioactive-Way-E-Book.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Composite-Resin-Materials-Article-US-Inside-Dentistry.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Article-US-Inside-Dentistry-Advertising-Spotlight.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-Bulk-Flowable-Article-US-Nigerian-Journal-of-Clinical-Practice-Radiopacity-of-Bulk-Fill-Flowable-Resin-Composite-Materials.pdf",
+     "t": "",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/produkte/beautifil-ii/",
+   "title": "BEAUTIFIL II - SHOFU Dental",
+   "h1": "BEAUTIFIL II",
+   "models": [
+    "beautifiliils",
+    "beautifilii",
+    "beautifiliiflow",
+    "beautifiliigingiva"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-DE-633-637.pdf",
+     "t": "Deutsch DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-6-SDS-DA-633-637.pdf",
+     "t": "Dänisch DA",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-EN-633-637.pdf",
+     "t": "Englisch EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-6-SDS-FI-633-637.pdf",
+     "t": "Finnisch FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-FR-633-637.pdf",
+     "t": "Französisch FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-EL-633-637.pdf",
+     "t": "Griechisch EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-IT-633-637.pdf",
+     "t": "Italienisch IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-LT-633-637.pdf",
+     "t": "Litauisch LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-NL-633-637.pdf",
+     "t": "Niederländisch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-6-SDS-NO-633-637.pdf",
+     "t": "Norwegisch NO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-PL-633-637.pdf",
+     "t": "Polnisch PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-PT-633-637.pdf",
+     "t": "Portugiesisch PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-RO-633-637.pdf",
+     "t": "Rumänisch RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-RU-633-637.pdf",
+     "t": "Russisch RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-SV-633-637.pdf",
+     "t": "Schwedisch SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-SL-633-637.pdf",
+     "t": "Slowenisch SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-ES-633-637.pdf",
+     "t": "Spanisch ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-HU-633-637.pdf",
+     "t": "Ungarisch HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-SV-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-ES-633.pdf",
+     "t": "Spanisch ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-SV-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/produkte/beautifil-ii-ls/",
+   "title": "BEAUTIFIL II LS - SHOFU Dental",
+   "h1": "BEAUTIFIL II LS",
+   "models": [
+    "beautifiliils",
+    "beautifilii",
+    "beautifiliiflow",
+    "beautifiliigingiva"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-PT-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-SV-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-IFU-ES-633.pdf",
+     "t": "Spanisch ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-DE-633-637.pdf",
+     "t": "Deutsch DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-DA-633-637.pdf",
+     "t": "Dänisch DA",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-EN-633-637.pdf",
+     "t": "Englisch EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-FI-633-637.pdf",
+     "t": "Finnisch FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-FR-633-637.pdf",
+     "t": "Französisch FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-EL-633-637.pdf",
+     "t": "Griechisch EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-IT-633-637.pdf",
+     "t": "Italienisch IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-LT-633-637.pdf",
+     "t": "Litauisch LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-NL-633-637.pdf",
+     "t": "Niederländisch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-NO-633-637.pdf",
+     "t": "Norwegisch NO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-PL-633-637.pdf",
+     "t": "Polnisch PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-PT-633-637.pdf",
+     "t": "Portugiesisch PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-RO-633-637.pdf",
+     "t": "Rumänisch RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-RU-633-637.pdf",
+     "t": "Russisch RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-SV-633-637.pdf",
+     "t": "Schwedisch SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-SL-633-637.pdf",
+     "t": "Slowenisch SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-ES-633-637.pdf",
+     "t": "Spanisch ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Version-3-SDS-HU-633-637.pdf",
+     "t": "Ungarisch HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-PT-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0029/BEAUTIFIL-II-LS-Syringe-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/en/products/beautifil-ii/",
+   "title": "BEAUTIFIL II - SHOFU Dental",
+   "h1": "BEAUTIFIL II",
+   "models": [
+    "beautifiliils",
+    "beautifilii",
+    "beautifiliiflow",
+    "beautifiliigingiva"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/en/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-EN-633-637.pdf",
+     "t": "English EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-6-SDS-DA-633-637.pdf",
+     "t": "Danish DA",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-NL-633-637.pdf",
+     "t": "Dutch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-6-SDS-FI-633-637.pdf",
+     "t": "Finnish FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-FR-633-637.pdf",
+     "t": "French FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-DE-633-637.pdf",
+     "t": "German DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-EL-633-637.pdf",
+     "t": "Greek EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-HU-633-637.pdf",
+     "t": "Hungarian HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-IT-633-637.pdf",
+     "t": "Italian IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-LT-633-637.pdf",
+     "t": "Lithuanian LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-6-SDS-NO-633-637.pdf",
+     "t": "Norwegian NO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-PL-633-637.pdf",
+     "t": "Polish PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-PT-633-637.pdf",
+     "t": "Portuguese PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-RO-633-637.pdf",
+     "t": "Romanian RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-RU-633-637.pdf",
+     "t": "Russian RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-SL-633-637.pdf",
+     "t": "Slovenian SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-ES-633-637.pdf",
+     "t": "Spanish ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-SDS-Version-5-SDS-SV-633-637.pdf",
+     "t": "Swedish SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-EN-633.pdf",
+     "t": "English EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-FR-633.pdf",
+     "t": "French FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-DE-633.pdf",
+     "t": "German DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-EL-633.pdf",
+     "t": "Greek EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-PL-633.pdf",
+     "t": "Polish PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-RO-633.pdf",
+     "t": "Romanian RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-RU-633.pdf",
+     "t": "Russian RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-ES-633.pdf",
+     "t": "Spanish ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Syringe-IFU-SV-633.pdf",
+     "t": "Swedish SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-EN-633.pdf",
+     "t": "English EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-FR-633.pdf",
+     "t": "French FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-DE-633.pdf",
+     "t": "German DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-EL-633.pdf",
+     "t": "Greek EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-PL-633.pdf",
+     "t": "Polish PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-RO-633.pdf",
+     "t": "Romanian RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-RU-633.pdf",
+     "t": "Russian RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0030/BEAUTIFIL-II-Tips-IFU-ES-633.pdf",
+     "t": "Spanish ES",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.com/en/beautifil-ii/beautifil-ii/",
+   "title": "Beautifil® II – Shofu USA",
+   "h1": "Beautifil® II",
+   "models": [
+    "menbeautifiliienamel"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.com/en/download/",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-BRO-US.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-LS-BRO-US.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Giomer-Brochure.pdf",
+     "t": "",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Spec-Sheet.pdf",
+     "t": "",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Syringe-IFU-US-71428-06.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Syringe-IFU-ES-71428-06.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Tips-IFU-US-71529-06.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Tips-IFU-ES-71529-06.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Placing-Attachments-for-Aligners-using-Beautifil-II-QRG-US-Step-by-Step.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Guidelines-for-Placing-Removing-Attachments-QRG-US.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Guidelines-for-Placing-Removing-Attachments-QRG-ES.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/US_SDS_BEAUTIFIL-IIVer.14.pdf",
+     "t": "",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Bioactive-Materials-Stacking-the-Deck-in-Our-Favor-Parag-R.-Kachalia-DDS.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Article-US-Cosmetic-Dentistry-2012-Dental-Tribune-Dr-Griffin.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Beautifil-II-Article-US-Dental-Product-Shopper-Tried-and-True.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Dentistry-Today-Dr-Milnar-Giomer.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-DPS-Comisi-Case-Study.pdf",
+     "t": "",
+     "k": "Tài liệu kỹ thuật"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Inside-Dentistry-Tooth-Repair-the-Bioactive-Way-E-Book.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Composite-Resin-Materials-Article-US-Inside-Dentistry.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Inside-Dentistry-Dr.-Milnar-.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.com/wp-content/uploads/Article-US-Inside-Dentistry-Clinical-Brief%E2%80%93John-C.-Comisi.pdf",
+     "t": "",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.com/en/beautifil-ii-pink-offer-3/",
+   "title": "Beautifil II PINK Offer – Shofu USA",
+   "h1": "Beautifil II PINK Offer",
+   "models": [
+    "menbeautifiliienamel"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.com/en/download/",
+     "t": "Download",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.com/en/beautifil-ii-pink-offer-2/",
+   "title": "Beautifil II PINK — CR Choice! – Shofu USA",
+   "h1": "Beautifil II PINK — CR Choice!",
+   "models": [
+    "menbeautifiliienamel"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.com/en/download/",
+     "t": "Download",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/video/aesthetische-loesungen-im-praxisalltag-mit-beautifil-flow-plus-x-und-beautifil-ii-ls/",
+   "title": "Ästhetische Lösungen im Praxisalltag mit BEAUTIFIL Flow Plus X und BEAUTIFIL II LS - SHOFU Dental",
+   "h1": "Ästhetische Lösungen im Praxisalltag mit BEAUTIFIL Flow Plus X und BEAUTIFIL II LS",
+   "models": [
+    "chebeautifilopaquer"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/produkte/beautibond-universal/",
+   "title": "BeautiBond Universal - SHOFU Dental",
+   "h1": "BeautiBond Universal",
+   "models": [
+    "universalbeautibondxtreme"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-PT-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-SV-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-ES-633.pdf",
+     "t": "Spanisch ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-ES-633.pdf",
+     "t": "Spanisch ES",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-SBS-EN-633.pdf",
+     "t": "PDF · 2,0 MB – BeautiBond Universal, Step by Step, Englisch (öffnet in neuem Tab)",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-DE-Version-2-633.pdf",
+     "t": "Deutsch DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-EN-Version-2-633.pdf",
+     "t": "Englisch EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-FR-Version-2-633.pdf",
+     "t": "Französisch FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-EL-Version-2-633.pdf",
+     "t": "Griechisch EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-IT-Version-2-633.pdf",
+     "t": "Italienisch IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-LT-Version-2-633.pdf",
+     "t": "Litauisch LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-NL-Version-2-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-PL-Version-2-633.pdf",
+     "t": "Polnisch PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-PT-Version-2-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-RO-Version-2-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-RU-Version-2-633.pdf",
+     "t": "Russisch RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-SV-Version-2-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-SL-Version-2-633.pdf",
+     "t": "Slowenisch SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-ES-Version-2-633.pdf",
+     "t": "Spanisch ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-HU-Version-2-633.pdf",
+     "t": "Ungarisch HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-DE-Version-2-633.pdf",
+     "t": "Deutsch DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-EN-Version-2-633.pdf",
+     "t": "Englisch EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-FR-Version-2-633.pdf",
+     "t": "Französisch FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-EL-Version-2-633.pdf",
+     "t": "Griechisch EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-IT-Version-2-633.pdf",
+     "t": "Italienisch IT",
+     "k": "SDS"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/en/products/beautibond-universal/",
+   "title": "BeautiBond Universal - SHOFU Dental",
+   "h1": "BeautiBond Universal",
+   "models": [
+    "universalbeautibondxtreme"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/en/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-EN-633.pdf",
+     "t": "English EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-FR-633.pdf",
+     "t": "French FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-DE-633.pdf",
+     "t": "German DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-EL-633.pdf",
+     "t": "Greek EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-PL-633.pdf",
+     "t": "Polish PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-PT-633.pdf",
+     "t": "Portuguese PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-RO-633.pdf",
+     "t": "Romanian RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-RU-633.pdf",
+     "t": "Russian RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-ES-633.pdf",
+     "t": "Spanish ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-IFU-SV-633.pdf",
+     "t": "Swedish SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-EN-633.pdf",
+     "t": "English EN",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-FR-633.pdf",
+     "t": "French FR",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-DE-633.pdf",
+     "t": "German DE",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-RU-633.pdf",
+     "t": "Russian RU",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-BRO-ES-633.pdf",
+     "t": "Spanish ES",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-SBS-EN-633.pdf",
+     "t": "PDF · 2.0 MB – BeautiBond Universal, Step by Step, English (opens in a new tab)",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-EN-Version-2-633.pdf",
+     "t": "English EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-NL-Version-2-633.pdf",
+     "t": "Dutch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-FR-Version-2-633.pdf",
+     "t": "French FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-DE-Version-2-633.pdf",
+     "t": "German DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-EL-Version-2-633.pdf",
+     "t": "Greek EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-HU-Version-2-633.pdf",
+     "t": "Hungarian HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-IT-Version-2-633.pdf",
+     "t": "Italian IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-LT-Version-2-633.pdf",
+     "t": "Lithuanian LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-PL-Version-2-633.pdf",
+     "t": "Polish PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-PT-Version-2-633.pdf",
+     "t": "Portuguese PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-RO-Version-2-633.pdf",
+     "t": "Romanian RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-RU-Version-2-633.pdf",
+     "t": "Russian RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-SL-Version-2-633.pdf",
+     "t": "Slovenian SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-ES-Version-2-633.pdf",
+     "t": "Spanish ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-Adhesive-SDS-SV-Version-2-633.pdf",
+     "t": "Swedish SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-EN-Version-2-633.pdf",
+     "t": "English EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-NL-Version-2-633.pdf",
+     "t": "Dutch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-FR-Version-2-633.pdf",
+     "t": "French FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-DE-Version-2-633.pdf",
+     "t": "German DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0067/BeautiBond-Universal-CR-Enhancer-SDS-EL-Version-2-633.pdf",
+     "t": "Greek EL",
+     "k": "SDS"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/en/video/beautibond-xtreme-the-true-universal-adhesive/",
+   "title": "BeautiBond Xtreme: The true universal adhesive - SHOFU Dental",
+   "h1": "BeautiBond Xtreme: The true universal adhesive",
+   "models": [
+    "universalbeautibondxtreme"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/en/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

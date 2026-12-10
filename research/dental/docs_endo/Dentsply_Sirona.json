@@ -1,0 +1,658 @@
+{
+ "brand": "Dentsply Sirona",
+ "base": [
+  "https://www.dentsplysirona.com/en-us",
+  "https://www.dentsplysirona.com/en"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "largopeesoreamer",
+   "name": "Mũi LARGO PEESO REAMER - Dentsply Dentsply Sirona",
+   "kw": [
+    "largo",
+    "peeso",
+    "reamer"
+   ]
+  },
+  {
+   "model": "protaperpaperpointscolorcode",
+   "name": "PROTAPER PAPER POINTS COLOR CODE Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "paper",
+    "points",
+    "color",
+    "code"
+   ]
+  },
+  {
+   "model": "protaperretreatass",
+   "name": "PROTAPER RETREAT ASS. Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "retreat",
+    "ass"
+   ]
+  },
+  {
+   "model": "k",
+   "name": "TRÂM K - Reamer - M Access Dentsply Sirona",
+   "kw": [
+    "reamer",
+    "access"
+   ]
+  },
+  {
+   "model": "kmaccess2%taper",
+   "name": "TRÂM K File M Access 2% Taper - Dentsply Sirona",
+   "kw": [
+    "access",
+    "taper"
+   ]
+  },
+  {
+   "model": "hufinishing",
+   "name": "Trâm H-U FINISHING FILE - PROTAPER Dentsply Sirona 25mm",
+   "kw": [
+    "finishing",
+    "protaper"
+   ]
+  },
+  {
+   "model": "hedstroem",
+   "name": "Trâm Hedstroem - Ready Steel Dentsply Sirona",
+   "kw": [
+    "hedstroem",
+    "ready",
+    "steel"
+   ]
+  },
+  {
+   "model": "kreamer",
+   "name": "Trâm K Reamer - Ready Steel Dentsply Sirona",
+   "kw": [
+    "reamer",
+    "ready",
+    "steel"
+   ]
+  },
+  {
+   "model": "kflexreadysteel",
+   "name": "Trâm K-FLEX READYSTEEL Dentsply Sirona",
+   "kw": [
+    "flex",
+    "readysteel"
+   ]
+  },
+  {
+   "model": "kfilereadysteeliso",
+   "name": "Trâm K-File Ready Steel Dentsply Sirona ISO chuẩn 21mm",
+   "kw": [
+    "ready",
+    "steel",
+    "iso"
+   ]
+  },
+  {
+   "model": "kflexofile",
+   "name": "Trâm K-Flexofile - Ready steel Dentsply Sirona",
+   "kw": [
+    "flexofile",
+    "ready",
+    "steel"
+   ]
+  },
+  {
+   "model": "kflexoreamer",
+   "name": "Trâm Kflex-OReamer - Ready Steel Dentsply Sirona",
+   "kw": [
+    "kflex",
+    "oreamer",
+    "ready",
+    "steel"
+   ]
+  },
+  {
+   "model": "pathfile",
+   "name": "Trâm PATHFILE Dentsply Sirona",
+   "kw": [
+    "pathfile"
+   ]
+  },
+  {
+   "model": "protaperfin",
+   "name": "Trâm PROTAPER FIN Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "fin"
+   ]
+  },
+  {
+   "model": "protapershap",
+   "name": "Trâm PROTAPER SHAP Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "shap"
+   ]
+  },
+  {
+   "model": "protaperhushapingfinisher",
+   "name": "Trâm Protaper H-U Shaping/Finisher File Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "shaping",
+    "finisher"
+   ]
+  },
+  {
+   "model": "reamer",
+   "name": "Trâm Reamer - Colorinox Dentsply Sirona",
+   "kw": [
+    "reamer",
+    "colorinox"
+   ]
+  },
+  {
+   "model": "gainervbroach",
+   "name": "Trâm gai lấy tủy Nervbroach - Dentsply Sirona",
+   "kw": [
+    "gai",
+    "nervbroach"
+   ]
+  },
+  {
+   "model": "gainevebroach",
+   "name": "Trâm gai lấy tủy Nevebroach Dentsply Sirona",
+   "kw": [
+    "gai",
+    "nevebroach"
+   ]
+  },
+  {
+   "model": "pathfilerotary",
+   "name": "Trâm máy Pathfile Rotary thông ống tủy cơ học - Dentsply Sirona",
+   "kw": [
+    "pathfile"
+   ]
+  },
+  {
+   "model": "hedstroemmaccess",
+   "name": "Trâm tay Hedstroem File M Access - Dentsply Sirona",
+   "kw": [
+    "hedstroem",
+    "access"
+   ]
+  },
+  {
+   "model": "kreamermaccess",
+   "name": "Trâm tay K-Reamer M Access - Dentsply Sirona",
+   "kw": [
+    "reamer",
+    "access"
+   ]
+  },
+  {
+   "model": "protaper",
+   "name": "Trâm tay PROTAPER - Dentsply Sirona",
+   "kw": [
+    "protaper"
+   ]
+  },
+  {
+   "model": "protaperultimate",
+   "name": "Trâm tay PROTAPER ULTIMATE - Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "ultimate"
+   ]
+  },
+  {
+   "model": "creadysteel",
+   "name": "Trâm tay nội nha C FILE READYSTEEL Dentsply Sirona",
+   "kw": [
+    "readysteel"
+   ]
+  },
+  {
+   "model": "kfilemaccess",
+   "name": "Trâm tay nội nha K-File M-Access - Dentsply Sirona",
+   "kw": [
+    "access"
+   ]
+  },
+  {
+   "model": "readysteel",
+   "name": "[KHUYẾN MÃI] Các dòng trâm tay nội nha READYSTEEL - Dentsply Sirona",
+   "kw": [
+    "readysteel"
+   ]
+  },
+  {
+   "model": "hufinishing",
+   "name": "Trâm H-U FINISHING FILE - PROTAPER Dentsply Sirona",
+   "kw": [
+    "finishing",
+    "protaper"
+   ]
+  },
+  {
+   "model": "nitiflex",
+   "name": "Trâm NITIFLEX FILE Dentsply Sirona",
+   "kw": [
+    "nitiflex"
+   ]
+  },
+  {
+   "model": "nitinitiflex",
+   "name": "Trâm Niti đàn hồi NITIFLEX FILE - Dentsply Sirona",
+   "kw": [
+    "nitiflex"
+   ]
+  },
+  {
+   "model": "proglider",
+   "name": "Trâm PROGLIDER Dentsply Sirona",
+   "kw": [
+    "proglider"
+   ]
+  },
+  {
+   "model": "protapershap",
+   "name": "Trâm PROTAPER SHAP Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "shap"
+   ]
+  },
+  {
+   "model": "protapergold",
+   "name": "Trâm ProTaper Gold Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "gold"
+   ]
+  },
+  {
+   "model": "protaperhushapingfinisher",
+   "name": "Trâm Protaper H-U Shaping/Finisher File Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "shaping",
+    "finisher"
+   ]
+  },
+  {
+   "model": "protaperuniversal",
+   "name": "Trâm Protaper Universal Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "universal"
+   ]
+  },
+  {
+   "model": "protapernext",
+   "name": "Trâm máy PROTAPER NEXT - Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "next"
+   ]
+  },
+  {
+   "model": "protaperuniversalniti",
+   "name": "Trâm máy PROTAPER UNIVERSAL NITI  - Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "universal"
+   ]
+  },
+  {
+   "model": "protaperultimate",
+   "name": "Trâm máy Protaper Ultimate - Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "ultimate"
+   ]
+  },
+  {
+   "model": "waveonegold",
+   "name": "Trâm máy WaveOne Gold Dentsply Sirona - 4 kích cỡ từ Small đến Large",
+   "kw": [
+    "waveone",
+    "gold",
+    "small",
+    "large"
+   ]
+  },
+  {
+   "model": "xoaynitiprotapergold",
+   "name": "Trâm xoay NiTi xử lý nhiệt Protaper Gold - Dentsply Sirona",
+   "kw": [
+    "xoay",
+    "protaper",
+    "gold"
+   ]
+  },
+  {
+   "model": "xoaynitiwaveonegold",
+   "name": "Trâm xoay lắc NiTi xử lý nhiệt Waveone Gold - Dentsply Sirona",
+   "kw": [
+    "xoay",
+    "waveone",
+    "gold"
+   ]
+  },
+  {
+   "model": "protaperretreatmentass",
+   "name": "Trâm điều trị nội nha lại PROTAPER RETREATMENT ASS - Dentsply Sirona",
+   "kw": [
+    "protaper",
+    "retreatment",
+    "ass"
+   ]
+  },
+  {
+   "model": "pogoonestep",
+   "name": "Bộ mũi đánh bóng sứ - PoGo One Step Dentsply Sirona",
+   "kw": [
+    "pogo",
+    "one",
+    "step"
+   ]
+  },
+  {
+   "model": "carbburcavcylsquare",
+   "name": "CARBBUR CAVCYL SQUARE Dentsply Sirona",
+   "kw": [
+    "carbbur",
+    "cavcyl",
+    "square"
+   ]
+  },
+  {
+   "model": "carbburexcavabroundra",
+   "name": "CARBBUR EXCAVABROUND RA Dentsply Sirona",
+   "kw": [
+    "carbbur",
+    "excavabround"
+   ]
+  },
+  {
+   "model": "carbburfinishcone",
+   "name": "CARBBUR FINISH CONE Dentsply Sirona",
+   "kw": [
+    "carbbur",
+    "finish",
+    "cone"
+   ]
+  },
+  {
+   "model": "carbburfinishconesquarefg",
+   "name": "CARBBUR FINISH CONESQUARE FG Dentsply Sirona",
+   "kw": [
+    "carbbur",
+    "finish",
+    "conesquare"
+   ]
+  },
+  {
+   "model": "carbburfinisheggshaped",
+   "name": "CARBBUR FINISH EGG SHAPED - Dentsply Dentsply Sirona",
+   "kw": [
+    "carbbur",
+    "finish",
+    "egg",
+    "shaped"
+   ]
+  },
+  {
+   "model": "carbburinvertedcone",
+   "name": "CARBBUR INVERTED CONE Dentsply Sirona",
+   "kw": [
+    "carbbur",
+    "inverted",
+    "cone"
+   ]
+  },
+  {
+   "model": "carbideburroundforprecisioncavitypreparation",
+   "name": "Carbide Bur Round for Precision Cavity Preparation - Dentsply Sirona",
+   "kw": [
+    "round",
+    "for",
+    "precision",
+    "cavity",
+    "preparation"
+   ]
+  },
+  {
+   "model": "dccylinderconefg",
+   "name": "Mũi DC CYLINDER/CONE FG Dentsply Sirona",
+   "kw": [
+    "dc",
+    "cylinder",
+    "cone"
+   ]
+  },
+  {
+   "model": "dccylpointedfg",
+   "name": "Mũi DC CYLPOINTED FG 012 Dentsply Sirona",
+   "kw": [
+    "dc",
+    "cylpointed"
+   ]
+  },
+  {
+   "model": "diamondburconeflatendmedium",
+   "name": "Mũi Diamond Bur Cone Flat End Medium Dentsply Sirona",
+   "kw": [
+    "cone",
+    "flat",
+    "end",
+    "medium"
+   ]
+  },
+  {
+   "model": "diamondburcylindricalflatendcoarse",
+   "name": "Mũi Diamond Bur Cylindrical Flat End Coarse Dentsply Sirona",
+   "kw": [
+    "cylindrical",
+    "flat",
+    "end",
+    "coarse"
+   ]
+  },
+  {
+   "model": "diamondburocclusalbudcoarse",
+   "name": "Mũi Diamond Bur Occlusal Bud Coarse Dentsply Sirona",
+   "kw": [
+    "occlusal",
+    "bud",
+    "coarse"
+   ]
+  },
+  {
+   "model": "diamondburprepconecoarse",
+   "name": "Mũi Diamond Bur Prep. Cone Coarse Dentsply Sirona",
+   "kw": [
+    "prep",
+    "cone",
+    "coarse"
+   ]
+  },
+  {
+   "model": "diamondburstumptorpedocoarse",
+   "name": "Mũi Diamond Bur Stump Torpedo Coarse Dentsply Sirona",
+   "kw": [
+    "stump",
+    "torpedo",
+    "coarse"
+   ]
+  },
+  {
+   "model": "zekryaextralongtapperdfg",
+   "name": "Mũi ZEKRYA EXTRA-LONG TAPPERD FG Dentsply Sirona",
+   "kw": [
+    "zekrya",
+    "extra",
+    "long",
+    "tapperd"
+   ]
+  },
+  {
+   "model": "kim",
+   "name": "Mũi cắt kim loại - TRANSMETAL CYLINDER Dentsply Sirona",
+   "kw": [
+    "transmetal",
+    "cylinder"
+   ]
+  },
+  {
+   "model": "khoancavitybursconesquare",
+   "name": "Mũi khoan CAVITY BURS CONE SQUARE Dentsply Sirona",
+   "kw": [
+    "cavity",
+    "cone",
+    "square"
+   ]
+  },
+  {
+   "model": "khoancavitybursconesquaree",
+   "name": "Mũi khoan CAVITY BURS CONE SQUARE E 0138 - Dentsply Sirona",
+   "kw": [
+    "cavity",
+    "cone",
+    "square"
+   ]
+  },
+  {
+   "model": "khoanendoz",
+   "name": "Mũi khoan Endo Z - Dentsply Sirona",
+   "kw": [
+    "endo"
+   ]
+  },
+  {
+   "model": "khoanendozdensply",
+   "name": "Mũi khoan Endo Z Densply Sirona 5 chiếc, chống thủng sàn tủy",
+   "kw": [
+    "endo",
+    "densply"
+   ]
+  },
+  {
+   "model": "khoanfgmm",
+   "name": "Mũi khoan FG 19 mm Dentsply Sirona - Tungsten Carbide",
+   "kw": [
+    "tungsten"
+   ]
+  },
+  {
+   "model": "khoantungstencarbidera",
+   "name": "Mũi khoan Tungsten Carbide RA 22.5mm Dentsply Sirona",
+   "kw": [
+    "tungsten"
+   ]
+  },
+  {
+   "model": "khoankimtransmetalcylinder",
+   "name": "Mũi khoan cắt kim loại Transmetal Cylinder - Dentsply Sirona",
+   "kw": [
+    "transmetal",
+    "cylinder"
+   ]
+  },
+  {
+   "model": "khoanneck",
+   "name": "Mũi khoan long Neck Dentsply",
+   "kw": [
+    "long",
+    "neck"
+   ]
+  },
+  {
+   "model": "khoangatesgliddendrill",
+   "name": "Mũi khoan mở cửa GATES-GLIDDEN DRILL Dentsply Sirona",
+   "kw": [
+    "gates",
+    "glidden",
+    "drill"
+   ]
+  },
+  {
+   "model": "khoanlargomailefer",
+   "name": "Mũi khoan mở rộng Largo Mailefer - Dentsply Sirona",
+   "kw": [
+    "largo",
+    "mailefer"
+   ]
+  },
+  {
+   "model": "khoannhanhcavitybursfg",
+   "name": "Mũi khoan tay nhanh Cavity Burs FG 19mm - Dentsply Sirona",
+   "kw": [
+    "nhanh",
+    "cavity"
+   ]
+  },
+  {
+   "model": "khoancavityburshp",
+   "name": "Mũi khoan tay thẳng Cavity Burs HP 44.5mm - Dentsply Sirona",
+   "kw": [
+    "cavity"
+   ]
+  },
+  {
+   "model": "khoantungstenlindermancarbburbonecutterse0541",
+   "name": "Mũi khoan tungsten, Linderman cắt xương CARBBUR BONE CUTTERS E0541 - Dentsply Sirona",
+   "kw": [
+    "tungsten",
+    "linderman",
+    "carbbur",
+    "bone",
+    "cutters"
+   ]
+  },
+  {
+   "model": "kimconicalround",
+   "name": "Mũi kim cương CONICAL ROUND Dentsply Sirona",
+   "kw": [
+    "conical",
+    "round"
+   ]
+  },
+  {
+   "model": "endoaccessbur",
+   "name": "Mũi mở tủy ENDO ACCESS BUR Dentsply Sirona",
+   "kw": [
+    "endo",
+    "access"
+   ]
+  },
+  {
+   "model": "pintitanium",
+   "name": "Pin ngà Titanium - Dentsply Sirona",
+   "kw": [
+    "pin",
+    "titanium"
+   ]
+  },
+  {
+   "model": "zekryagingivalprotector",
+   "name": "ZEKRYA GINGIVAL PROTECTOR Dentsply Sirona",
+   "kw": [
+    "zekrya",
+    "gingival",
+    "protector"
+   ]
+  },
+  {
+   "model": "enhance",
+   "name": "Đài đánh bóng composite Enhance Dentsply - kết quả bền vững",
+   "kw": [
+    "enhance"
+   ]
+  }
+ ],
+ "pages": []
+}

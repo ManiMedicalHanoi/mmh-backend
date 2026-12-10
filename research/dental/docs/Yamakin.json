@@ -1,0 +1,73 @@
+{
+ "brand": "Yamakin",
+ "base": [
+  "https://www.yamakin-global.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "aunouniversal",
+   "name": "Composite đa năng tắc kè A-UNO Universal 4.0g - Yamakin",
+   "kw": [
+    "uno",
+    "universal"
+   ]
+  },
+  {
+   "model": "cheaunoopaquer",
+   "name": "Composite che màu A-UNO OPAQUER 1.0g - Yamakin",
+   "kw": [
+    "che",
+    "uno",
+    "opaquer"
+   ]
+  },
+  {
+   "model": "lunawing",
+   "name": "Composite Hybrid PHỐI MÀU đa năng Luna-Wing - Yamakin",
+   "kw": [
+    "hybrid",
+    "luna",
+    "wing"
+   ]
+  },
+  {
+   "model": "mentronglunawing",
+   "name": "Composite Hybrid phối màu MEN/ NGÀ/ TRONG SUỐT đa năng Luna-Wing - Yamakin",
+   "kw": [
+    "hybrid",
+    "men",
+    "luna",
+    "wing"
+   ]
+  },
+  {
+   "model": "opaquelunawing",
+   "name": "Composite Hybrid phối màu OPAQUE đa năng Luna-Wing - Yamakin",
+   "kw": [
+    "hybrid",
+    "luna",
+    "wing"
+   ]
+  },
+  {
+   "model": "nulecoat",
+   "name": "Nhựa phủ có màu Nu:le Coat - Yamakin",
+   "kw": [
+    "nu",
+    "le",
+    "coat"
+   ]
+  },
+  {
+   "model": "trongnulecoat",
+   "name": "Nhựa phủ trong suốt Nu:le Coat - Yamakin",
+   "kw": [
+    "nu",
+    "le",
+    "coat"
+   ]
+  }
+ ],
+ "pages": []
+}

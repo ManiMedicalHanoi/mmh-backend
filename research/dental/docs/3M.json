@@ -1,0 +1,118 @@
+{
+ "brand": "3M",
+ "base": [
+  "https://www.solventum.com/"
+ ],
+ "sitemapUrls": 39949,
+ "lines": [
+  {
+   "model": "filtekbulkfill",
+   "name": "Composite Filtek Bulk Fill 3M ESPE - trám răng 5mm không cần phủ",
+   "kw": [
+    "filtek",
+    "bulk",
+    "fill"
+   ]
+  },
+  {
+   "model": "filtekbulkfilla1",
+   "name": "Vật liệu trám Filtek Bulk Fill màu A1 3M",
+   "kw": [
+    "filtek",
+    "bulk",
+    "fill"
+   ]
+  },
+  {
+   "model": "filtekz250xt",
+   "name": "Bộ Kit Composite đặc Filtek Z250 XT Solventum (3M)",
+   "kw": [
+    "filtek",
+    "z250",
+    "xt"
+   ]
+  },
+  {
+   "model": "z250",
+   "name": "Composite đặc Z250 3M",
+   "kw": [
+    "z250"
+   ]
+  },
+  {
+   "model": "z350xt",
+   "name": "Composite đặc Z350XT - 3M",
+   "kw": [
+    "z350xt"
+   ]
+  },
+  {
+   "model": "qthz100",
+   "name": "Composite QTH Z100 3M",
+   "kw": [
+    "qth",
+    "z100"
+   ]
+  },
+  {
+   "model": "p60",
+   "name": "Composite răng sau P60 - 3M",
+   "kw": [
+    "sau",
+    "p60"
+   ]
+  },
+  {
+   "model": "filteksupremeflowable",
+   "name": "Composite lỏng Filtek Supreme Flowable Restorative - 3M ( Gói 2 ống )",
+   "kw": [
+    "filtek",
+    "supreme",
+    "flowable",
+    "restorative"
+   ]
+  },
+  {
+   "model": "z350xtflowable",
+   "name": "Composite lỏng Z350 XT Flowable",
+   "kw": [
+    "z350",
+    "xt",
+    "flowable"
+   ]
+  },
+  {
+   "model": "clinprosealant",
+   "name": "Composite lỏng trám bít hố rãnh Clinpro Sealant 3M",
+   "kw": [
+    "clinpro",
+    "sealant"
+   ]
+  },
+  {
+   "model": "sealantclinpro",
+   "name": "Sealant trám bít hố rãnh ESPE ™ Clinpro ™ - 3M",
+   "kw": [
+    "sealant",
+    "clinpro"
+   ]
+  },
+  {
+   "model": "singleuniversal",
+   "name": "Keo dán 1 bước Single Universal - 3M",
+   "kw": [
+    "single",
+    "universal"
+   ]
+  },
+  {
+   "model": "single",
+   "name": "Keo dán Nano 2 bước Single Bond 2- 3M",
+   "kw": [
+    "nano",
+    "single"
+   ]
+  }
+ ],
+ "pages": []
+}

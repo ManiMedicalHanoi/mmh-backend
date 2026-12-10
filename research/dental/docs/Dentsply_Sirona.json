@@ -1,0 +1,137 @@
+{
+ "brand": "Dentsply Sirona",
+ "base": [
+  "https://www.dentsplysirona.com/en-us",
+  "https://www.dentsplysirona.com/en"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "smartdentinreplacement",
+   "name": "Composite nhộng SMART DENTIN REPLACEMENT - Dentsply Sirona",
+   "kw": [
+    "smart",
+    "replacement"
+   ]
+  },
+  {
+   "model": "sdrbulkfillflowable",
+   "name": "SDR® Plus Bulk Fill Flowable - Dentsply Sirona",
+   "kw": [
+    "sdr",
+    "plus",
+    "bulk",
+    "fill",
+    "flowable"
+   ]
+  },
+  {
+   "model": "ceramxoneuniversal",
+   "name": "Bộ composite trám răng CeramX one UNIVERSAL Dentsply Sirona",
+   "kw": [
+    "ceramx",
+    "one",
+    "universal"
+   ]
+  },
+  {
+   "model": "ceramxonedenten",
+   "name": "CeramX one DENT& EN Dentsply Sirona",
+   "kw": [
+    "ceramx",
+    "one",
+    "dent",
+    "en"
+   ]
+  },
+  {
+   "model": "enhancefinishingandpolishing",
+   "name": "Dentsply Enhance Finishing And Polishing Intro Kit Dentsply Sirona",
+   "kw": [
+    "enhance",
+    "finishing",
+    "and",
+    "polishing"
+   ]
+  },
+  {
+   "model": "spectrumsyr",
+   "name": "SPECTRUM SYR composite Dentsply Sirona",
+   "kw": [
+    "spectrum"
+   ]
+  },
+  {
+   "model": "surefilsyra",
+   "name": "SUREFIL SYR REF A Dentsply Sirona",
+   "kw": [
+    "surefil"
+   ]
+  },
+  {
+   "model": "rungendoactivator",
+   "name": "Tay rung rửa nội nha Endo Activator. Dentsply Sirona",
+   "kw": [
+    "rung",
+    "endo",
+    "activator"
+   ]
+  },
+  {
+   "model": "esthetxflow",
+   "name": "COMPOSITE LỎNG - ESTHET-X FLOW Dentsply Sirona",
+   "kw": [
+    "esthet",
+    "flow"
+   ]
+  },
+  {
+   "model": "sungbannhongcompositedentsplysirona",
+   "name": "Súng bắn nhộng Composite Dentsply Sirona",
+   "kw": []
+  },
+  {
+   "model": "primeoneselect",
+   "name": "PRIME & BOND one SELECT Dentsply Sirona",
+   "kw": [
+    "prime",
+    "one",
+    "select"
+   ]
+  },
+  {
+   "model": "primebondoneetchrinse",
+   "name": "Prime&bond one ETCH & RINSE ref (3.5) Dentsply Sirona",
+   "kw": [
+    "primebond",
+    "one",
+    "etch",
+    "rinse"
+   ]
+  },
+  {
+   "model": "primeuniversal",
+   "name": "Bond 1 bước Prime & Bond Universal Dentsply Sirona",
+   "kw": [
+    "prime",
+    "universal"
+   ]
+  },
+  {
+   "model": "spectrum",
+   "name": "Bond đa năng Spectrum Dentsply Sirona",
+   "kw": [
+    "spectrum"
+   ]
+  },
+  {
+   "model": "sealprotect",
+   "name": "Chống ê buốt Seal & Protect Dentsply Dentsply Sirona",
+   "kw": [
+    "seal",
+    "protect"
+   ]
+  }
+ ],
+ "pages": []
+}

@@ -1,0 +1,23 @@
+{
+ "brand": "Woodpecker",
+ "base": [
+  "https://www.glwoodpecker.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "trong",
+   "name": "Mũi nội nha siêu âm Woodpecker - chính xác trong thủ thuật ống tuỷ",
+   "kw": []
+  },
+  {
+   "model": "tipxoang",
+   "name": "Đầu tip siêu âm tạo xoang Woodpecker",
+   "kw": [
+    "tip",
+    "xoang"
+   ]
+  }
+ ],
+ "pages": []
+}

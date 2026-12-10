@@ -1,0 +1,259 @@
+{
+ "brand": "Komet",
+ "base": [
+  "https://www.kometdental.com/",
+  "https://www.komet.de/en/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "inlay",
+   "name": "Bộ inlay sứ và mão từng phần – 4562 Komet",
+   "kw": [
+    "inlay"
+   ]
+  },
+  {
+   "model": "khoaninlay",
+   "name": "Bộ mũi khoan Inlay sứ và Mão từng phần 4562 - Komet",
+   "kw": [
+    "inlay"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Bộ mũi khoan mài cùi răng toàn phần 4573- Komet",
+   "kw": []
+  },
+  {
+   "model": "khoanxoang",
+   "name": "Bộ mũi khoan sửa soạn xoang trám 4337 - Komet",
+   "kw": [
+    "xoang"
+   ]
+  },
+  {
+   "model": "khoanveneer",
+   "name": "Bộ mũi khoan đánh bóng Composite & Veneer 4652 - Komet",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "khoanprepmarker",
+   "name": "Bộ mũi khoan đánh dấu độ sâu PrepMarker 4663 - Komet",
+   "kw": [
+    "prepmarker"
+   ]
+  },
+  {
+   "model": "onlaynhai",
+   "name": "Bộ mũi mài Onlay mặt nhai 4665 - Komet",
+   "kw": [
+    "onlay",
+    "nhai"
+   ]
+  },
+  {
+   "model": "bomuimaisuasoancui4573komet",
+   "name": "Bộ mũi mài sửa soạn cùi – 4573 Komet",
+   "kw": []
+  },
+  {
+   "model": "veneer",
+   "name": "Bộ sửa soạn Veneer toàn diện 4686 - Komet",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "bosuasoanmaocaitien4384komet",
+   "name": "Bộ sửa soạn mão cải tiến 4384 Komet",
+   "kw": []
+  },
+  {
+   "model": "bosuasoanvadanhbonghoanthiencompositecai",
+   "name": "Bộ sửa soạn và đánh bóng hoàn thiện Composite cải tiến 4546 - Komet",
+   "kw": []
+  },
+  {
+   "model": "composit",
+   "name": "Bộ sửa soạn và đánh bóng hoàn thiện composit cải tiến 4546 Komet",
+   "kw": [
+    "composit"
+   ]
+  },
+  {
+   "model": "bosuasoanvadanhbongsu4637komet",
+   "name": "Bộ sửa soạn và đánh bóng sứ 4637- Komet",
+   "kw": []
+  },
+  {
+   "model": "footise",
+   "name": "Bộ đánh bóng Composite Footise 4669 - Komet",
+   "kw": [
+    "footise"
+   ]
+  },
+  {
+   "model": "bodanhbongcomposite4652komet",
+   "name": "Bộ đánh bóng composite 4652 Komet",
+   "kw": []
+  },
+  {
+   "model": "composites",
+   "name": "Bộ đánh bóng hoàn thiện composites 4669 Komet",
+   "kw": [
+    "composites"
+   ]
+  },
+  {
+   "model": "4313b",
+   "name": "Bộ đánh bóng hoàn thiện sứ 4313B Komet",
+   "kw": [
+    "4313b"
+   ]
+  },
+  {
+   "model": "bodanhbongphuchinhtoansu4622komet",
+   "name": "Bộ đánh bóng phục hình toàn sứ 4622 - Komet",
+   "kw": []
+  },
+  {
+   "model": "prepmarker",
+   "name": "Bộ đánh dấu độ sâu PrepMarker 4663 Komet",
+   "kw": [
+    "prepmarker"
+   ]
+  },
+  {
+   "model": "h141az",
+   "name": "Mũi H141AZ Komet",
+   "kw": [
+    "h141az"
+   ]
+  },
+  {
+   "model": "lindermanh162az",
+   "name": "Mũi Linderman cải tiến H162AZ Komet",
+   "kw": [
+    "linderman",
+    "h162az"
+   ]
+  },
+  {
+   "model": "zirco",
+   "name": "Mũi cắt cầu mão Zirco – 4ZR Komet",
+   "kw": [
+    "zirco",
+    "4zr"
+   ]
+  },
+  {
+   "model": "kimh4mclmcxl",
+   "name": "Mũi cắt cầu/mão kim loại và toàn sứ H4 MCL/MCXL Komet",
+   "kw": [
+    "h4",
+    "mcl",
+    "mcxl"
+   ]
+  },
+  {
+   "model": "hsl",
+   "name": "Mũi cắt xương H 162 SL Komet",
+   "kw": [
+    "sl"
+   ]
+  },
+  {
+   "model": "lindemanh162sxlh162sl",
+   "name": "Mũi cắt xương Lindeman H162SXL/ H162SL Komet",
+   "kw": [
+    "lindeman",
+    "h162sxl",
+    "h162sl"
+   ]
+  },
+  {
+   "model": "h254e",
+   "name": "Mũi cắt xương và mô răng H254E Komet",
+   "kw": [
+    "h254e"
+   ]
+  },
+  {
+   "model": "khoan830lef",
+   "name": "Mũi khoan 830/830LEF Komet",
+   "kw": [
+    "830lef"
+   ]
+  },
+  {
+   "model": "khoanh162slh162sxl",
+   "name": "Mũi khoan cắt răng/xương H162SL- H162SXL - Komet",
+   "kw": [
+    "h162sl",
+    "h162sxl"
+   ]
+  },
+  {
+   "model": "almagam",
+   "name": "Mũi loại bỏ Almagam – H32 Komet",
+   "kw": [
+    "almagam",
+    "h32"
+   ]
+  },
+  {
+   "model": "h141z",
+   "name": "Mũi mài cắt xương H141Z Komet",
+   "kw": [
+    "h141z"
+   ]
+  },
+  {
+   "model": "hptungstensize",
+   "name": "Mũi mài tròn khế HP Tungsten Komet ( đức) nhiều size",
+   "kw": [
+    "tungsten",
+    "size"
+   ]
+  },
+  {
+   "model": "ceraburk1sm",
+   "name": "Mũi sứ nạo ngà Cerabur K1SM Komet",
+   "kw": [
+    "cerabur",
+    "k1sm"
+   ]
+  },
+  {
+   "model": "muisuasoanhoanthienphuchoicomposite",
+   "name": "Mũi sửa soạn hoàn thiện phục hồi composite",
+   "kw": []
+  },
+  {
+   "model": "h255e",
+   "name": "Mũi trụ cắt xương và mô răng H255E Komet",
+   "kw": [
+    "h255e"
+   ]
+  },
+  {
+   "model": "tungstenh1sem",
+   "name": "Mũi tungsten nạo ngà H1SEM Komet",
+   "kw": [
+    "tungsten",
+    "h1sem"
+   ]
+  },
+  {
+   "model": "muidamindanhbongcuisausuasoan645649661ko",
+   "name": "Mũi đá mịn đánh bóng cùi sau sửa soạn 645, 649, 661 Komet",
+   "kw": [
+    "sau"
+   ]
+  }
+ ],
+ "pages": []
+}

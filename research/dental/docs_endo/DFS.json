@@ -1,0 +1,42 @@
+{
+ "brand": "DFS",
+ "base": [
+  "https://www.dfs-diamon.com/en/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "khoan",
+   "name": "Mũi khoan búp lửa 379 - quả trám 368 - DFS",
+   "kw": []
+  },
+  {
+   "model": "khoanveneer",
+   "name": "Mũi khoan mài Veneer - DFS",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "845kr",
+   "name": "Mũi trụ thuôn đầu bằng 845KR - 846 - 847 - 848 - 848L DFS",
+   "kw": [
+    "845kr",
+    "848l"
+   ]
+  },
+  {
+   "model": "859l",
+   "name": "Mũi trụ thuôn đầu nhọn 852 - 858 - 859 - 859L DFS",
+   "kw": [
+    "859l"
+   ]
+  },
+  {
+   "model": "muitruthangdautron838880881dfs",
+   "name": "Mũi trụ thẳng đầu tròn 838 - 880 - 881 - DFS",
+   "kw": []
+  }
+ ],
+ "pages": []
+}

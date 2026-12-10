@@ -1,0 +1,59 @@
+{
+ "brand": "Diaswiss",
+ "base": [
+  "https://www.diaswiss.ch/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "veneer",
+   "name": "BỘ MŨI LÂM SÀNG - VENEER Diaswiss",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "bomuilamsangsuasoansudiaswiss",
+   "name": "BỘ MŨI LÂM SÀNG / SỬA SOẠN SỨ Diaswiss",
+   "kw": []
+  },
+  {
+   "model": "bomuilamsangchinhnhadiaswiss",
+   "name": "BỘ MŨI LÂM SÀNG /CHỈNH NHA Diaswiss",
+   "kw": []
+  },
+  {
+   "model": "bomuilamsangcatmaodiaswiss",
+   "name": "BỘ MŨI LÂM SÀNG /CẮT MÃO Diaswiss",
+   "kw": []
+  },
+  {
+   "model": "bomuilamsanghoantatdiaswiss",
+   "name": "BỘ MŨI LÂM SÀNG /HOÀN TẤT Diaswiss",
+   "kw": []
+  },
+  {
+   "model": "bomuilamsangsuasoandiaswiss",
+   "name": "BỘ MŨI LÂM SÀNG /SỬA SOẠN Diaswiss",
+   "kw": []
+  },
+  {
+   "model": "zirco",
+   "name": "BỘ MŨI LÂM SÀNG /SỬA SOẠN SỨ DÙNG CHO ZIRCO Diaswiss",
+   "kw": [
+    "zirco"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Bộ mũi khoan chỉnh nha - Diaswiss",
+   "kw": []
+  },
+  {
+   "model": "khoancarbide",
+   "name": "Mũi khoan Carbide tay khuỷu - Diaswiss",
+   "kw": []
+  }
+ ],
+ "pages": []
+}

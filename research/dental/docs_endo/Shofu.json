@@ -1,0 +1,454 @@
+{
+ "brand": "Shofu",
+ "base": [
+  "https://www.shofu.com/",
+  "https://www.shofu.de/en/"
+ ],
+ "sitemapUrls": 897,
+ "lines": [
+  {
+   "model": "amalgamchi",
+   "name": "Bộ đánh bóng Amalgam Shofu 12 Chi tiết - Silicone siêu mịn",
+   "kw": [
+    "amalgam",
+    "chi",
+    "silicone"
+   ]
+  },
+  {
+   "model": "supersnapmini",
+   "name": "Bộ đánh bóng Composite Super-Snap Mini Kit Shofu",
+   "kw": [
+    "super",
+    "snap",
+    "mini"
+   ]
+  },
+  {
+   "model": "kimsoflex",
+   "name": "Đĩa Hoàn Tất Kim Cương 3M™ Sof-Lex™",
+   "kw": [
+    "3m",
+    "sof",
+    "lex"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.shofu.de/produkte/super-snap/",
+   "title": "Super-Snap - SHOFU Dental",
+   "h1": "Super-Snap",
+   "models": [
+    "supersnapmini"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-EL-633.pdf",
+     "t": "Griechisch EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-IT-633.pdf",
+     "t": "Italienisch IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-NL-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-PL-633.pdf",
+     "t": "Polnisch PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-PT-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-RO-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-RU-633.pdf",
+     "t": "Russisch RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-SV-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-ES-633.pdf",
+     "t": "Spanisch ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-DE-Version-5-633.pdf",
+     "t": "Deutsch DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-EN-Version-5-633.pdf",
+     "t": "Englisch EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-FI-Version-5-633.pdf",
+     "t": "Finnisch FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-FR-Version-5-633.pdf",
+     "t": "Französisch FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-EL-Version-5-633.pdf",
+     "t": "Griechisch EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-IT-Version-5-633.pdf",
+     "t": "Italienisch IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-LT-Version-5-633.pdf",
+     "t": "Litauisch LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-NL-Version-5-633.pdf",
+     "t": "Niederländisch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-PL-Version-5-633.pdf",
+     "t": "Polnisch PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-PT-Version-5-633.pdf",
+     "t": "Portugiesisch PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-RO-Version-5-633.pdf",
+     "t": "Rumänisch RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-RU-Version-5-633.pdf",
+     "t": "Russisch RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-SV-Version-5-633.pdf",
+     "t": "Schwedisch SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-SL-Version-5-633.pdf",
+     "t": "Slowenisch SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-ES-Version-5-633.pdf",
+     "t": "Spanisch ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-HU-Version-5-633.pdf",
+     "t": "Ungarisch HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-Artikel-DE-DZW-633.pdf",
+     "t": "PDF · 119 KB – Super-Snap: Hochflexibel zum Hochglanz, Publikation, Deutsch (öffnet in neuem Tab)",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Zuweisung/Rotierende-Instrumente-Mandrel-0438-0439-SH-2021-Version-DE-633.pdf",
+     "t": "Deutsch DE",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Zuweisung/Rotierende-Instrumente-Mandrel-0438-0439-SH-2021-Version-EN-633.pdf",
+     "t": "Englisch EN",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Zuweisung/Rotierende-Instrumente-Mandrel-0438-0439-SH-2021-Version-FR-633.pdf",
+     "t": "Französisch FR",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.com/en/super-snap-sample/",
+   "title": "Super-Snap Sample – Shofu USA",
+   "h1": "Super-Snap Sample",
+   "models": [
+    "supersnapmini"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.com/en/download/",
+     "t": "Download",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.shofu.de/en/products/super-snap/",
+   "title": "Super-Snap - SHOFU Dental",
+   "h1": "Super-Snap",
+   "models": [
+    "supersnapmini"
+   ],
+   "docs": [
+    {
+     "u": "https://www.shofu.de/en/service/downloads/",
+     "t": "Downloads",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-EN-633.pdf",
+     "t": "English EN",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-FR-633.pdf",
+     "t": "French FR",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-DE-633.pdf",
+     "t": "German DE",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-BRO-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-EN-633.pdf",
+     "t": "English EN",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-NL-633.pdf",
+     "t": "Dutch NL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-FR-633.pdf",
+     "t": "French FR",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-DE-633.pdf",
+     "t": "German DE",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-EL-633.pdf",
+     "t": "Greek EL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-IT-633.pdf",
+     "t": "Italian IT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-PL-633.pdf",
+     "t": "Polish PL",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-PT-633.pdf",
+     "t": "Portuguese PT",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-RO-633.pdf",
+     "t": "Romanian RO",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-RU-633.pdf",
+     "t": "Russian RU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-ES-633.pdf",
+     "t": "Spanish ES",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-IFU-SV-633.pdf",
+     "t": "Swedish SV",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-EN-Version-5-633.pdf",
+     "t": "English EN",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-NL-Version-5-633.pdf",
+     "t": "Dutch NL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-FI-Version-5-633.pdf",
+     "t": "Finnish FI",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-FR-Version-5-633.pdf",
+     "t": "French FR",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-DE-Version-5-633.pdf",
+     "t": "German DE",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-EL-Version-5-633.pdf",
+     "t": "Greek EL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-HU-Version-5-633.pdf",
+     "t": "Hungarian HU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-IT-Version-5-633.pdf",
+     "t": "Italian IT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-LT-Version-5-633.pdf",
+     "t": "Lithuanian LT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-PL-Version-5-633.pdf",
+     "t": "Polish PL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-PT-Version-5-633.pdf",
+     "t": "Portuguese PT",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-RO-Version-5-633.pdf",
+     "t": "Romanian RO",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-RU-Version-5-633.pdf",
+     "t": "Russian RU",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-SL-Version-5-633.pdf",
+     "t": "Slovenian SL",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-ES-Version-5-633.pdf",
+     "t": "Spanish ES",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-SDS-SV-Version-5-633.pdf",
+     "t": "Swedish SV",
+     "k": "SDS"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Produkte/S0012/Super-Snap-Artikel-DE-DZW-633.pdf",
+     "t": "PDF · 119 KB – Super-Snap: Hochflexibel zum Hochglanz, Publication, German (opens in a new tab)",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Zuweisung/Rotierende-Instrumente-Mandrel-0438-0439-SH-2021-Version-EN-633.pdf",
+     "t": "English EN",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Zuweisung/Rotierende-Instrumente-Mandrel-0438-0439-SH-2021-Version-FR-633.pdf",
+     "t": "French FR",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.shofu.de/downloads/Zuweisung/Rotierende-Instrumente-Mandrel-0438-0439-SH-2021-Version-DE-633.pdf",
+     "t": "German DE",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

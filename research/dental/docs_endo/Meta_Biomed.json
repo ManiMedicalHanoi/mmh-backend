@@ -1,0 +1,27 @@
+{
+ "brand": "Meta Biomed",
+ "base": [
+  "https://www.metabiomed.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "aurumblueasst",
+   "name": "Trâm máy Aurum Blue Asst Meta Biomed",
+   "kw": [
+    "aurum",
+    "blue",
+    "asst"
+   ]
+  },
+  {
+   "model": "nitiaurumblue",
+   "name": "Trâm máy dẻo NiTi Meta Aurum Blue™ - Meta Biomed",
+   "kw": [
+    "aurum",
+    "blue"
+   ]
+  }
+ ],
+ "pages": []
+}

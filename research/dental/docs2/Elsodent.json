@@ -1,0 +1,55 @@
+{
+ "brand": "Elsodent",
+ "doms": [
+  "elsodent.com"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "cirus",
+   "name": "Composite đặc dành cho răng trước và sau CIRUS +",
+   "kw": [
+    "sau",
+    "cirus"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "hbond",
+   "name": "Keo dán H-Bond - Seft Eching 1 bước",
+   "kw": [
+    "seft",
+    "eching"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "axitgetch38%phosphoricacidetching",
+   "name": "Axit xói mòn G-ETCH 38% Phosphoric Acid Etching Gel Kit",
+   "kw": [
+    "axit",
+    "etch",
+    "phosphoric",
+    "acid",
+    "etching"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "axitgetchjumbo38%phosphoricacidetching",
+   "name": "Axit xói mòn G-ETCH JUMBO 38% Phosphoric Acid Etching Gel",
+   "kw": [
+    "axit",
+    "etch",
+    "jumbo",
+    "phosphoric",
+    "acid"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

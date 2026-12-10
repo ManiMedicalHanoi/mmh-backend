@@ -1,0 +1,30 @@
+{
+ "brand": "SDI",
+ "doms": [
+  "sdi.com.au"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "che",
+   "name": "Chất che nướu - Gingival Barrier Sdi",
+   "kw": [
+    "che",
+    "gingival",
+    "barrier"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "khi",
+   "name": "Thuốc chống ê khi tẩy trắng - Soothe Sdi",
+   "kw": [
+    "khi",
+    "soothe"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

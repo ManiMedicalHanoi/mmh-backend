@@ -1,0 +1,45 @@
+{
+ "brand": "WhiteSmile",
+ "base": [
+  "https://www.whitesmile.de/"
+ ],
+ "sitemapUrls": 38,
+ "lines": [
+  {
+   "model": "16%",
+   "name": "Thuốc tẩy trắng răng tại nhà 16% - HW SLIMS KIT: 10 syringes 16%, CP1.2ml/2 Foils WhiteSmile",
+   "kw": [
+    "hw",
+    "slims",
+    "syringes",
+    "cp12ml",
+    "foils"
+   ]
+  },
+  {
+   "model": "flash32%",
+   "name": "Thuốc tẩy trắng răng tại phòng Whitesmile flash 32% (set 2 bệnh nhân)",
+   "kw": [
+    "flash"
+   ]
+  },
+  {
+   "model": "flash32%patients",
+   "name": "Whitesmile flash 32% (6 patients kit)",
+   "kw": [
+    "flash",
+    "patients"
+   ]
+  },
+  {
+   "model": "flashwhiteninglampflashflash32%",
+   "name": "Hệ thống đèn tẩy trắng răng Flash Whitesmile Whitening Lamp flash + 5 hộp Whitesmile flash 32%",
+   "kw": [
+    "flash",
+    "whitening",
+    "lamp"
+   ]
+  }
+ ],
+ "pages": []
+}

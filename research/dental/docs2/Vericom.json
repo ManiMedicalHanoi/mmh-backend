@@ -1,0 +1,86 @@
+{
+ "brand": "Vericom",
+ "doms": [
+  "vericom.co.kr"
+ ],
+ "engine": "bing",
+ "lines": [
+  {
+   "model": "denfil",
+   "name": "Composite đặc Denfil - Vericom",
+   "kw": [
+    "denfil"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "denfilflow",
+   "name": "Composite lỏng Denfil Flow",
+   "kw": [
+    "denfil",
+    "flow"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "denfilgum",
+   "name": "Composite hybrid đặc màu nướu DenFil Gum- Vericom",
+   "kw": [
+    "hybrid",
+    "denfil",
+    "gum"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "denfilbc",
+   "name": "Keo dán nha khoa Bond Denfil BC Plus Vericom - 5th Generation",
+   "kw": [
+    "denfil",
+    "bc",
+    "plus",
+    "5th",
+    "generation"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etchantetchingdenfil37%",
+   "name": "Etchant etching răng Denfil 37% - Vericom",
+   "kw": [
+    "etchant",
+    "etching",
+    "denfil"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "etchingdenfil37%",
+   "name": "Gel Etching Denfil 37% - Axit Photphoric cho nha khoa",
+   "kw": [
+    "etching",
+    "denfil",
+    "axit",
+    "photphoric"
+   ],
+   "pages": [],
+   "hits": []
+  },
+  {
+   "model": "primermazicprimer",
+   "name": "Dung dịch xử lý bề mặt Primer tăng cường độ kết dán MAZIC Primer - Vericom",
+   "kw": [
+    "dung",
+    "primer",
+    "mazic"
+   ],
+   "pages": [],
+   "hits": []
+  }
+ ]
+}

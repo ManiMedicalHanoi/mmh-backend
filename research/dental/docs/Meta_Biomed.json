@@ -1,0 +1,34 @@
+{
+ "brand": "Meta Biomed",
+ "base": [
+  "https://www.metabiomed.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "nexcompflow",
+   "name": "Composite lỏng Meta Biomed Nexcomp Flow - Meta Biomed",
+   "kw": [
+    "nexcomp",
+    "flow"
+   ]
+  },
+  {
+   "model": "etchingetchant37%",
+   "name": "Etching Meta Etchant 37% Meta Biomed",
+   "kw": [
+    "etching",
+    "etchant"
+   ]
+  },
+  {
+   "model": "etchingetchant",
+   "name": "Etching răng Meta Etchant - Meta Biomed",
+   "kw": [
+    "etching",
+    "etchant"
+   ]
+  }
+ ],
+ "pages": []
+}

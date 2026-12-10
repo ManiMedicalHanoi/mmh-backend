@@ -1,0 +1,518 @@
+{
+ "Ivoclar": {
+  "base": [
+   "https://www.ivoclar.com/en_li/"
+  ],
+  "dom": [
+   "ivoclarvivadent.com",
+   "ivoclar.com"
+  ],
+  "q": "Ivoclar",
+  "path": "/en_(li|us|eme|asia|au)/products/"
+ },
+ "Ultradent": {
+  "base": [
+   "https://www.ultradent.com/"
+  ],
+  "dom": [
+   "ultradent.com",
+   "ctfassets.net"
+  ]
+ },
+ "GC": {
+  "base": [
+   "https://www.gc.dental/europe/en/",
+   "https://www.gc.dental/america/"
+  ],
+  "dom": [
+   "gc.dental",
+   "gcamerica.com",
+   "gceurope.com",
+   "gcaustralasia.com"
+  ]
+ },
+ "Tokuyama": {
+  "base": [
+   "https://www.tokuyama-dental.com/",
+   "https://www.tokuyama-us.com/"
+  ],
+  "dom": [
+   "tokuyama-dental.com",
+   "tokuyama-us.com",
+   "tokuyama-dental.eu",
+   "tokuyama-dental.co.jp"
+  ]
+ },
+ "Coltene": {
+  "base": [
+   "https://global.coltene.com/",
+   "https://www.coltene.com/"
+  ],
+  "dom": [
+   "coltene.com"
+  ]
+ },
+ "Dentsply Sirona": {
+  "base": [
+   "https://www.dentsplysirona.com/en-us",
+   "https://www.dentsplysirona.com/en"
+  ],
+  "dom": [
+   "dentsplysirona.com",
+   "dentsply.com"
+  ],
+  "q": "Dentsply Sirona"
+ },
+ "Kuraray Noritake": {
+  "base": [
+   "https://www.kuraraynoritake.eu/",
+   "https://kuraraydental.com/"
+  ],
+  "dom": [
+   "kuraraynoritake.eu",
+   "kuraraydental.com",
+   "kuraraynoritake.com",
+   "kuraray-dental.eu"
+  ],
+  "q": "Kuraray"
+ },
+ "3M": {
+  "base": [
+   "https://www.solventum.com/"
+  ],
+  "path": "dental|oral",
+  "dom": [
+   "3m.com",
+   "solventum.com",
+   "3mdeutschland.de"
+  ],
+  "q": "3M Solventum"
+ },
+ "Kerr": {
+  "base": [
+   "https://www.kerrdental.com/",
+   "https://www.kerrdental.com/en-us"
+  ],
+  "dom": [
+   "kerrdental.com",
+   "kerrdental.eu",
+   "kavokerr.com"
+  ],
+  "alias": [
+   "Kerr",
+   "SybronEndo",
+   "Kerr Endo"
+  ]
+ },
+ "Shofu": {
+  "base": [
+   "https://www.shofu.com/",
+   "https://www.shofu.de/en/"
+  ],
+  "dom": [
+   "shofu.com",
+   "shofu.de",
+   "shofu.co.jp",
+   "shofu.com.sg"
+  ]
+ },
+ "VOCO": {
+  "base": [
+   "https://www.voco.dental/en/",
+   "https://www.voco.dental/"
+  ],
+  "dom": [
+   "voco.dental",
+   "voco.com"
+  ]
+ },
+ "SDI": {
+  "base": [
+   "https://www.sdi.com.au/"
+  ],
+  "dom": [
+   "sdi.com.au"
+  ]
+ },
+ "Vericom": {
+  "base": [
+   "https://www.vericom.co.kr/"
+  ],
+  "dom": [
+   "vericom.co.kr"
+  ]
+ },
+ "Yamakin": {
+  "base": [
+   "https://www.yamakin-global.com/"
+  ],
+  "dom": [
+   "yamakin-global.com",
+   "yamakin-gold.co.jp"
+  ]
+ },
+ "FGM": {
+  "base": [
+   "https://fgmdentalgroup.com/"
+  ],
+  "dom": [
+   "fgmdentalgroup.com",
+   "fgm.ind.br"
+  ]
+ },
+ "Prevest DenPro": {
+  "base": [
+   "https://prevestdenpro.com/"
+  ],
+  "dom": [
+   "prevestdenpro.com"
+  ]
+ },
+ "Bisco": {
+  "base": [
+   "https://www.bisco.com/"
+  ],
+  "dom": [
+   "bisco.com"
+  ]
+ },
+ "ITENA": {
+  "base": [
+   "https://www.itena-clinical.com/"
+  ],
+  "dom": [
+   "itena-clinical.com"
+  ]
+ },
+ "Meta Biomed": {
+  "base": [
+   "https://www.metabiomed.com/"
+  ],
+  "dom": [
+   "metabiomed.com",
+   "meta-biomed.com"
+  ]
+ },
+ "Zhermack": {
+  "base": [
+   "https://www.zhermack.com/"
+  ],
+  "dom": [
+   "zhermack.com"
+  ]
+ },
+ "Cerkamed": {
+  "base": [
+   "https://cerkamed.com/"
+  ],
+  "dom": [
+   "cerkamed.com",
+   "cerkamed.pl"
+  ]
+ },
+ "Philips Zoom": {
+  "base": [
+   "https://www.philips.com/"
+  ],
+  "alias": [
+   "Philips Zoom",
+   "Philips"
+  ],
+  "path": "zoom|whiten",
+  "max": 40,
+  "dom": [
+   "philips.com",
+   "usa.philips.com",
+   "documents.philips.com"
+  ],
+  "q": "Philips Zoom"
+ },
+ "Beyond": {
+  "base": [
+   "https://www.beyonddent.com/"
+  ],
+  "alias": [
+   "Beyond",
+   "BEYOND"
+  ],
+  "dom": [
+   "beyonddent.com",
+   "beyondwhitening.com"
+  ]
+ },
+ "WhiteSmile": {
+  "base": [
+   "https://www.whitesmile.de/"
+  ],
+  "dom": [
+   "whitesmile.de",
+   "whitesmile.com"
+  ]
+ },
+ "Directa": {
+  "base": [
+   "https://www.directadental.com/"
+  ],
+  "dom": [
+   "directadental.com"
+  ]
+ },
+ "Parkell": {
+  "base": [
+   "https://www.parkell.com/"
+  ],
+  "dom": [
+   "parkell.com"
+  ]
+ },
+ "Danville Materials": {
+  "base": [
+   "https://www.danvillematerials.com/"
+  ],
+  "dom": [
+   "danvillematerials.com",
+   "zestdent.com"
+  ]
+ },
+ "Reliance": {
+  "base": [
+   "https://www.relianceorthodontics.com/"
+  ],
+  "dom": [
+   "relianceorthodontics.com"
+  ]
+ },
+ "Detax": {
+  "base": [
+   "https://www.detax.com/"
+  ],
+  "dom": [
+   "detax.com",
+   "detax.de"
+  ]
+ },
+ "Cavex": {
+  "base": [
+   "https://www.cavex.nl/"
+  ],
+  "dom": [
+   "cavex.nl"
+  ]
+ },
+ "Beutlich": {
+  "base": [
+   "https://www.beutlich.com/"
+  ],
+  "dom": [
+   "beutlich.com"
+  ]
+ },
+ "Schuetz Dental": {
+  "base": [
+   "https://www.schuetz-dental.de/"
+  ],
+  "dom": [
+   "schuetz-dental.de"
+  ]
+ },
+ "Elsodent": {
+  "base": [
+   "https://www.elsodent.com/"
+  ],
+  "dom": [
+   "elsodent.com"
+  ]
+ },
+ "Spident Dental": {
+  "base": [
+   "https://www.spident.com/"
+  ],
+  "alias": [
+   "Spident Dental",
+   "Spident"
+  ],
+  "dom": [
+   "spident.com",
+   "spident.co.kr"
+  ]
+ },
+ "MDCLUS": {
+  "base": [
+   "https://www.mdclus.com/"
+  ],
+  "dom": [
+   "mdclus.com"
+  ]
+ },
+ "Unica Group": {
+  "base": [
+   "https://unicagroup.it/"
+  ],
+  "dom": [
+   "unicagroup.it"
+  ]
+ },
+ "MANI": {
+  "base": [
+   "https://www.mani.co.jp/en/"
+  ],
+  "dom": [
+   "mani.co.jp"
+  ]
+ },
+ "Komet": {
+  "base": [
+   "https://www.kometdental.com/",
+   "https://www.komet.de/en/"
+  ],
+  "dom": [
+   "kometdental.com",
+   "komet.de",
+   "kometusa.com"
+  ]
+ },
+ "NTI": {
+  "base": [
+   "https://www.nti.de/en/"
+  ],
+  "dom": [
+   "nti.de"
+  ]
+ },
+ "STRAUSS": {
+  "base": [
+   "https://www.strauss-diamond.com/"
+  ],
+  "dom": [
+   "strauss-diamond.com"
+  ],
+  "alias": [
+   "STRAUSS",
+   "Strauss"
+  ]
+ },
+ "MDT": {
+  "base": [
+   "https://www.mdt-dental.com/",
+   "https://www.mdtdental.com/"
+  ],
+  "dom": [
+   "mdt-dental.com",
+   "mdtdental.com"
+  ]
+ },
+ "FKG": {
+  "base": [
+   "https://www.fkg.ch/"
+  ],
+  "dom": [
+   "fkg.ch"
+  ],
+  "alias": [
+   "FKG",
+   "FKG Dentaire SA"
+  ]
+ },
+ "VDW": {
+  "base": [
+   "https://www.vdw-dental.com/en/"
+  ],
+  "dom": [
+   "vdw-dental.com"
+  ]
+ },
+ "Micro-Mega": {
+  "base": [
+   "https://micro-mega.com/"
+  ],
+  "dom": [
+   "micro-mega.com"
+  ]
+ },
+ "Diaswiss": {
+  "base": [
+   "https://www.diaswiss.ch/"
+  ],
+  "dom": [
+   "diaswiss.ch"
+  ],
+  "alias": [
+   "Diaswiss",
+   "DIASWISS"
+  ]
+ },
+ "Edenta": {
+  "base": [
+   "https://www.edenta.com/"
+  ],
+  "dom": [
+   "edenta.com",
+   "edenta.ch"
+  ]
+ },
+ "Helmut Zepf": {
+  "base": [
+   "https://www.zepf-dental.com/en/"
+  ],
+  "dom": [
+   "zepf-dental.com"
+  ]
+ },
+ "Woodpecker": {
+  "base": [
+   "https://www.glwoodpecker.com/"
+  ],
+  "dom": [
+   "glwoodpecker.com"
+  ]
+ },
+ "Diadent": {
+  "base": [
+   "https://www.diadent.com/"
+  ],
+  "dom": [
+   "diadent.com",
+   "diadent.co.kr"
+  ]
+ },
+ "YDM": {
+  "base": [
+   "https://www.ydm.co.jp/en/"
+  ],
+  "dom": [
+   "ydm.co.jp"
+  ]
+ },
+ "Bowon Dental": {
+  "base": [
+   "https://www.bowondental.com/"
+  ],
+  "dom": [
+   "bowondental.com"
+  ]
+ },
+ "DFS": {
+  "base": [
+   "https://www.dfs-diamon.com/en/"
+  ],
+  "dom": [
+   "dfs-diamon.com"
+  ]
+ },
+ "Romidan": {
+  "base": [
+   "https://www.romidan.com/"
+  ],
+  "dom": [
+   "romidan.com"
+  ]
+ },
+ "Osung": {
+  "base": [
+   "https://www.osungmnd.com/"
+  ],
+  "dom": [
+   "osungmnd.com"
+  ]
+ }
+}

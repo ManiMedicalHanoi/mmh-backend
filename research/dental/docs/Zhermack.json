@@ -1,0 +1,99 @@
+{
+ "brand": "Zhermack",
+ "base": [
+  "https://www.zhermack.com/"
+ ],
+ "sitemapUrls": 1911,
+ "lines": [
+  {
+   "model": "zmack",
+   "name": "Composite Zmack - Zmack composite system",
+   "kw": [
+    "zmack",
+    "system"
+   ]
+  },
+  {
+   "model": "elite",
+   "name": "Keo dán cho Elite - Primer for elite soft, super soft, hard",
+   "kw": [
+    "elite",
+    "primer",
+    "for",
+    "soft",
+    "super"
+   ]
+  },
+  {
+   "model": "universaltrayadhesive",
+   "name": "Keo dán Universal Tray Adhesive Zhermack - kết dính mạnh",
+   "kw": [
+    "universal",
+    "tray",
+    "adhesive"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.zhermack.com/en/product/universal-tray-adhesive/",
+   "title": "Universal Tray Adhesive - Zhermack",
+   "h1": "Universal Tray Adhesive",
+   "models": [
+    "universaltrayadhesive"
+   ],
+   "docs": [
+    {
+     "u": "https://www.zhermack.com/en/product/universal-tray-adhesive/#download",
+     "t": "Download",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.zhermack.com/public/uploads/ZH-WIFU-Universal-Tray-Adhesive-Multilingual-U500082-2021-10.pdf",
+     "t": "Instructions",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.dentsplysirona.com/en/lp/zhermack-download-center.html",
+     "t": "Zhermack Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.zhermack.com/pl/product/universal-tray-adhesive-pl/",
+   "title": "Universal Tray Adhesive - Zhermack",
+   "h1": "Universal Tray Adhesive",
+   "models": [
+    "universaltrayadhesive"
+   ],
+   "docs": [
+    {
+     "u": "https://www.zhermack.com/public/uploads/ZH-WIFU-Universal-Tray-Adhesive-Multilingual-U500082-2021-10.pdf",
+     "t": "Instrukcje",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.zhermack.com/fr/product/universal-tray-adhesive-fr/",
+   "title": "Universal Tray Adhesive - Zhermack",
+   "h1": "Universal Tray Adhesive",
+   "models": [
+    "universaltrayadhesive"
+   ],
+   "docs": [
+    {
+     "u": "https://www.zhermack.com/public/uploads/ZH-WIFU-Universal-Tray-Adhesive-Multilingual-U500082-2021-10.pdf",
+     "t": "Instructions",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.dentsplysirona.com/en/lp/zhermack-download-center.html",
+     "t": "Download Center Zhermack",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

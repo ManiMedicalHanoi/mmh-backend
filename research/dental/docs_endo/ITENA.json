@@ -1,0 +1,25 @@
+{
+ "brand": "ITENA",
+ "base": [
+  "https://www.itena-clinical.com/"
+ ],
+ "sitemapUrls": 2275,
+ "lines": [
+  {
+   "model": "cramboosteriperbondreflectys",
+   "name": "C-RAM BOOSTER + IPERBOND + REFLECTYS - bộ sửa chữa sứ thẩm mỹ ITENA",
+   "kw": [
+    "ram",
+    "booster",
+    "iperbond",
+    "reflectys"
+   ]
+  },
+  {
+   "model": "muidanhbongcompositeitena",
+   "name": "Mũi đánh bóng composite ITENA",
+   "kw": []
+  }
+ ],
+ "pages": []
+}

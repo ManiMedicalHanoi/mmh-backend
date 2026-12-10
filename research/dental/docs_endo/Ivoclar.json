@@ -1,0 +1,241 @@
+{
+ "brand": "Ivoclar",
+ "base": [
+  "https://www.ivoclar.com/en_li/"
+ ],
+ "sitemapUrls": 10538,
+ "lines": [
+  {
+   "model": "amalgamastropolassortment",
+   "name": "Bộ mũi đánh bóng composite và amalgam Astropol Assortment Ivoclar Vivadent",
+   "kw": [
+    "amalgam",
+    "astropol",
+    "assortment"
+   ]
+  },
+  {
+   "model": "ceramicrepairn",
+   "name": "Bộ sửa chữa sứ - Ceramic Repair N Ivoclar Vivadent",
+   "kw": [
+    "ceramic",
+    "repair"
+   ]
+  },
+  {
+   "model": "optraglossceramic",
+   "name": "Bộ đánh bóng phục hình OptraGloss Ceramic kit Ivoclar Vivadent",
+   "kw": [
+    "optragloss",
+    "ceramic"
+   ]
+  },
+  {
+   "model": "optragloss",
+   "name": "Bộ đánh bóng phục hình composite - OptraGloss Ivoclar Vivadent",
+   "kw": [
+    "optragloss"
+   ]
+  },
+  {
+   "model": "optrafine",
+   "name": "Bộ đánh bóng sứ Optrafine và refill Ivoclar Vivadent",
+   "kw": [
+    "optrafine"
+   ]
+  },
+  {
+   "model": "xanhoptragloss",
+   "name": "Mũi xanh đậm đánh bóng sứ OptraGloss Ivoclar Vivadent",
+   "kw": [
+    "xanh",
+    "optragloss"
+   ]
+  },
+  {
+   "model": "astropol",
+   "name": "Mũi đánh bóng - Astropol Ivoclar Vivadent",
+   "kw": [
+    "astropol"
+   ]
+  },
+  {
+   "model": "optrapolassortment",
+   "name": "Mũi đánh bóng - Optrapol Assortment Ivoclar Vivadent",
+   "kw": [
+    "optrapol",
+    "assortment"
+   ]
+  },
+  {
+   "model": "politippf",
+   "name": "Mũi đánh bóng Composite Politip P/F Ivoclar Vivadent",
+   "kw": [
+    "politip"
+   ]
+  },
+  {
+   "model": "optrapoltinhkim",
+   "name": "Mũi đánh bóng composite 1 bước Optrapol -tinh thể Nano kim cương Ivoclar Vivadent",
+   "kw": [
+    "optrapol",
+    "tinh",
+    "nano"
+   ]
+  },
+  {
+   "model": "optrasculpt",
+   "name": "Optrasculpt refill - mũi điêu khắc thay thế Ivoclar Vivadent",
+   "kw": [
+    "optrasculpt",
+    "thay"
+   ]
+  },
+  {
+   "model": "politip",
+   "name": "Đài đánh bóng composite Politip Vivadent Ivoclar Vivadent",
+   "kw": [
+    "politip"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.ivoclar.com/en_au/products/accessories/optragloss",
+   "title": "OptraGloss | Universal Dental Polisher | Ivoclar AU",
+   "h1": "OptraGloss",
+   "models": [
+    "optragloss"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/#dc=au&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/eifu?document-id=34324&show-detail=1",
+     "t": "Instructions For Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_AU/downloadcenter/?dc=au&lang=en#dc=au&search-info-212=289174%2C1",
+     "t": "Download Materials",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_au/links/download-center",
+     "t": "Download Center",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_us/products/accessories/optragloss",
+   "title": "OptraGloss | Universal Dental Polisher | Ivoclar USA",
+   "h1": "OptraGloss®\n ",
+   "models": [
+    "optragloss"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_us/eifu",
+     "t": "Instructions For Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_US/downloadcenter/#dc=us&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_us/downloadcenter/#dc=us&lang=en",
+     "t": "Download Materials",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/accessories/optragloss",
+   "title": "OptraGloss",
+   "h1": "OptraGloss",
+   "models": [
+    "optragloss"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instructions for Use (eIFU)",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_eme/products/prevention-and-care/politip",
+   "title": "Standard polishing systems for finishing, polishing and high gloss polishing composite and amalgam",
+   "h1": "Standard polishing systems for finishing, polishing and high gloss polishing composite and amalgam",
+   "models": [
+    "politippf",
+    "politip"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_eme/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/downloadcenter/#dc=eme&lang=en",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_eme/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ivoclar.com/en_asia/products/prevention-and-care/politip",
+   "title": "Standard polishing systems for finishing, polishing and high gloss polishing composite and amalgam",
+   "h1": "Standard polishing systems for finishing, polishing and high gloss polishing composite and amalgam",
+   "models": [
+    "politippf",
+    "politip"
+   ],
+   "docs": [
+    {
+     "u": "https://www.ivoclar.com/en_asia/eifu",
+     "t": "Instruction for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/downloadcenter/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.ivoclar.com/en_asia/links/download-center",
+     "t": "Downloadcenter",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

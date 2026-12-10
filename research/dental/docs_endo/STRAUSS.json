@@ -1,0 +1,161 @@
+{
+ "brand": "STRAUSS",
+ "base": [
+  "https://www.strauss-diamond.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "khoankim",
+   "name": "Bộ mũi khoan kim cương hoàn tất composite STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muicatkestrauss",
+   "name": "Mũi cắt kẽ STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muicatkechinhnhastrauss",
+   "name": "Mũi cắt kẽ chỉnh nha STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "trong",
+   "name": "Mũi cắt kẽ trong chỉnh nha STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muihoantatcompositestrausshinhtrungngonl",
+   "name": "Mũi hoàn tất Composite STRAUSS hình trứng, ngọn lửa",
+   "kw": []
+  },
+  {
+   "model": "nhai",
+   "name": "Mũi hình trống, mài mặt nhai STRAUSS",
+   "kw": [
+    "nhai"
+   ]
+  },
+  {
+   "model": "xoang",
+   "name": "Mũi hình trứng (mũi tạo xoang, phục hình và hoàn tất composite) STRAUSS",
+   "kw": [
+    "xoang"
+   ]
+  },
+  {
+   "model": "muihinhtrungstrauss",
+   "name": "Mũi hình trứng STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "khoannhanhlindemann",
+   "name": "Mũi khoan cắt xương tay nhanh/ chậm Lindemann STRAUSS",
+   "kw": [
+    "nhanh",
+    "lindemann"
+   ]
+  },
+  {
+   "model": "khoankimxenhai",
+   "name": "Mũi khoan kim cương dạng bánh xe mài mặt nhai STRAUSS",
+   "kw": [
+    "xe",
+    "nhai"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Mũi khoan mài cùi - Premium STRAUSS",
+   "kw": [
+    "premium"
+   ]
+  },
+  {
+   "model": "kimveneer",
+   "name": "Mũi kim cương xác định độ dày phục hình veneer STRAUSS",
+   "kw": [
+    "veneer"
+   ]
+  },
+  {
+   "model": "kim",
+   "name": "Mũi mài kim cương STRAUSS - độ mịn cao, dùng cho tạo xoang",
+   "kw": [
+    "cao",
+    "xoang"
+   ]
+  },
+  {
+   "model": "kimvai",
+   "name": "Mũi mài kim cương STRAUSS đầu tròn bờ vai thuôn",
+   "kw": [
+    "vai"
+   ]
+  },
+  {
+   "model": "nhanh",
+   "name": "Mũi phục hình rãnh xoắn - làm mát nhanh STRAUSS",
+   "kw": [
+    "nhanh"
+   ]
+  },
+  {
+   "model": "muitrailestrauss",
+   "name": "Mũi trái lê STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muitroncotacdungphancostrauss",
+   "name": "Mũi tròn + có tác dụng phần cổ STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "vai",
+   "name": "Mũi trụ bờ vai tròn STRAUSS",
+   "kw": [
+    "vai"
+   ]
+  },
+  {
+   "model": "muitruthuonnhonstrauss",
+   "name": "Mũi trụ thuôn nhọn STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muitruthuondautronstrauss",
+   "name": "Mũi trụ thuôn đầu tròn STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muitruthuondauvuongstrauss",
+   "name": "Mũi trụ thuôn đầu vuông STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muitruvuongstrauss",
+   "name": "Mũi trụ vuông STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "vaitorpedo",
+   "name": "Mũi trụ vuông, trụ bờ vai tròn, trụ Torpedo STRAUSS",
+   "kw": [
+    "vai",
+    "torpedo"
+   ]
+  },
+  {
+   "model": "muitrudaunhonstrauss",
+   "name": "Mũi trụ đầu nhọn STRAUSS",
+   "kw": []
+  },
+  {
+   "model": "muitrudautronstrauss",
+   "name": "Mũi trụ đầu tròn STRAUSS",
+   "kw": []
+  }
+ ],
+ "pages": []
+}

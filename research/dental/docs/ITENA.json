@@ -1,0 +1,213 @@
+{
+ "brand": "ITENA",
+ "base": [
+  "https://www.itena-clinical.com/"
+ ],
+ "sitemapUrls": 2275,
+ "lines": [
+  {
+   "model": "reflectysflow",
+   "name": "REFLECTYS FLOW - Composite lỏng ITENA",
+   "kw": [
+    "reflectys",
+    "flow"
+   ]
+  },
+  {
+   "model": "reflectys",
+   "name": "REFLECTYS - Composite đặc dạng nhộng ITENA",
+   "kw": [
+    "reflectys"
+   ]
+  },
+  {
+   "model": "preventseal",
+   "name": "PREVENT SEAL - Sealant trám bít hố rãnh ITENA",
+   "kw": [
+    "prevent",
+    "seal",
+    "sealant"
+   ]
+  },
+  {
+   "model": "iperbondultra",
+   "name": "IPERBOND ULTRA - keo dán thế hệ mới ITENA",
+   "kw": [
+    "iperbond",
+    "ultra"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://itena-clinical.com/type-produit/reflectys-flow/",
+   "title": "Archives des Reflectys Flow - Itena",
+   "h1": "Reflectys Flow",
+   "models": [
+    "reflectysflow"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Itena-Clinical-catalogue_04.2025_digit-only.pdf",
+     "t": "Catalogue",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/document/fds_reflectys-flow-fr/",
+   "title": "FDS_REFLECTYS FLOW (FR) - Itena",
+   "h1": "FDS_REFLECTYS FLOW (FR)",
+   "models": [
+    "reflectysflow"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Itena-Clinical-catalogue_04.2025_digit-only.pdf",
+     "t": "Catalogue",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/en/document/fds_reflectys-flow/",
+   "title": "FDS_REFLECTYS FLOW - Itena",
+   "h1": "FDS_REFLECTYS FLOW",
+   "models": [
+    "reflectysflow"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Catalog-EN_04.2025_Digital-only.pdf",
+     "t": "Catalog",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/type-produit/reflectys/",
+   "title": "Archives des Reflectys - Itena",
+   "h1": "Reflectys",
+   "models": [
+    "reflectys"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Itena-Clinical-catalogue_04.2025_digit-only.pdf",
+     "t": "Catalogue",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/es/document/fds_reflectys/",
+   "title": "FDS_REFLECTYS (FR) - Itena",
+   "h1": "FDS_REFLECTYS (FR)",
+   "models": [
+    "reflectys"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/2024-07_Catalogue-FR.pdf",
+     "t": "Catálogo",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/document/fds_reflectys-fr/",
+   "title": "FDS_REFLECTYS (FR) - Itena",
+   "h1": "FDS_REFLECTYS (FR)",
+   "models": [
+    "reflectys"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Itena-Clinical-catalogue_04.2025_digit-only.pdf",
+     "t": "Catalogue",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/produit/preventseal/",
+   "title": "Prevent Seal – Scellant dentaire auto-mordançant fluoré",
+   "h1": "Prevent Seal",
+   "models": [
+    "preventseal"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/FP_Prevent-Seal_FR_INDC-11.2024.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/IFU_PREVENT-SEAL_XX-PREV-IFU-A.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/FDS_PREVENT-SEAL-FR.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2026/11/Catalogue-FR-IND-E.pdf",
+     "t": "",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Itena-Clinical-catalogue_04.2025_digit-only.pdf",
+     "t": "Catalogue",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/en/product/prevent-seal/",
+   "title": "Prevent Seal – Fluoride-containing self-etching dental sealant",
+   "h1": "Prevent Seal",
+   "models": [
+    "preventseal"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Catalog-EN_04.2025_Digital-only.pdf",
+     "t": "Catalog",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/FT_PreventSeal-EN-B-04.2024.pdf",
+     "t": "",
+     "k": "PDF"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/IFU_PREVENT-SEAL_XX-PREV-IFU-A.pdf",
+     "t": "",
+     "k": "IFU"
+    },
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/FDS_PREVENT-SEAL.pdf",
+     "t": "",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://itena-clinical.com/document/ft_prevent-seal_fr/",
+   "title": "FT_Prevent Seal_FR_INDC 11.2024 - Itena",
+   "h1": "FT_Prevent Seal_FR_INDC 11.2024",
+   "models": [
+    "preventseal"
+   ],
+   "docs": [
+    {
+     "u": "https://itena-clinical.com/wp-content/uploads/2024/10/Itena-Clinical-catalogue_04.2025_digit-only.pdf",
+     "t": "Catalogue",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  }
+ ]
+}

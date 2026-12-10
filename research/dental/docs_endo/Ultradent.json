@@ -1,0 +1,187 @@
+{
+ "brand": "Ultradent",
+ "base": [
+  "https://www.ultradent.com/"
+ ],
+ "sitemapUrls": 563,
+ "lines": [
+  {
+   "model": "jiffygoathairceramicpolish",
+   "name": "Bộ dụng cụ đánh bóng Composite lông cừu - Jiffy Goat Hair Ceramic Polish",
+   "kw": [
+    "jiffy",
+    "goat",
+    "hair",
+    "ceramic",
+    "polish"
+   ]
+  },
+  {
+   "model": "jiffyuniversalceramicsystem",
+   "name": "Bộ mài chỉnh và đánh bóng sứ Jiffy Universal Ceramic System Ultradent",
+   "kw": [
+    "jiffy",
+    "universal",
+    "ceramic",
+    "system"
+   ]
+  },
+  {
+   "model": "khoannti",
+   "name": "Bộ mũi khoan lấy composite dư NTI",
+   "kw": [
+    "nti"
+   ]
+  },
+  {
+   "model": "khoanjiffynti",
+   "name": "Bộ mũi khoan mài chỉnh composite JIFFY NTI",
+   "kw": [
+    "jiffy",
+    "nti"
+   ]
+  },
+  {
+   "model": "siliconjiffypolish",
+   "name": "Bộ silicon đánh bóng Composite Jiffy Polish Ultradent",
+   "kw": [
+    "silicon",
+    "jiffy",
+    "polish"
+   ]
+  },
+  {
+   "model": "kim",
+   "name": "Dải kim cương đánh bóng Composite - Jiffy diamond strip",
+   "kw": [
+    "jiffy",
+    "strip"
+   ]
+  },
+  {
+   "model": "hisite",
+   "name": "Hisite - chất kiểm soát điểm tiếp xúc mặt bên của mão, veneer",
+   "kw": [
+    "hisite",
+    "veneer"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.ultradent.com/products/categories/finish/composite-finishing/jiffy-goat-hair-brush",
+   "title": "Jiffy™ Goat Hair Brush",
+   "h1": "Jiffy™ Goat Hair Brush",
+   "models": [
+    "jiffygoathairceramicpolish"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/finish/ceramic-finishing/jiffy-universal",
+   "title": "Jiffy™ Universal-Ceramic Adjusters and Polishers",
+   "h1": "Jiffy™ Universal",
+   "models": [
+    "jiffyuniversalceramicsystem"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/3wqvI9BQWoIsDOhX2NnCzc/b455e23ff3db1eceb417d96e309ef890/Jiffy-Universal-and-Jiffy-Natural-Universal-Ceramic-Systems-IFU-1009523AR04.pdf",
+     "t": "Jiffy™ Universal and Jiffy™ Natural Universal Ceramic Systems IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2UrdQGCo8u1Bw5oqb1I010/683c0bcd55b9ab948eb5978938dfae5b/Jiffy-Original-and-Jiffy-Natural-Composite-Systems-IFU-1009523AR04.pdf",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1VSvGjsgnQUZzGIMaRn81z/a15adc970f598bae58fd07aacb77e2f2/Jiffy-Universal-Ceramic-Sales-Sheet-1004174-PKAR01.pdf",
+     "t": "Jiffy Universal and Jiffy Natural Universal Ceramic Sales Sheet 1004174-PKAR01",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/finish/ceramic-finishing/jiffy-universal-ad",
+   "title": "Jiffy™ Universal Ceramic Finishing System",
+   "h1": "About Backordered Status",
+   "models": [
+    "jiffyuniversalceramicsystem"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/finish/ceramic-finishing/jiffy-natural-universal",
+   "title": "Jiffy™ Natural Universal-Ceramic Polishers",
+   "h1": "Jiffy™ Natural Universal",
+   "models": [
+    "jiffyuniversalceramicsystem"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/3wqvI9BQWoIsDOhX2NnCzc/b455e23ff3db1eceb417d96e309ef890/Jiffy-Universal-and-Jiffy-Natural-Universal-Ceramic-Systems-IFU-1009523AR04.pdf",
+     "t": "Jiffy™ Universal and Jiffy™ Natural Universal Ceramic Systems IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/2UrdQGCo8u1Bw5oqb1I010/683c0bcd55b9ab948eb5978938dfae5b/Jiffy-Original-and-Jiffy-Natural-Composite-Systems-IFU-1009523AR04.pdf",
+     "t": "Instructions for Use",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/1VSvGjsgnQUZzGIMaRn81z/a15adc970f598bae58fd07aacb77e2f2/Jiffy-Universal-Ceramic-Sales-Sheet-1004174-PKAR01.pdf",
+     "t": "Jiffy Universal and Jiffy Natural Universal Ceramic Sales Sheet 1004174-PKAR01",
+     "k": "PDF"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ultradent.com/support/Argentina",
+   "title": "International Resources-Argentina",
+   "h1": "Argentina",
+   "models": [
+    "khoannti"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/endodontics",
+   "title": "Product Category Page",
+   "h1": "Endodontics",
+   "models": [
+    "khoannti"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/orthodontics",
+   "title": "Product Category Page",
+   "h1": "Orthodontics",
+   "models": [
+    "khoannti"
+   ],
+   "docs": []
+  },
+  {
+   "url": "https://www.ultradent.com/products/categories/finish/composite-finishing/jiffy-diamond-strips-and-proximal-saw",
+   "title": "Jiffy™ Diamond Strips and Proximal Saw",
+   "h1": "Jiffy™ Diamond Strips and Proximal Saw",
+   "models": [
+    "kim"
+   ],
+   "docs": [
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/3TbMzDdeRYRbJWmgW6xI41/f4c4ddbcd1a9d26f3f270fc5c1a81cef/Jiffy-Diamond-Strips-and-Proximal-Saw-IFU-1008772AR01.pdf",
+     "t": "Jiffy™ Diamond Strips and Proximal Saw IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://assets.ctfassets.net/wfptrcrbtkd0/6dWonrD1S7KYZkHQ6lTGXD/0fce0934134264aee37f6cbf3a8f466d/Jiffy-Composite-Systems-Sales-Sheet-1007159-PKAR01.pdf",
+     "t": "Jiffy Composite Systems Sales Sheet 1007159-PKAR01",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}
