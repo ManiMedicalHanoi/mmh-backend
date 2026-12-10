@@ -1,0 +1,18 @@
+[
+ {"key":"pola_office","re":"pola\\s*office(?!\\s*\\+)|polaoffice(?!\\+)","urls":[
+  "https://49p.vn/search?q=pola+office&type=product","https://49p.vn/search?q=pola&type=product",
+  "https://dentaluck.com.vn/?s=pola+office&post_type=product","https://nhavietdental.vn/?s=pola&post_type=product",
+  "https://sannhakhoa.vn/tim-kiem?q=pola+office","https://sannhakhoa.vn/search?q=pola+office",
+  "https://nhakhoamall.com/tim-kiem?q=pola","https://nhakhoamall.com/search?q=pola",
+  "https://marathondental.vn/tim-kiem?q=pola","https://oroca.vn/search?q=pola",
+  "https://www.bing.com/search?q=pola+office+35%25+t%E1%BA%A9y+tr%E1%BA%AFng+gi%C3%A1",
+  "https://html.duckduckgo.com/html/?q=pola+office+35%25+tay+trang+gia"]},
+ {"key":"nitewhite","re":"nite\\s*white","urls":[
+  "https://49p.vn/search?q=nitewhite&type=product","https://49p.vn/search?q=zoom&type=product",
+  "https://dentaluck.com.vn/?s=nitewhite&post_type=product","https://nhavietdental.vn/?s=zoom&post_type=product",
+  "https://sannhakhoa.vn/tim-kiem?q=nitewhite","https://sannhakhoa.vn/search?q=zoom",
+  "https://nhakhoamall.com/tim-kiem?q=zoom","https://nhakhoamall.com/search?q=nitewhite",
+  "https://marathondental.vn/tim-kiem?q=zoom","https://oroca.vn/search?q=nitewhite",
+  "https://www.bing.com/search?q=philips+zoom+nitewhite+22%25+gi%C3%A1",
+  "https://html.duckduckgo.com/html/?q=philips+zoom+nitewhite+gia"]}
+]

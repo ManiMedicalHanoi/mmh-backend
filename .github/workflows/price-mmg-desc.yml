@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['tools/pricecheck/desc.json', 'tools/pricecheck/desc.mjs', '.github/workflows/price-mmg-desc.yml']
+    paths: ['tools/pricecheck/desc.json', 'tools/pricecheck/desc.mjs', 'tools/pricecheck/find.json', 'tools/pricecheck/find.mjs', '.github/workflows/price-mmg-desc.yml']
 permissions: { contents: write }
 jobs:
   desc:
@@ -12,14 +12,15 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
-      - run: node tools/pricecheck/desc.mjs
+      - run: if git diff --name-only HEAD~1 HEAD | grep -q find; then node tools/pricecheck/find.mjs; else node tools/pricecheck/desc.mjs; fi
       - name: Ghi kết quả lên nhánh (mô tả công khai)
         if: ${{ !cancelled() && github.ref_name != 'main' }}
         run: |
           git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
-          mkdir -p research/pricecheck && cp work/desc.json research/pricecheck/desc.json
+          mkdir -p research/pricecheck && for f in desc find; do [ -f work/$f.json ] && cp work/$f.json research/pricecheck/$f.json; done
           git add research/pricecheck; git commit -m "Giá MMG: mô tả quy cách sản phẩm" || exit 0
           for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
