@@ -224,6 +224,11 @@ function wtmMerge_(opt) {
     });
     const seenVer = {}; ['hh', 'nt'].forEach(function (k) { Object.keys(reg[k]).forEach(function (n) { seenVer[reg[k][n].ver] = 1; }); });
     const todo = S.filter(function (s) { return opt.force || !seenVer[s.ver]; });
+    // 10/12/2026 (người dùng: "gói ra kết quả từ hôm qua mà hôm nay chưa phân tích, chưa có email"): tồn 632 file, lượt 4 phút gộp ~25 file theo thứ tự CŨ ⇒ MỚI
+    // ⇒ kết quả mới chờ sau gói cũ hàng ngày. Nay gộp trước: file thả tay · gói ưu tiên (NPP của MMH −1, địa bàn MMH 0, người dùng đặt 1) · ngày tin MỚI trước · tải xong gần đây trước.
+    const pri = function (s) { if (s.drop) return -9; const v = s.h && s.h.info ? +s.h.info.pri : NaN; return isNaN(v) ? 2 : v; };
+    const day = function (s) { return String((s.h && (s.h.date || '')) || ''); }, fin = function (s) { return String((s.h && (s.h.done || s.h.last || '')) || ''); };
+    todo.sort(function (a, b) { return (pri(a) - pri(b)) || (day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0) || (fin(a) < fin(b) ? 1 : fin(a) > fin(b) ? -1 : 0); });
     for (let i = 0; i < todo.length; i++) {
       if (Date.now() - t0 > WTM.BUDGET_MS) { res.left = todo.length - i; break; }
       const s = todo[i];
