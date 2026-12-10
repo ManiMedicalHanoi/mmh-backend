@@ -1,0 +1,42 @@
+{
+ "brand": "Edenta",
+ "base": [
+  "https://www.edenta.com/"
+ ],
+ "sitemapUrls": 307,
+ "lines": [
+  {
+   "model": "gai",
+   "name": "Trâm gai Edenta",
+   "kw": [
+    "gai"
+   ]
+  },
+  {
+   "model": "khoan",
+   "name": "Bộ mũi khoan mài chỉnh nhựa Edenta",
+   "kw": []
+  },
+  {
+   "model": "silicone",
+   "name": "Mũi silicone đánh bóng - Edenta",
+   "kw": [
+    "silicone"
+   ]
+  },
+  {
+   "model": "arkansasstone",
+   "name": "Mũi đá mịn Arkansas Stone Edenta",
+   "kw": [
+    "arkansas",
+    "stone"
+   ]
+  },
+  {
+   "model": "muidanhbongcompositeedentathuysikhanangt",
+   "name": "Mũi đánh bóng composite Edenta Thụy Sĩ - khả năng tái sử dụng",
+   "kw": []
+  }
+ ],
+ "pages": []
+}

@@ -1,0 +1,92 @@
+{
+ "brand": "Coltene",
+ "base": [
+  "https://global.coltene.com/",
+  "https://www.coltene.com/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "hyflexcmglidepath",
+   "name": "Trâm nội nha máy - Hyflex CM GLidepath Coltene",
+   "kw": [
+    "hyflex",
+    "cm",
+    "glidepath"
+   ]
+  },
+  {
+   "model": "hyflexedmone",
+   "name": "Trâm nội nha máy - Hyflex EDM One Coltene",
+   "kw": [
+    "hyflex",
+    "edm",
+    "one"
+   ]
+  },
+  {
+   "model": "roeko",
+   "name": "Trâm nội nha tay Roeko - K File - H File - Reamers",
+   "kw": [
+    "roeko",
+    "reamers"
+   ]
+  },
+  {
+   "model": "hyflexcmpro",
+   "name": "Trâm nội nha Hyflex CM Pro Coltene",
+   "kw": [
+    "hyflex",
+    "cm",
+    "pro"
+   ]
+  },
+  {
+   "model": "hyflexedmone",
+   "name": "Trâm nội nha máy - Hyflex EDM One Coltene",
+   "kw": [
+    "hyflex",
+    "edm",
+    "one"
+   ]
+  },
+  {
+   "model": "xediatechpolishers",
+   "name": "Bộ bánh xe đánh bóng 2 bước Diatech Polishers Coltene",
+   "kw": [
+    "xe",
+    "diatech",
+    "polishers"
+   ]
+  },
+  {
+   "model": "zirconia",
+   "name": "Bộ đánh bóng Zirconia - CAD/CAM & Zirconia Polishing Kit",
+   "kw": [
+    "zirconia",
+    "cad",
+    "cam",
+    "polishing"
+   ]
+  },
+  {
+   "model": "shapeguardpolisher",
+   "name": "Bộ đánh bóng composite 2 bước ShapeGuard Composite Polisher Coltene",
+   "kw": [
+    "shapeguard",
+    "polisher"
+   ]
+  },
+  {
+   "model": "shapeguardceramicpolishing",
+   "name": "Bộ đánh bóng sứ ShapeGuard Ceramic Polishing Plus Kit Coltene",
+   "kw": [
+    "shapeguard",
+    "ceramic",
+    "polishing",
+    "plus"
+   ]
+  }
+ ],
+ "pages": []
+}

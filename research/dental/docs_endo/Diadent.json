@@ -1,0 +1,64 @@
+{
+ "brand": "Diadent",
+ "base": [
+  "https://www.diadent.com/"
+ ],
+ "sitemapUrls": 116,
+ "lines": [
+  {
+   "model": "kfile",
+   "name": "Trâm tay K-File nội nha - Diadent",
+   "kw": []
+  },
+  {
+   "model": "hfiles",
+   "name": "Trâm tay nội nha Diadent H-Files",
+   "kw": []
+  },
+  {
+   "model": "kfiles",
+   "name": "Trâm tay nội nha Diadent K-Files",
+   "kw": []
+  },
+  {
+   "model": "reamers",
+   "name": "Trâm tay nội nha Diadent Reamers",
+   "kw": [
+    "reamers"
+   ]
+  },
+  {
+   "model": "diapt",
+   "name": "Trâm máy Dia-PT Diadent",
+   "kw": [
+    "dia",
+    "pt"
+   ]
+  },
+  {
+   "model": "khoangatedrill",
+   "name": "Mũi khoan Gate drill Diadent",
+   "kw": [
+    "gate",
+    "drill"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://diadent.com/products/gates-glidden-drills-28mm-1",
+   "title": "Gates Glidden Drills – DiaDent",
+   "h1": "Gates Glidden Drills",
+   "models": [
+    "khoangatedrill"
+   ],
+   "docs": [
+    {
+     "u": "https://diadent.com/pages/download",
+     "t": "DOWNLOAD",
+     "k": "PDF"
+    }
+   ]
+  }
+ ]
+}

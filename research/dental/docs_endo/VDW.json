@@ -1,0 +1,72 @@
+{
+ "brand": "VDW",
+ "base": [
+  "https://www.vdw-dental.com/en/"
+ ],
+ "sitemapUrls": 0,
+ "lines": [
+  {
+   "model": "cpilot",
+   "name": "Trâm tay C-PILOT - VDW",
+   "kw": [
+    "pilot"
+   ]
+  },
+  {
+   "model": "kfile",
+   "name": "Trâm tay K-file VDW",
+   "kw": []
+  },
+  {
+   "model": "kreamer",
+   "name": "Trâm tay K-reamer VDW",
+   "kw": [
+    "reamer"
+   ]
+  },
+  {
+   "model": "reciproc",
+   "name": "File trâm máy RECIPROC - VDW",
+   "kw": [
+    "reciproc"
+   ]
+  },
+  {
+   "model": "rotate",
+   "name": "Trâm máy ROTATE™ - VDW",
+   "kw": [
+    "rotate"
+   ]
+  },
+  {
+   "model": "reciprocblue",
+   "name": "Trâm máy Reciproc Blue VDW",
+   "kw": [
+    "reciproc",
+    "blue"
+   ]
+  },
+  {
+   "model": "gates",
+   "name": "Mũi Gates VDW",
+   "kw": [
+    "gates"
+   ]
+  },
+  {
+   "model": "peeso",
+   "name": "Mũi Peeso VDW",
+   "kw": [
+    "peeso"
+   ]
+  },
+  {
+   "model": "khoanpeeso",
+   "name": "Mũi khoan nội nha Peeso - VDW",
+   "kw": [
+    "peeso"
+   ]
+  }
+ ],
+ "pages": []
+}

@@ -1,0 +1,432 @@
+{
+ "brand": "Micro-Mega",
+ "base": [
+  "https://micro-mega.com/"
+ ],
+ "sitemapUrls": 165,
+ "lines": [
+  {
+   "model": "kreamer",
+   "name": "Mũi trâm K-Reamer Micro Mega - Thép không gỉ, thuôn ISO",
+   "kw": [
+    "reamer",
+    "iso"
+   ]
+  },
+  {
+   "model": "kfiles",
+   "name": "Mũi trâm tay K-Files Micro Mega - thép không gỉ ISO 3630",
+   "kw": [
+    "iso"
+   ]
+  },
+  {
+   "model": "2shape",
+   "name": "Mũi trâm máy 2Shape - Micro Mega",
+   "kw": [
+    "2shape"
+   ]
+  },
+  {
+   "model": "oneg",
+   "name": "Trâm máy One G Micro Mega",
+   "kw": [
+    "one"
+   ]
+  },
+  {
+   "model": "rendo",
+   "name": "Trâm máy R- Endo Micro Mega",
+   "kw": [
+    "endo"
+   ]
+  },
+  {
+   "model": "oneflare",
+   "name": "Trâm máy mở rộng đường ống vào tủy One Flare Micro Mega",
+   "kw": [
+    "one",
+    "flare"
+   ]
+  },
+  {
+   "model": "onecurve",
+   "name": "Trâm máy tạo dạng ống tủy với 1 trâm One Curve - Micro Mega",
+   "kw": [
+    "one",
+    "curve"
+   ]
+  },
+  {
+   "model": "heroshaperassortic",
+   "name": "Trâm sửa soạn ống tủy Hero Shaper Assortic - Micro Mega",
+   "kw": [
+    "hero",
+    "shaper",
+    "assortic"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.micro-mega.com/es/aviso-legal/",
+   "title": "Aviso legal e información legal | Micro-Mega",
+   "h1": "Aviso legal",
+   "models": [
+    "kfiles"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/produits/limes-mecanisees/2shape-classic-mini/",
+   "title": "2Shape - Système de Limes NiTi Double Séquence | Micro-Mega",
+   "h1": "Préparation endodontique conservatrice",
+   "models": [
+    "2shape"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2025/02/80000591-A-Flyer-gamme-2Shape-FR-web.pdf",
+     "t": "Flyer gamme 2Shape",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/products/mechanized-files/2shape-classic-mini/",
+   "title": "2Shape – Two-File NiTi Shaping System | Micro-Mega",
+   "h1": "Conservative endodontic preparation",
+   "models": [
+    "2shape"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2025/02/80000593-A-Flyer-gamme-2Shape-EN-web.pdf",
+     "t": "Flyer 2Shape range",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/es/productos/limas-mecanizadas/2shape-classic-mini/",
+   "title": "2Shape – Sistema de Dos Limas NiTi para Conformado | Micro-Mega",
+   "h1": "Preparación endodóntica conservadora",
+   "models": [
+    "2shape"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/01/80000593-A-Flyer-gamme-2Shape-EN-web.pdf",
+     "t": "Folleto 2Shape mini 2Shape",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/mm-one/",
+   "title": "MM One : workflow endodontique simplifié | Micro-Mega",
+   "h1": "",
+   "models": [
+    "oneg"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/mm-one/",
+   "title": "MM One: Simplified Endodontic Workflow | Micro-Mega",
+   "h1": "",
+   "models": [
+    "oneg"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/es/mm-one/",
+   "title": "MM One : solución endodóntica | Micro-Mega",
+   "h1": "",
+   "models": [
+    "oneg"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/download-center/",
+   "title": "Micro-Mega Download Center | Resources & Documents",
+   "h1": "Download Center",
+   "models": [
+    "rendo"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/06/80000605-B-Catalogue-Handfiles.pdf",
+     "t": "Download the Manual Files Catalogue (web version)",
+     "k": "Brochure / catalogue"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/06/80000554-C-EN-Catalogue-WEB-1.pdf",
+     "t": "Download the 2026 Product Catalogue (web version)",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/produits/moteurs-endodontie/",
+   "title": "Moteur endodontique sans fil | Micro‑Mega",
+   "h1": "Moteurs Endodontiques\n",
+   "models": [
+    "rendo"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/products/endodontic-motor/",
+   "title": "Cordless Endodontic Motor | Micro‑Mega",
+   "h1": "Motors",
+   "models": [
+    "rendo"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/produits/limes-mecanisees/one-flare/",
+   "title": "One Flare : Lime d’évasement coronaire | Micro‑Mega",
+   "h1": "Préparez le terrain avec précision",
+   "models": [
+    "oneflare"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/12/REF80000367-C_FLYER-ONE-FLARE-FR.pdf",
+     "t": "Flyer One Flare FR",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/products/mechanized-files/one-flare/",
+   "title": "One Flare: Coronal Flaring File | Micro‑Mega",
+   "h1": "Prepare the access with precision",
+   "models": [
+    "oneflare"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/12/REF80000367-C_FLYER-ONE-FLARE-EN.pdf",
+     "t": "Flyer One Flare EN",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/es/productos/limas-mecanizadas/one-flare/",
+   "title": "One Flare: lima de ensanchamiento coronal | Micro‑Mega",
+   "h1": "Prepare el terreno con precisión",
+   "models": [
+    "oneflare"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/12/REF80000649-A_FLYER-ONE-FLARE-ES.pdf",
+     "t": "Folleto One Flare",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/produits/limes-mecanisees/one-curve-classic-mini/",
+   "title": "One Curve – Lime NiTi de mise en forme canalaire | Micro-Mega",
+   "h1": "Préparation endodontique conservatrice",
+   "models": [
+    "onecurve"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/12/80000592-B-Flyer-gamme-One-Curve-FR-web.pdf",
+     "t": "One Curve Flyer",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/products/mechanized-files/one-curve-classic-mini/",
+   "title": "One Curve – NiTi Root Canal Shaping File | Micro-Mega",
+   "h1": "Conservative endodontic preparation",
+   "models": [
+    "onecurve"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/12/80000594-B-Flyer-gamme-One-Curve-EN-web.pdf",
+     "t": "One Curve Flyer",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/es/productos/limas-mecanizadas/one-curve-classic-mini/",
+   "title": "One Curve: lima de NiTi para la conformación de conductos radiculares | Micro-Mega",
+   "h1": "Preparación endodóntica conservadora",
+   "models": [
+    "onecurve"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    },
+    {
+     "u": "https://www.micro-mega.com/wp-content/uploads/2026/12/80000645-A-Flyer-gamme-One-Curve-ES_WEB.pdf",
+     "t": "Folleto One Curve Classic & Mini",
+     "k": "Brochure / catalogue"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/produits/limes-mecanisees/hero-shaper/",
+   "title": "HERO Shaper : Limes endodontiques NiTi | Micro‑Mega",
+   "h1": "L'héritage en rotation continue",
+   "models": [
+    "heroshaperassortic"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  },
+  {
+   "url": "https://www.micro-mega.com/en/products/mechanized-files/hero-shaper/",
+   "title": "HERO Shaper: NiTi Endodontic Files | Micro‑Mega",
+   "h1": "Legacy in continuous rotation",
+   "models": [
+    "heroshaperassortic"
+   ],
+   "docs": [
+    {
+     "u": "https://www.micro-mega.com/en/download-center/",
+     "t": "Download Center",
+     "k": "PDF"
+    },
+    {
+     "u": "https://www.micro-mega.com/ifu-list/",
+     "t": "IFU",
+     "k": "IFU"
+    }
+   ]
+  }
+ ]
+}

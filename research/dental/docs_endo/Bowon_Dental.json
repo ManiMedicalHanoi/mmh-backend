@@ -1,0 +1,148 @@
+{
+ "brand": "Bowon Dental",
+ "base": [
+  "https://www.bowondental.com/"
+ ],
+ "sitemapUrls": 304,
+ "lines": [
+  {
+   "model": "zirconiazirconiacontouring",
+   "name": "Bộ mũi mài Zirconia Zirconia Contouring Kit Bowon Dental",
+   "kw": [
+    "zirconia",
+    "contouring"
+   ]
+  },
+  {
+   "model": "zirconiasintdia",
+   "name": "Bộ mũi mài Zirconia đặc Sint Dia - Tools Bowon Dental",
+   "kw": [
+    "zirconia",
+    "sint",
+    "dia",
+    "tools"
+   ]
+  },
+  {
+   "model": "kimcomplete",
+   "name": "Bộ mũi mài kim cương tạo hình răng sứ Complete Set Bowon Dental",
+   "kw": [
+    "complete"
+   ]
+  },
+  {
+   "model": "denturepolishing",
+   "name": "Bộ đánh bóng tháo lắp Denture Polishing Kit Bowon Dental",
+   "kw": [
+    "denture",
+    "polishing"
+   ]
+  },
+  {
+   "model": "tizirconiacadcammillingtool",
+   "name": "Mũi cắt ti từ phôi Zirconia CAD/CAM Milling Tool Bowon Dental",
+   "kw": [
+    "ti",
+    "zirconia",
+    "cad",
+    "cam",
+    "milling"
+   ]
+  },
+  {
+   "model": "siliconxesiliconwheel",
+   "name": "Mũi silicon đánh bóng dạng bánh xe Silicon Wheel Bowon Dental",
+   "kw": [
+    "silicon",
+    "xe",
+    "wheel"
+   ]
+  },
+  {
+   "model": "siliconsiliconpoint",
+   "name": "Mũi silicon đánh bóng dạng hình trụ Silicon Point Bowon Dental",
+   "kw": [
+    "silicon",
+    "point"
+   ]
+  },
+  {
+   "model": "diamondimpregnatedrubberpolissherrdw1",
+   "name": "Mũi đánh bóng thô Diamond Impregnated Rubber Polissher (RD -W1) Bowon Dental",
+   "kw": [
+    "impregnated",
+    "rubber",
+    "polissher",
+    "rd",
+    "w1"
+   ]
+  },
+  {
+   "model": "diamondimpregnatedrubberpolissherrdw3",
+   "name": "Mũi đánh bóng thường Diamond Impregnated Rubber Polissher (RD -W3) Bowon Dental",
+   "kw": [
+    "impregnated",
+    "rubber",
+    "polissher",
+    "rd",
+    "w3"
+   ]
+  },
+  {
+   "model": "diamondimpregnatedrubberpolissherrdw2",
+   "name": "Mũi đánh bóng vừa Diamond Impregnated Rubber Polissher (RD -W2) Bowon Dental",
+   "kw": [
+    "impregnated",
+    "rubber",
+    "polissher",
+    "rd",
+    "w2"
+   ]
+  },
+  {
+   "model": "zirconiakimdiamondimpregnatedgreenstonesdgwd1",
+   "name": "Đĩa mài Zirconia độn kim cương dày Diamond Impregnated Green Stones (DG -WD1) Bowon Dental",
+   "kw": [
+    "zirconia",
+    "impregnated",
+    "green",
+    "stones",
+    "dg"
+   ]
+  },
+  {
+   "model": "zirconiakimdiamondimpregnatedgreenstonesdgwd2",
+   "name": "Đĩa mài Zirconia độn kim cương dẹt Diamond Impregnated Green Stones (DG -WD2) Bowon Dental",
+   "kw": [
+    "zirconia",
+    "impregnated",
+    "green",
+    "stones",
+    "dg"
+   ]
+  },
+  {
+   "model": "xew10szirconiawheelcd",
+   "name": "Đĩa mài sứ dạng bánh xe W10 S-Zirconia Wheel CD - W10 Bowon Dental",
+   "kw": [
+    "xe",
+    "w10",
+    "zirconia",
+    "wheel",
+    "cd"
+   ]
+  },
+  {
+   "model": "xew60szirconiawheelcd",
+   "name": "Đĩa mài sứ dạng bánh xe W60 S-Zirconia Wheel CD - W60 Bowon Dental",
+   "kw": [
+    "xe",
+    "w60",
+    "zirconia",
+    "wheel",
+    "cd"
+   ]
+  }
+ ],
+ "pages": []
+}
