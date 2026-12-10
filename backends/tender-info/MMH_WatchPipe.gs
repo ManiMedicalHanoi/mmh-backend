@@ -10,7 +10,7 @@
    Không mở file Sheet khi trúng đệm: chỉ mục HSMT (wtpi_doc, 15 phút, xoá khi botText ghi đánh giá) · đệm wFac theo chủ đầu tư (3 phút).
    API: wFac trả thêm `pipe` (MMH_WatchFac.gs) · wPipe {nos: IB…,IB…} ⇒ nhà thầu / hạng giá từng phần (đệm 30 phút / gói).
    ════════════════════════════════════════════════════════════════════ */
-const WTPI = { VER: '1.2', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid:', BID_TTL: 1800,
+const WTPI = { VER: '1.3', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid3:', BID_TTL: 1800,
   HSMT_RE: /hsmt|hồ sơ mời thầu|chương\s*v\b|yêu cầu kỹ thuật|yêu cầu về kỹ thuật|phạm vi cung cấp|danh mục hàng hóa/i };
 
 /** chỉ mục gói ⇒ tài liệu đã đọc chữ + dòng hàng MANI Claude xác nhận (kèm đánh giá cấu hình) — đệm 15 phút */

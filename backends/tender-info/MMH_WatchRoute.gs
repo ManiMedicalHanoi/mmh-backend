@@ -164,7 +164,7 @@ function wtrLose_(only) {
     const bare = wtmBare_(g(r, kc)), name = wtS_(g(r, jx.name)); if (!only[bare] || !name) return;
     const kq = wtS_(g(r, jx.kq)), kqk = wtmK_(kq), wp = +wtmNum_(g(r, jx.win)) || 0;
     const isWin = (/trung/.test(kqk) && !/khong|truot|loai|huy/.test(kqk)) || wp > 0;
-    const P = out[bare] || (out[bare] = {}), ent = [name, +wtmNum_(g(r, jx.bid)) || 0, (wtS_(g(r, jx.why)) || (isWin ? '' : kq)).slice(0, 400), isWin ? 1 : 0];
+    const P = out[bare] || (out[bare] = {}), ent = [name, +wtmNum_(g(r, jx.bid)) || 0, (wtS_(g(r, jx.why)) || (isWin ? '' : kq)).slice(0, 400), isWin ? 1 : 0, wtS_(g(r, jx.lotN)).slice(0, 160)];   // [4] = tên phần (10/12/2026, phần không có nhà thầu trúng)
     const k1 = wtmK_(g(r, jx.lot)), k2 = wtmK_(g(r, jx.lotN));
     (P[k1 || '*'] = P[k1 || '*'] || []).push(ent);
     if (k2 && k2 !== k1) (P['n:' + k2] = P['n:' + k2] || []).push(ent);

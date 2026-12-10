@@ -20,10 +20,13 @@
      Cùng bước mà có thông tin mới (đóng thầu, mở thầu, kết quả) ⇒ vẫn ghi 1 dòng (chữ ký trạng thái khác lần trước).
      v1.3: hồ sơ đã tải chỉ dùng khi ngày gói (KQ / đóng thầu) ≥ ngày tạo mục theo dõi − 45 ngày (số TBMT trong ghi chú có thể là hợp đồng cũ).
      tauRun op=nos ⇒ danh sách số TBMT đang theo dõi (Training Hub hỏi tender-info rồi gọi lại tauRun với ext).
+   v1.4 (10/12/2026, người dùng — Sở Y tế Quảng Ngãi IB2600565515: 3 dòng dao nằm trong phần Thủy tinh thể, nhà thầu duy nhất không đạt kỹ thuật, không ai trúng):
+     phần (lô) không nhà thầu nào trúng (botTau ▸ x.nw) ⇒ ghi "không trúng: trượt cả lô, không nhà thầu nào trúng (lý do / chưa rõ lý do) ⇒ chờ thầu lại, tiếp tục theo dõi";
+     NPP của MMH không dự mà gói có phần không ai trúng ⇒ k nowin: GIỮ bước (không chuyển 10 Không tham dự), chỉ ghi chú.
    Chạy: Training Hub (RH_FuKick.gs, trigger hwWarm) gọi mỗi giờ sau lượt đồng bộ ⇒ action tauRun {key = 8 ký tự cuối ID Sheet CRM, dry=1 xem trước}. Lượt cuối: Script Property TAU_LAST.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var TAU = {
-  VER: '1.3',
+  VER: '1.4',
   BOOK_ID: '1_g48VJyZRDvOoXVSNH5zt2pwZyok1RRcLEhb5lQY6m0',      // tender-info ▸ "Thông tin thầu MANI" (Script Property WTBK_ID của tender-info)
   TAB_NPP: 'NPP của MMH dự thầu', TAB_OPEN: 'Đang mời thầu · có hàng MANI',
   NPP: { surg: ['Hùng Vĩ', 'I-Care'], dent: ['Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái'] },
@@ -113,7 +116,8 @@ function tauStat_(g){
   var W = by('Win'), F = by('Fail'), Pd = by('Pending');
   var team = tauTeam_(), mine = function(L){ return (L || []).filter(function(n){ return TAU.NPP[team].indexOf(n.npp) >= 0; }); };
   var x = g.x || null, XN = x ? mine(x.npp) : [], XW = XN.filter(function(n){ return n.res === 'Win'; }), XF = XN.filter(function(n){ return n.res === 'Fail'; });
-  var xl = function(L, res){ return L.map(function(n){ return { npp:n.npp, lot:n.lot, bid:n.bid, res:res || n.res || 'Pending', win:n.res === 'Win' ? (x.win || '') : '', winner:x.winner || '', why:n.why || '', appr:x.kqd || '', rank:n.rank || 0, of:n.of || 0 }; }); };
+  var nwOf = function(lot){ var k = String(lot || '').toUpperCase(); return ((x && x.nw) || []).filter(function(n){ return !n.lot || !k || n.lot === k || String(n.name || '').toLowerCase() === k.toLowerCase(); })[0] || null; };
+  var xl = function(L, res){ return L.map(function(n){ var w = res === 'Fail' ? nwOf(n.lot) : null; return { npp:n.npp, lot:n.lot, bid:n.bid, res:res || n.res || 'Pending', win:n.res === 'Win' ? (x.win || '') : '', winner:w ? '' : (x.winner || ''), why:n.why || '', appr:x.kqd || '', rank:n.rank || 0, of:n.of || 0, nw:w ? 1 : 0, lotN:w ? w.name : '' }; }); };
   if(W.length) return { k:'win', stage:7, L:W };
   if(x && x.st === 'kq' && XW.length) return { k:'win', stage:7, L:xl(XW, 'Win'), dl:1 };
   if(g.file.Win) return { k:'win', stage:7, L:[{ npp:g.file.Win, res:'Win' }], file:1 };
@@ -122,6 +126,8 @@ function tauStat_(g){
   if(g.file.Fail && !g.file.Pending && !g.bids.length) return { k:'fail', stage:8, L:[{ npp:g.file.Fail, res:'Fail' }], file:1 };
   /* v1.2 — kết quả đã có, danh sách nhà thầu biết rồi mà không có NPP của MMH (và file thầu NPP / Thông tin thầu MANI cũng không ghi NPP dự) ⇒ Không tham dự */
   var noMine = x && !XN.length && !g.bids.length && !g.file.Pending && !g.file.Win && !g.file.Fail;
+  /* v1.4 (10/12/2026): có phần (lô) không nhà thầu nào trúng ⇒ không ghi "Không tham dự", ghi chú chờ thầu lại · tiếp tục theo dõi (giữ bước) */
+  if(noMine && x.st === 'kq' && (x.nw || []).length) return { k:'nowin', stage:0, L:(x.nw || []).map(function(n){ return { npp:'', lot:n.lot, res:'NoWin', name:n.name, n:n.n, why:n.why }; }), dl:1 };
   if(noMine && x.st === 'kq' && (x.n || x.lose || x.winner)) return { k:'nokq', stage:10, L:[], dl:1 };
   if(Pd.length || g.file.Pending){
     var Lp = Pd.length ? Pd : [{ npp:g.file.Pending, res:'Pending' }];
@@ -134,7 +140,7 @@ function tauStat_(g){
   if(g.src.open || (x && x.st === 'tb')) return { k:'open', stage:5, L:[] };
   return null;
 }
-function tauSig_(b, st){ return b + '|' + st.k + (st.mo ? 'm' : '') + '|' + st.L.map(function(x){ return x.npp + ':' + x.res + ':' + (x.lot || '') + (x.rank ? '#' + x.rank : ''); }).join(','); }
+function tauSig_(b, st){ return b + '|' + st.k + (st.mo ? 'm' : '') + '|' + st.L.map(function(x){ return x.npp + ':' + x.res + ':' + (x.lot || '') + (x.rank ? '#' + x.rank : '') + (x.nw ? '~nw' : ''); }).join(','); }
 function tauNote_(g, st){
   var h = 'Tự động ' + tauToday_() + ': ', lots = function(L, f){ return L.map(f).filter(String).slice(0, 4).join('; '); };
   var x = g.x || {}, bidTop = function(){ return (x.bids || []).slice(0, 3).map(function(r){ return String(r[0] || '').replace(/^(công ty|cty)\s+(tnhh|cổ phần|cp)\s*/i, '').slice(0, 50) + (r[1] ? ' ' + tauMoney_(r[1]) : ''); }).join('; '); };
@@ -142,12 +148,15 @@ function tauNote_(g, st){
   if(st.k === 'open') return h + 'có TBMT ' + g.b + (g.close ? ' · đóng thầu ' + g.close : '');
   if(st.k === 'closed') return h + 'đã đóng thầu ' + g.b + (g.close ? ' (' + g.close + ')' : '') + ' — chờ biên bản mở thầu (hệ thống đang tải)';
   if(st.k === 'nobid') return h + 'mở thầu ' + g.b + ' — ' + x.n + ' nhà thầu, không có tên NPP của MMH' + (bidTop() ? ' · giá thấp nhất: ' + bidTop() : '') + ' (NPP dự trong liên danh ⇒ Sales sửa lại bước)';
+  if(st.k === 'nowin') return h + 'KQLCNT ' + g.b + (x.kqd ? ' (' + x.kqd + ')' : '') + ' — không trúng: trượt cả lô, không nhà thầu nào trúng ' + lots(st.L, function(z){ return 'phần ' + (z.lot ? z.lot + ' ' : '') + (z.name || '') + ' (' + z.n + ' nhà thầu dự' + (z.why ? ', lý do: ' + z.why.slice(0, 80) : ', chưa rõ lý do') + ')'; }) + ' · NPP của MMH không tham dự ⇒ chờ thầu lại, tiếp tục theo dõi';
   if(st.k === 'nokq') return h + 'KQLCNT ' + g.b + (x.kqd ? ' (' + x.kqd + ')' : '') + ' — NPP của MMH không tham dự' + (x.winner ? ' · trúng: ' + String(x.winner).slice(0, 80) : '') + (x.win ? ' · ' + tauMoney_(x.win) : '');
   if(st.k === 'bid') return h + (st.file ? st.L[0].npp + ' đang dự thầu ' + g.b + ' (file thầu NPP)'
     : 'mở thầu ' + g.b + ' — ' + lots(st.L, function(z){ return z.npp + (z.lot ? ' phần ' + z.lot : '') + (z.bid ? ' giá ' + tauMoney_(z.bid) : '') + rk(z); }) + (st.mo && x.n ? ' · ' + x.n + ' nhà thầu' : ''));
   var appr = (st.L.filter(function(x){ return x.appr; })[0] || {}).appr || '';
   if(st.k === 'win') return h + 'KQLCNT ' + g.b + (appr ? ' (' + appr + ')' : '') + ' — ' + lots(st.L, function(x){ return x.npp + ' TRÚNG' + (x.lot ? ' phần ' + x.lot : '') + (x.win ? ' · ' + tauMoney_(x.win) : ''); });
-  return h + 'KQLCNT ' + g.b + (appr ? ' (' + appr + ')' : '') + ' — ' + lots(st.L, function(x){ return x.npp + ' không trúng' + (x.lot ? ' phần ' + x.lot : '') + (x.winner ? ' · trúng: ' + x.winner.slice(0, 60) : '') + (x.why ? ' · lý do: ' + x.why.slice(0, 120) : ''); });
+  var nwAll = st.L.length && st.L.every(function(x){ return x.nw; });
+  return h + 'KQLCNT ' + g.b + (appr ? ' (' + appr + ')' : '') + ' — ' + lots(st.L, function(x){ return x.npp + ' không trúng' + (x.lot ? ' phần ' + x.lot + (x.lotN ? ' ' + x.lotN : '') : '') + (x.nw ? ' · trượt cả lô, không nhà thầu nào trúng' : '') + (x.winner ? ' · trúng: ' + x.winner.slice(0, 60) : '') + (x.why ? ' · lý do: ' + x.why.slice(0, 120) : x.nw ? ' · chưa rõ lý do' : ''); })
+    + (nwAll ? ' ⇒ chờ thầu lại, tiếp tục theo dõi' : '');
 }
 /** ghi chú mới = dòng tự động + ghi chú cũ của Sales (bỏ các dòng tự động cũ) */
 function tauMergeNote_(auto, prev){ var keep = String(prev || '').split(' | ').filter(function(s){ return s && !/^Tự động \d/.test(s); }); return [auto].concat(keep).join(' | ').slice(0, 3000); }
@@ -213,10 +222,10 @@ function tauRun_(p){
     var sig = tauSig_(b, st);
     if(log[it.id] === sig) return;
     /* v1.2: cùng bước nhưng có thông tin mới từ hồ sơ đã tải (đóng thầu, mở thầu, kết quả) ⇒ vẫn ghi; gói đã ở 10 ⇒ chỉ ghi chú kết quả */
-    var fresh = st.dl && st.stage >= it.stage && st.k !== 'open';
+    var fresh = st.dl && (st.stage >= it.stage || st.k === 'nowin') && st.k !== 'open';
     if(!(newLink || st.stage > it.stage || (st.k === 'bid' && it.stage === 5 && !st.file) || fresh || was10)) { log[it.id] = sig; return; }
     var due = (st.k === 'open' || st.k === 'bid') && tauIso_(g.close) ? tauIso_(g.close) : it.due;
-    ev.push({ it:it, b:b, g:g, st:st, sig:sig, stage:was10 ? (st.k === 'nokq' ? 10 : st.stage) : Math.max(st.stage, it.stage), due:due, note:tauMergeNote_(tauNote_(g, st), it.note), link:newLink });
+    ev.push({ it:it, b:b, g:g, st:st, sig:sig, stage:was10 ? (st.k === 'nokq' || st.k === 'nowin' ? 10 : st.stage) : Math.max(st.stage, it.stage), due:due, note:tauMergeNote_(tauNote_(g, st), it.note), link:newLink });
   });
   /* gói NPP của MMH đang dự thầu chưa có trong Theo dõi thầu ⇒ tự tạo */
   Object.keys(P).forEach(function(b){

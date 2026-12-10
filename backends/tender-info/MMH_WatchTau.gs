@@ -13,7 +13,7 @@
    v1.2 (05/12/2026, xem trước thật): bảng nhà thầu nhiều phần không đọc được cột phần ⇒ không xếp hạng (trước ra "hạng 23/600"), giá NPP gộp theo nhà thầu.
    Chẩn đoán (khoá bot): botTau op=nf = gói tải lỗi "Không tìm thấy số …" (theo hình thức LCNT, số mẫu) · op=stat&nos=IB…,IB… = xem tình trạng (không đặt tải: q=0).
    ════════════════════════════════════════════════════════════════════ */
-const WTSTA = { VER: '1.2', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau:', TTL: 1800, CK_BID: 'wtau_b2:' };
+const WTSTA = { VER: '1.3', MAX: 150, BID_OPEN: 12, BID_MAX: 600, CK: 'wtau3:', TTL: 1800, CK_BID: 'wtau_b2:' };
 
 function wtauKeyOk_(k) { let id = ''; try { id = ScriptApp.getScriptId(); } catch (e) {} return !!id && !!wtS_(k) && wtS_(k) === id.slice(-8); }
 
@@ -85,7 +85,7 @@ function wtauStat_(p) {
       inv: wtS_(I.investor || (hs[0] || {}).investor || tb.inv || kq.inv).slice(0, 200), name: wtS_(I.bidName || tb.name || kq.name || (hs[0] || {}).name).slice(0, 300),
       prov: wtS_(I.prov || tb.prov || kq.prov).slice(0, 60), price: wtrNum_(F['Giá gói thầu'] || I.price || tb.price || kq.price), close: close.slice(0, 20),
       url: wtS_(I.url).slice(0, 300), form: wtS_(F['Hình thức lựa chọn nhà thầu'] || I.form || tb.form || kq.form).slice(0, 120), n: nT,
-      winner: winner.slice(0, 300), win: win, kqd: kqd.slice(0, 20), bids: [], npp: [], lose: 0 };
+      winner: winner.slice(0, 300), win: win, kqd: kqd.slice(0, 20), bids: [], npp: [], lose: 0, nw: [] };
     /* hạng giá trong từng phần (biên bản mở thầu) */
     if (bid) {
       const byLot = {}; bid.list.forEach(function (x) { (byLot[x[2] || '*'] = byLot[x[2] || '*'] || []).push(x); });
@@ -128,6 +128,12 @@ function wtauStat_(p) {
       });
     });
   });
+  /* v1.3 (10/12/2026, người dùng: Sở Y tế Quảng Ngãi IB2600565515 — phần Thủy tinh thể có 3 dòng dao, nhà thầu duy nhất không đạt kỹ thuật):
+     phần (lô) mà mọi nhà thầu đều "Không trúng thầu" ⇒ nw = [{lot, name, n, why}] ⇒ CRM / Tender Map ghi "không có nhà thầu trúng — chờ thầu lại, tiếp tục theo dõi" */
+  Object.keys(L).forEach(function (b) {
+    const o = stat[b]; if (!o) return;
+    o.nw = wtauNoWin_(L[b]);
+  });
   /* gói kết quả: nhà thầu trúng là NPP của MMH mà danh sách chưa ghi ⇒ Win */
   Object.keys(stat).forEach(function (b) {
     const o = stat[b];
@@ -158,4 +164,17 @@ function wtauStat_(p) {
   const res = { ok: true, v: WTSTA.VER, stat: stat, n: nos.length, queued: queued.length, opened: opened, ms: Date.now() - t0 };
   try { const s = JSON.stringify(res); if (s.length < 95000) c.put(ck, s, WTSTA.TTL); } catch (e) {}
   return res;
+}
+
+/** phần (lô) không có nhà thầu trúng: P = wtrLose_(…)[b] ⇒ [{lot, name, n, why}] (gói không chia phần: lot '') */
+function wtauNoWin_(P) {
+  const out = [];
+  Object.keys(P || {}).forEach(function (lk) {
+    if (/^n:/.test(lk)) return;
+    const E = P[lk] || []; if (!E.length || E.some(function (e) { return e[3]; })) return;
+    const seen = {}, why = [];
+    E.forEach(function (e) { const w = wtS_(e[2]); if (w && !seen[w]) { seen[w] = 1; why.push(w.slice(0, 80)); } });
+    out.push({ lot: lk === '*' ? '' : lk.toUpperCase(), name: wtS_((E[0] || [])[4]), n: E.length, why: why.slice(0, 3).join('; ') });
+  });
+  return out.slice(0, 8);
 }
