@@ -1403,3 +1403,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   `profile.mjs` VER 2: "tong_quan" không viết câu nói về dữ liệu (app cũng lọc `cleanTq`).
 
 - **09/12/2026 — Bản đồ bệnh viện v1.6 (người dùng)**: Hồ sơ bệnh viện trên máy tính = danh sách DỌC chia 4 nhóm (Nhãn khoa · Công lập / Tư nhân, Nha khoa · Công lập / Tư nhân; `GGRP`, `gGrp`) + khung tham chiếu bên phải (`gSel`: thông tin liên hệ, 6 số, giới thiệu, ban lãnh đạo, công nghệ, tin mới, nút Mở hồ sơ đầy đủ · Theo dõi · Bản đồ · Website; phím ↑ ↓ chuyển bệnh viện). Bộ lọc chuyên khoa + công / tư + 4 ô số nhóm (bấm lần nữa = tất cả). Điện thoại: chỉ danh sách, chạm ⇒ trang bệnh viện.
+- **10/12/2026 — Giá bán lẻ + tài liệu sản phẩm nha khoa (sannhakhoa.vn · 49p.vn, người dùng yêu cầu; app khác kết nối được)**: cào + phân nhóm ở `tools/dental/` (workflow **Giá nha khoa — cào sàn nha khoa · 49p**, việc = dòng đầu `research/dental/run.txt`),
+  dữ liệu `research/dental/` (README). Kết quả: Google Sheet `1iQI7f81DHUuw2-6RevnI2p_p5GkrZAIP8BaImLHI574` (tab Bảng giá · Tổng hợp theo nhóm · Chi tiết theo nguồn · Tài liệu sản phẩm · Tài liệu SP · Trâm & mũi khoan; 7 nhóm MMH,
+  trùng ⇒ 1 dòng giá cao nhất). **App đọc qua Training Hub** `training ▸ RH_DentalPrice.gs` (HUB v3.73): `dpMeta` · `dpPrices {g1,g2,brand,q,off,n}` · `dpDocs {set: mat|endo}` (ô link `{t,u}`),
+  cần phiên `tk` hoặc `key` = 8 ký tự cuối Script ID; đệm 30 phút theo giờ sửa file. Dựng lại tab = xlsx ⇒ Drive tạm ⇒ copy sheet vào file (giữ link) ⇒ xoá tab cũ, đổi tên.
+
