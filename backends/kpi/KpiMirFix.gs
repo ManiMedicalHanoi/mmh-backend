@@ -59,3 +59,38 @@ function kscMirFix_(p) {
   if (p.nomkt !== '1') try { out.mkt = kscMkt_(kscCtx_(ss), 'manual'); } catch (eM) { out.mkt = 'lỗi: ' + (eM && eM.message || eM); }
   return out;
 }
+
+/* ════════════════ CHẨN ĐOÁN MIR (CHỈ ĐỌC) — 10/12/2026 ════════════════
+   ?action=mirDiag&key=<8 ký tự cuối ID file KPI>
+   ⇒ ADS REPORT (file 3. Vietnam - Digital Marketing & Design FY68): mỗi dòng [dòng, Month (giá trị · kiểu), Type, Tiếp cận, Kết quả, tên ≤ 30]
+     + tổng theo tháng / loại đúng như KPI đang tính + tab "KPI MIR report" (giá trị + công thức) + 2 dòng C17-01 / C17-02 ở 3. Detail KPI. Không ghi gì. */
+function kscMirDiag_(p) {
+  var KEY = '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0';
+  if (String(p.key || '') !== KEY.slice(-8)) return { ok: false, error: 'key' };
+  var out = { ok: true }, kind = function (v) { return kscIsDate_(v) ? 'D:' + Utilities.formatDate(v, KSC.TZ, 'yyyy-MM-dd') : typeof v === 'number' ? 'N:' + v : 'S:' + String(v); };
+  var mss = SpreadsheetApp.openById(KSC.MKT_ID);
+  out.file = mss.getName(); out.locale = mss.getSpreadsheetLocale();
+  var T = kscMktTable_(mss, KSC_MKT.ADS, ['month', 'tiep can']);
+  if (!T) out.ads = 'không đọc được ADS REPORT';
+  else {
+    var cMo = T.col(/^month$/), cTy = T.col(/^type$/), cRe = T.col(/^tiep can/), cIn = T.col(/^ket qua/), cNm = T.col(/^event/);
+    out.adsHead = { row: T.hr + 1, month: cMo, type: cTy, reach: cRe, inbox: cIn, name: cNm };
+    out.ads = [];
+    T.rows.forEach(function (r, i) {
+      if ([cMo, cTy, cRe, cIn].every(function (c) { return c == null || r[c] === '' || r[c] === null; })) return;
+      out.ads.push([T.hr + 2 + i, kind(r[cMo]), String(r[cTy] || ''), kind(r[cRe]), kind(r[cIn]), String(cNm != null ? r[cNm] || '' : '').slice(0, 30)]);
+    });
+  }
+  var ctx = kscCtx_(SpreadsheetApp.getActive() || SpreadsheetApp.openById(KEY));
+  var X = kscMktCollect_(mss, ctx.L.months.filter(function (m) { return m <= ctx.curYm; }));
+  out.agg = X.ads;
+  var mt = mss.getSheetByName('KPI MIR report');
+  if (mt) { var lr = Math.min(mt.getLastRow(), 40), lc = Math.min(mt.getLastColumn(), 12), rg = mt.getRange(1, 1, lr, lc);
+    var V = rg.getValues(), F = rg.getFormulas();
+    out.mirTab = V.map(function (r, i) { return (i + 1) + ': ' + r.map(function (x, j) { return F[i][j] ? F[i][j] : kind(x); }).join(' ¦ '); }); }
+  ['C17-01', 'C17-02'].forEach(function (code) {
+    var r = ctx.L.rows[code]; if (r == null) return;
+    out[code] = ctx.L.months.map(function (m) { return m + ' T=' + ctx.L.V[r][ctx.L.tCol[m]] + ' A=' + ctx.L.V[r][ctx.L.aCol[m]] + (ctx.L.F[r][ctx.L.aCol[m]] ? ' f=' + ctx.L.F[r][ctx.L.aCol[m]] : ''); });
+  });
+  return out;
+}
