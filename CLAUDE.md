@@ -1425,3 +1425,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   trùng ⇒ 1 dòng giá cao nhất). **App đọc qua Training Hub** `training ▸ RH_DentalPrice.gs` (HUB v3.73): `dpMeta` · `dpPrices {g1,g2,brand,q,off,n}` · `dpDocs {set: mat|endo}` (ô link `{t,u}`),
   cần phiên `tk` hoặc `key` = 8 ký tự cuối Script ID; đệm 30 phút theo giờ sửa file. Dựng lại tab = xlsx ⇒ Drive tạm ⇒ copy sheet vào file (giữ link) ⇒ xoá tab cũ, đổi tên.
 
+- **10/12/2026 — NPP dự trong LIÊN DANH, biên bản không ghi tên NPP (người dùng: "HSMT đọc được phần lô chứa dao thì vẫn căn cứ các nhà thầu tham dự để đánh giá; phải xác định được liên danh mà iCare tham dự, không có thông tin ⇒ Chưa xác định được")**:
+  `tools/npp/npp_report.py` ▸ `jv_docs` (dòng HSMT Claude đã xác nhận, botNpp op=board) · `jv_lot_of` (dòng HSMT ⇒ phần: mã PP · tên phần trong tiêu đề · "Phần 4" / STT "4.11") · `jv_eval` (phần chứa hàng MMH theo tên phần HOẶC dòng HSMT — vd. dao nằm trong phần "Thủy tinh thể"
+  — mà biên bản không có tên NPP ⇒ nhà thầu + giá; liên danh có NPP CHỈ nhận khi ghi chú file thầu NPP nêu tên liên danh hoặc giá dự thầu = SL × đơn giá mã NPP chào, không đoán) · `jv_text`.
+  Dùng ở: `build_mo` (thư mở thầu: liên danh xác định được ⇒ phần NPP dự, doanh số theo giá phần của NPP; không ⇒ câu mở đầu "Chưa xác định được liên danh có <NPP> tham dự" + Cần lưu ý, KHÔNG viết "không tham dự"),
+  `npp_board.py` (PDF đánh giá: bước 3 + đánh giá cơ hội), `tools/notify/pend_status.py` (email sáng / pend: từng phần, nhà thầu + giá, "Chưa xác định được…"). `load_npp` items có thêm `note` (cột Note file NPP).

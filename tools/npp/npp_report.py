@@ -338,7 +338,8 @@ def load_npp():
             res = str(r.get('result') or '').lower()
             P = out.setdefault(no, {'no': no, 'npp': npp, 'hospital': r.get('hospital') or '', 'city': r.get('city') or '', 'tender': r.get('tender') or '', 'items': [], 'pending': False, 'dur': r.get('dur')})
             if not res or res.startswith('pend'): P['pending'] = True
-            P['items'].append({'code': str(r.get('pcode') or '').strip(), 'qty': num(r.get('qty')), 'price': num(r.get('price')), 'unit': r.get('unit') or ''})
+            P['items'].append({'code': str(r.get('pcode') or '').strip(), 'qty': num(r.get('qty')), 'price': num(r.get('price')), 'unit': r.get('unit') or '',
+                               'note': str(r.get('note') or '').strip()[:300]})
     return {k: v for k, v in out.items() if v['pending']}
 
 # ───────────── hồ sơ đã tải
@@ -446,6 +447,89 @@ def read_bidders(f):
             cur['bids'].append({'name': g(cB), 'price': p})
     for l in lots: l['bids'].sort(key=lambda x: x['price'] or 9e18)
     return lots
+
+# ───────────── NPP dự trong LIÊN DANH (10/12/2026, người dùng: "HSMT đọc được phần lô chứa dao, khi mở thầu biên bản không ghi tên
+# thì vẫn căn cứ các nhà thầu tham dự để đánh giá; phải xác định được liên danh mà iCare tham dự, không có thông tin thì báo Chưa xác định được")
+#   jv_docs(nos)  ⇒ {số TBMT: [dòng HSMT Claude đã xác nhận: line · head (tiêu đề phần / lô gần nhất) · item · grp]} (tender-info botNpp op=board)
+#   jv_eval(...)  ⇒ phần chứa hàng MMH (theo tên phần HOẶC dòng HSMT) mà biên bản không có tên NPP: nhà thầu, liên danh nào có NPP
+#   Xác định liên danh CHỈ khi có bằng chứng: ghi chú file thầu NPP nêu tên liên danh / thành viên, hoặc giá dự thầu = SL × đơn giá các mã NPP chào.
+#   Không có ⇒ k = -1 ("Chưa xác định được liên danh có <NPP> tham dự"), không đoán theo số liên danh.
+JV_RE = re.compile(r'^\s*li[eê]n\s*danh', re.I)
+_JVD = {}
+def jv_docs(nos):
+    want = [bare(n) for n in nos if n and bare(n) not in _JVD]
+    for i in range(0, len(want), 60):
+        part = want[i:i + 60]
+        try: r = post({'action': 'botNpp', 'op': 'board', 'nos': ','.join(part)}, tries=2)
+        except Exception as e: log('  không đọc được dòng HSMT:', e); r = {}
+        D = (r or {}).get('docs') or {}
+        for b in part: _JVD[b] = D.get(b) or []
+    return {bare(n): _JVD.get(bare(n), []) for n in nos if n}
+
+def jv_lot_of(d, lots):
+    """dòng HSMT ⇒ phần (lô) chứa nó: mã phần PP… · tên phần trong tiêu đề · số phần (tiêu đề "Phần 4" / STT "4.11")"""
+    head, line = str(d.get('head') or ''), str(d.get('line') or '')
+    raw = re.sub(r'[^a-z0-9]', '', nk(head + ' ' + line))
+    for l in lots:
+        if l.get('code') and lots_key(l['code']) and lots_key(l['code']) in raw: return l
+    hn = nk(head)
+    for l in lots:
+        ln = nk(l.get('name') or '')
+        h2 = re.sub(r'^(phan|lo)\s*(so\s*)?\d+\s*[:.\-–]?\s*', '', hn).strip()
+        if len(ln) >= 8 and hn and (ln[:30] in hn or (len(h2) >= 6 and h2[:30] in ln)): return l
+    k = 0
+    m = re.match(r'\s*(?:phan|lo|goi)\s*(?:so\s*)?(\d{1,2})\b', hn) or re.match(r'\s*(\d{1,2})\s*[.:]\s*[a-z]', hn)
+    if m: k = int(m.group(1))
+    else:
+        m = re.match(r'\s*(?:\|\s*)?(\d{1,2})\s*[.,]\s*\d{1,3}\b', line)
+        if m: k = int(m.group(1))
+    srt = sorted([l for l in lots if l.get('code')], key=lambda l: lots_key(l['code']))
+    return srt[k - 1] if 1 <= k <= len(srt) and len(srt) > 1 else None
+
+def jv_eval(lots, items=None, note='', rx=None, docs=None, lts=None, npp=''):
+    lts = set(lts or ('dao', 'chi', 'ghim', 'kim', 'moc'))
+    hs = {}
+    for d in docs or []:
+        t = lot_type(' '.join(str(d.get(k) or '') for k in ('item', 'grp', 'line')))
+        if t and t not in lts: continue
+        l = jv_lot_of(d, lots)
+        if l is not None: hs.setdefault(id(l), []).append(d)
+    items = [i for i in (items or []) if i.get('qty')]
+    tot = sum((i.get('qty') or 0) * (i.get('price') or 0) for i in items)
+    singles = [(i.get('qty') or 0) * (i.get('price') or 0) for i in items]
+    nn = nk(' '.join([note or ''] + [str(i.get('note') or '') for i in items]))
+    out = []
+    for ix, l in enumerate(lots):
+        bids = [b for b in l.get('bids') or [] if b.get('name')]
+        if not bids or (rx and any(re.search(rx, nk(b['name'])) for b in bids)): continue
+        lt = lot_type(l.get('name') or ''); H_ = hs.get(id(l)) or []
+        if not (lt in lts or H_): continue
+        cands = [i for i, b in enumerate(bids) if JV_RE.match(b['name'])]
+        k, how = -1, ''
+        for i in cands:   # 1) ghi chú file thầu NPP nêu tên liên danh / thành viên
+            core = re.sub(r'^lien danh\s*', '', nk(bids[i]['name'])).strip()
+            if len(core) >= 6 and nn and ((len(core) >= 12 and core in nn) or ('lien danh ' + core) in nn): k, how = i, 'ghi chú file thầu ' + (npp or 'NPP'); break
+        if k < 0 and tot:   # 2) giá dự thầu = SL × đơn giá mã NPP chào (cả gói hoặc 1 mã)
+            near = lambda a, p: bool(p) and abs(a - p) <= max(1000, p * 0.005)
+            hit = [i for i in cands if near(tot, bids[i].get('price')) or any(near(v, bids[i].get('price')) for v in singles)]
+            if len(hit) == 1: k, how = hit[0], 'giá dự thầu khớp file thầu ' + (npp or 'NPP')
+        priced = sorted(b['price'] for b in bids if b.get('price'))
+        rank = (priced.index(bids[k]['price']) + 1) if k >= 0 and bids[k].get('price') else 0
+        out.append({'ix': ix, 'code': l.get('code') or '', 'name': l.get('name') or '', 'lt': lt or lot_type(' '.join(str(d.get('item') or d.get('line') or '') for d in H_)) or 'dao',
+                    'bids': bids, 'k': k, 'how': how, 'rank': rank, 'n': len(bids), 'cands': [bids[i]['name'] for i in cands],
+                    'hs': [str(d.get('item') or d.get('line') or '')[:90] for d in H_][:6]})
+    return out
+
+def jv_text(j, npp='NPP'):
+    """1 dòng tóm tắt (chữ thường, không HTML)"""
+    lot = (j['code'] or 'cả gói') + (' · ' + j['name'][:50] if j['name'] else '')
+    hs = (' (HSMT có: ' + '; '.join(j['hs'][:3]) + ')') if j['hs'] else ''
+    bl = '; '.join('%s %s đ' % (b['name'][:45], vnd(b['price'])) for b in j['bids'][:4] if b.get('price')) + (' +%d' % (len(j['bids']) - 4) if len(j['bids']) > 4 else '')
+    if j['k'] >= 0:
+        return 'Phần %s%s: %s dự trong %s (xác định theo %s) · hạng giá %d/%d' % (lot, hs, npp, j['bids'][j['k']]['name'][:60], j['how'], j['rank'] or j['k'] + 1, j['n'])
+    if j['cands']:
+        return 'Phần %s%s: biên bản không ghi tên %s · %d nhà thầu (%s) · Chưa xác định được liên danh có %s tham dự' % (lot, hs, npp, j['n'], bl, npp)
+    return 'Phần %s%s: biên bản không ghi tên %s và không có liên danh nào dự phần này (%d nhà thầu: %s)' % (lot, hs, npp, j['n'], bl)
 
 # ───────────── ảnh bằng chứng (cắt PDF, khung đỏ)
 WRE = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>')
@@ -710,6 +794,10 @@ def lead(R):
     if not V:
         rl = [l for l in R['rel'] if l['bids']]
         tail = (f" {len(rl)} phần có sản phẩm liên quan MMH, {max(len(l['bids']) for l in rl)} nhà thầu dự ở phần đông nhất." if rl else '')
+        ju = [j for j in (R.get('jv') or []) if j['k'] < 0 and j['cands']]
+        if ju:   # 10/12/2026: NPP có thể dự trong liên danh nhưng không có thông tin ⇒ không kết luận "không tham dự"
+            return (f"<p class=\"big\"><b>Biên bản mở thầu không ghi tên {H(R['nppl'])}. Chưa xác định được liên danh có {H(R['nppl'])} tham dự</b> "
+                    f"({len(ju)} phần có hàng MMH có liên danh dự).{H(tail)}</p>")
         return f"<p class=\"big\"><b>Gói thầu này các nhà phân phối và đại lý của MMH không tham dự.</b>{H(tail)}</p>"
     out = []
     dur = R['dur'] or 12
@@ -735,7 +823,7 @@ def struct_of(lots, rel, ktxt, byPart):
     if bun: return {'txt': f'Chia {len(lots)} phần · có {len(bun)} phần gồm nhiều mặt hàng (bundle): ' + ', '.join(l['code'] for l in bun[:6]), 'bundle': [l['code'] for l in bun], 'single': False}
     return {'txt': f'Chia {len(lots)} phần · mỗi phần 1 mặt hàng (chào từng mặt hàng)', 'bundle': [], 'single': True}
 
-def build_mo(pk, hits, line=None):
+def build_mo(pk, hits, line=None, docs=None):
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
     files = [f for h in hits for f in h.get('files', []) if f.get('id')]
     I = {}
@@ -788,6 +876,27 @@ def build_mo(pk, hits, line=None):
             if abs(it['qty'] * it['price'] - bid) <= max(1000, bid * 0.005): l['item'] = it; used.add(k); break
     # 01/12/2026 (người dùng: "Hùng Vĩ dự cả thủy tinh thể — không cần đưa vào báo cáo"): CHỈ giữ phần thuộc nhóm SP MMH
     # (tên phần khớp nhóm dao / chỉ / ghim / kìm / móc / nha khoa) hoặc mã NPP chào là mã MANI; phần hàng khác của NPP bỏ hẳn khỏi báo cáo + doanh số
+    # 10/12/2026: biên bản KHÔNG có tên NPP ở phần nào ⇒ NPP có thể dự trong LIÊN DANH: phần chứa hàng MMH (tên phần hoặc dòng HSMT, vd. dao nằm trong phần
+    # "Thủy tinh thể") ⇒ xác định liên danh có NPP (ghi chú / giá khớp file NPP); không xác định được ⇒ ghi rõ "Chưa xác định được", vẫn liệt kê nhà thầu để đánh giá
+    jv = []
+    if not dent and not any(l['mine'] >= 0 for l in rel):
+        try:
+            dl = docs if docs is not None else jv_docs([pk['no']]).get(bare(pk['no']), [])
+            nn = pk['npp'] or npp_of(pk.get('nppName') or '') or pk.get('nppName') or ''
+            lts = LINE.get(nn) or (LINE_DENT if nn in ('Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái') else LINE['iCare'] | LINE_DENT)
+            jv = jv_eval(lots, pk.get('items') or [], pk.get('note') or '', npre, dl, lts, nn or 'NPP / đại lý MMH')
+        except Exception as e: log('  không đánh giá được liên danh:', e)
+        for j in jv:
+            l = next((x for x in rel if x is lots[j['ix']] or (x.get('code') == j['code'] and x.get('name') == j['name'])), None)
+            if l is None:
+                l = dict(lots[j['ix']], mine=-1, lt=j['lt'], who=''); rel.append(l)
+            if not l.get('lt'): l['lt'] = j['lt']
+            l['jv'] = j
+            if j['k'] >= 0:
+                l['mine'] = j['k']; l['who'] = nn or npp_of(l['bids'][j['k']]['name']) or 'NPP / đại lý MMH'
+                its = [it for it in pk['items'] if it.get('qty')]
+                if sum(1 for y in jv if y['k'] >= 0) == 1 and its: l['items'] = its; l['jvb'] = sum(it['qty'] * (it.get('price') or 0) for it in its)
+        for j in jv: log('  ' + jv_text(j, nn or 'NPP'))
     if not any(l['mine'] >= 0 for l in rel) and len(lots) <= 3:   # gói ít phần mà không thấy NPP ⇒ ghi tên nhà thầu để soát cách viết
         for l in lots: log(f"  phần {l['code'] or '(cả gói)'} · {l['name'][:60]} · {len(l['bids'])} nhà thầu: " + ' ; '.join(b['name'][:50] for b in l['bids'][:8]))
     n0 = len(rel)
@@ -840,11 +949,14 @@ def build_mo(pk, hits, line=None):
     val, diff = [], []
     for l in rel:
         if l['mine'] < 0: continue
-        bid = l['bids'][l['mine']]['price']
+        bid = l.get('jvb') or l['bids'][l['mine']]['price']   # NPP trong liên danh ⇒ giá phần của NPP (file NPP), không lấy cả giá liên danh
         its = [l['item']] if l.get('item') else l.get('items') or []
+        if l.get('jv'):
+            diff.append(f"Phần {l['code'] or 'cả gói'}: {pk['npp']} dự trong {l['bids'][l['mine']]['name'][:70]} (xác định theo {l['jv']['how']}); "
+                        f"giá liên danh cả phần {vnd(l['bids'][l['mine']]['price'])} đ gồm cả hàng của thành viên khác")
         cs = [(str(it.get('code') or '').upper().strip(), it.get('qty') or 0) for it in its]
         if not its and not fol: diff.append(f"Phần {l['code']}: biên bản có {pk['npp']} dự (giá {vnd(bid)} đ) nhưng file thầu của NPP không có dòng khớp")
-        elif its and not l.get('item'):
+        elif its and not l.get('item') and not l.get('jv'):
             fq = sum(q for _, q in cs); fv = sum((it.get('qty') or 0) * (it.get('price') or 0) for it in its)
             diff.append(f"Phần {l['code']}: file NPP ghi {', '.join(c for c, _ in cs)} SL {vnd(fq)} = {vnd(fv)} đ, biên bản {vnd(bid)} đ")
         hq = l.get('qty_h') or 0
@@ -858,13 +970,15 @@ def build_mo(pk, hits, line=None):
         fy, rem, cw, fy2, nw = fy_split(bid, start, dur)
         _, _, cm, _, nm = fy_split(mmh, start, dur) if mmh else (0, 0, 0, 0, 0)
         val.append({'lot': l, 'code': code or '—', 'qty': qty, 'bid': bid, 'mmh': mmh, 'how': how, 'start': start, 'dur': dur, 'fy': fy, 'rem': rem, 'cw': cw, 'cm': cm, 'fy2': fy2, 'nw': nw, 'nm': nm})
+    for j in jv:
+        if j['k'] < 0: diff.append(jv_text(j, pk['npp'] or npp_of(pk.get('nppName') or '') or 'NPP / đại lý MMH'))
     est_fill(val)   # 30/11/2026: phần chưa có mã chào ⇒ SL HSMT × giá bán TB MMH → NPP theo nhóm SP (không đoán khi thiếu SL / nhóm)
     left = [it for k, it in enumerate(pk['items']) if k not in used and not any(it is x for l in rel for x in (l.get('items') or []))]
     for it in ([] if dent else left):
         if it.get('qty') and is_mani(str(it.get('code') or '')): diff.append(f"File NPP có {it.get('code') or '(không mã)'} SL {vnd(it['qty'])} × {vnd(it.get('price') or 0)} đ — không khớp phần nào {pk['npp']} dự trong biên bản")
     whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
     nppl = (', '.join(whos) or 'NPP / đại lý của MMH') if dent else (pk['npp'] or ', '.join(whos) or 'NPP của MMH')
-    return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, allO=allO, allQ=allQ, struct=struct_of(lots, rel, ktxt, byPart), ev=ev, val=val, diff=diff,
+    return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, allO=allO, allQ=allQ, struct=struct_of(lots, rel, ktxt, byPart), ev=ev, val=val, diff=diff, jv=jv,
                 links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt), line=line or ''), ''
 
 def ty(v):
@@ -999,6 +1113,10 @@ def email_mo(R, stage='mo', who='', fw=''):
     hosp = f"<b>{H(R['inv'])}</b>" + (' (<b>phần hàng nha khoa</b> của gói)' if R.get('line') == 'dent' else '')
     if stage == 'ky':
         rows.append(K.p(f'Hệ thống Theo dõi thầu bổ sung <b>mã MANI đáp ứng</b> theo HSMT vừa tải của gói thầu tại {hosp} (mở thầu ngày {H(R["opened"].strftime("%d/%m/%Y"))}).'))
+    elif not mine and [j for j in (R.get('jv') or []) if j['k'] < 0 and j['cands']]:
+        ju = [j for j in R['jv'] if j['k'] < 0 and j['cands']]
+        rows.append(K.p(f'Hệ thống Theo dõi thầu thông báo gói thầu tại {hosp} đã mở thầu. <b>Biên bản không ghi tên {who_l}; chưa xác định được liên danh có {who_l} tham dự</b> '
+                        f'(phần có hàng MMH: ' + '; '.join(H((j['code'] or 'cả gói') + ' ' + j['name'][:40] + ' – ' + str(j['n']) + ' nhà thầu') for j in ju[:3]) + '). Chi tiết ở mục Cần lưu ý.'))
     elif not mine:
         rows.append(K.p(f'Hệ thống Theo dõi thầu thông báo gói thầu tại {hosp} đã mở thầu. <b>Các nhà phân phối và đại lý của MMH không tham dự gói thầu này.</b>'))
     else:
