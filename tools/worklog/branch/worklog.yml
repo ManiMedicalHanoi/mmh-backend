@@ -1,0 +1,30 @@
+name: Sổ việc Claude — giải mã + gửi Training Hub
+# Nhánh claude/worklog (mồ côi): mỗi phiên Claude Code ghi s/<mã phiên>.enc (đã mã hoá, tools/worklog/wl.mjs).
+# Workflow này nằm TRÊN NHÁNH claude/worklog; mã xử lý lấy từ main (tools/worklog/agg.mjs) ⇒ sửa logic chỉ cần gộp vào main.
+on:
+  push:
+    branches: ['claude/worklog']
+  workflow_dispatch:
+concurrency: { group: worklog, cancel-in-progress: true }
+permissions: { contents: write, statuses: write, pull-requests: read, actions: read }   # statuses: chứng minh với Training Hub (wlKey) — xem RH_Worklog.gs
+jobs:
+  agg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: m
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/worklog
+            backends.json
+      - uses: actions/checkout@v4
+        with: { ref: 'claude/worklog', path: w, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Giải mã + gửi Training Hub
+        run: node m/tools/worklog/agg.mjs w
+        env:
+          GH_TOKEN: ${{ github.token }}
