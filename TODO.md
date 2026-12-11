@@ -73,3 +73,9 @@
 - ⏳ Trừ KBI việc CRM quá hạn bắt đầu 15/12/2026 (`KDK.CRM_FROM`) — người dùng muốn đổi ngày / tắt ⇒ Script Property `KDK_CRM_FROM` hoặc sửa hằng số.
 - ⏳ Chia sẻ thư mục Drive "MMH CRM · Tổng hợp đi địa bàn" cho Viet (mmh.hanoi) — chờ người dùng đồng ý (app CRM đã hiện nội dung, không bắt buộc).
 - ⏳ "Form Mở mới" (danh sách cải tiến CRM 11/12/2026) — chưa rõ yêu cầu, hỏi người dùng.
+16. **Kho mmh-backend đang CÔNG KHAI ⇒ "khoá" 8 ký tự cuối Script ID bị lộ** (phát hiện 11/12/2026, khi làm Sổ việc Claude). `backends.json` ghi đủ Script ID
+   ⇒ ai cũng gọi được các lệnh chỉ cần `key` (ordDiag op=renumber / dedupe, ehSample, wlPut, hsPut, nsMailSend as=…, thdSample, tkfHeal…). Giữ kho công khai
+   (Actions miễn phí — kho riêng tư ~40.000 phút / tháng sẽ vượt 2.000 phút của gói Free). Cách sửa: đổi các lệnh ghi sang khoá bí mật thật
+   (Script Property + GitHub secret, như `WT_BOT_KEY`), giữ khoá Script ID chỉ cho lệnh đọc / chẩn đoán. Làm từng backend, hỏi người dùng trước.
+17. ⏳ **Sổ việc Claude** (11/12/2026, `docs/worklog.md`): chờ người dùng thêm secret `WL_PRIVATE_KEY` ⇒ kiểm workflow nhánh claude/worklog xanh, app hiện việc,
+   file "Sổ việc Claude — bàn giao" có trên Drive; thử "tiếp tục" ở 1 phiên mới.

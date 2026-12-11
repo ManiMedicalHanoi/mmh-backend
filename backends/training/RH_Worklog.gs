@@ -12,8 +12,13 @@
  *          op add  {title, url, acct, ui, note}  ⇒ thêm việc từ chat thường (không có hook) · edit {id, …} · del {id}
  *          op hide | unhide | done | undone {id}  ⇒ ẩn / đánh dấu xong 1 việc (cả việc tự ghi)
  *          op hold {acct, until (ISO)}  ⇒ tài khoản hết lượt tới giờ … (until trống = bỏ)
+ *
+ * BÀN GIAO TỰ ĐỘNG: mỗi wlPut / wlSave ghi lại file Drive "Sổ việc Claude — bàn giao.md" (thư mục hsDir_, RIÊNG TƯ, chủ mmh.product)
+ * = các việc còn dở (≤ 25, cập nhật ≤ 21 ngày): nhánh code, các bước ✓ / ☐, đang làm gì, 3 yêu cầu gần nhất, trả lời cuối của Claude.
+ * Phiên Claude mới (tài khoản bất kỳ, cùng kết nối Google Drive) chỉ cần người dùng gõ "tiếp tục" ⇒ CLAUDE.md ▸ "Sổ việc Claude"
+ * ⇒ đọc file này qua Google Drive connector ⇒ lấy code từ nhánh cũ ⇒ làm tiếp (wl.mjs from <mã>).
  */
-var WL = { FILE: 'worklog.gz.b64', USER: 'worklog-user.json', GZ: 'wlgz_' };
+var WL = { FILE: 'worklog.gz.b64', USER: 'worklog-user.json', GZ: 'wlgz_', HAND: 'Sổ việc Claude — bàn giao.md', HAND_DAYS: 21, HAND_MAX: 25 };
 
 function wlRoute_(action, p) {
   try {
@@ -43,7 +48,8 @@ function wlPut_(p) {
   var f = wlFile_(WL.FILE); if (f) f.setContent(gz); else hsDir_().createFile(WL.FILE, gz, 'text/plain');
   PropertiesService.getScriptProperties().setProperty('WL_META', JSON.stringify({ gen: gen, at: hsNow_(), n: +p.n || 0 }));
   try { hsGzPut_(gen, gz, WL.GZ); } catch (e) {}
-  return { ok: true, gen: gen, size: gz.length };
+  var h = ''; try { h = wlHandoff_(gz, wlUser_()); } catch (e) { h = 'lỗi: ' + e.message; }
+  return { ok: true, gen: gen, size: gz.length, hand: h };
 }
 
 function wlData_(p) {
@@ -80,6 +86,53 @@ function wlSave_(p) {
       var a = cl(p.acct, 60).toLowerCase(); if (!a) return { ok: false, error: 'Thiếu tài khoản.' };
       if (p.until) o.hold[a] = { until: cl(p.until, 40), at: now }; else delete o.hold[a];
     } else return { ok: false, error: 'Thao tác không hợp lệ.' };
-    return { ok: true, user: wlUserSave_(o) };
+    wlUserSave_(o);
+    try { var f = wlFile_(WL.FILE); if (f) wlHandoff_(f.getBlob().getDataAsString(), o); } catch (e) {}
+    return { ok: true, user: o };
   } finally { lock.releaseLock(); }
+}
+
+/* ── file bàn giao (Markdown) cho phiên Claude kế tiếp ── */
+function wlUngz_(gz) { return JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(gz), 'application/x-gzip')).getDataAsString('UTF-8')); }
+function wlT_(iso) { var d = new Date(iso); return isNaN(d) ? '' : Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'); }
+var WL_UI = { mobile: 'app điện thoại', web: 'web', desktop: 'app Desktop', cli: 'terminal', ide: 'VS Code / JetBrains', chat: 'chat thường' };
+function wlHandoff_(gz, user) {
+  var D = wlUngz_(gz), st = (user && user.st) || {}, cut = Date.now() - WL.HAND_DAYS * 864e5, next = {};
+  (D.items || []).forEach(function (x) { if (x.from) next[x.from] = x.key; });
+  var open = (D.items || []).filter(function (x) {
+    var u = st[x.key] || {}; return !u.h && !u.d && x.status !== 'done' && !next[x.key] && Date.parse(x.updated) > cut;
+  }).slice(0, WL.HAND_MAX);
+  var L = ['# Sổ việc Claude — bàn giao (tự động)', '',
+    'Cập nhật: ' + wlT_(new Date().toISOString()) + ' · ' + open.length + ' việc còn dở. File do hệ thống ghi (Training Hub ▸ RH_Worklog.gs), KHÔNG sửa tay.', '',
+    'Cách dùng (cho Claude): người dùng gõ "tiếp tục" hoặc "tiếp tục việc <tên>" ⇒ chọn việc khớp (không nêu tên ⇒ việc mới nhất; nhiều việc gần giống ⇒ hỏi lại bằng danh sách tên) ⇒',
+    '`git fetch origin <nhánh> && git merge --no-edit FETCH_HEAD` vào nhánh của phiên mới ⇒ `node tools/worklog/wl.mjs from <mã>` + `title` + `plan` (chép từ dưới, giữ dấu ✓) ⇒ làm tiếp bước chưa xong.', ''];
+  open.forEach(function (x, i) {
+    L.push('## ' + (i + 1) + '. ' + (x.title || x.name || x.first || 'Việc chưa đặt tên'));
+    L.push('- Mã: `' + x.key + '` · Tài khoản: ' + (x.acct || '?') + ' · Giao diện: ' + (WL_UI[x.ui] || x.ui || '?') + ' · Bắt đầu: ' + wlT_(x.started) + ' · Cập nhật: ' + wlT_(x.updated));
+    L.push('- Tình trạng: ' + ({ wait: 'chờ người dùng trả lời / quyết', block: 'đang vướng', doing: 'đang làm' }[x.status] || 'đang làm') + (x.live === 'run' ? ' · lượt cuối CHƯA kết thúc (có thể hết lượt dùng giữa chừng)' : ''));
+    if (x.url) L.push('- Đoạn chat cũ: ' + x.url + (x.name && x.title && x.name !== x.title ? ' (tên đoạn chat: ' + x.name + ')' : ''));
+    if (x.resume) L.push('- Mở lại trên máy cũ: `' + x.resume + '`');
+    (x.repos || []).forEach(function (r) {
+      var bits = [];
+      if (r.unpushed) bits.push('⚠ ' + r.unpushed + ' commit CHƯA đẩy'); if (r.dirty) bits.push('⚠ ' + r.dirty + ' file chưa lưu (mất nếu phiên cũ đã đóng)');
+      if (r.pr) bits.push('PR #' + r.pr + ' ' + ({ merged: 'đã gộp', open: 'đang mở', closed: 'đã đóng' }[r.pr_st] || r.pr_st || ''));
+      if (r.deploy) bits.push('Deploy ' + ({ success: 'xanh', failure: 'ĐỎ', running: 'đang chạy' }[r.deploy] || r.deploy));
+      if (!bits.length && r.branch && r.branch !== 'main') bits.push('đã đẩy, chưa gộp');
+      L.push('- Code: ' + r.name + ' · nhánh `' + (r.branch || '?') + '` · ' + bits.join(' · ') + (r.msg ? ' · commit cuối: ' + r.msg : ''));
+      if ((r.areas || []).length) L.push('  - Phần đã sửa: ' + r.areas.join(', '));
+    });
+    if ((x.plan || []).length) { L.push('- Các bước:'); x.plan.forEach(function (p, k) { L.push('  ' + (p.d ? '✓' : '☐') + ' ' + (k + 1) + '. ' + p.t); }); }
+    if (x.step) L.push('- Đang làm: ' + x.step);
+    if ((x.asks || []).length) { L.push('- Yêu cầu gần nhất của người dùng:'); x.asks.forEach(function (a) { L.push('  > ' + String(a.t).replace(/\n/g, ' ')); }); }
+    if (x.reply) L.push('- Trả lời cuối của Claude:\n  > ' + String(x.reply).replace(/\n+/g, '\n  > '));
+    L.push('');
+  });
+  ((user && user.man) || []).filter(function (m) { var u = st[m.key] || {}; return !u.h && !u.d; }).slice(0, 10).forEach(function (m) {
+    L.push('## (Chat thường) ' + m.title); L.push('- Mã: `' + m.key + '` · Tài khoản: ' + (m.acct || '?') + ' · Cập nhật: ' + wlT_(m.updated) + (m.url ? ' · ' + m.url : ''));
+    if (m.step) L.push('- Ghi chú: ' + m.step); L.push('');
+  });
+  var txt = L.join('\n'), f = wlFile_(WL.HAND);
+  if (f) f.setContent(txt); else f = hsDir_().createFile(WL.HAND, txt, 'text/markdown');
+  PropertiesService.getScriptProperties().setProperty('WL_HAND', JSON.stringify({ id: f.getId(), at: hsNow_(), n: open.length }));
+  return f.getId();
 }

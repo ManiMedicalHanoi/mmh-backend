@@ -10,6 +10,7 @@
  *   wl.mjs step "<đang làm gì>"              ghi chú bước hiện tại
  *   wl.mjs status doing|wait|done|block      tình trạng việc (wait = chờ người dùng trả lời / quyết)
  *   wl.mjs use <u5> <u7> <r5> <r7>           % lượt dùng 5 giờ · 7 ngày (0–1) + giờ mở lại (epoch giây) — từ list_events rate_limit_event
+ *   wl.mjs from <mã việc cũ>                 phiên này làm tiếp việc của phiên trước (mã trong file bàn giao trên Drive)
  *   wl.mjs show                              in ghi chú đang có (chưa mã hoá, chỉ trong máy)
  *
  * Mỗi lần đổi ⇒ tiến trình nền (không chặn phiên) mã hoá AES-256-GCM, khoá bọc RSA-OAEP (tools/worklog/pub.pem)
@@ -156,6 +157,25 @@ function seedBranch(R) {
   return true;
 }
 
+/* ── bối cảnh từ bản ghi đoạn chat (máy đọc, 0 token): 3 yêu cầu gần nhất của người dùng + đoạn trả lời cuối của Claude ── */
+function convo(tp) {
+  if (!tp) return null;
+  let txt = ''; try { const fd = fs.openSync(tp, 'r'), size = fs.fstatSync(fd).size, n = Math.min(size, 3e6), b = Buffer.alloc(n); fs.readSync(fd, b, 0, n, size - n); fs.closeSync(fd); txt = b.toString('utf8'); } catch (e) { return null; }
+  const clean = t => String(t || '').replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, ' ').replace(/<[a-z_-]+>[\s\S]*?<\/[a-z_-]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const asks = [], all = []; let reply = '';
+  for (const line of txt.split('\n')) {
+    let j; try { j = JSON.parse(line); } catch (e) { continue; }
+    const c = j.message && j.message.content;
+    if (j.type === 'user' && !j.isMeta) {
+      const t = clean(typeof c === 'string' ? c : Array.isArray(c) ? c.filter(x => x.type === 'text').map(x => x.text).join(' ') : '');
+      if (t && !/^(Stop hook feedback|\[Request interrupted|Tool loaded|Caveat:)/.test(t)) asks.push({ t: t.slice(0, 500), at: j.timestamp || '' });
+    } else if (j.type === 'assistant' && Array.isArray(c)) {
+      const t = c.filter(x => x.type === 'text').map(x => x.text).join('\n').trim(); if (t) reply = t;
+    }
+  }
+  return { asks: asks.slice(-3), reply: reply.slice(0, 1500), nAsk: asks.length };
+}
+
 /* ── hook ── */
 function hook() {
   let inp = {}; try { inp = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch (e) {}
@@ -170,6 +190,7 @@ function hook() {
   } else if (ev === 'Stop' || ev === 'SessionEnd') { st.live = 'idle'; st.lastStop = nowIso(); }
   else if (ev === 'SessionStart') st.live = st.live || 'idle';
   st.repos = repos(st.cwd);
+  const cv = convo(inp.transcript_path); if (cv) { st.asks = cv.asks; st.reply = cv.reply; st.nAsk = cv.nAsk; if (!st.first && cv.asks.length) st.first = cv.asks[0].t.slice(0, 160); }
   st.ev = ev; save(st); kick(I.key);
   if (ev === 'SessionStart') {
     const plan = (st.plan || []).length ? ` Việc đang ghi: "${st.title || st.name || st.first || ''}", ${st.plan.filter(x => x.d).length}/${st.plan.length} bước.` : '';
@@ -190,10 +211,11 @@ function cli(cmd, args) {
       if (it) { it.d = cmd === 'done' ? 1 : 0; it.at = nowIso(); } }
     if ((st.plan || []).length && st.plan.every(x => x.d) && cmd === 'done') st.status = st.status === 'wait' ? 'wait' : 'done';
   }
+  else if (cmd === 'from') { st.from = String(args[0] || '').replace(/[^\w-]/g, ''); }
   else if (cmd === 'step') st.step = args.join(' ').slice(0, 200);
   else if (cmd === 'status') st.status = ['doing', 'wait', 'done', 'block'].includes(args[0]) ? args[0] : 'doing';
   else if (cmd === 'use') { const [u5, u7, r5, r7] = args.map(Number); st.use = { u5, u7, r5, r7, at: nowIso() }; }
-  else { console.log('Lệnh: title · plan · add · done · undo · step · status · use · show'); process.exit(1); }
+  else { console.log('Lệnh: title · plan · add · done · undo · step · status · use · from · show'); process.exit(1); }
   if (cmd !== 'status' && cmd !== 'use' && st.status === 'done' && cmd !== 'done') st.status = 'doing';
   st.status = st.status || 'doing';
   save(st); kick(key);
