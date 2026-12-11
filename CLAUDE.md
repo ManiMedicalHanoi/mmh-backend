@@ -1435,3 +1435,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   · `done` (`result`, `undo=1`) · `reply` · `remind` (người giao, ≥ 10 phút / lần) · `cancel` · `seen`. Mỗi lần giao / nhắc ⇒ email To Sales · CC + Reply-To người giao, tên người gửi "<người giao> (MMH CRM)" + 1 dòng RH_Notify App `CRM`
   (kind assign · remind · done · comment, link `MMH-CRM/#asg=<id>`) ⇒ chuông "Nhắc tôi" của CRM. Nhóm Thái (team thai / thaid) ⇒ email + chuông TIẾNG ANH. hwWarm ▸ `craTick_` 07:30–10:00 T2–T7:
   việc mở đến hạn hôm nay / ngày mai / quá hạn ⇒ 1 chuông + 1 email tổng hợp / người (hàng chờ mmh.notify, CC người giao khi quá hạn). Thử: ping `training?action=crmAssign&op=tick&key=<8 ký tự cuối Script ID>&dry=1` (`status=1` lượt cuối).
+- **11/12/2026 — KQTT Hub · Tender Result 2.0 (bản thử, CHƯA chạy tự động; `docs/kqtt-hub.md`)**: `tools/kqtt/` (taxonomy 13 nhóm MMH + 18 nhóm liên quan nhãn / nha khoa, build1 / build2, push ⇒ Training Hub `hsPut kind=kq`;
+  RH_Hosp.gs v1.2 nhận `kind=kq`). App ở Tender-Result ▸ `kqtt/` (Sản phẩm · Nhà thầu · Gói thầu · Mới nhất; đăng nhập mã email 1 lần, phiên `mmh_tk` chung; cài app; nút qua lại Tender Map). Kho công khai không chứa dữ liệu.
+  Luật nhận diện: không dùng `\bmat\b` / `\bnha\b` đứng riêng (mắt / mặt / mật, nhà bỏ dấu trùng nhau); dòng giá > 10 lần giá giữa không tính giá trị.

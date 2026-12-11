@@ -13,6 +13,7 @@
      hsStatus {key|tk}                 ⇒ lần nhận dữ liệu cuối, dung lượng, số bệnh viện theo dõi
    v1.1 (10/12/2026): hsPut / hsData nhận kind=mr ⇒ gói riêng của app MMH Market Radar (tools/radar/build.mjs: tin website + Facebook + thầu theo hãng),
      file "radar-bundle.gz.b64", Script Property HS_META_MR, đệm mrgz_. Không có kind ⇒ như cũ (Bản đồ bệnh viện).
+   v1.2 (11/12/2026): kind=kq ⇒ gói dữ liệu app Tender Result 2.0 (Tender-Result ▸ kqtt/, tools/kqtt/push.mjs): file "kqtt-bundle.gz.b64", HS_META_KQ, đệm kqgz_.
    Lịch: hwWarm ▸ hsTick_ — 01:00–06:00 giờ VN chưa có lượt cào hôm nay ⇒ workflow_dispatch (cron GitHub hay trễ).
    ════════════════════════════════════════════════════════════════════ */
 var HS = { DIR: 'MMH Hospital Intel · dữ liệu', FILE: 'hosp-bundle.gz.b64', WF: 'hosp-crawl.yml', TICK_FROM: 100, TICK_TO: 600 };
@@ -39,7 +40,10 @@ function hsDir_() {
   if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
   var f2 = DriveApp.createFolder(HS.DIR); P.setProperty('HS_DIR', f2.getId()); return f2;
 }
-function hsK_(p) { return String(p && p.kind || '') === 'mr' ? { file: 'radar-bundle.gz.b64', meta: 'HS_META_MR', part: 'mr_part_', gz: 'mrgz_' } : { file: HS.FILE, meta: 'HS_META', part: 'hs_part_', gz: 'hsgz_' }; }
+function hsK_(p) { var k = String(p && p.kind || '');
+  if (k === 'mr') return { file: 'radar-bundle.gz.b64', meta: 'HS_META_MR', part: 'mr_part_', gz: 'mrgz_' };
+  if (k === 'kq') return { file: 'kqtt-bundle.gz.b64', meta: 'HS_META_KQ', part: 'kq_part_', gz: 'kqgz_' };   // v1.2: Tender Result 2.0 (tools/kqtt/push.mjs)
+  return { file: HS.FILE, meta: 'HS_META', part: 'hs_part_', gz: 'hsgz_' }; }
 function hsJ_(k, d) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || '') || d; } catch (e) { return d; } }
 
 /* ── workflow gửi dữ liệu ── */
