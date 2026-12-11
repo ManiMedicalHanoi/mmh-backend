@@ -13,8 +13,8 @@
  *   wl.mjs from <mã việc cũ>                 phiên này làm tiếp việc của phiên trước (mã trong file bàn giao trên Drive)
  *   wl.mjs show                              in ghi chú đang có (chưa mã hoá, chỉ trong máy)
  *
- * Mỗi lần đổi ⇒ tiến trình nền (không chặn phiên) mã hoá AES-256-GCM, khoá bọc RSA-OAEP (tools/worklog/pub.pem)
- * ⇒ s/<mã phiên>.enc trên nhánh claude/worklog ⇒ workflow của nhánh đó giải mã (secret WL_PRIVATE_KEY)
+ * Mỗi lần đổi ⇒ tiến trình nền (không chặn phiên) mã hoá AES-256-GCM, khoá bọc RSA-OAEP (pub.pem trên nhánh claude/worklog)
+ * ⇒ s/<mã phiên>.enc trên nhánh claude/worklog ⇒ workflow của nhánh đó giải mã (khoá riêng cất ở Training Hub, wlKey)
  * ⇒ Training Hub wlPut ⇒ app Sổ việc Claude (territory-data-portal ▸ so-viec/, chỉ Admin).
  * Mọi lỗi đều im lặng (không bao giờ làm hỏng phiên làm việc). Tắt: biến môi trường WL_OFF=1.
  */
@@ -105,8 +105,10 @@ function kick(key) {
   try { const c = spawn(process.execPath, [ME, 'push', key], { detached: true, stdio: 'ignore', env: process.env }); c.unref(); } catch (e) {}
 }
 
-function encrypt(obj) {
-  const pub = fs.readFileSync(path.join(HERE, 'pub.pem'), 'utf8');
+/* khoá công khai: pub.pem trên nhánh claude/worklog (workflow tự tạo lần đầu, khoá riêng chỉ ở Training Hub). Chưa có ⇒ chưa đẩy, lượt sau thử lại. */
+function pubKey() { try { return fs.readFileSync(path.join(DIR, 'repo', 'pub.pem'), 'utf8'); } catch (e) { return ''; } }
+function encrypt(obj, pub) {
+  if (!pub) throw new Error('chưa có khoá công khai');
   const k = crypto.randomBytes(32), iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', k, iv);
   const d = Buffer.concat([c.update(Buffer.from(JSON.stringify(obj))), c.final()]);
   const wk = crypto.publicEncrypt({ key: pub, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, k);
@@ -121,10 +123,10 @@ async function push(key) {
     await new Promise(r => setTimeout(r, 4000));   // gộp các thay đổi sát nhau
     for (let round = 0; round < 3; round++) {
       try { fs.unlinkSync(path.join(DIR, key + '.again')); } catch (e) {}
-      const st = load(key), plain = JSON.stringify({ ...st, pushedAt: undefined });
-      const h = crypto.createHash('sha1').update(plain).digest('hex');
+      const st = load(key), plain = JSON.stringify({ ...st, pushedAt: undefined, pushedHash: undefined });
+      const h = crypto.createHash('sha1').update(plain).update(pubKey()).digest('hex');
       if (st.pushedHash !== h) {
-        const ok = pushFile('s/' + key + '.enc', encrypt(st));
+        const ok = pushFile('s/' + key + '.enc', () => encrypt(st, pubKey()));
         if (ok) { const s2 = load(key); s2.pushedHash = h; s2.pushedAt = nowIso(); fs.writeFileSync(stFile(key), JSON.stringify(s2)); }
       }
       if (!fs.existsSync(path.join(DIR, key + '.again'))) break;
@@ -138,7 +140,8 @@ function pushFile(rel, content) {
     const got = git(R, 'fetch', '-q', '--depth', '1', 'origin', BR) !== null;
     if (got) git(R, 'checkout', '-q', '-f', '-B', 'wl', 'FETCH_HEAD');
     else if (!seedBranch(R)) return false;
-    const f = path.join(R, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content);
+    let body; try { body = typeof content === 'function' ? content() : content; } catch (e) { return false; }   // chưa có pub.pem trên nhánh
+    const f = path.join(R, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body);
     git(R, 'add', rel);
     if (git(R, 'commit', '-q', '-m', 'wl ' + path.basename(rel, '.enc')) === null && got) return true;
     if (git(R, 'push', '-q', 'origin', 'HEAD:refs/heads/' + BR) !== null) return true;

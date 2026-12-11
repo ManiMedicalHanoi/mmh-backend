@@ -23,7 +23,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ③ Người dùng chỉ gõ **"tiếp tục"** / **"tiếp tục việc <tên>"** (việc đang làm ở tài khoản / phiên khác) ⇒ Google Drive connector tìm file **"Sổ việc Claude — bàn giao"** ⇒ đọc ⇒
      chọn việc khớp (không nêu tên ⇒ việc mới nhất; nhiều việc gần giống ⇒ hỏi lại) ⇒ `git fetch origin <nhánh cũ> && git merge --no-edit FETCH_HEAD` vào nhánh của phiên (kho khác ⇒ `add_repo` trước)
      ⇒ `wl.mjs from <mã>` + `title` + `plan` (chép, giữ ✓ bằng `done`) ⇒ làm tiếp bước chưa xong. File ghi "⚠ file chưa lưu" ⇒ báo người dùng phần đó chưa lên GitHub (mở lại đoạn chat cũ khi tài khoản cũ mở lượt).
-  Kho CÔNG KHAI ⇒ sổ mã hoá trên nhánh `claude/worklog` (không gộp vào main, không sửa tay); secret `WL_PRIVATE_KEY`; app `territory-data-portal ▸ so-viec/` (chỉ Admin).
+  Kho CÔNG KHAI ⇒ sổ mã hoá trên nhánh `claude/worklog` (không gộp vào main, không sửa tay); khoá riêng tự tạo, cất ở Training Hub (`wlKey`, chỉ trả cho workflow đang chạy của kho); app `territory-data-portal ▸ so-viec/` (chỉ Admin).
 - `script.google.com` bị chặn trong môi trường Claude; GitHub Actions thì gọi được.
 - **Email tới nhân sự MMH gửi tới đuôi `@mani.inc`** (người dùng yêu cầu 20/11/2026; 08/10–19/11/2026 làm ngược lại — đổi sang `@manimedicalhanoi.com`): `mmhAddr_` đổi mọi người nhận `@manimedicalhanoi.com` ⇒ `@mani.inc` (tài khoản gửi = chủ script, không đổi; chia sẻ Drive vẫn dùng tài khoản Google `@manimedicalhanoi.com`). Mỗi backend có
   `MMH_MailDomain.gs` (`mmhMail_` / `mmhGmail_` / `mmhAddr_`) — **không gọi `MailApp.sendEmail` / `GmailApp.sendEmail` trực tiếp**, dùng `mmhMail_`.

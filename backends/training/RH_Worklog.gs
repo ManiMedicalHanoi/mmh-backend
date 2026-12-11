@@ -18,6 +18,40 @@
  * Phiên Claude mới (tài khoản bất kỳ, cùng kết nối Google Drive) chỉ cần người dùng gõ "tiếp tục" ⇒ CLAUDE.md ▸ "Sổ việc Claude"
  * ⇒ đọc file này qua Google Drive connector ⇒ lấy code từ nhánh cũ ⇒ làm tiếp (wl.mjs from <mã>).
  */
+/* ── KHOÁ GIẢI MÃ (v1.1, 11/12/2026): không cần người dùng chép khoá vào GitHub Secrets.
+ * Workflow nhánh claude/worklog tự tạo cặp khoá lần đầu ⇒ wlKey op=put cất khoá riêng ở Script Property WL_PRIV ⇒ các lượt sau op=get lấy lại.
+ * Chỉ trả / nhận khoá khi chứng minh được là workflow ĐANG CHẠY của chính kho mmh-backend: GITHUB_TOKEN của lượt chạy ghi được 1 commit status
+ * (token của PR từ kho fork chỉ có quyền đọc ⇒ bị từ chối) + lượt chạy (run) đang chạy, không từ fork, đúng file workflow worklog, đúng sha. */
+var WLK = { REPO: 'ManiMedicalHanoi/mmh-backend', WF: /worklog\.yml$/ };
+function wlGh_(method, path, tok, body) {
+  var o = { method: method, muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'User-Agent': 'mmh-training-hub' } };
+  if (body) { o.contentType = 'application/json'; o.payload = JSON.stringify(body); }
+  var r = UrlFetchApp.fetch('https://api.github.com/' + path, o), t = r.getContentText();
+  try { return { code: r.getResponseCode(), j: JSON.parse(t) }; } catch (e) { return { code: r.getResponseCode(), j: null }; }
+}
+function wlKeyAuth_(p) {
+  var tok = String(p.tok || ''), run = String(p.run || '').replace(/\D/g, ''), sha = String(p.sha || '').replace(/[^0-9a-f]/g, '');
+  if (!tok || !run || sha.length !== 40) return 'Thiếu tok / run / sha.';
+  var r = wlGh_('get', 'repos/' + WLK.REPO + '/actions/runs/' + run, tok), R = r.j || {};
+  if (r.code !== 200) return 'Không đọc được lượt chạy (' + r.code + ').';
+  if (!R.head_repository || R.head_repository.full_name !== WLK.REPO) return 'Lượt chạy không thuộc kho mmh-backend.';
+  if (R.status === 'completed' || R.head_sha !== sha || !WLK.WF.test(String(R.path || '')) || ['push', 'workflow_dispatch'].indexOf(R.event) < 0) return 'Lượt chạy không hợp lệ.';
+  var s = wlGh_('post', 'repos/' + WLK.REPO + '/statuses/' + sha, tok, { state: 'success', context: 'so-viec-claude', description: 'Sổ việc Claude: lấy khoá giải mã' });
+  if (s.code !== 201) return 'Token không có quyền ghi (' + s.code + ').';
+  return '';
+}
+function wlKey_(p) {
+  var err = wlKeyAuth_(p); if (err) return { ok: false, code: 'DENY', error: err };
+  var P = PropertiesService.getScriptProperties(), cur = P.getProperty('WL_PRIV') || '';
+  if (p.op === 'put') {
+    var pem = String(p.pem || '');
+    if (!/^-----BEGIN PRIVATE KEY-----[\s\S]+-----END PRIVATE KEY-----\s*$/.test(pem)) return { ok: false, error: 'Khoá không hợp lệ.' };
+    if (cur && String(p.rotate) !== '1') return { ok: false, code: 'HAVE', error: 'Đã có khoá.' };
+    P.setProperty('WL_PRIV', pem); return { ok: true, saved: true };
+  }
+  return cur ? { ok: true, pem: cur } : { ok: true, none: true };
+}
+
 var WL = { FILE: 'worklog.gz.b64', USER: 'worklog-user.json', GZ: 'wlgz_', HAND: 'Sổ việc Claude — bàn giao.md', HAND_DAYS: 21, HAND_MAX: 25 };
 
 function wlRoute_(action, p) {
@@ -26,6 +60,7 @@ function wlRoute_(action, p) {
       case 'wlPut':  return wlPut_(p);
       case 'wlData': return wlData_(p);
       case 'wlSave': return wlSave_(p);
+      case 'wlKey':  return wlKey_(p);
     }
     return { ok: false, error: 'Lệnh không hợp lệ: ' + action };
   } catch (e) { return { ok: false, error: String(e && e.message || e) }; }

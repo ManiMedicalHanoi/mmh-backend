@@ -10,21 +10,23 @@ phiên Claude Code (kho mmh-backend; web / app điện thoại / Desktop / termi
   └─ hook .claude/settings.json (SessionStart · UserPromptSubmit · Stop) ⇒ node tools/worklog/wl.mjs hook   — 0 token
        ghi ~/.claude/worklog/<mã>.json: tài khoản (email trước @), giao diện, tên đoạn chat, link, git (nhánh, chưa đẩy, file đã sửa),
        3 yêu cầu gần nhất + trả lời cuối (đọc bản ghi đoạn chat), các bước / đang làm (Claude ghi bằng wl.mjs title|plan|done|step|status|use)
-  └─ tiến trình nền: mã hoá AES-256-GCM + RSA-OAEP (tools/worklog/pub.pem) ⇒ s/<mã>.enc trên nhánh MỒ CÔI claude/worklog
+  └─ tiến trình nền: mã hoá AES-256-GCM + RSA-OAEP (pub.pem trên nhánh claude/worklog) ⇒ s/<mã>.enc trên nhánh MỒ CÔI claude/worklog
        (kho CÔNG KHAI ⇒ không bao giờ ghi chữ thường lên GitHub)
 GitHub Actions (workflow nằm TRÊN nhánh claude/worklog, mẫu: tools/worklog/branch/worklog.yml)
-  └─ tools/worklog/agg.mjs (lấy từ main): giải mã bằng secret WL_PRIVATE_KEY, thêm PR / Deploy, nhận diện app ⇒ Training Hub wlPut
+  └─ tools/worklog/agg.mjs (lấy từ main): lấy khoá riêng từ Training Hub (wlKey, chứng minh bằng GITHUB_TOKEN) rồi giải mã, thêm PR / Deploy, nhận diện app ⇒ Training Hub wlPut
 Training Hub (RH_Worklog.gs, HUB v3.77)
   └─ worklog.gz.b64 (Drive, hsDir_) ⇒ app đọc wlData · người dùng sửa wlSave (xong / ẩn / việc từ chat thường) ⇒ worklog-user.json
   └─ "Sổ việc Claude — bàn giao.md" (Drive, RIÊNG TƯ, chủ mmh.product): việc còn dở ⇒ phiên mới đọc qua Google Drive connector
 ```
 
-## Cài đặt 1 lần (người dùng)
+## Khoá giải mã (tự động, không cần người dùng làm gì)
 
-GitHub ▸ ManiMedicalHanoi/mmh-backend ▸ Settings ▸ Secrets and variables ▸ Actions ▸ New repository secret:
-tên `WL_PRIVATE_KEY`, giá trị = toàn bộ khoá riêng (từ `-----BEGIN PRIVATE KEY-----` tới `-----END PRIVATE KEY-----`).
-Chưa có secret ⇒ workflow chỉ ghi "Chưa có secret", app trống. Mất khoá ⇒ tạo cặp khoá mới (`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`),
-thay `tools/worklog/pub.pem` + secret; file `.enc` cũ không đọc được nữa (phiên tự ghi lại ở lượt sau).
+Lượt chạy đầu của workflow nhánh `claude/worklog` tự tạo cặp khoá RSA 3072: khoá riêng cất ở Script Property `WL_PRIV` của Training Hub
+(`wlKey op=put`), khoá công khai ghi `pub.pem` lên nhánh `claude/worklog` (hook dùng để mã hoá). Các lượt sau `wlKey op=get`.
+Training Hub chỉ trả khoá khi chứng minh được là lượt chạy ĐANG CHẠY của chính kho mmh-backend: lượt chạy không từ fork, đúng file
+`worklog.yml`, đúng sha, và GITHUB_TOKEN ghi được 1 commit status (`so-viec-claude`; token PR từ fork chỉ đọc ⇒ bị từ chối).
+Secret `WL_PRIVATE_KEY` (nếu có) được ưu tiên hơn. Đổi khoá: xoá Script Property `WL_PRIV` + file `pub.pem` trên nhánh ⇒ lượt sau tạo khoá mới,
+các phiên tự mã hoá lại ở lượt trả lời kế tiếp.
 
 ## Giới hạn
 
@@ -37,6 +39,6 @@ thay `tools/worklog/pub.pem` + secret; file `.enc` cũ không đọc được n�
 ## Thử cục bộ
 
 ```
-WL_DRY=1 WL_DRY_OUT=/tmp/wl.json WL_PRIVATE_KEY="$(cat .secret/WL_PRIVATE_KEY.pem)" node tools/worklog/agg.mjs <checkout nhánh claude/worklog>
+WL_DRY=1 WL_DRY_OUT=/tmp/wl.json WL_PRIVATE_KEY="<khoá riêng thử>" node tools/worklog/agg.mjs <checkout nhánh claude/worklog>
 node tools/worklog/wl.mjs show          # ghi chú của phiên hiện tại (chưa mã hoá, chỉ trong máy)
 ```
