@@ -27,3 +27,9 @@ fs.writeFileSync(OUT + '/hits.json', JSON.stringify(hits, null, 1));
 const uniq = {}; hits.forEach(h => { const k = h.re + '|' + h.m; uniq[k] = (uniq[k] || 0) + 1; });
 console.log('UNIQ', JSON.stringify(uniq).slice(0, 8000));
 for (const h of hits.filter(h => /KQLCNT|Excel|export|api|egp|Tìm thấy|date|Date|vật tư/i.test(h.re + h.m)).slice(0, 70)) console.log('HIT', h.f, '|', h.m, '|', JSON.stringify(h.ctx).slice(0, 1400));
+// Bản 3: in đủ đoạn mã quanh các điểm cần (hàm exportExcel, cấu hình nguồn có "vật tư y tế", ô tìm kiếm, token).
+const WANT = [/async exportExcel\(\)\{/g, /Thi\\u1EBFt b\\u1ECB, v\\u1EADt t\\u01B0 y t\\u1EBF|Thiết bị, vật tư y tế/g, /tuKhoa/g, /ngayDangTai|tuNgay|denNgay|fromDate|toDate/g, /getToken|access_token|Bearer /g, /searched\.emit|load\(\)\{/g, /base64|atob\(|Blob\(\[/g];
+for (const [u, t] of Object.entries(files)) {
+  if (!/chunk-|main-/.test(u)) continue;
+  for (const re of WANT) { re.lastIndex = 0; let m, k = 0; while ((m = re.exec(t)) && k < 6) { console.log('X3', u.slice(BASE.length), String(re).slice(0, 30), '>>>', t.slice(Math.max(0, m.index - 300), m.index + 2600).replace(/\s+/g, ' ')); k++; } }
+}
