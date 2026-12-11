@@ -16,7 +16,7 @@ Kho này công khai ⇒ **không ghi kết quả nghiên cứu, giá MANI bán n
    - Kết nối: Google Drive. Kỹ năng: `mmh-competitor-compare` (bản có mục "Kho nghiên cứu").
    - Lời dặn của Routine: `Làm theo docs/market-competition.md của kho mmh-backend với yêu cầu trong tin nhắn. Không hỏi lại người dùng.`
    - Bật **API trigger** ⇒ chép **Fire URL** và **token**.
-2. Gửi Fire URL + token cho Admin lưu vào máy chủ (lệnh `mcSetup`, token không bao giờ trả về app). Sau đó nút **Cập nhật nghiên cứu** trên app chạy được.
+2. Admin mở app **Tender Result ▸ Đối thủ** (chọn một hãng bất kỳ) ▸ nút **Kết nối phiên nghiên cứu** ⇒ dán Fire URL + token ⇒ Lưu (lệnh `mcSetup`, gửi POST, token không bao giờ trả về app, không đi qua nhật ký GitHub công khai). Đổi / gỡ: cùng nút (**Đổi phiên nghiên cứu**). Sau đó nút **Cập nhật nghiên cứu** chạy được.
 3. Muốn thư mục "Market Competition" nằm trong Shared drive: tạo thư mục ở đó, cấp quyền sửa cho tài khoản chạy máy chủ, rồi `mcSetup root=<id thư mục>`.
 
 ## 2. Phiên nghiên cứu nhận gì
