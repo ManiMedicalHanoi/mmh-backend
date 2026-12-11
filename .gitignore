@@ -5,3 +5,4 @@ ifu/shots/*/png/
 npp-out/
 __pycache__/
 work/
+.secret/
