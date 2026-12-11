@@ -13,6 +13,7 @@
        + yêu cầu gia hạn đang chờ, CC Giám đốc.
    11/12/2026: thêm 3 nguồn CRM VN (crm-dental · crm-surgical · crm-eyeless, action tkfData của MMH_CrmMiss.gs): lượt đi địa bàn quá ngày chưa cập nhật
      + Công việc khác quá hạn của Sales vào CÙNG email cảnh báo (link mở MMH CRM #quahan), email tổng hợp Giám đốc, tổng hợp tuần HOD.
+   11/12/2026 (người dùng yêu cầu): email 7:00 có thêm mục ĐẾN HẠN HÔM NAY (việc mở có hạn = hôm nay) — chỉ có việc đến hạn hôm nay (chưa quá hạn) ⇒ vẫn gửi, To PIC, KHÔNG CC.
    BẬT / TẮT: Script Property TKK_ON = 1 (op=on | off) — mặc định TẮT tới khi người dùng xem bản chạy thử (op=dry) và đồng ý. Lượt cuối: TKK_LAST.
    Chạy tay / thử (key = 8 ký tự cuối Script ID Training Hub, như fuKick): action tkKick &op=status|dry|daily|summary|week|on|off [&to=<PIC> = chỉ gửi cho người đó, tiêu đề [Thử]] [&force=1]
    ════════════════════════════════════════════════════════════════════ */
@@ -77,6 +78,18 @@ function tkkOverdueOf_(all, pic){
     return x.key ? tkkSame_(x.kp, pic) : tkkSame_(x.pic, pic);
   }).sort(function(a, b){ return a.d < b.d ? -1 : 1; });
 }
+/* 11/12/2026 — việc ĐẾN HẠN HÔM NAY của 1 người (cùng luật người phụ trách như quá hạn): nhắc làm xong trong ngày để không bị tính quá hạn */
+function tkkDueOf_(all, pic){
+  return all.items.filter(function(x){
+    if(!tkkOpen_(x.st) || x.d !== all.today) return false;
+    return x.key ? tkkSame_(x.kp, pic) : tkkSame_(x.pic, pic);
+  });
+}
+function tkkTodayTable_(rows){
+  return mstTable_(['Công việc', 'Key task', 'Phòng ban', 'Trạng thái'], rows.map(function(x){
+    return ['<b>' + tkkH_(x.n) + '</b>' + (x.key ? ' (Key task)' : ''), tkkH_(x.key ? '—' : x.k), tkkH_(TKK.LB[x.src] || x.src), tkkH_(x.st) + ' · ' + (x.pct || 0) + '%'];
+  }), { w:[260, 190, 110, 140] });
+}
 function tkkEmail_(all, pic){ var u = all.people[pic]; return u ? u.email : ''; }
 function tkkLead_(all, pic){
   var u = all.people[pic]; if(!u || !u.team) return '';
@@ -118,30 +131,36 @@ function tkkTable_(rows, today, withPic){
 function tkkDaily_(opt){
   opt = opt || {};
   var all = tkkLoad_(!opt.dry), out = { at:new Date().toISOString(), today:all.today, errs:all.errs, sent:[], skip:[] };
-  var pics = {}; all.items.forEach(function(x){ if(tkkOpen_(x.st) && x.d && x.d < all.today) pics[x.key ? x.kp : x.pic] = 1; });
+  var pics = {}; all.items.forEach(function(x){ if(tkkOpen_(x.st) && x.d && x.d <= all.today) pics[x.key ? x.kp : x.pic] = 1; });
   Object.keys(pics).sort().forEach(function(pic){
     if(opt.only && !tkkSame_(opt.only, pic)) return;
-    var od = tkkOverdueOf_(all, pic); if(!od.length) return;
+    var od = tkkOverdueOf_(all, pic), dt = tkkDueOf_(all, pic); if(!od.length && !dt.length) return;
     var em = tkkEmail_(all, pic); if(!em){ out.skip.push(pic + ' (chưa có email)'); return; }
     /* Giám đốc chỉ nhận email tổng hợp (tkkSummary_) */
     if(tkkIsDir_(all, pic)){ out.skip.push(pic + ' (Giám đốc — chỉ nhận email tổng hợp)'); return; }
     var lead = tkkLead_(all, pic), hod = tkkHod_(all, pic);
     /* CC = người quản lý trực tiếp: Team leader + HOD phòng ban của PIC (03/12/2026: bỏ Giám đốc + Kế toán) */
-    var cc = [lead, hod].filter(function(x){ return x && !tkkSame_(x, pic); }).map(function(x){ return tkkEmail_(all, x); });
+    var cc = od.length ? [lead, hod].filter(function(x){ return x && !tkkSame_(x, pic); }).map(function(x){ return tkkEmail_(all, x); }) : [];   /* chỉ đến hạn hôm nay ⇒ chỉ gửi PIC, không CC */
     var miss = all.miss[pic] || { fy:0 };
     var img = opt.dry ? false : tkkImg_();
     /* link mở thẳng bảng Việc quá hạn trên Report Hub, mỗi phòng ban 1 link */
-    var bySrc = {}; od.forEach(function(x){ bySrc[x.src] = (bySrc[x.src] || 0) + 1; });
-    var links = Object.keys(bySrc).map(function(src){ return mstA_('Mở danh sách việc quá hạn' + (Object.keys(bySrc).length > 1 ? ' · ' + (TKK.LB[src] || src) : ''), tkkAppOf_(src) + '#quahan=' + src) + ' (' + bySrc[src] + ' việc)'; });
-    var hasCrm = od.some(function(x){ return tkkIsCrm_(x.src); }), hasRh = od.some(function(x){ return !tkkIsCrm_(x.src); });
+    var both = od.concat(dt), bySrc = {}; both.forEach(function(x){ bySrc[x.src] = (bySrc[x.src] || 0) + 1; });
+    var links = Object.keys(bySrc).map(function(src){ return mstA_('Mở danh sách ' + (od.length ? 'việc quá hạn' : 'công việc') + (Object.keys(bySrc).length > 1 ? ' · ' + (TKK.LB[src] || src) : ''), tkkAppOf_(src) + '#quahan=' + src) + ' (' + bySrc[src] + ' việc)'; });
+    var hasCrm = both.some(function(x){ return tkkIsCrm_(x.src); }), hasRh = both.some(function(x){ return !tkkIsCrm_(x.src); });
+    var nSec = 0, sec = function(t){ nSec++; return mstH_(nSec + '. ' + t); };
     var html = mstDoc_([
       mstP_('Dear ' + tkkH_(pic) + ','),
-      mstP_('Hệ thống ' + (hasRh && !hasCrm ? 'MMH Report Hub' : !hasRh ? 'MMH CRM' : 'MMH Report Hub và MMH CRM') + ' thông báo bạn đang có ' + mstC_(od.length + ' công việc quá hạn', 'bad') + ' chưa hoàn thành, tính đến ngày ' + tkkVn_(all.today) + '/' + all.today.slice(0, 4) + '.'),
-      mstH_('1. CÔNG VIỆC QUÁ HẠN'),
-      tkkTable_(od, all.today),
-      mstH_('2. CÁCH CẬP NHẬT NHANH'),
+      mstP_('Hệ thống ' + (hasRh && !hasCrm ? 'MMH Report Hub' : !hasRh ? 'MMH CRM' : 'MMH Report Hub và MMH CRM') + ' thông báo bạn đang có '
+        + [od.length ? mstC_(od.length + ' công việc quá hạn', 'bad') + ' chưa hoàn thành' : '', dt.length ? mstC_(dt.length + ' công việc đến hạn hôm nay', 'warn') : ''].filter(Boolean).join(' và ')
+        + ', tính đến ngày ' + tkkVn_(all.today) + '/' + all.today.slice(0, 4) + '.' + (dt.length ? ' Việc đến hạn hôm nay cần hoàn thành và cập nhật trong ngày để không bị tính quá hạn.' : '')),
+      od.length ? sec('CÔNG VIỆC QUÁ HẠN') : '',
+      od.length ? tkkTable_(od, all.today) : '',
+      dt.length ? sec('ĐẾN HẠN HÔM NAY (' + tkkVn_(all.today) + ')') : '',
+      dt.length ? tkkTodayTable_(dt) : '',
+      sec('CÁCH CẬP NHẬT NHANH'),
       mstUl_([
         { t:'Bấm link dưới đây: ' + (hasRh && !hasCrm ? 'Report Hub' : !hasRh ? 'CRM' : 'Report Hub / CRM') + ' mở ra và hiện ngay bảng <b>Việc quá hạn</b> của bạn.', sub:links },
+        dt.length ? 'Việc đến hạn hôm nay: làm xong thì cập nhật <b>Completed</b> ngay trong ngày; chưa kịp thì ' + (hasRh ? 'gửi <b>Xin gia hạn</b> (Report Hub) / ' : '') + 'dời ngày (CRM) <b>trước hết hôm nay</b>.' : '',
         hasRh ? 'Hoặc trên Report Hub: bấm nút đỏ <b>Quá hạn</b> trên thanh trên cùng (điện thoại: thanh dưới ▸ <b>Cập nhật</b> ▸ tab <b>Quá hạn</b>).' : '',
         hasRh ? 'Trên từng dòng: <b>✓ Hoàn thành</b> (bấm 2 lần để xác nhận) · <b>📅 Gia hạn</b> (chọn hạn mới) · <b>✏️</b> để ghi kết quả chi tiết.' : '',
         hasCrm ? 'Việc trên CRM (lượt đi địa bàn, gọi điện, Công việc khác): mở MMH CRM ▸ nút đỏ <b>Chưa cập nhật</b> trên thanh trên cùng (điện thoại: <b>Thêm</b> ▸ <b>Việc chưa cập nhật</b>) ▸ <b>Cập nhật</b>: đã làm thì ghi kết quả và chuyển Completed, chưa làm thì đổi ngày, không làm nữa thì chọn Cancel / Stop kèm lý do.' : '',
@@ -150,12 +169,12 @@ function tkkDaily_(opt){
         hasCrm ? 'Từ ngày ' + TKK.CRM_FROM + ': mỗi việc CRM quá ngày mà chưa cập nhật bị trừ <b>1 điểm Key Behaviour (KBI)</b> của tháng. Chưa làm kịp thì <b>dời ngày trước ngày hạn</b>.' : ''
       ]),
       img && hasRh ? '<tr><td style="padding:4px 0 8px 0;"><img src="cid:quahan" width="' + MST.W + '" alt="Bảng Việc quá hạn trên MMH Report Hub" style="display:block;width:' + MST.W + 'px;max-width:100%;height:auto;border:1px solid ' + MST.LINE + ';"></td></tr>' : '',
-      mstP_('Email này được gửi lúc 7:00 mỗi sáng cho tới khi các công việc trên được hoàn thành.'),
+      mstP_('Email này được gửi lúc 7:00 mỗi sáng (thứ Hai đến thứ Bảy) khi bạn có việc quá hạn hoặc việc đến hạn trong ngày.'),
       mstSign_(hasRh ? undefined : 'Hệ thống MMH CRM')
     ]);
-    var subj = '[' + (hasRh && !hasCrm ? 'MMH Report Hub' : !hasRh ? 'MMH CRM' : 'MMH') + '] Cảnh báo: ' + od.length + ' công việc quá hạn — ' + pic + ' (' + tkkVn_(all.today) + ')';
-    if(opt.dry){ out.sent.push({ pic:pic, n:od.length, to:em, cc:cc, dry:true }); return; }
-    try{ tkkSend_([em], cc, subj, html, opt.test ? tkkEmail_(all, opt.test) || opt.test : '', hasRh ? img : false); out.sent.push({ pic:pic, n:od.length, crm:od.filter(function(x){ return tkkIsCrm_(x.src); }).length, img:!!(img && hasRh) }); }
+    var subj = '[' + (hasRh && !hasCrm ? 'MMH Report Hub' : !hasRh ? 'MMH CRM' : 'MMH') + '] ' + (od.length ? 'Cảnh báo: ' + od.length + ' công việc quá hạn' + (dt.length ? ' · ' + dt.length + ' đến hạn hôm nay' : '') : 'Nhắc việc: ' + dt.length + ' công việc đến hạn hôm nay') + ' — ' + pic + ' (' + tkkVn_(all.today) + ')';
+    if(opt.dry){ out.sent.push({ pic:pic, n:od.length, today:dt.length, to:em, cc:cc, dry:true }); return; }
+    try{ tkkSend_([em], cc, subj, html, opt.test ? tkkEmail_(all, opt.test) || opt.test : '', hasRh ? img : false); out.sent.push({ pic:pic, n:od.length, today:dt.length, crm:od.filter(function(x){ return tkkIsCrm_(x.src); }).length, img:!!(img && hasRh) }); }
     catch(e){ out.skip.push(pic + ': ' + String(e.message || e).slice(0, 120)); }
   });
   return out;
