@@ -1,0 +1,45 @@
+name: Đi địa bàn — bot tổng hợp tuần / tháng
+# 11/12/2026: bản tổng hợp đi địa bàn của Sales Nha khoa + Ngoại khoa & Nhãn khoa (tools/visit/bot.py).
+# 16:00 thứ Bảy (giờ VN) — kỳ tuần; thứ Bảy đầu tháng thêm tháng trước, thứ Bảy đầu tháng 12 / 3 / 6 / 9 thêm quý FY trước.
+# Training Hub vbkTick_ (RH_VisitKick.gs) đánh thức khi lịch GitHub trễ; bot tự bỏ qua kỳ đã gửi.
+# Chạy tay: mode = auto (theo tools/visit/config.json "live") · preview (chỉ gửi Giang) · live (gửi thật) · dry (không gửi, HTML ở artifact).
+on:
+  schedule:
+    - cron: '3 9 * * 6'
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'auto · preview · live · dry', default: 'auto' }
+      kinds: { description: 'week,month,quarter (trống = theo lịch)', default: '' }
+      from: { description: 'Từ ngày yyyy-mm-dd (kỳ tự chọn, cần cả Đến)', default: '' }
+      to: { description: 'Đến ngày yyyy-mm-dd', default: '' }
+      teams: { description: 'surg,dent (trống = cả 2)', default: '' }
+      force: { description: '1 = gửi lại kỳ đã gửi', default: '' }
+concurrency: { group: visit-bot, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      VB_MODE: ${{ inputs.mode || 'auto' }}
+      VB_KINDS: ${{ inputs.kinds }}
+      VB_FROM: ${{ inputs.from }}
+      VB_TO: ${{ inputs.to }}
+      VB_TEAMS: ${{ inputs.teams }}
+      VB_FORCE: ${{ inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q anthropic
+      - name: Bot tổng hợp
+        run: python3 tools/visit/bot.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: visit-bot, path: out/, retention-days: 14 }
