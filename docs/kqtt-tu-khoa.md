@@ -124,3 +124,12 @@ Popup hiện có (v1.7.0): dòng trạng thái Agent · số gói chờ tải ·
 3. Ngày + giờ chạy hằng tháng; email người nhận nhắc đăng nhập + email tóm tắt.
 4. Từ khoá có trong file cũ mà không có trong tab "Từ khoá" (và ngược lại) ⇒ thêm vào tab "Từ khoá" hay chỉ tải theo file cũ?
 ```
+
+## File dữ liệu trên Drive (tạo 11/12/2026, chủ sở hữu mmh.product)
+
+Máy chủ tự nhớ ID ở Script Properties của tender-info: `KQ_CTRL` (file danh mục) và `KQ_FILES` (mã nhóm ⇒ ID file sản phẩm). Không xoá / đổi tên thư mục; mất ID ⇒ máy chủ tạo file mới.
+
+- Thư mục "KQTT theo từ khoá" (trong "Tự động tải thông tin thầu"): https://drive.google.com/drive/folders/1IUWgE6kLPnVZqAwL_NroL3_x5s-h18EX
+- Danh mục & nhật ký: https://docs.google.com/spreadsheets/d/1QHaP-B6gw_YLrVYNry54rkg7Jlq1Zq0lBxpsvDhuVRs/edit (tab Nhóm sản phẩm = link mọi file sản phẩm)
+- Ví dụ file sản phẩm: Composite (MMG) `1XV_l43z4Sw-YvmZ0Yh7pxUTEqNoE2VngC5APtDlETuw` · Trâm nội nha cầm tay `15Vw6lee-ojA07ZpC7nNXoqRypVKAba2uj3CIKxMYBIE` · Kìm đính da (Manipler) `1zLqBkobPgOuk0SaHqfN6EQp448d9zcQHsJcG0IgoDP8`
+- Xem đủ link: `botKqtt op=status` (trả `ctrl` + `files`).
