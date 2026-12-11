@@ -1,0 +1,4 @@
+# site <url gốc> = tải cả trang (sâu 4 cấp) · url <địa chỉ> = tải 1 file
+site https://cpt-sutures.com/
+site https://cpt-medical.com/
+url https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170166.pdf
