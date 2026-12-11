@@ -483,6 +483,7 @@ function handle(e, method){
     }
     /* ⭐ 29/11/2026 — MMH_TenderAuto.gs: Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (khoá file, Training Hub gọi mỗi giờ) */
     if (String(action) === 'tauRun' && typeof tauRun_ === 'function') return reply(tauRun_(p), callback);
+    if (String(action) === 'vbData' && typeof vbData_ === 'function') return reply(vbData_(p), callback);   /* 11/12/2026 — MMH_VisitBot.gs: dữ liệu chỉ đọc cho bot tổng hợp đi địa bàn (khoá file) */
     /* ⭐ 11/11/2026 — MMH_Opp.gs: cơ hội thầu / mua sắm cho Working Map (oppList / oppSave, phiên tk) */
     /* ⭐ 30/11/2026 — MMH_DentMap.gs: Tender Map nhóm Nha khoa (fuList / fuSave ⇄ cơ hội thầu, fuVisits / fuVisitLog / fuLocSave / fuCrm, phiên tk) */
     if (/^fu[A-Z]/.test(String(action)) && typeof dmRoute_ === 'function'){
