@@ -164,14 +164,14 @@ function seedBranch(R) {
 function convo(tp) {
   if (!tp) return null;
   let txt = ''; try { const fd = fs.openSync(tp, 'r'), size = fs.fstatSync(fd).size, n = Math.min(size, 3e6), b = Buffer.alloc(n); fs.readSync(fd, b, 0, n, size - n); fs.closeSync(fd); txt = b.toString('utf8'); } catch (e) { return null; }
-  const clean = t => String(t || '').replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, ' ').replace(/<[a-z_-]+>[\s\S]*?<\/[a-z_-]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const clean = t => String(t || '').replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, ' ').replace(/<([a-z_-]+)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<\/?[a-z_-]+[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   const asks = [], all = []; let reply = '';
   for (const line of txt.split('\n')) {
     let j; try { j = JSON.parse(line); } catch (e) { continue; }
     const c = j.message && j.message.content;
     if (j.type === 'user' && !j.isMeta) {
       const t = clean(typeof c === 'string' ? c : Array.isArray(c) ? c.filter(x => x.type === 'text').map(x => x.text).join(' ') : '');
-      if (t && !/^(Stop hook feedback|\[Request interrupted|Tool loaded|Caveat:)/.test(t)) asks.push({ t: t.slice(0, 500), at: j.timestamp || '' });
+      if (t && !/^(Stop hook feedback|\[Request interrupted|\[SYSTEM NOTIFICATION|Tool loaded|Caveat:|Permission granted for this exact command)/.test(t)) asks.push({ t: t.slice(0, 500), at: j.timestamp || '' });
     } else if (j.type === 'assistant' && Array.isArray(c)) {
       const t = c.filter(x => x.type === 'text').map(x => x.text).join('\n').trim(); if (t) reply = t;
     }
