@@ -374,6 +374,10 @@ def email_body(parts, rows, tot, hl):
 
 def main():
     if not N.KEY: log('Thiếu WT_BOT_KEY'); sys.exit(1)
+    if MODE == 'live':                                   # 11/12/2026: lượt cron trễ ⇒ bỏ (chỉ gửi thứ Hai 07:00–12:00; Training Hub gọi đúng giờ)
+        import notify_mail
+        late = notify_mail.late_cron('07:00', '12:00', {0})
+        if late: log(late); return
     log(f'Tuần {WSTART} → {WEND} · FY{FYC} · chế độ {MODE}')
     st = N.post({'action': 'botNpp', 'op': 'wkstate', 'wk': WK, 'test': TEST_TO if MODE == 'test' else ''})
     if MODE in ('live', 'test') and st.get('sent') and not FORCE: log('Tuần này đã gửi lúc', st['sent'].get('at'), '⇒ bỏ qua'); return

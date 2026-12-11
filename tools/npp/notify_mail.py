@@ -15,6 +15,19 @@ def ready():
     return bool(USER and PASS)
 
 
+def late_cron(lo, hi, days=None):
+    """11/12/2026 — lịch hẹn giờ của GitHub có lúc trễ 8–15 giờ (email sáng 11/12 đi lúc 01:14 đêm; tổng hợp thứ Sáu chạy 01:55 sáng thứ Bảy).
+    Lượt 'schedule' chạy ngoài khung giờ Việt Nam lo–hi ('HH:MM') hoặc sai thứ (days = tập weekday(), thứ Hai = 0) ⇒ trả lý do để KHÔNG gửi.
+    Lượt gọi tay / Training Hub gọi (workflow_dispatch) không bị chặn — Training Hub tự giữ khung giờ."""
+    if os.environ.get('GITHUB_EVENT_NAME') != 'schedule': return ''
+    import datetime
+    n = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
+    hm = n.strftime('%H:%M')
+    if (days is not None and n.weekday() not in days) or hm < lo or hm > hi:
+        return 'Lịch GitHub chạy trễ (%s giờ VN, ngoài khung %s–%s) ⇒ không gửi.' % (n.strftime('%a %H:%M'), lo, hi)
+    return ''
+
+
 def send(to, cc, subject, html, text='Vui lòng xem email ở chế độ HTML.', inline=(), attach=(), reply_id='', name=''):
     """to / cc: danh sách email · inline: [(cid, đường dẫn ảnh)] · attach: [đường dẫn] · reply_id: Message-ID thư gốc (trả lời cùng luồng).
     Trả Message-ID của thư vừa gửi."""

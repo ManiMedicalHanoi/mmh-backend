@@ -38,7 +38,7 @@ function apiRhNotifyMail(p) {
     return { ok: true, marked: n };
   }
   if (op === 'list') return rhnmList_(p);
-  return { ok: true, day: P.getProperty('RHNM_DAY') || '', last: rhnmJ_('RHNM_LAST', {}), sent: rhnmJ_('RHNM_SENT', null), kick: rhnmJ_('RHNM_KICK', null) };
+  return { ok: true, day: P.getProperty('RHNM_DAY') || '', last: rhnmJ_('RHNM_LAST', {}), sent: rhnmJ_('RHNM_SENT', null), kick: rhnmJ_('RHNM_KICK', null), wk: rhnmJ_('RHNM_WK', null) };
 }
 
 function rhnmList_(p) {
@@ -94,6 +94,37 @@ function rhnmTick_() {
   } catch (e) { out.skip = 'lỗi: ' + String(e.message || e).slice(0, 160); }
   st.n++; st.t = now.getTime(); st.last = out;
   P.setProperty('RHNM_KICK', JSON.stringify(st));
+  return out;
+}
+
+/* ════════ v1.2 (11/12/2026) — ĐÁNH THỨC 2 EMAIL TUẦN đúng giờ (lịch cron GitHub trễ 8–15 giờ: tổng hợp NPP thứ Hai 07/12 chạy 15:46,
+   tổng hợp gói có SP MANI thứ Sáu 04/12 chạy 01:55 sáng thứ Bảy). rhnmWkTick_ trong hwWarm: thứ Hai 07:31–11:00 ⇒ tender-npp-weekly.yml,
+   thứ Sáu 17:07–20:30 ⇒ tender-weekly.yml (mode live); ≤ 2 lần / ngày / workflow, cách ≥ 75 phút — tuần đã gửi thì workflow tự bỏ qua.
+   Lượt cron trễ ngoài khung giờ bị chính script chặn (tools/npp/notify_mail.py ▸ late_cron). Lượt cuối: Script Property RHNM_WK. ════════ */
+var RHNM_WK = [
+  { wf: 'tender-npp-weekly.yml', dow: 1, from: '07:31', to: '11:00', inputs: { mode: 'live', kind: 'weekly' } },
+  { wf: 'tender-weekly.yml', dow: 5, from: '17:07', to: '20:30', inputs: { mode: 'live' } }
+];
+function rhnmWkTick_() {
+  var now = new Date(), today = rhnmToday_();
+  var hm = Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'HH:mm'), dow = +Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'u');
+  var job = null; RHNM_WK.forEach(function (j) { if (j.dow === dow && hm >= j.from && hm <= j.to) job = j; });
+  if (!job) return null;
+  var P = PropertiesService.getScriptProperties(), st = rhnmJ_('RHNM_WK', {});
+  if (st.date !== today || st.wf !== job.wf) st = { date: today, wf: job.wf, n: 0, t: 0 };
+  if (st.n >= 2 || now.getTime() - (st.t || 0) < 75 * 60e3) return null;
+  var out = { at: Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm'), wf: job.wf };
+  try {
+    if (!wtkTok_()) out.skip = 'chưa có token GitHub (WT_GH_TOKEN)';
+    else {
+      var busy = 0;
+      ['in_progress', 'queued'].forEach(function (s) { var g = wtkGh_('get', '/actions/workflows/' + job.wf + '/runs?per_page=1&status=' + s); if (g.code === 200 && g.json) busy += +g.json.total_count || 0; });
+      if (busy) out.skip = 'GitHub đang chạy một lượt';
+      else { var d = wtkGh_('post', '/actions/workflows/' + job.wf + '/dispatches', { ref: 'main', inputs: job.inputs }); out.kick = d.code; if (d.code !== 204) out.skip = 'không gọi được workflow (' + d.code + ')'; }
+    }
+  } catch (e) { out.skip = 'lỗi: ' + String(e.message || e).slice(0, 160); }
+  st.n++; st.t = now.getTime(); st.last = out;
+  P.setProperty('RHNM_WK', JSON.stringify(st));
   return out;
 }
 

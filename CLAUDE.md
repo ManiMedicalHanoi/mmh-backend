@@ -1464,3 +1464,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - **11/12/2026 — KQTT Hub · Tender Result 2.0 (bản thử, CHƯA chạy tự động; `docs/kqtt-hub.md`)**: `tools/kqtt/` (taxonomy 13 nhóm MMH + 18 nhóm liên quan nhãn / nha khoa, build1 / build2, push ⇒ Training Hub `hsPut kind=kq`;
   RH_Hosp.gs v1.2 nhận `kind=kq`). App ở Tender-Result ▸ `kqtt/` (Sản phẩm · Nhà thầu · Gói thầu · Mới nhất; đăng nhập mã email 1 lần, phiên `mmh_tk` chung; cài app; nút qua lại Tender Map). Kho công khai không chứa dữ liệu.
   Luật nhận diện: không dùng `\bmat\b` / `\bnha\b` đứng riêng (mắt / mặt / mật, nhà bỏ dấu trùng nhau); dòng giá > 10 lần giá giữa không tính giá trị.
+- **11/12/2026 — Email thầu KHÔNG gửi ngoài giờ (rà soát luồng thầu, người dùng duyệt)**: lịch cron GitHub trễ 8–15 giờ ⇒ email sáng 11/12 đi lúc 01:14 đêm, tổng hợp thứ Sáu 04/12 chạy 01:55 sáng thứ Bảy.
+  `tools/npp/notify_mail.py ▸ late_cron(lo, hi, days)`: lượt `schedule` ở chế độ live ngoài khung giờ VN ⇒ không gửi — email sáng 06:30–11:30 T2–T7 (`tender_digest.py`), tổng hợp gói có SP MANI thứ Sáu 16:30–21:30 (`tender_weekly.py`),
+  tổng hợp NPP thứ Hai 07:00–12:00 (`npp_weekly.py`). Lượt gọi tay / Training Hub gọi không bị chặn. Training Hub v3.76 `RH_NotifyMail.gs ▸ rhnmWkTick_` (hwWarm): thứ Hai 07:31–11:00 gọi tender-npp-weekly.yml, thứ Sáu 17:07–20:30 gọi tender-weekly.yml
+  (≤ 2 lần / ngày, cách ≥ 75 phút; lượt cuối `RHNM_WK`, xem ở `rhNotifyMail op=status ▸ wk`). Email tự động MỚI chạy bằng cron GitHub ⇒ thêm `late_cron` + cho Training Hub gọi đúng giờ.
+  Bản rà soát đầy đủ luồng thầu (5 kho KQTT, 12 bộ quy tắc, lộ trình sổ cái): `docs/kqtt-hub.md` ▸ mục "Rà soát 11/12/2026".
