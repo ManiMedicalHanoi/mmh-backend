@@ -18,7 +18,7 @@ for f in glob.glob(f'{D}/docs{SFX}/*.json'):
     j = json.load(open(f)); web[na(j['brand'])] = j
     for l in j.get('lines', []): KW[(na(j['brand']), l['model'])] = l.get('kw') or []
 KINDS = ['IFU', 'Brochure / catalogue', 'Tài liệu kỹ thuật', 'SDS']
-PAT = [('SDS', r'\bsds\b|msds|safety.?data|sicherheitsdaten'), ('IFU', r'ifu|instruction|directions|gebrauch|manual|hdsd|hướng dẫn sử dụng'),
+PAT = [('SDS', r'\bsds\b|msds|safety.?data|sicherheitsdaten'), ('Brochure / catalogue', r'catalog'), ('IFU', r'ifu|instruction|directions|gebrauch|manual|hdsd|hướng dẫn sử dụng'),
        ('Tài liệu kỹ thuật', r'technical|test|scientific|tpp|product.?profile|documentation|report|study|data.?sheet|whitepaper'),
        ('Brochure / catalogue', r'brochure|catalog|flyer|leaflet|prospekt|sales?.?sheet|sell.?sheet|product.?sheet|presentation|portfolio|guide|card|folleto')]
 def kind(s, k0=''):
