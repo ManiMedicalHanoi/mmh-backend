@@ -3,7 +3,8 @@
  *
  * Mỗi phiên Claude Code mở kho mmh-backend tự ghi tiến độ (tools/worklog/wl.mjs, hook) ⇒ nhánh claude/worklog (ĐÃ MÃ HOÁ —
  * kho công khai) ⇒ workflow của nhánh đó giải mã (secret WL_PRIVATE_KEY) ⇒ wlPut ⇒ app "Sổ việc Claude"
- * (territory-data-portal ▸ so-viec/). Chỉ Admin (role admin) hoặc PIC trong Script Property WL_VIEWERS (cách dấu phẩy) xem được.
+ * (MMH-Survey ▸ so-viec/). Chỉ Admin (role admin) hoặc PIC trong Script Property WL_VIEWERS (cách dấu phẩy) xem được.
+ * v1.2 (11/12/2026): quyền Admin = cột Admin của RH_Users (u.admin) — bản đầu kiểm nhầm u.role ⇒ mọi người bị từ chối.
  *
  * API (tiền tố wl, đi thẳng ở doGet / doPost):
  *   wlPut  {key = 8 ký tự cuối Script ID, gen, gz, n}  — workflow gửi gói (gzip base64) ⇒ file Drive "worklog.gz.b64" (thư mục hsDir_)
@@ -69,7 +70,7 @@ function wlRoute_(action, p) {
 function wlWho_(p) {
   var u = hsWho_(p); if (!u) return { err: { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' } };
   var v = String(PropertiesService.getScriptProperties().getProperty('WL_VIEWERS') || '').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(String);
-  if (u.role !== 'admin' && v.indexOf(String(u.pic || '').toLowerCase()) < 0) return { err: { ok: false, code: 'DENY', error: 'Sổ việc Claude chỉ dành cho Admin.' } };
+  if (!u.admin && String(u.level || '').toLowerCase() !== 'admin' && v.indexOf(String(u.pic || '').toLowerCase()) < 0) return { err: { ok: false, code: 'DENY', error: 'Sổ việc Claude chỉ dành cho Admin.' } };
   return { u: u };
 }
 function wlFile_(name) { var it = hsDir_().getFilesByName(name); return it.hasNext() ? it.next() : null; }

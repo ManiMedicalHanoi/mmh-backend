@@ -15,7 +15,7 @@
  *
  * Mỗi lần đổi ⇒ tiến trình nền (không chặn phiên) mã hoá AES-256-GCM, khoá bọc RSA-OAEP (pub.pem trên nhánh claude/worklog)
  * ⇒ s/<mã phiên>.enc trên nhánh claude/worklog ⇒ workflow của nhánh đó giải mã (khoá riêng cất ở Training Hub, wlKey)
- * ⇒ Training Hub wlPut ⇒ app Sổ việc Claude (territory-data-portal ▸ so-viec/, chỉ Admin).
+ * ⇒ Training Hub wlPut ⇒ app Sổ việc Claude (MMH-Survey ▸ so-viec/, chỉ Admin).
  * Mọi lỗi đều im lặng (không bao giờ làm hỏng phiên làm việc). Tắt: biến môi trường WL_OFF=1.
  */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto';
