@@ -6,7 +6,7 @@ on:
     branches: ['claude/worklog']
   workflow_dispatch:
 concurrency: { group: worklog, cancel-in-progress: true }
-permissions: { contents: read, pull-requests: read, actions: read }
+permissions: { contents: write, statuses: write, pull-requests: read, actions: read }   # statuses: chứng minh với Training Hub (wlKey) — xem RH_Worklog.gs
 jobs:
   agg:
     runs-on: ubuntu-latest
@@ -27,5 +27,4 @@ jobs:
       - name: Giải mã + gửi Training Hub
         run: node m/tools/worklog/agg.mjs w
         env:
-          WL_PRIVATE_KEY: ${{ secrets.WL_PRIVATE_KEY }}
           GH_TOKEN: ${{ github.token }}
