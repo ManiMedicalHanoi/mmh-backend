@@ -417,6 +417,9 @@ def excel(d, path):
 
 def main():
     if not KEY: print('::error::Thiếu WT_BOT_KEY'); return 1
+    if MODE == 'live':                                   # 11/12/2026: lượt cron trễ sang đêm / sang thứ Bảy ⇒ bỏ (chỉ gửi thứ Sáu 16:30–21:30)
+        late = notify_mail.late_cron('16:30', '21:30', {4})
+        if late: print(late); return 0
     W = wins(); print('Chủ đầu tư có lịch sử MANI trúng (file NPP + KQTT):', len(W))
     try: PEND = pend_npp()
     except Exception as e: print('Lỗi đọc file thầu NPP:', e); PEND = {}

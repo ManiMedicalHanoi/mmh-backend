@@ -370,6 +370,9 @@ def main_v2():
 def main():
     if MODE == 'now':
         return main_now()
+    if MODE == 'live':                                   # 11/12/2026: lượt cron trễ sang đêm ⇒ bỏ (email sáng chỉ gửi 06:30–11:30, T2–T7)
+        late = notify_mail.late_cron('06:30', '11:30', {0, 1, 2, 3, 4, 5})
+        if late: print(late); return 0
     if V2_ON and BOT:
         return main_v2()
     day = vn_now().strftime('%d/%m/%Y')
