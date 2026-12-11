@@ -571,6 +571,22 @@ function grepPic(raw, pic) {
   return `  grep "${pic}": ${rows.length} mục · theo tháng bắt đầu: ${Object.keys(months).sort().map((m) => m + '=' + months[m]).join(' ')}\n` +
     rows.slice(0, 60).map((r) => `    ${r[0]} · ${r[1]} → ${r[2]}${r[3] ? ' (' + r[3] + ')' : ''} · ${r[4]} · ${r[5]}`).join('\n');
 }
+/* ping weekly …&rows=<PIC>[,từ yyyy-mm-dd] (chỉ ở công cụ): mọi dòng việc của PIC (key + sub) có ngày ≥ mốc, kèm Key task cha — gọn 1 dòng / việc */
+function rowsPic(raw, arg) {
+  const [pic, since = ''] = arg.split(','); let d;
+  try { d = JSON.parse(raw.replace(/^[^{[]*/, '').replace(/[);\s]*$/, '')); } catch (e) { return '  rows: không đọc được JSON'; }
+  const lo = (x) => String(x || '').trim().toLowerCase(), me = lo(pic), out = [];
+  const dt = (s) => [s.start, s.planned, s.revised, s.actual].map((x) => String(x || '').slice(0, 10)).filter(Boolean).sort().pop() || '';
+  const one = (s) => `${s.no} | ${String(s.name || s.subTask || s.keyTask || '').replace(/\s+/g, ' ').slice(0, 90)} | ${s.pic || ''} | ${s.start || ''}→${s.planned || ''}${s.revised ? ' (' + s.revised + ')' : ''} | ${s.status || ''} ${s.progress ?? ''} | R: ${String(s.result || '').replace(/\s+/g, ' ').slice(0, 110)}`;
+  (d.keyTasks || []).forEach((k) => {
+    const subs = (k.subs || []).filter((s) => lo(s.pic) === me && (!since || dt(s) >= since || !/complet|cancel/i.test(s.status || '')));
+    const kMine = lo(k.pic) === me && (!since || dt(k) >= since || !/complet|cancel/i.test(k.status || ''));
+    if (!subs.length && !kMine) return;
+    out.push(`K ${k.no} | ${k.type || ''} | ${String(k.keyTask || '').slice(0, 100)} | ${k.pic || ''} | ${k.start || ''}→${k.planned || ''}${k.revised ? ' (' + k.revised + ')' : ''} | ${k.status || ''} | subs=${(k.subs || []).length}`);
+    subs.forEach((s) => out.push('   S ' + one(s)));
+  });
+  return `  rows "${pic}" từ ${since || 'đầu'}: ${out.length} dòng\n` + out.join('\n').slice(0, 60000);
+}
 async function cmdPing(arg) {
   /* nhiều lệnh cách nhau bằng " ; " ⇒ gọi lần lượt (đo thời gian / dung lượng từng lệnh) */
   const parts = String(arg || '').split(/\s+;\s+/).filter(Boolean);
@@ -585,6 +601,8 @@ async function cmdPing(arg) {
   let grep = '';
   q = q.replace(/[?&]grep=([^&]*)/, (m, v) => { grep = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   /* "&has=<chữ>" (chỉ ở công cụ) ⇒ giữ lại các phần tử mảng (đối tượng) có chứa chữ đó, in JSON gọn (≤ 60000 ký tự) */
+  let rows = '';
+  q = q.replace(/[?&]rows=([^&]*)/, (m, v) => { rows = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   let has = '';
   q = q.replace(/[?&]has=([^&]*)/, (m, v) => { has = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   for (const k of pickKeys(cfg, arg)) {
@@ -603,6 +621,7 @@ async function cmdPing(arg) {
         say(`- ${b.name}${q ? ' ' + q.slice(0, 60) : ''}: ${hops.join(' → ')} · ${r.headers.get('content-type') || ''} · ${ms} ms · ${Math.round(raw.length / 1024)} KB · «${t.slice(0, /[?&]full=2/.test(q) ? 60000 : /[?&]full=1/.test(q) ? 6000 : 300)}»`);
         if (grep) say(grepPic(raw, grep));
         if (has) say(hasFilter(raw, has));
+        if (rows) say(rowsPic(raw, rows));
         break;
       }
     } catch (e) { say(`- ${b.name}: ${hops.join(' → ')} ✗ ${e.message}`); }
