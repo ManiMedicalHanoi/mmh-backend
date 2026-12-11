@@ -601,6 +601,9 @@ async function cmdPing(arg) {
   let grep = '';
   q = q.replace(/[?&]grep=([^&]*)/, (m, v) => { grep = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   /* "&has=<chữ>" (chỉ ở công cụ) ⇒ giữ lại các phần tử mảng (đối tượng) có chứa chữ đó, in JSON gọn (≤ 60000 ký tự) */
+  /* "&post=1" (chỉ ở công cụ) ⇒ gửi mọi tham số trong THÂN lệnh POST (form) — vd. "sid=" trên URL bị Google chặn (400 "unable to open the file") */
+  let post = false;
+  q = q.replace(/[?&]post=1(?=&|$)/, (m) => { post = true; return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   let rows = '';
   q = q.replace(/[?&]rows=([^&]*)/, (m, v) => { rows = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   let has = '';
@@ -608,11 +611,14 @@ async function cmdPing(arg) {
   for (const k of pickKeys(cfg, arg)) {
     const b = cfg[k];
     if (!b.url) { say(`- ${b.name}: không có web app (chỉ menu trong Sheet).`); continue; }
-    let u = b.url + (q || b.smokeQuery || '?action=ping');
+    let u = b.url + (post ? '' : (q || b.smokeQuery || '?action=ping'));
+    let body = post ? q.replace(/^\?/, '') : null;
     const hops = [], t0 = Date.now();
     try {
       for (let i = 0; i < 5; i++) {
-        const r = await fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(60000) });
+        const r = await fetch(u, body != null ? { method: 'POST', body, headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual', signal: AbortSignal.timeout(60000) }
+          : { redirect: 'manual', signal: AbortSignal.timeout(60000) });
+        body = null;   /* Apps Script trả 302 ⇒ lượt sau GET trang kết quả */
         const loc = r.headers.get('location');
         hops.push(`${r.status} ${new URL(u).host}${new URL(u).pathname.replace(/\/s\/[^/]+/, '/s/…').slice(0, 40)}`);
         if (loc && r.status >= 300 && r.status < 400) { u = new URL(loc, u).href; continue; }
