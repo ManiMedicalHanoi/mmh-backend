@@ -71,8 +71,13 @@ label{display:block;font-size:12.5px;color:var(--sub);margin:10px 0 4px}
 .toast.on{opacity:1}
 #gate{max-width:380px;margin:12vh auto;padding:0 16px}#gate .card{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh)}
 #gate h1{margin:0 0 6px;font-size:20px}#gate p{margin:0 0 8px;color:var(--sub);font-size:14px}.ge{color:var(--bad);font-size:13.5px;margin-top:8px}
+/* nút cài app (ẩn khi đã mở như ứng dụng) */
+.inst{border:0;background:var(--acc);color:light-dark(#fff,#1f1b10);border-radius:10px;padding:7px 12px;font-weight:600;font-size:13.5px;display:inline-flex;gap:6px;align-items:center;flex:none;white-space:nowrap}
+.inst[hidden]{display:none}
+@media (display-mode:standalone),(display-mode:window-controls-overlay){.inst{display:none!important}}
+.steps{margin:8px 0 0;padding-left:20px;font-size:14px}.steps li{margin:4px 0}
 mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;border-radius:3px}
-@media (max-width:560px){.ttl small{display:none}.it{grid-template-columns:28px 1fr auto}.ac{min-width:136px}}
+@media (max-width:560px){.ttl small{display:none}.inst span{display:none}.inst{padding:8px}.it{grid-template-columns:28px 1fr auto}.ac{min-width:136px}}
 </style>
 </head>
 <body>
@@ -83,6 +88,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
    <div class="ttl">Sổ việc Claude<small id="today"></small></div>
    <div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Tìm việc cũ theo từ khoá…" aria-label="Tìm việc theo từ khoá"></div>
+   <button class="inst" id="inst" hidden title="Cài Sổ việc thành ứng dụng trên máy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span>Cài app</span></button>
    <button class="ib" id="rf" title="Tải lại" aria-label="Tải lại"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
   </div>
   <div class="accts" id="accts"></div>
@@ -101,6 +107,10 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
  <label for="f-n">Ghi chú</label><input class="in" id="f-n" maxlength="300">
  <div class="acts"><button class="btn p" value="ok">Lưu</button><button class="btn" value="cancel" formnovalidate>Huỷ</button></div>
 </form></dialog>
+<dialog id="idlg"><b>Cài Sổ việc Claude thành ứng dụng</b>
+ <p style="margin:6px 0 0;font-size:13.5px;color:var(--sub)">Cài xong, Sổ việc mở như một app riêng (có biểu tượng, không có thanh địa chỉ web).</p>
+ <ol class="steps" id="isteps"></ol>
+ <div class="acts"><button class="btn p" onclick="this.closest('dialog').close()">Đã hiểu</button></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
 const TH='https://script.google.com/macros/s/AKfycbwsX4cQEoH4LNlmcNfe8qWIM9K6EiDEXy7PjhP9bHY2citL6xHn5L1unsAlQJHyL9EP/exec';
@@ -123,7 +133,7 @@ function gate(msg){$('#app').hidden=true;$('#add').hidden=true;const g=$('#gate'
  if(lg.step==='email')h+=`<label for="lg-e">Email công ty</label><input class="in" id="lg-e" type="email" autocomplete="username" value="${esc(em)}" required><div class="acts"><button class="btn p">Tiếp tục</button></div>`;
  else if(lg.step==='pw')h+=`<input type="hidden" autocomplete="username" value="${esc(lg.email)}"><label for="lg-p">Mật khẩu của ${esc(lg.email)}</label><input class="in" id="lg-p" type="password" autocomplete="current-password" required><div class="acts"><button class="btn p">Đăng nhập</button><button class="btn" type="button" id="lg-c2">Nhận mã qua email</button></div>`;
  else h+=`<label for="lg-c">Mã 6 số đã gửi tới ${esc(lg.email)}</label><input class="in" id="lg-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><div class="acts"><button class="btn p">Xác nhận</button></div>`;
- h+=(lg.err?`<div class="ge">${esc(lg.err)}</div>`:'')+'</form>';g.innerHTML=h;
+ h+=(lg.err?`<div class="ge">${esc(lg.err)}</div>`:'')+(standalone()?'':'<div class="acts" style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px"><button type="button" class="inst">⬇ Cài app lên máy này</button></div>')+'</form>';g.innerHTML=h;
  $('#gform').onsubmit=e=>{e.preventDefault();lgGo()};if($('#lg-c2'))$('#lg-c2').onclick=lgSend;const f=g.querySelector('input:not([type=hidden])');if(f)f.focus()}
 function saveTk(d){ls('mmh_tk',{tk:d.token,exp:d.exp,user:d.user,at:Date.now()});ls('mmh_last_email_raw',lg.email)}
 function lgDone(){$('#gate').hidden=true;$('#gate').innerHTML='';load(true)}
@@ -236,6 +246,22 @@ $('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue!=='ok')return;
 setInterval(()=>{if(document.visibilityState==='visible'&&auth())load()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&auth())load()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ── Cài app: Chrome / Edge / Android ⇒ hộp cài của trình duyệt; iPhone / iPad / trình duyệt khác ⇒ hướng dẫn từng bước ── */
+let BIP=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const instBtns=()=>document.querySelectorAll('.inst');
+function instShow(){instBtns().forEach(b=>b.hidden=standalone())}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;instShow()});
+addEventListener('appinstalled',()=>{BIP=null;instBtns().forEach(b=>b.hidden=true);toast('Đã cài Sổ việc Claude.')});
+function install(){
+ if(BIP){BIP.prompt();BIP.userChoice.then(r=>{if(r&&r.outcome==='accepted')instBtns().forEach(b=>b.hidden=true);BIP=null});return}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),edge=/Edg\//.test(ua);
+ const st=ios?['Mở trang này bằng <b>Safari</b>.','Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên).','Chọn <b>Thêm vào MH chính</b> ▸ <b>Thêm</b>.']
+  :and?['Bấm menu <b>⋮</b> góc trên bên phải của Chrome.','Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>) ▸ <b>Cài đặt</b>.']
+  :edge?['Bấm menu <b>…</b> góc trên bên phải của Edge.','Chọn <b>Ứng dụng</b> ▸ <b>Cài đặt trang web này dưới dạng ứng dụng</b>.']
+  :['Dùng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính.','Bấm biểu tượng <b>cài đặt</b> (màn hình có mũi tên) ở cuối thanh địa chỉ, hoặc menu <b>⋮</b> ▸ <b>Truyền, lưu và chia sẻ</b> ▸ <b>Cài đặt trang dưới dạng ứng dụng</b>.','Mở app từ màn hình Start / Dock, có thể kéo cửa sổ nhỏ đặt cạnh màn hình như tờ ghi chú.'];
+ $('#isteps').innerHTML=st.map(x=>'<li>'+x+'</li>').join('');$('#idlg').showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('.inst'))install()});
+instShow();
 load(true);
 </script>
 </body>
