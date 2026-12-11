@@ -69,5 +69,10 @@ if (KEY) {
     save(nm, out);
   }
 }
+// Thầu cho báo cáo (11/12/2026): số liệu Thông tin thầu MANI (botMeet, chỉ đọc) theo kỳ meet = yyyy-mm-dd..yyyy-mm-dd
+if (KEY && arg('meet', '')) {
+  const [mf, mt] = arg('meet', '').split('..');
+  for (const line of ['surg', 'dent']) save(line + '_meet', await post({ action: 'botMeet', from: mf, to: mt || mf, line, fresh: 1 }));
+}
 fs.writeFileSync('work/log.txt', log.join('\n'));
 console.log(log.join('\n'));
