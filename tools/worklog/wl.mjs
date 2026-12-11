@@ -184,7 +184,14 @@ function convo(tp) {
 /* ── hook ── */
 function hook() {
   let inp = {}; try { inp = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch (e) {}
-  const ev = inp.hook_event_name || 'Stop', I = ids(inp.session_id), st = load(I.key);
+  const ev = inp.hook_event_name || 'Stop', I = ids(inp.session_id);
+  /* PostToolUse = nhịp tim trong lượt dài: ≤ 1 lần / 5 phút, còn lại thoát ngay (0 token) */
+  if (ev === 'PostToolUse') {
+    const hb = path.join(DIR, 'hb_' + I.key);
+    try { if (Date.now() - fs.statSync(hb).mtimeMs < 5 * 60e3) return; } catch (e) {}
+    try { fs.writeFileSync(hb, ''); } catch (e) {}
+  }
+  const st = load(I.key);
   fs.writeFileSync(path.join(DIR, 'current.json'), JSON.stringify({ key: I.key }));
   const si = sessInfo(I.local);
   Object.assign(st, { key: I.key, url: I.url, resume: I.resume, acct: account(), ui: uiOf(si.entrypoint), name: si.name || st.name || '', cwd: inp.cwd || process.cwd() });
@@ -195,6 +202,7 @@ function hook() {
     if (!st.first && inp.prompt) st.first = String(inp.prompt).replace(/\s+/g, ' ').slice(0, 160);
   } else if (ev === 'Stop' || ev === 'SessionEnd') { st.live = 'idle'; st.lastStop = nowIso(); }
   else if (ev === 'SessionStart') st.live = st.live || 'idle';
+  else if (ev === 'PostToolUse') { st.live = 'run'; st.beat = nowIso(); }
   st.repos = repos(st.cwd);
   const cv = convo(inp.transcript_path); if (cv) { st.asks = cv.asks; st.reply = cv.reply; st.nAsk = cv.nAsk; if (!st.first && cv.asks.length) st.first = cv.asks[0].t.slice(0, 160); }
   st.ev = ev; save(st); kick(I.key);
