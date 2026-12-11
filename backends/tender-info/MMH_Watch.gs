@@ -96,6 +96,7 @@ function wtDo_(a, p) {
     if (a === 'botNameSync') return wnSync_(p);   // lượt đối chiếu tên (MMH_WatchNames.gs)
     if (a === 'botDigest') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtzAction_(p); }   // MMH_WatchDigest.gs
     if (a === 'botWeek') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtwWeek_(p); }   // MMH_WatchWeekly.gs (30/11/2026): tổng hợp tuần gói có thể có SP MANI
+    if (a === 'botKqtt') return kqAction_(p);   // MMH_WatchKqtt.gs (11/12/2026) — KQTT theo từ khoá (tiện ích + khoá bot)
     if (a === 'botNpp') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return nppmAction_(p); }   // MMH_WatchNpp.gs (28/11/2026) — báo cáo gói NPP tham dự
     if (a === 'botRoute') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtrAction_(p); }   // MMH_WatchRoute.gs
     if (a === 'botExtDiag') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtxDiag_(p); }   // MMH_WatchExt.gs (chỉ đọc)
@@ -663,7 +664,7 @@ function wtNotifyNew_(news) {
 function wtTick() {
   try { wtEnsureTrig_(); } catch (e) {}
   try { wtpTry_(5000); } catch (e) { Logger.log('wtpTry_: ' + e.message); }   // MMH_WatchPend.gs: thao tác Theo dõi / chọn tên đang chờ khoá   // tự cài trigger gộp 15 phút (wtmTick) dù chưa ai mở app
-  try { const data = wtLoad_(wtBook_()); try { wtdInvBuild_(data); } catch (e) { Logger.log('wtdInvBuild_: ' + e.message); } try { wtdPkgBuild_(data); } catch (e) { Logger.log('wtdPkgBuild_: ' + e.message); } try { wtdRecentBuild_(data); } catch (e) { Logger.log('wtdRecentBuild_: ' + e.message); } try { wtdAllBuild_(data); } catch (e) { Logger.log('wtdAllBuild_: ' + e.message); } wtScan_({ data: data }); try { wtbAuto_(data); } catch (e) { Logger.log('wtbAuto_: ' + e.message); } try { wtzTick_(); } catch (e) { Logger.log('wtzTick_: ' + e.message); } try { wtrTick_(); } catch (e) { Logger.log('wtrTick_: ' + e.message); } } catch (e) { Logger.log('wtTick: ' + e.message); PropertiesService.getScriptProperties().setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); }
+  try { const data = wtLoad_(wtBook_()); try { wtdInvBuild_(data); } catch (e) { Logger.log('wtdInvBuild_: ' + e.message); } try { wtdPkgBuild_(data); } catch (e) { Logger.log('wtdPkgBuild_: ' + e.message); } try { wtdRecentBuild_(data); } catch (e) { Logger.log('wtdRecentBuild_: ' + e.message); } try { wtdAllBuild_(data); } catch (e) { Logger.log('wtdAllBuild_: ' + e.message); } wtScan_({ data: data }); try { wtbAuto_(data); } catch (e) { Logger.log('wtbAuto_: ' + e.message); } try { wtzTick_(); } catch (e) { Logger.log('wtzTick_: ' + e.message); } try { wtrTick_(); } catch (e) { Logger.log('wtrTick_: ' + e.message); } try { kqTick_(); } catch (e) { Logger.log('kqTick_: ' + e.message); } } catch (e) { Logger.log('wtTick: ' + e.message); PropertiesService.getScriptProperties().setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); }
 }
 function wtEnsureTrig_() {
   const P = PropertiesService.getScriptProperties();

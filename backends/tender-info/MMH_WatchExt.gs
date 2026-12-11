@@ -8,7 +8,7 @@
    Lệnh được dùng bằng phiên email: WTX.ACTIONS (không có botRequeue / botMerge / botNames…). Tên trong nhật ký: "Tiện ích · <PIC>".
    Trạng thái từng máy: Script Property WT_EXT = { "<tên>": {at, agent, v, job} } ⇒ wBoot.ext.
    ════════════════════════════════════════════════════════════════════ */
-const WTX = { ACTIONS: ['botHello', 'botNext', 'botFile', 'botDone', 'botAgentList', 'botAgentPut'], KEEP_MIN: 60 * 24 * 14 };
+const WTX = { ACTIONS: ['botHello', 'botNext', 'botFile', 'botDone', 'botAgentList', 'botAgentPut', 'botKqtt'], KEEP_MIN: 60 * 24 * 14 };
 
 function wtxName_(me, p) {
   const dev = wtS_(p.dev).replace(/[^\w .\-À-ỹ]/g, '').slice(0, 24);
