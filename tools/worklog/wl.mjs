@@ -40,7 +40,7 @@ function ids(hookSid) {
   return { key: ('loc_' + local).replace(/[^\w-]/g, ''), local, url: '', resume: local ? 'claude --resume ' + local : '' };
 }
 const stFile = key => path.join(DIR, key + '.json');
-const curKey = () => { const k = rd(path.join(DIR, 'current.json'), {}); return k.key || ids('').key; };
+const curKey = () => { if (process.env.CLAUDE_CODE_REMOTE_SESSION_ID) return ids('').key; const k = rd(path.join(DIR, 'current.json'), {}); return k.key || ids('').key; };
 
 /* ── tài khoản · giao diện · tên đoạn chat (Claude Code tự đặt) ── */
 function account() {
@@ -72,6 +72,8 @@ function repoState(dir) {
   const stat = statusFiles(top), dirty = stat.length;
   let unpushed = Number(git(top, 'rev-list', '--count', '@{u}..HEAD'));
   if (!Number.isFinite(unpushed)) unpushed = Number(git(top, 'rev-list', '--count', 'HEAD', '--not', '--remotes')) || 0;
+  /* commit đã gộp nén (squash) vào nhánh theo dõi ⇒ nội dung giống hệt ⇒ không tính là chưa đẩy */
+  if (unpushed > 0 && git(top, 'rev-parse', '--verify', '-q', '@{u}') && !git(top, 'diff', '--name-only', '@{u}', 'HEAD')) unpushed = 0;
   const last = (git(top, 'log', '-1', '--format=%h%x09%cI%x09%s') || '').split('\t');
   const base = git(top, 'merge-base', 'HEAD', 'origin/main') || git(top, 'merge-base', 'HEAD', 'origin/HEAD');
   let files = [];
@@ -204,6 +206,16 @@ function hook() {
 /* ── lệnh của Claude ── */
 function cli(cmd, args) {
   const key = curKey(), st = load(key);
+  /* phiên mở trước khi có hook (hoặc hook không chạy) ⇒ lệnh của Claude tự điền tài khoản · giao diện · link · code */
+  if (cmd !== 'show') {
+    const I = ids('');
+    if (!st.url && I.key === key) { st.url = I.url; st.resume = I.resume; }
+    if (!st.acct || st.acct === 'chưa rõ') st.acct = account();
+    if (!st.ui) st.ui = uiOf(sessInfo(I.local).entrypoint);
+    if (!st.name) st.name = sessInfo(I.local).name || '';
+    st.key = key; st.started = st.started || nowIso();
+    try { st.repos = repos(st.cwd || process.cwd()); } catch (e) {}
+  }
   if (cmd === 'show') { console.log(JSON.stringify(st, null, 1)); return; }
   if (cmd === 'title') st.title = args.join(' ').slice(0, 120);
   else if (cmd === 'plan') st.plan = args.filter(Boolean).slice(0, 20).map(t => ({ t: t.slice(0, 160), d: 0 }));
