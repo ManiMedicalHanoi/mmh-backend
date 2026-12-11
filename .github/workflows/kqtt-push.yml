@@ -1,0 +1,26 @@
+name: KQTT Hub — gửi dữ liệu Tender Result 2.0
+# 11/12/2026: research/kqtt/data.json (dựng bằng tools/kqtt/build1.mjs + build2.mjs) ⇒ tools/kqtt/push.mjs ⇒ Training Hub hsPut kind=kq
+# ⇒ app Tender-Result ▸ kqtt/ đọc hsData kind=kq sau khi đăng nhập email công ty. Kho công khai Tender-Result KHÔNG chứa dữ liệu.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run = gửi Training Hub · dry = chỉ in kích thước', default: 'run' }
+  push:
+    branches: [main]
+    paths: ['research/kqtt/data.json']
+concurrency: { group: kqtt-push, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Chờ Deploy backend (lần gộp cùng lúc)
+        if: ${{ github.event_name == 'push' }}
+        run: sleep 240
+      - name: Gửi gói dữ liệu ⇒ Training Hub
+        run: node tools/kqtt/push.mjs research/kqtt/data.json
+        env: { KQTT_DRY: "${{ github.event.inputs.mode == 'dry' && '1' || '' }}" }

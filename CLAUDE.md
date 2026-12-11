@@ -1461,3 +1461,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   doanh số MMH USD trong FY = Σ SL / tháng × giá (theo mã: `faPriceOf_` VND ÷ 26.000 — chỉ crm-surgical có; không thì giá bán TB MMH → NPP theo nhóm `NAE.GROUPS`, file 5Y Sales Plan 11/2026) × số tháng tới hết tháng 8 (thầu ≤ hiệu lực).
   `naCheck_` (trước khi gửi xác nhận) thêm `naEffMiss_`: bối cảnh ngắn · hoạt động chính · key stakeholder (CBC) · yếu tố thành công then chốt · SL; thầu cần ngày trúng thầu + hiệu lực (tắt: Script Property `NA_EFF_OFF = 1`).
   Email Mở mới (vi / en) có các dòng này (`naEffRows_`). App: `naEffMeta` (nhóm SP + giá, phiên đăng nhập) · `naEffQuote` (giá theo mã). Bảng giá chỉ ở máy chủ.
+- **11/12/2026 — KQTT Hub · Tender Result 2.0 (bản thử, CHƯA chạy tự động; `docs/kqtt-hub.md`)**: `tools/kqtt/` (taxonomy 13 nhóm MMH + 18 nhóm liên quan nhãn / nha khoa, build1 / build2, push ⇒ Training Hub `hsPut kind=kq`;
+  RH_Hosp.gs v1.2 nhận `kind=kq`). App ở Tender-Result ▸ `kqtt/` (Sản phẩm · Nhà thầu · Gói thầu · Mới nhất; đăng nhập mã email 1 lần, phiên `mmh_tk` chung; cài app; nút qua lại Tender Map). Kho công khai không chứa dữ liệu.
+  Luật nhận diện: không dùng `\bmat\b` / `\bnha\b` đứng riêng (mắt / mặt / mật, nhà bỏ dấu trùng nhau); dòng giá > 10 lần giá giữa không tính giá trị.
