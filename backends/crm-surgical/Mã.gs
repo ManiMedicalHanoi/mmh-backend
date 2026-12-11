@@ -476,7 +476,7 @@ function handle(e, method){
     }
     /* ⭐ 29/11/2026 — MMH_TenderAuto.gs: Theo dõi thầu tự cập nhật tiến độ từ Thông tin thầu MANI (khoá file, Training Hub gọi mỗi giờ) */
     if (String(action) === 'tauRun' && typeof tauRun_ === 'function') return reply(tauRun_(p), callback);
-    if (String(action) === 'vbData' && typeof vbData_ === 'function') return reply(vbData_(p), callback);   /* 11/12/2026 — MMH_VisitBot.gs: dữ liệu chỉ đọc cho bot tổng hợp đi địa bàn (khoá file) */
+    if (/^vb(Data|List|Save)$/.test(String(action)) && typeof vbRoute_ === 'function') return reply(vbRoute_(String(action), p), callback);   /* 11/12/2026 — MMH_VisitBot.gs: dữ liệu chỉ đọc cho bot tổng hợp đi địa bàn (khoá file) */
     /* ⭐ 04/11/2026 — MMH_TenderFU.gs: theo dõi gói thầu dao / chỉ khâu (web Tender Map) — sheet ẩn FOLLOW UP TENDER, ghi nối tiếp */
     if (/^fu[A-Z]/.test(String(action)) && typeof fuRoute_ === 'function'){
       out = fuRoute_(String(action), p);
@@ -497,6 +497,7 @@ function handle(e, method){
       if (_st){ if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, _st); return reply(_st, callback); }
     }
     /* ⭐ 10/10/2026 — MMH_TripFlow.gs: Giám đốc duyệt công tác từ web (tfPending / tfDecide) · nhật ký đề xuất (tfLog) */
+    if (String(action) === 'tkfData' && typeof cmData_ === 'function') return reply(cmData_(p), callback);   /* 11/12/2026 — MMH_CrmMiss.gs: việc CRM quá hạn cho email 7:00 + trừ KBI (khoá file) */
     if (/^tf[A-Z]/.test(String(action)) && typeof tfRoute_ === 'function'){
       out = tfRoute_(String(action), user, p) || { ok:false, error:'Unknown action: ' + action };
       if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, out);

@@ -10,7 +10,7 @@ const U = k => BB[k].url || ('https://script.google.com/macros/s/' + BB[k].deplo
 const SK = k => String(BB[k].sheetId || '').slice(-8);
 const RUN = fs.existsSync('research/visit/run.txt') ? fs.readFileSync('research/visit/run.txt', 'utf8') : '';
 const arg = (k, d) => { const m = RUN.match(new RegExp('^' + k + '\\s*=\\s*(.+)$', 'm')); return m ? m[1].trim() : d; };
-const FROM = arg('from', '2026-09-01'), TO = arg('to', new Date().toISOString().slice(0, 10));
+const FROM = process.env.VB_FROM || arg('from', '2026-09-01'), TO = process.env.VB_TO || arg('to', new Date().toISOString().slice(0, 10));   // bot.py truyền VB_FROM / VB_TO
 fs.mkdirSync('work', { recursive: true });
 const log = [];
 const get = async (k, q, tries = 3) => {
