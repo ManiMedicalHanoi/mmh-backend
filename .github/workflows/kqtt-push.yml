@@ -4,7 +4,7 @@ name: KQTT Hub — gửi dữ liệu Tender Result 2.0
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: 'run = gửi Training Hub · dry = chỉ in kích thước', default: 'run' }
+      mode: { description: 'run = gửi Training Hub · dry = chỉ in kích thước · durq = gửi + xếp tải ngay các gói chưa rõ thời hạn hợp đồng', default: 'run' }
   push:
     branches: [main]
     paths: ['research/kqtt/data.json', 'tools/kqtt/build3.mjs', 'tools/kqtt/thumbs.json']
@@ -25,7 +25,7 @@ jobs:
         run: sleep 240
       - name: Dựng gói v3 (4 màn hình) + số Sales cập nhật trên Tender Map
         run: node tools/kqtt/build3.mjs research/kqtt/data.json /tmp/kq3.json
-        env: { KQTT_LIVE: '1' }
+        env: { KQTT_LIVE: '1', WT_BOT_KEY: '${{ secrets.WT_BOT_KEY }}', KQTT_DURQ: "${{ github.event.inputs.mode == 'durq' && '1' || '' }}" }
       - name: Gửi gói dữ liệu ⇒ Training Hub
         run: node tools/kqtt/push.mjs /tmp/kq3.json
         env: { KQTT_DRY: "${{ github.event.inputs.mode == 'dry' && '1' || '' }}" }
