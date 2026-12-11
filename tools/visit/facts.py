@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Dựng bộ dữ kiện (facts) đi địa bàn cho bản tổng hợp AI tuần / tháng — 11/12/2026.
+Đầu vào: thư mục work/ do tools/visit/export.mjs xuất (visitFeed, customerIndex, present, order, cbc, mk_fac, mk_ids, surg_fu).
+Đầu ra: JSON gọn theo từng PIC (Claude đọc rồi viết nhận định). Không gọi mạng.
+  python3 -I facts.py <work> <team dent|surg> <PIC,PIC…> <from yyyy-mm-dd> <to yyyy-mm-dd> [out.json]
+"""
+import json, sys, re, unicodedata, collections as C
+from datetime import datetime, timedelta
+
+def nk(s):
+    s = unicodedata.normalize('NFD', str(s or '').lower()).replace('đ', 'd')
+    s = ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn')
+    s = re.sub(r'\b(benh vien|bv|bvdk|trung tam y te|ttyt|cong ty|tnhh|co phan|phong kham|nha khoa)\b', ' ', s)
+    return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+
+VISIT = {'Visiting', 'Co-visiting with distributor', 'Event/Co-visiting with distributor'}
+GAP_MIN = 20            # 2 lượt liên tiếp (khác khách, cùng ngày) cách < 20 phút ⇒ "thời gian gặp quá ngắn"
+PRIV_RE = re.compile(r'\b(quoc te|tu nhan|cong ty|cp|phong kham|tam anh|vinmec|hoan my|sg|sai gon|ha noi eye|dnd|ishii|gia dinh|hong ngoc|thu cuc|medlatec|an sinh|matsuda|cao thang|bac viet|viet han|dong a|jci|visi|trieu an|a chau|gia an|tam tri|nhat tan|bach ma|phuong dong|hong duc|van hanh|xuyen a|columbia|fv|city)\b')
+PUB_RE = re.compile(r'\b(quan \d+|quan [a-z]|khu vuc|tinh|thanh pho|trung uong|quan y|quan dan y|cong an|dai hoc y duoc|nguyen tri phuong|nguyen trai|bv c|da nang|cho ray|thong nhat|nhan dan|ttyt|chinh hinh va phuc hoi)\b')
+
+def load(w, f):
+    try: return json.load(open(f'{w}/{f}.json'))
+    except Exception: return {}
+
+def tmin(r):
+    s = r.get('shotAt') or r.get('upAt') or ''
+    m = re.match(r'(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})', s)
+    return (m.group(1), int(m.group(2)) * 60 + int(m.group(3)), s) if m else None
+
+def result_parts(txt):
+    t = str(txt or ''); out = {'met': '', 'act': '', 'sit': '', 'fb': '', 'next': ''}
+    m = re.search(r'Người gặp:\s*(.*)', t); out['met'] = (m.group(1).strip() if m else '')[:80]
+    for k, rx in [('act', r'1\.\s*Actions Taken:(.*?)(?=\n2\.|$)'), ('sit', r'2\.\s*Current Situation:(.*?)(?=\n3\.|$)'),
+                  ('fb', r'3\.\s*Customer Feedback:(.*?)(?=\n4\.|$)'), ('next', r'4\.\s*Opportunities / Next Steps:(.*)')]:
+        m = re.search(rx, t, re.S); out[k] = re.sub(r'\s+', ' ', m.group(1)).strip()[:400] if m else ''
+    if not any(out[k] for k in ('act', 'sit', 'fb', 'next')): out['free'] = re.sub(r'\s+', ' ', t).strip()[:500]
+    return out
+
+def build(w, team, pics, d0, d1):
+    vis = load(w, team + '_visit').get('rows', [])
+    cust = {c['code']: c for c in load(w, team + '_cust').get('rows', [])}
+    byname = {}
+    for c in cust.values(): byname.setdefault(nk(c['name']), c)
+    mk = load(w, 'mk_fac'); H = mk.get('head') or []; ix = {h: i for i, h in enumerate(H)}
+    spec = 'Nha khoa' if team == 'dent' else None
+    mkrows = []
+    for r in mk.get('rows', []):
+        sp = r[ix['Chuyên khoa']]
+        if (spec and sp != spec) or (not spec and sp == 'Nha khoa'): continue
+        mkrows.append(r)
+    ids = load(w, 'mk_ids'); IH = ids.get('head') or []
+    crm2mk = {}
+    if IH:
+        for r in ids['rows']:
+            if r[IH.index('Mã khách CRM Surgical')]: crm2mk[r[IH.index('Mã khách CRM Surgical')]] = r[IH.index('Mã bệnh viện (muasamcong)')]
+    mk_by_id = C.defaultdict(list); mk_by_nk = C.defaultdict(list)
+    for r in mkrows:
+        (mk_by_id[r[ix['Mã bệnh viện']]].append(r) if r[ix['Mã bệnh viện']] else None); mk_by_nk[nk(r[ix['Bệnh viện']])].append(r)
+    def mk_of(name, code):
+        cid = crm2mk.get(code, '')
+        rs = (mk_by_id.get(cid, []) if cid else []) or (mk_by_nk.get(nk(name), []) if nk(name) else [])
+        if not rs:
+            a = set(nk(name).split())
+            best, bs = None, 0
+            for k, v in mk_by_nk.items():
+                b = set(k.split())
+                if len(a) < 2 or len(b) < 2: continue
+                j = len(a & b) / len(a | b)
+                if j > bs: best, bs = v, j
+            if bs >= 0.75: rs = best
+        return [{'grp': r[ix['Nhóm sản phẩm']], 'prio': r[ix['Mức độ ưu tiên']], 'why': r[ix['Lý do ưu tiên']], 'seg': r[ix['Nhóm khách hàng']],
+                 'need': r[ix['Nhu cầu ước tính / năm (cái · sợi)']], 'until': r[ix['Hiệu lực đến (sớm nhất)']], 'brand': str(r[ix['Hãng đang giữ (gói gần nhất)']])[:60],
+                 'sales': r[ix['Sales đã cập nhật (bước · ngày · người)']], 'new': str(r[ix['Kế hoạch LCNT / TBMT mới (chưa rõ danh mục)']])[:160],
+                 'owner': r[ix['Loại chủ đầu tư']]} for r in rs]
+    out = {'team': team, 'from': d0, 'to': d1, 'people': {}}
+    for pic in pics:
+        rows = [r for r in vis if r['pic'] == pic and d0 <= (r.get('start') or '') <= d1]
+        allp = [r for r in vis if r['pic'] == pic]
+        P = {'tasks': len(rows), 'byAction': C.Counter(r['typeAction'] for r in rows), 'byStatus': C.Counter(r['status'] for r in rows)}
+        v = [r for r in rows if r['typeAction'] in VISIT]
+        done = [r for r in v if r['status'] == 'Completed']
+        P['visits'] = len(v); P['visitsDone'] = len(done)
+        P['visitDays'] = len({r['start'] for r in done})
+        P['accounts'] = len({r['account'] for r in done})
+        P['byProv'] = C.Counter(r.get('accProv') or r.get('province') for r in done).most_common()
+        P['byType'] = C.Counter(r.get('accType') or r.get('type') or '(trống)' for r in done).most_common()
+        P['byProduct'] = C.Counter(r.get('product') or '(trống)' for r in done).most_common()
+        P['byProcess'] = C.Counter(r.get('process') or '(trống)' for r in done).most_common()
+        P['byFeedback'] = C.Counter(r.get('feedback') or '(trống)' for r in done).most_common()
+        P['byNext'] = C.Counter(r.get('nextAction') or '(trống)' for r in done).most_common()
+        P['notDone'] = [{'d': r['start'], 'acc': r['accName'], 'act': r['typeAction'], 'st': r['status']} for r in rows if r['status'] != 'Completed']
+        # khách mới (lần đầu gặp trong dữ liệu xuất) / khách quen
+        first = {}
+        for r in sorted(allp, key=lambda r: r['start']):
+            if r['typeAction'] in VISIT and r['status'] == 'Completed': first.setdefault(r['account'], r['start'])
+        P['newAccounts'] = sorted({r['accName'] for r in done if first.get(r['account']) == r['start'] and r['start'] >= d0})
+        # thời gian giữa các lượt
+        short, days = [], C.defaultdict(list)
+        for r in done:
+            t = tmin(r)
+            if t: days[t[0]].append((t[1], t[2], r))
+        for d, arr in days.items():
+            arr.sort(key=lambda x: x[0])
+            for a, b in zip(arr, arr[1:]):
+                if a[2]['account'] != b[2]['account'] and b[0] - a[0] < GAP_MIN:
+                    short.append({'d': d, 'a': a[2]['accName'], 'ta': a[1][11:], 'b': b[2]['accName'], 'tb': b[1][11:], 'gap': b[0] - a[0],
+                                  'resB': len(str(b[2].get('result') or ''))})
+        P['shortGaps'] = short
+        P['noPhoto'] = sum(1 for r in done if not r.get('photo'))
+        # danh sách lượt (cho AI đọc)
+        L = []
+        for r in sorted(rows, key=lambda r: (r['start'], (tmin(r) or ('', 0))[1])):
+            c = cust.get(r['account'].split('/')[0]) or byname.get(nk(r['accName'])) or {}
+            item = {'d': r['start'], 'at': (r.get('shotAt') or r.get('upAt') or '')[11:], 'acc': r['accName'], 'type': r.get('accType') or r.get('type'),
+                    'prov': r.get('accProv') or r.get('province'), 'act': r['typeAction'], 'st': r['status'], 'prod': r.get('product'),
+                    'proc': r.get('process'), 'fbk': r.get('feedback'), 'next': r.get('nextAction'), 'plan': str(r.get('plan') or '')[:200],
+                    'res': result_parts(r.get('result')), 'stop': r.get('stopReason') or '', 'photo': 1 if r.get('photo') else 0}
+            if team == 'surg':
+                m = mk_of(r['accName'], c.get('code', ''))
+                if m: item['mk'] = m[:5]
+                n0 = re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', r['accName'].lower()).replace('đ', 'd').encode('ascii', 'ignore').decode())
+                pub = (m and not any(x['owner'] in ('Tư nhân',) for x in m)) or PUB_RE.search(n0)
+                priv = not pub or bool(PRIV_RE.search(n0) and not PUB_RE.search(n0) and not m)
+                item['chan'] = 'tư nhân' if priv else 'công lập'
+            else:
+                item['chan'] = 'đại lý / NPP' if (item['type'] in ('Dealer', 'Distributor')) else ('trường / viện' if item['type'] in ('University', 'Hospital') else 'phòng khám')
+                m = mk_of(r['accName'], '')
+                if m: item['mk'] = m
+            L.append(item)
+        P['list'] = L
+        P['byChannel'] = C.Counter(x['chan'] for x in L if x['act'] in VISIT and x['st'] == 'Completed').most_common()
+        # khách ưu tiên thầu trong địa bàn PIC mà KHÔNG được gặp trong kỳ
+        met = {nk(x['acc']) for x in L}
+        miss = []
+        for r in mkrows:
+            if r[ix['PIC phụ trách']] != pic: continue
+            pr = str(r[ix['Mức độ ưu tiên']])
+            if not re.match(r'^[12] ', pr): continue
+            n = nk(r[ix['Bệnh viện']])
+            if n in met or any(len(n) >= 10 and (n in m or m in n) for m in met): continue
+            miss.append({'bv': r[ix['Bệnh viện']], 'prov': r[ix['Tỉnh thành']], 'grp': r[ix['Nhóm sản phẩm']], 'prio': pr, 'why': r[ix['Lý do ưu tiên']],
+                         'need': r[ix['Nhu cầu ước tính / năm (cái · sợi)']], 'sales': r[ix['Sales đã cập nhật (bước · ngày · người)']]})
+        miss.sort(key=lambda x: (x['prio'], -(x['need'] if isinstance(x['need'], (int, float)) else 0)))
+        P['priorityNotMetN'] = len(miss)
+        P['priorityNotMet'] = miss[:12]
+        # thuyết trình, đơn hàng trong kỳ
+        pres = [x for x in load(w, team + '_present').get('rows', []) if x.get('pic') == pic]
+        P['present'] = [{'d': x.get('day'), 'acc': str(x.get('account', '')).split('/')[0], 'target': x.get('target'), 'actual': x.get('actual'),
+                         'review': str(x.get('review') or '')[:600]} for x in pres if d0 <= str(x.get('day') or '')[:10] <= d1]
+        orders = [x for x in load(w, team + '_order').get('rows', []) if x.get('pic') == pic and d0 <= str(x.get('day') or '')[:10] <= d1]
+        P['orders'] = [{'d': x.get('day'), 'no': x.get('orderNo'), 'acc': x.get('name'), 'type': x.get('type'), 'prod': x.get('ptype'), 'detail': str(x.get('detail') or '')[:60],
+                        'qty': x.get('qty'), 'amt': x.get('amount'), 'npp': str(x.get('partner') or '').split('/')[0], 'otype': x.get('otype'), 'st': x.get('appr')} for x in orders]
+        fu = load(w, 'surg_fu') if team == 'surg' else []
+        cols = fu[0]['cols'] if fu and isinstance(fu[0], dict) and 'cols' in fu[0] else None
+        if cols:
+            ri = {c: i for i, c in enumerate(cols)}
+            P['tenderMap'] = [dict(zip(cols, r)) for r in fu[1:] if isinstance(r, list) and (r[ri['người cập nhật']] == pic or r[ri['PIC địa bàn']] == pic)
+                              and d0[5:] <= str(r[ri['lúc']])[:5] <= d1[5:]]
+        for k in list(P):
+            if isinstance(P[k], C.Counter): P[k] = dict(P[k])
+        out['people'][pic] = P
+    return out
+
+if __name__ == '__main__':
+    w, team, pics, d0, d1 = sys.argv[1:6]
+    res = build(w, team, pics.split(','), d0, d1)
+    s = json.dumps(res, ensure_ascii=False, indent=1, default=str)
+    if len(sys.argv) > 6: open(sys.argv[6], 'w').write(s)
+    else: print(s)

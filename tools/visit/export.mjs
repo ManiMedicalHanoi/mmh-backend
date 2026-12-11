@@ -52,7 +52,7 @@ const fu = [];
 for (let off = 0; off < 3000; off += 80) {
   const r = await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'fu', days: '120', off: String(off), n: '80' });
   if (!r.ok) { fu.push({ err: r.error }); break; }
-  const got = r.fu || r.rows || []; if (!fu.length && r.cols) fu.push({ cols: r.cols }); fu.push(...got); if (got.length < 80) break;
+  const got = (r.fu && r.fu.rows) || r.rows || []; if (!fu.length && r.cols) fu.push({ cols: r.cols }); fu.push(...got); if (got.length < 80) break;
 }
 save('surg_fu', fu);
 // Kho Thị trường thầu (Bệnh viện × sản phẩm: nhóm khách hàng, mức ưu tiên, hiệu lực HĐ)
