@@ -7,13 +7,15 @@ const D = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), OUT = process.ar
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'backends.json'), 'utf8')); const BK = B.backends || B;
 const loc = () => { const m = new Map(), a = []; return { a, i: v => { if (!m.has(v)) { m.set(v, a.length); a.push(v); } return m.get(v); } }; };
 const H = loc(), NM = loc(), PV = loc(), RATE = 26000;
-// Giá bán trung bình MMH → NPP (USD / cái) theo nhóm · loại: mmh-library ▸ Bảng giá đại lý ▸ "Giá bán TB MMH - NPP theo nhóm SP (5Y Sales Plan 202611).csv" (cột giá dùng ước tính thầu).
-// Bước sau: Hùng Vĩ · I-Care tính theo từng mã (MMH_Prices.gs) khi gói v3 được dựng từ kho thị trường.
-const priceOf = (g, t) => { t = t || '';
-  if (g === 'MK-DAO') return 3.53; if (g === 'MK-CHI') return /PGA/.test(t) ? 5.02 : 3.58; if (g === 'MK-KEP') return 63.78; if (g === 'NG-MANIPLER') return 2.65;
-  if (g === 'NK-TRAM-TAY') return /H-file/.test(t) ? .30 : /gai/.test(t) ? .24 : .32; if (g === 'NK-TRAM-MAY') return /Gates|Peeso/.test(t) ? .63 : 4.05;
-  if (g === 'NK-TRAM-BIT') return /Lentulo/.test(t) ? .55 : .36; if (g === 'NK-MUI-KHOAN') return /Carbide|Phẫu thuật/.test(t) ? 2.21 : .56; if (g === 'NK-CHI') return 1.21;
-  if (g === 'NK-COMPOSITE') return 9.25; if (g === 'NK-KEO-DAN') return /Acid/.test(t) ? 0 : 15.77; if (g === 'NK-TAY-TRANG') return /Tẩy trắng/.test(t) ? 7.53 : 0; return 0; };
+// Giá bán trung bình MMH → NPP (USD / cái) theo nhóm Mani cấp 2: KHÔNG ghi trong kho này (kho công khai) — lấy lúc chạy từ máy chủ tender-info (botBook op=price, cần WT_BOT_KEY),
+// nhóm thầu · loại ⇒ mã cấp 2 bằng chính wtpL2_ / wtpPrice_ của MMH_WatchPrice.gs. Không lấy được bảng giá ⇒ dòng ghi -1 (chưa có giá), app không tính giá trị.
+// Bước sau: Hùng Vĩ · I-Care tính theo từng mã khi gói v3 được dựng từ kho thị trường.
+import vm from 'node:vm';
+const WP = { console, wtS_: v => v == null ? '' : String(v).trim(), PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) } }; vm.createContext(WP);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'backends/tender-info/MMH_WatchPrice.gs'), 'utf8'), WP);
+const PT = { rows: {} }, PC = new Map();
+const priceOf = (g, t) => { t = t || ''; if (g === 'NK-KEO-DAN' && /Acid/.test(t)) return 0; if (g === 'NK-TAY-TRANG' && !/Tẩy trắng/.test(t)) return 0;
+  const k = g + '|' + t; if (!PC.has(k)) { const l2 = WP.wtpL2_(g, t), u = l2 ? WP.wtpPrice_(PT, l2) : null; PC.set(k, u ? u.usd : 0); } return PC.get(k); };
 
 function est(a) { if (!a[4]) return 0; const pr = priceOf(D.groups[a[1]].id, D.types[a[2]]); if (!pr) return -1;   // -1: chưa có giá
   if (a[6] > 0 && pr > a[6] / RATE) return -2;                                                            // -2: giá trúng < giá MMH bán NPP ⇒ đơn vị chưa khớp
@@ -27,8 +29,12 @@ if (process.env.KQTT_LIVE && KEY) { try { for (let off = 0, n = 0; n < 40; n++) 
     for (const x of r.rows || []) { const b = bare(x[0]), s = String(x[6] || ''), m = /(\d+)\s*(tháng|ngày|năm)/i.exec(s); if (!b || !m) continue; const v = +m[1], mo = /tháng/i.test(m[2]) ? v : /năm/i.test(m[2]) ? v * 12 : Math.round(v / 30); if (mo >= 1 && mo <= 60 && !DUR.has(b)) DUR.set(b, mo); }
     if (!r.next) break; off = r.next; }
   console.log('Thời gian hợp đồng từ hồ sơ đã tải:', DUR.size, 'gói'); } catch (e) { console.log('pkgs lỗi', e.message); } }
+if (KEY) { try { const pt = await tiPost({ action: 'botBook', op: 'price' }); ((pt && pt.rows) || []).forEach(r => { PT.rows[r[0]] = { seg: r[1], name: r[2], p: { fy67: +r[3] || 0, fy68b: +r[4] || 0, fy68f: +r[5] || 0 } }; }); } catch (e) { console.log('bảng giá lỗi', e.message); } }
+console.log('Bảng giá TB theo nhóm cấp 2:', Object.keys(PT.rows).length, 'dòng');
+if (process.env.KQTT_LIVE && !Object.keys(PT.rows).length) { console.error('Không lấy được bảng giá từ máy chủ ⇒ dừng, không gửi gói thiếu giá trị ước tính (gói cũ trên máy chủ giữ nguyên).'); process.exit(1); }
 let durFix = 0; for (const a of D.rows) { if (a[0] && !a[13]) { const m = DUR.get(bare(D.pkgs[a[10]])); if (m) { a[13] = m; durFix++; } } }
 const rows = []; for (const a of D.rows) { if (!a[0]) continue; rows.push([a[0], a[1], a[2], a[3], a[5], a[6], a[7], hRef(D.hosps[a[8]]), a[9], a[10], a[13], NM.i(D.names[a[14]]), est(a)]); }
+{ let s = 0, n = 0, no = 0, un = 0; for (const r of rows) { const e = r[12]; if (e > 0) { s += e; n++; } else if (e === -1) no++; else if (e === -2) un++; } console.log('Giá trị ước tính hàng MANI:', n, 'dòng · tổng', Math.round(s), 'USD · chưa có giá', no, '· đơn vị chưa khớp', un); }
 const CUT = (() => { const d = new Date(Date.now() + 7 * 3600e3 - 118 * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();   // gói trong ~4 tháng gần nhất cho màn hình Tiến độ thầu
 const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
 const pkSet = new Set(packs.filter(p => p[0] !== 0).map(p => p[11])), bm = new Map();
