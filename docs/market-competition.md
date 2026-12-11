@@ -39,6 +39,7 @@ Tin nhắn có thể đến ngay SAU lời dặn của Routine: đọc cả hai 
 | `mcStep` | bắt đầu mỗi bước | `id`, `step` (câu ngắn, hiện trên app), `pct` 0–99, `session` (link phiên, lần đầu) |
 | `mcFolder` | cần thư mục Drive | `id` ⇒ `prod`, `img`, `doc` (id + link) |
 | `mcFile` | lưu 1 hình ảnh / tài liệu | `id`, `kind` img \| doc, `name`, `mime`, `b64`, `src` = URL nguồn (bắt buộc) ⇒ `url` để ghi vào kết quả |
+| `mcFile` kind `out` | lưu tệp KẾT QUẢ do phiên tự dựng (file Excel so sánh đầy đủ; JSON kết quả lớn) | `id`, `kind=out`, `name` (vd. `MANI so voi <Hãng> - <nhóm>.xlsx`), `mime`, `b64` (không cần `src`) ⇒ `url` (link tải), `view`, `id` |
 | `mcPut` | gửi kết quả | `id`, `data` = chuỗi JSON (mục 5 / 7). Thiếu nguồn ⇒ mã `SRC`; thiếu bước ⇒ mã `DEPTH` kèm danh sách ⇒ làm tiếp rồi gửi lại |
 | `mcFail` | không làm được | `id`, `error` (1 câu, nói rõ thiếu gì) |
 
@@ -72,7 +73,8 @@ Một lượt đủ bước thường mất 30–60 phút. Xong dưới 15 phút
 | 50 | Ghép mã với sản phẩm MANI | thông số MANI từ MMH Library; mỗi mã hãng ghép mã MANI gần nhất (cùng loại, cùng cỡ), so TỪNG thông số + giá trúng hai bên; liệt kê mã hãng có mà MANI chưa có và ngược lại | `mani_src` = library \| wiki, `codes` = số mã đã ghép |
 | 65 | Tìm các gói hãng trượt và lý do | với TỪNG nhà phân phối của hãng: `botComp op=vendor` ⇒ các phần đã dự thuộc nhóm sản phẩm này; phần trượt ⇒ `op=lots` xem ai trúng, giá chênh bao nhiêu %, lý do loại; phân loại giá / kỹ thuật / hồ sơ; phần hãng thắng nhà phân phối của MMH (Hùng Vĩ, I-Care, Meci, S.P.I, Nam Dũng, Việt Thái) | `dists` = số nhà phân phối đã xét, `bid_lots`, `lose_lots`, `lots_read` |
 | 80 | Đọc yêu cầu kỹ thuật trong hồ sơ mời thầu | `op=files` cho các gói có phần trượt vì kỹ thuật + 3–5 gói lớn nhất hãng trúng ⇒ `op=blob` ⇒ đọc Chương V (yêu cầu kỹ thuật của đúng phần), tiêu chuẩn đánh giá, báo cáo đánh giá: thông số nào loại hãng, thông số nào viết theo cấu hình của hãng, MANI có đáp ứng không; trích NGUYÊN VĂN câu yêu cầu. Gói thiếu hồ sơ ⇒ `op=stat` để đặt tải, ghi vào `gaps` | `hsmt_docs` = số tài liệu đã đọc chữ |
-| 92 | Viết kết luận và gửi kết quả | điểm MANI còn yếu (có số liệu), mã MANI nên chào theo nhóm A–E, dòng thời gian, `gaps` ⇒ `mcPut` | `minutes` |
+| 86 | Dựng file Excel và các bảng chi tiết | **làm đúng Bước 7 + Bước 8 của kỹ năng `mmh-competitor-compare`**: đề xuất theo mã nhóm A → E, rồi dựng file Excel Style M bằng `scripts/xlsx_kit.py` với ĐỦ các tab của kỹ năng (So sánh theo mã · So sánh chung · Đề xuất theo mã · Đề xuất theo nhóm · Mã MANI có mà đối thủ chưa có · Đối thủ trượt — phần trọng tâm · Đối thủ trượt — tất cả · Trượt theo nhóm lý do × hãng trúng · HSMT — yêu cầu kỹ thuật và kết quả · Đối thủ thắng NPP của MMH · Hãng trúng theo cỡ / loại · Nguồn và giới hạn) ⇒ `mcFile kind=out` ⇒ ghi vào `files`. Cùng dữ liệu đó đưa vào `sheets` (mỗi tab 1 bảng: `name`, `title`, `note`, `head`, `rows`; mỗi dòng có cột Nguồn = URL) để app hiển thị ở trang xem toàn màn hình. Máy chủ giữ 400 dòng đầu mỗi bảng (file Excel giữ đủ) | `excel_tabs` |
+| 92 | Viết kết luận và gửi kết quả | điểm MANI còn yếu (có số liệu), mã MANI nên chào theo nhóm A–E, dòng thời gian, `gaps` ⇒ `mcPut`. JSON lớn hơn ~1 MB: lưu `ket-qua.json` bằng `mcFile kind=out` (mime `application/json`) rồi gọi `mcPut` với `file=<id>` thay cho `data` | `minutes` |
 
 Quy tắc bắt buộc:
 - **Mọi dữ kiện có đường dẫn nguồn** (`src` = URL đã mở được: trang hãng, FDA, file Drive đã lưu bằng `mcFile`, trang wiki MMH Library, trang gói thầu muasamcong `https://muasamcong.mof.gov.vn/…` hoặc link hồ sơ Drive từ `op=files`). Không có nguồn ⇒ không ghi dữ kiện; ghi "chưa tìm thấy" vào `gaps`.
@@ -107,12 +109,15 @@ Quy tắc bắt buộc:
   "timeline": [ { "d": "yyyy-mm", "text": "Sự kiện (ra sản phẩm, đổi nhà phân phối, trúng gói lớn…)", "src": "https://…" } ],
   "images":   [ { "name": "…", "url": "url từ mcFile", "src": "https://… trang gốc" } ],
   "docs":     [ { "name": "Catalogue / IFU…", "url": "link Drive", "src": "https://… trang gốc" } ],
+  "files":    [ { "name": "MANI so voi <Hãng> - <nhóm>.xlsx", "url": "url từ mcFile kind=out", "view": "view từ mcFile", "tabs": 12 } ],
+  "sheets":   [ { "name": "1 So sánh theo mã", "title": "SO SÁNH THEO MÃ", "note": "phạm vi, cách đọc, nguồn", "head": ["Mã hãng", "Mã MANI", "…", "Nguồn"], "rows": [["…", "…", "…", "https://…"]] } ],
   "gaps":     [ "Điều chưa tìm thấy / chưa xác minh" ]
 }
 ```
 
+`sheets` = đúng các tab của file Excel (cùng tên, cùng cột); số để dạng số, không ghi kèm đơn vị trong ô. App hiển thị các bảng này ở trang **Xem toàn trang** và có nút **Tải Excel** trỏ tới `files[0].url`.
 Mục nào không có dữ liệu thì để mảng rỗng. `verdict`: `hon` = MANI hơn · `bang` = tương đương · `kem` = MANI kém · `khac` = khác loại, không so được.
-Cổng độ sâu (`DEPTH`): cần `kqtt_rows` ≥ 1, `site_pages` ≥ 3, `bid_lots` ≥ 1, `hsmt_docs` ≥ 1, `images` ≥ 1, `docs` ≥ 1, `mani_src`, `compare` không rỗng, có `losses` khi `lose_lots` > 0 — hoặc lý do ở `audit.skipped`.
+Cổng độ sâu (`DEPTH`): cần `kqtt_rows` ≥ 1, `site_pages` ≥ 3, `bid_lots` ≥ 1, `hsmt_docs` ≥ 1, `images` ≥ 1, `docs` ≥ 1, `mani_src`, `compare` không rỗng, có `losses` khi `lose_lots` > 0, `files` có ≥ 1 file Excel đã lưu bằng `mcFile kind=out`, `sheets` ≥ 6 bảng — hoặc lý do ở `audit.skipped`.
 
 ## 6. Kiểm tra
 
@@ -132,6 +137,7 @@ Liên hệ chỉ lấy thông tin CÔNG KHAI của doanh nghiệp (trang công t
 | 45 | Phân tích khách hàng và địa bàn | chủ đầu tư mua nhiều nhất, tỉnh / miền, gói lớn nhất, hợp đồng còn hiệu lực | |
 | 60 | Xem đối thủ cùng dự và lý do trượt | `op=lots` cho ≥ 3 gói (gói lớn nhất + gói trượt gần đây + gói đối đầu nhà phân phối của MMH): ai cùng dự, họ thắng / thua ai, chênh giá, lý do loại hay gặp | `lots_read` |
 | 80 | Đọc thông tin công ty | mở trang công ty (trang Liên hệ), trang đăng ký doanh nghiệp / mã số thuế, trang nhà thầu trên muasamcong, tin tức: năm thành lập, địa chỉ, **điện thoại, email công ty** (thông tin liên hệ công khai của doanh nghiệp; đầu mối phòng thầu / kinh doanh nếu trang công ty có ghi), người đại diện, ngành nghề, quy mô, hãng công bố là nhà phân phối | `web_pages` |
+| 88 | Dựng file Excel hồ sơ nhà thầu | `scripts/xlsx_kit.py` của kỹ năng: Tổng quan · Theo năm · Theo nhóm hàng · Hãng phân phối · Khách hàng · Các phần đã dự (đủ dòng, có giá dự thầu, kết quả, lý do) · Hàng đã trúng · Đối thủ cùng dự · Nguồn ⇒ `mcFile kind=out` ⇒ `files`; các bảng đó cũng đưa vào `sheets` | `excel_tabs` |
 | 92 | Viết kết luận và gửi kết quả | nhà thầu này là đối tác, đối thủ hay cả hai với MMH; nên làm gì | `minutes` |
 
 ```json
@@ -153,6 +159,8 @@ Liên hệ chỉ lấy thông tin CÔNG KHAI của doanh nghiệp (trang công t
   "timeline": [ { "d": "yyyy-mm", "text": "…", "src": "https://…" } ],
   "news":     [ { "d": "yyyy-mm-dd", "text": "…", "src": "https://…" } ],
   "docs": [], "images": [],
+  "files": [ { "name": "Ho so nha thau <tên>.xlsx", "url": "url từ mcFile kind=out", "view": "…", "tabs": 9 } ],
+  "sheets": [ { "name": "Các phần đã dự", "title": "…", "note": "…", "head": ["…"], "rows": [["…"]] } ],
   "gaps": [ "Điều chưa tìm thấy" ]
 }
 ```

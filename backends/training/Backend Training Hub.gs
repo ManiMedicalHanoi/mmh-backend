@@ -171,7 +171,7 @@
 
 var HUB = {
 
-  VERSION: '3.79',   // ★ 11/12/2026 — v3.78 kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs: mcList / mcReq / mcGet / mcStep / mcFile / mcPut); trước: ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
+  VERSION: '3.80',   // ★ 11/12/2026 — v3.78 kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs: mcList / mcReq / mcGet / mcStep / mcFile / mcPut); trước: ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
                      // 3.29 — claimCert: nút Nhận chứng chỉ (tạo / gửi lại chứng chỉ qua email)
   /* v3.28 */   // ★ 16/10/2026 — asLearner cho cả trainer (nút Học thử như học viên)
   /* v3.27 */   // ★ 15/10/2026 — RH_Warm.gs v1.1: làm nóng đệm KHÔNG giữ khoá ghi (v3.26 làm thao tác ghi báo bận)

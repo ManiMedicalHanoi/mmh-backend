@@ -1502,3 +1502,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   App Tender Result (kqtt v12): tab **Nhà thầu** (xếp hạng theo giá trị trúng / hàng MANI / số gói, hồ sơ, lịch sử theo năm tài chính, mặt hàng MANI đã trúng, bản đồ địa bàn, nút Nghiên cứu nhà thầu — yêu cầu `g: NT`),
   màn Hợp đồng bỏ biểu đồ theo tháng (thay: cơ cấu doanh số + cơ sở mua nhiều nhất), kết quả nghiên cứu hiện dòng "Đã đọc: …" từ `audit` (không có ⇒ "Bản nghiên cứu nhanh").
   Routine `trig_015Tx9btqz26PAwxMxxd8orT` (Opus 5.5) + môi trường `env_01VXNSX6K7swksuYFfceKTi1` mạng mở; hồ sơ nhà thầu lấy thêm điện thoại / email CÔNG KHAI của doanh nghiệp (`profile.phone / email / contacts`).
+- **12/12/2026 (2) — Market Competition v2.1: file Excel + bảng chi tiết + trang xem toàn màn hình (người dùng: "nghiên cứu bấm trên app phải chi tiết như phiên CPT, có nút tải")**: Training Hub v3.80 —
+  `mcFile kind=out` (tệp KẾT QUẢ do phiên tự dựng, không cần `src`, lưu thư mục hãng × nhóm, trả link tải), kết quả thêm `files` (file Excel Style M đủ các tab Bước 8 của kỹ năng mmh-competitor-compare) + `sheets`
+  (các tab đó dạng bảng, máy chủ giữ 400 dòng đầu / bảng — `mcSheets_`); cổng DEPTH đòi `files` ≥ 1 và (hãng) `sheets` ≥ 6. App Tender Result (kqtt v13): nút **Xem toàn trang** (báo cáo + các bảng chi tiết theo tab) · **Tải Excel**
+  (file của phiên nghiên cứu; kết quả cũ chưa có file ⇒ app tự dựng Excel từ dữ liệu). Cùng ngày: nhóm LIÊN QUAN của Tender Result có lịch sử 2023 → 10/2026 từ 39 file KQTT theo từ khoá (`tools/kqtt/build2.mjs` tham số `rows.json`; thủy tinh thể 640 ⇒ 2.614 dòng).
+  Phiên Claude đám mây KHÔNG tải được gói từ muasamcong.mpi.gov.vn (tường lửa của trang chặn, thử ở môi trường mạng mở) ⇒ tải gói vẫn là bot GitHub + tiện ích.
