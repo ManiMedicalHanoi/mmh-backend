@@ -116,6 +116,7 @@ function wtmkAction_(p) {
   }
   if (op === 'revput') return wtsRevPut_(p);   // MMH_WatchSum.gs (05/12/2026): doanh số 4 tầng + thị trường còn lại do bộ dựng kho tính
   if (op === 'autowatch') return wtauRun_(p);   // MMH_WatchAuto.gs (03/12/2026): tự theo dõi bệnh viện có hợp đồng hết hạn ≤ 3 tháng
+  if (op === 'durq') return wtduQueue_(p);   // MMH_WatchDur.gs (11/12/2026): tải dần gói chưa rõ thời gian thực hiện hợp đồng, ưu tiên thấp nhất
   if (op === 'dash') return wmdBuild_(p);   // v1.2 (03/12/2026): tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (op === 'plan') {   // v1.1: MỌI gói Báo Đấu Thầu (KHLCNT · TBMT · KQ) từ ngày `since` — cả gói bot chưa tải ⇒ kho biết bệnh viện vừa có kế hoạch / mời thầu
     const sh = wtBook_().getSheetByName(WTD_PKG_SHEET);

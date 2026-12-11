@@ -82,7 +82,7 @@
 
 ## Tender Result 3.0 (11/12/2026, người dùng duyệt bản xem thử — làm lần lượt)
 - [x] Gói v3 + app 4 màn hình (build3.mjs, kqtt-push 2 giờ / lần, Cập nhật bởi Sales lấy trực tiếp).
-- [ ] **Luồng tải dần gói nha khoa chưa rõ thời gian hợp đồng** (1.753 / 3.730 dòng hàng MANI): xếp số TBMT vào hàng tải của bot ở mức ưu tiên THẤP NHẤT (dùng `wtReq_`, gói đã tải ⇒ bỏ qua — không đụng thứ tự ưu tiên các luồng tự động hiện có),
+- [x] (11/12/2026: MMH_WatchDur.gs + build3; 25 gói / tối) **Luồng tải dần gói chưa rõ thời gian hợp đồng** (1.753 / 3.730 dòng hàng MANI): xếp số TBMT vào hàng tải của bot ở mức ưu tiên THẤP NHẤT (dùng `wtReq_`, gói đã tải ⇒ bỏ qua — không đụng thứ tự ưu tiên các luồng tự động hiện có),
       đọc "Thời gian thực hiện" ⇒ kho thị trường ⇒ gói v3 thay số tạm tính 12 tháng; số thật quyết định mức ưu tiên địa bàn (còn hiệu lực hay không).
 - [ ] Hùng Vĩ · I-Care tính theo từng mã (MMH_Prices.gs) + gói v3 tự dựng từ kho thị trường (tools/market/build.mjs) sau mỗi lượt, thay data.json dựng tay.
 - [ ] Tiến độ thầu: lọc theo danh mục đã đọc trong hồ sơ (wteHitsBy_) thay vì mọi gói của 3 chuyên khoa; nối **lịch sử chăm sóc CRM** theo bảng TÊN CHUNG · ĐỐI CHIẾU (visitFeed / fuVisits).

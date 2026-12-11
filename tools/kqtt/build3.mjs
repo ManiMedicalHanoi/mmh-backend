@@ -19,6 +19,15 @@ function est(a) { if (!a[4]) return 0; const pr = priceOf(D.groups[a[1]].id, D.t
   if (a[6] > 0 && pr > a[6] / RATE) return -2;                                                            // -2: giá trúng < giá MMH bán NPP ⇒ đơn vị chưa khớp
   return Math.round(a[5] * pr); }
 const hRef = h => H.i(JSON.stringify([h[1], PV.i(D.provs[h[2]] || ''), h[3] || '', h[4] || '']));
+/* Thời gian thực hiện hợp đồng THẬT từ hồ sơ bot đã tải (GÓI TÌM THẤY) thay cho số còn trống; gói vẫn thiếu ⇒ xếp tải dần, ưu tiên thấp nhất (tender-info ▸ MMH_WatchDur.gs) */
+const bare = s => { const m = /IB\d{8,}/i.exec(String(s || '')); return m ? m[0].toUpperCase() : ''; };
+const DUR = new Map(), KEY = process.env.WT_BOT_KEY || '';
+const tiPost = async b => { for (let t = 0; t < 5; t++) { try { const r = await fetch(BK['tender-info'].url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: KEY }, b)), redirect: 'follow', signal: AbortSignal.timeout(170000) }); const j = await r.json(); if (j.ok || j.code !== 'BUSY') return j; } catch (e) {} await new Promise(r => setTimeout(r, 12000 * (t + 1))); } return null; };
+if (process.env.KQTT_LIVE && KEY) { try { for (let off = 0, n = 0; n < 40; n++) { const r = await tiPost({ action: 'botMarket', op: 'pkgs', off, n: 4000 }); if (!r || !r.ok) break;
+    for (const x of r.rows || []) { const b = bare(x[0]), s = String(x[6] || ''), m = /(\d+)\s*(tháng|ngày|năm)/i.exec(s); if (!b || !m) continue; const v = +m[1], mo = /tháng/i.test(m[2]) ? v : /năm/i.test(m[2]) ? v * 12 : Math.round(v / 30); if (mo >= 1 && mo <= 60 && !DUR.has(b)) DUR.set(b, mo); }
+    if (!r.next) break; off = r.next; }
+  console.log('Thời gian hợp đồng từ hồ sơ đã tải:', DUR.size, 'gói'); } catch (e) { console.log('pkgs lỗi', e.message); } }
+let durFix = 0; for (const a of D.rows) { if (a[0] && !a[13]) { const m = DUR.get(bare(D.pkgs[a[10]])); if (m) { a[13] = m; durFix++; } } }
 const rows = []; for (const a of D.rows) { if (!a[0]) continue; rows.push([a[0], a[1], a[2], a[3], a[5], a[6], a[7], hRef(D.hosps[a[8]]), a[9], a[10], a[13], NM.i(D.names[a[14]]), est(a)]); }
 const CUT = (() => { const d = new Date(Date.now() + 7 * 3600e3 - 118 * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();   // gói trong ~4 tháng gần nhất cho màn hình Tiến độ thầu
 const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
@@ -46,6 +55,11 @@ if (process.env.KQTT_LIVE) {
     console.log('Cập nhật bởi Sales:', sales ? JSON.stringify({ surg: !!sales.surg, fu: fu.length, dent: sales.dent.length }) : 'không lấy được');
   } catch (e) { console.log('Sales lỗi', e.message); sales = null; }
 }
+/* xếp tải dần: gói có hàng MANI, chưa rõ thời hạn, giá trị ước tính lớn trước — 1 lượt / tối (19–21h VN) để không tranh giờ với các luồng tải ban ngày */
+{ const need = new Map(); for (const r of rows) { if (r[12] && !r[10]) { const b = bare(D.pkgs[r[9]]); if (b) need.set(b, (need.get(b) || 0) + Math.max(0, r[12])); } }
+  const hVN = new Date(Date.now() + 7 * 3600e3).getUTCHours(), nos = [...need.entries()].sort((x, y) => y[1] - x[1]).map(x => x[0]);
+  console.log('Hàng MANI chưa rõ thời gian hợp đồng:', rows.filter(r => r[12] && !r[10]).length, 'dòng ·', nos.length, 'gói có số TBMT · đã thay bằng số thật', durFix, 'dòng');
+  if (process.env.KQTT_LIVE && KEY && nos.length && (process.env.KQTT_DURQ === '1' || (hVN >= 19 && hVN <= 21))) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 400), cap: +process.env.KQTT_DURCAP || 25, run: '1' }); console.log('Xếp tải thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, have: r.have, err: r.error }) : 'không gọi được'); } }
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
   groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, forms: D.forms, sales,
   brands: D.brands, types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
