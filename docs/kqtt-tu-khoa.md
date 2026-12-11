@@ -54,9 +54,28 @@ KHÔNG làm lượt tải đầu; chỉ tải TIẾP từ ngày cuối đã có 
    kèm link trang đăng nhập + link app. Chưa xong sau 2 ngày làm việc ⇒ nhắc lại 1 lần. Người nhận: Script Property (hỏi người dùng).
 2. Tiện ích (đang mở trên Chrome) thấy lượt tháng chưa xong + trình duyệt ĐÃ có phiên nhà thầu ⇒ **tự chạy**, không cần bấm thêm.
    Chưa đăng nhập ⇒ chờ, kiểm lại mỗi vài phút; popup tiện ích hiện "Cần đăng nhập muasamcong".
-3. Nút **"Cập nhật KQTT mới nhất"** (app Theo dõi gói thầu ▸ `postMessage {mmhExt:'kqtt'}` + popup tiện ích) chạy ngay bất kỳ lúc nào.
+3. Nút **"Cập nhật KQTT mới nhất"** (popup tiện ích — xem mục Giao diện dưới; app Theo dõi gói thầu gửi `postMessage {mmhExt:'kqtt'}`) chạy ngay bất kỳ lúc nào.
 4. Mỗi từ khoá: đọc "đã có tới ngày X" ⇒ tìm X − 2 ngày → hôm nay ⇒ Xuất Excel ⇒ ghi vào đúng tab ⇒ bỏ dòng trùng ⇒ cập nhật nhật ký.
 5. Xong lượt ⇒ email tóm tắt ngắn cho người dùng: số từ khoá, số dòng mới từng sản phẩm, từ khoá lỗi; link từng file Sheet.
+
+## Giao diện trong popup tiện ích "MMH Tải hồ sơ thầu" (bắt buộc — người dùng yêu cầu 11/12/2026)
+Popup hiện có (v1.7.0): dòng trạng thái Agent · số gói chờ tải · nút Tải ngay / Bật lại / Mở app · Tên máy · nhật ký. Thêm 1 khối
+**"KQTT theo từ khoá"** ngay trong popup đó (không làm popup / tiện ích riêng):
+1. Dòng trạng thái: phiên nhà thầu muasamcong (Đã đăng nhập · tài khoản vn… / Chưa đăng nhập) · lượt tháng (Đến lượt / Đã xong dd/mm) ·
+   tiến độ "đang tải từ khoá x / y · <từ khoá> · <khoảng ngày>".
+2. Nút **"Đăng nhập muasamcong"** ⇒ mở trang đăng nhập muasamcong trong 1 TAB THƯỜNG (không thu nhỏ) để người dùng tự làm đủ bước
+   (tên đăng nhập, mật khẩu, reCAPTCHA, mã Google Authenticator). Tiện ích theo dõi tab đó: thấy đã vào được Trang cá nhân / có phiên nhà thầu
+   ⇒ TỰ KÍCH HOẠT: soát dữ liệu hiện có (đọc "đã có tới ngày" của mọi từ khoá từ nhật ký / tab cũ) ⇒ tải tiếp tự động TẤT CẢ từ khoá tới hôm nay.
+   Không cần bấm thêm. Email nhắc hằng tháng cũng dẫn tới đúng bước này.
+3. Nút **"Cập nhật KQTT mới nhất"** (khi đã có phiên) = chạy ngay như bước 2; **"Tạm dừng"** giữ chỗ dở.
+4. **Thêm từ khoá mới**: ô nhập + chọn sản phẩm (file Sheet) ⇒ tiện ích hỏi máy chủ `kqttKwCheck` xem từ khoá ĐÃ CÓ chưa
+   (so với mọi tab của mọi file sản phẩm + tab "Từ khoá"; so cả bỏ dấu / hoa thường / bỏ "*" để báo "gần giống: …", nhưng tìm trên trang vẫn
+   theo đúng chữ có dấu người dùng gõ vì trang phân biệt dấu):
+   - Đã có ⇒ báo "Đã có ở <sản phẩm> ▸ tab <từ khoá>, dữ liệu tới dd/mm/yyyy" ⇒ nút "Tải tiếp tới hôm nay".
+   - Chưa có ⇒ gợi ý khoảng **01/01/2024 → hôm nay** (sửa được), chọn chế độ khớp (gợi ý theo số chữ) ⇒ "Thêm & tải" ⇒ máy chủ tạo tab mới
+     trong file sản phẩm đã chọn + dòng nhật ký + thêm vào tab "Từ khoá" (nhóm tương ứng) ⇒ tải ngay, ghi log; các lượt tháng sau tự tải tiếp.
+5. Nhật ký popup có dòng riêng cho KQTT (✓ <từ khoá>: +n dòng (từ – đến) · ! lỗi …); chi tiết đầy đủ ở tab "NHẬT KÝ TẢI".
+6. Việc tải hồ sơ thầu cũ (gói chờ tải, file cần Agent) và việc KQTT chạy LẦN LƯỢT, không chạy cùng lúc trên 1 máy; KQTT đang chạy ⇒ tạm nhường.
 
 ## Đăng nhập
 - **Người dùng tự đăng nhập** (mật khẩu + reCAPTCHA + Google Authenticator). KHÔNG lưu mật khẩu / khoá Authenticator ở đâu, KHÔNG tự
@@ -92,7 +111,7 @@ KHÔNG làm lượt tải đầu; chỉ tải TIẾP từ ngày cuối đã có 
 - Kết quả quá nhiều / xuất Excel bị giới hạn ⇒ chia khoảng ngày nhỏ hơn; kiểm số dòng Excel = "Tìm thấy N kết quả".
 - Nghỉ 3–8 giây giữa 2 lần tìm, chạy tuần tự (~1 từ khoá / phút) để không quá tải trang, tránh khoá tài khoản.
 - Máy chủ tender-info: lệnh mới thêm vào WTX.ACTIONS (phiên email như tiện ích), vd. `kqttKwList` (từ khoá + sản phẩm + đã có tới ngày +
-  lượt tháng đang mở) · `kqttKwPut` (file/dòng của 1 từ khoá + khoảng ngày, chia khúc như botFile) · `kqttKwDone`. Lịch tháng + email nhắc:
+  lượt tháng đang mở) · `kqttKwPut` (file/dòng của 1 từ khoá + khoảng ngày, chia khúc như botFile) · `kqttKwDone` · `kqttKwCheck` (từ khoá đã có chưa + gần giống) · `kqttKwAdd` (tạo tab + nhật ký + thêm vào tab "Từ khoá"). Lịch tháng + email nhắc:
   trigger có sẵn (wtTick) hoặc Training Hub hwWarm, email qua `mmhAutoMail_`. ScriptLock ngắn, đọc file trước khi giữ khoá.
 - Quy trình kho: backend PR → gộp → Deploy xanh, rồi tiện ích (tăng phiên bản + zip `theo-doi/MMH_Tai_ho_so_thau.zip`) / app;
   cập nhật CLAUDE.md mmh-backend + docs/kqtt-tu-khoa.md. Thử: máy chủ giả + trang muasamcong giả (như Tender-Result tools/ext-test/run.mjs).
