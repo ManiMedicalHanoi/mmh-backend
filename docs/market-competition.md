@@ -47,8 +47,8 @@ Tin nhắn có thể đến ngay SAU lời dặn của Routine: đọc cả hai 
 | `op` | Trả về | Tham số |
 |---|---|---|
 | `status` | số dòng 2 file tổng (hàng hóa trúng thầu · nhà thầu tham dự), tên cột | |
-| `brand` | mọi dòng hàng hóa trúng thầu có hãng / nhãn hiệu khớp: ký mã hiệu, model, xuất xứ, số lưu hành, cấu hình, SL, đơn giá, nhà thầu trúng, số TBMT, phần / lô | `q` = các cách viết tên hãng cách nhau `\|` (không dấu cũng được), `item` = lọc tên hàng (vd. `dao\|knife`), `off`, `n` ≤ 400 |
-| `vendor` | 1 nhà thầu: `sum` (số phần dự · trúng · trượt · giá trị trúng · lý do trượt theo nhóm · theo năm · các cách viết tên · mã số thuế) + `bid` (từng phần đã dự: giá dự thầu, kết quả, lý do không đáp ứng) + `won` (hàng hóa đã trúng kèm nhóm sản phẩm MMH) | `q` = tên nhà thầu (bỏ "Công ty TNHH…", vd. `legatek`), `off`, `n` |
+| `brand` | mọi dòng hàng hóa trúng thầu có hãng / nhãn hiệu khớp: ký mã hiệu, model, xuất xứ, số lưu hành, cấu hình, SL, đơn giá, nhà thầu trúng, số TBMT, phần / lô | `q` = các cách viết tên hãng cách nhau `\|` (khớp chứa chuỗi, CÓ phân biệt dấu), `item` = lọc tên hàng (vd. `dao\|knife`), `off`, `n` ≤ 400 |
+| `vendor` | 1 nhà thầu: `sum` (số phần dự · trúng · trượt · giá trị trúng · lý do trượt theo nhóm · theo năm · các cách viết tên · mã số thuế) + `bid` (từng phần đã dự: giá dự thầu, kết quả, lý do không đáp ứng) + `won` (hàng hóa đã trúng kèm nhóm sản phẩm MMH) | `q` = tên nhà thầu viết ĐÚNG DẤU như trên muasamcong, bỏ "Công ty TNHH…" (vd. `Legatek`, `Hùng Vĩ\|HUNG VI`), `off`, `n` |
 | `lots` | MỌI nhà thầu tham dự + hàng hóa trúng của các gói ⇒ ai thắng ai, giá từng bên, lý do loại | `nos` = số TBMT cách dấu phẩy, ≤ 40 |
 | `files` | hồ sơ đã tải của gói: HSMT, biên bản mở thầu, báo cáo đánh giá, quyết định (id + link); `agent` = tài liệu chưa tải được | `nos` |
 | `blob` / `text` | nguyên file (base64) / chữ đã đọc của 1 tài liệu. PDF quét: dùng `blob` rồi tự `pdftotext` / `ocrmypdf -l vie` (`apt-get install -y poppler-utils ocrmypdf tesseract-ocr-vie`) | `id` |

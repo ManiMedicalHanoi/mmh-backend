@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchComp.gs v1.0 (12/12/2026, người dùng: nghiên cứu đối thủ tự động phải kỹ như phiên làm tay; thêm nghiên cứu NHÀ THẦU)
+   MMH_WatchComp.gs v1.1 (12/12/2026, tìm bằng TextFinder ⇒ nhanh; người dùng: nghiên cứu đối thủ tự động phải kỹ như phiên làm tay; thêm nghiên cứu NHÀ THẦU)
    Lệnh botComp — dữ liệu thầu cho phiên nghiên cứu Market Competition (Routine, gọi thẳng, không qua GitHub Actions).
    Khoá = khoá bot HOẶC 8 ký tự cuối Script ID tender-info (như botTau). Nguồn = 2 file tổng do bot tải từ muasamcong (dữ liệu công khai):
    "Hàng hóa trúng thầu" (hh) + "Nhà thầu tham dự" (nt). CHỈ ĐỌC, trừ op=stat (tự đặt tải phần hồ sơ còn thiếu, như botTau).
@@ -13,7 +13,7 @@
    · op=text {id} · op=blob {id}       — chữ / nguyên file của 1 tài liệu (như botTT57)
    · op=stat   {nos}                   — tiến độ thật từng gói + tự đặt tải phần thiếu (wtauStat_)
    ════════════════════════════════════════════════════════════════════ */
-const WTCP = { VER: '1.0', PAGE: 400, GAP: 3, CFG: 1500 };
+const WTCP = { VER: '1.1', PAGE: 400, GAP: 12, CFG: 1500 };
 
 function wtcpAlts_(q) { return wtS_(q).split('|').map(wtmK_).filter(function (x) { return x.length >= 2; }); }
 function wtcpHas_(alts, s) { const k = ' ' + wtmK_(s) + ' '; for (let i = 0; i < alts.length; i++) if (k.indexOf(' ' + alts[i] + ' ') >= 0) return true; return false; }
@@ -29,6 +29,15 @@ function wtcpRows_(S, rows) {
   for (let i = 1; i < rows.length; i++) { if (rows[i] - b <= WTCP.GAP) b = rows[i]; else { flush(); a = b = rows[i]; } }
   flush(); return out;
 }
+/** v1.1 — tìm dòng bằng TextFinder trên 1 cột (chạy phía Google, không tải cả cột): chứa chuỗi, không phân biệt hoa thường, CÓ phân biệt dấu ⇒ q viết đúng dấu như trên muasamcong */
+function wtcpFind_(S, j, texts) {
+  const seen = {}, out = [];
+  if (j < 0 || S.last < 2) return out;
+  const rg = S.sh.getRange(2, j + 1, S.last - 1, 1);
+  texts.forEach(function (t) { if (!t || t.length < 2) return; rg.createTextFinder(t).matchCase(false).findAll().forEach(function (c) { const r = c.getRow(); if (!seen[r]) { seen[r] = 1; out.push(r); } }); });
+  return out.sort(function (a, b) { return a - b; });
+}
+function wtcpTexts_(q) { return wtS_(q).split('|').map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; }); }
 function wtcpPick_(S, names) { const ix = names.map(function (n) { return S.head.indexOf(n); }); return function (v) { return ix.map(function (j) { if (j < 0) return ''; const x = wt57Cell_(v[j]); return typeof x === 'string' && x.length > WTCP.CFG ? x.slice(0, WTCP.CFG) : x; }); }; }
 function wtcpIsWin_(kq, wp) { const k = wtmK_(kq); return (/trung/.test(k) && !/khong|truot|loai|huy/.test(k)) || (+wtmNum_(wp) || 0) > 0; }
 function wtcpWhy_(s) { const k = wtmK_(s); if (!k) return 'Không ghi lý do'; if (/gia|xep hang|thap hon|cao hon/.test(k)) return 'Giá'; if (/ky thuat|cau hinh|thong so|chat luong|mau/.test(k)) return 'Kỹ thuật'; if (/nang luc|kinh nghiem|doanh thu|hop dong tuong tu/.test(k)) return 'Năng lực, kinh nghiệm'; if (/hop le|bao dam du thau|ho so|tu cach/.test(k)) return 'Hồ sơ, bảo đảm dự thầu'; return 'Khác'; }
@@ -48,52 +57,49 @@ function wtcpAction_(p) {
   const off = Math.max(0, parseInt(p.off, 10) || 0), n = Math.min(WTCP.PAGE, Math.max(1, parseInt(p.n, 10) || WTCP.PAGE));
 
   if (op === 'brand') {
-    const alts = wtcpAlts_(p.q), it = wtcpAlts_(p.item); if (!alts.length) return { ok: false, error: 'Thiếu q (tên hãng, nhiều cách viết cách nhau |).' };
+    const qs = wtcpTexts_(p.q), its = wtcpTexts_(p.item); if (!qs.length) return { ok: false, error: 'Thiếu q (tên hãng, nhiều cách viết cách nhau |).' };
     if (!H || H.last < 2) return { ok: true, total: 0, rows: [] };
-    const hang = wtcpColVals_(H, wtcpCol_(H, ['Hãng sản xuất'])), nh = wtcpColVals_(H, wtcpCol_(H, ['Nhãn hiệu'])), item = it.length ? wtcpColVals_(H, wtcpCol_(H, ['Danh mục hàng hóa'])) : null;
-    const hit = [];
-    for (let i = 0; i < hang.length; i++) { if (!(wtcpHas_(alts, hang[i]) || wtcpHas_(alts, nh[i]))) continue; if (item && !wtcpHas_(it, item[i])) continue; hit.push(i + 2); }
+    let hit = wtcpFind_(H, wtcpCol_(H, ['Hãng sản xuất']), qs).concat(wtcpFind_(H, wtcpCol_(H, ['Nhãn hiệu']), qs));
+    hit = hit.filter(function (r, k, a) { return a.indexOf(r) === k; }).sort(function (a, b) { return a - b; });
+    if (its.length) { const ok = {}; wtcpFind_(H, wtcpCol_(H, ['Danh mục hàng hóa']), its).forEach(function (r) { ok[r] = 1; }); hit = hit.filter(function (r) { return ok[r]; }); }
     const pick = wtcpPick_(H, WTCP_HH), part = wtcpRows_(H, hit.slice(off, off + n)).map(function (r) { return pick(r.v); });
-    return { ok: true, v: WTCP.VER, q: alts, total: hit.length, off: off, n: part.length, next: off + part.length < hit.length ? off + part.length : 0, cols: WTCP_HH, rows: part,
-      note: 'Dữ liệu = hàng hóa trúng thầu bot đã tải (chủ yếu từ 2025). Lịch sử 2023 → 10/2026: file KQTT trong kho Tender-Result ▸ raw/KQTT.' };
+    return { ok: true, v: WTCP.VER, q: qs, total: hit.length, off: off, n: part.length, next: off + part.length < hit.length ? off + part.length : 0, cols: WTCP_HH, rows: part,
+      note: 'Khớp CHỨA chuỗi (có phân biệt dấu) ở cột hãng / nhãn hiệu; tự bỏ dòng khớp nhầm (vd. "mani" trong "Romania"). Dữ liệu = hàng hóa trúng thầu bot đã tải (chủ yếu từ 2025). Lịch sử 2023 → 10/2026: kho Tender-Result ▸ raw/KQTT.' };
   }
 
   if (op === 'vendor') {
-    const alts = wtcpAlts_(p.q); if (!alts.length) return { ok: false, error: 'Thiếu q (tên nhà thầu, nhiều cách viết cách nhau |).' };
-    const out = { ok: true, v: WTCP.VER, q: alts, sum: { lots: 0, pkgs: 0, win: 0, lose: 0, unknown: 0, winVnd: 0, bidVnd: 0, why: {}, year: {}, names: {}, mst: {} }, bid: { cols: WTCP_NT, rows: [] }, won: { cols: WTCP_HH.concat(['Nhóm sản phẩm MMH']), rows: [] } };
+    const qs = wtcpTexts_(p.q); if (!qs.length) return { ok: false, error: 'Thiếu q (tên nhà thầu viết đúng dấu, nhiều cách viết cách nhau |).' };
+    const out = { ok: true, v: WTCP.VER, q: qs, sum: { lots: 0, pkgs: 0, win: 0, lose: 0, unknown: 0, winVnd: 0, bidVnd: 0, why: {}, year: {}, names: {}, mst: {} }, bid: { cols: WTCP_NT, rows: [] }, won: { cols: WTCP_HH.concat(['Nhóm sản phẩm MMH']), rows: [] } };
+    const MAXSUM = 6000;   // số dòng tối đa đọc để tóm tắt (nhà thầu rất lớn ⇒ sum.partial)
     if (N && N.last >= 2) {
-      const jn = wtcpCol_(N, ['Tên nhà thầu']), names = wtcpColVals_(N, jn), hit = [];
-      for (let i = 0; i < names.length; i++) if (wtcpHas_(alts, names[i])) hit.push(i + 2);
-      const jx = { no: wtcpCol_(N, ['Số TBMT']), key: wtcpCol_(N, ['Khoá']), kq: wtcpCol_(N, ['Kết quả']), wp: wtcpCol_(N, ['Giá trúng thầu (VND)']), bid: wtcpCol_(N, ['Giá dự thầu']), why: wtcpCol_(N, ['Lý do không đáp ứng']), mst: wtcpCol_(N, ['Mã số thuế']) };
-      // tóm tắt trên MỌI dòng khớp (đọc từng cột, không đọc cả dòng)
-      const cv = function (j) { const a = wtcpColVals_(N, j); return function (r) { return j < 0 ? '' : a[r - 2]; }; };
-      const cNo = cv(jx.key >= 0 ? jx.key : jx.no), cKq = cv(jx.kq), cWp = cv(jx.wp), cBid = cv(jx.bid), cWhy = cv(jx.why), cMst = cv(jx.mst), S = out.sum, pk = {};
-      hit.forEach(function (r) {
-        const bare = wtmBare_(cNo(r)), kq = wtS_(cKq(r)), win = wtcpIsWin_(kq, cWp(r)), y = wtcpYear_(bare) || '?';
+      const hit = wtcpFind_(N, wtcpCol_(N, ['Tên nhà thầu']), qs), S = out.sum, pk = {};
+      const jx = { no: wtcpCol_(N, ['Số TBMT']), key: wtcpCol_(N, ['Khoá']), kq: wtcpCol_(N, ['Kết quả']), wp: wtcpCol_(N, ['Giá trúng thầu (VND)']), bid: wtcpCol_(N, ['Giá dự thầu']), why: wtcpCol_(N, ['Lý do không đáp ứng']), mst: wtcpCol_(N, ['Mã số thuế']), name: wtcpCol_(N, ['Tên nhà thầu']) };
+      const g = function (v, k) { return k < 0 ? '' : v[k]; }, pick = wtcpPick_(N, WTCP_NT), all = wtcpRows_(N, hit.slice(0, MAXSUM));
+      if (hit.length > MAXSUM) S.partial = 'Tóm tắt tính trên ' + MAXSUM + ' / ' + hit.length + ' phần đầu tiên.';
+      all.forEach(function (r) {
+        const v = r.v, bare = wtmBare_(g(v, jx.key >= 0 ? jx.key : jx.no)), kq = wtS_(g(v, jx.kq)), win = wtcpIsWin_(kq, g(v, jx.wp)), y = wtcpYear_(bare) || '?';
         S.lots++; pk[bare] = 1; const Y = S.year[y] || (S.year[y] = { lots: 0, win: 0, lose: 0, winVnd: 0 }); Y.lots++;
-        S.bidVnd += +wtmNum_(cBid(r)) || 0;
-        const nm = wtS_(names[r - 2]); S.names[nm] = (S.names[nm] || 0) + 1; const ms = wtS_(cMst(r)); if (ms) S.mst[ms] = (S.mst[ms] || 0) + 1;
-        if (win) { S.win++; Y.win++; const w = +wtmNum_(cWp(r)) || 0; S.winVnd += w; Y.winVnd += w; }
-        else if (!kq && !wtS_(cWhy(r))) S.unknown++;
-        else { S.lose++; Y.lose++; const w = wtcpWhy_(wtS_(cWhy(r)) || kq); S.why[w] = (S.why[w] || 0) + 1; }
+        S.bidVnd += +wtmNum_(g(v, jx.bid)) || 0;
+        const nm = wtS_(g(v, jx.name)); S.names[nm] = (S.names[nm] || 0) + 1; const ms = wtS_(g(v, jx.mst)); if (ms) S.mst[ms] = (S.mst[ms] || 0) + 1;
+        if (win) { S.win++; Y.win++; const w = +wtmNum_(g(v, jx.wp)) || 0; S.winVnd += w; Y.winVnd += w; }
+        else if (!kq && !wtS_(g(v, jx.why))) S.unknown++;
+        else { S.lose++; Y.lose++; const w = wtcpWhy_(wtS_(g(v, jx.why)) || kq); S.why[w] = (S.why[w] || 0) + 1; }
       });
       S.pkgs = Object.keys(pk).length;
-      const pick = wtcpPick_(N, WTCP_NT);
-      out.bid.total = hit.length; out.bid.rows = wtcpRows_(N, hit.slice(off, off + n)).map(function (r) { return pick(r.v); });
-      out.bid.next = off + out.bid.rows.length < hit.length ? off + out.bid.rows.length : 0;
+      out.bid.total = hit.length; out.bid.rows = all.slice(off, off + n).map(function (r) { return pick(r.v); });
+      out.bid.next = off + out.bid.rows.length < Math.min(hit.length, MAXSUM) ? off + out.bid.rows.length : 0;
     }
     if (H && H.last >= 2) {
-      const wn = wtcpColVals_(H, wtcpCol_(H, ['Nhà thầu trúng thầu'])), hit = [];
-      for (let i = 0; i < wn.length; i++) if (wtcpHas_(alts, wn[i])) hit.push(i + 2);
+      const hit = wtcpFind_(H, wtcpCol_(H, ['Nhà thầu trúng thầu']), qs);
       const pick = wtcpPick_(H, WTCP_HH), ji = H.head.indexOf('Danh mục hàng hóa'), jc = H.head.indexOf('Cấu hình, tính năng kỹ thuật cơ bản');
       out.won.total = hit.length;
       out.won.rows = wtcpRows_(H, hit.slice(off, off + n)).map(function (r) {
-        let g = ''; try { g = wtqClassify_(wtS_(r.v[ji]), wtS_(r.v[jc]).slice(0, 600)).join(', '); } catch (e) {}
-        return pick(r.v).concat([g]);
+        let gr = ''; try { gr = wtqClassify_(wtS_(r.v[ji]), wtS_(r.v[jc]).slice(0, 600)).join(', '); } catch (e) {}
+        return pick(r.v).concat([gr]);
       });
       out.won.next = off + out.won.rows.length < hit.length ? off + out.won.rows.length : 0;
     }
-    out.note = 'sum tính trên mọi phần nhà thầu đã dự trong dữ liệu bot đã tải (không phải toàn bộ lịch sử muasamcong). bid / won phân trang theo off, n.';
+    out.note = 'q khớp CHỨA chuỗi, có phân biệt dấu (viết tên đúng dấu như trên muasamcong, vd. "Hùng Vĩ|HUNG VI"). sum tính trên các phần nhà thầu đã dự trong dữ liệu bot đã tải (không phải toàn bộ lịch sử muasamcong). bid / won phân trang theo off, n.';
     return out;
   }
 
