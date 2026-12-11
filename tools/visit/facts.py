@@ -137,7 +137,7 @@ def build(w, team, pics, d0, d1):
             pr = str(r[ix['Mức độ ưu tiên']])
             if not re.match(r'^[12] ', pr): continue
             n = nk(r[ix['Bệnh viện']])
-            if n in met or any(len(n) >= 10 and (n in m or m in n) for m in met): continue
+            if n in met or any(len(n) >= 10 and len(m) >= 10 and (n in m or m in n) for m in met): continue
             miss.append({'bv': r[ix['Bệnh viện']], 'prov': r[ix['Tỉnh thành']], 'grp': r[ix['Nhóm sản phẩm']], 'prio': pr, 'why': r[ix['Lý do ưu tiên']],
                          'need': r[ix['Nhu cầu ước tính / năm (cái · sợi)']], 'sales': r[ix['Sales đã cập nhật (bước · ngày · người)']]})
         miss.sort(key=lambda x: (x['prio'], -(x['need'] if isinstance(x['need'], (int, float)) else 0)))
