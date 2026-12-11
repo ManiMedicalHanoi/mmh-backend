@@ -1,6 +1,12 @@
 [
- {"type":"status"},
- {"id":"nt1","type":"rows","book":"nt","tab":"Nhà thầu tham dự","cols":"Khu vực|Tỉnh thành|Chủ đầu tư|Tên gói thầu|Số TBMT|Mã phần (lô)|Tên phần (lô)|Tên nhà thầu|Giá dự thầu|Kết quả|Giá dự thầu sau hiệu chỉnh sai lệch thừa (nếu có), giảm giá (nếu có)|Điểm kỹ thuật (nếu có)|Giá đánh giá (nếu có)|Giá trúng thầu (VND)|Lý do không đáp ứng|Các nội dung khác (nếu có)","out":"nt.jsonl.gz","n":6000},
- {"id":"hits1","type":"hits","out":"hits.json.gz"},
- {"id":"hh1","type":"rows","book":"hh","tab":"Hàng hóa trúng thầu","cols":"Tỉnh thành|Chủ đầu tư|Tên gói thầu|Số TBMT|Mã phần/lô|Tên phần/lô|Nhà thầu trúng thầu|Danh mục hàng hóa|Ký mã hiệu|Nhãn hiệu|Hãng sản xuất|Đơn vị tính|Khối lượng|Xuất xứ|Cấu hình, tính năng kỹ thuật cơ bản|Chủng loại (Models)|Đơn giá trúng thầu|Thành tiền (đã bao gồm thuế, phí, lệ phí)","out":"hh.jsonl.gz","n":6000}
+ {"id":"blob1","type":"blobs","conc":3,"files":[
+  {"id":"1U_qQRNNE-zl0h-sEenbSd-erKRMCZu6F","no":"IB2500489278","name":"HSMT ky thuat"},
+  {"id":"1zrd2NYg7R_nwzDHUGhql3mSWN0j_-IiT","no":"IB2500489278","name":"Tieu chuan danh gia"},
+  {"id":"18gV0Z1WSGuMfh33VlGlOigomglje2itr","no":"IB2500489278","name":"BCDG"},
+  {"id":"1c7boZzTD_XfOFUphGbDMIGuKcItn8Lv0","no":"IB2500489278","name":"Sua doi HSMT"},
+  {"id":"1LHs-aZEyutBAO_N_RQzkyE5M8XB2Hegm","no":"IB2600153789","name":"HSMT ky thuat"},
+  {"id":"1iMI7cTqFZ311GhoTg1dmqwGwNOpHq8C3","no":"IB2600153789","name":"Tieu chuan danh gia"},
+  {"id":"1YPvWYy6qCI_2NCeGbwBjkDMoixizPWT5","no":"IB2600153789","name":"BCDG"},
+  {"id":"1vq5h1SW9emHN8AeH3LHuvCebnKd5vpyY","no":"IB2600036887","name":"BCDG"}]},
+ {"id":"prio1","type":"prio","pri":0,"keys":["kqdt:IB2500617673-00","kqdt:IB2500625208-00","kqdt:IB2500562522-00","kqdt:IB2600056801-00","kqdt:IB2600164290-01","kqdt:IB2600261967-00","kqdt:IB2600377418-00","kqdt:IB2600083589-00"]}
 ]
