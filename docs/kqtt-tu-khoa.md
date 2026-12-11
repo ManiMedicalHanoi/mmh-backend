@@ -2,6 +2,8 @@
 
 > Ghi 11/12/2026 theo yêu cầu người dùng, chốt lựa chọn cùng ngày. Phần A = **quy tắc** (cách người dùng đang tải tay, giữ đúng).
 > Phần B = **prompt** dán vào phiên Claude mới để xây luồng tự động.
+>
+> **ĐÃ LÀM 11/12/2026**: tender-info `MMH_WatchKqtt.gs` + tiện ích "MMH Tải hồ sơ thầu" v1.8 (popup ▸ KQTT THEO TỪ KHOÁ). Chi tiết kỹ thuật: CLAUDE.md của kho này (mục 11/12/2026).
 
 ---
 
