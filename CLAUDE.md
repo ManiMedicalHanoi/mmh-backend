@@ -1491,3 +1491,11 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   gói thuê bao, không gọi API trả phí), tối đa 2 phiên cùng lúc. Phiên làm theo docs/market-competition.md: `mcStep` (tiến độ hiện trên app) · `mcFile` (hình ảnh / tài liệu ⇒ Drive "Market Competition" ▸ chuyên khoa ▸ hãng ▸ nhóm SP, `MC_ROOT`)
   · `mcPut` (kết quả JSON; **mọi dữ kiện phải có `src` = URL**, thiếu ⇒ từ chối mã `SRC`) · `mcFail`. App đọc `mcList` / `mcGet`. `mcTick_` (hwWarm): phiên im quá 150 phút ⇒ "Quá giờ", còn chỗ ⇒ mở yêu cầu chờ.
   Kết quả nghiên cứu KHÔNG ghi vào kho này. Kiểm tra: ping `training?action=mcStatus&key=<8 ký tự cuối Script ID>&full=1`.
+- **12/12/2026 — Market Competition v2: nghiên cứu ĐỦ BƯỚC + nghiên cứu NHÀ THẦU (người dùng: 7 lượt đầu chỉ 2–8 phút, nông)**: nguyên nhân — mạng môi trường Routine chặn website hãng, không có mmh-library,
+  không có dữ liệu nhà thầu tham dự / HSMT (phiên làm tay lấy qua workflow TT57 cần push), máy chủ không kiểm độ sâu. Nay: ① môi trường "MMH Market Competition" mạng mở mọi trang;
+  ② tender-info `MMH_WatchComp.gs` ▸ **`botComp`** (khoá bot hoặc 8 ký tự cuối Script ID tender-info, chỉ đọc): `op=brand` (hàng hóa trúng theo hãng, đủ cột ký mã hiệu / model / số lưu hành) · `vendor` (nhà thầu: tóm tắt dự / trúng / trượt / giá trị / lý do / theo năm + từng phần đã dự + hàng đã trúng kèm nhóm SP MMH)
+  · `lots` (mọi nhà thầu tham dự + hàng trúng của ≤ 40 số TBMT) · `files` (hồ sơ đã tải của gói) · `blob` / `text` · `stat`; đọc theo cột rồi theo cụm dòng (không đọc cả 2 file tổng);
+  ③ Training Hub v3.79 `RH_MarketComp.gs`: `mcPut` cần `audit` (kqtt_rows · site_pages ≥ 3 · bid_lots · hsmt_docs · images · docs · mani_src…; bước bỏ phải có lý do ≥ 20 ký tự ở `audit.skipped`) ⇒ thiếu thì mã `DEPTH`;
+  yêu cầu **nhà thầu** = Mã nhóm `NT` (`sp: nt`, `brand` = tên nhà thầu, thư mục Drive "Nhà thầu ▸ <tên>"), mẫu kết quả riêng (profile · stats · years · groups · brands · customers · rivals · wins · losses), tin nhắn mở phiên có `kind: brand | vendor`.
+  Quy trình + mẫu JSON: `docs/market-competition.md` (mục 3 công cụ, 4 hãng, 7 nhà thầu). Kết quả cũ không có `audit` ⇒ app ghi "bản nhanh", bấm Cập nhật lại.
+
