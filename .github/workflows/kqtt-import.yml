@@ -1,0 +1,25 @@
+name: KQTT theo từ khoá — nhập dữ liệu cũ
+# Nhập 39 file KQTT tải tay (Tender-Result ▸ raw/KQTT, công khai) vào các Google Sheet "KQTT theo từ khoá" (tender-info ▸ MMH_WatchKqtt.gs).
+# Chạy lại an toàn: máy chủ bỏ dòng trùng. tools/kqtt/import.py.
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: 'Chỉ các từ khoá (cách dấu phẩy, trống = tất cả)', default: '' }
+      dry: { description: '1 = chỉ đếm, không ghi', default: '0' }
+permissions: { contents: read }
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      KQ_ONLY: ${{ inputs.only }}
+      KQ_DRY: ${{ inputs.dry }}
+      KQ_SRC: tr/raw/KQTT
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "backends.json\ntools/kqtt", sparse-checkout-cone-mode: false }
+      - uses: actions/checkout@v4
+        with: { repository: ManiMedicalHanoi/Tender-Result, path: tr, sparse-checkout: raw/KQTT, sparse-checkout-cone-mode: false }
+      - run: pip install -q openpyxl
+      - run: python3 tools/kqtt/import.py

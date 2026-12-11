@@ -1,0 +1,9 @@
+{
+  "_ghi_chu": "Bot tổng hợp đi địa bàn (bot.py). live = true ⇒ 16:00 thứ Bảy gửi thật tới To / CC; false ⇒ chỉ gửi bản xem trước cho previewTo. Tên PIC = USER_MAP của backend CRM.",
+  "live": false,
+  "previewTo": "Giang",
+  "teams": {
+    "surg": { "team": "surgical", "crm": "crm-surgical", "name": "Ngoại khoa & Nhãn khoa", "pics": ["Viet Ha", "Khang"], "to": "Giang", "cc": ["Tuyen", "Nguyen Ha"] },
+    "dent": { "team": "dental", "crm": "crm-dental", "name": "Nha khoa", "pics": ["Viet", "Vinh", "Phuong"], "to": "Viet", "cc": ["Tuyen", "Nguyen Ha"] }
+  }
+}

@@ -20,18 +20,24 @@
    Chạy: kscTick ▸ kdkTick_ (≤ 1 lần / 60 phút, 07:30–22:00 giờ VN). Sửa file KBI ⇒ nguồn KBI của KPI Sync tự đọc lại (L3-xx).
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
-  VER: '1.0',
+  VER: '1.1',
   FROM: '2026-12-04',
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
     { k: 'backoffice', lb: 'Back office', id: '1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA' },
-    { k: 'management', lb: 'Management',  id: '1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ' }
+    { k: 'management', lb: 'Management',  id: '1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ' },
+    /* v1.1 (11/12/2026): việc CRM chưa cập nhật — sổ _DEADLINE_MISS trong file CRM (MMH_CrmMiss.gs, ghi lúc 7:00 qua Training Hub) */
+    { k: 'crm-dental',   lb: 'CRM Dental',   id: '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0', crm: 1 },
+    { k: 'crm-surgical', lb: 'CRM Surgical', id: '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM', crm: 1 },
+    { k: 'crm-eyeless',  lb: 'CRM Eyeless',  id: '1FxMj1uWZBi6yimnAlPCOG0dh2OF0dFfWIQntFXVduZA', crm: 1 }
   ],
+  CRM_FROM: '2026-12-15',                                                /* ngày bắt đầu trừ KBI việc CRM (Script Property KDK_CRM_FROM để đổi) */
   MISS: '_DEADLINE_MISS',
   REQ: '_DEADLINE_REQUESTS',
   EXCL_HDR: 'Không trừ KBI (lý do)',
   LINE: '- Trễ hạn công việc trên Report Hub (tự động · ',
-  LINE_RE: /^- Trễ hạn công việc trên Report Hub \(tự động · (\d+) việc\)/,
+  LINE_CRM: '- Trễ hạn công việc trên Report Hub / CRM (tự động · ',
+  LINE_RE: /^- Trễ hạn công việc trên (?:Report Hub|Report Hub \/ CRM|CRM) \(tự động · (\d+) việc\)/,
   MAX_LIST: 8,
   EVERY_MIN: 60
 };
@@ -44,6 +50,7 @@ function kdkIso_(v) {
 }
 function kdkDm_(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
 function kdkFrom_() { if (KDK._from) return KDK._from; try { return kdkIso_(PropertiesService.getScriptProperties().getProperty('KDK_FROM')) || KDK.FROM; } catch (e) { return KDK.FROM; } }
+function kdkCrmFrom_() { if (KDK._from) return KDK._from; try { return kdkIso_(PropertiesService.getScriptProperties().getProperty('KDK_CRM_FROM')) || KDK.CRM_FROM; } catch (e) { return KDK.CRM_FROM; } }
 function kdkTab_(ss, name) {
   var sh = ss.getSheetByName(name); if (!sh || sh.getLastRow() < 2) return { sh: sh, hd: [], rows: [] };
   var V = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues(), hd = V[0].map(kdkS_);
@@ -52,8 +59,10 @@ function kdkTab_(ss, name) {
 
 /* ① đọc sổ miss + yêu cầu gia hạn của 3 phòng ban ⇒ danh sách dòng việc bị trừ điểm */
 function kdkCollect_() {
-  var from = kdkFrom_(), fromYm = +from.slice(0, 7).replace('-', ''), all = [], err = [], skip = { early: 0, req: 0, pend: 0, excl: 0, test: 0 };
+  var from0 = kdkFrom_(), all = [], err = [], skip = { early: 0, req: 0, pend: 0, excl: 0, test: 0 };
   KDK.SRC.forEach(function (s) {
+    var from = s.crm ? kdkCrmFrom_() : from0, fromYm = +from.slice(0, 7).replace('-', '');
+    if (s.crm && kdkIso_(Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd')) < from && !KDK._from) { skip.crmWait = from; return; }
     var ss; try { ss = SpreadsheetApp.openById(s.id); } catch (e) { err.push(s.lb + ': ' + e); return; }
     var M = kdkTab_(ss, KDK.MISS), R = kdkTab_(ss, KDK.REQ);
     var exI = M.hd.indexOf(KDK.EXCL_HDR);                                /* cột K: người quản lý ghi lý do không trừ */
@@ -80,7 +89,7 @@ function kdkCollect_() {
       if (rq === 'wait') { skip.pend++; return; }
       var ym = +((due < from ? from : due).slice(0, 7).replace('-', ''));
       if (ym < fromYm) ym = fromYm;
-      all.push({ src: s.k, lb: s.lb, no: no, task: task, key: kdkS_(r['Key task']), pic: pic, due: due, last: last, days: +r['Days late'] || 0, ym: ym });
+      all.push({ src: s.k, lb: s.lb, crm: !!s.crm, no: no, task: task, key: kdkS_(r['Key task']), pic: pic, due: due, last: last, days: +r['Days late'] || 0, ym: ym });
     });
   });
   /* 1 dòng việc ⇒ 1 điểm / tháng */
@@ -89,7 +98,7 @@ function kdkCollect_() {
     var k = x.src + '|' + x.no + '|' + x.task.toLowerCase() + '|' + x.ym;
     if (seen[k]) return; seen[k] = 1; list.push(x);
   });
-  return { from: from, list: list, err: err, skip: skip };
+  return { from: from0, crmFrom: kdkCrmFrom_(), list: list, err: err, skip: skip };
 }
 
 /* ② gom theo PIC + tháng ⇒ số điểm trừ + dòng lý do */
@@ -101,7 +110,7 @@ function kdkGroups_(list) {
       return '"' + x.task.replace(/\s+/g, ' ').slice(0, 80) + '" (hạn ' + kdkDm_(x.due) + (x.src !== 'marketing' ? ', ' + x.lb : '') + ')';
     });
     G.n = n;
-    G.line = KDK.LINE + n + ' việc): ' + its.join('; ') + (n > KDK.MAX_LIST ? '; và ' + (n - KDK.MAX_LIST) + ' việc khác' : '') + '.';
+    G.line = (G.items.some(function (x) { return x.crm; }) ? KDK.LINE_CRM : KDK.LINE) + n + ' việc): ' + its.join('; ') + (n > KDK.MAX_LIST ? '; và ' + (n - KDK.MAX_LIST) + ' việc khác' : '') + '.';
   });
   return g;
 }
@@ -109,7 +118,7 @@ function kdkGroups_(list) {
 /* ③ ghi vào Detail report */
 function kdkApply_(run, depth) {
   var C = kdkCollect_(), G = kdkGroups_(C.list), kss = SpreadsheetApp.openById(KSC_KBI.ID), K = kscKbiRead_(kss);
-  var out = { ok: true, ver: KDK.VER, from: C.from, run: !!run, misses: C.list.length, skip: C.skip, err: C.err, groups: [], noRow: [], writes: 0 };
+  var out = { ok: true, ver: KDK.VER, from: C.from, crmFrom: C.crmFrom, run: !!run, misses: C.list.length, skip: C.skip, err: C.err, groups: [], noRow: [], writes: 0 };
   if (K.err) { out.ok = false; out.error = K.err; return out; }
   var sh = K.sheet, lc = sh.getLastColumn(), hd = null, hr = 0;
   var top = sh.getRange(1, 1, Math.min(10, sh.getLastRow()), lc).getValues();

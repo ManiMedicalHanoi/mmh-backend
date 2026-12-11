@@ -167,25 +167,39 @@ def build(w, team, pics, d0, d1):
         hv = C.defaultdict(lambda: {'valFy': 0, 'kinds': set(), 'stage': set(), 'grp': set(), 'npp': set(), 'kenh': ''})
         for x in fa:
             h = hv[x.get('hosp') or '']; h['valFy'] += float(x.get('valFy') or 0) if str(x.get('inFc', '')).startswith('Có') else 0
-            h['kinds'].add(x.get('kind') or ''); h['stage'].add(x.get('stage') or ''); h['grp'].add(str(x.get('grp') or '')[:1]); h['npp'].add(x.get('npp') or ''); h['kenh'] = x.get('kenh') or h['kenh']
-        metset = {nk(x['acc']) for x in L}
-        def wasmet(name):
-            n = nk(name); return n in metset or any(len(n) >= 10 and len(m) >= 10 and (n in m or m in n) for m in metset)
-        P['faHosp'] = sorted([{'hosp': k, 'usdFy': round(v['valFy'] / RATE), 'kinds': sorted(v['kinds'] - {''}), 'stage': sorted(v['stage'] - {''}),
-                               'grp': ''.join(sorted(v['grp'] - {''})), 'npp': sorted(v['npp'] - {''}), 'kenh': v['kenh'], 'met': wasmet(k)} for k, v in hv.items() if k],
-                             key=lambda x: -x['usdFy'])[:40]
+            for f, k in (('kind', 'kinds'), ('stage', 'stage'), ('grp', 'grp'), ('npp', 'npp')):
+                if x.get(f): h[k].add(str(x[f]))
+            h['kenh'] = h['kenh'] or str(x.get('kenh') or '')
+        P['followUp'] = sorted([{'bv': k, 'usdFy': round(v['valFy'] / RATE), 'kinds': sorted(v['kinds'])[:4], 'stage': sorted(v['stage'])[:3],
+                                 'grp': sorted(v['grp'])[:4], 'npp': sorted(v['npp'])[:2], 'kenh': v['kenh']} for k, v in hv.items() if k],
+                               key=lambda r: -r['usdFy'])[:15]
+        # cơ hội thầu / mua sắm (Dental, MMH_Opp.gs — bản mới nhất)
+        opp = [x for x in vb.get('opp', []) if (x.get('pic') or '') == pic]
+        P['opp'] = [{'acc': x.get('acc') or x.get('account') or x.get('name'), 'stage': x.get('stage'), 'usd': x.get('usd'), 'at': str(x.get('at') or '')[:10],
+                     'note': str(x.get('note') or x.get('status') or '')[:160]} for x in opp][:20]
+        # Mở mới & SKU mới (case trong kỳ + lũy kế FY)
+        fy0 = d1[:4] + '-09-01' if d1[5:7] >= '09' else str(int(d1[:4]) - 1) + '-09-01'
+        def nday(x): return str(x.get('decAt') or x.get('subAt') or x.get('created') or '')[:10]
         na = [x for x in vb.get('na', []) if x.get('pic') == pic]
-        P['newAcc'] = [{k: x.get(k) for k in list(x)[:40] if k not in ('log', 'files', 'docs')} for x in na][-15:]
-        opp = [x for x in vb.get('opp', []) if x.get('pic') == pic]
-        P['opp'] = [{'acc': x['acc'], 'prov': x['prov'], 'kind': x['kind'], 'stage': x['stage'], 'usd': x['usd'], 'due': x['due'], 'note': x['note'][:160], 'at': x['at'], 'met': wasmet(x['acc'])} for x in opp]
-        for k in list(P):
-            if isinstance(P[k], C.Counter): P[k] = dict(P[k])
+        P['newAccount'] = [{'d': nday(x), 'acc': x.get('account'), 'loai': x.get('type'), 'sku': str(x.get('sku') or '')[:120], 'npp': x.get('npp'),
+                            'st': x.get('status'), 'usd': round(float(x.get('amount') or 0) / RATE) if str(x.get('amount') or '').replace('.', '', 1).isdigit() else 0}
+                           for x in na if d0 <= nday(x) <= d1]
+        okFy = [x for x in na if x.get('status') == 'Approved' and fy0 <= nday(x) <= d1]
+        P['newAccountFy'] = {'n': len(okFy), 'usd': sum(round(float(x.get('amount') or 0) / RATE) for x in okFy
+                                                         if str(x.get('amount') or '').replace('.', '', 1).isdigit())}
         out['people'][pic] = P
     return out
 
+
+def json_default(o):
+    if isinstance(o, set): return sorted(o)
+    if isinstance(o, C.Counter): return dict(o)
+    raise TypeError(str(type(o)))
+
+
 if __name__ == '__main__':
     w, team, pics, d0, d1 = sys.argv[1:6]
-    res = build(w, team, pics.split(','), d0, d1)
-    s = json.dumps(res, ensure_ascii=False, indent=1, default=str)
-    if len(sys.argv) > 6: open(sys.argv[6], 'w').write(s)
-    else: print(s)
+    res = build(w, team, [p.strip() for p in pics.split(',') if p.strip()], d0, d1)
+    txt = json.dumps(res, ensure_ascii=False, default=json_default)
+    if len(sys.argv) > 6: open(sys.argv[6], 'w').write(txt)
+    else: print(txt)

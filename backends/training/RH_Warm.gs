@@ -62,6 +62,7 @@ function hwWarm() {
   try { out.mr = mrTick_(); } catch (e) { out.errors.push('mr: ' + e); }        // ★ v3.61 — hàng chờ email tự động mmh.notify (RH_MailRelay.gs)      // ★ v3.58 — email quá hạn 7:00 + tổng hợp tuần HOD (RH_TaskKick.gs)         // ★ v3.54 — đồng bộ / nhắc việc Theo dõi thầu CRM Surgical (RH_FuKick.gs)
   try { out.rhp = rhpTick_(false); } catch (e) { out.errors.push('rhp: ' + e); }   // ★ v3.62 — thông báo đẩy Tender Map (RH_TenderPush.gs)
   try { out.rhnm = rhnmTick_(); } catch (e) { out.errors.push('rhnm: ' + e); }
+  try { if (typeof vbkTick_ === 'function') out.vbk = vbkTick_(); } catch (e) { out.errors.push('vbk: ' + e); }   // ★ v3.75 — bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs)
   try { out.mkk = mkkTick_(); } catch (e) { out.errors.push('mkk: ' + e); }      // ★ v3.60 — dựng kho Thị trường thầu mỗi sáng (RH_MkKick.gs)   // ★ v3.56 — đánh thức email sáng Cập nhật thầu (RH_NotifyMail.gs)
   try { out.dk = dkTick_(); } catch (e) { out.errors.push('dk: ' + e); }
   try { out.dy = dyTick_(); } catch (e) { out.errors.push('dy: ' + e); }
