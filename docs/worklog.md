@@ -1,7 +1,7 @@
 # Sổ việc Claude (11/12/2026)
 
 Theo dõi mọi việc đang làm trên **nhiều tài khoản Claude** + tiếp tục ở tài khoản khác chỉ bằng câu **"tiếp tục"**.
-App: https://manimedicalhanoi.github.io/territory-data-portal/so-viec/ (đăng nhập email công ty, chỉ Admin hoặc PIC trong Script Property `WL_VIEWERS` của Training Hub).
+App: https://manimedicalhanoi.github.io/MMH-Survey/so-viec/ (đăng nhập email công ty, chỉ Admin hoặc PIC trong Script Property `WL_VIEWERS` của Training Hub).
 
 ## Luồng dữ liệu
 
