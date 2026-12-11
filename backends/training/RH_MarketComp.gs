@@ -25,7 +25,7 @@ var MC = {
   // mục dữ kiện trong kết quả: mỗi phần tử phải có src (URL) hoặc src[] không rỗng
   FACTS: ['profile.dist', 'products', 'compare', 'general', 'losses', 'wins', 'weak', 'suggest', 'timeline', 'images', 'docs'],
   // ★ v3.79 — nghiên cứu NHÀ THẦU (Mã nhóm = NT): hồ sơ công ty về thầu
-  NT: 'NT', FACTS_NT: ['profile.people', 'brands', 'groups', 'customers', 'rivals', 'wins', 'losses', 'years', 'timeline', 'news', 'docs', 'images'],
+  NT: 'NT', FACTS_NT: ['profile.people', 'profile.contacts', 'brands', 'groups', 'customers', 'rivals', 'wins', 'losses', 'years', 'timeline', 'news', 'docs', 'images'],
   WHY_MIN: 20   // số ký tự tối thiểu của 1 lý do bỏ bước (audit.skipped)
 };
 

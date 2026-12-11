@@ -122,7 +122,8 @@ Cổng độ sâu (`DEPTH`): cần `kqtt_rows` ≥ 1, `site_pages` ≥ 3, `bid_l
 
 ## 7. Nghiên cứu NHÀ THẦU (`kind: vendor`, `g` = `NT`, `brand` = tên nhà thầu)
 
-App: Hợp đồng ▸ bấm tên nhà thầu trúng ⇒ hồ sơ nhà thầu ▸ **Nghiên cứu nhà thầu**. Thư mục Drive: `Nhà thầu ▸ <tên> ▸ Hồ sơ nhà thầu`.
+App: tab **Nhà thầu** (xếp hạng, hồ sơ, lịch sử trúng thầu theo năm, mặt hàng MANI đã trúng, bản đồ địa bàn) ▸ **Nghiên cứu nhà thầu**; bấm tên nhà thầu ở mọi danh sách cũng mở hồ sơ này.
+Liên hệ chỉ lấy thông tin CÔNG KHAI của doanh nghiệp (trang công ty, đăng ký doanh nghiệp); không lấy số điện thoại / email cá nhân từ mạng xã hội. Thư mục Drive: `Nhà thầu ▸ <tên> ▸ Hồ sơ nhà thầu`.
 
 | % | Bước | Việc phải làm | `audit` |
 |---|---|---|---|
@@ -130,7 +131,7 @@ App: Hợp đồng ▸ bấm tên nhà thầu trúng ⇒ hồ sơ nhà thầu �
 | 25 | Phân tích mặt hàng và hãng | từ `won` + KQTT lịch sử (lọc cột nhà thầu trúng): tỉ trọng theo chuyên khoa (nhãn khoa · nha khoa · ngoại khoa · khác) và theo nhóm sản phẩm MMH, hãng họ phân phối (SL, giá trị), có bán hàng MANI không, bán hãng nào cạnh tranh với MANI | |
 | 45 | Phân tích khách hàng và địa bàn | chủ đầu tư mua nhiều nhất, tỉnh / miền, gói lớn nhất, hợp đồng còn hiệu lực | |
 | 60 | Xem đối thủ cùng dự và lý do trượt | `op=lots` cho ≥ 3 gói (gói lớn nhất + gói trượt gần đây + gói đối đầu nhà phân phối của MMH): ai cùng dự, họ thắng / thua ai, chênh giá, lý do loại hay gặp | `lots_read` |
-| 80 | Đọc thông tin công ty | mở trang công ty, trang đăng ký doanh nghiệp / mã số thuế, trang nhà thầu trên muasamcong, tin tức: năm thành lập, địa chỉ, người đại diện, ngành nghề, quy mô, hãng công bố là nhà phân phối | `web_pages` |
+| 80 | Đọc thông tin công ty | mở trang công ty (trang Liên hệ), trang đăng ký doanh nghiệp / mã số thuế, trang nhà thầu trên muasamcong, tin tức: năm thành lập, địa chỉ, **điện thoại, email công ty** (thông tin liên hệ công khai của doanh nghiệp; đầu mối phòng thầu / kinh doanh nếu trang công ty có ghi), người đại diện, ngành nghề, quy mô, hãng công bố là nhà phân phối | `web_pages` |
 | 92 | Viết kết luận và gửi kết quả | nhà thầu này là đối tác, đối thủ hay cả hai với MMH; nên làm gì | `minutes` |
 
 ```json
@@ -138,7 +139,8 @@ App: Hợp đồng ▸ bấm tên nhà thầu trúng ⇒ hồ sơ nhà thầu �
   "v": 2, "kind": "vendor",
   "summary": "2–3 câu: quy mô, mạnh ở đâu, quan hệ với MMH (đang bán hàng MANI / bán hãng cạnh tranh), việc nên làm.",
   "audit": { "bid_lots": 0, "win_lots": 0, "lose_lots": 0, "lots_read": 0, "web_pages": 0, "minutes": 0, "skipped": {} },
-  "profile": { "name": "Tên pháp nhân đầy đủ", "tax": "Mã số thuế", "addr": "…", "founded": "yyyy", "site": "https://…", "scale": "vốn, nhân sự nếu có", "src": ["https://…"],
+  "profile": { "name": "Tên pháp nhân đầy đủ", "tax": "Mã số thuế", "addr": "…", "phone": ["số điện thoại công ty"], "email": ["email công ty"], "founded": "yyyy", "site": "https://…", "scale": "vốn, nhân sự nếu có", "src": ["https://…"],
+               "contacts": [ { "name": "Đầu mối (nếu trang công ty công bố)", "role": "Phòng thầu / kinh doanh", "phone": "…", "email": "…", "src": "https://…" } ],
                "people": [ { "name": "Người đại diện", "role": "…", "src": "https://…" } ] },
   "stats": { "lots": 0, "pkgs": 0, "win": 0, "lose": 0, "winRate": 0, "winVnd": 0, "from": "yyyy", "to": "yyyy" },
   "years":    [ { "y": "2026", "lots": 0, "win": 0, "lose": 0, "winVnd": 0, "src": "https://…" } ],
