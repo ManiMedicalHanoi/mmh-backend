@@ -181,7 +181,7 @@ function all(){
  const next={};(D.items||[]).forEach(x=>{if(x.from)next[x.from]=x});
  return (D.items||[]).concat((U.man||[]).map(m=>Object.assign({ui:'chat',status:'doing'},m))).map(x=>{const s=U.st[x.key]||{};
   const live=x.live==='run'&&Date.now()-Date.parse(x.updated)<30*6e4;
-  let st=s.d||x.status==='done'?'done':next[x.key]?'moved':x.status==='wait'?'wait':x.status==='block'?'block':live?'run':'idle';
+  let st=s.d||x.status==='done'?'done':next[x.key]?'moved':live?'run':x.status==='wait'?'wait':x.status==='block'?'block':'idle';
   return Object.assign({},x,{_st:st,_h:!!s.h,_next:next[x.key],_new:Date.parse(x.updated)>(SEEN[x.key]||0)&&!!SEEN[x.key]||(!SEEN[x.key]&&Date.now()-Date.parse(x.updated)<36e5)})}).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))}
 const STL={run:'<span class="dot"></span>Claude đang chạy',wait:'Chờ bạn trả lời',idle:'Đang dở',done:'✓ Xong',block:'Đang vướng',moved:'→ Đã chuyển phiên khác'};
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
@@ -223,7 +223,7 @@ function acctBar(){const A={};
  $('#accts').innerHTML=L.map(o=>{const u=o.use,hold=(U.hold||{})[o.a];let rs='';
   if(u&&u.r5&&u.r5*1000>Date.now()&&u.u5>=.9)rs='Mở lại '+hm(new Date(u.r5*1000).toISOString());
   if(hold&&Date.parse(hold.until)>Date.now())rs='Hết lượt tới '+hm(hold.until);
-  return `<button class="ac" data-ac="${esc(o.a)}" aria-pressed="${F.acct===o.a}"><b>${esc(o.a)}${o.run?'<span class="dot" title="Claude đang chạy"></span>':''}</b><span class="m">${o.n} việc dở${rs?' · <b style="color:var(--wait)">'+esc(rs)+'</b>':''}</span>${u?b(u.u5,'5 giờ')+b(u.u7,'7 ngày')+`<span class="m">số liệu lúc ${esc(ago(u.at))}</span>`:'<span class="m">chưa có % lượt dùng</span>'}</button>`}).join('')}
+  return `<button class="ac" data-ac="${esc(o.a)}" aria-pressed="${F.acct===o.a}"><b>${esc(o.a)}${o.run?'<span class="dot" title="Claude đang chạy"></span>':''}</b><span class="m">${o.n} việc dở${rs?' · <b style="color:var(--wait)">'+esc(rs)+'</b>':''}</span>${u?b(u.r5&&u.r5*1000<Date.now()?0:u.u5,'5 giờ')+b(u.r7&&u.r7*1000<Date.now()?0:u.u7,'7 ngày')+`<span class="m"${Date.now()-Date.parse(u.at)>36e5?' style="color:var(--wait)"':''}>số liệu lúc ${esc(ago(u.at))}${u.r5&&u.r5*1000<Date.now()?' · 5 giờ đã mở lại':''}</span>`:'<span class="m">chưa có % lượt dùng</span>'}</button>`}).join('')}
 function draw(){
  const d=new Date();$('#today').textContent=['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+(AT?' · cập nhật '+AT.slice(-5):'');
  acctBar();

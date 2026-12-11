@@ -191,12 +191,18 @@ function hook() {
   st.started = st.started || nowIso();
   if (ev === 'UserPromptSubmit') {
     st.live = 'run'; st.turns = (st.turns || 0) + 1; st.lastAsk = nowIso();
+    if (st.status === 'wait' || st.status === 'done') st.status = 'doing';  /* người dùng đã trả lời / giao việc mới */
     if (!st.first && inp.prompt) st.first = String(inp.prompt).replace(/\s+/g, ' ').slice(0, 160);
   } else if (ev === 'Stop' || ev === 'SessionEnd') { st.live = 'idle'; st.lastStop = nowIso(); }
   else if (ev === 'SessionStart') st.live = st.live || 'idle';
   st.repos = repos(st.cwd);
   const cv = convo(inp.transcript_path); if (cv) { st.asks = cv.asks; st.reply = cv.reply; st.nAsk = cv.nAsk; if (!st.first && cv.asks.length) st.first = cv.asks[0].t.slice(0, 160); }
   st.ev = ev; save(st); kick(I.key);
+  /* % lượt dùng chỉ đọc được bằng công cụ list_events của Claude ⇒ số cũ > 25 phút thì nhắc 1 câu ngắn ở đầu lượt (phiên cloud) */
+  if (ev === 'UserPromptSubmit' && process.env.CLAUDE_CODE_REMOTE_SESSION_ID) {
+    const u = rd(path.join(DIR, 'use.json'), {}), at = Date.parse((st.use && st.use.at) || u.at || 0) || 0;
+    if (Date.now() - at > 25 * 60e3) process.stdout.write(`Sổ việc Claude: % lượt dùng đã cũ — trong lượt này gọi list_events (session_id ${process.env.CLAUDE_CODE_REMOTE_SESSION_ID}, kinds ["rate_limit_event"], limit 20) rồi chạy \`node tools/worklog/wl.mjs use <u5> <u7> <r5> <r7>\` (không cần báo người dùng).\n`);
+  }
   if (ev === 'SessionStart') {
     const plan = (st.plan || []).length ? ` Việc đang ghi: "${st.title || st.name || st.first || ''}", ${st.plan.filter(x => x.d).length}/${st.plan.length} bước.` : '';
     process.stdout.write(`Sổ việc Claude: phiên này đang được ghi tự động (tài khoản ${st.acct}).${plan} Theo CLAUDE.md ▸ "Sổ việc Claude": khi đã rõ việc, chạy \`node tools/worklog/wl.mjs title "…"\` + \`plan "bước 1" "bước 2" …\`; xong mỗi bước \`done <số>\`; cập nhật % lượt dùng bằng \`use\`.\n`);
@@ -229,7 +235,7 @@ function cli(cmd, args) {
   else if (cmd === 'from') { st.from = String(args[0] || '').replace(/[^\w-]/g, ''); }
   else if (cmd === 'step') st.step = args.join(' ').slice(0, 200);
   else if (cmd === 'status') st.status = ['doing', 'wait', 'done', 'block'].includes(args[0]) ? args[0] : 'doing';
-  else if (cmd === 'use') { const [u5, u7, r5, r7] = args.map(Number); st.use = { u5, u7, r5, r7, at: nowIso() }; }
+  else if (cmd === 'use') { const [u5, u7, r5, r7] = args.map(Number); st.use = { u5, u7, r5, r7, at: nowIso() }; fs.writeFileSync(path.join(DIR, 'use.json'), JSON.stringify(st.use)); }
   else { console.log('Lệnh: title · plan · add · done · undo · step · status · use · from · show'); process.exit(1); }
   if (cmd !== 'status' && cmd !== 'use' && st.status === 'done' && cmd !== 'done') st.status = 'doing';
   st.status = st.status || 'doing';
