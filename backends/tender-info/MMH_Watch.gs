@@ -63,6 +63,8 @@ function wtDo_(a, p) {
   }
   // 05/12/2026 — MMH_WatchTau.gs: Training Hub (khoá = 8 ký tự cuối Script ID tender-info) hỏi tiến độ thật của các số TBMT đang theo dõi (Theo dõi thầu / cơ hội thầu)
   if (a === 'botTau' && !wtBotOk_(p.key) && wtauKeyOk_(p.key)) return wtauStat_(p);
+  // 12/12/2026 — MMH_WatchComp.gs: dữ liệu thầu cho phiên nghiên cứu đối thủ / nhà thầu (Market Competition), khoá bot hoặc 8 ký tự cuối Script ID, chỉ đọc
+  if (a === 'botComp') return (wtBotOk_(p.key) || wtauKeyOk_(p.key)) ? wtcpAction_(p) : { ok: false, code: 'KEY', error: 'Khoá không đúng.' };
   // 10/12/2026 — MMH_SheetReplace.gs: ghi đè nội dung 1 Google Sheet bằng file .xlsx (giữ link), khoá = 8 ký tự cuối Script ID
   if (a === 'botSheetReplace') return wtauKeyOk_(p.key) ? wtsrDo_(p) : { ok: false, code: 'KEY', error: 'Khoá không đúng.' };
   if (/^bot/.test(a)) {

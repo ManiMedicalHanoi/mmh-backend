@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
- *  RH_MarketComp.gs — KHO NGHIÊN CỨU ĐỐI THỦ "Market Competition" (11/12/2026, HUB v3.78, người dùng yêu cầu)
+ *  RH_MarketComp.gs — KHO NGHIÊN CỨU ĐỐI THỦ "Market Competition" (11/12/2026, HUB v3.78, người dùng yêu cầu; v3.79 12/12/2026: nghiên cứu NHÀ THẦU (Mã nhóm NT) + cổng độ sâu audit ⇒ mã DEPTH)
  *  App Tender Result ▸ Đối thủ: chọn nhóm sản phẩm ⇒ hãng ⇒ hồ sơ cạnh tranh + nút "Cập nhật nghiên cứu".
  *  Nghiên cứu do PHIÊN CLAUDE (Routine, gói thuê bao của người dùng — không gọi API trả phí) làm theo
  *  docs/market-competition.md; máy chủ này chỉ: xếp hàng chờ, mở phiên (/fire), nhận tiến độ, nhận kết quả,
@@ -18,12 +18,15 @@
  * ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
 var MC = {
   ROOT: 'Market Competition', BOOK: 'Market Competition · Danh mục nghiên cứu', TAB: 'NGHIÊN CỨU', MAX_RUN: 2, STALE_MIN: 150,
-  SP: { mat: 'Nhãn khoa', rang: 'Nha khoa', ngoai: 'Ngoại khoa' },
+  SP: { mat: 'Nhãn khoa', rang: 'Nha khoa', ngoai: 'Ngoại khoa', nt: 'Nhà thầu' },
   ST: { WAIT: 'Chờ', RUN: 'Đang chạy', DONE: 'Xong', FAIL: 'Lỗi', STALE: 'Quá giờ' },
   COLS: ['ID', 'Chuyên khoa', 'Mã nhóm', 'Nhóm sản phẩm', 'Hãng', 'Trạng thái', 'Bước', 'Phần trăm', 'Người yêu cầu', 'Yêu cầu lúc', 'Bắt đầu', 'Cập nhật',
          'Xong lúc', 'Thư mục', 'File dữ liệu', 'Tóm tắt', 'Số nguồn', 'Lỗi', 'Phiên'],
   // mục dữ kiện trong kết quả: mỗi phần tử phải có src (URL) hoặc src[] không rỗng
-  FACTS: ['profile.dist', 'products', 'compare', 'general', 'losses', 'wins', 'weak', 'suggest', 'timeline', 'images', 'docs']
+  FACTS: ['profile.dist', 'products', 'compare', 'general', 'losses', 'wins', 'weak', 'suggest', 'timeline', 'images', 'docs'],
+  // ★ v3.79 — nghiên cứu NHÀ THẦU (Mã nhóm = NT): hồ sơ công ty về thầu
+  NT: 'NT', FACTS_NT: ['profile.people', 'brands', 'groups', 'customers', 'rivals', 'wins', 'losses', 'years', 'timeline', 'news', 'docs', 'images'],
+  WHY_MIN: 20   // số ký tự tối thiểu của 1 lý do bỏ bước (audit.skipped)
 };
 
 function mcRoute_(action, p) {
@@ -109,7 +112,7 @@ function mcReq_(p) {
   var u = mcWho_(p); if (!u) return { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' };
   var g = mcS_(p.g).slice(0, 40), brand = mcS_(p.brand).slice(0, 80), gname = mcS_(p.gname).slice(0, 80), sp = mcS_(p.sp).slice(0, 12);
   if (!g || !brand) return { ok: false, error: 'Thiếu nhóm sản phẩm hoặc hãng.' };
-  if (/^mani\b/i.test(brand)) return { ok: false, error: 'Chỉ nghiên cứu hãng cạnh tranh.' };
+  if (g !== MC.NT && /^mani\b/i.test(brand)) return { ok: false, error: 'Chỉ nghiên cứu hãng cạnh tranh.' };
   var lock = LockService.getScriptLock(); if (!lock.tryLock(12000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận, vui lòng thử lại sau ít giây.' };
   var item;
   try {
@@ -172,9 +175,12 @@ function mcKick_() {
     if (!url || !tok) { out.noRoutine = true; mcActive_(out.run + out.wait > 0); return out; }
     while (q.length && out.run < MC.MAX_RUN) {
       var o = q.shift(), now = mcNow_();
-      var text = 'MMH Market Competition — nghiên cứu đối thủ theo yêu cầu từ app Tender Result (' + o.by + '): ' +
-        JSON.stringify({ id: o.id, sp: o.sp, g: o.g, gname: o.gname, brand: o.brand }) +
-        '. Làm đúng theo docs/market-competition.md của kho mmh-backend: báo tiến độ từng bước (mcStep), mọi dữ kiện kèm đường dẫn nguồn, lưu hình ảnh và tài liệu sản phẩm (mcFile), gửi kết quả (mcPut). Không hỏi lại người dùng; thiếu dữ liệu thì ghi rõ "chưa tìm thấy".';
+      var nt = o.g === MC.NT;
+      var text = 'MMH Market Competition — ' + (nt ? 'nghiên cứu NHÀ THẦU' : 'nghiên cứu đối thủ') + ' theo yêu cầu từ app Tender Result (' + o.by + '): ' +
+        JSON.stringify({ id: o.id, kind: nt ? 'vendor' : 'brand', sp: o.sp, g: o.g, gname: o.gname, brand: o.brand }) +
+        '. Làm đúng và ĐỦ theo docs/market-competition.md của kho mmh-backend (' + (nt ? 'mục 7 — nhà thầu' : 'mục 4 — hãng') + '): báo tiến độ từng bước (mcStep), mọi dữ kiện kèm đường dẫn nguồn, ' +
+        'lấy dữ liệu nhà thầu tham dự / lý do trượt / hồ sơ gói bằng lệnh botComp, lưu hình ảnh và tài liệu (mcFile), gửi kết quả kèm audit (mcPut). Máy chủ từ chối kết quả thiếu bước (mã DEPTH). ' +
+        'Không hỏi lại người dùng; thiếu dữ liệu thì ghi rõ "chưa tìm thấy".';
       var fr = drFire_(url, tok, text);
       if (fr.code >= 300) { mcSet_(sh, o.row, { 'Trạng thái': MC.ST.FAIL, 'Bước': '', 'Cập nhật': now, 'Lỗi': 'Không mở được phiên nghiên cứu (mã ' + fr.code + '). Admin kiểm tra lại Routine.' }); out.fireErr = fr.code; break; }
       mcSet_(sh, o.row, { 'Trạng thái': MC.ST.RUN, 'Bước': 'Đã mở phiên nghiên cứu, đang chuẩn bị', 'Phần trăm': 2, 'Bắt đầu': now, 'Cập nhật': now, 'Phiên': (fr.json && fr.json.claude_code_session_url) || '' });
@@ -223,14 +229,36 @@ function mcFile_(p) {
 
 /* kiểm tra: mọi dữ kiện có nguồn */
 function mcHasSrc_(x) { if (!x || typeof x !== 'object') return false; var s = x.src; if (Array.isArray(s)) return s.length > 0 && s.every(mcUrlOk_); return mcUrlOk_(s); }
-function mcCheck_(d) {
+function mcCheck_(d, nt) {
   var miss = [], n = 0, urls = {};
   var take = function (x) { var s = x && x.src; (Array.isArray(s) ? s : [s]).forEach(function (u) { if (mcUrlOk_(u)) urls[mcS_(u)] = 1; }); };
   var walk = function (arr, path) { if (!Array.isArray(arr)) return; arr.forEach(function (x, i) { n++; if (!mcHasSrc_(x)) { if (miss.length < 40) miss.push(path + '[' + i + ']'); } else take(x);
     if (x && Array.isArray(x.specs)) walk(x.specs, path + '[' + i + '].specs'); if (x && Array.isArray(x.rows)) walk(x.rows, path + '[' + i + '].rows'); }); };
-  MC.FACTS.forEach(function (k) { var v = d, ps = k.split('.'); for (var i = 0; i < ps.length && v; i++) v = v[ps[i]]; walk(v, k); });
+  (nt ? MC.FACTS_NT : MC.FACTS).forEach(function (k) { var v = d, ps = k.split('.'); for (var i = 0; i < ps.length && v; i++) v = v[ps[i]]; walk(v, k); });
   if (d.profile && typeof d.profile === 'object') { n++; if (!mcHasSrc_(d.profile)) miss.push('profile'); else take(d.profile); }
   return { n: n, miss: miss, urls: Object.keys(urls).length };
+}
+/* ★ v3.79 — cổng ĐỘ SÂU: kết quả phải kèm audit (đã làm những bước nào, bao nhiêu). Bước bỏ qua phải có lý do ≥ MC.WHY_MIN ký tự trong audit.skipped. */
+function mcDepth_(d, nt) {
+  var a = d.audit, miss = [], num = function (k) { return a && typeof a[k] === 'number' && isFinite(a[k]) ? a[k] : null; };
+  if (!a || typeof a !== 'object') return ['audit (xem mẫu trong docs/market-competition.md)'];
+  var sk = (a.skipped && typeof a.skipped === 'object') ? a.skipped : {}, why = function (k) { return mcS_(sk[k]).length >= MC.WHY_MIN; };
+  var need = function (k, min, label) { var v = num(k); if (v === null) { miss.push('audit.' + k + ' (' + label + ') chưa có số'); return; } if (v < min && !why(k)) miss.push('audit.' + k + ' = ' + v + ' (' + label + ', cần ≥ ' + min + ' hoặc ghi lý do ở audit.skipped.' + k + ')'); };
+  var len = function (k) { return Array.isArray(d[k]) ? d[k].length : 0; };
+  if (nt) {
+    need('bid_lots', 1, 'số phần nhà thầu đã dự, lấy bằng botComp op=vendor'); need('lots_read', 3, 'số gói đã xem chi tiết đối thủ cùng dự bằng botComp op=lots'); need('web_pages', 2, 'số trang web đã mở đọc về công ty');
+    if ((num('win_lots') || 0) > 0 && !len('wins')) miss.push('wins trống dù audit.win_lots > 0');
+    if ((num('lose_lots') || 0) > 0 && !len('losses') && !why('losses')) miss.push('losses trống dù audit.lose_lots > 0');
+    if (!len('groups') && !why('groups')) miss.push('groups (tỉ trọng theo nhóm hàng) trống');
+  } else {
+    need('kqtt_rows', 1, 'số dòng hàng hóa trúng thầu của hãng đã đọc'); need('site_pages', 3, 'số trang website hãng / FDA / catalogue đã MỞ ĐỌC nguyên văn');
+    need('bid_lots', 1, 'số phần nhà phân phối của hãng đã dự, lấy bằng botComp op=vendor'); need('hsmt_docs', 1, 'số tài liệu HSMT / báo cáo đánh giá đã đọc chữ');
+    need('images', 1, 'số hình ảnh sản phẩm đã lưu bằng mcFile'); need('docs', 1, 'số catalogue / IFU đã lưu bằng mcFile');
+    if (!mcS_(a.mani_src)) miss.push('audit.mani_src (thông số MANI lấy từ đâu: library | wiki)');
+    if (!len('compare') && !why('compare')) miss.push('compare (so sánh theo mã) trống');
+    if ((num('lose_lots') || 0) > 0 && !len('losses') && !why('losses')) miss.push('losses trống dù audit.lose_lots > 0');
+  }
+  return miss;
 }
 function mcPut_(p) {
   var j = mcJob_(p); if (j.err) return j.err;
@@ -238,16 +266,19 @@ function mcPut_(p) {
   if (!raw && mcS_(p.file)) { try { raw = DriveApp.getFileById(mcS_(p.file)).getBlob().getDataAsString(); } catch (e0) { return { ok: false, code: 'FILE', error: 'Không đọc được file kết quả trên Drive (tài khoản chạy máy chủ cần quyền xem).' }; } }   // dự phòng: phiên nghiên cứu không gọi thẳng được máy chủ ⇒ tạo file JSON trong thư mục sản phẩm rồi báo id
   var d; try { d = JSON.parse(raw); } catch (e) { return { ok: false, code: 'JSON', error: 'Kết quả không phải JSON hợp lệ.' }; }
   if (!d || typeof d !== 'object' || !mcS_(d.summary)) return { ok: false, code: 'SHAPE', error: 'Thiếu summary. Xem mẫu trong docs/market-competition.md.' };
-  var ck = mcCheck_(d);
+  var nt = j.o.g === MC.NT, ck = mcCheck_(d, nt);
   if (!ck.n) return { ok: false, code: 'SHAPE', error: 'Kết quả chưa có dữ kiện nào (products, compare, losses…).' };
   if (ck.miss.length) return { ok: false, code: 'SRC', error: 'Có ' + ck.miss.length + ' mục thiếu đường dẫn nguồn (src phải là URL). Bổ sung rồi gửi lại.', missing: ck.miss };
+  var dm = mcDepth_(d, nt);
+  if (dm.length) return { ok: false, code: 'DEPTH', error: 'Nghiên cứu chưa đủ bước (' + dm.length + ' mục). Làm tiếp các bước còn thiếu rồi gửi lại; bước không làm được phải ghi lý do cụ thể ở audit.skipped.', missing: dm };
+  d.kind = nt ? 'vendor' : 'brand';
   d.v = d.v || 1; d.id = j.o.id; d.g = j.o.g; d.gname = j.o.gname; d.brand = j.o.brand; d.sp = j.o.sp; d.at = mcNow_();
   var dirs = mcDirs_(j.o), f = dirs.prod.createFile('nghien-cuu ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd-HHmm') + '.json', JSON.stringify(d), 'application/json');
   mcSet_(j.sh, j.o.row, { 'Trạng thái': MC.ST.DONE, 'Bước': 'Hoàn thành', 'Phần trăm': 100, 'Cập nhật': d.at, 'Xong lúc': d.at, 'Thư mục': dirs.prod.getUrl(), 'File dữ liệu': f.getId(),
                           'Tóm tắt': mcS_(d.summary).slice(0, 600), 'Số nguồn': ck.urls, 'Lỗi': '' });
   if (j.o.file) { try { CacheService.getScriptCache().remove('mc_d_' + j.o.file); } catch (e) {} }
   try { if (j.o.by) rhnSheet_().appendRow(['N' + hubFmt(new Date(), 'yyMMddHHmmss') + Math.floor(Math.random() * 900 + 100), new Date(), j.o.by, 'Tender Result', 'research',
-    'Đã xong nghiên cứu ' + j.o.brand + ' · ' + (j.o.gname || j.o.g), mcS_(d.summary).slice(0, 300), 'https://manimedicalhanoi.github.io/Tender-Result/kqtt/#cp=' + encodeURIComponent(j.o.g + '|' + j.o.brand), 'Hệ thống', '', j.o.id, '']); } catch (e) {}
+    'Đã xong nghiên cứu ' + j.o.brand + ' · ' + (j.o.gname || j.o.g), mcS_(d.summary).slice(0, 300), 'https://manimedicalhanoi.github.io/Tender-Result/kqtt/#' + (nt ? 'nt=' + encodeURIComponent(j.o.brand) : 'cp=' + encodeURIComponent(j.o.g + '|' + j.o.brand)), 'Hệ thống', '', j.o.id, '']); } catch (e) {}
   var k = mcKick_();
   return { ok: true, id: j.o.id, facts: ck.n, sources: ck.urls, file: f.getUrl(), next: k.started };
 }
