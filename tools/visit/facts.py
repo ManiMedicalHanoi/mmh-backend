@@ -156,6 +156,28 @@ def build(w, team, pics, d0, d1):
             ri = {c: i for i, c in enumerate(cols)}
             P['tenderMap'] = [dict(zip(cols, r)) for r in fu[1:] if isinstance(r, list) and (r[ri['người cập nhật']] == pic or r[ri['PIC địa bàn']] == pic)
                               and d0[5:] <= str(r[ri['lúc']])[:5] <= d1[5:]]
+        # ── doanh số ước tính (USD, 26.000) — Follow up by Account (Surgical) / cơ hội thầu (Dental) + Mở mới ──
+        vb = load(w, team + '_vb'); RATE = 26000.0
+        if vb.get('rev'):
+            r0 = (vb['rev'].get('pics') or {}).get(pic) or {}
+            P['rev'] = {k: round((r0.get(k) or 0) / RATE) for k in ('won', 'nw', 'bid', 'exp', 'no')}
+            P['rev']['week'] = {'n': (r0.get('week') or {}).get('n', 0), 'exp': round(((r0.get('week') or {}).get('exp') or 0) / RATE)}
+            P['rev']['fy'] = vb['rev'].get('fy')
+        fa = [x for x in vb.get('fa', []) if x.get('pic') == pic]
+        hv = C.defaultdict(lambda: {'valFy': 0, 'kinds': set(), 'stage': set(), 'grp': set(), 'npp': set(), 'kenh': ''})
+        for x in fa:
+            h = hv[x.get('hosp') or '']; h['valFy'] += float(x.get('valFy') or 0) if str(x.get('inFc', '')).startswith('Có') else 0
+            h['kinds'].add(x.get('kind') or ''); h['stage'].add(x.get('stage') or ''); h['grp'].add(str(x.get('grp') or '')[:1]); h['npp'].add(x.get('npp') or ''); h['kenh'] = x.get('kenh') or h['kenh']
+        metset = {nk(x['acc']) for x in L}
+        def wasmet(name):
+            n = nk(name); return n in metset or any(len(n) >= 10 and len(m) >= 10 and (n in m or m in n) for m in metset)
+        P['faHosp'] = sorted([{'hosp': k, 'usdFy': round(v['valFy'] / RATE), 'kinds': sorted(v['kinds'] - {''}), 'stage': sorted(v['stage'] - {''}),
+                               'grp': ''.join(sorted(v['grp'] - {''})), 'npp': sorted(v['npp'] - {''}), 'kenh': v['kenh'], 'met': wasmet(k)} for k, v in hv.items() if k],
+                             key=lambda x: -x['usdFy'])[:40]
+        na = [x for x in vb.get('na', []) if x.get('pic') == pic]
+        P['newAcc'] = [{k: x.get(k) for k in list(x)[:40] if k not in ('log', 'files', 'docs')} for x in na][-15:]
+        opp = [x for x in vb.get('opp', []) if x.get('pic') == pic]
+        P['opp'] = [{'acc': x['acc'], 'prov': x['prov'], 'kind': x['kind'], 'stage': x['stage'], 'usd': x['usd'], 'due': x['due'], 'note': x['note'][:160], 'at': x['at'], 'met': wasmet(x['acc'])} for x in opp]
         for k in list(P):
             if isinstance(P[k], C.Counter): P[k] = dict(P[k])
         out['people'][pic] = P
