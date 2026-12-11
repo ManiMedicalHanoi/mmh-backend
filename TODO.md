@@ -92,3 +92,9 @@
       ③ (đã gửi người dùng file mmh-competitor-compare.skill 11/12/2026, có `references/research-store.md` — chờ người dùng tải lên Customize ▸ Skills); ④ chạy thử 1 hãng thật (CPT · chỉ khâu) và soát kết quả.
 - [ ] Rà giao diện Tender Map cho đồng bộ với Tender Result (sau khi xong các mục trên).
 - [ ] Người dùng chọn sau: góc nhìn "Đến hạn thầu lại" (hợp đồng hiệu lực) — hiện mặc định là "Theo thời gian".
+
+## Market Competition v2 (12/12/2026) — còn dở
+- 7 kết quả đầu (Surgistar, Feather, Rumex, Oasis Medical, CPT, SMI, Ethicon) là bản nhanh 2–8 phút, chưa có `audit` ⇒ chờ người dùng bấm "Cập nhật lại nghiên cứu"; xem lượt đầu có qua cổng DEPTH, đủ nguồn, đúng thông số không.
+- Chưa chạy thật lượt nghiên cứu NHÀ THẦU nào (mới thử giao diện bằng dữ liệu giả lập; `botComp op=vendor` đã gọi thật: Legatek 139 phần).
+- Phiên Routine có gắn được kho riêng tư mmh-library không (add_repo) — chưa kiểm; dự phòng là wiki công khai.
+- Nối lịch sử chăm sóc CRM vào chi tiết gói; rà giao diện điện thoại 3 màn còn lại của Tender Result; rà Tender Map.
