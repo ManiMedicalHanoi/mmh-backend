@@ -1,5 +1,5 @@
 name: KQTT Hub — gửi dữ liệu Tender Result 2.0
-# 11/12/2026: research/kqtt/data.json (dựng bằng tools/kqtt/build1.mjs + build2.mjs) ⇒ tools/kqtt/push.mjs ⇒ Training Hub hsPut kind=kq
+# 11/12/2026: research/kqtt/data.json (build1 + build2) ⇒ tools/kqtt/build3.mjs (gói v3 + giá trị ước tính MMH + số Sales cập nhật trên Tender Map) ⇒ push.mjs ⇒ Training Hub hsPut kind=kq
 # ⇒ app Tender-Result ▸ kqtt/ đọc hsData kind=kq sau khi đăng nhập email công ty. Kho công khai Tender-Result KHÔNG chứa dữ liệu.
 on:
   workflow_dispatch:
@@ -7,7 +7,9 @@ on:
       mode: { description: 'run = gửi Training Hub · dry = chỉ in kích thước', default: 'run' }
   push:
     branches: [main]
-    paths: ['research/kqtt/data.json']
+    paths: ['research/kqtt/data.json', 'tools/kqtt/build3.mjs', 'tools/kqtt/thumbs.json']
+  schedule:
+    - cron: '23 0-14/2 * * *'   # 07:23 → 21:23 giờ VN, 2 giờ / lần: lấy lại số "Cập nhật bởi Sales" trên Tender Map
 concurrency: { group: kqtt-push, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
@@ -21,6 +23,9 @@ jobs:
       - name: Chờ Deploy backend (lần gộp cùng lúc)
         if: ${{ github.event_name == 'push' }}
         run: sleep 240
+      - name: Dựng gói v3 (4 màn hình) + số Sales cập nhật trên Tender Map
+        run: node tools/kqtt/build3.mjs research/kqtt/data.json /tmp/kq3.json
+        env: { KQTT_LIVE: '1' }
       - name: Gửi gói dữ liệu ⇒ Training Hub
-        run: node tools/kqtt/push.mjs research/kqtt/data.json
+        run: node tools/kqtt/push.mjs /tmp/kq3.json
         env: { KQTT_DRY: "${{ github.event.inputs.mode == 'dry' && '1' || '' }}" }

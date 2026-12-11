@@ -73,3 +73,13 @@
 - ⏳ Trừ KBI việc CRM quá hạn bắt đầu 15/12/2026 (`KDK.CRM_FROM`) — người dùng muốn đổi ngày / tắt ⇒ Script Property `KDK_CRM_FROM` hoặc sửa hằng số.
 - ⏳ Chia sẻ thư mục Drive "MMH CRM · Tổng hợp đi địa bàn" cho Viet (mmh.hanoi) — chờ người dùng đồng ý (app CRM đã hiện nội dung, không bắt buộc).
 - ⏳ "Form Mở mới" (danh sách cải tiến CRM 11/12/2026) — chưa rõ yêu cầu, hỏi người dùng.
+
+## Tender Result 3.0 (11/12/2026, người dùng duyệt bản xem thử — làm lần lượt)
+- [x] Gói v3 + app 4 màn hình (build3.mjs, kqtt-push 2 giờ / lần, Cập nhật bởi Sales lấy trực tiếp).
+- [ ] **Luồng tải dần gói nha khoa chưa rõ thời gian hợp đồng** (1.753 / 3.730 dòng hàng MANI): xếp số TBMT vào hàng tải của bot ở mức ưu tiên THẤP NHẤT (dùng `wtReq_`, gói đã tải ⇒ bỏ qua — không đụng thứ tự ưu tiên các luồng tự động hiện có),
+      đọc "Thời gian thực hiện" ⇒ kho thị trường ⇒ gói v3 thay số tạm tính 12 tháng; số thật quyết định mức ưu tiên địa bàn (còn hiệu lực hay không).
+- [ ] Hùng Vĩ · I-Care tính theo từng mã (MMH_Prices.gs) + gói v3 tự dựng từ kho thị trường (tools/market/build.mjs) sau mỗi lượt, thay data.json dựng tay.
+- [ ] Tiến độ thầu: lọc theo danh mục đã đọc trong hồ sơ (wteHitsBy_) thay vì mọi gói của 3 chuyên khoa; nối **lịch sử chăm sóc CRM** theo bảng TÊN CHUNG · ĐỐI CHIẾU (visitFeed / fuVisits).
+- [ ] **Kho nghiên cứu đối thủ** (Market Competition): file có cấu trúc + Drive "Market Competition" (chuyên khoa ▸ hãng ▸ sản phẩm ▸ hình ảnh · tài liệu), nút "Cập nhật nghiên cứu" gọi phiên Claude chạy nền bằng thuê bao (như dailyRun ▸ Routine), hiện tiến độ; sửa skill mmh-competitor-compare: mọi thông tin kèm URL nguồn, tải ảnh + tài liệu.
+- [ ] Rà giao diện Tender Map cho đồng bộ với Tender Result (sau khi xong các mục trên).
+- [ ] Người dùng chọn sau: góc nhìn "Đến hạn thầu lại" (hợp đồng hiệu lực) — hiện mặc định là "Theo thời gian".
