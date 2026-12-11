@@ -171,7 +171,7 @@
 
 var HUB = {
 
-  VERSION: '3.77',   // ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
+  VERSION: '3.78',   // ★ 11/12/2026 — v3.78 kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs: mcList / mcReq / mcGet / mcStep / mcFile / mcPut); trước: ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
                      // 3.29 — claimCert: nút Nhận chứng chỉ (tạo / gửi lại chứng chỉ qua email)
   /* v3.28 */   // ★ 16/10/2026 — asLearner cho cả trainer (nút Học thử như học viên)
   /* v3.27 */   // ★ 15/10/2026 — RH_Warm.gs v1.1: làm nóng đệm KHÔNG giữ khoá ghi (v3.26 làm thao tác ghi báo bận)
@@ -447,6 +447,7 @@ function doGet(e) {
     if (/^xh[A-Z]/.test(String(p.action || '')) && typeof xhRoute_ === 'function') return hubReply(xhRoute_(String(p.action), p), p.callback);   // ★ v3.59 — app thử Lịch xuất hàng (RH_XuatHang.gs), đi thẳng, không qua phần đầu hubDispatch
     if (/^sf[A-Z]/.test(String(p.action || '')) && typeof sfRoute_ === 'function') return hubReply(sfRoute_(String(p.action), p), p.callback);   // ★ v3.66 — app MMH StockFlow bản thử (RH_StockFlow.gs)
     if (/^hs[A-Z]/.test(String(p.action || '')) && typeof hsRoute_ === 'function') return hubReply(hsRoute_(String(p.action), p), p.callback);   // ★ v3.70 — MMH Hospital Intel (RH_Hosp.gs)
+    if (/^mc[A-Z]/.test(String(p.action || '')) && typeof mcRoute_ === 'function') return hubReply(mcRoute_(String(p.action), p), p.callback);   // ★ v3.78 — kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs)
     if (/^dp[A-Z]/.test(String(p.action || '')) && typeof dpRoute_ === 'function') return hubReply(dpRoute_(String(p.action), p), p.callback);   // ★ v3.73 — giá bán lẻ + tài liệu SP nha khoa (RH_DentalPrice.gs)
     if (/^wl[A-Z]/.test(String(p.action || '')) && typeof wlRoute_ === 'function') return hubReply(wlRoute_(String(p.action), p), p.callback);   // ★ v3.77 — Sổ việc Claude (RH_Worklog.gs)
     var out = hubDispatch(p.action || 'ping', p);
@@ -479,6 +480,7 @@ function doPost(e) {
     if (/^xh[A-Z]/.test(String(p.action || '')) && typeof xhRoute_ === 'function') return hubReply(xhRoute_(String(p.action), p), p.callback);   // ★ v3.59 — RH_XuatHang.gs
     if (/^sf[A-Z]/.test(String(p.action || '')) && typeof sfRoute_ === 'function') return hubReply(sfRoute_(String(p.action), p), p.callback);   // ★ v3.66 — RH_StockFlow.gs
     if (/^hs[A-Z]/.test(String(p.action || '')) && typeof hsRoute_ === 'function') return hubReply(hsRoute_(String(p.action), p), p.callback);   // ★ v3.70 — MMH Hospital Intel (RH_Hosp.gs)
+    if (/^mc[A-Z]/.test(String(p.action || '')) && typeof mcRoute_ === 'function') return hubReply(mcRoute_(String(p.action), p), p.callback);   // ★ v3.78 — kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs)
     if (/^dp[A-Z]/.test(String(p.action || '')) && typeof dpRoute_ === 'function') return hubReply(dpRoute_(String(p.action), p), p.callback);   // ★ v3.73 — giá bán lẻ + tài liệu SP nha khoa (RH_DentalPrice.gs)
     if (/^wl[A-Z]/.test(String(p.action || '')) && typeof wlRoute_ === 'function') return hubReply(wlRoute_(String(p.action), p), p.callback);   // ★ v3.77 — Sổ việc Claude (RH_Worklog.gs)
     var out = hubDispatch(p.action || 'ping', p);
