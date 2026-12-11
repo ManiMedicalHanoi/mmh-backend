@@ -1435,3 +1435,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   · `done` (`result`, `undo=1`) · `reply` · `remind` (người giao, ≥ 10 phút / lần) · `cancel` · `seen`. Mỗi lần giao / nhắc ⇒ email To Sales · CC + Reply-To người giao, tên người gửi "<người giao> (MMH CRM)" + 1 dòng RH_Notify App `CRM`
   (kind assign · remind · done · comment, link `MMH-CRM/#asg=<id>`) ⇒ chuông "Nhắc tôi" của CRM. Nhóm Thái (team thai / thaid) ⇒ email + chuông TIẾNG ANH. hwWarm ▸ `craTick_` 07:30–10:00 T2–T7:
   việc mở đến hạn hôm nay / ngày mai / quá hạn ⇒ 1 chuông + 1 email tổng hợp / người (hàng chờ mmh.notify, CC người giao khi quá hạn). Thử: ping `training?action=crmAssign&op=tick&key=<8 ký tự cuối Script ID>&dry=1` (`status=1` lượt cuối).
+- **11/12/2026 — Tải KQTT theo TỪ KHOÁ từ muasamcong (người dùng yêu cầu, CHƯA làm)**: quy tắc tải tay + prompt xây luồng tự động ở `docs/kqtt-tu-khoa.md`.
+  Tài khoản NHÀ THẦU (mật khẩu + reCAPTCHA + Google Authenticator) ▸ Trang cá nhân ▸ Hỗ trợ lập giá dự thầu ▸ Hàng hóa ▸ **Thiết bị, vật tư y tế** ▸ 1 từ khoá / lần (mọi "từ gốc" của
+  WTT_KWDEF / tab "Từ khoá") ▸ Thời gian đăng tải KQLCNT ▸ Tìm kiếm ▸ Xuất Excel. Nhật ký mỗi từ khoá "đã tải tới ngày" ⇒ lần sau tải tiếp, không trùng. Làm bằng tiện ích Chrome hiện có (trình duyệt người dùng đã đăng nhập).
