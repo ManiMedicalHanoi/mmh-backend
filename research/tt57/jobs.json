@@ -1,0 +1,6 @@
+[
+ {"type":"status"},
+ {"id":"nt1","type":"rows","book":"nt","tab":"Nhà thầu tham dự","cols":"Khu vực|Tỉnh thành|Chủ đầu tư|Tên gói thầu|Số TBMT|Mã phần (lô)|Tên phần (lô)|Tên nhà thầu|Giá dự thầu|Kết quả|Giá dự thầu sau hiệu chỉnh sai lệch thừa (nếu có), giảm giá (nếu có)|Điểm kỹ thuật (nếu có)|Giá đánh giá (nếu có)|Giá trúng thầu (VND)|Lý do không đáp ứng|Các nội dung khác (nếu có)","out":"nt.jsonl.gz","n":6000},
+ {"id":"hits1","type":"hits","out":"hits.json.gz"},
+ {"id":"hh1","type":"rows","book":"hh","tab":"Hàng hóa trúng thầu","cols":"Tỉnh thành|Chủ đầu tư|Tên gói thầu|Số TBMT|Mã phần/lô|Tên phần/lô|Nhà thầu trúng thầu|Danh mục hàng hóa|Ký mã hiệu|Nhãn hiệu|Hãng sản xuất|Đơn vị tính|Khối lượng|Xuất xứ|Cấu hình, tính năng kỹ thuật cơ bản|Chủng loại (Models)|Đơn giá trúng thầu|Thành tiền (đã bao gồm thuế, phí, lệ phí)","out":"hh.jsonl.gz","n":6000}
+]
