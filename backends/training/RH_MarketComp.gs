@@ -26,7 +26,7 @@ var MC = {
   FACTS: ['profile.dist', 'products', 'compare', 'general', 'losses', 'wins', 'weak', 'suggest', 'timeline', 'images', 'docs'],
   // ★ v3.79 — nghiên cứu NHÀ THẦU (Mã nhóm = NT): hồ sơ công ty về thầu
   NT: 'NT', FACTS_NT: ['profile.people', 'profile.contacts', 'brands', 'groups', 'customers', 'rivals', 'wins', 'losses', 'years', 'timeline', 'news', 'docs', 'images'],
-  WHY_MIN: 20   // số ký tự tối thiểu của 1 lý do bỏ bước (audit.skipped)
+  WHY_MIN: 20, SHEET_ROWS: 400   // số ký tự tối thiểu của 1 lý do bỏ bước (audit.skipped)
 };
 
 function mcRoute_(action, p) {
@@ -213,11 +213,20 @@ function mcFolderApi_(p) {
 }
 function mcFile_(p) {
   var j = mcJob_(p); if (j.err) return j.err;
-  var kind = p.kind === 'doc' ? 'doc' : 'img', src = mcS_(p.src), b64 = mcS_(p.b64);
-  if (!mcUrlOk_(src)) return { ok: false, code: 'SRC', error: 'Thiếu đường dẫn nguồn (src) của tệp.' };
+  var kind = p.kind === 'doc' ? 'doc' : p.kind === 'out' ? 'out' : 'img', src = mcS_(p.src), b64 = mcS_(p.b64);
+  if (kind !== 'out' && !mcUrlOk_(src)) return { ok: false, code: 'SRC', error: 'Thiếu đường dẫn nguồn (src) của tệp.' };
   if (!b64) return { ok: false, error: 'Thiếu nội dung tệp (b64).' };
   if (b64.length > 28e6) return { ok: false, error: 'Tệp quá lớn (tối đa khoảng 20 MB).' };
-  var d = mcDirs_(j.o), dir = kind === 'doc' ? d.doc : d.img, name = mcSafeName_(p.name || (kind === 'doc' ? 'tai-lieu' : 'hinh-anh'));
+  var d = mcDirs_(j.o), name = mcSafeName_(p.name || (kind === 'doc' ? 'tai-lieu' : kind === 'out' ? 'ket-qua.xlsx' : 'hinh-anh'));
+  /* ★ v3.80 — kind=out: tệp KẾT QUẢ do phiên nghiên cứu tự dựng (Excel so sánh đầy đủ, JSON kết quả lớn) ⇒ thư mục của hãng × nhóm, không cần src */
+  if (kind === 'out') {
+    var oldO = d.prod.getFilesByName(name); while (oldO.hasNext()) { try { oldO.next().setTrashed(true); } catch (e) {} }
+    var fo = d.prod.createFile(Utilities.newBlob(Utilities.base64Decode(b64), mcS_(p.mime) || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', name));
+    var sh0 = false; try { fo.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); sh0 = true; } catch (e3) {}
+    mcSet_(j.sh, j.o.row, { 'Cập nhật': mcNow_(), 'Thư mục': d.prod.getUrl() });
+    return { ok: true, id: fo.getId(), url: 'https://drive.google.com/uc?export=download&id=' + fo.getId(), view: fo.getUrl(), shared: sh0, name: name };
+  }
+  var dir = kind === 'doc' ? d.doc : d.img;
   var old = dir.getFilesByName(name); while (old.hasNext()) { try { old.next().setTrashed(true); } catch (e) {} }
   var f = dir.createFile(Utilities.newBlob(Utilities.base64Decode(b64), mcS_(p.mime) || (kind === 'doc' ? 'application/pdf' : 'image/jpeg'), name));
   try { f.setDescription('Nguồn: ' + src + (mcS_(p.note) ? ' · ' + mcS_(p.note).slice(0, 300) : '')); } catch (e) {}
@@ -250,15 +259,28 @@ function mcDepth_(d, nt) {
     if ((num('win_lots') || 0) > 0 && !len('wins')) miss.push('wins trống dù audit.win_lots > 0');
     if ((num('lose_lots') || 0) > 0 && !len('losses') && !why('losses')) miss.push('losses trống dù audit.lose_lots > 0');
     if (!len('groups') && !why('groups')) miss.push('groups (tỉ trọng theo nhóm hàng) trống');
+    if (mcOutN_(d) < 1 && !why('files')) miss.push('files (file Excel hồ sơ nhà thầu, lưu bằng mcFile kind=out) chưa có');
   } else {
     need('kqtt_rows', 1, 'số dòng hàng hóa trúng thầu của hãng đã đọc'); need('site_pages', 3, 'số trang website hãng / FDA / catalogue đã MỞ ĐỌC nguyên văn');
     need('bid_lots', 1, 'số phần nhà phân phối của hãng đã dự, lấy bằng botComp op=vendor'); need('hsmt_docs', 1, 'số tài liệu HSMT / báo cáo đánh giá đã đọc chữ');
     need('images', 1, 'số hình ảnh sản phẩm đã lưu bằng mcFile'); need('docs', 1, 'số catalogue / IFU đã lưu bằng mcFile');
     if (!mcS_(a.mani_src)) miss.push('audit.mani_src (thông số MANI lấy từ đâu: library | wiki)');
     if (!len('compare') && !why('compare')) miss.push('compare (so sánh theo mã) trống');
+    if (mcOutN_(d) < 1 && !why('files')) miss.push('files (file Excel so sánh đầy đủ theo bước 8 của kỹ năng mmh-competitor-compare, lưu bằng mcFile kind=out) chưa có');
+    if (len('sheets') < 6 && !why('sheets')) miss.push('sheets (các bảng chi tiết = các tab của file Excel, để app hiển thị) mới có ' + len('sheets') + ', cần ≥ 6');
     if ((num('lose_lots') || 0) > 0 && !len('losses') && !why('losses')) miss.push('losses trống dù audit.lose_lots > 0');
   }
   return miss;
+}
+function mcOutN_(d) { return (Array.isArray(d.files) ? d.files : []).filter(function (x) { return x && /^https:\/\/drive\.google\.com\//.test(mcS_(x.url)); }).length; }
+/* bảng chi tiết: gọn lại để app tải nhanh (file Excel giữ đủ dòng) */
+function mcSheets_(d) {
+  if (!Array.isArray(d.sheets)) return;
+  d.sheets = d.sheets.slice(0, 16).filter(function (t) { return t && Array.isArray(t.head) && Array.isArray(t.rows); }).map(function (t) {
+    var n = t.rows.length, cut = function (v) { return (typeof v === 'number' && isFinite(v)) ? v : mcS_(v).slice(0, 600); };
+    return { name: mcS_(t.name).slice(0, 60), title: mcS_(t.title).slice(0, 160), note: mcS_(t.note).slice(0, 400), head: t.head.slice(0, 20).map(function (v) { return mcS_(v).slice(0, 80); }),
+             rows: t.rows.slice(0, MC.SHEET_ROWS).map(function (r) { return (Array.isArray(r) ? r : [r]).slice(0, 20).map(cut); }), total: n };
+  });
 }
 function mcPut_(p) {
   var j = mcJob_(p); if (j.err) return j.err;
@@ -271,6 +293,7 @@ function mcPut_(p) {
   if (ck.miss.length) return { ok: false, code: 'SRC', error: 'Có ' + ck.miss.length + ' mục thiếu đường dẫn nguồn (src phải là URL). Bổ sung rồi gửi lại.', missing: ck.miss };
   var dm = mcDepth_(d, nt);
   if (dm.length) return { ok: false, code: 'DEPTH', error: 'Nghiên cứu chưa đủ bước (' + dm.length + ' mục). Làm tiếp các bước còn thiếu rồi gửi lại; bước không làm được phải ghi lý do cụ thể ở audit.skipped.', missing: dm };
+  mcSheets_(d);
   d.kind = nt ? 'vendor' : 'brand';
   d.v = d.v || 1; d.id = j.o.id; d.g = j.o.g; d.gname = j.o.gname; d.brand = j.o.brand; d.sp = j.o.sp; d.at = mcNow_();
   var dirs = mcDirs_(j.o), f = dirs.prod.createFile('nghien-cuu ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd-HHmm') + '.json', JSON.stringify(d), 'application/json');
