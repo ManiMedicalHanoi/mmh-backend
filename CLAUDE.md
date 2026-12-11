@@ -20,6 +20,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ① rõ việc ⇒ `title "<tên ngắn>"` + `plan "<bước 1>" "<bước 2>" …`; xong bước ⇒ `done <số>`; đổi bước ⇒ `step "<đang làm gì>"`; cần người dùng trả lời / quyết ⇒ `status wait`; xong hẳn ⇒ `status done`.
   ② % lượt dùng (chỉ phiên cloud): đầu phiên + khi xong mỗi bước ⇒ `list_events` (session_id = `$CLAUDE_CODE_REMOTE_SESSION_ID`, kinds `["rate_limit_event"]`, limit 20) ⇒ lấy
      `unifiedWindows.five_hour / seven_day` (utilization, resetsAt) mới nhất ⇒ `use <u5> <u7> <r5> <r7>`.
+  ②b Danh sách MỌI đoạn chat của tài khoản (cả đoạn chat cũ / kho khác, hook nhắc ≤ 1 lần / giờ): `list_sessions` (mine true, limit 40) ⇒ đưa NGUYÊN JSON vào `node tools/worklog/wl.mjs sync` (stdin).
   ③ Người dùng chỉ gõ **"tiếp tục"** / **"tiếp tục việc <tên>"** (việc đang làm ở tài khoản / phiên khác) ⇒ Google Drive connector tìm file **"Sổ việc Claude — bàn giao"** ⇒ đọc ⇒
      chọn việc khớp (không nêu tên ⇒ việc mới nhất; nhiều việc gần giống ⇒ hỏi lại) ⇒ `git fetch origin <nhánh cũ> && git merge --no-edit FETCH_HEAD` vào nhánh của phiên (kho khác ⇒ `add_repo` trước)
      ⇒ `wl.mjs from <mã>` + `title` + `plan` (chép, giữ ✓ bằng `done`) ⇒ làm tiếp bước chưa xong. File ghi "⚠ file chưa lưu" ⇒ báo người dùng phần đó chưa lên GitHub (mở lại đoạn chat cũ khi tài khoản cũ mở lượt).

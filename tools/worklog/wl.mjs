@@ -209,12 +209,35 @@ function hook() {
   /* % lượt dùng chỉ đọc được bằng công cụ list_events của Claude ⇒ số cũ > 25 phút thì nhắc 1 câu ngắn ở đầu lượt (phiên cloud) */
   if (ev === 'UserPromptSubmit' && process.env.CLAUDE_CODE_REMOTE_SESSION_ID) {
     const u = rd(path.join(DIR, 'use.json'), {}), at = Date.parse((st.use && st.use.at) || u.at || 0) || 0;
+    const sy = Date.parse(rd(path.join(DIR, 'sync.json'), {}).at || 0) || 0;
+    if (Date.now() - sy > 60 * 60e3) process.stdout.write(`Sổ việc Claude: cập nhật danh sách đoạn chat của tài khoản — gọi list_sessions (mine true, limit 40) rồi đưa NGUYÊN kết quả JSON vào \`node tools/worklog/wl.mjs sync\` qua stdin (heredoc), không cần báo người dùng.\n`);
     if (Date.now() - at > 25 * 60e3) process.stdout.write(`Sổ việc Claude: % lượt dùng đã cũ — trong lượt này gọi list_events (session_id ${process.env.CLAUDE_CODE_REMOTE_SESSION_ID}, kinds ["rate_limit_event"], limit 20) rồi chạy \`node tools/worklog/wl.mjs use <u5> <u7> <r5> <r7>\` (không cần báo người dùng).\n`);
   }
   if (ev === 'SessionStart') {
     const plan = (st.plan || []).length ? ` Việc đang ghi: "${st.title || st.name || st.first || ''}", ${st.plan.filter(x => x.d).length}/${st.plan.length} bước.` : '';
     process.stdout.write(`Sổ việc Claude: phiên này đang được ghi tự động (tài khoản ${st.acct}).${plan} Theo CLAUDE.md ▸ "Sổ việc Claude": khi đã rõ việc, chạy \`node tools/worklog/wl.mjs title "…"\` + \`plan "bước 1" "bước 2" …\`; xong mỗi bước \`done <số>\`; cập nhật % lượt dùng bằng \`use\`.\n`);
   }
+}
+
+/* ── sync: danh sách MỌI đoạn chat của tài khoản (Claude chạy list_sessions mine=true rồi đưa JSON vào stdin) ── */
+function syncList() {
+  let j = {}; try { j = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch (e) { console.log('Sổ việc: JSON không đọc được.'); return; }
+  const arr = Array.isArray(j) ? j : (j.ccr && j.ccr.data) || j.data || j.sessions || [];
+  const acct = account();
+  const uiO = o => /android|ios|mobile/.test(o) ? 'mobile' : /desktop/.test(o) ? 'desktop' : /cli|terminal/.test(o) ? 'cli' : 'web';
+  const sessions = arr.filter(x => x && /^session_/.test(x.id || '')).map(x => {
+    const b = String(x.status_bucket || ''), pt = x.post_turn_summary || {};
+    const run = /WORKING/.test(b) || /RUNNING/.test(x.session_status || '');
+    return { key: 'cse_' + x.id.slice(8), name: String(x.title || '').slice(0, 120), acct, ui: uiOf(uiO(String(x.origin || ''))),
+      url: 'https://claude.ai/code/' + x.id, started: x.created_at || '', updated: x.updated_at || x.created_at || '',
+      live: run ? 'run' : 'idle', status: /BLOCKED/.test(b) ? 'wait' : /FAILED/.test(b) ? 'block' : 'doing',
+      step: String(pt.needs_action || x.task_summary || pt.recent_action || '').slice(0, 200) };
+  });
+  const key = 'acct_' + acct.replace(/[^\w-]/g, '_'), st = load(key);
+  Object.assign(st, { key, kind: 'acct', acct, at: nowIso(), sessions });
+  save(st); kick(key);
+  fs.writeFileSync(path.join(DIR, 'sync.json'), JSON.stringify({ at: st.at, n: sessions.length }));
+  console.log('Sổ việc: đã ghi danh sách ' + sessions.length + ' đoạn chat của ' + acct + '.');
 }
 
 /* ── lệnh của Claude ── */
@@ -231,6 +254,7 @@ function cli(cmd, args) {
     try { st.repos = repos(st.cwd || process.cwd()); } catch (e) {}
   }
   if (cmd === 'show') { console.log(JSON.stringify(st, null, 1)); return; }
+  if (cmd === 'sync') { syncList(); return; }
   if (cmd === 'title') st.title = args.join(' ').slice(0, 120);
   else if (cmd === 'plan') st.plan = args.filter(Boolean).slice(0, 20).map(t => ({ t: t.slice(0, 160), d: 0 }));
   else if (cmd === 'add') st.plan = (st.plan || []).concat(args.filter(Boolean).map(t => ({ t: t.slice(0, 160), d: 0 })));
