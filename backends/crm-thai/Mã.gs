@@ -2807,11 +2807,11 @@ function idemEnd_(rid, out){
 var NA_HDR = ['Case ID','Created at','PIC','Team','FY','Month','Case type','KPI code','Account name','Customer code',
   'Account type','Province','Distributor','Product type','SKU / Product detail','First order date','Order No.','Qty','Amount',
   'Order lines (JSON)','Weekly report proof','Note','Checklist (JSON)','Files (JSON)','Folder URL','Status','Submitted at',
-  'Submitted to','Decided by','Decided at','Decision comment','Updated at','Log'];
+  'Submitted to','Decided by','Decided at','Decision comment','Updated at','Log','Effectiveness (JSON)'];
 var NA_F = ['id','created','pic','team','fy','month','type','kpi','account','code','accType','province','npp','ptype','sku',
   'orderDate','orderNo','qty','amount','lines','weekly','note','checklist','files','folder','status','subAt','subTo',
-  'decBy','decAt','comment','updated','log'];
-var NA_JSON = { lines:1, checklist:1, files:1 };
+  'decBy','decAt','comment','updated','log','eff'];
+var NA_JSON = { lines:1, checklist:1, files:1, eff:1 };
 var NA_C0 = 2, NA_HR = 3, NA_DR = 4;                 /* cột B · tiêu đề hàng 3 · dữ liệu từ hàng 4 */
 var NA_ST = { draft:'Draft', pending:'Pending', approved:'Approved', rejected:'Rejected' };
 var NA_CRM_URL = 'https://manimedicalhanoi.github.io/MMH-CRM/';
@@ -2853,6 +2853,7 @@ function naSheet_(){
     } else {
       var have = sh.getRange(NA_HR, NA_C0, 1, NA_HDR.length).getValues()[0];
       if(naS_(have[NA_HDR.length - 1]) !== NA_HDR[NA_HDR.length - 1]) sh.getRange(NA_HR, NA_C0, 1, NA_HDR.length).setValues([NA_HDR]);
+      if(sh.getMaxColumns() < NA_C0 + NA_HDR.length) sh.insertColumnsAfter(sh.getMaxColumns(), NA_C0 + NA_HDR.length - sh.getMaxColumns());   /* 11/12/2026 cột Effectiveness */
       _NA_SH = sh; return sh;
     }
   }
@@ -3015,6 +3016,8 @@ function naRoute_(action, user, p){
     case 'naDelete' : return naDelete(user, p);
     case 'naSubmit' : return naSubmit(user, p);
     case 'naDecide' : return naDecide(user, p);
+    case 'naEffMeta': return naEffMeta(user, p);
+    case 'naEffQuote': return naEffQuote(user, p);
   }
   return { ok:false, error:'Unknown action: ' + action };
 }
@@ -3071,6 +3074,7 @@ function naSave(user, p){
     if('amount' in d) o.amount = d.amount === '' ? '' : naN_(d.amount);
     if(d.lines) o.lines = (d.lines || []).slice(0, 40);
     if(d.checklist) o.checklist = d.checklist;
+    if(d.eff && typeof d.eff === 'object' && typeof naEffClean_ === 'function') o.eff = naEffClean_(d.eff, Object.assign({}, o, { orderDate: 'orderDate' in d ? naIso_(d.orderDate) : o.orderDate }));
     if(d.files) o.files = (d.files || []).filter(function(f){ return f && f.id; }).slice(0, 30);
     if(!/^(new_account|new_sku)$/.test(o.type)) o.type = 'new_account';
     o.month = naYm_(o.orderDate) || o.month || '';
@@ -3176,6 +3180,7 @@ function naCheck_(o){
   else if(!fs.some(function(f){ return f.kind === 'dist'; })) miss.push(naL_('Chứng từ "Xác nhận NPP"', '"Distributor confirmation" evidence'));
   var c = o.checklist || {};
   ['first','month','mail'].forEach(function(k){ if(!c[k]) miss.push(naL_('Ô cam kết: ', 'Confirmation: ') + k); });
+  if(typeof naEffMiss_ === 'function') naEffMiss_(o).forEach(function(x){ miss.push(x); });
   return miss;
 }
 function naSubmit(user, p){
@@ -3340,6 +3345,7 @@ function naMailHtmlEn_(o, kind, user, wk, imgs){
   if(o.sku || o.ptype) t.push(row('Products', e(naShort_((o.ptype ? o.ptype + ' · ' : '') + naSkuView_(o.sku), 160))));
   if(o.qty || o.amount) t.push(row('Qty / amount', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US') : '—')));
   if(kind === 'submit' && o.weekly) t.push(row('Visit history', e(naShort_(o.weekly, 120))));
+  if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Note', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
   var fs = o.files || [], inl = {};
@@ -3396,6 +3402,7 @@ function naMailHtmlVi_(o, kind, user, wk, imgs){
   if((o.lines || []).length) t.push(row('Chi tiết đơn', e(naShort_((o.lines || []).map(function(x){ return (x.ptype || '') + ' × ' + (x.qty || ''); }).join(', '), 160))));
   if(o.qty || o.amount) t.push(row('SL / giá trị', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US').replace(/,/g, '.') + ' VND' : '—')));
   if(kind === 'submit' && o.weekly) t.push(row('Lịch sử chăm sóc', e(naShort_(o.weekly, 120))));
+  if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Ghi chú', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
   var fs = o.files || [], inl = {};
