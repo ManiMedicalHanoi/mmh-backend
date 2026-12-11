@@ -67,3 +67,9 @@
   Tuần 28/11–04/12: 427 gói mời thầu, chỉ 4 HSMT đọc được ⇒ email phân tích HSMT / email tuần gần như trống. Cần người dùng để máy có VNeGP Agent + tiện ích chạy (hàng chờ đã xếp HSMT gói còn hạn lên đầu).
   Gói ví dụ người dùng hỏi: BV Mắt – Da liễu Cà Mau IB2600621095 (đóng thầu 09/12/2026) — mới có TBMT, HSMT chờ Agent.
 - ⏳ Email riêng ngay khi HSMT 1 gói đọc xong (hiện nằm trong email sáng mục "Hồ sơ mời thầu mới" + tin thầu theo địa bàn) — hỏi người dùng có cần thư riêng từng gói không.
+
+## CRM — bot tổng hợp đi địa bàn + việc chưa cập nhật (11/12/2026)
+- ⏳ `tools/visit/config.json` "live": false ⇒ 16:00 thứ Bảy chỉ gửi bản xem trước cho Giang. Người dùng duyệt ⇒ đổi true (gửi To Giang / Viet, CC Tuyen, Nguyen Ha).
+- ⏳ Trừ KBI việc CRM quá hạn bắt đầu 15/12/2026 (`KDK.CRM_FROM`) — người dùng muốn đổi ngày / tắt ⇒ Script Property `KDK_CRM_FROM` hoặc sửa hằng số.
+- ⏳ Chia sẻ thư mục Drive "MMH CRM · Tổng hợp đi địa bàn" cho Viet (mmh.hanoi) — chờ người dùng đồng ý (app CRM đã hiện nội dung, không bắt buộc).
+- ⏳ "Form Mở mới" (danh sách cải tiến CRM 11/12/2026) — chưa rõ yêu cầu, hỏi người dùng.

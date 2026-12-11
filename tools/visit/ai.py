@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Claude viết bản nhận định đi địa bàn cho 1 PIC từ bộ dữ kiện (facts.py) — 11/12/2026.
+Đầu ra JSON (structured output): lead · headline · stats · sections — bot.py dựng email + ghi nhật ký cho trang KPI của CRM.
+Khoá: ANTHROPIC_API_KEY (GitHub secret). Model: VB_MODEL (mặc định claude-opus-5-5).
+"""
+import json, os, time
+
+MODEL = os.environ.get('VB_MODEL') or 'claude-opus-5-5'
+EFFORT = os.environ.get('VB_EFFORT') or 'medium'
+# USD / 1 triệu token (bảng giá công bố) — chỉ để ghi chi phí ước tính vào log
+PRICE = {'claude-opus-5-5': (4.0, 20.0, 0.40), 'claude-haiku-5-5': (0.10, 0.50, 0.01), 'claude-sonnet-5-5': (2.0, 10.0, 0.10)}
+
+BLOCK = {'type': 'object', 'additionalProperties': False,
+         'required': ['type', 'text', 'tone', 'items', 'head', 'rows'],
+         'properties': {
+             'type': {'type': 'string', 'enum': ['p', 'ul', 'sub', 'table']},
+             'text': {'type': 'string'},
+             'tone': {'type': 'string', 'enum': ['ok', 'warn', 'bad', 'info']},
+             'items': {'type': 'array', 'items': {'type': 'string'}},
+             'head': {'type': 'array', 'items': {'type': 'string'}},
+             'rows': {'type': 'array', 'items': {'type': 'array', 'items': {'type': 'string'}}}}}
+SCHEMA = {'type': 'object', 'additionalProperties': False,
+          'required': ['lead', 'headline', 'stats', 'sections'],
+          'properties': {
+              'lead': {'type': 'string'},
+              'headline': {'type': 'string'},
+              'stats': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['label', 'value', 'note'],
+                                                   'properties': {'label': {'type': 'string'}, 'value': {'type': 'string'}, 'note': {'type': 'string'}}}},
+              'sections': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['title', 'blocks'],
+                                                      'properties': {'title': {'type': 'string'}, 'blocks': {'type': 'array', 'items': BLOCK}}}}}}
+
+SYSTEM = """Bạn là trợ lý phân tích bán hàng của MANI Medical Hanoi (MMH) — nhà phân phối dụng cụ nha khoa (MANI, MMG) và dụng cụ nhãn khoa / ngoại khoa (dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler / ghim da, kìm vi phẫu, móc mở vùng bè) tại Việt Nam, bán qua nhà phân phối (NPP) và đại lý.
+Nhiệm vụ: đọc bộ dữ kiện đi địa bàn của MỘT nhân viên Sales (PIC) trong một kỳ (tuần / tháng / quý) từ hệ thống MMH CRM và viết bản tổng hợp cho quản lý (Team leader, Trưởng phòng, Giám đốc).
+
+DỮ KIỆN (JSON, mọi số đã tính sẵn):
+- visits / visitsDone / visitDays / accounts: lượt gặp trực tiếp (Visiting, Co-visiting), lượt hoàn thành, số ngày đi, số khách. tasks + byAction: mọi việc kể cả gọi điện / tin nhắn.
+- byProv, byType, byProduct, byProcess, byFeedback, byNext, byChannel: phân bố lượt hoàn thành (công lập / tư nhân hoặc phòng khám / đại lý / trường).
+- list: từng lượt (ngày, giờ ảnh "at", khách, loại, tỉnh, sản phẩm, kết quả res {met = người gặp, act, sit, fb, next}, mk = thông tin thầu của bệnh viện trong kho Thị trường thầu: nhóm SP, mức ưu tiên, nhu cầu/năm, hiệu lực HĐ, hãng đang giữ).
+- notDone: lượt chưa hoàn thành. newAccounts: khách lần đầu gặp. shortGaps: 2 lượt liên tiếp ở 2 khách khác nhau cách nhau < 20 phút (theo giờ ảnh; giờ ảnh có thể ghi bù). noPhoto: lượt hoàn thành không ảnh.
+- priorityNotMet(N): bệnh viện ưu tiên Rất cao / Cao trong địa bàn PIC mà kỳ này chưa gặp.
+- present: buổi giới thiệu sản phẩm. orders: đơn hàng hỗ trợ NPP (VND). tenderMap: cập nhật trên Tender Map (Surgical).
+- rev (USD, Surgical): won = chắc chắn, bid = đang dự thầu, exp = kỳ vọng Sales nhập, no = HĐ hết hạn trong FY chưa cập nhật. followUp: doanh số ước tính FY theo bệnh viện. opp (Dental): cơ hội thầu / mua sắm.
+- newAccount: case Mở mới / SKU mới trong kỳ (usd = giá trị đơn đầu); newAccountFy: lũy kế case đã duyệt từ đầu FY.
+
+QUY TẮC VIẾT:
+1. Tiếng Việt, trang trọng, câu ngắn, đi thẳng vào ý. Không xưng "em", "anh/chị". Gọi nhân viên bằng tên như trong CRM (vd. "Khang", "Viet Ha"). Không đoán giới tính.
+2. CHỈ dùng số liệu và sự kiện có trong dữ kiện. Không bịa tên khách, số lượng, doanh số, ngày. Thiếu dữ liệu thì nói rõ "CRM chưa có dữ liệu …". Làm tròn hợp lý, ghi đơn vị (lượt, khách, ngày, USD, tr đ).
+3. Không dùng emoji, không dấu gạch ngang dài trang trí. In đậm bằng **…**, tối đa 3–4 chỗ trong lead, ít chỗ trong phần còn lại. Màu chữ: [[ok|…]] tốt, [[warn|…]] cần chú ý, [[bad|…]] xấu — dùng rất ít.
+4. Tên sản phẩm chuẩn: dao phẫu thuật nhãn khoa (dao phaco, dao mổ mộng…), chỉ khâu nhãn khoa, Kìm đính da Manipler (ghim da), kìm vi phẫu, móc mở vùng bè, trâm, mũi khoan, composite, keo dán (bond), tẩy trắng. Giữ nguyên mã sản phẩm như dữ kiện.
+5. "lead": 2–4 câu: kỳ + PIC, số lượt / khách / ngày, trọng tâm hoạt động, 1 điểm mạnh và 1 điểm cần cải thiện. Không bắt đầu bằng "Hệ thống CRM gửi…" (bot tự thêm câu mở đầu email).
+6. "headline": 1 câu ≤ 20 chữ, ý chính nhất (dùng trong bảng tổng quan của nhóm).
+7. "stats": 3–5 ô số nổi bật (label ngắn, value là số, note ≤ 8 chữ).
+8. "sections" theo thứ tự (bỏ mục không có dữ liệu):
+   - "Địa bàn và sản phẩm tập trung": bảng hoặc gạch đầu dòng theo sản phẩm / tỉnh / loại khách, kèm kết quả nổi bật.
+   - "Hiệu quả gặp khách": block sub "Tích cực" (tone ok) + ul; block sub "Phản hồi cần xử lý" (tone warn) + ul — phản hồi tiêu cực lặp lại, rào cản (giá, thầu, thói quen dùng hãng khác), câu hỏi của bác sĩ.
+   - "Doanh số ước tính": Surgical dùng rev + followUp + newAccount; Dental dùng orders + opp + newAccount. Bảng ngắn, ghi rõ USD hay VND.
+   - "Khách hàng ưu tiên theo thầu": bệnh viện ưu tiên đã gặp / chưa gặp (priorityNotMet, mk), gói lớn nhất chưa gặp.
+   - "Lượt gặp cần xem lại": chỉ khi có shortGaps; viết trung tính ("giờ ảnh có thể ghi bù"), không kết luận gian lận.
+   - "Việc quản lý nên làm" (LUÔN là mục CUỐI, đúng tên này): 2–5 việc cụ thể cho tuần / tháng tới. Mục này chỉ quản lý đọc.
+9. Kỳ tuần: ngắn (lead + 3–4 mục, mỗi mục ≤ 4 dòng). Kỳ tháng / quý: đầy đủ hơn, so sánh xu hướng giữa các tháng nếu có.
+10. Không có lượt nào trong kỳ: lead nói rõ, 1 mục "Việc quản lý nên làm".
+
+BLOCK (mọi trường bắt buộc; trường không dùng để rỗng):
+- {"type":"p","text":"đoạn văn"} · {"type":"ul","items":["dòng 1","dòng 2"]} · {"type":"sub","text":"Tích cực","tone":"ok"}
+- {"type":"table","head":["Cột 1","Cột 2"],"rows":[["…","…"]]} — tối đa 5 cột, 8 dòng; ô ngắn.
+Trường tone của block không phải sub: "info"."""
+
+
+def _client():
+    import anthropic
+    return anthropic.Anthropic(max_retries=4)
+
+
+def cost(model, u):
+    pi, po, pc = PRICE.get(model, PRICE['claude-opus-5-5'])
+    tin = (u.input_tokens or 0) + (getattr(u, 'cache_creation_input_tokens', 0) or 0) * 1.25
+    return round((tin * pi + (getattr(u, 'cache_read_input_tokens', 0) or 0) * pc + (u.output_tokens or 0) * po) / 1e6, 4)
+
+
+def write(meta, facts, client=None):
+    """meta = {kind, label, team, pic}; facts = dữ kiện 1 PIC ⇒ (dict nhận định, usd, lỗi)"""
+    import anthropic
+    client = client or _client()
+    prompt = (f"Kỳ: {meta['label']} ({meta['kind']}). Nhóm: {meta['teamName']}. PIC: {meta['pic']}.\n"
+              f"Từ {meta['from']} đến {meta['to']}.\n\nDỮ KIỆN:\n" + json.dumps(facts, ensure_ascii=False))
+    kw = dict(model=MODEL, max_tokens=32000,
+              system=[{'type': 'text', 'text': SYSTEM, 'cache_control': {'type': 'ephemeral'}}],
+              output_config={'effort': EFFORT, 'format': {'type': 'json_schema', 'schema': SCHEMA}},
+              messages=[{'role': 'user', 'content': prompt}])
+    fb = 'haiku' not in MODEL
+    for i in range(3):
+        try:
+            if fb:
+                with client.beta.messages.stream(betas=['server-side-fallback-2026-07-01'], fallbacks='default', **kw) as st:
+                    m = st.get_final_message()
+            else:
+                with client.messages.stream(**kw) as st:
+                    m = st.get_final_message()
+        except anthropic.RateLimitError:
+            time.sleep(30 * (i + 1)); continue
+        except anthropic.APIStatusError as e:
+            if e.status_code in (401, 403): return None, 0, f'khoá API không dùng được ({e.status_code})'
+            if e.status_code == 400 and fb: fb = False; continue      # nền tảng không nhận fallbacks ⇒ gửi lại không kèm
+            return None, 0, f'API {e.status_code}'
+        except anthropic.APIConnectionError:
+            time.sleep(15 * (i + 1)); continue
+        except TypeError:
+            if fb: fb = False; continue                                # SDK cũ chưa có tham số fallbacks
+            raise
+        usd = cost(m.model or MODEL, m.usage)
+        if m.stop_reason == 'refusal': return None, usd, 'Claude từ chối trả lời'
+        if m.stop_reason == 'max_tokens': return None, usd, 'trả lời bị cắt (max_tokens)'
+        txt = next((b.text for b in m.content if b.type == 'text'), '')
+        try:
+            return json.loads(txt), usd, ''
+        except Exception as e:
+            return None, usd, 'JSON lỗi: ' + str(e)[:80]
+    return None, 0, 'không gọi được Claude'
+
+
+def to_render(a):
+    """JSON Claude ⇒ dạng của render.py (sections[{title, blocks:[{sub,tone}|{p}|{ul}|{table}]}])"""
+    secs = []
+    for s in a.get('sections') or []:
+        bl = []
+        for b in s.get('blocks') or []:
+            t = b.get('type')
+            if t == 'p' and b.get('text'): bl.append({'p': b['text']})
+            elif t == 'ul' and b.get('items'): bl.append({'ul': b['items']})
+            elif t == 'sub' and b.get('text'): bl.append({'sub': b['text'], 'tone': b.get('tone') or 'info'})
+            elif t == 'table' and b.get('rows'): bl.append({'table': {'head': b.get('head') or [], 'rows': b['rows']}})
+        if bl: secs.append({'title': s.get('title') or '', 'blocks': bl})
+    return {'lead': a.get('lead', ''), 'headline': a.get('headline', ''),
+            'stats': [[x.get('label', ''), x.get('value', ''), x.get('note', '')] for x in a.get('stats') or []], 'sections': secs}
