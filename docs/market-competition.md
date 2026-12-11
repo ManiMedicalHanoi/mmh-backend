@@ -10,6 +10,11 @@ Kho này công khai ⇒ **không ghi kết quả nghiên cứu, giá MANI bán n
 
 ## 1. Thiết lập một lần (người dùng làm)
 
+**Đã tạo 11/12/2026** (Claude tạo theo yêu cầu người dùng): Routine `trig_015Tx9btqz26PAwxMxxd8orT` "MMH Market Competition" (Opus 5.5, chỉ chạy khi được gọi, không lịch)
+trên môi trường riêng **MMH Market Competition** `env_01VXNSX6K7swksuYFfceKTi1` (mạng thêm script.google.com + script.googleusercontent.com; phiên tự `add_repo` 3 kho).
+Fire URL = `https://api.anthropic.com/v1/claude_code/routines/trig_015Tx9btqz26PAwxMxxd8orT/fire`. Token API: người dùng tạo ở claude.ai/code/routines ▸ Routine ▸ API, rồi Admin dán vào app (bước 2).
+Cách tạo tay (khi cần làm lại):
+
 1. Trên claude.ai ▸ Claude Code ▸ **Routines** ▸ tạo Routine "MMH Market Competition":
    - Mô hình: **Opus 5.5** (người dùng chốt 11/12/2026).
    - Kho gắn kèm: `mmh-backend`, `mmh-library`, `Tender-Result`. Môi trường: dùng môi trường của Routine MMH Daily (gọi được `script.google.com`).
