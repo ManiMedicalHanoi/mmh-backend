@@ -100,16 +100,28 @@ async function codeState(r) {
   return o;
 }
 
-const dir = path.join(W, 's'), items = [], cut = Date.now() - KEEP_DAYS * 864e5;
+const dir = path.join(W, 's'), items = [], lists = [], cut = Date.now() - KEEP_DAYS * 864e5;
 let bad = 0;
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
   if (!f.endsWith('.enc')) continue;
   let s; try { s = dec(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { bad++; continue; }
+  if (s.kind === 'acct') { lists.push(s); continue; }   // danh sách mọi đoạn chat của 1 tài khoản (wl.mjs sync)
   if (Date.parse(s.updated || 0) < cut) continue;
   for (const r of s.repos || []) Object.assign(r, await codeState(r));
   s.apps = appsOf(s.repos);
   delete s.pushedHash; delete s.cwd;
   items.push(s);
+}
+/* Ghép danh sách đoạn chat của tài khoản: đoạn chat chưa tự ghi sổ ⇒ thêm thẻ; đã có ⇒ bù tài khoản / giao diện / link,
+   lấy trạng thái mới hơn (đang chạy · chờ trả lời · vướng) khi danh sách cập nhật sau lần ghi sổ cuối. */
+const byKey = Object.fromEntries(items.map(x => [x.key, x]));
+for (const L of lists.sort((a, b) => String(a.at).localeCompare(String(b.at)))) for (const x of L.sessions || []) {
+  if (Date.parse(x.updated || 0) < cut) continue;
+  const it = byKey[x.key];
+  if (!it) { items.push(byKey[x.key] = Object.assign({ src: 'list' }, x)); continue; }
+  if (it.src === 'list') { Object.assign(it, x); continue; }
+  for (const f of ['acct', 'ui', 'url', 'name', 'started']) if (!it[f] || it[f] === 'chưa rõ') it[f] = x[f];
+  if (String(x.updated) > String(it.updated)) { it.updated = x.updated; it.live = x.live; if (x.step) it.step = x.step; if (x.status === 'wait' || x.status === 'block') it.status = x.status; }
 }
 items.sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
 const gen = new Date(Date.now() + 7 * 3600e3).toISOString().replace(/[-:T]/g, '').slice(0, 14);

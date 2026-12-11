@@ -42,3 +42,8 @@ các phiên tự mã hoá lại ở lượt trả lời kế tiếp.
 WL_DRY=1 WL_DRY_OUT=/tmp/wl.json WL_PRIVATE_KEY="<khoá riêng thử>" node tools/worklog/agg.mjs <checkout nhánh claude/worklog>
 node tools/worklog/wl.mjs show          # ghi chú của phiên hiện tại (chưa mã hoá, chỉ trong máy)
 ```
+
+
+## Danh sách mọi đoạn chat của tài khoản (12/12/2026)
+
+Hook chỉ ghi được đoạn chat mở SAU khi có `.claude/settings.json` ở kho mmh-backend. Đoạn chat cũ / ở kho khác: Claude gọi `list_sessions` (mine true) rồi `wl.mjs sync` (JSON qua stdin) ⇒ file `s/acct_<tài khoản>.enc` ⇒ `agg.mjs` thêm thẻ cho đoạn chat chưa có, bù tài khoản / giao diện / link cho thẻ đã có. Hook UserPromptSubmit nhắc làm việc này khi danh sách cũ hơn 60 phút. Trong lượt dài: hook PostToolUse ghi ≤ 1 lần / 5 phút.
