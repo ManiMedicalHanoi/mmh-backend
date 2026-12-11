@@ -46,6 +46,7 @@ for (const [t, k] of [['dent', 'crm-dental'], ['surg', 'crm-surgical']]) {
   save(t + '_present', await get(k, { action: 'list', tab: 'present', pic: '' }));
   save(t + '_order', await get(k, { action: 'list', tab: 'order', pic: '' }));
   save(t + '_cbc', await get(k, { action: 'list', tab: 'cbc', pic: '' }));
+  save(t + '_vb', await get(k, { action: 'vbData', key: SK(k) }));
 }
 // Tender Map: cập nhật của Sales (Theo dõi thầu, Surgical)
 const fu = [];
