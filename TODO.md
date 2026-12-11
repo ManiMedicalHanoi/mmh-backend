@@ -85,9 +85,10 @@
 - [x] (11/12/2026: MMH_WatchDur.gs + build3; 25 gói / tối) **Luồng tải dần gói chưa rõ thời gian hợp đồng** (1.753 / 3.730 dòng hàng MANI): xếp số TBMT vào hàng tải của bot ở mức ưu tiên THẤP NHẤT (dùng `wtReq_`, gói đã tải ⇒ bỏ qua — không đụng thứ tự ưu tiên các luồng tự động hiện có),
       đọc "Thời gian thực hiện" ⇒ kho thị trường ⇒ gói v3 thay số tạm tính 12 tháng; số thật quyết định mức ưu tiên địa bàn (còn hiệu lực hay không).
 - [ ] Hùng Vĩ · I-Care tính theo từng mã (MMH_Prices.gs) + gói v3 tự dựng từ kho thị trường (tools/market/build.mjs) sau mỗi lượt, thay data.json dựng tay.
+- [x] Tiến độ thầu trên điện thoại (11/12/2026): thanh bốn bước, thẻ gói trực quan, ô tìm, bỏ ghi chú giải thích ở mọi màn hình.
 - [ ] Tiến độ thầu: lọc theo danh mục đã đọc trong hồ sơ (wteHitsBy_) thay vì mọi gói của 3 chuyên khoa; nối **lịch sử chăm sóc CRM** theo bảng TÊN CHUNG · ĐỐI CHIẾU (visitFeed / fuVisits).
 - [x] Kho nghiên cứu đối thủ — máy chủ (11/12/2026): `RH_MarketComp.gs` + `docs/market-competition.md` (hàng chờ, Routine, Drive, kiểm nguồn URL).
-- [ ] Kho nghiên cứu đối thủ — còn lại: ① app Tender Result ▸ Đối thủ đọc `mcList` / `mcGet`, nút Cập nhật nghiên cứu + tiến độ; ② NGƯỜI DÙNG tạo Routine "MMH Market Competition" (Opus 5.5) rồi gửi Fire URL + token ⇒ `mcSetup`;
-      ③ đóng gói lại skill mmh-competitor-compare (mục Kho nghiên cứu: URL từng dữ kiện, tải ảnh + tài liệu, gửi JSON) cho người dùng tải lên; ④ chạy thử 1 hãng thật (CPT · chỉ khâu) và soát kết quả.
+- [ ] Kho nghiên cứu đối thủ — còn lại: ① (xong 11/12/2026: app Tender Result ▸ Đối thủ đọc `mcList` / `mcGet`, nút Cập nhật nghiên cứu + tiến độ) ② NGƯỜI DÙNG tạo Routine "MMH Market Competition" (Opus 5.5) rồi gửi Fire URL + token ⇒ `mcSetup`;
+      ③ (đã gửi người dùng file mmh-competitor-compare.skill 11/12/2026, có `references/research-store.md` — chờ người dùng tải lên Customize ▸ Skills); ④ chạy thử 1 hãng thật (CPT · chỉ khâu) và soát kết quả.
 - [ ] Rà giao diện Tender Map cho đồng bộ với Tender Result (sau khi xong các mục trên).
 - [ ] Người dùng chọn sau: góc nhìn "Đến hạn thầu lại" (hợp đồng hiệu lực) — hiện mặc định là "Theo thời gian".
