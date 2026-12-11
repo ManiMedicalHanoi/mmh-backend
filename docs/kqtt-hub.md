@@ -24,6 +24,10 @@ Chưa chạy tự động: dữ liệu bản thử dựng tay trong phiên Claud
 - `build1.mjs` (bước 1): kho Mặt hàng + KQTT lịch sử ⇒ dòng nhóm MMH. Giá lệch > 4 lần giá giữa (theo số lượng, cùng loại) ⇒ không dùng tính giá; > 10 lần ⇒ không tính giá trị (hồ sơ ghi nhầm đơn giá).
 - `build2.mjs` (bước 2): + nhóm liên quan, chuẩn hoá tên nhà thầu (bỏ loại hình doanh nghiệp; NPP của MMH = tên chuẩn), tham dự / trúng theo nhà thầu × chuyên khoa,
   chi tiết nhà thầu tham dự 350 gói mới nhất / chuyên khoa, gói thầu theo giai đoạn (căn cứ: 2 = hàng hóa đã đọc · 1 = chủ đầu tư BV Mắt / RHM · 3 = tên gói; bỏ gói xây dựng / sửa chữa / dịch vụ).
+- **12/12/2026 — lịch sử nhóm liên quan**: `build2.mjs` nhận thêm tham số thứ 6 `rows.json` = 39 file KQTT tải theo từ khoá (Tender-Result ▸ raw/KQTT, đã khử trùng) ⇒ dòng 2023 → 10/2026
+  của nhóm liên quan (thủy tinh thể, chất nhầy, vật tư phaco, implant…); gói bot đã tải (cùng số TBMT) lấy bản bot, không cộng trùng. Trước đó nhóm liên quan CHỈ có gói bot tải (từ 01/2026):
+  thủy tinh thể 640 dòng / 166 gói ⇒ nay 2.614 dòng / 637 gói. Độ phủ lịch sử phụ thuộc từ khoá đã tải (không có từ khoá riêng cho implant, chỉnh nha ⇒ chỉ có dòng lọt qua "nha khoa", "Răng").
+  Phiên Claude trên đám mây KHÔNG tải được gói từ muasamcong (thử 12/12/2026 ở môi trường mạng mở: muasamcong.mpi.gov.vn trả trang "This page can't be displayed" — tường lửa của chính trang chặn; trang lập giá mof.gov.vn vào được nhưng xuất dữ liệu cần đăng nhập nhà thầu) ⇒ việc tải vẫn do bot GitHub + tiện ích trên máy người dùng.
 - `push.mjs`: gzip + base64 ⇒ Training Hub `hsPut kind=kq` (RH_Hosp.gs v1.2) ⇒ app đọc `hsData kind=kq` sau khi đăng nhập (`KQTT_DRY=1` = không gửi).
 
 ## App (Tender-Result ▸ `kqtt/`)

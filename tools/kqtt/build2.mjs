@@ -1,9 +1,11 @@
 // KQTT Hub — bản thử bước 2: thêm nhóm LIÊN QUAN (hàng hóa bot tải), nhà thầu (chuẩn hoá + tham dự / trúng), gói thầu theo giai đoạn.
-// node build2.mjs <data.json> <hub dir> <pk.json> <mathang.json> <out.json>
+// node build2.mjs <data.json> <hub dir> <pk.json> <mathang.json> <out.json> [rows.json]
+// rows.json (tuỳ chọn, 12/12/2026) = 39 file KQTT tải theo từ khoá đã khử trùng (Tender-Result ▸ raw/KQTT) ⇒ LỊCH SỬ 2023 → 10/2026 cho nhóm liên quan
+// (thủy tinh thể, chất nhầy, vật tư phaco, implant…). Gói đã có ở hàng hóa bot tải (cùng số TBMT) thì lấy bản bot, không cộng trùng.
 import fs from 'node:fs';
 import { fold, hospType } from './taxonomy.mjs';
 import { RELATED, EYE_CTX, DENT_CTX, MMH_LIKE } from './related.mjs';
-const [, , DATA, HUB, PK, KHO, OUT] = process.argv;
+const [, , DATA, HUB, PK, KHO, OUT, RAW] = process.argv;
 const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const D = J(DATA), hh = J(HUB + '/hh.json'), nt = J(HUB + '/nt.json'), th = J(HUB + '/th.json'), pk = J(PK), kho = J(KHO).values;
 const num = v => { const n = parseFloat(String(v || '').replace(/,/g, '')); return isFinite(n) ? n : 0; };
@@ -67,7 +69,7 @@ const EXTRA_BR = [['Alcon', /alcon/], ['Bausch & Lomb', /bausch|b ?& ?l\b/], ['C
   ['NSK (Nakanishi)', /nakanishi|\bnsk\b/], ['W&H', /\bw ?& ?h\b/], ['Kerr', /\bkerr\b/], ['Ivoclar Vivadent', /ivoclar|vivadent/], ['Coltene', /colt[eè]ne/], ['Ultradent', /ultradent/], ['Meta Biomed', /meta biomed/], ['Prevest Denpro', /prevest/],
   ['Geistlich', /geistlich/], ['Zimmer Biomet', /zimmer|biomet/], ['Nobel Biocare', /nobel/], ['Kulzer', /kulzer|heraeus/], ['Voco', /\bvoco\b/], ['Shofu', /shofu/], ['Bien-Air', /bien ?air/], ['Woodpecker', /woodpecker/]];
 const BAD = /^(viet ?nam|nhat ban|nhat|han quoc|my|duc|bi|trung quoc|thuy si|an do|g7|eu|chau au|phap|anh|y|uc)( .*)?$|khong yeu cau|tuong duong|^x+$|^\d+( \w+)?$/;
-const brandOf = raw => { const b = fold(raw); if (!b || BAD.test(b)) return 'Chưa rõ hãng'; const m = EXTRA_BR.find(x => x[1].test(b)); return m ? m[0] : tidy(String(raw).replace(/\s+/g, ' ').trim()).slice(0, 50); };
+const brandOf = raw => { const b = fold(raw); if (!b || BAD.test(b)) return 'Chưa rõ hãng'; const m = EXTRA_BR.find(x => x[1].test(b)); return m ? m[0] : tidy(String(raw).replace(/\s+/g, ' ').trim().replace(/[.,;:\s]+$/, '')).slice(0, 50); };
 const unitStd = u => { const f0 = fold(u).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(), f = /cai|chiec|rang|cay/.test(f0) ? 'cai' : /hop|xap/.test(f0) ? 'hop' : /binh/.test(f0) ? 'lo' : /^(to|tam)$/.test(f0) ? 'cai' : f0; if (/^(cai|chiec|cay|thanh|mieng|que|qua|vien)$/.test(f)) return 'cái'; if (/^(soi|tep)$/.test(f)) return 'sợi'; if (/^(ong|lo|chai|tuyp|tub|xi lanh|bom tiem|syringe)$/.test(f)) return 'ống · lọ'; if (/^(hop|vi|goi|tui|bich)$/.test(f)) return 'hộp · vỉ'; if (/^(bo|set|kit)$/.test(f)) return 'bộ'; return f || '?'; };
 const G0 = D.groups.length; D.groups.forEach(g => g.mmh = 1);
 for (const g of RELATED) D.groups.push({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, dims: null, mmh: 0 });
@@ -90,7 +92,34 @@ for (const r of hh) {
   const d = PD.get(tb) || 0; if (!d) nodate++;
   const q = num(kl), p = num(dg);
   const st = stat[g.id] = stat[g.id] || { n: 0, types: {}, u: {} }; st.n++; st.types[type] = (st.types[type] || 0) + 1; const u = unitStd(dvt); st.u[u] = (st.u[u] || 0) + 1;
-  rel.push({ d, g: D.groups.findIndex(x => x.id === g.id), type, br: brandOf(br), q, p, h: hospId(inv), w: winId(win), tb, lot, nm, u });
+  rel.push({ d, g: D.groups.findIndex(x => x.id === g.id), type, br: brandOf(br), q, p, h: hospId(inv), w: winId(win), tb, lot, nm, u, src: 1 });
+}
+// ── lịch sử nhóm liên quan từ file KQTT tải theo từ khoá (chỉ gói bot CHƯA có)
+let rawN = 0, rawDup = 0;
+if (RAW) {
+  const hhTb = new Set(hh.map(r => tbBase(r[3])));
+  const PROVF = new Map(D.provs.filter(Boolean).map(v => [fold(v), v])), REG = new Map(); for (const h of D.hosps) if (h[3]) REG.set(D.provs[h[2]], h[3]);
+  for (const r of J(RAW)) {
+    const nm = r['Tên thiết bị, vật tư y tế'], tb = tbBase(r['Mã TBMT']), t = fold(nm), inv = r['Tên CĐT'] || ''; if (!t || !tb) continue;
+    if (hhTb.has(tb)) { rawDup++; continue; }
+    if (inKho.has(tb + '|' + t.slice(0, 50))) { skipK++; continue; }
+    if (MMH_LIKE.test(t)) { skipM++; continue; }
+    const ht = hospType(inv), eyeH = ht === 'BV Mắt', dentH = ht === 'BV Răng Hàm Mặt';
+    const eyeC = eyeH || EYE_CTX.test(t) && !/ham mat/.test(t), dentC = dentH || DENT_CTX.test(t);
+    let g = null;
+    for (const x of RELATED) { if (!x.re.test(t) || x.not && x.not.test(t)) continue;
+      if (x.sp === 'rang' && eyeH && !DENT_CTX.test(t)) continue; if (x.sp === 'mat' && dentH && !EYE_CTX.test(t)) continue; if (x.ctx && !(x.sp === 'mat' ? eyeC : dentC)) continue; if (x.sp === 'mat' && /nha khoa|\brang\b/.test(t)) continue; if (x.sp === 'rang' && x.ctx && /nhan khoa|giac mac/.test(t)) continue; g = x; break; }
+    if (!g) continue;
+    const type = (g.types.find(y => y[2].test(t)) || g.types[g.types.length - 1])[1];
+    const d = dmyd(r['Ngày đăng tải KQLCNT']) || dmyd(r['Ngày ban hành quyết định']); if (!d) nodate++;
+    const q = vnum(r['Khối lượng']), p = vnum(r['Đơn giá trúng thầu']);
+    const st = stat[g.id] = stat[g.id] || { n: 0, types: {}, u: {} }; st.n++; st.types[type] = (st.types[type] || 0) + 1; const u = unitStd(r['Đơn vị tính']); st.u[u] = (st.u[u] || 0) + 1;
+    // bệnh viện: mã định danh chủ đầu tư ⇒ tên ⇒ thêm mới (tỉnh đọc từ Địa điểm khi khớp tên tỉnh hiện hành)
+    const code = String(r['Mã định danh CĐT'] || '').trim().toLowerCase(); let h = HOSP.has(code) ? HOSP.get(code) : -1;
+    if (h < 0) { const f = fold(inv); if (!PROV_OF.has(f)) { const pv = PROVF.get(fold(String(r['Địa điểm'] || '').split(',').pop().replace(/^\s*(Tỉnh|Thành phố|TP\.?)\s+/i, ''))); if (pv) PROV_OF.set(f, [pv, REG.get(pv) || '']); } h = hospId(inv); }
+    rel.push({ d, g: D.groups.findIndex(x => x.id === g.id), type, br: brandOf(r['Hãng sản xuất'] || r['Nhãn hiệu']), q, p, h, w: winId(r['Tên NT trúng thầu']), tb, lot: '', nm, u, src: 0 }); rawN++;
+  }
+  console.log('lịch sử từ file từ khoá: thêm', rawN, 'dòng · bỏ', rawDup, 'dòng của gói bot đã có');
 }
 // đơn vị chính của từng loại ⇒ dòng khác đơn vị không dùng tính giá (vẫn tính nhu cầu theo đơn vị gốc)
 const unitMain = {}; for (const x of rel) { const k = x.g + '|' + x.type; const o = unitMain[k] = unitMain[k] || {}; o[x.u] = (o[x.u] || 0) + x.q; }
@@ -98,7 +127,7 @@ for (const k in unitMain) { const o = unitMain[k]; unitMain[k] = Object.keys(o).
 const LOTS = mk([]);
 for (const x of rel) {
   const okU = unitMain[x.g + '|' + x.type] === x.u;
-  D.rows.push([x.d, x.g, T.type.id(x.type), T.brand.id(x.br), 0, Math.round(x.q), okU && x.p > 0 ? Math.round(x.p) : 0, Math.round(x.p * x.q), x.h, x.w, T.pkg.id(x.tb), 1, W.npp[x.w] || 0, 0, T.name.id(x.nm.replace(/\s+/g, ' ').trim().slice(0, 110))]);
+  D.rows.push([x.d, x.g, T.type.id(x.type), T.brand.id(x.br), 0, Math.round(x.q), okU && x.p > 0 ? Math.round(x.p) : 0, Math.round(x.p * x.q), x.h, x.w, T.pkg.id(x.tb), x.src, W.npp[x.w] || 0, 0, T.name.id(x.nm.replace(/\s+/g, ' ').trim().slice(0, 110))]);
 }
 // giá bất thường cho dòng mới (trung vị theo số lượng, ×/÷ 4)
 { const by = new Map(); for (const r of D.rows) if (r[1] >= G0 && r[6] > 0) { const k = r[1] + ':' + r[2]; if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
