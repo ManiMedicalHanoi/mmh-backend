@@ -821,6 +821,20 @@ function atRead_(){
   return (_AT = { keys: keys, all: all });
 }
 function atFind_(no){ no = String(no || '').replace(/\.0$/, ''); return atRead_().all.filter(function(x){ return x.no === no; })[0] || null; }
+/* 02/12/2026 (Yong: "Not saved: Other tasks only use the fixed monthly key tasks" when editing his own key task) — the No of OTHERS TASK is
+   the ORDER of the rows: rows added / removed above (sync of CUSTOMER TASK, another PIC) shift every No ⇒ a stale No from the app pointed to
+   ANOTHER task (here: the update was read as renaming another key task). The app now sends the name it saw (expect / parentName, + expectPic):
+   No still matches that name ⇒ that row; otherwise the task is searched by name (+ PIC); not found ⇒ "changed — reload", nothing written.
+   No expect (old app) ⇒ as before. Same as MMH_SalesTasks.gs stFind_ (VN). */
+function atFindX_(no, expect, pic){
+  var hit = atFind_(no), ex = atNorm_(expect);
+  if(!ex) return hit;
+  var nm = function(x){ return atNorm_(x.keyTask || x.subTask || x.name); };
+  if(hit && nm(hit) === ex) return hit;
+  var c = atRead_().all.filter(function(x){ return nm(x) === ex && (!str_(pic) || !x.pic || atNorm_(x.pic) === atNorm_(pic)); });
+  if(c.length === 1 || (c.length && !hit)) return c[0];
+  var e = new Error('Task "' + str_(expect) + '" has changed on sheet OTHERS TASK — reload and try again.'); e.stale = true; throw e;
+}
 function atKeyEnd_(key){ var s = key.subs; return s.length ? s[s.length - 1].row : key.row; }
 function atLastRow_(){ var a = atRead_().all; return a.length ? a[a.length - 1].row : CFG.AT_DATA - 1; }
 function atWrite_(row, o){
@@ -904,7 +918,7 @@ function atAddSub_(user, p){
   var name = str_(p.name || p.subTask); if(!name) throw new Error('Sub task name is required');
   var L = lock_(), row;
   try{
-    var key = atFind_(p.parentNo);
+    var key = atFindX_(p.parentNo, p.parentName, '');
     if(!key || !key.subs) throw new Error('Key task ' + p.parentNo + ' not found — reload and try again.');
     if(key.vSrc) throw new Error('This key task is synced from 6. CUSTOMER VISITING — add a visit there instead.');
     if(!atFixedOf_(key.keyTask) && !atFree_(user)) throw new Error(atFixedErr_());
@@ -924,7 +938,7 @@ function atAddSub_(user, p){
 function atUpdate_(user, p, isKey){
   var L = lock_(), t;
   try{
-    t = atFind_(p.no); if(!t) throw new Error('Task ' + p.no + ' not found — reload and try again.');
+    t = atFindX_(p.no, p.expect, p.expectPic); if(!t) throw new Error('Task ' + p.no + ' not found — reload and try again.');
     atCanEdit_(user, t);
     var o = {};
     if(isKey && p.keyTask !== undefined && atNorm_(p.keyTask) !== atNorm_(t.keyTask)){
@@ -950,12 +964,13 @@ function atUpdate_(user, p, isKey){
   log_(user.pic, 'update', 'alltask', t.keyTask || t.subTask, (p.status || '') + (p.progress !== undefined ? ' · ' + p.progress + '%' : ''), t.row);
   return atResp_('Task updated in sheet ALL TASK', t.row);
 }
-function atProgress_(user, p){ var q = { no: p.no, status: p.status, progress: p.progress }; if(p.revised !== undefined && p.revised !== '') q.revised = p.revised;   /* v38.2: finish date chosen in the app */
-  return atUpdate_(user, q, !!(atFind_(p.no) || {}).subs); }
+function atProgress_(user, p){ var q = { no: p.no, expect: p.expect, expectPic: p.expectPic, status: p.status, progress: p.progress }; if(p.revised !== undefined && p.revised !== '') q.revised = p.revised;   /* v38.2: finish date chosen in the app */
+  return atUpdate_(user, q, !!(atFindX_(p.no, p.expect, p.expectPic) || {}).subs); }
 function atDelete_(user, p, isKey){
   var L = lock_(), t;
   try{
-    t = atFind_(p.no); if(!t) throw new Error('Task ' + p.no + ' not found — reload and try again.');
+    try{ t = atFindX_(p.no, p.expect, p.expectPic); }catch(eF){ if(eF && eF.stale) t = null; else throw eF; }
+    if(!t){ if(str_(p.expect)) return { ok: true, gone: true, message: 'This task was already deleted', keyTasks: atRead_().keys, v: vers_().alltask }; throw new Error('Task ' + p.no + ' not found — reload and try again.'); }
     atCanEdit_(user, t);
     var s = sh_(CFG.SH_ALL);
     if(isKey && t.subs){ (t.subs || []).forEach(function(x){ if(x.vSrc) throw new Error('This key task contains synced visits.'); });

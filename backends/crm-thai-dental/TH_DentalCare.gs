@@ -72,6 +72,17 @@ function thdCareApi_(p){
     try{ out.formulas = sh.getRange(Math.min(lr, hr + 1) || 1, 1, 1, lc).getFormulas()[0]; }catch(e){}
     return out;
   }
+  if(op === 'at'){     /* 02/12/2026 — read-only: OTHERS TASK rows whose key / sub task contains q (+ the row at No = no, + the PIC's keys) */
+    var A = atRead_(), q = atNorm_(p.q), who = str_(p.pic);
+    var sl = function(x){ return { no: x.no, row: x.row, key: x.keyTask, sub: x.subTask, pic: x.pic, start: x.start, planned: x.planned, revised: x.revised,
+      status: x.status, progress: x.progress, sync: x.vSrc ? 1 : 0, subs: x.subs ? x.subs.length : undefined }; };
+    out.keys = A.keys.length; out.rows = A.all.length;
+    if(q) out.hits = A.all.filter(function(x){ return atNorm_(x.keyTask + ' ' + x.subTask).indexOf(q) >= 0; }).slice(0, 60).map(sl);
+    if(str_(p.no)) out.at = (function(t){ return t ? sl(t) : null; })(atFind_(p.no));
+    if(who) out.picKeys = A.keys.filter(function(k){ return !k.vSrc && picEq_(k.pic, who); }).slice(-40).map(sl);
+    try{ out.recent = activity_(800).filter(function(a){ return a.tab === 'alltask'; }).slice(0, 30); }catch(e){}
+    return out;
+  }
   return { ok: false, error: 'op?' };
 }
 
