@@ -98,3 +98,12 @@
 - Chưa chạy thật lượt nghiên cứu NHÀ THẦU nào (mới thử giao diện bằng dữ liệu giả lập; `botComp op=vendor` đã gọi thật: Legatek 139 phần).
 - Phiên Routine có gắn được kho riêng tư mmh-library không (add_repo) — chưa kiểm; dự phòng là wiki công khai.
 - Nối lịch sử chăm sóc CRM vào chi tiết gói; rà giao diện điện thoại 3 màn còn lại của Tender Result; rà Tender Map.
+
+## Kho thông số kỹ thuật đối thủ + 2 màn hình mới của Tender Result (12/12/2026)
+
+- ✅ Nghiên cứu 54 hãng × nhóm (dao + chỉ khâu nhãn khoa trúng thầu 2024–2026) + chứng nhận công khai của MANI; kho Sheet + lệnh `ts*` (Training Hub v3.81); luồng hãng mới ⇒ mở phiên nghiên cứu (`tools/spec/watch.mjs`).
+- ✅ Gửi người dùng **bản xem thử** (file HTML) 2 màn hình "Tiêu chí kỹ thuật" + "Chủ đầu tư". ⏳ **Chờ người dùng duyệt / góp ý giao diện.**
+- ⏳ Sau khi duyệt: viết bộ dựng chính thức `tools/spec/build.*` từ `tools/spec/proto/` (đọc `tsGet` + tab Mặt hàng kho thị trường + `botComp op=lots` ⇒ đáp ứng từng tiêu chí, lịch sử trượt, hồ sơ chủ đầu tư ⇒ `tsPutTable` + `hsPut kind=ts`), chạy sau market-build;
+  thêm 2 màn hình vào `Tender-Result ▸ kqtt/` (đọc `hsData kind=ts`, nút "Cập nhật thông số hãng" ⇒ `tsReq`), tăng `?v=` + `sw.js`.
+- ⏳ Chỗ còn thiếu của nghiên cứu: hãng nhỏ chưa có trang chính thức (Huaian Angel, Huaiyin, Medico, Lotus, Futura, Mebiphar, Healthium), Amar Instruments chưa nghiên cứu; số chứng chỉ CE của MANI (dao + chỉ) chưa có bản công khai — xin MANI;
+  chưa thấy FDA 510(k) cho chỉ polypropylene MANI (1417, 1470); đọc HSMT / báo cáo đánh giá các gói trượt kỹ thuật ghi lý do chung ("xem báo cáo", "Mục 1.2.x Chương V") bằng `botComp op=files|text`.
