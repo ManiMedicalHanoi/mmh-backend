@@ -43,6 +43,7 @@ function hsDir_() {
 function hsK_(p) { var k = String(p && p.kind || '');
   if (k === 'mr') return { file: 'radar-bundle.gz.b64', meta: 'HS_META_MR', part: 'mr_part_', gz: 'mrgz_' };
   if (k === 'kq') return { file: 'kqtt-bundle.gz.b64', meta: 'HS_META_KQ', part: 'kq_part_', gz: 'kqgz_' };   // v1.2: Tender Result 2.0 (tools/kqtt/push.mjs)
+  if (k === 'ts') return { file: 'spec-bundle.gz.b64', meta: 'HS_META_TS', part: 'ts_part_', gz: 'tsgz_' };   // v1.3: Tiêu chí kỹ thuật + Chủ đầu tư (tools/spec, kho RH_SpecStore.gs)
   return { file: HS.FILE, meta: 'HS_META', part: 'hs_part_', gz: 'hsgz_' }; }
 function hsJ_(k, d) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || '') || d; } catch (e) { return d; } }
 

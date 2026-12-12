@@ -1,0 +1,22 @@
+name: Kho thông số — hãng mới (dao + chỉ khâu nhãn khoa)
+# 12/12/2026 (docs/spec-store.md): đọc tab Mặt hàng của kho Thị trường thầu ⇒ hãng × nhóm chưa có trong kho thông số kỹ thuật ⇒ Training Hub tsNew
+# ⇒ máy chủ mở phiên Claude nghiên cứu hãng đó (trang chính thức, xuất xứ, chứng nhận). Cũng chạy ngay sau mỗi lượt "Thị trường thầu — dựng kho".
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run = báo hãng mới (mở phiên nghiên cứu) · seed = chỉ ghi nhận, không mở phiên · dry = chỉ in', default: 'dry', type: choice, options: [dry, seed, run] }
+concurrency: { group: spec-watch, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/spec/watch.mjs
+        env:
+          WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+          SPEC_DRY: ${{ inputs.mode == 'dry' && '1' || '' }}
+          SPEC_SEED: ${{ inputs.mode == 'seed' && '1' || '' }}

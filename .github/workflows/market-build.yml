@@ -24,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node tools/market/build.mjs
+      - name: Hãng mới (dao + chỉ khâu nhãn khoa) ⇒ kho thông số kỹ thuật (docs/spec-store.md)
+        if: ${{ success() && (inputs.mode || 'run') == 'run' }}
+        continue-on-error: true
+        run: node tools/spec/watch.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: market-summary, path: work/market-*.json, retention-days: 7, if-no-files-found: ignore }
