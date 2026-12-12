@@ -1,21 +1,10 @@
-# Ghép dữ liệu nền + bộ tiêu chí + kết quả nghiên cứu hãng ⇒ demo/data.json + demo/demo.html
+# Ghép dữ liệu nền + bộ tiêu chí (criteria.json, không nằm trong kho mã) + kết quả nghiên cứu hãng ⇒ demo/data.json + demo/demo.html
+# demo/app.css = khối <style> của Tender-Result ▸ kqtt/index.html (giao diện dùng đúng CSS của app)
 import json,re,glob,collections,unicodedata,os
 def fold(s):
     s=unicodedata.normalize('NFD',str(s or '')); s=''.join(c for c in s if unicodedata.category(c)!='Mn').replace('đ','d').replace('Đ','D').lower()
     return re.sub(r'\s+',' ',s)
 B=json.load(open('base.json')); CR=json.load(open('criteria.json'))
-EX={'MK-DAO':[
- {"id":"K16","key":"hard_fiber","name":"Thép cứng bó sợi","mani":"Thép không gỉ bó sợi cứng austenite độc quyền MANI (catalogue)","ask":"Lưỡi dao bằng thép cứng bó sợi không gỉ","extra":1},
- {"id":"K17","key":"edge_tech","name":"Cạnh cắt mài ngang (Crosslapped Edge)","mani":"Cạnh cắt mài ngang — hướng mài vuông góc với cạnh lưỡi dao (catalogue)","ask":"Lưỡi dao mài theo công nghệ cạnh mài ngang (Crosslapped Edge)","extra":1},
- {"id":"K18","key":"safety_guard","name":"Nắp / vỏ bảo vệ lưỡi dao","mani":"Có dòng dao an toàn (safety type) có nắp chắn bảo vệ lưỡi; cán polycarbonate, lưỡi không phủ silicone (IFU)","ask":"Có nắp bảo vệ trượt trên thân dao","extra":1},
- {"id":"K19","key":"sterilization","name":"Phương pháp tiệt trùng","mani":"Ethylene oxide, SAL 10⁻⁶ (technical sheet)","ask":"Tiệt trùng bằng khí ethylene oxide (EO)","extra":1},
- {"id":"K20","key":"bevel2","name":"Hai mặt vát","mani":"Mặt vát MANI: vát hai mặt không đối xứng (tài liệu đào tạo); IFU / catalogue không ghi \"hai mặt vát\" cho dao rạch MSL","ask":"Lưỡi dao hai mặt vát","extra":1}],
- 'MK-CHI':[
- {"id":"S13","key":"laser","name":"Lỗ đuôi kim tạo bằng laser","mani":"Tất cả kim liền chỉ MANI có lỗ đột chỉ bằng laser (catalogue)","ask":"Đuôi kim được tạo lỗ bằng công nghệ laser","extra":1},
- {"id":"S14","key":"edge_tech","name":"Cạnh cắt mài ngang","mani":"Cạnh cắt mài ngang — hướng mài vuông góc với lưỡi cắt của kim (catalogue)","ask":"Kim có cạnh cắt mài ngang","extra":1},
- {"id":"S15","key":"hard_fiber","name":"Kim thép cứng bó sợi","mani":"Thép không gỉ bó sợi cứng nguyên bản của MANI (catalogue)","ask":"Kim làm bằng thép cứng bó sợi không gỉ","extra":1},
- {"id":"S16","key":"sterilization","name":"Phương pháp tiệt trùng","mani":"Tiệt trùng EOG (IFU)","ask":"Tiệt trùng bằng khí ethylene oxide (EO)","extra":1}]}
-for g in EX: CR['groups'][g]['criteria']+=EX[g]
 SIG=[ # g, tên, crit, phân biệt?, regex (chữ không dấu)
  ('MK-DAO','Thép không gỉ','',0,r'thep khong gi|thep khong ri|stainless|inox'),('MK-DAO','Thép cứng bó sợi','K16',1,r'bo soi'),('MK-DAO','Cạnh mài ngang','K17',1,r'mai ngang|cross ?lapped'),
  ('MK-DAO','Phủ silicone','K02',1,r'silicon'),('MK-DAO','Chống chói','K03',1,r'chong choi|chong loa|chong phan quang|non.?glare|anti.?glare|chong (bi )?choi'),('MK-DAO','Độ phản xạ ≤ 6,5 %','K04',1,r'6[.,]5 ?%'),
@@ -211,7 +200,7 @@ M={'c':{'X02':{'s':'p','v':'Ghi trong file cấu hình cũ (ISO 13485); chưa c�
  'g':{'MK-DAO':{'f':{},'lines':[]},'MK-CHI':{'f':{},'lines':[]}},'country':'Việt Nam · Nhật Bản','cc':'VN','g7':1,'vn':1,'legal':'MANI, Inc. (Nhật Bản) · Mani Hanoi Co., Ltd (Việt Nam)','site':'https://www.mani.co.jp','sites':'Phổ Yên, Thái Nguyên, Việt Nam · Tochigi, Nhật Bản','researched':True,'docs':[],'gaps':[]}
 for g in GI:
     for c in CR['groups'][g]['criteria']: M['g'][g]['f'][c['id']]={'s':'y','v':c['mani'],'src':LIB}
-M['g']['MK-DAO']['f']['K20']={'s':'p','v':EX['MK-DAO'][4]['mani'],'src':LIB}
+M['g']['MK-DAO']['f']['K20']['src']='MMH xác nhận 12/12/2026'
 if os.path.exists('mani_store.json'):
     mo=json.load(open('mani_store.json'))
     for k,v in mo.get('c',{}).items(): M['c'][k]=v
@@ -222,7 +211,7 @@ crit={'MK-DAO':CR['groups']['MK-DAO']['criteria'],'MK-CHI':CR['groups']['MK-CHI'
 DEMO={'built':'2026-12-12','from':min(r[0] for r in items),'to':max(r[0] for r in items),'G':G,'types':T.a,'brands':BR.a,'wins':WN.a,'pkgs':PK.a,'provs':B['provs'],'hosps':hosps,'items':items,'cfgs':cfgs,'lots':lots,'seg':{str(k):v for k,v in seg.items()},
  'crit':crit,'sig':[{'g':x[0],'name':x[1],'crit':x[2],'disc':x[3]} for x in SIG],'store':store}
 os.makedirs('demo',exist_ok=True); js=json.dumps(DEMO,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-open('demo/data.json','w').write(js); open('demo/demo.html','w').write(open('demo/tpl.html').read().replace('/*DATA*/null',js))
+open('demo/data.json','w').write(js); open('demo/demo.html','w').write(open('demo/tpl.html').read().replace('/*APPCSS*/',open('demo/app.css').read()).replace('/*DATA*/null',js))
 print('dòng',len(items),'· chủ đầu tư',len(hosps),'· phần',len(lots),'· cấu hình',len(cfgs),'· hãng có nghiên cứu',len(store),'· kích thước',round(len(js)/1024),'KB')
 for b,S in store.items():
     for g,o in S['g'].items(): print(' ',b,g,S.get('country'),'|',' '.join(f"{k}:{v['s']}" for k,v in sorted(o['f'].items())),'|',' '.join(f"{k}:{v['s']}" for k,v in sorted(S['c'].items())))

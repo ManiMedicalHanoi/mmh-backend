@@ -102,8 +102,10 @@
 ## Kho thông số kỹ thuật đối thủ + 2 màn hình mới của Tender Result (12/12/2026)
 
 - ✅ Nghiên cứu 54 hãng × nhóm (dao + chỉ khâu nhãn khoa trúng thầu 2024–2026) + chứng nhận công khai của MANI; kho Sheet + lệnh `ts*` (Training Hub v3.81); luồng hãng mới ⇒ mở phiên nghiên cứu (`tools/spec/watch.mjs`).
-- ✅ Gửi người dùng **bản xem thử** (file HTML) 2 màn hình "Tiêu chí kỹ thuật" + "Chủ đầu tư". ⏳ **Chờ người dùng duyệt / góp ý giao diện.**
+- ✅ Gửi người dùng **bản xem thử** (file HTML) 2 màn hình "Tiêu chí kỹ thuật" + "Chủ đầu tư"; người dùng góp ý (bỏ chữ diễn giải, bố cục chọn tiêu chí khó nhìn, điện thoại khó xem, thiếu lọc thời gian, MANI đáp ứng CE, dao vát kép trừ MCU) ⇒ ✅ gửi **bản xem thử lần 2** (bố cục như tab Nhà thầu, lọc từ ngày đến ngày). ⏳ **Chờ người dùng duyệt bản lần 2.**
+- ⏳ **Ô Từ ngày – Đến ngày cho 5 tab đang có của Tender Result** (Thị trường sản phẩm · Hợp đồng · Tiến độ thầu · Đối thủ · Nhà thầu — hiện chỉ có chọn kỳ theo tháng / FY ở tab Thị trường): làm cùng lúc đưa 2 tab mới vào app.
+- ⏳ Tab Nhà thầu: đã chạy trên app (kqtt v12–13) nhưng CHƯA có lượt "Nghiên cứu nhà thầu" nào (mcStatus 12/12: 7 lượt đều là hãng, bản nhanh) — cần người dùng đăng nhập bấm thử 1 nhà thầu để kiểm luồng v2 (DEPTH + file Excel).
 - ⏳ Sau khi duyệt: viết bộ dựng chính thức `tools/spec/build.*` từ `tools/spec/proto/` (đọc `tsGet` + tab Mặt hàng kho thị trường + `botComp op=lots` ⇒ đáp ứng từng tiêu chí, lịch sử trượt, hồ sơ chủ đầu tư ⇒ `tsPutTable` + `hsPut kind=ts`), chạy sau market-build;
   thêm 2 màn hình vào `Tender-Result ▸ kqtt/` (đọc `hsData kind=ts`, nút "Cập nhật thông số hãng" ⇒ `tsReq`), tăng `?v=` + `sw.js`.
-- ⏳ Chỗ còn thiếu của nghiên cứu: hãng nhỏ chưa có trang chính thức (Huaian Angel, Huaiyin, Medico, Lotus, Futura, Mebiphar, Healthium), Amar Instruments chưa nghiên cứu; số chứng chỉ CE của MANI (dao + chỉ) chưa có bản công khai — xin MANI;
+- ⏳ Chỗ còn thiếu của nghiên cứu: hãng nhỏ chưa có trang chính thức (Huaian Angel, Huaiyin, Medico, Lotus, Futura, Mebiphar, Healthium), số chứng chỉ CE của MANI (dao + chỉ) chưa có bản công khai — người dùng xác nhận mọi sản phẩm MANI đáp ứng CE (12/12/2026), nên xin MANI bản chứng chỉ để đính kèm khi cần;
   chưa thấy FDA 510(k) cho chỉ polypropylene MANI (1417, 1470); đọc HSMT / báo cáo đánh giá các gói trượt kỹ thuật ghi lý do chung ("xem báo cáo", "Mục 1.2.x Chương V") bằng `botComp op=files|text`.
