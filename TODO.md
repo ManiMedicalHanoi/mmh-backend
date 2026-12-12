@@ -91,6 +91,9 @@
 - [ ] Kho nghiên cứu đối thủ — còn lại: ① (xong 11/12/2026: app Tender Result ▸ Đối thủ đọc `mcList` / `mcGet`, nút Cập nhật nghiên cứu + tiến độ) ② NGƯỜI DÙNG tạo Routine "MMH Market Competition" (Opus 5.5) rồi gửi Fire URL + token ⇒ `mcSetup`;
       ③ (đã gửi người dùng file mmh-competitor-compare.skill 11/12/2026, có `references/research-store.md` — chờ người dùng tải lên Customize ▸ Skills); ④ chạy thử 1 hãng thật (CPT · chỉ khâu) và soát kết quả.
 - [ ] Rà giao diện Tender Map cho đồng bộ với Tender Result (sau khi xong các mục trên).
+- [ ] (12/12/2026) **Thời hạn hợp đồng mọi gói**: bot đang đọc dần ≈ 3.200 gói (chỉ đọc trang, `botMarket op=durq` mỗi lượt kqtt-push, tab "Hiệu lực hợp đồng" của file Thị trường thầu · MMH). Theo dõi: số gói đã đọc tăng dần ở nhật ký kqtt-push ("Tab Hiệu lực hợp đồng: n"); gói bot không tìm thấy trên muasamcong (cũ 2023) sẽ vẫn tạm tính 12 tháng — xem tỉ lệ sau vài ngày rồi báo người dùng.
+- [ ] (12/12/2026) App Tender Result (nhánh, CHƯA gộp): hồ sơ Nhà thầu có phần "Qua đại lý ủy quyền" (cột 13 gói v3) + nút Tính theo Cả hợp đồng · Trung bình 1 năm (Nhà thầu, Chủ đầu tư) — chờ người dùng duyệt phát hành cùng các thay đổi trước. Tab Chủ đầu tư lấy thời hạn theo số TBMT từ gói kết quả thầu (`KQ_UI.durOf`); bộ dựng chính thức gói thông số nên mang sẵn số tháng.
+- [ ] Hàng qua đại lý ủy quyền mới áp dụng cho Hùng Vĩ · I-Care (dao, chỉ khâu, ghim da MANI theo file thầu NPP + thủy tinh thể HumanOptics theo địa bàn). NPP nha khoa (Meci, S.P.I, Nam Dũng, Việt Thái) chưa có file thầu ⇒ chưa nhận diện được.
 - [ ] Người dùng chọn sau: góc nhìn "Đến hạn thầu lại" (hợp đồng hiệu lực) — hiện mặc định là "Theo thời gian".
 
 ## Market Competition v2 (12/12/2026) — còn dở

@@ -89,6 +89,6 @@ if (process.env.KQTT_LIVE) {
   if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
   groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, forms: D.forms, sales,
-  brands: D.brands, types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
+  brands: D.brands.map(b => /humanoptic/i.test(b) ? 'HumanOptics' : b), types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
 fs.writeFileSync(OUT, JSON.stringify(data));
 console.log('build3:', JSON.stringify({ rows: rows.length, packs: packs.length, bids: data.bids.length, kb: Math.round(fs.statSync(OUT).size / 1024) }));
