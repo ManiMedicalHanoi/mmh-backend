@@ -33,7 +33,26 @@ if (KEY) { try { const pt = await tiPost({ action: 'botBook', op: 'price' }); ((
 console.log('Bảng giá TB theo nhóm cấp 2:', Object.keys(PT.rows).length, 'dòng');
 if (process.env.KQTT_LIVE && !Object.keys(PT.rows).length) { console.error('Không lấy được bảng giá từ máy chủ ⇒ dừng, không gửi gói thiếu giá trị ước tính (gói cũ trên máy chủ giữ nguyên).'); process.exit(1); }
 let durFix = 0; for (const a of D.rows) { if (a[0] && !a[13]) { const m = DUR.get(bare(D.pkgs[a[10]])); if (m) { a[13] = m; durFix++; } } }
-const rows = []; for (const a of D.rows) { if (!a[0]) continue; rows.push([a[0], a[1], a[2], a[3], a[5], a[6], a[7], hRef(D.hosps[a[8]]), a[9], a[10], a[13], NM.i(D.names[a[14]]), est(a)]); }
+/* HÀNG ĐI QUA ĐẠI LÝ ỦY QUYỀN (người dùng 12/12/2026): nhà thầu đứng tên trên muasamcong là đại lý (Việt Long, Hoàng Phương, Trần Gia, Thiên Trường, Visioncare…),
+   hàng thực tế của Hùng Vĩ / I-Care ⇒ cột 13 = nhà phân phối thực (chỉ số trong wins), -1 = không có. Hai luật:
+   A · thủy tinh thể HumanOptics: miền Bắc → hết Đà Nẵng cũ = Hùng Vĩ, từ Quảng Nam cũ trở vào = I-Care (nhà thầu đứng tên khác ⇒ qua đại lý);
+   B · dao / chỉ khâu / ghim da MANI của gói mà file thầu của chính nhà phân phối ghi Win (tender-hungvi / tender-icare ▸ winMap, đọc lúc chạy). */
+const fo = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const WI = n => D.wins.indexOf(n), HV = WI('Hùng Vĩ'), IC = WI('I-Care');
+const QNAM = /quang nam|tam ky|hoi an|nui thanh|dien ban|duy xuyen|thang binh|que son|dai loc|phu ninh|tien phuoc|hiep duc|nam giang|tra my|dong giang|tay giang|phuoc son|nong son/;
+const NORTH_C = /^(thanh hoa|nghe an|ha tinh|quang tri|quang binh|hue|thua thien hue|da nang)$/;
+const terrOf = h => { const pv = fo(D.provs[h[2]] || ''), nm = fo(h[1]); if (!pv) return -1; if (pv === 'da nang') return QNAM.test(nm) ? IC : HV; if (/bac/.test(fo(h[3])) || NORTH_C.test(pv)) return HV; return IC; };
+const NPPW = new Map();   // số TBMT ⇒ nhà phân phối tự ghi Win
+for (const [k, wi] of [['tender-hungvi', HV], ['tender-icare', IC]]) { if (wi < 0 || !BK[k] || !BK[k].url) continue;
+  try { const r = await fetch(BK[k].url + '?action=winMap&from=202301', { redirect: 'follow', signal: AbortSignal.timeout(90000) }), j = await r.json();
+    let c = 0; for (const x of j.rows || []) { const b = bare(x.tbmt); if (b && /win/i.test(x.result || '') && !NPPW.has(b)) { NPPW.set(b, wi); c++; } } console.log('File thầu', k, ':', c, 'gói ghi Win');
+  } catch (e) { console.log('File thầu', k, 'không đọc được:', e.message); } }
+const viaOf = a => { const w = a[9]; if (w === HV || w === IC) return -1; const g = D.groups[a[1]].id, br = D.brands[a[3]] || '';
+  if (/humanoptic/i.test(br)) { const t = terrOf(D.hosps[a[8]]); return t >= 0 && t !== w ? t : -1; }
+  if (br === 'MANI' && /^(MK-DAO|MK-CHI|NG-MANIPLER)$/.test(g)) { const t = NPPW.get(bare(D.pkgs[a[10]])); return t >= 0 && t !== w ? t : -1; }
+  return -1; };
+const rows = []; let nVia = 0; for (const a of D.rows) { if (!a[0]) continue; const via = HV >= 0 || IC >= 0 ? viaOf(a) : -1; if (via >= 0) nVia++; rows.push([a[0], a[1], a[2], a[3], a[5], a[6], a[7], hRef(D.hosps[a[8]]), a[9], a[10], a[13], NM.i(D.names[a[14]]), est(a), via]); }
+console.log('Hàng qua đại lý ủy quyền (Hùng Vĩ / I-Care):', nVia, 'dòng');
 { let s = 0, n = 0, no = 0, un = 0; for (const r of rows) { const e = r[12]; if (e > 0) { s += e; n++; } else if (e === -1) no++; else if (e === -2) un++; } console.log('Giá trị ước tính hàng MANI:', n, 'dòng · tổng', Math.round(s), 'USD · chưa có giá', no, '· đơn vị chưa khớp', un); }
 const CUT = (() => { const d = new Date(Date.now() + 7 * 3600e3 - 118 * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();   // gói trong ~4 tháng gần nhất cho màn hình Tiến độ thầu
 const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
@@ -62,10 +81,12 @@ if (process.env.KQTT_LIVE) {
   } catch (e) { console.log('Sales lỗi', e.message); sales = null; }
 }
 /* xếp tải dần: gói có hàng MANI, chưa rõ thời hạn, giá trị ước tính lớn trước — 1 lượt / tối (19–21h VN) để không tranh giờ với các luồng tải ban ngày */
-{ const need = new Map(); for (const r of rows) { if (r[12] && !r[10]) { const b = bare(D.pkgs[r[9]]); if (b) need.set(b, (need.get(b) || 0) + Math.max(0, r[12])); } }
-  const hVN = new Date(Date.now() + 7 * 3600e3).getUTCHours(), nos = [...need.entries()].sort((x, y) => y[1] - x[1]).map(x => x[0]);
-  console.log('Hàng MANI chưa rõ thời gian hợp đồng:', rows.filter(r => r[12] && !r[10]).length, 'dòng ·', nos.length, 'gói có số TBMT · đã thay bằng số thật', durFix, 'dòng');
-  if (process.env.KQTT_LIVE && KEY && nos.length && (process.env.KQTT_DURQ === '1' || (hVN >= 19 && hVN <= 21))) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 400), cap: +process.env.KQTT_DURCAP || 25, run: '1' }); console.log('Xếp tải thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, have: r.have, err: r.error }) : 'không gọi được'); } }
+{ const need = new Map(); for (const r of rows) { if (!r[10]) { const b = bare(D.pkgs[r[9]]); if (b) { const o = need.get(b) || [0, 0]; o[0] += Math.max(0, r[12]); o[1] += r[6] || 0; need.set(b, o); } } }
+  const hVN = new Date(Date.now() + 7 * 3600e3).getUTCHours(), nos = [...need.entries()].sort((x, y) => (y[1][0] > 0) - (x[1][0] > 0) || y[1][0] - x[1][0] || y[1][1] - x[1][1]).map(x => x[0]);   // gói có hàng MANI trước, rồi giá trị trúng lớn trước
+  console.log('Chưa rõ thời gian hợp đồng:', rows.filter(r => !r[10]).length, 'dòng ·', nos.length, 'gói có số TBMT (hàng MANI:', rows.filter(r => r[12] && !r[10]).length, 'dòng) · đã thay bằng số thật', durFix, 'dòng');
+  void hVN;   // 12/12/2026: mỗi lượt đều xếp (bot chỉ ĐỌC trang gói, không tải file, ưu tiên thấp nhất) — tối đa KQTT_DURCAP gói cùng chờ
+  if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, have: r.have, busy: r.busy, tried: r.tried, err: r.error }) : 'không gọi được'); }
+  if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
   groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, forms: D.forms, sales,
   brands: D.brands, types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
