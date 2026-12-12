@@ -1,4 +1,4 @@
-/* MMH_WatchDur.gs v1.1 (12/12/2026, người dùng yêu cầu) — ĐỌC DẦN THỜI GIAN THỰC HIỆN HỢP ĐỒNG của MỌI gói đã có kết quả mà chưa rõ thời hạn
+/* MMH_WatchDur.gs v1.2 (12/12/2026, người dùng yêu cầu) — ĐỌC DẦN THỜI GIAN THỰC HIỆN HỢP ĐỒNG của MỌI gói đã có kết quả mà chưa rõ thời hạn
    (v1.0 11/12/2026: chỉ gói có hàng MANI). Dùng để chia giá trị trúng thầu ra TRUNG BÌNH 1 NĂM (dung lượng thị trường, quy mô chủ đầu tư, doanh số nhà thầu):
    gói 24 tháng ⇒ mỗi năm một nửa; chưa có số thật thì app vẫn tạm tính 12 tháng.
    botMarket {op:'durq', nos:[số TBMT…], cap, run} — gọi từ tools/kqtt/build3.mjs (workflow kqtt-push, mỗi lượt).
@@ -9,7 +9,9 @@
    · mỗi lần chỉ giữ tối đa `cap` dòng của luồng này đang Chờ tải;
    · số đang chờ / đang tải, số luồng này đã đọc 1 lần (khoá n:<số>), số ĐÃ CÓ thời gian ⇒ bỏ qua; gói đã tải theo luồng khác mà hồ sơ chưa có thời gian
      ⇒ thêm 1 dòng n:<số> để đọc lại trang (không đổi dòng cũ);
-   · không ghi người theo dõi ⇒ không sinh thông báo / email. */
+   · không ghi người theo dõi ⇒ không sinh thông báo / email.
+   v1.2: đếm dòng đang chờ ngay trong lượt đọc sổ (v1.1 hỏi từng ô dưới khoá chung ⇒ vài trăm dòng là quá giờ + bot báo "máy chủ bận");
+   trả `st` = kết quả luồng này (đọc được · không thấy thời gian · lỗi · đang chờ) + mẫu nhãn trường của gói không thấy thời gian (để chỉnh bộ đọc). */
 const WTDU = { PRI: 5, CAP: 25, MAX: 800, TAG: 'thời hạn hợp đồng', TAB: 'Hiệu lực hợp đồng' };
 /* thời gian thực hiện trong thông tin của 1 dòng GÓI TÌM THẤY: ưu tiên trang Kết quả ("Thời gian thực hiện hợp đồng") rồi trang TBMT ("… gói thầu") */
 function wtduDur_(I) {
@@ -25,7 +27,7 @@ function wtduQueue_(p) {
   const raw = Array.isArray(p.nos) ? p.nos : String(p.nos || '').split(/[,\s]+/), seen = {}, nos = [];
   raw.forEach(function (x) { const b = wtBare_(x); if (b && /^IB\d{8,}/i.test(b) && !seen[b]) { seen[b] = 1; nos.push(b); } });
   const cap = Math.max(1, Math.min(WTDU.MAX, +p.cap || WTDU.CAP)), run = wtS_(p.run) === '1';
-  const out = { ok: true, op: 'durq', run: run, asked: nos.length, waiting: 0, added: [], have: 0, busy: 0, tried: 0, cap: cap };
+  const out = { ok: true, op: 'durq', run: run, asked: nos.length, waiting: 0, added: [], have: 0, busy: 0, tried: 0, cap: cap, st: { read: 0, nodur: 0, err: 0, work: 0 }, nodur: [] };
   /* đọc cả sổ 1 lần NGOÀI khoá (v1.0 dò từng số bằng TextFinder ⇒ vài trăm số là quá giờ) */
   const ss = wtBook_(), M = {};
   wtHits_(ss).forEach(function (h) {
@@ -33,12 +35,17 @@ function wtduQueue_(p) {
     if (wtduDur_(h.info)) o.dur = 1;
     if (h.status === WT.ST.WAIT || h.status === WT.ST.WORK) o.busy = 1;
     if (h.key === 'n:' + b || h.src === WTDU.TAG) o.tried = 1;
+    if (h.src !== WTDU.TAG) return;
+    if (h.status === WT.ST.WAIT) { out.waiting++; return; }
+    if (h.status === WT.ST.WORK) { out.st.work++; return; }
+    if (h.status === WT.ST.ERR) { out.st.err++; return; }
+    if (wtduDur_(h.info)) { out.st.read++; return; }
+    out.st.nodur++;
+    if (out.nodur.length < 6) { const I = h.info || {}; out.nodur.push({ no: b, st: h.status, kq: Object.keys(I.kqFields || {}).slice(0, 40), tb: Object.keys(I.fields || {}).slice(0, 40), note: wtS_(h.note || I.err || '').slice(0, 120), nm: wtS_(h.name).slice(0, 60) }); }
   });
   const lock = LockService.getScriptLock(); if (!lock.tryLock(8000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận' };
   try {
-    const sh = wtSheet_(ss, WT.SH_H, WT.HH), last = sh.getLastRow(), now = wtNow_(), W = WT.HH.length, add = [];
-    if (last >= 2) sh.getRange(2, 17, last - 1, 1).createTextFinder(WTDU.TAG).matchEntireCell(true).findAll().forEach(function (c) {
-      if (wtS_(sh.getRange(c.getRow(), 11).getValue()) === WT.ST.WAIT) out.waiting++; });
+    const sh = wtSheet_(ss, WT.SH_H, WT.HH), now = wtNow_(), W = WT.HH.length, add = [];
     let room = cap - out.waiting;
     for (let i = 0; i < nos.length && room > 0; i++) {
       const o = M[nos[i]];
