@@ -43,7 +43,7 @@ function wtduQueue_(p) {
     out.st.nodur++;
     if (out.nodur.length < 6) { const I = h.info || {}; out.nodur.push({ no: b, st: h.status, kq: Object.keys(I.kqFields || {}).slice(0, 40), tb: Object.keys(I.fields || {}).slice(0, 40), note: wtS_(h.note || I.err || '').slice(0, 120), nm: wtS_(h.name).slice(0, 60) }); }
   });
-  const lock = LockService.getScriptLock(); if (!lock.tryLock(8000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận' };
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(25000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận' };   // bot đang chạy giữ khoá liên tục ⇒ chờ lâu hơn (lượt 17:08 + 17:52 UTC 12/12 đều bận)
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH), now = wtNow_(), W = WT.HH.length, add = [];
     let room = cap - out.waiting;
