@@ -1,181 +1,174 @@
 {
- "at": "2026-12-11T18:27:08.680Z",
+ "at": "2026-12-12T00:22:00.752Z",
  "stat": [
   {
-   "id": "Q_APOS",
-   "n": "Asian Pacific Orthodontic Society",
-   "pages": 28,
-   "newPosts": 18,
+   "id": "A_VOS",
+   "n": "Hội Nhãn khoa Việt Nam (VOS)",
+   "pages": 10,
+   "newPosts": 0,
+   "staff": 4
+  },
+  {
+   "id": "A_HOINKHN",
+   "n": "Hội Nhãn khoa Hà Nội",
+   "pages": 1,
+   "newPosts": 0,
    "staff": 0
   },
   {
-   "id": "Q_EPA",
-   "n": "European Prosthodontic Association",
+   "id": "A_HOS",
+   "n": "Hội Nhãn khoa TP. Hồ Chí Minh",
+   "pages": 17,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "A_VSOPRS",
+   "n": "Hội Tạo hình Thẩm mỹ Nhãn khoa Việt Nam",
    "pages": 2,
    "newPosts": 0,
    "staff": 0
   },
   {
-   "id": "Q_APP",
-   "n": "Asian Academy of Prosthodontics",
-   "pages": 11,
+   "id": "A_VNGLC",
+   "n": "Hội Glôcôm Việt Nam",
+   "pages": 10,
    "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_CADCAM",
-   "n": "International CAD/CAM dental congress (digital dentistry)",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Ow842605269",
-   "n": "Bệnh viện Mắt Trung ương",
-   "pages": 37,
-   "newPosts": 18,
-   "staff": 30
-  },
-  {
-   "id": "Ow225209455",
-   "n": "Bệnh viện Mắt TP. Hồ Chí Minh",
-   "pages": 56,
-   "newPosts": 18,
-   "staff": 54
-  },
-  {
-   "id": "Ow703386658",
-   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
-   "pages": 25,
-   "newPosts": 15,
-   "staff": 42
-  },
-  {
-   "id": "Ow704147393",
-   "n": "Bệnh viện Mắt Hà Nội",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmathanoi.vn, https://mathanoi.vn, https://benhvienmathanoi.com.vn)"
-  },
-  {
-   "id": "Ow463034094",
-   "n": "Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienranghammat.vn, http://www.bvrhmtu.org.vn, https://bvrhmtu.vn)"
-  },
-  {
-   "id": "Ow1226642040",
-   "n": "Bệnh viện Mắt Huế",
-   "pages": 6,
-   "newPosts": 5,
-   "staff": 6
-  },
-  {
-   "id": "Ow1226642041",
-   "n": "Bệnh viện Răng Hàm Mặt Huế",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://rhmhue.vn, https://benhvienranghammathue.vn)"
-  },
-  {
-   "id": "Ow561996753",
-   "n": "Bệnh viện Mắt Đà Nẵng",
-   "pages": 6,
-   "newPosts": 1,
-   "staff": 11
-  },
-  {
-   "id": "Ow1079659334",
-   "n": "Bệnh viện Mắt Hải Phòng",
-   "pages": 43,
-   "newPosts": 18,
-   "staff": 9
-  },
-  {
-   "id": "Ow1167859927",
-   "n": "Bệnh viện Mắt Nghệ An",
-   "pages": 17,
-   "newPosts": 0,
-   "staff": 20
-  },
-  {
-   "id": "Ow1395268984",
-   "n": "Bệnh viện Răng Hàm Mặt Nghệ An",
-   "pages": 4,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Ow1006632758",
-   "n": "Bệnh viện Mắt - Răng Hàm Mặt Cần Thơ",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://matrhmcantho.vn, https://bvmatrhmct.vn)"
-  },
-  {
-   "id": "K45304fb3",
-   "n": "Bệnh viện Mắt Thanh Hóa",
-   "pages": 26,
-   "newPosts": 5,
    "staff": 4
   },
   {
-   "id": "On4265539889",
-   "n": "Bệnh viện Mắt Sài Gòn",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://matsaigon.com)"
-  },
-  {
-   "id": "Ow1463633171",
-   "n": "Bệnh viện Chuyên khoa Mắt Cao Thắng",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://benhvienmatcaothang.com, https://cto.vn)"
-  },
-  {
-   "id": "M_DND",
-   "n": "Bệnh viện Mắt Quốc tế DND",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://dnd.vn)"
-  },
-  {
-   "id": "M_NKPARIS",
-   "n": "Nha khoa Paris",
-   "pages": 34,
+   "id": "A_VOSA",
+   "n": "Hội Răng Hàm Mặt Việt Nam",
+   "pages": 35,
    "newPosts": 18,
-   "staff": 20
+   "staff": 56
   },
   {
-   "id": "M_NKKIM",
-   "n": "Nha khoa Kim",
-   "pages": 25,
+   "id": "A_RHMHCM",
+   "n": "Hội Răng Hàm Mặt TP. Hồ Chí Minh",
+   "pages": 35,
    "newPosts": 18,
-   "staff": 22
+   "staff": 56
   },
   {
-   "id": "Ow464313918",
-   "n": "Bệnh viện Răng Hàm Mặt TP. Hồ Chí Minh",
-   "pages": 23,
+   "id": "A_VAO",
+   "n": "Hội Chỉnh nha Việt Nam",
+   "pages": 0,
    "newPosts": 0,
-   "staff": 2
+   "staff": 0
   },
   {
-   "id": "M_VIETNGA",
-   "n": "Bệnh viện Mắt Quốc tế Việt - Nga",
+   "id": "A_VNENDO",
+   "n": "Hội Nội nha Việt Nam",
    "pages": 1,
    "newPosts": 0,
-   "staff": 16
+   "staff": 3
+  },
+  {
+   "id": "A_VNPROS",
+   "n": "Hội Phục hình Răng Việt Nam",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Q_ESCRS",
+   "n": "ESCRS — European Society of Cataract & Refractive Surgeons",
+   "pages": 27,
+   "newPosts": 18,
+   "staff": 0
+  },
+  {
+   "id": "Q_APAO",
+   "n": "APAO — Asia-Pacific Academy of Ophthalmology",
+   "pages": 7,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Q_IDS",
+   "n": "IDS Cologne — International Dental Show",
+   "pages": 35,
+   "newPosts": 18,
+   "staff": 0
+  },
+  {
+   "id": "M_NKSHARK",
+   "n": "Nha khoa Shark",
+   "pages": 10,
+   "newPosts": 0,
+   "staff": 8
+  },
+  {
+   "id": "M_NKNHANTAM",
+   "n": "Nha khoa Nhân Tâm",
+   "pages": 41,
+   "newPosts": 18,
+   "staff": 8
+  },
+  {
+   "id": "M_NKVIETPHAP",
+   "n": "Nha khoa Quốc tế Việt Pháp",
+   "pages": 35,
+   "newPosts": 18,
+   "staff": 0
+  },
+  {
+   "id": "M_NKWESTWAY",
+   "n": "Nha khoa Westway",
+   "pages": 7,
+   "newPosts": 0,
+   "staff": 1
+  },
+  {
+   "id": "M_NKMYDENTIST",
+   "n": "Nha khoa My Dentist",
+   "pages": 2,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "M_NKUPDENTAL",
+   "n": "Nha khoa Up Dental",
+   "pages": 5,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "M_VIENRHM",
+   "n": "Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội",
+   "pages": 5,
+   "newPosts": 0,
+   "staff": 91
+  },
+  {
+   "id": "Ow986605067",
+   "n": "Bệnh viện Mắt Bắc Ninh",
+   "pages": 9,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Ow1068719146",
+   "n": "Bệnh viện Mắt Thái Bình",
+   "pages": 10,
+   "newPosts": 0,
+   "staff": 1
+  },
+  {
+   "id": "Ow918137541",
+   "n": "Bệnh viện Mắt Nam Định",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienmatnamdinh.vn)"
+  },
+  {
+   "id": "Ow1282142752",
+   "n": "Bệnh viện Mắt Đắk Lắk",
+   "pages": 9,
+   "newPosts": 0,
+   "staff": 0
   }
  ]
 }
