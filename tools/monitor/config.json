@@ -1,0 +1,17 @@
+{
+  "_doc": "Cấu hình Giám sát hệ thống (tools/monitor/scan.py). repos = kho có GitHub Actions cần theo dõi. adhoc = workflow chạy tay / thử / kiểm thử: lỗi vẫn hiện trên app nhưng KHÔNG gửi cảnh báo. deep = workflow đọc log cả lượt THÀNH CÔNG để tìm lỗi ẩn (hết credit ElevenLabs, Claude API, hạn mức email…). gap = giờ tối đa giữa 2 lượt (ghi đè giá trị tự tính từ lịch cron). names = tên dễ hiểu cho workflow không có name.",
+  "repos": ["ManiMedicalHanoi/mmh-backend", "ManiMedicalHanoi/MMH-Daily", "ManiMedicalHanoi/Tender-Result", "ManiMedicalHanoi/MMH-CRM", "ManiMedicalHanoi/MMH-Wikipedia", "ManiMedicalHanoi/mmh-library",
+            "ManiMedicalHanoi/MMH-Report", "ManiMedicalHanoi/MMH-Survey", "ManiMedicalHanoi/MMH-Social-Pulse", "ManiMedicalHanoi/MMH-StockFlow", "ManiMedicalHanoi/territory-data-portal"],
+  "adhoc": ["check.yml", "kqtt-probe.yml", "tender-probe.yml", "npp-board-try.yml", "market-export.yml", "visit-export.yml", "tt57-export.yml", "dental-export.yml",
+            "podcast-try.yml", "deep-probe.yml", "mascots.yml", "ext-test.yml", "map-test.yml", "rollback.yml", "pull.yml", "kqtt-import.yml", "kqtt-kw.yml",
+            "fetch-sources.yml", "th-csyt.yml", "worklog.yml", "price-scan.yml", "dental-price.yml", "tender-merge.yml", "tender-docs-drive.yml", "spec-watch.yml", "fb-pages.yml"],
+  "deep": ["MMH-Daily:daily.yml", "mmh-backend:tender-doctext.yml", "mmh-backend:hosp-crawl.yml", "mmh-backend:visit-bot.yml", "mmh-backend:mail-relay.yml",
+           "mmh-backend:tender-digest.yml", "mmh-backend:tender-npp.yml", "mmh-backend:tender-weekly.yml", "mmh-backend:tender-npp-weekly.yml",
+           "mmh-backend:kqtt-push.yml", "mmh-backend:market-build.yml", "mmh-backend:fb-sync.yml", "mmh-backend:survey-tick.yml", "mmh-backend:rh-push.yml",
+           "mmh-backend:daily-push.yml", "mmh-backend:tender-health.yml"],
+  "gap": {},
+  "names": { "pages-build-deployment": "Đăng trang GitHub Pages" },
+  "gas_every_min": 60,
+  "quiet_hours": ["22:00", "06:30"],
+  "daily_at": ["07:30", "10:00"]
+}

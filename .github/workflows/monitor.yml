@@ -1,0 +1,33 @@
+name: Giám sát hệ thống
+# 13/12/2026 (người dùng: "theo dõi 24/7 mọi automation — cái nào lỗi, cái nào chạy tốt; gom nhóm lỗi và báo ngay") — tools/monitor/scan.py:
+# GitHub Actions mọi kho (lỗi + nhóm lỗi đọc từ log, lâu không chạy, lỗi ẩn trong lượt thành công) · Training Hub (trigger 5 phút, hàng chờ email,
+# hạn mức email) · máy chủ Apps Script · luồng thầu (tender-health) · hạn mức Claude / ElevenLabs
+# ⇒ Training Hub monPut (app MMH-Survey ▸ giam-sat/) + email cảnh báo mmh.notify khi có lỗi MỚI + chuông / đẩy + tổng hợp mỗi sáng.
+# Lịch GitHub hay trễ ⇒ Training Hub hwWarm ▸ monTick_ gọi bù khi lượt cuối > 32 phút.
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run = lưu + báo khi có lỗi mới · dry = chỉ in · test = gửi thử email cảnh báo · daily = gửi ngay email tổng hợp', default: 'run' }
+permissions: { contents: read, actions: read }
+concurrency: { group: monitor, cancel-in-progress: false }
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # MON_GH_TOKEN (tuỳ chọn, fine-grained: Actions Read mọi kho) ⇒ đọc được cả kho riêng tư (mmh-library, territory-data-portal)
+      GH_TOKEN: ${{ secrets.MON_GH_TOKEN || github.token }}
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      MON_MODE: ${{ inputs.mode || 'run' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "backends.json\n.github/workflows\ntools/monitor\ntools/npp/notify_mail.py\ntools/notify/mailkit.py", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Quét
+        run: python3 tools/monitor/scan.py

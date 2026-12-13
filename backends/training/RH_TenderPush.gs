@@ -23,7 +23,7 @@
  */
 var RHP = {
   SH: 'RH_PUSH', HEAD: ['Endpoint', 'P256dh', 'Auth', 'PIC', 'Email', 'At', 'App', 'Fail'],
-  WF: 'rh-push.yml', APPS: ['Theo dõi thầu', 'Thông tin thầu MANI', 'Theo dõi gói thầu'], SKIP: { snap: 1 },
+  WF: 'rh-push.yml', APPS: ['Theo dõi thầu', 'Thông tin thầu MANI', 'Theo dõi gói thầu', 'Giám sát hệ thống'], SKIP: { snap: 1 },
   FROM: '06:30', TO: '21:30', MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/', MAX_AGE_H: 36
 };
 function rhpSheet_() { var sh = hubEnsureHeader(hubSheet(RHP.SH, true), RHP.HEAD); try { if (!sh.isSheetHidden()) sh.hideSheet(); } catch (e) {} return sh; }
