@@ -549,7 +549,7 @@ function hasFilter(raw, needle) {
   let d; try { d = JSON.parse(raw.replace(/^[^{[]*/, '').replace(/[);\s]*$/, '')); } catch (e) { return '  has: không đọc được JSON'; }
   const low = needle.toLowerCase();
   const walk = (x) => Array.isArray(x)
-    ? x.filter((o) => o === null || typeof o !== 'object' || Array.isArray(o) || JSON.stringify(o).toLowerCase().includes(low)).map(walk)
+    ? x.filter((o) => o === null || typeof o !== 'object' || (Array.isArray(o) && o.some((v) => v && typeof v === 'object')) || JSON.stringify(o).toLowerCase().includes(low)).map(walk)
     : (x && typeof x === 'object') ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, walk(v)])) : x;
   /* dấu ngoặc nhọn trong log GitHub có lúc bị che ⇒ đổi sang ⟨ ⟩ */
   return '  has "' + needle + '": ' + JSON.stringify(walk(d)).replace(/\{/g, '⟨').replace(/\}/g, '⟩').slice(0, 60000);
@@ -584,7 +584,7 @@ async function cmdPing(arg) {
   /* "&grep=<PIC>" (chỉ ở công cụ, không gửi lên máy chủ) ⇒ đếm + liệt kê việc có "pic":"<PIC>" trong dữ liệu trả về (no · start · planned · status · tên) */
   let grep = '';
   q = q.replace(/[?&]grep=([^&]*)/, (m, v) => { grep = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
-  /* "&has=<chữ>" (chỉ ở công cụ) ⇒ giữ lại các phần tử mảng (đối tượng) có chứa chữ đó, in JSON gọn (≤ 60000 ký tự) */
+  /* "&has=<chữ>" (chỉ ở công cụ) ⇒ giữ lại các phần tử mảng (đối tượng, hoặc dòng = mảng giá trị) có chứa chữ đó, in JSON gọn (≤ 60000 ký tự) */
   let has = '';
   q = q.replace(/[?&]has=([^&]*)/, (m, v) => { has = decodeURIComponent(v.replace(/\+/g, ' ')); return m[0] === '?' ? '?' : ''; }).replace(/^\?&/, '?').replace(/^\?$/, '');
   for (const k of pickKeys(cfg, arg)) {
