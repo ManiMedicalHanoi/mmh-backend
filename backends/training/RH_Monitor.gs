@@ -13,13 +13,13 @@
  *   monState {key = 8 ký tự cuối Script ID}          ⇒ trạng thái lượt trước (gz) + cài đặt người dùng (tắt báo) + email người nhận
  *   monSnap  {key}                                   ⇒ sức khoẻ nội bộ Training Hub (hwWarm, hàng chờ email, *_LAST, hạn mức email)
  *   monPut   {key, gen, gz, sum, alert}              ⇒ lưu trạng thái mới; alert = {lv, title, text} ⇒ 1 dòng RH_Notify / người nhận (chuông + đẩy)
- *   monData  {tk, since}                             ⇒ app "Giám sát hệ thống" (MMH-Survey ▸ giam-sat/) — chỉ Admin / MON_VIEWERS
+ *   monData  {tk, since}                             ⇒ tab "Giám sát hệ thống" của app Sổ việc Claude (MMH-Survey ▸ so-viec/#gs, trang MMH-Survey ▸ giam-sat/) — chỉ Admin / MON_VIEWERS
  *   monSave  {tk, op: mute | unmute | note, id, days, text} ⇒ tắt báo 1 mục (n ngày) / ghi chú
  * Người nhận cảnh báo: Script Property MON_TO (tên PIC, cách dấu phẩy) — mặc định Giang. Người xem app: Admin + MON_VIEWERS.
  */
 var MON = {
   FILE: 'monitor.gz.b64', GZ: 'mongz_', WF: 'monitor.yml', GAP_MIN: 32, APP: 'Giám sát hệ thống',
-  URL: 'https://manimedicalhanoi.github.io/MMH-Survey/giam-sat/',
+  URL: 'https://manimedicalhanoi.github.io/MMH-Survey/so-viec/#gs',   // tab Giám sát trong Sổ việc Claude (trang riêng: MMH-Survey/giam-sat/)
   LAST_KEYS: ['HW_LAST', 'MR_LAST', 'WTK_LAST', 'DK_LAST', 'FK_LAST', 'MKK_LAST', 'RHNM_LAST', 'RHP_LAST', 'TKK_LAST', 'VBK_LAST', 'DYP_LAST', 'CRA_LAST', 'HS_LAST', 'TS_LAST', 'SF_KICK_LAST', 'SF_SHEET_LAST', 'TRK_LAST', 'HB_LAST', 'XH_KICK_LAST', 'MON_KICK']
 };
 
@@ -81,7 +81,7 @@ function monPut_(p) {
     var sh = rhnSheet_();
     monPics_().forEach(function (to) {
       sh.appendRow(['N' + hubFmt(new Date(), 'yyMMddHHmmss') + Math.floor(Math.random() * 900 + 100), new Date(), to, MON.APP, al.lv === 'ok' ? 'ok' : 'fail',
-        String(al.title).slice(0, 200), String(al.text || '').slice(0, 900), MON.URL + (al.id ? '#i=' + encodeURIComponent(al.id) : ''), 'Hệ thống', '', '', '']);
+        String(al.title).slice(0, 200), String(al.text || '').slice(0, 900), MON.URL, 'Hệ thống', '', '', '']);
       n++;
     });
   }

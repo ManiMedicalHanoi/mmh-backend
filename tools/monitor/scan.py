@@ -34,7 +34,7 @@ VN = NOW + dt.timedelta(hours=7)
 TH_URL = B['training']['url']
 TH_KEY = B['training']['scriptId'][-8:]
 WT_URL = B['tender-info'].get('url')
-APP_URL = 'https://manimedicalhanoi.github.io/MMH-Survey/giam-sat/'
+APP_URL = 'https://manimedicalhanoi.github.io/MMH-Survey/so-viec/#gs'
 T0 = time.time()
 
 # ── nhóm lỗi: thứ tự = ưu tiên khi xếp (khớp đầu tiên thắng) ──
