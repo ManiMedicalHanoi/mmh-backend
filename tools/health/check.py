@@ -168,13 +168,14 @@ else:
             print('tải lại danh sách nhà thầu:', {k: r.get(k) for k in ('found', 'tried', 'set', 'more', 'code')})
         except Exception as e:  # noqa: BLE001
             print('ntfix lỗi:', e)
-        try:   # gói mời thầu thiếu file Thông báo mời thầu (lỗi bot trước 13/12/2026)
-            r = wt({'action': 'botHealth', 'op': 'tbfix', 'run': '1', 'max': '200'}, 280)
+    # file đã lưu Drive mà chưa ghi vào danh sách file của gói (lỗi trước 13/12/2026) ⇒ ghi bù mỗi giờ;
+    # gói mời thầu thiếu file Thông báo mời thầu (có danh mục hàng hóa) ⇒ tải lại 120 gói / giờ dù hàng chờ dài
+    if MODE == 'run' and KEY:
+        try:
+            r = wt({'action': 'botHealth', 'op': 'tbfix', 'run': '1', 'max': '120'}, 280)
             print('tải lại TBMT:', {k: r.get(k) for k in ('found', 'tried', 'set', 'more', 'code')})
         except Exception as e:  # noqa: BLE001
             print('tbfix lỗi:', e)
-    # file đã lưu Drive mà chưa ghi vào danh sách file của gói (lỗi trước 13/12/2026) ⇒ ghi bù mỗi giờ
-    if MODE == 'run' and KEY:
         try:
             r = wt({'action': 'botHealth', 'op': 'filefix', 'run': '1', 'max': '200'}, 280)
             print('ghi bù danh sách file:', {k: r.get(k) for k in ('found', 'fixed', 'added', 'noFolder', 'more')})
