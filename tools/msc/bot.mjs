@@ -36,11 +36,15 @@ async function api(action, body) {
     if (action === 'botDone') { say('    [thử] botDone ' + body.status + ' · ' + body.note); say('    [thử] info ' + String(body.info).slice(0, 3000)); say('    [thử] docs ' + String(body.docs || '').slice(0, 2000)); return { ok: true, sum: 0 }; }
     return { ok: true };
   }
+  let busy = 0;
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action, key: KEY, bot: BOT }, body || {})), redirect: 'follow' });
       const t = await r.text();
-      try { return JSON.parse(t); } catch (e) { throw new Error('trả về không phải JSON: ' + t.slice(0, 160)); }
+      let j; try { j = JSON.parse(t); } catch (e) { throw new Error('trả về không phải JSON: ' + t.slice(0, 160)); }
+      // 13/12/2026: máy chủ bận khoá ghi ⇒ botDone trước đây bỏ luôn (gói nằm "Đang tải" 30 phút rồi tải lại từ đầu) ⇒ chờ rồi gửi lại
+      if (j && j.code === 'BUSY' && /^bot(Done|File)$/.test(action) && busy < 8) { busy++; i--; say('  · máy chủ bận (' + action + ') — chờ 15 giây'); await new Promise(r => setTimeout(r, 15000)); continue; }
+      return j;
     } catch (e) { say('  ! ' + action + ' lỗi lần ' + (i + 1) + ': ' + e.message); await new Promise(r => setTimeout(r, 3000 * (i + 1))); }
   }
   return { ok: false, error: 'không gọi được máy chủ' };
@@ -332,14 +336,14 @@ async function pagePdf(pg, ctx2, sec, type, re) {
     window.__wtPdf = null;
     const hook = () => { const M = window.pdfMake; if (!M || !M.createPdf || M.__wt) return;
       const o = M.createPdf; M.__wt = 1;
-      M.createPdf = function () { window.__wtCalls = (window.__wtCalls || 0) + 1; const d = o.apply(this, arguments); const keep = b => { if (b && !window.__wtPdf) window.__wtPdf = b; };
+      M.createPdf = function () { window.__wtCalls = (window.__wtCalls || 0) + 1; const d = o.apply(this, arguments); const keep = b => { if (b && !window.__wtPdf && /^JVBER/.test(String(b))) window.__wtPdf = b; };
         ['download', 'open', 'print'].forEach(k => { const f = d[k]; if (!f) return; d[k] = function () { try { const r = d.getBase64(keep); if (r && r.then) r.then(keep).catch(() => {}); } catch (e) {} return k === 'download' ? f.apply(d, arguments) : undefined; }; });
         return d; };
     };
     hook(); window.__wtHookT = setInterval(hook, 200);
     // mọi file dựng trên trình duyệt (pdfmake / FileSaver / blob) đều đi qua URL.createObjectURL ⇒ giữ lại bản PDF
     if (!window.__wtCou) { window.__wtCou = 1; const cou = URL.createObjectURL;
-      URL.createObjectURL = function (b) { try { if (b && b.size > 1000 && (/pdf/i.test(b.type || '') || !b.type)) { const r = new FileReader(); r.onload = () => { const s = String(r.result || ''); if (!window.__wtPdf) window.__wtPdf = s.slice(s.indexOf(',') + 1); }; r.readAsDataURL(b); } } catch (e) {} return cou.apply(this, arguments); }; }
+      URL.createObjectURL = function (b) { try { if (b && b.size > 1000 && (/pdf/i.test(b.type || '') || !b.type)) { const r = new FileReader(); r.onload = () => { const s = String(r.result || ''), x = s.slice(s.indexOf(',') + 1); if (!window.__wtPdf && /^JVBER/.test(x)) window.__wtPdf = x; else (window.__wtBlobs = window.__wtBlobs || []).push((b.type || '?') + ' ' + b.size); }; r.readAsDataURL(b); } } catch (e) {} return cou.apply(this, arguments); }; }
     window.__wtLog = []; const ce = console.error; console.error = function () { try { window.__wtLog.push([].map.call(arguments, String).join(' ').slice(0, 200)); } catch (e) {} return ce.apply(this, arguments); };
   }).catch(() => {});
   const nres = []; const onres = r => { if (/services\//.test(r.url())) nres.push(r.status() + ' ' + r.url().split('?')[0].split('/services/')[1]); }; pg.on('response', onres);
@@ -347,19 +351,48 @@ async function pagePdf(pg, ctx2, sec, type, re) {
   const dlP = pg.waitForEvent('download', { timeout: 60000 }).catch(() => null);
   const popP = ctx.waitForEvent('page', { timeout: 60000 }).catch(() => null);
   await btn.click({ timeout: 8000 }).catch(() => {});
-  let buf = null, how = '';
+  let buf = null, how = '', popDone = false;
   const t0 = Date.now();
   while (!buf && Date.now() - t0 < 60000) {
     const b64 = await pg.evaluate(() => window.__wtPdf).catch(() => null);
     if (b64) { buf = Buffer.from(b64, 'base64'); how = 'pdfmake'; break; }
     const d = await Promise.race([dlP, new Promise(r => setTimeout(() => r(undefined), 700))]);
     if (d) { const f = path.join(OUT, 'tmp_' + Date.now() + '.pdf'); await d.saveAs(f); buf = fs.readFileSync(f); how = 'download'; break; }
-    const pop = await Promise.race([popP, new Promise(r => setTimeout(() => r(undefined), 10))]);
+    const pop = popDone ? undefined : await Promise.race([popP, new Promise(r => setTimeout(() => r(undefined), 10))]);
     if (pop) {
+      popDone = true;
       await pop.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
       const b = await pop.evaluate(async () => { const r = await fetch(location.href); const a = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); }).catch(() => null);
+      let bb = b ? Buffer.from(b, 'base64') : null;
+      // 13/12/2026: gói đã có kết quả ⇒ "Tải TBMT" mở TAB MỚI là trang HTML dựng thông báo trên trình duyệt (không phải file PDF)
+      // ⇒ chờ tab tự tải file / dựng xong rồi lưu tab thành PDF (trước đây lấy nhầm vỏ HTML 2,8 KB ⇒ ~1/2 gói mời thầu thiếu TBMT).
+      if (!bb || bb.slice(0, 4).toString() !== '%PDF') {
+        const pu = pop.url();
+        const dl2 = await pop.waitForEvent('download', { timeout: 15000 }).catch(() => null);
+        if (dl2) { const f2 = path.join(OUT, 'tmp_' + Date.now() + '.pdf'); await dl2.saveAs(f2).catch(() => {}); try { bb = fs.readFileSync(f2); } catch (e) { bb = null; } how = 'tab mới (tải)'; }
+        if (!bb || bb.slice(0, 4).toString() !== '%PDF') {   // trình xem tài liệu có nút "Tải về" ⇒ bấm để lấy file gốc (có chữ, đọc được)
+          const tv = pop.locator(':is(a,button,span,div):text-is("Tải về"):visible').last();
+          if (await tv.waitFor({ timeout: 15000 }).then(() => true, () => false)) {
+            const dl3P = pop.waitForEvent('download', { timeout: 40000 }).catch(() => null);
+            const pop2P = ctx.waitForEvent('page', { timeout: 40000 }).catch(() => null);
+            await tv.click({ timeout: 8000 }).catch(() => {});
+            const r3 = await Promise.race([dl3P, pop2P]);
+            if (r3 && typeof r3.saveAs === 'function') { const f3 = path.join(OUT, 'tmp_' + Date.now() + '.pdf'); await r3.saveAs(f3).catch(() => {}); try { bb = fs.readFileSync(f3); how = 'tab mới · Tải về'; } catch (e) {} }
+            else if (r3) { await r3.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
+              const b3 = await r3.evaluate(async () => { const r = await fetch(location.href); const a = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); }).catch(() => null);
+              await r3.close().catch(() => {}); if (b3) { bb = Buffer.from(b3, 'base64'); how = 'tab mới · Tải về'; } }
+          }
+        }
+        if (!bb || bb.slice(0, 4).toString() !== '%PDF') {
+          await pop.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
+          await pop.waitForFunction(() => (document.body.innerText || '').length > 400, null, { timeout: 15000 }).catch(() => {});
+          const txt2 = await pop.evaluate(() => (document.body.innerText || '').length).catch(() => 0);
+          if (txt2 > 400) { bb = await pop.pdf({ format: 'A4', printBackground: true, margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' } }).catch(() => null); how = 'in tab mới'; }
+          else say('    · tab mới chưa có nội dung: ' + String(pu).slice(0, 140));
+        }
+      } else how = 'tab mới';
       await pop.close().catch(() => {});
-      if (b) { buf = Buffer.from(b, 'base64'); how = 'tab mới'; break; }
+      if (bb && bb.slice(0, 4).toString() === '%PDF') { buf = bb; break; }
     }
     if (d === null) break;
   }
@@ -367,7 +400,7 @@ async function pagePdf(pg, ctx2, sec, type, re) {
   pg.off('response', onres);
   if (!buf) { const dbg = await pg.evaluate(() => ({ pm: !!window.pdfMake, calls: window.__wtCalls || 0, tag: (document.querySelector('[data-wtb]') || {}).outerHTML, log: (window.__wtLog || []).slice(0, 5) })).catch(() => ({})); say('    · dò "' + txt + '": pdfMake=' + dbg.pm + ' · createPdf ' + dbg.calls + ' lần · nút ' + String(dbg.tag || '').slice(0, 160) + ' · API ' + nres.slice(0, 8).join(' | ') + (dbg.log && dbg.log.length ? ' · lỗi trang: ' + dbg.log.join(' / ') : '')); }
   await closePopups(pg);
-  if (!buf || buf.length < 1500 || buf.slice(0, 4).toString() !== '%PDF') { say(`    · "${txt}": chưa lấy được file PDF${buf ? ' (' + buf.length + ' byte)' : ''}`); return false; }
+  if (!buf || buf.length < 1500 || buf.slice(0, 4).toString() !== '%PDF') { const bl = await pg.evaluate(() => (window.__wtBlobs || []).slice(0, 4).join(', ')).catch(() => ''); say(`    · "${txt}": chưa lấy được file PDF${buf ? ' (' + buf.length + ' byte, ' + how + ', đầu: ' + JSON.stringify(buf.slice(0, 40).toString('latin1')) + ')' : ''}${bl ? ' · blob khác: ' + bl : ''}`); return false; }
   const name = docName(ctx2.no, type, 'pdf', ctx2.used), f = path.join(OUT, ctx2.job.key.replace(/\W+/g, '_') + '_' + name);
   fs.writeFileSync(f, buf); ctx2.files.push({ name, file: f, sec, type });
   say(`    ⬇ ${name} ("${txt}", ${how}, ${buf.length} byte)`);

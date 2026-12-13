@@ -835,17 +835,17 @@ function wtBotFile_(p) {
   const folder = wtdPkgFolder_(sec, pkgNo, inv);
   const sv = wtdSave_(folder, name, bytes, wtS_(p.mime));
   const f = { getUrl: function () { return sv.url; }, getId: function () { return sv.id; } };
-  const lock = LockService.getScriptLock();
-  if (lock.tryLock(20000)) {
-    try {
-      const sh = wtSheet_(ss, WT.SH_H, WT.HH), cur = wtHitOne_(ss, h.key) || h;
-      const files = (cur.files || []).filter(function (x) { return x.name !== name && x.name !== sv.name; });
-      files.push({ name: sv.name, url: f.getUrl(), id: f.getId(), size: bytes.length, kind: wtS_(p.kind), sec: sec, gsheet: sv.gsheet });
-      sh.getRange(cur.row, 12).setValue(JSON.stringify(files));
-    } finally { lock.releaseLock(); }
-    wtdDocsBust_();
-  }
-  return { ok: true, id: f.getId(), url: f.getUrl(), name: sv.name, gsheet: sv.gsheet, folder: folder.getUrl() };
+  // 13/12/2026 (lỗi MẤT FILE): trước đây không lấy được khoá trong 20 giây ⇒ file đã lưu Drive nhưng KHÔNG ghi vào danh sách file của gói mà vẫn trả ok
+  // ⇒ gói bị coi là thiếu tài liệu. Nay chờ khoá tới 30 giây, không được thì vẫn ghi (cột File chỉ do lượt bot đang giữ gói này ghi — bot gửi file tuần tự).
+  const lock = LockService.getScriptLock(), held = lock.tryLock(30000);
+  try {
+    const sh = wtSheet_(ss, WT.SH_H, WT.HH), cur = wtHitOne_(ss, h.key) || h;
+    const files = (cur.files || []).filter(function (x) { return x.name !== name && x.name !== sv.name; });
+    files.push({ name: sv.name, url: f.getUrl(), id: f.getId(), size: bytes.length, kind: wtS_(p.kind), sec: sec, gsheet: sv.gsheet });
+    sh.getRange(cur.row, 12).setValue(JSON.stringify(files));
+  } finally { if (held) lock.releaseLock(); }
+  wtdDocsBust_();
+  return { ok: true, id: f.getId(), url: f.getUrl(), name: sv.name, gsheet: sv.gsheet, folder: folder.getUrl(), locked: held };
 }
 
 function wtBotDone_(p) {
@@ -853,7 +853,7 @@ function wtBotDone_(p) {
   const ss = wtBook_();
   let st = { done: WT.ST.DONE, nofile: WT.ST.NOFILE, error: WT.ST.ERR }[wtS_(p.status)] || WT.ST.ERR;
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY' };
+  if (!lock.tryLock(45000)) return { ok: false, code: 'BUSY' };   // bot gửi lại khi BUSY (tools/msc/bot.mjs ▸ api)
   let h;
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH);
@@ -869,7 +869,7 @@ function wtBotDone_(p) {
       const have = {}; (info.agentFiles || []).forEach(function (a) { if (a) have[a.name] = 1; });
       info.agentFiles = (info.agentFiles || []).concat(h.info.agentFiles.filter(function (a) { return a && !have[a.name]; }));
     }
-    if (st === WT.ST.NOFILE && ((h.info || {}).want || []).join() === 'mo' && (h.files || []).length) st = WT.ST.DONE;   // chưa có biên bản: giữ trạng thái đã tải TBMT
+    if (st === WT.ST.NOFILE && (h.files || []).length) st = WT.ST.DONE;   // lượt tải lại 1 phần (biên bản, TBMT…) không thêm được file: gói vẫn có file cũ ⇒ giữ Đã tải
     sh.getRange(h.row, 7).setValue(JSON.stringify(info));
     if (info.investor && (!h.investor || h.investor === '(đang tra)')) sh.getRange(h.row, 4, 1, 2).setValues([[wtS_(info.investor), wtNorm_(info.investor)]]);
     if (info.bidName && (!h.name || h.name === h.no)) sh.getRange(h.row, 6).setValue(wtS_(info.bidName).slice(0, 300));
