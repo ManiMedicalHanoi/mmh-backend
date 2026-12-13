@@ -491,7 +491,7 @@ function wtdUpload_(me, p) {
   const sv = wtdSave_(folder, (no + ' - ' + docType).slice(0, 140) + '.' + ext, bytes, wtS_(p.mime));
   const orig = wtS_(p.orig);
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
+  if (!lock.tryLock(45000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận — thử lại sau ít giây.' };
   let cur;
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH); cur = wtHitOne_(ss, h.key) || h;
