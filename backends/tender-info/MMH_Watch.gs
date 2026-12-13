@@ -869,7 +869,7 @@ function wtBotDone_(p) {
       const have = {}; (info.agentFiles || []).forEach(function (a) { if (a) have[a.name] = 1; });
       info.agentFiles = (info.agentFiles || []).concat(h.info.agentFiles.filter(function (a) { return a && !have[a.name]; }));
     }
-    if (st === WT.ST.NOFILE && ((h.info || {}).want || []).join() === 'mo' && (h.files || []).length) st = WT.ST.DONE;   // chưa có biên bản: giữ trạng thái đã tải TBMT
+    if (st === WT.ST.NOFILE && (h.files || []).length) st = WT.ST.DONE;   // lượt tải lại 1 phần (biên bản, TBMT…) không thêm được file: gói vẫn có file cũ ⇒ giữ Đã tải
     sh.getRange(h.row, 7).setValue(JSON.stringify(info));
     if (info.investor && (!h.investor || h.investor === '(đang tra)')) sh.getRange(h.row, 4, 1, 2).setValues([[wtS_(info.investor), wtNorm_(info.investor)]]);
     if (info.bidName && (!h.name || h.name === h.no)) sh.getRange(h.row, 6).setValue(wtS_(info.bidName).slice(0, 300));

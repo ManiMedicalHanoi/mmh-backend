@@ -20,6 +20,7 @@ function wthAction_(p) {
   }
   if (op === 'ntfix') return wthNtFix_(p);
   if (op === 'filefix') return wthFileFix_(p);
+  if (op === 'tbfix') return wthTbFix_(p);
   if (op === 'hit') {   // chẩn đoán CHỈ ĐỌC: dòng GÓI TÌM THẤY của các số gói (nos = IB…,PL…)
     const want = wtS_(p.nos).toUpperCase().split(/[ ,;]+/).filter(Boolean).map(wtBare_), H = wtHits_(wtBook_());
     return { ok: true, op: 'hit', hits: H.filter(function (h) { return want.indexOf(wtBare_(h.no)) >= 0; }).slice(0, 30).map(function (h) {
@@ -29,7 +30,7 @@ function wthAction_(p) {
         agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
     }) };
   }
-  return { ok: false, error: 'op = get | put | to | ntfix | filefix | hit' };
+  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | hit' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');
@@ -123,5 +124,36 @@ function wthFileFix_(p) {
     out.fixed++; out.added += nw.length;
   });
   if (out.added) try { wtdDocsBust_(); } catch (e) {}
+  return out;
+}
+
+/* botHealth {op:'tbfix', from, run, max} (13/12/2026) — gói mời thầu Đã tải mà THIẾU file Thông báo mời thầu (gói đã có kết quả: nút "Tải TBMT"
+   mở tab xem tài liệu, bot cũ lấy nhầm vỏ HTML ⇒ bỏ) ⇒ tải lại phần TBMT + HSMT (ưu tiên 3), mỗi gói 1 lần. Không run ⇒ chỉ đếm. */
+function wthTbFix_(p) {
+  const run = wtS_(p.run) === '1', max = Math.min(2000, Math.max(1, +p.max || 300));
+  const from = wtS_(p.from) || '2026-09-01', ss = wtBook_(), H = wtHits_(ss), pick = [];
+  let tried = 0;
+  H.forEach(function (h) {
+    if (h.type !== 'tbmt' || h.status !== WT.ST.DONE || !h.no || String(h.found || '').slice(0, 10) < from) return;
+    if ((h.files || []).some(function (f) { return /Thông báo mời thầu/i.test(f.name + ' ' + (f.kind || '')); })) return;
+    if ((h.info || {}).tbfix) { tried++; return; }
+    pick.push(h);
+  });
+  pick.sort(function (a, b) { return String(b.found || '').localeCompare(String(a.found || '')); });
+  const out = { ok: true, op: 'tbfix', from: from, found: pick.length, tried: tried, run: run, set: 0, sample: pick.slice(0, 8).map(function (h) { return h.no; }) };
+  if (!run || !pick.length) return out;
+  const lock = LockService.getScriptLock(), held = lock.tryLock(20000), sh = wtSheet_(ss, WT.SH_H, WT.HH), t0 = Date.now();
+  out.locked = held;
+  try {
+    pick.slice(0, max).forEach(function (h) {
+      if (Date.now() - t0 > 200000) { out.more = true; return; }
+      const cur = sh.getRange(h.row, 1, 1, 11).getValues()[0];
+      if (wtS_(cur[0]) !== h.key || wtS_(cur[10]) !== WT.ST.DONE) return;
+      const info = Object.assign({}, h.info || {}); info.want = ['tbmt', 'hsmt']; info.pri = 3; info.tbfix = wtNow_(); delete info.ag;   // PDF TBMT bot GitHub tải được (HSMT cần Agent vẫn ghi tên để máy Agent tải)
+      sh.getRange(h.row, 7).setValue(JSON.stringify(info));
+      sh.getRange(h.row, 11).setValue(WT.ST.WAIT);
+      out.set++;
+    });
+  } finally { if (held) lock.releaseLock(); }
   return out;
 }
