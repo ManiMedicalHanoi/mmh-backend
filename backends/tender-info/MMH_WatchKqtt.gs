@@ -24,7 +24,7 @@
    Lịch: wtTick ▸ kqTick_() — từ ngày KQ_DAY (mặc định 01) hằng tháng, 08:00–21:00 T2–T7: tháng chưa tải ⇒ email nhắc đăng nhập (1 lần + nhắc lại sau 2 ngày làm việc).
    ════════════════════════════════════════════════════════════════════ */
 const KQ = {
-  VER: '1.0',
+  VER: '1.1',
   DIR_NAME: 'KQTT theo từ khoá',
   CTRL_NAME: 'KQTT theo từ khoá · Danh mục & nhật ký',
   FROM_DEF: '2024-01-01',
@@ -34,6 +34,7 @@ const KQ = {
     ['NK-TRAM-TAY', 'Nha khoa', 'Trâm nội nha cầm tay'], ['NK-TRAM-MAY', 'Nha khoa', 'Trâm máy và dụng cụ máy nội nha'], ['NK-TRAM-BIT', 'Nha khoa', 'Dụng cụ trám bít ống tủy'],
     ['NK-MUI-KHOAN', 'Nha khoa', 'Mũi khoan nha khoa'], ['NK-CHI', 'Nha khoa', 'Chỉ khâu nha khoa'], ['NK-COMPOSITE', 'Nha khoa', 'Composite (MMG)'],
     ['NK-KEO-DAN', 'Nha khoa', 'Keo dán nha khoa (MMG)'], ['NK-TAY-TRANG', 'Nha khoa', 'Tẩy trắng răng (MMG)'], ['NK-ALL', 'Nha khoa', 'Nha khoa chung (răng, nha khoa)'],
+    ['MK-ALL', 'Nhãn khoa', 'Nhãn khoa chung (mắt, nhãn khoa)'],   // 13/12/2026: từ khoá mảng liên quan nhãn khoa (chất nhầy, thuốc nhuộm, lệ đạo, dầu silicon…)
     ['MK-DAO', 'Nhãn khoa', 'Dao phẫu thuật nhãn khoa'], ['MK-CHI', 'Nhãn khoa', 'Chỉ khâu nhãn khoa'], ['MK-TROCAR', 'Nhãn khoa', 'Trocar cắt dịch kính'],
     ['MK-KEP', 'Nhãn khoa', 'Kìm vi phẫu nhãn khoa'], ['MK-MOC-BE', 'Nhãn khoa', 'Móc mở vùng bè'],
     ['NG-MANIPLER', 'Ngoại khoa', 'Kìm đính da (Manipler)'], ['NG-DAO', 'Ngoại khoa', 'Dao ngoại khoa'], ['NG-KIM', 'Ngoại khoa', 'Kim khâu và kim thép']
@@ -78,6 +79,7 @@ function kqAction_(p) {
   if (op === 'finish') return kqFinish_(p);
   if (op === 'status') return kqStatus_();
   if (op === 'setto') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqSetTo_(p); }
+  if (op === 'onoff') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqOnOff_(p); }
   if (op === 'remind') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqRemind_(wtTrue_(p.run), true); }
   return { ok: false, error: 'op không hợp lệ: ' + op };
 }
@@ -213,6 +215,15 @@ function kqAdd_(p) {
     try { kqGroupsSync_(ctrl); } catch (e) {}
     return { ok: true, kw: raw, to: kqAddDays_(from, -1), g: G };
   } finally { lock.releaseLock(); }
+}
+/** botKqtt op=onoff {kw, on: 0|1, note} (khoá bot, 13/12/2026) — ngừng / bật lại tải 1 từ khoá (cột "Đang dùng"); dữ liệu đã tải giữ nguyên */
+function kqOnOff_(p) {
+  const ctrl = kqCtrl_(), k = kqKws_(ctrl).filter(function (x) { return kqKey_(x.kw) === kqKey_(p.kw); })[0];
+  if (!k) return { ok: false, error: 'Không có từ khoá ' + p.kw };
+  const on = wtTrue_(p.on), sh = kqSh_(ctrl, 'Từ khoá');
+  sh.getRange(k.row, 6).setValue(on ? 'Có' : 'Không');
+  if (wtS_(p.note)) sh.getRange(k.row, KQ.KW_HEAD.length).setValue(wtS_(p.note).slice(0, 300));
+  return { ok: true, kw: k.kw, on: on };
 }
 function kqSetTo_(p) {
   const ctrl = kqCtrl_(), k = kqKws_(ctrl).filter(function (x) { return kqKey_(x.kw) === kqKey_(p.kw); })[0];
