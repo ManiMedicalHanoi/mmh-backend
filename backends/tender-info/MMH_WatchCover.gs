@@ -16,7 +16,7 @@
    Action: wCover {from, fresh} (phiên email công ty) · botCover {key, from, fresh}. Đệm 30 phút (CacheService, chia mảnh).
    ════════════════════════════════════════════════════════════════════ */
 const WTC = {
-  VER: '1.2', TTL: 1800, MISS_N: 80, FRESH_DAYS: 2, AUTO_FROM: { mmh: '2026-11-20', vt: '2026-11-19' },
+  VER: '1.3', TTL: 1800, MISS_N: 80, FRESH_DAYS: 2, AUTO_FROM: { mmh: '2026-11-20', vt: '2026-11-19' },
   MED: /bệnh viện|\bbv\b|bvđk|trung tâm y tế|\bttyt\b|sở y tế|y tế|viện (?:mắt|răng|huyết|tim|nhi|lão|phổi|da liễu|tâm thần|ung bướu|chấn thương|bỏng|y|dinh dưỡng|vệ sinh|pasteur|sốt rét|kiểm nghiệm)|phòng khám|trạm y tế|kiểm soát bệnh tật|\bcdc\b|nha khoa|răng hàm mặt|bệnh xá|quân y|điều dưỡng|phục hồi chức năng|nhà hộ sinh|học viện y|đại học y/i,
   TYPES: ['khmt', 'tbmt', 'kqdt'],
   // loại tài liệu theo loại tin: [mã, tên, regex trên kind + tên file + sec]
@@ -120,7 +120,7 @@ function wtcBuild_(from) {
       if (type === 'tbmt' && has.hsmt) { out.hsmt.pkgs++; if ((h.files || []).some(function (f) { const st = rd[wtS_(f.id)]; return wtcDocOf_(type, f) === 'hsmt' && st && !/lỗi|error/i.test(st); })) out.hsmt.pkgsRead++; }
       const opened = type !== 'tbmt' || ((wtDateOf_(r.open) || '9999') < today);   // biên bản mở thầu chỉ có sau ngày mở thầu
       const W = ((h.info || {}).want || []);
-      Object.keys(D).forEach(function (x) { if (x === 'mo' && !opened) return; if (W.length && W.indexOf(WTC.WANT[x]) < 0) return; const o = D[x]; o.pk++; if (has[x]) o.has++; else if (ag[x]) o.agent++; else o.none++; });
+      Object.keys(D).forEach(function (x) { if (x === 'mo' && !opened) return; if (W.length && W.indexOf(WTC.WANT[x]) < 0) return; const o = D[x]; o.pk++; if (has[x]) o.has++; else if (ag[x]) o.agent++; else { o.none++; if ((o.ex = o.ex || []).length < 12) o.ex.push(no); } });
     });
     out.pkg[type] = P; out.docs[type] = D; out.other[type] = nonMed;
   });
