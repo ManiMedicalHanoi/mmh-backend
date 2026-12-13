@@ -697,14 +697,21 @@ function wtTick() {
     try { wtScan_({ data: data }); }
     catch (e) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); throw e; }
   });
-  step('chủ đầu tư', function () { wtdInvBuild_(data); }, 280000);
-  step('gói theo CĐT', function () { wtdPkgBuild_(data); }, 280000);
-  step('gói gần đây', function () { wtdRecentBuild_(data); }, 290000);
-  step('mọi gói', function () { wtdAllBuild_(data); }, 300000);
-  step('tự đặt tải', function () { wtbAuto_(data); }, 300000);
-  step('báo cáo ngày', function () { wtzTick_(); }, 310000);
-  step('báo cáo PIC', function () { wtrTick_(); }, 310000);
-  step('KQTT từ khoá', function () { kqTick_(); }, 320000);
+  // sau quét: bước nhẹ / theo giờ trước, bước dựng danh sách (đệm app) sau; bước lượt trước bị hoãn vì hết giờ ⇒ lượt này làm trước
+  const prev = wtJson_(P.getProperty('WT_TICK_LAST') || '', {}) || {}, late = {};
+  (prev.st || []).forEach(function (x) { if (/^bỏ/.test(String(x[1]))) late[x[0]] = 1; });
+  const S = [
+    ['KQTT từ khoá', function () { kqTick_(); }, 300000],
+    ['báo cáo ngày', function () { wtzTick_(); }, 300000],
+    ['báo cáo PIC', function () { wtrTick_(); }, 250000],      // gồm xếp tải biên bản mở thầu (wtrMoQueue_)
+    ['tự đặt tải', function () { wtbAuto_(data); }, 270000],
+    ['chủ đầu tư', function () { wtdInvBuild_(data); }, 290000],
+    ['gói theo CĐT', function () { wtdPkgBuild_(data); }, 250000],
+    ['gói gần đây', function () { wtdRecentBuild_(data); }, 300000],
+    ['mọi gói', function () { wtdAllBuild_(data); }, 310000]
+  ];
+  S.filter(function (x) { return late[x[0]]; }).concat(S.filter(function (x) { return !late[x[0]]; }))
+    .forEach(function (x) { step(x[0], x[1], late[x[0]] ? 320000 : x[2]); });
   log.sec = Math.round((Date.now() - t0) / 1000);
   P.setProperty('WT_TICK_LAST', JSON.stringify(log));
 }
