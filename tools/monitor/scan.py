@@ -48,7 +48,7 @@ CATS = [
     ('timeout', 'Hết giờ chạy',           r'timed? ?out|timeout|maximum execution time|exceeded the maximum|has exceeded'),
     ('net',     'Mạng / kết nối',         r'ECONNRESET|ETIMEDOUT|fetch failed|Connection reset|connection broken|socket hang up|EAI_AGAIN|getaddrinfo|Connection refused|RemoteDisconnected|\b50[234]\b'),
     ('auth',    'Khoá / quyền truy cập',  r'\b401\b|\b403\b|unauthori|forbidden|permission|password|secret|token|Sai khoá|access denied'),
-    ('gas',     'Máy chủ Apps Script',    r'script\.google|apps script|googleusercontent|BUSY|máy chủ bận|Không gọi được|Lỗi máy chủ|chạy thử|Exception:'),
+    ('gas',     'Máy chủ Apps Script',    r'script\.google|apps script|googleusercontent|BUSY|máy chủ (đang )?bận|Không gọi được|Lỗi máy chủ|chạy thử|Exception:'),
     ('code',    'Lỗi code',               r'TypeError|ReferenceError|SyntaxError|Cannot find module|Traceback|KeyError|IndexError|AttributeError|NameError|is not defined|is not a function'),
     ('data',    'Dữ liệu / định dạng',    r'JSON|parse|Unexpected token|không hợp lệ|invalid|thiếu dữ liệu'),
 ]
@@ -517,6 +517,48 @@ if EK:
     except Exception as e:  # noqa: BLE001
         log('ElevenLabs:', e)
 
+# ══ 4 ô đơn giản: App · Chức năng · Lỗi ở đâu · Tình trạng ══
+WHERE = {'quota': 'Hết hạn mức (quota)', 'claude': 'Claude API', 'eleven': 'ElevenLabs (giọng đọc)', 'gemini': 'Gemini',
+         'mail': 'Gửi email', 'crawl': 'Trang web nguồn (cào dữ liệu)', 'timeout': 'Chạy quá giờ', 'net': 'Mất kết nối mạng',
+         'auth': 'Khoá / quyền truy cập', 'gas': 'Máy chủ Apps Script', 'code': 'Lỗi trong code', 'data': 'Dữ liệu sai định dạng',
+         'stale': 'Không chạy theo lịch', 'off': 'GitHub tắt lịch chạy', 'down': 'Máy chủ không trả lời', 'other': 'Chưa rõ (xem chi tiết)'}
+APPS, RAPP = CFG.get('apps', {}), CFG.get('repo_app', {})
+
+def short_name(n):
+    return re.split(r' \(| — | – ', n or '')[0].strip()
+
+def label(x):
+    k = x.get('kind')
+    if k in ('wf', 'hidden'):
+        a = APPS.get(x.get('wf', ''))
+        if a:
+            app, fn = a
+        else:
+            app, fn = RAPP.get(x.get('repo', ''), x.get('repo', '')), x.get('name', '')
+
+    elif k == 'server' and x['id'].startswith('gas:'):
+        app, fn = short_name(x.get('name')), 'Máy chủ web app (trả lời lệnh của app)'
+    elif k == 'tender':
+        app, fn = 'Luồng thầu', x.get('name', '')
+    else:
+        app, fn = x.get('src', ''), x.get('name', '')
+    w = ''
+    if x['lv'] != 'ok':
+        w = WHERE.get(x.get('cat'), CAT_NAME.get(x.get('cat'), ''))
+        msg = x.get('msg', '')
+        if x.get('cat') == 'eleven' and re.search(r'quota|credit', msg, re.I):
+            w = 'ElevenLabs · hết credit'
+        m = re.search(r'Bước "([^"]+)"', msg)
+        if m and not re.match(r'(Run|Chạy) ', m.group(1)):
+            st = m.group(1)
+            w += ' · bước "%s"' % (st if len(st) <= 40 else st[:38].rstrip() + '…')
+        if x.get('kind') == 'hidden':
+            w += ' (lượt báo thành công nhưng có lỗi)'
+    x.update(app=app, fn=fn, where=w)
+
+for x in ITEMS.values():
+    label(x)
+
 # ══ so với lượt trước ⇒ cảnh báo ══
 mute = USER.get('mute') or {}
 def muted(iid):
@@ -540,7 +582,7 @@ for iid, p in pi.items():   # mục biến mất (vd. lỗi ẩn đã hết) ⇒
 hist = list(PREV.get('hist') or [])
 for ev, L in (('new', new), ('up', up), ('ok', fixed)):
     for x in L:
-        hist.append({'at': VN.strftime('%Y-%m-%d %H:%M'), 'ev': ev, 'id': x['id'], 'lv': x['lv'], 'name': x.get('name', ''), 'src': x.get('src', ''), 'cat': x.get('cat', ''), 'msg': x.get('msg', '')[:240]})
+        hist.append({'at': VN.strftime('%Y-%m-%d %H:%M'), 'ev': ev, 'id': x['id'], 'lv': x['lv'], 'name': x.get('name', ''), 'src': x.get('src', ''), 'cat': x.get('cat', ''), 'msg': x.get('msg', '')[:240], 'app': x.get('app', ''), 'fn': x.get('fn', ''), 'where': x.get('where', '') or (ps.get('where') if (ps := pi.get(x['id']) or {}) else '')})
 hist = hist[-400:]
 
 def alertable(x):
@@ -581,7 +623,8 @@ def rows_of(L):
     for x in L:
         u = x.get('runUrl') or x.get('url') or ''
         nm = K.link(u, x.get('name', '')) if u else esc(x.get('name', ''))
-        out.append([nm + '<br>' + K.mute(x.get('src', '')), LVN.get(x['lv'], '') + '<br>' + K.mute(CAT_NAME.get(x.get('cat'), '')), esc(x.get('msg', ''))])
+        out.append([esc(x.get('app', '')), nm if x.get('fn') == x.get('name') else (K.link(u, x.get('fn', '')) if u else esc(x.get('fn', ''))),
+                    K.b(esc(x.get('where', ''))) + '<br>' + K.mute(x.get('msg', '')), LVN.get(x['lv'], '') + ('<br>' + K.mute('từ ' + x['since'][5:].replace('-', '/')) if x.get('since') else '')])
     return out
 
 def mail(subject, body):
@@ -605,19 +648,19 @@ if send_now or MODE == 'test':
     ne = sum(1 for x in L if x['lv'] == 'err')
     body = [K.p('Dear Giang,'),
             K.p('Hệ thống giám sát phát hiện %s (kiểm lúc %s).' % (K.b('%d vấn đề mới' % len(L)), VN.strftime('%H:%M %d/%m/%Y'))),
-            K.h(1, 'VẤN ĐỀ MỚI'), K.table(['Hệ thống', 'Mức · nhóm lỗi', 'Chi tiết'], rows_of(L), widths=[230, 110, 360])]
+            K.h(1, 'VẤN ĐỀ MỚI'), K.table(['App', 'Chức năng', 'Lỗi ở đâu', 'Tình trạng'], rows_of(L), widths=[130, 190, 290, 90])]
     hl = hints(L, 2)
     body += hl
     if fixed:
-        body += [K.h(3 if hl else 2, 'ĐÃ HOẠT ĐỘNG LẠI'), K.table(['Hệ thống', 'Mức', 'Tình trạng'], rows_of(fixed[:15]), widths=[230, 110, 360])]
+        body += [K.h(3 if hl else 2, 'ĐÃ HOẠT ĐỘNG LẠI'), K.table(['App', 'Chức năng', 'Lỗi ở đâu', 'Tình trạng'], rows_of(fixed[:15]), widths=[130, 190, 290, 90])]
     body += [K.stats([('Đang lỗi', str(sumy['err']), ''), ('Cần xem', str(sumy['warn']), ''), ('Hoạt động tốt', str(sumy['ok']), '')]),
              K.p('Xem toàn bộ: ' + K.link(APP_URL, 'Giám sát hệ thống')), K.sign()]
-    subj = '[Giám sát] %s%d vấn đề mới — %s' % ('LỖI · ' if ne else '', len(L), ', '.join(dict.fromkeys(CAT_NAME.get(x.get('cat'), '') for x in L))[:80])
+    subj = '[Giám sát] %s%d vấn đề mới — %s' % ('LỖI · ' if ne else '', len(L), ', '.join(dict.fromkeys(x.get('app', '') for x in L))[:80])
     if MODE == 'test':
         subj = '[Thử] ' + subj
     mail(subj, body)
-    alert = {'lv': 'err' if ne else 'warn', 'title': '%d vấn đề mới: %s' % (len(L), L[0].get('name', '')[:80]),
-             'text': ' | '.join('%s — %s' % (x.get('name', ''), x.get('msg', '')) for x in L[:4])[:850], 'id': L[0]['id'] if len(L) == 1 else ''}
+    alert = {'lv': 'err' if ne else 'warn', 'title': '%d vấn đề mới: %s · %s' % (len(L), L[0].get('app', ''), L[0].get('fn', '')[:70]),
+             'text': ' | '.join('%s · %s — %s' % (x.get('app', ''), x.get('fn', ''), x.get('where', '')) for x in L[:4])[:850], 'id': L[0]['id'] if len(L) == 1 else ''}
 
 # tổng hợp mỗi sáng
 daily = PREV.get('daily', '')
@@ -631,7 +674,7 @@ if (MODE == 'daily') or (daily != VN.strftime('%Y-%m-%d') and d0 <= hm <= d1 and
         body.append(K.h(1, 'ĐANG LỖI THEO NHÓM'))
         body.append(K.table(['Nhóm lỗi', 'Lỗi', 'Cần xem'], [[esc(g['name']), str(g['err']), str(g['warn'])] for g in sorted(groups.values(), key=lambda g: (-g['err'], -g['warn']))], widths=[400, 150, 150]))
         body.append(K.h(2, 'CHI TIẾT'))
-        body.append(K.table(['Hệ thống', 'Mức · nhóm lỗi', 'Chi tiết'], rows_of(sorted(open_items, key=lambda x: (-RANK[x['lv']], x.get('since', '')))[:40]), widths=[230, 110, 360]))
+        body.append(K.table(['App', 'Chức năng', 'Lỗi ở đâu', 'Tình trạng'], rows_of(sorted(open_items, key=lambda x: (-RANK[x['lv']], x.get('since', '')))[:40]), widths=[130, 190, 290, 90]))
         hl = hints(open_items, 3)
         body += hl
     else:
@@ -651,7 +694,7 @@ os.makedirs('work', exist_ok=True)
 json.dump(state, open('work/monitor.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 log(json.dumps(sumy, ensure_ascii=False))
 for x in sorted(open_items, key=lambda x: -RANK[x['lv']]):
-    log('  [%s] %s · %s · %s' % (x['lv'], x.get('name'), CAT_NAME.get(x.get('cat')), x.get('msg', '')[:160]))
+    log('  [%s] %s | %s | %s | %s' % (x['lv'], x.get('app'), x.get('fn'), x.get('where'), x.get('msg', '')[:120]))
 if MODE != 'dry' and TH_OK:
     gz = base64.b64encode(gzip.compress(json.dumps(state, ensure_ascii=False).encode('utf-8'))).decode()
     r = gas(TH_URL, 'monPut', post={'key': TH_KEY, 'gen': VN.strftime('%Y%m%d%H%M%S'), 'gz': gz, 'sum': sumy, 'alert': alert}, timeout=180)

@@ -1,17 +1,298 @@
 {
-  "_doc": "Cấu hình Giám sát hệ thống (tools/monitor/scan.py). repos = kho có GitHub Actions cần theo dõi. adhoc = workflow chạy tay / thử / kiểm thử: lỗi vẫn hiện trên app nhưng KHÔNG gửi cảnh báo. deep = workflow đọc log cả lượt THÀNH CÔNG để tìm lỗi ẩn (hết credit ElevenLabs, Claude API, hạn mức email…). gap = giờ tối đa giữa 2 lượt (ghi đè giá trị tự tính từ lịch cron). names = tên dễ hiểu cho workflow không có name.",
-  "repos": ["ManiMedicalHanoi/mmh-backend", "ManiMedicalHanoi/MMH-Daily", "ManiMedicalHanoi/Tender-Result", "ManiMedicalHanoi/MMH-CRM", "ManiMedicalHanoi/MMH-Wikipedia", "ManiMedicalHanoi/mmh-library",
-            "ManiMedicalHanoi/MMH-Report", "ManiMedicalHanoi/MMH-Survey", "ManiMedicalHanoi/MMH-Social-Pulse", "ManiMedicalHanoi/MMH-StockFlow", "ManiMedicalHanoi/territory-data-portal"],
-  "adhoc": ["check.yml", "kqtt-probe.yml", "tender-probe.yml", "npp-board-try.yml", "market-export.yml", "visit-export.yml", "tt57-export.yml", "dental-export.yml",
-            "podcast-try.yml", "deep-probe.yml", "mascots.yml", "ext-test.yml", "map-test.yml", "rollback.yml", "pull.yml", "kqtt-import.yml", "kqtt-kw.yml",
-            "fetch-sources.yml", "th-csyt.yml", "worklog.yml", "price-scan.yml", "dental-price.yml", "tender-merge.yml", "tender-docs-drive.yml", "spec-watch.yml", "fb-pages.yml"],
-  "deep": ["MMH-Daily:daily.yml", "mmh-backend:tender-doctext.yml", "mmh-backend:hosp-crawl.yml", "mmh-backend:visit-bot.yml", "mmh-backend:mail-relay.yml",
-           "mmh-backend:tender-digest.yml", "mmh-backend:tender-npp.yml", "mmh-backend:tender-weekly.yml", "mmh-backend:tender-npp-weekly.yml",
-           "mmh-backend:kqtt-push.yml", "mmh-backend:market-build.yml", "mmh-backend:fb-sync.yml", "mmh-backend:survey-tick.yml", "mmh-backend:rh-push.yml",
-           "mmh-backend:daily-push.yml", "mmh-backend:tender-health.yml"],
-  "gap": {},
-  "names": { "pages-build-deployment": "Đăng trang GitHub Pages" },
-  "gas_every_min": 60,
-  "quiet_hours": ["22:00", "06:30"],
-  "daily_at": ["07:30", "10:00"]
+ "_doc": "Cấu hình Giám sát hệ thống (tools/monitor/scan.py). repos = kho có GitHub Actions cần theo dõi. adhoc = workflow chạy tay / thử / kiểm thử: lỗi vẫn hiện trên app nhưng KHÔNG gửi cảnh báo. deep = workflow đọc log cả lượt THÀNH CÔNG để tìm lỗi ẩn (hết credit ElevenLabs, Claude API, hạn mức email…). gap = giờ tối đa giữa 2 lượt (ghi đè giá trị tự tính từ lịch cron). names = tên dễ hiểu cho workflow không có name.",
+ "repos": [
+  "ManiMedicalHanoi/mmh-backend",
+  "ManiMedicalHanoi/MMH-Daily",
+  "ManiMedicalHanoi/Tender-Result",
+  "ManiMedicalHanoi/MMH-CRM",
+  "ManiMedicalHanoi/MMH-Wikipedia",
+  "ManiMedicalHanoi/mmh-library",
+  "ManiMedicalHanoi/MMH-Report",
+  "ManiMedicalHanoi/MMH-Survey",
+  "ManiMedicalHanoi/MMH-Social-Pulse",
+  "ManiMedicalHanoi/MMH-StockFlow",
+  "ManiMedicalHanoi/territory-data-portal"
+ ],
+ "adhoc": [
+  "check.yml",
+  "kqtt-probe.yml",
+  "tender-probe.yml",
+  "npp-board-try.yml",
+  "market-export.yml",
+  "visit-export.yml",
+  "tt57-export.yml",
+  "dental-export.yml",
+  "podcast-try.yml",
+  "deep-probe.yml",
+  "mascots.yml",
+  "ext-test.yml",
+  "map-test.yml",
+  "rollback.yml",
+  "pull.yml",
+  "kqtt-import.yml",
+  "kqtt-kw.yml",
+  "fetch-sources.yml",
+  "th-csyt.yml",
+  "worklog.yml",
+  "price-scan.yml",
+  "dental-price.yml",
+  "tender-merge.yml",
+  "tender-docs-drive.yml",
+  "spec-watch.yml",
+  "fb-pages.yml"
+ ],
+ "deep": [
+  "MMH-Daily:daily.yml",
+  "mmh-backend:tender-doctext.yml",
+  "mmh-backend:hosp-crawl.yml",
+  "mmh-backend:visit-bot.yml",
+  "mmh-backend:mail-relay.yml",
+  "mmh-backend:tender-digest.yml",
+  "mmh-backend:tender-npp.yml",
+  "mmh-backend:tender-weekly.yml",
+  "mmh-backend:tender-npp-weekly.yml",
+  "mmh-backend:kqtt-push.yml",
+  "mmh-backend:market-build.yml",
+  "mmh-backend:fb-sync.yml",
+  "mmh-backend:survey-tick.yml",
+  "mmh-backend:rh-push.yml",
+  "mmh-backend:daily-push.yml",
+  "mmh-backend:tender-health.yml"
+ ],
+ "gap": {},
+ "names": {
+  "pages-build-deployment": "Đăng trang GitHub Pages"
+ },
+ "gas_every_min": 60,
+ "quiet_hours": [
+  "22:00",
+  "06:30"
+ ],
+ "daily_at": [
+  "07:30",
+  "10:00"
+ ],
+ "apps": {
+  "check.yml": [
+   "Công cụ quản trị",
+   "Kiểm tra máy chủ (chạy tay)"
+  ],
+  "pull.yml": [
+   "Công cụ quản trị",
+   "Kéo code Apps Script về kho"
+  ],
+  "deploy.yml": [
+   "Công cụ quản trị",
+   "Deploy máy chủ Apps Script"
+  ],
+  "rollback.yml": [
+   "Công cụ quản trị",
+   "Quay lại bản máy chủ trước"
+  ],
+  "monitor.yml": [
+   "Giám sát hệ thống",
+   "Quét lỗi 20 phút / lần"
+  ],
+  "daily-push.yml": [
+   "MMH Daily Podcast",
+   "Thông báo đẩy số mới"
+  ],
+  "mail-relay.yml": [
+   "Email tự động",
+   "Gửi email bằng mmh.notify"
+  ],
+  "rh-push.yml": [
+   "Tender Map",
+   "Thông báo đẩy tin thầu"
+  ],
+  "sf-push.yml": [
+   "MMH StockFlow",
+   "Thông báo đẩy đơn hàng"
+  ],
+  "xh-push.yml": [
+   "Lịch xuất hàng",
+   "Thông báo đẩy"
+  ],
+  "survey-tick.yml": [
+   "Customer Survey",
+   "Báo câu trả lời khảo sát mới"
+  ],
+  "survey-digest.yml": [
+   "Customer Survey",
+   "Số liệu khảo sát cho podcast"
+  ],
+  "visit-bot.yml": [
+   "MMH CRM",
+   "Email tổng hợp đi địa bàn (thứ Bảy)"
+  ],
+  "visit-export.yml": [
+   "MMH CRM",
+   "Xuất dữ liệu đi địa bàn"
+  ],
+  "fb-pages.yml": [
+   "FB Pulse",
+   "Dò trang Facebook"
+  ],
+  "fb-sync.yml": [
+   "FB Pulse",
+   "Đồng bộ bài Facebook"
+  ],
+  "hosp-crawl.yml": [
+   "Bản đồ bệnh viện",
+   "Cào website bệnh viện + Claude phân tích"
+  ],
+  "dental-price.yml": [
+   "Giá nha khoa",
+   "Cào giá sàn nha khoa · 49p"
+  ],
+  "dental-export.yml": [
+   "Thầu nha khoa",
+   "Xuất dữ liệu trúng thầu"
+  ],
+  "price-scan.yml": [
+   "Giá bán lẻ",
+   "Quét giá trâm máy NiTi"
+  ],
+  "spec-watch.yml": [
+   "Kho thông số đối thủ",
+   "Phát hiện hãng mới"
+  ],
+  "market-build.yml": [
+   "Thị trường thầu",
+   "Dựng kho thị trường (6 lượt / ngày)"
+  ],
+  "market-export.yml": [
+   "Thị trường thầu",
+   "Xuất dữ liệu rà soát"
+  ],
+  "kqtt-push.yml": [
+   "Tender Result",
+   "Gửi dữ liệu KQTT cho app"
+  ],
+  "kqtt-import.yml": [
+   "KQTT theo từ khoá",
+   "Nhập dữ liệu cũ"
+  ],
+  "kqtt-kw.yml": [
+   "KQTT theo từ khoá",
+   "Áp dụng bộ từ khoá"
+  ],
+  "kqtt-probe.yml": [
+   "KQTT theo từ khoá",
+   "Dò trang muasamcong"
+  ],
+  "npp-board-try.yml": [
+   "Thầu NPP",
+   "Dựng thử PDF đánh giá gói"
+  ],
+  "tender-dl.yml": [
+   "Theo dõi gói thầu",
+   "Bot tải hồ sơ muasamcong"
+  ],
+  "tender-bulk.yml": [
+   "Theo dõi gói thầu",
+   "Tải hàng loạt"
+  ],
+  "tender-merge.yml": [
+   "Theo dõi gói thầu",
+   "Gộp file tổng hàng hóa / nhà thầu"
+  ],
+  "tender-names.yml": [
+   "Theo dõi gói thầu",
+   "Đối chiếu tên chủ đầu tư"
+  ],
+  "tender-probe.yml": [
+   "Theo dõi gói thầu",
+   "Dò tìm kiếm muasamcong"
+  ],
+  "tender-docs-drive.yml": [
+   "Theo dõi gói thầu",
+   "Chép hồ sơ lên Drive"
+  ],
+  "tender-doctext.yml": [
+   "Theo dõi gói thầu",
+   "Đọc chữ hồ sơ + Claude xác minh"
+  ],
+  "tender-health.yml": [
+   "Luồng thầu",
+   "Kiểm tra sức khoẻ luồng thầu"
+  ],
+  "tender-digest.yml": [
+   "Email thầu",
+   "Email sáng Cập nhật thầu"
+  ],
+  "tender-weekly.yml": [
+   "Email thầu",
+   "Email thứ Sáu gói có SP MANI"
+  ],
+  "tender-npp.yml": [
+   "Email thầu",
+   "Email mở thầu / kết quả gói NPP"
+  ],
+  "tender-npp-weekly.yml": [
+   "Email thầu",
+   "Email tổng hợp tuần NPP"
+  ],
+  "tt57-export.yml": [
+   "Thầu",
+   "Xuất dữ liệu TT57"
+  ],
+  "daily.yml": [
+   "MMH Daily Podcast",
+   "Tạo số podcast hằng ngày (tin, giọng đọc)"
+  ],
+  "deep-probe.yml": [
+   "MMH Daily Podcast",
+   "Thử nguồn chuyên đề"
+  ],
+  "mascots.yml": [
+   "MMH Daily Podcast",
+   "Tạo ảnh nhân vật"
+  ],
+  "podcast-try.yml": [
+   "MMH Daily Podcast",
+   "Chạy thử kịch bản"
+  ],
+  "video-tts.yml": [
+   "MMH Daily Podcast",
+   "Giọng đọc video (tạm)"
+  ],
+  "news.yml": [
+   "Tender Result",
+   "Lấy tin Bản tin Y tế"
+  ],
+  "map-test.yml": [
+   "Tender Map",
+   "Kiểm thử tự động"
+  ],
+  "ext-test.yml": [
+   "Theo dõi gói thầu",
+   "Thử tiện ích tải hồ sơ"
+  ],
+  "th-csyt.yml": [
+   "MMH CRM",
+   "Danh mục cơ sở y tế Thái Lan"
+  ],
+  "fetch-sources.yml": [
+   "MMH Wikipedia",
+   "Tải văn bản gốc"
+  ],
+  "wiki-pages.yml": [
+   "MMH Wiki",
+   "Đăng trang wiki"
+  ]
+ },
+ "repo_app": {
+  "mmh-backend": "Máy chủ MMH",
+  "MMH-Daily": "MMH Daily Podcast",
+  "Tender-Result": "Tender Result",
+  "MMH-CRM": "MMH CRM",
+  "MMH-Wikipedia": "MMH Wikipedia",
+  "mmh-library": "MMH Library",
+  "MMH-Report": "Report Hub",
+  "MMH-Survey": "MMH Survey",
+  "MMH-Social-Pulse": "Social Pulse",
+  "MMH-StockFlow": "MMH StockFlow",
+  "territory-data-portal": "Bản đồ bệnh viện"
+ }
 }
