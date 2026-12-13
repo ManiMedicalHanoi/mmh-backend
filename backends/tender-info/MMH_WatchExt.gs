@@ -50,14 +50,15 @@ function wtxStatus_() {
    workflow "Theo dõi gói thầu — tải hàng loạt" mode ext (ô re = "hours=24"). Không trả tên khách / số điện thoại. */
 function wtxDiag_(p) {
   const hrs = Math.max(1, +p.hours || 24), ss = wtBook_(), H = wtHits_(ss);
-  const st = { pending: 0, done: 0, doneRecent: 0, netErr: 0, fileErr: 0, outOfTries: 0, noFid: 0 }, errs = {}, recent = [], fails = [];
+  const st = { pending: 0, done: 0, doneRecent: 0, netErr: 0, fileErr: 0, outOfTries: 0, noFid: 0, skipKq: 0, byKind: {} }, errs = {}, recent = [], fails = [];
   H.forEach(function (h) {
     ((h.info || {}).agentFiles || []).forEach(function (a) {
       if (!a || typeof a !== 'object') return;
       const age = wtaAge_(a.at) / 60;
       if (a.done) { st.done++; if (age <= hrs) { st.doneRecent++; if (recent.length < 40) recent.push({ no: h.no, name: a.name, at: a.at || '' }); } return; }
       if (!a.fileId) { st.noFid++; return; }
-      if (wtaLeft_(a)) st.pending++; else st.outOfTries++;
+      if (!wtaNeed_(a)) { st.skipKq++; return; }   // QĐ / báo cáo của kết quả: không tải (13/12/2026)
+      if (wtaLeft_(a)) { st.pending++; const kk = h.type + '·' + (a.tab || '?'); st.byKind[kk] = (st.byKind[kk] || 0) + 1; } else st.outOfTries++;
       if (a.lastErr) {
         const net = WTA_NET_RE.test(a.lastErr); if (net) st.netErr++; else st.fileErr++;
         const k = String(a.lastErr).replace(/\d+/g, '#').slice(0, 90); errs[k] = (errs[k] || 0) + 1;

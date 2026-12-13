@@ -44,6 +44,15 @@ function wtaStatus_() {
   return { seen: P.getProperty('WT_AGW_SEEN') || '', name: P.getProperty('WT_AGW_NAME') || '', agent: P.getProperty('WT_AGW_AGENT') || '', last: JSON.parse(P.getProperty('WT_AGW_LAST') || 'null') };
 }
 
+/* 13/12/2026 (người dùng: "chỉ cần SỐ quyết định phê duyệt, không cần file"): không tải file QĐ phê duyệt kết quả / báo cáo đánh giá (tab Kết quả) — số QĐ đã đọc ở trang Kết quả.
+   Vẫn tải: hồ sơ mời thầu (tab TBMT / HSMT), hồ sơ kế hoạch LCNT (tab KH, gồm QĐ phê duyệt KHLCNT), biên bản mở thầu. */
+function wtaNeed_(a) {
+  if (!a || typeof a !== 'object') return false;
+  if (a.tab === 'kq') return false;
+  if (a.tab !== 'kh' && /^(Quyết định phê duyệt (KQ|kết quả)|Báo cáo (đánh giá|thẩm định))/i.test(wtS_(a.type))) return false;
+  return true;
+}
+function wtaDaysAgo_(n) { return Utilities.formatDate(new Date(Date.now() - n * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
 function wtaList_(p) {
   wtaSeen_(p);
   // 23/11/2026 (người dùng mở nhiều Chrome / nhiều tài khoản, mỗi trình duyệt cài tiện ích): giữ chỗ TỪNG FILE 15 phút cho máy đã nhận
@@ -51,7 +60,7 @@ function wtaList_(p) {
   const C = CacheService.getScriptCache(), who = wtS_(p.worker || p.bot) || 'agent', cand = [];
   wtHits_(wtBook_()).forEach(function (h) {
     if (h.status === WT.ST.WORK) return;   // 24/11/2026: lấy đủ ứng viên rồi mới xếp theo ưu tiên (agPri)
-    const I = h.info || {}, fs = (I.agentFiles || []).filter(wtaLeft_);
+    const I = h.info || {}, fs = (I.agentFiles || []).filter(function (a) { return wtaLeft_(a) && wtaNeed_(a); });
     if (fs.length) cand.push({ h: h, I: I, fs: fs });
   });
   // 24/11/2026 (MMH_WatchTT57.gs ▸ op=prio): gói có info.agPri (số nhỏ trước) được tải trước, còn lại giữ thứ tự cũ
@@ -61,7 +70,10 @@ function wtaList_(p) {
   cand.forEach(function (c, i) {
     c.i = i; c.cl = wtpiDay_(c.I.close || c.I.open || '');
     const open = c.h.type === 'tbmt' && !!c.cl && c.cl >= today, hs = c.fs.some(function (a) { return WTPI.HSMT_RE.test(wtS_(a.name) + ' ' + wtS_(a.type) + ' ' + wtS_(a.tab)); }), terr = +c.I.pri === 0 && c.I.pri !== '' && c.I.pri != null;
-    c.t = open && hs ? 0 : terr && hs ? 1 : open ? 2 : terr ? 3 : 4; c.open = open; c.d = wtS_(c.h.date || c.h.done || '');
+    // 13/12/2026 (người dùng): ① HSMT gói ĐANG mời thầu ② hồ sơ kế hoạch LCNT ≤ 45 ngày ③ biên bản mở thầu ④ HSMT gói mới đóng thầu ≤ 60 ngày (địa bàn trước) ⑤ còn lại
+    const kh = c.h.type === 'khmt' && wtS_(c.h.date || c.h.found).slice(0, 10) >= wtaDaysAgo_(45), mo = c.fs.some(function (a) { return a.tab === 'mo'; }),
+      recent = c.h.type === 'tbmt' && !!c.cl && c.cl >= wtaDaysAgo_(60);
+    c.t = open && hs ? 0 : kh ? 1 : mo ? 2 : recent && hs ? (terr ? 3 : 4) : terr ? 5 : 6; c.open = open; c.d = wtS_(c.h.date || c.h.done || '');
   });
   cand.sort(function (a, b) { const x = a.I.agPri == null ? 99 : +a.I.agPri, y = b.I.agPri == null ? 99 : +b.I.agPri;
     return x - y || a.t - b.t || (a.open && b.open ? a.cl.localeCompare(b.cl) : b.d.localeCompare(a.d)) || a.i - b.i; });
