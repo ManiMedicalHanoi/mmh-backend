@@ -38,6 +38,19 @@ const post = async (b, tries = 4) => {
 };
 const save = (name, obj) => { fs.writeFileSync('work/' + name + '.json', JSON.stringify(obj)); console.log('ghi', name, JSON.stringify(obj).length, 'B'); };
 
+// 13/12/2026: run.txt có chữ "goods" ⇒ CHỈ xuất sheet chính file tổng hàng hóa (mọi mặt hàng của mọi gói đã tải, cột gọn) — rà bộ từ khoá tải KQTT.
+if (KEY && /goods/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '')) {
+  const cols = ['Chủ đầu tư', 'Tên gói thầu', 'Số TBMT', 'Tên phần/lô', 'Danh mục hàng hóa', 'Mặt hàng dự thầu', 'Ký mã hiệu', 'Nhãn hiệu', 'Hãng sản xuất',
+    'Chủng loại (Models)', 'Đơn vị tính', 'Khối lượng', 'Đơn giá trúng thầu', 'Nhà thầu trúng thầu'];
+  const out = { head: null, rows: [], pages: [] }; let o = 0;
+  while (o >= 0) {
+    const r = await post({ action: 'botSheetRead', tab: '', cols: JSON.stringify(cols), off: o, n: 15000 });
+    if (!r.ok) { out.err = r.error; break; }
+    out.head = r.head; out.dataRows = r.dataRows; out.rows.push(...r.rows); out.pages.push([o, r.read]); o = r.next;
+  }
+  save('goods_main', out);
+  fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
+}
 // 0. Đầu vào bộ dựng kho Thị trường thầu (để chạy thử tools/market/build.mjs cục bộ). run.txt có chữ "market" ⇒ chỉ xuất phần này.
 const ONLY_MARKET = /market/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '');
 if (KEY) {
