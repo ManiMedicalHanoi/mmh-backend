@@ -24,7 +24,7 @@
    ════════════════════════════════════════════════════════════════════ */
 /* 02/12/2026: lỗi KẾT NỐI tới Agent (trình duyệt chặn trang muasamcong gọi localhost — "Failed to fetch") không phải lỗi của file
    ⇒ không tính vào số lần thử (tries); đếm riêng net, tối đa WTA.MAX_NET lần. Tiện ích v1.3 gọi Agent từ phần chạy nền ⇒ hết lỗi này. */
-const WTA_NET_RE = /Failed to fetch|NetworkError|không trả lời|Load failed/i;
+const WTA_NET_RE = /Failed to fetch|NetworkError|không trả lời|Load failed|đang bận|BUSY/i;   // 13/12/2026: máy chủ bận khi nhận file ⇒ cũng không tính vào số lần thử
 function wtaLeft_(a) {
   if (!a || typeof a !== 'object' || a.done || !a.fileId) return false;
   const net = WTA_NET_RE.test(wtS_(a.lastErr));

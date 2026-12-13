@@ -21,6 +21,7 @@ function wthAction_(p) {
   if (op === 'ntfix') return wthNtFix_(p);
   if (op === 'filefix') return wthFileFix_(p);
   if (op === 'tbfix') return wthTbFix_(p);
+  if (op === 'agfix') return wthAgFix_(p);
   if (op === 'hit') {   // chẩn đoán CHỈ ĐỌC: dòng GÓI TÌM THẤY của các số gói (nos = IB…,PL…)
     const want = wtS_(p.nos).toUpperCase().split(/[ ,;]+/).filter(Boolean).map(wtBare_), H = wtHits_(wtBook_());
     return { ok: true, op: 'hit', hits: H.filter(function (h) { return want.indexOf(wtBare_(h.no)) >= 0; }).slice(0, 30).map(function (h) {
@@ -30,7 +31,7 @@ function wthAction_(p) {
         agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
     }) };
   }
-  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | hit' };
+  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');
@@ -158,6 +159,35 @@ function wthTbFix_(p) {
       sh.getRange(h.row, 11).setValue(WT.ST.WAIT);
       out.set++;
     });
+  } finally { if (held) lock.releaseLock(); }
+  return out;
+}
+
+/* botHealth {op:'agfix', run} (13/12/2026) — file "cần Agent" máy Agent ĐÃ tải mà gửi lên lỗi vì máy chủ bận ⇒ trước đây bị tính 1 lần thử, 4 lần là bỏ hẳn.
+   Đặt lại số lần thử của các file có lỗi cuối là "đang bận" để máy Agent tải lại. Không run ⇒ chỉ đếm. */
+function wthAgFix_(p) {
+  const run = wtS_(p.run) === '1', ss = wtBook_(), H = wtHits_(ss), sh = wtSheet_(ss, WT.SH_H, WT.HH);
+  const out = { ok: true, op: 'agfix', run: run, pkgs: 0, files: 0, wasOut: 0, set: 0 }, t0 = Date.now();
+  const lock = LockService.getScriptLock(), held = run && lock.tryLock(30000);
+  try {
+  H.forEach(function (h) {
+    if (Date.now() - t0 > 240000) { out.more = true; return; }
+    const A = (h.info || {}).agentFiles || [];
+    let n = 0, wasOut = 0;
+    A.forEach(function (a) { if (a && typeof a === 'object' && !a.done && /đang bận|BUSY/i.test(wtS_(a.lastErr))) { n++; if (!wtaLeft_(a)) wasOut++; } });
+    if (!n) return;
+    out.pkgs++; out.files += n; out.wasOut += wasOut;
+    if (!run) return;
+    const cur = sh.getRange(h.row, 1, 1, 7).getValues()[0];
+    if (wtS_(cur[0]) !== h.key) return;
+    const info = wtJson_(cur[6], {}) || {};
+    info.agentFiles = (info.agentFiles || []).map(function (a) {
+      if (!(a && typeof a === 'object' && !a.done && /đang bận|BUSY/i.test(wtS_(a.lastErr)))) return a;
+      return Object.assign({}, a, { tries: +a.netTries || 0, net: 0, lastErr: 'đặt lại 13/12 (máy chủ bận)' });
+    });
+    sh.getRange(h.row, 7).setValue(JSON.stringify(info));
+    out.set++;
+  });
   } finally { if (held) lock.releaseLock(); }
   return out;
 }
