@@ -19,7 +19,16 @@ function wthAction_(p) {
     return { ok: true, to: pics.map(function (x) { return wtrMailOf_(x); }).filter(String) };
   }
   if (op === 'ntfix') return wthNtFix_(p);
-  return { ok: false, error: 'op = get | put | to | ntfix' };
+  if (op === 'hit') {   // chẩn đoán CHỈ ĐỌC: dòng GÓI TÌM THẤY của các số gói (nos = IB…,PL…)
+    const want = wtS_(p.nos).toUpperCase().split(/[ ,;]+/).filter(Boolean).map(wtBare_), H = wtHits_(wtBook_());
+    return { ok: true, op: 'hit', hits: H.filter(function (h) { return want.indexOf(wtBare_(h.no)) >= 0; }).slice(0, 30).map(function (h) {
+      const I = h.info || {};
+      return { key: h.key, type: h.type, no: h.no, status: h.status, found: h.found, done: h.done, last: h.last, tries: h.tries, note: h.note,
+        want: I.want || [], pri: I.pri, ag: I.ag, files: (h.files || []).map(function (f) { return [f.sec, f.type, f.name].join(' · '); }),
+        agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
+    }) };
+  }
+  return { ok: false, error: 'op = get | put | to | ntfix | hit' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');
