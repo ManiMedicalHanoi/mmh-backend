@@ -145,6 +145,12 @@ else:
         add('wt:scan', 'Quét tin thầu 30 phút / lần', 'err', 'không có lượt quét thành công %s' % ago(hours(lok)) + (' (' + ls[22:80] + ')' if 'bận' in ls else ''), 'Máy chủ')
     else:
         add('wt:scan', 'Quét tin thầu 30 phút / lần', 'ok', ls[:60], 'Máy chủ')
+    # lượt 30 phút bắt đầu mà không ghi xong (Google dừng ở 6 phút) ⇒ báo bước đang chạy dở
+    tl = p.get('tickLast') or {}
+    if p.get('tick') and tl.get('at') != p.get('tick') and hours(vn(p.get('tick'))) > 0.2:
+        add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'warn', 'lượt %s không chạy xong (bị dừng giữa chừng) · lượt xong trước: %s' % (p.get('tick')[11:16], ', '.join('%s %s' % (a, b) for a, b in (tl.get('st') or [])[:10])), 'Máy chủ')
+    elif tl.get('at'):
+        add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'ok', 'lượt %s · %s giây' % (tl.get('at', '')[11:16], tl.get('sec', '?')), 'Máy chủ')
     wait, work, agw = int(p.get('wait') or 0), int(p.get('work') or 0), int(p.get('agWait') or 0)
     try:
         bt = dt.datetime.strptime(p.get('botSeen', '')[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=dt.timezone(dt.timedelta(hours=7)))
