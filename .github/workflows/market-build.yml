@@ -11,7 +11,7 @@ on:
     inputs:
       mode: { description: 'run = ghi file Sheet · dry = chỉ dựng và in tóm tắt · dash = chỉ dựng lại tab Dashboard', default: 'run', type: choice, options: [run, dry, dash] }
 concurrency: { group: market-build, cancel-in-progress: false }
-permissions: { contents: read }
+permissions: { contents: read, actions: write }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,6 +28,11 @@ jobs:
         if: ${{ success() && (inputs.mode || 'run') == 'run' }}
         continue-on-error: true
         run: node tools/spec/watch.mjs
+      # 13/12/2026: lịch 2 giờ / lần của kqtt-push hay bị GitHub bỏ (12–13/12: 2 / 24 lượt) ⇒ kho vừa dựng xong thì gọi luôn dữ liệu Tender Result
+      - name: Gọi dựng lại dữ liệu Tender Result
+        if: ${{ success() && (inputs.mode || 'run') == 'run' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run kqtt-push.yml --ref main -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && echo "Đã gọi kqtt-push" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: market-summary, path: work/market-*.json, retention-days: 7, if-no-files-found: ignore }

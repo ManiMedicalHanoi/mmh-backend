@@ -90,6 +90,10 @@ function wtmkAction_(p) {
     const sh = wtbkBook_().getSheetByName(t); if (!sh) return { ok: true, head: [], rows: [], next: 0 };
     return wtmkPage_(sh, p);
   }
+  if (op === 'pkcd') {   // 13/12/2026: mọi gói Báo Đấu Thầu (sheet ẩn THEO DÕI · GÓI THEO CĐT, CHỈ ĐỌC, theo trang) ⇒ tools/kqtt/fetch.mjs dựng dữ liệu Tender Result tự động
+    const sh = wtBook_().getSheetByName(WTD_PKG_SHEET); if (!sh) return { ok: true, head: [], rows: [], next: 0 };
+    return wtmkPage_(sh, p);
+  }
   if (op === 'read') {
     const sh = wtmkBook_(wtS_(p.book) || 'surg').getSheetByName(wtS_(p.tab));
     if (!sh) return { ok: true, head: [], rows: [], next: 0 };

@@ -1,21 +1,28 @@
 name: KQTT Hub — gửi dữ liệu Tender Result 2.0
 # 11/12/2026: research/kqtt/data.json (build1 + build2) ⇒ tools/kqtt/build3.mjs (gói v3 + giá trị ước tính MMH + số Sales cập nhật trên Tender Map) ⇒ push.mjs ⇒ Training Hub hsPut kind=kq
 # ⇒ app Tender-Result ▸ kqtt/ đọc hsData kind=kq sau khi đăng nhập email công ty. Kho công khai Tender-Result KHÔNG chứa dữ liệu.
+# 13/12/2026 (người dùng: dữ liệu không được dựng tay / đứng yên): MỖI LƯỢT tự lấy nguồn mới nhất (tools/kqtt/fetch.mjs: kho Thị trường thầu ▸ Mặt hàng,
+# file tổng hàng hóa + nhà thầu, Tổng hợp gói thầu, GÓI THEO CĐT) + lịch sử KQTT theo từ khoá (Tender-Result raw/KQTT) ⇒ build1 ⇒ build2 ⇒ verify.mjs
+# (so với bản trước: thiếu dòng / lùi ngày ⇒ giữ bản trước) ⇒ build3 ⇒ push. Lấy nguồn / dựng lỗi ⇒ dùng research/kqtt/data.json + ghi work/kq/status.json
+# (workflow "Thầu — kiểm tra sức khoẻ" đọc kết quả lượt này qua GitHub API và cảnh báo).
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: 'run = gửi Training Hub · dry = chỉ in kích thước · durq = gửi + xếp tải ngay các gói chưa rõ thời hạn hợp đồng', default: 'run' }
+      mode: { description: 'run = dựng lại từ nguồn + gửi Training Hub · dry = dựng + kiểm, không gửi · old = dùng data.json trong kho (như trước 13/12) · durq = run + xếp tải ngay các gói chưa rõ thời hạn hợp đồng', default: 'run' }
   push:
     branches: [main]
     paths: ['research/kqtt/data.json', 'tools/kqtt/build3.mjs', 'tools/kqtt/thumbs.json']
   schedule:
-    - cron: '23 0-14/2 * * *'   # 07:23 → 21:23 giờ VN, 2 giờ / lần: lấy lại số "Cập nhật bởi Sales" trên Tender Map
+    - cron: '23 0-14/2 * * *'   # 07:23 → 21:23 giờ VN, 2 giờ / lần (cron GitHub hay trễ / bỏ lượt ⇒ market-build gọi thêm sau mỗi lượt dựng kho)
 concurrency: { group: kqtt-push, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
   push:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      MODE: ${{ github.event.inputs.mode || 'run' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,9 +30,45 @@ jobs:
       - name: Chờ Deploy backend (lần gộp cùng lúc)
         if: ${{ github.event_name == 'push' }}
         run: sleep 240
+      - name: Lịch sử KQTT theo từ khoá + KQTT xử lý (kho Tender-Result công khai)
+        if: ${{ env.MODE != 'old' }}
+        uses: actions/checkout@v4
+        with:
+          repository: ManiMedicalHanoi/Tender-Result
+          path: tr
+          sparse-checkout: |
+            raw/KQTT
+            processed/KQTT
+          sparse-checkout-cone-mode: false
+      - name: Lấy nguồn + dựng dữ liệu (build1 ⇒ build2 ⇒ kiểm)
+        if: ${{ env.MODE != 'old' }}
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p work/kq
+          pip install --quiet openpyxl
+          python3 -I tools/kqtt/raw_rows.py tr/raw/KQTT work/kq/rows.json
+          node tools/kqtt/fetch.mjs work/kq
+          node tools/kqtt/build1.mjs work/kq/mathang.json tr/processed/KQTT work/kq/d1.json | tail -30
+          node tools/kqtt/build2.mjs work/kq/d1.json work/kq/hub work/kq/pk.json work/kq/mathang.json work/kq/data.json work/kq/rows.json | tail -40
+          node tools/kqtt/verify.mjs work/kq/data.json research/kqtt/data.json
+          echo "data=work/kq/data.json" >> "$GITHUB_OUTPUT"
+      - name: Chọn dữ liệu
+        id: pick
+        run: |
+          D="${{ steps.build.outputs.data }}"
+          if [ -n "$D" ] && [ -f "$D" ]; then echo "data=$D" >> "$GITHUB_OUTPUT"; ST=fresh; MSG="dựng lại từ nguồn";
+          else echo "data=research/kqtt/data.json" >> "$GITHUB_OUTPUT"; ST=$([ "$MODE" = old ] && echo old || echo fallback)
+            MSG=$(cat work/kq/fetch-error.txt work/kq/data.json.bad.txt 2>/dev/null | head -c 400 | tr '\n"' '  '); [ -z "$MSG" ] && MSG="bước dựng lỗi (xem nhật ký)"; fi
+          mkdir -p work/kq; printf '{"st":"%s","msg":"%s","at":"%s"}\n' "$ST" "$MSG" "$(date -u +%FT%TZ)" > work/kq/status.json
+          cat work/kq/status.json
       - name: Dựng gói v3 (4 màn hình) + số Sales cập nhật trên Tender Map
-        run: node tools/kqtt/build3.mjs research/kqtt/data.json /tmp/kq3.json
-        env: { KQTT_LIVE: '1', WT_BOT_KEY: '${{ secrets.WT_BOT_KEY }}', KQTT_DURQ: "${{ github.event.inputs.mode == 'durq' && '1' || '' }}" }
+        run: node tools/kqtt/build3.mjs "${{ steps.pick.outputs.data }}" /tmp/kq3.json
+        env: { KQTT_LIVE: '1', KQTT_DURQ: "${{ github.event.inputs.mode == 'durq' && '1' || '' }}" }
       - name: Gửi gói dữ liệu ⇒ Training Hub
         run: node tools/kqtt/push.mjs /tmp/kq3.json
         env: { KQTT_DRY: "${{ github.event.inputs.mode == 'dry' && '1' || '' }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kqtt-status, path: work/kq/status.json, retention-days: 14, if-no-files-found: ignore }

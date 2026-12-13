@@ -1,0 +1,44 @@
+name: Thầu — kiểm tra sức khoẻ
+# 13/12/2026 (người dùng: "đảm bảo các luồng cào, tải, lọc, xuất data không bị lỗi hay miss thông tin") — tools/health/check.py:
+# lịch chạy workflow · lượt quét tin thầu · bot tải hồ sơ · hàng chờ · nguồn Báo Đấu Thầu · độ phủ tài liệu · dữ liệu app Tender Result
+# ⇒ lưu trạng thái (tender-info botHealth ⇒ app đọc wHealth) + 1 email cảnh báo (mmh.notify) khi có vấn đề MỚI.
+# Lịch GitHub hay trễ ⇒ báo cáo gói NPP (tender-npp.yml, ~mỗi giờ) gọi thêm workflow này; lượt cách lượt trước < 40 phút tự bỏ qua.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run = lưu + email khi có vấn đề mới · dry = chỉ in · test = gửi thử email (kể cả không có vấn đề mới)', default: 'run' }
+permissions: { contents: read, actions: read }
+concurrency: { group: tender-health, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      HEALTH_MODE: ${{ inputs.mode || 'run' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "backends.json\ntools/health\ntools/npp/notify_mail.py\ntools/notify/mailkit.py", sparse-checkout-cone-mode: false }
+      - name: Lượt trước cách < 40 phút ⇒ bỏ qua (lượt gọi kèm)
+        id: gap
+        run: |
+          N=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tender-health.yml/runs?per_page=5&status=success" --jq '[.workflow_runs[] | select((now - (.run_started_at | fromdateiso8601)) < 2400)] | length')
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" != "run" ]; then N=0; fi
+          echo "Lượt thành công trong 40 phút: $N"; echo "skip=$([ "$N" -gt 0 ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+      - name: Trạng thái dữ liệu Tender Result (lượt kqtt-push gần nhất)
+        if: steps.gap.outputs.skip == '0'
+        continue-on-error: true
+        run: |
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/kqtt-push.yml/runs?per_page=1&status=completed" --jq '.workflow_runs[0].id')
+          mkdir -p work/st && gh run download "$ID" -R "$GITHUB_REPOSITORY" -n kqtt-status -D work/st && cat work/st/status.json
+      - name: Kiểm tra
+        if: steps.gap.outputs.skip == '0'
+        run: python3 tools/health/check.py
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gap.outputs.skip == '0'
+        with: { name: health, path: work/health.json, retention-days: 14, if-no-files-found: ignore }

@@ -74,3 +74,36 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure() && steps.peek.outputs.n != '0'
         with: { name: tender-dl-loi, path: /tmp/pw/wt-out/*.png, retention-days: 5, if-no-files-found: ignore }
+  # 13/12/2026 — làn riêng ĐỌC TRANG GÓI (thời hạn hợp đồng, MMH_WatchDur.gs ưu tiên thấp nhất): chạy song song bot tải hồ sơ,
+  # không phải đợi hàng chờ chính hết (13/12: 588 dòng chờ, mỗi lượt kqtt-push chỉ đọc thêm ~12 gói). Không tải file nào.
+  dur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backends.json
+            tools/msc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Còn gói cần đọc thời hạn hợp đồng?
+        id: peek
+        run: |
+          URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
+          echo "WT_URL=$URL" >> "$GITHUB_ENV"
+          if [ -z "$WT_BOT_KEY" ]; then echo "n=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          N=$(curl -sSL --max-time 90 -H 'Content-Type: application/json' -d "{\"action\":\"botPeek\",\"key\":\"$WT_BOT_KEY\",\"bot\":\"github-actions-info\",\"lane\":\"info\"}" "$URL" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);console.log(j.ok?j.n:0);}catch(e){console.log(0);}})")
+          echo "Gói cần đọc trang: $N"; echo "n=$N" >> "$GITHUB_OUTPUT"
+      - name: Cài trình duyệt
+        if: steps.peek.outputs.n != '0'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Đọc trang gói (không tải file)
+        if: steps.peek.outputs.n != '0'
+        env: { WT_OUT: /tmp/pw/wt-out, WT_PAR: '2', WT_N: '200', WT_MIN: '22', WT_LANE: info }
+        run: cp tools/msc/bot.mjs /tmp/pw/ && cd /tmp/pw && node bot.mjs
