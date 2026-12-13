@@ -185,10 +185,10 @@ function convo(tp) {
 function hook() {
   let inp = {}; try { inp = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch (e) {}
   const ev = inp.hook_event_name || 'Stop', I = ids(inp.session_id);
-  /* PostToolUse = nhịp tim trong lượt dài: ≤ 1 lần / 5 phút, còn lại thoát ngay (0 token) */
+  /* PostToolUse = nhịp tim trong lượt dài: ≤ 1 lần / phút, còn lại thoát ngay (0 token) */
   if (ev === 'PostToolUse') {
     const hb = path.join(DIR, 'hb_' + I.key);
-    try { if (Date.now() - fs.statSync(hb).mtimeMs < 5 * 60e3) return; } catch (e) {}
+    try { if (Date.now() - fs.statSync(hb).mtimeMs < 60e3) return; } catch (e) {}
     try { fs.writeFileSync(hb, ''); } catch (e) {}
   }
   const st = load(I.key);
@@ -210,8 +210,8 @@ function hook() {
   if (ev === 'UserPromptSubmit' && process.env.CLAUDE_CODE_REMOTE_SESSION_ID) {
     const u = rd(path.join(DIR, 'use.json'), {}), at = Date.parse((st.use && st.use.at) || u.at || 0) || 0;
     const sy = Date.parse(rd(path.join(DIR, 'sync.json'), {}).at || 0) || 0;
-    if (Date.now() - sy > 60 * 60e3) process.stdout.write(`Sổ việc Claude: cập nhật danh sách đoạn chat của tài khoản — gọi list_sessions (mine true, limit 40) rồi đưa NGUYÊN kết quả JSON vào \`node tools/worklog/wl.mjs sync\` qua stdin (heredoc), không cần báo người dùng.\n`);
-    if (Date.now() - at > 25 * 60e3) process.stdout.write(`Sổ việc Claude: % lượt dùng đã cũ — trong lượt này gọi list_events (session_id ${process.env.CLAUDE_CODE_REMOTE_SESSION_ID}, kinds ["rate_limit_event"], limit 20) rồi chạy \`node tools/worklog/wl.mjs use <u5> <u7> <r5> <r7>\` (không cần báo người dùng).\n`);
+    if (Date.now() - sy > 15 * 60e3) process.stdout.write(`Sổ việc Claude: cập nhật danh sách đoạn chat của tài khoản — gọi list_sessions (mine true, limit 40) rồi đưa NGUYÊN kết quả JSON vào \`node tools/worklog/wl.mjs sync\` qua stdin (heredoc), không cần báo người dùng.\n`);
+    if (Date.now() - at > 15 * 60e3) process.stdout.write(`Sổ việc Claude: % lượt dùng đã cũ — trong lượt này gọi list_events (session_id ${process.env.CLAUDE_CODE_REMOTE_SESSION_ID}, kinds ["rate_limit_event"], limit 20) rồi chạy \`node tools/worklog/wl.mjs use <u5> <u7> <r5> <r7>\` (không cần báo người dùng).\n`);
   }
   if (ev === 'SessionStart') {
     const plan = (st.plan || []).length ? ` Việc đang ghi: "${st.title || st.name || st.first || ''}", ${st.plan.filter(x => x.d).length}/${st.plan.length} bước.` : '';
