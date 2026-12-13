@@ -168,6 +168,18 @@ else:
             print('tải lại danh sách nhà thầu:', {k: r.get(k) for k in ('found', 'tried', 'set', 'more', 'code')})
         except Exception as e:  # noqa: BLE001
             print('ntfix lỗi:', e)
+        try:   # gói mời thầu thiếu file Thông báo mời thầu (lỗi bot trước 13/12/2026)
+            r = wt({'action': 'botHealth', 'op': 'tbfix', 'run': '1', 'max': '200'}, 280)
+            print('tải lại TBMT:', {k: r.get(k) for k in ('found', 'tried', 'set', 'more', 'code')})
+        except Exception as e:  # noqa: BLE001
+            print('tbfix lỗi:', e)
+    # file đã lưu Drive mà chưa ghi vào danh sách file của gói (lỗi trước 13/12/2026) ⇒ ghi bù mỗi giờ
+    if MODE == 'run' and KEY:
+        try:
+            r = wt({'action': 'botHealth', 'op': 'filefix', 'run': '1', 'max': '200'}, 280)
+            print('ghi bù danh sách file:', {k: r.get(k) for k in ('found', 'fixed', 'added', 'noFolder', 'more')})
+        except Exception as e:  # noqa: BLE001
+            print('filefix lỗi:', e)
     add('wt:agent', 'File chờ máy có VNeGP Agent', 'warn' if agw > 1500 else 'ok', '%d file (HSMT, QĐ… chỉ tải được trên máy có Agent)' % agw, 'Tải hồ sơ')
 
 # ③ độ phủ (đệm 30 phút của máy chủ, không ép đọc lại)
