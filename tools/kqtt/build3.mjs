@@ -17,8 +17,10 @@ const PT = { rows: {} }, PC = new Map();
 const priceOf = (g, t) => { t = t || ''; if (g === 'NK-KEO-DAN' && /Acid/.test(t)) return 0; if (g === 'NK-TAY-TRANG' && !/Tẩy trắng/.test(t)) return 0;
   const k = g + '|' + t; if (!PC.has(k)) { const l2 = WP.wtpL2_(g, t), u = l2 ? WP.wtpPrice_(PT, l2) : null; PC.set(k, u ? u.usd : 0); } return PC.get(k); };
 
-function est(a) { if (!a[4]) return 0; const pr = priceOf(D.groups[a[1]].id, D.types[a[2]]); if (!pr) return -1;   // -1: chưa có giá
-  if (a[6] > 0 && pr > a[6] / RATE) return -2;                                                            // -2: giá trúng < giá MMH bán NPP ⇒ đơn vị chưa khớp
+/* Giá trị theo giá MMH (USD) = SL × giá bán TB MMH → NPP của nhóm · loại — tính cho MỌI dòng của nhóm hàng MMH (người dùng 13/12/2026: dung lượng thị trường
+   + thị phần MANI theo giá MMH). Hàng MANI: giá trúng < giá MMH ⇒ đơn vị chưa khớp (-2). Hàng hãng khác rẻ hơn là bình thường ⇒ chỉ coi lệch đơn vị khi rẻ hơn 4 lần. */
+function est(a) { if (!a[5]) return 0; const pr = priceOf(D.groups[a[1]].id, D.types[a[2]]); if (!pr) return a[4] ? -1 : 0;   // -1: hàng MANI chưa có giá
+  if (a[6] > 0 && pr > (a[4] ? 1 : 4) * a[6] / RATE) return -2;                                           // -2: đơn vị chưa khớp
   return Math.round(a[5] * pr); }
 const hRef = h => H.i(JSON.stringify([h[1], PV.i(D.provs[h[2]] || ''), h[3] || '', h[4] || '']));
 /* Thời gian thực hiện hợp đồng THẬT từ hồ sơ bot đã tải (GÓI TÌM THẤY) thay cho số còn trống; gói vẫn thiếu ⇒ xếp tải dần, ưu tiên thấp nhất (tender-info ▸ MMH_WatchDur.gs) */
@@ -69,7 +71,7 @@ const viaOf = a => { const w = a[9]; if (w === HV || w === IC) return -1; const 
   return -1; };
 const rows = []; let nVia = 0; for (const a of D.rows) { if (!a[0]) continue; const via = HV >= 0 || IC >= 0 ? viaOf(a) : -1; if (via >= 0) nVia++; rows.push([a[0], a[1], a[2], a[3], a[5], a[6], a[7], hRef(D.hosps[a[8]]), a[9], a[10], a[13], NM.i(D.names[a[14]]), est(a), via]); }
 console.log('Hàng qua đại lý ủy quyền (Hùng Vĩ / I-Care):', nVia, 'dòng');
-{ let s = 0, n = 0, no = 0, un = 0; for (const r of rows) { const e = r[12]; if (e > 0) { s += e; n++; } else if (e === -1) no++; else if (e === -2) un++; } console.log('Giá trị ước tính hàng MANI:', n, 'dòng · tổng', Math.round(s), 'USD · chưa có giá', no, '· đơn vị chưa khớp', un); }
+{ let s = 0, n = 0, no = 0, un = 0; for (const r of rows) { const e = r[12]; if (e > 0) { s += e; n++; } else if (e === -1) no++; else if (e === -2) un++; } console.log('Giá trị theo giá MMH (mọi hãng):', n, 'dòng · tổng', Math.round(s), 'USD · chưa có giá', no, '· đơn vị chưa khớp', un); }
 const CUT = (() => { const d = new Date(Date.now() + 7 * 3600e3 - 118 * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();   // gói trong ~4 tháng gần nhất cho màn hình Tiến độ thầu
 const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
 const pkSet = new Set(packs.filter(p => p[0] !== 0).map(p => p[11])), bm = new Map();
@@ -99,7 +101,7 @@ if (process.env.KQTT_LIVE) {
 /* xếp tải dần: gói có hàng MANI, chưa rõ thời hạn, giá trị ước tính lớn trước — 1 lượt / tối (19–21h VN) để không tranh giờ với các luồng tải ban ngày */
 { const need = new Map(); for (const r of rows) { if (!r[10]) { const b = bare(D.pkgs[r[9]]); if (b) { const o = need.get(b) || [0, 0]; o[0] += Math.max(0, r[12]); o[1] += r[6] || 0; need.set(b, o); } } }
   const hVN = new Date(Date.now() + 7 * 3600e3).getUTCHours(), nos = [...need.entries()].sort((x, y) => (y[1][0] > 0) - (x[1][0] > 0) || y[1][0] - x[1][0] || y[1][1] - x[1][1]).map(x => x[0]);   // gói có hàng MANI trước, rồi giá trị trúng lớn trước
-  console.log('Chưa rõ thời gian hợp đồng:', rows.filter(r => !r[10]).length, 'dòng ·', nos.length, 'gói có số TBMT (hàng MANI:', rows.filter(r => r[12] && !r[10]).length, 'dòng) · đã thay bằng số thật', durFix, 'dòng');
+  console.log('Chưa rõ thời gian hợp đồng:', rows.filter(r => !r[10]).length, 'dòng ·', nos.length, 'gói có số TBMT (hàng MANI:', rows.filter(r => r[12] && !r[10] && D.brands[r[3]] === 'MANI').length, 'dòng) · đã thay bằng số thật', durFix, 'dòng');
   void hVN;   // 12/12/2026: mỗi lượt đều xếp (bot chỉ ĐỌC trang gói, không tải file, ưu tiên thấp nhất) — tối đa KQTT_DURCAP gói cùng chờ
   if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, have: r.have, busy: r.busy, tried: r.tried, st: r.st, nodur: r.nodur, err: r.error }) : 'không gọi được'); }
   if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
