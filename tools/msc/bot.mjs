@@ -332,14 +332,14 @@ async function pagePdf(pg, ctx2, sec, type, re) {
     window.__wtPdf = null;
     const hook = () => { const M = window.pdfMake; if (!M || !M.createPdf || M.__wt) return;
       const o = M.createPdf; M.__wt = 1;
-      M.createPdf = function () { window.__wtCalls = (window.__wtCalls || 0) + 1; const d = o.apply(this, arguments); const keep = b => { if (b && !window.__wtPdf) window.__wtPdf = b; };
+      M.createPdf = function () { window.__wtCalls = (window.__wtCalls || 0) + 1; const d = o.apply(this, arguments); const keep = b => { if (b && !window.__wtPdf && /^JVBER/.test(String(b))) window.__wtPdf = b; };
         ['download', 'open', 'print'].forEach(k => { const f = d[k]; if (!f) return; d[k] = function () { try { const r = d.getBase64(keep); if (r && r.then) r.then(keep).catch(() => {}); } catch (e) {} return k === 'download' ? f.apply(d, arguments) : undefined; }; });
         return d; };
     };
     hook(); window.__wtHookT = setInterval(hook, 200);
     // mọi file dựng trên trình duyệt (pdfmake / FileSaver / blob) đều đi qua URL.createObjectURL ⇒ giữ lại bản PDF
     if (!window.__wtCou) { window.__wtCou = 1; const cou = URL.createObjectURL;
-      URL.createObjectURL = function (b) { try { if (b && b.size > 1000 && (/pdf/i.test(b.type || '') || !b.type)) { const r = new FileReader(); r.onload = () => { const s = String(r.result || ''); if (!window.__wtPdf) window.__wtPdf = s.slice(s.indexOf(',') + 1); }; r.readAsDataURL(b); } } catch (e) {} return cou.apply(this, arguments); }; }
+      URL.createObjectURL = function (b) { try { if (b && b.size > 1000 && (/pdf/i.test(b.type || '') || !b.type)) { const r = new FileReader(); r.onload = () => { const s = String(r.result || ''), x = s.slice(s.indexOf(',') + 1); if (!window.__wtPdf && /^JVBER/.test(x)) window.__wtPdf = x; else (window.__wtBlobs = window.__wtBlobs || []).push((b.type || '?') + ' ' + b.size); }; r.readAsDataURL(b); } } catch (e) {} return cou.apply(this, arguments); }; }
     window.__wtLog = []; const ce = console.error; console.error = function () { try { window.__wtLog.push([].map.call(arguments, String).join(' ').slice(0, 200)); } catch (e) {} return ce.apply(this, arguments); };
   }).catch(() => {});
   const nres = []; const onres = r => { if (/services\//.test(r.url())) nres.push(r.status() + ' ' + r.url().split('?')[0].split('/services/')[1]); }; pg.on('response', onres);
@@ -367,7 +367,7 @@ async function pagePdf(pg, ctx2, sec, type, re) {
   pg.off('response', onres);
   if (!buf) { const dbg = await pg.evaluate(() => ({ pm: !!window.pdfMake, calls: window.__wtCalls || 0, tag: (document.querySelector('[data-wtb]') || {}).outerHTML, log: (window.__wtLog || []).slice(0, 5) })).catch(() => ({})); say('    · dò "' + txt + '": pdfMake=' + dbg.pm + ' · createPdf ' + dbg.calls + ' lần · nút ' + String(dbg.tag || '').slice(0, 160) + ' · API ' + nres.slice(0, 8).join(' | ') + (dbg.log && dbg.log.length ? ' · lỗi trang: ' + dbg.log.join(' / ') : '')); }
   await closePopups(pg);
-  if (!buf || buf.length < 1500 || buf.slice(0, 4).toString() !== '%PDF') { say(`    · "${txt}": chưa lấy được file PDF${buf ? ' (' + buf.length + ' byte)' : ''}`); return false; }
+  if (!buf || buf.length < 1500 || buf.slice(0, 4).toString() !== '%PDF') { const bl = await pg.evaluate(() => (window.__wtBlobs || []).slice(0, 4).join(', ')).catch(() => ''); say(`    · "${txt}": chưa lấy được file PDF${buf ? ' (' + buf.length + ' byte, ' + how + ', đầu: ' + JSON.stringify(buf.slice(0, 40).toString('latin1')) + ')' : ''}${bl ? ' · blob khác: ' + bl : ''}`); return false; }
   const name = docName(ctx2.no, type, 'pdf', ctx2.used), f = path.join(OUT, ctx2.job.key.replace(/\W+/g, '_') + '_' + name);
   fs.writeFileSync(f, buf); ctx2.files.push({ name, file: f, sec, type });
   say(`    ⬇ ${name} ("${txt}", ${how}, ${buf.length} byte)`);
