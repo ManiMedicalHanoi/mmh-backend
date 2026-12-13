@@ -114,6 +114,12 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
  <p style="margin:6px 0 0;font-size:13.5px;color:var(--sub)">Cài xong, Sổ việc mở như một app riêng (có biểu tượng, không có thanh địa chỉ web).</p>
  <ol class="steps" id="isteps"></ol>
  <div class="acts"><button class="btn p" onclick="this.closest('dialog').close()">Đã hiểu</button></div></dialog>
+<dialog id="cdlg"><b>Làm tiếp việc này ở tài khoản Claude khác</b>
+ <p style="margin:6px 0 0;font-size:13.5px;color:var(--sub)">Dùng khi đoạn chat này đã hết lượt (hết token). Claude ở tài khoản khác sẽ đọc sổ, lấy code đang làm dở và làm tiếp đúng chỗ.</p>
+ <div id="ctxt" style="margin:10px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--paper);font-weight:600;user-select:all"></div>
+ <div id="cok" style="font-size:13px;color:var(--sub)"></div>
+ <ol class="steps"><li>Đăng nhập Claude bằng <b>tài khoản khác</b> (còn lượt dùng).</li><li>Mở <b>Claude Code</b>, tạo đoạn chat mới, chọn kho <b>mmh-backend</b>.</li><li>Dán câu trên vào ô chat rồi gửi. Không cần giải thích thêm.</li></ol>
+ <div class="acts"><button class="btn" id="cagain">Chép lại</button><a class="btn" href="https://claude.ai/code" target="_blank" rel="noopener">Mở Claude Code</a><button class="btn p" onclick="this.closest('dialog').close()">Đã hiểu</button></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
 const TH='https://script.google.com/macros/s/AKfycbwsX4cQEoH4LNlmcNfe8qWIM9K6EiDEXy7PjhP9bHY2citL6xHn5L1unsAlQJHyL9EP/exec';
@@ -211,7 +217,7 @@ function det(x,title){let h='<div class="det" onclick="event.stopPropagation()">
  h+=`<h4>Thông tin</h4><div style="color:var(--sub)">${esc((UI[x.ui]||[x.ui])[0])} · tài khoản ${esc(x.acct||'?')} · bắt đầu ${esc(ago(x.started))} · cập nhật ${esc(ago(x.updated))}${x.turns?' · '+x.turns+' lượt':''}${x._next?' · đã làm tiếp ở phiên khác ('+esc(x._next.acct)+')':''}</div>`;
  h+='<div class="acts">';
  if(x.url)h+=`<a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">Mở đoạn chat</a>`;
- h+=`<button class="btn" data-a="cp">Chép câu "tiếp tục"</button>`;
+ h+=`<button class="btn" data-a="cp">Làm tiếp ở tài khoản khác</button>`;
  h+=x._st==='done'?`<button class="btn" data-a="undone">Chưa xong</button>`:`<button class="btn" data-a="done">✓ Đánh dấu xong</button>`;
  h+=x._h?`<button class="btn" data-a="unhide">Hiện lại</button>`:`<button class="btn" data-a="hide">Ẩn</button>`;
  if(x.man)h+=`<button class="btn" data-a="del">Xoá</button>`;
@@ -242,10 +248,11 @@ function draw(){
  if(!h)h=`<div class="empty">${q?'Không tìm thấy việc nào khớp “'+esc(F.q)+'”.':'Hôm nay chưa có việc nào. Mở Claude Code ở kho mmh-backend, sổ tự ghi.'}</div>`;
  if(!q)h+=`<button class="more" id="hist">${F.all?'Chỉ xem hôm nay + hôm qua':'Xem toàn bộ lịch sử'}</button>`;
  $('#list').innerHTML=h;if($('#hist'))$('#hist').onclick=()=>{F.all=!F.all;draw()}}
+function contDlg(t){$('#ctxt').textContent=t;const cp=()=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#cok').textContent='✓ Đã chép câu này, chỉ cần dán.',()=>$('#cok').textContent='Chưa tự chép được: bấm giữ vào câu trên để chép.');cp();$('#cagain').onclick=cp;$('#cdlg').showModal()}
 function markSeen(k){const x=all().find(z=>z.key===k);if(x){SEEN[k]=Date.parse(x.updated)+1;ls('wl_seen',SEEN)}}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-a]'),it=e.target.closest('.it');if(!it)return;const k=it.dataset.k;
  if(b){const a=b.dataset.a,x=all().find(z=>z.key===k);
-  if(a==='cp'){const t='tiếp tục việc '+(x.title||x.name||x.first||k);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Đã chép: '+t),()=>prompt('Chép câu này:',t));return}
+  if(a==='cp'){contDlg('tiếp tục việc '+(x.title||x.name||x.first||k));return}
   if(a==='del'&&!confirm('Xoá việc này khỏi sổ?'))return;
   b.disabled=true;hubPost('wlSave',{tk:tk(),op:a,id:k}).then(d=>{if(d&&d.ok){U=d.user;toast('Đã lưu.');draw()}else toast((d&&d.error)||'Chưa lưu được.')},()=>toast('Không kết nối được máy chủ.'));return}
  if(e.target.closest('.det,a'))return;F.open=F.open===k?'':k;markSeen(k);draw()});
