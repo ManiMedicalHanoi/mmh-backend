@@ -51,5 +51,6 @@ jobs:
           INPUT_BACKEND: ${{ inputs.backend || 'new' }}
       - name: Tình trạng
         if: always() && (env.HAS_KEY == 'true' || github.event_name != 'push')
+        continue-on-error: true   # 13/12/2026 (Giám sát hệ thống): bước chỉ để xem; hạn mức 429 'Management requests' của Google làm cả lượt báo lỗi + gửi email lỗi
         env: { CLASPRC_JSON: '${{ secrets.CLASPRC_JSON }}' }
         run: node tools/gas.mjs status

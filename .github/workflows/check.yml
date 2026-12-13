@@ -37,6 +37,9 @@ jobs:
         with: { node-version: 20 }
       - env: { CLASPRC_JSON: '${{ secrets.CLASPRC_JSON }}' }
         timeout-minutes: 6          # 30/11/2026: bước status có lúc treo > 15 phút ⇒ bước ping (!cancelled) vẫn chạy
+        # 13/12/2026 (Giám sát hệ thống): khi gọi kèm ping / diff, bước status chỉ để tham khảo — hạn mức 429 'Management requests' của Google
+        # (nhiều phiên Claude gọi cùng lúc) từng làm 46 lượt "Kiểm tra" báo lỗi + gửi email lỗi trong 5 ngày dù lệnh ping vẫn chạy đúng.
+        continue-on-error: ${{ inputs.ping != '' || inputs.diff != '' }}
         run: node tools/gas.mjs status
       - if: ${{ !cancelled() && inputs.diff != '' }}
         env:
