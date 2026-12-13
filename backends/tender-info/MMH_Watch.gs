@@ -59,7 +59,7 @@ function wtDo_(a, p) {
     let q = null; const c = CacheService.getScriptCache();
     try { q = JSON.parse(c.get('wt_q') || 'null'); } catch (e) {}
     if (!q) { q = { wait: 0, work: 0, agWait: 0 }; try { wtHits_(wtBook_()).forEach(function (h) { if (h.status === WT.ST.WAIT) { if ((h.info || {}).ag) q.agWait++; else q.wait++; } else if (h.status === WT.ST.WORK) q.work++; }); c.put('wt_q', JSON.stringify(q), 60); } catch (e) { q.err = String(e.message || e); } }
-    return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '' };
+    return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', scanOk: P.getProperty('WT_SCAN_OK') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '' };
   }
   // 05/12/2026 — MMH_WatchTau.gs: Training Hub (khoá = 8 ký tự cuối Script ID tender-info) hỏi tiến độ thật của các số TBMT đang theo dõi (Theo dõi thầu / cơ hội thầu)
   if (a === 'botTau' && !wtBotOk_(p.key) && wtauKeyOk_(p.key)) return wtauStat_(p);
@@ -84,7 +84,7 @@ function wtDo_(a, p) {
       if (a === 'botTargets') return wttSave_(p);
       return a === 'botGrabInv' ? wtbGrabInv_(p) : a === 'botGoodsScan' ? wtbGoodsScan_(p) : wtbGoodsWrite_(p);
     }
-    if (a === 'botPeek') { wtBotSeen_(p.bot); return { ok: true, n: wtBotTakeable_(wtHits_(wtBook_()), !p._ext).length }; }
+    if (a === 'botPeek') { wtBotSeen_(p.bot); return { ok: true, n: wtBotLane_(wtBotTakeable_(wtHits_(wtBook_()), !p._ext), p.lane).length }; }
     if (a === 'botNext') return wtBotNext_(p);
     if (a === 'botFile') return wtBotFile_(p);
     if (a === 'botDone') return wtBotDone_(p);
@@ -107,6 +107,7 @@ function wtDo_(a, p) {
     if (a === 'botSuspect') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtqAction_(p); }   // MMH_WatchSuspect.gs
     if (a === 'botMarket') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtmkAction_(p); }   // MMH_WatchMarket.gs (02/12/2026) — kho thị trường thầu theo chuyên khoa
     if (a === 'botPicDay') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtdyAction_(p); }   // MMH_WatchDay.gs — email sáng v2
+  if (a === 'botHealth') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wthAction_(p); }   // MMH_WatchHealth.gs (13/12/2026) — sức khoẻ luồng thầu
   if (a === 'botCover') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtcAction_(p); }   // MMH_WatchCover.gs (03/12/2026) — độ phủ dữ liệu thầu (chỉ đọc)
     if (a === 'botSum') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtsAction_(p); }   // MMH_WatchSum.gs (05/12/2026) — doanh số 4 tầng + gói theo giai đoạn cho email
     if (a === 'botTau') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtauAction_(p); }   // MMH_WatchTau.gs (05/12/2026) — tiến độ thật theo số TBMT · op=nf gói không tìm thấy
@@ -133,6 +134,7 @@ function wtDo_(a, p) {
   if (a === 'wBotKey') return wtBotKey_(me, p);
   if (a === 'wQuick') return wtQuick_(me, p);
   if (a === 'wPkg') return wtrPkg_(p, me);   // MMH_WatchRoute.gs: phân tích 1 gói theo số TBMT (thiếu phần nào ⇒ tự đặt tải)
+  if (a === 'wHealth') return wthGet_();   // MMH_WatchHealth.gs: sức khoẻ luồng thầu (phiên email công ty)
   if (a === 'wCover') return wtcAction_(p, me);   // MMH_WatchCover.gs: độ phủ dữ liệu thầu
   if (a === 'wSum') return wtsAction_(p);     // MMH_WatchSum.gs: doanh số 4 tầng + thị trường còn lại + gói theo giai đoạn (Tender Map)
   if (a === 'wMeet') return wtmtAction_(p);   // MMH_WatchMeet.gs: số liệu thầu theo kỳ họp (Họp nhóm CRM)
@@ -543,64 +545,74 @@ function wtScan_(opt) {
   opt = opt || {};
   const ss = wtBook_(), all = wtWatches_(ss).filter(function (w) { return w.active && w.types.length && !/^tinh:/.test(w.invKey) && (!opt.only || w.id === opt.only); });   // 'tinh:' = theo dõi cả tỉnh (MMH_WatchArea.gs), không quét theo chủ đầu tư
   const P = PropertiesService.getScriptProperties();
-  if (!all.length) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · 0 mục theo dõi'); return { watches: 0, added: 0 }; }
+  if (!all.length) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · 0 mục theo dõi'); P.setProperty('WT_SCAN_OK', wtNow_()); return { watches: 0, added: 0 }; }
   const data = opt.data || wtLoad_(ss), today = new Date();
   const ago = function (d, n) { if (!d) return false; const t = new Date(d + 'T00:00:00+07:00'); return (today - t) / 864e5 <= n; };
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(60000)) return { busy: true };
+  /* 13/12/2026: TÍNH NGOÀI KHOÁ, chỉ giữ khoá lúc ghi. Trước đây cả lượt nằm trong tryLock(60 s) ⇒ bot tải hồ sơ giữ khoá gần như liên tục (24/7)
+     ⇒ lượt quét trả {busy} im lặng nhiều giờ liền (13/12: không quét từ 15:04), gói mới của chủ đầu tư đang theo dõi không vào hàng tải. */
   const res = { watches: all.length, added: 0, linked: 0, notify: 0 };
-  try {
-    const shH = wtSheet_(ss, WT.SH_H, WT.HH), shW = wtSheet_(ss, WT.SH_W, WT.HW), H = wtHits_(ss), byKey = {};
-    H.forEach(function (h) { byKey[h.key] = h; });
-    const add = [], news = {}, now = wtNow_(), touched = {};
-    all.forEach(function (w) {
-      const base = !w.scanned, kws = w.keywords.map(wtNorm_).filter(String);
-      const firstDay = base ? '' : Utilities.formatDate(new Date(new Date(w.scanned.replace(' ', 'T') + '+07:00').getTime() - 3 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
-      w.types.forEach(function (type) {
-        const group = {};
-        data[type].forEach(function (r) {
-          if (r.invKey !== w.invKey) return;
-          if (kws.length) { const nm = wtNorm_(r.name + ' ' + r.proj); if (!kws.some(function (k) { return nm.indexOf(k) >= 0; })) return; }
-          const key = type + ':' + (r.no || ('r' + r.row));
-          if (!group[key]) group[key] = { key: key, r: r, names: [] };
-          if (group[key].names.indexOf(r.name) < 0) group[key].names.push(r.name);
-        });
-        Object.keys(group).forEach(function (key) {
-          const g = group[key], r = g.r;
-          const ex = byKey[key];
-          if (ex) {
-            // 13/12/2026: gói vừa thêm trong CHÍNH lượt này (nhiều người cùng theo dõi 1 chủ đầu tư) chưa có số dòng ⇒ chỉ thêm người, ghi cùng dòng mới.
-            // Trước đây touched[undefined] ⇒ getRange(NaN) "Hàng bắt đầu của dải ô quá nhỏ" ⇒ cả lượt quét (và tự đặt tải, email sáng phía sau) dừng.
-            if (ex.watchers.indexOf(w.mail) < 0) { ex.watchers.push(w.mail); if (ex.row > 1) touched[ex.row] = ex.watchers.join(', '); res.linked++; }
-            return;
-          }
-          if (base && !ago(r.upd || r.date, WT.BASE_DAYS)) return;
-          // lượt sau: gói cũ (cập nhật trước lần quét đầu − 3 ngày) mà chưa có trong danh sách = đã bị bỏ ở lượt đầu ⇒ không coi là mới
-          if (!base && (r.upd || r.date) && (r.upd || r.date) < firstDay) return;
-          let dl = w.dl && !!r.no && (!base || ago(r.upd || r.date, WT.DL_BASE_DAYS));
-          const name = g.names.length > 1 ? g.names[0] + ' (+' + (g.names.length - 1) + ' gói)' : g.names[0];
-          const info = { proj: r.proj, price: r.price, win: r.win, winner: r.winner, form: r.form, open: r.open, prov: r.prov, n: g.names.length };
-          // v1.10 — email Kết quả chỉ gửi khi danh sách hàng hóa có từ khoá nghi ngờ (MMH_WatchSuspect.gs) ⇒ người bật email mà không bật tự tải: vẫn tải 2 file Excel
-          if (!dl && type === 'kqdt' && w.email && !base && !!r.no) { dl = true; info.want = ['hh', 'nt']; }
-          if (g.names.length > 1) info.names = g.names.slice(0, 30);
-          const h = { key: key, type: type, no: r.no, investor: w.investor, invKey: r.invKey, name: name, info: info, date: r.date, found: now,
-            watchers: [w.mail], status: dl ? WT.ST.WAIT : WT.ST.OFF, src: type + '!' + r.row };
-          byKey[key] = h; add.push(h);
-          if (!base) { (news[w.mail] = news[w.mail] || { w: w, list: [] }).list.push(h); }
-        });
+  const H = wtHits_(ss), byKey = {};
+  H.forEach(function (h) { byKey[h.key] = h; });
+  const add = [], news = {}, now = wtNow_(), touched = {}, scannedRows = [];
+  all.forEach(function (w) {
+    const base = !w.scanned, kws = w.keywords.map(wtNorm_).filter(String);
+    const firstDay = base ? '' : Utilities.formatDate(new Date(new Date(w.scanned.replace(' ', 'T') + '+07:00').getTime() - 3 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+    w.types.forEach(function (type) {
+      const group = {};
+      data[type].forEach(function (r) {
+        if (r.invKey !== w.invKey) return;
+        if (kws.length) { const nm = wtNorm_(r.name + ' ' + r.proj); if (!kws.some(function (k) { return nm.indexOf(k) >= 0; })) return; }
+        const key = type + ':' + (r.no || ('r' + r.row));
+        if (!group[key]) group[key] = { key: key, r: r, names: [] };
+        if (group[key].names.indexOf(r.name) < 0) group[key].names.push(r.name);
       });
-      if (base) shW.getRange(w.row, 13).setValue(now);
+      Object.keys(group).forEach(function (key) {
+        const g = group[key], r = g.r;
+        const ex = byKey[key];
+        if (ex) {
+          // 13/12/2026: gói vừa thêm trong CHÍNH lượt này (nhiều người cùng theo dõi 1 chủ đầu tư) chưa có số dòng ⇒ chỉ thêm người, ghi cùng dòng mới.
+          // Trước đây touched[undefined] ⇒ getRange(NaN) "Hàng bắt đầu của dải ô quá nhỏ" ⇒ cả lượt quét (và tự đặt tải, email sáng phía sau) dừng.
+          if (ex.watchers.indexOf(w.mail) < 0) { ex.watchers.push(w.mail); if (ex.row > 1) touched[ex.row] = { key: ex.key, v: ex.watchers.join(', ') }; res.linked++; }
+          return;
+        }
+        if (base && !ago(r.upd || r.date, WT.BASE_DAYS)) return;
+        // lượt sau: gói cũ (cập nhật trước lần quét đầu − 3 ngày) mà chưa có trong danh sách = đã bị bỏ ở lượt đầu ⇒ không coi là mới
+        if (!base && (r.upd || r.date) && (r.upd || r.date) < firstDay) return;
+        let dl = w.dl && !!r.no && (!base || ago(r.upd || r.date, WT.DL_BASE_DAYS));
+        const name = g.names.length > 1 ? g.names[0] + ' (+' + (g.names.length - 1) + ' gói)' : g.names[0];
+        const info = { proj: r.proj, price: r.price, win: r.win, winner: r.winner, form: r.form, open: r.open, prov: r.prov, n: g.names.length };
+        // v1.10 — email Kết quả chỉ gửi khi danh sách hàng hóa có từ khoá nghi ngờ (MMH_WatchSuspect.gs) ⇒ người bật email mà không bật tự tải: vẫn tải 2 file Excel
+        if (!dl && type === 'kqdt' && w.email && !base && !!r.no) { dl = true; info.want = ['hh', 'nt']; }
+        if (g.names.length > 1) info.names = g.names.slice(0, 30);
+        const h = { key: key, type: type, no: r.no, investor: w.investor, invKey: r.invKey, name: name, info: info, date: r.date, found: now,
+          watchers: [w.mail], status: dl ? WT.ST.WAIT : WT.ST.OFF, src: type + '!' + r.row };
+        byKey[key] = h; add.push(h);
+        if (!base) { (news[w.mail] = news[w.mail] || { w: w, list: [] }).list.push(h); }
+      });
     });
-    Object.keys(touched).forEach(function (row) { shH.getRange(+row, 10).setValue(touched[row]); });
-    if (add.length) {
-      shH.getRange(shH.getLastRow() + 1, 1, add.length, WT.HH.length).setValues(add.map(function (h) {
+    if (base) scannedRows.push(w.row);
+  });
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(150000)) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · bận (khoá ghi), lượt sau quét lại'); return { busy: true }; }
+  try {
+    const shH = wtSheet_(ss, WT.SH_H, WT.HH), shW = wtSheet_(ss, WT.SH_W, WT.HW);
+    // đọc lại cột khoá (bot / lượt khác có thể vừa thêm hoặc đổi dòng trong lúc tính) ⇒ bỏ gói đã có, chỉ ghi người theo dõi đúng dòng
+    const last = shH.getLastRow(), keys = last > 1 ? shH.getRange(2, 1, last - 1, 1).getValues().map(function (r) { return wtS_(r[0]); }) : [], has = {};
+    keys.forEach(function (k) { has[k] = 1; });
+    Object.keys(touched).forEach(function (row) { const t = touched[row]; if (keys[+row - 2] === t.key) shH.getRange(+row, 10).setValue(t.v); });
+    const fresh = add.filter(function (h) { return !has[h.key]; });
+    if (fresh.length) {
+      shH.getRange(shH.getLastRow() + 1, 1, fresh.length, WT.HH.length).setValues(fresh.map(function (h) {
         return [h.key, h.type, h.no, h.investor, h.invKey, h.name, JSON.stringify(h.info), h.date, h.found, h.watchers.join(', '), h.status, '[]', 0, '', '', '', h.src];
       }));
     }
-    res.added = add.length;
-    res.notify = wtNotifyNew_(news);
+    scannedRows.forEach(function (row) { shW.getRange(row, 13).setValue(now); });
+    res.added = fresh.length;
+    Object.keys(news).forEach(function (m) { news[m].list = news[m].list.filter(function (h) { return !has[h.key]; }); if (!news[m].list.length) delete news[m]; });
   } finally { lock.releaseLock(); }
+  res.notify = wtNotifyNew_(news);
   P.setProperty('WT_LAST_SCAN', wtNow_() + ' · ' + res.watches + ' mục · ' + res.added + ' gói mới');
+  P.setProperty('WT_SCAN_OK', wtNow_());
   return res;
 }
 
@@ -724,6 +736,12 @@ function wtBotTakeable_(H, cloud) {
   H.forEach(function (h) { if (h.status === WT.ST.WORK && E.indexOf(h) < 0) taken[wtBare_(h.no)] = 1; });
   return E.filter(function (h) { return !taken[wtBare_(h.no)]; });
 }
+/* 13/12/2026 — LÀN "info" (botPeek / botNext {lane:'info'}): chỉ dòng chỉ cần ĐỌC TRANG gói (info.want = ['info'] — luồng đọc thời hạn hợp đồng
+   MMH_WatchDur.gs, ưu tiên thấp nhất) ⇒ tender-dl chạy thêm 1 bot riêng cho làn này, không phải đợi hàng chờ tải hồ sơ hết (13/12: 588 dòng chờ). */
+function wtBotLane_(E, lane) {
+  if (wtS_(lane) !== 'info') return E;
+  return E.filter(function (h) { const w = (h.info || {}).want || []; return w.length === 1 && w[0] === 'info'; });
+}
 /** Lấy tối đa n việc: Chờ tải · Lỗi (chưa quá số lần, thử lại sau ≥ 1 giờ) · Đang tải quá hạn giữ chỗ */
 function wtBotNext_(p) {
   wtBotSeen_(p.bot);
@@ -731,7 +749,7 @@ function wtBotNext_(p) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(45000)) return { ok: true, jobs: [], busy: true };   // 29/11/2026: bận ≠ hết việc (bot chờ rồi hỏi lại, không dừng)
   try {
-    const sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHits_(ss), jobs = [], E = wtBotEligible_(H, !p._ext), taken = {};
+    const sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHits_(ss), jobs = [], E = wtBotLane_(wtBotEligible_(H, !p._ext), p.lane), taken = {};
     // cùng 1 số gói có thể có 2 dòng (TBMT + Kết quả) ⇒ chỉ 1 lượt tải; số đang có dòng "Đang tải" (chưa hết hạn) ⇒ bỏ qua
     H.forEach(function (h) { if (h.status === WT.ST.WORK && E.indexOf(h) < 0) taken[wtBare_(h.no)] = 1; });
     // 19/11/2026 (người dùng: "ưu tiên cho bot tải các gói ở các bv mắt trước"): chủ đầu tư có chữ "mắt" (có dấu) hoặc gói tải hàng loạt đi trước, rồi ngày mới trước

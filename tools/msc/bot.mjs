@@ -500,7 +500,7 @@ async function worker() {
   });
   let busy = 0;
   for (;;) {
-    const q = await api('botNext', { n: 1 });
+    const q = await api('botNext', { n: 1, lane: process.env.WT_LANE || '' });   // 13/12/2026: WT_LANE=info ⇒ chỉ gói cần đọc trang (thời hạn hợp đồng)
     // 29/11/2026: máy chủ bận (khoá ghi đang giữ) ≠ hết việc ⇒ chờ rồi hỏi lại (tối đa 6 lần liền)
     if (q.ok && q.busy && busy < 6) { busy++; say('  · máy chủ bận — chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); continue; }
     busy = 0;

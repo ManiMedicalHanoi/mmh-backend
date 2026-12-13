@@ -49,6 +49,11 @@ jobs:
         if: ${{ inputs.mode != 'dry' && inputs.mode != 'test' && inputs.mode != 'preview' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh workflow run tender-doctext.yml --ref main -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && echo "Đã gọi đọc chữ hồ sơ" || true
+      # 13/12/2026: kiểm tra sức khoẻ luồng thầu (tender-health.yml tự bỏ qua nếu lượt trước cách < 40 phút) — lịch cron GitHub hay trễ
+      - name: Gọi kiểm tra sức khoẻ
+        if: ${{ inputs.mode != 'dry' && inputs.mode != 'test' && inputs.mode != 'preview' }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run tender-health.yml --ref main -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && echo "Đã gọi kiểm tra sức khoẻ" || true
       - name: Công cụ đọc / cắt tài liệu, dựng PDF
         if: ${{ steps.plan.outputs.need == '1' && env.NPP_TARGET != 'plan' }}
         run: |
