@@ -31,7 +31,7 @@ setTimeout(() => { say('⏱ quá ' + (MIN + 12) + ' phút — dừng'); process.
 
 async function api(action, body) {
   if (DRY) {
-    if (action === 'botNext') { const no = DRY.shift(); return { ok: true, jobs: no ? [{ key: 'dry:' + no, type: /^PL/i.test(no) ? 'khmt' : 'kqdt', no, investor: '', name: no }] : [] }; }
+    if (action === 'botNext') { const no = DRY.shift(); return { ok: true, jobs: no ? [{ key: 'dry:' + no, type: /^PL/i.test(no) ? 'khmt' : 'kqdt', no, investor: '', name: no, info: process.env.WT_DRY_WANT ? { want: process.env.WT_DRY_WANT.split(',') } : undefined }] : [] }; }
     if (action === 'botFile') { say(`    [thử] botFile sec=${body.sec} · ${body.name} · ${Math.round(body.b64.length * 0.75 / 1024)} KB`); return { ok: true, name: body.name, url: 'dry://' + body.name }; }
     if (action === 'botDone') { say('    [thử] botDone ' + body.status + ' · ' + body.note); say('    [thử] info ' + String(body.info).slice(0, 3000)); say('    [thử] docs ' + String(body.docs || '').slice(0, 2000)); return { ok: true, sum: 0 }; }
     return { ok: true };
@@ -435,6 +435,17 @@ async function doJob(pg, job, cap) {
     const put = (k, v) => { if (v && !info.fields[k]) info.fields[k] = v; };
     put('Ngày đăng tải', pk.posted); put('Thời điểm đóng thầu', pk.close);
     if (!info.planNo) info.planNo = info.fields['Mã KHLCNT'] || '';
+    // 13/12/2026 làn "thời hạn hợp đồng" (want = ['info']): chỉ đọc ô thời gian thực hiện — không tải PDF / Excel, không mở tab khác
+    // (trước ~90 giây / gói). Ưu tiên trang Kết quả ("… hợp đồng"); không có thì dùng ô "… gói thầu" của TBMT đã đọc.
+    if (((c.job.info || {}).want || []).join() === 'info') {
+      if (await clickTab(pg, 'Kết quả lựa chọn nhà thầu')) {
+        await waitText(pg, 'Thời gian thực hiện|Nhà thầu trúng|Quyết định phê duyệt', 15000); await pg.waitForTimeout(600);
+        info.kqFields = await readFields(pg); delete info.kqFields._pkgs;
+      }
+      const d = await api('botDone', { hit: job.key, status: 'nofile', note: 'chỉ đọc thời hạn hợp đồng', info: JSON.stringify(info), docs: '[]' });
+      say(`  ✓ ${job.no}: thời hạn · ${(info.kqFields || {})['Thời gian thực hiện hợp đồng'] || info.fields['Thời gian thực hiện gói thầu'] || '(chưa thấy)'} · ${Math.round((Date.now() - t0) / 1000)} giây${d.ok === false ? ' · lỗi ' + (d.error || '') : ''}`);
+      return;
+    }
     await dbgBtns(pg, 'TBMT');
     if (!(await pagePdf(pg, c, 'tbmt', 'Thông báo mời thầu', /^Tải\s*(TBMT|thông báo)/i)) && PRINT) await printPage(pg, c, 'tbmt', 'Thông báo mời thầu');
     await attachments(pg, c, 'tbmt', '');
