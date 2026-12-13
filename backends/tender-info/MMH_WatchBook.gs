@@ -1,4 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════
+   v1.3 (13/12/2026, người dùng báo "I-Care trúng ở Bệnh viện 19-8"): tab ② đọc file "Danh sách nhà thầu" theo TỪNG CỘT (5 lần đọc) trong lúc lượt gộp
+   (MMH_WatchMerge.gs) đang xoá / ghi lại dòng của 1 gói ⇒ tên nhà thầu của dòng này ghép với số TBMT / phần của dòng khác ⇒ thông báo sai. Nay: đọc lại số dòng trước / sau,
+   mỗi dòng NPP kiểm lại số TBMT + tên NPP trên CHÍNH dòng đó ⇒ lệch ⇒ bỏ cả lượt (không ghi tab, không báo, lượt sau làm lại). Thông báo ② ghi thêm tên phần.
+   op=notefix: thu hồi dòng thông báo ② không còn trong tab (dữ liệu ghép nhầm).
    MMH_WatchBook.gs v1.1 (29/11/2026, người dùng yêu cầu; v1.1 đổi tên "Sổ thầu" ⇒ "Thông tin thầu") — THÔNG TIN THẦU MANI: 1 file Google Sheet tổng hợp MỌI gói thầu có sản phẩm MANI / MMG
    (Nha khoa · Nhãn khoa · Ngoại khoa), giống file thầu của Hùng Vĩ / iCare nhưng hệ thống TỰ điền, từ 01/09/2026 (Script Property WTBK_FROM).
 
@@ -19,7 +23,7 @@
    Chạy: trigger wtbkTick 30 phút (wtEnsureTrig_), chỉ dựng lại khi nguồn đổi. Lệnh: botBook {key, op: status|run|dry|base} · wBook (app, phiên email).
    ════════════════════════════════════════════════════════════════════ */
 const WTBK = {
-  VER: '1.2', PROP: 'WTBK_ID', FROM: '2026-09-01', FMT: '2',   // v1.2 (29/11/2026): cột Doanh số MMH ước tính (MMH_WatchPrice.gs)
+  VER: '1.3', PROP: 'WTBK_ID', FROM: '2026-09-01', FMT: '2',   // v1.2 (29/11/2026): cột Doanh số MMH ước tính (MMH_WatchPrice.gs)
   NAME: 'Thông tin thầu MANI — gói thầu có sản phẩm MANI (tổng hợp tự động)',
   TABS: { win: 'Trúng thầu MANI', npp: 'NPP của MMH dự thầu', oth: 'Hãng khác trúng (cùng nhóm SP)', open: 'Đang mời thầu · có hàng MANI', info: 'Cách đọc sổ' },
   MAX: { win: 20000, npp: 20000, oth: 30000, open: 5000 },
@@ -200,6 +204,7 @@ function wtbkBuild_(opt) {
       why: col(['Lý do không đáp ứng']), dur: col(['Thời gian thực hiện hợp đồng']), dur2: col(['Thời gian thực hiện gói thầu']) };
     const colv = function (j) { return j >= 0 ? N.sh.getRange(2, j + 1, N.last - 1, 1).getValues() : null; };
     const KC = colv(J.key >= 0 ? J.key : J.no), NM = colv(J.name), KQ = colv(J.kq), WN = colv(J.win), LT = colv(J.lot);
+    if (N.sh.getLastRow() !== N.last) throw new Error('MISALIGN: file Danh sách nhà thầu đổi số dòng trong lúc đọc (đang gộp) — lượt sau làm lại');
     const isWin = function (i) { const k = wtS_(KQ ? KQ[i][0] : '').toLowerCase(); return (/trúng/.test(k) && !/không|trượt|loại|huỷ|hủy/.test(k)) || (WN && +WN[i][0] > 0); };
     const lotWin = {}, mine = [];
     KC.forEach(function (r, i) {
@@ -219,8 +224,12 @@ function wtbkBuild_(opt) {
       if (s0 >= 0) blocks.push([s0, e0]);
       blocks.forEach(function (bk) { N.sh.getRange(2 + bk[0], 1, bk[1] - bk[0] + 1, N.lc).getValues().forEach(function (r, j) { rowsOf[bk[0] + j] = r; }); });
       const gv = function (r, j) { return j >= 0 ? r[j] : ''; };
+      if (N.sh.getLastRow() !== N.last) throw new Error('MISALIGN: file Danh sách nhà thầu đổi số dòng trong lúc đọc (đang gộp) — lượt sau làm lại');
       mine.forEach(function (m) {
         const r = rowsOf[m.i]; if (!r) return;
+        // v1.3: dòng đọc lại phải đúng gói + đúng NPP (đọc từng cột lúc file đang gộp ⇒ có thể lệch dòng)
+        if (wtmBare_(gv(r, J.key >= 0 ? J.key : J.no)) !== m.b || wtbkNpp_(gv(r, J.name)) !== m.npp || wtS_(gv(r, J.lot)).toUpperCase() !== m.lk.slice(m.b.length + 1))
+          throw new Error('MISALIGN: dòng ' + (m.i + 2) + ' của file Danh sách nhà thầu không còn khớp — lượt sau làm lại');
         const g = Pk[m.b] || {}, kqTxt = wtS_(gv(r, J.kq)), wn = isWin(m.i), res = wn ? 'Win' : kqTxt ? 'Fail' : 'Pending';
         const sg = (lotSG[m.lk] || (lotGrp[m.b + '|*'] || [''])[0]).split('|'), spec = sg[0] || '', grp = sg[1] || '';
         const prov = wtS_(gv(r, J.prov)) || g.prov, inv = wtS_(gv(r, J.inv)) || g.inv, pkg = wtS_(gv(r, J.pkg)) || g.name;
@@ -349,7 +358,7 @@ function wtbkNotify_(events, url) {
   events.forEach(function (e) {
     const x = e.x, v = x.v;
     const line = e.k === 'win' ? 'Trúng thầu MANI · ' + x.inv + ' · ' + String(v[9] || '').slice(0, 60) + (v[15] ? ' × ' + v[15] : '') + (v[18] ? ' — ' + String(v[18]).slice(0, 40) : '')
-      : e.k === 'npp' ? x.npp + ' ' + (x.res === 'Win' ? 'TRÚNG' : x.res === 'Fail' ? 'không trúng' : 'dự thầu') + ' · ' + x.inv + ' · ' + x.no + (v[0] ? ' phần ' + v[0] : '')
+      : e.k === 'npp' ? x.npp + ' ' + (x.res === 'Win' ? 'TRÚNG' : x.res === 'Fail' ? 'không trúng' : 'dự thầu') + ' · ' + x.inv + ' · ' + x.no + (v[0] ? ' phần ' + v[0] : '') + (v[1] ? ' · ' + String(v[1]).replace(/\s+/g, ' ').slice(0, 60) : '')
       : 'Mời thầu có ' + (x.grp || 'hàng MANI') + ' · ' + x.inv + ' · đóng thầu ' + (v[3] || '?');
     add(x.pic, { k: e.k, t: line });
     let ik = ''; try { ik = wtNorm_(_normalizeInvestor(x.inv)); } catch (er) { ik = wtNorm_(x.inv); }
@@ -408,6 +417,7 @@ function wtbkBackfill_(p) {
 function wtbkAction_(p) {
   const P = PropertiesService.getScriptProperties(), op = wtS_(p.op) || 'status';
   if (op === 'backfill') return wtbkBackfill_(p);
+  if (op === 'notefix') return wtbkNoteFix_(p);
   if (op === 'price') return wtpAction_(p);   // MMH_WatchPrice.gs: bảng giá TB đang dùng + thử quy đổi
   if (op === 'dry') return Object.assign({ ok: true }, wtbkBuild_({ dry: true }));
   if (op === 'run' || op === 'base') { P.deleteProperty('WTBK_SIG'); return Object.assign({ ok: true }, wtbkBuild_({ base: op === 'base' })); }
@@ -418,4 +428,40 @@ function wtbkAction_(p) {
 function wtbkApp_() {
   const P = PropertiesService.getScriptProperties();
   return { ok: true, v: WTBK.VER, from: wtbkFrom_(), last: wtJson_(P.getProperty('WTBK_LAST'), null), url: wtJson_(P.getProperty('WTBK_URL'), null) };
+}
+
+/** v1.3 — op=notefix [run=1]: thông báo "Thông tin thầu MANI" (RH_Notify, kind book) có dòng NPP dự thầu KHÔNG còn trong tab ② (ghép nhầm dòng lúc file
+    Danh sách nhà thầu đang gộp) ⇒ bỏ dòng đó, viết lại tiêu đề; không còn dòng nào ⇒ xoá Id + người nhận (app / email / đẩy bỏ qua). Không run=1 = chỉ liệt kê.
+    Bản gốc chép vào sheet ẩn _RH_Notify_book_fixed của Training Master. */
+function wtbkNoteFix_(p) {
+  const run = wtTrue_(p.run), days = +p.days || 30, cut = Date.now() - days * 864e5;
+  const sh2 = wtbkTab_(wtbkBook_(), 'npp'), head = WTBK.HEAD.npp, iKey = head.length - 1, keys = {};
+  if (sh2.getLastRow() > 1) sh2.getRange(2, iKey + 1, sh2.getLastRow() - 1, 1).getValues().forEach(function (r) { if (r[0]) keys[wtS_(r[0])] = 1; });
+  const book = SpreadsheetApp.openById(WT.MASTER_ID), sh = book.getSheetByName('RH_Notify'), last = sh ? sh.getLastRow() : 0;
+  if (last < 2) return { ok: true, n: 0 };
+  const from = Math.max(2, last - 3000), V = sh.getRange(from, 1, last - from + 1, WT_NOTIFY_HDR.length).getValues();
+  const RE = /^• (Hùng Vĩ|I-Care|Meci|S\.P\.I|Nam Dũng|Việt Thái) (TRÚNG|không trúng|dự thầu) · .* · (IB\d{8,12})(?: phần (PP\d+))?/;
+  const out = [], backup = [];
+  V.forEach(function (r, i) {
+    if (wtS_(r[3]) !== 'Thông tin thầu MANI' || wtS_(r[4]) !== 'book' || !wtS_(r[0])) return;
+    const at = r[1] instanceof Date ? r[1].getTime() : Date.parse(r[1]); if (at && at < cut) return;
+    const lines = wtS_(r[6]).split('\n'), bad = [];
+    const keep = lines.filter(function (l) { const m = RE.exec(l); if (!m) return true; const k = m[3] + '|' + (m[4] || '').toUpperCase() + '|' + m[1]; if (keys[k]) return true; bad.push(l); return false; });
+    if (!bad.length) return;
+    const left = keep.filter(function (l) { return /^• /.test(l); });
+    out.push({ row: from + i, to: wtS_(r[2]), at: wtS_(r[1]), title: wtS_(r[5]), bad: bad.length, left: left.length, sample: bad.slice(0, 3) });
+    if (!run) return;
+    backup.push(r.slice());
+    const c = { win: 0, npp: 0, open: 0 };
+    left.forEach(function (l) { if (/^• Trúng thầu MANI/.test(l)) c.win++; else if (/^• Mời thầu/.test(l)) c.open++; else c.npp++; });
+    const title = 'Thông tin thầu MANI: ' + [c.win ? c.win + ' mặt hàng MANI trúng' : '', c.npp ? c.npp + ' cập nhật NPP dự thầu' : '', c.open ? c.open + ' gói mời thầu có hàng MANI' : ''].filter(String).join(' · ');
+    if (!left.length) { sh.getRange(from + i, 1).setValue(''); sh.getRange(from + i, 3).setValue(''); }
+    else { sh.getRange(from + i, 6).setValue(title.slice(0, 300)); sh.getRange(from + i, 7).setValue(keep.join('\n').slice(0, 900)); }
+  });
+  if (run && backup.length) {
+    let bk = book.getSheetByName('_RH_Notify_book_fixed');
+    if (!bk) { bk = book.insertSheet('_RH_Notify_book_fixed'); bk.getRange(1, 1, 1, WT_NOTIFY_HDR.length).setValues([WT_NOTIFY_HDR]); try { bk.hideSheet(); } catch (e) {} }
+    bk.getRange(bk.getLastRow() + 1, 1, backup.length, WT_NOTIFY_HDR.length).setValues(backup);
+  }
+  return { ok: true, run: run, rows: out.length, items: out.slice(0, 40), note: run ? 'Đã thu hồi các dòng ghép nhầm (bản gốc ở sheet ẩn _RH_Notify_book_fixed).' : 'Chỉ liệt kê — thêm run=1 để thu hồi.' };
 }
