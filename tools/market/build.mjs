@@ -121,6 +121,11 @@ const grpOfTag = s => { const m = /\b(MK-DAO|MK-CHI|NG-MANIPLER|MK-KEP|MK-MOC-BE
 const grpOfName = s => { const t = fold(s); return /dao/.test(t) ? 'MK-DAO' : /chi khau/.test(t) && !/nha khoa/.test(t) ? 'MK-CHI' : /dinh da|ghim|manipler/.test(t) ? 'NG-MANIPLER' : /kep vi phau|kim vi phau|forcep/.test(t) ? 'MK-KEP' : /mo vung be|hook/.test(t) ? 'MK-MOC-BE' : ''; };
 const PACK = { 'MK-DAO': 6, 'MK-CHI': 12, 'NG-MANIPLER': 6 };
 const pcs = (qty, unit, g, text) => {
+  if (g === 'NK-COMPOSITE' && /^(mg|g|gr|gam|gram|kg)$/.test(fold(unit).trim())) {   // 13/12/2026: composite ghi theo mg / gam ⇒ tuýp (gam / tuýp ghi trong tên, không có ⇒ 4 g đặc · 2 g lỏng)
+    const u = fold(unit).trim(), t = fold(text || ''), m = /(\d+(?:[.,]\d+)?)\s*(g|gr|gam|gram)\b/.exec(t), gv = m ? parseFloat(m[1].replace(',', '.')) : 0;
+    const per = gv >= 1 && gv <= 20 ? gv : /long|flow/.test(t) ? 2 : 4, grams = u === 'mg' ? qty / 1000 : u === 'kg' ? qty * 1000 : qty;
+    return [Math.max(1, Math.round(grams / per)), (u === 'mg' ? 'mg' : 'gam') + ' ⇒ tuýp ' + per + ' g'];
+  }
   if (isNK(g)) {   // nha khoa: quy đổi vỉ / hộp ⇒ cái theo hồ sơ hoặc catalogue (cùng hàm máy chủ wtpPcs_); không quy đổi được ⇒ giữ SL gốc, ghi rõ
     const l2 = G.wtpL2_(g, text || ''), r = l2 ? G.wtpPcs_(qty, unit, text || '', l2) : { pcs: 0 };
     return r.pcs ? [r.pcs, r.how === 'cái' ? '' : r.how] : [qty, qty ? 'chưa quy đổi (' + String(unit || '').toLowerCase() + ')' : ''];
