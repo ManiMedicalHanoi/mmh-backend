@@ -33,15 +33,17 @@ function wthNtFix_(p) {
   const run = wtS_(p.run) === '1', max = Math.min(2000, Math.max(1, +p.max || 600));
   const now = new Date(Date.now() + 7 * 3600e3), fy0 = (now.getUTCMonth() >= 8 ? now.getUTCFullYear() : now.getUTCFullYear() - 1) + '-09-01';
   const from = wtS_(p.from) || fy0, ss = wtBook_(), H = wtHits_(ss), pick = [];
+  let tried = 0;
   H.forEach(function (h) {
     if (h.type !== 'kqdt' || h.status !== WT.ST.DONE || !h.no) return;
     if (String(h.found || '').slice(0, 10) < from) return;
     const f = JSON.stringify(h.files || []);
     if (/Danh sách nhà thầu|Nhà thầu tham dự/.test(f)) return;
+    if ((h.info || {}).ntfix) { tried++; return; }   // đã tải lại 1 lần mà vẫn không có ⇒ không lặp mãi
     pick.push(h);
   });
   pick.sort(function (a, b) { return String(b.found || '').localeCompare(String(a.found || '')); });   // gói mới trước
-  const out = { ok: true, op: 'ntfix', from: from, found: pick.length, run: run, set: 0, sample: pick.slice(0, 8).map(function (h) { return h.no; }) };
+  const out = { ok: true, op: 'ntfix', from: from, found: pick.length, tried: tried, run: run, set: 0, sample: pick.slice(0, 8).map(function (h) { return h.no; }) };
   if (!run || !pick.length) return out;
   // 13/12/2026: bot giữ khoá ghi gần như liên tục ⇒ chờ khoá tối đa 20 giây, không được thì vẫn ghi KHÔNG KHOÁ — an toàn vì
   // dòng GÓI TÌM THẤY không bao giờ bị xoá / dời, và dòng Xong (DONE) không bot nào nhận; trước khi ghi đọc lại mã + trạng thái đúng dòng đó.

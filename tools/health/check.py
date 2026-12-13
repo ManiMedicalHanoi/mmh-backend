@@ -155,6 +155,13 @@ else:
     else:
         add('wt:bot', 'Bot tải hồ sơ đang làm việc', 'ok', 'bot hỏi việc %s trước' % ago(hours(bt)), 'Tải hồ sơ')
     add('wt:queue', 'Hàng chờ tải (bot GitHub)', 'warn' if wait > 2500 else 'ok', '%d gói chờ · %d đang tải' % (wait, work), 'Tải hồ sơ')
+    # 13/12/2026: gói có kết quả thiếu danh sách nhà thầu ⇒ tải lại DẦN (bot rảnh mới đặt thêm, ≤ 300 gói / giờ, gói mới trước)
+    if MODE == 'run' and KEY and wait < 400:
+        try:
+            r = wt({'action': 'botHealth', 'op': 'ntfix', 'run': '1', 'max': '300'}, 280)
+            print('tải lại danh sách nhà thầu:', {k: r.get(k) for k in ('found', 'tried', 'set', 'more', 'code')})
+        except Exception as e:  # noqa: BLE001
+            print('ntfix lỗi:', e)
     add('wt:agent', 'File chờ máy có VNeGP Agent', 'warn' if agw > 1500 else 'ok', '%d file (HSMT, QĐ… chỉ tải được trên máy có Agent)' % agw, 'Tải hồ sơ')
 
 # ③ độ phủ (đệm 30 phút của máy chủ, không ép đọc lại)
