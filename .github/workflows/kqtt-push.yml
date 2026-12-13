@@ -47,8 +47,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p work/kq
-          pip install --quiet openpyxl
-          python3 -I tools/kqtt/raw_rows.py tr/raw/KQTT work/kq/rows.json
+          python3 -m pip install --quiet openpyxl
+          python3 tools/kqtt/raw_rows.py tr/raw/KQTT work/kq/rows.json   # file Excel của chính kho Tender-Result (không phải tải từ ngoài)
           node tools/kqtt/fetch.mjs work/kq
           node tools/kqtt/build1.mjs work/kq/mathang.json tr/processed/KQTT work/kq/d1.json | tail -30
           node tools/kqtt/build2.mjs work/kq/d1.json work/kq/hub work/kq/pk.json work/kq/mathang.json work/kq/data.json work/kq/rows.json | tail -40

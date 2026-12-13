@@ -261,7 +261,7 @@ async function attachments(pg, ctx2, sec, prefix) {
 }
 
 async function excels(pg, ctx2, sec, fixType) {
-  if (sec === 'mo' ? !wants(ctx2, 'mo') : !wants(ctx2, 'nt', 'hh')) return;
+  if (sec === 'mo' ? !(wants(ctx2, 'mo') || ctx2.forceMo) : !wants(ctx2, 'nt', 'hh')) return;
   const btns = pg.locator(':is(a,button):text-is("Xuất Excel"):visible');
   const n = await btns.count();
   for (let k = 0; k < n; k++) {
@@ -276,7 +276,7 @@ async function excels(pg, ctx2, sec, fixType) {
     await closePopups(pg);
     if (!d) { say(`    · Xuất Excel #${k + 1}: không ra file`); ctx2.miss = (ctx2.miss || 0) + 1; continue; }
     const sug = d.suggestedFilename(), type = fixType || docType(sec, label, sug);
-    if (!wants(ctx2, ...keyOf(sec, type, ''))) { say(`    · bỏ qua ${type} (không chọn)`); continue; }
+    if (!(sec === 'mo' && ctx2.forceMo) && !wants(ctx2, ...keyOf(sec, type, ''))) { say(`    · bỏ qua ${type} (không chọn)`); continue; }
     const name = docName(ctx2.no, type, extOf(sug) || 'xlsx', ctx2.used), f = path.join(OUT, ctx2.job.key.replace(/\W+/g, '_') + '_' + name);
     await d.saveAs(f);
     ctx2.files.push({ name, file: f, sec, type });
@@ -457,6 +457,14 @@ async function doJob(pg, job, cap) {
       if (!(await pagePdf(pg, c, 'kq', 'Kết quả lựa chọn nhà thầu', /^Tải\s*(KQLCNT|KQ\s*LCNT|kết quả)/i)) && PRINT) await printPage(pg, c, 'kq', 'Kết quả lựa chọn nhà thầu');
       await attachments(pg, c, 'kq', '');
       await excels(pg, c, 'kq');
+    }
+    // 13/12/2026: gói ÍT nhà thầu ⇒ trang Kết quả KHÔNG có nút xuất "Danh sách nhà thầu" (rà 12/2026: ~1/2 gói có kết quả thiếu danh sách này);
+    // danh sách nằm ở tab Biên bản mở thầu ("n Nhà thầu tham dự") ⇒ chọn tải nhà thầu mà chưa có file ⇒ lấy bù từ tab đó (chỉ file Excel).
+    if (wants(c, 'nt') && !wants(c, 'mo') && !c.files.some(f => /^Danh sách nhà thầu|Nhà thầu tham dự/.test(f.type)) && await clickTab(pg, 'Biên bản mở thầu')) {
+      await waitText(pg, 'Tổng số nhà thầu|Thông tin nhà thầu|Xuất Excel', 20000); await pg.waitForTimeout(1000); await closePopups(pg);
+      const mf = await readFields(pg); const nT = parseInt(String(mf['Tổng số nhà thầu tham dự'] || '').replace(/\D/g, ''), 10);
+      if (!info.moFields || !Object.keys(info.moFields).length) { info.moFields = mf; delete info.moFields._pkgs; }
+      c.forceMo = 1; await excels(pg, c, 'mo', (nT ? nT + ' ' : '') + 'Nhà thầu tham dự'); c.forceMo = 0;
     }
   }
   // 05/12/2026: trang "kết quả nhập ngoài hệ thống" chỉ có 1 trang = kết quả ⇒ tài liệu đọc ở phần TBMT thực ra là của kết quả

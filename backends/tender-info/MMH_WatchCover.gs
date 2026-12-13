@@ -25,7 +25,7 @@ const WTC = {
     tbmt: [['tb', 'Thông báo mời thầu', /thông báo mời thầu|^tbmt/i], ['hsmt', 'HSMT (yêu cầu kỹ thuật)', /hsmt|hồ sơ mời thầu|chương|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp/i],
            ['mo', 'Biên bản / nhà thầu mở thầu', /biên bản mở thầu|mở thầu|tham dự/i]],
     kqdt: [['hh', 'Danh sách hàng hóa', /danh sách hàng hóa|hàng hoá/i],
-           ['nt', 'Danh sách nhà thầu', /danh sách nhà thầu/i], ['qd', 'QĐ / báo cáo đánh giá', /quyết định|báo cáo đánh giá|phê duyệt/i]]
+           ['nt', 'Danh sách nhà thầu', /danh sách nhà thầu|nhà thầu tham dự/i], ['qd', 'QĐ / báo cáo đánh giá', /quyết định|báo cáo đánh giá|phê duyệt/i]]
   },
   WANT: { qdkh: 'kh', tb: 'tbmt', hsmt: 'hsmt', mo: 'mo', hh: 'hh', nt: 'nt', qd: 'qd' },   // mã tài liệu ⇒ khoá want của gói (info.want trống = mọi loại)
   BUCKET: { 'Đã tải': 'done', 'Chờ tải': 'wait', 'Đang tải': 'work', 'Không có file': 'nofile', 'Lỗi': 'err', 'Không tải': 'off' }
