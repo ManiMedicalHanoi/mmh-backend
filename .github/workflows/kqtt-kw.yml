@@ -1,0 +1,18 @@
+name: KQTT theo từ khoá — áp dụng bộ từ khoá
+# 13/12/2026: tools/kqtt/kw_apply.mjs — thêm từ khoá mới / ngừng từ khoá đã có từ gốc bao trùm (tender-info botKqtt op=add / op=onoff, khoá bot). Chạy tay.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'dry = chỉ in kế hoạch · run = áp dụng', default: 'dry' }
+concurrency: { group: kqtt-kw, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/kqtt/kw_apply.mjs
+        env: { WT_BOT_KEY: '${{ secrets.WT_BOT_KEY }}', KQTT_MODE: '${{ github.event.inputs.mode }}' }

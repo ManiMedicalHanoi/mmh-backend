@@ -1529,3 +1529,11 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ⇒ `tools/kqtt/build3.mjs` gắn vào gói dữ liệu `dl` (khoá = chỉ số gói). App: mặt hàng trúng thầu có đơn giá + "−x% so giá kế hoạch" (dòng HSMT cùng tên; không có ⇒ so giá gói), thời hạn hợp đồng, nhu cầu / tháng (số NGUYÊN, dưới 1 ghi 1 — người dùng: không ghi số lẻ kiểu 0,7 tuýp / tháng);
   gói chưa có kết quả ⇒ "Danh sách hàng hóa mời thầu" (dl) hoặc "Danh sách hàng hóa trúng thầu" gói gần nhất của chủ đầu tư (KHÔNG dùng chữ "có thể là hàng MANI"); "Hàng MANI đã trúng" ghi rõ nhóm · SL · hợp đồng đến tháng nào; NPP / đại lý MMH tô vàng; hồ sơ nhà thầu ghi thứ hạng từng chỉ số + "Gói gần nhất" chọn xem gói khác; nút Quay lại lùi từng bước.
 
+- **13/12/2026 — Làm sạch số liệu Tender Result + rà bộ từ khoá tải KQTT (người dùng báo composite Đà Nẵng 371 nghìn tuýp)**: nguyên nhân = gói IB2500589553 ghi đơn vị **mg** (100.000 mg ≈ 25 tuýp).
+  `tools/kqtt/build3.mjs` bước làm sạch trước khi dựng gói app: composite giá trị ÷ SL < 1.500 đ ⇒ mg ⇒ tuýp (4 g đặc · 2 g lỏng, hoặc số gam ghi trong tên) · bỏ phụ kiện bị xếp nhầm
+  (cọ / tăm / chổi bôi bond, cọ trám, que hàn, đai trám, súng bơm, răng nhựa, bồn composite, chêm) · giá / đơn vị < 1/20 mức thấp nhất của nhóm ⇒ bỏ giá trị, giữ SL. `tools/market/build.mjs ▸ pcs()` quy composite mg / gam ⇒ tuýp.
+  **Bộ từ khoá tải KQTT**: trang muasamcong tìm ĐÚNG TỪNG CHỮ (Composit ≠ Composite, File ≠ Files, Bond ≠ Bonding) — rà trên 254.000 dòng hàng hóa các gói đã tải (`market_export.mjs` chế độ `goods`, mã hoá)
+  ⇒ thêm 74 từ (từ gốc + cách viết khác + mảng liên quan) và ngừng 8 từ đã có từ gốc bao trùm (nha khoa / nội nha ⇒ nha · Ống tủy ⇒ tủy · mũi khoan ⇒ mũi + khoan · Mài kẽ ⇒ Mài · Keo dán ⇒ dán · Vùng bè ⇒ bè · nội nhãn ⇒ nhãn).
+  Áp dụng bằng workflow **KQTT theo từ khoá — áp dụng bộ từ khoá** (`tools/kqtt/kw_apply.mjs`, mode dry | run). Nhóm mới `MK-ALL` (Nhãn khoa chung). `botKqtt op=onoff {kw, on}` (khoá bot) ngừng / bật lại 1 từ khoá.
+  Từ khoá mới: tải từ 01/01/2024 ở lượt tiện ích kế tiếp. Nguyên tắc thêm từ: 1 từ gốc (vd. "dao", không "dao mổ"), lọc sau khi tải; từ mới bao trùm từ cũ ⇒ ngừng từ cũ.
+  Bộ kiểm tra nhiều yếu tố (khoảng giá / đơn vị / hãng / mã — `MMH_WatchVerify.gs`) đang là bản nháp, chưa gộp.
