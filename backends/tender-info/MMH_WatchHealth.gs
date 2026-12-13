@@ -85,7 +85,7 @@ function wthFileFix_(p) {
   H.forEach(function (h) {
     if (h.status !== WT.ST.DONE || !h.no || String(h.found || '').slice(0, 10) < from) return;
     const n = parseInt((String(h.note || '').match(/^(\d+) file/) || [])[1] || '0', 10);
-    if (n > (h.files || []).length) pick.push(h);
+    if (n > (h.files || []).length && !(h.info || {}).filefix) pick.push(h);
   });
   pick.sort(function (a, b) { return String(b.found || '').localeCompare(String(a.found || '')); });
   const out = { ok: true, op: 'filefix', from: from, found: pick.length, run: run, fixed: 0, added: 0, noFolder: 0, sample: pick.slice(0, 8).map(function (h) { return h.no + ' (' + (h.files || []).length + '/' + h.note + ')'; }) };
@@ -113,9 +113,13 @@ function wthFileFix_(p) {
         }
       });
     });
-    if (!add.length) { out.noFolder++; return; }
     const cur = sh.getRange(h.row, 1, 1, 12).getValues()[0];
     if (wtS_(cur[0]) !== h.key) return;
+    if (!add.length) {   // không thấy file trên Drive ⇒ đánh dấu đã xét (không xét lại mỗi giờ)
+      out.noFolder++;
+      const inf = wtJson_(cur[6], {}) || {}; inf.filefix = wtNow_(); sh.getRange(h.row, 7).setValue(JSON.stringify(inf));
+      return;
+    }
     const files = wtJson_(cur[11], []) || [];
     const seen = {}; files.forEach(function (f) { seen[f.id] = 1; seen[f.name] = 1; });
     const nw = add.filter(function (f) { return !seen[f.id] && !seen[f.name]; });
