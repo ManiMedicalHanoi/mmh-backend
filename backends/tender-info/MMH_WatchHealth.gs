@@ -19,6 +19,7 @@ function wthAction_(p) {
     return { ok: true, to: pics.map(function (x) { return wtrMailOf_(x); }).filter(String) };
   }
   if (op === 'ntfix') return wthNtFix_(p);
+  if (op === 'filefix') return wthFileFix_(p);
   if (op === 'hit') {   // chẩn đoán CHỈ ĐỌC: dòng GÓI TÌM THẤY của các số gói (nos = IB…,PL…)
     const want = wtS_(p.nos).toUpperCase().split(/[ ,;]+/).filter(Boolean).map(wtBare_), H = wtHits_(wtBook_());
     return { ok: true, op: 'hit', hits: H.filter(function (h) { return want.indexOf(wtBare_(h.no)) >= 0; }).slice(0, 30).map(function (h) {
@@ -28,7 +29,7 @@ function wthAction_(p) {
         agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
     }) };
   }
-  return { ok: false, error: 'op = get | put | to | ntfix | hit' };
+  return { ok: false, error: 'op = get | put | to | ntfix | filefix | hit' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');
@@ -71,5 +72,56 @@ function wthNtFix_(p) {
       out.set++;
     });
   } finally { if (held) lock.releaseLock(); }
+  return out;
+}
+
+/* botHealth {op:'filefix', from, run, max} (13/12/2026) — khôi phục file ĐÃ LƯU Drive mà chưa ghi vào danh sách file của gói
+   (lỗi trước 13/12: botFile không lấy được khoá ⇒ bỏ ghi). Gói Đã tải có ghi chú "n file" mà danh sách < n ⇒ đọc thư mục gói
+   (cùng tên botFile đặt: "<Số> - <Chủ đầu tư>" trong thư mục Kết quả / TBMT / KH / Biên bản mở thầu) ⇒ thêm file còn thiếu. Không run ⇒ chỉ đếm. */
+function wthFileFix_(p) {
+  const run = wtS_(p.run) === '1', max = Math.min(400, Math.max(1, +p.max || 150));
+  const from = wtS_(p.from) || '2026-09-01', ss = wtBook_(), H = wtHits_(ss), pick = [];
+  H.forEach(function (h) {
+    if (h.status !== WT.ST.DONE || !h.no || String(h.found || '').slice(0, 10) < from) return;
+    const n = parseInt((String(h.note || '').match(/^(\d+) file/) || [])[1] || '0', 10);
+    if (n > (h.files || []).length) pick.push(h);
+  });
+  pick.sort(function (a, b) { return String(b.found || '').localeCompare(String(a.found || '')); });
+  const out = { ok: true, op: 'filefix', from: from, found: pick.length, run: run, fixed: 0, added: 0, noFolder: 0, sample: pick.slice(0, 8).map(function (h) { return h.no + ' (' + (h.files || []).length + '/' + h.note + ')'; }) };
+  if (!run || !pick.length) return out;
+  const dirs = {}, t0 = Date.now(), sh = wtSheet_(ss, WT.SH_H, WT.HH);
+  ['kq', 'tbmt', 'kh', 'mo'].forEach(function (k) { try { dirs[k] = wtdDir_(k); } catch (e) {} });
+  pick.slice(0, max).forEach(function (h) {
+    if (Date.now() - t0 > 230000) { out.more = true; return; }
+    const inv = h.investor && h.investor !== '(đang tra)' ? h.investor : 'Tải ngay';
+    const nos = [h.no, wtS_((h.info || {}).planNo)].filter(Boolean);
+    const have = {}; (h.files || []).forEach(function (f) { have[f.name] = 1; have[f.id] = 1; });
+    const add = [];
+    Object.keys(dirs).forEach(function (sec) {
+      nos.forEach(function (no) {
+        const nm = wtS_((no + (inv ? ' - ' + inv : '')).slice(0, 120)).replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 120);
+        const it = dirs[sec].getFoldersByName(nm);
+        while (it.hasNext()) {
+          const fs = it.next().getFiles();
+          while (fs.hasNext()) {
+            const f = fs.next(); if (f.isTrashed() || have[f.getId()] || have[f.getName()]) continue;
+            have[f.getId()] = 1;
+            const gs = f.getMimeType() === MimeType.GOOGLE_SHEETS, kind = (f.getName().replace(/\.[a-z0-9]+$/i, '').split(' - ').slice(1).join(' - ') || '').trim();
+            add.push({ name: f.getName(), url: gs ? 'https://docs.google.com/spreadsheets/d/' + f.getId() + '/edit' : f.getUrl(), id: f.getId(), size: f.getSize(), kind: kind, sec: sec, gsheet: gs, fix: 1 });
+          }
+        }
+      });
+    });
+    if (!add.length) { out.noFolder++; return; }
+    const cur = sh.getRange(h.row, 1, 1, 12).getValues()[0];
+    if (wtS_(cur[0]) !== h.key) return;
+    const files = wtJson_(cur[11], []) || [];
+    const seen = {}; files.forEach(function (f) { seen[f.id] = 1; seen[f.name] = 1; });
+    const nw = add.filter(function (f) { return !seen[f.id] && !seen[f.name]; });
+    if (!nw.length) return;
+    sh.getRange(h.row, 12).setValue(JSON.stringify(files.concat(nw)));
+    out.fixed++; out.added += nw.length;
+  });
+  if (out.added) try { wtdDocsBust_(); } catch (e) {}
   return out;
 }
