@@ -370,6 +370,19 @@ async function pagePdf(pg, ctx2, sec, type, re) {
         const pu = pop.url();
         const dl2 = await pop.waitForEvent('download', { timeout: 15000 }).catch(() => null);
         if (dl2) { const f2 = path.join(OUT, 'tmp_' + Date.now() + '.pdf'); await dl2.saveAs(f2).catch(() => {}); try { bb = fs.readFileSync(f2); } catch (e) { bb = null; } how = 'tab mới (tải)'; }
+        if (!bb || bb.slice(0, 4).toString() !== '%PDF') {   // trình xem tài liệu có nút "Tải về" ⇒ bấm để lấy file gốc (có chữ, đọc được)
+          const tv = pop.locator(':is(a,button,span,div):text-is("Tải về"):visible').last();
+          if (await tv.waitFor({ timeout: 15000 }).then(() => true, () => false)) {
+            const dl3P = pop.waitForEvent('download', { timeout: 40000 }).catch(() => null);
+            const pop2P = ctx.waitForEvent('page', { timeout: 40000 }).catch(() => null);
+            await tv.click({ timeout: 8000 }).catch(() => {});
+            const r3 = await Promise.race([dl3P, pop2P]);
+            if (r3 && typeof r3.saveAs === 'function') { const f3 = path.join(OUT, 'tmp_' + Date.now() + '.pdf'); await r3.saveAs(f3).catch(() => {}); try { bb = fs.readFileSync(f3); how = 'tab mới · Tải về'; } catch (e) {} }
+            else if (r3) { await r3.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
+              const b3 = await r3.evaluate(async () => { const r = await fetch(location.href); const a = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); }).catch(() => null);
+              await r3.close().catch(() => {}); if (b3) { bb = Buffer.from(b3, 'base64'); how = 'tab mới · Tải về'; } }
+          }
+        }
         if (!bb || bb.slice(0, 4).toString() !== '%PDF') {
           await pop.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
           await pop.waitForFunction(() => (document.body.innerText || '').length > 400, null, { timeout: 15000 }).catch(() => {});
