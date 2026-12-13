@@ -32,6 +32,22 @@ if (process.env.KQTT_LIVE && KEY) { try { for (let off = 0, n = 0; n < 40; n++) 
 if (KEY) { try { const pt = await tiPost({ action: 'botBook', op: 'price' }); ((pt && pt.rows) || []).forEach(r => { PT.rows[r[0]] = { seg: r[1], name: r[2], p: { fy67: +r[3] || 0, fy68b: +r[4] || 0, fy68f: +r[5] || 0 } }; }); } catch (e) { console.log('bảng giá lỗi', e.message); } }
 console.log('Bảng giá TB theo nhóm cấp 2:', Object.keys(PT.rows).length, 'dòng');
 if (process.env.KQTT_LIVE && !Object.keys(PT.rows).length) { console.error('Không lấy được bảng giá từ máy chủ ⇒ dừng, không gửi gói thiếu giá trị ước tính (gói cũ trên máy chủ giữ nguyên).'); process.exit(1); }
+/* LÀM SẠCH (13/12/2026, người dùng báo composite Đà Nẵng 371 nghìn): ① composite ghi đơn vị mg (v ÷ SL < 1.500 đ, composite ≈ 60.000–150.000 đ / g) ⇒ quy về tuýp
+   (gam / tuýp: số ghi trong tên, không có ⇒ 4 g đặc · 2 g lỏng) · ② phụ kiện không phải hàng của nhóm (cọ / tăm bôi bond, cọ trám, đai trám, que, súng bơm…) ⇒ bỏ khỏi nhóm
+   · ③ giá / đơn vị thấp hơn 1/20 mức thấp nhất của nhóm (thường ghi giá nghìn đồng) ⇒ giữ số lượng, bỏ giá + giá trị. Khoảng giá = MMH_WatchVerify.gs (WTV.G). */
+const fo0 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const CLEAN = { lo: { 'MK-DAO': 40000, 'MK-CHI': 15000, 'MK-KEP': 1500000, 'NG-MANIPLER': 60000, 'NK-TRAM-TAY': 6000, 'NK-TRAM-MAY': 15000, 'NK-TRAM-BIT': 12000,
+    'NK-MUI-KHOAN': 12000, 'NK-CHI': 5000, 'NK-COMPOSITE': 70000, 'NK-KEO-DAN': 200000, 'NK-TAY-TRANG': 80000 },
+  not: { 'NK-COMPOSITE': /\b(co|tam|dai|que|sung|chuoi|cay)\b.*(tram|bong|compo|han)|co tram|dai nhua|que han|sung bom|rang (nhua|gia|tam)|bon (tam|rua)|chi neo|\\bchem\\b|dao tram/,
+    'NK-KEO-DAN': /\b(co|tam|que|choi|bong)\b.*(bond|keo|dan)|^(co|tam|que) |dung cu boi/ } };
+{ const cnt = { mass: 0, acc: 0, price: 0 }, gram = t => { const m = /(\d+(?:[.,]\d+)?)\s*(g|gr|gam|gram)\b/.exec(t); const v = m ? parseFloat(m[1].replace(',', '.')) : 0; return v >= 1 && v <= 20 ? v : 0; };
+  for (const a of D.rows) { const g = D.groups[a[1]].id, lo = CLEAN.lo[g]; if (!lo) continue; const nm = fo0(D.names[a[14]] || '');
+    if (CLEAN.not[g] && CLEAN.not[g].test(nm)) { a[0] = 0; cnt.acc++; continue; }   // a[0] = 0 ⇒ dòng bị bỏ ở bước dựng rows
+    const q = a[5], v = a[7]; if (!(q > 0 && v > 0)) continue; const u = v / q;
+    if (g === 'NK-COMPOSITE' && u < 1500) { const per = gram(nm) || (/long|flow/.test(nm + ' ' + fo0(D.types[a[2]])) ? 2 : 4), grams = q / 1000;
+      a[5] = Math.max(1, Math.round(grams / per)); a[6] = Math.round(v / a[5]); cnt.mass++; continue; }
+    if (u < lo / 20) { a[6] = 0; a[7] = 0; cnt.price++; } }
+  console.log('Làm sạch:', JSON.stringify(cnt)); }
 let durFix = 0; for (const a of D.rows) { if (a[0] && !a[13]) { const m = DUR.get(bare(D.pkgs[a[10]])); if (m) { a[13] = m; durFix++; } } }
 /* HÀNG ĐI QUA ĐẠI LÝ ỦY QUYỀN (người dùng 12/12/2026): nhà thầu đứng tên trên muasamcong là đại lý (Việt Long, Hoàng Phương, Trần Gia, Thiên Trường, Visioncare…),
    hàng thực tế của Hùng Vĩ / I-Care ⇒ cột 13 = nhà phân phối thực (chỉ số trong wins), -1 = không có. Hai luật:
