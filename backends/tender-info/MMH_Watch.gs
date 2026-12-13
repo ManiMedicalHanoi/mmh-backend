@@ -747,6 +747,7 @@ function wtBotLog_(ss, bot, key, job, result, note) {
 }
 
 /** Gói bot cần làm: Chờ tải · Lỗi (chưa quá số lần, thử lại sau ≥ 1 giờ) · Đang tải quá hạn giữ chỗ */
+const WT_WANT_ALL = ['kh', 'tbmt', 'hsmt', 'mo', 'kq', 'nt', 'hh', 'info0'];   // 'info0' = giữ khác ['info'] (làn chỉ đọc thời hạn)
 function wtBare_(no) { return String(no || '').toUpperCase().replace(/\s+/g, '').replace(/-\d+$/, ''); }
 // cloud = bot GitHub (khoá bot). Gói info.ag = 1 (TBMT / KHLCNT tự đặt hằng ngày — 19/11/2026 người dùng: "tải về hôm sau khi bật bot tải qua Agent")
 // CHỈ dành cho tiện ích trên máy có VNeGP Agent ⇒ bot cloud không nhận (không tốn phút GitHub), wPing không đếm vào `wait` (Training Hub không đánh thức bot cloud vì chúng).
@@ -795,7 +796,10 @@ function wtBotNext_(p) {
       const sib = E.filter(function (x) { return wtBare_(x.no) === b; });
       const ws = sib.map(function (x) { return (x.info || {}).want || []; }), want = ws.some(function (w) { return !w.length; }) ? [] : [].concat.apply([], ws).filter(function (x, i, a) { return a.indexOf(x) === i; });
       sib.forEach(function (x) { sh.getRange(x.row, 11, 1, 4).setValues([[WT.ST.WORK, JSON.stringify(x.files || []), x.tries + 1, wtNow_()]]); });
-      const info = Object.assign({}, h.info); if (want.length) info.want = want; else delete info.want;
+      // 13/12/2026 (người dùng: "chỉ cần SỐ quyết định phê duyệt, không cần file"): không giao tải file QĐ / báo cáo đánh giá (qd) — số QĐ đọc ở ô "Số quyết định phê duyệt" trang Kết quả
+      let want2 = (want.length ? want : WT_WANT_ALL).filter(function (x) { return x !== 'qd'; });
+      if (!want2.length) want2 = ['info0'];   // chỉ còn qd ⇒ không tải gì (want rỗng = tải mọi thứ)
+      const info = Object.assign({}, h.info); info.want = want2;
       jobs.push({ key: h.key, type: h.type, no: h.no, investor: h.investor, name: h.name, info: info, date: h.date, sib: sib.map(function (x) { return x.key; }) });
     });
     // 09/12/2026: ghi "Đang tải" xuống Sheet TRƯỚC khi nhả khoá — trước đây lượt botNext kế (luồng bot khác, ~30 giây sau) có lúc còn đọc thấy "Chờ tải"
