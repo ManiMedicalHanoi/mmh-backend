@@ -19,7 +19,7 @@
      287 gói kẹt "Đang tải", bot "0 gói" mà vẫn tự gọi lại ~9 lượt / giờ). botPeek = số việc botNext THẬT lấy được (wtBotTakeable_); botNext bận ⇒ {busy:true}.
    ════════════════════════════════════════════════════════════════════ */
 const WT = {
-  VER: '1.12',
+  VER: '1.13',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',   // Training Master (RH_Users, RH_Secret, RH_Notify)
   APP_URL: 'https://manimedicalhanoi.github.io/Tender-Result/theo-doi/',
   SH_W: 'THEO DÕI · DANH SÁCH',
@@ -59,7 +59,7 @@ function wtDo_(a, p) {
     let q = null; const c = CacheService.getScriptCache();
     try { q = JSON.parse(c.get('wt_q') || 'null'); } catch (e) {}
     if (!q) { q = { wait: 0, work: 0, agWait: 0 }; try { wtHits_(wtBook_()).forEach(function (h) { if (h.status === WT.ST.WAIT) { if ((h.info || {}).ag) q.agWait++; else q.wait++; } else if (h.status === WT.ST.WORK) q.work++; }); c.put('wt_q', JSON.stringify(q), 60); } catch (e) { q.err = String(e.message || e); } }
-    return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', scanOk: P.getProperty('WT_SCAN_OK') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '' };
+    return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', scanOk: P.getProperty('WT_SCAN_OK') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '', tick: P.getProperty('WT_TICK') || '', tickLast: wtJson_(P.getProperty('WT_TICK_LAST') || '', null) };
   }
   // 05/12/2026 — MMH_WatchTau.gs: Training Hub (khoá = 8 ký tự cuối Script ID tender-info) hỏi tiến độ thật của các số TBMT đang theo dõi (Theo dõi thầu / cơ hội thầu)
   if (a === 'botTau' && !wtBotOk_(p.key) && wtauKeyOk_(p.key)) return wtauStat_(p);
@@ -678,9 +678,35 @@ function wtNotifyNew_(news) {
 
 /* ══════════ TRIGGER ══════════ */
 function wtTick() {
-  try { wtEnsureTrig_(); } catch (e) {}
-  try { wtpTry_(5000); } catch (e) { Logger.log('wtpTry_: ' + e.message); }   // MMH_WatchPend.gs: thao tác Theo dõi / chọn tên đang chờ khoá   // tự cài trigger gộp 15 phút (wtmTick) dù chưa ai mở app
-  try { const data = wtLoad_(wtBook_()); try { wtdInvBuild_(data); } catch (e) { Logger.log('wtdInvBuild_: ' + e.message); } try { wtdPkgBuild_(data); } catch (e) { Logger.log('wtdPkgBuild_: ' + e.message); } try { wtdRecentBuild_(data); } catch (e) { Logger.log('wtdRecentBuild_: ' + e.message); } try { wtdAllBuild_(data); } catch (e) { Logger.log('wtdAllBuild_: ' + e.message); } try { wtScan_({ data: data }); } catch (e) { Logger.log('wtScan_: ' + e.message); PropertiesService.getScriptProperties().setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); } try { wtbAuto_(data); } catch (e) { Logger.log('wtbAuto_: ' + e.message); } try { wtzTick_(); } catch (e) { Logger.log('wtzTick_: ' + e.message); } try { wtrTick_(); } catch (e) { Logger.log('wtrTick_: ' + e.message); } try { kqTick_(); } catch (e) { Logger.log('kqTick_: ' + e.message); } } catch (e) { Logger.log('wtTick: ' + e.message); PropertiesService.getScriptProperties().setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); }
+  // 13/12/2026: Google dừng lượt chạy quá 6 phút ⇒ trước đây bước dựng danh sách (chạy TRƯỚC bước quét) có lúc ăn hết giờ ⇒ lượt quét bị bỏ mà không để lại dấu.
+  // Nay: QUÉT TIN TRƯỚC, các bước dựng sau; ghi thời gian từng bước (WT_TICK = lượt đang chạy · WT_TICK_LAST = lượt xong) ⇒ wPing / giám sát thấy lượt bị dừng giữa chừng.
+  const P = PropertiesService.getScriptProperties(), t0 = Date.now(), log = { at: wtNow_(), st: [] };
+  P.setProperty('WT_TICK', log.at);
+  const step = function (name, fn, budget) {
+    if (budget && Date.now() - t0 > budget) { log.st.push([name, 'bỏ (hết giờ)']); return; }
+    const a = Date.now();
+    try { fn(); log.st.push([name, Math.round((Date.now() - a) / 1000)]); }
+    catch (e) { log.st.push([name, 'lỗi: ' + String(e.message || e).slice(0, 120)]); Logger.log(name + ': ' + e.message); }
+  };
+  step('trigger', function () { wtEnsureTrig_(); });
+  step('hàng chờ', function () { wtpTry_(5000); });   // MMH_WatchPend.gs: thao tác Theo dõi / chọn tên đang chờ khoá
+  let data = null;
+  step('đọc dữ liệu', function () { data = wtLoad_(wtBook_()); });
+  if (!data) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: không đọc được dữ liệu Báo Đấu Thầu'); P.setProperty('WT_TICK_LAST', JSON.stringify(log)); return; }
+  step('quét', function () {
+    try { wtScan_({ data: data }); }
+    catch (e) { P.setProperty('WT_LAST_SCAN', wtNow_() + ' · lỗi: ' + e.message); throw e; }
+  });
+  step('chủ đầu tư', function () { wtdInvBuild_(data); }, 280000);
+  step('gói theo CĐT', function () { wtdPkgBuild_(data); }, 280000);
+  step('gói gần đây', function () { wtdRecentBuild_(data); }, 290000);
+  step('mọi gói', function () { wtdAllBuild_(data); }, 300000);
+  step('tự đặt tải', function () { wtbAuto_(data); }, 300000);
+  step('báo cáo ngày', function () { wtzTick_(); }, 310000);
+  step('báo cáo PIC', function () { wtrTick_(); }, 310000);
+  step('KQTT từ khoá', function () { kqTick_(); }, 320000);
+  log.sec = Math.round((Date.now() - t0) / 1000);
+  P.setProperty('WT_TICK_LAST', JSON.stringify(log));
 }
 function wtEnsureTrig_() {
   const P = PropertiesService.getScriptProperties();
