@@ -429,23 +429,26 @@ async function doJob(pg, job, cap) {
     await excels(pg, c, 'kh');
   } else {
     // dữ liệu tab chỉ tải khi mở tab (gói đã có kết quả mặc định mở tab Kết quả)
+    // 13/12/2026 làn "thời hạn hợp đồng" (want = ['info']): chỉ đọc ô thời gian thực hiện — không tải file, không mở tab khác (trước ~90 giây / gói).
+    // Gói có kết quả mặc định mở tab Kết quả ⇒ đọc "Thời gian thực hiện hợp đồng" ngay; không có thì mới chờ trang TBMT ("… gói thầu").
+    if (((c.job.info || {}).want || []).join() === 'info') {
+      const durOf = F => (F || {})['Thời gian thực hiện hợp đồng'] || (F || {})['Thời gian thực hiện gói thầu'] || '';
+      await clickTab(pg, 'Kết quả lựa chọn nhà thầu');
+      await waitText(pg, 'Thời gian thực hiện', 20000); await pg.waitForTimeout(500);
+      info.kqFields = await readFields(pg); delete info.kqFields._pkgs;
+      if (!durOf(info.kqFields)) {
+        if (await ensureValues(pg, pk.url, 'IB\\d{8}', ['Thông báo mời thầu', 'Thông tin chung'])) { info.fields = await readFields(pg); delete info.fields._pkgs; }
+      }
+      const d = await api('botDone', { hit: job.key, status: 'nofile', note: 'chỉ đọc thời hạn hợp đồng', info: JSON.stringify(info), docs: '[]' });
+      say(`  ✓ ${job.no}: thời hạn · ${durOf(info.kqFields) || durOf(info.fields) || '(chưa thấy)'} · ${Math.round((Date.now() - t0) / 1000)} giây${d.ok === false ? ' · lỗi ' + (d.error || '') : ''}`);
+      return;
+    }
     if (!(await ensureValues(pg, pk.url, 'IB\\d{8}', ['Thông báo mời thầu', 'Thông tin chung']))) say('    · Thông tin chung chưa hiện số TBMT');
     await pg.waitForTimeout(800); await closePopups(pg);
     info.fields = await readFields(pg); delete info.fields._pkgs;
     const put = (k, v) => { if (v && !info.fields[k]) info.fields[k] = v; };
     put('Ngày đăng tải', pk.posted); put('Thời điểm đóng thầu', pk.close);
     if (!info.planNo) info.planNo = info.fields['Mã KHLCNT'] || '';
-    // 13/12/2026 làn "thời hạn hợp đồng" (want = ['info']): chỉ đọc ô thời gian thực hiện — không tải PDF / Excel, không mở tab khác
-    // (trước ~90 giây / gói). Ưu tiên trang Kết quả ("… hợp đồng"); không có thì dùng ô "… gói thầu" của TBMT đã đọc.
-    if (((c.job.info || {}).want || []).join() === 'info') {
-      if (await clickTab(pg, 'Kết quả lựa chọn nhà thầu')) {
-        await waitText(pg, 'Thời gian thực hiện|Nhà thầu trúng|Quyết định phê duyệt', 15000); await pg.waitForTimeout(600);
-        info.kqFields = await readFields(pg); delete info.kqFields._pkgs;
-      }
-      const d = await api('botDone', { hit: job.key, status: 'nofile', note: 'chỉ đọc thời hạn hợp đồng', info: JSON.stringify(info), docs: '[]' });
-      say(`  ✓ ${job.no}: thời hạn · ${(info.kqFields || {})['Thời gian thực hiện hợp đồng'] || info.fields['Thời gian thực hiện gói thầu'] || '(chưa thấy)'} · ${Math.round((Date.now() - t0) / 1000)} giây${d.ok === false ? ' · lỗi ' + (d.error || '') : ''}`);
-      return;
-    }
     await dbgBtns(pg, 'TBMT');
     if (!(await pagePdf(pg, c, 'tbmt', 'Thông báo mời thầu', /^Tải\s*(TBMT|thông báo)/i)) && PRINT) await printPage(pg, c, 'tbmt', 'Thông báo mời thầu');
     await attachments(pg, c, 'tbmt', '');
