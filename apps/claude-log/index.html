@@ -214,7 +214,7 @@ function det(x,title){let h='<div class="det" onclick="event.stopPropagation()">
  if((x.asks||[]).length)h+='<h4>Yêu cầu gần nhất của bạn</h4>'+x.asks.map(a=>`<blockquote>${hl(a.t)}</blockquote>`).join('');
  if(x.reply)h+='<h4>Trả lời cuối của Claude</h4><blockquote>'+esc(x.reply)+'</blockquote>';
  if((x.repos||[]).length)h+='<h4>Code</h4>'+x.repos.map(r=>`<div>${esc(r.name)} · nhánh <b>${esc(r.branch||'?')}</b>${r.pr?` · <a href="${esc(r.prUrl)}" target="_blank" rel="noopener">PR #${r.pr}</a>`:''}${r.deployUrl?` · <a href="${esc(r.deployUrl)}" target="_blank" rel="noopener">Deploy</a>`:''}${r.msg?'<br><small style="color:var(--sub)">'+esc(r.msg)+'</small>':''}</div>`).join('');
- h+=`<h4>Thông tin</h4><div style="color:var(--sub)">${esc((UI[x.ui]||[x.ui])[0])} · tài khoản ${esc(x.acct||'?')} · bắt đầu ${esc(ago(x.started))} · cập nhật ${esc(ago(x.updated))}${x.turns?' · '+x.turns+' lượt':''}${x._next?' · đã làm tiếp ở phiên khác ('+esc(x._next.acct)+')':''}</div>`;
+ h+=`<h4>Thông tin</h4><div style="color:var(--sub)">${esc((UI[x.ui]||[x.ui])[0])} · tài khoản ${esc(x.acct||'?')} · bắt đầu ${esc(ago(x.started))} · cập nhật ${esc(ago(x.updated))}${x.turns?' · '+x.turns+' lượt':''}${x.src==='list'?' · đoạn chat này không tự ghi sổ (mở trước khi cài, hoặc ở kho khác) ⇒ cập nhật theo danh sách, chậm hơn':''}${x._next?' · đã làm tiếp ở phiên khác ('+esc(x._next.acct)+')':''}</div>`;
  h+='<div class="acts">';
  if(x.url)h+=`<a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">Mở đoạn chat</a>`;
  h+=`<button class="btn" data-a="cp">Làm tiếp ở tài khoản khác</button>`;
@@ -231,7 +231,7 @@ function acctBar(){const A={};
   if(hold&&Date.parse(hold.until)>Date.now())rs='Hết lượt tới '+hm(hold.until);
   return `<button class="ac" data-ac="${esc(o.a)}" aria-pressed="${F.acct===o.a}"><b>${esc(o.a)}${o.run?'<span class="dot" title="Claude đang chạy"></span>':''}</b><span class="m">${o.n} việc dở${rs?' · <b style="color:var(--wait)">'+esc(rs)+'</b>':''}</span>${u?b(u.r5&&u.r5*1000<Date.now()?0:u.u5,'5 giờ')+b(u.r7&&u.r7*1000<Date.now()?0:u.u7,'7 ngày')+`<span class="m"${Date.now()-Date.parse(u.at)>36e5?' style="color:var(--wait)"':''}>số liệu lúc ${esc(ago(u.at))}${u.r5&&u.r5*1000<Date.now()?' · 5 giờ đã mở lại':''}</span>`:'<span class="m">chưa có % lượt dùng</span>'}</button>`}).join('')}
 function draw(){
- const d=new Date();$('#today').textContent=['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+(AT?' · cập nhật '+AT.slice(-5):'');
+ const d=new Date();$('#today').textContent=['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+(AT?' · máy chủ nhận lúc '+AT.slice(-5):'');
  acctBar();
  let L=all();const q=norm(F.q.trim());
  if(F.acct)L=L.filter(x=>x.acct===F.acct);
@@ -262,7 +262,7 @@ $('#rf').onclick=()=>{GEN='';load();toast('Đang tải lại…')};
 $('#add').onclick=()=>{$('#fm').reset();$('#dlg').showModal()};
 $('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue!=='ok')return;
  hubPost('wlSave',{tk:tk(),op:'add',title:$('#f-t').value,url:$('#f-u').value,acct:$('#f-a').value,note:$('#f-n').value,ui:'chat'}).then(d=>{if(d&&d.ok){U=d.user;draw();toast('Đã thêm.')}else toast((d&&d.error)||'Chưa lưu được.')},()=>toast('Không kết nối được máy chủ.'))});
-setInterval(()=>{if(document.visibilityState==='visible'&&auth())load()},60000);
+setInterval(()=>{if(document.visibilityState==='visible'&&auth())load()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&auth())load()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ── Cài app: Chrome / Edge / Android ⇒ hộp cài của trình duyệt; iPhone / iPad / trình duyệt khác ⇒ hướng dẫn từng bước ── */

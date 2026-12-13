@@ -46,4 +46,4 @@ node tools/worklog/wl.mjs show          # ghi chú của phiên hiện tại (ch
 
 ## Danh sách mọi đoạn chat của tài khoản (12/12/2026)
 
-Hook chỉ ghi được đoạn chat mở SAU khi có `.claude/settings.json` ở kho mmh-backend. Đoạn chat cũ / ở kho khác: Claude gọi `list_sessions` (mine true) rồi `wl.mjs sync` (JSON qua stdin) ⇒ file `s/acct_<tài khoản>.enc` ⇒ `agg.mjs` thêm thẻ cho đoạn chat chưa có, bù tài khoản / giao diện / link cho thẻ đã có. Hook UserPromptSubmit nhắc làm việc này khi danh sách cũ hơn 60 phút. Trong lượt dài: hook PostToolUse ghi ≤ 1 lần / 5 phút.
+Hook chỉ ghi được đoạn chat mở SAU khi có `.claude/settings.json` ở kho mmh-backend. Đoạn chat cũ / ở kho khác: Claude gọi `list_sessions` (mine true) rồi `wl.mjs sync` (JSON qua stdin) ⇒ file `s/acct_<tài khoản>.enc` ⇒ `agg.mjs` thêm thẻ cho đoạn chat chưa có, bù tài khoản / giao diện / link cho thẻ đã có. Hook UserPromptSubmit nhắc làm việc này khi danh sách cũ hơn 60 phút. Trong lượt dài: hook PostToolUse ghi ≤ 1 lần / phút.
