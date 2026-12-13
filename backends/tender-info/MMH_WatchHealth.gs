@@ -40,18 +40,25 @@ function wthNtFix_(p) {
     if (/Danh sách nhà thầu|Nhà thầu tham dự/.test(f)) return;
     pick.push(h);
   });
+  pick.sort(function (a, b) { return String(b.found || '').localeCompare(String(a.found || '')); });   // gói mới trước
   const out = { ok: true, op: 'ntfix', from: from, found: pick.length, run: run, set: 0, sample: pick.slice(0, 8).map(function (h) { return h.no; }) };
   if (!run || !pick.length) return out;
-  const lock = LockService.getScriptLock(); if (!lock.tryLock(120000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận' };
+  // 13/12/2026: bot giữ khoá ghi gần như liên tục ⇒ chờ khoá tối đa 20 giây, không được thì vẫn ghi KHÔNG KHOÁ — an toàn vì
+  // dòng GÓI TÌM THẤY không bao giờ bị xoá / dời, và dòng Xong (DONE) không bot nào nhận; trước khi ghi đọc lại mã + trạng thái đúng dòng đó.
+  const lock = LockService.getScriptLock(), held = lock.tryLock(20000);
+  out.locked = held;
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH);
+    const t0 = Date.now();
     pick.slice(0, max).forEach(function (h) {
-      if (wtS_(sh.getRange(h.row, 1).getValue()) !== h.key) return;   // dòng đã dời ⇒ bỏ
+      if (Date.now() - t0 > 200000) { out.more = true; return; }   // ≤ 200 giây / lượt
+      const cur = sh.getRange(h.row, 1, 1, 11).getValues()[0];
+      if (wtS_(cur[0]) !== h.key || wtS_(cur[10]) !== WT.ST.DONE) { out.skip = (out.skip || 0) + 1; return; }   // dòng đổi ⇒ bỏ
       const info = Object.assign({}, h.info || {}); info.want = ['mo']; info.pri = 3; info.ntfix = wtNow_();
       sh.getRange(h.row, 7).setValue(JSON.stringify(info));
       sh.getRange(h.row, 11).setValue(WT.ST.WAIT);
       out.set++;
     });
-  } finally { lock.releaseLock(); }
+  } finally { if (held) lock.releaseLock(); }
   return out;
 }

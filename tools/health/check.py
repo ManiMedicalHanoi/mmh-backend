@@ -154,7 +154,7 @@ else:
         add('wt:bot', 'Bot tải hồ sơ đang làm việc', 'err', 'còn %d gói chờ nhưng bot im lặng %s' % (wait, ago(hours(bt))), 'Tải hồ sơ')
     else:
         add('wt:bot', 'Bot tải hồ sơ đang làm việc', 'ok', 'bot hỏi việc %s trước' % ago(hours(bt)), 'Tải hồ sơ')
-    add('wt:queue', 'Hàng chờ tải (bot GitHub)', 'warn' if wait > 800 else 'ok', '%d gói chờ · %d đang tải' % (wait, work), 'Tải hồ sơ')
+    add('wt:queue', 'Hàng chờ tải (bot GitHub)', 'warn' if wait > 2500 else 'ok', '%d gói chờ · %d đang tải' % (wait, work), 'Tải hồ sơ')
     add('wt:agent', 'File chờ máy có VNeGP Agent', 'warn' if agw > 1500 else 'ok', '%d file (HSMT, QĐ… chỉ tải được trên máy có Agent)' % agw, 'Tải hồ sơ')
 
 # ③ độ phủ (đệm 30 phút của máy chủ, không ép đọc lại)
