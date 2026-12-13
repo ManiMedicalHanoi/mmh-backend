@@ -15,7 +15,7 @@ const WANT = process.env.BULK_WANT || 'tbmt,hsmt,mo,kq,nt,hh,qd', MAIL = process
 const post = async (b) => {
   for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: KEY }, b)), redirect: 'follow' });
+      const r = await fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ key: KEY }, b)), redirect: 'follow', signal: AbortSignal.timeout(450000) });   // máy chủ tối đa 6 phút ⇒ không treo mãi
       const t = await r.text();
       try { return JSON.parse(t); } catch (e) { console.log('Phản hồi không phải JSON:', t.slice(0, 300)); }
     } catch (e) { console.log('Lỗi mạng:', e.message); }
