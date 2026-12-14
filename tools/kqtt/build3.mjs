@@ -87,6 +87,9 @@ if (process.env.KQTT_LIVE) {
     const fa = await get('crm-surgical', { action: 'fuRevSum', key: SK('crm-surgical') });
     if (fa && fa.ok && fa.all) { const a = fa.all, k = {}; for (const [x, o] of Object.entries(a.k || {})) k[FA2G[x] || x] = { won: o.won || 0, bid: o.bid || 0, exp: o.exp || 0, no: o.no || 0 };
       sales.surg = { won: a.won || 0, nw: a.nw || 0, bid: a.bid || 0, exp: a.exp || 0, no: a.no || 0, nExp: a.nExp || 0, nNo: a.nNo || 0, k }; }
+    /* 14/12/2026: từng dòng doanh số Sales cập nhật (kỳ vọng · đang dự · chưa cập nhật) — Hợp đồng đang cung cấp thống kê theo nhóm SP + địa bàn. [tier, nhóm, cơ sở, tỉnh, PIC, USD, bước, SL, chuyên khoa, tư nhân] */
+    sales.det = [];
+    if (fa && fa.ok && fa.det && fa.det.rows) for (const r of fa.det.rows) sales.det.push([r[0], FA2G[r[1]] || 'MK-DAO', r[2], r[3], r[4], Math.round(r[5] / 26000 * 100) / 100, r[6], r[7], 'surg', r[8] ? 1 : 0]);
     const seen = new Set(), fu = [];
     for (let off = 0; off < 2000; off += 80) { const r = await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'fu', days: '400', off: String(off), n: '80' }); if (!r || !r.ok || !r.fu) break;
       for (const x of r.fu.rows) { const key = x[3] + '|' + x[4]; if (seen.has(key)) continue; seen.add(key); fu.push({ at: x[0], by: x[1], pic: x[2], fac: x[3], prov: x[4], n: x[5], stage: x[6], items: x[7], note: x[8], due: x[9] || '' }); }
@@ -94,6 +97,10 @@ if (process.env.KQTT_LIVE) {
     sales.fu = fu;
     const dm = await get('crm-dental', { action: 'fuRevSum', key: SK('crm-dental') });
     sales.dent = dm && dm.ok && dm.rows ? dm.rows.map(r => ({ pic: r[1], stage: r[2], usd: r[3], at: r[4], fac: r[7], prov: r[8], lines: r[5] })) : [];
+    { const DK = { diaburs: 'NK-MUI-KHOAN', handfile: 'NK-TRAM-TAY', jizai: 'NK-TRAM-MAY', rotary: 'NK-TRAM-MAY', carbide: 'NK-MUI-KHOAN', suture: 'NK-CHI', composite: 'NK-COMPOSITE', bond: 'NK-KEO-DAN', bleach: 'NK-TAY-TRANG' }, DT = { bleach: 'Tẩy trắng' };
+      for (const o of sales.dent) { const L = (o.lines || []).filter(l => l[1] > 0), pv = L.map(l => (priceOf(DK[l[0]] || 'NK-TRAM-TAY', DT[l[0]] || '') || 0) * l[1]), pt = pv.reduce((s, v) => s + v, 0);
+        if (!L.length) { if (o.usd) sales.det.push(['exp', 'NK-TRAM-TAY', o.fac, o.prov, o.pic, o.usd, o.stage, 0, 'dent', 0]); continue; }
+        L.forEach((l, i) => { const v = o.usd ? (pt ? o.usd * pv[i] / pt : o.usd / L.length) : pv[i]; sales.det.push(['exp', DK[l[0]] || 'NK-TRAM-TAY', o.fac, o.prov, o.pic, Math.round(v * 100) / 100, o.stage, l[1], 'dent', 0]); }); } }
     if (!sales.surg && !fu.length) sales = null;
     console.log('Cập nhật bởi Sales:', sales ? JSON.stringify({ surg: !!sales.surg, fu: fu.length, dent: sales.dent.length }) : 'không lấy được');
   } catch (e) { console.log('Sales lỗi', e.message); sales = null; }

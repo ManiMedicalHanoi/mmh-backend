@@ -1,7 +1,7 @@
 // KQTT Hub — nhóm sản phẩm LIÊN QUAN (không phải hàng MMH phân phối) cho nhãn khoa / nha khoa. mmh:false ⇒ app ẩn thị phần MANI.
 // Mỗi nhóm: id, sp, name, short, unit, glyph, ctx (true = cần ngữ cảnh chuyên khoa: chủ đầu tư BV Mắt / RHM hoặc tên hàng có chữ chuyên khoa), types [[id, tên, regex]].
 export const EYE_CTX = /\byag\b|excimer|femto|\boct\b|sinh hien vi|den khe|sinh trac|iol ?master|perimet|tonomet|pentacam|topograph|keratomet|nhan khoa|phaco|thuy tinh the|dich kinh|giac mac|vong mac|glocom|glaucom|khuc xa|noi nhan|mong mat|ket mac|cung mac|le dao|le quan|nhan ap|tien phong|\bmi mat|vi phau mat|phau thuat mat|(dung cu|bo dung cu|benh vien|chuyen khoa) mat\b|nhan cau/;
-export const DENT_CTX = /nha khoa|\brang\b|ham mat|noi nha|chinh nha|nha chu|ong tuy|cao rang|implant|panorama|cbct|cone ?beam|cephalo|cao voi|dinh vi chop|\bapex|tay khoan|micromotor|den quang trung hop|nung su/;
+export const DENT_CTX = /nha khoa|\brang\b|\bham mat|noi nha|chinh nha|nha chu|ong tuy|cao rang|implant|panorama|cbct|cone ?beam|cephalo|cao voi|dinh vi chop|\bapex|tay khoan|micromotor|den quang trung hop|nung su/;
 export const RELATED = [
   // 14/12/2026 (người dùng: theo dõi cả gói THIẾT BỊ nhãn khoa / nha khoa) — đứng ĐẦU nhóm chuyên khoa ⇒ máy (phaco, laser…) vào nhóm thiết bị, không lẫn vào vật tư
   { id: 'MKL-TB', sp: 'mat', name: 'Thiết bị nhãn khoa', short: 'Thiết bị mắt', unit: 'cái', glyph: 'phaco', ctx: true,

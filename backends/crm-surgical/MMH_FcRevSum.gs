@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_FcRevSum.gs v1.0 (05/12/2026, người dùng: "email tổng hợp lúc nào cũng phải ra phần số: doanh số chắc chắn · đang tham dự · kỳ vọng do Sales cập nhật
+   MMH_FcRevSum.gs v1.1 (05/12/2026, người dùng: "email tổng hợp lúc nào cũng phải ra phần số: doanh số chắc chắn · đang tham dự · kỳ vọng do Sales cập nhật
    · dung lượng thị trường còn lại — 1 thanh ngang nhiều màu; tuần này Sales đã cập nhật bao nhiêu doanh số kỳ vọng, sản phẩm gì, số lượng bao nhiêu")
    action fuRevSum {key = 8 ký tự cuối ID Sheet CRM Surgical | phiên Admin} — CHỈ ĐỌC sheet "Follow up by Account", CÙNG LUẬT với Tender Map (app ▸ FA.split, v36 / v43):
      won  = ① Existing trong FY (nw = phần hợp đồng bắt đầu trong FY)  ·  bid = gói NPP đang dự thầu (nếu trúng)
@@ -8,7 +8,7 @@
    + week = dòng Sales sửa trong 7 ngày (cột Lúc sửa / người sửa): số dòng, doanh số kỳ vọng, SL theo nhóm sản phẩm.
    Tiền: VND (giá MANI → NPP). Không ghi gì.
    ════════════════════════════════════════════════════════════════════ */
-var FRS = { VER:'1.0', OUT:{ 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1, 'Không thành công':1, 'Dừng theo dõi':1 } };
+var FRS = { VER:'1.1', OUT:{ 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1, 'Không thành công':1, 'Dừng theo dõi':1 } };
 
 function faRevSum_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
@@ -19,6 +19,7 @@ function faRevSum_(p){
   var since = Date.now() - 7 * 864e5;
   var blank = function(){ return { won:0, nw:0, bid:0, exp:0, no:0, nExp:0, nNo:0, k:{}, q:{}, week:{ n:0, exp:0, q:{}, hosp:{} } }; };
   var all = blank(), pics = {};
+  var det = [];   /* 14/12/2026: từng dòng kỳ vọng / chưa cập nhật / đang dự (Tender Result ▸ Hợp đồng: thống kê theo nhóm SP + địa bàn) */
   function add(o, kind, f, v){ var x = o.k[kind] = o.k[kind] || { won:0, bid:0, exp:0, no:0 }; x[f] += v; o[f] += v; }
   rows.forEach(function(r){
     var kind = fcKind_(r.type), inc = /^Có/.test(faStr_(r.inFc)), stage = faStr_(r.stage);
@@ -32,6 +33,7 @@ function faRevSum_(p){
     else if(!FRS.OUT[stage]){ tier = (stage && stage !== 'Đang dự thầu') || H[fuNk_(r.hosp)] ? 'exp' : 'no'; }
     var at = r.at instanceof Date ? r.at.getTime() : Date.parse(String(r.at || '').replace(' ', 'T'));
     var byS = faStr_(r.by), manual = faStr_(r.man) || /^S\|/.test(faStr_(r.id));
+    if(tier && tier !== 'won'){ var dv = tier === 'bid' ? (+r.valFy || 0) : expV; if(dv) det.push([tier, kind, faStr_(r.hosp), faStr_(r.prov), faStr_(r.pic), Math.round(dv), stage, Math.round(r.qty > 0 ? (r.qtyFy || r.qty) : (r.others || 0)), r.kenh === 'Tư nhân' ? 1 : 0]); }
     targets.forEach(function(o){
       if(tier === 'won'){ add(o, kind, 'won', +r.valFy || 0); if(fy.m0 && r.start && r.start >= fy.m0) o.nw += +r.valFy || 0; }
       else if(tier === 'bid') add(o, kind, 'bid', +r.valFy || 0);
@@ -52,5 +54,6 @@ function faRevSum_(p){
     return o;
   }
   fin(all); Object.keys(pics).forEach(function(k){ fin(pics[k]); });
-  return { ok:true, v:FRS.VER, cur:'VND', fy:'FY' + fy.fy, from:fy.from, to:fy.to, kinds:FC_KIND_NAME, all:all, pics:pics, n:rows.length };
+  return { ok:true, v:FRS.VER, cur:'VND', fy:'FY' + fy.fy, from:fy.from, to:fy.to, kinds:FC_KIND_NAME, all:all, pics:pics, n:rows.length,
+    det:{ cols:['tier', 'kind', 'hosp', 'prov', 'pic', 'vnd', 'stage', 'qty', 'tn'], rows:det } };
 }
