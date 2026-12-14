@@ -1,8 +1,15 @@
 // KQTT Hub — nhóm sản phẩm LIÊN QUAN (không phải hàng MMH phân phối) cho nhãn khoa / nha khoa. mmh:false ⇒ app ẩn thị phần MANI.
 // Mỗi nhóm: id, sp, name, short, unit, glyph, ctx (true = cần ngữ cảnh chuyên khoa: chủ đầu tư BV Mắt / RHM hoặc tên hàng có chữ chuyên khoa), types [[id, tên, regex]].
-export const EYE_CTX = /nhan khoa|phaco|thuy tinh the|dich kinh|giac mac|vong mac|glocom|glaucom|khuc xa|noi nhan|mong mat|ket mac|cung mac|le dao|le quan|nhan ap|tien phong|\bmi mat|vi phau mat|phau thuat mat|(dung cu|bo dung cu|benh vien|chuyen khoa) mat\b|nhan cau/;
-export const DENT_CTX = /nha khoa|\brang\b|ham mat|noi nha|chinh nha|nha chu|ong tuy|cao rang|implant/;
+export const EYE_CTX = /\byag\b|excimer|femto|\boct\b|sinh hien vi|den khe|sinh trac|iol ?master|perimet|tonomet|pentacam|topograph|keratomet|nhan khoa|phaco|thuy tinh the|dich kinh|giac mac|vong mac|glocom|glaucom|khuc xa|noi nhan|mong mat|ket mac|cung mac|le dao|le quan|nhan ap|tien phong|\bmi mat|vi phau mat|phau thuat mat|(dung cu|bo dung cu|benh vien|chuyen khoa) mat\b|nhan cau/;
+export const DENT_CTX = /nha khoa|\brang\b|ham mat|noi nha|chinh nha|nha chu|ong tuy|cao rang|implant|panorama|cbct|cone ?beam|cephalo|cao voi|dinh vi chop|\bapex|tay khoan|micromotor|den quang trung hop|nung su/;
 export const RELATED = [
+  // 14/12/2026 (người dùng: theo dõi cả gói THIẾT BỊ nhãn khoa / nha khoa) — đứng ĐẦU nhóm chuyên khoa ⇒ máy (phaco, laser…) vào nhóm thiết bị, không lẫn vào vật tư
+  { id: 'MKL-TB', sp: 'mat', name: 'Thiết bị nhãn khoa', short: 'Thiết bị mắt', unit: 'cái', glyph: 'phaco', ctx: true,
+    types: [['phaco', 'Máy phaco · cắt dịch kính', /phaco|dich kinh|vitrect/], ['laser', 'Laser (YAG · SLT · quang đông · khúc xạ)', /laser|yag|excimer|femto|\bslt\b/],
+      ['hv', 'Kính hiển vi · sinh hiển vi · đèn khe', /hien vi|den khe/], ['cdha', 'Chẩn đoán hình ảnh (OCT · siêu âm · chụp đáy mắt)', /\boct\b|sieu am|chup|day mat|topograph|pentacam/],
+      ['do', 'Đo · khám (nhãn áp · khúc xạ · sinh trắc · thị trường · thị lực)', /\bdo\b|thi luc|thi truong|nhan ap|khuc xa|sinh trac|keratom|tonom|perimet|auto ?ref|thu kinh/], ['khac', 'Thiết bị nhãn khoa khác', /./]],
+    re: /^(may|he thong|thiet bi|kinh hien vi|sinh hien vi|den khe|bang thi luc)\b|\b(may|he thong|thiet bi) (phaco|phau thuat|cat dich kinh|laser|sieu am|do|chup|soi|kham|chieu|lanh dong|mai kinh|tinh)|kinh hien vi|sinh hien vi|den khe|\boct\b|laser (yag|slt|excimer|femto|quang dong|diode|argon|vi diem)|\byag\b|excimer|femto|sinh trac|iol ?master|thi luc|thi truong|perimet|tonomet|nhan ap ke|khuc xa ke|auto ?ref|keratomet|topograph|pentacam|hop thu kinh|gong thu kinh/,
+    not: /dau (laser|cat|hut)|\btip\b|sleeve|cassette|bo (phaco|tuoi|day)|kinh ap trong|\bkim\b|thuoc|chat nhay|\bpack\b/ },
   { id: 'MKL-IOL', sp: 'mat', name: 'Thủy tinh thể nhân tạo (IOL)', short: 'IOL', unit: 'cái', glyph: 'lens',
     types: [['toric', 'IOL toric', /toric/], ['phakic', 'Kính nội nhãn phakic (ICL)', /phakic|\bicl\b/], ['da', 'IOL đa tiêu / EDOF', /da tieu|[23] tieu|hai tieu|ba tieu|multifocal|trifocal|edof|keo dai tieu|\bmf\b/], ['cung', 'IOL cứng (PMMA)', /pmma|cung/],
       ['mem', 'IOL mềm (đơn tiêu)', /mem|acrylic|hydrophob|hydrophil|silicon|foldable|gap duoc|don tieu|monofocal/], ['khac', 'IOL chưa rõ loại', /./]],
@@ -32,6 +39,13 @@ export const RELATED = [
       ['vanh', 'Vành mi · banh mi', /vanh mi|banh mi|speculum/], ['bo', 'Bộ dụng cụ phẫu thuật mắt', /bo dung cu|hop dung cu|set/], ['khac', 'Dụng cụ khác', /./]],
     re: /keo|panh|kep|nhip|moc|thia|spatula|chopper|vanh mi|banh mi|speculum|bo dung cu|cannula|kim (bom|rua|tiem) (tien phong|mat)/ },
 
+  { id: 'NKL-TB', sp: 'rang', name: 'Thiết bị nha khoa (máy, tay khoan, X-quang, CAD/CAM)', short: 'Thiết bị nha', unit: 'cái', glyph: 'drill', ctx: true,
+    types: [['tay', 'Tay khoan · đầu khoan · micromotor', /tay khoan|dau khoan|turbin|handpiece|khuyu|micromotor/], ['den', 'Đèn quang trùng hợp', /\bden\b/],
+      ['xq', 'X-quang · CBCT · panorama', /x ?quang|panorama|cbct|cone|cephalo|\bchup\b/], ['scan', 'Máy quét · CAD/CAM · in 3D · labo', /scan|quet|\bcad\b|in 3d|lo nung|nung su|labo/],
+      ['cao', 'Máy cạo vôi · Piezo · siêu âm', /cao voi|lay cao|piezo|sieu am/], ['chop', 'Định vị chóp · máy nội nha', /chop|apex|noi nha|\bendo/],
+      ['ghe', 'Ghế · máy nha khoa khác', /./]],
+    re: /^(may|ghe|he thong|thiet bi|tay khoan|den quang)\b|tay khoan|turbin|handpiece|micromotor|den quang trung hop|den (chieu|tram) (nha|rang)|ghe (nha khoa|chua rang|rang)|panorama|cbct|cone ?beam|cephalo|piezo|\bapex|dinh vi chop|cad ?\/? ?cam|quet trong mieng|intraoral|lo nung|nung su|may in 3d|\blabo\b|may (cao voi|lay cao|nha khoa|x ?quang|chup|scan|quet|noi nha|sieu am|nen khi)/,
+    not: /phim|sensor|cam bien|\bmui\b|vat tu|thuoc|giay/ },
   { id: 'NKL-GAY-TE', sp: 'rang', name: 'Kim & thuốc tê nha khoa', short: 'Gây tê nha', unit: 'cái', glyph: 'syringe',
     types: [['kim', 'Kim gây tê nha khoa', /kim/], ['thuoc', 'Ống thuốc tê', /lidocain|articain|mepivacain|septanest|ong thuoc|carpule/], ['khac', 'Khác', /./]],
     re: /kim (nha khoa|gay te nha|tiem te nha|nha\b)|carpule|ong thuoc te|septanest|articain|mepivacain|lidocain.*(nha|adrenalin|1:100)/ },
@@ -61,10 +75,8 @@ export const RELATED = [
     re: /hut nuoc bot|yem (nha|benh nhan)|cuon bong|de cao su|rubber dam|chem (go|rang)|khuon tram|matrix band|giay can|danh bong rang|kem danh bong|choi danh|dia danh|cao rang|prophy/ },
   { id: 'NKL-XQ', sp: 'rang', name: 'Phim · cảm biến X-quang nha', short: 'X-quang nha', unit: 'cái', glyph: 'film',
     types: [['phim', 'Phim X-quang nha', /phim/], ['cb', 'Cảm biến · tấm phosphor', /cam bien|sensor|phosphor|psp/]],
-    re: /phim (x ?quang )?(nha|rang|quanh chop|can canh)|phim nha khoa|sensor (nha|x ?quang)|cam bien x ?quang (nha|rang)/ },
-  { id: 'NKL-TB', sp: 'rang', name: 'Tay khoan · thiết bị nha khoa', short: 'Thiết bị nha', unit: 'cái', glyph: 'drill',
-    types: [['tay', 'Tay khoan · đầu khoan', /tay khoan|dau khoan|turbin|handpiece|khuyu/], ['den', 'Đèn quang trùng hợp', /den/], ['ghe', 'Ghế · máy nha khoa', /ghe|may|unit/]],
-    re: /tay khoan|turbin|handpiece|den quang trung hop|den (chieu|tram) (nha|rang)|ghe (nha khoa|chua rang)|may (cao voi|lay cao rang|nha khoa)|micromotor/ }
+    re: /phim (x ?quang )?(nha|rang|quanh chop|can canh)|phim nha khoa|sensor (nha|x ?quang)|cam bien x ?quang (nha|rang)/ }
+
 ];
 // hàng thuộc nhóm MMH (đã có ở nhóm chính) ⇒ không xếp vào nhóm liên quan
 export const MMH_LIKE = /dao (phau thuat )?(nhan khoa|mat|crescent|mvr|15|slit|keratom|mong)|chi khau|chi (nylon|prolene|vicryl|silk|polypro|pga|polyglac)|tram (tay|may|gai|noi nha|niti|xoay|ong tuy)|reamer|k ?-?file|h ?-?file|mui khoan|dia ?-?bur|composite|keo dan (nha|rang)|bond|etch|tay trang|bleach|ghim (da|bam)|kim khau|eyeless|micro ?forcep|kim vi phau|kep (bong|boc) mang|trabecul|moc mo (vung )?be/;

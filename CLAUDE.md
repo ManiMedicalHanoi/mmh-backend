@@ -1586,3 +1586,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   người CC nhận bản không có vé (`tkfMailAp_`). ③ `s2d` (3 `Back end.gs`) ghi ngày = 00:00 theo MÚI GIỜ CỦA FILE (trước: 00:00 giờ script ⇒ file đặt múi giờ khác GMT+7 hiện lùi 1 ngày —
   ô 167.x của file Back Office); `sheets` trả `tz` / `locale`; `MMH_DateFix.gs` v1.1: ô đúng 00:00 giờ VN ở file khác múi giờ ⇒ giữ ngày VN (throttle `rh_datefix2`).
   **Ghi ngày vào Sheet: dùng `Utilities.parseDate(iso, <múi giờ của file>, 'yyyy-MM-dd')`, không `new Date(y, m, d)`.**
+- **14/12/2026 — KQTT theo từ khoá: thêm gói THIẾT BỊ nhãn khoa / nha khoa (người dùng: "đào sâu danh mục trúng thầu của nhà thầu, không chỉ vật tư")**: tender-info `KQ.GROUPS` thêm `MK-TB` (Thiết bị nhãn khoa) · `NK-TB` (Thiết bị nha khoa);
+  `tools/kqtt/kw_apply.mjs` thêm 21 từ gốc (MK-TB: hiển vi · đèn khe · OCT · laser · IOL · sinh trắc · thị trường · thị lực · tròng; NK-TB: Panorama · CBCT · Cone · vôi · chóp · Apex · Micromotor · Piezo · CAD · trong miệng · sứ · Labo), ngừng "áp tròng" (⊂ tròng).
+  Thiết bị đã có từ gốc bao trùm (Phaco, mắt, nhãn, giác mạc, dịch kính, khúc xạ, nha, Răng, khoan, trùng hợp, Endo) không thêm lại. Tender Result (`tools/kqtt/related.mjs`): nhóm liên quan **MKL-TB** (đứng đầu nhóm nhãn khoa ⇒ máy phaco / laser / hiển vi / OCT / đo khám vào thiết bị, không lẫn vật tư)
+  + **NKL-TB** mở rộng (tay khoan, đèn, X-quang · CBCT · panorama, CAD/CAM · labo, cạo vôi · Piezo, định vị chóp, ghế), cả 2 cần ngữ cảnh chuyên khoa (`EYE_CTX` / `DENT_CTX` thêm từ thiết bị đặc thù).

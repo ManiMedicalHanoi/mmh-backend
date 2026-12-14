@@ -34,7 +34,8 @@ const KQ = {
     ['NK-TRAM-TAY', 'Nha khoa', 'Trâm nội nha cầm tay'], ['NK-TRAM-MAY', 'Nha khoa', 'Trâm máy và dụng cụ máy nội nha'], ['NK-TRAM-BIT', 'Nha khoa', 'Dụng cụ trám bít ống tủy'],
     ['NK-MUI-KHOAN', 'Nha khoa', 'Mũi khoan nha khoa'], ['NK-CHI', 'Nha khoa', 'Chỉ khâu nha khoa'], ['NK-COMPOSITE', 'Nha khoa', 'Composite (MMG)'],
     ['NK-KEO-DAN', 'Nha khoa', 'Keo dán nha khoa (MMG)'], ['NK-TAY-TRANG', 'Nha khoa', 'Tẩy trắng răng (MMG)'], ['NK-ALL', 'Nha khoa', 'Nha khoa chung (răng, nha khoa)'],
-    ['MK-ALL', 'Nhãn khoa', 'Nhãn khoa chung (mắt, nhãn khoa)'],   // 13/12/2026: từ khoá mảng liên quan nhãn khoa (chất nhầy, thuốc nhuộm, lệ đạo, dầu silicon…)
+    ['MK-ALL', 'Nhãn khoa', 'Nhãn khoa chung (mắt, nhãn khoa)'],
+    ['MK-TB', 'Nhãn khoa', 'Thiết bị nhãn khoa'], ['NK-TB', 'Nha khoa', 'Thiết bị nha khoa'],   // 14/12/2026: từ khoá thiết bị (người dùng yêu cầu)   // 13/12/2026: từ khoá mảng liên quan nhãn khoa (chất nhầy, thuốc nhuộm, lệ đạo, dầu silicon…)
     ['MK-DAO', 'Nhãn khoa', 'Dao phẫu thuật nhãn khoa'], ['MK-CHI', 'Nhãn khoa', 'Chỉ khâu nhãn khoa'], ['MK-TROCAR', 'Nhãn khoa', 'Trocar cắt dịch kính'],
     ['MK-KEP', 'Nhãn khoa', 'Kìm vi phẫu nhãn khoa'], ['MK-MOC-BE', 'Nhãn khoa', 'Móc mở vùng bè'],
     ['NG-MANIPLER', 'Ngoại khoa', 'Kìm đính da (Manipler)'], ['NG-DAO', 'Ngoại khoa', 'Dao ngoại khoa'], ['NG-KIM', 'Ngoại khoa', 'Kim khâu và kim thép']

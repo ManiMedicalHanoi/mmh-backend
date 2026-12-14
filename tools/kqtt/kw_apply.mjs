@@ -20,16 +20,19 @@ const ADD = [
   // mảng liên quan — nhãn khoa
   ...'mắt|giác mạc|kết mạc|nhầy|nhày|nhuộm|lệ|áp tròng|căng|tưới|rửa hút|Cassette|silicon|Silicone|SF6|C3F8|khúc xạ|vành mi'.split('|').map(k => [k, 'MK-ALL']),
   // mảng liên quan — nha khoa
-  ...'Implant|Abutment|xương|mắc cài|dây cung|Minivis|hàm|nước bọt|đánh bóng|đê|cắn|lấy dấu|trùng hợp|Gutta|côn|MTA|Fuji|Eugenol|ionomer|kẽm'.split('|').map(k => [k, 'NK-ALL'])
+  ...'Implant|Abutment|xương|mắc cài|dây cung|Minivis|hàm|nước bọt|đánh bóng|đê|cắn|lấy dấu|trùng hợp|Gutta|côn|MTA|Fuji|Eugenol|ionomer|kẽm'.split('|').map(k => [k, 'NK-ALL']),
+  // 14/12/2026 — THIẾT BỊ (người dùng: theo dõi cả gói thiết bị nhãn khoa / nha khoa; máy phaco, siêu âm mắt, ghế nha, tay khoan… đã có từ gốc bao trùm)
+  ...'hiển vi|đèn khe|OCT|laser|IOL|sinh trắc|thị trường|thị lực|tròng'.split('|').map(k => [k, 'MK-TB']),
+  ...'Panorama|CBCT|Cone|vôi|chóp|Apex|Micromotor|Piezo|CAD|trong miệng|sứ|Labo'.split('|').map(k => [k, 'NK-TB'])
 ];
-const OFF = [['nha khoa', 'nha'], ['nội nha', 'nha'], ['Ống tủy', 'tủy'], ['mũi khoan', 'mũi + khoan'], ['Mài kẽ', 'Mài'], ['Keo dán', 'dán'], ['Vùng bè', 'bè'], ['nội nhãn', 'nhãn']];
+const OFF = [['nha khoa', 'nha'], ['nội nha', 'nha'], ['Ống tủy', 'tủy'], ['mũi khoan', 'mũi + khoan'], ['Mài kẽ', 'Mài'], ['Keo dán', 'dán'], ['Vùng bè', 'bè'], ['nội nhãn', 'nhãn'], ['áp tròng', 'tròng']];
 const low = s => s.normalize('NFC').toLowerCase().trim();
 if (new Set(ADD.map(a => low(a[0]))).size !== ADD.length) { console.error('Danh sách thêm có từ trùng'); process.exit(1); }
 const L = await post({ op: 'list' });
 if (!L.ok) { console.error('Không đọc được danh sách từ khoá:', L.error || L.code); process.exit(1); }
 const have = new Map(L.kws.map(k => [low(k.kw), k]));
 console.log('Đang có', L.kws.length, 'từ khoá,', L.kws.filter(k => k.on).length, 'đang dùng · nhóm:', L.groups.map(g => g.c).join(', '));
-if (!L.groups.some(g => g.c === 'MK-ALL')) { console.error('Máy chủ chưa có nhóm MK-ALL (chờ Deploy backend)'); process.exit(1); }
+for (const c of ['MK-ALL', 'MK-TB', 'NK-TB']) if (!L.groups.some(g => g.c === c)) { console.error('Máy chủ chưa có nhóm ' + c + ' (chờ Deploy backend)'); process.exit(1); }
 let nAdd = 0, nOff = 0;
 for (const [kw, g] of ADD) {
   if (have.has(low(kw))) { console.log('= đã có', kw); continue; }
