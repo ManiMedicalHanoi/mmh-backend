@@ -1,0 +1,4 @@
+SH_TB=IB2600604507
+SH_TB2=IB2500491794
+SH_INV="Bệnh viện Mắt Trung ương"
+# lượt 1
