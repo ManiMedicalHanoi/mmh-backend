@@ -1611,3 +1611,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   nay mọi phép thử "hàm mặt" có ranh giới từ (`\bham mat`), bệnh viện vừa Mắt vừa RHM (vd. BV Mắt - Răng Hàm Mặt Cần Thơ) xét theo tên hàng (`mixEye`). Thêm luật phân loại mới: không dùng chuỗi con không ranh giới cho từ ngắn.
   crm-surgical `MMH_FcRevSum.gs` v1.1 ▸ `fuRevSum` trả thêm `det.rows` = [tier exp|bid|no, kind, cơ sở, tỉnh, PIC, VND, bước, SL, tư nhân] ⇒ build3 `sales.det` (USD, + cơ hội CRM Dental tách theo nhóm SP, SL × giá TB khi Sales chưa nhập tiền)
   ⇒ app Tender Result v35 ▸ Hợp đồng đang cung cấp ▸ khối "Doanh số Sales cập nhật" (theo nhóm SP · tỉnh · cơ sở).
+- **15/12/2026 — Rà soát Tender Result: số lượng dạng danh sách + chặn dòng bất thường**: `tools/market/build.mjs` ▸ `qnum` đọc số lượng file NPP / Data xử lý dạng "240, 240" · "2500 + 2500" · "MST15SK(2500), MSL22SK(2500)" = cộng từng phần
+  (`num` đọc dấu phẩy là dấu nghìn ⇒ 1 dòng iCare 240.240 dao chiếm 45% dung lượng 2024, thị phần MANI 49% thay vì 7,8%); dòng Win file NPP không số TBMT, không đơn giá, SL ≥ 20.000 ⇒ tab "Dòng loại khỏi kho".
+  `tools/kqtt/build3.mjs`: bỏ dòng không số gói + không giá + SL ≥ 10 lần mức 99% của nhóm (nhật ký "Dòng bất thường đã bỏ"); sửa regex `\bchem\b`. **Số lượng đọc từ ô nhập tay: dùng `qnum`, không `num`.**
+
