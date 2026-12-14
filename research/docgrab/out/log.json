@@ -1,0 +1,183 @@
+{
+ "tt57-2025-byt": {
+  "ok": true,
+  "kind": "pdf",
+  "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/57-byt.pdf",
+  "bytes": 895901
+ },
+ "tt14-2026-bkhcn": {
+  "ok": true,
+  "kind": "pdf",
+  "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/14-bkhcn.pdf",
+  "bytes": 3321925
+ },
+ "nd22-2026-cp": {
+  "ok": true,
+  "kind": "pdf",
+  "url": "https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/2026/nhom3/TTR/Thang1/22ndcp.pdf",
+  "bytes": 3817142
+ },
+ "nd22-2026-tvpl": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://thuvienphapluat.vn/van-ban/Linh-vuc-khac/Nghi-dinh-22-2026-ND-CP-huong-dan-Luat-Tieu-chuan-va-quy-chuan-ky-thuat-690120.aspx",
+  "title": "Attention Required! | Cloudflare",
+  "chars": 695,
+  "marks": []
+ },
+ "luat70-2025-qh15": {
+  "ok": true,
+  "kind": "pdf",
+  "url": "https://tulieuvankien.dangcongsan.vn/upload/3000006/20251024/85b7a146ecc30e520557e024c712983e70.L.2025-Luat-sdbs-Luat-Tieu-chuan-v%C3%A0-Quy-chuan-ky-thuat.pdf",
+  "bytes": 7173967
+ },
+ "vbhn08-2026-byt": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Van-ban-hop-nhat-08-VBHN-BYT-2026-Nghi-dinh-quan-ly-thiet-bi-y-te-696880.aspx",
+  "title": "Attention Required! | Cloudflare",
+  "chars": 695,
+  "marks": []
+ },
+ "nd214-2025-tvpl": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=214%2F2025%2FN%C4%90-CP&match=True",
+  "title": "Attention Required! | Cloudflare",
+  "chars": 695,
+  "marks": []
+ },
+ "org-quacert": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://quacert.gov.vn/tin-tuc/chi-tiet/2566",
+  "title": "Trung tâm Chứng nhận Phù hợp",
+  "chars": 3235,
+  "marks": []
+ },
+ "org-quacert-home": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://quacert.gov.vn/",
+  "title": "Trung tâm Chứng nhận Phù hợp",
+  "chars": 2800,
+  "marks": []
+ },
+ "org-quatest1": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://quatest1.com.vn/lien-he",
+  "title": "Liên hệ | QUATEST1 | QUATEST1",
+  "chars": 1023,
+  "marks": []
+ },
+ "org-quatest2": {
+  "ok": false,
+  "tries": [
+   {
+    "u": "http://www.quatest2.com.vn/",
+    "err": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.quatest2.com.vn/\nCall log:\n  - navigating to \"http://www.quatest2.com.vn/\", waiting until \"domcontentloaded\"\n"
+   },
+   {
+    "u": "https://quatest2.com.vn/",
+    "err": "page.goto: net::ERR_NAME_NOT_RESOLVED at https://quatest2.com.vn/\nCall log:\n  - navigating to \"https://quatest2.com.vn/\", waiting until \"domcontentloaded\"\n"
+   }
+  ]
+ },
+ "org-quatest3": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.quatest3.com.vn/cac-dia-diem-giao-dich",
+  "title": "Liên hệ - QUATEST 3",
+  "chars": 3749,
+  "marks": []
+ },
+ "org-vinacontrolce": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://vinacontrolce.vn/lien-he/",
+  "title": "Liên hệ - Vinacontrol CE HCM",
+  "chars": 1153,
+  "marks": []
+ },
+ "org-tuvsud": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.tuvsud.com/vi-vn/industries/healthcare-and-medical-devices/medical-devices-and-ivd/medical-device-market-approval-and-certification",
+  "title": "Chờ một chút...",
+  "chars": 255,
+  "marks": []
+ },
+ "org-tuvsud-contact": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.tuvsud.com/vi-vn/contact-us?intlnk_group=navigation&intlnk_target=contact&intlnk_origin=mainnavi-help",
+  "title": "Hãy để lại thông tin trên biểu mẫu để liên hệ với chúng tôi | TÜV SÜD Vietnam",
+  "chars": 3996,
+  "marks": []
+ },
+ "org-tuvrheinland": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://tuv.com/vn-vi",
+  "title": "TÜV Rheinland – Đổi mới, An toàn & Phát triển bền vững",
+  "chars": 5626,
+  "marks": []
+ },
+ "org-sgs": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.sgs.com/vi-vn",
+  "title": "Access Denied",
+  "chars": 198,
+  "marks": []
+ },
+ "org-bureauveritas": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://group.bureauveritas.com/investors/stay-connected/agenda-contacts",
+  "title": "Agenda & Contacts | Bureau Veritas",
+  "chars": 1512,
+  "marks": []
+ },
+ "org-intertek": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.intertek.com/vietnam/",
+  "title": "Resource Not Found",
+  "chars": 111,
+  "marks": []
+ },
+ "org-boa": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.boa.gov.vn/vi/chuc-chung-nhan",
+  "title": "Tổ chức chứng nhận (VICAS) | Văn phòng Công nhận chất lượng quốc gia (BoA)",
+  "chars": 4499,
+  "marks": []
+ },
+ "org-boa-quatest2": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://www.boa.gov.vn/en/quality-assurance-and-testing-center-2-quatest-2",
+  "title": "QUALITY ASSURANCE AND TESTING CENTER 2 (QUATEST 2) | Bureau of accreditation",
+  "chars": 999,
+  "marks": []
+ },
+ "org-tcvn": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://tcvn.gov.vn/danh-sach-cac-ban-ky-thuat-tieu-chuan/17/07/2026/",
+  "title": "TCVN | CỔNG THÔNG TIN ĐIỆN TỬ ỦY BAN TIÊU CHUẨN ĐO LƯỜNG CHẤT LƯỢNG QUỐC GIA",
+  "chars": 2071,
+  "marks": []
+ },
+ "org-imda": {
+  "ok": true,
+  "kind": "page",
+  "url": "https://imda.moh.gov.vn/",
+  "title": "403 Forbidden",
+  "chars": 26,
+  "marks": []
+ }
+}
