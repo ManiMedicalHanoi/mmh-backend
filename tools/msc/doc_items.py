@@ -8,7 +8,7 @@ tender-info botText op=itq ⇒ tài liệu (QĐ phê duyệt KHLCNT, HSMT / chư
 Chỉ chép những gì có trong tài liệu — ô không đọc được để trống / 0, không đoán.
 Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · IT_MIN (phút, mặc định 20) · IT_N (tài liệu / lần hỏi, 15) · IT_DRY=1 (không ghi) · IT_ONLY=<file id> (thử 1 file)
 """
-import os, sys, json, time, re, pathlib
+import os, sys, json, time, re, pathlib, base64, shutil, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -84,12 +84,16 @@ def chunks(s):
 
 def ask(client, hb, it, part, k, nk):
     head = (f"Gói thầu: {it.get('pkg') or '(không rõ)'}\nChủ đầu tư: {it.get('inv') or '(không rõ)'}\nTài liệu: {it.get('kind') or ''} — {it.get('name') or ''}\n"
-            + (f"(Phần {k}/{nk} của chữ tài liệu; chỉ trả các mặt hàng có trong phần này. Mặt hàng ở đầu phần đã có trong phần trước thì bỏ.)\n" if nk > 1 else '')
-            + '\nCHỮ TÀI LIỆU (vùng bảng):\n' + part)
+            + (f"(Phần {k}/{nk} của tài liệu; chỉ trả các mặt hàng có trong phần này. Mặt hàng đã có ở phần trước thì bỏ.)\n" if nk > 1 else ''))
+    if isinstance(part, list):   # ảnh trang (bản scan) — đọc thẳng ảnh, chính xác hơn chữ OCR
+        content = [{'type': 'text', 'text': head + '\nẢNH CÁC TRANG TÀI LIỆU (bản scan, đọc trực tiếp bảng trong ảnh):'}]
+        for pg, b64 in part:
+            content += [{'type': 'text', 'text': f'Trang {pg}:'}, {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}}]
+    else: content = head + '\nCHỮ TÀI LIỆU (vùng bảng):\n' + part
     with client.messages.stream(model=MODEL, max_tokens=32000,   # danh mục dài ⇒ phải stream (SDK từ chối gọi thường khi max_tokens lớn)
                                 system=[{'type': 'text', 'text': hb + '\n\n' + RULES, 'cache_control': {'type': 'ephemeral'}}],
                                 output_config={'format': {'type': 'json_schema', 'schema': SCHEMA}},
-                                messages=[{'role': 'user', 'content': head}]) as st:
+                                messages=[{'role': 'user', 'content': content}]) as st:
         m = st.get_final_message()
     u = m.usage
     tin = u.input_tokens or 0; cw = getattr(u, 'cache_creation_input_tokens', 0) or 0; cr = getattr(u, 'cache_read_input_tokens', 0) or 0
@@ -103,12 +107,61 @@ def ask(client, hb, it, part, k, nk):
     return dict(base, items=j.get('items') or [], total=j.get('total') or 0, has=j.get('has_list'))
 
 
+def pdf_pages(path):
+    """[(trang, chữ, scan?)] — trang ít chữ ⇒ OCR (để biết trang nào có bảng)"""
+    r = DT.run(['pdfinfo', path], 60); m = re.search(rb'Pages:\s+(\d+)', r.stdout or b''); n = int(m.group(1)) if m else 0
+    out = []
+    for i in range(1, n + 1):
+        t = DT.run(['pdftotext', '-layout', '-f', str(i), '-l', str(i), path, '-'], 120).stdout.decode('utf-8', 'replace'); scan = False
+        if len(re.sub(r'\s', '', t)) < 80 and i <= DT.OCR_PAGES:
+            d = tempfile.mkdtemp(); DT.run(['pdftoppm', '-r', '200', '-gray', '-f', str(i), '-l', str(i), '-png', path, os.path.join(d, 'pg')], 180)
+            img = next((os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.png')), None)
+            if img: t = DT.run(['tesseract', img, '-', '-l', 'vie+eng', '--psm', '6'], 300).stdout.decode('utf-8', 'replace')
+            shutil.rmtree(d, ignore_errors=True); scan = True
+        out.append((i, t, scan))
+    return out
+
+
+def page_jpg(path, i):
+    d = tempfile.mkdtemp()
+    try:
+        DT.run(['pdftoppm', '-r', '150', '-gray', '-jpeg', '-jpegopt', 'quality=80', '-scale-to', '1568', '-f', str(i), '-l', str(i), path, os.path.join(d, 'pg')], 180)
+        f = next((os.path.join(d, x) for x in sorted(os.listdir(d)) if x.endswith('.jpg')), None)
+        return base64.b64encode(open(f, 'rb').read()).decode() if f else ''
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+
+def fetch(it):
+    """⇒ {'pages': [(trang, base64)]} (PDF scan) | {'text': …} | {'err': …}"""
+    r = DT.post({'action': 'botTT57', 'op': 'blob', 'id': it['id'], 'maxMb': 40})
+    if not r.get('ok'): return {'err': 'không tải được file: ' + str(r.get('error'))[:150]}
+    if r.get('skip'): return {'err': 'bỏ qua: ' + r['skip']}
+    d = tempfile.mkdtemp(); name = re.sub(r'[\\/:*?"<>|]', ' ', r.get('name') or it.get('name') or 'file')
+    if 'google-apps.document' in str(r.get('mime')): name += '.pdf'
+    p = os.path.join(d, name); open(p, 'wb').write(base64.b64decode(r['b64']))
+    try:
+        if p.lower().endswith('.pdf'):
+            P = pdf_pages(p)
+            if any(sc for _, _, sc in P):   # có trang scan ⇒ gửi ẢNH các trang có bảng (≤ 24 trang)
+                mk = [i for i, t, _ in P if region(t).strip() and region(t) != t[:CHUNK] or re.search(r'\d{1,3}(?:[.,]\d{3}){1,}', t)]
+                pick = sorted(set(mk))[:24] or [i for i, _, _ in P][:8]
+                return {'pages': [(i, page_jpg(p, i)) for i in pick], 'how': 'ảnh trang (scan)'}
+            return {'text': '\n'.join(t for _, t, _ in P), 'how': 'pdftotext'}
+        how = set(); t = DT.any_text(p, how)
+        return {'text': t, 'how': '+'.join(sorted(how))} if t.strip() else {'err': 'không đọc được chữ'}
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+
 def build(client, hb, it):
-    r = DT.one(it)
+    r = fetch(it)
     if r.get('err'): return {'err': r['err'], 'usd': 0}
-    reg = region(r['text'])
-    if not reg.strip(): return {'items': [], 'total': 0, 'usd': 0, 'how': r.get('how'), 'note': 'không thấy bảng'}
-    P = chunks(reg); items, tot, acc = [], 0, {'usd': 0, 'tin': 0, 'tout': 0}
+    if r.get('pages'):
+        pg = [x for x in r['pages'] if x[1]]; P = [pg[i:i + 8] for i in range(0, len(pg), 8)]
+    else:
+        reg = region(r['text'])
+        if not reg.strip(): return {'items': [], 'total': 0, 'usd': 0, 'how': r.get('how'), 'note': 'không thấy bảng'}
+        P = chunks(reg)
+    items, tot, acc = [], 0, {'usd': 0, 'tin': 0, 'tout': 0}
     for k, part in enumerate(P, 1):
         res = ask(client, hb, it, part, k, len(P))
         for x in ('usd', 'tin', 'tout'): acc[x] += res.get(x, 0)
