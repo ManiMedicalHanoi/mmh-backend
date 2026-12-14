@@ -11,6 +11,9 @@
  *          (4) sheet ẨN "_RÀ SOÁT NGÀY" = danh sách task đã khôi phục + task cũ sửa ngày qua app trước 13/10/2026 (lượt chuẩn hoá cũ
  *              đã khoá ngày lùi — không tự nhận ra được, để nhóm Back Office xem lại).
  *   undo : trả múi giờ cũ + giá trị cũ từ "_TZ_FIX".
+ *   names / namesrun / nameundo : task "… Từ dd/mm/yyyy đến dd/mm/yyyy" (lịch công tác đồng bộ) mà Start = ngày trong tên − 1
+ *          (Planned = ngày "đến" − 1) — ô đã bị khoá lùi từ lượt chuẩn hoá 13/10/2026, không còn dấu giờ ⇒ sửa theo tên.
+ *          names = đếm · namesrun = sao lưu sheet ẩn "_TZ_FIX_TEN" rồi ghi · nameundo = trả giá trị cũ.
  * Chạy trong khoá ghi chung (ScriptLock) ⇒ không có lệnh ghi nào chen giữa lúc đổi múi giờ. */
 var TZF = { TO:'Asia/Ho_Chi_Minh', BAK:'_TZ_FIX', REV:'_RÀ SOÁT NGÀY', OLD_FIX:'2026-10-13T12' };
 
@@ -45,6 +48,7 @@ function tzFix_(p){
              last:PropertiesService.getScriptProperties().getProperty('TZF_LAST') || '' };
   }
   if(op === 'undo') return tzfUndo_(book);
+  if(op === 'names' || op === 'namesrun' || op === 'nameundo') return tzfNames_(book, op);
   if(tz === TZF.TO || tz === 'Asia/Saigon') return { ok:true, already:true, tz:tz };
   var lock = LockService.getScriptLock(); if(!lock.tryLock(30000)) return { ok:false, busy:true, error:'Đang có lệnh ghi khác, thử lại sau.' };
   try{
@@ -126,5 +130,47 @@ function tzfUndo_(book){
     R.forEach(function(r){ var sh = book.getSheetByName(r[0]); if(sh) sh.getRange(String(r[1])).setValue(Utilities.parseDate(String(r[2]), from, 'yyyy-MM-dd HH:mm:ss')); });
     SpreadsheetApp.flush(); try{ touchVersion(); }catch(e){}
     return { ok:true, tz:book.getSpreadsheetTimeZone(), restored:R.length };
+  } finally { try{ lock.releaseLock(); }catch(e){} }
+}
+
+/* ── sửa task có ngày trong tên (lịch công tác) bị lùi 1 ngày ── */
+function tzfNames_(book, op){
+  var W = shWeekly(); if(!W) return { ok:false, error:'weekly' };
+  var tz = book.getSpreadsheetTimeZone(); if(op !== 'nameundo' && tz !== TZF.TO && tz !== 'Asia/Saigon') return { ok:false, error:'Chạy op=run (đổi múi giờ) trước.' };
+  var BK = '_TZ_FIX_TEN', lock = LockService.getScriptLock(); if(!lock.tryLock(30000)) return { ok:false, busy:true };
+  try{
+    if(op === 'nameundo'){
+      var b = book.getSheetByName(BK); if(!b || b.getLastRow() < 2) return { ok:false, error:'Không có sao lưu.' };
+      var R = b.getRange(2, 1, b.getLastRow() - 1, 3).getValues();
+      R.forEach(function(r){ W.getRange(String(r[1])).setValue(Utilities.parseDate(String(r[2]), tz, 'yyyy-MM-dd')); });
+      SpreadsheetApp.flush(); try{ touchVersion(); }catch(e){}
+      return { ok:true, restored:R.length };
+    }
+    var dr = (typeof WEEKLY_DATA_ROW !== 'undefined') ? WEEKLY_DATA_ROW : 7, last = W.getLastRow(); if(last < dr) return { ok:true, n:0 };
+    var rg = W.getRange(dr, 1, last - dr + 1, 12), V = rg.getValues(), F = rg.getFormulas();
+    var P = /Từ (\d{2})\/(\d{2})\/(\d{4})(?:\s*đến (\d{2})\/(\d{2})\/(\d{4}))?/, iso = function(v){ return tzfIsDate_(v) ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : ''; };
+    var prev = function(s){ var d = Utilities.parseDate(s, tz, 'yyyy-MM-dd'); d.setTime(d.getTime() - 86400000); return Utilities.formatDate(new Date(d.getTime() + 43200000), tz, 'yyyy-MM-dd'); };
+    var fix = [], okN = 0, other = 0;
+    V.forEach(function(r, i){
+      var m = P.exec(String(r[5] || '') + ' ' + String(r[6] || '')); if(!m) return;
+      var a = m[3] + '-' + m[2] + '-' + m[1], b = m[4] ? m[6] + '-' + m[5] + '-' + m[4] : '';
+      var s = iso(r[9]); if(s === a){ okN++; return; }
+      if(s !== prev(a) || F[i][9]){ other++; return; }
+      var row = dr + i; fix.push([row, 10, s, a]);
+      var pl = iso(r[10]); if(b && pl === prev(b) && !F[i][10]) fix.push([row, 11, pl, b]);
+      var rv = iso(r[11]); if(b && rv === prev(b) && !F[i][11]) fix.push([row, 12, rv, b]);
+    });
+    var tasks = {}; fix.forEach(function(f){ tasks[f[0]] = 1; });
+    if(op !== 'namesrun') return { ok:true, dry:true, ok_:okN, tasks:Object.keys(tasks).length, cells:fix.length, other:other };
+    var bk = book.getSheetByName(BK) || book.insertSheet(BK); bk.clear();
+    bk.getRange(1, 1, 1, 4).setValues([['Sheet', 'Ô', 'Giá trị cũ', 'Giá trị mới']]);
+    if(fix.length) bk.getRange(2, 1, fix.length, 4).setNumberFormat('@').setValues(fix.map(function(f){ return [W.getName(), tzfA1_(f[0], f[1]), f[2], f[3]]; }));
+    try{ bk.hideSheet(); }catch(e){}
+    fix.forEach(function(f){ W.getRange(f[0], f[1]).setValue(Utilities.parseDate(f[3], tz, 'yyyy-MM-dd')); });
+    SpreadsheetApp.flush(); try{ touchVersion(); }catch(e){}
+    var bad = fix.filter(function(f){ return iso(W.getRange(f[0], f[1]).getValue()) !== f[3]; }).length;
+    var msg = Utilities.formatDate(new Date(), TZF.TO, 'dd/MM/yyyy HH:mm') + ' · sửa theo tên ' + Object.keys(tasks).length + ' task / ' + fix.length + ' ô (lệch ' + bad + ')';
+    PropertiesService.getScriptProperties().setProperty('TZF_NAMES', msg);
+    return { ok:true, tasks:Object.keys(tasks).length, cells:fix.length, mismatch:bad, log:msg };
   } finally { try{ lock.releaseLock(); }catch(e){} }
 }
