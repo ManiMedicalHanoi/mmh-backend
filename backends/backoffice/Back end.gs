@@ -243,7 +243,8 @@ function dispatch(action, user, p){
       case 'rpLog':         out = (typeof rplApi_==='function') ? rplApi_(p) : { ok:false, error:'Thiếu MMH_ReportLog.gs' }; break;   /* ⭐ 23/10/2026: thống kê gửi báo cáo */
       case 'version':       out = dataVersionQuick_(); break;   /* ⭐ v5.11: dấu vân tay dữ liệu */
       case 'wkCompact':     out = (typeof wkcApi_==='function') ? wkcApi_(p) : { ok:false, error:'Thiếu MMH_WkCompact.gs' }; break;   /* ⭐ 16/11/2026: dọn dòng trống WEEKLY (khoá key) */
-      case 'wkDiag':        out = (typeof wkDiag_==='function') ? wkDiag_(p) : { ok:false, error:'Thiếu MMH_WkDiag.gs' }; break;   /* ⭐ 16/11/2026: chẩn đoán tốc độ đọc WEEKLY (chỉ đọc) */
+      case 'wkDiag':        out = (typeof wkDiag_==='function') ? wkDiag_(p) : { ok:false, error:'Thiếu MMH_WkDiag.gs' }; break;
+      case 'tzFix':         out = (typeof tzFix_==='function') ? tzFix_(p) : { ok:false, error:'Thiếu MMH_TzFix.gs' }; break;   /* ⭐ 14/12/2026: múi giờ file ⇒ GMT+7 (khoá = 8 ký tự cuối SS_ID) */   /* ⭐ 16/11/2026: chẩn đoán tốc độ đọc WEEKLY (chỉ đọc) */
       case 'sheets':        out = sheetInfo(); break;    /* ⭐ v5.12: kiểm tra đang đọc đúng sheet nào */
       case 'boot':          out = boot(user); break;
       /* ⭐ v10: tải NHẸ — chỉ danh sách task + vân tay (nhanh hơn boot 3–5 lần) */
