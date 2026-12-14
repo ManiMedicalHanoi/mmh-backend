@@ -92,6 +92,7 @@ var PQ_BANK = {
     title: 'Vật liệu nha khoa MANI',
     sub: 'Bài kiểm tra · Composite, Mani Bond, tẩy trắng',
     perQ: 20, n: 10, pass: 6, prizeN: 999, once: true, prize: 'Đúng từ 6/10 câu nhận 1 túi cói MANI',
+    next: ['Trâm máy NiTi', 'Mũi khoan kim cương', 'Mũi khoan cắt răng số 8', 'Mũi khoan mài kẽ'],   // câu cuối: chủ đề đào tạo tiếp theo (+ ô sản phẩm khác)
     // out (NPP + ngày đào tạo): thêm khi người dùng cho biết buổi đào tạo
     qs: [
       { c: 1, q: 'Trám răng sau nhanh, đặt một lớp dày đến 4 mm thì chọn dòng composite nào?', o: ['Mani Micro', 'Mani Bulk', 'Mani Flo-V', 'Mani EG'], a: 1, x: 'Mani Bulk: độ sâu trùng hợp 4 mm; các dòng khác đặt lớp tối đa 2 mm.' },
