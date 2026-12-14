@@ -262,6 +262,19 @@ await step('12_cdt', async () => {
   await mark([['^Chưa đóng thầu', 1], ['Thời điểm đóng thầu', 2]], { scroll: 1 });
   await shot('12b_cdt_chua_dong');
 });
+
+// 13 ─ file Google Sheet đăng ký theo dõi công khai (SH_SHEET) — chỉ xem, không ghi
+await step('13_sheet', async () => {
+  const u = process.env.SH_SHEET; if (!u) return;
+  for (const [gid, nm] of [['', '13a_sheet_dang_ky'], ['guide', '13b_sheet_huong_dan'], ['inv', '13c_sheet_danh_muc']]) {
+    await pg.goto(u, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
+    await pg.waitForTimeout(9000);
+    const want = { '': 'Đăng ký theo dõi', guide: 'Hướng dẫn', inv: 'Danh mục chủ đầu tư' }[gid];
+    const t = pg.locator(`.docs-sheet-tab:has-text("${want}")`).first();
+    if (await t.count()) { await t.click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(3500); }
+    await shot(nm);
+  }
+});
 await b.close();
 SAVE();
 say('Xong. Ảnh:', fs.readdirSync(OUT).join(', '));
