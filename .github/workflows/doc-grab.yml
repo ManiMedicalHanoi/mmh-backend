@@ -5,7 +5,9 @@ on:
   push:
     branches: ['claude/**']
     paths: ['research/docgrab/jobs.json']
-concurrency: { group: doc-grab-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: doc-grab-${{ github.ref }}
+  cancel-in-progress: false
 permissions: { contents: write }
 jobs:
   grab:
