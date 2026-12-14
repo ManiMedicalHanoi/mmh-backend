@@ -67,6 +67,7 @@ function kscMirFix_(p) {
 function kscMirDiag_(p) {
   var KEY = '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0';
   if (String(p.key || '') !== KEY.slice(-8)) return { ok: false, error: 'key' };
+  if (p.op === 'probe') return kscMirProbe_(p);   // 14/12/2026: thử ghi từng ô, báo lỗi lưu
   if (p.op === 'tab') { var ctx0 = kscCtx_(SpreadsheetApp.getActive() || SpreadsheetApp.openById(KEY)); return { ok: true, tab: kscMirTab_(SpreadsheetApp.openById(KSC.MKT_ID), ctx0) }; }   // dựng lại tab KPI MIR report ngay
   var out = { ok: true }, kind = function (v) { return kscIsDate_(v) ? 'D:' + Utilities.formatDate(v, KSC.TZ, 'yyyy-MM-dd') : typeof v === 'number' ? 'N:' + v : 'S:' + String(v); };
   var mss = SpreadsheetApp.openById(KSC.MKT_ID);
@@ -158,4 +159,48 @@ function kscMirTab_(mss, ctx) {
   var fmt = function (c, f) { if (c != null) try { sh.getRange(r0, c + 1, want.length, 1).setNumberFormat(f); } catch (eF) {} };
   fmt(cM, '0'); fmt(cR, '#,##0'); fmt(cI, '#,##0'); fmt(cMir, '0.00%'); fmt(cK, '0.00%'); fmt(cP, '0%');
   return { tab: 'KPI MIR report', changed: true, rows: want.length, cells: chg, backup: stale };
+}
+
+/* ════════════════ THỬ GHI MIR VÀO 3. DETAIL KPI (14/12/2026) ════════════════
+   Hiện tượng: KPI SYNC STATUS báo "✓ OK · ghi 16 ô" mỗi lượt nhưng 3. Detail KPI vẫn giữ MIR cũ (tổng tin ÷ tổng tiếp cận)
+   và nhật ký _CRM_SYNC_LOG dừng từ 08/12/2026 15:34 (lúc khoá sheet) ⇒ nghi lệnh ghi bị Google huỷ khi lưu dồn (flush).
+   ?action=mirDiag&key=<8 ký tự cuối ID file KPI>&op=probe[&all=1]
+     ghi TỪNG ô Actual tháng của C17-01 / C17-02 (all=1: cả C17-03 → C17-06) theo đúng số đồng bộ đang tính,
+     mỗi ô flush riêng trong try/catch ⇒ trả ô nào ghi được / lỗi gì, đọc lại giá trị sau khi ghi; thử thêm 1 dòng _CRM_SYNC_LOG. */
+function kscMirProbe_(p) {
+  var KEY = '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0';
+  var ss = SpreadsheetApp.getActive() || SpreadsheetApp.openById(KEY), ctx = kscCtx_(ss), L = ctx.L, sh = ctx.sh, K = KSC_MKT.CODES;
+  var months = L.months.filter(function (m) { return m <= ctx.curYm; });
+  var X = kscMktCollect_(SpreadsheetApp.openById(KSC.MKT_ID), months), data = {};
+  data[K.mirEvent] = {}; data[K.mirProduct] = {};
+  if (p.all === '1') { data[K.postOnTime] = {}; data[K.content] = {}; data[K.designOnTime] = {}; data[K.score] = {}; }
+  months.forEach(function (m) {
+    ['event', 'product'].forEach(function (t) { var a = X.ads[t + '|' + m]; if (a && a.rs && a.rs.length) data[t === 'event' ? K.mirEvent : K.mirProduct][m] = kscAvg_(a.rs); });
+    if (p.all === '1') {
+      data[K.content][m] = X.links[m];
+      if (X.plan[m] > 0) data[K.postOnTime][m] = X.onTime[m] / X.plan[m];
+      if (X.hasOrder) { data[K.score][m] = X.pts[m]; if (X.req[m] > 0) data[K.designOnTime][m] = X.ok[m] / X.req[m]; }
+    }
+  });
+  var out = { ok: true, op: 'probe', user: '', cells: [] };
+  try { out.user = Session.getEffectiveUser().getEmail().replace(/@.*/, ''); } catch (eU) {}
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return { ok: false, error: 'busy' };
+  try {
+    Object.keys(data).forEach(function (code) {
+      var r = L.rows[code]; if (r == null) return;
+      Object.keys(data[code]).forEach(function (k) {
+        var m = Number(k), c = L.aCol[m]; if (c == null) return;
+        var v = kscExact_(data[code][k]), was = L.V[r][c], rg = sh.getRange(r + 1, c + 1), o = { code: code, m: m, a1: rg.getA1Notation(), was: was, want: v };
+        if (L.F[r][c]) { o.skip = 'ô có công thức'; out.cells.push(o); return; }
+        try { rg.setValue(v); SpreadsheetApp.flush(); o.now = rg.getValue(); o.ok = kscSame_(o.now, v); }
+        catch (eW) { o.ok = false; o.err = String(eW && eW.message || eW).slice(0, 200); }
+        out.cells.push(o);
+      });
+    });
+    try { kscLog_(ss, 'mkt · probe', 'push', 'thử ghi MIR theo trung bình từng chiến dịch'); SpreadsheetApp.flush(); out.log = 'ok'; }
+    catch (eL) { out.log = String(eL && eL.message || eL).slice(0, 200); }
+  } finally { lock.releaseLock(); }
+  out.written = out.cells.filter(function (c) { return c.ok; }).length;
+  out.failed = out.cells.filter(function (c) { return c.ok === false; }).length;
+  return out;
 }
