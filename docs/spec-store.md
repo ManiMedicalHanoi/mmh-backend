@@ -1,4 +1,4 @@
-# Kho thông số kỹ thuật đối thủ — dao + chỉ khâu nhãn khoa (12/12/2026)
+# Kho thông số kỹ thuật đối thủ — dao + chỉ khâu nhãn khoa (12/12/2026) · ghim da (14/12/2026)
 
 Người dùng yêu cầu: gom thông số kỹ thuật, xuất xứ, chứng nhận của **mọi hãng đã trúng thầu công lập** (dao phẫu thuật nhãn khoa + chỉ khâu nhãn khoa, từ 2024),
 đọc từ **trang chính thức của hãng**, chia theo đúng bộ tiêu chí của file thông số MANI (16/11/2026) ⇒ biết hãng nào đáp ứng / không đáp ứng tiêu chí nào,
@@ -40,7 +40,7 @@ POST dạng form: `curl -sS -L "$URL" --data-urlencode action=… --data-urlenco
 
 ## 3. Phiên nghiên cứu một hãng (tin nhắn có `kind: "spec"`)
 
-Tin nhắn mở phiên có JSON `{kind:"spec", brand, g, gname, origin, rows, qty, codes, names, bidders}`: `g` = `MK-DAO` (dao phẫu thuật nhãn khoa) hoặc `MK-CHI` (chỉ khâu nhãn khoa),
+Tin nhắn mở phiên có JSON `{kind:"spec", brand, g, gname, origin, rows, qty, codes, names, bidders}`: `g` = `MK-DAO` (dao phẫu thuật nhãn khoa), `MK-CHI` (chỉ khâu nhãn khoa) hoặc `NG-MANIPLER` (ghim da · kìm đính da dùng một lần),
 `codes` = mã đã trúng thầu, `names` = tên hàng trong hồ sơ, `bidders` = nhà thầu đã chào hãng này. Mỗi phiên chỉ một hãng × nhóm. Không hỏi lại người dùng.
 
 1. `tsStep` "Tìm trang chính thức của hãng". Tìm địa chỉ bằng công cụ tìm kiếm rồi **mở trang thật** (WebFetch hoặc `curl -sL --max-time 40 -A "Mozilla/5.0"`).
@@ -52,6 +52,7 @@ Tin nhắn mở phiên có JSON `{kind:"spec", brand, g, gname, origin, rows, qt
    - ISO 13485 (tổ chức cấp, số, hạn).
    - CE (MDD hay MDR, số tổ chức chứng nhận).
    - FDA Hoa Kỳ: 510(k) `https://api.fda.gov/device/510k.json?search=applicant:"…"&limit=20`; đăng ký cơ sở + danh mục `https://api.fda.gov/device/registrationlisting.json?search=registration.name:"…"&limit=5`.
+     Ghim da tháo được = mã GDT (class I) hoặc GAG / GDW (510(k)).
      Dao nhãn khoa = mã HNN (class I, miễn 510(k)); chỉ khâu = class II, cần 510(k) (GAR nylon, GAW polypropylene, GAT polyester, GAM PGA…). Ghi rõ 510(k) phủ cỡ chỉ nào (vd. chỉ tới 6-0 trong khi trúng thầu 10-0).
    - Nhật Bản (MHLW / PMDA): số 承認 / 認証 / 届出 trong 添付文書 ở `https://www.pmda.go.jp/PmdaSearch/kikiSearch/` hoặc trang 一般的名称. Hãng ngoài Nhật chỉ đạt khi có số lưu hành tại Nhật đứng tên một công ty Nhật — không có bằng chứng thì ghi `unknown`.
    - Khác nếu thấy: MDSAP, CDSCO, NMPA, KFDA, TGA.
@@ -64,6 +65,9 @@ Quy tắc:
 - Chỉ ghi URL đã mở và đọc được nội dung. Trang nhà phân phối / trang bán hàng / hồ sơ thầu nước khác = nguồn phụ, `"tier":"secondary"`.
 - Sản phẩm MANI để đối chiếu: kho riêng tư `mmh-library` (không dùng thư mục `Confidential/`, bảng giá đại lý).
 - Không ghi kết quả vào kho git nào.
+- **Mọi link nguồn phải mở được và đúng nội dung** (người dùng phát hiện link chết / trang không liên quan 14/12/2026). Bộ dựng gói app mở lại từng link bằng trình duyệt thật
+  (vượt trang xác nhận nhân viên y tế, chụp màn hình), đối chiếu chữ trên trang với giá trị ghi; link chết ⇒ thông số hạ về "Chưa xác minh". Trang tra FDA (accessdata) chặn máy ⇒
+  đối chiếu bằng openFDA tương ứng. Nguồn là ảnh / PDF quét ⇒ ghi nhãn "nguồn yếu" trên app.
 
 ## 4. Mẫu JSON của `tsPutBrand`
 
@@ -95,6 +99,11 @@ Chỉ khâu: mỗi chất liệu (nylon, polypropylene, PGA…) là một `line`
 
 **Chỉ khâu**: `thread_material` (Nylon 6 / 6.6…) · `structure_color` · `usp_sizes` · `thread_length` · `armed` (1 kim / 2 kim) · `needle_type` (spatula, hình thang, side cutting…)
 · `needle_length` · `needle_diameter` · `needle_curvature` · `needle_material` (mác thép) · `needle_coating` · `pcs_per_box` · `sterilization` · `shelf_life` · `standards` (USP / EP) · `absorption_profile` · `tensile`.
+
+**Ghim da** (`NG-MANIPLER`, tiêu chí G01–G16 = MANI Manipler AZ / DSX / S-2 theo catalogue VN 25/02/2026 + IFU AZ ver.4): `staple_count` · `staple_size` (kích thước ghim SAU khi bấm, rộng × cao chân; ghi cả regular / wide)
+· `wire_diameter` · `staple_material` (316L / 304…) · `staple_coating` (PTFE…) · `mri` (MR Conditional + điều kiện) · `sizes` (các loại số ghim) · `anti_jam` (chống kẹt, ratchet) · `visibility` (cửa sổ / đầu trong suốt)
+· `trigger_force` · `device_size` · `firing_angle` · `rotating_head` · `sterilization` · `packaging` · `shelf_life` · `remover` (kìm tháo ghim). Kìm tháo ghim không phải dụng cụ bấm; kẹp cầm máu da đầu (Integra / Codman) không thuộc nhóm.
+Chứng nhận của nhóm ghim da lưu theo nhóm (FDA ghim da khác FDA chỉ khâu của cùng hãng).
 
 ## 6. Cách đánh giá đáp ứng (bộ dựng)
 

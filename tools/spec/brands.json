@@ -1,5 +1,5 @@
 {
-"_": "Bảng chuẩn hoá tên hãng dao + chỉ khâu nhãn khoa (tools/spec). alias: [tên chuẩn dùng trong kho thông số, biểu thức so trên chữ đã bỏ dấu, viết thường]. Thứ tự quan trọng (khớp đầu tiên thắng). noise = hãng của mặt hàng không phải dao / chỉ khâu nhãn khoa (kìm, trocar, dao nội soi…) — bỏ qua. noiseName = tên hàng không thuộc 2 nhóm.",
+"_": "Bảng chuẩn hoá tên hãng dao + chỉ khâu nhãn khoa + ghim da (tools/spec). alias: [tên chuẩn dùng trong kho thông số, biểu thức so trên chữ đã bỏ dấu, viết thường]. Thứ tự quan trọng (khớp đầu tiên thắng). noise = hãng của mặt hàng không phải dao / chỉ khâu nhãn khoa (kìm, trocar, dao nội soi…) — bỏ qua. noiseName = tên hàng không thuộc 2 nhóm. noise / noiseName chỉ áp dụng cho dao / chỉ nhãn khoa (ghim da: bỏ kìm tháo ghim, kẹp cầm máu da đầu).",
 "alias": [
 ["MANI", "\\bmani\\b|\\bms[tl]\\d|\\bmcu\\d"],
 ["Surgistar", "surgistar"],
@@ -78,7 +78,22 @@
 ["Covidien", "covidien"],
 ["Arthrex", "arthrex"],
 ["Armephaco", "armephaco"],
-["Simaeco", "simaeco"]
+["Simaeco", "simaeco"],
+["Teleflex (Hudson Respiratory Care Tecate)", "hudson respiratory|teleflex|\\bweck\\b"],
+["Sunmedix", "sunmedix"],
+["Ningbo Advan Electrical", "ningbo advan"],
+["Jiangsu Ripe", "\\bripe\\b"],
+["Changzhou Lookmed", "lookmed"],
+["Sinolinks", "sinolinks"],
+["Xi'an Kaydee", "kaydee"],
+["Jiangsu Coopwin", "coopwin"],
+["Zener Medtec", "zener"],
+["Changzhou Tongchuang", "tongchuang"],
+["Jiangsu Guanchuang", "guanchuang"],
+["Victor Medical", "victor medical"],
+["Qianjing", "qianjing"],
+["Precision (Changzhou) Medical", "precision \\(?changzhou"],
+["Integra", "integra|codman"]
 ],
 "noise": ["Oertli", "Vedkang", "Wuhan BMS", "AKTIVE", "Yueh Sheng", "Aero Medikal", "Hilbro", "Prime Tech Surgico", "Speedway Surgical", "Nopa", "PMS Precision Medical", "Aurora", "Skinmedience", "Teknimed", "Moria", "Arthrex", "Simaeco", "Covidien"],
 "noiseName": "kep |panh |forcep|kim mang kim|kep mang|kim kep|lam day|nang co|khau gan|sieu ben|troca|polyp|dao dot|dao noi|vit cot song"
