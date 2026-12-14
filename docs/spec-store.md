@@ -111,7 +111,7 @@ Chứng nhận của nhóm ghim da lưu theo nhóm (FDA ghim da khác FDA chỉ 
 Khoá spec của nhóm nha khoa = chính id tiêu chí; người nghiên cứu CHẤM từng tiêu chí so với giá trị MANI (`eval`: y / n / p / u, số liệu composite so với MANI CÙNG LOẠI — đặc / lỏng / bulk).
 Không dùng: số đọc ước lượng từ biểu đồ, số của dòng sản phẩm khác cùng hãng; quy cách đóng gói khác MANI chỉ là "một phần".
 Hàng xếp nhầm nhóm trong dữ liệu thầu (cọ / tăm bôi keo, côn gutta, đai trám, chêm, kem đánh răng, hoá chất tẩy vải, mũi khoan sọ não) không đưa vào so sánh (`watch.mjs ▸ NK_ACC`).
-**GDF (tên cũ của MANI Medical Germany) và Schütz Dental thuộc tập đoàn MANI** — không phải đối thủ (`NK_SKIPB`).
+**GDF = tên cũ của MANI Medical Germany** ⇒ tính là MANI (kho thị trường `BRANDS`), không phải đối thủ (`NK_SKIPB`). **Schütz Dental** thuộc tập đoàn MANI nhưng ở Việt Nam do đơn vị khác phân phối ⇒ vẫn là hãng cạnh tranh của MMH (người dùng xác nhận 14/12/2026).
 
 ## 6. Cách đánh giá đáp ứng (bộ dựng)
 
