@@ -76,14 +76,16 @@ for (const g of RELATED) D.groups.push({ id: g.id, sp: g.sp, name: g.name, short
 const inKho = new Set(); { const H = kho[0], a = H.indexOf('Số TBMT'), b = H.indexOf('Danh mục hàng hóa'); for (const r of kho.slice(1)) inKho.add(tbBase(r[a]) + '|' + fold(r[b]).slice(0, 50)); }
 const stat = {}; let skipK = 0, skipM = 0, nodate = 0;
 const rel = [];
+/* 14/12/2026: "khám mắt" chứa "ham mat" ⇒ trước đây máy sinh hiển vi khám mắt bị coi là nha khoa; BV vừa Mắt vừa RHM (vd. BV Mắt - Răng Hàm Mặt Cần Thơ) ⇒ xét theo tên hàng */
+const mixEye = (ht, fi) => ht === 'BV Răng Hàm Mặt' && /\bmat\b/.test(fi.replace(/\bham mat\b/g, ' '));
 for (const r of hh) {
   const [reg, prov, inv, tb0, lot, win, nm, br, dvt, kl, dg] = r;
   const tb = tbBase(tb0), t = fold(nm); if (!t) continue;
   if (inKho.has(tb + '|' + t.slice(0, 50))) { skipK++; continue; }
   if (MMH_LIKE.test(t)) { skipM++; continue; }
   const ht = hospType(inv), fi = fold(inv);
-  const eyeH = ht === 'BV Mắt', dentH = ht === 'BV Răng Hàm Mặt';
-  const eyeC = eyeH || EYE_CTX.test(t) && !/ham mat/.test(t), dentC = dentH || DENT_CTX.test(t);
+  const eyeH = ht === 'BV Mắt' || mixEye(ht, fi), dentH = ht === 'BV Răng Hàm Mặt';
+  const eyeC = eyeH || EYE_CTX.test(t) && !/\bham mat\b/.test(t), dentC = dentH || DENT_CTX.test(t);
   let g = null;
   for (const x of RELATED) { if (!x.re.test(t) || x.not && x.not.test(t)) continue;
     if (x.sp === 'rang' && eyeH && !DENT_CTX.test(t)) continue; if (x.sp === 'mat' && dentH && !EYE_CTX.test(t)) continue; if (x.ctx && !(x.sp === 'mat' ? eyeC : dentC)) continue; if (x.sp === 'mat' && /nha khoa|\brang\b/.test(t)) continue; if (x.sp === 'rang' && x.ctx && /nhan khoa|giac mac/.test(t)) continue; g = x; break; }
@@ -104,8 +106,8 @@ if (RAW) {
     if (hhTb.has(tb)) { rawDup++; continue; }
     if (inKho.has(tb + '|' + t.slice(0, 50))) { skipK++; continue; }
     if (MMH_LIKE.test(t)) { skipM++; continue; }
-    const ht = hospType(inv), eyeH = ht === 'BV Mắt', dentH = ht === 'BV Răng Hàm Mặt';
-    const eyeC = eyeH || EYE_CTX.test(t) && !/ham mat/.test(t), dentC = dentH || DENT_CTX.test(t);
+    const ht = hospType(inv), eyeH = ht === 'BV Mắt' || mixEye(ht, fold(inv)), dentH = ht === 'BV Răng Hàm Mặt';
+    const eyeC = eyeH || EYE_CTX.test(t) && !/\bham mat\b/.test(t), dentC = dentH || DENT_CTX.test(t);
     let g = null;
     for (const x of RELATED) { if (!x.re.test(t) || x.not && x.not.test(t)) continue;
       if (x.sp === 'rang' && eyeH && !DENT_CTX.test(t)) continue; if (x.sp === 'mat' && dentH && !EYE_CTX.test(t)) continue; if (x.ctx && !(x.sp === 'mat' ? eyeC : dentC)) continue; if (x.sp === 'mat' && /nha khoa|\brang\b/.test(t)) continue; if (x.sp === 'rang' && x.ctx && /nhan khoa|giac mac/.test(t)) continue; g = x; break; }
@@ -155,7 +157,7 @@ const LI = new Map(); const bids = allBids.filter(b => latest.has(b[0])).map(b =
 D.bidAgg = Object.entries(BA).map(([w, o]) => [+w, o.mat || [0, 0], o.rang || [0, 0], o.ngoai || [0, 0]]);
 console.log('chi tiết tham dự giữ lại:', bids.length);
 const NAME_EYE = /nhan khoa|phaco|thuy tinh the|dich kinh|giac mac|vong mac|glocom|glaucom|khuc xa|noi nhan|mong mat|benh vien mat|phau thuat mat|chuyen khoa mat|vat tu mat\b/;
-const NAME_DEN = /nha khoa|\brang\b|ham mat|noi nha|chinh nha|implant/;
+const NAME_DEN = /nha khoa|\brang\b|\bham mat|noi nha|chinh nha|implant/;
 const THM = new Map(TH.map(r => [tbBase(r['Số TBMT']), r]));
 const F = mk([]), STG = { khmt: 0, tbmt: 1, kqdt: 2 };
 const NB = new Map(); for (const r of nt) { const tb = tbBase(r[0]); let s = NB.get(tb); if (!s) NB.set(tb, s = new Set()); s.add(fold(r[2]).slice(0, 40)); }

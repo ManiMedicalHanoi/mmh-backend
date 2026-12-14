@@ -1607,4 +1607,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   PDF có trang scan ⇒ gửi ẢNH các trang có bảng (OCR Tesseract của bảng scan làm lệch dòng — thử 14/12: OCR sai 2/12 dòng, ảnh đúng 12/12, 0,003 USD) ⇒ `op=itput` ⇒ sheet ẩn **THEO DÕI · DANH MỤC HÀNG HÓA**.
   Chi phí cộng `WTE_AI_USE` (chung hạn mức `WTE_AI_CAP`). `botMarket op=docl&all=1` ⇒ `ia` ⇒ build3 gắn `ia` vào gói dữ liệu Tender Result v34 (bảng danh mục, dải tin chỉ đưa gói vào trang nhóm khi danh mục có dòng của nhóm).
   Chẩn đoán: `botText op=itstat` · `op=itget&no=<PL… / IB…>`; thử 1 file không ghi: workflow Thầu — đọc chữ hồ sơ ▸ id = <Drive file id>, dry, ai_min 0.
-
+- **14/12/2026 — Tender Result: phân loại "khám mắt" + doanh số Sales cập nhật theo dòng (người dùng)**: `tools/kqtt/build2.mjs` + `related.mjs` — "k**hám mắt**" chứa "ham mat" ⇒ máy sinh hiển vi khám mắt bị xếp nha khoa;
+  nay mọi phép thử "hàm mặt" có ranh giới từ (`\bham mat`), bệnh viện vừa Mắt vừa RHM (vd. BV Mắt - Răng Hàm Mặt Cần Thơ) xét theo tên hàng (`mixEye`). Thêm luật phân loại mới: không dùng chuỗi con không ranh giới cho từ ngắn.
+  crm-surgical `MMH_FcRevSum.gs` v1.1 ▸ `fuRevSum` trả thêm `det.rows` = [tier exp|bid|no, kind, cơ sở, tỉnh, PIC, VND, bước, SL, tư nhân] ⇒ build3 `sales.det` (USD, + cơ hội CRM Dental tách theo nhóm SP, SL × giá TB khi Sales chưa nhập tiền)
+  ⇒ app Tender Result v35 ▸ Hợp đồng đang cung cấp ▸ khối "Doanh số Sales cập nhật" (theo nhóm SP · tỉnh · cơ sở).
