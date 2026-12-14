@@ -44,6 +44,8 @@ function wtRoute_(e, isPost) {
   }
   const a = String(p.action || '');
   if (!/^(w[A-Z]\w*|bot[A-Z]\w*)$/.test(a)) return null;
+  // 14/12/2026 — MMH_PubWatch.gs: link Xác nhận / Huỷ theo dõi trong email công khai ⇒ trang HTML
+  if (a === 'wPubOk' || a === 'wPubOff') { try { return pwPage_(a, p); } catch (x) { return HtmlService.createHtmlOutput('Lỗi: ' + String((x && x.message) || x)); } }
   let out;
   try { out = wtDo_(a, p); } catch (x) { out = { ok: false, error: String((x && x.message) || x) }; }
   const cb = String(p.callback || '');
@@ -70,8 +72,10 @@ function wtDo_(a, p) {
   if (/^bot/.test(a)) {
     if (!wtBotOk_(p.key)) {
       // v1.9 — tiện ích Chrome / Edge "MMH Tải hồ sơ thầu" dùng PHIÊN EMAIL của người cài (không cần khoá bot), chỉ các lệnh tải (MMH_WatchExt.gs)
-      if (!wtS_(p.tk) || WTX.ACTIONS.indexOf(a) < 0) return { ok: false, code: 'KEY', error: 'Khoá bot không đúng.' };
-      const ext = wtWho_(p);
+      if ((!wtS_(p.tk) && !wtS_(p.pwk)) || WTX.ACTIONS.indexOf(a) < 0) return { ok: false, code: 'KEY', error: 'Khoá bot không đúng.' };
+      // 14/12/2026: người ngoài MMH dùng Mã kích hoạt (email xác nhận theo dõi công khai — MMH_PubWatch.gs), không có phiên email công ty
+      const ext = wtS_(p.tk) ? wtWho_(p) : pwExtWho_(p);
+      if (ext.pub && a === 'botKqtt') return { ok: false, code: 'KEY', error: 'KQTT theo từ khoá chỉ dành cho nhân sự MMH.' };
       if (ext.err) return { ok: false, code: 'AUTH', error: ext.err };
       p.bot = p.worker = wtxName_(ext, p);
       p._ext = ext;
@@ -122,6 +126,7 @@ function wtDo_(a, p) {
     if (a === 'botPkgDone') return wtaPkgDone_(p);
     return { ok: false, error: 'Không có lệnh ' + a };
   }
+  if (/^wPub/.test(a)) return pwAction_(a, p);   // 14/12/2026 — MMH_PubWatch.gs (khoá = 8 ký tự cuối Script ID)
   const me = wtWho_(p);
   if (me.err) return { ok: false, code: 'AUTH', error: me.err };
   wtEnsureTrig_();

@@ -1,0 +1,36 @@
+name: Muasamcong — chụp ảnh đào tạo (phiên Claude)
+# 14/12/2026: chụp ảnh THẬT các màn hình muasamcong (chỉ đọc, không gọi máy chủ MMH) cho bộ PowerPoint đào tạo tra cứu & phân tích thầu.
+# Chạy khi sửa research/shots/run.txt trên nhánh claude/** (dòng: SH_TB=…, SH_TB2=…, SH_INV=…). Ảnh + chữ trang ghi lên chính nhánh đó (research/shots/out/).
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['research/shots/run.txt']
+concurrency: { group: msc-shots, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  shots:
+    if: ${{ github.ref_name != 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Cài trình duyệt
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-noto-core >/dev/null || true
+      - name: Chụp
+        run: |
+          set -a; grep -E '^[A-Z_0-9]+=' research/shots/run.txt > /tmp/env.txt || true; . /tmp/env.txt; set +a
+          cp tools/msc/shots.mjs /tmp/pw/ && cd /tmp/pw && SH_OUT=/tmp/pw/out node shots.mjs
+      - name: Ghi ảnh lên nhánh
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          TS=$(date -u +%Y%m%d-%H%M); mkdir -p research/shots/out/$TS
+          cp -r /tmp/pw/out/. research/shots/out/$TS/ 2>/dev/null || true
+          git add -A research/shots
+          git commit -m "Muasamcong: ảnh chụp đào tạo $TS" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done

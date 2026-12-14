@@ -1,0 +1,5 @@
+# Ảnh chụp ghi vào research/shots/out/ (chỉ trên nhánh phiên Claude — xoá trước khi gộp main)
+SH_TB=IB2600604507
+SH_TB3=IB2600621544
+SH_PL=PL2600384169
+SH_INV="Bệnh viện Mắt Trung ương"
