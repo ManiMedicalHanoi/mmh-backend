@@ -86,10 +86,11 @@ def ask(client, hb, it, part, k, nk):
     head = (f"Gói thầu: {it.get('pkg') or '(không rõ)'}\nChủ đầu tư: {it.get('inv') or '(không rõ)'}\nTài liệu: {it.get('kind') or ''} — {it.get('name') or ''}\n"
             + (f"(Phần {k}/{nk} của chữ tài liệu; chỉ trả các mặt hàng có trong phần này. Mặt hàng ở đầu phần đã có trong phần trước thì bỏ.)\n" if nk > 1 else '')
             + '\nCHỮ TÀI LIỆU (vùng bảng):\n' + part)
-    m = client.messages.create(model=MODEL, max_tokens=32000,
-                               system=[{'type': 'text', 'text': hb + '\n\n' + RULES, 'cache_control': {'type': 'ephemeral'}}],
-                               output_config={'format': {'type': 'json_schema', 'schema': SCHEMA}},
-                               messages=[{'role': 'user', 'content': head}])
+    with client.messages.stream(model=MODEL, max_tokens=32000,   # danh mục dài ⇒ phải stream (SDK từ chối gọi thường khi max_tokens lớn)
+                                system=[{'type': 'text', 'text': hb + '\n\n' + RULES, 'cache_control': {'type': 'ephemeral'}}],
+                                output_config={'format': {'type': 'json_schema', 'schema': SCHEMA}},
+                                messages=[{'role': 'user', 'content': head}]) as st:
+        m = st.get_final_message()
     u = m.usage
     tin = u.input_tokens or 0; cw = getattr(u, 'cache_creation_input_tokens', 0) or 0; cr = getattr(u, 'cache_read_input_tokens', 0) or 0
     usd = (tin * PRICE['in'] + (u.output_tokens or 0) * PRICE['out'] + cw * PRICE['cw'] + cr * PRICE['cr']) / 1e6

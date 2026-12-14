@@ -112,8 +112,21 @@ if (process.env.KQTT_LIVE && KEY) { const r = await tiPost({ action: 'botMarket'
     const used = new Set([...packs.map(p => p[11]), ...rows.map(r => r[9])]); let n = 0;
     for (const [b, L] of Object.entries(r.ix || {})) { const i = PI.get(String(b).toUpperCase()); if (i == null || !used.has(i)) continue; dl[i] = L; n++; }
     console.log('Dòng danh mục HSMT / KHLCNT:', JSON.stringify({ server: r.n, lines: r.lines, inBundle: n })); } else console.log('docl lỗi', r && (r.error || r.code)); }
+/* 14/12/2026 (người dùng: "bấm thông báo kế hoạch mà không thấy trong đó có sản phẩm nào"): TOÀN BỘ danh mục hàng hóa đọc được trong QĐ phê duyệt KHLCNT / HSMT
+   (tender-info MMH_WatchItems.gs, Claude dựng lại bảng) ⇒ ia[chỉ số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}]
+   — chỉ gói chưa có kết quả (kế hoạch / mời thầu) của app. Đồng thời báo máy chủ các gói này để dựng danh mục trước (op=itwant). */
+const ia = {};
+if (process.env.KQTT_LIVE && KEY) {
+  const open = packs.filter(p => p[0] !== 2).sort((x, y) => (y[1] || 0) - (x[1] || 0)), want = [];
+  for (const p of open) { const m = /(IB|PL)\d{8,}/i.exec(String(D.pkgs[p[11]] || '')); if (m) want.push(m[0].toUpperCase()); }
+  const w = await tiPost({ action: 'botText', op: 'itwant', nos: want.slice(0, 3000) }); console.log('Gói cần dựng danh mục hàng hóa:', want.length, w && w.ok ? 'đã báo máy chủ' : 'lỗi ' + (w && w.error));
+  const r = await tiPost({ action: 'botMarket', op: 'docl', all: '1', maxR: 80 });
+  if (r && r.ok && r.ia) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
+    const use = new Set(open.map(p => p[11])); let n = 0, it = 0;
+    for (const [b, docs] of Object.entries(r.ia)) { const i = PI.get(String(b).toUpperCase()); if (i == null || !use.has(i)) continue; ia[i] = docs; n++; it += docs.reduce((t, d) => t + d.r.length, 0); }
+    console.log('Danh mục hàng hóa đầy đủ:', JSON.stringify({ server: Object.keys(r.ia).length, inBundle: n, items: it })); } else console.log('docl all lỗi', r && (r.error || r.code)); }
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
-  groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, forms: D.forms, sales,
+  groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, ia, forms: D.forms, sales,
   brands: D.brands.map(b => /humanoptic/i.test(b) ? 'HumanOptics' : b), types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
 fs.writeFileSync(OUT, JSON.stringify(data));
 console.log('build3:', JSON.stringify({ rows: rows.length, packs: packs.length, bids: data.bids.length, kb: Math.round(fs.statSync(OUT).size / 1024) }));
