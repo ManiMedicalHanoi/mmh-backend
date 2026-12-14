@@ -3,6 +3,8 @@
  * v3.5 (21/11/2026, người dùng yêu cầu): kết quả theo NPP — mỗi bài có out = [{ npp, date, to? }] (buổi đào tạo dùng bài này) ⇒ lượt làm bài ghi thêm vào tab
  *   của NPP trong Sheet kết quả (PQ_OUT.TABS: Meci · SPI · Nam Dũng · Việt Thái), cột "Ngày đào tạo" = date. Lượt thuộc buổi có from (= date) gần nhất trước giờ nộp
  *   (tới to, nếu có). Buổi mới: thêm 1 phần tử vào out của bài dùng cho buổi đó (bài mới thì tạo bài mới).
+ * v3.7 (14/12/2026, người dùng duyệt): thêm bài 'mmg-1' (Vật liệu nha khoa MANI: composite, Mani Bond, tẩy trắng) cho bộ slide đào tạo NPP / đại lý.
+ *   c1 chọn dòng composite · c2 đặc tính composite · c3 Mani Bond · c4 tẩy trắng · c5 thứ tự Bleach'n Shine, nhà máy. Chưa có out (NPP, ngày đào tạo).
  * v3.4 (21/11/2026, người dùng yêu cầu): 'nha-khoa-3' thêm 6 câu JIZAI + composite vào nhóm c1 (deck v3 có slide JIZAI, composite chi tiết) — mỗi lượt vẫn 2/10 câu nhóm c1,
  *   8/10 câu về 2 sản phẩm mới. Câu "thận trọng quanh vùng nào" đổi đáp án nhiễu "Xoang hàm và men răng" ⇒ "Men răng và ngà răng" (slide an toàn nay nhắc xoang hàm).
  *   (khoá out: xem v3.5).
@@ -83,6 +85,24 @@ var PQ_BANK = {
       { c: 5, q: 'Chiều dài làm việc của Carbide Bur 1559L?', o: ['3 mm', '6 mm', '11 mm', '15 mm'], a: 1, x: 'Chiều dài làm việc 6 mm, đường kính tối đa 1,4 mm; tổng chiều dài 25 mm hoặc 28 mm.' },
       { c: 5, q: 'Hai đặc điểm lưỡi cắt của Carbide Bur 1559L?', o: ['Lưỡi cắt dạng xoắn và rãnh cắt chéo', 'Hạt kim cương và lớp phủ niken', 'Đầu không cắt và chuôi CA', 'Lưỡi thẳng và chuôi dài 34 mm'], a: 0, x: 'Lưỡi cắt dạng xoắn giảm rung; rãnh cắt chéo nâng hiệu quả cắt.' },
       { c: 5, q: 'IPR-01EF dùng cho thủ thuật nào?', o: ['Mở tủy', 'Mài kẽ răng trong chỉnh nha', 'Tháo mão kim loại', 'Lấy ngà sâu'], a: 1, x: 'Đầu 0,19 mm, hạt siêu mịn, contra-angle tối đa 160.000 vòng/phút, dùng một lần.' }
+    ]
+  },
+  'mmg-1': {
+    title: 'Vật liệu nha khoa MANI',
+    sub: 'Bài kiểm tra · Composite, Mani Bond, tẩy trắng',
+    perQ: 20, n: 10, pass: 6, prizeN: 5, prize: 'Top 5 điểm cao nhất (đạt từ 6/10 câu) nhận túi cói MANI',
+    // out (NPP + ngày đào tạo): thêm khi người dùng cho biết buổi đào tạo
+    qs: [
+      { c: 1, q: 'Trám răng sau nhanh, đặt một lớp dày đến 4 mm thì chọn dòng composite nào?', o: ['Mani Micro', 'Mani Bulk', 'Mani Flo-V', 'Mani EG'], a: 1, x: 'Mani Bulk: độ sâu trùng hợp 4 mm; các dòng khác đặt lớp tối đa 2 mm.' },
+      { c: 1, q: 'Răng cửa cần thẩm mỹ cao, nhiều màu men, dễ đánh bóng thì gợi ý dòng nào?', o: ['Mani Bulk', 'Mani Flo-V', 'Mani Micro', 'Mani Nano'], a: 2, x: 'Mani Micro: 6 màu men, 5 màu ngà, đánh bóng đạt độ bóng cao.' },
+      { c: 2, q: 'Mani Nano có độ co ngót bao nhiêu, lợi ích là gì?', o: ['1,66%: ít hở bờ, ít ê buốt', '3,3%: màu sáng hơn', '2,4%: chảy lỏng tốt', '4 mm: trám khối'], a: 0, x: 'Co ngót 1,66%, thấp nhất trong năm dòng composite MANI.' },
+      { c: 2, q: 'Mani Flo-V là composite lỏng độ nhớt cao. Lợi ích là gì?', o: ['Bơm đúng chỗ, không chảy tràn', 'Không cần keo dán', 'Không cần chiếu đèn', 'Đặt một lớp 4 mm'], a: 0, x: 'Hạt độn 77%, độ nhớt cao: bơm chính xác, không chảy tràn khi bơm.' },
+      { c: 3, q: 'Ưu điểm chính của keo dán Mani Bond thế hệ 7 là gì?', o: ['Xoi mòn, primer, bond trong một lần bôi', 'Không cần chiếu đèn', 'Phải xoi mòn acid toàn bộ', 'Chỉ dùng cho sứ'], a: 0, x: 'Một thành phần, tự xoi mòn; có 10-MDP và 4-META; lực dán trên 30 MPa.' },
+      { c: 3, q: 'Cách bôi Mani Bond đúng là gì?', o: ['Giữ keo ít nhất 20 giây, thổi nhẹ, chiếu đèn 10 giây', 'Giữ 5 giây, chiếu đèn 5 giây', 'Giữ 60 giây, chiếu đèn 30 giây', 'Không cần chiếu đèn'], a: 0, x: 'Bôi một lần, để yên 20 giây, thổi nhẹ khí nén không dầu, chiếu đèn 10 giây.' },
+      { c: 4, q: "Tẩy trắng tại ghế với gel Mani Bleach Office có cần đèn tẩy trắng không?", o: ['Không: gel tự duy trì hoạt tính; dùng đèn có thể gây quá nhiệt, ê buốt', 'Bắt buộc đèn plasma', 'Bắt buộc laser', 'Chiếu đèn 40 giây mỗi răng'], a: 0, x: "Bleach'n Shine tự trộn, không cần đèn tẩy trắng." },
+      { c: 4, q: 'Gel Mani Bleach Office hạn chế ê buốt nhờ đâu?', o: ['pH trung tính, có kali nitrat và natri florua', 'Nồng độ chỉ 10%', 'Chiếu đèn plasma', 'Giữ gel 60 phút'], a: 0, x: 'Hydrogen peroxide 35%, pH trung tính, có kali nitrat và natri florua.' },
+      { c: 5, q: "Ba sản phẩm của Bleach'n Shine dùng theo thứ tự nào?", o: ['Gingiva Protector, rồi Bleach Office, rồi After Bleach Care', 'Bleach Office, rồi Gingiva Protector, rồi After Bleach Care', 'After Bleach Care, rồi Bleach Office, rồi Gingiva Protector', 'Gingiva Protector, rồi After Bleach Care, rồi Bleach Office'], a: 0, x: 'Bảo vệ nướu, tẩy trắng, rồi chăm sóc sau tẩy trắng.' },
+      { c: 5, q: 'Vật liệu nha khoa MANI (composite, Mani Bond, tẩy trắng) được phát triển và sản xuất ở đâu?', o: ['Đức, nhà máy MANI Medical Germany', 'Nhật Bản', 'Việt Nam', 'Trung Quốc'], a: 0, x: 'Nhà máy MANI Medical Germany tại Rosbach, Đức.' }
     ]
   },
   'nha-khoa-3': {
