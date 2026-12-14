@@ -16,7 +16,7 @@
  *   Phần 1 (nha-khoa-1) Dụng cụ: c1 JIZAI thiết kế · c2 JIZAI xử lý nhiệt, cách dùng · c3 020/04, EndoCompath, bằng chứng · c4 trâm tay (K, H, Reamer, RT, D Finder, Glide Finder) · c5 mũi khoan.
  *   Phần 2 (nha-khoa-2) Vật liệu và sản phẩm mới: c1 chọn dòng composite · c2 đặc tính composite · c3 Mani Bond, kỹ thuật trám · c4 tẩy trắng (không cần đèn, kỳ vọng) · c5 sản phẩm mới (1559L, IPR-01EF). CAD/CAM chưa giới thiệu (người dùng yêu cầu) ⇒ không hỏi.
  * Mỗi lượt rút n câu rải đều theo nhóm (c), mỗi nhóm 2 câu. Đạt từ 6/10; top 5 mỗi bài (đạt từ 6/10) nhận túi cói MANI (prizeN, v3.6 21/11/2026 — trước là top 3).
- * mmg-1 (14/12/2026, người dùng yêu cầu): AI đạt từ 6/10 câu cũng nhận 1 túi cói — prizeN 999 (≥ 99 = không giới hạn).
+ * mmg-1 (14/12/2026, người dùng yêu cầu): AI đạt từ 6/10 câu cũng nhận 1 túi cói — prizeN 999 (≥ 99 = không giới hạn); once: true = mỗi SĐT chỉ làm 1 lần.
  * o = 4 đáp án (thứ tự được trộn khi phát), a = chỉ số đáp án đúng (0..3), x = giải thích hiện sau khi trả lời.
  * Không đưa kế hoạch sản phẩm sắp ra mắt / thông tin thị trường vào đây (người dùng yêu cầu).
  */
@@ -91,7 +91,7 @@ var PQ_BANK = {
   'mmg-1': {
     title: 'Vật liệu nha khoa MANI',
     sub: 'Bài kiểm tra · Composite, Mani Bond, tẩy trắng',
-    perQ: 20, n: 10, pass: 6, prizeN: 999, prize: 'Đạt từ 6/10 câu nhận 1 túi cói MANI',
+    perQ: 20, n: 10, pass: 6, prizeN: 999, once: true, prize: 'Đúng từ 6/10 câu nhận 1 túi cói MANI',
     // out (NPP + ngày đào tạo): thêm khi người dùng cho biết buổi đào tạo
     qs: [
       { c: 1, q: 'Trám răng sau nhanh, đặt một lớp dày đến 4 mm thì chọn dòng composite nào?', o: ['Mani Micro', 'Mani Bulk', 'Mani Flo-V', 'Mani EG'], a: 1, x: 'Mani Bulk: độ sâu trùng hợp 4 mm; các dòng khác đặt lớp tối đa 2 mm.' },

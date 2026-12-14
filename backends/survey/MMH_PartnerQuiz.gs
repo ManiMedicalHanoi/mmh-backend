@@ -88,6 +88,9 @@ function pqStart_(b, info) {
   if (dealer.length < 2) return { ok: false, code: 'DEALER', error: 'Vui lòng nhập tên đại lý / nhà phân phối.' };
   if (!phone) return { ok: false, code: 'PHONE', error: 'Số điện thoại chưa đúng (10 số, bắt đầu bằng 0).' };
   if (!info.agree) return { ok: false, code: 'AGREE', error: 'Vui lòng tick đồng ý trước khi làm bài.' };
+  // bài có once: mỗi số điện thoại chỉ làm 1 lần (v1.6, 14/12/2026)
+  if (z.once && pqRows_(b).some(function (r) { return r.phone === phone; }))
+    return { ok: false, code: 'ONCE', error: 'Số điện thoại này đã làm bài. Mỗi số điện thoại chỉ làm bài 1 lần.' };
   var ids = pqDraw_(z);
   var s = { tk: Utilities.getUuid().replace(/-/g, '').slice(0, 24), b: b, name: name, dealer: dealer, phone: phone,
     ids: ids, perm: ids.map(function () { return pqShuffle_([0, 1, 2, 3]); }), i: 0, at: Date.now(), t0: Date.now(),
