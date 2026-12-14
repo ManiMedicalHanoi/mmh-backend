@@ -25,7 +25,7 @@ var TS = {
   ST: { WAIT: 'Chờ nghiên cứu', RUN: 'Đang nghiên cứu', DONE: 'Đã nghiên cứu', STALE: 'Quá giờ', SKIP: 'Bỏ qua' },
   G: { 'MK-DAO': 'Dao phẫu thuật nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa', 'NG-MANIPLER': 'Ghim da (kìm đính da)',
        'NK-TRAM-TAY': 'Trâm tay nội nha', 'NK-TRAM-MAY': 'Trâm máy nội nha', 'NK-TRAM-BIT': 'Dụng cụ trám bít ống tủy', 'NK-MUI-KHOAN': 'Mũi khoan nha khoa',
-       'NK-COMPOSITE': 'Composite', 'NK-KEO-DAN': 'Keo dán nha khoa', 'NK-TAY-TRANG': 'Tẩy trắng răng' },
+       'NK-COMPOSITE': 'Composite', 'NK-KEO-DAN': 'Keo dán nha khoa', 'NK-TAY-TRANG': 'Tẩy trắng răng', 'NK-CHI': 'Chỉ khâu nha khoa' },
   TABS: {
     'HÃNG': ['Hãng', 'Nhóm', 'Trạng thái', 'Pháp nhân', 'Nước trụ sở', 'Nhà máy (nước · thành phố · vai trò)', 'Chủ sở hữu', 'Quan hệ OEM / nhãn riêng', 'Trang hãng', 'Nguồn (URL)', 'Ghi chú so với MANI', 'Chưa tìm thấy',
              'Số dòng trúng thầu', 'Số lượng trúng', 'Mã đã trúng', 'Tên hàng trong hồ sơ', 'Nhà thầu', 'Cập nhật lúc', 'Người / phiên cập nhật', 'Bước'],

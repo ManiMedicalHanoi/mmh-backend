@@ -111,6 +111,9 @@ Chứng nhận của nhóm ghim da lưu theo nhóm (FDA ghim da khác FDA chỉ 
 Khoá spec của nhóm nha khoa = chính id tiêu chí; người nghiên cứu CHẤM từng tiêu chí so với giá trị MANI (`eval`: y / n / p / u, số liệu composite so với MANI CÙNG LOẠI — đặc / lỏng / bulk).
 Không dùng: số đọc ước lượng từ biểu đồ, số của dòng sản phẩm khác cùng hãng; quy cách đóng gói khác MANI chỉ là "một phần".
 Hàng xếp nhầm nhóm trong dữ liệu thầu (cọ / tăm bôi keo, côn gutta, đai trám, chêm, kem đánh răng, hoá chất tẩy vải, mũi khoan sọ não) không đưa vào so sánh (`watch.mjs ▸ NK_ACC`).
+**Chỉ khâu nha khoa** `NK-CHI` (14/12/2026): N01–N13 theo MANI General Dental Catalog 2026 mục SUTURES (tr. 60–64): chỉ KHÔNG TIÊU lụa / nylon / polyester, cỡ 2-0 → 7-0 (dòng vi phẫu 5-0 → 7-0),
+đường kính chỉ theo USP, chỉ dài 45 cm, kim không lỗ (eyeless) R / Y / A / T / P × H / E / S / J, kim 7–25 mm, 12 sợi / hộp. MANI nha khoa không có chỉ tiêu ⇒ dòng trúng là chỉ tiêu
+(polyglactin, PGA, catgut, PDO) không so với chỉ không tiêu; chấm theo dải chỉ khâu của hãng. Băng dán thay chỉ (Steri-Strip), kéo cắt chỉ không thuộc nhóm (`NK_ACC`).
 **GDF = tên cũ của MANI Medical Germany** ⇒ tính là MANI (kho thị trường `BRANDS`), không phải đối thủ (`NK_SKIPB`). **Schütz Dental** thuộc tập đoàn MANI nhưng ở Việt Nam do đơn vị khác phân phối ⇒ vẫn là hãng cạnh tranh của MMH (người dùng xác nhận 14/12/2026).
 
 ## 6. Cách đánh giá đáp ứng (bộ dựng)
