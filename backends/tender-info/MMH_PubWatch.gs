@@ -140,7 +140,11 @@ function pwInvFill_(ss, force) {
   const v = pwP_().getProperty('WT_INV_V') || '';
   if (!force && v && pwP_().getProperty('PW_INV_V') === v) return -1;
   const res = wtdInvestors_({});
-  const list = (res.list || []).filter(function (r) { return wtS_(r[0]); }).map(function (r) { return [wtS_(r[0]), wtS_(r[5]), +r[1] || 0, +r[2] || 0, +r[3] || 0, wtS_(r[4]).slice(0, 10)]; })
+  const clean = function (n) { return wtS_(n).replace(/^[^0-9A-Za-zÀ-ỹ]+/, '').replace(/\s+/g, ' ').trim(); };
+  const provOk = function (v) { v = wtS_(v); return v && !/^#|^(clinic|hospital|n\/a|null|undefined)$/i.test(v) && !/\d/.test(v) ? v : ''; };
+  const seen = {};
+  const list = (res.list || []).map(function (r) { return [clean(r[0]), provOk(r[5]), +r[1] || 0, +r[2] || 0, +r[3] || 0, wtS_(r[4]).slice(0, 10)]; })
+    .filter(function (r) { const k = wtNorm_(r[0]); if (!k || k.length < 4 || seen[k]) return false; seen[k] = 1; return true; })
     .sort(function (a, b) { return a[0].localeCompare(b[0], 'vi'); });
   const sh = ss.getSheetByName(PW.TAB.INV) || ss.insertSheet(PW.TAB.INV);
   sh.clear();
