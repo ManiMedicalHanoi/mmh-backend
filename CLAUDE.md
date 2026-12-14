@@ -1577,6 +1577,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Tab "Gói thầu đang theo dõi" + "Kết quả trúng thầu (hàng hóa)" ghi lại mỗi ngày. Tiện ích Tải hồ sơ thầu v1.9: ô Mã kích hoạt ⇒ `pwk` thay `tk` (`pwExtWho_`, chỉ WTX.ACTIONS, không KQTT theo từ khoá).
   Lệnh (key = 8 ký tự cuối Script ID tender-info): `wPubSetup` (dựng / sửa file, chia sẻ) · `wPubTick[&tabs=1]` · `wPubStat` · `wPubDry&html=1[&mail=]` · `wPubSend&mail=` — workflow Kiểm tra ▸ ping `tender-info?action=wPubStat&key=…&full=1`.
   Ảnh thật muasamcong cho bài đào tạo: workflow **Muasamcong — chụp ảnh đào tạo** (`tools/msc/shots.mjs`, sửa `research/shots/run.txt` trên nhánh claude/**).
+- **14/12/2026 — Đăng nhập: mỗi máy nhập mã 6 số 1 LẦN, sau tự nhớ; BỎ mật khẩu ở mọi app (người dùng yêu cầu)**: training `RH_Auth.gs` `RH_AUTH.TOKEN_DAYS` 30 ⇒ **365** (phiên + `rhAuthRenew` + vé link email đều theo số này; app đang dùng vẫn tự gia hạn; Admin đăng xuất mọi máy = Session + 1 như cũ).
+  App: màn đăng nhập chỉ còn email ⇒ mã 6 số qua email, KHÔNG còn ô mật khẩu, lời mời "Tạo / đặt mật khẩu", mục menu đổi mật khẩu. Máy chủ `rhAuthPw` / `rhAuthPwSet` vẫn giữ (app cũ còn gọi được) nhưng app mới không dùng.
+  Đăng nhập app MỚI: chỉ dùng `rhAuthStart` / `rhAuthVerify` (+ `rhAuthRenew`), lưu phiên `localStorage.mmh_tk` (dùng chung mọi app trên manimedicalhanoi.github.io).
 - **14/12/2026 — Duyệt gia hạn không phải nhập mã + ngày lùi 1 ngày (Giám đốc báo)**: ① mã đăng nhập (`rhAuthStart`) gửi ĐÚNG địa chỉ người gõ
   bằng `mmhSendObj_` (trước qua `mmhMail_` ⇒ đổi sang @mani.inc / Outlook, người gõ @manimedicalhanoi.com xem Gmail không thấy mã). ② `MMH_TaskFlow.gs` v1.2 (3 phòng ban):
   email xin gia hạn / xin duyệt nội dung gửi RIÊNG người duyệt kèm vé tự đăng nhập `&lk=` (`tkfLinkTicket_`, như `ordLinkTicket_` của CRM; Training Hub `rhAuthLink`),

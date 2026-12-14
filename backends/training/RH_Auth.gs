@@ -4,7 +4,7 @@
  * ----------------------------------------------------------------------------
  *  Report Hub (manimedicalhanoi.github.io/MMH-Report) trước đây cho chọn tên để vào ⇒ ai cũng vào được
  *  dưới tên người khác. Nay: nhập email công ty ▸ nhận mã 6 số qua email ▸ nhập mã ▸ nhận PHIÊN ĐĂNG NHẬP
- *  (chuỗi ký có chữ ký HMAC, hạn 30 ngày). Report Hub gửi kèm phiên (tham số `tk`) trong mọi lệnh gọi.
+ *  (chuỗi ký có chữ ký HMAC, hạn RH_AUTH.TOKEN_DAYS = 365 ngày từ 14/12/2026). Report Hub gửi kèm phiên (tham số `tk`) trong mọi lệnh gọi.
  *
  *  - Nhận cả 2 tên miền @mani.inc và @manimedicalhanoi.com — người dùng nhận diện theo PHẦN TRƯỚC @.
  *    Mã gửi tới ĐÚNG địa chỉ người dùng vừa gõ.
@@ -27,7 +27,7 @@ var RH_AUTH = {
   OTP_TTL_SEC  : 600,      // mã có hiệu lực 10 phút
   OTP_GAP_MS   : 45000,    // 1 mã / 45 giây / người
   OTP_TRIES    : 5,        // sai 5 lần ⇒ phải gửi mã mới
-  TOKEN_DAYS   : 30,
+  TOKEN_DAYS   : 365,     // ★ 14/12/2026 (người dùng: mỗi máy nhập mã 6 số 1 lần, sau tự nhớ) — app tự gia hạn khi đang dùng; Admin vẫn đăng xuất mọi máy được (Session + 1)
   USERS_TTL    : 120,      // giây — sửa RH_Users có hiệu lực sau tối đa 2 phút
   APP_NAME     : 'MMH Report',
   APP_URL      : 'https://manimedicalhanoi.github.io/MMH-Report/',
