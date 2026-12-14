@@ -946,7 +946,8 @@ function sheetInfo(){
              matchedBy:(sh.getSheetId()===gid ? 'GID' : 'TÊN (GID cũ không còn)'),
              lastRow:sh.getLastRow() };
   }
-  return { ok:true, source:SOURCE, spreadsheetId:SS_ID,
+  var _tz='', _lc=''; try{ _tz=ss().getSpreadsheetTimeZone(); _lc=ss().getSpreadsheetLocale(); }catch(e){}   /* ⭐ 14/12/2026 */
+  return { ok:true, source:SOURCE, spreadsheetId:SS_ID, tz:_tz, locale:_lc, scriptTz:Session.getScriptTimeZone(),
            allSheets: ss().getSheets().map(function(s){ return s.getName()+' (gid '+s.getSheetId()+')'; }),
            weekly: info(shWeekly(), GID_WEEKLY),
            monthly:info(shMonthly(), GID_MONTHLY),
@@ -978,10 +979,15 @@ function d2s(v){
   }
   return v == null ? '' : String(v);
 }
+/* ⭐ 14/12/2026: ngày ghi vào sheet = 00:00 theo MÚI GIỜ CỦA FILE (trước: 00:00 giờ script ⇒ file đặt múi giờ khác GMT+7
+   thì ô hiện lùi 1 ngày — Giám đốc báo chọn 14 lưu thành 13 ở file Back Office). */
 function s2d(s){
   if(!s) return '';
   var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
-  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  if(m){
+    try{ if(!_D2S_TZ) _D2S_TZ = ss().getSpreadsheetTimeZone(); if(_D2S_TZ) return Utilities.parseDate(m[0], _D2S_TZ, 'yyyy-MM-dd'); }catch(e){}
+    return new Date(+m[1], +m[2]-1, +m[3]);
+  }
   return s;
 }
 function pct100(v){

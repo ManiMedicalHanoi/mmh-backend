@@ -1580,3 +1580,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - **14/12/2026 — Đăng nhập: mỗi máy nhập mã 6 số 1 LẦN, sau tự nhớ; BỎ mật khẩu ở mọi app (người dùng yêu cầu)**: training `RH_Auth.gs` `RH_AUTH.TOKEN_DAYS` 30 ⇒ **365** (phiên + `rhAuthRenew` + vé link email đều theo số này; app đang dùng vẫn tự gia hạn; Admin đăng xuất mọi máy = Session + 1 như cũ).
   App: màn đăng nhập chỉ còn email ⇒ mã 6 số qua email, KHÔNG còn ô mật khẩu, lời mời "Tạo / đặt mật khẩu", mục menu đổi mật khẩu. Máy chủ `rhAuthPw` / `rhAuthPwSet` vẫn giữ (app cũ còn gọi được) nhưng app mới không dùng.
   Đăng nhập app MỚI: chỉ dùng `rhAuthStart` / `rhAuthVerify` (+ `rhAuthRenew`), lưu phiên `localStorage.mmh_tk` (dùng chung mọi app trên manimedicalhanoi.github.io).
+- **14/12/2026 — Duyệt gia hạn không phải nhập mã + ngày lùi 1 ngày (Giám đốc báo)**: ① mã đăng nhập (`rhAuthStart`) gửi ĐÚNG địa chỉ người gõ
+  bằng `mmhSendObj_` (trước qua `mmhMail_` ⇒ đổi sang @mani.inc / Outlook, người gõ @manimedicalhanoi.com xem Gmail không thấy mã). ② `MMH_TaskFlow.gs` v1.2 (3 phòng ban):
+  email xin gia hạn / xin duyệt nội dung gửi RIÊNG người duyệt kèm vé tự đăng nhập `&lk=` (`tkfLinkTicket_`, như `ordLinkTicket_` của CRM; Training Hub `rhAuthLink`),
+  người CC nhận bản không có vé (`tkfMailAp_`). ③ `s2d` (3 `Back end.gs`) ghi ngày = 00:00 theo MÚI GIỜ CỦA FILE (trước: 00:00 giờ script ⇒ file đặt múi giờ khác GMT+7 hiện lùi 1 ngày —
+  ô 167.x của file Back Office); `sheets` trả `tz` / `locale`; `MMH_DateFix.gs` v1.1: ô đúng 00:00 giờ VN ở file khác múi giờ ⇒ giữ ngày VN (throttle `rh_datefix2`).
+  **Ghi ngày vào Sheet: dùng `Utilities.parseDate(iso, <múi giờ của file>, 'yyyy-MM-dd')`, không `new Date(y, m, d)`.**
