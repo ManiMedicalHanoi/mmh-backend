@@ -1601,3 +1601,10 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Rà xlsx 14/12/2026: 32 task / 115 ô còn dấu 09:00 (khôi phục được); 80 task cũ bị khoá (69 đã xong, 11 đang mở mang ngày đầu / cuối tháng — không lệch).
 - **14/12/2026 — Thông tin mới cho Tender Result (tender-info `MMH_WatchNews.gs` ▸ `wNews {tk, days}`, phiên email, CHỈ ĐỌC, người dùng yêu cầu)**: nhật ký tab "Nhật ký tải" của file KQTT theo từ khoá ⇒ `runs` (mỗi ngày: số từ khoá · từ ngày · đến ngày · dòng mới · mã nhóm) + `items` (từng lượt) + `last` + `oldest`; đệm 10 phút.
   App Tender Result (kqtt v22): dòng chữ chạy chậm dưới thanh trên cùng (chỉ tin của trang + nhóm SP đang xem: KQTT mới, gói mời thầu / kế hoạch mới, nghiên cứu đối thủ, KQTT theo từ khoá) + nút Thông báo (trang nổi, nền mờ, "từ ngày … đến ngày …") + nút Làm mới (kiểm bản app mới + dữ liệu mới).
+- **14/12/2026 — DANH MỤC HÀNG HÓA ĐẦY ĐỦ của KHLCNT / HSMT (tender-info `MMH_WatchItems.gs` + `tools/msc/doc_items.py`, người dùng: "bấm thông báo kế hoạch mà không thấy trong đó có sản phẩm nào")**:
+  trước đây chỉ giữ dòng có sản phẩm MMH (MMH_WatchText) ⇒ gói không có hàng MMH hiện "Chưa có hồ sơ mời thầu" dù đã tải QĐ phê duyệt KHLCNT. Nay bước "Dựng danh mục hàng hóa đầy đủ" của workflow **Thầu — đọc chữ hồ sơ**
+  (`botText op=itq` ⇒ tài liệu đã đọc chữ được, gói tìm thấy từ 01/11/2026, gói app cần trước — build3 gửi `op=itwant`) ⇒ Claude Haiku dựng lại TỪNG mặt hàng (STT · tên · thông số · hãng · nước · ĐVT · SL · đơn giá · thành tiền · phần / lô · nhóm SP MMH theo sổ tay);
+  PDF có trang scan ⇒ gửi ẢNH các trang có bảng (OCR Tesseract của bảng scan làm lệch dòng — thử 14/12: OCR sai 2/12 dòng, ảnh đúng 12/12, 0,003 USD) ⇒ `op=itput` ⇒ sheet ẩn **THEO DÕI · DANH MỤC HÀNG HÓA**.
+  Chi phí cộng `WTE_AI_USE` (chung hạn mức `WTE_AI_CAP`). `botMarket op=docl&all=1` ⇒ `ia` ⇒ build3 gắn `ia` vào gói dữ liệu Tender Result v34 (bảng danh mục, dải tin chỉ đưa gói vào trang nhóm khi danh mục có dòng của nhóm).
+  Chẩn đoán: `botText op=itstat` · `op=itget&no=<PL… / IB…>`; thử 1 file không ghi: workflow Thầu — đọc chữ hồ sơ ▸ id = <Drive file id>, dry, ai_min 0.
+
