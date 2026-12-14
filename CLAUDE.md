@@ -1568,3 +1568,12 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   vấn đề MỚI ⇒ email (mmh.notify, người nhận `botHealth op=to`); mỗi giờ tự chạy filefix, và khi hàng chờ < 400 tự ntfix / tbfix từng đợt. Chẩn đoán 1 gói: workflow tải hàng loạt mode `health`, re `op=hit&nos=IB…`.
   ⑦ Tender Result tự dựng dữ liệu từ nguồn mỗi lượt kqtt-push (`tools/kqtt/fetch.mjs` + `raw_rows.py` ⇒ build1 ⇒ build2 ⇒ `verify.mjs` — số dòng / gói / ngày mới nhất / từng nhóm MMH không được tụt; hỏng ⇒ dùng bản cũ, `status.json`); market-build xong tự gọi kqtt-push.
   Chạy thử bot không ghi máy chủ: workflow **Theo dõi gói thầu — dò tìm kiếm** ô `botdry` (+ `drywant` = chỉ 1 phần, vd. info · tbmt).
+- **14/12/2026 — THEO DÕI GÓI THẦU CÔNG KHAI cho mọi người, không riêng MMH (tender-info `MMH_PubWatch.gs`, người dùng yêu cầu cùng bộ PowerPoint đào tạo tra cứu muasamcong)**:
+  file Google Sheet "Theo dõi gói thầu muasamcong — đăng ký nhận tin" (Script Property `PW_BOOK`, ai có link sửa được — CHỈ 4 cột nhập của tab "Đăng ký theo dõi", mọi ô khác bị khoá):
+  Email · Chủ đầu tư (ô chọn có tìm kiếm từ tab "Danh mục chủ đầu tư" = mọi chủ đầu tư Báo Đấu Thầu) · Nhóm sản phẩm quan tâm · Nhận tin (Mọi bước / Chỉ kết quả).
+  Trigger `pwTick` 10 phút: dòng mới ⇒ che email (bản đầy đủ ở sheet ẨN "CÔNG KHAI · NGƯỜI THEO DÕI" của file Theo dõi gói thầu) ⇒ tìm chủ đầu tư (không khớp ⇒ gợi ý ở cột F)
+  ⇒ email xác nhận (link `wPubOk` — trang có nút, máy quét email không tự xác nhận được) + **Mã kích hoạt tiện ích** ⇒ chủ đầu tư vào THEO DÕI · ĐỊA BÀN MMH nguồn `cong-khai` (bot tự tải hằng ngày)
+  ⇒ email sáng 06:40–10:30 (1 / người / ngày, chỉ khi có tin mới, từ mmh.notify): kết quả · đã đóng / mở thầu (nhà thầu + giá) · mời thầu · kế hoạch + đoạn "Dán vào Claude để phân tích"; link huỷ `wPubOff`.
+  Tab "Gói thầu đang theo dõi" + "Kết quả trúng thầu (hàng hóa)" ghi lại mỗi ngày. Tiện ích Tải hồ sơ thầu v1.9: ô Mã kích hoạt ⇒ `pwk` thay `tk` (`pwExtWho_`, chỉ WTX.ACTIONS, không KQTT theo từ khoá).
+  Lệnh (key = 8 ký tự cuối Script ID tender-info): `wPubSetup` (dựng / sửa file, chia sẻ) · `wPubTick[&tabs=1]` · `wPubStat` · `wPubDry&html=1[&mail=]` · `wPubSend&mail=` — workflow Kiểm tra ▸ ping `tender-info?action=wPubStat&key=…&full=1`.
+  Ảnh thật muasamcong cho bài đào tạo: workflow **Muasamcong — chụp ảnh đào tạo** (`tools/msc/shots.mjs`, sửa `research/shots/run.txt` trên nhánh claude/**).
