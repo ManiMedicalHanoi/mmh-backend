@@ -22,5 +22,7 @@ function wtdlOut_(p) {
     });
     if (L.length) { ix[b] = L; nPk++; nL += L.length; }
   });
-  return { ok: true, v: WTDL.VER, n: nPk, lines: nL, ix: ix };
+  const out = { ok: true, v: WTDL.VER, n: nPk, lines: nL, ix: ix };
+  if (wtTrue_(p && p.all)) out.ia = wtiAll_(+p.maxR || 80);   // 14/12/2026: toàn bộ danh mục hàng hóa (MMH_WatchItems.gs)
+  return out;
 }

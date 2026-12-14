@@ -1,0 +1,124 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_WatchItems.gs v1.0 (14/12/2026, người dùng: "bấm thông báo kế hoạch / mời thầu mà không thấy trong đó có sản phẩm nào") —
+   TOÀN BỘ DANH MỤC HÀNG HÓA của Quyết định phê duyệt KHLCNT / HSMT (không chỉ dòng có sản phẩm MMH như MMH_WatchText.gs).
+   · GitHub (tools/msc/doc_items.py, bước của workflow "Thầu — đọc chữ hồ sơ"): botText op=itq ⇒ tài liệu cần dựng danh mục ⇒ tải + đọc chữ (cùng doc_text.py,
+     bản scan ⇒ OCR) ⇒ Claude Haiku dựng lại bảng (mỗi mặt hàng: STT · tên · thông số ngắn · hãng · nước · ĐVT · SL · đơn giá · thành tiền · phần / lô · nhóm SP MMH)
+     ⇒ op=itput ⇒ sheet ẩn "THEO DÕI · DANH MỤC HÀNG HÓA" (1 dòng / tài liệu). Chi phí cộng vào WTE_AI_USE (cùng hạn mức WTE_AI_CAP).
+   · Tài liệu được dựng: QĐ phê duyệt KHLCNT (phần kh) + HSMT / chương yêu cầu kỹ thuật / phạm vi cung cấp / danh mục hàng (phần tbmt) của gói tìm thấy từ WTI.FROM;
+     gói build3 (app Tender Result) cần trước — op=itwant {nos} (giữ 8 giờ).
+   · botMarket op=docl&all=1 ⇒ thêm ia[số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}].
+   ════════════════════════════════════════════════════════════════════ */
+const WTI = {
+  VER: '1.0', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
+  HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Dựng lúc', 'Trạng thái', 'Số mặt hàng', 'Có SP MMH', 'Tổng tiền (đ)', 'Danh mục (JSON)', 'Link', 'Chi phí (USD)', 'Mô hình'],
+  DOC_RE: /quyết định phê duyệt khlcnt|kế hoạch lựa chọn|khlcnt|hồ sơ mời thầu|hsmt|chương\s*v\b|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|dự toán/i,
+  NOT_RE: /biên bản|báo cáo đánh giá|kết quả|thông báo mời thầu|e-?tbmt|tbmt\.pdf|hợp đồng mẫu|chỉ dẫn nhà thầu|bảng dữ liệu|tiêu chuẩn đánh giá/i,
+  TRY_MAX: 3
+};
+function wtiSheet_(ss) { return wtSheet_(ss || wtBook_(), WTI.SH, WTI.HEAD); }
+function wtiDocOk_(sec, kind, name) {
+  const t = wtS_(kind) + ' ' + wtS_(name);
+  if (sec !== 'kh' && sec !== 'tbmt' && sec !== 'khmt') return false;
+  if (WTI.NOT_RE.test(t) && !/hsmt|hồ sơ mời thầu|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|khlcnt/i.test(t)) return false;
+  return WTI.DOC_RE.test(t) || sec === 'kh' || sec === 'khmt';
+}
+/** gói app cần trước (build3) — CacheService chia mảnh */
+function wtiWant_(nos) {
+  const C = CacheService.getScriptCache();
+  if (nos) { const L = (Array.isArray(nos) ? nos : wtS_(nos).split(/[,;\s]+/)).map(wtBare_).filter(function (b) { return /^(IB|PL)\d{8,}$/.test(b); }).slice(0, 4000); wtBigPut_(C, 'wti_want', JSON.stringify(L), WTI.WANT_S); return L; }
+  return wtJson_(wtBigGet_(C, 'wti_want'), []);
+}
+function wtiDone_(ss) {
+  const d = {}; wtRows_(wtiSheet_(ss), WTI.HEAD.length).forEach(function (r) { const id = wtS_(r[0]); if (!id) return; const st = wtS_(r[6]); const t = (st.match(/lần (\d+)/) || [])[1];
+    d[id] = /^Lỗi/.test(st) ? { err: 1, t: +t || 1, at: wtTs_(r[5]) } : { ok: 1 }; });
+  return d;
+}
+/** hàng chờ: tài liệu đã đọc chữ được (MMH_WatchText: không Lỗi) của gói tìm thấy từ WTI.FROM, chưa dựng danh mục — gói app cần trước, rồi mới nhất trước */
+function wtiQueue_(ss, p) {
+  const from = wtS_(p && p.from) || WTI.FROM, D = wtiDone_(ss), want = {}, C = CacheService.getScriptCache(), now = Date.now();
+  wtiWant_().forEach(function (b, i) { want[b] = i + 1; });
+  const read = {}; wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) { if (wtS_(r[0]) && !/^Lỗi/.test(wtS_(r[6]))) read[wtS_(r[0])] = +r[7] || 0; });
+  const M = {}, L = [];
+  wtHits_(ss).forEach(function (h) {
+    const b = wtBare_(h.no); if (!b) return; const at = wtTs_(h.done || h.found || ''); if (at && at.slice(0, 10) < from && !want[b]) return;
+    if (!M[b]) M[b] = { name: wtS_(h.name).slice(0, 220), inv: wtS_(h.investor).slice(0, 160) };
+    (h.files || []).forEach(function (f) {
+      if (!f || !f.id || f.gsheet) return; const sec = wtS_(f.sec) || h.type;
+      if (!wtiDocOk_(sec, f.kind, f.name)) return;
+      if (!(f.id in read)) return;   // chưa đọc chữ được ⇒ chờ MMH_WatchText
+      const d = D[f.id]; if (d && d.ok) return;
+      if (d && d.err && (d.t >= WTI.TRY_MAX || now - new Date(String(d.at).replace(' ', 'T') + '+07:00').getTime() < 3 * 3600e3)) return;
+      if (C.get('wtiX:' + f.id)) return;
+      L.push({ id: f.id, bare: b, sec: sec, kind: wtS_(f.kind), name: wtS_(f.name), url: wtS_(f.url), at: at, w: want[b] || 0, pkg: M[b].name, inv: M[b].inv });
+    });
+  });
+  L.sort(function (a, b) { return ((a.w ? 0 : 1) - (b.w ? 0 : 1)) || (a.w - b.w) || String(b.at).localeCompare(String(a.at)); });
+  return L;
+}
+function wtiQ_(p) {
+  const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_();
+  if (wtTrue_(p.peek)) { const L = wtiQueue_(ss, p); return { ok: true, total: L.length, want: L.filter(function (x) { return x.w; }).length }; }
+  const u = wteAiUse_(), cap = +PropertiesService.getScriptProperties().getProperty('WTE_AI_CAP') || 18;
+  if (u.usd >= cap) return { ok: true, over: 1, use: u, items: [], total: 0 };
+  const Lk = LockService.getScriptLock(); try { Lk.waitLock(20000); } catch (e) { return { ok: true, busy: 1, items: [] }; }
+  try {
+    const L = wtiQueue_(ss, p), C = CacheService.getScriptCache(), out = L.slice(0, n);
+    out.forEach(function (x) { C.put('wtiX:' + x.id, '1', WTI.HOLD_S); });
+    return { ok: true, v: WTI.VER, total: L.length, want: L.filter(function (x) { return x.w; }).length, use: u, items: out };
+  } finally { try { Lk.releaseLock(); } catch (e) {} }
+}
+function wtiNum_(v) { const x = +v; return isFinite(x) && x > 0 ? Math.round(x * 100) / 100 : 0; }
+/** ghi kết quả 1 tài liệu */
+function wtiPut_(p) {
+  const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
+  const ss = wtBook_(), sh = wtiSheet_(ss), G = wtqGroups_();
+  const f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext(), rowN = f && f.getRow() > 1 ? f.getRow() : 0;
+  let row;
+  if (wtS_(p.err)) {
+    const old = rowN ? wtS_(sh.getRange(rowN, 7).getValue()) : '', t = (+((old.match(/lần (\d+)/) || [])[1]) || 0) + 1;
+    row = [id, wtBare_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), 'Lỗi lần ' + t + ': ' + wtS_(p.err).slice(0, 180), 0, '', 0, '', wtS_(p.url), +p.usd || 0, wtS_(p.model).slice(0, 40)];
+  } else {
+    const items = wtJson_(typeof p.items === 'string' ? p.items : JSON.stringify(p.items || []), []);
+    let R = items.filter(function (x) { return x && wtS_(x.name); }).map(function (x) {
+      const g = G[wtS_(x.g)] ? wtS_(x.g) : '';
+      return [wtS_(x.n).slice(0, 10), wtS_(x.name).slice(0, 160), wtS_(x.spec).slice(0, 160), wtS_(x.brand).slice(0, 70), wtS_(x.origin).slice(0, 40), wtS_(x.unit).slice(0, 20),
+        wtiNum_(x.qty), wtiNum_(x.price), wtiNum_(x.amount), wtS_(x.lot).slice(0, 90), g, /^(high|medium|low)$/.test(wtS_(x.c)) ? wtS_(x.c) : ''];
+    });
+    const all = R.length, tot = wtiNum_(p.total) || R.reduce(function (s, r) { return s + (r[8] || 0); }, 0);
+    const o = { v: 1, t: tot, r: R }; let s = JSON.stringify(o);
+    if (s.length > WTI.CELL) { R.forEach(function (r) { r[2] = r[2].slice(0, 50); r[1] = r[1].slice(0, 110); }); s = JSON.stringify(o); }
+    while (s.length > WTI.CELL && o.r.length > 1) { o.r.pop(); o.cut = all; s = JSON.stringify(o); }
+    const mmh = R.filter(function (r) { return r[10] && r[11] !== 'low'; }).map(function (r) { return r[10]; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
+    row = [id, wtBare_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), all ? 'Có danh mục' : 'Không có danh mục', all, mmh.join(', '), tot, s, wtS_(p.url), +p.usd || 0, wtS_(p.model).slice(0, 40)];
+  }
+  if (rowN) sh.getRange(rowN, 1, 1, WTI.HEAD.length).setValues([row]); else sh.appendRow(row);
+  CacheService.getScriptCache().remove('wtiX:' + id);
+  wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: 0, in: +p.tin || 0, out: +p.tout || 0 });
+  return { ok: true, id: id, status: row[6], n: row[7], mmh: row[8] };
+}
+/** đọc mọi danh mục đã dựng: ix[số gói] = [{k, u, n, t, r}] (≤ maxR dòng / tài liệu) */
+function wtiAll_(maxR) {
+  const ix = {}; maxR = maxR || 80;
+  wtRows_(wtiSheet_(), WTI.HEAD.length).forEach(function (r) {
+    const b = wtS_(r[1]); if (!b || !/^Có danh mục|^Không có danh mục/.test(wtS_(r[6]))) return;
+    const j = wtJson_(wtS_(r[10]), null); if (!j) return;
+    (ix[b] = ix[b] || []).push({ k: wtS_(r[3]) || wtS_(r[4]), s: wtS_(r[2]), u: wtS_(r[11]), n: +r[7] || 0, t: +j.t || 0, at: wtTs_(r[5]).slice(0, 10),
+      r: (j.r || []).slice(0, maxR).map(function (x) { return [x[1].slice(0, 100), x[3], x[5], x[6], x[7], x[8], x[11] === 'low' ? '' : x[10], x[9].slice(0, 60)]; }) });
+  });
+  return ix;
+}
+function wtiStat_() {
+  const st = {}, n = { docs: 0, items: 0, mmh: 0 };
+  wtRows_(wtiSheet_(), WTI.HEAD.length).forEach(function (r) { const k = wtS_(r[6]).split(':')[0].replace(/ lần \d+/, ''); st[k] = (st[k] || 0) + 1; n.docs++; n.items += +r[7] || 0; if (wtS_(r[8])) n.mmh++; });
+  return { ok: true, v: WTI.VER, status: st, n: n, queue: wtiQ_({ peek: 1 }), use: wteAiUse_() };
+}
+function wtiAction_(p, op) {
+  if (op === 'itq') return wtiQ_(p);
+  if (op === 'itput') return wtiPut_(p);
+  if (op === 'itwant') return { ok: true, n: wtiWant_(p.nos || []).length };
+  if (op === 'itstat') return wtiStat_();
+  if (op === 'itget') {   // chẩn đoán 1 gói (chỉ đọc)
+    const b = wtBare_(p.no), ix = wtiAll_(400); return { ok: true, no: b, docs: ix[b] || [] };
+  }
+  return null;
+}

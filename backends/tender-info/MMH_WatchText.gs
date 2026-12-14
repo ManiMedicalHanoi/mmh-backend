@@ -432,6 +432,7 @@ function wteAction_(p) {
   if (op === 'aisample') return wteAiSample_(p);
   if (op === 'evq') return wteEvq_(p);       // v1.6 (04/12/2026): dòng HSMT Claude đã xác nhận, chưa đánh giá cấu hình / mã MANI
   if (op === 'evput') return wteEvput_(p);
+  { const it = wtiAction_(p, op); if (it) return it; }   // MMH_WatchItems.gs (14/12/2026): toàn bộ danh mục hàng hóa KHLCNT / HSMT
   if (op === 'errs') {   // v1.2: nhóm lỗi + tài liệu chờ đọc
     const V = wtRows_(wteSheet_(), WTE.HEAD.length), g = {}, done = {};
     V.forEach(function (r) { done[wtS_(r[0])] = 1; const st = wtS_(r[6]); if (!/^Lỗi/.test(st)) return; const k = st.replace(/[0-9a-zA-Z_-]{20,}/g, '…').slice(0, 110); (g[k] = g[k] || { n: 0, ex: [] }).n++; if (g[k].ex.length < 2) g[k].ex.push([wtS_(r[1]), wtS_(r[4]).slice(0, 80), wtS_(r[10])]); });
@@ -450,7 +451,7 @@ function wteAction_(p) {
       return { ok: true, id: id, name: DriveApp.getFileById(id).getName(), how: r.how, chars: r.text.length, head: r.text.slice(0, 600), hits: s.hits.slice(0, 5), cnt: s.cnt, ms: Date.now() - t0 };
     } catch (e) { return { ok: false, id: id, error: String(e.message || e), ms: Date.now() - t0 }; }
   }
-  return { ok: false, error: 'op = status | run | one' };
+  return { ok: false, error: 'op = status | run | one | xq | xput | aiq | aiput | evq | evput | errs | itq | itput | itwant | itstat | itget' };
 }
 
 /* ══════════ v1.3 — ĐỌC NGOÀI (GitHub) ══════════ */
