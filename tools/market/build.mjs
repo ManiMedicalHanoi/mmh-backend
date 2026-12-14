@@ -460,6 +460,9 @@ for (const f of Object.values(FG)) {
   if (need === '') { need = 0; needSrc = 'chưa có kết quả muasamcong'; }
   const maniYear = actMani.length && actMani.every(p => p.dur) ? actMani.reduce((a, p) => a + qOf(p, f.g, i => i.mani) * yr(p), 0) : (st === 'A' && qAct ? need * (qMani / qAct) : 0);
   const otherYear = Math.max(0, (need || 0) - maniYear);
+  /* 14/12/2026 (Tender Map: "nơi nào cần follow up, mang lại bao nhiêu tiền"): giá MMH → NPP / đơn vị của dòng hàng = TB giá các mặt hàng gói gần nhất (theo mã), không có ⇒ giá nhóm */
+  const puL = last ? last.items.filter(i => i.g === f.g).map(i => priceOf(f.g, i.code, i.name)[0]).filter(x => x > 0) : [], pu = puL.length ? puL.reduce((a, b) => a + b, 0) / puL.length : priceOf(f.g, '', '')[0];
+  const oppUsd = Math.round(otherYear * pu / RATE), needUsd = Math.round((need || 0) * pu / RATE);
   let revYear = 0; for (const p of actMani) if (p.dur) for (const it of p.items) if (it.g === f.g && it.mani) revYear += it.qty * yr(p) * priceOf(it.g, it.code, it.name)[0];
   const pr = prioOf(st, left);
   const reason = st === 'M' ? 'Đang mời thầu ' + open.map(o => o.b + (o.close ? ' (đóng ' + String(o.close).slice(0, 16) + ')' : '')).join(', ')
@@ -476,7 +479,7 @@ for (const f of Object.values(FG)) {
   const nppPk = pks.find(p => Object.values(p.npp).some(e => e.g.has(f.g)));
   const chk = nppPk ? Object.entries(nppPk.npp).filter(([, e]) => e.g.has(f.g)).map(([n, e]) => n + ': ' + nppCheck(nppPk, f.g, n, e)).join(' · ') : '';
   FROWS.push({ id: f.id, name: nm, prov, region: REGION(prov), pic: picOf(prov, (F.txt || '') + ' ' + nm, f.g), g: f.g, st, prev, why, type, pr, reason, need: Math.round(need || 0), needSrc,
-    other: Math.round(otherYear), maniYear: Math.round(maniYear), revYear: Math.round(revYear / RATE), act: actionOf(st, pr, type), fuAge,
+    other: Math.round(otherYear), maniYear: Math.round(maniYear), revYear: Math.round(revYear / RATE), oppUsd, needUsd, act: actionOf(st, pr, type), fuAge,
     flag: (pr === PR.P1 || pr === PR.P2) && st !== 'B' && st !== 'M' && !(fuAge !== '' && fuAge <= 30) ? 'Chưa có cập nhật của Sales trong 30 ngày' : '',
     holder, winner, nPk: pks.length, last: last ? last.date : '', lastB: last ? last.b : '', qLast, qAct, qMani, q12, perYear, dur: last ? last.dur : '', end: endMin, left,
     bid: hist.bid, win: hist.win, lose: hist.lose, open: open.map(o => o.b + (o.close ? ' (đóng ' + o.close + ')' : '')).join('; '), pend: pend.map(p => p.b).join(', '),
@@ -594,12 +597,12 @@ const FAC_HEAD = ['Thứ tự', 'Mức độ ưu tiên', 'Lý do ưu tiên', 'Nh
   'Nhu cầu ước tính / năm (cái · sợi)', 'Cách tính nhu cầu', 'Phần hãng khác đang giữ / năm (cơ hội tăng thêm)', 'Hiệu lực đến (sớm nhất)', 'Còn (tháng)', 'Hãng đang giữ (gói gần nhất)', 'Nhà thầu trúng (gói gần nhất)',
   'Hành động đề xuất', 'Sales đã cập nhật (bước · ngày · người)', 'Cần chú ý', 'Kế hoạch LCNT / TBMT mới (chưa rõ danh mục)', 'Doanh số MMH đang có (USD / năm)', 'Đối chiếu NPP (file NPP ⇄ biên bản ⇄ kết quả)',
   'Loại chủ đầu tư', 'Miền', 'Mã bệnh viện', 'Ghi chú nhóm', 'Ngày gói gần nhất', 'Số TBMT gần nhất', 'SL gói gần nhất', 'SL các gói đang hiệu lực (cộng dồn)', 'Trong đó MANI', 'SL trúng 12 tháng qua',
-  'Thời gian thực hiện (tháng)', 'NPP MMH đã dự (lần)', 'Trúng', 'Trượt', 'Đang mời thầu', 'NPP đang dự (TBMT)', 'Số gói đã thấy', 'Ghi chú (bạn điền)', 'Mã nhóm', 'Khoá dòng'];
+  'Thời gian thực hiện (tháng)', 'NPP MMH đã dự (lần)', 'Trúng', 'Trượt', 'Đang mời thầu', 'NPP đang dự (TBMT)', 'Số gói đã thấy', 'Cơ hội / năm theo giá MMH (USD)', 'Nhu cầu / năm theo giá MMH (USD)', 'Ghi chú (bạn điền)', 'Mã nhóm', 'Khoá dòng'];
 T.fac = { head: FAC_HEAD, rows: [] };
 let rank = 0;
 for (const r of FROWS) T.fac.rows.push([++rank, r.pr, r.reason, ST[r.st], r.name, r.prov, r.pic, SPEC(r.g), g2(r.g), r.need || '', r.needSrc, r.other || '', r.end, r.left, r.holder, r.winner.slice(0, 160),
   r.act, r.fu || 'Chưa có', r.flag, r.sig, r.revYear || '', r.chk, r.type, r.region, r.id.startsWith('tên:') ? '' : r.id, [r.why, r.prev ? 'trước đó: ' + r.prev : ''].filter(Boolean).join(' · '),
-  r.last, r.lastB.replace(/^[HKN]\|.*/, ''), r.qLast, r.qAct || '', r.qMani || '', r.q12 || '', r.dur || '', r.bid || '', r.win || '', r.lose || '', r.open, r.pend, r.nPk, '', r.st, r.id + '|' + r.g]);
+  r.last, r.lastB.replace(/^[HKN]\|.*/, ''), r.qLast, r.qAct || '', r.qMani || '', r.q12 || '', r.dur || '', r.bid || '', r.win || '', r.lose || '', r.open, r.pend, r.nPk, r.oppUsd || '', r.needUsd || '', '', r.st, r.id + '|' + r.g]);
 T.rev = { head: ['Tháng', 'FY', 'Chuyên khoa', 'Nhóm sản phẩm', 'Chắc chắn — hàng MANI đang cung cấp (USD)', 'Nếu trúng — NPP của MMH đang dự (USD)', 'Cơ hội — SL hãng khác hết hợp đồng (cái · sợi / tháng)'], rows: [] };
 for (let m = M0; m <= M1; m++) for (const g of Object.keys(GRP)) { const v = (REV[m] || {})[g]; if (!v) continue; T.rev.rows.push([ms(m), 'FY' + fyOf(m), SPEC(g), g2(g), Math.round(v.sure), Math.round(v.bid), Math.round(v.oppQ)]); }
 T.top = { head: ['Tỉnh thành', 'Miền', 'PIC phụ trách', 'Chuyên khoa', 'Nhóm sản phẩm', 'Số bệnh viện', 'SL trúng 12 tháng qua', 'Trong đó MANI (gói đang hiệu lực)', 'Đang cung cấp', 'Đang mời thầu / NPP đang dự',
@@ -809,7 +812,7 @@ if (MODE === 'run') {
   const W = {
     'Cách đọc': [T.info, { widths: [170, 1000] }],
     'Tổng quan thị trường': [T.ov, { freezeCols: 1, fmt: GS.map((g, i) => [i + 2, '#,##0']), widths: [420].concat(GS.map(() => 130), [480]) }],
-    'Bệnh viện × sản phẩm': [T.fac, { freezeCols: 5, fmt: fmtN(T.fac, ['Nhu cầu ước tính / năm (cái · sợi)', 'Phần hãng khác đang giữ / năm (cơ hội tăng thêm)', 'Doanh số MMH đang có (USD / năm)', 'SL gói gần nhất', 'SL các gói đang hiệu lực (cộng dồn)', 'Trong đó MANI', 'SL trúng 12 tháng qua']),
+    'Bệnh viện × sản phẩm': [T.fac, { freezeCols: 5, fmt: fmtN(T.fac, ['Nhu cầu ước tính / năm (cái · sợi)', 'Phần hãng khác đang giữ / năm (cơ hội tăng thêm)', 'Doanh số MMH đang có (USD / năm)', 'Cơ hội / năm theo giá MMH (USD)', 'Nhu cầu / năm theo giá MMH (USD)', 'SL gói gần nhất', 'SL các gói đang hiệu lực (cộng dồn)', 'Trong đó MANI', 'SL trúng 12 tháng qua']),
       widths: [50, 120, 260, 220, 260, 110, 80, 95, 160, 110, 150, 120, 95, 70, 150, 180, 380, 200, 180, 300, 110, 260] }],
     'Doanh số theo tháng': [T.rev, { fmt: [[5, '#,##0'], [6, '#,##0'], [7, '#,##0']] }],
     'Top địa bàn': [T.top, { fmt: [[7, '#,##0'], [8, '#,##0'], [15, '#,##0']] }],
