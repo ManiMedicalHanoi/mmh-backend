@@ -7,7 +7,7 @@
  *  - rhAuthPwSet (phiên tk + pw): đặt mật khẩu (≥ 8 ký tự). ĐỔI mật khẩu đã có cần mật khẩu cũ (old) HOẶC vừa đăng nhập bằng mã
  *    email (≤ 30 phút — trường `a` của phiên). op=clear: bỏ mật khẩu của mình.
  *  - rhAuthPw (email + pw) ⇒ phiên đăng nhập như rhAuthVerify. Sai 5 lần ⇒ khoá đăng nhập mật khẩu 15 phút (mã email vẫn dùng được).
- *  - rhAuthRenew (phiên còn hạn) ⇒ phiên mới 30 ngày, giữ nguyên thời điểm đăng nhập gốc `a`: app đang dùng tự gia hạn, không bị đăng xuất giữa chừng.
+ *  - rhAuthRenew (phiên còn hạn) ⇒ phiên mới RH_AUTH.TOKEN_DAYS ngày, giữ nguyên thời điểm đăng nhập gốc `a`: app đang dùng tự gia hạn, không bị đăng xuất giữa chừng.
  *  Lưu: Script Property RHPW_<phần trước @> = {s: muối, n: số vòng, h: băm, ss: Session lúc đặt, at}. Băm = HMAC-SHA256 lặp n vòng,
  *  khoá = rhSecret() (sheet ẩn RH_Secret — tách khỏi Script Property). Admin "đăng xuất khỏi mọi máy" (Session + 1) ⇒ mật khẩu cũ hết hiệu lực
  *  (phải đăng nhập lại bằng mã email rồi đặt lại). Không bao giờ trả mật khẩu / băm về app. POST (form-urlencoded) để mật khẩu không nằm trên URL.
@@ -104,7 +104,7 @@ function apiRhAuthPwSet(p) {
   return {ok:true, hasPw:true, message: cur ? 'Đã đổi mật khẩu.' : 'Đã lưu mật khẩu — lần sau đăng nhập bằng email + mật khẩu.'};
 }
 
-/** Gia hạn phiên còn hạn ⇒ phiên mới 30 ngày (giữ thời điểm đăng nhập gốc) */
+/** Gia hạn phiên còn hạn ⇒ phiên mới RH_AUTH.TOKEN_DAYS ngày (giữ thời điểm đăng nhập gốc) */
 function apiRhAuthRenew(p) {
   var c = rhCheck(p.tk);
   if (c.err) return {ok:false, code:'AUTH', error: c.err};

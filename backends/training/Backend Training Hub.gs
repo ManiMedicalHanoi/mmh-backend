@@ -608,7 +608,7 @@ var HUB_ROUTES = {
   'rhAuthLink'      : {fn:'apiRhAuthLink',      auth:0},   // ★ v3.34 — link đăng nhập trong email xin xác nhận đơn (CRM)
   'rhAuthPw'        : {fn:'apiRhAuthPw',        auth:0},   // ★ v3.43 — đăng nhập email + mật khẩu (RH_AuthPw.gs, gọi bằng POST)
   'rhAuthPwSet'     : {fn:'apiRhAuthPwSet',     auth:0},   // ★ v3.43 — đặt / đổi / bỏ mật khẩu (cần phiên)
-  'rhAuthRenew'     : {fn:'apiRhAuthRenew',     auth:0},   // ★ v3.43 — gia hạn phiên còn hạn (30 ngày)
+  'rhAuthRenew'     : {fn:'apiRhAuthRenew',     auth:0},   // ★ v3.43 — gia hạn phiên còn hạn (RH_AUTH.TOKEN_DAYS ngày)
   // ★ v3.13 — trang phân quyền Report Hub (tự kiểm phiên + vai trò trong hàm)
   'rhAdminList'     : {fn:'apiRhAdminList',     auth:0},
   'rhAdminSave'     : {fn:'apiRhAdminSave',     auth:0},
