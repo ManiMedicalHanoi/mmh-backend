@@ -1,0 +1,33 @@
+name: Văn bản & trang web — tải bản gốc, chụp ảnh (phiên Claude)
+# 14/12/2026: tải PDF văn bản pháp luật công khai + chụp ảnh trang web công khai (khoanh đỏ cụm từ) cho tài liệu tổng hợp.
+# Chỉ đọc trang công khai, không gọi máy chủ MMH. Chạy khi sửa research/docgrab/jobs.json trên nhánh claude/**; kết quả ghi lên chính nhánh đó (research/docgrab/out/).
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['research/docgrab/jobs.json']
+concurrency: { group: doc-grab-${{ github.ref }}, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  grab:
+    if: ${{ github.ref_name != 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Cài trình duyệt
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-noto-core poppler-utils >/dev/null || true
+      - name: Tải + chụp
+        run: cp tools/doc/grab.mjs /tmp/pw/ && cd /tmp/pw && DG_JOBS=$GITHUB_WORKSPACE/research/docgrab/jobs.json DG_OUT=/tmp/pw/out node grab.mjs
+      - name: Ghi kết quả lên nhánh
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
+          mkdir -p research/docgrab/out && cp -r /tmp/pw/out/. research/docgrab/out/ 2>/dev/null || true
+          git add -A research/docgrab
+          git commit -m "Văn bản & trang web: kết quả tải / chụp $(date -u +%Y%m%d-%H%M)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
