@@ -522,7 +522,7 @@ for (const p of Object.values(PK)) {
      rồi theo NHÀ THẦU TRÚNG (nhà thầu đó ≥ 80 % SL đã biết hãng cùng loại SP là 1 hãng, ≥ 3 dòng) — ghi rõ nguồn ở cột "Nguồn tên hãng".
    · SL / năm = SL trúng × 12 ÷ max(12, thời gian thực hiện); chưa rõ thời gian ⇒ coi như 12 tháng (ghi ở "Cách quy năm"). Giá trị / năm, doanh số MMH / năm cùng cách. */
 const BRANDS = [
-  ['MANI', /\bmani\b|takanezawa|\bmmg\b|mani medical/],
+  ['MANI', /\bmani\b|takanezawa|\bmmg\b|mani medical|\bgdf\b|gesellschaft fur dentale forschung/],   // GDF = tên cũ của MANI Medical Germany (14/12/2026)
   ['CPT (Chỉ phẫu thuật CPT)', /\bcpt\b|chi phau thuat cpt/], ['Surgistar', /surgistar/], ['Ivoclar Vivadent', /ivoclar|vivadent/], ['Prevest Denpro', /prevest/],
   ['Ethicon (J&J)', /ethicon|johnson ?(&|and)? ?johnson/], ['Vericom', /vericom/], ['Aurolab', /aurolab/], ['SMI', /\bsmi\b/], ['United Dental Changzhou', /united dental/],
   ['Dentsply Sirona (Maillefer)', /maill?e?r?fer|dentsply|sirona/], ['Oasis Medical', /oasis medical/], ['NTI-Kahla', /\bnti\b|kahla/], ['Rumex', /rumex/], ['Iscon Surgicals', /iscon/],
@@ -554,6 +554,7 @@ const brandFromName = (...a) => { const t = fold(a.join(' ')); const m = BRAND_N
 const WIN_BRAND = {};   // nhà thầu (đã chuẩn hoá) | loại ⇒ { hãng: SL }
 for (const p of Object.values(PK)) for (const it of p.items) {
   it.bStd = it.mani ? 'MANI' : brandStd(it.brand); it.bSrc = it.bStd ? 'hồ sơ' : '';
+  if (it.bStd === 'MANI') it.mani = true;   // hãng chuẩn hoá là MANI (vd. GDF) ⇒ tính vào hàng MANI
   if (!it.bStd) { const b = brandFromName(it.name, it.code); if (b) { it.bStd = b; it.bSrc = 'tên hàng / ký mã hiệu'; } }
   const w = fold(it.winRaw || it.winner); if (it.bSrc === 'hồ sơ' && w) { const o = WIN_BRAND[w + '|' + it.g] = WIN_BRAND[w + '|' + it.g] || { n: 0 }; o[it.bStd] = (o[it.bStd] || 0) + (it.qty || 0); o.n++; }
 }

@@ -28,9 +28,9 @@ const NKG = [['NK-TRAM-TAY', /tram noi nha cam tay|tram tay/], ['NK-TRAM-MAY', /
 const GOF = s => { const t = fold(s), c = /\b(MK-DAO|MK-CHI|NG-MANIPLER|NK-TRAM-TAY|NK-TRAM-MAY|NK-TRAM-BIT|NK-MUI-KHOAN|NK-COMPOSITE|NK-KEO-DAN|NK-TAY-TRANG)\b/.exec(String(s || '')); if (c) return c[1];
   if (/ghim da|kim dinh da/.test(t)) return 'NG-MANIPLER'; if (/dao/.test(t) && /nhan khoa/.test(t)) return 'MK-DAO'; if (/chi/.test(t) && /nhan khoa/.test(t)) return 'MK-CHI';
   for (const [g, re] of NKG) if (re.test(t)) return g; return ''; };
-// nha khoa (14/12/2026): phụ kiện / hàng xếp nhầm nhóm (cọ / tăm bôi keo, côn gutta, kem đánh răng, mũi khoan sọ não…) và hãng thuộc tập đoàn MANI (GDF = MANI Medical Germany cũ, Schütz Dental) không phải đối thủ
+// nha khoa (14/12/2026): phụ kiện / hàng xếp nhầm nhóm (cọ / tăm bôi keo, côn gutta, kem đánh răng, mũi khoan sọ não…) và GDF (tên cũ của MANI Medical Germany) không phải đối thủ; Schütz Dental thuộc tập đoàn MANI nhưng ở Việt Nam do đơn vị khác phân phối ⇒ vẫn là hãng cạnh tranh
 const NK_ACC = /\b(co|tam|bong|choi|que) (bond|bonde|quet|tram|boi|nha khoa|tham my)|applicator|microbrush|tam bong|mang tay trang|gasket|kem danh rang|suc mieng|tay mau|goc oxy|dai tram|\bchem\b|gutta|\bcones?\b|\bcon (tram|giay|chinh|phu)|vat lieu tram bit/;
-const NK_SKIPB = /^(gdf|schutz|nakanishi|nsk|medtronic|covidien|joimax|boston scientific|emd endosz|argon medical|agilent|leica|life technologies|jeil medical|osteonic|biomaterials korea|adeor|arthrex)/;
+const NK_SKIPB = /^(gdf|nakanishi|nsk|medtronic|covidien|joimax|boston scientific|emd endosz|argon medical|agilent|leica|life technologies|jeil medical|osteonic|biomaterials korea|adeor|arthrex)/;
 const day = v => { const s = String(v || ''); let m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0]; m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 const num = v => { const n = +String(v == null ? '' : v).replace(/[^\d.-]/g, ''); return isFinite(n) ? n : 0; };
 
