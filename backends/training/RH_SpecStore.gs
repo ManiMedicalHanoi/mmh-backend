@@ -23,7 +23,7 @@
 var TS = {
   BOOK: 'Kho thông số kỹ thuật đối thủ · dao & chỉ khâu nhãn khoa', MAX_RUN: 2, DAY_MAX: 6, STALE_MIN: 150, CELL: 4000,
   ST: { WAIT: 'Chờ nghiên cứu', RUN: 'Đang nghiên cứu', DONE: 'Đã nghiên cứu', STALE: 'Quá giờ', SKIP: 'Bỏ qua' },
-  G: { 'MK-DAO': 'Dao phẫu thuật nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa' },
+  G: { 'MK-DAO': 'Dao phẫu thuật nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa', 'NG-MANIPLER': 'Ghim da (kìm đính da)' },
   TABS: {
     'HÃNG': ['Hãng', 'Nhóm', 'Trạng thái', 'Pháp nhân', 'Nước trụ sở', 'Nhà máy (nước · thành phố · vai trò)', 'Chủ sở hữu', 'Quan hệ OEM / nhãn riêng', 'Trang hãng', 'Nguồn (URL)', 'Ghi chú so với MANI', 'Chưa tìm thấy',
              'Số dòng trúng thầu', 'Số lượng trúng', 'Mã đã trúng', 'Tên hàng trong hồ sơ', 'Nhà thầu', 'Cập nhật lúc', 'Người / phiên cập nhật', 'Bước'],
@@ -119,7 +119,7 @@ function tsPutBrand_(p) {
   var d; try { d = JSON.parse(p.data || ''); } catch (e) { return { ok: false, error: 'data không phải JSON.' }; }
   if (Array.isArray(d)) d = d[0];
   var brand = tsS_(d && d.brand), g = tsS_(d && d.group);
-  if (!brand || !TS.G[g]) return { ok: false, error: 'Thiếu brand hoặc group (MK-DAO | MK-CHI).' };
+  if (!brand || !TS.G[g]) return { ok: false, error: 'Thiếu brand hoặc group (MK-DAO | MK-CHI | NG-MANIPLER).' };
   var co = d.company || {}, now = tsNow_(), drop = 0, specs = [], codes = [], certs = [], docs = [];
   (d.lines || []).forEach(function (l) {
     (l.specs || []).forEach(function (s) { if (!tsS_(s.v)) return; if (!tsUrl_(s.src)) { drop++; return; } specs.push([brand, g, tsS_(l.line), tsS_(l.type), tsS_(s.k), tsS_(s.v), tsS_(s.vi), tsS_(s.src), tsS_(s.tier) || 'primary', now]); });
@@ -232,7 +232,7 @@ function tsStep_(p) {
 function tsReq_(p) {
   var u = (typeof mcWho_ === 'function') ? mcWho_(p) : null;
   if (!tsKey_(p) && !u) return { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' };
-  var brand = tsS_(p.brand), g = tsS_(p.g); if (!brand || !TS.G[g]) return { ok: false, error: 'Thiếu brand hoặc g (MK-DAO | MK-CHI).' };
+  var brand = tsS_(p.brand), g = tsS_(p.g); if (!brand || !TS.G[g]) return { ok: false, error: 'Thiếu brand hoặc g (MK-DAO | MK-CHI | NG-MANIPLER).' };
   var lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận, vui lòng thử lại sau ít giây.' };
   try {
     var ss = tsBook_(), sh = tsSheet_(ss, 'HÃNG'), rows = tsRead_(sh), bk = tsNk_(brand), at = -1, w = TS.TABS['HÃNG'].length, now = tsNow_(), who = u ? (u.pic || u.name || 'người dùng') : 'khoá';

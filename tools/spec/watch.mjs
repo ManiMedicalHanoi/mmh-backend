@@ -24,7 +24,7 @@ export function alias(...texts) {
   }
   return '';
 }
-const GOF = s => { const t = fold(s); return /dao/.test(t) && /nhan khoa/.test(t) ? 'MK-DAO' : /chi/.test(t) && /nhan khoa/.test(t) ? 'MK-CHI' : ''; };
+const GOF = s => { const t = fold(s); return /ghim da|kim dinh da/.test(t) ? 'NG-MANIPLER' : /dao/.test(t) && /nhan khoa/.test(t) ? 'MK-DAO' : /chi/.test(t) && /nhan khoa/.test(t) ? 'MK-CHI' : ''; };
 const day = v => { const s = String(v || ''); let m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0]; m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 const num = v => { const n = +String(v == null ? '' : v).replace(/[^\d.-]/g, ''); return isFinite(n) ? n : 0; };
 
@@ -35,10 +35,11 @@ export function collect(head, rows) {
   for (const r of rows) {
     const g = GOF(r[I.g]); if (!g) continue;
     const d = day(r[I.d]); if (d && d < FROM) continue;
-    if (String(r[I.mani] || '').trim() || NOISE_N.test(fold(r[I.nm]))) continue;
+    const mk = g !== 'NG-MANIPLER';   // bảng noise chỉ dành cho dao / chỉ nhãn khoa
+    if (String(r[I.mani] || '').trim() || (mk && NOISE_N.test(fold(r[I.nm]))) || (!mk && /thao ghim|go ghim|kep cam mau|scalp/.test(fold(r[I.nm])))) continue;
     const raw = String(r[I.b] || '').trim();
     let b = alias(raw, I.b0 >= 0 ? r[I.b0] : '', r[I.code]);
-    if (b === 'MANI' || NOISE.has(b)) continue;
+    if (b === 'MANI' || (mk && NOISE.has(b))) continue;
     if (!b) { if (!raw || /^chua ro/.test(fold(raw)) || /^\(/.test(raw)) { unknown++; continue; } b = raw.slice(0, 60); }   // hãng lạ chưa có trong bảng chuẩn hoá ⇒ giữ tên của kho thị trường
     used++;
     const k = b + '|' + g; let o = B.get(k); if (!o) B.set(k, o = { brand: b, g, rows: 0, qty: 0, codes: new Map(), names: new Map(), bidders: new Map(), origin: '', last: '' });
