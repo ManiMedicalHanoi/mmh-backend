@@ -1,4 +1,4 @@
-# Kho thông số kỹ thuật đối thủ — dao + chỉ khâu nhãn khoa (12/12/2026) · ghim da (14/12/2026)
+# Kho thông số kỹ thuật đối thủ — dao + chỉ khâu nhãn khoa (12/12/2026) · ghim da · nha khoa (14/12/2026)
 
 Người dùng yêu cầu: gom thông số kỹ thuật, xuất xứ, chứng nhận của **mọi hãng đã trúng thầu công lập** (dao phẫu thuật nhãn khoa + chỉ khâu nhãn khoa, từ 2024),
 đọc từ **trang chính thức của hãng**, chia theo đúng bộ tiêu chí của file thông số MANI (16/11/2026) ⇒ biết hãng nào đáp ứng / không đáp ứng tiêu chí nào,
@@ -104,6 +104,14 @@ Chỉ khâu: mỗi chất liệu (nylon, polypropylene, PGA…) là một `line`
 · `wire_diameter` · `staple_material` (316L / 304…) · `staple_coating` (PTFE…) · `mri` (MR Conditional + điều kiện) · `sizes` (các loại số ghim) · `anti_jam` (chống kẹt, ratchet) · `visibility` (cửa sổ / đầu trong suốt)
 · `trigger_force` · `device_size` · `firing_angle` · `rotating_head` · `sterilization` · `packaging` · `shelf_life` · `remover` (kìm tháo ghim). Kìm tháo ghim không phải dụng cụ bấm; kẹp cầm máu da đầu (Integra / Codman) không thuộc nhóm.
 Chứng nhận của nhóm ghim da lưu theo nhóm (FDA ghim da khác FDA chỉ khâu của cùng hãng).
+
+**Nha khoa** (14/12/2026, 7 nhóm): `NK-TRAM-TAY` (E01–E12), `NK-TRAM-MAY` (R01–R12), `NK-TRAM-BIT` (B01–B08), `NK-MUI-KHOAN` (M01–M11), `NK-COMPOSITE` (C01–C15),
+`NK-KEO-DAN` (D01–D08), `NK-TAY-TRANG` (W01–W09). Giá trị MANI: trâm / mũi khoan / trám bít theo MANI General Dental Catalog 2026 (bản rà soát TSKT 16/11/2026 —
+`backends/dental-tskt/TSKT_Data.gs`) + IFU; composite / keo dán / tẩy trắng theo tờ thông tin MANI Medical Germany 11/2025 (MANIFill, MANIBond 7th Gen, MANIShine) + IFU 06/2025.
+Khoá spec của nhóm nha khoa = chính id tiêu chí; người nghiên cứu CHẤM từng tiêu chí so với giá trị MANI (`eval`: y / n / p / u, số liệu composite so với MANI CÙNG LOẠI — đặc / lỏng / bulk).
+Không dùng: số đọc ước lượng từ biểu đồ, số của dòng sản phẩm khác cùng hãng; quy cách đóng gói khác MANI chỉ là "một phần".
+Hàng xếp nhầm nhóm trong dữ liệu thầu (cọ / tăm bôi keo, côn gutta, đai trám, chêm, kem đánh răng, hoá chất tẩy vải, mũi khoan sọ não) không đưa vào so sánh (`watch.mjs ▸ NK_ACC`).
+**GDF (tên cũ của MANI Medical Germany) và Schütz Dental thuộc tập đoàn MANI** — không phải đối thủ (`NK_SKIPB`).
 
 ## 6. Cách đánh giá đáp ứng (bộ dựng)
 

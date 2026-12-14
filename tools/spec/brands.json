@@ -1,5 +1,5 @@
 {
-"_": "Bảng chuẩn hoá tên hãng dao + chỉ khâu nhãn khoa + ghim da (tools/spec). alias: [tên chuẩn dùng trong kho thông số, biểu thức so trên chữ đã bỏ dấu, viết thường]. Thứ tự quan trọng (khớp đầu tiên thắng). noise = hãng của mặt hàng không phải dao / chỉ khâu nhãn khoa (kìm, trocar, dao nội soi…) — bỏ qua. noiseName = tên hàng không thuộc 2 nhóm. noise / noiseName chỉ áp dụng cho dao / chỉ nhãn khoa (ghim da: bỏ kìm tháo ghim, kẹp cầm máu da đầu).",
+"_": "Bảng chuẩn hoá tên hãng dao + chỉ khâu nhãn khoa + ghim da + nha khoa (tools/spec). alias: [tên chuẩn dùng trong kho thông số, biểu thức so trên chữ đã bỏ dấu, viết thường]. Thứ tự quan trọng (khớp đầu tiên thắng). noise = hãng của mặt hàng không phải dao / chỉ khâu nhãn khoa (kìm, trocar, dao nội soi…) — bỏ qua. noiseName = tên hàng không thuộc 2 nhóm. noise / noiseName chỉ áp dụng cho dao / chỉ nhãn khoa (ghim da: bỏ kìm tháo ghim, kẹp cầm máu da đầu).",
 "alias": [
 ["MANI", "\\bmani\\b|\\bms[tl]\\d|\\bmcu\\d"],
 ["Surgistar", "surgistar"],
@@ -93,7 +93,17 @@
 ["Victor Medical", "victor medical"],
 ["Qianjing", "qianjing"],
 ["Precision (Changzhou) Medical", "precision \\(?changzhou"],
-["Integra", "integra|codman"]
+["Integra", "integra|codman"],
+["Laboratorios Kin S.A", "laboratorios kin"],
+["Taekwang Industrial", "taekw ?ang"],
+["W&H Dentalwerk Bürmoos", "w&h dentalwerk|dentalwerk burmoos"],
+["Chengdu Sani Medical Equipment Co., Ltd", "chengdu sani"],
+["Hopf, Ringleb & Co", "hopf,? ringleb|horico"],
+["Brasseler (Komet)", "brasseler|\\bkomet\\b"],
+["Ningbo Sinyuan", "ningbo sinyuan"],
+["Shenzhen Feihuan", "shenzhen feihuan"],
+["Shenzhen Superline", "shenzhen superline"],
+["United Dental Changzhou", "united dental changzhou"]
 ],
 "noise": ["Oertli", "Vedkang", "Wuhan BMS", "AKTIVE", "Yueh Sheng", "Aero Medikal", "Hilbro", "Prime Tech Surgico", "Speedway Surgical", "Nopa", "PMS Precision Medical", "Aurora", "Skinmedience", "Teknimed", "Moria", "Arthrex", "Simaeco", "Covidien"],
 "noiseName": "kep |panh |forcep|kim mang kim|kep mang|kim kep|lam day|nang co|khau gan|sieu ben|troca|polyp|dao dot|dao noi|vit cot song"

@@ -24,7 +24,13 @@ export function alias(...texts) {
   }
   return '';
 }
-const GOF = s => { const t = fold(s); return /ghim da|kim dinh da/.test(t) ? 'NG-MANIPLER' : /dao/.test(t) && /nhan khoa/.test(t) ? 'MK-DAO' : /chi/.test(t) && /nhan khoa/.test(t) ? 'MK-CHI' : ''; };
+const NKG = [['NK-TRAM-TAY', /tram noi nha cam tay|tram tay/], ['NK-TRAM-MAY', /tram may/], ['NK-TRAM-BIT', /tram bit/], ['NK-MUI-KHOAN', /mui khoan/], ['NK-COMPOSITE', /composite/], ['NK-KEO-DAN', /keo dan/], ['NK-TAY-TRANG', /tay trang/]];
+const GOF = s => { const t = fold(s), c = /\b(MK-DAO|MK-CHI|NG-MANIPLER|NK-TRAM-TAY|NK-TRAM-MAY|NK-TRAM-BIT|NK-MUI-KHOAN|NK-COMPOSITE|NK-KEO-DAN|NK-TAY-TRANG)\b/.exec(String(s || '')); if (c) return c[1];
+  if (/ghim da|kim dinh da/.test(t)) return 'NG-MANIPLER'; if (/dao/.test(t) && /nhan khoa/.test(t)) return 'MK-DAO'; if (/chi/.test(t) && /nhan khoa/.test(t)) return 'MK-CHI';
+  for (const [g, re] of NKG) if (re.test(t)) return g; return ''; };
+// nha khoa (14/12/2026): phụ kiện / hàng xếp nhầm nhóm (cọ / tăm bôi keo, côn gutta, kem đánh răng, mũi khoan sọ não…) và hãng thuộc tập đoàn MANI (GDF = MANI Medical Germany cũ, Schütz Dental) không phải đối thủ
+const NK_ACC = /\b(co|tam|bong|choi|que) (bond|bonde|quet|tram|boi|nha khoa|tham my)|applicator|microbrush|tam bong|mang tay trang|gasket|kem danh rang|suc mieng|tay mau|goc oxy|dai tram|\bchem\b|gutta|\bcones?\b|\bcon (tram|giay|chinh|phu)|vat lieu tram bit/;
+const NK_SKIPB = /^(gdf|schutz|nakanishi|nsk|medtronic|covidien|joimax|boston scientific|emd endosz|argon medical|agilent|leica|life technologies|jeil medical|osteonic|biomaterials korea|adeor|arthrex)/;
 const day = v => { const s = String(v || ''); let m = s.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0]; m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 const num = v => { const n = +String(v == null ? '' : v).replace(/[^\d.-]/g, ''); return isFinite(n) ? n : 0; };
 
@@ -35,11 +41,11 @@ export function collect(head, rows) {
   for (const r of rows) {
     const g = GOF(r[I.g]); if (!g) continue;
     const d = day(r[I.d]); if (d && d < FROM) continue;
-    const mk = g !== 'NG-MANIPLER';   // bảng noise chỉ dành cho dao / chỉ nhãn khoa
-    if (String(r[I.mani] || '').trim() || (mk && NOISE_N.test(fold(r[I.nm]))) || (!mk && /thao ghim|go ghim|kep cam mau|scalp/.test(fold(r[I.nm])))) continue;
+    const mk = /^MK-/.test(g), nk = /^NK-/.test(g);   // bảng noise chỉ dành cho dao / chỉ nhãn khoa
+    if (String(r[I.mani] || '').trim() || (mk && NOISE_N.test(fold(r[I.nm]))) || (g === 'NG-MANIPLER' && /thao ghim|go ghim|kep cam mau|scalp/.test(fold(r[I.nm]))) || (nk && NK_ACC.test(fold(r[I.nm])))) continue;
     const raw = String(r[I.b] || '').trim();
     let b = alias(raw, I.b0 >= 0 ? r[I.b0] : '', r[I.code]);
-    if (b === 'MANI' || (mk && NOISE.has(b))) continue;
+    if (b === 'MANI' || (mk && NOISE.has(b)) || (nk && NK_SKIPB.test(fold(b)))) continue;
     if (!b) { if (!raw || /^chua ro/.test(fold(raw)) || /^\(/.test(raw)) { unknown++; continue; } b = raw.slice(0, 60); }   // hãng lạ chưa có trong bảng chuẩn hoá ⇒ giữ tên của kho thị trường
     used++;
     const k = b + '|' + g; let o = B.get(k); if (!o) B.set(k, o = { brand: b, g, rows: 0, qty: 0, codes: new Map(), names: new Map(), bidders: new Map(), origin: '', last: '' });
@@ -74,7 +80,7 @@ async function main() {
     }
   }
   const { items, used, unknown } = collect(head, rows);
-  console.log(`Mặt hàng: ${rows.length} dòng · dao + chỉ khâu nhãn khoa của hãng khác từ ${FROM}: ${used} dòng · ${items.length} hãng × nhóm · ${unknown} dòng chưa rõ hãng`);
+  console.log(`Mặt hàng: ${rows.length} dòng · hàng của hãng khác (dao, chỉ khâu nhãn khoa, ghim da, nha khoa) từ ${FROM}: ${used} dòng · ${items.length} hãng × nhóm · ${unknown} dòng chưa rõ hãng`);
   if (process.env.SPEC_DRY) { for (const it of items) console.log(' ', it.g, '·', it.brand, '·', it.rows, 'dòng ·', it.qty, '· gần nhất', it.last); return; }
   const TH = BK.training, key = TH.scriptId.slice(-8);
   const st = await post(TH.url, { action: 'tsGet', key });
