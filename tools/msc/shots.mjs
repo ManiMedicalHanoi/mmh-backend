@@ -81,7 +81,8 @@ async function search(q, sel = 'input[placeholder*="IB000202"]:visible') {
   for (let i = 0; i < 3; i++) { await box.fill(''); await box.fill(q); await box.press('Enter'); if (await waitText('Tìm thấy|kết quả|Không tìm thấy', 20000)) break; await pg.waitForTimeout(3000); }
   await pg.waitForTimeout(3500); await closePopups();
 }
-async function step(name, fn) { try { say('▶', name); await fn(); } catch (e) { say('  ✗', name, e.message.split('\n')[0]); await shot('loi_' + name).catch(() => {}); } }
+const ONLY = (process.env.SH_SCENES || '').split(/[ ,]+/).filter(Boolean);
+async function step(name, fn) { if (ONLY.length && !ONLY.some(x => name.startsWith(x))) return; try { say('▶', name); await fn(); } catch (e) { say('  ✗', name, e.message.split('\n')[0]); await shot('loi_' + name).catch(() => {}); } }
 
 let detailUrl = '', planNo = '';
 async function openDetail(no) {
@@ -165,6 +166,7 @@ await step('06_ket_qua', async () => {
 });
 // 7 ─ Kế hoạch lựa chọn nhà thầu (theo Mã KHLCNT của gói)
 await step('07_khlcnt', async () => {
+  planNo = planNo || process.env.SH_PL || '';
   if (!planNo) { say('  không có mã KHLCNT'); return; }
   await home();
   await pg.locator('label:has-text("KHLCNT"):visible').first().click({ timeout: 5000 }).catch(() => {});
@@ -174,7 +176,7 @@ await step('07_khlcnt', async () => {
   await mark([['^KHLCNT$', 1], ['css:' + sel.replace(':visible', ''), 2], [planNo, 3, 1]]);
   await shot('07a_tim_khlcnt');
   await openDetail(planNo);
-  await waitText(planNo, 30000); await pg.waitForTimeout(3000);
+  await waitText('Mã KHLCNT|Danh sách gói thầu', 45000); await pg.waitForTimeout(6000); await closePopups();
   await mark([['^Mã KHLCNT', 1], ['^Tên KHLCNT|^Tên dự toán mua sắm', 2], ['^Dự toán mua sắm|^Tổng mức đầu tư', 3]], { scroll: 1 });
   await shot('07b_khlcnt_chung');
   await mark([['Danh sách gói thầu|Giá gói thầu', 1, 1]], { scroll: 1 });
@@ -215,6 +217,50 @@ await step('10_ho_tro_lap_gia', async () => {
   await mark([['^Hàng hóa$', 1], ['^Thiết bị, vật tư y tế$', 2], ['Từ khóa|Từ khoá', 3], ['Thời gian đăng tải', 4], ['^Tìm kiếm$', 5]]);
   await shot('10b_ho_tro_lap_gia_form');
   await shot('10_full', { full: true });
+});
+
+// 11 ─ gói ĐÃ CÓ KẾT QUẢ (SH_TB3): thông tin chung ⇒ tab Kết quả ⇒ danh sách nhà thầu ⇒ danh sách hàng hóa ⇒ Xuất Excel
+await step('11_kq', async () => {
+  const no = process.env.SH_TB3; if (!no) return;
+  await home(); await search(no); await openDetail(no);
+  await tab('Thông báo mời thầu'); await tab('Thông tin chung');
+  await waitText('Hình thức lựa chọn nhà thầu', 30000); await pg.waitForTimeout(2500);
+  await mark([['^Hình thức lựa chọn nhà thầu', 1], ['^Phương thức lựa chọn nhà thầu', 2], ['^Loại hợp đồng', 3], ['^Thời gian thực hiện (hợp đồng|gói thầu)', 4]], { scroll: 1 });
+  await shot('11a_kq_thong_tin_chung');
+  await pg.evaluate(() => document.querySelectorAll('.mmhmk').forEach(e => e.remove()));
+  await shot('11a_full', { full: true });
+  if (!(await tab('Kết quả lựa chọn nhà thầu'))) return;
+  await waitText('Xuất Excel|Quyết định phê duyệt|Nhà thầu trúng', 30000); await pg.waitForTimeout(3500);
+  await shot('11b_kq_dau');
+  await mark([['^Số quyết định phê duyệt', 1], ['^Ngày phê duyệt', 2], ['^Quyết định phê duyệt$', 3]], { scroll: 1 });
+  await shot('11c_kq_quyet_dinh');
+  await mark([['Danh sách nhà thầu', 1], ['Giá trúng thầu', 2], ['Lý do không đáp ứng', 3]], { scroll: 1 });
+  await shot('11d_kq_nha_thau');
+  await mark([['^Danh sách hàng hóa', 1], ['Ký mã hiệu|Nhãn hiệu|Xuất xứ', 2]], { scroll: 1 });
+  await shot('11e_kq_hang_hoa');
+  await pg.evaluate(() => document.querySelectorAll('.mmhmk').forEach(e => e.remove()));
+  await shot('11_full', { full: true });
+  const btns = pg.locator(':is(a,button):text-is("Xuất Excel"):visible'); const n = await btns.count();
+  for (let k = 0; k < n; k++) {
+    const d = await Promise.all([pg.waitForEvent('download', { timeout: 60000 }).catch(() => null), btns.nth(k).click({ timeout: 8000 }).catch(() => null)]).then(x => x[0]);
+    if (d) { const nm = 'kq_' + k + '_' + d.suggestedFilename().replace(/[^\w.]+/g, '_'); await d.saveAs(path.join(OUT, nm)); say('  Excel', nm); }
+    await closePopups();
+  }
+  if (await tab('Biên bản mở thầu')) { await waitText('Tổng số nhà thầu|Xuất Excel', 20000); await pg.waitForTimeout(2500);
+    await mark([['^Tổng số nhà thầu', 1], ['Giá dự thầu', 2, 1]], { scroll: 1 }); await shot('11f_kq_mo_thau'); }
+});
+// 12 ─ tìm theo CHỦ ĐẦU TƯ (tích ô "Chủ đầu tư") + tab Chưa đóng thầu
+await step('12_cdt', async () => {
+  await home();
+  await pg.locator('label:has-text("Chủ đầu tư"):visible').first().click({ timeout: 5000 }).catch(() => {});
+  await pg.waitForTimeout(800);
+  await search(INV);
+  await mark([['css:input[placeholder*="IB000202"]', 1], ['^Chủ đầu tư$', 2], ['^Tất cả \\(', 3], ['^Chưa đóng thầu', 4]]);
+  await shot('12a_tim_cdt');
+  const t = pg.locator(':is(a,div,span,li):text-matches("^Chưa đóng thầu")').first();
+  if (await t.count()) { await t.click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(3500); await closePopups(); }
+  await mark([['^Chưa đóng thầu', 1], ['Thời điểm đóng thầu', 2]], { scroll: 1 });
+  await shot('12b_cdt_chua_dong');
 });
 await b.close();
 SAVE();
