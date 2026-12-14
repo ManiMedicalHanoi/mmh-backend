@@ -36,7 +36,9 @@ const PW = {
 function pwP_() { return PropertiesService.getScriptProperties(); }
 function pwBook_() { const id = pwP_().getProperty('PW_BOOK'); if (!id) return null; try { return SpreadsheetApp.openById(id); } catch (e) { return null; } }
 function pwUrl_() { const id = pwP_().getProperty('PW_BOOK'); return id ? 'https://docs.google.com/spreadsheets/d/' + id + '/edit' : ''; }
-function pwExec_() { try { return ScriptApp.getService().getUrl(); } catch (e) { return ''; } }
+// link web app CÔNG KHAI (không dùng ScriptApp.getService().getUrl(): trả dạng /a/<tên miền>/macros/… ⇒ người ngoài công ty bị bắt đăng nhập)
+const PW_EXEC = 'https://script.google.com/macros/s/AKfycbwv3R7EACqtt3pQZfMWRQFilC4E0W7td8Z8xWxQW6P7UckqFjWFJSFxcOWBZknHplhQuQ/exec';
+function pwExec_() { return pwP_().getProperty('PW_EXEC') || PW_EXEC; }
 function pwHour_() { const d = new Date(Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', "yyyy-MM-dd'T'HH:mm:ss")); return d.getHours() + d.getMinutes() / 60; }
 function pwMask_(m) { m = wtS_(m).toLowerCase(); const i = m.indexOf('@'); if (i < 1) return m ? '***' : ''; return m.slice(0, Math.min(2, i)) + '***' + m.slice(i); }
 function pwMailOk_(m) { return /^[^\s@,;<>"']{1,64}@[a-z0-9.-]+\.[a-z]{2,}$/i.test(wtS_(m)); }
@@ -138,7 +140,11 @@ function pwInvFill_(ss, force) {
   const v = pwP_().getProperty('WT_INV_V') || '';
   if (!force && v && pwP_().getProperty('PW_INV_V') === v) return -1;
   const res = wtdInvestors_({});
-  const list = (res.list || []).filter(function (r) { return wtS_(r[0]); }).map(function (r) { return [wtS_(r[0]), wtS_(r[5]), +r[1] || 0, +r[2] || 0, +r[3] || 0, wtS_(r[4]).slice(0, 10)]; })
+  const clean = function (n) { return wtS_(n).replace(/^[^0-9A-Za-zÀ-ỹ]+/, '').replace(/\s+/g, ' ').trim(); };
+  const provOk = function (v) { v = wtS_(v); return v && !/^#|^(clinic|hospital|n\/a|null|undefined)$/i.test(v) && !/\d/.test(v) ? v : ''; };
+  const seen = {};
+  const list = (res.list || []).map(function (r) { return [clean(r[0]), provOk(r[5]), +r[1] || 0, +r[2] || 0, +r[3] || 0, wtS_(r[4]).slice(0, 10)]; })
+    .filter(function (r) { const k = wtNorm_(r[0]); if (!k || k.length < 4 || seen[k]) return false; seen[k] = 1; return true; })
     .sort(function (a, b) { return a[0].localeCompare(b[0], 'vi'); });
   const sh = ss.getSheetByName(PW.TAB.INV) || ss.insertSheet(PW.TAB.INV);
   sh.clear();
