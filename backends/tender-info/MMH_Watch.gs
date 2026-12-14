@@ -143,6 +143,7 @@ function wtDo_(a, p) {
   if (a === 'wCover') return wtcAction_(p, me);   // MMH_WatchCover.gs: độ phủ dữ liệu thầu
   if (a === 'wSum') return wtsAction_(p);     // MMH_WatchSum.gs: doanh số 4 tầng + thị trường còn lại + gói theo giai đoạn (Tender Map)
   if (a === 'wMeet') return wtmtAction_(p);   // MMH_WatchMeet.gs: số liệu thầu theo kỳ họp (Họp nhóm CRM)
+  if (a === 'wNews') return wtnwAction_(p);   // MMH_WatchNews.gs: nhật ký KQTT theo từ khoá cho dòng chữ chạy / Thông báo của Tender Result
   if (a === 'wBook') return wtbkApp_();   // MMH_WatchBook.gs: link Thông tin thầu MANI + số dòng
   if (a === 'wKw') return wtkList_();   // MMH_WatchKw.gs: từ khoá sản phẩm MMH đang dùng
   if (a === 'wKwSave') return wtkSave_(me, p);
