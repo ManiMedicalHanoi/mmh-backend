@@ -1,5 +1,5 @@
 /*************************************************************************************************
- * MMH_DateFix.gs  (v1.0 · 13/10/2026) — FILE GIỐNG HỆT NHAU ở marketing / backoffice / management
+ * MMH_DateFix.gs  (v1.1 · 14/12/2026: ô 00:00 giờ VN ở file khác múi giờ ⇒ giữ ngày VN)  (v1.0 · 13/10/2026) — FILE GIỐNG HỆT NHAU ở marketing / backoffice / management
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  * CHUẨN HOÁ NGÀY Ở TAB WEEKLY NEW (người dùng yêu cầu 13/10: kiểm định dạng ngày mọi backend)
  *   Kiểm 13/10: Back Office có 138 Start date + 73 Revised Deadline mang giờ 10:00 ⇒ công thức đếm "≤ ngày cuối kỳ" bỏ sót;
@@ -20,7 +20,7 @@ function rhDfIso_(v, tz){
 }
 function rhDateFix_(force){
   try {
-    if (!force && typeof throttleOk === 'function' && !throttleOk('rh_datefix', 20 * 3600)) return { ok:true, skipped:true };
+    if (!force && typeof throttleOk === 'function' && !throttleOk('rh_datefix2', 20 * 3600)) return { ok:true, skipped:true };
     var s = shWeekly(); if (!s) return { ok:false, error:'no weekly' };
     var lock = LockService.getScriptLock(); if (!lock.tryLock(10000)) return { ok:false, error:'busy' };
     var cnt = { time:0, text:0 };
@@ -35,6 +35,10 @@ function rhDateFix_(force){
           var v = V[i][0]; out.push([v]);
           if (F[i][0] || v === '' || v === null) continue;
           var iso = rhDfIso_(v, tz); if (!iso) continue;
+          /* ⭐ 14/12/2026: ô do app ghi (00:00 giờ Việt Nam) mà file đặt múi giờ khác ⇒ ngày đúng = ngày theo giờ Việt Nam
+             (trước: lấy ngày đang hiện ⇒ khoá luôn ngày bị lùi 1 ngày) */
+          if (v instanceof Date && tz !== 'Asia/Ho_Chi_Minh' && tz !== 'Asia/Bangkok' &&
+              Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'HH:mm:ss') === '00:00:00') iso = Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
           var why = !(v instanceof Date) ? 'text' : (Utilities.formatDate(v, tz, 'HH:mm:ss') !== '00:00:00' ? 'time' : '');
           if (!why) continue;
           out[i] = [Utilities.parseDate(iso, tz, 'yyyy-MM-dd')]; ch[i] = 1; cnt[why]++;

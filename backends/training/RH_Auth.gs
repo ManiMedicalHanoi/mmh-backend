@@ -239,8 +239,10 @@ function apiRhAuthStart(p) {
     '</div>' +
     '<p style="margin:0 0 4px;color:#5E738C;font-size:13px">Mã có hiệu lực trong ' + Math.round(RH_AUTH.OTP_TTL_SEC / 60) + ' phút. Sau khi đăng nhập, máy này được ghi nhớ ' + RH_AUTH.TOKEN_DAYS + ' ngày.</p>' +
     '<p style="margin:0;color:#5E738C;font-size:13px">Không phải bạn yêu cầu? Hãy bỏ qua email này — không ai vào được tài khoản nếu không có mã.</p>';
+  /* ⭐ 14/12/2026: mã gửi ĐÚNG địa chỉ người vừa gõ (Giám đốc gõ …@manimedicalhanoi.com, xem Gmail — mmhMail_ đổi người nhận sang @mani.inc
+     (Outlook) nên mã không tới Gmail). mmhSendObj_ = gửi ngay, không đổi địa chỉ, vẫn có dự phòng hạn mức (Gmail API). */
   try {
-    mmhMail_({
+    (typeof mmhSendObj_ === 'function' ? mmhSendObj_ : mmhMail_)({
       to: email,
       subject: 'Mã đăng nhập ' + RH_AUTH.APP_NAME + ': ' + code,
       htmlBody: hubMailShell('MANI MEDICAL HANOI', RH_AUTH.APP_NAME, inner, 'Email tự động từ ' + RH_AUTH.APP_NAME + ' — vui lòng không trả lời. ' + RH_AUTH.APP_URL),
@@ -306,7 +308,7 @@ function apiRhAuthLink(p) {
     hubWithLock(function(){ rhUsersSheet().getRange(u.row, 7, 1, 2).setValues([[new Date(), (u.logins || 0) + 1]]); });
     hubSC().remove('rhUsers');
   } catch (e) {}
-  hubLog('INFO', 'rhAuthLink', u.pic + ' đăng nhập bằng link email (CRM)', '');
+  hubLog('INFO', 'rhAuthLink', u.pic + ' đăng nhập bằng link email (' + (hubNorm(p.app) || 'CRM') + ')', '');
   return {ok:true, token: iss.token, exp: iss.exp, user: rhPublicUser(u, email)};
 }
 

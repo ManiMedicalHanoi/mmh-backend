@@ -1577,3 +1577,9 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Tab "Gói thầu đang theo dõi" + "Kết quả trúng thầu (hàng hóa)" ghi lại mỗi ngày. Tiện ích Tải hồ sơ thầu v1.9: ô Mã kích hoạt ⇒ `pwk` thay `tk` (`pwExtWho_`, chỉ WTX.ACTIONS, không KQTT theo từ khoá).
   Lệnh (key = 8 ký tự cuối Script ID tender-info): `wPubSetup` (dựng / sửa file, chia sẻ) · `wPubTick[&tabs=1]` · `wPubStat` · `wPubDry&html=1[&mail=]` · `wPubSend&mail=` — workflow Kiểm tra ▸ ping `tender-info?action=wPubStat&key=…&full=1`.
   Ảnh thật muasamcong cho bài đào tạo: workflow **Muasamcong — chụp ảnh đào tạo** (`tools/msc/shots.mjs`, sửa `research/shots/run.txt` trên nhánh claude/**).
+- **14/12/2026 — Duyệt gia hạn không phải nhập mã + ngày lùi 1 ngày (Giám đốc báo)**: ① mã đăng nhập (`rhAuthStart`) gửi ĐÚNG địa chỉ người gõ
+  bằng `mmhSendObj_` (trước qua `mmhMail_` ⇒ đổi sang @mani.inc / Outlook, người gõ @manimedicalhanoi.com xem Gmail không thấy mã). ② `MMH_TaskFlow.gs` v1.2 (3 phòng ban):
+  email xin gia hạn / xin duyệt nội dung gửi RIÊNG người duyệt kèm vé tự đăng nhập `&lk=` (`tkfLinkTicket_`, như `ordLinkTicket_` của CRM; Training Hub `rhAuthLink`),
+  người CC nhận bản không có vé (`tkfMailAp_`). ③ `s2d` (3 `Back end.gs`) ghi ngày = 00:00 theo MÚI GIỜ CỦA FILE (trước: 00:00 giờ script ⇒ file đặt múi giờ khác GMT+7 hiện lùi 1 ngày —
+  ô 167.x của file Back Office); `sheets` trả `tz` / `locale`; `MMH_DateFix.gs` v1.1: ô đúng 00:00 giờ VN ở file khác múi giờ ⇒ giữ ngày VN (throttle `rh_datefix2`).
+  **Ghi ngày vào Sheet: dùng `Utilities.parseDate(iso, <múi giờ của file>, 'yyyy-MM-dd')`, không `new Date(y, m, d)`.**
