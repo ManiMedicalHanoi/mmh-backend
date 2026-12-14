@@ -325,7 +325,7 @@ function pqSummary_() {
   row(['Tham gia ít nhất 1 phần', A.all.length, '', '', '', '', '', '']);
   A.parts.forEach(function (p, pi) {
     row([]);
-    bold.push(row([(pi + 2) + '. TOP 10 · ' + pqPart_(p).toUpperCase() + ': ' + p.title.toUpperCase() + ' (QUÀ: TOP ' + p.prizeN + ' ĐẠT TỪ ' + p.pass + '/' + p.n + ' CÂU)']));
+    bold.push(row([(pi + 2) + '. TOP 10 · ' + pqPart_(p).toUpperCase() + ': ' + p.title.toUpperCase() + (p.prizeN >= 99 ? ' (QUÀ: AI ĐẠT TỪ ' + p.pass + '/' + p.n + ' CÂU)' : ' (QUÀ: TOP ' + p.prizeN + ' ĐẠT TỪ ' + p.pass + '/' + p.n + ' CÂU)')]));
     head.push(row(['Hạng', 'Họ tên', 'Đại lý / NPP', 'Số điện thoại', 'Câu đúng', 'Điểm', 'Thời gian làm (giây)', 'Quà']));
     if (!p.best.length) row(['Chưa có lượt làm bài']);
     p.best.slice(0, 10).forEach(function (r, i) {
