@@ -160,7 +160,7 @@ async function readFields(pg) {
   }, KNOWN).catch(() => ({}));
 }
 /* chờ trang điền giá trị thật (nhãn hiện trước, số liệu đến sau) */
-const waitValues = (pg, re) => pg.waitForFunction(s => { const R = new RegExp(s); return [...document.querySelectorAll('.infomation__content')].some(r => r.offsetParent && R.test(r.innerText)) || (/^PL/.test(s) && new RegExp('[\\n\\t]\\s*' + s).test(document.body.innerText)); }, re, { timeout: 40000 }).then(() => true, () => false);
+const waitValues = (pg, re, ms) => pg.waitForFunction(s => { const R = new RegExp(s); return [...document.querySelectorAll('.infomation__content')].some(r => r.offsetParent && R.test(r.innerText)) || (/^PL/.test(s) && new RegExp('[\\n\\t]\\s*' + s).test(document.body.innerText)); }, re, { timeout: ms || 40000 }).then(() => true, () => false);
 
 /* nhãn của 1 phần tử (file đính kèm / nút Excel): tiêu đề dòng chứa nó, bỏ "Chương V:", "Phần 2:" và tên file */
 async function labelOf(el) {
@@ -299,11 +299,13 @@ async function printPage(pg, ctx2, sec, type) {
   } catch (e) { say('    ! in PDF: ' + e.message.split('\n')[0]); }
 }
 /* chờ số liệu; trang chậm ⇒ tải lại 1 lần rồi chờ tiếp */
-async function ensureValues(pg, url, re, tabs) {
+// 15/12/2026 (tăng tốc): once = gói không cần tài liệu TBMT (lượt chỉ tải kết quả) ⇒ chờ 1 lần, không tải lại trang
+// (log 15/12: gói chỉ định thầu / mua sắm trực tiếp không có ô TBMT ⇒ mất 40 + 3 + 40 giây chờ rồi "0 file").
+async function ensureValues(pg, url, re, tabs, once) {
   for (let i = 0; i < 2; i++) {
     for (const t of tabs) await clickTab(pg, t);
-    if (await waitValues(pg, re)) return true;
-    if (i) break;
+    if (await waitValues(pg, re, once ? 15000 : 40000)) return true;
+    if (i || once) break;
     say('    · trang chậm — tải lại');
     await pg.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
     await pg.waitForTimeout(3000); await closePopups(pg);
@@ -434,7 +436,7 @@ async function clickTab(pg, text) {
   const t = pg.locator(`:is(a,button,li,span,div,[role=tab]):text-is("${text}"):visible`).last();
   if (!(await t.count())) return false;
   await t.click({ timeout: 8000 }).catch(async () => { await closePopups(pg); await t.click({ timeout: 8000, force: true }).catch(() => {}); });
-  await pg.waitForTimeout(1500); await closePopups(pg);
+  await pg.waitForTimeout(800); await closePopups(pg);   // 15/12/2026: 1500 ⇒ 800 ms (sau đó luôn chờ chữ / số liệu của tab)
   return true;
 }
 
@@ -476,8 +478,8 @@ async function doJob(pg, job, cap) {
       say(`  ✓ ${job.no}: thời hạn · ${durOf(info.kqFields) || durOf(info.fields) || '(chưa thấy)'} · ${Math.round((Date.now() - t0) / 1000)} giây${d.ok === false ? ' · lỗi ' + (d.error || '') : ''}`);
       return;
     }
-    if (!(await ensureValues(pg, pk.url, 'IB\\d{8}', ['Thông báo mời thầu', 'Thông tin chung']))) say('    · Thông tin chung chưa hiện số TBMT');
-    await pg.waitForTimeout(800); await closePopups(pg);
+    if (!(await ensureValues(pg, pk.url, 'IB\\d{8}', ['Thông báo mời thầu', 'Thông tin chung'], !wants(c, 'tbmt', 'hsmt', 'mo')))) say('    · Thông tin chung chưa hiện số TBMT');
+    await pg.waitForTimeout(400); await closePopups(pg);
     info.fields = await readFields(pg); delete info.fields._pkgs;
     const put = (k, v) => { if (v && !info.fields[k]) info.fields[k] = v; };
     put('Ngày đăng tải', pk.posted); put('Thời điểm đóng thầu', pk.close);
@@ -491,14 +493,14 @@ async function doJob(pg, job, cap) {
     }
     // Biên bản mở thầu (người dùng 18/11/2026): PDF biên bản + Excel "Nhà thầu tham dự" ⇒ thư mục "Biên bản mở thầu", tên file có số nhà thầu
     if (wants(c, 'mo') && await clickTab(pg, 'Biên bản mở thầu')) {
-      await waitText(pg, 'Tổng số nhà thầu|Thông tin nhà thầu|Xuất Excel', 25000); await pg.waitForTimeout(1200); await closePopups(pg);
+      await waitText(pg, 'Tổng số nhà thầu|Thông tin nhà thầu|Xuất Excel', 25000); await pg.waitForTimeout(600); await closePopups(pg);
       info.moFields = await readFields(pg); delete info.moFields._pkgs;
       const nT = parseInt(String(info.moFields['Tổng số nhà thầu tham dự'] || '').replace(/\D/g, ''), 10);
       if (!(await pagePdf(pg, c, 'mo', 'Biên bản mở thầu', /^Tải\s*(biên bản|BBMT)/i))) { await attachments(pg, c, 'mo', ''); await bbmtFile(pg, c); }
       await excels(pg, c, 'mo', (nT ? nT + ' ' : '') + 'Nhà thầu tham dự');
     }
     if (await clickTab(pg, 'Kết quả lựa chọn nhà thầu')) {
-      await waitText(pg, 'Xuất Excel|Quyết định phê duyệt|Nhà thầu trúng', 25000); await pg.waitForTimeout(1200); await closePopups(pg);
+      await waitText(pg, 'Xuất Excel|Quyết định phê duyệt|Nhà thầu trúng', 25000); await pg.waitForTimeout(600); await closePopups(pg);
       info.kqFields = await readFields(pg); delete info.kqFields._pkgs;
       await dbgBtns(pg, 'KQ');
       if (!(await pagePdf(pg, c, 'kq', 'Kết quả lựa chọn nhà thầu', /^Tải\s*(KQLCNT|KQ\s*LCNT|kết quả)/i)) && PRINT) await printPage(pg, c, 'kq', 'Kết quả lựa chọn nhà thầu');
@@ -508,7 +510,7 @@ async function doJob(pg, job, cap) {
     // 13/12/2026: gói ÍT nhà thầu ⇒ trang Kết quả KHÔNG có nút xuất "Danh sách nhà thầu" (rà 12/2026: ~1/2 gói có kết quả thiếu danh sách này);
     // danh sách nằm ở tab Biên bản mở thầu ("n Nhà thầu tham dự") ⇒ chọn tải nhà thầu mà chưa có file ⇒ lấy bù từ tab đó (chỉ file Excel).
     if (wants(c, 'nt') && !wants(c, 'mo') && !c.files.some(f => /^Danh sách nhà thầu|Nhà thầu tham dự/.test(f.type)) && await clickTab(pg, 'Biên bản mở thầu')) {
-      await waitText(pg, 'Tổng số nhà thầu|Thông tin nhà thầu|Xuất Excel', 20000); await pg.waitForTimeout(1000); await closePopups(pg);
+      await waitText(pg, 'Tổng số nhà thầu|Thông tin nhà thầu|Xuất Excel', 20000); await pg.waitForTimeout(600); await closePopups(pg);
       const mf = await readFields(pg); const nT = parseInt(String(mf['Tổng số nhà thầu tham dự'] || '').replace(/\D/g, ''), 10);
       if (!info.moFields || !Object.keys(info.moFields).length) { info.moFields = mf; delete info.moFields._pkgs; }
       c.forceMo = 1; await excels(pg, c, 'mo', (nT ? nT + ' ' : '') + 'Nhà thầu tham dự'); c.forceMo = 0;
