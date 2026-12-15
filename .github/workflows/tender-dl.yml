@@ -19,9 +19,20 @@ on:
 permissions: { contents: read, actions: write }
 concurrency: { group: tender-dl, cancel-in-progress: false }
 jobs:
+  # 15/12/2026 (tăng tốc, người dùng duyệt): 3 bot chạy SONG SONG (trước 1 bot ⇒ ~18 gói / 45 phút, hàng chờ 611 gói ≈ 25 giờ).
+  # Máy chủ giữ chỗ từng gói ("Đang tải", botNext dưới khoá) ⇒ 3 bot không tải trùng. Kho công khai ⇒ phút Actions miễn phí.
+  # Mỗi bot 1 tên riêng (WT_BOT_NAME = github-actions-<số>) ⇒ nhật ký bot trên máy chủ biết bot nào làm gói nào.
   dl:
     runs-on: ubuntu-latest
     timeout-minutes: 58
+    strategy:
+      fail-fast: false
+      matrix: { shard: [1, 2, 3] }
+    outputs:
+      got1: ${{ steps.dl.outputs.got1 }}
+      got2: ${{ steps.dl.outputs.got2 }}
+      got3: ${{ steps.dl.outputs.got3 }}
+      n: ${{ steps.peek.outputs.n }}
     env:
       WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
     steps:
@@ -39,7 +50,7 @@ jobs:
         run: |
           URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
           echo "WT_URL=$URL" >> "$GITHUB_ENV"
-          if [ -n "$RQ" ] && [ -n "$WT_BOT_KEY" ]; then
+          if [ -n "$RQ" ] && [ -n "$WT_BOT_KEY" ] && [ "${{ matrix.shard }}" = "1" ]; then
             BODY=$(node -e "console.log(JSON.stringify({action:'botRequeue',key:process.env.WT_BOT_KEY,before:process.env.RQ,run:1}))")
             curl -sSL --max-time 120 -H 'Content-Type: application/json' -d "$BODY" "$URL" | head -c 1500; echo
           fi
@@ -55,12 +66,31 @@ jobs:
       - name: Tải hồ sơ từ muasamcong
         id: dl
         if: steps.peek.outputs.n != '0'
-        env: { WT_OUT: /tmp/pw/wt-out, WT_PAR: '3', WT_N: '400', WT_MIN: '40' }
-        run: cp tools/msc/bot.mjs /tmp/pw/ && cd /tmp/pw && node bot.mjs
-      - name: Còn gói ⇒ gọi lượt kế
-        if: always() && steps.peek.outputs.n != '0'
-        env: { GH_TOKEN: '${{ github.token }}', GOT: '${{ steps.dl.outputs.got }}' }
+        env: { WT_OUT: /tmp/pw/wt-out, WT_PAR: '3', WT_N: '400', WT_MIN: '40', WT_BOT_NAME: 'github-actions-${{ matrix.shard }}' }
         run: |
+          # bot 2, 3 khởi động lệch 25 / 50 giây ⇒ không cùng lúc xin mã reCAPTCHA + khoá máy chủ
+          sleep $(( (${{ matrix.shard }} - 1) * 25 ))
+          cp tools/msc/bot.mjs /tmp/pw/ && cd /tmp/pw && node bot.mjs
+          G=$(grep -oE '^got=[0-9]+' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2); echo "got${{ matrix.shard }}=${G:-0}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.peek.outputs.n != '0'
+        with: { name: 'tender-dl-loi-${{ matrix.shard }}', path: /tmp/pw/wt-out/*.png, retention-days: 5, if-no-files-found: ignore }
+  # gộp file tổng + gọi lượt kế: 1 lần sau khi cả 3 bot xong
+  next:
+    needs: dl
+    if: always() && needs.dl.outputs.n != '0' && needs.dl.outputs.n != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: backends.json, sparse-checkout-cone-mode: false }
+      - name: Còn gói ⇒ gọi lượt kế
+        env: { GH_TOKEN: '${{ github.token }}', G1: '${{ needs.dl.outputs.got1 }}', G2: '${{ needs.dl.outputs.got2 }}', G3: '${{ needs.dl.outputs.got3 }}' }
+        run: |
+          GOT=$(( ${G1:-0} + ${G2:-0} + ${G3:-0} ))
+          WT_URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
           # 29/11/2026: lượt này không lấy được gói nào (máy chủ bận / gói đang giữ chỗ) ⇒ DỪNG, không gọi lại ngay — Training Hub (5 phút) hoặc lịch sẽ gọi lượt sau.
           # Trước đây "Xong: 0 gói · còn 9 gói" vẫn gọi lượt kế + báo cáo NPP ⇒ vòng lặp ~9 lượt / giờ cả ngày.
           if [ "${GOT:-0}" = "0" ]; then echo "Lượt này không tải được gói nào ⇒ dừng."; exit 0; fi
@@ -71,9 +101,6 @@ jobs:
           if [ "$N" != "0" ]; then gh workflow run tender-dl.yml --ref main -R "$GITHUB_REPOSITORY" && echo "Đã gọi lượt kế"; fi
           # gói NPP vừa có biên bản mở thầu / kết quả ⇒ báo cáo ngay (tools/npp/npp_report.py)
           gh workflow run tender-npp.yml --ref main -R "$GITHUB_REPOSITORY" -f mode=live >/dev/null 2>&1 && echo "Đã gọi báo cáo gói NPP" || true
-      - uses: actions/upload-artifact@v4
-        if: failure() && steps.peek.outputs.n != '0'
-        with: { name: tender-dl-loi, path: /tmp/pw/wt-out/*.png, retention-days: 5, if-no-files-found: ignore }
   # 13/12/2026 — làn riêng ĐỌC TRANG GÓI (thời hạn hợp đồng, MMH_WatchDur.gs ưu tiên thấp nhất): chạy song song bot tải hồ sơ,
   # không phải đợi hàng chờ chính hết (13/12: 588 dòng chờ, mỗi lượt kqtt-push chỉ đọc thêm ~12 gói). Không tải file nào.
   dur:
