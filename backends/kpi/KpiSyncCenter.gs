@@ -270,8 +270,8 @@ var KSC_MKT = {
   RULES     : {
     'C17-01': 'MIR Event = trung bình MIR của từng bài quảng cáo (Kết quả Inbox ÷ Tiếp cận mỗi dòng) ở ADS REPORT, Type = Event, theo Month (dòng chưa có Tiếp cận bỏ qua; không có quảng cáo trong tháng thì để trống).',
     'C17-02': 'MIR Product = trung bình MIR của từng bài quảng cáo (Kết quả Inbox ÷ Tiếp cận mỗi dòng) ở ADS REPORT, Type = Product, theo Month.',
-    'C17-03': 'Bài đăng đúng tiến độ = bài có Link report và ngày điền link ≤ On-air dự kiến ÷ bài kế hoạch trong tháng (EVENT REPORT + PRODUCT REPORT, bỏ Status Cancel). Ngày điền link lấy ở cột "Ngày điền link (auto)".',
-    'C17-04': 'Online content (Facebook, Zalo OA) = số link (http…) trong các cột Link report của EVENT REPORT + PRODUCT REPORT, theo Month (1 ô có 2 link tính 2).',
+    'C17-03': 'Bài đăng đúng tiến độ = bài có Link report và ngày điền link ≤ On-air dự kiến ÷ bài kế hoạch trong tháng (EVENT REPORT + PRODUCT REPORT, bỏ Status Cancel). Ngày điền link lấy ở cột "Ngày điền link (auto)". Bài Format = Story (không có link cố định): đúng tiến độ khi Status = On air đúng hạn.',
+    'C17-04': 'Online content (Facebook, Zalo OA) = số link (http…) trong các cột Link report của EVENT REPORT + PRODUCT REPORT, theo Month (1 ô có 2 link tính 2). Bài Format = Story không có link: tính 1 khi Status bắt đầu bằng On air.',
     'C17-05': 'Thiết kế đúng tiến độ = số yêu cầu có Check deadline report = On time ÷ số yêu cầu trong tháng (ORDER REPORT, theo Tháng hoàn thành, bỏ Status Cancel).',
     'C17-06': 'Điểm thiết kế hoàn thành = Σ Điểm tổng (điểm tiêu chuẩn theo Dạng ấn phẩm × Số lượng) của các yêu cầu trong tháng (theo Tháng hoàn thành, bỏ Status Cancel).'
   }
@@ -1051,12 +1051,14 @@ function kscMktCollect_(mss, months) {
     var T = kscMktTable_(mss, p.sheet, ['month', 'link report']);
     if (!T) { X.miss.push(p.sheet); return; }
     var cMo = T.col(/^month$/), cTi = T.col(new RegExp('^' + p.title)), cDl = T.col(/^on-air du kien/), cAc = T.col(/^on-air thuc te/),
-        cSt = T.col(/^status/), cLk = T.col(/^link report/), cSp = T.col(stampRe), cCt = T.col(/^type of content/), cLks = T.cols(/^link report/);
+        cSt = T.col(/^status/), cLk = T.col(/^link report/), cSp = T.col(stampRe), cCt = T.col(/^type of content/), cLks = T.cols(/^link report/), cFm = T.col(/^format$/);
     T.rows.forEach(function (r) {
       var m = kscYm_(null, r[cMo]); if (!inM(m)) return;
       var st = kscNorm_(r[cSt]), link = String(r[cLk] || '').trim();
       var title = String(cTi != null ? r[cTi] || '' : '').trim(), ct = cCt != null ? String(r[cCt] || '').trim() : '';
       var nLk = 0; cLks.forEach(function (k) { nLk += kscLinkN_(r[k]); });          // v1.13: đếm số link (1 ô 2 link = 2)
+      var story = cFm != null && /^story/.test(kscNorm_(r[cFm]));                   // 15/12/2026: Story (mất sau 24 giờ, không có link) ⇒ tính theo Status
+      if (!nLk && story && !/cancel/.test(st) && /^on air/.test(st)) nLk = 1;
       if (nLk) { X.links[m] += nLk; X.linkList.push({ m: m, sheet: p.sheet, title: title, ctype: ct, link: link, n: nLk }); }
       if (cTi != null && !title) return;
       if (/cancel/.test(st)) return;
@@ -1066,7 +1068,7 @@ function kscMktCollect_(mss, months) {
         var fill = cSp != null && r[cSp] !== '' ? kscStampFix_(r[cSp], m) : (cAc != null ? r[cAc] : '');
         ok = kscMktOnTime_(fill, cDl != null ? r[cDl] : '', /dung han/.test(st));
         if (ok) X.onTime[m]++;
-      }
+      } else if (story) { ok = /dung han/.test(st); if (ok) X.onTime[m]++; }
       X.postList.push({ m: m, sheet: p.sheet, title: title, ctype: ct, link: !!link, onTime: ok });
     });
   });
