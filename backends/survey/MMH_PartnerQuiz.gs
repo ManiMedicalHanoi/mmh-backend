@@ -13,7 +13,7 @@
  *   pqAnswer {tk, i, pick (0..3, -1 = hết giờ), ms}     ⇒ {right, correct, x, pts, score, next | fin}
  *   pqBoard  {b}                                        ⇒ {players, attempts, today, top[10]} (không trả SĐT)
  *   pqTopic {tk, picks[], other}                        ⇒ {ok} — câu cuối: chủ đề đào tạo tiếp theo (bài có next[]), tab CHỦ ĐỀ ĐÀO TẠO TIẾP THEO
- *   pqEval {tk, picks[], other}                         ⇒ {ok} — đánh giá buổi đào tạo (bài có eval[]), trước câu chủ đề, tab ĐÁNH GIÁ BUỔI ĐÀO TẠO
+ *   pqEval {tk, scores{tiêu chí: 1–5}, other}           ⇒ {ok} — đánh giá buổi đào tạo chấm điểm 1–5 từng tiêu chí (bài có eval[]), trước câu chủ đề, tab ĐÁNH GIÁ BUỔI ĐÀO TẠO
  *   pqFeedback {tk, text}                               ⇒ {ok} — góp ý tự do về sản phẩm sau khi làm xong (không tính điểm), ghi cột "Góp ý sản phẩm"
  * Lệnh có khoá: pqDiag {key, b} ⇒ số lượt, link Sheet kết quả.
  * Đáp án đúng KHÔNG gửi xuống trước khi trả lời; máy chủ tự đo thời gian từng câu (CacheService, 2 giờ / lượt).
@@ -25,7 +25,7 @@
  * Kết quả: Google Sheet "MMH · Bài kiểm tra đối tác · Kết quả" (thư mục SV.FOLDER, tab KET_QUA) + email tóm tắt mỗi lượt
  * về chủ thư mục (= tài khoản chạy máy chủ; đổi bằng Script Property PQ_NOTIFY, "-" = tắt email). Ngân hàng câu hỏi: MMH_PartnerQuizBank.gs.
  */
-var PQ = { VER: '1.7', SUM_TAB: 'TỔNG HỢP', BOOK_PROP: 'PQ_BOOK', BOOK: 'MMH · Bài kiểm tra đối tác · Kết quả', TAB: 'KET_QUA', FB: 3500, TTL: 7200,
+var PQ = { VER: '1.8', SUM_TAB: 'TỔNG HỢP', BOOK_PROP: 'PQ_BOOK', BOOK: 'MMH · Bài kiểm tra đối tác · Kết quả', TAB: 'KET_QUA', FB: 3500, TTL: 7200,
   PAGE: 'https://manimedicalhanoi.github.io/MMH-Survey/training-quiz/doi-tac/',
   HEAD: ['Thời gian nộp', 'Mã bài', 'Bài', 'Họ tên', 'Đại lý / NPP', 'Số điện thoại', 'Số câu đúng', 'Số câu', 'Điểm', 'Đạt', 'Thời gian làm (giây)', 'Chi tiết', 'Mã lượt', 'Góp ý sản phẩm (không tính điểm)'] };
 
@@ -37,7 +37,7 @@ function pqRoute_(a, p) {
   if (a === 'pqBoardAll') return pqBoardAll_();
   if (a === 'pqFeedback') return pqFeedback_(p.tk, p.text);
   if (a === 'pqTopic') return pqTopic_(p.tk, p.picks, p.other);
-  if (a === 'pqEval') return pqTopic_(p.tk, p.picks, p.other, 'eval');
+  if (a === 'pqEval') return pqEval_(p.tk, p.scores, p.other);
   return { ok: false, error: 'ACTION' };
 }
 
@@ -289,6 +289,39 @@ function pqTopic_(tk, picks, other, kind) {
     if (at) sh.getRange(at, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
   } finally { lock.releaseLock(); }
   return { ok: true };
+}
+
+/* đánh giá buổi đào tạo chấm điểm (v1.8, 15/12/2026, người dùng yêu cầu): mỗi tiêu chí 1–5, cột theo tên tiêu chí (tiêu chí mới ⇒ thêm cột cuối),
+   1 dòng / lượt (gửi lại ⇒ ghi đè theo Mã lượt). Tab cũ kiểu "Đánh giá chọn" (v1.7) ⇒ đổi tên giữ lại. */
+PQ.EVAL_BASE = ['Thời gian', 'Mã bài', 'Bài', 'Họ tên', 'Đại lý / NPP', 'Số điện thoại', 'Mã lượt', 'Điểm trung bình', 'Ý kiến khác'];
+function pqEval_(tk, scores, other) {
+  var s = pqSessGet_(tk);
+  if (!s || !s.fin) return { ok: false, code: 'EXPIRED', error: 'Lượt làm bài đã hết hạn.' };
+  var z = pqQuiz_(s.b), list = z && z.eval;
+  if (!list || !list.length) return { ok: false, code: 'QUIZ', error: 'Bài này không có câu đánh giá.' };
+  if (typeof scores === 'string') { try { scores = JSON.parse(scores); } catch (x) { scores = {}; } }
+  scores = scores && typeof scores === 'object' ? scores : {};
+  var sc = {}, n = 0, sum = 0;
+  list.forEach(function (t) { var v = Math.round(Number(scores[t])); if (v >= 1 && v <= 5) { sc[t] = v; n++; sum += v; } });
+  if (n < list.length) return { ok: false, code: 'EMPTY', error: 'Vui lòng chấm điểm đủ ' + list.length + ' tiêu chí.' };
+  var o = String(other == null ? '' : other).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 500);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = pqBook_(), sh = ss.getSheetByName(PQ.EVAL_TAB);
+    if (sh && String(sh.getRange(1, 7).getValue()) !== 'Mã lượt') { sh.setName(PQ.EVAL_TAB + ' (cũ)'); sh = null; }
+    if (!sh) { sh = ss.insertSheet(PQ.EVAL_TAB); sh.getRange(1, 1, 1, PQ.EVAL_BASE.length).setValues([PQ.EVAL_BASE]); sh.setFrozenRows(1); }
+    var lc = Math.max(sh.getLastColumn(), PQ.EVAL_BASE.length), head = sh.getRange(1, 1, 1, lc).getValues()[0].map(String);
+    list.forEach(function (t) { if (head.indexOf(t) < 0) { head.push(t); sh.getRange(1, head.length).setValue(t); } });
+    sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setWrap(true);
+    var row = head.map(function () { return ''; });
+    row[0] = new Date(); row[1] = s.b; row[2] = z.title; row[3] = s.name; row[4] = s.dealer; row[5] = "'" + s.phone; row[6] = s.tk;
+    row[7] = Math.round(sum / n * 100) / 100; row[8] = o ? "'" + o : '';
+    list.forEach(function (t) { row[head.indexOf(t)] = sc[t]; });
+    var last = sh.getLastRow(), at = 0;
+    if (last > 1) { var ids = sh.getRange(2, 7, last - 1, 1).getValues(); for (var i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === s.tk) { at = i + 2; break; } }
+    if (at) sh.getRange(at, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+  } finally { lock.releaseLock(); }
+  return { ok: true, avg: Math.round(sum / n * 100) / 100 };
 }
 
 /* ---------- bảng xếp hạng chung (trang ?v=top) ---------- */
