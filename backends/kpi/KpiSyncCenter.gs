@@ -1245,6 +1245,7 @@ function kscWrite_(ctx, source, data, opts) {
       if (kind === 'calc') { st.rollup++; return; }
       var emptyLike = kind === 'placeholder' || cur === '' || cur === null;
       if (clear ? emptyLike : (!emptyLike && kscSame_(cur, v))) return;
+      if (typeof KSC_DRY !== 'undefined' && KSC_DRY) { KSC_DRY.push([source, code, ym, cur, clear ? '' : v]); return; }   // 15/12/2026: chẩn đoán ô lệch (KpiStaleDiag.gs) — không ghi
       if (!emptyLike && !unlock && !(opts && opts.force) && !(opts && opts.forceRe && opts.forceRe.test(code)) && !(late && late.open && String(ym) === late.month) && kscLocked_(ym)) { st.locked++; if (st.lockList.length < 40) st.lockList.push([code, ym, cur, clear ? '(trống)' : v]); return; }
       if (clear) st.cleared++;
       if (kind === 'other') { backups.push([new Date(), source, code, ym, "'" + f, cur]); st.replaced++; }
