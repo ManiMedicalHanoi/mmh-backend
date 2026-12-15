@@ -76,6 +76,12 @@ const bare = s => { const t = String(s || '').replace(/\s+/g, '').toUpperCase().
 const num = v => { if (typeof v === 'number') return isFinite(v) ? v : 0; let s = String(v == null ? '' : v).replace(/[^\d.,-]/g, ''); if (!s) return 0;
   if (/^\d{1,3}([.,]\d{3})+$/.test(s)) s = s.replace(/[.,]/g, ''); else if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, '');
   const n = parseFloat(s); return isFinite(n) ? n : 0; };
+/* 15/12/2026: SỐ LƯỢNG ghi dạng danh sách nhiều mã ("240, 240" · "2500 + 2500" · "MST15SK(2500), MSL22SK(2500)" · xuống dòng) ⇒ CỘNG từng phần.
+   Trước đây num("240, 240") đọc dấu phẩy là dấu nghìn ⇒ 240.240 (1 dòng file NPP iCare chiếm 45% dung lượng dao 2024). CHỈ dùng cho số lượng, không cho giá. */
+const qnum = v => { if (typeof v === 'number') return isFinite(v) ? v : 0; const s = String(v == null ? '' : v).trim(); if (!s) return 0;
+  const parts = s.split(/\s*[;+\n]\s*|,\s+|\)\s*,\s*/).map(x => x.trim()).filter(Boolean);
+  if (parts.length < 2) { const m = /\((\d[\d.,]*)\)/.exec(s); return m ? num(m[1]) : num(s); }
+  return parts.reduce((t, x) => { const m = /\((\d[\d.,]*)\)?\s*$/.exec(x) || /\((\d[\d.,]*)/.exec(x); return t + num(m ? m[1] : x); }, 0); };
 const iso = v => { const s = String(v || '').trim(); let m;
   if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s))) return m[1] + '-' + m[2] + '-' + m[3];
   if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s))) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
@@ -272,11 +278,11 @@ for (const r of kq.rows) {
   const c = Object.fromEntries(kq.cols.map((k, i) => [k, r[i]])), b = bare(c.tbmt) || ('K|' + c.row);
   if (PK[b] && PK[b].srcMsc) { setDur(PK[b], +c.dur || 0, 'Data xử lý'); continue; }
   const p0 = prov34(c.prov) || prov34(c.loc), date = iso(c.dec) || iso(c.pub);
-  if (!keep('MK-DAO', c.pname, c.buyer, c.spec || '', num(c.price), num(c.qty), SRC.KQ, b, date)) continue;
+  if (!keep('MK-DAO', c.pname, c.buyer, c.spec || '', num(c.price), qnum(c.qty), SRC.KQ, b, date)) continue;
   const [id, how] = resolve(b, c.buyer, p0, 'KQTT dao (Data xử lý)', date, c.loc);
   const p = pkg(b, { id, how, name: c.buyer, prov: p0, date, txt: c.loc }); p.srcs.add(SRC.KQ); p.srcKq = true;
   setDur(p, +c.dur || 0, 'Data xử lý');
-  p.items.push({ src: SRC.KQ, g: 'MK-DAO', name: c.pname, code: c.pcode, brand: c.mfr || c.brand, mani: isMani(c.mfr, c.brand), winner: '', unit: c.unit, qty: num(c.qty), conv: '', price: num(c.price), method: c.method, bidders: c.bidders });
+  p.items.push({ src: SRC.KQ, g: 'MK-DAO', name: c.pname, code: c.pcode, brand: c.mfr || c.brand, mani: isMani(c.mfr, c.brand), winner: '', unit: c.unit, qty: qnum(c.qty), conv: '', price: num(c.price), method: c.method, bidders: c.bidders });
 }
 // d) file thầu NPP: NPP dự / kết quả / mã MANI chào / thời gian thực hiện. Số lượng CHỈ khi gói chưa có kết quả muasamcong cho nhóm đó.
 const NPPF = [];
@@ -295,8 +301,12 @@ for (const [npp, src] of [['Hùng Vĩ', hv], ['I-Care', ic]]) for (const r of sr
 }
 const HAD = new Set(NPPF.filter(x => hasG(x.p, x.g)).map(x => x.p.b + '|' + x.g));   // gói × nhóm đã có kết quả muasamcong
 for (const { p, npp, g, res, r } of NPPF) {
-  if (res === 'Win' && !HAD.has(p.b + '|' + g)) p.items.push({ src: SRC.NPP, g, name: r.wonProduct || r.pcode, code: r.wonProduct || r.pcode, brand: 'MANI', mani: true, winner: npp, unit: r.unit, qty: num(r.wonQty || r.qty), conv: '', price: num(r.wonPrice || r.price), method: '', bidders: '', fromNpp: true });
-  else if (res === 'Pending') { p.offer = p.offer || []; p.offer.push({ npp, g, code: r.pcode, qty: num(r.qty), price: num(r.price), unit: r.unit, src: 'file NPP' }); }
+  /* 15/12/2026: dòng Win của file NPP không có số TBMT, không đơn giá mà số lượng ≥ 20.000 ⇒ gần như chắc ghi sai (ghép nhiều số) ⇒ không đưa vào kho, ghi tab "Dòng loại khỏi kho" */
+  if (res === 'Win' && !HAD.has(p.b + '|' + g) && !bare(r.tbmt) && !num(r.wonPrice || r.price) && qnum(r.wonQty || r.qty) >= 20000) {
+    const why = 'Số lượng file NPP bất thường (không số TBMT, không đơn giá)', k = g + '|' + why; DROPN[k] = DROPN[k] || { n: 0, q: 0 }; DROPN[k].n++; DROPN[k].q += qnum(r.wonQty || r.qty);
+    DROPS.push([SPEC(g), GRP[g], why, String(r.wonProduct || r.pcode || '').slice(0, 200), String(r.hospital || '').slice(0, 150), String(r.wonQty || r.qty || ''), '', p.b || '', p.date || '', 'File thầu ' + npp]); continue; }
+  if (res === 'Win' && !HAD.has(p.b + '|' + g)) p.items.push({ src: SRC.NPP, g, name: r.wonProduct || r.pcode, code: r.wonProduct || r.pcode, brand: 'MANI', mani: true, winner: npp, unit: r.unit, qty: qnum(r.wonQty || r.qty), conv: '', price: num(r.wonPrice || r.price), method: '', bidders: '', fromNpp: true });
+  else if (res === 'Pending') { p.offer = p.offer || []; p.offer.push({ npp, g, code: r.pcode, qty: qnum(r.qty), price: num(r.price), unit: r.unit, src: 'file NPP' }); }
 }
 // thời gian thực hiện thật từ trang gói (bot) + ngày phê duyệt
 for (const b of Object.keys(PK)) { const I = PKI[b]; if (!I) continue; setDur(PK[b], I.dur || 0, 'Trang gói muasamcong'); if (!PK[b].date && I.approve) PK[b].date = I.approve; }

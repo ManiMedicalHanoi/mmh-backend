@@ -45,6 +45,48 @@ async function pages(body, n) {
 const need = (head, names, what) => names.map(n => { const i = head.indexOf(n); if (i < 0) throw new Error(what + ': thiếu cột "' + n + '" (có: ' + head.slice(0, 40).join(' | ') + ')'); return i; });
 const S = v => v == null ? '' : v;
 
+/* ĐỌC THEO GÓI (15/12/2026, tender-info MMH_WatchInc.gs ▸ botSheetPkg): bản lưu lần trước (mã hoá AES-256-GCM bằng khoá bot — kho công khai, bộ nhớ đệm GitHub
+   ai mở PR từ kho phụ cũng đọc được) ⇒ chỉ hỏi máy chủ dòng của gói MỚI / ĐỔI (chữ ký "Nguồn đã gộp"); gói biến mất ⇒ bỏ.
+   Đọc ĐỦ khi: chưa có bản lưu · khác ngày (lượt đầu mỗi ngày) · KQ_FULL=1 · Σ dòng theo Khoá lệch máy chủ · máy chủ báo dời dòng. */
+import crypto from 'node:crypto';
+const CACHE = process.env.KQ_CACHE || 'work/kqcache', DAY = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), FULL = process.env.KQ_FULL === '1';
+const ck = crypto.createHash('sha256').update('kqtt-cache|' + KEY).digest();
+function cacheLoad(name) { try { const b = fs.readFileSync(CACHE + '/' + name + '.bin'), iv = b.subarray(0, 12), tag = b.subarray(12, 28), d = crypto.createDecipheriv('aes-256-gcm', ck, iv); d.setAuthTag(tag);
+  return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8')); } catch (e) { return null; } }
+function cacheSave(name, o) { fs.mkdirSync(CACHE, { recursive: true }); const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', ck, iv);
+  const body = Buffer.concat([c.update(JSON.stringify(o), 'utf8'), c.final()]); fs.writeFileSync(CACHE + '/' + name + '.bin', Buffer.concat([iv, c.getAuthTag(), body])); }
+async function incRead(file, cols, n) {
+  const C = cols.concat(['Khoá']), sig0 = await post({ action: 'botSheetPkg', file, op: 'sig' }), sig = Object.fromEntries(sig0.sig);
+  let c = cacheLoad(file), why = !c ? 'chưa có bản lưu' : c.day !== DAY ? 'lượt đầu ngày' : FULL ? 'KQ_FULL' : JSON.stringify(c.cols) !== JSON.stringify(C) ? 'đổi cột' : '';
+  const full = async reason => {
+    console.log('  đọc đủ (' + reason + ')');
+    const r = await pages({ action: 'botSheetRead', file, cols: JSON.stringify(C) }, 20000), ik = r.head.indexOf('Khoá'), by = {}, cnt = {};
+    if (ik < 0) throw new Error('file tổng ' + file + ': không có cột Khoá');
+    for (const row of r.rows) { const k = String(S(row[ik])); (by[k] = by[k] || []).push(row); if (k) cnt[k] = (cnt[k] || 0) + 1; }
+    return { v: 1, day: DAY, cols: C, head: r.head, by, cnt, sig, mode: 'full' };
+  };
+  if (!why) {
+    const ch = Object.keys(sig).filter(k => c.sig[k] !== sig[k]), gone = Object.keys(c.sig).filter(k => !(k in sig));
+    for (const k of gone) { delete c.by[k]; delete c.cnt[k]; }
+    let moved = 0;
+    for (let i = 0; i < ch.length; i += 300) {
+      const r = await post({ action: 'botSheetPkg', file, op: 'rows', nos: ch.slice(i, i + 300), cols: JSON.stringify(C) });
+      if (r.moved) moved = 1;
+      for (const k of Object.keys(r.by)) { delete c.by[k]; if (r.by[k].length) c.by[k] = r.by[k]; c.cnt[k] = r.cnt[k] || 0; if (!c.cnt[k]) delete c.cnt[k]; }
+    }
+    const tot = Object.values(c.cnt).reduce((s, x) => s + x, 0);
+    console.log('  theo gói: đổi ' + ch.length + ' · bỏ ' + gone.length + ' · Σ dòng có Khoá ' + tot + ' / máy chủ ' + sig0.nKey);
+    if (moved) why = 'file đang được gộp, dòng dời';
+    else if (tot !== sig0.nKey) why = 'lệch số dòng (' + tot + ' ≠ ' + sig0.nKey + ')';
+    else { c.sig = sig; c.mode = 'inc'; c.ch = ch.length; }
+  }
+  if (why) c = await full(why);
+  cacheSave(file, c);
+  const ik = c.head.indexOf('Khoá'), rows = [];
+  for (const k of Object.keys(c.by)) for (const r of c.by[k]) rows.push(ik >= 0 ? r.filter((_, i) => i !== ik) : r);
+  return { head: c.head.filter(h => h !== 'Khoá'), rows, mode: c.mode, ch: c.ch || 0 };
+}
+
 const t0 = Date.now(), stat = {};
 try {
   // ① kho Thị trường thầu · MMH ▸ Mặt hàng
@@ -57,7 +99,7 @@ try {
   // ② file tổng hàng hóa trúng thầu
   console.log('② Hàng hóa trúng thầu (file tổng)');
   const HHC = ['Khu vực', 'Tỉnh thành', 'Chủ đầu tư', 'Số TBMT', 'Mã phần/lô', 'Nhà thầu trúng thầu', 'Danh mục hàng hóa', 'Hãng sản xuất', 'Nhãn hiệu', 'Đơn vị tính', 'Khối lượng', 'Đơn giá trúng thầu'];
-  const hh = await pages({ action: 'botSheetRead', file: 'hh', cols: JSON.stringify(HHC) }, 20000);
+  const hh = await incRead('hh', HHC, 20000); stat.hhMode = hh.mode + (hh.mode === 'inc' ? ' ' + hh.ch + ' gói' : '');
   const ih = need(hh.head, HHC, 'file tổng hàng hóa');
   const hhRows = hh.rows.map(r => { const g = k => S(r[ih[HHC.indexOf(k)]]);
     return [g('Khu vực'), g('Tỉnh thành'), g('Chủ đầu tư'), g('Số TBMT'), g('Mã phần/lô'), g('Nhà thầu trúng thầu'), g('Danh mục hàng hóa'), g('Hãng sản xuất') || g('Nhãn hiệu'), g('Đơn vị tính'), g('Khối lượng'), g('Đơn giá trúng thầu')]; });
@@ -68,7 +110,7 @@ try {
   // ③ file tổng nhà thầu tham dự
   console.log('③ Nhà thầu tham dự (file tổng)');
   const NTC = ['Số TBMT', 'Mã phần (lô)', 'Tên nhà thầu', 'Giá dự thầu', 'Kết quả'];
-  const nt = await pages({ action: 'botSheetRead', file: 'nt', cols: JSON.stringify(NTC) }, 20000);
+  const nt = await incRead('nt', NTC, 20000); stat.ntMode = nt.mode + (nt.mode === 'inc' ? ' ' + nt.ch + ' gói' : '');
   const it = need(nt.head, NTC, 'file tổng nhà thầu');
   const ntRows = nt.rows.map(r => it.map(i => S(r[i])));
   if (ntRows.length < 5000) throw new Error('file tổng nhà thầu chỉ có ' + ntRows.length + ' dòng');

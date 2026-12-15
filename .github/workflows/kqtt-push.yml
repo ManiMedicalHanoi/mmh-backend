@@ -40,6 +40,10 @@ jobs:
             raw/KQTT
             processed/KQTT
           sparse-checkout-cone-mode: false
+      - name: Bản lưu nguồn đọc theo gói (mã hoá)
+        if: ${{ env.MODE != 'old' }}
+        uses: actions/cache@v4
+        with: { path: work/kqcache, key: 'kqtt-src-${{ github.run_id }}', restore-keys: kqtt-src- }
       - name: Lấy nguồn + dựng dữ liệu (build1 ⇒ build2 ⇒ kiểm)
         if: ${{ env.MODE != 'old' }}
         id: build

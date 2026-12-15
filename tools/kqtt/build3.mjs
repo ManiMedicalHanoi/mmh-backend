@@ -40,7 +40,7 @@ if (process.env.KQTT_LIVE && !Object.keys(PT.rows).length) { console.error('Khô
 const fo0 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 const CLEAN = { lo: { 'MK-DAO': 40000, 'MK-CHI': 15000, 'MK-KEP': 1500000, 'NG-MANIPLER': 60000, 'NK-TRAM-TAY': 6000, 'NK-TRAM-MAY': 15000, 'NK-TRAM-BIT': 12000,
     'NK-MUI-KHOAN': 12000, 'NK-CHI': 5000, 'NK-COMPOSITE': 70000, 'NK-KEO-DAN': 200000, 'NK-TAY-TRANG': 80000 },
-  not: { 'NK-COMPOSITE': /\b(co|tam|dai|que|sung|chuoi|cay)\b.*(tram|bong|compo|han)|co tram|dai nhua|que han|sung bom|rang (nhua|gia|tam)|bon (tam|rua)|chi neo|\\bchem\\b|dao tram/,
+  not: { 'NK-COMPOSITE': /\b(co|tam|dai|que|sung|chuoi|cay)\b.*(tram|bong|compo|han)|co tram|dai nhua|que han|sung bom|rang (nhua|gia|tam)|bon (tam|rua)|chi neo|\bchem\b|dao tram/,
     'NK-KEO-DAN': /\b(co|tam|que|choi|bong)\b.*(bond|keo|dan)|^(co|tam|que) |dung cu boi/ } };
 { const cnt = { mass: 0, acc: 0, price: 0 }, gram = t => { const m = /(\d+(?:[.,]\d+)?)\s*(g|gr|gam|gram)\b/.exec(t); const v = m ? parseFloat(m[1].replace(',', '.')) : 0; return v >= 1 && v <= 20 ? v : 0; };
   for (const a of D.rows) { const g = D.groups[a[1]].id, lo = CLEAN.lo[g]; if (!lo) continue; const nm = fo0(D.names[a[14]] || '');
@@ -50,6 +50,13 @@ const CLEAN = { lo: { 'MK-DAO': 40000, 'MK-CHI': 15000, 'MK-KEP': 1500000, 'NG-M
       a[5] = Math.max(1, Math.round(grams / per)); a[6] = Math.round(v / a[5]); cnt.mass++; continue; }
     if (u < lo / 20) { a[6] = 0; a[7] = 0; cnt.price++; } }
   console.log('Làm sạch:', JSON.stringify(cnt)); }
+/* CHẶN DÒNG BẤT THƯỜNG (15/12/2026, rà soát Tender Result): dòng KHÔNG có số gói, KHÔNG có giá mà số lượng ≥ 10 lần mức 99% của nhóm (và ≥ 5.000)
+   ⇒ gần như chắc ghi sai (vd. file NPP "240, 240" đọc thành 240.240 ⇒ 45% dung lượng dao 2024). Bỏ khỏi gói app, in ra nhật ký để sửa ở nguồn. */
+{ const qs = new Map(); for (const a of D.rows) { if (!a[0] || !(a[5] > 0)) continue; const g = a[1]; if (!qs.has(g)) qs.set(g, []); qs.get(g).push(a[5]); }
+  const p99 = new Map([...qs].map(([g, l]) => { l.sort((x, y) => x - y); return [g, l[Math.floor(l.length * .99)] || 0]; })), out = [];
+  for (const a of D.rows) { if (!a[0]) continue; const lim = Math.max(5000, 10 * (p99.get(a[1]) || 0));
+    if (!String(D.pkgs[a[10]] || '').trim() && !(a[7] > 0) && a[5] >= lim) { out.push([D.groups[a[1]].id, a[0], a[5], String(D.names[a[14]] || '').slice(0, 60)]); a[0] = 0; } }
+  console.log('Dòng bất thường đã bỏ (không số gói, không giá, SL quá lớn):', out.length, JSON.stringify(out.slice(0, 12))); }
 let durFix = 0; for (const a of D.rows) { if (a[0] && !a[13]) { const m = DUR.get(bare(D.pkgs[a[10]])); if (m) { a[13] = m; durFix++; } } }
 /* HÀNG ĐI QUA ĐẠI LÝ ỦY QUYỀN (người dùng 12/12/2026): nhà thầu đứng tên trên muasamcong là đại lý (Việt Long, Hoàng Phương, Trần Gia, Thiên Trường, Visioncare…),
    hàng thực tế của Hùng Vĩ / I-Care ⇒ cột 13 = nhà phân phối thực (chỉ số trong wins), -1 = không có. Hai luật:
@@ -110,7 +117,7 @@ if (process.env.KQTT_LIVE) {
   const hVN = new Date(Date.now() + 7 * 3600e3).getUTCHours(), nos = [...need.entries()].sort((x, y) => (y[1][0] > 0) - (x[1][0] > 0) || y[1][0] - x[1][0] || y[1][1] - x[1][1]).map(x => x[0]);   // gói có hàng MANI trước, rồi giá trị trúng lớn trước
   console.log('Chưa rõ thời gian hợp đồng:', rows.filter(r => !r[10]).length, 'dòng ·', nos.length, 'gói có số TBMT (hàng MANI:', rows.filter(r => r[12] && !r[10] && D.brands[r[3]] === 'MANI').length, 'dòng) · đã thay bằng số thật', durFix, 'dòng');
   void hVN;   // 12/12/2026: mỗi lượt đều xếp (bot chỉ ĐỌC trang gói, không tải file, ưu tiên thấp nhất) — tối đa KQTT_DURCAP gói cùng chờ
-  if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, have: r.have, busy: r.busy, tried: r.tried, st: r.st, nodur: r.nodur, err: r.error }) : 'không gọi được'); }
+  if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, wrote: r.wrote, pending: r.pending, have: r.have, busy: r.busy, tried: r.tried, st: r.st, nodur: r.nodur, err: r.error }) : 'không gọi được'); }
   if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
 /* dòng danh mục hàng hóa đọc được trong HSMT / QĐ KHLCNT (Claude đã xác nhận) — tender-info ▸ MMH_WatchDocL.gs: gói chưa có kết quả ⇒ app hiện "Phần có thể có hàng MANI"; gói có kết quả ⇒ % giá trúng so giá kế hoạch */
 const dl = {};

@@ -1611,3 +1611,11 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   nay mọi phép thử "hàm mặt" có ranh giới từ (`\bham mat`), bệnh viện vừa Mắt vừa RHM (vd. BV Mắt - Răng Hàm Mặt Cần Thơ) xét theo tên hàng (`mixEye`). Thêm luật phân loại mới: không dùng chuỗi con không ranh giới cho từ ngắn.
   crm-surgical `MMH_FcRevSum.gs` v1.1 ▸ `fuRevSum` trả thêm `det.rows` = [tier exp|bid|no, kind, cơ sở, tỉnh, PIC, VND, bước, SL, tư nhân] ⇒ build3 `sales.det` (USD, + cơ hội CRM Dental tách theo nhóm SP, SL × giá TB khi Sales chưa nhập tiền)
   ⇒ app Tender Result v35 ▸ Hợp đồng đang cung cấp ▸ khối "Doanh số Sales cập nhật" (theo nhóm SP · tỉnh · cơ sở).
+- **15/12/2026 — Rà soát Tender Result: số lượng dạng danh sách + chặn dòng bất thường**: `tools/market/build.mjs` ▸ `qnum` đọc số lượng file NPP / Data xử lý dạng "240, 240" · "2500 + 2500" · "MST15SK(2500), MSL22SK(2500)" = cộng từng phần
+  (`num` đọc dấu phẩy là dấu nghìn ⇒ 1 dòng iCare 240.240 dao chiếm 45% dung lượng 2024, thị phần MANI 49% thay vì 7,8%); dòng Win file NPP không số TBMT, không đơn giá, SL ≥ 20.000 ⇒ tab "Dòng loại khỏi kho".
+  `tools/kqtt/build3.mjs`: bỏ dòng không số gói + không giá + SL ≥ 10 lần mức 99% của nhóm (nhật ký "Dòng bất thường đã bỏ"); sửa regex `\bchem\b`. **Số lượng đọc từ ô nhập tay: dùng `qnum`, không `num`.**
+
+- **15/12/2026 (2) — Tender Result: xếp đọc thời hạn không chờ khoá + đọc file tổng theo gói**: `MMH_WatchDur.gs` v1.3 — `durq` tính danh sách ngoài khoá, khoá bận (bot đang tải) ⇒ gửi vào hàng chờ `WTPQ|dur|q` (≤ 450 số),
+  `wtpApplyLocked_` ghi bù ở lượt wtTick / wtmTick kế (trước đây 3/6 lượt báo "không gọi được"). `MMH_WatchInc.gs` ▸ `botSheetPkg` (khoá bot, chỉ đọc file tổng hh / nt): `op=sig` = dấu từng gói (sheet "Nguồn đã gộp") + số dòng có Khoá ·
+  `op=rows {nos, cols}` = chỉ dòng của các gói đó. `tools/kqtt/fetch.mjs`: bản lưu mã hoá (AES-GCM, khoá suy từ WT_BOT_KEY; kho công khai) ở `work/kqcache` (actions/cache trong kqtt-push) ⇒ mỗi lượt chỉ đọc gói đổi / mới;
+  đọc đủ khi chưa có bản lưu, sang ngày mới (giờ VN), lệch tổng số dòng, cột đổi, `KQ_FULL=1`.
