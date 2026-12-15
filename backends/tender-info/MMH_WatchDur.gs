@@ -1,4 +1,4 @@
-/* MMH_WatchDur.gs v1.2 (12/12/2026, người dùng yêu cầu) — ĐỌC DẦN THỜI GIAN THỰC HIỆN HỢP ĐỒNG của MỌI gói đã có kết quả mà chưa rõ thời hạn
+/* MMH_WatchDur.gs v1.3 (15/12/2026: không xin khoá khi không có gì để thêm, bận ⇒ hàng chờ — xem wtduQueue_) · v1.2 (12/12/2026, người dùng yêu cầu) — ĐỌC DẦN THỜI GIAN THỰC HIỆN HỢP ĐỒNG của MỌI gói đã có kết quả mà chưa rõ thời hạn
    (v1.0 11/12/2026: chỉ gói có hàng MANI). Dùng để chia giá trị trúng thầu ra TRUNG BÌNH 1 NĂM (dung lượng thị trường, quy mô chủ đầu tư, doanh số nhà thầu):
    gói 24 tháng ⇒ mỗi năm một nửa; chưa có số thật thì app vẫn tạm tính 12 tháng.
    botMarket {op:'durq', nos:[số TBMT…], cap, run} — gọi từ tools/kqtt/build3.mjs (workflow kqtt-push, mỗi lượt).
@@ -43,26 +43,52 @@ function wtduQueue_(p) {
     out.st.nodur++;
     if (out.nodur.length < 6) { const I = h.info || {}; out.nodur.push({ no: b, st: h.status, kq: Object.keys(I.kqFields || {}).slice(0, 40), tb: Object.keys(I.fields || {}).slice(0, 40), note: wtS_(h.note || I.err || '').slice(0, 120), nm: wtS_(h.name).slice(0, 60) }); }
   });
-  const lock = LockService.getScriptLock(); if (!lock.tryLock(25000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận' };   // bot đang chạy giữ khoá liên tục ⇒ chờ lâu hơn (lượt 17:08 + 17:52 UTC 12/12 đều bận)
-  try {
-    const sh = wtSheet_(ss, WT.SH_H, WT.HH), now = wtNow_(), W = WT.HH.length, add = [];
-    let room = cap - out.waiting;
-    for (let i = 0; i < nos.length && room > 0; i++) {
-      const o = M[nos[i]];
-      if (o && o.dur) { out.have++; continue; }
-      if (o && o.busy) { out.busy++; continue; }
-      if (o && o.tried) { out.tried++; continue; }
-      const r = ['n:' + nos[i], 'tbmt', nos[i], '(đang tra)', '', nos[i], wtInfoWant_({ quick: 1, by: 'Thời hạn hợp đồng', pri: WTDU.PRI }, ['info']), '', now, '', WT.ST.WAIT, '[]', 0, '', '', '', WTDU.TAG];
-      while (r.length < W) r.push('');
-      add.push(r.slice(0, W)); out.added.push(nos[i]); room--;
-    }
-    if (run && add.length) {
-      const at = sh.getLastRow() + 1;
-      if (sh.getMaxRows() < at + add.length - 1) sh.insertRowsAfter(sh.getMaxRows(), at + add.length - 1 - sh.getMaxRows());
-      sh.getRange(at, 1, add.length, W).setValues(add);
-    }
-  } finally { lock.releaseLock(); }
+  /* v1.3 (15/12/2026, rà soát: build3 báo "Xếp đọc thời hạn hợp đồng: không gọi được" 3/6 lượt — bot giữ khoá chung liên tục, 5 lần × 25 giây đều bận,
+     kể cả khi hàng chờ đã đầy và không có gì để thêm): dựng danh sách NGOÀI khoá; không có gì để thêm ⇒ không xin khoá;
+     xin khoá ≤ 8 giây, bận ⇒ XẾP HÀNG (Script Property WTPQ|dur|q — MMH_WatchPend.gs ▸ wtpApplyLocked_ ghi ở lượt kế có khoá: wtTick / wtmTick / wtbkTick). */
+  let pend0 = []; try { pend0 = (JSON.parse(PropertiesService.getScriptProperties().getProperty(wtpKey_('dur', 'q')) || '{}').p || {}).nos || []; } catch (e) {}
+  const inPend = {}; pend0.forEach(function (n) { inPend[n] = 1; }); out.waiting += pend0.length;   // số đang trong hàng chờ ghi cũng tính là đang chờ
+  let room = cap - out.waiting; const pick = [];
+  for (let i = 0; i < nos.length && room > 0; i++) {
+    const o = M[nos[i]];
+    if (inPend[nos[i]]) { out.busy++; continue; }
+    if (o && o.dur) { out.have++; continue; }
+    if (o && o.busy) { out.busy++; continue; }
+    if (o && o.tried) { out.tried++; continue; }
+    pick.push(nos[i]); room--;
+  }
+  out.added = pick.slice();
+  if (!run || !pick.length) return out;
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) { out.pending = wtduPend_(pick); return out; }
+  try { out.wrote = wtduAddLocked_(pick, ss); } finally { lock.releaseLock(); }
   return out;
+}
+/** 1 dòng GÓI TÌM THẤY "chỉ đọc trang gói" cho 1 số TBMT */
+function wtduRow_(no, now) {
+  const r = ['n:' + no, 'tbmt', no, '(đang tra)', '', no, wtInfoWant_({ quick: 1, by: 'Thời hạn hợp đồng', pri: WTDU.PRI }, ['info']), '', now, '', WT.ST.WAIT, '[]', 0, '', '', '', WTDU.TAG];
+  while (r.length < WT.HH.length) r.push('');
+  return r.slice(0, WT.HH.length);
+}
+/** ghi thêm dòng — NGƯỜI GỌI ĐANG GIỮ ScriptLock; bỏ số đã có dòng n:<số> (lượt trước / hàng chờ ghi rồi) */
+function wtduAddLocked_(nos, ss) {
+  ss = ss || wtBook_();
+  const sh = wtSheet_(ss, WT.SH_H, WT.HH), last = sh.getLastRow(), have = {}, now = wtNow_();
+  if (last > 0) sh.getRange(1, 1, last, 1).getValues().forEach(function (r) { have[wtS_(r[0])] = 1; });
+  const add = []; (nos || []).forEach(function (no) { if (!have['n:' + no]) { have['n:' + no] = 1; add.push(wtduRow_(no, now)); } });
+  if (!add.length) return 0;
+  const at = last + 1, W = WT.HH.length;
+  if (sh.getMaxRows() < at + add.length - 1) sh.insertRowsAfter(sh.getMaxRows(), at + add.length - 1 - sh.getMaxRows());
+  sh.getRange(at, 1, add.length, W).setValues(add);
+  return add.length;
+}
+/** khoá bận ⇒ gộp vào hàng chờ chung (≤ 450 số / ô Script Property ~9 KB) */
+function wtduPend_(nos) {
+  const P = PropertiesService.getScriptProperties(), k = wtpKey_('dur', 'q');
+  let old = []; try { old = (JSON.parse(P.getProperty(k) || '{}').p || {}).nos || []; } catch (e) {}
+  const seen = {}, all = []; old.concat(nos).forEach(function (n) { if (n && !seen[n]) { seen[n] = 1; all.push(n); } });
+  P.setProperty(k, JSON.stringify({ me: {}, p: { nos: all.slice(0, 450) }, at: wtNow_() }));
+  return all.length;
 }
 /* tab "Hiệu lực hợp đồng" (file Thị trường thầu · MMH): mọi số TBMT đã đọc được thời gian thực hiện — ghi lại cả tab mỗi lần gọi (không cần khoá chung: file riêng) */
 function wtduTab_(p) {

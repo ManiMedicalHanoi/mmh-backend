@@ -1615,3 +1615,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   (`num` đọc dấu phẩy là dấu nghìn ⇒ 1 dòng iCare 240.240 dao chiếm 45% dung lượng 2024, thị phần MANI 49% thay vì 7,8%); dòng Win file NPP không số TBMT, không đơn giá, SL ≥ 20.000 ⇒ tab "Dòng loại khỏi kho".
   `tools/kqtt/build3.mjs`: bỏ dòng không số gói + không giá + SL ≥ 10 lần mức 99% của nhóm (nhật ký "Dòng bất thường đã bỏ"); sửa regex `\bchem\b`. **Số lượng đọc từ ô nhập tay: dùng `qnum`, không `num`.**
 
+- **15/12/2026 (2) — Tender Result: xếp đọc thời hạn không chờ khoá + đọc file tổng theo gói**: `MMH_WatchDur.gs` v1.3 — `durq` tính danh sách ngoài khoá, khoá bận (bot đang tải) ⇒ gửi vào hàng chờ `WTPQ|dur|q` (≤ 450 số),
+  `wtpApplyLocked_` ghi bù ở lượt wtTick / wtmTick kế (trước đây 3/6 lượt báo "không gọi được"). `MMH_WatchInc.gs` ▸ `botSheetPkg` (khoá bot, chỉ đọc file tổng hh / nt): `op=sig` = dấu từng gói (sheet "Nguồn đã gộp") + số dòng có Khoá ·
+  `op=rows {nos, cols}` = chỉ dòng của các gói đó. `tools/kqtt/fetch.mjs`: bản lưu mã hoá (AES-GCM, khoá suy từ WT_BOT_KEY; kho công khai) ở `work/kqcache` (actions/cache trong kqtt-push) ⇒ mỗi lượt chỉ đọc gói đổi / mới;
+  đọc đủ khi chưa có bản lưu, sang ngày mới (giờ VN), lệch tổng số dòng, cột đổi, `KQ_FULL=1`.

@@ -36,8 +36,9 @@ function wtpApplyLocked_() {
   const old = Date.now() - WTP_Q.MAX_AGE_H * 3600e3;
   L.forEach(function (x) {
     try {
-      if (x.kind === 'watch') wtfWatchDo_(x.me, x.p);
-      else if (x.kind === 'name') wnSetDo_(x.me, x.p);
+      if (x.kind === 'watch') { wtfWatchDo_(x.me, x.p); res.nm = (res.nm || 0) + 1; }
+      else if (x.kind === 'name') { wnSetDo_(x.me, x.p); res.nm = (res.nm || 0) + 1; }
+      else if (x.kind === 'dur') res.dur = wtduAddLocked_((x.p || {}).nos || []);   // MMH_WatchDur.gs v1.3: số TBMT chờ đọc thời hạn hợp đồng
       res.n++;
       P.deleteProperty(x.key);
     } catch (e) {
@@ -45,7 +46,7 @@ function wtpApplyLocked_() {
       if (new Date(String(x.at).replace(' ', 'T') + '+07:00').getTime() < old) P.deleteProperty(x.key);   // lỗi mãi quá 3 ngày ⇒ bỏ
     }
   });
-  if (res.n) { try { wnCache_(wnRead_()); } catch (e) {} P.setProperty('WTPQ_LAST', JSON.stringify({ at: wtNow_(), n: res.n, err: res.err })); }
+  if (res.n) { if (res.nm) { try { wnCache_(wnRead_()); } catch (e) {} } P.setProperty('WTPQ_LAST', JSON.stringify({ at: wtNow_(), n: res.n, err: res.err })); }
   return res;
 }
 /** trigger / lượt bất kỳ: thử khoá ngắn rồi ghi hàng chờ */
