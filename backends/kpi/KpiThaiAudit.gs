@@ -2,7 +2,7 @@
    Người dùng yêu cầu: liệt kê mọi KPI của nhân sự Thái (Surgical + Dental), mã nào đã tự động, nguồn nào, số tháng 11,
    mã tự động mà đang = 0 / trống thì vì sao; điểm hành vi (KBI) của Yong / Man chưa có.
    ?action=thAudit&key=<8 ký tự cuối ID file KPI>&part=<phần>[&full=2]
-     · m5   — sheet 5. Member KPI Monthly: dòng của nhân sự Thái (kỳ 202609 · 202610 · 202611 · Q1 · FY68: Target · Actual · Weight · % · % x W) + dòng TOTAL
+     · m5   — sheet 5. Member KPI Monthly: dòng của nhân sự Thái (all=1 ⇒ MỌI nhân sự, per=Q1 ⇒ chỉ cột kỳ đó — 15/12/2026, đối chiếu báo cáo KPI quý FM02) (kỳ 202609 · 202610 · 202611 · Q1 · FY68: Target · Actual · Weight · % · % x W) + dòng TOTAL
      · d3   — 3. Detail KPI: dòng mã KPI của nhân sự Thái (tên, Members involved, đơn vị, Agg, file tham chiếu, Target / Actual / loại ô theo tháng)
      · src  — nguồn tự động của từng mã (Script Property KSC_CODES / KSC_SOURCES / KSC_SRCINFO_*) + 3B. KPI Source Map + 5A trọng số
      · kbi  — file Key Behavioral Indicators Report: các sheet, dòng tiêu đề, PIC có trong Detail report theo tháng, danh sách chọn PIC,
@@ -32,13 +32,14 @@ function kscThAudit_(p) {
     var V = sh.getRange(hr, 1, sh.getLastRow() - hr + 1, sh.getLastColumn()).getValues();
     var hd = V[0].map(function (x) { return String(x || '').trim(); }), P = {}, meta = [];
     hd.forEach(function (h, i) { var m = h.match(/^(.+?) (Target|Actual|Weight|%|% x W)$/); if (m) { (P[m[1]] = P[m[1]] || {})[m[2]] = i; } else if (h) meta.push(i); });
-    var per = KTA.PER.filter(function (k) { return P[k]; });
+    var all = String(p.all || '') === '1', perQ = String(p.per || '').split(',').filter(String);
+    var per = (perQ.length ? perQ : KTA.PER).filter(function (k) { return P[k]; });
     out.cols = meta.map(function (i) { return hd[i]; }); out.per = per;
     out.rows = [];
     for (var r = 1; r < V.length; r++) {
       var x = V[r], txt = meta.map(function (i) { return String(x[i] || '').trim(); });
       var line = txt.join(' | ');
-      if (!line.replace(/[\s|]/g, '') || !isTh(line)) continue;
+      if (!line.replace(/[\s|]/g, '') || (!all && !isTh(line))) continue;
       out.rows.push({ r: r + hr, m: txt, v: per.map(function (k) { var c = P[k]; return ['Target', 'Actual', 'Weight', '%', '% x W'].map(function (n) { return c[n] == null ? null : r4(x[c[n]]); }); }) });
     }
     return out;
