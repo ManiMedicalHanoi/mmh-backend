@@ -21,10 +21,11 @@
      finish {n, rows, errs}    ⇒ xong lượt tháng: đánh dấu tháng + email tóm tắt
      setto {kw, to}            ⇒ (khoá bot) đặt "đã có tới ngày" — nhập dữ liệu cũ (tools/kqtt/import.py)
      status                    ⇒ trạng thái + link
+     pri {kws, clear}          ⇒ (khoá bot, 16/12/2026) từ khoá ưu tiên — trả lên đầu danh sách list ⇒ tiện ích tải trước
    Lịch: wtTick ▸ kqTick_() — từ ngày KQ_DAY (mặc định 01) hằng tháng, 08:00–21:00 T2–T7: tháng chưa tải ⇒ email nhắc đăng nhập (1 lần + nhắc lại sau 2 ngày làm việc).
    ════════════════════════════════════════════════════════════════════ */
 const KQ = {
-  VER: '1.1',
+  VER: '1.2',
   DIR_NAME: 'KQTT theo từ khoá',
   CTRL_NAME: 'KQTT theo từ khoá · Danh mục & nhật ký',
   FROM_DEF: '2024-01-01',
@@ -81,6 +82,7 @@ function kqAction_(p) {
   if (op === 'status') return kqStatus_();
   if (op === 'setto') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqSetTo_(p); }
   if (op === 'onoff') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqOnOff_(p); }
+  if (op === 'pri') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqPri_(p); }
   if (op === 'remind') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqRemind_(wtTrue_(p.run), true); }
   return { ok: false, error: 'op không hợp lệ: ' + op };
 }
@@ -184,8 +186,20 @@ function kqDue_() {
   const day = parseInt(P.getProperty('KQ_DAY') || '1', 10) || 1;
   return { month: ym, done: done === ym, need: done !== ym && parseInt(kqToday_().slice(8), 10) >= day, last: P.getProperty('KQ_LAST') || '' };
 }
+/** 16/12/2026: từ khoá ƯU TIÊN (Script Property KQ_PRI = mảng từ khoá) — kqList_ trả lên đầu danh sách ⇒ tiện ích (xếp theo "đã có tới ngày", giữ thứ tự khi bằng nhau) tải trước.
+ *  botKqtt op=pri {kws: 'a;b;c', clear} (khoá bot). Từ khoá tải xong tới hôm nay thì tự hết ưu tiên (không cần xoá). */
+function kqPriList_() { return (wtJson_(kqP_().getProperty('KQ_PRI'), []) || []).map(kqKey_); }
+function kqPri_(p) {
+  const add = wtS_(p.kws).split(/[;|]\s*/).map(function (x) { return x.trim(); }).filter(String);
+  const cur = wtTrue_(p.clear) ? [] : (wtJson_(kqP_().getProperty('KQ_PRI'), []) || []);
+  add.forEach(function (k) { if (cur.map(kqKey_).indexOf(kqKey_(k)) < 0) cur.push(k); });
+  kqP_().setProperty('KQ_PRI', JSON.stringify(cur.slice(0, 60)));
+  return { ok: true, pri: cur };
+}
 function kqList_(p) {
-  const ctrl = kqCtrl_(), K = kqKws_(ctrl);
+  const ctrl = kqCtrl_(), pri = kqPriList_(), K = kqKws_(ctrl).map(function (k, i) { return [k, i]; })
+    .sort(function (a, b) { const x = pri.indexOf(kqKey_(a[0].kw)), y = pri.indexOf(kqKey_(b[0].kw)); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y) || a[1] - b[1]; })
+    .map(function (x) { return x[0]; });
   return { ok: true, v: KQ.VER, today: kqToday_(), from: KQ.FROM_DEF, app: KQ.APP, due: kqDue_(), ctrl: ctrl.getUrl(), dir: 'https://drive.google.com/drive/folders/' + kqDir_().getId(),
     groups: KQ.GROUPS.map(function (g) { return { c: g[0], ck: g[1], t: g[2] }; }),
     kws: K.map(function (k) { return { kw: k.kw, ck: k.ck, g: k.g, mode: k.mode, on: k.on, to: k.to, last: k.last, n: k.n, st: k.st }; }) };
