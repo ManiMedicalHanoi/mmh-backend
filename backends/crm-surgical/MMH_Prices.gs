@@ -112,7 +112,7 @@ var FA_PRICE_ROWS = [
   ["MSL24SK", "dao", 6, 852000, 142000, "Dao rạch 2,4 mm (an toàn)", "01/01/2025"],
   ["MSL25SK", "dao", 6, 852000, 142000, "Dao rạch 2,5 mm (an toàn)", "01/01/2025"],
   ["MSL26SK", "dao", 6, 852000, 142000, "Dao rạch lưỡi góc nghiêng cỡ 2.65mm (kèm nắp chắn an toàn)", "01/01/2025"],
-  ["MSL27SK", "dao", 6, 852000, 142000, "Dao rạch 2,7 mm (an toàn)", "01/01/2025"],
+  ["MSL27SK", "dao", 6, 852000, 142000, "Dao rạch lưỡi góc nghiêng cỡ 2.75mm (kèm nắp chắn an toàn)", "01/01/2025"],
   ["MSL28SK", "dao", 6, 852000, 142000, "Dao rạch 2,8 mm (an toàn)", "01/01/2025"],
   ["MSL30SK", "dao", 6, 852000, 142000, "Dao rạch 3,0 mm (an toàn)", "01/01/2025"],
   ["MSL32SK", "dao", 6, 852000, 142000, "Dao rạch 3,2 mm (an toàn)", "01/01/2025"],
