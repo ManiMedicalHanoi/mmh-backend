@@ -23,7 +23,9 @@ const ADD = [
   ...'Implant|Abutment|xương|mắc cài|dây cung|Minivis|hàm|nước bọt|đánh bóng|đê|cắn|lấy dấu|trùng hợp|Gutta|côn|MTA|Fuji|Eugenol|ionomer|kẽm'.split('|').map(k => [k, 'NK-ALL']),
   // 14/12/2026 — THIẾT BỊ (người dùng: theo dõi cả gói thiết bị nhãn khoa / nha khoa; máy phaco, siêu âm mắt, ghế nha, tay khoan… đã có từ gốc bao trùm)
   ...'hiển vi|đèn khe|OCT|laser|IOL|sinh trắc|thị trường|thị lực|tròng'.split('|').map(k => [k, 'MK-TB']),
-  ...'Panorama|CBCT|Cone|vôi|chóp|Apex|Micromotor|Piezo|CAD|trong miệng|sứ|Labo'.split('|').map(k => [k, 'NK-TB'])
+  ...'Panorama|CBCT|Cone|vôi|chóp|Apex|Micromotor|Piezo|CAD|trong miệng|sứ|Labo'.split('|').map(k => [k, 'NK-TB']),
+  // 16/12/2026 — vòng / móc MỞ RỘNG ĐỒNG TỬ (người dùng: chuẩn bị phân phối vòng Malyugin của MST; tải từ 01/01/2024)
+  ...'đồng tử|mống|Malyugin|Iris|Pupil|Retractor|Expander|Hook|IFIS'.split('|').map(k => [k, 'MK-ALL'])
 ];
 const OFF = [['nha khoa', 'nha'], ['nội nha', 'nha'], ['Ống tủy', 'tủy'], ['mũi khoan', 'mũi + khoan'], ['Mài kẽ', 'Mài'], ['Keo dán', 'dán'], ['Vùng bè', 'bè'], ['nội nhãn', 'nhãn'], ['áp tròng', 'tròng']];
 const low = s => s.normalize('NFC').toLowerCase().trim();
@@ -31,6 +33,9 @@ if (new Set(ADD.map(a => low(a[0]))).size !== ADD.length) { console.error('Danh 
 const L = await post({ op: 'list' });
 if (!L.ok) { console.error('Không đọc được danh sách từ khoá:', L.error || L.code); process.exit(1); }
 const have = new Map(L.kws.map(k => [low(k.kw), k]));
+const pend = L.kws.filter(k => k.on && (!k.to || k.to < L.today.slice(0, 8) + '01'));
+console.log('Tháng ' + (L.due && L.due.month) + ': ' + (L.due && L.due.done ? 'đã tải xong' : 'chưa tải') + ' · lần cuối ' + ((L.due && L.due.last) || '-'));
+console.log('Từ khoá chưa tải tới tháng này (' + pend.length + '): ' + pend.map(k => k.kw + ' (tới ' + (k.to || '-') + ')').join(' · '));
 console.log('Đang có', L.kws.length, 'từ khoá,', L.kws.filter(k => k.on).length, 'đang dùng · nhóm:', L.groups.map(g => g.c).join(', '));
 for (const c of ['MK-ALL', 'MK-TB', 'NK-TB']) if (!L.groups.some(g => g.c === c)) { console.error('Máy chủ chưa có nhóm ' + c + ' (chờ Deploy backend)'); process.exit(1); }
 let nAdd = 0, nOff = 0;
