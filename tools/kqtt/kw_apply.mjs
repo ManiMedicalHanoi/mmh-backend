@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8')), BK = B.backends || B;
 const KEY = process.env.WT_BOT_KEY || '', RUN = process.env.KQTT_MODE === 'run';
-const post = async b => { for (let t = 0; t < 6; t++) { try { const r = await fetch(BK['tender-info'].url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+const post = async b => { for (let t = 0; t < 12; t++) { try { const r = await fetch(BK['tender-info'].url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify(Object.assign({ key: KEY, action: 'botKqtt' }, b)), redirect: 'follow' }); const j = JSON.parse(await r.text()); if (j && j.code === 'BUSY') throw new Error('BUSY'); return j; }
   catch (e) { console.log('  thử lại', b.op, b.kw || '', e.message); await new Promise(r => setTimeout(r, 8000 * (t + 1))); } } return { ok: false, error: 'không gọi được' }; };
 const ADD = [
@@ -53,5 +53,5 @@ for (const [kw, by] of OFF) {
 // 16/12/2026: ưu tiên tải trước (vòng / móc mở rộng đồng tử + từ gốc mắt / nhãn bao trùm) — máy chủ trả lên đầu danh sách tiện ích
 const PRI = 'Malyugin;đồng tử;mống;móc;Iris;Pupil;Retractor;Expander;IFIS;Hook;mắt;nhãn';
 console.log((RUN ? 'Ưu tiên: ' : 'Ưu tiên (thử): ') + PRI);
-if (RUN) { const r = await post({ op: 'pri', kws: PRI }); console.log(r.ok ? '  máy chủ: ' + (r.pri || []).join(' · ') : '  lỗi ' + (r.error || r.code)); }
+if (RUN) { const r = await post({ op: 'pri', kws: PRI, clear: '1' }); console.log(r.ok ? '  máy chủ: ' + (r.pri || []).join(' · ') : '  lỗi ' + (r.error || r.code)); }
 console.log(RUN ? 'Xong: thêm ' + nAdd + ' · ngừng ' + nOff : 'Chạy thử xong (KQTT_MODE=run để áp dụng)');
