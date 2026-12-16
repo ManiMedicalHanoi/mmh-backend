@@ -25,7 +25,8 @@ const ADD = [
   ...'hiển vi|đèn khe|OCT|laser|IOL|sinh trắc|thị trường|thị lực|tròng'.split('|').map(k => [k, 'MK-TB']),
   ...'Panorama|CBCT|Cone|vôi|chóp|Apex|Micromotor|Piezo|CAD|trong miệng|sứ|Labo'.split('|').map(k => [k, 'NK-TB']),
   // 16/12/2026 — vòng / móc MỞ RỘNG ĐỒNG TỬ (người dùng: chuẩn bị phân phối vòng Malyugin của MST; tải từ 01/01/2024)
-  ...'đồng tử|mống|Malyugin|Iris|Pupil|Retractor|Expander|Hook|IFIS'.split('|').map(k => [k, 'MK-ALL'])
+  ...'đồng tử|mống|Malyugin|Iris|Pupil|Retractor|Expander|Hook|IFIS'.split('|').map(k => [k, 'MK-ALL']),
+  ['móc', 'MK-ALL; MK-MOC-BE']
 ];
 const OFF = [['nha khoa', 'nha'], ['nội nha', 'nha'], ['Ống tủy', 'tủy'], ['mũi khoan', 'mũi + khoan'], ['Mài kẽ', 'Mài'], ['Keo dán', 'dán'], ['Vùng bè', 'bè'], ['nội nhãn', 'nhãn'], ['áp tròng', 'tròng']];
 const low = s => s.normalize('NFC').toLowerCase().trim();
@@ -50,7 +51,7 @@ for (const [kw, by] of OFF) {
   if (RUN) { const r = await post({ op: 'onoff', kw, on: '0', note: 'Ngừng 13/12/2026: từ gốc «' + by + '» đã bao trùm (dữ liệu cũ giữ nguyên)' }); if (!r.ok) console.log('  lỗi', r.error); else nOff++; }
 }
 // 16/12/2026: ưu tiên tải trước (vòng / móc mở rộng đồng tử + từ gốc mắt / nhãn bao trùm) — máy chủ trả lên đầu danh sách tiện ích
-const PRI = 'Malyugin;đồng tử;mống;Iris;Pupil;Retractor;Expander;IFIS;Hook;mắt;nhãn';
+const PRI = 'Malyugin;đồng tử;mống;móc;Iris;Pupil;Retractor;Expander;IFIS;Hook;mắt;nhãn';
 console.log((RUN ? 'Ưu tiên: ' : 'Ưu tiên (thử): ') + PRI);
 if (RUN) { const r = await post({ op: 'pri', kws: PRI }); console.log(r.ok ? '  máy chủ: ' + (r.pri || []).join(' · ') : '  lỗi ' + (r.error || r.code)); }
 console.log(RUN ? 'Xong: thêm ' + nAdd + ' · ngừng ' + nOff : 'Chạy thử xong (KQTT_MODE=run để áp dụng)');
