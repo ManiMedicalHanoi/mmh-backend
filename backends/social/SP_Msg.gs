@@ -259,11 +259,19 @@ function spMsgHint_(src, firstDay, AD) {
 }
 
 /** task = { t: 'msgAi', max? } — phân tích cuộc trò chuyện có nội dung mới. */
+/** Dòng ghi MSGS từ kết quả Claude cho 1 cuộc trò chuyện (dùng chung API và bot). */
+function spMsgAiRow_(id, h, x) {
+  const cl = function (v, n) { return spS_(v).replace(/[–—]/g, ',').slice(0, n); };
+  return [spS_(id)].concat(spU_(14), [x.topic, (x.products || []).join(','), x.need, cl(x.summary, 300), x.call ? 'x' : '', spS_(h) + '|' + SPMS.AI_VER, spNow_(), 0],
+    spU_(2), [x.src || '', cl(x.camp, 200), (x.aspects || []).join(','), cl(x.detail, 200), (x.kw || []).slice(0, 5).map(function (k) { return cl(k, 40).replace(/\|/g, '/'); }).join(' | '), x.kh || '']);
+}
 function spTaskMsgAi_(task, deadline) {
-  if (!spS_(spProps_().getProperty('SP_CLAUDE_KEY'))) return {};
-  if (spAiUse_().usd >= spAiCap_()) return { error: 'Đã chạm trần chi phí Claude tháng này (' + spAiCap_() + ' USD)' };
-  const R = spRead_('MSGS'), todo = [];
-  R.forEach(function (r) { if (spS_(r[0]) && Number(r[6]) > 0 && spS_(r[20]) !== spS_(r[13]) + '|' + SPMS.AI_VER && Number(r[22] || 0) < 3) todo.push(r); });
+  const bot = spBotOn_();   // v1.6: bot gói đăng ký ⇒ chỉ đưa việc vào hàng chờ AI_JOBS
+  if (!bot && !spS_(spProps_().getProperty('SP_CLAUDE_KEY'))) return {};
+  if (!bot && spAiUse_().usd >= spAiCap_()) return { error: 'Đã chạm trần chi phí Claude tháng này (' + spAiCap_() + ' USD)' };
+  const R = spRead_('MSGS'), todo = [], pend = bot ? spBotPending_('msg') : {};
+  let queued = 0;
+  R.forEach(function (r) { if (spS_(r[0]) && !pend[spS_(r[0])] && Number(r[6]) > 0 && spS_(r[20]) !== spS_(r[13]) + '|' + SPMS.AI_VER && Number(r[22] || 0) < 3) todo.push(r); });
   todo.sort(function (a, b) { return spDT_(b[4]) < spDT_(a[4]) ? -1 : 1; });   // mới trước
   const pick = todo.slice(0, Math.min(SPMS.AI_MAX, Number(task.max) || SPMS.AI_MAX)), out = [];
   const AD = pick.some(function (r) { return /^ad/.test(spS_(r[24])) || !spS_(r[24]); }) ? spMsgAdIndex_() : null;
@@ -275,6 +283,8 @@ function spTaskMsgAi_(task, deadline) {
       const ms = (spJson_(spS_(r[12]), []) || []).slice(-30), src = spS_(r[24]);
       return { id: spS_(r[0]), text: spMsgHint_(src, spDT_(r[3]).slice(0, 10), AD) + ms.map(function (m) { return (m[0] === 'p' ? 'NV: ' : 'K: ') + m[2]; }).join('\n').slice(-4000) };
     });
+    if (bot) { spJobAdd_('msg', '', { part: part.map(function (r) { return { id: spS_(r[0]), h: spS_(r[13]) }; }) }, SPMS_SYS, spMsgSchema_(),
+      batch.map(function (b) { return '### id: ' + b.id + '\n' + b.text; }).join('\n\n'), 'tự động'); queued += part.length; continue; }
     const res = spClaude_(batch);
     if (res.error) {
       errs.push(res.error);
@@ -287,13 +297,11 @@ function spTaskMsgAi_(task, deadline) {
     part.forEach(function (r) {
       const x = by[spS_(r[0])];
       if (!x) return;
-      const cl = function (v, n) { return spS_(v).replace(/[–—]/g, ',').slice(0, n); };
-      out.push([spS_(r[0])].concat(spU_(14), [x.topic, (x.products || []).join(','), x.need, cl(x.summary, 300), x.call ? 'x' : '', spS_(r[13]) + '|' + SPMS.AI_VER, spNow_(), 0],
-        spU_(2), [x.src || '', cl(x.camp, 200), (x.aspects || []).join(','), cl(x.detail, 200), (x.kw || []).slice(0, 5).map(function (k) { return cl(k, 40).replace(/\|/g, '/'); }).join(' | '), x.kh || '']));
+      out.push(spMsgAiRow_(r[0], r[13], x));
     });
   }
   const up = spUpsert_('MSGS', out, { keep: true, only: true });
-  return { rows: { 'MSGS (AI)': up.upd }, error: errs.length ? errs.join(' | ') : '' };
+  return { rows: { 'MSGS (AI)': up.upd }, queued: queued, error: errs.length ? errs.join(' | ') : '' };
 }
 
 // ---------------------------------------------------------------- cho app

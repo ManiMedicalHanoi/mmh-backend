@@ -63,23 +63,32 @@ function spHash_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDige
 function spClean_(s, n) { return spS_(s).replace(/[–—]/g, ',').slice(0, n || 300); }
 
 /** task = { t: 'postAi', max? } — gắn nhãn bài mới / bài đổi nội dung (mới trước). */
+function spLabRow_(x, y, tin, tout) {
+  return [x.id, 'POSTS', y.g, (y.prods || []).join(','), (y.ang || []).join(','), x.pg, '', spClean_(y.s, 240), '', '', '', '', '', x.run, tin || 0, tout || 0, x.tries, '', spNow_()];
+}
 function spTaskPostAi_(task, deadline) {
-  if (!spS_(spProps_().getProperty('SP_CLAUDE_KEY'))) return {};
+  const bot = spBotOn_();   // v1.6: bot gói đăng ký ⇒ chỉ đưa việc vào hàng chờ AI_JOBS
+  if (!bot && !spS_(spProps_().getProperty('SP_CLAUDE_KEY'))) return {};
+  const pend = bot ? spBotPending_('label') : {};
   const lim = spDayAdd_(spToday_(), -SPL.DAYS), L = {}, todo = [], out = [];
   spRead_('AI_LABELS').forEach(function (r) { if (spS_(r[1]) === 'POSTS') L[spS_(r[0])] = r; });
   spRead_('POSTS').forEach(function (r) {
     const id = spS_(r[0]), d = spDT_(r[3]); if (!id || d.slice(0, 10) < lim) return;
     const m = spS_(r[5]), run = SPL.VER + '|' + spHash_(m), old = L[id];
     if (old && (spS_(old[11]) === 'x' || spS_(old[13]) === run || Number(old[16] || 0) >= 3)) return;
+    if (pend[id]) return;
     if (!m) { out.push([id, 'POSTS', 'kh', '', '', spS_(r[1]), '', '', '', '', '', '', '', run, 0, 0, 0, '', spNow_()]); return; }   // bài chỉ có ảnh ⇒ không cần Claude
     todo.push({ id: id, d: d, pg: spS_(r[1]), m: m, run: run, tries: old ? Number(old[16] || 0) : 0 });
   });
   todo.sort(function (a, b) { return a.d < b.d ? 1 : -1; });
   const pick = todo.slice(0, Number(task.max) || SPL.MAX), errs = [];
+  let queued = 0;
   for (let i = 0; i < pick.length; i += SPL.BATCH) {
     if (Date.now() > deadline - 20000) break;
     const part = pick.slice(i, i + SPL.BATCH);
-    const res = spClaudeCall_(spLabSys_(), spLabSchema_(), part.map(function (x) { return '### id: ' + x.id + ' · trang ' + (SP.PAGES[x.pg] || x.pg) + ' · ' + x.d.slice(0, 10) + '\n' + x.m.slice(0, SPL.TEXT); }).join('\n\n'), 6000, 'low');
+    const content = part.map(function (x) { return '### id: ' + x.id + ' · trang ' + (SP.PAGES[x.pg] || x.pg) + ' · ' + x.d.slice(0, 10) + '\n' + x.m.slice(0, SPL.TEXT); }).join('\n\n');
+    if (bot) { spJobAdd_('label', '', { part: part.map(function (x) { return { id: x.id, pg: x.pg, run: x.run, tries: x.tries }; }) }, spLabSys_(), spLabSchema_(), content, 'tự động'); queued += part.length; continue; }
+    const res = spClaudeCall_(spLabSys_(), spLabSchema_(), content, 6000, 'low');
     if (res.error) {
       errs.push(res.error);
       part.forEach(function (x) { out.push([x.id, 'POSTS'].concat(spU_(11), [undefined, undefined, undefined, x.tries + 1, spClean_(res.error, 200), spNow_()])); });
@@ -89,12 +98,11 @@ function spTaskPostAi_(task, deadline) {
     const by = {}; (res.o.items || []).forEach(function (x) { by[spS_(x.id)] = x; });
     part.forEach(function (x) {
       const y = by[x.id]; if (!y) return;
-      out.push([x.id, 'POSTS', y.g, (y.prods || []).join(','), (y.ang || []).join(','), x.pg, '', spClean_(y.s, 240), '', '', '', '', '', x.run,
-        Math.round(res.tin / part.length), Math.round(res.tout / part.length), x.tries, '', spNow_()]);
+      out.push(spLabRow_(x, y, Math.round(res.tin / part.length), Math.round(res.tout / part.length)));
     });
   }
   const up = spUpsert_('AI_LABELS', out, { keep: true });
-  return { rows: { 'AI_LABELS': up.add + up.upd }, error: errs.join(' | ') };
+  return { rows: { 'AI_LABELS': up.add + up.upd }, queued: queued, error: errs.join(' | ') };
 }
 
 /** Nhãn của các bài app cần (ids = { id: 1 }) ⇒ { id: [chủ đề, góc, sản phẩm, tóm tắt] }. */

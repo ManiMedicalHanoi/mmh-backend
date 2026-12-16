@@ -19,7 +19,7 @@ function spAiState_(me) {
   const P = spProps_(), by = spJson_(P.getProperty('SP_AI_BY'), null) || {};
   let use = { usd: 0, n: 0 };
   try { const u = spAiUse_(); use = { usd: u.usd, n: u.n, m: u.m }; } catch (e) {}
-  return { on: spAiOn_(), can: spAiCan_(me), key: !!P.getProperty('SP_CLAUDE_KEY'), use: use, cap: (function () { try { return spAiCap_(); } catch (e) { return 5; } })(), by: spS_(by.by), at: spS_(by.at) };
+  return { on: spAiOn_() || spBotOn_(), api: spAiOn_(), bot: spBotState_(), can: spAiCan_(me), key: !!P.getProperty('SP_CLAUDE_KEY'), use: use, cap: (function () { try { return spAiCap_(); } catch (e) { return 5; } })(), by: spS_(by.by), at: spS_(by.at) };
 }
 
 function spAiSet_(me, p) {

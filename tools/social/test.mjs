@@ -26,6 +26,7 @@ function makeSheet(name) {
       const rg = {
         getValues() { const out = []; for (let i = 0; i < nr; i++) { const row = []; for (let j = 0; j < nc; j++) { const v = (sh.data[r - 1 + i] || [])[c - 1 + j]; row.push(v === undefined ? '' : v); } out.push(row); } return out; },
         getValue() { return rg.getValues()[0][0]; },
+        setValue(x) { return rg.setValues([[x]]); },
         setValues(v) {
           if (v.length !== nr || v.some((row) => row.length !== nc)) throw new Error(`setValues sai kích thước ${v.length}x${v[0] && v[0].length} ≠ ${nr}x${nc}`);
           for (let i = 0; i < nr; i++) { sh.data[r - 1 + i] = sh.data[r - 1 + i] || []; for (let j = 0; j < nc; j++) { let x = v[i][j]; if (typeof x === 'string' && x.startsWith("'")) x = x.slice(1); sh.data[r - 1 + i][c - 1 + j] = x; } }
@@ -194,7 +195,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const want = Object.keys(env.ctx.SP ? env.ctx.SP.TABS : vm.runInContext('SP.TABS', env.ctx));
   const tabs = vm.runInContext('SP.TABS', env.ctx);
   const okTabs = Object.keys(tabs).every((n) => { const sh = b.getSheetByName(n); return sh && tabs[n].every((h, i) => sh.data[0][i] === h); });
-  check('S-01 lần đầu tự tạo Sheet + 12 tab đúng tên cột (v0.5 thêm MSGS, v1.0 thêm CARE)', okTabs && Object.keys(tabs).length === 12 && !b.getSheetByName('Sheet1') && want.length === 12,
+  check('S-01 lần đầu tự tạo Sheet + 13 tab đúng tên cột (v0.5 thêm MSGS, v1.0 thêm CARE, v1.6 thêm AI_JOBS)', okTabs && Object.keys(tabs).length === 13 && !b.getSheetByName('Sheet1') && want.length === 13,
     b.sheets.map((s) => s.name).join(','));
   check('S-01b cài lịch spDaily + spHourly (+ spQuick từ v0.4: người dùng yêu cầu cập nhật gần thời gian thực 06/12/2026)', env.triggers.map((t) => t.getHandlerFunction()).sort().join(',') === 'spDaily,spHourly,spQuick');
 }
@@ -703,6 +704,56 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   check('S-33i spBoot br có loại chiến dịch (Event / Product / Khác)', !!br && br.length === 9, JSON.stringify((b0.br || []).slice(0, 2)));
   const au = env.call({ action: 'spDiag', key: KEY, op: 'audit', ym: day(0).slice(0, 7) });
   check('S-33j spDiag op=audit: cộng số liệu tháng, đếm cuộc trò chuyện theo tháng, trạng thái tải lịch sử', au.ok && au.audit.pages[PG] && au.audit.msgs_by_month_start && au.audit.msgBack[PG].done, JSON.stringify(au.audit).slice(0, 300));
+}
+
+/* ---------------- S-34 (v1.6): Claude qua bot GitHub (gói đăng ký) — máy chủ KHÔNG gọi API, việc vào hàng chờ AI_JOBS ---------------- */
+{
+  const PG = '713970812079942';
+  const t = (h) => new Date(Date.now() - h * 3600000).toISOString().replace('.000Z', '+0000');
+  const conv = (id, h, msgs) => ({ page: PG, obj: { id, updated_time: t(h), messages: { data: msgs.slice().reverse() } } });
+  const state = { convs: [
+    conv('t_1', 1, [{ id: 'm1', message: 'Cho em hỏi giá trâm JIZAI ạ, sđt 0912 345 678', created_time: t(2), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
+    conv('t_old', 24 * 400, [{ id: 'm2', message: 'Mua composite ở đâu ạ', created_time: t(24 * 400), from: { id: 'PSID2', name: 'Trần B' } }]),
+    conv('t_vold', 24 * 900, [{ id: 'm3', message: 'Cũ quá', created_time: t(24 * 900), from: { id: 'PSID3', name: 'Lê C' } }])
+  ], ads: [{ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: 'e1', campaign_name: '1.12.2026 - Event - Hội thảo JIZAI', spend: '100000', reach: '1000', impressions: '1500', frequency: '1.5', clicks: '20', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }] } }] };
+  state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
+  const env = setup(state);
+  env.ctx.spCapQuyen();
+  env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890');
+  const BOTK = 'B'.repeat(44);
+  env.props.set('SP_BOT_KEY', BOTK);
+  env.ctx.spRun_('daily', {});
+  env.ctx.spRun_('hourly', {});
+  const jobs0 = env.call({ action: 'spBotJobs', key: 'sai' });
+  check('S-34a bot sai khoá ⇒ từ chối', !jobs0.ok && jobs0.code === 'AUTH');
+  const data = JSON.stringify({ so_lieu_chinh: { bai_dang: [3, 2], luot_nguoi_xem_bai: [1200, 900] } });
+  const dg = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), label: '28 ngày qua', data });
+  const dg2 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), label: '28 ngày qua', data });
+  const ak = env.call({ action: 'spAsk', tk: STAFF_TK, q: 'Bài nào tốt nhất?', from: day(-27), to: day(0), label: '28 ngày qua', data });
+  check('S-34b bot bật ⇒ spDigest / spAsk vào hàng chờ (QUEUED), không gọi API Claude, không nhân đôi việc', dg.code === 'QUEUED' && dg2.code === 'QUEUED' && dg2.id === dg.id && ak.code === 'QUEUED' && !state.dg && !state.ask && !(state.claude || []).length,
+    JSON.stringify([dg, ak, (state.claude || []).length]));
+  const J = env.call({ action: 'spBotJobs', key: BOTK, n: 20 });
+  const kinds = J.jobs.map((j) => j.kind).sort().join(',');
+  check('S-34c bot lấy việc: câu hỏi trước, có bản tin + phân tích tin nhắn (đã ẩn tên / SĐT) + lược đồ', J.ok && J.jobs[0].kind === 'ask' && /digest/.test(kinds) && /msg/.test(kinds) && J.jobs.every((j) => j.schema && j.input) &&
+    !J.jobs.some((j) => /Nguyễn Thị Lan|0912 345 678/.test(j.input)), kinds);
+  const J2 = env.call({ action: 'spBotJobs', key: BOTK, n: 20 });
+  check('S-34d việc đang chạy không giao lại', J2.ok && J2.jobs.length === 0, JSON.stringify(J2.jobs.map((j) => j.kind)));
+  const res = J.jobs.map((j) => j.kind === 'digest' ? { id: j.id, out: { headline: 'Người xem tăng 33%', points: [{ kind: 'tot', area: 'bai', title: 'Tăng', text: 'Tăng 33%.' }], actions: ['Đăng thêm video'] } }
+    : j.kind === 'ask' ? { id: j.id, out: { answer: 'Bài A tốt nhất (1.200 người xem).', points: [], next: [] } }
+    : j.kind === 'msg' ? { id: j.id, out: { items: [{ id: 't_1', topic: 'gia', products: ['NK-TRAM-MAY'], need: 'cao', summary: 'Khách hỏi giá JIZAI', call: true, aspects: ['gia'], detail: 'giá trâm JIZAI', kw: ['JIZAI'], kh: 'bs', src: 'tu', camp: '' }] } }
+    : { id: j.id, err: 'thử lỗi' });
+  const dn = env.call({ action: 'spBotDone', key: BOTK, results: res });
+  const dg3 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-27), to: day(0), label: '28 ngày qua', data });
+  const ag = env.call({ action: 'spAskGet', tk: STAFF_TK, id: ak.id });
+  const ms = env.call({ action: 'spMsgs', tk: ADMIN_TK, from: day(-27), to: day(0) }), c1 = (ms.list || []).find((c) => c.id === 't_1');
+  check('S-34e bot trả kết quả ⇒ bản tin (kèm snap số lúc viết), câu trả lời, phân tích tin nhắn hiện trong app', dn.ok && dn.done >= 3 && dg3.ok && dg3.headline === 'Người xem tăng 33%' && dg3.via === 'bot' && dg3.snap && dg3.snap.bai === 3 && dg3.snap.xem === 1200 &&
+    ag.ok && /Bài A/.test(ag.answer) && c1 && c1.ai && c1.ai.t === 'gia' && c1.ai.call, JSON.stringify([dn, dg3.headline, ag, c1 && c1.ai]).slice(0, 600));
+  const g = env.call({ action: 'spGen', tk: ADMIN_TK });
+  const k1 = env.call({ action: 'spBotKey', tk: STAFF_TK }), k2 = env.call({ action: 'spBotKey', tk: ADMIN_TK });
+  check('S-34f trạng thái bot trong spGen; chỉ Admin xem khoá bot', g.ai && g.ai.on && g.ai.bot && g.ai.bot.on && g.ai.bot.seen && !k1.ok && k2.ok && k2.key === BOTK, JSON.stringify([g.ai, k1]));
+  env.props.set('SP_AI_MODE', 'api');
+  const dg4 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-6), to: day(0), label: '7 ngày', data });
+  check('S-34g SP_AI_MODE = api ⇒ quay về cách cũ (công tắc tắt ⇒ AI_OFF)', dg4.code === 'AI_OFF', JSON.stringify(dg4));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);

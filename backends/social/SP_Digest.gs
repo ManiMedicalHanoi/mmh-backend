@@ -35,6 +35,15 @@ function spDgSchema_() {
     actions: { type: 'array', items: { type: 'string' } } } };
 }
 
+/** Kết quả Claude ⇒ bản tin gửi app (dùng chung API và bot). */
+function spDgOut_(o, m) {
+  const clean = function (s) { return spS_(s).replace(/[–—]/g, ',').slice(0, 600); };
+  const K = { tot: 1, xau: 1, chu_y: 1 }, A = { bai: 1, quang_cao: 1, tin_nhan: 1, trang: 1 };
+  return { ok: true, from: m.from, to: m.to, page: m.page, subj: m.subj || '', at: spNow_(), by: m.by || '', snap: m.snap || null,
+    headline: clean(o.headline), points: (o.points || []).slice(0, 8).map(function (x) { return { kind: K[x.kind] ? x.kind : 'chu_y', area: A[x.area] ? x.area : 'bai', title: clean(x.title), text: clean(x.text) }; }),
+    actions: (o.actions || []).slice(0, 5).map(clean) };
+}
+
 function spDigest_(me, p) {
   const re = /^\d{4}-\d\d-\d\d$/;
   const from = spS_(p.from), to = spS_(p.to), page = spS_(p.page) || 'all', label = spS_(p.label).slice(0, 60);
@@ -51,6 +60,12 @@ function spDigest_(me, p) {
     if (c.get(rk)) { try { const hit = c.get(key); if (hit) { const o = JSON.parse(hit); o.note = 'Vừa viết lại, chờ 2 phút để viết lần nữa.'; return o; } } catch (e) {} }
     c.put(rk, '1', 120);
   }
+  // v1.6: số bài + lượt người xem lúc viết ⇒ app báo khi số đã đổi (dgStale)
+  const sl = (spJson_(data, {}) || {}).so_lieu_chinh || {}, first = function (v) { return Array.isArray(v) ? Number(v[0]) || 0 : 0; };
+  const snap = { bai: first(sl.bai_dang), xem: first(sl.luot_nguoi_xem_bai || sl.nguoi_xem_bai) };
+  const content = 'Khoảng thời gian: ' + label + ' (' + from + ' đến ' + to + '). Trang: ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)) + '.\n' +
+    (subj ? 'PHÂN TÍCH RIÊNG: ' + subj + '. Dữ liệu là các bài thuộc nhóm này, so với mọi bài của trang.\n' : '') + 'Dữ liệu (JSON):\n' + data;
+  if (spBotOn_()) return spBotDigest_(me, { key: key, from: from, to: to, page: page, label: label, subj: subj, force: force, content: content, snap: snap });   // v1.6: bot gói đăng ký
   const P = spProps_(), apiKey = spS_(P.getProperty('SP_CLAUDE_KEY'));
   if (!apiKey) return { ok: false, code: 'NOAI', error: 'Máy chủ chưa có khoá Claude.' };
   if (!spAiOn_()) return { ok: false, code: 'AI_OFF', error: 'Phân tích bằng Claude đang tắt. Bật ở nút AI trên thanh trên cùng.' };   // v1.4
@@ -76,10 +91,7 @@ function spDigest_(me, p) {
   if (j.stop_reason === 'refusal' || j.stop_reason === 'max_tokens') return { ok: false, error: 'Chưa viết được bản tin, thử lại sau.' };
   const o = spJson_((j.content || []).filter(function (x) { return x.type === 'text'; }).map(function (x) { return x.text; }).join(''), null);
   if (!o || !o.headline) return { ok: false, error: 'Không đọc được bản tin' };
-  const clean = function (s) { return spS_(s).replace(/[–—]/g, ',').slice(0, 600); };
-  const out = { ok: true, from: from, to: to, page: page, subj: subj, at: spNow_(), by: me.pic || '',
-    headline: clean(o.headline), points: (o.points || []).slice(0, 8).map(function (x) { return { kind: x.kind, area: x.area, title: clean(x.title), text: clean(x.text) }; }),
-    actions: (o.actions || []).slice(0, 5).map(clean) };
+  const out = spDgOut_(o, { from: from, to: to, page: page, subj: subj, by: me.pic || '', snap: snap });
   try { c.put(key, JSON.stringify(out), SPDG.TTL); } catch (e) {}
   try { spUpsert_('DIGESTS', [[Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, key + out.at)).slice(0, 12), 'Bản tin phân tích',
     (subj ? subj + ' · ' : '') + label + ' · ' + from + ' đến ' + to + ' · ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)), JSON.stringify(out).slice(0, 45000), '', out.at]]); } catch (e) {}

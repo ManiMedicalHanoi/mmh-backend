@@ -63,11 +63,15 @@
  *        (SP_MsgBack.gs ▸ việc msgsBack; trước chỉ 90 ngày ⇒ 304 cuộc trò chuyện). ③ spBoot `br` thêm loại chiến dịch (Event / Product / Khác) để app đánh giá
  *        đối tượng quảng cáo theo loại bài. ④ spDiag op=audit (&ym=) rà soát số liệu 1 tháng · op=msgback trạng thái tải lịch sử.
  *   spAiSet {tk, on} — bật / tắt phân tích bằng Claude (Admin · Giám đốc · HOD)
+ * v1.6 · 16/12/2026 (người dùng: "không muốn mất phí, dùng Sonnet trên gói đăng ký qua GitHub"): SP_Bot.gs — máy chủ KHÔNG gọi Claude API nữa khi có SP_BOT_KEY;
+ *        mọi việc Claude (bản tin, hỏi đáp, gắn nhãn bài, phân tích tin nhắn) vào hàng chờ tab AI_JOBS ⇒ workflow social-ai.yml (Claude Code, Sonnet,
+ *        CLAUDE_CODE_OAUTH_TOKEN) làm và trả kết quả. spDigest / spAsk trả code QUEUED khi đang chờ; spAskGet {id}; spBotKey (Admin); bản tin kèm snap (số lúc viết).
+ *   spBotJobs {key: SP_BOT_KEY, n} · spBotDone {key, results} (POST) · spBotKey {tk Admin, renew} · spAskGet {tk, id}
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '1.5 · 08/12/2026',
+  VERSION: '1.6 · 16/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -96,6 +100,7 @@ const SP = {
       'Tên khách', 'Nguồn (Meta)', 'AI · nguồn', 'AI · chiến dịch', 'AI · khía cạnh', 'AI · chi tiết nhu cầu', 'AI · từ khoá', 'AI · loại khách'],   // v0.5 · v0.7: tên, nguồn, khía cạnh
     DIGESTS: ['Mã', 'Loại', 'Kỳ', 'Nội dung', 'Đã gửi email', 'Tạo lúc'],
     CARE: ['Mã', 'Mã khách', 'Hội thoại ID', 'Trang ID', 'Lúc', 'Người ghi', 'Hình thức', 'Nội dung', 'Tình trạng', 'Hẹn lần sau', 'Liên hệ (SĐT / email)', 'Đã xoá', 'Mã gửi (rid)', 'Cập nhật lúc'],   // v1.0: lịch sử chăm sóc khách
+    AI_JOBS: ['Mã', 'Loại', 'Trạng thái', 'Tạo lúc', 'Bắt đầu lúc', 'Xong lúc', 'Số lần', 'Người hỏi', 'Khoá', 'Meta (JSON)', 'Lỗi', 'Kết quả (JSON)', 'Lời dặn', 'Lược đồ (JSON)', 'Đầu vào'],   // v1.6: hàng chờ bot Claude (SP_Bot.gs)
     LOG: ['Thời điểm', 'Việc', 'Kết quả', 'Chi tiết']
   }
 };
@@ -126,6 +131,8 @@ function spOut_(o, cb) {
 function spRoute_(action, p) {
   try {
     if (action === 'ping') return { ok: true, app: 'social', v: SP.VERSION };
+    if (action === 'spBotJobs') return spBotJobs_(p);        // v1.6: bot GitHub (khoá SP_BOT_KEY, không phải khoá 8 ký tự)
+    if (action === 'spBotDone') return spBotDone_(p);
     const byKey = spKeyOk_(p.key);
     if (/^fp[A-Z]/.test(action)) return fpRoute_(action, p, byKey);   // FB Pulse (SP_FbPulse.gs)
     let me = null;
@@ -143,6 +150,8 @@ function spRoute_(action, p) {
     if (action === 'spCareAdd') return spCareAdd_(me, p);
     if (action === 'spCareDel') return spCareDel_(me, p);
     if (action === 'spAsk') return spAsk_(me, p);
+    if (action === 'spAskGet') return spAskGet_(me, p);
+    if (action === 'spBotKey') return spBotKey_(me, p);
     if (action === 'spFresh') return spFresh_(me);
     if (action === 'spAdSum') return spAdSum_(p);
     if (action === 'spMsgs') return spMsgs_(me, p);
@@ -668,8 +677,8 @@ function spQuickRun_(who, budget) {
     Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'posts', id: id, days: 3 }); });
     cfg.ads.forEach(function (a) { tasks.push({ t: 'ads', id: a, live: 1, back: 2 }); });
     Object.keys(cfg.pages).forEach(function (id) { tasks.push({ t: 'msgs', id: id }); });   // v0.5: tin nhắn mới
-    if (budget >= 60000 && spAiOn_()) tasks.push({ t: 'msgAi', max: 16 });                    // v0.7: Claude phân tích ngay ≤ 16 cuộc trò chuyện (v1.4: chỉ khi bật)
-    if (budget >= 60000 && spAiOn_()) tasks.push({ t: 'postAi', max: 15 });                   // v0.9: Claude gắn nhãn bài mới (v1.4: chỉ khi bật)
+    if (budget >= 60000 && (spAiOn_() || spBotOn_())) tasks.push({ t: 'msgAi', max: 16 });                    // v0.7: Claude phân tích ngay ≤ 16 cuộc trò chuyện (v1.4: chỉ khi bật)
+    if (budget >= 60000 && (spAiOn_() || spBotOn_())) tasks.push({ t: 'postAi', max: 15 });                   // v0.9: Claude gắn nhãn bài mới (v1.4: chỉ khi bật)
     for (let i = 0; i < tasks.length; i++) {
       if (Date.now() > deadline - 4000) { errs.push('Hết giờ, còn ' + (tasks.length - i) + ' việc (lượt 15 phút sau làm tiếp)'); break; }
       let res;

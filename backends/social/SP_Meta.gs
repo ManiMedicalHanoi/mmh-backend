@@ -229,7 +229,7 @@ function spBuildTasks_(kind) {
   }
   pages.forEach(function (id) { tasks.push({ t: 'msgs', id: id }); }); // v0.5: tin nhắn
   if (kind === 'daily') { try { spMsgBackTasks_(SPB.FROM).forEach(function (t) { tasks.push(t); }); } catch (e) {} }   // v1.4: tải lại lịch sử tin nhắn tới khi đủ
-  if (spAiOn_()) { tasks.push({ t: 'msgAi' }); tasks.push({ t: 'postAi' }); }       // v1.4: Claude chỉ chạy khi bật công tắc (SP_AI_ON)
+  if (spAiOn_() || spBotOn_()) { tasks.push({ t: 'msgAi' }); tasks.push({ t: 'postAi' }); }       // v1.4: Claude chỉ chạy khi bật công tắc (SP_AI_ON)
   return tasks;
 }
 
@@ -344,8 +344,8 @@ function spTask_(task, deadline) {
   if (task.t === 'postAds') return spTaskPostAds_(task);
   if (task.t === 'msgs') return spTaskMsgs_(task, deadline);
   if (task.t === 'msgsBack') return spTaskMsgsBack_(task, deadline);
-  if (task.t === 'msgAi') return spAiOn_() ? spTaskMsgAi_(task, deadline) : {};     // v1.4: hàng chờ cũ còn việc AI ⇒ bỏ qua khi tắt
-  if (task.t === 'postAi') return spAiOn_() ? spTaskPostAi_(task, deadline) : {};
+  if (task.t === 'msgAi') return (spAiOn_() || spBotOn_()) ? spTaskMsgAi_(task, deadline) : {};     // v1.4: hàng chờ cũ còn việc AI ⇒ bỏ qua khi tắt
+  if (task.t === 'postAi') return (spAiOn_() || spBotOn_()) ? spTaskPostAi_(task, deadline) : {};
   if (task.t === 'firstDone') {                                // chỉ đánh dấu xong lần đầu khi đã có số liệu trang
     if (spSheet_('PAGE_DAILY').getLastRow() > 1) spProps_().setProperty('SP_FIRST_DONE', spNow_());
     return {};

@@ -1,0 +1,42 @@
+name: Social Pulse — Claude (gói đăng ký)
+# 16/12/2026 (người dùng: "không muốn mất phí, dùng Sonnet trên tài khoản gói đăng ký"): máy chủ Social (SP_Bot.gs) xếp việc cần Claude
+# (bản tin phân tích, Hỏi Claude, gắn nhãn bài, phân tích tin nhắn đã ẩn tên) vào hàng chờ AI_JOBS ⇒ workflow này chạy Claude Code (Sonnet)
+# bằng CLAUDE_CODE_OAUTH_TOKEN của gói đăng ký (không tính phí API; dùng chung lượt của gói) ⇒ trả kết quả về máy chủ.
+# Secret cần có: SP_BOT_KEY (app Social Pulse ▸ menu tài khoản ▸ Khoá bot Claude, chỉ Admin) · CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`).
+# ⚠ Kho công khai: bot.mjs không in nội dung việc / kết quả ra log, không lưu artifact.
+# Không có việc ⇒ dừng sau bước hỏi (không cài Claude Code, không tốn lượt dùng).
+on:
+  workflow_dispatch:
+    inputs:
+      max_min: { description: 'Phút chạy tối đa', default: '35' }
+  schedule:
+    - cron: '4,19,34,49 0-15 * * *'   # 07:04 → 22:49 giờ Việt Nam, mỗi 15 phút
+concurrency: { group: social-ai, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SP_BOT_KEY: ${{ secrets.SP_BOT_KEY }}
+      SP_MODEL: sonnet
+      SP_MAX_MIN: ${{ inputs.max_min || '35' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "backends.json\ntools/social/ai", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Có việc chờ không
+        id: peek
+        env: { SP_PEEK: '1' }
+        run: node tools/social/ai/bot.mjs
+      - name: Cài Claude Code
+        if: steps.peek.outputs.has_jobs == 'true'
+        run: npm install -g @anthropic-ai/claude-code@latest --silent --no-fund --no-audit
+      - name: Claude làm việc trong hàng chờ
+        if: steps.peek.outputs.has_jobs == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          DISABLE_AUTOUPDATER: '1'
+          DISABLE_TELEMETRY: '1'
+        run: node tools/social/ai/bot.mjs

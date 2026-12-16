@@ -1619,3 +1619,11 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   `wtpApplyLocked_` ghi bù ở lượt wtTick / wtmTick kế (trước đây 3/6 lượt báo "không gọi được"). `MMH_WatchInc.gs` ▸ `botSheetPkg` (khoá bot, chỉ đọc file tổng hh / nt): `op=sig` = dấu từng gói (sheet "Nguồn đã gộp") + số dòng có Khoá ·
   `op=rows {nos, cols}` = chỉ dòng của các gói đó. `tools/kqtt/fetch.mjs`: bản lưu mã hoá (AES-GCM, khoá suy từ WT_BOT_KEY; kho công khai) ở `work/kqcache` (actions/cache trong kqtt-push) ⇒ mỗi lượt chỉ đọc gói đổi / mới;
   đọc đủ khi chưa có bản lưu, sang ngày mới (giờ VN), lệch tổng số dòng, cột đổi, `KQ_FULL=1`.
+
+- **16/12/2026 — Social Pulse v1.6: Claude qua GÓI ĐĂNG KÝ (bot GitHub, không tính phí API) (`social/SP_Bot.gs`, `tools/social/ai/`, `.github/workflows/social-ai.yml`; người dùng: "không muốn mất phí, dùng Sonnet trên tài khoản gói đăng ký")**:
+  Script Property `SP_BOT_KEY` (≥ 24 ký tự, Admin tạo trong app ▸ menu tài khoản ▸ Khoá bot Claude = `spBotKey`) có ⇒ `spBotOn_()`; khi đó spDigest / spAsk / postAi / msgAi KHÔNG gọi api.anthropic.com mà xếp việc vào tab **AI_JOBS**
+  (loại digest · subj · ask · label · msg; đầu vào đã bỏ tên khách, SĐT, email; trùng khoá ⇒ không xếp lại) ⇒ trả `{code:'QUEUED', id}`. Bot: `spBotJobs {key, n | peek}` (ưu tiên ask) · `spBotDone {key, results:[{id, out | err | retry}]}` ⇒ ghi DIGESTS + đệm / AI_LABELS / MSGS.
+  Bản tin có rồi ⇒ trả ngay; cũ > 8 giờ hoặc Viết lại ⇒ trả bản cũ + xếp việc mới. Hỏi Claude: app hỏi `spAskGet {id}` mỗi 2 phút. Thử lại tối đa 3 lần, việc chạy > 40 phút coi như treo.
+  Workflow mỗi 15 phút 7h → 23h VN: hỏi số việc (không có ⇒ dừng, không cài gì) ⇒ `npm i -g @anthropic-ai/claude-code` ⇒ `bot.mjs` gọi `claude -p --model sonnet --json-schema … --tools ""` bằng secret `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`) + `SP_BOT_KEY`.
+  Chạm giới hạn lượt dùng gói ⇒ dừng, trả việc về hàng chờ. Lời dặn marketing: `tools/social/ai/chung.md` + `digest.md` (đào sâu tuyến nội dung: `tuyen_noi_dung` từ app) / `subj.md` / `ask.md`. Kho công khai ⇒ bot chỉ log mã việc, loại, độ dài, thời gian.
+  Quay về API trả phí: `SP_AI_MODE = api` + `SP_AI_ON = 1`. Báo cáo tuần / tháng vẫn không có phần chữ Claude ở chế độ bot. Hướng dẫn: `tools/social/ai/README.md`. Test S-34a…g.

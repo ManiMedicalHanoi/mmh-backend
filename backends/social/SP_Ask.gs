@@ -37,9 +37,15 @@ function spAsk_(me, p) {
   const key = 'spaq_' + spHash_(q.toLowerCase() + '|' + from + '|' + to + '|' + page + '|' + gen + '|' + spHash_(data));
   const c = CacheService.getScriptCache();
   try { const hit = c.get(key); if (hit) { const o = JSON.parse(hit); o.cached = true; return o; } } catch (e) {}
-  if (!spAiOn_()) return { ok: false, code: 'AI_OFF', error: 'Phân tích bằng Claude đang tắt. Bật ở nút AI trên thanh trên cùng.' };   // v1.4
+  if (!spAiOn_() && !spBotOn_()) return { ok: false, code: 'AI_OFF', error: 'Phân tích bằng Claude đang tắt.' };   // v1.4
   const dk = 'spaqn_' + (me.local || '') + '_' + spToday_(), used = Number(c.get(dk)) || 0;
   if (used >= SPAQ.MAX_DAY) return { ok: false, code: 'LIMIT', error: 'Bạn đã hỏi ' + SPAQ.MAX_DAY + ' câu hôm nay. Mai hỏi tiếp nhé.' };
+  if (spBotOn_()) {   // v1.6: bot gói đăng ký ⇒ hàng chờ, app hỏi lại bằng spAskGet
+    const r = spBotAsk_(me, { key: key, q: q, from: from, to: to, page: page, label: label,
+      content: 'Khoảng thời gian: ' + label + ' (' + from + ' đến ' + to + '). Trang: ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)) + '.\nCâu hỏi: ' + q + '\nDữ liệu (JSON):\n' + data });
+    if (r.code === 'QUEUED') try { c.put(dk, String(used + 1), 86400); } catch (e) {}
+    return r;
+  }
   const res = spClaudeCall_(SPAQ_SYS, spAskSchema_(), 'Khoảng thời gian: ' + label + ' (' + from + ' đến ' + to + '). Trang: ' + (page === 'all' ? 'cả 2 trang' : (SP.PAGES[page] || page)) + '.\n' +
     'Câu hỏi: ' + q + '\nDữ liệu (JSON):\n' + data, 3000, 'medium');
   if (res.error) return { ok: false, code: res.code || '', error: res.code === 'NOAI' ? 'Máy chủ chưa có khoá Claude.' : res.code === 'CAP' ? 'Đã dùng hết hạn mức phân tích tháng này.' : 'Chưa trả lời được, thử lại sau. (' + res.error + ')' };
