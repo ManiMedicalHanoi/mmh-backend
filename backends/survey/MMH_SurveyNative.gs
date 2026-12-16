@@ -39,9 +39,12 @@
  * Q = { id, t: "radio"|"checkbox"|"list"|"text"|"phone"|"paragraph"|"scale"|"grid"|"checkgrid"|"rating"|"date"|"number"|"header",
  *       q, help, options:[ "…" | {v, go:"<id phần>"|"next"|"submit"} ], other, required (mặc định true; paragraph / header false), max,
  *       low, high, lowLabel, highLabel, rows, cols, max (rating: số sao 3–10, mặc định 5), min / max (number) }
+ * Ảnh (v1.4): spec.cover {img, cap, tags[]} (trang giới thiệu) · Q.img + Q.imgCap · lựa chọn {v, img} (radio / checkbox) — chỉ link https (đặt ảnh ở MMH-Survey ▸ s/img/<khảo sát>/).
+ * Q.rowsFrom (grid / checkgrid) = id câu chọn nhiều ĐỨNG TRƯỚC: hàng = lựa chọn của câu đó, chỉ hỏi (và bắt buộc) hàng người trả lời đã chọn.
  */
 var NS = {
-  VER: '1.3',   // v1.3 (19/11/2026): trang khảo sát / gửi email / app kết quả chuyển sang kho MMH-Survey
+  VER: '1.4',   // v1.4 (16/12/2026): ảnh minh hoạ — spec.cover {img, cap, tags}, câu hỏi img / imgCap, lựa chọn {v, img}, câu lưới rowsFrom (chỉ hỏi hàng đã chọn ở câu chọn nhiều trước)
+  VER0: '1.3',   // v1.3 (19/11/2026): trang khảo sát / gửi email / app kết quả chuyển sang kho MMH-Survey
   PAGE: 'https://manimedicalhanoi.github.io/MMH-Survey/s/',
   TAB: 'Câu trả lời', SPEC_TAB: '_SPEC', PEOPLE_TAB: 'NGƯỜI THAM GIA KHẢO SÁT',
   PEOPLE_HEAD: ['Thời gian', 'Họ và tên', 'Số điện thoại', 'Nơi công tác', 'Khảo sát', 'Sự kiện', 'Nhóm', 'Đồng ý xử lý dữ liệu', 'Nhận thông tin từ MMH', 'Theo dõi page', 'Mã khảo sát', 'Mã lượt'],
@@ -65,7 +68,9 @@ function nsSecret_() {
   return s;
 }
 function nsSig_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(s, nsSecret_())).replace(/=+$/, '').slice(0, 24); }
-function nsOpt_(o) { return typeof o === 'object' && o ? { v: nsS_(o.v), go: nsS_(o.go) } : { v: nsS_(o), go: '' }; }
+function nsOpt_(o) { if (typeof o === 'object' && o) { var r = { v: nsS_(o.v), go: nsS_(o.go) }, im = nsImg_(o.img); if (im) r.img = im; return r; } return { v: nsS_(o), go: '' }; }
+/** ảnh minh hoạ (v1.4, 16/12/2026): chỉ https:// (ảnh đặt ở kho MMH-Survey ▸ s/img/<khảo sát>/) */
+function nsImg_(u) { u = nsS_(u); return /^https:\/\/[^\s"'<>]{6,400}$/.test(u) ? u : ''; }
 function nsLink_(code) { return NS.PAGE + '?s=' + code; }
 
 /* ---------- chuẩn hoá + kiểm tra bản mô tả ---------- */
@@ -101,6 +106,7 @@ function nsNorm_(spec, old) {
       var t = nsS_(q.t) || 'radio';
       if (NS.TYPES.indexOf(t) < 0) throw new Error('SPEC: loại câu "' + t + '" không có (' + nsS_(q.q).slice(0, 40) + ')');
       var o = { id: nsS_(q.id) || oldQ[nsS_(q.q)] || '', t: t, q: nsS_(q.q), help: nsS_(q.help) };
+      var qim = nsImg_(q.img); if (qim) { o.img = qim; o.imgCap = nsS_(q.imgCap); }
       if (!o.q) throw new Error('SPEC: có câu không có nội dung (phần ' + id + ')');
       if (t === 'header') o.id = o.id || 'h' + Utilities.getUuid().slice(0, 6);
       if (!o.id) { maxN++; o.id = 'q' + maxN; }
@@ -124,11 +130,23 @@ function nsNorm_(spec, old) {
       if (t === 'grid' || t === 'checkgrid') {
         o.rows = (q.rows || []).map(nsS_).filter(String); o.cols = (q.cols || []).map(nsS_).filter(String);
         if (!o.rows.length || o.cols.length < 2) throw new Error('SPEC: câu lưới "' + o.q.slice(0, 50) + '" thiếu hàng / cột');
+        if (q.rowsFrom) o.rowsFrom = nsS_(q.rowsFrom);
       }
       return o;
     }) };
   });
   if (!secs.length) throw new Error('SPEC: chưa có phần câu hỏi nào');
+  /* rowsFrom: câu chọn nhiều đứng trước, các hàng phải là lựa chọn của câu đó */
+  var qById = {};
+  secs.forEach(function (s) { s.questions.forEach(function (q) {
+    if (q.rowsFrom) {
+      var src = qById[q.rowsFrom];
+      if (!src || src.t !== 'checkbox') throw new Error('SPEC: rowsFrom của câu "' + q.q.slice(0, 50) + '" phải là id câu chọn nhiều đứng trước');
+      var ov = src.options.map(function (x) { return x.v; });
+      q.rows.forEach(function (r) { if (ov.indexOf(r) < 0) throw new Error('SPEC: hàng "' + r + '" không có trong lựa chọn câu ' + q.rowsFrom); });
+    }
+    qById[q.id] = q;
+  }); });
   /* câu sàng lọc (lựa chọn có go) phải là câu cuối của phần: câu sau nó chuyển sang phần "(tiếp)" — nếu không, chọn "Không làm ⇒ kết thúc" vẫn bị bắt trả lời các câu bên dưới */
   for (var si = 0; si < secs.length; si++) {
     var sq = secs[si].questions;
@@ -147,7 +165,7 @@ function nsNorm_(spec, old) {
     gos.forEach(function (g) { if (g && g !== 'next' && g !== 'submit' && !secIds[g]) throw new Error('SPEC: điều hướng tới phần "' + g + '" không có'); });
   });
   return {
-    v: 1, title: nsS_(spec.title), intro: nsS_(spec.intro), minutes: parseInt(spec.minutes, 10) || 0, confirmation: nsS_(spec.confirmation),
+    v: 1, title: nsS_(spec.title), intro: nsS_(spec.intro), cover: nsImg_((spec.cover || {}).img) ? { img: nsImg_(spec.cover.img), cap: nsS_(spec.cover.cap), tags: (spec.cover.tags || []).map(nsS_).filter(String).slice(0, 6) } : null, minutes: parseInt(spec.minutes, 10) || 0, confirmation: nsS_(spec.confirmation),
     grp: grp, prod: nsS_(spec.prod) || 'Chung', event: ev, page: page, followRequired: false, gift: spec.gift !== false, followText: nsS_(spec.followText),
     consent: { title: nsS_(c.title), text: nsS_(c.text), agree: { q: nsS_(c.agree.q), v: nsS_(c.agree.v) }, optional: (c.optional || []).map(function (x) { return { q: nsS_(x.q), v: nsS_(x.v) }; }) },
     objective: nsS_(spec.objective), owner: nsS_(spec.owner),
@@ -290,7 +308,7 @@ function nsMeta_(code) {
   var L = nsLoad_(code, false); if (!L) return { ok: false, code: 'NONE', error: 'Link khảo sát không đúng hoặc đã bị xoá.' };
   var sp = L.st.spec, fb = sp.page === 'none' ? null : NS.FB[sp.page];
   return { ok: true, v: NS.VER, token: nsToken_(code), survey: {
-    s: code, title: sp.title, intro: sp.intro, minutes: sp.minutes, confirmation: sp.confirmation, grp: sp.grp, open: sp.open !== false,
+    s: code, title: sp.title, intro: sp.intro, cover: sp.cover || null, minutes: sp.minutes, confirmation: sp.confirmation, grp: sp.grp, open: sp.open !== false,
     event: sp.event, page: fb ? { key: sp.page, name: fb.name, url: fb.url, line: fb.line } : null, followRequired: false, followAt: 'end', gift: sp.gift !== false, followText: sp.followText || '',
     consent: sp.consent, info: sp.info, sections: sp.sections, nq: nsQs_(L.st).length
   } };
@@ -318,7 +336,11 @@ function nsPath_(sp, A) {
   return path;
 }
 /** kiểm 1 câu ⇒ [giá trị đã chuẩn hoá (chuỗi / mảng theo hàng)] hoặc lỗi */
-function nsVal_(q, v) {
+function nsVal_(q, v, A) {
+  if ((q.t === 'grid' || q.t === 'checkgrid') && q.rowsFrom) {   /* không chọn thủ thuật nào trong câu nguồn ⇒ câu lưới bỏ qua */
+    var pk0 = [].concat((A || {})[q.rowsFrom] || []).map(nsS_);
+    if (!q.rows.some(function (r) { return pk0.indexOf(r) >= 0; })) return q.rows.map(function () { return ''; });
+  }
   var miss = v == null || v === '' || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
   if (miss) { if (q.required) throw { req: q }; return null; }
   var ov = (q.options || []).map(function (o) { return o.v; });
@@ -338,13 +360,16 @@ function nsVal_(q, v) {
     case 'scale':
       var n = parseInt(v, 10); if (!(n >= q.low && n <= q.high)) throw new Error('Điểm không hợp lệ ở câu: ' + q.q.slice(0, 60)); return n;
     case 'grid': case 'checkgrid':
+      var picked = q.rowsFrom ? [].concat((A || {})[q.rowsFrom] || []).map(nsS_) : null;
+      var on = function (r) { return !picked || picked.indexOf(r) >= 0; };
       var o = typeof v === 'object' && v ? v : {}, out = q.rows.map(function (r, i) {
         var x = o[i] != null ? o[i] : o[r];
         var arr = (Array.isArray(x) ? x : x == null || x === '' ? [] : [x]).map(nsS_).filter(function (c) { return q.cols.indexOf(c) >= 0; });
         if (q.t === 'grid') arr = arr.slice(0, 1);
+        if (q.rowsFrom && !on(r)) arr = [];
         return arr.join(', ');
       });
-      if (q.required && out.some(function (x) { return !x; })) throw { req: q };
+      if (q.required && out.some(function (x, i) { return !x && on(q.rows[i]); })) throw { req: q };
       return out;
     case 'rating':
       var rt = parseInt(v, 10); if (!(rt >= 1 && rt <= q.max)) throw new Error('Số sao không hợp lệ ở câu: ' + q.q.slice(0, 60)); return rt;
@@ -386,7 +411,7 @@ function nsSubmit_(b) {
     path.forEach(function (si) {
       sp.sections[si].questions.forEach(function (q) {
         if (q.t === 'header') return;
-        var v = nsVal_(q, A[q.id]), c = st.cols[q.id];
+        var v = nsVal_(q, A[q.id], A), c = st.cols[q.id];
         if (v == null) return; nAns++;
         if (Array.isArray(c)) c.forEach(function (cc, i) { put(cc, v[i] || ''); }); else put(c, q.t === 'phone' ? "'" + v : v);
       });
