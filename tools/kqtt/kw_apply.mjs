@@ -49,4 +49,8 @@ for (const [kw, by] of OFF) {
   console.log((RUN ? '- ngừng ' : '- (thử) ngừng ') + kw + ' (đã có «' + by + '» bao trùm)');
   if (RUN) { const r = await post({ op: 'onoff', kw, on: '0', note: 'Ngừng 13/12/2026: từ gốc «' + by + '» đã bao trùm (dữ liệu cũ giữ nguyên)' }); if (!r.ok) console.log('  lỗi', r.error); else nOff++; }
 }
+// 16/12/2026: ưu tiên tải trước (vòng / móc mở rộng đồng tử + từ gốc mắt / nhãn bao trùm) — máy chủ trả lên đầu danh sách tiện ích
+const PRI = 'Malyugin;đồng tử;mống;Iris;Pupil;Retractor;Expander;IFIS;Hook;mắt;nhãn';
+console.log((RUN ? 'Ưu tiên: ' : 'Ưu tiên (thử): ') + PRI);
+if (RUN) { const r = await post({ op: 'pri', kws: PRI }); console.log(r.ok ? '  máy chủ: ' + (r.pri || []).join(' · ') : '  lỗi ' + (r.error || r.code)); }
 console.log(RUN ? 'Xong: thêm ' + nAdd + ' · ngừng ' + nOff : 'Chạy thử xong (KQTT_MODE=run để áp dụng)');
