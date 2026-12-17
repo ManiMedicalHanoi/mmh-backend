@@ -18,9 +18,11 @@
      Ô Total point by month có công thức ⇒ để nguyên; là số gõ tay ⇒ cộng trừ đúng phần chênh lệch.
      PIC + tháng chưa có dòng mà PIC có trong sheet Master ⇒ tự thêm 1 dòng cuối khối tháng đó (chép định dạng + công thức); không có trong Master (vd. Giám đốc) ⇒ báo noRow.
    Chạy: kscTick ▸ kdkTick_ (≤ 1 lần / 60 phút, 07:30–22:00 giờ VN). Sửa file KBI ⇒ nguồn KBI của KPI Sync tự đọc lại (L3-xx).
+   v1.2 (17/12/2026, người dùng yêu cầu): việc CRM có HẠN trước KDK.CRM_FROM (việc cũ sales chưa đóng từ trước khi có luật)
+     KHÔNG trừ điểm (skip.crmOld); dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại.
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
-  VER: '1.1',
+  VER: '1.2',
   FROM: '2026-12-04',
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
@@ -59,7 +61,7 @@ function kdkTab_(ss, name) {
 
 /* ① đọc sổ miss + yêu cầu gia hạn của 3 phòng ban ⇒ danh sách dòng việc bị trừ điểm */
 function kdkCollect_() {
-  var from0 = kdkFrom_(), all = [], err = [], skip = { early: 0, req: 0, pend: 0, excl: 0, test: 0 };
+  var from0 = kdkFrom_(), all = [], err = [], skip = { early: 0, req: 0, pend: 0, excl: 0, test: 0, crmOld: 0 };
   KDK.SRC.forEach(function (s) {
     var from = s.crm ? kdkCrmFrom_() : from0, fromYm = +from.slice(0, 7).replace('-', '');
     if (s.crm && kdkIso_(Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd')) < from && !KDK._from) { skip.crmWait = from; return; }
@@ -83,6 +85,7 @@ function kdkCollect_() {
       if (!pic || !due) return;
       if (/^test/i.test(pic)) { skip.test++; return; }
       if (!last || last < from) { skip.early++; return; }
+      if (s.crm && due < from) { skip.crmOld++; return; }                /* v1.2: việc CRM có hạn trước ngày áp dụng luật */
       if (exI >= 0 && kdkS_(r._r[exI])) { skip.excl++; return; }
       var rq = req[no + '|' + due];
       if (rq === 'ok') { skip.req++; return; }

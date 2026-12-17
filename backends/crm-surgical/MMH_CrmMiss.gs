@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   MMH_CrmMiss.gs — v1.0 (11/12/2026, người dùng yêu cầu) · GIỐNG HỆT NHAU ở crm-dental · crm-surgical · crm-eyeless
+   MMH_CrmMiss.gs — v1.1 (17/12/2026; v1.0 11/12/2026, người dùng yêu cầu) · GIỐNG HỆT NHAU ở crm-dental · crm-surgical · crm-eyeless
    VIỆC CRM CHƯA CẬP NHẬT (QUÁ HẠN) ⇒ email 7:00 + trừ điểm KBI, cùng luật Report Hub (MMH_TaskFlow.gs ▸ tkfData_):
      · action tkfData (khoá = 8 ký tự cuối ID file CRM) — cùng dạng dữ liệu với 3 backend Report Hub ⇒ Training Hub RH_TaskKick.gs
        đọc chung (email cảnh báo 7:00 cho từng PIC, email tổng hợp Giám đốc, tổng hợp tuần HOD).
@@ -7,12 +7,15 @@
        còn mở = trạng thái không phải Completed / Cancel / Stop, bỏ account TBD; ② sub-task Công việc khác (sheet ALL TASK):
        hạn = Revised (trống ⇒ Planned Deadline). Key task cố định của ALL TASK (4 key / tháng) không tính.
        Chỉ xét hạn từ đầu năm tài chính hiện tại (CM.FY0) — dòng cũ hơn không vào email / sổ miss.
+       v1.1 (17/12/2026, người dùng yêu cầu): việc CHƯA XONG có hạn trước CM.DUE_FROM (15/12/2026 = ngày luật bắt đầu áp dụng)
+       KHÔNG tính (không vào email 7:00, sổ miss, KBI). Script Property CM_DUE_FROM để đổi. App CRM V402 cùng mốc.
      · log=1 (lượt 7:00 của Training Hub) ⇒ sổ ẨN _DEADLINE_MISS của chính file CRM (cùng cột với Report Hub) ⇒ kpi KpiDeadlineKbi.gs
        trừ 1 điểm KBI / dòng việc / tháng (từ ngày KDK.CRM_FROM).
    Không ghi gì ngoài sổ _DEADLINE_MISS. Chế độ TEST / hộp cát không đụng tới (đọc file thật, bỏ dòng PIC "TEST").
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var CM = {
-  VER: '1.0',
+  VER: '1.1',
+  DUE_FROM: '2026-12-15',
   MISS_SHEET: '_DEADLINE_MISS',
   MISS_HDR: ['Key','First seen','No','Task','Key task','PIC','Due','Last seen','Days late','Done at'],
   DONE_RE: /complet|cancel|stop|h[uủ]y|d[uừ]ng/i,
@@ -26,6 +29,7 @@ function cmIso_(v){
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s); if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
   return '';
 }
+function cmDueFrom_(){ try { var v = cmIso_(PropertiesService.getScriptProperties().getProperty('CM_DUE_FROM')); if (v) return v; } catch (e) {} return CM.DUE_FROM; }
 function cmFy0_(today){ var y = +today.slice(0, 4), m = +today.slice(5, 7); return (m >= 9 ? y : y - 1) + '-09-01'; }
 function cmKey_(){ try { return String(ssReal_().getId()).slice(-8); } catch (e) { return ''; } }
 function cmLabel_(){ var t = ''; try { t = String(TEAM() || ''); } catch (e) {} return 'CRM ' + (t ? t.charAt(0).toUpperCase() + t.slice(1) : ''); }
@@ -33,7 +37,7 @@ function cmSrc_(){ var t = ''; try { t = String(TEAM() || ''); } catch (e) {} re
 
 /* danh sách việc CRM (mở + xong trong 21 ngày) theo dạng tkfData của Report Hub */
 function cmItems_(today){
-  var fy0 = cmFy0_(today), cut = Utilities.formatDate(new Date(Date.now() - CM.RECENT * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), items = [];
+  var fy0 = cmFy0_(today), due0 = cmDueFrom_(), cut = Utilities.formatDate(new Date(Date.now() - CM.RECENT * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), items = [];
   /* ① tab 6 — lượt đi địa bàn / gọi điện / tin nhắn… */
   readTab('weekly').forEach(function(r){
     var pic = cmS_(r.pic), acc = cmS_(r.account);
@@ -42,6 +46,7 @@ function cmItems_(today){
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < fy0) return;
     var st = cmS_(r.status) || 'Not Started', open = !CM.DONE_RE.test(st);
     if (!open && d < cut) return;
+    if (open && d < due0) return;                                      /* v1.1: việc cũ trước ngày áp dụng luật */
     var ta = cmS_(r.typeAction) || cmS_(r.typeTask) || 'Task', a = parseCheckName(acc);
     items.push({ no:'W' + (cmS_(r.no) || r._row || ''), n:ta + ' · ' + (a.name || acc), k:'Việc khách hàng (CRM)', kp:'', pic:pic, st:st,
                  pct:open ? 0 : 100, s:s, d:d, pl:d, key:false, t:'crm', w:1, acc:a.name || acc, row:r._row || 0 });
@@ -56,6 +61,7 @@ function cmItems_(today){
           var d = cmS_(x.revised || x.planned).slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < fy0) return;
           var st = cmS_(x.status) || 'To Do', open = !/complet|cancel/i.test(st);
           if (!open && !(d >= cut || cmS_(x.actual) >= cut)) return;
+          if (open && d < due0) return;
           items.push({ no:'A' + x.no, n:cmS_(x.subTask || x.name), k:cmS_(k.keyTask), kp:cmS_(k.pic), pic:pic, st:st, pct:+x.progress || 0,
                        s:cmS_(x.start).slice(0, 10), d:d, pl:cmS_(x.planned).slice(0, 10), key:false, t:'crm-other' });
         });
@@ -103,7 +109,7 @@ function cmData_(p){
   if (cmS_(p.key) !== cmKey_()) return { ok:false, code:'KEY', error:'Sai khoá.' };
   var today = cmToday_(), items = cmItems_(today);
   var od = items.filter(function(x){ return !CM.DONE_RE.test(x.st) && x.d && x.d < today; });
-  var out = { ok:true, src:cmSrc_(), label:cmLabel_(), crm:1, ver:CM.VER, today:today, items:items, people:{}, pendDl:[] };
+  var out = { ok:true, src:cmSrc_(), label:cmLabel_(), crm:1, ver:CM.VER, dueFrom:cmDueFrom_(), today:today, items:items, people:{}, pendDl:[] };
   if (cmS_(p.log) === '1') { try { out.logged = cmMissLog_(od, today); } catch (e) { out.logErr = String(e.message || e); } }
   if (typeof USER_MAP === 'object') for (var e in USER_MAP) { var u = USER_MAP[e]; out.people[u.pic] = { email:e, level:u.level || '', dept:u.dept || '', team:u.team || '', title:u.title || '' }; }
   try { out.miss = cmMissSum_(); } catch (e2) {}
