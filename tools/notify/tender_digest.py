@@ -38,18 +38,22 @@ DAYS = (os.environ.get('TD_DAYS') or '').strip()
 OTHER_KINDS = {'Theo dõi thầu'}   # v2: thông báo của app khác đã nằm trong 4 phần (tin thầu theo địa bàn, Thông tin thầu MANI)
 
 
-def ti_post(body, tries=3):
-    """tender-info (khoá bot) — botPicDay"""
+def ti_post(body, tries=2):
+    """tender-info (khoá bot) — botPicDay
+    18/12/2026: 3 lần × 340 s + chờ = 18,5 phút ⇒ cùng botNpp / botSum vượt giới hạn 20 phút của job (15/12 cả 3 lượt bị huỷ, không ai nhận email sáng).
+    Nay 2 lần, chờ tới 370 s (quá giới hạn 6 phút của Apps Script ⇒ thấy được lỗi thật thay vì tự cắt), job 35 phút."""
     data = json.dumps(dict({'key': BOT}, **body)).encode()
     err = None
     for i in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(TI_URL, data=data, headers={'Content-Type': 'application/json'})
-            j = json.loads(urllib.request.urlopen(req, timeout=340).read().decode('utf-8', 'replace'))
+            j = json.loads(urllib.request.urlopen(req, timeout=370).read().decode('utf-8', 'replace'))
             if not j.get('ok'): raise RuntimeError(j.get('error') or j.get('code') or 'lỗi máy chủ')
             return j
         except Exception as e:
-            err = e; time.sleep(15 * (i + 1))
+            err = e; print('::warning::%s lỗi lần %d (%.0f s): %s' % (body.get('action'), i + 1, time.time() - t0, str(e)[:160]))
+            time.sleep(15 * (i + 1))
     raise err
 
 SEC = [  # thứ tự mục trong email

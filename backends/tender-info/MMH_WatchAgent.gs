@@ -74,8 +74,13 @@ function wtaList_(p) {
     const kh = c.h.type === 'khmt' && wtS_(c.h.date || c.h.found).slice(0, 10) >= wtaDaysAgo_(45), mo = c.fs.some(function (a) { return a.tab === 'mo'; }),
       recent = c.h.type === 'tbmt' && !!c.cl && c.cl >= wtaDaysAgo_(60);
     c.t = open && hs ? 0 : kh ? 1 : mo ? 2 : recent && hs ? (terr ? 3 : 4) : terr ? 5 : 6; c.open = open; c.d = wtS_(c.h.date || c.h.done || '');
+    // 18/12/2026 (rà soát luồng thầu): agPri do botNpp op=queue đặt (gói NPP, cả gói cũ từ đầu FY của PDF đánh giá) KHÔNG bao giờ được gỡ ⇒ máy Agent tải
+    // QĐ / Mục 3 / biểu mẫu hợp đồng của gói tháng 3–5 trước HSMT gói ĐANG mời thầu (45% gói mời thầu chưa có HSMT). Nay agPri chỉ có hiệu lực với gói
+    // còn mời thầu / đóng thầu ≤ 60 ngày / tìm thấy ≤ 60 ngày; gói cũ hơn xếp theo thứ tự thường (vẫn được tải, sau).
+    const fresh = open || recent || kh || wtS_(c.h.date || c.h.found).slice(0, 10) >= wtaDaysAgo_(60);
+    c.ap = c.I.agPri == null || c.I.agPri === '' || !fresh ? 99 : +c.I.agPri;
   });
-  cand.sort(function (a, b) { const x = a.I.agPri == null ? 99 : +a.I.agPri, y = b.I.agPri == null ? 99 : +b.I.agPri;
+  cand.sort(function (a, b) { const x = a.ap, y = b.ap;
     return x - y || a.t - b.t || (a.open && b.open ? a.cl.localeCompare(b.cl) : b.d.localeCompare(a.d)) || a.i - b.i; });
   if (cand.length > WTA.MAX_ITEMS * 3) cand.length = WTA.MAX_ITEMS * 3;
   const lk = function (h, a) { return 'wtaL:' + wtqHash_(h.key + '|' + a.name); };
