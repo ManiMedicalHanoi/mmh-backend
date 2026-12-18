@@ -6,6 +6,7 @@ import fs from 'node:fs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const BB = B.backends || B;
 const KEY = process.env.WT_BOT_KEY || '';
+const CFGV = JSON.parse(fs.readFileSync('tools/visit/config.json', 'utf8'));
 const U = k => BB[k].url || ('https://script.google.com/macros/s/' + BB[k].deploymentId + '/exec');
 const SK = k => String(BB[k].sheetId || '').slice(-8);
 const RUN = fs.existsSync('research/visit/run.txt') ? fs.readFileSync('research/visit/run.txt', 'utf8') : '';
@@ -47,6 +48,8 @@ for (const [t, k] of [['dent', 'crm-dental'], ['surg', 'crm-surgical']]) {
   save(t + '_order', await get(k, { action: 'list', tab: 'order', pic: '' }));
   save(t + '_cbc', await get(k, { action: 'list', tab: 'cbc', pic: '' }));
   save(t + '_vb', await get(k, { action: 'vbData', key: SK(k) }));
+  /* 18/12/2026: lịch công tác (file Business Trip) — kế hoạch tuần tới của bản tổng hợp họp nhóm sáng thứ Sáu */
+  save(t + '_trips', await get(k, { action: 'tfTrips', pics: JSON.stringify(CFGV.teams[t].pics) }));
 }
 // Tender Map: cập nhật của Sales (Theo dõi thầu, Surgical)
 const fu = [];
