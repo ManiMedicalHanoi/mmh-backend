@@ -36,7 +36,8 @@ def result_parts(txt):
     if not any(out[k] for k in ('act', 'sit', 'fb', 'next')): out['free'] = re.sub(r'\s+', ' ', t).strip()[:500]
     return out
 
-def build(w, team, pics, d0, d1):
+def build(w, team, pics, d0, d1, p0=None, p1=None):
+    """p0 / p1 (kỳ họp sáng thứ Sáu): khoảng ngày KẾ HOẠCH tuần tới ⇒ thêm P['plan'] (lượt đã lên lịch, buổi giới thiệu, công tác)."""
     vis = load(w, team + '_visit').get('rows', [])
     cust = {c['code']: c for c in load(w, team + '_cust').get('rows', [])}
     byname = {}
@@ -187,6 +188,26 @@ def build(w, team, pics, d0, d1):
         okFy = [x for x in na if x.get('status') == 'Approved' and fy0 <= nday(x) <= d1]
         P['newAccountFy'] = {'n': len(okFy), 'usd': sum(round(float(x.get('amount') or 0) / RATE) for x in okFy
                                                          if str(x.get('amount') or '').replace('.', '', 1).isdigit())}
+        if p0 and p1:
+            prow = [r for r in allp if p0 <= (r.get('start') or '') <= p1 and r.get('status') not in ('Completed', 'Cancel', 'Cancelled', 'Stop')]
+            PL = []
+            for r in sorted(prow, key=lambda r: r['start']):
+                it = {'d': r['start'], 'acc': r['accName'], 'type': r.get('accType') or r.get('type'), 'prov': r.get('accProv') or r.get('province'),
+                      'act': r['typeAction'], 'st': r['status'], 'prod': r.get('product'), 'proc': r.get('process'), 'plan': str(r.get('plan') or '')[:240]}
+                if team == 'surg':
+                    m = mk_of(r['accName'], (cust.get(r['account'].split('/')[0]) or {}).get('code', ''))
+                    if m: it['mk'] = m[:4]
+                PL.append(it)
+            pres2 = [x for x in load(w, team + '_present').get('rows', []) if x.get('pic') == pic and p0 <= str(x.get('day') or '')[:10] <= p1]
+            trips = [x for x in (load(w, team + '_trips').get('trips') or []) if x.get('pic') == pic and str(x.get('start') or '') <= p1 and str(x.get('planned') or x.get('start') or '') >= p0]
+            P['plan'] = {'from': p0, 'to': p1, 'n': len(PL), 'visits': sum(1 for x in PL if x['act'] in VISIT),
+                         'byProv': C.Counter(x['prov'] for x in PL).most_common(), 'byProduct': C.Counter(x['prod'] or '(trống)' for x in PL).most_common(),
+                         'list': PL[:40],
+                         'present': [{'d': x.get('day'), 'acc': str(x.get('account', '')).split('/')[0], 'target': x.get('target')} for x in pres2],
+                         'trips': [{'from': x.get('start'), 'to': x.get('planned'), 'what': x.get('subTask'), 'approval': x.get('approval')} for x in trips]}
+            # bệnh viện ưu tiên đã có trong kế hoạch tuần tới
+            pn = {nk(x['acc']) for x in PL}
+            P['plan']['priorityPlanned'] = [x['bv'] for x in miss if nk(x['bv']) in pn][:10]
         out['people'][pic] = P
     return out
 

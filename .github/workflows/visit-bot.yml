@@ -1,15 +1,17 @@
 name: Đi địa bàn — bot tổng hợp tuần / tháng
 # 11/12/2026: bản tổng hợp đi địa bàn của Sales Nha khoa + Ngoại khoa & Nhãn khoa (tools/visit/bot.py).
 # 16:00 thứ Bảy (giờ VN) — kỳ tuần; thứ Bảy đầu tháng thêm tháng trước, thứ Bảy đầu tháng 12 / 3 / 6 / 9 thêm quý FY trước.
+# 18/12/2026: 07:17 thứ Sáu — bản CHUẨN BỊ HỌP NHÓM (kết quả thứ Bảy trước → thứ Sáu + kế hoạch tuần tới, Loại kỳ "họp") ⇒ app CRM ▸ Họp nhóm.
 # Training Hub vbkTick_ (RH_VisitKick.gs) đánh thức khi lịch GitHub trễ; bot tự bỏ qua kỳ đã gửi.
 # Chạy tay: mode = auto (theo tools/visit/config.json "live") · preview (chỉ gửi Giang) · live (gửi thật) · dry (không gửi, HTML ở artifact).
 on:
   schedule:
     - cron: '3 9 * * 6'
+    - cron: '17 0 * * 5'
   workflow_dispatch:
     inputs:
       mode: { description: 'auto · preview · live · dry', default: 'auto' }
-      kinds: { description: 'week,month,quarter (trống = theo lịch)', default: '' }
+      kinds: { description: 'week,month,quarter · meet = bản họp nhóm (trống = theo lịch)', default: '' }
       from: { description: 'Từ ngày yyyy-mm-dd (kỳ tự chọn, cần cả Đến)', default: '' }
       to: { description: 'Đến ngày yyyy-mm-dd', default: '' }
       teams: { description: 'surg,dent (trống = cả 2)', default: '' }

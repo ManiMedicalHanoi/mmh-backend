@@ -41,6 +41,7 @@ DỮ KIỆN (JSON, mọi số đã tính sẵn):
 - present: buổi giới thiệu sản phẩm. orders: đơn hàng hỗ trợ NPP (VND). tenderMap: cập nhật trên Tender Map (Surgical).
 - rev (USD, Surgical): won = chắc chắn, bid = đang dự thầu, exp = kỳ vọng Sales nhập, no = HĐ hết hạn trong FY chưa cập nhật. followUp: doanh số ước tính FY theo bệnh viện. opp (Dental): cơ hội thầu / mua sắm.
 - newAccount: case Mở mới / SKU mới trong kỳ (usd = giá trị đơn đầu); newAccountFy: lũy kế case đã duyệt từ đầu FY.
+- plan (chỉ kỳ "họp"): KẾ HOẠCH TUẦN TỚI đã nhập trên CRM — n (số việc), visits (lượt gặp trực tiếp), list (ngày, khách, tỉnh, việc, sản phẩm, mục đích "plan", mk thông tin thầu), present (buổi giới thiệu sản phẩm đã lên lịch), trips (công tác), priorityPlanned (bệnh viện ưu tiên thầu có trong kế hoạch).
 
 QUY TẮC VIẾT:
 1. Tiếng Việt, trang trọng, câu ngắn, đi thẳng vào ý. Không xưng "em", "anh/chị". Gọi nhân viên bằng tên như trong CRM (vd. "Khang", "Viet Ha"). Không đoán giới tính.
@@ -59,6 +60,11 @@ QUY TẮC VIẾT:
    - "Việc quản lý nên làm" (LUÔN là mục CUỐI, đúng tên này): 2–5 việc cụ thể cho tuần / tháng tới. Mục này chỉ quản lý đọc.
 9. Kỳ tuần: ngắn (lead + 3–4 mục, mỗi mục ≤ 4 dòng). Kỳ tháng / quý: đầy đủ hơn, so sánh xu hướng giữa các tháng nếu có.
 10. Không có lượt nào trong kỳ: lead nói rõ, 1 mục "Việc quản lý nên làm".
+11. Kỳ "họp" = bản chuẩn bị cho buổi HỌP NHÓM sáng thứ Sáu (kết quả từ thứ Bảy tuần trước đến hôm nay + kế hoạch tuần tới). Viết ngắn như kỳ tuần, thêm:
+   - 1 ô stats "Kế hoạch tuần tới" (value = plan.visits lượt gặp, note = số tỉnh / công tác).
+   - Mục "Kế hoạch tuần tới" ĐẶT NGAY TRƯỚC "Việc quản lý nên làm": bảng Ngày · Khách hàng · Tỉnh · Việc · Mục đích (≤ 8 dòng, gộp ngày nhiều lượt cùng tỉnh nếu cần), rồi 1–3 gạch đầu dòng nhận xét: kế hoạch có đi bệnh viện ưu tiên thầu không (priorityPlanned, so với priorityNotMet), có nối tiếp các việc dở của tuần này không (notDone, phản hồi cần xử lý), mục đích từng lượt đã rõ chưa. Buổi giới thiệu sản phẩm / công tác đã lên lịch thì nêu.
+   - plan.n = 0 ⇒ mục này ghi rõ "[[bad|CRM chưa có kế hoạch tuần tới]]" và đưa việc nhập kế hoạch vào "Việc quản lý nên làm".
+   - "Việc quản lý nên làm" viết thành các điểm cần CHỐT TRONG BUỔI HỌP (câu hỏi cho Sales, quyết định cần đưa ra).
 
 BLOCK (mọi trường bắt buộc; trường không dùng để rỗng):
 - {"type":"p","text":"đoạn văn"} · {"type":"ul","items":["dòng 1","dòng 2"]} · {"type":"sub","text":"Tích cực","tone":"ok"}

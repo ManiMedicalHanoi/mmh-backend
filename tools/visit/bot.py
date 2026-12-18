@@ -24,6 +24,7 @@ MODE = (os.environ.get('VB_MODE') or 'auto').strip()
 FORCE = os.environ.get('VB_FORCE') in ('1', 'true')
 OUT = os.path.join(ROOT, 'out'); os.makedirs(OUT, exist_ok=True)
 APP = 'https://manimedicalhanoi.github.io/MMH-CRM/#vb'
+APPM = 'https://manimedicalhanoi.github.io/MMH-CRM/#hop'
 LOG = []
 
 
@@ -41,7 +42,7 @@ def dmy(d): return d.strftime('%d/%m')
 def fy_of(d): return d.year - 1958 if d.month >= 9 else d.year - 1959
 
 
-KIND_VI = {'week': 'tuần', 'month': 'tháng', 'quarter': 'quý'}
+KIND_VI = {'week': 'tuần', 'month': 'tháng', 'quarter': 'quý', 'meet': 'họp'}
 
 
 def periods(t, kinds=None, d0=None, d1=None):
@@ -50,8 +51,11 @@ def periods(t, kinds=None, d0=None, d1=None):
     if d0 and d1:
         a, b = DT.date.fromisoformat(d0), DT.date.fromisoformat(d1)
         k = KIND_VI.get((kinds or ['week'])[0], 'tuần')
+        if k == 'họp': return [meet_period(a, b)]
         lab = {'tuần': f'tuần {dmy(a)} – {dmy(b)}/{b.year}', 'tháng': f'tháng {b.month:02d}/{b.year}'}.get(k, f'{dmy(a)}/{a.year} – {dmy(b)}/{b.year}')
         return [{'kind': k, 'from': a, 'to': b, 'label': lab}]
+    if not kinds and t.weekday() == 4: return [meet_period(t - DT.timedelta(days=6), t)]   # sáng thứ Sáu ⇒ bản chuẩn bị họp nhóm
+    if kinds == ['meet']: return [meet_period(t - DT.timedelta(days=6), t)]
     auto = not kinds; kinds = kinds or ['week', 'month', 'quarter']; first = t.day <= 7; out = []
     if 'week' in kinds:
         if t.weekday() >= 5: a, b = t - DT.timedelta(days=t.weekday()), t           # thứ Bảy / CN ⇒ tuần này tới hôm nay
@@ -68,6 +72,14 @@ def periods(t, kinds=None, d0=None, d1=None):
         qn = {9: 1, 12: 2, 3: 3, 6: 4}[a.month]
         out.append({'kind': 'quý', 'from': a, 'to': b, 'label': f'quý {qn} FY{fy_of(a)} ({a.month:02d} – {b.month:02d}/{b.year})'})
     return out
+
+
+def meet_period(a, b):
+    """18/12/2026 (người dùng): bản tổng hợp cho HỌP NHÓM sáng thứ Sáu — kết quả thứ Bảy tuần trước → hôm nay + kế hoạch 8 ngày tới (thứ Bảy → thứ Bảy).
+    Lưu nhật ký Loại kỳ "họp" ⇒ app CRM ▸ Họp nhóm ▸ Tình hình & kế hoạch đi địa bàn hiện bản này."""
+    p0, p1 = b + DT.timedelta(days=1), b + DT.timedelta(days=8)
+    return {'kind': 'họp', 'from': a, 'to': b, 'p0': p0, 'p1': p1,
+            'label': f'kỳ họp {dmy(a)} – {dmy(b)}/{b.year}', 'plabel': f'{dmy(p0)} – {dmy(p1)}/{p1.year}'}
 
 
 def url(k): return BB[k].get('url') or f"https://script.google.com/macros/s/{BB[k]['deploymentId']}/exec"
@@ -130,7 +142,7 @@ def main():
     teams = [x for x in (os.environ.get('VB_TEAMS') or '').split(',') if x] or list(CFG['teams'])
     # 1. xuất dữ liệu (chỉ đọc) — từ đầu FY của kỳ sớm nhất (khách lần đầu gặp)
     a0 = min(p['from'] for p in P); fy0 = DT.date(a0.year if a0.month >= 9 else a0.year - 1, 9, 1)
-    env = dict(os.environ, VB_FROM=str(fy0), VB_TO=str(max(p['to'] for p in P)))
+    env = dict(os.environ, VB_FROM=str(fy0), VB_TO=str(max(p.get('p1') or p['to'] for p in P)))
     if not os.environ.get('VB_SKIP_EXPORT'):
         subprocess.run(['node', os.path.join(HERE, 'export.mjs')], cwd=ROOT, env=env, check=True)
     W = os.path.join(ROOT, 'work')
@@ -150,15 +162,16 @@ def main():
             pk = lambda pic: '|'.join([p['kind'], d0, d1, T['team'], pic])
             if live and all(done.get(pk(pic), '').startswith('Đã gửi') for pic in T['pics']):
                 log(f"Bỏ qua {T['name']} {p['label']}: đã gửi"); continue
-            fx = F.build(W, tk, T['pics'], d0, d1)
+            mt = p['kind'] == 'họp'
+            fx = F.build(W, tk, T['pics'], d0, d1, str(p['p0']) if mt else None, str(p['p1']) if mt else None)
             txt = json.dumps(fx, ensure_ascii=False, default=F.json_default)
             fx = json.loads(txt)
             blocks, rows, over = [], [], []
             for i, pic in enumerate(T['pics'], 2):
                 Pf = fx['people'].get(pic) or {}
-                meta = {'kind': p['kind'], 'label': p['label'], 'teamName': T['name'], 'pic': pic, 'from': d0, 'to': d1}
+                meta = {'kind': p['kind'], 'label': p['label'] + (f" · kế hoạch tuần tới {p['plabel']}" if mt else ''), 'teamName': T['name'], 'pic': pic, 'from': d0, 'to': d1}
                 a, usd, err = None, 0, ''
-                if Pf.get('tasks', 0) and client:
+                if (Pf.get('tasks', 0) or (Pf.get('plan') or {}).get('n')) and client:
                     raw, usd, err = A.write(meta, Pf, client)
                     if raw: a = A.to_render(raw)
                 usd_all += usd
@@ -172,14 +185,17 @@ def main():
                              str(len(Pf.get('newAccount') or [])), md(a.get('headline') or '')])
                 blocks += pic_block(i, pic, a)
                 rows.append({'pic': pic, 'a': a, 'usd': usd, 'naFy': nf.get('usd', 0)})
-            subj = f"[MMH CRM] Tổng hợp đi địa bàn {p['label']} · {T['name']}"
-            to_n, cc_n = T['to'], T['cc']
+            subj = (f"[MMH CRM] Chuẩn bị họp nhóm {dmy(p['to'])}/{p['to'].year} · Đi địa bàn & kế hoạch tuần tới · {T['name']}" if mt
+                    else f"[MMH CRM] Tổng hợp đi địa bàn {p['label']} · {T['name']}")
+            to_n, cc_n = T['to'], ([] if mt else T['cc'])                 # bản họp: chỉ gửi Team leader (đã có trong biên bản họp)
             body = [K.p(md('Dear ' + to_n + ',')),
-                    K.p(md(f"Hệ thống CRM gửi bản tổng hợp hoạt động đi địa bàn **{p['label']}** của nhóm **{T['name']}** "
+                    K.p(md(f"Hệ thống CRM gửi bản chuẩn bị họp nhóm **{T['name']}** ({', '.join(T['pics'])}): kết quả đi địa bàn **{dmy(p['from'])} – {dmy(p['to'])}/{p['to'].year}** "
+                           f"và **kế hoạch tuần tới {p['plabel']}** đã nhập trên CRM. Bản này đã có sẵn trong MMH CRM ▸ Họp nhóm ▸ Tình hình & kế hoạch đi địa bàn.") if mt else
+                           md(f"Hệ thống CRM gửi bản tổng hợp hoạt động đi địa bàn **{p['label']}** của nhóm **{T['name']}** "
                            f"({', '.join(T['pics'])}). Mỗi PIC có nhận định riêng ở các mục dưới; bản đầy đủ xem lại trên MMH CRM ▸ KPI & Mục tiêu ▸ Tổng hợp đi địa bàn.")),
                     K.h(1, 'Tổng quan theo PIC'),
                     K.table(['PIC', 'Lượt gặp', 'Khách', 'Ngày', 'Mở mới', 'Điểm chính'], over, widths=[90, 70, 60, 50, 60, 370])] + blocks + [
-                    K.p('Xem trên app: ' + K.link(APP, 'MMH CRM ▸ Tổng hợp đi địa bàn')),
+                    K.p('Xem trên app: ' + (K.link(APPM, 'MMH CRM ▸ Họp nhóm') if mt else K.link(APP, 'MMH CRM ▸ Tổng hợp đi địa bàn'))),
                     K._row(md('Trân trọng,\nHệ thống CRM MMH (bản tổng hợp tự động · doanh số MMH = SL × giá MANI → NPP, tỷ giá 26.000)'), '14px 0 8px 0')]
             html = K.page(K.doc(body), subj).replace('Calibri', 'Aptos')
             fn = os.path.join(OUT, f"{tk}_{p['kind']}_{d0}.html"); open(fn, 'w').write(html)
@@ -193,7 +209,7 @@ def main():
                     to = [people.get(CFG['previewTo'])]; cc = []; s2 = '[Xem trước] ' + subj
                 to = [x for x in to if x]; cc = [x for x in cc if x and x not in to]
                 if not to: log('::error::Không có email người nhận', to_n); continue
-                NM.send(to, cc, s2, html, name='MMH CRM · Tổng hợp đi địa bàn')
+                NM.send(to, cc, s2, html, name='MMH CRM · ' + ('Chuẩn bị họp nhóm' if mt else 'Tổng hợp đi địa bàn'))
                 now = (DT.datetime.now(DT.timezone.utc).replace(tzinfo=None) + DT.timedelta(hours=7)).strftime('%d/%m/%Y %H:%M')
                 status = ('Đã gửi email ' if live else 'Xem trước (chỉ gửi ' + CFG['previewTo'] + ') ') + now
                 log(f"Đã gửi {'thật' if live else 'xem trước'}: {s2} → {', '.join(to)}" + (f" · CC {', '.join(cc)}" if cc else ''))
@@ -203,6 +219,7 @@ def main():
                     a = x['a']
                     j = {'subject': subj, 'to': to_n, 'cc': ', '.join(cc_n), 'dear': to_n, 'lead': a['lead'], 'headline': a.get('headline', ''),
                          'stats': a['stats'], 'sections': a['sections'], 'model': A.MODEL, 'usd': x['usd']}
+                    if mt: j.update({'planFrom': str(p['p0']), 'planTo': str(p['p1'])})
                     save.append({'Thời điểm tạo': (DT.datetime.now(DT.timezone.utc).replace(tzinfo=None) + DT.timedelta(hours=7)).strftime('%Y-%m-%d %H:%M'), 'Loại kỳ': p['kind'],
                                  'Từ': d0, 'Đến': d1, 'Nhóm': T['team'], 'PIC': x['pic'], 'Gửi tới': to_n, 'CC': ', '.join(cc_n),
                                  'Tiêu đề': subj, 'Kết luận': plain(a['lead']), 'Doanh số Mở mới FY68 (USD)': x['naFy'],
