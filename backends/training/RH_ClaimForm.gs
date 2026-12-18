@@ -38,8 +38,10 @@ var CLF = {
 
 function clfSheetId_() { return PropertiesService.getScriptProperties().getProperty('CLAIM_FORM_SHEET') || CLF.SHEET; }
 function clfRead_() {
-  var ss = SpreadsheetApp.openById(clfSheetId_()), sh = ss.getSheets()[0];
-  for (var i = 0; i < ss.getSheets().length; i++) if (/form responses|câu trả lời/i.test(ss.getSheets()[i].getName())) { sh = ss.getSheets()[i]; break; }
+  /* tab Form đang ghi (Sheet.getFormUrl) ⇒ ưu tiên; không có ⇒ tab tên "Form Responses / Câu trả lời" mới nhất ⇒ tab đầu */
+  var ss = SpreadsheetApp.openById(clfSheetId_()), S = ss.getSheets(), sh = S[0], tabUrl = '';
+  for (var i = S.length - 1; i >= 0; i--) if (/form responses|câu trả lời/i.test(S[i].getName())) { sh = S[i]; break; }
+  for (var j = 0; j < S.length; j++) { var u = ''; try { u = S[j].getFormUrl ? S[j].getFormUrl() || '' : ''; } catch (e) {} if (u) { sh = S[j]; tabUrl = u; break; } }
   var last = sh.getLastRow(), lc = Math.max(sh.getLastColumn(), 1);
   var H = sh.getRange(1, 1, 1, lc).getDisplayValues()[0], V = last >= 2 ? sh.getRange(2, 1, last - 1, lc).getValues() : [];
   var col = {};
@@ -50,7 +52,7 @@ function clfRead_() {
       if (CLF.MAP[m][1].test(h)) { if (col[k] == null) col[k] = j; break; }
     }
   });
-  var formUrl = ''; try { formUrl = ss.getFormUrl() || ''; } catch (e) {}
+  var formUrl = tabUrl; if (!formUrl) try { formUrl = ss.getFormUrl() || ''; } catch (e) {}
   return { ss: ss, sh: sh, H: H, V: V, col: col, formUrl: formUrl };
 }
 function clfVal_(r, col, k) { return col[k] == null ? '' : r[col[k]]; }
@@ -99,14 +101,18 @@ function clfSync_(o) {
   var keys = R.V.map(function (r) { return clfKey_(r, R.col); });
   if (!seen) {   /* lần đầu: ghi nhận câu trả lời có sẵn (đã chép từ CUSTOMER FEED BACK), không tạo hồ sơ */
     out.first = true; out.marked = keys.length;
-    if (!o.dry) P.setProperty('CLF_SEEN', JSON.stringify({ at: clNowS_(), keys: keys.slice(-400) }));
+    if (!o.dry) P.setProperty('CLF_SEEN', JSON.stringify({ at: clNowS_(), since: Date.now(), keys: keys.slice(-400) }));
     return out;
   }
+  /* câu trả lời gửi TRƯỚC lần chạy đầu (vd. khi nối lại Form, Google chép lại cả câu trả lời cũ) ⇒ chỉ ghi nhận, không tạo hồ sơ */
+  var since = +seen.since || 0;
   var have = {}; (seen.keys || []).forEach(function (k) { have[k] = 1; });
   clAll_().forEach(function (c) { if (c.formKey) have[c.formKey] = 1; });
   R.V.forEach(function (r, i) {
     var k = keys[i]; if (!hubNorm(clfVal_(r, R.col, 'ts')) && !(clfVal_(r, R.col, 'ts') instanceof Date)) return;
     if (have[k]) { out.skip++; return; }
+    var tsv = clfVal_(r, R.col, 'ts');
+    if (since && tsv instanceof Date && tsv.getTime() < since - 3600000) { have[k] = 1; out.old = (out.old || 0) + 1; return; }
     var d = clfCase_(r, R.col), ids = clfFileIds_(clfVal_(r, R.col, 'files'));
     if (o.dry) { out.made.push({ row: i + 2, cust: d.cust, npp: d.npp, ptype: d.ptype, code: d.code, lot: d.lot, files: ids.length }); return; }
     var c = clCreateCore_(d, 'Google Form', { src: 'form', formKey: k, formRow: i + 2 });
@@ -117,7 +123,7 @@ function clfSync_(o) {
   });
   if (!o.dry) {
     var all = Object.keys(have).filter(function (k) { return keys.indexOf(k) >= 0; });
-    P.setProperty('CLF_SEEN', JSON.stringify({ at: clNowS_(), keys: all.slice(-400) }));
+    P.setProperty('CLF_SEEN', JSON.stringify({ at: clNowS_(), since: since || Date.now(), keys: all.slice(-400) }));
     P.setProperty('CLF_LAST', JSON.stringify({ at: clNowS_(), rows: R.V.length, made: out.made.length }));
   }
   return out;
