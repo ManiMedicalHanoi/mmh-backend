@@ -51,6 +51,17 @@ if (KEY && /goods/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileS
   save('goods_main', out);
   fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
 }
+// 18/12/2026 (2): run.txt có chữ "dentmap" ⇒ khung Tender Map nhóm Nha khoa: kho Thị trường thầu tab "Bệnh viện × sản phẩm" + "Mặt hàng" + cơ hội Sales CRM Dental (fuRevSum) + khách CRM Dental.
+if (KEY && /\bdentmap\b/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '')) {
+  const pg = async (b) => { const r0 = { head: null, rows: [] }; let off = 0, guard = 0;
+    for (;;) { const r = await post(Object.assign({ off, n: 4000 }, b)); if (!r.ok) { r0.err = r.error; break; } r0.head = r0.head || r.head || r.cols; r0.rows.push(...(r.rows || [])); if (!(r.next > 0) || ++guard > 200) break; off = r.next; }
+    return r0; };
+  save('dm_fac', await pg({ action: 'botMarket', op: 'read', tab: 'Bệnh viện × sản phẩm' }));
+  save('dm_items', await pg({ action: 'botMarket', op: 'read', tab: 'Mặt hàng' }));
+  save('dm_rev', await get('crm-dental', { action: 'fuRevSum', key: SK('crm-dental') }));
+  save('dm_cust', await get('crm-dental', { action: 'customerIndex' }));
+  fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
+}
 // 18/12/2026: run.txt có chữ "dent" ⇒ cơ hội thầu nha khoa toàn quốc (NPP tự dự hay qua đại lý thầu): hàng hóa trúng thầu KÈM phần / lô (cột gọn),
 // danh mục hàng hóa HSMT / QĐ KHLCNT của gói đang có (docl all), gói Báo Đấu Thầu từ 01/06/2026 (plan), gói đã tải (pkgs). CHỈ ĐỌC.
 if (KEY && /\bdent\b/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '')) {
