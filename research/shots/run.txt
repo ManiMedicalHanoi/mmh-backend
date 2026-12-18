@@ -1,3 +1,5 @@
-# Ảnh chụp ghi vào research/shots/out/ trên nhánh phiên Claude — xoá trước khi gộp main
-SH_SCENES=13
-SH_SHEET=https://docs.google.com/spreadsheets/d/1-9u6KdMOcUMd6E0-CGF8IyaMQ40YH5-VvQhdypBem1o/edit
+# Ảnh sạch cho cẩm nang hoạt ảnh — xoá trước khi gộp main
+SH_NOMARK=1
+SH_TB=IB2600504027
+SH_TB2=IB2600637219
+SH_INV=Bệnh viện đa khoa Đồng Nai

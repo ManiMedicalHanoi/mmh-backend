@@ -39,6 +39,7 @@ async function closePopups() {
 }
 /* khoanh đỏ + số: marks = [[regex nhãn | 'css:selector', số], …]. Trả số ô đã khoanh. */
 async function mark(marks, opt = {}) {
+  if (process.env.SH_NOMARK) return 0;   // ảnh sạch (không khoanh đỏ) cho hoạt ảnh
   return pg.evaluate(([M, O]) => {
     document.querySelectorAll('.mmhmk').forEach(e => e.remove());
     const vis = e => e.offsetParent && e.getBoundingClientRect().width > 2;
