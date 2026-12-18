@@ -10,7 +10,7 @@ on:
     - cron: '37 5 * * *'    # 12:37 giờ VN (lượt 2: chủ đầu tư còn lại / lượt sáng hết giờ)
   workflow_dispatch:
     inputs:
-      mode: { description: 'run | dry (không ghi) | local (không gọi máy chủ)', default: 'run' }
+      mode: { description: 'run | dry (không ghi) | local (không gọi máy chủ)', default: 'dry' }
       inv: { description: 'chỉ quét chủ đầu tư chứa chữ này (trống = tất cả)', default: '' }
 concurrency: { group: tender-sweep, cancel-in-progress: false }
 permissions: { contents: write }
@@ -33,7 +33,7 @@ jobs:
         run: |
           export WT_URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
           if [ "${{ github.event_name }}" = "push" ]; then set -a; grep -E '^[A-Z_0-9]+=' research/sweep/run.txt > /tmp/env.txt || true; . /tmp/env.txt; set +a; fi
-          export SW_MODE="${SW_MODE:-${{ inputs.mode || 'run' }}}" SW_ONLY="${SW_ONLY:-${{ inputs.inv }}}"
+          export SW_MODE="${SW_MODE:-${{ inputs.mode || 'dry' }}}"   # lịch tự chạy: chỉ đếm (dry) cho tới khi chốt bộ lọc gói SW_ONLY="${SW_ONLY:-${{ inputs.inv }}}"
           cp tools/msc/sweep.mjs /tmp/pw/ && cd /tmp/pw && SW_OUT=/tmp/pw/out node sweep.mjs
       - name: Lưu nhật ký lượt quét
         if: ${{ !cancelled() && github.event_name != 'push' }}
