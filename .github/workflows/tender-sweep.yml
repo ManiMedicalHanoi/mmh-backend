@@ -7,7 +7,7 @@ on:
     paths: ['research/sweep/run.txt']
   workflow_dispatch:
     inputs:
-      mode: { description: 'probe | dry | run', default: 'run' }
+      mode: { description: 'run | dry (không ghi) | local (không gọi máy chủ)', default: 'run' }
       inv: { description: 'chỉ quét chủ đầu tư chứa chữ này (trống = tất cả)', default: '' }
 concurrency: { group: tender-sweep, cancel-in-progress: false }
 permissions: { contents: write }
@@ -15,7 +15,7 @@ jobs:
   sweep:
     if: ${{ github.event_name != 'push' || github.ref_name != 'main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
