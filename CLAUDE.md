@@ -1649,3 +1649,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   (Script Property `CLAIM_FORM_SHEET`, mặc định `CLF.SHEET`; CHỈ ĐỌC) — cột dò theo từ khoá tiêu đề (`CLF.MAP`), câu trả lời MỚI ⇒ `clCreateCore_` (Bước 2 chờ PTL, Kênh "CCF (Google Form)", src `form`, `formKey` chống trùng),
   ảnh / file đính kèm chép vào "01 CCF, ảnh, video" + email / chuông PTL. Lần đầu chỉ ghi nhận câu trả lời có sẵn (`CLF_SEEN`). Link Form (`getFormUrl`) ⇒ `clmBoot ▸ links.form`.
   Lệnh: `training?action=clmForm&key=XIk_fdQ-&op=status|dry|sync|reset|use&sheet=<id>` (status liệt kê cả Form / file câu trả lời tên "CLAIM" mà mmh.product thấy). Tắt: `CLF_OFF = 1`.
+- **18/12/2026 — Luồng đọc hồ sơ: hết đọc lại vô hạn + bớt lượt gọi Claude (tender-info `MMH_WatchText.gs` v1.7, `MMH_WatchItems.gs` v1.1)**: sheet THEO DÕI · TỪ KHOÁ TÀI LIỆU có dòng TRÙNG mã file
+  (wteTick + GitHub cùng ghi 1 file) mà `wteXput_` / `wteAiput_` / `wteEvput_` chỉ ghi dòng đầu (`findNext`) ⇒ dòng trùng giữ trạng thái cũ ⇒ 22 biên bản mở thầu bị đọc lại ở MỌI vòng của workflow Thầu — đọc chữ hồ sơ.
+  Nay `wteRowNos_` (findAll) ⇒ ghi kết quả vào mọi dòng cùng mã; `wteXq_` bỏ mã đã có ≥ 1 dòng xong, mỗi mã vào hàng 1 lần; `wteAiqDo_` bỏ mã đã có kết quả Claude ở bất kỳ dòng nào.
+  Dựng danh mục hàng hóa: `WTI.SKIP_RE` / `KEEP_RE` ⇒ chương HSMT không có danh mục (tiêu chuẩn đánh giá, biểu mẫu, điều kiện hợp đồng, chỉ dẫn nhà thầu, bảng dữ liệu…) không gửi Claude; Phạm vi cung cấp / yêu cầu kỹ thuật / KHLCNT vẫn gửi.
