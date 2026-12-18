@@ -246,6 +246,7 @@ function dispatch(action, user, p){
       case 'weekly':        out = { ok:true, keyTasks: (String(p.fresh||'')==='1' ? readWeeklyFresh_() : readWeekly()), v: dataVersion().v }; break;
       case 'healRows':      out = { ok:true, healed: healMissingNo() }; break;
       case 'monthly':       out = { ok:true, rows: readMonthly() }; break;
+      case 'mclMonth':      out = (typeof mclMonth_==='function') ? mclMonth_(p) : { ok:false, error:'Thiếu MMH_MonthClaim.gs' }; break;   /* ⭐ 18/12/2026: báo cáo tháng ▸ Key task Claim tự tổng hợp từ hệ thống Claim */
       case 'mtnTrain':      out = (typeof mtnTrain_==='function') ? mtnTrain_(p) : { ok:false, error:'Thiếu MMH_MonthTrain.gs' }; break;   /* ⭐ 04/12/2026: báo cáo tháng ▸ mục Đào tạo tự tổng hợp từ Training Master */
       case 'soList':        out = (typeof soList_==='function') ? soList_() : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;   /* ⭐ 07/12/2026: thứ tự sub-task dùng chung */
       case 'soSet':         out = (typeof soSet_==='function') ? soSet_(user, p) : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;
@@ -634,7 +635,8 @@ function warmCache(force){
     finally{ lock.releaseLock(); }
   }
   if(typeof _vsSyncSafe === 'function' && SOURCE === 'marketing'){ try{ _vsSyncSafe(); }catch(e){} }
-  try{ if(typeof mtnTick_ === 'function') mtnTick_(); }catch(e){}   /* ⭐ 04/12/2026: MMH_MonthTrain.gs — mục Đào tạo của báo cáo tháng (≤ 1 lần / 60 phút) */
+  try{ if(typeof mtnTick_ === 'function') mtnTick_(); }catch(e){}
+  try{ if(typeof mclTick_ === 'function') mclTick_(); }catch(e){}   /* ⭐ 18/12/2026: MMH_MonthClaim.gs — Key task Claim của báo cáo tháng (≤ 1 lần / 20 phút) */   /* ⭐ 04/12/2026: MMH_MonthTrain.gs — mục Đào tạo của báo cáo tháng (≤ 1 lần / 60 phút) */
   /* 2) phát hiện sửa thẳng trên sheet mà trigger onChange bỏ lỡ: so "dấu" nội dung */
   _DV = null;
   var weekly = readWeeklyRaw();

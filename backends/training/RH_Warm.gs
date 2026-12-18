@@ -68,6 +68,7 @@ function hwWarm() {
   try { out.dk = dkTick_(); } catch (e) { out.errors.push('dk: ' + e); }
   try { out.dy = dyTick_(); } catch (e) { out.errors.push('dy: ' + e); }
   try { if (typeof sfTick_ === 'function') out.sf = sfTick_(); } catch (e) { out.errors.push('sf: ' + e); }
+  try { if (typeof clmTick_ === 'function') out.clm = clmTick_(); } catch (e) { out.errors.push('clm: ' + e); }   // ★ v3.83 — nhắc hồ sơ Claim quá hạn 7:00 (RH_Claim.gs)
   try { if (typeof mcTick_ === 'function') out.mc = mcTick_(); } catch (e) { out.errors.push('mc: ' + e); }   // ★ v3.78 — hàng chờ nghiên cứu đối thủ (RH_MarketComp.gs)
   try { if (typeof tsTick_ === 'function') out.ts = tsTick_(); } catch (e) { out.errors.push('ts: ' + e); }   // ★ v3.81 — hãng mới chờ nghiên cứu thông số (RH_SpecStore.gs)
   try { if (typeof hsTick_ === 'function') out.hs = hsTick_(); } catch (e) { out.errors.push('hs: ' + e); }   // ★ v3.70 — lượt cào website bệnh viện hằng đêm (RH_Hosp.gs)
