@@ -48,7 +48,7 @@ function wteRowLike_(raw, n1) {
   return tab && stt && !WTE_PROSE.test(t);   // bảng yêu cầu kỹ thuật: STT | Tên hàng | Thông số (không có cột đơn vị)
 }
 const WTE = {
-  VER: '1.6', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
+  VER: '1.7', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
   SH: 'THEO DÕI · TỪ KHOÁ TÀI LIỆU',
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Đọc lúc', 'Trạng thái', 'Số ký tự', 'Từ khoá (JSON)', 'Link', 'Cách đọc'],
   DOC_RE: /hồ sơ mời thầu|hsmt|yêu cầu.{0,12}kỹ thuật|chương\s*v\b|phạm vi cung cấp|danh mục hàng|quyết định phê duyệt khlcnt|kế hoạch lựa chọn|báo cáo đánh giá|biên bản mở thầu/i,
@@ -319,11 +319,13 @@ function wteAiq_(p) {
 }
 function wteAiqDo_(p) {
   const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_(), C = CacheService.getScriptCache(), use = wteAiUse_();
-  const L = [];
-  wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) {
-    const id = wtS_(r[0]); if (!id) return;
+  const L = [], V = wtRows_(wteSheet_(ss), WTE.HEAD.length), aiOk = {}, inQ = {};
+  V.forEach(function (r) { const j0 = wtJson_(wtS_(r[8]), null); if (j0 && j0.ai && !j0.ai.err) aiOk[wtS_(r[0])] = 1; });   // v1.7: 1 bản trùng mã đã có kết quả Claude ⇒ không gửi lại
+  V.forEach(function (r) {
+    const id = wtS_(r[0]); if (!id || aiOk[id] || inQ[id]) return;
     const j = wtJson_(wtS_(r[8]), null); if (!j || !(+j.v >= WTE.SCAN_V) || !(j.h || []).length || (j.ai && !(j.ai.err && (+j.ai.t || 1) < 3))) return;   // kết quả lỗi ⇒ thử lại ≤ 3 lần
     if (!wtTrue_(p.peek) && C.get('wteA:' + id)) return;
+    inQ[id] = 1;
     L.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), tb: wtS_(r[2]) === 'tbmt', j: j });
   });
   L.sort(function (a, b) { return (a.tb ? 0 : 1) - (b.tb ? 0 : 1) || String(b.at).localeCompare(String(a.at)); });
@@ -341,9 +343,9 @@ function wteAiqDo_(p) {
 /** kết quả Claude ⇒ ghi vào JSON của dòng + cột "Đọc lúc" = giờ xác minh (tin thầu theo địa bàn báo đúng lúc) */
 function wteAiput_(p) {
   const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
-  const sh = wteSheet_(), f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
-  if (!f || f.getRow() < 2) return { ok: false, error: 'không thấy dòng ' + id };
-  const R = sh.getRange(f.getRow(), 1, 1, WTE.HEAD.length), r = R.getValues()[0], j = wtJson_(wtS_(r[8]), null);
+  const sh = wteSheet_(), nos = wteRowNos_(sh, id);
+  if (!nos.length) return { ok: false, error: 'không thấy dòng ' + id };
+  const R = sh.getRange(nos[0], 1, 1, WTE.HEAD.length), r = R.getValues()[0], j = wtJson_(wtS_(r[8]), null);
   if (!j) return { ok: false, error: 'dòng không có JSON' };
   const G = wtqGroups_(), ok = {}; (j.h || []).forEach(function (h) { ok[h.i] = 1; });
   const rows = wtJson_(typeof p.rows === 'string' ? p.rows : JSON.stringify(p.rows || []), []);
@@ -358,7 +360,7 @@ function wteAiput_(p) {
   r[8] = wteJson_(j); r[5] = wtNow_();
   const yes = (j.ai.r || []).filter(function (x) { return x.g !== 'NONE' && (x.c === 'high' || x.c === 'medium'); }).length;
   r[6] = j.ai.err ? 'Có từ khoá' : yes ? 'Có từ khoá' : r[6];   // giữ "Có từ khoá" (dòng có ứng viên); trạng thái Claude đọc từ JSON
-  R.setValues([r]);
+  nos.forEach(function (n) { sh.getRange(n, 1, 1, WTE.HEAD.length).setValues([r]); });   // v1.7: cả dòng trùng mã
   CacheService.getScriptCache().remove('wteA:' + id);
   const use = wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: (j.ai.r || []).length, in: +p.tin || 0, out: +p.tout || 0 });
   return { ok: true, id: id, yes: yes, n: (j.ai.r || []).length, use: use };
@@ -388,9 +390,9 @@ function wteEvq_(p) {
 }
 function wteEvput_(p) {
   const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
-  const sh = wteSheet_(), f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
-  if (!f || f.getRow() < 2) return { ok: false, error: 'không thấy dòng ' + id };
-  const R = sh.getRange(f.getRow(), 9), j = wtJson_(wtS_(R.getValue()), null);
+  const sh = wteSheet_(), nos = wteRowNos_(sh, id);
+  if (!nos.length) return { ok: false, error: 'không thấy dòng ' + id };
+  const R = sh.getRange(nos[0], 9), j = wtJson_(wtS_(R.getValue()), null);
   if (!j) return { ok: false, error: 'dòng không có JSON' };
   const rows = wtJson_(typeof p.rows === 'string' ? p.rows : JSON.stringify(p.rows || []), []);
   const ok = {}; (j.h || []).forEach(function (h) { ok[h.i] = 1; });
@@ -399,7 +401,7 @@ function wteEvput_(p) {
     return { i: +x.i, t: wtS_(x.t).slice(0, 8), c: A(x.c, 8, 24), nc: +x.nc || 0, b: A(x.b, 8, 40), w: wtS_(x.w).slice(0, 120), v: /^(ok|no|gen)$/.test(wtS_(x.v)) ? wtS_(x.v) : 'gen',
       q: +x.q || 0, u: wtS_(x.u).slice(0, 10), pu: +x.pu || 0, pt: +x.pt || 0, o: A(x.o, 4, 30), ql: A(x.ql, 5, 40) };
   }) };
-  R.setValue(wteJson_(j));
+  const jv = wteJson_(j); nos.forEach(function (n) { sh.getRange(n, 9).setValue(jv); });   // v1.7: cả dòng trùng mã
   CacheService.getScriptCache().remove('wteE:' + id);
   try { wtpiBust_(); } catch (e) {}
   return { ok: true, id: id, n: j.ev.r.length };
@@ -457,12 +459,19 @@ function wteAction_(p) {
 /* ══════════ v1.3 — ĐỌC NGOÀI (GitHub) ══════════ */
 function wteXq_(p) {
   const n = Math.max(1, Math.min(200, +p.n || 40)), ss = wtBook_(), V = wtRows_(wteSheet_(ss), WTE.HEAD.length), done = {}, again = [], rsf = wteRescanFrom_();
+  const okId = {}, inQ = {};   // v1.7: mã có ÍT NHẤT 1 dòng đã xong ⇒ bỏ mọi dòng trùng cũ; mỗi mã vào hàng 1 lần
+  const isRedo = function (r) { const st = wtS_(r[6]), how = wtS_(r[10]), chars = +r[7] || 0;
+    const re2 = wteOld_(r, rsf) && WTE.EXT.test(wtS_(r[4]));
+    const redo = re2 || /^Lỗi/.test(st) || /file nén|file lớn|zip không có/.test(st) || (/^ocr\+/.test(how) && chars < WTE.OCR_SHORT);
+    return redo && (re2 || !/^github/.test(how)); };
+  V.forEach(function (r) { const id = wtS_(r[0]); if (id && !isRedo(r)) okId[id] = 1; });
   V.forEach(function (r) {
     const id = wtS_(r[0]); if (!id) return;
+    if (okId[id] || inQ[id]) { done[id] = 1; return; }
     const st = wtS_(r[6]), how = wtS_(r[10]), chars = +r[7] || 0;
     const re2 = wteOld_(r, rsf) && WTE.EXT.test(wtS_(r[4]));   // v1.4: quét lại theo dòng danh mục
     const redo = re2 || /^Lỗi/.test(st) || /file nén|file lớn|zip không có/.test(st) || (/^ocr\+/.test(how) && chars < WTE.OCR_SHORT);
-    if (redo && (re2 || !/^github/.test(how))) again.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), url: wtS_(r[9]), at: wtTs_(r[5]), redo: st.slice(0, 60), tb: wtS_(r[2]) === 'tbmt' && /hsmt|hồ sơ mời thầu|chương|yêu cầu|phạm vi|danh mục/i.test(wtS_(r[3]) + ' ' + wtS_(r[4])) });
+    if (redo && (re2 || !/^github/.test(how)) && (inQ[id] = 1)) again.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), url: wtS_(r[9]), at: wtTs_(r[5]), redo: st.slice(0, 60), tb: wtS_(r[2]) === 'tbmt' && /hsmt|hồ sơ mời thầu|chương|yêu cầu|phạm vi|danh mục/i.test(wtS_(r[3]) + ' ' + wtS_(r[4])) });
     else done[id] = 1;
   });
   again.forEach(function (x) { done[x.id] = 1; });
@@ -475,6 +484,12 @@ function wteXq_(p) {
   out.forEach(function (d) { C.put('wteX:' + d.id, '1', 7200); });
   return { ok: true, v: WTE.VER, total: L.length, fresh: fresh.length, again: again.length, items: out };
 }
+/** v1.7 (18/12/2026): MỌI dòng cùng mã tài liệu (sheet có dòng trùng do wteTick + GitHub cùng ghi 1 file) — ghi kết quả vào tất cả.
+    Trước đây chỉ dòng đầu (findNext) ⇒ dòng trùng giữ trạng thái cũ ⇒ vào hàng đọc lại / hàng Claude MÃI (22 biên bản đọc lại mỗi vòng). */
+function wteRowNos_(sh, id) {
+  return sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findAll()
+    .map(function (c) { return c.getRow(); }).filter(function (n) { return n > 1; });
+}
 function wteXput_(p) {
   const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
   const text = String(p.text || ''), how = 'github:' + (wtS_(p.how) || 'text');
@@ -485,8 +500,8 @@ function wteXput_(p) {
     row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', text.length, wteJson_({ h: s.hits, c: s.cnt, v: s.v }), wtS_(p.url), how];
   }
   const sh = wteSheet_();
-  const f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext();
-  if (f && f.getRow() > 1) sh.getRange(f.getRow(), 1, 1, WTE.HEAD.length).setValues([row]); else sh.appendRow(row);
+  const nos = wteRowNos_(sh, id);
+  if (nos.length) nos.forEach(function (n) { sh.getRange(n, 1, 1, WTE.HEAD.length).setValues([row]); }); else sh.appendRow(row);
   CacheService.getScriptCache().remove('wteX:' + id);
   return { ok: true, id: id, status: row[6], chars: row[7] };
 }

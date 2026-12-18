@@ -418,11 +418,12 @@ function clDo_(c, op, p, me, note) {
   if (op === 'investigate' && c.step === 3) {
     var k = hubNorm(p.cause), txt = note;
     if (k === 'hq') { c.cause = txt || 'Nghi lỗi sản xuất hoặc chưa xác định được nguyên nhân'; clGo_(c, 4, 'hd', S.s4ap, { ap: {} }); clLog_(c, 'Đề nghị chuyển MANI HQ điều tra', me.pic, [], [], txt);
-      return { ok: true, _mail: M('review', hodC.concat(dirC), ptlC, 'Xin duyệt chuyển MANI HQ điều tra', ['Kết quả điều tra nội bộ: ' + c.cause + '.', 'Đã có mẫu vật lý. Đề nghị Head of Department và Director phê duyệt chuyển MANI HQ điều tra.']) }; }
+      return { ok: true, _mail: M('review', hodC.concat(dirC), ptlC, 'Xin duyệt chuyển MANI HQ điều tra', ['Kết quả điều tra nội bộ: ' + c.cause + '.', 'Product Team Leader đánh giá và đề xuất thông báo MANI HQ điều tra (MMHSOP_008 mục 4.5; gửi CCF, ảnh/video, kết quả điều tra; mẫu vật lý chỉ gửi khi MANI HQ yêu cầu). Đề nghị Head of Department và Director phê duyệt.']) }; }
     if (k === 'ops' || k === 'ra') { var o2 = c.route; c.route = k; c.cause = txt || (k === 'ops' ? 'Do lưu kho, đóng gói tại MMH' : 'Sự cố nghiêm trọng ảnh hưởng đến sức khỏe'); c.owner = raC[0] || ''; clGo_(c, 2, k, S.fwd);
       var sop2 = k === 'ra' ? 'RA-SOP-001' : 'MMHSOP_002'; clLog_(c, 'Chuyển ' + CL.WAIT[k] + ' (' + sop2 + ')', me.pic, [], [], txt);
       return { ok: true, _move: o2 !== k, _mail: M('assign', raC, hodC.concat(dirC, ptlC), 'Chuyển xử lý theo ' + sop2, ['Điều tra nội bộ xác định: ' + c.cause + '.', 'Đề nghị xử lý theo ' + sop2 + ' và báo kết quả trên Report Hub ▸ Claim.']) }; }
-    c.cause = txt || (k === 'nosample' ? 'Không đủ căn cứ xác định nguyên nhân (không có mẫu vật lý)' : 'Do người sử dụng, bảo quản'); clGo_(c, 5, 'ptl', S.s5, { sent: false });
+    if (k === 'nosample' && !txt) return { ok: false, error: 'Ghi kết luận và lý do không thông báo MANI HQ.' };
+    c.cause = txt || 'Do người sử dụng, bảo quản'; clGo_(c, 5, 'ptl', S.s5, { sent: false });
     clLog_(c, 'Kết luận điều tra nội bộ', me.pic, [], [], c.cause); return { ok: true };
   }
   if (op === 'hqupdate' && c.wait === 'hq') { c.hqUp = clToday_(); clLog_(c, 'Cập nhật tiến độ cho bên khiếu nại', me.pic, [], [], note); return { ok: true }; }
