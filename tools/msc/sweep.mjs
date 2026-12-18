@@ -23,7 +23,7 @@ const day = s => String(s || '').slice(0, 10);
 async function api(action, body) {
   for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(URL0, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, key: KEY, bot: 'GitHub · quét chủ đầu tư' }, body)), redirect: 'follow' });
+      const r = await fetch(URL0, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action, key: KEY, bot: 'GitHub · quét chủ đầu tư' }, body)), redirect: 'follow' });
       const j = JSON.parse(await r.text());
       if (j.busy) { say('máy chủ bận, chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); continue; }
       return j;
