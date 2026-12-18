@@ -66,7 +66,13 @@ async function search(q) {
       await box.fill(q.word.slice(0, 60));
       WANT = body;
       const wait = pg.waitForResponse(r => /smart\/search/.test(r.url()) && r.request().method() === 'POST', { timeout: 45000 });
+      const sent = pg.waitForRequest(r => /smart\/search/.test(r.url()) && r.method() === 'POST', { timeout: 9000 }).then(() => 1).catch(() => 0);
       await box.press('Enter');
+      if (!(await sent)) {   // Enter đôi khi chỉ chọn gợi ý / đóng danh sách thả xuống ⇒ bấm nút tìm kiếm
+        await pg.keyboard.press('Escape').catch(() => {});
+        const btn = pg.locator('button:has-text("Tìm kiếm"):visible, .search-button:visible, button[type=submit]:visible').first();
+        if (await btn.count()) await btn.click({ timeout: 5000 }).catch(() => {}); else await box.press('Enter').catch(() => {});
+      }
       const r = await wait, j = await r.json();
       const p = j.page || {};
       return { total: p.totalElements || 0, content: p.content || [] };

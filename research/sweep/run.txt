@@ -1,4 +1,4 @@
 # Chạy thử luồng B trên nhánh phiên Claude — xoá research/sweep trước khi gộp main
 SW_MODE=local
-SW_INVS="Bệnh viện đa khoa Đồng Nai;Bệnh viện Mắt Trung ương"
+SW_INVS="Bệnh viện Mắt Trung ương;Bệnh viện Răng Hàm Mặt Trung ương Hà Nội"
 SW_SINCE=2026-08-01

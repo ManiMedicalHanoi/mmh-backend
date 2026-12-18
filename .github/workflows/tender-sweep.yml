@@ -5,6 +5,9 @@ on:
   push:
     branches: ['claude/**']
     paths: ['research/sweep/run.txt']
+  schedule:
+    - cron: '7 23 * * *'    # 06:07 giờ VN
+    - cron: '37 5 * * *'    # 12:37 giờ VN (lượt 2: chủ đầu tư còn lại / lượt sáng hết giờ)
   workflow_dispatch:
     inputs:
       mode: { description: 'run | dry (không ghi) | local (không gọi máy chủ)', default: 'run' }
@@ -32,6 +35,10 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then set -a; grep -E '^[A-Z_0-9]+=' research/sweep/run.txt > /tmp/env.txt || true; . /tmp/env.txt; set +a; fi
           export SW_MODE="${SW_MODE:-${{ inputs.mode || 'run' }}}" SW_ONLY="${SW_ONLY:-${{ inputs.inv }}}"
           cp tools/msc/sweep.mjs /tmp/pw/ && cd /tmp/pw && SW_OUT=/tmp/pw/out node sweep.mjs
+      - name: Lưu nhật ký lượt quét
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        uses: actions/upload-artifact@v4
+        with: { name: sweep-log, path: /tmp/pw/out/sweep.json, retention-days: 14, if-no-files-found: ignore }
       - name: Ghi kết quả thử lên nhánh
         if: ${{ !cancelled() && github.event_name == 'push' }}
         run: |
