@@ -1,6 +1,3 @@
 # Ảnh chụp ghi vào research/shots/out/ trên nhánh phiên Claude — xoá trước khi gộp main
-# 18/12/2026: ảnh minh hoạ sổ tay xây dựng luồng dữ liệu thầu (gói vật tư phẫu thuật tổng quát, bệnh viện đa khoa)
-SH_TB=IB2600504027
-SH_TB2=IB2600013331
-SH_TB3=IB2600420694
-SH_INV="Bệnh viện đa khoa Đồng Nai"
+SH_SCENES=13
+SH_SHEET=https://docs.google.com/spreadsheets/d/1-9u6KdMOcUMd6E0-CGF8IyaMQ40YH5-VvQhdypBem1o/edit
