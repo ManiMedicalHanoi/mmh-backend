@@ -1,0 +1,3 @@
+# Chạy thử luồng B trên nhánh phiên Claude — xoá research/sweep trước khi gộp main
+SW_MODE=probe
+SW_INV="Bệnh viện đa khoa Đồng Nai"
