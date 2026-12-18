@@ -2,7 +2,7 @@
  * BÁO CÁO THÁNG ▸ Key task "yyyyMM_Claim" (khiếu nại chất lượng sản phẩm) TỰ TỔNG HỢP từ hệ thống Claim (Training Hub ▸ RH_Claim.gs ▸ clmMonth):
  *   số khiếu nại mới / đã đóng / đang xử lý / quá hạn, phân luồng (Product · RA MMH · Operations), từng hồ sơ: khách hàng, sản phẩm, hiện tượng, mức độ, tình trạng,
  *   phương án; kế hoạch tháng sau = hồ sơ còn mở. Ghi vào ô Nội dung (cột G) của mục tháng ở sheet MONTH (Type "Product-Claim", PIC Giang).
- *   Tháng hiện tại + tháng trước (đến ngày 10 — kịp báo cáo tháng gửi MANI HQ). Chưa có mục ⇒ tự thêm (chỉ khi tháng có hồ sơ).
+ *   Tháng hiện tại + tháng trước (đến ngày 10 — kịp báo cáo tháng nội bộ; không gửi MANI HQ). Chưa có mục ⇒ tự thêm (chỉ khi tháng có hồ sơ).
  *   KHÔNG ghi đè chữ tự gõ: chỉ ghi khi ô trống hoặc dòng đầu có dấu "tự động từ hệ thống Claim".
  * Chạy: warmCache (10 phút / lần, 6h–21h) ⇒ mclTick_ ≤ 1 lần / 20 phút ⇒ nội dung đổi theo back end Claim.
  * Gọi tay: workflow Kiểm tra ▸ ping "marketing?action=mclMonth&key=<8 ký tự cuối SS_ID>&op=dry|run|status[&m=yyyyMM]&full=1"
