@@ -248,6 +248,7 @@ function clmRoute_(action, p) {
     if (action === 'clmSetup') return clmSetup_(p);
     if (action === 'clmTick') { if (!clKey_(p)) return { ok: false, code: 'KEY', error: 'Sai khoá.' }; return clmTick_({ dry: hubNorm(p.dry) === '1', force: true }); }
     if (action === 'clmMonth') return clmMonth_(p);
+    if (action === 'clmForm') { if (!clKey_(p)) return { ok: false, code: 'KEY', error: 'Sai khoá.' }; return clmForm_(p); }
     var me = clWho_(p); if (me.err) return { ok: false, code: me.code, error: me.err };
     if (action === 'clmBoot') return clmBoot_(p, me);
     if (action === 'clmGet') return clmGet_(p, me);
@@ -281,7 +282,8 @@ function clmBoot_(p, me) {
     try { sc.put('clm:boot', JSON.stringify({ ver: ver, day: clToday_(), cases: cases }), 1800); } catch (e) {}
   }
   return { ok: true, ver: ver, me: clMeOut_(me), cases: cases, today: clToday_(), step: CL.STEP, route: CL.ROUTE, wait: CL.WAIT, sub: CL.SUB,
-           links: { book: 'https://docs.google.com/spreadsheets/d/' + CL.BOOK + '/edit', folder: 'https://drive.google.com/drive/folders/' + CL.ROOT } };
+           links: { book: 'https://docs.google.com/spreadsheets/d/' + CL.BOOK + '/edit', folder: 'https://drive.google.com/drive/folders/' + CL.ROOT,
+             form: PropertiesService.getScriptProperties().getProperty('CLF_FORM_URL') || '' } };
 }
 function clRowsOf_(k, id) {
   var sh = clSh_(k), last = sh.getLastRow(); if (last < 2) return [];
@@ -306,21 +308,27 @@ function clmCreate_(p, me) {
   if (!(me.ptl || me.ra || me.admin)) return { ok: false, code: 'PERM', error: 'Chỉ Product Team Leader / Đàm Hà tạo hồ sơ.' };
   var x = clJ_(p.c, {}) || {}, d = clClean_(x);
   if (!d.cust || !d.ptype || !d.iss) return { ok: false, code: 'INPUT', error: 'Cần khách hàng, nhóm sản phẩm và hiện tượng lỗi.' };
+  var c = clCreateCore_(d, me.pic, { src: 'app' });
+  if (!me.ptl) clNotify_(c, 'new', clPics_('ptl'), [], 'Hồ sơ khiếu nại mới cần phân loại', ['Có hồ sơ khiếu nại chất lượng mới, đề nghị phân loại trong ' + CL.SLA.s2 + ' ngày làm việc.'], me.pic);
+  return { ok: true, case: clLight_(c), folderUrl: c.folderUrl || '' };
+}
+/** tạo 1 hồ sơ mới (Bước 2 · chờ PTL phân loại) — dùng cho app và Google Form CCF (RH_ClaimForm.gs) */
+function clCreateCore_(d, by, extra) {
   var c;
   hubWithLock(function () {
     CL_MEM.all = null;
     var all = clAll_(), no = all.reduce(function (m, z) { return Math.max(m, +z.no || 0); }, 0) + 1;
     var date = d.date || clToday_();
-    c = { no: no, ym: date.slice(0, 4) + date.slice(5, 7), date: date, route: 'prod', step: 2, wait: 'ptl', due: clAddWd_(clToday_(), CL.SLA.s2), ap: {}, nfile: 0, src: 'app', created: clNowS_(), createdBy: me.pic };
+    c = { no: no, ym: date.slice(0, 4) + date.slice(5, 7), date: date, route: 'prod', step: 2, wait: 'ptl', due: clAddWd_(clToday_(), CL.SLA.s2), ap: {}, nfile: 0, src: 'app', created: clNowS_(), createdBy: by };
     for (var k in d) c[k] = d[k];
+    if (extra) for (var e in extra) c[e] = extra[e];
     c.id = 'CCF-' + date.slice(0, 4) + '-' + ('00' + no).slice(-3);
     if (c.harm) c.sev = 'Cao';
-    clSave_(c, me.pic);
+    clSave_(c, by);
   });
-  try { clMakeFolder_(c); clSave_(c, me.pic); } catch (e) { hubLog('WARN', 'clMakeFolder_', c.id, String(e)); }
-  clLog_(c, 'Tiếp nhận, cấp mã ' + c.id, me.pic, [], [], c.ch || '');
-  if (!me.ptl) clNotify_(c, 'new', clPics_('ptl'), [], 'Hồ sơ khiếu nại mới cần phân loại', ['Có hồ sơ khiếu nại chất lượng mới, đề nghị phân loại trong ' + CL.SLA.s2 + ' ngày làm việc.'], me.pic);
-  return { ok: true, case: clLight_(c), folderUrl: c.folderUrl || '' };
+  try { clMakeFolder_(c); clSave_(c, by); } catch (e) { hubLog('WARN', 'clMakeFolder_', c.id, String(e)); }
+  clLog_(c, 'Tiếp nhận, cấp mã ' + c.id, by, [], [], c.ch || '');
+  return c;
 }
 
 function clCanAct_(c, me) {
