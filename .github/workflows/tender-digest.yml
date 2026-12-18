@@ -20,7 +20,7 @@ permissions: { contents: read }
 jobs:
   digest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35   # 18/12/2026: 20 phút không đủ khi máy chủ chậm (botPicDay + botSum)
     env:
       NOTIFY_SMTP_USER: mmh.notify@gmail.com
       NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
