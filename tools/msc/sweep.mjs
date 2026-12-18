@@ -21,11 +21,11 @@ const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u030
 const day = s => String(s || '').slice(0, 10);
 
 async function api(action, body) {
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0, busy = 0; i < 4 && busy < 16; i++) {
     try {
       const r = await fetch(URL0, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action, key: KEY, bot: 'GitHub · quét chủ đầu tư' }, body)), redirect: 'follow' });
       const j = JSON.parse(await r.text());
-      if (j.busy) { say('máy chủ bận, chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); continue; }
+      if (j.busy) { busy++; i--; say('máy chủ bận, chờ 30 giây'); await new Promise(r => setTimeout(r, 30000)); continue; }
       return j;
     } catch (e) { say('lỗi gọi máy chủ', action, e.message); await new Promise(r => setTimeout(r, 5000 * (i + 1))); }
   }
@@ -44,7 +44,7 @@ await pg.route('**/smart/search**', async route => {
   return route.continue({ postData: body, headers: Object.assign({}, req.headers(), { 'content-type': 'application/json' }) });
 });
 async function closePopups() {
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0, busy = 0; i < 4 && busy < 16; i++) {
     const r = await pg.evaluate(() => { const big = e => { const cs = getComputedStyle(e); return cs.position === 'fixed' && e.offsetWidth > innerWidth * 0.6 && e.offsetHeight > innerHeight * 0.6 && +cs.zIndex >= 50 && cs.display !== 'none'; };
       const ov = [...document.querySelectorAll('body *')].filter(big); if (!ov.length) return ''; ov.forEach(e => e.remove()); document.body.style.overflow = 'auto'; return 'gỡ'; }).catch(() => '');
     if (!r) return; await pg.waitForTimeout(300);

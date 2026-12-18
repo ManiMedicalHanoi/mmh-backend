@@ -57,9 +57,9 @@ function wswInvs_(ss) {
 
 function wswList_(p) {
   const ss = wtBook_(), only = wtNorm_(p.only), n = Math.min(+p.n || 15, WSW.MAX_N);
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return { ok: false, busy: true };
-  try {
+  // Không dùng khoá chung (bot tải hồ sơ, wtTick hay giữ lâu): sheet trạng thái chỉ luồng B ghi,
+  // workflow tender-sweep chạy 1 lượt / lúc (concurrency) ⇒ không tranh ghi.
+  {
     const X = wswInvs_(ss);
     const due = X.list.filter(function (x) {
       if (only && x.k.indexOf(only) < 0) return false;
@@ -82,7 +82,7 @@ function wswList_(p) {
         since: wswDay_(last ? last - WSW.BACK_DAYS * 864e5 : now - WSW.FIRST_DAYS * 864e5),
         sinceKh: wswDay_(last ? last - WSW.KH_BACK_DAYS * 864e5 : now - WSW.FIRST_DAYS * 864e5) };
     }) };
-  } finally { lock.releaseLock(); }
+  }
 }
 
 /* ── đọc cấu trúc 1 tab: dòng tiêu đề, chỉ số cột, mẫu số gói, kiểu ô ngày, tập số đã có ── */
