@@ -51,6 +51,26 @@ if (KEY && /goods/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileS
   save('goods_main', out);
   fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
 }
+// 18/12/2026: run.txt có chữ "dent" ⇒ cơ hội thầu nha khoa toàn quốc (NPP tự dự hay qua đại lý thầu): hàng hóa trúng thầu KÈM phần / lô (cột gọn),
+// danh mục hàng hóa HSMT / QĐ KHLCNT của gói đang có (docl all), gói Báo Đấu Thầu từ 01/06/2026 (plan), gói đã tải (pkgs). CHỈ ĐỌC.
+if (KEY && /\bdent\b/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '')) {
+  const cols = ['Khu vực', 'Tỉnh thành', 'Chủ đầu tư', 'Tên gói thầu', 'Số TBMT', 'Mã phần/lô', 'Tên phần/lô', 'Danh mục hàng hóa', 'Mặt hàng dự thầu', 'Hãng sản xuất',
+    'Đơn vị tính', 'Khối lượng', 'Đơn giá trúng thầu', 'Thành tiền (đã bao gồm thuế, phí, lệ phí)', 'Nhà thầu trúng thầu', 'Gộp lúc'];
+  const out = { head: null, rows: [], pages: [] }; let o = 0;
+  while (o >= 0) {
+    const r = await post({ action: 'botSheetRead', tab: '', cols: JSON.stringify(cols), off: o, n: 15000 });
+    if (!r.ok) { out.err = r.error; break; }
+    out.head = r.head; out.dataRows = r.dataRows; out.rows.push(...r.rows); out.pages.push([o, r.read]); o = r.next;
+  }
+  save('dent_goods', out);
+  save('dent_docl', await post({ action: 'botMarket', op: 'docl', all: 1, maxR: 400 }));
+  const pg = async (b) => { const r0 = { head: null, rows: [] }; let off = 0, guard = 0;
+    for (;;) { const r = await post(Object.assign({ off, n: 5000 }, b)); if (!r.ok) { r0.err = r.error; break; } r0.head = r0.head || r.head || r.cols; r0.rows.push(...(r.rows || [])); if (!(r.next > 0) || ++guard > 100) break; off = r.next; }
+    return r0; };
+  save('dent_plan', await pg({ action: 'botMarket', op: 'plan', since: '2026-06-01' }));
+  save('dent_pkgs', await pg({ action: 'botMarket', op: 'pkgs' }));
+  fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
+}
 // 0. Đầu vào bộ dựng kho Thị trường thầu (để chạy thử tools/market/build.mjs cục bộ). run.txt có chữ "market" ⇒ chỉ xuất phần này.
 const ONLY_MARKET = /market/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '');
 if (KEY) {
