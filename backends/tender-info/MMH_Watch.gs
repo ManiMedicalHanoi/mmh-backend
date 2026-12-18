@@ -118,6 +118,7 @@ function wtDo_(a, p) {
     if (a === 'botTau') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtauAction_(p); }   // MMH_WatchTau.gs (05/12/2026) — tiến độ thật theo số TBMT · op=nf gói không tìm thấy
     if (a === 'botMeet') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtmtAction_(p); }   // MMH_WatchMeet.gs (04/12/2026) — số liệu thầu cho Họp nhóm CRM
     if (a === 'botBook') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbkAction_(p); }   // MMH_WatchBook.gs (29/11/2026) — Thông tin thầu MANI
+    if (/^botSweep/.test(a)) { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wswAction_(a, p); }   // MMH_WatchSweep.gs (18/12/2026) — luồng B: quét gói thầu theo chủ đầu tư
     if (a === 'botMerge') return Object.assign({ ok: true }, wtmMerge_({ force: wtTrue_(p.force) }));
     if (a === 'botPing') { wtBotSeen_(p.bot); return { ok: true, v: WT.VER }; }
     if (a === 'botAgentList') return wtaList_(p);

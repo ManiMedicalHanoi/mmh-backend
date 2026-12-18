@@ -403,7 +403,7 @@ function _normalizeKey(name) {
 }
 function _extractTBMTNo(goiText) {
   if (!goiText) return '';
-  const m = String(goiText).match(/[Ss][ốốoo]\s*[Tt]h[ôô]ng\s*b[áaảa]o\s*[:：]?\s*([A-Za-z0-9\-\.\s]+?)(?=\s*[\.\(]|$)/);
+  const m = String(goiText).match(/[Ss][ốốoo]\s*[Tt]h[ôô]ng\s*b[áaảa]o\s*[:：]?\s*([A-Za-z0-9\-\.\s]+?)(?=\s*[\.\(\)]|$)/);   // 18/12/2026: dừng cả ở ")" — trước đây "(Số thông báo: DC… - 00)" không đọc ra số (chỉ đầu IB nhờ dòng dưới)
   if (m && m[1]) return m[1].trim().replace(/\s+/g, ' ');
   const m2 = String(goiText).match(/\b(IB\d{6,12}\s*-\s*\d{1,4})\b/i);
   return m2 ? m2[1].replace(/\s+/g, '') : '';
