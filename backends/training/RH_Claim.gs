@@ -5,7 +5,7 @@
  *  Dữ liệu: Google Sheet CLAIM DATA (CL.BOOK, giữ link cũ) + thư mục Drive CLAIM DATA (CL.ROOT).
  *    Sheet mới (tự tạo ở clmSetup): CLAIM CASES (1 dòng / hồ sơ, cột cuối "Dữ liệu (JSON)" = bản gốc app đọc) · CLAIM APPROVALS ·
  *    CLAIM LOG · CLAIM FILES · CLAIM MONTHLY. Sheet cũ CUSTOMER FEED BACK giữ nguyên; dữ liệu cũ chép 1 lần sang CLAIM CASES (đã đóng, nguồn "cũ").
- *    Thư mục: 1. Product (MMHSOP_008) · 2. RA MMH (RA-SOP-001) · 3. Operations (MMHSOP_002) · 4. Báo cáo hàng tháng MANI HQ;
+ *    Thư mục: 1. Product (MMHSOP_008) · 2. RA MMH (RA-SOP-001) · 3. Operations (MMHSOP_002) · 4. Báo cáo hàng tháng (nội bộ, không gửi MANI HQ — người dùng 18/12/2026);
  *    mỗi hồ sơ "<No>-<yyyyMM>-<Nhóm SP>-<Khách>" trong <luồng>/<năm> + 5 thư mục con (CL.SUB). Đổi luồng ⇒ thư mục chuyển theo.
  *  Quyền: chỉ Product Team Leader, RA MMH / Operations Team Leader (Đàm Hà), Head of Department, Director, Admin (CL.ROLES — đổi:
  *    Script Property CLAIM_ROLES = {"ptl":[PIC],"ra":[PIC],"hod":[PIC],"dir":[PIC]}; người có level hod / director trong RH_Users được xem).
@@ -28,7 +28,7 @@ var CL = {
   APP: 'https://manimedicalhanoi.github.io/MMH-Report/',
   ROLES: { ptl: ['Giang'], ra: ['Dam Ha'], hod: ['Tuyen'], dir: ['Nguyen Ha'] },
   T: { cases: 'CLAIM CASES', ap: 'CLAIM APPROVALS', log: 'CLAIM LOG', files: 'CLAIM FILES', mon: 'CLAIM MONTHLY' },
-  RF: { prod: '1. Product (MMHSOP_008)', ra: '2. RA MMH (RA-SOP-001)', ops: '3. Operations (MMHSOP_002)', mon: '4. Báo cáo hàng tháng MANI HQ' },
+  RF: { prod: '1. Product (MMHSOP_008)', ra: '2. RA MMH (RA-SOP-001)', ops: '3. Operations (MMHSOP_002)', mon: '4. Báo cáo hàng tháng' },
   SUB: ['01 CCF, ảnh, video', '02 Điều tra nội bộ', '03 MANI HQ', '04 Phản hồi bên khiếu nại', '05 Đổi hàng, hủy hàng'],
   STEP: ['', 'Tiếp nhận', 'Phân loại', 'Điều tra nội bộ', 'MANI HQ điều tra', 'Phương án xử lý, phản hồi', 'Đóng hồ sơ', 'Đã đóng'],
   ROUTE: { prod: 'Product · MMHSOP_008', ra: 'RA MMH · RA-SOP-001', ops: 'Operations · MMHSOP_002' },
@@ -498,7 +498,13 @@ function clMonthSave_(d) {
 }
 
 /* ------------------------------------------------------------------ nhắc quá hạn (hwWarm) */
+/** 18/12/2026: báo cáo tháng là nội bộ (không gửi MANI HQ) ⇒ đổi tên thư mục cũ 1 lần (Script Property CLM_RF2). */
+function clRfFix_() {
+  var P = PropertiesService.getScriptProperties(); if (P.getProperty('CLM_RF2')) return;
+  try { var it = clRoot_().getFoldersByName('4. Báo cáo hàng tháng MANI HQ'); while (it.hasNext()) it.next().setName(CL.RF.mon); P.setProperty('CLM_RF2', clNowS_()); } catch (e) {}
+}
 function clmTick_(o) {
+  if (PropertiesService.getScriptProperties().getProperty('CLM_SETUP')) clRfFix_();
   o = o || {};
   var P = PropertiesService.getScriptProperties(), now = new Date(), day = clIso_(now), h = +Utilities.formatDate(now, clTz_(), 'H');
   if (!o.force) {
@@ -534,6 +540,7 @@ function clmSetup_(p) {
   out.setup = P.getProperty('CLM_SETUP') || ''; out.tick = P.getProperty('CLM_TICK_LAST') || '';
   if (op === 'status') { out.cases = ss.getSheetByName(CL.T.cases) ? clAll_().length : 0; out.roles = clRoles_();
     out.users = rhUsers().filter(function (u) { return u.active; }).map(function (u) { return u.pic + ' · ' + u.level + (u.admin ? ' · admin' : '') + ' · ' + (u.dept || ''); }); return out; }
+  if (out.setup || op === 'run') clRfFix_();
   if (op === 'run') {
     ['cases', 'ap', 'log', 'files', 'mon'].forEach(function (k) { clSh_(k); });
     var root = clRoot_(); Object.keys(CL.RF).forEach(function (k) { clFolder_(root, CL.RF[k]); });
