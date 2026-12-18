@@ -9,17 +9,22 @@
    · botMarket op=docl&all=1 ⇒ thêm ia[số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}].
    ════════════════════════════════════════════════════════════════════ */
 const WTI = {
-  VER: '1.0', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
+  VER: '1.1', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Dựng lúc', 'Trạng thái', 'Số mặt hàng', 'Có SP MMH', 'Tổng tiền (đ)', 'Danh mục (JSON)', 'Link', 'Chi phí (USD)', 'Mô hình'],
   DOC_RE: /quyết định phê duyệt khlcnt|kế hoạch lựa chọn|khlcnt|hồ sơ mời thầu|hsmt|chương\s*v\b|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|dự toán/i,
   NOT_RE: /biên bản|báo cáo đánh giá|kết quả|thông báo mời thầu|e-?tbmt|tbmt\.pdf|hợp đồng mẫu|chỉ dẫn nhà thầu|bảng dữ liệu|tiêu chuẩn đánh giá/i,
-  TRY_MAX: 3
+  TRY_MAX: 3,
+  /* v1.1 (18/12/2026): chương HSMT KHÔNG bao giờ có danh mục hàng hóa — trước đây tên file có chữ "HSMT" nên vẫn gửi Claude
+     (lượt 18/12: 8 / 15 file "Tiêu chuẩn đánh giá", "Biểu mẫu hợp đồng", "Điều kiện cụ thể của hợp đồng"… = 0 mặt hàng) */
+  SKIP_RE: /tiêu chuẩn đánh giá|biểu mẫu|mẫu hợp đồng|điều kiện (chung|cụ thể)|chỉ dẫn nhà thầu|bảng dữ liệu|thông báo mời thầu|tư cách hợp lệ|yêu cầu về (năng lực|kinh nghiệm|tài chính|bảo đảm|nhân sự)|e-?hsdt\b(?!.*kỹ thuật)/i,
+  KEEP_RE: /phạm vi cung cấp|danh mục|hàng hóa|yêu cầu (về )?kỹ thuật|chương\s*v\b|dự toán|khlcnt|kế hoạch lựa chọn/i
 };
 function wtiSheet_(ss) { return wtSheet_(ss || wtBook_(), WTI.SH, WTI.HEAD); }
 function wtiDocOk_(sec, kind, name) {
   const t = wtS_(kind) + ' ' + wtS_(name);
   if (sec !== 'kh' && sec !== 'tbmt' && sec !== 'khmt') return false;
   if (WTI.NOT_RE.test(t) && !/hsmt|hồ sơ mời thầu|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|khlcnt/i.test(t)) return false;
+  if (WTI.SKIP_RE.test(wtS_(name)) && !WTI.KEEP_RE.test(wtS_(name))) return false;   // v1.1: chương không có danh mục ⇒ không gọi Claude
   return WTI.DOC_RE.test(t) || sec === 'kh' || sec === 'khmt';
 }
 /** gói app cần trước (build3) — CacheService chia mảnh */
