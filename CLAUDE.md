@@ -1645,3 +1645,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   hwWarm ▸ `clmTick_` 07:00–10:00 T2–T6, 1 lần / ngày: hồ sơ quá hạn ⇒ nhắc người đang phải làm, CC HoD; MANI HQ quá 10 ngày làm việc chưa cập nhật bên khiếu nại ⇒ nhắc PTL (tắt: Script Property `CLM_OFF` = 1).
   Báo cáo tháng: marketing warmCache ▸ `mclTick_` (≤ 20 phút) ⇒ clmMonth ⇒ ô Nội dung mục "yyyyMM_Claim · Khiếu nại chất lượng sản phẩm" (Type Product-Claim, PIC Giang) ở sheet MONTH, tháng hiện tại + tháng trước đến ngày 10; không ghi đè chữ tự gõ (dấu "tự động từ hệ thống Claim").
   Gọi tay: `training?action=clmSetup&key=XIk_fdQ-&op=status|run&full=1` · `marketing?action=mclMonth&key=<8 ký tự cuối SS_ID>&op=dry|run&full=1`. App: Report Hub v24.0 (Claim).
+- **18/12/2026 — Google Form CCF ⇒ hồ sơ Claim (training `RH_ClaimForm.gs`, HUB v3.84)**: hwWarm ▸ `clfTick_` (≤ 10 phút / lần, sau khi `clmSetup op=run`) đọc file câu trả lời của Form "CLAIM FORM _ MANI PRODUCT"
+  (Script Property `CLAIM_FORM_SHEET`, mặc định `CLF.SHEET`; CHỈ ĐỌC) — cột dò theo từ khoá tiêu đề (`CLF.MAP`), câu trả lời MỚI ⇒ `clCreateCore_` (Bước 2 chờ PTL, Kênh "CCF (Google Form)", src `form`, `formKey` chống trùng),
+  ảnh / file đính kèm chép vào "01 CCF, ảnh, video" + email / chuông PTL. Lần đầu chỉ ghi nhận câu trả lời có sẵn (`CLF_SEEN`). Link Form (`getFormUrl`) ⇒ `clmBoot ▸ links.form`.
+  Lệnh: `training?action=clmForm&key=XIk_fdQ-&op=status|dry|sync|reset|use&sheet=<id>` (status liệt kê cả Form / file câu trả lời tên "CLAIM" mà mmh.product thấy). Tắt: `CLF_OFF = 1`.
