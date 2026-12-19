@@ -1,6 +1,6 @@
 /* ══════════════ MMH_MonthClaim.gs — v1.0 (18/12/2026, người dùng yêu cầu) ══════════════
  * BÁO CÁO THÁNG ▸ Key task "yyyyMM_Claim" (khiếu nại chất lượng sản phẩm) TỰ TỔNG HỢP từ hệ thống Claim (Training Hub ▸ RH_Claim.gs ▸ clmMonth):
- *   số khiếu nại mới / đã đóng / đang xử lý / quá hạn, phân luồng (Product · RA MMH · Operations), từng hồ sơ: khách hàng, sản phẩm, hiện tượng, mức độ, tình trạng,
+ *   số khiếu nại mới / đã đóng / đang xử lý / quá hạn, phân luồng (Product · RA MMH · Purchasing & Sales Support), từng hồ sơ: khách hàng, sản phẩm, hiện tượng, mức độ, tình trạng,
  *   phương án; kế hoạch tháng sau = hồ sơ còn mở. Ghi vào ô Nội dung (cột G) của mục tháng ở sheet MONTH (Type "Product-Claim", PIC Giang).
  *   Tháng hiện tại + tháng trước (đến ngày 10 — kịp báo cáo tháng nội bộ; không gửi MANI HQ). Chưa có mục ⇒ tự thêm (chỉ khi tháng có hồ sơ).
  *   KHÔNG ghi đè chữ tự gõ: chỉ ghi khi ô trống hoặc dòng đầu có dấu "tự động từ hệ thống Claim".
