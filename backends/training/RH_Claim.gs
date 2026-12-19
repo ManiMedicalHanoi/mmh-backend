@@ -1,20 +1,21 @@
 /**
  * ============================================================================
- *  RH_Claim.gs — v1.0 (18/12/2026, người dùng yêu cầu) — HỆ THỐNG CLAIM (khiếu nại chất lượng sản phẩm) theo MMHSOP_008 R7
+ *  RH_Claim.gs — v1.1 (19/12/2026: 5 bước, nhánh MMHSOP_002 ⇒ Purchasing & Sales Support Executive) · v1.0 (18/12/2026, người dùng yêu cầu) — HỆ THỐNG CLAIM (khiếu nại chất lượng sản phẩm) theo MMHSOP_008 R7
  * ============================================================================
  *  Dữ liệu: Google Sheet CLAIM DATA (CL.BOOK, giữ link cũ) + thư mục Drive CLAIM DATA (CL.ROOT).
  *    Sheet mới (tự tạo ở clmSetup): CLAIM CASES (1 dòng / hồ sơ, cột cuối "Dữ liệu (JSON)" = bản gốc app đọc) · CLAIM APPROVALS ·
  *    CLAIM LOG · CLAIM FILES · CLAIM MONTHLY. Sheet cũ CUSTOMER FEED BACK giữ nguyên; dữ liệu cũ chép 1 lần sang CLAIM CASES (đã đóng, nguồn "cũ").
- *    Thư mục: 1. Product (MMHSOP_008) · 2. RA MMH (RA-SOP-001) · 3. Operations (MMHSOP_002) · 4. Báo cáo hàng tháng (nội bộ, không gửi MANI HQ — người dùng 18/12/2026);
+ *    Thư mục: 1. Product (MMHSOP_008) · 2. RA MMH (RA-SOP-001) · 3. Purchasing & Sales Support (MMHSOP_002) · 4. Báo cáo hàng tháng (nội bộ, không gửi MANI HQ — người dùng 18/12/2026);
  *    mỗi hồ sơ "<No>-<yyyyMM>-<Nhóm SP>-<Khách>" trong <luồng>/<năm> + 5 thư mục con (CL.SUB). Đổi luồng ⇒ thư mục chuyển theo.
- *  Quyền: chỉ Product Team Leader, RA MMH / Operations Team Leader (Đàm Hà), Head of Department, Director, Admin (CL.ROLES — đổi:
- *    Script Property CLAIM_ROLES = {"ptl":[PIC],"ra":[PIC],"hod":[PIC],"dir":[PIC]}; người có level hod / director trong RH_Users được xem).
- *  Luồng (MMHSOP_008 R7): 1 Tiếp nhận ⇒ 2 Phân loại (PTL đề xuất; Product ⇒ HoD xác nhận · RA MMH / Operations ⇒ Đàm Hà xử lý theo SOP
- *    liên quan, CC HoD + Director, báo kết quả ⇒ đóng) ⇒ 3 Điều tra nội bộ ⇒ 4 MANI HQ (HoD + Director duyệt) ⇒ 5 Phương án (HoD + Director
- *    duyệt) ⇒ 6 Đóng hồ sơ (HoD duyệt). wait = ptl | hod | dir | hd (HoD + Director cùng duyệt) | hq | ra | ops | done.
+ *  Quyền: chỉ Product Team Leader, RA MMH (Operations Team Leader), Purchasing & Sales Support Executive, Head of Department, Director, Admin
+ *    (CL.ROLES — đổi: Script Property CLAIM_ROLES = {"ptl":[PIC],"ra":[PIC],"pss":[PIC],"hod":[PIC],"dir":[PIC]}; level hod / director trong RH_Users được xem).
+ *  Luồng (MMHSOP_008 R7, bản 19/12/2026 — 5 bước): 1 Tiếp nhận ⇒ 2 Phân loại (PTL đề xuất; Product ⇒ HoD xác nhận · RA MMH ⇒ RA-SOP-001 ·
+ *    lỗi tại MMH / hàng tồn NPP ⇒ Purchasing & Sales Support Executive theo MMHSOP_002; CC HoD + Director, báo kết quả ⇒ đóng)
+ *    ⇒ 3 Điều tra (nội bộ; PTL đề xuất ⇒ HoD + Director duyệt ⇒ MANI HQ điều tra) ⇒ 4 Phương án (HoD + Director duyệt) ⇒ 5 Đóng hồ sơ (HoD duyệt).
+ *    wait = ptl | hod | dir | hd (HoD + Director cùng duyệt) | hq | ra | ops | done. Dữ liệu trước v1.1 (6 bước) tự đổi số bước khi đọc (sv = 2).
  *  API (GET hoặc POST payload JSON, phiên email tk) — đi thẳng ở doGet / doPost (clmRoute_):
  *    clmBoot {since}            ⇒ {me, cases (gọn), links, roles, ver}            clmGet {id} ⇒ {case, log, files, approvals}
- *    clmCreate {c, rid}         ⇒ hồ sơ mới (PTL / Đàm Hà / Admin)                 clmUpload {id, sub, name, mime, b64} ⇒ file vào thư mục con
+ *    clmCreate {c, rid}         ⇒ hồ sơ mới (PTL / RA MMH / PSS / Admin)               clmUpload {id, sub, name, mime, b64} ⇒ file vào thư mục con
  *    clmAct {id, op, ver, rid, …} op = classify · investigate · hqupdate · hqdone · propose · respond · report · decide · note · edit · reopen
  *    clmMonth {m} (tk hoặc rhKey) ⇒ tóm tắt tháng cho Key task báo cáo tháng (marketing ▸ MMH_MonthClaim.gs)
  *    clmSetup {key, op: status | run | migrate | migratedry} · clmTick {key, dry} — key = 8 ký tự cuối Script ID
@@ -26,14 +27,14 @@
 var CL = {
   BOOK: '1wsz6wCPKekBXaEU-yQm7T-HfnCsEylfCZTwrqlY5Xcg', ROOT: '1cxjMripSspyVtcrOVmUxteJHN-7dgQMO', OLD: 'CUSTOMER FEED BACK',
   APP: 'https://manimedicalhanoi.github.io/MMH-Report/',
-  ROLES: { ptl: ['Giang'], ra: ['Dam Ha'], hod: ['Tuyen'], dir: ['Nguyen Ha'] },
+  ROLES: { ptl: ['Giang'], ra: ['Dam Ha'], pss: ['Dam Viet'], hod: ['Tuyen'], dir: ['Nguyen Ha'] },
   T: { cases: 'CLAIM CASES', ap: 'CLAIM APPROVALS', log: 'CLAIM LOG', files: 'CLAIM FILES', mon: 'CLAIM MONTHLY' },
-  RF: { prod: '1. Product (MMHSOP_008)', ra: '2. RA MMH (RA-SOP-001)', ops: '3. Operations (MMHSOP_002)', mon: '4. Báo cáo hàng tháng' },
+  RF: { prod: '1. Product (MMHSOP_008)', ra: '2. RA MMH (RA-SOP-001)', ops: '3. Purchasing & Sales Support (MMHSOP_002)', mon: '4. Báo cáo hàng tháng' },
   SUB: ['01 CCF, ảnh, video', '02 Điều tra nội bộ', '03 MANI HQ', '04 Phản hồi bên khiếu nại', '05 Đổi hàng, hủy hàng'],
-  STEP: ['', 'Tiếp nhận', 'Phân loại', 'Điều tra nội bộ', 'MANI HQ điều tra', 'Phương án xử lý, phản hồi', 'Đóng hồ sơ', 'Đã đóng'],
-  ROUTE: { prod: 'Product · MMHSOP_008', ra: 'RA MMH · RA-SOP-001', ops: 'Operations · MMHSOP_002' },
+  STEP: ['', 'Tiếp nhận', 'Phân loại', 'Điều tra (nội bộ / MANI HQ)', 'Phương án xử lý, phản hồi', 'Đóng hồ sơ', 'Đã đóng'], DONE: 6,
+  ROUTE: { prod: 'Product · MMHSOP_008', ra: 'RA MMH · RA-SOP-001', ops: 'Purchasing & Sales Support · MMHSOP_002' },
   WAIT: { ptl: 'Product Team Leader', hod: 'Head of Department', dir: 'Director', hd: 'Head of Department, Director', hq: 'MANI HQ',
-          ra: 'RA MMH', ops: 'Operations Team Leader', done: 'Đã đóng' },
+          ra: 'RA MMH', ops: 'Purchasing & Sales Support Executive', done: 'Đã đóng' },
   /* hạn (ngày làm việc) khi bước bắt đầu */
   SLA: { s2: 2, s2hod: 1, fwd: 3, s3: 7, s4ap: 2, s4: 25, s5: 2, s5ap: 2, s6: 2, hqUp: 10 },
   MAIL_SRC: 'claim', MAX_B64: 28 * 1024 * 1024
@@ -48,7 +49,7 @@ CL.COLS = [
   ['cause', 'Nguyên nhân', 'KẾT QUẢ'], ['hqRes', 'Kết luận MANI HQ', ''], ['prop', 'Phương án', ''], ['swap', 'Đổi hàng (MMHSOP_005)', ''], ['resp', 'Ngày phản hồi', ''], ['closed', 'Ngày đóng', ''],
   ['folderUrl', 'Thư mục', 'HỒ SƠ'], ['nfile', 'Số file', ''], ['src', 'Nguồn', ''], ['upd', 'Cập nhật lúc', ''], ['updBy', 'Người cập nhật', ''], ['json', 'Dữ liệu (JSON)', ''], ['ver', 'Ver', '']
 ];
-CL.H = { ap: ['Thời điểm', 'Mã CCF', 'Bước', 'Điểm phê duyệt', 'Người duyệt', 'Vai', 'Kết quả', 'Nhận xét'],
+CL.H = { ap: ['Thời điểm', 'Mã CCF', 'Bước', 'Nội dung', 'Người duyệt', 'Vai', 'Kết quả', 'Nhận xét'],
          log: ['Thời điểm', 'Mã CCF', 'Bước', 'Hành động', 'Người', 'Email To', 'Email CC', 'Ghi chú'],
          files: ['Thời điểm', 'Mã CCF', 'Loại tài liệu', 'Tên file', 'Link', 'File ID', 'Người tải'],
          mon: ['Tháng', 'Mới', 'Đã đóng', 'Đang mở', 'Quá hạn', 'Theo nhóm SP', 'Theo luồng', 'Tóm tắt', 'Cập nhật lúc'] };
@@ -87,9 +88,9 @@ function clWho_(p) {
   var c = rhCheck(p.tk); if (c.err) return { err: c.err, code: 'AUTH' };
   var u = c.u, R = clRoles_(), lv = String(u.level || '').toLowerCase();
   var me = { pic: u.pic, local: u.local, admin: !!u.admin,
-    ptl: clIn_(R.ptl, u.pic), ra: clIn_(R.ra, u.pic), hod: clIn_(R.hod, u.pic), dir: clIn_(R.dir, u.pic) || lv === 'director', hodLv: lv === 'hod' };
-  me.can = me.admin || me.ptl || me.ra || me.hod || me.dir || me.hodLv;
-  if (!me.can) return { err: 'Chức năng Claim chỉ dành cho Product Team Leader, Đàm Hà, Head of Department, Director.', code: 'PERM' };
+    ptl: clIn_(R.ptl, u.pic), ra: clIn_(R.ra, u.pic), pss: clIn_(R.pss, u.pic), hod: clIn_(R.hod, u.pic), dir: clIn_(R.dir, u.pic) || lv === 'director', hodLv: lv === 'hod' };
+  me.can = me.admin || me.ptl || me.ra || me.pss || me.hod || me.dir || me.hodLv;
+  if (!me.can) return { err: 'Chức năng Claim chỉ dành cho Product Team Leader, RA MMH, Purchasing & Sales Support Executive, Head of Department, Director.', code: 'PERM' };
   return me;
 }
 
@@ -147,7 +148,7 @@ function clMoveFolder_(c) {
 /* ------------------------------------------------------------------ đọc / ghi hồ sơ */
 function clRowOf_(c) {
   var lateD = c.wait === 'done' ? '' : clLate_(c.due);
-  var v = { routeL: CL.ROUTE[c.route] || '', stepL: CL.STEP[c.wait === 'done' ? 7 : c.step] || '', waitL: CL.WAIT[c.wait] || '', lateD: lateD || '',
+  var v = { routeL: CL.ROUTE[c.route] || '', stepL: CL.STEP[c.wait === 'done' ? CL.DONE : c.step] || '', waitL: CL.WAIT[c.wait] || '', lateD: lateD || '',
             harm: c.harm ? 'Có' : (c.harm === false ? 'Không' : ''), swap: c.swap || '', nfile: c.nfile || 0, json: '', ver: c.ver || 1 };
   var o = {}; for (var k in c) if (k.charAt(0) !== '_') o[k] = c[k];
   v.json = JSON.stringify(o);
@@ -165,12 +166,20 @@ function clAll_() {
     V.forEach(function (r, i) {
       if (!hubNorm(r[0])) return;
       var c = clJ_(String(r[n - 2] || ''), null);
-      if (!c) { c = {}; CL.COLS.forEach(function (col, j) { c[col[0]] = r[j]; }); delete c.json; c.legacy = 1; c.wait = 'done'; c.step = 7; }
+      if (!c) { c = {}; CL.COLS.forEach(function (col, j) { c[col[0]] = r[j]; }); delete c.json; c.legacy = 1; c.wait = 'done'; c.step = CL.DONE; }
       c.id = hubNorm(r[0]); c.ver = +r[n - 1] || c.ver || 1; c._row = i + 3;
+      clStepV2_(c);
       out.push(c);
     });
   }
   CL_MEM.all = out; return out;
+}
+/** v1.1: số bước cũ (6 bước: 4 MANI HQ · 5 Phương án · 6 Đóng · 7 Đã đóng) ⇒ 5 bước (MANI HQ thuộc Bước 3). Lưu lại khi hồ sơ được ghi. */
+function clStepV2_(c) {
+  if (c.sv === 2) return c;
+  var st = +c.step || 0; if (st >= 4) c.step = st - 1;
+  if (c.wait === 'done') c.step = CL.DONE;
+  c.sv = 2; return c;
 }
 function clFind_(id) { id = hubNorm(id); var L = clAll_(); for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
 function clSave_(c, by) {
@@ -182,7 +191,7 @@ function clSave_(c, by) {
   PropertiesService.getScriptProperties().setProperty('CLM_VER', String(Date.now()));
 }
 function clLog_(c, act, by, to, cc, note) {
-  clSh_('log').appendRow([clNowS_(), c.id, CL.STEP[c.wait === 'done' ? 7 : c.step] || '', act, by || '', (to || []).join(', '), (cc || []).join(', '), note || '']);
+  clSh_('log').appendRow([clNowS_(), c.id, CL.STEP[c.wait === 'done' ? CL.DONE : c.step] || '', act, by || '', (to || []).join(', '), (cc || []).join(', '), note || '']);
 }
 function clLight_(c) {
   return { id: c.id, no: c.no, ym: c.ym, date: c.date, npp: c.npp, ct: c.ct, cust: c.cust, ptype: c.ptype, code: c.code, lot: c.lot, iss: c.iss,
@@ -197,7 +206,7 @@ function clEmail_(pic) { var u = clUser_(pic); return u && u.active ? u.local + 
 function clPics_(kind) {   /* vai ⇒ danh sách PIC */
   var R = clRoles_();
   if (kind === 'hd') return (R.hod || []).concat(R.dir || []);
-  return (R[kind === 'ops' ? 'ra' : kind] || []).slice();
+  return (R[kind === 'ops' ? 'pss' : kind] || []).slice();
 }
 function clTicket_(pic) {
   try {
@@ -215,7 +224,7 @@ function clNotify_(c, kind, to, cc, subj, lines, by) {
   var kv = [['Mã hồ sơ', mstE_(c.id)], ['Khách hàng', mstE_((c.ct ? c.ct + ' · ' : '') + (c.cust || ''))], ['NPP, đại lý', mstE_(c.npp || '')],
             ['Sản phẩm', mstE_((c.ptype || '') + ' · ' + (c.code || '') + (c.lot ? ' · lô ' + c.lot : ''))], ['Hiện tượng lỗi', mstE_(c.iss || '')],
             ['Mức độ', mstE_(c.sev || 'Chưa phân loại')], ['Luồng xử lý', mstE_(CL.ROUTE[c.route] || '')],
-            ['Bước hiện tại', mstE_((CL.STEP[c.wait === 'done' ? 7 : c.step] || '') + (c.wait !== 'done' ? ' · chờ ' + (CL.WAIT[c.wait] || '') + ' · hạn ' + (c.due || '') : ''))]];
+            ['Bước hiện tại', mstE_((CL.STEP[c.wait === 'done' ? CL.DONE : c.step] || '') + (c.wait !== 'done' ? ' · chờ ' + (CL.WAIT[c.wait] || '') + ' · hạn ' + (c.due || '') : ''))]];
   var mk = function (names, url) {
     return mstDoc_([mstP_('Dear ' + mstE_(names) + ','), mstP_(lines.map(mstE_).join('<br>')), mstH_('THÔNG TIN HỒ SƠ'), mstKv_(kv),
       mstP_('Mở hồ sơ trên Report Hub: ' + mstA_('Claim ' + c.id, url) + (c.folderUrl ? ' · ' + mstA_('Thư mục hồ sơ', c.folderUrl) : '')),
@@ -270,7 +279,7 @@ function clRid_(p, fn) {
 }
 function clMeOut_(me) {
   var R = clRoles_();
-  return { pic: me.pic, admin: me.admin, ptl: me.ptl, ra: me.ra, hod: me.hod, dir: me.dir, hodLv: me.hodLv, roles: R };
+  return { pic: me.pic, admin: me.admin, ptl: me.ptl, ra: me.ra, pss: me.pss, hod: me.hod, dir: me.dir, hodLv: me.hodLv, roles: R };
 }
 function clmBoot_(p, me) {
   var ver = PropertiesService.getScriptProperties().getProperty('CLM_VER') || '0';
@@ -305,7 +314,7 @@ function clClean_(x) {
   return o;
 }
 function clmCreate_(p, me) {
-  if (!(me.ptl || me.ra || me.admin)) return { ok: false, code: 'PERM', error: 'Chỉ Product Team Leader / Đàm Hà tạo hồ sơ.' };
+  if (!(me.ptl || me.ra || me.pss || me.admin)) return { ok: false, code: 'PERM', error: 'Chỉ Product Team Leader, RA MMH, Purchasing & Sales Support Executive tạo hồ sơ.' };
   var x = clJ_(p.c, {}) || {}, d = clClean_(x);
   if (!d.cust || !d.ptype || !d.iss) return { ok: false, code: 'INPUT', error: 'Cần khách hàng, nhóm sản phẩm và hiện tượng lỗi.' };
   var c = clCreateCore_(d, me.pic, { src: 'app' });
@@ -319,7 +328,7 @@ function clCreateCore_(d, by, extra) {
     CL_MEM.all = null;
     var all = clAll_(), no = all.reduce(function (m, z) { return Math.max(m, +z.no || 0); }, 0) + 1;
     var date = d.date || clToday_();
-    c = { no: no, ym: date.slice(0, 4) + date.slice(5, 7), date: date, route: 'prod', step: 2, wait: 'ptl', due: clAddWd_(clToday_(), CL.SLA.s2), ap: {}, nfile: 0, src: 'app', created: clNowS_(), createdBy: by };
+    c = { sv: 2, no: no, ym: date.slice(0, 4) + date.slice(5, 7), date: date, route: 'prod', step: 2, wait: 'ptl', due: clAddWd_(clToday_(), CL.SLA.s2), ap: {}, nfile: 0, src: 'app', created: clNowS_(), createdBy: by };
     for (var k in d) c[k] = d[k];
     if (extra) for (var e in extra) c[e] = extra[e];
     c.id = 'CCF-' + date.slice(0, 4) + '-' + ('00' + no).slice(-3);
@@ -334,7 +343,8 @@ function clCreateCore_(d, by, extra) {
 function clCanAct_(c, me) {
   var w = c.wait;
   if (w === 'ptl' || w === 'hq') return me.ptl || me.admin;
-  if (w === 'ra' || w === 'ops') return me.ra || me.admin;
+  if (w === 'ra') return me.ra || me.admin;
+  if (w === 'ops') return me.pss || me.admin;
   /* điểm phê duyệt: chỉ Head of Department / Director thật (Admin không tự duyệt thay) */
   if (w === 'hod') return me.hod;
   if (w === 'dir') return me.dir;
@@ -358,7 +368,7 @@ function clmAct_(p, me) {
     }
     if (op === 'reopen') {
       if (!(me.ptl || me.admin) || c.wait !== 'done' || c.legacy) { out = { ok: false, code: 'PERM', error: 'Không mở lại được hồ sơ này.' }; return; }
-      clGo_(c, 5, 'ptl', CL.SLA.s5, { closed: '', sent: false }); clLog_(c, 'Mở lại hồ sơ', me.pic, [], [], note); clSave_(c, me.pic); out = { ok: true, case: clLight_(c) }; return;
+      clGo_(c, 4, 'ptl', CL.SLA.s5, { closed: '', sent: false }); clLog_(c, 'Mở lại hồ sơ', me.pic, [], [], note); clSave_(c, me.pic); out = { ok: true, case: clLight_(c) }; return;
     }
     if (c.wait === 'done') { out = { ok: false, code: 'DONE', error: 'Hồ sơ đã đóng.' }; return; }
     if (!clCanAct_(c, me)) { out = { ok: false, code: 'PERM', error: 'Bước này đang chờ ' + (CL.WAIT[c.wait] || '') + '.' }; return; }
@@ -371,7 +381,7 @@ function clmAct_(p, me) {
 }
 /** chuyển trạng thái — chạy trong khoá; email gửi sau khi nhả khoá (_mail) */
 function clDo_(c, op, p, me, note) {
-  var S = CL.SLA, hodC = clPics_('hod'), dirC = clPics_('dir'), ptlC = clPics_('ptl'), raC = clPics_('ra');
+  var S = CL.SLA, hodC = clPics_('hod'), dirC = clPics_('dir'), ptlC = clPics_('ptl'), raC = clPics_('ra'), pssC = clPics_('ops');
   var M = function (kind, to, cc, subj, lines) { return { c: c, kind: kind, to: to, cc: cc, subj: subj, lines: lines }; };
   if (op === 'classify' && c.step === 2 && c.wait === 'ptl') {
     var sev = hubNorm(p.sev), route = hubNorm(p.route) || 'prod';
@@ -382,9 +392,9 @@ function clDo_(c, op, p, me, note) {
       return { ok: true, _mail: M('review', hodC, ptlC, 'Xin xác nhận phân loại', ['Product Team Leader đề xuất phân loại khiếu nại: mức độ nghiêm trọng ' + sev + (c.ltype ? ', loại lỗi ' + c.ltype : '') + '.', note ? 'Ghi chú: ' + note : '', 'Đề nghị xác nhận trong ' + S.s2hod + ' ngày làm việc.'].filter(Boolean)) };
     }
     var sop = route === 'ra' ? 'RA-SOP-001' : 'MMHSOP_002';
-    c.owner = (raC[0] || ''); clGo_(c, 2, route, S.fwd);
+    var ownC = route === 'ra' ? raC : pssC; c.owner = (ownC[0] || ''); clGo_(c, 2, route, S.fwd);
     clLog_(c, 'Chuyển ' + CL.WAIT[route] + ' (' + sop + ')', me.pic, [], [], note);
-    return { ok: true, _move: old !== route, _mail: M('assign', raC, hodC.concat(dirC, ptlC), 'Chuyển xử lý theo ' + sop,
+    return { ok: true, _move: old !== route, _mail: M('assign', ownC, hodC.concat(dirC, ptlC), 'Chuyển xử lý theo ' + sop,
       ['Product Team Leader chuyển hồ sơ khiếu nại để xử lý theo ' + sop + (route === 'ra' ? ' (sự cố nghiêm trọng ảnh hưởng đến sức khỏe).' : ' (lỗi phát sinh tại MMH hoặc trên hàng tồn kho của nhà phân phối).'),
        note ? 'Ghi chú: ' + note : '', 'Sau khi xử lý, đề nghị báo kết quả trên Report Hub ▸ Claim để Product Team Leader lưu thông tin.'].filter(Boolean)) };
   }
@@ -392,10 +402,10 @@ function clDo_(c, op, p, me, note) {
     var ok = hubNorm(p.res) !== 'reject';
     if (!ok && !note) return { ok: false, code: 'INPUT', error: 'Nhập nhận xét khi trả lại.' };
     var role = (me.hod && !(c.wait === 'hd' && (c.ap || {}).hod)) ? 'Head of Department' : 'Director';
-    var point = c.step === 2 ? 'Phân loại' : c.step === 4 ? 'Chuyển MANI HQ điều tra' : c.step === 5 ? 'Phương án xử lý' : c.step === 6 ? 'Đóng hồ sơ' : 'Phê duyệt';
+    var point = c.step === 2 ? 'Phân loại' : c.step === 3 ? 'Chuyển MANI HQ điều tra' : c.step === 4 ? 'Phương án xử lý' : c.step === 5 ? 'Đóng hồ sơ' : 'Phê duyệt';
     clApRec_(c, point, me, role, ok ? 'Đồng ý' : 'Trả lại', note);
     if (!ok) {
-      var back = c.step === 4 ? 3 : c.step; clGo_(c, back, 'ptl', 1, { ap: {}, sent: false });
+      clGo_(c, c.step, 'ptl', 1, { ap: {}, sent: false });
       clLog_(c, point + ': trả lại', me.pic, [], [], note);
       return { ok: true, _mail: M('return', ptlC, hodC.filter(function (x) { return !clIn_([me.pic], x); }), point + ': yêu cầu chỉnh sửa', [role + ' trả lại với nhận xét: ' + note + '.']) };
     }
@@ -404,46 +414,46 @@ function clDo_(c, op, p, me, note) {
       clLog_(c, point + ': ' + role + ' đồng ý', me.pic, [], [], note);
       if (!(c.ap.hod && c.ap.dir)) return { ok: true };
       c.ap = {};
-      if (c.step === 4) { clGo_(c, 4, 'hq', S.s4, { hqUsed: 1, hqUp: clToday_(), hqReqDue: clAddWd_(clToday_(), S.s4ap) });
+      if (c.step === 3) { clGo_(c, 3, 'hq', S.s4, { hqUsed: 1, hqUp: clToday_(), hqReqDue: clAddWd_(clToday_(), S.s4ap) });
         return { ok: true, _mail: M('approved', ptlC, hodC.concat(dirC), 'Đã duyệt chuyển MANI HQ điều tra', ['Head of Department và Director đã phê duyệt chuyển MANI HQ điều tra.', 'Product Team Leader gửi đề nghị điều tra, hồ sơ cho MANI HQ trong ' + S.s4ap + ' ngày làm việc; cập nhật bên khiếu nại 10 ngày làm việc / lần.']) }; }
-      clGo_(c, 5, 'ptl', S.s5, { sent: true });
+      clGo_(c, 4, 'ptl', S.s5, { sent: true });
       return { ok: true, _mail: M('approved', ptlC, hodC.concat(dirC), 'Phương án xử lý đã được phê duyệt', ['Phương án: ' + (c.prop || '') + '.', 'Product Team Leader thông báo kết quả cho bên khiếu nại' + (c.swap ? '; đổi hàng theo MMHSOP_005 (đề xuất xin mẫu).' : '.')]) };
     }
     if (c.step === 2) { clGo_(c, 3, 'ptl', S.s3); clLog_(c, 'Head of Department xác nhận phân loại', me.pic, [], [], note);
-      return { ok: true, _mail: M('approved', ptlC, [], 'Phân loại đã được xác nhận', ['Head of Department đã xác nhận phân loại (' + (c.sev || '') + '). Chuyển Bước 3 Điều tra nội bộ.']) }; }
-    if (c.step === 6) { c.wait = 'done'; c.step = 7; c.closed = clToday_(); clLog_(c, 'Head of Department phê duyệt đóng hồ sơ', me.pic, [], [], note);
+      return { ok: true, _mail: M('approved', ptlC, [], 'Phân loại đã được xác nhận', ['Head of Department đã xác nhận phân loại (' + (c.sev || '') + '). Chuyển Bước 3 Điều tra.']) }; }
+    if (c.step === 5) { c.wait = 'done'; c.step = CL.DONE; c.closed = clToday_(); clLog_(c, 'Head of Department phê duyệt đóng hồ sơ', me.pic, [], [], note);
       return { ok: true, _mail: M('closed', ptlC, hodC.concat(dirC), 'Hồ sơ đã đóng', ['Hồ sơ khiếu nại đã được phê duyệt đóng. Product Team Leader lưu hồ sơ trong 07 ngày làm việc.']) }; }
     return { ok: false, error: 'Bước này không có phê duyệt.' };
   }
-  if (op === 'investigate' && c.step === 3) {
+  if (op === 'investigate' && c.step === 3 && c.wait === 'ptl') {
     var k = hubNorm(p.cause), txt = note;
-    if (k === 'hq') { c.cause = txt || 'Nghi lỗi sản xuất hoặc chưa xác định được nguyên nhân'; clGo_(c, 4, 'hd', S.s4ap, { ap: {} }); clLog_(c, 'Đề nghị chuyển MANI HQ điều tra', me.pic, [], [], txt);
+    if (k === 'hq') { c.cause = txt || 'Nghi lỗi sản xuất hoặc chưa xác định được nguyên nhân'; clGo_(c, 3, 'hd', S.s4ap, { ap: {} }); clLog_(c, 'Đề nghị chuyển MANI HQ điều tra', me.pic, [], [], txt);
       return { ok: true, _mail: M('review', hodC.concat(dirC), ptlC, 'Xin duyệt chuyển MANI HQ điều tra', ['Kết quả điều tra nội bộ: ' + c.cause + '.', 'Product Team Leader đánh giá và đề xuất thông báo MANI HQ điều tra (MMHSOP_008 mục 4.5; gửi CCF, ảnh/video, kết quả điều tra; mẫu vật lý chỉ gửi khi MANI HQ yêu cầu). Đề nghị Head of Department và Director phê duyệt.']) }; }
-    if (k === 'ops' || k === 'ra') { var o2 = c.route; c.route = k; c.cause = txt || (k === 'ops' ? 'Do lưu kho, đóng gói tại MMH' : 'Sự cố nghiêm trọng ảnh hưởng đến sức khỏe'); c.owner = raC[0] || ''; clGo_(c, 2, k, S.fwd);
+    if (k === 'ops' || k === 'ra') { var o2 = c.route; c.route = k; c.cause = txt || (k === 'ops' ? 'Do lưu kho, đóng gói tại MMH' : 'Sự cố nghiêm trọng ảnh hưởng đến sức khỏe'); c.owner = ((k === 'ra' ? raC : pssC)[0] || ''); clGo_(c, 2, k, S.fwd);
       var sop2 = k === 'ra' ? 'RA-SOP-001' : 'MMHSOP_002'; clLog_(c, 'Chuyển ' + CL.WAIT[k] + ' (' + sop2 + ')', me.pic, [], [], txt);
-      return { ok: true, _move: o2 !== k, _mail: M('assign', raC, hodC.concat(dirC, ptlC), 'Chuyển xử lý theo ' + sop2, ['Điều tra nội bộ xác định: ' + c.cause + '.', 'Đề nghị xử lý theo ' + sop2 + ' và báo kết quả trên Report Hub ▸ Claim.']) }; }
+      return { ok: true, _move: o2 !== k, _mail: M('assign', k === 'ra' ? raC : pssC, hodC.concat(dirC, ptlC), 'Chuyển xử lý theo ' + sop2, ['Điều tra nội bộ xác định: ' + c.cause + '.', 'Đề nghị xử lý theo ' + sop2 + ' và báo kết quả trên Report Hub ▸ Claim.']) }; }
     if (k === 'nosample' && !txt) return { ok: false, error: 'Ghi kết luận và lý do không thông báo MANI HQ.' };
-    c.cause = txt || 'Do người sử dụng, bảo quản'; clGo_(c, 5, 'ptl', S.s5, { sent: false });
+    c.cause = txt || 'Do người sử dụng, bảo quản'; clGo_(c, 4, 'ptl', S.s5, { sent: false });
     clLog_(c, 'Kết luận điều tra nội bộ', me.pic, [], [], c.cause); return { ok: true };
   }
   if (op === 'hqupdate' && c.wait === 'hq') { c.hqUp = clToday_(); clLog_(c, 'Cập nhật tiến độ cho bên khiếu nại', me.pic, [], [], note); return { ok: true }; }
   if (op === 'hqsent' && c.wait === 'hq') { c.hqSent = clToday_(); clLog_(c, 'Đã gửi đề nghị điều tra cho MANI HQ', me.pic, [], [], note); return { ok: true }; }
-  if (op === 'hqdone' && c.wait === 'hq') { c.hqRes = note || 'Kết luận chính thức của MANI HQ (file trong thư mục 03 MANI HQ)'; c.cause = c.hqRes; clGo_(c, 5, 'ptl', S.s5, { sent: false });
+  if (op === 'hqdone' && c.wait === 'hq') { c.hqRes = note || 'Kết luận chính thức của MANI HQ (file trong thư mục 03 MANI HQ)'; c.cause = c.hqRes; clGo_(c, 4, 'ptl', S.s5, { sent: false });
     clLog_(c, 'Nhận kết luận chính thức của MANI HQ', me.pic, [], [], note);
     if (/thu hồi|tạm dừng|cảnh báo nguy cơ/i.test(note)) return { ok: true, _mail: M('alert', hodC.concat(dirC), ptlC, 'Kết luận MANI HQ có nội dung tạm dừng / thu hồi', ['Kết luận MANI HQ: ' + note + '.', 'Theo mục 4.3 MMHSOP_008: chuyển RA MMH xử lý theo RA-SOP-001.']) };
     return { ok: true }; }
-  if (op === 'propose' && c.step === 5 && c.wait === 'ptl' && !c.sent) {
+  if (op === 'propose' && c.step === 4 && c.wait === 'ptl' && !c.sent) {
     if (!note) return { ok: false, code: 'INPUT', error: 'Nhập phương án xử lý.' };
-    c.prop = note; c.swap = hubNorm(p.swap) === '1' ? 'Có' : ''; clGo_(c, 5, 'hd', S.s5ap, { ap: {} }); clLog_(c, 'Đề xuất phương án', me.pic, [], [], note);
+    c.prop = note; c.swap = hubNorm(p.swap) === '1' ? 'Có' : ''; clGo_(c, 4, 'hd', S.s5ap, { ap: {} }); clLog_(c, 'Đề xuất phương án', me.pic, [], [], note);
     return { ok: true, _mail: M('review', hodC.concat(dirC), ptlC, 'Xin phê duyệt phương án xử lý', ['Nguyên nhân: ' + (c.cause || '') + '.', 'Phương án đề xuất: ' + note + (c.swap ? ' (có đổi hàng theo MMHSOP_005).' : '.'), 'Đề nghị phê duyệt trong ' + S.s5ap + ' ngày làm việc.']) };
   }
-  if (op === 'respond' && c.step === 5 && c.wait === 'ptl' && c.sent) {
-    c.resp = clToday_(); c.feedback = note; clGo_(c, 6, 'hod', S.s6); clLog_(c, 'Đã thông báo kết quả cho bên khiếu nại; đề xuất đóng hồ sơ', me.pic, [], [], note);
+  if (op === 'respond' && c.step === 4 && c.wait === 'ptl' && c.sent) {
+    c.resp = clToday_(); c.feedback = note; clGo_(c, 5, 'hod', S.s6); clLog_(c, 'Đã thông báo kết quả cho bên khiếu nại; đề xuất đóng hồ sơ', me.pic, [], [], note);
     return { ok: true, _mail: M('review', hodC, ptlC.concat(dirC), 'Xin phê duyệt đóng hồ sơ', ['Đã thông báo kết quả, phương án cho bên khiếu nại ngày ' + c.resp + '.', note ? 'Phản hồi của bên khiếu nại: ' + note : '', 'Đề nghị phê duyệt đóng hồ sơ trong ' + S.s6 + ' ngày làm việc.'].filter(Boolean)) };
   }
   if (op === 'report' && (c.wait === 'ra' || c.wait === 'ops')) {
     if (!note) return { ok: false, code: 'INPUT', error: 'Nhập kết quả xử lý.' };
-    c.prop = note; c.wait = 'done'; c.step = 7; c.closed = clToday_(); clLog_(c, 'Báo kết quả cho Product Team Leader', me.pic, [], [], note);
+    c.prop = note; c.wait = 'done'; c.step = CL.DONE; c.closed = clToday_(); clLog_(c, 'Báo kết quả cho Product Team Leader', me.pic, [], [], note);
     return { ok: true, _mail: M('done', ptlC, hodC.concat(dirC), 'Kết quả xử lý theo ' + (c.route === 'ra' ? 'RA-SOP-001' : 'MMHSOP_002'), ['Kết quả: ' + note + '.', 'Product Team Leader lưu thông tin khiếu nại.']) };
   }
   return { ok: false, code: 'STEP', error: 'Thao tác không hợp lệ ở bước hiện tại.' };
@@ -451,7 +461,7 @@ function clDo_(c, op, p, me, note) {
 
 function clmUpload_(p, me) {
   var c = clFind_(p.id); if (!c) return { ok: false, code: 'NOTFOUND', error: 'Không thấy hồ sơ.' };
-  if (!(me.ptl || me.ra || me.admin)) return { ok: false, code: 'PERM', error: 'Chỉ Product Team Leader / Đàm Hà tải file.' };
+  if (!(me.ptl || me.ra || me.pss || me.admin)) return { ok: false, code: 'PERM', error: 'Chỉ Product Team Leader, RA MMH, Purchasing & Sales Support Executive tải file.' };
   var b64 = String(p.b64 || ''); if (!b64 || b64.length > CL.MAX_B64) return { ok: false, error: 'File trống hoặc quá 20 MB.' };
   var sub = Math.max(0, Math.min(CL.SUB.length - 1, +p.sub || 0)), name = hubNorm(p.name).slice(0, 150) || 'file';
   if (!c.folder) { clMakeFolder_(c); }
@@ -481,7 +491,7 @@ function clMonthData_(m) {
   var label = m.slice(4, 6) + '/' + m.slice(0, 4), byS = Object.keys(by).map(function (k) { return k + ' ' + by[k]; }).join(', ');
   var L = [];
   L.push('Tháng ' + label + ': tiếp nhận ' + neu.length + ' khiếu nại mới' + (byS ? ' (' + byS + ')' : '') + '; đã đóng ' + closed.length + ' hồ sơ; đang xử lý ' + open.length + ' hồ sơ' + (late.length ? ', trong đó ' + late.length + ' hồ sơ quá hạn' : '') + '.');
-  if (neu.length) L.push('Phân luồng hồ sơ mới: Product (MMHSOP_008) ' + rt.prod + ' · RA MMH (RA-SOP-001) ' + rt.ra + ' · Operations (MMHSOP_002) ' + rt.ops + '.');
+  if (neu.length) L.push('Phân luồng hồ sơ mới: Product (MMHSOP_008) ' + rt.prod + ' · RA MMH (RA-SOP-001) ' + rt.ra + ' · Purchasing & Sales Support (MMHSOP_002) ' + rt.ops + '.');
   var hq = open.filter(function (c) { return c.wait === 'hq'; }); if (hq.length) L.push('Chờ MANI HQ kết luận: ' + hq.map(function (c) { return c.id; }).join(', ') + '.');
   L.push('');
   rows.forEach(function (c, i) { L.push((i + 1) + '. ' + c.id + ' · ' + (c.cust || '') + ' · ' + (c.ptype || '') + ' ' + (c.code || '') + ': ' + (c.iss || '') + (c.sev ? ' [' + c.sev + ']' : '') + ' ⇒ ' + stt(c) + (c.prop ? ' · ' + c.prop : (c.cause ? ' · ' + c.cause : ''))); });
@@ -504,8 +514,13 @@ function clRfFix_() {
   var P = PropertiesService.getScriptProperties(); if (P.getProperty('CLM_RF2')) return;
   try { var it = clRoot_().getFoldersByName('4. Báo cáo hàng tháng MANI HQ'); while (it.hasNext()) it.next().setName(CL.RF.mon); P.setProperty('CLM_RF2', clNowS_()); } catch (e) {}
 }
+/** 19/12/2026: nhánh MMHSOP_002 chuyển Purchasing & Sales Support Executive ⇒ đổi tên thư mục 3 1 lần (Script Property CLM_RF3). */
+function clRfFix3_() {
+  var P = PropertiesService.getScriptProperties(); if (P.getProperty('CLM_RF3')) return;
+  try { var it = clRoot_().getFoldersByName('3. Operations (MMHSOP_002)'); while (it.hasNext()) it.next().setName(CL.RF.ops); P.setProperty('CLM_RF3', clNowS_()); } catch (e) {}
+}
 function clmTick_(o) {
-  if (PropertiesService.getScriptProperties().getProperty('CLM_SETUP')) clRfFix_();
+  if (PropertiesService.getScriptProperties().getProperty('CLM_SETUP')) { clRfFix_(); clRfFix3_(); }
   o = o || {};
   var P = PropertiesService.getScriptProperties(), now = new Date(), day = clIso_(now), h = +Utilities.formatDate(now, clTz_(), 'H');
   if (!o.force) {
@@ -541,7 +556,7 @@ function clmSetup_(p) {
   out.setup = P.getProperty('CLM_SETUP') || ''; out.tick = P.getProperty('CLM_TICK_LAST') || '';
   if (op === 'status') { out.cases = ss.getSheetByName(CL.T.cases) ? clAll_().length : 0; out.roles = clRoles_();
     out.users = rhUsers().filter(function (u) { return u.active; }).map(function (u) { return u.pic + ' · ' + u.level + (u.admin ? ' · admin' : '') + ' · ' + (u.dept || ''); }); return out; }
-  if (out.setup || op === 'run') clRfFix_();
+  if (out.setup || op === 'run') { clRfFix_(); clRfFix3_(); }
   if (op === 'run') {
     ['cases', 'ap', 'log', 'files', 'mon'].forEach(function (k) { clSh_(k); });
     var root = clRoot_(); Object.keys(CL.RF).forEach(function (k) { clFolder_(root, CL.RF[k]); });
@@ -564,7 +579,7 @@ function clMigrate_(dry) {
     var link = ''; try { link = RT[i][20] && RT[i][20].getLinkUrl() || RT[i][19] && RT[i][19].getLinkUrl() || ''; } catch (e) {}
     var c = { id: 'CCF-' + (ym.slice(0, 4) || '0000') + '-' + ('00' + no).slice(-3), no: no, ym: ym, date: date, ch: 'CCF (Google Form)', npp: hubNorm(r[1]), by: hubNorm(r[12]),
       ct: hubNorm(r[4]), cust: hubNorm(r[5]), user: hubNorm(r[6]), ptype: hubNorm(r[7]), code: hubNorm(r[8]), lot: hubNorm(r[9]), iss: hubNorm(r[11]),
-      route: 'prod', step: 7, wait: 'done', swap: /yes|có/i.test(hubNorm(r[13])) ? 'Có' : '', prop: hubNorm(r[13]) ? 'Đổi hàng: ' + hubNorm(r[13]) : '',
+      route: 'prod', step: CL.DONE, wait: 'done', sv: 2, swap: /yes|có/i.test(hubNorm(r[13])) ? 'Có' : '', prop: hubNorm(r[13]) ? 'Đổi hàng: ' + hubNorm(r[13]) : '',
       cause: hubNorm(r[16]) || hubNorm(r[14]).split('\n')[0], feedback: hubNorm(r[18]), closed: clDv_(r[15]), resp: clDv_(r[15]),
       folderUrl: link, src: 'cũ (CUSTOMER FEED BACK hàng ' + (i + 5) + ')', legacy: 1, owner: hubNorm(r[12]) };
     add.push(c);

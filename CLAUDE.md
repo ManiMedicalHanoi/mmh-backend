@@ -1649,6 +1649,10 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   (Script Property `CLAIM_FORM_SHEET`, mặc định `CLF.SHEET`; CHỈ ĐỌC) — cột dò theo từ khoá tiêu đề (`CLF.MAP`), câu trả lời MỚI ⇒ `clCreateCore_` (Bước 2 chờ PTL, Kênh "CCF (Google Form)", src `form`, `formKey` chống trùng),
   ảnh / file đính kèm chép vào "01 CCF, ảnh, video" + email / chuông PTL. Lần đầu chỉ ghi nhận câu trả lời có sẵn (`CLF_SEEN`). Link Form (`getFormUrl`) ⇒ `clmBoot ▸ links.form`.
   Lệnh: `training?action=clmForm&key=XIk_fdQ-&op=status|dry|sync|reset|use&sheet=<id>` (status liệt kê cả Form / file câu trả lời tên "CLAIM" mà mmh.product thấy). Tắt: `CLF_OFF = 1`.
+- **19/12/2026 — Claim theo MMHSOP_008 R7 bản 19/12 (RH_Claim.gs v1.1, HUB v3.85, người dùng yêu cầu)**: 5 bước — 1 Tiếp nhận · 2 Phân loại · 3 Điều tra (nội bộ hoặc MANI HQ, gộp bước 3 + 4 cũ) ·
+  4 Phương án · 5 Đóng hồ sơ (`CL.DONE` = 6). Hồ sơ cũ (6 bước) tự đổi số bước khi đọc (`clStepV2_`, cờ `sv: 2`). Nhánh lỗi tại MMH / hàng tồn NPP (`route ops`, MMHSOP_002) ⇒ **Purchasing & Sales Support Executive**
+  (`CL.ROLES.pss` = Dam Viet, `me.pss`); RA MMH (`ra`) giữ Đàm Hà. Thư mục Drive "3. Operations (MMHSOP_002)" tự đổi tên 1 lần (`clRfFix3_`, `CLM_RF3`). Phê duyệt chỉ là luồng chuyển thông tin
+  (trả lại ⇒ PTL bổ sung ở cùng bước). App Report Hub v24.2.
 - **18/12/2026 — Luồng đọc hồ sơ: hết đọc lại vô hạn + bớt lượt gọi Claude (tender-info `MMH_WatchText.gs` v1.7, `MMH_WatchItems.gs` v1.1)**: sheet THEO DÕI · TỪ KHOÁ TÀI LIỆU có dòng TRÙNG mã file
   (wteTick + GitHub cùng ghi 1 file) mà `wteXput_` / `wteAiput_` / `wteEvput_` chỉ ghi dòng đầu (`findNext`) ⇒ dòng trùng giữ trạng thái cũ ⇒ 22 biên bản mở thầu bị đọc lại ở MỌI vòng của workflow Thầu — đọc chữ hồ sơ.
   Nay `wteRowNos_` (findAll) ⇒ ghi kết quả vào mọi dòng cùng mã; `wteXq_` bỏ mã đã có ≥ 1 dòng xong, mỗi mã vào hàng 1 lần; `wteAiqDo_` bỏ mã đã có kết quả Claude ở bất kỳ dòng nào.
