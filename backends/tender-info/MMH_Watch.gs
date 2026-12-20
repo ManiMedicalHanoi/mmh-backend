@@ -505,12 +505,16 @@ function wtReq_(sh, h, me, want, force, noWatch) {
   if (h.status === WT.ST.WAIT) {
     const cur = (h.info || {}).want || [];
     const m = !cur.length || !want.length ? [] : cur.concat(want.filter(function (x) { return cur.indexOf(x) < 0; }));
-    sh.getRange(h.row, 7).setValue(wtInfoWant_(h.info, m.length >= WT_WANT.length ? [] : m));
+    // 20/12/2026: chỉ ghi khi danh sách tài liệu cần tải thật sự đổi (trước: mỗi lượt tự đặt tải ghi lại MỌI dòng đang chờ, trong khoá ghi chung)
+    const s = wtInfoWant_(h.info, m.length >= WT_WANT.length ? [] : m);
+    if (s !== JSON.stringify(h.info || {})) { sh.getRange(h.row, 7).setValue(s); h.info = JSON.parse(s); }
     return { skip: 'wait' };
   }
   if (!force && (h.status === WT.ST.DONE || h.status === WT.ST.NOFILE)) return { skip: 'done' };
-  sh.getRange(h.row, 7).setValue(wtInfoWant_(h.info, want));
-  sh.getRange(h.row, 11, 1, 4).setValues([[WT.ST.WAIT, JSON.stringify(h.files || []), 0, wtNow_()]]);   // cột 14 = lúc vào hàng đợi (app: "đã chờ x phút"; bot ghi đè khi bắt đầu tải)
+  const s2 = wtInfoWant_(h.info, want);
+  sh.getRange(h.row, 7).setValue(s2); h.info = JSON.parse(s2);
+  sh.getRange(h.row, 11, 1, 4).setValues([[WT.ST.WAIT, JSON.stringify(h.files || []), 0, wtNow_()]]);
+  h.status = WT.ST.WAIT; h.tries = 0;   // bản trong bộ nhớ khớp sheet (wtbQueue_ dùng chung 1 lần đọc cho nhiều lượt)   // cột 14 = lúc vào hàng đợi (app: "đã chờ x phút"; bot ghi đè khi bắt đầu tải)
   return {};
 }
 
@@ -713,10 +717,10 @@ function wtTick() {
   // 20/12/2026: 4 bước DỰNG DANH SÁCH cho app (chủ đầu tư · gói theo CĐT · gói gần đây · mọi gói) chuyển sang lượt riêng wtTickB —
   // trước đây đứng sau bước quét trong cùng lượt nên bị bỏ "hết giờ" nhiều lượt liền (20/12: danh sách app cũ 6,5 giờ). Lượt này chỉ còn quét + việc theo giờ.
   const S = [
-    ['tự đặt tải', function () { wtbAuto_(data); }, 300000],
     ['KQTT từ khoá', function () { kqTick_(); }, 300000],
     ['báo cáo ngày', function () { wtzTick_(); }, 300000],
-    ['báo cáo PIC', function () { wtrTick_(); }, 280000]      // gồm xếp tải biên bản mở thầu (wtrMoQueue_)
+    ['báo cáo PIC', function () { wtrTick_(); }, 250000],      // gồm xếp tải biên bản mở thầu (wtrMoQueue_)
+    ['tự đặt tải', function () { wtbAuto_(data); }, 300000]   // nặng nhất ⇒ sau cùng (lượt 20:03 ngày 20/12: đặt trước thì 3 bước nhẹ bị bỏ)
   ];
   S.filter(function (x) { return late[x[0]]; }).concat(S.filter(function (x) { return !late[x[0]]; }))
     .forEach(function (x) { step(x[0], x[1], late[x[0]] ? 320000 : x[2]); });

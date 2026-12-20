@@ -1680,4 +1680,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ④ Gói chỉ cần biên bản mở thầu (`want = ['mo']`): chờ ô thông tin TBMT 1 lần 15 giây (trước 40 + 40 giây).
   ⑤ `doc_text.py ▸ sniff`: tên không đuôi / đuôi lạ (.signe) ⇒ nhận loại theo nội dung (PDF, docx, xlsx, zip, rar, 7z, doc, rtf); tệp lỗi đếm số lần thử chung 2 bộ đọc ("thử n" ở cột Cách đọc), đủ 3 lần thì thôi (MMH_WatchText v1.8).
   ⑥ `tender-dl.yml ▸ next`: chỉ gọi báo cáo gói NPP khi lượt tải có gói ưu tiên (`info.pri < 0`, bot xuất `npp=`) hoặc lượt báo cáo trước ≥ 45 phút.
+  ⑦ (cùng ngày, đo sau Deploy: `tự đặt tải` 273 giây) `wtbAuto_` gọi `wtbQueue_` 5 lượt, mỗi lượt đọc cả sheet TRONG khoá ghi (~4,5 phút / 30 phút ⇒ bot báo bận) ⇒ nay đọc 1 lần bằng
+  `wtHitsLazy_` (cột Thông tin nạp sẵn cho dòng Chờ tải / Đang tải, dòng khác đọc 1 ô khi cần), truyền `opt.ex` dùng chung; `wtReq_` chỉ ghi dòng Chờ tải khi danh sách tài liệu thật sự đổi và cập nhật `h.info` / `h.status` trong bộ nhớ.
+  Đo trên máy chủ thật 20/12: dựng chỉ mục 12 giây / 17.244 dòng; bot mới 22 gói / 3,5 phút, máy chủ trả việc 4–5 giây, không báo bận (trước: ~37 gói / 48 phút); bước quét 16 giây (trước 578–801).
   Thử: harness Node giả lập Sheet (scratchpad, không có trong repo): phát việc mới = cách cũ trên 4.000 dòng (thứ tự, nội dung, trạng thái sheet), chỉ mục cũ không giao trùng.

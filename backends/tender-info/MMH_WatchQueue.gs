@@ -34,6 +34,28 @@ function wtHitsKW_(ss) {
   return out;
 }
 
+/** như wtHitsLite_ nhưng `info` đọc KHI CẦN: dòng Chờ tải / Đang tải nạp sẵn theo khối, dòng khác đọc 1 ô lúc dùng (ghi nhớ; gán h.info = … để cập nhật).
+    Chỉ dùng khi code đụng info của ÍT dòng (wtbQueue_). Vòng lặp đọc info của mọi dòng ⇒ dùng wtHits_. */
+function wtHitsLazy_(ss) {
+  const sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHitsLite_(ss), pre = [], G = {};
+  H.forEach(function (h) { if (h.status === WT.ST.WAIT || h.status === WT.ST.WORK) pre.push(h.row); });
+  let gap = 30, blocks;
+  do {
+    blocks = [];
+    pre.forEach(function (r) { const b = blocks[blocks.length - 1]; if (b && r - b[1] <= gap) b[1] = r; else blocks.push([r, r]); });
+    gap *= 2;
+  } while (blocks.length > WTQI.BLOCKS);
+  blocks.forEach(function (b) { const V = sh.getRange(b[0], 7, b[1] - b[0] + 1, 1).getValues(); for (let k = 0; k < V.length; k++) G[b[0] + k] = V[k][0]; });
+  H.forEach(function (h) {
+    let v, has = false; const row = h.row;
+    if (row in G) { v = wtJson_(wtS_(G[row]), {}) || {}; has = true; }
+    Object.defineProperty(h, 'info', { enumerable: true, configurable: true,
+      get: function () { if (!has) { v = wtJson_(wtS_(sh.getRange(row, 7).getValue()), {}) || {}; has = true; } return v; },
+      set: function (x) { v = x; has = true; } });
+  });
+  return H;
+}
+
 function wtqiBuild_(ss) {
   const t0 = Date.now(), sh = wtSheet_(ss, WT.SH_H, WT.HH), n = sh.getLastRow() - 1, I = { at: t0, rows: Math.max(0, n), e: [] };
   if (n < 1) return I;
