@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: 'run = dựng lại từ nguồn + gửi Training Hub · dry = dựng + kiểm, không gửi · old = dùng data.json trong kho (như trước 13/12) · durq = run + xếp tải ngay các gói chưa rõ thời hạn hợp đồng', default: 'run' }
+      check: { description: 'Số gói cần kiểm có trên app không (IB… / PL…, cách dấu phẩy) — chỉ in số đếm', default: '' }
   push:
     branches: [main]
     paths: ['research/kqtt/data.json', 'tools/kqtt/build3.mjs', 'tools/kqtt/thumbs.json']
@@ -69,7 +70,7 @@ jobs:
           cat work/kq/status.json
       - name: Dựng gói v3 (4 màn hình) + số Sales cập nhật trên Tender Map
         run: node tools/kqtt/build3.mjs "${{ steps.pick.outputs.data }}" /tmp/kq3.json
-        env: { KQTT_LIVE: '1', KQTT_DURQ: "${{ github.event.inputs.mode == 'durq' && '1' || '' }}" }
+        env: { KQTT_LIVE: '1', KQTT_DURQ: "${{ github.event.inputs.mode == 'durq' && '1' || '' }}", KQTT_CHECK: "${{ github.event.inputs.check }}" }
       - name: Gửi gói dữ liệu ⇒ Training Hub
         run: node tools/kqtt/push.mjs /tmp/kq3.json
         env: { KQTT_DRY: "${{ github.event.inputs.mode == 'dry' && '1' || '' }}" }
