@@ -203,11 +203,11 @@ function wtrBidders_(hs) {
 function wtrMoQueue_(force) {
   const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_H, WT.HH), now = Date.now(), res = { n: 0 }, P = PropertiesService.getScriptProperties();
   // 20/12/2026: bước này nằm trong lượt quét 30 phút và trước đây đọc CẢ sheet 17.000 dòng mỗi lượt (vài phút / lần).
-  // Nay: 3 giờ / lần là đủ (chỉ xét gói đã qua giờ đóng thầu ≥ 2 giờ), và chỉ nạp cột Thông tin của TBMT đã tải CHƯA có biên bản / danh sách nhà thầu.
+  // Nay: 3 giờ / lần là đủ (chỉ xét gói đã qua giờ đóng thầu ≥ 2 giờ). Vẫn 1 lệnh đọc cả sheet (~23 giây lúc vắng) — đo thật: nhanh hơn đọc nhẹ nhiều lệnh.
   if (!force && now - (+P.getProperty('WTR_MO_AT') || 0) < 3 * 3600e3) return { skip: 'chưa tới 3 giờ' };
   const hasMo = function (h) { return (h.files || []).some(function (f) { return /nhà thầu tham dự|biên bản mở thầu/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }); };
   const cand = function (h) { return h.type === 'tbmt' && (h.status === WT.ST.DONE || h.status === WT.ST.NOFILE) && !hasMo(h); };
-  const H = (P.getProperty('WT_QI_OFF') === '1' ? wtHits_(ss) : wtHitsLazy_(ss, cand)).filter(cand);
+  const H = wtHits_(ss).filter(cand);
   P.setProperty('WTR_MO_AT', String(now));
   const tR = Date.now();
   const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { busy: true };
