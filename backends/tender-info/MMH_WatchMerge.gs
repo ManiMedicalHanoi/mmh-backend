@@ -54,7 +54,7 @@ const WTM = {
       ] }
   }
 };
-WTM.MK = ['hh', 'nt', 'mo']; WTM.MO_DAYS = 150; WTM.MO_MAX = 12; WTM.MO_MS = 110000;   // mỗi lượt gộp ≤ MO_MAX file mở thầu khi còn file hàng hóa / kết quả chờ
+WTM.MK = ['hh', 'nt', 'mo']; WTM.MO_DAYS = 150; WTM.MO_MAX = 12; WTM.MO_MS = 130000;   // mỗi lượt gộp ≤ MO_MAX file mở thầu khi còn file hàng hóa / kết quả chờ
 WTM.SRC_HEAD = ['Số TBMT', 'Loại', 'File', 'Tên file', 'Lần sửa file', 'Số dòng', 'Gộp lúc', 'Ghi chú'];
 
 /* ── chuẩn hoá chữ / số ── */
@@ -175,7 +175,7 @@ function wtmDrop_(B, bare) {
 
 /* ── nguồn cần gộp ── */
 function wtmSources_(force) {
-  const out = [], moBy = {}, ss = wtBook_(), moCut = Utilities.formatDate(new Date(Date.now() - WTM.MO_DAYS * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  const out = [], moBy = {}, oneBy = {}, ss = wtBook_(), moCut = Utilities.formatDate(new Date(Date.now() - WTM.MO_DAYS * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   wtHits_(ss).forEach(function (h) {
     (h.files || []).forEach(function (f) {
       if (!f.gsheet || !f.id) return;
@@ -187,9 +187,13 @@ function wtmSources_(force) {
         if (!moBy[b] || at >= moBy[b].at) moBy[b] = { at: at, s: { k: 'mo', id: f.id, name: f.name, h: h, ver: f.id } };
         return;
       }
-      if (k) out.push({ k: k, id: f.id, name: f.name, h: h, ver: f.id });
+      // 21/12/2026: mỗi số TBMT × loại chỉ 1 file (bản của lần tải sau cùng). Trước đây gói có 2 file cùng loại (tải lại / dòng mời thầu + dòng kết quả)
+      // thay nhau ghi đè ở MỖI lượt gộp: đo thật 18 file hàng hóa + 17 file nhà thầu bị gộp lại mọi lượt, hết ~240 giây, các bước sau của wtmTick không chạy.
+      if (k) { const b = wtmBare_(h.no) || ('id:' + f.id), kk = k + '|' + b, at = wtS_(h.done) || wtS_(h.last);
+        if (!oneBy[kk] || at >= oneBy[kk].at) oneBy[kk] = { at: at, s: { k: k, id: f.id, name: f.name, h: h, ver: f.id } }; }
     });
   });
+  Object.keys(oneBy).forEach(function (kk) { out.push(oneBy[kk].s); });
   Object.keys(moBy).forEach(function (b) { out.push(moBy[b].s); });
   // thư mục "Gộp thủ công": .xlsx ⇒ đổi sang Google Sheet 1 lần (cạnh file gốc), Google Sheet dùng thẳng
   try {

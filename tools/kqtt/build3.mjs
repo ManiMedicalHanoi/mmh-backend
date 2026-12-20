@@ -178,7 +178,7 @@ if (process.env.KQTT_CHECK) { try {
   const want = process.env.KQTT_CHECK.split(/[\s,;]+/).map(x => x.toUpperCase().replace(/-\d\d$/, '')).filter(Boolean), winIdx = new Set(packs.map(p => p[11]));
   const rc = new Map(); for (const r of rows) rc.set(r[9], (rc.get(r[9]) || 0) + 1);
   for (const no of want) { const L = (D.packs || []).filter(p => String(D.pkgs[p[11]] || '').toUpperCase().includes(no));
-    console.log('KIỂM', no, L.length ? L.map(p => ['KH', 'TBMT', 'KQ'][p[0]] + ' ' + p[1] + (winIdx.has(p[11]) ? ' · trong app' : ' · ngoài cửa sổ') + ' · căn cứ ' + p[3] + ' · danh mục ' + (ia[p[11]] ? ia[p[11]].reduce((t, d) => t + d.r.length, 0) : 0) + ' · dòng SP MMH ' + (dl[p[11]] ? dl[p[11]].length : 0) + ' · nhà thầu ' + (p[16] || 0) + ' · mặt hàng trúng ' + (rc.get(p[11]) || 0)).join(' | ')
+    console.log('KIỂM', no, L.length ? L.map(p => ['KH', 'TBMT', 'KQ'][p[0]] + ' ' + p[1] + (winIdx.has(p[11]) ? ' · trong app' : ' · ngoài cửa sổ') + ' · căn cứ ' + p[3] + ' · danh mục ' + (ia[p[11]] ? ia[p[11]].reduce((t, d) => t + d.r.length, 0) : 0) + ' · dòng SP MMH ' + (dl[p[11]] ? dl[p[11]].length + ' [SL×đơn giá: ' + dl[p[11]].slice(0, 6).map(l => (l[4] || 0) + '×' + (l[5] || 0)).join(', ') + ']' : 0) + ' · nhà thầu ' + (p[16] || 0) + ' · mặt hàng trúng ' + (rc.get(p[11]) || 0)).join(' | ')
       : 'KHÔNG có trong app' + (dlAll && dlAll.some(b => String(b).toUpperCase().includes(no)) ? ' (máy chủ CÓ dòng SP MMH đã xác nhận)' : '') + (iaAll && iaAll.some(b => String(b).toUpperCase().includes(no)) ? ' (máy chủ CÓ danh mục đầy đủ)' : '')); }
 } catch (e) { console.log('KIỂM lỗi', e.message); } }
 fs.writeFileSync(OUT, JSON.stringify(data));
