@@ -245,7 +245,7 @@ function wtmMerge_(opt) {
   const sc = CacheService.getScriptCache();
   if (sc.get('wtm:run') && !opt.force) return { busy: true };
   sc.put('wtm:run', '1', 330);
-  const t0 = Date.now(), res = { hh: 0, nt: 0, mo: 0, rows: 0, skip: [], left: 0 }, ctx = {};
+  const t0 = Date.now(), res = { hh: 0, nt: 0, mo: 0, rows: 0, skip: [], left: 0, did: [] }, ctx = {};
   try {
     const S = wtmSources_(opt.force), B = {}, reg = {};
     WTM.MK.forEach(function (k) {
@@ -263,6 +263,7 @@ function wtmMerge_(opt) {
     const day = function (s) { return String((s.h && (s.h.date || '')) || ''); }, fin = function (s) { return String((s.h && (s.h.done || s.h.last || '')) || ''); };
     todo.sort(function (a, b) { return (pri(a) - pri(b)) || (day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0) || (fin(a) < fin(b) ? 1 : fin(a) > fin(b) ? -1 : 0); });
     const other = todo.filter(function (s) { return s.k !== 'mo'; }).length; let moN = 0;
+    const byId = {}; S.forEach(function (s) { byId[s.id] = s; });
     for (let i = 0; i < todo.length; i++) {
       if (Date.now() - t0 > WTM.BUDGET_MS) { res.left = todo.length - i; break; }
       const s = todo[i];
@@ -275,11 +276,20 @@ function wtmMerge_(opt) {
       if (!bare) { res.skip.push(s.name + ': không đọc được số TBMT'); continue; }
       const cur = reg[k][bare];
       if (!opt.force && cur && cur.ver === s.ver) continue;
+      // 21/12/2026: số TBMT này đã gộp từ MỘT FILE KHÁC còn tồn tại (2 dòng gói khác số nhưng file ghi cùng "Mã TBMT", hoặc tải lại) ⇒ trước đây hai file
+      // thay nhau ghi đè ở mỗi lượt (đo thật ~17 file hàng hóa + ~15 file nhà thầu / lượt, hết 240 giây). Nay chỉ thay khi file này MỚI hơn; file thua ghi "dup:" để không xét lại.
+      let loser = null;
+      if (!opt.force && cur && cur.file && cur.file !== s.id && byId[cur.file]) {
+        if (!(fin(s) > fin(byId[cur.file]))) { wtmDup_(B[k], reg[k], s, bare); res.dup = (res.dup || 0) + 1; continue; }
+        loser = byId[cur.file];
+      }
+      if (res.did.length < 40) res.did.push(k + ':' + bare + (cur ? ' (thay file khác)' : ''));
       const info = wtmInfo_(bare, s.h || null, ctx), now = wtNow_();
       const rows = p.rows.map(function (r) { return [info.region, info.prov, info.inv, info.name || p.name, p.no || bare].concat(r, [s.name, now, bare]); });
       wtmDrop_(B[k], bare);
       if (rows.length) B[k].sh.getRange(B[k].sh.getLastRow() + 1, 1, rows.length, B[k].head.length).setValues(rows);
       wtmReg_(B[k], reg[k], bare, s, rows.length, p.miss.length ? 'thiếu cột: ' + p.miss.slice(0, 6).join(', ') + (p.miss.length > 6 ? '…' : '') : '');
+      if (loser) wtmDup_(B[k], reg[k], loser, bare);
       res[k]++; res.rows += rows.length;
     }
   } catch (e) { res.err = String(e.message || e); }
@@ -288,6 +298,12 @@ function wtmMerge_(opt) {
   res.ms = Date.now() - t0;
   PropertiesService.getScriptProperties().setProperty('WT_MG_LAST', JSON.stringify({ at: wtNow_(), hh: res.hh, nt: res.nt, mo: res.mo, rows: res.rows, left: res.left, skip: res.skip.length, err: res.err || '' }));
   return Object.assign(res, { urls: wtmUrls_() });
+}
+/** file cùng số TBMT với file đã gộp ⇒ ghi 1 dòng "dup:<id file>" trong Nguồn đã gộp (lượt sau coi như đã xét) */
+function wtmDup_(B, reg, s, bare) {
+  const key = 'dup:' + s.id; if (reg[key]) return;
+  B.src.appendRow([key, 'trùng số', s.id, s.name, s.ver, 0, wtNow_(), 'cùng số TBMT ' + bare + ' với file đã gộp']);
+  reg[key] = { row: B.src.getLastRow(), file: s.id, ver: s.ver };
 }
 function wtmReg_(B, reg, bare, s, n, note) {
   const row = [bare, s.drop ? 'thủ công' : 'bot', s.id, s.name, s.ver, n, wtNow_(), note || ''];
