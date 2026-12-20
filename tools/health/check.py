@@ -148,7 +148,7 @@ else:
     # lượt 30 phút bắt đầu mà không ghi xong (Google dừng ở 6 phút) ⇒ báo bước đang chạy dở
     tl = p.get('tickLast') or {}
     if p.get('tick') and tl.get('at') != p.get('tick') and hours(vn(p.get('tick'))) > 0.2:
-        add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'warn', 'lượt %s không chạy xong (bị dừng giữa chừng) · lượt xong trước: %s' % (p.get('tick')[11:16], ', '.join('%s %s' % (a, b) for a, b in (tl.get('st') or [])[:10])), 'Máy chủ')
+        add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'warn', 'lượt %s không chạy xong (bị dừng giữa chừng) · lượt xong trước: %s' % (p.get('tick')[11:16], ', '.join('%s %s' % (a, b) for a, b in (tl.get('st') or [])[:10])) + (' · đang ở bước: ' + p.get('tickNow') if p.get('tickNow') else ''), 'Máy chủ')
     elif tl.get('at'):
         add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'ok', 'lượt %s · %s giây' % (tl.get('at', '')[11:16], tl.get('sec', '?')), 'Máy chủ')
     # 20/12/2026: 4 bước dựng danh sách cho app chạy ở lượt riêng (wtTickB) — cũ quá 2 giờ hoặc có bước bị bỏ ⇒ báo

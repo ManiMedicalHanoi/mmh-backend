@@ -200,8 +200,15 @@ function wtrBidders_(hs) {
   return null;
 }
 /** TBMT đã tải mà đã qua giờ đóng thầu ⇒ xếp hàng tải lại CHỈ phần mở thầu (bot cloud) */
-function wtrMoQueue_() {
-  const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHits_(ss), now = Date.now(), res = { n: 0 };
+function wtrMoQueue_(force) {
+  const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_H, WT.HH), now = Date.now(), res = { n: 0 }, P = PropertiesService.getScriptProperties();
+  // 20/12/2026: bước này nằm trong lượt quét 30 phút và trước đây đọc CẢ sheet 17.000 dòng mỗi lượt (vài phút / lần).
+  // Nay: 3 giờ / lần là đủ (chỉ xét gói đã qua giờ đóng thầu ≥ 2 giờ), và chỉ nạp cột Thông tin của TBMT đã tải CHƯA có biên bản / danh sách nhà thầu.
+  if (!force && now - (+P.getProperty('WTR_MO_AT') || 0) < 3 * 3600e3) return { skip: 'chưa tới 3 giờ' };
+  const hasMo = function (h) { return (h.files || []).some(function (f) { return /nhà thầu tham dự|biên bản mở thầu/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }); };
+  const cand = function (h) { return h.type === 'tbmt' && (h.status === WT.ST.DONE || h.status === WT.ST.NOFILE) && !hasMo(h); };
+  const H = (P.getProperty('WT_QI_OFF') === '1' ? wtHits_(ss) : wtHitsLazy_(ss, cand)).filter(cand);
+  P.setProperty('WTR_MO_AT', String(now));
   const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { busy: true };
   try {
     H.forEach(function (h) {
@@ -876,7 +883,7 @@ function wtrAction_(p) {
   }
   if (op === 'feed') return wtS_(p.dry) === '1' || wtS_(p.pic) || +p.days ? wtaFeed_({ dry: true, days: +p.days || 0, pic: wtS_(p.pic), loose: wtS_(p.loose) === '1' }) : wtaFeed_({ send: true });   // MMH_WatchArea.gs
   if (op === 'feedstat') { return { ok: true, on: P.getProperty('WTA_FEED') !== '0', day: P.getProperty('WTA_FEED_DAY') || '', last: wtJson_(P.getProperty('WTA_FEED_LAST'), null), pend: wtpAll_().length, pendLast: wtJson_(P.getProperty('WTPQ_LAST'), null) }; }
-  if (op === 'moq') return Object.assign({ ok: true }, wtrMoQueue_());
+  if (op === 'moq') return Object.assign({ ok: true }, wtrMoQueue_(true));
   if (op === 'on') { P.setProperty('WTR_ON', '1'); return { ok: true, on: true }; }
   if (op === 'off') { P.deleteProperty('WTR_ON'); return { ok: true, on: false }; }
   return { ok: false, error: 'op = status | find | pkg | dry | sample | moq | on | off' };
