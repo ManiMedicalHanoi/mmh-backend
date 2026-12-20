@@ -125,7 +125,8 @@ function wtbExOf_(m, r) {
 function wtbQueue_(ss, list, opt) {
   const res = { queued: 0, merged: 0, skipDone: 0, skipWork: 0, added: 0 };
   const me = { mail: opt.mail || '', pic: opt.by || 'Tải hàng loạt', local: wtLocal_(opt.mail || '') };
-  const sh = wtSheet_(ss, WT.SH_H, WT.HH), ex = wtbExMap_(wtHits_(ss)), now = wtNow_(), add = [];
+  // 20/12/2026: opt.ex = bảng dòng đã có DÙNG CHUNG cho nhiều lượt gọi (wtbAuto_ gọi 5 lượt ⇒ trước đây đọc cả sheet 5 lần trong khoá ghi, ~270 giây)
+  const sh = wtSheet_(ss, WT.SH_H, WT.HH), ex = opt.ex || wtbExMap_(wtHits_(ss)), now = wtNow_(), add = [];
   const wantOf = function (t) { const w = opt.want || []; return Array.isArray(w) ? w : (w[t] || []); };
   list.slice(0, opt.max || 5000).forEach(function (r) {
     const want = wantOf(r.type), h = wtbExOf_(ex, r);
@@ -136,15 +137,14 @@ function wtbQueue_(ss, list, opt) {
         if (want.length) inf.want = want; else delete inf.want;
         if (typeof opt.pri === 'number') inf.pri = opt.pri;
         if (ag0) inf.ag = 1; else delete inf.ag;
-        sh.getRange(h.row, 7).setValue(JSON.stringify(inf));
+        sh.getRange(h.row, 7).setValue(JSON.stringify(inf)); h.info = inf;
       }
       if (q.skip === 'wait' && opt.promote && h.row > 0) {   // v1.3: gói địa bàn MMH đang chờ (vd. chờ máy Agent) ⇒ nâng ưu tiên + cho bot cloud nhận
-        const inf = Object.assign({}, h.info || {}), cur = (wtJson_(wtS_(sh.getRange(h.row, 7).getValue()), {}) || {}).want;
-        if (Array.isArray(cur)) { if (cur.length) inf.want = cur; else delete inf.want; }
+        const inf = Object.assign({}, h.info || {});   // wtReq_ đã cập nhật h.info theo bản vừa ghi (không cần đọc lại ô)
         let ch = false;
         if (typeof opt.pri === 'number' && !(typeof inf.pri === 'number' && inf.pri <= opt.pri)) { inf.pri = opt.pri; ch = true; }
         if (!opt.ag && inf.ag) { delete inf.ag; ch = true; }
-        if (ch) { sh.getRange(h.row, 7).setValue(JSON.stringify(inf)); res.promoted = (res.promoted || 0) + 1; }
+        if (ch) { sh.getRange(h.row, 7).setValue(JSON.stringify(inf)); h.info = inf; res.promoted = (res.promoted || 0) + 1; }
       }
       if (!q.skip) res.queued++; else if (q.skip === 'wait') res.merged++; else if (q.skip === 'work') res.skipWork++; else res.skipDone++;
       return;
@@ -335,13 +335,17 @@ function wtbAuto_(data, o) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) { out.busy = 1; return out; }
   try {
-    const ss = wtBook_();
-    out.resTarget = wttQueue_(ss, LT);
+    const ss = wtBook_(), t1 = Date.now();
+    // 20/12/2026: đọc GÓI TÌM THẤY 1 lần, bản nhẹ (cột Thông tin chỉ nạp cho dòng đang chờ / đang tải, dòng khác đọc khi cần) — MMH_WatchQueue.gs ▸ wtHitsLazy_
+    const ex = PropertiesService.getScriptProperties().getProperty('WT_QI_OFF') === '1' ? null : wtbExMap_(wtHitsLazy_(ss));
+    out.readMs = Date.now() - t1;
+    out.resTarget = wttQueue_(ss, LT, ex);
     out.res = {
-      kqdt: wtbQueue_(ss, L.kqdt, { want: WTB.AUTO.kqdt, pri: WTB.AUTO.PRI, by: 'Tự động hằng ngày' }),
-      tbmt: wtbQueue_(ss, L.tbmt, { want: WTB.AUTO.tbmt, pri: WTB.AUTO.PRI, ag: 1, by: 'Tự động hằng ngày' }),
-      khmt: wtbQueue_(ss, L.khmt, { want: WTB.AUTO.khmt, pri: WTB.AUTO.PRI, ag: 1, by: 'Tự động hằng ngày' })
+      kqdt: wtbQueue_(ss, L.kqdt, { want: WTB.AUTO.kqdt, pri: WTB.AUTO.PRI, by: 'Tự động hằng ngày', ex: ex }),
+      tbmt: wtbQueue_(ss, L.tbmt, { want: WTB.AUTO.tbmt, pri: WTB.AUTO.PRI, ag: 1, by: 'Tự động hằng ngày', ex: ex }),
+      khmt: wtbQueue_(ss, L.khmt, { want: WTB.AUTO.khmt, pri: WTB.AUTO.PRI, ag: 1, by: 'Tự động hằng ngày', ex: ex })
     };
+    out.lockMs = Date.now() - t1;
   } finally { lock.releaseLock(); }
   P.setProperty('WT_AUTO_FROM', today);
   P.setProperty('WT_AUTO_LAST', JSON.stringify({ at: wtNow_(), from: from, target: out.target, resTarget: out.resTarget, n: out.n, res: out.res }));

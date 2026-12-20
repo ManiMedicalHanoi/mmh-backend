@@ -180,10 +180,10 @@ function wttPick_(data, types, from, to, T) {
     .filter(function (r) { return wttLabels_(T, r.inv).length > 0; });
 }
 /** đặt tải gói địa bàn MMH (giữ khoá ghi ngoài): Kết quả + TBMT ⇒ bot cloud ưu tiên 0 (gói đang chờ cho máy Agent ⇒ chuyển sang cloud) */
-function wttQueue_(ss, L) {
+function wttQueue_(ss, L, ex) {
   return {
-    kqdt: wtbQueue_(ss, L.kqdt || [], { want: WTT.WANT.kqdt, pri: 0, by: 'Địa bàn MMH', promote: 1 }),
-    tbmt: wtbQueue_(ss, L.tbmt || [], { want: WTT.WANT.tbmt, pri: 0, by: 'Địa bàn MMH', promote: 1 })
+    kqdt: wtbQueue_(ss, L.kqdt || [], { want: WTT.WANT.kqdt, pri: 0, by: 'Địa bàn MMH', promote: 1, ex: ex || undefined }),
+    tbmt: wtbQueue_(ss, L.tbmt || [], { want: WTT.WANT.tbmt, pri: 0, by: 'Địa bàn MMH', promote: 1, ex: ex || undefined })
   };
 }
 /** botGrabInv op=targets {from, dry} — đặt tải TỒN ĐỌNG của địa bàn MMH: Kết quả từ `from` (mặc định 01/01/2026) + TBMT ≤ 45 ngày */
