@@ -158,7 +158,7 @@ try {
     for (const [k, nm] of [['tender-hungvi', 'Hùng Vĩ'], ['tender-icare', 'I-Care']]) {
       const u = (B[k] || {}).url; if (!u) continue;
       const j = await (await fetch(u + '?action=winMap&from=' + frm, { redirect: 'follow', signal: AbortSignal.timeout(90000) })).json();
-      for (const r of j.rows || []) { const rs = String(r.result || '').trim(); if (rs && !/^pend/i.test(rs)) continue;   // cùng luật npp_report.load_npp: trống hoặc Pending const no = String(r.tbmt || '').toUpperCase().replace(/\s+/g, '').replace(/-\d+$/, ''); if (/^IB\d{8,12}$/.test(no)) o[no] = nm; }
+      for (const r of j.rows || []) { const rs = String(r.result || '').trim(); if (rs && !/^pend/i.test(rs)) continue; /* cùng luật npp_report.load_npp: trống hoặc Pending */ const no = String(r.tbmt || '').toUpperCase().replace(/\s+/g, '').replace(/-\d+$/, ''); if (/^IB\d{8,12}$/.test(no)) o[no] = nm; }
     }
     fs.writeFileSync(OUT + '/hub/npp.json', JSON.stringify(o)); stat.npp = Object.keys(o).length;
   } catch (e) { console.log('  (bỏ qua) gói NPP đang dự:', e.message); stat.npp = -1; }
