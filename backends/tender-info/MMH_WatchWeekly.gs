@@ -108,7 +108,7 @@ function wtwWeek_(p) {
         (dc.hits || []).forEach(function (h) {
           const g = byName[h.grp] || null, specs = g ? wtwSpecs_(g.spec) : (h.spec || []).map(function (s) { return s === 'dent' ? 'Nha khoa' : 'Nhãn khoa'; });
           specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', where: dc.kind || dc.name || 'hồ sơ', snip: wtS_(h.snip).slice(0, 300), url: dc.url || '',
-            item: wtS_(h.item).slice(0, 90), ev: h.ev || null }); });   // v1.5: ev = đánh giá cấu hình (pkg_eval.py)
+            item: wtS_(h.item).slice(0, 90), ev: h.ev || null, iq: h.iq || null }); });   // v1.5: ev = đánh giá cấu hình (pkg_eval.py)
         });
       });
       const hsmt = type === 'khmt' ? '' : read ? 'Đã đọc' : docs.length ? 'Không đọc được chữ' : hasFile ? 'Đã tải, chưa đọc' : 'Chưa tải HSMT';
@@ -178,7 +178,7 @@ function wtwClosed_(data, DOC, from, to, crm, wins, H, PEND) {
   (data.tbmt || []).forEach(function (r) {
     const cl = wtwDay_(r.open), b = wtBare_(r.no); if (!b || seen[b] || !cl || cl < from || cl > to) return;
     const lines = [];
-    (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 8) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), snip: wtS_(h.snip).slice(0, 200), ev: h.ev || null, url: dc.url || '' }); }); });
+    (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 8) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), snip: wtS_(h.snip).slice(0, 200), ev: h.ev || null, iq: h.iq || null, url: dc.url || '' }); }); });
     const npp = NB[b] || [];
     if (!lines.length && !npp.length && !PEND[b]) return;
     seen[b] = 1;
@@ -209,7 +209,7 @@ function wtwPart_(data, DOC, PEND, H) {
   Object.keys(want).forEach(function (b) {
     if (KQ[b] && !(NB[b] || []).some(function (x) { return x.res === 'P'; })) return;   // đã đăng kết quả
     const r = TB[b] || {}, N = NB[b] || [], sm = src[b] || {};
-    const lines = []; (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 10) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), ev: h.ev || null, spec: (h.spec || [])[0] || '' }); }); });
+    const lines = []; (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 10) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), ev: h.ev || null, iq: h.iq || null, spec: (h.spec || [])[0] || '' }); }); });
     out.push({ b: b, no: wtS_(r.no) || b, name: wtS_(r.name).slice(0, 300), inv: wtS_(r.inv) || (N[0] || {}).inv || '', prov: wtS_(r.prov) || (N[0] || {}).prov || '',
       close: wtwDay_(r.open) || (N[0] || {}).close || '', price: wtrNum_(r.price), kq: KQ[b] ? 1 : 0, lines: lines, npp: N, page: sm.page || '', hsmt: sm.hsmt || '',
       link: WTW.MAP + '?pk=' + encodeURIComponent(b) + '&pv=' + encodeURIComponent(wtS_(r.prov)) });

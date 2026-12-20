@@ -8,6 +8,9 @@ import { RELATED, EYE_CTX, DENT_CTX, MMH_LIKE } from './related.mjs';
 const [, , DATA, HUB, PK, KHO, OUT, RAW] = process.argv;
 const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const D = J(DATA), hh = J(HUB + '/hh.json'), nt = J(HUB + '/nt.json'), th = J(HUB + '/th.json'), pk = J(PK), kho = J(KHO).values;
+// 21/12/2026: nguồn bổ sung (fetch.mjs ⑥ ⑦ ⑧) — không có file thì coi như rỗng
+const JO = (f, d) => { try { return J(HUB + '/' + f); } catch (e) { return d; } };
+const MO = JO('mo.json', []), DOCL = JO('docl.json', {}), NPPP = JO('npp.json', {});
 const num = v => { const n = parseFloat(String(v || '').replace(/,/g, '')); return isFinite(n) ? n : 0; };
 const vnum = v => { const n = parseFloat(String(v || '').replace(/\./g, '').replace(/,/g, '.')); return isFinite(n) ? n : 0; };   // "188.800.000"
 const tbBase = s => String(s || '').toUpperCase().replace(/-\d+$/, '').trim();
@@ -161,6 +164,9 @@ const NAME_DEN = /nha khoa|\brang\b|\bham mat|noi nha|chinh nha|implant/;
 const THM = new Map(TH.map(r => [tbBase(r['Số TBMT']), r]));
 const F = mk([]), STG = { khmt: 0, tbmt: 1, kqdt: 2 };
 const NB = new Map(); for (const r of nt) { const tb = tbBase(r[0]); let s = NB.get(tb); if (!s) NB.set(tb, s = new Set()); s.add(fold(r[2]).slice(0, 40)); }
+// gói đã mở thầu, CHƯA có danh sách nhà thầu của kết quả ⇒ dùng bảng "Nhà thầu tham dự" của biên bản mở thầu (số nhà thầu + chi tiết, chưa rõ trúng)
+const MOB = new Map(); for (const r of MO) { const tb = tbBase(r[0]); if (!tb || NB.has(tb)) continue; let a = MOB.get(tb); if (!a) MOB.set(tb, a = []); a.push(r); }
+for (const [tb, a] of MOB) NB.set(tb, new Set(a.map(r => fold(r[2]).slice(0, 40))));
 const SVC = /dich vu|sua chua|bao duong|bao tri|kiem dinh|hieu chuan|xay dung|thi cong|cai tao|tu van|giam sat|bao hiem|ve sinh|an ninh|bao ve|in an|phan mem|cong nghe thong tin|xe (o to|cuu thuong)|van phong pham|suat an|thuc pham|qua tang|dien nang|nhien lieu|xang dau|giat la|chat thai|\bthue\b|kiem toan|dao tao|quang cao|su kien|noi that|ban ghe|dong phuc|mua sam tai san/;
 const packs = []; const seen = new Set();
 for (const p of pk) {
@@ -172,16 +178,27 @@ for (const p of pk) {
   if (ht === 'BV Mắt') { sp |= 1; basis = basis || 1; } if (ht === 'BV Răng Hàm Mặt') { sp |= 2; basis = basis || 1; }
   const fp = fold(p['Tên gói']);
   if (!sp) { if (NAME_EYE.test(fp)) { sp |= 1; basis = 3; } if (NAME_DEN.test(fp)) { sp |= 2; basis = 3; } }
+  // 21/12/2026: căn cứ 4 = hồ sơ (HSMT / QĐ KHLCNT) đã đọc có dòng Claude xác nhận là sản phẩm MMH · căn cứ 5 = NPP của MMH đang dự (file thầu NPP).
+  // Trước đây gói "vật tư y tế" của bệnh viện đa khoa không lên app dù hồ sơ đã đọc ra dao, chỉ, trâm (79 / 125 gói).
+  const dc = DOCL[tb] || 0, np = NPPP[tb] ? 1 : 0;
+  if (dc) { if (!sp || basis === 3) basis = 4; sp |= dc; }
+  if (np) { if (!sp) basis = 5; sp |= 1; }
   if (!sp) continue;
-  if (basis !== 2 && SVC.test(fp)) continue;
-  const cat = it ? 0 : /\bthuoc\b(?! nhuom)|duoc lieu|vac xin|sinh pham/.test(fp) && !/vat tu/.test(fp) ? 2 : /may |thiet bi|he thong|trang bi/.test(fp) && !/vat tu|tieu hao|hoa chat/.test(fp) ? 1 : 0;
+  if (basis !== 2 && basis !== 4 && basis !== 5 && SVC.test(fp)) continue;
+  const cat = (it || dc || np) ? 0 : /\bthuoc\b(?! nhuom)|duoc lieu|vac xin|sinh pham/.test(fp) && !/vat tu/.test(fp) ? 2 : /may |thiet bi|he thong|trang bi/.test(fp) && !/vat tu|tieu hao|hoa chat/.test(fp) ? 1 : 0;
   const key = st + '|' + tb; if (seen.has(key)) continue; seen.add(key);
   const h = hospId(inv), op = dmyd(p['Mở thầu']);
   packs.push([st, ymd(p['Ngày']), sp, basis, h, vnum(p['Giá gói']), vnum(p['Giá trúng']), winId(p['Nhà thầu trúng']), F.id(String(p['Hình thức'] || '').split(',')[0].trim()), op,
     T.name.id(String(p['Tên gói']).replace(/\s+/g, ' ').trim().slice(0, 140)), T.pkg.id(tb), tr ? dmyd(tr['Đóng thầu']) : op, tr ? +tr['Số phần / lô'] || 0 : 0, it & 3 ? 1 : 0, cat, NB.has(tb) ? NB.get(tb).size : 0]);
 }
 console.log('gói theo giai đoạn:', packs.length, ['KH', 'TBMT', 'KQ'].map((s, i) => s + ' ' + packs.filter(x => x[0] === i).length).join(' · '),
-  '· căn cứ:', [1, 2, 3].map(b => b + ':' + packs.filter(x => x[3] === b).length).join(' '));
+  '· căn cứ:', [1, 2, 3, 4, 5].map(b => b + ':' + packs.filter(x => x[3] === b).length).join(' '));
+// chi tiết nhà thầu của gói đã mở thầu chưa có kết quả (bảng mở thầu) — cờ trúng = 0, app ghi "Chờ kết quả" khi gói chưa ở bước kết quả
+{ const kqSet = new Set(packs.filter(p => p[0] === 2).map(p => p[11])); let n = 0, g = 0;
+  for (const p of packs) { if (p[0] !== 1 || kqSet.has(p[11])) continue; const a = MOB.get(T.pkg.a[p[11]]); if (!a) continue; g++;
+    const LI2 = new Map();
+    for (const r of a) { const w = winId(r[2]); if (w < 0) continue; const lot = String(r[1] || '').trim(); if (!LI2.has(lot)) LI2.set(lot, LI2.size); bids.push([p[11], LI2.get(lot), w, Math.round(num(r[3])), 0]); n++; } }
+  console.log('bảng mở thầu (gói chưa có kết quả):', g, 'gói ·', n, 'dòng · file mở thầu có', MOB.size, 'gói'); }
 D.wins = W.a; D.winNpp = W.npp; D.types = T.type.a; D.brands = T.brand.a; D.pkgs = T.pkg.a; D.provs = T.prov.a; D.names = T.name.a;
 D.lots = LOTS.a; D.bids = bids; D.forms = F.a;
 D.pcols = ['st', 'd', 'sp', 'basis', 'h', 'price', 'win', 'w', 'form', 'open', 'nm', 'k', 'close', 'lots', 'items', 'cat', 'nb'];

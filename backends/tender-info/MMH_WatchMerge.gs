@@ -40,9 +40,21 @@ const WTM = {
         ['Giá trúng thầu (VND)', ['gia trung thau'], 1], ['Lý do không đáp ứng', ['ly do khong dap ung', 'ly do']],
         ['Thời gian thực hiện gói thầu', ['thoi gian thuc hien goi thau']], ['Thời gian thực hiện gói thầu chi tiết', ['thoi gian thuc hien goi thau chi tiet']],
         ['Thời gian thực hiện hợp đồng', ['thoi gian thuc hien hop dong']], ['Các nội dung khác (nếu có)', ['cac noi dung khac', 'noi dung khac']]
+      ] },
+    /* 21/12/2026 (rà soát hiển thị Tender Result + email): bảng "Nhà thầu tham dự" của BIÊN BẢN MỞ THẦU (gói đã mở thầu, chưa có kết quả) gộp vào FILE RIÊNG —
+       KHÔNG trộn vào file nt (file nt = danh sách nhà thầu của KẾT QUẢ: nhiều nơi coi dòng không ghi "trúng" là trượt). Chỉ gói có tin trong WTM.MO_DAYS ngày. */
+    mo: { name: 'Biên bản mở thầu - Tổng hợp nhà thầu tham dự', prop: 'WT_MG_MO', sheet: 'Nhà thầu tham dự (mở thầu)', need: ['Tên nhà thầu', 'Giá dự thầu|Giá dự thầu sau giảm giá|Mã số thuế|Mã định danh'], min: 3,
+      re: /tham\s*d[ựu]/i,
+      cols: [
+        ['STT', ['stt']], ['Mã phần (lô)', ['ma phan lo', 'ma phan']], ['Tên phần (lô)', ['ten phan lo', 'ten phan']], ['Mã định danh', ['ma dinh danh']],
+        ['Mã số thuế', ['ma so thue']], ['Tên nhà thầu', ['ten nha thau']], ['Giá dự thầu', ['gia du thau'], 1], ['Tỷ lệ giảm giá (%)', ['ty le giam gia', 'giam gia']],
+        ['Giá dự thầu sau giảm giá', ['gia du thau sau giam gia', 'gia du thau sau khi giam gia', 'sau giam gia', 'gia sau giam'], 1],
+        ['Hiệu lực E-HSDT', ['hieu luc e hsdt', 'hieu luc ho so du thau', 'hieu luc']], ['Bảo đảm dự thầu', ['bao dam du thau', 'gia tri bao dam']],
+        ['Thời gian thực hiện gói thầu', ['thoi gian thuc hien goi thau', 'thoi gian thuc hien', 'thoi gian giao hang']]
       ] }
   }
 };
+WTM.MK = ['hh', 'nt', 'mo']; WTM.MO_DAYS = 150; WTM.MO_MAX = 12; WTM.MO_MS = 110000;   // mỗi lượt gộp ≤ MO_MAX file mở thầu khi còn file hàng hóa / kết quả chờ
 WTM.SRC_HEAD = ['Số TBMT', 'Loại', 'File', 'Tên file', 'Lần sửa file', 'Số dòng', 'Gộp lúc', 'Ghi chú'];
 
 /* ── chuẩn hoá chữ / số ── */
@@ -77,7 +89,7 @@ function wtmParse_(V, fileName, want) {
       V[r].forEach(function (c, j) { const i = wtmMatch_(cols, c); if (i >= 0 && !(i in map)) map[i] = j; });
       const n = Object.keys(map).length;
       const ok = WTM.KIND[k].need.every(function (alt) { return alt.split('|').some(function (nm) { const i = cols.findIndex(function (c) { return c[0] === nm; }); return i >= 0 && (i in map); }); });
-      if (ok && n >= 5 && (!pick || n > pick.n)) pick = { k: k, r: r, map: map, n: n };
+      if (ok && n >= (WTM.KIND[k].min || 5) && (!pick || n > pick.n)) pick = { k: k, r: r, map: map, n: n };
     });
   }
   if (!pick) return { skip: 'không thấy dòng tiêu đề đủ cột (cần ≥ 5 cột khớp, có tên hàng / tên nhà thầu)' };
@@ -92,7 +104,7 @@ function wtmParse_(V, fileName, want) {
   const C = WTM.KIND[pick.k].cols, idx = C.map(function (c, i) { return i in pick.map ? pick.map[i] : -1; });
   const iS = 0, iLot = 1, iName = 2, iWin = 3;   // STT · Mã phần · Tên phần · Nhà thầu (cả 2 loại cùng vị trí 0..3; nt: vị trí 3 = Mã định danh — không điền xuống)
   const itemCols = C.map(function (c, i) { return i; }).filter(function (i) { return i > 3 && idx[i] >= 0; });
-  const out = []; let parent = null;
+  const out = []; let parent = null, moLot = null;
   for (let r = pick.r + 1; r < V.length; r++) {
     const row = idx.map(function (j, i) { const v = j >= 0 ? V[r][j] : ''; return C[i][2] ? wtmNum_(v) : (v instanceof Date ? v : wtS_(v)); });
     const filled = row.filter(function (x) { return x !== '' && x != null; }).length;
@@ -111,6 +123,10 @@ function wtmParse_(V, fileName, want) {
         [iS, iLot, iName, iWin].forEach(function (i) { if (row[i] === '') row[i] = parent.row[i]; });
         parent.used = true;
       } else if (parent) { if (!parent.used) out.push(parent.row); parent = null; }
+    }
+    if (pick.k === 'mo') {   // bảng mở thầu: mã phần chỉ ghi ở dòng đầu của phần ⇒ điền xuống; dòng không có tên nhà thầu (tiêu đề phần) bỏ
+      if (row[iLot] !== '') moLot = [row[iLot], row[iName]]; else if (moLot) { row[iLot] = moLot[0]; if (row[iName] === '') row[iName] = moLot[1]; }
+      if (row[5] === '') continue;
     }
     out.push(row);
   }
@@ -145,7 +161,7 @@ function wtmBook_(k) {
 }
 function wtmUrls_() {
   const P = PropertiesService.getScriptProperties(), u = function (id) { return id ? 'https://docs.google.com/spreadsheets/d/' + id + '/edit' : ''; };
-  return { hh: u(P.getProperty(WTM.KIND.hh.prop)), nt: u(P.getProperty(WTM.KIND.nt.prop)) };
+  return { hh: u(P.getProperty(WTM.KIND.hh.prop)), nt: u(P.getProperty(WTM.KIND.nt.prop)), mo: u(P.getProperty(WTM.KIND.mo.prop)) };
 }
 /** xoá mọi dòng của 1 số TBMT (cột Khoá ẩn), gộp các khối liền nhau, từ dưới lên */
 function wtmDrop_(B, bare) {
@@ -159,15 +175,22 @@ function wtmDrop_(B, bare) {
 
 /* ── nguồn cần gộp ── */
 function wtmSources_(force) {
-  const out = [], ss = wtBook_();
+  const out = [], moBy = {}, ss = wtBook_(), moCut = Utilities.formatDate(new Date(Date.now() - WTM.MO_DAYS * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   wtHits_(ss).forEach(function (h) {
     (h.files || []).forEach(function (f) {
       if (!f.gsheet || !f.id) return;
       const t = wtS_(f.kind) + ' ' + wtS_(f.name);
-      const k = /Danh sách hàng hóa/i.test(t) ? 'hh' : /Danh sách nhà thầu/i.test(t) ? 'nt' : '';
+      let k = /Danh sách hàng hóa/i.test(t) ? 'hh' : /Danh sách nhà thầu/i.test(t) ? 'nt' : '';
+      if (!k && /Nhà thầu tham dự/i.test(t) && wtmMoFresh_(h, moCut)) {   // bảng của biên bản mở thầu ⇒ file riêng (KIND.mo)
+        // mỗi số TBMT chỉ 1 file (bản tải sau cùng) — 2 file cùng gói sẽ thay nhau ghi đè ở mỗi lượt
+        const b = wtmBare_(h.no), at = wtS_(h.done) || wtS_(h.last); if (!b) return;
+        if (!moBy[b] || at >= moBy[b].at) moBy[b] = { at: at, s: { k: 'mo', id: f.id, name: f.name, h: h, ver: f.id } };
+        return;
+      }
       if (k) out.push({ k: k, id: f.id, name: f.name, h: h, ver: f.id });
     });
   });
+  Object.keys(moBy).forEach(function (b) { out.push(moBy[b].s); });
   // thư mục "Gộp thủ công": .xlsx ⇒ đổi sang Google Sheet 1 lần (cạnh file gốc), Google Sheet dùng thẳng
   try {
     const P = PropertiesService.getScriptProperties(), root = DriveApp.getFolderById(P.getProperty('WT_DL_ROOT') || WTD.ROOT), drop = wtSub_(root, WTM.DROP);
@@ -187,6 +210,11 @@ function wtmSources_(force) {
     P.setProperty('WT_MG_XLS', JSON.stringify(seenX).slice(0, 8500));
   } catch (e) { Logger.log('wtm drop: ' + e.message); }
   return out;
+}
+/** gói còn mới (ngày tin / lần tải cuối trong WTM.MO_DAYS ngày) ⇒ mới gộp bảng mở thầu — gói cũ đã có danh sách nhà thầu của kết quả */
+function wtmMoFresh_(h, cut) {
+  const d = [wtS_(h.date), wtS_(h.done), wtS_(h.last)].map(function (x) { const m = /(\d{4})-(\d{2})-(\d{2})/.exec(x) || /(\d{2})\/(\d{2})\/(\d{4})/.exec(x); return !m ? '' : m[1].length === 4 ? m[1] + '-' + m[2] + '-' + m[3] : m[3] + '-' + m[2] + '-' + m[1]; }).filter(String).sort().pop() || '';
+  return !!d && d >= cut;
 }
 /** thông tin gói (khu vực, tỉnh, CĐT, tên gói) theo số TBMT: gói đang theo dõi ⇒ dữ liệu Báo Đấu Thầu */
 function wtmInfo_(bare, h, ctx) {
@@ -213,25 +241,29 @@ function wtmMerge_(opt) {
   const sc = CacheService.getScriptCache();
   if (sc.get('wtm:run') && !opt.force) return { busy: true };
   sc.put('wtm:run', '1', 330);
-  const t0 = Date.now(), res = { hh: 0, nt: 0, rows: 0, skip: [], left: 0 }, ctx = {};
+  const t0 = Date.now(), res = { hh: 0, nt: 0, mo: 0, rows: 0, skip: [], left: 0 }, ctx = {};
   try {
     const S = wtmSources_(opt.force), B = {}, reg = {};
-    ['hh', 'nt'].forEach(function (k) {
-      B[k] = wtmBook_(k);
+    WTM.MK.forEach(function (k) {
+      // file mở thầu là phần thêm: không mở / tạo được thì bỏ qua loại này, KHÔNG làm hỏng lượt gộp hàng hóa + kết quả
+      try { B[k] = wtmBook_(k); } catch (e) { if (k !== 'mo') throw e; res.moErr = String(e.message || e).slice(0, 120); reg[k] = {}; return; }
       const last = B[k].src.getLastRow();
       reg[k] = {};
       if (last > 1) B[k].src.getRange(2, 1, last - 1, WTM.SRC_HEAD.length).getValues().forEach(function (r, i) { reg[k][wtS_(r[0])] = { row: i + 2, file: wtS_(r[2]), ver: wtS_(r[4]) }; });
     });
-    const seenVer = {}; ['hh', 'nt'].forEach(function (k) { Object.keys(reg[k]).forEach(function (n) { seenVer[reg[k][n].ver] = 1; }); });
-    const todo = S.filter(function (s) { return opt.force || !seenVer[s.ver]; });
+    const seenVer = {}; WTM.MK.forEach(function (k) { Object.keys(reg[k]).forEach(function (n) { seenVer[reg[k][n].ver] = 1; }); });
+    const todo = S.filter(function (s) { return (opt.force || !seenVer[s.ver]) && !(s.k === 'mo' && !B.mo); });
     // 10/12/2026 (người dùng: "gói ra kết quả từ hôm qua mà hôm nay chưa phân tích, chưa có email"): tồn 632 file, lượt 4 phút gộp ~25 file theo thứ tự CŨ ⇒ MỚI
     // ⇒ kết quả mới chờ sau gói cũ hàng ngày. Nay gộp trước: file thả tay · gói ưu tiên (NPP của MMH −1, địa bàn MMH 0, người dùng đặt 1) · ngày tin MỚI trước · tải xong gần đây trước.
     const pri = function (s) { if (s.drop) return -9; const v = s.h && s.h.info ? +s.h.info.pri : NaN; return isNaN(v) ? 2 : v; };
     const day = function (s) { return String((s.h && (s.h.date || '')) || ''); }, fin = function (s) { return String((s.h && (s.h.done || s.h.last || '')) || ''); };
     todo.sort(function (a, b) { return (pri(a) - pri(b)) || (day(a) < day(b) ? 1 : day(a) > day(b) ? -1 : 0) || (fin(a) < fin(b) ? 1 : fin(a) > fin(b) ? -1 : 0); });
+    const other = todo.filter(function (s) { return s.k !== 'mo'; }).length; let moN = 0;
     for (let i = 0; i < todo.length; i++) {
       if (Date.now() - t0 > WTM.BUDGET_MS) { res.left = todo.length - i; break; }
       const s = todo[i];
+      // bảng mở thầu không được chiếm lượt: ≤ MO_MAX file khi còn file hàng hóa / kết quả chờ, và dừng ở MO_MS để các bước sau của wtmTick (SP liên quan, Tổng hợp gói thầu, đọc chữ) vẫn chạy
+      if (s.k === 'mo' && ((other && ++moN > WTM.MO_MAX) || Date.now() - t0 > WTM.MO_MS)) { res.left++; continue; }
       let V; try { V = SpreadsheetApp.openById(s.id).getSheets()[0].getDataRange().getValues(); } catch (e) { res.skip.push(s.name + ': không mở được (' + e.message + ')'); continue; }
       const p = wtmParse_(V, s.name, s.k || null);
       if (p.skip) { res.skip.push(s.name + ': ' + p.skip); const kk = s.k || 'hh'; wtmReg_(B[kk], reg[kk], s.k ? (wtmBare_((s.h && s.h.no) || (String(s.name).match(/IB\d{10}/i) || [''])[0]) || 'x:' + s.id) : 'x:' + s.id, s, 0, p.skip); continue; }
@@ -250,7 +282,7 @@ function wtmMerge_(opt) {
   finally { sc.remove('wtm:run'); }
   if (res.hh) PropertiesService.getScriptProperties().setProperty('WTQ_DIRTY', '1');   // có hàng hóa mới ⇒ dựng lại tab nghi ngờ (MMH_WatchSuspect.gs)
   res.ms = Date.now() - t0;
-  PropertiesService.getScriptProperties().setProperty('WT_MG_LAST', JSON.stringify({ at: wtNow_(), hh: res.hh, nt: res.nt, rows: res.rows, left: res.left, skip: res.skip.length, err: res.err || '' }));
+  PropertiesService.getScriptProperties().setProperty('WT_MG_LAST', JSON.stringify({ at: wtNow_(), hh: res.hh, nt: res.nt, mo: res.mo, rows: res.rows, left: res.left, skip: res.skip.length, err: res.err || '' }));
   return Object.assign(res, { urls: wtmUrls_() });
 }
 function wtmReg_(B, reg, bare, s, n, note) {

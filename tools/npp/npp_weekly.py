@@ -249,6 +249,8 @@ def pname(p):
     t = (f'<a href="{H(p["link"])}">{H(p["hospital"][:70])}</a>' if p.get('link') else H(p['hospital'][:70])) + (f'<br><span class="m">{H(p["tender"][:90])}</span>' if p['tender'] else '')
     return t + (f'<br><span class="m">{H(p["no"])}</span>' if p['no'] else '')
 
+KQSENT = set()      # số TBMT đã gửi thư kết quả (botNpp op=state) — main() nạp
+
 def build(npp, P, hits, seen):
     A = [p for p in P.values() if p['npp'] == npp]
     T = {}
@@ -268,6 +270,9 @@ def build(npp, P, hits, seen):
     T['newfy'] = [a for a in fyc if a['p']['approve'] and a['p']['approve'] >= FYS]
     # đang chờ kết quả
     pend = [p for p in A if p['pend'] and not p['win'] and not p['approve'] and (p['bidClose'] or p['bidOpen'] or TODAY) >= N.add_month(TODAY, -8)]
+    # 21/12/2026: cùng nguồn với các email khác (npp_report.pending_now) — gói đã gửi thư kết quả không còn là "đang chờ kết quả" dù file NPP chưa sửa
+    T['kqwait'] = [p for p in pend if N.bare(p['no']) in KQSENT]
+    pend = [p for p in pend if N.bare(p['no']) not in KQSENT]
     pend.sort(key=lambda p: p['bidClose'] or p['bidOpen'] or TODAY)
     prow = []
     for p in pend:
@@ -383,13 +388,15 @@ def main():
     if MODE in ('live', 'test') and st.get('sent') and not FORCE: log('Tuần này đã gửi lúc', st['sent'].get('at'), '⇒ bỏ qua'); return
     seen = None                       # {mã gói rút gọn: dấu kết quả} của lần gửi thật trước (None = chưa có)
     if st.get('seen'): seen = dict(x.split(':', 1) for x in st['seen'].split(',') if ':' in x)
+    try: KQSENT.update(no for no, v in (N.post({'action': 'botNpp', 'op': 'state'}).get('state') or {}).items() if isinstance(v, dict) and 'kq' in v)
+    except Exception as e: log('Không đọc được trạng thái thư kết quả:', e)
     P = pkgs_of(load_rows())
     want = {p['no'] for p in P.values() if p['pend'] and re.match(r'^IB\d', p['no'])}
     hits = N.load_hits(want)
     pdfs, sums, parts = [], [], []
     for npp in ('Hùng Vĩ', 'iCare'):
         T = build(npp, P, hits, seen)
-        log(f'{npp}: MMH FY{FYC} {usd(T["fy"])} · hiệu lực {len(T["act"])} · hết hạn 6 tháng {len(T["exp"])} · trúng mới FY {len(T["newfy"])} · chờ KQ {len(T["pend"])} · KQ mới {len(T["new"])}')
+        log(f'{npp}: MMH FY{FYC} {usd(T["fy"])} · hiệu lực {len(T["act"])} · hết hạn 6 tháng {len(T["exp"])} · trúng mới FY {len(T["newfy"])} · chờ KQ {len(T["pend"])} (đã có thư kết quả, chờ NPP sửa file: {len(T.get("kqwait") or [])}) · KQ mới {len(T["new"])}')
         if os.environ.get('NPPW_DEBUG'):
             wr = [x for a in T['fyc'] for x in a['p']['win']]
             log(f'  dòng trúng {len(wr)} · không có giá MANI→NPP {sum(1 for x in wr if not x["mmh"])} · đơn vị: ' + json.dumps(dict(__import__('collections').Counter(x['unit'] for x in wr)), ensure_ascii=False))

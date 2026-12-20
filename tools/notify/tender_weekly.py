@@ -59,6 +59,21 @@ def get_json(url):
 def pend_npp():
     """04/12/2026: gói NPP của MMH đang dự (file thầu Hùng Vĩ / iCare, kết quả Pending) ⇒ {số TBMT: {npp, codes}}"""
     out = {}
+    # 21/12/2026: một nguồn chung với email sáng / thư mở thầu (npp_report.pending_now: file NPP còn Pending, có số TBMT, chưa gửi thư kết quả) —
+    # trước đây mỗi email tự lọc 1 kiểu nên số gói lệch nhau (10 · 11 · 12)
+    try:
+        import npp_report as NR
+        for no, x in NR.pending_now().items():
+            o = out.setdefault(no, {'npp': set(), 'codes': [], 'items': [], 'hosp': x.get('hospital') or '', 'tender': x.get('tender') or '', 'city': x.get('city') or ''})
+            o['npp'].add(x.get('npp') or '')
+            for it in x.get('items') or []:
+                c = str(it.get('code') or '').strip()
+                if not c: continue
+                if c not in [z.split(' × ')[0] for z in o['codes']]: o['codes'].append(c + (f" × {it['qty']:,.0f}".replace(',', '.') if it.get('qty') else ''))
+                o['items'].append({'npp': x.get('npp') or '', 'code': c, 'qty': float(it.get('qty') or 0), 'price': float(it.get('price') or 0), 'total': float(it.get('qty') or 0) * float(it.get('price') or 0), 'unit': str(it.get('unit') or '')})
+        return out
+    except Exception as e:
+        print('::warning::pending_now lỗi, dùng cách đọc file NPP cũ:', e); out = {}
     for k, nm in (('tender-hungvi', 'Hùng Vĩ'), ('tender-icare', 'iCare')):
         j = get_json(B[k]['url'] + '?action=winMap&from=' + (datetime.date.today() - datetime.timedelta(days=240)).strftime('%Y%m'))
         for r in j.get('rows') or []:
@@ -176,6 +191,9 @@ def lines_txt(lines, n=4):
     out = []
     for l in lines[:n]:
         e = l.get('ev') or {}
+        iq = l.get('iq') or {}     # 21/12/2026: SL từ danh mục hàng hóa đầy đủ (máy chủ MMH_WatchQty.gs); dòng mơ hồ (iq.s = amb) ⇒ không in số lượng
+        if iq.get('s') == 'amb': e = dict(e, q=0)
+        elif iq.get('q'): e = dict(e, q=iq['q'], u=iq.get('u') or e.get('u'))
         q = f" × {e['q']:,.0f} {e.get('u') or ''}".replace(',', '.') if e.get('q') else ''
         out.append(f"<b>{H(l.get('grp') or '')}</b>" + (f" · {H((l.get('item') or '')[:60])}" if l.get('item') else '') + q)
     if len(lines) > n: out.append(K.mute(f'+{len(lines) - n} dòng'))

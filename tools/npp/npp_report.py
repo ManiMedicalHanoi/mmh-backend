@@ -325,7 +325,8 @@ NPP_ANY = '|'.join('(?:%s)' % r for _, r in NPP_ALL)
 def npp_of(name):
     t = nk(name)
     return next((n for n, r in NPP_ALL if re.search(r, t)), '')
-def load_npp():
+def load_npp(full=False):
+    """gói có số TBMT trong file thầu NPP. full=True ⇒ mọi gói (kể cả NPP đã tự ghi Win / Fail) — để gửi thư kết quả cho gói đã gửi thư mở thầu"""
     frm = os.environ.get('NPP_FROM') or str(month_back(8))
     out = {}
     for key, npp in (('tender-hungvi', 'Hùng Vĩ'), ('tender-icare', 'iCare')):
@@ -340,7 +341,18 @@ def load_npp():
             if not res or res.startswith('pend'): P['pending'] = True
             P['items'].append({'code': str(r.get('pcode') or '').strip(), 'qty': num(r.get('qty')), 'price': num(r.get('price')), 'unit': r.get('unit') or '',
                                'note': str(r.get('note') or '').strip()[:300]})
-    return {k: v for k, v in out.items() if v['pending']}
+    return out if full else {k: v for k, v in out.items() if v['pending']}
+
+
+def pending_now(S=None, P=None):
+    """21/12/2026 — MỘT NGUỒN cho "gói NPP đang dự, chưa có kết quả" ở mọi email (mở thầu / kết quả, email sáng, tổng hợp tuần, tổng hợp NPP):
+    gói có số TBMT trong file thầu NPP còn ghi Pending VÀ hệ thống chưa gửi thư kết quả. Kết quả đã đăng trên muasamcong ⇒ thư kết quả được gửi
+    ⇒ gói không còn "đang dự" dù NPP chưa sửa file. S = trạng thái thư (botNpp op=state), không truyền thì tự hỏi máy chủ."""
+    if P is None: P = load_npp()
+    if S is None:
+        try: S = post({'action': 'botNpp', 'op': 'state'}).get('state') or {}
+        except Exception as e: log('  không đọc được trạng thái thư:', e); S = {}
+    return {no: pk for no, pk in P.items() if 'kq' not in (S.get(no) or {})}
 
 # ───────────── hồ sơ đã tải
 def load_hits(want):
@@ -1338,15 +1350,28 @@ def run_kq(pk, hits, st, fws=None):
     for lot, ents in k['lots'].items():
         if lot.startswith('n:'): continue
         mine_e = [e for e in ents if re.search(npre, nk(e[0]))]
-        if not mine_e and not (fol and lots_key(lot) in saved): continue
+        if not mine_e and lots_key(lot) not in saved: continue      # 21/12/2026: phần NPP dự lúc mở thầu (đã lưu) vẫn báo dù kết quả không ghi tên NPP
         w = [e for e in ents if e[3]]
         me = mine_e[0] if mine_e else None
         if me and me[3]:
             won.append((lot, me)); mmh += (saved.get(lots_key(lot)) or [0, 0])[1] or 0
-        res = (K.color('TRÚNG', 'ok') if me[3] else K.color('Không trúng', 'bad')) if me else K.mute('Không dự')
+        res = (K.color('TRÚNG', 'ok') if me[3] else K.color('Không trúng', 'bad')) if me else K.mute('Không dự' if fol else 'Kết quả không ghi tên ' + pk['npp'])
         who_l = (npp_of(me[0]) if fol else pk['npp']) if me else ''
         rows.append([lot.upper(), '<br>'.join(H(e[0][:50]) + f' — {vnd(e[1])} đ' for e in w) or 'Không rõ', (H(who_l) + '<br>' if fol and who_l else '') + res, H(me[2]) if me and not me[3] else ''])
-    if not rows: log('  kết quả chưa có phần liên quan'); return False
+    noname = None
+    if not rows:
+        if fol: log('  kết quả chưa có phần liên quan'); return False
+        # 21/12/2026: danh sách nhà thầu của kết quả không có tên NPP ở phần nào (dự trong liên danh / không dự) ⇒ vẫn báo kết quả 1 lần,
+        # không thì gói nằm mãi ở "đang dự" (Sở Y tế Quảng Ngãi IB2600565515: kết quả 09/12 mà không có thư)
+        wins = {}; nolot = 0; nl = 0
+        for lot, ents in k['lots'].items():
+            if lot.startswith('n:'): continue
+            nl += 1
+            ww = [e for e in ents if e[3]]
+            if not ww: nolot += 1
+            for e in ww:
+                o = wins.setdefault(e[0], [0, 0]); o[0] += 1; o[1] += e[1] or 0
+        noname = {'rows': [[H(n[:70]), str(c), vnd(v) + ' đ'] for n, (c, v) in sorted(wins.items(), key=lambda x: -x[1][1])[:10]], 'more': max(0, len(wins) - 10), 'nolot': nolot, 'nl': nl}
     R = {'pk': pk, 'I': {}, 'inv': pk['hospital'], 'name': pk['tender']}
     kd = dparse(k.get('kqDate')) or datetime.date.today()
     dur = months(str(pk.get('dur') or ''), 12); start = add_month(kd, 1)
@@ -1354,7 +1379,8 @@ def run_kq(pk, hits, st, fws=None):
     _, _, cm, _, _ = fy_split(mmh, start, dur) if mmh else (0, 0, 0, 0, 0)
     nlab = (', '.join(sorted({npp_of(e[0]) for _, e in won})) if fol else pk['npp'])
     anyme = any('Không dự' not in r[2] for r in rows)
-    if won:
+    if noname: head = f"<b>Danh sách nhà thầu của kết quả không có tên {H(pk['npp'])}</b> (có thể dự trong liên danh, hoặc không dự)"
+    elif won:
         head = f"<b>{H(nlab)} trúng {len(won)}/{len(rows)} phần</b> · giá trị trúng <b>{usd(tw)}</b>"
     elif fol and not anyme: head = '<b>Các nhà phân phối và đại lý của MMH không tham dự gói thầu này.</b>'
     else: head = f"<b>{H(nlab or 'NPP của MMH')} không trúng phần nào.</b>"
@@ -1371,9 +1397,17 @@ def run_kq(pk, hits, st, fws=None):
         elif won: kvp.append(('Doanh số MMH ước tính', 'Chưa đủ dữ liệu (chưa có mã NPP chào)'))
         if src: kvp.append(('Tài liệu', src))
         r.append(K.kv(kvp))
-        r.append(K.h(2, 'Chi tiết từng phần'))
-        r.append(K.table(['Phần', 'Nhà thầu trúng · giá trúng', 'NPP / đại lý MMH' if fol else pk['npp'], 'Lý do không trúng'], rows, widths=[120, 260, 130, 190], right=set(),
-                         hl=lambda x: 'TRÚNG' in x[2]))
+        if noname:
+            r.append(K.h(2, 'Nhà thầu trúng của gói'))
+            if noname['rows']: r.append(K.table(['Nhà thầu trúng', 'Số phần trúng', 'Tổng giá trúng'], noname['rows'], widths=[400, 120, 180], right={1, 2}))
+            note = []
+            if noname['more']: note.append(f"+{noname['more']} nhà thầu khác")
+            if noname['nolot']: note.append(f"{noname['nolot']}/{noname['nl']} phần không có nhà thầu trúng")
+            if note: r.append(K.p(K.mute(' · '.join(note))))
+        else:
+            r.append(K.h(2, 'Chi tiết từng phần'))
+            r.append(K.table(['Phần', 'Nhà thầu trúng · giá trúng', 'NPP / đại lý MMH' if fol else pk['npp'], 'Lý do không trúng'], rows, widths=[120, 260, 130, 190], right=set(),
+                             hl=lambda x: 'TRÚNG' in x[2]))
         r.append(K.sign())
         return r
     core = K.doc(core_rows(''))
@@ -1391,13 +1425,21 @@ OUTD = os.path.join(REPO, 'npp-out'); os.makedirs(OUTD, exist_ok=True)
 
 def main():
     if not KEY: log('Thiếu WT_BOT_KEY'); sys.exit(1)
-    P = load_npp()
+    ALL = load_npp(full=True)
+    P = {k: v for k, v in ALL.items() if v['pending']}
     if ONLY: P = {k: v for k, v in P.items() if k in ONLY}
     sw = os.environ.get('NPP_SWITCH') or ''
     if MODE == 'plan' and sw in ('on', 'off'):           # bật / tắt gửi thật (Script Property NPPM_ON)
         r = post({'action': 'botNpp', 'op': sw}); log(f'Gửi thật: {"BẬT" if r.get("on") else "TẮT"}', '' if r.get('ok') else r.get('error'))
     st = post({'action': 'botNpp', 'op': 'state'}); S = st.get('state') or {}
-    log(f'Gói NPP Pending: {len(P)} · đã gửi: {len(S)} · gửi thật: {"bật" if st.get("on") else "tắt"}')
+    # 21/12/2026 (rà soát: 5 gói có kết quả từ 01–09/12 mà chưa từng có thư kết quả): NPP tự ghi Win / Fail vào file trước khi hệ thống thấy kết quả
+    # ⇒ gói rời danh sách Pending ⇒ không bao giờ được xét. Nay mọi gói ĐÃ GỬI thư mở thầu (≤ 150 ngày) mà chưa gửi thư kết quả đều được xét tiếp.
+    def _recent(x):
+        try: return (datetime.date.today() - datetime.date.fromisoformat(str(x or '')[:10])).days <= 150
+        except Exception: return False
+    LATE = {no: ALL[no] for no in S if no in ALL and no not in P and 'mo' in (S.get(no) or {}) and 'kq' not in S[no] and _recent((S[no].get('mo') or {}).get('at'))
+            and (not ONLY or no in ONLY)}
+    log(f'Gói NPP Pending: {len(P)} · đang dự (chưa gửi thư kết quả): {len(pending_now(S, P))} · đã gửi thư mở thầu, chờ kết quả dù file NPP đã ghi kết quả: {len(LATE)} · đã gửi: {len(S)} · gửi thật: {"bật" if st.get("on") else "tắt"}')
     # 30/11/2026: gói Sales tự tích "Theo dõi gói này đến khi có kết quả" (MMH_WatchFollow.gs)
     fr = post({'action': 'botNpp', 'op': 'follows'}, tries=2)
     FP = {}
@@ -1418,15 +1460,17 @@ def main():
         else: del FP[no]
     FS = st.get('fstate') or {}
     log(f'Gói Sales tự theo dõi: {len(FP)} · người tích: {sum(len(v["who"]) for v in FP.values())}')
-    H = load_hits(set(P) | set(FP))
+    H = load_hits(set(P) | set(FP) | set(LATE))
     todo = []
-    for no, pk in sorted(P.items()):
+    for no, pk in sorted(list(P.items()) + list(LATE.items())):
+        late = no in LATE
         tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
         s = (S.get('_test', {}) if tgt == 'test' else S).get(no, {}); files = [f for h in H.get(no, []) for f in h.get('files', [])]
         has_bb = bool(pick(files, r'biên bản mở thầu') and pick(files, r'nhà thầu tham dự'))
         has_ky = bool(pick(files, r'yêu cầu về kỹ thuật|chương v\b|chuong v|yeu cau ky thuat'))
         has_tb = bool(pick(files, r'thông báo mời thầu'))
-        if tgt not in ('live', 'test') or 'mo' not in s or (FORCE and ONLY):
+        if late: pass                                      # chỉ còn chờ thư kết quả
+        elif tgt not in ('live', 'test') or 'mo' not in s or (FORCE and ONLY):
             if has_bb: todo.append((no, 'mo'))
             else: todo.append((no, 'queue'))
             # v1.4: tải ƯU TIÊN tài liệu còn thiếu (TBMT, HSMT Chương V, biên bản mở thầu)
@@ -1500,7 +1544,7 @@ def main():
         if t == 'queue': continue   # bước plan đã đặt tải
         if done >= MAXN: continue
         done += 1
-        pk = FP[no] if fws else P[no]
+        pk = FP[no] if fws else (P.get(no) or LATE[no])
         log(f'== {no} ({"theo dõi: " + ", ".join(w[1] for w in fws) if fws else pk["npp"]}, {pk["hospital"]}) · {t}')
         try:
             if t in ('mo', 'ky'): run_mo(pk, H.get(no, []), t, fws=fws)

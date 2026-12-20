@@ -12,7 +12,7 @@
 const WTIN = { MAXP: 600, MAXR: 30000, GAP: 300 };
 
 function wtiOpen_(file) {
-  const K = WTM.KIND[wtS_(file) === 'nt' ? 'nt' : 'hh'];
+  const K = WTM.KIND[wtS_(file) === 'nt' ? 'nt' : wtS_(file) === 'mo' ? 'mo' : 'hh'];   // mo (21/12/2026) = bảng nhà thầu của biên bản mở thầu
   const id = PropertiesService.getScriptProperties().getProperty(K.prop);
   if (!id) return null;
   const ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName(K.sheet);

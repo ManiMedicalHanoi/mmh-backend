@@ -237,8 +237,8 @@ def npp_pend():
     NR = V2.NR
     if not NR: return []
     try:
-        P = NR.load_npp()
         st = (ti_post({'action': 'botNpp', 'op': 'state'}).get('state') or {})
+        P = NR.pending_now(st)     # 21/12/2026: một nguồn chung cho "gói NPP đang dự" (file NPP còn Pending, chưa gửi thư kết quả)
     except Exception as e:
         print('::warning::Không đọc được gói NPP đang dự:', e); return []
     out = []

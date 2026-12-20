@@ -70,7 +70,7 @@ function wtdyPkg_(st, it, sc, pp, E, T, src) {
     o.goodsUrl = fh ? fh.url : ''; if (!o.doc) o.doc = o.goodsUrl;
   } else {
     E.doc.slice(0, 40).forEach(function (d) {
-      const q = wtdyQty_(d.snip), code = typeof d.high === 'string' ? d.high : '';
+      const q = wtqyOf_(d), code = typeof d.high === 'string' ? d.high : '';   // 21/12/2026: SL từ danh mục đầy đủ khi có (MMH_WatchQty.gs)
       const e = wtpEst_(T, code || d.grp, d.item || d.snip, '', q.unit, q.qty, d.snip);
       o.usd += e.usd || 0;
       if (o.lines.length < WTDY.LINES) o.lines.push({ t: wtS_(d.item || d.snip).slice(0, 140), grp: wtS_(d.grp), code: code, snip: wtS_(d.snip).replace(/\s+/g, ' ').slice(0, 400),

@@ -231,6 +231,18 @@ try:
     add('kq:data', 'App Tender Result dựng lại từ nguồn', lv, {'fresh': 'lượt cuối dựng lại từ nguồn mới nhất', 'old': 'đang dùng bản dựng sẵn (chế độ old)'}.get(st.get('st'), 'dùng bản cũ: ' + st.get('msg', '')), 'Xuất dữ liệu')
 except Exception:  # noqa: BLE001
     pass
+# 21/12/2026: độ phủ hiển thị (tools/kqtt/build3.mjs ghi cover.json) — gói đã đọc hồ sơ có sản phẩm MMH phải lên app, gói đã đóng thầu phải có nhà thầu
+try:
+    cv = json.load(open('work/st/cover.json', encoding='utf-8'))
+    d = cv.get('dongHSMTdaXacNhan') or {}; m = cv.get('moiThau') or {}
+    if d.get('server'):
+        add('kq:cover', 'Gói có sản phẩm MMH hiện trên app Tender Result', 'warn' if d['server'] >= 20 and d.get('notInApp', 0) / d['server'] > 0.15 else 'ok',
+            '%d trên app · %d quá 4 tháng · %d chưa lên app / %d gói đã xác nhận' % (d.get('inApp', 0), d.get('old', 0), d.get('notInApp', 0), d['server']), 'Xuất dữ liệu')
+    if m.get('daDongThau'):
+        add('kq:bids', 'Gói đã đóng thầu có nhà thầu tham dự trên app', 'warn' if m['daDongThau'] >= 20 and m.get('daDongCoNhaThau', 0) / m['daDongThau'] < 0.5 else 'ok',
+            '%d / %d gói' % (m.get('daDongCoNhaThau', 0), m['daDongThau']), 'Xuất dữ liệu')
+except Exception:  # noqa: BLE001
+    pass
 
 # ── trạng thái trước + cảnh báo
 prev = (wt({'action': 'botHealth', 'op': 'get'}, 120).get('health') or {}) if KEY else {}
