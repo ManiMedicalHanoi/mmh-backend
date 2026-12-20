@@ -120,11 +120,12 @@ if (process.env.KQTT_LIVE) {
   if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, wrote: r.wrote, pending: r.pending, have: r.have, busy: r.busy, tried: r.tried, st: r.st, nodur: r.nodur, err: r.error }) : 'không gọi được'); }
   if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
 /* dòng danh mục hàng hóa đọc được trong HSMT / QĐ KHLCNT (Claude đã xác nhận) — tender-info ▸ MMH_WatchDocL.gs: gói chưa có kết quả ⇒ app hiện "Phần có thể có hàng MANI"; gói có kết quả ⇒ % giá trúng so giá kế hoạch */
-const dl = {};
+const dl = {}; let dlAll = null, iaAll = null;   // 20/12/2026: giữ danh sách số gói máy chủ trả về để đo độ phủ hiển thị (cuối file)
 if (process.env.KQTT_LIVE && KEY) { const r = await tiPost({ action: 'botMarket', op: 'docl' });
   if (r && r.ok) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
     const used = new Set([...packs.map(p => p[11]), ...rows.map(r => r[9])]); let n = 0;
     for (const [b, L] of Object.entries(r.ix || {})) { const i = PI.get(String(b).toUpperCase()); if (i == null || !used.has(i)) continue; dl[i] = L; n++; }
+    dlAll = Object.keys(r.ix || {});
     console.log('Dòng danh mục HSMT / KHLCNT:', JSON.stringify({ server: r.n, lines: r.lines, inBundle: n })); } else console.log('docl lỗi', r && (r.error || r.code)); }
 /* 14/12/2026 (người dùng: "bấm thông báo kế hoạch mà không thấy trong đó có sản phẩm nào"): TOÀN BỘ danh mục hàng hóa đọc được trong QĐ phê duyệt KHLCNT / HSMT
    (tender-info MMH_WatchItems.gs, Claude dựng lại bảng) ⇒ ia[chỉ số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}]
@@ -138,9 +139,31 @@ if (process.env.KQTT_LIVE && KEY) {
   if (r && r.ok && r.ia) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
     const use = new Set(open.map(p => p[11])); let n = 0, it = 0;
     for (const [b, docs] of Object.entries(r.ia)) { const i = PI.get(String(b).toUpperCase()); if (i == null || !use.has(i)) continue; ia[i] = docs; n++; it += docs.reduce((t, d) => t + d.r.length, 0); }
+    iaAll = Object.keys(r.ia);
     console.log('Danh mục hàng hóa đầy đủ:', JSON.stringify({ server: Object.keys(r.ia).length, inBundle: n, items: it })); } else console.log('docl all lỗi', r && (r.error || r.code)); }
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
   groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, ia, forms: D.forms, sales,
   brands: D.brands.map(b => /humanoptic/i.test(b) ? 'HumanOptics' : b), types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
+/* 20/12/2026 — ĐỘ PHỦ HIỂN THỊ (chỉ số đếm, in ra nhật ký): dữ liệu đã tải + đã phân tích có lên màn hình Tiến độ thầu không.
+   Gói trong app = D.packs (build2: có mặt hàng nhóm SP / Tổng hợp gói thầu ghi chuyên khoa / chủ đầu tư là BV mắt · RHM / tên gói có chữ nhãn khoa · nha khoa), cửa sổ ~4 tháng. */
+try {
+  const today = (() => { const d = new Date(Date.now() + 7 * 3600e3); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();
+  const noOf = i => { const m = /(IB|PL)\d{8,}/i.exec(String(D.pkgs[i] || '')); return m ? m[0].toUpperCase() : ''; };
+  const allNo = new Map(); for (const p of D.packs || []) { const n = noOf(p[11]); if (n && !allNo.has(n)) allNo.set(n, p); }
+  const winNo = new Set(packs.map(p => noOf(p[11])).filter(Boolean)), rowPk = new Set(rows.map(r => r[9]));
+  const st = i => packs.filter(p => p[0] === i), cnt = (L, f) => L.filter(f).length;
+  const KH = st(0), TB = st(1), KQ = st(2), closed = TB.filter(p => p[12] && p[12] < today);
+  const split = L => { if (!L) return null; const o = { server: L.length, inApp: 0, old: 0, notInApp: 0, notPL: 0, notIB: 0 };
+    for (const b of L) { const k = String(b).toUpperCase(); if (winNo.has(k)) o.inApp++; else if (allNo.has(k)) o.old++; else { o.notInApp++; if (/^PL/.test(k)) o.notPL++; else o.notIB++; } } return o; };
+  const newest = i => (D.packs || []).filter(p => p[0] === i).reduce((m, p) => Math.max(m, p[1] || 0), 0);
+  const basis = L => [1, 2, 3].map(b => b + ':' + cnt(L, p => p[3] === b)).join(' ');
+  console.log('ĐỘ PHỦ HIỂN THỊ:', JSON.stringify({
+    goiTrongApp: { KH: KH.length, TBMT: TB.length, KQ: KQ.length }, moiNhat: { KH: newest(0), TBMT: newest(1), KQ: newest(2) },
+    canCu: { KH: basis(KH), TBMT: basis(TB), KQ: basis(KQ) },
+    keHoach: { coSo: cnt(KH, p => noOf(p[11])), danhMucDayDu: cnt(KH, p => ia[p[11]]), dongSPMMH: cnt(KH, p => dl[p[11]]) },
+    moiThau: { coSo: cnt(TB, p => noOf(p[11])), danhMucDayDu: cnt(TB, p => ia[p[11]]), dongSPMMH: cnt(TB, p => dl[p[11]]), daDongThau: closed.length, daDongCoNhaThau: cnt(closed, p => p[16] > 0), conHan: TB.length - closed.length, conHanCoDanhMuc: cnt(TB.filter(p => !(p[12] && p[12] < today)), p => ia[p[11]]) },
+    ketQua: { coHangHoaTrongApp: cnt(KQ, p => rowPk.has(p[11])), coNhaThauThamDu: cnt(KQ, p => p[16] > 0), coGiaTrung: cnt(KQ, p => p[6] > 0), coDongHSMT: cnt(KQ, p => dl[p[11]]) },
+    dongHSMTdaXacNhan: split(dlAll), danhMucDayDu: split(iaAll) }));
+} catch (e) { console.log('Độ phủ hiển thị: lỗi', e.message); }
 fs.writeFileSync(OUT, JSON.stringify(data));
 console.log('build3:', JSON.stringify({ rows: rows.length, packs: packs.length, bids: data.bids.length, kb: Math.round(fs.statSync(OUT).size / 1024) }));
