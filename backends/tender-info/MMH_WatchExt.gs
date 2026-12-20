@@ -28,10 +28,16 @@ function wtxHello_(p) {
   let q = null;
   try { q = JSON.parse(c.get('wtx_q') || 'null'); } catch (e) {}
   if (!q) {
-    const H = wtHits_(wtBook_());
-    let ag = 0;
-    H.forEach(function (h) { ((h.info || {}).agentFiles || []).forEach(function (a) { if (wtaLeft_(a)) ag++; }); });
-    q = { n: wtBotEligible_(H).length, ag: ag };
+    // 20/12/2026: số gói chờ đếm từ chỉ mục hàng chờ (MMH_WatchQueue.gs); số file "cần Agent" phải đọc cả sheet ⇒ đệm riêng 5 phút
+    // (trước: mỗi 30 giây đọc cả 17.000 dòng khi có 1 máy bật tiện ích)
+    const off = PropertiesService.getScriptProperties().getProperty('WT_QI_OFF') === '1';
+    let ag = parseInt(c.get('wtx_ag'), 10), H = null;
+    if (isNaN(ag) || off) {
+      H = wtHits_(wtBook_()); ag = 0;
+      H.forEach(function (h) { ((h.info || {}).agentFiles || []).forEach(function (a) { if (wtaLeft_(a)) ag++; }); });
+      try { c.put('wtx_ag', String(ag), 300); } catch (e) {}
+    }
+    q = { n: H ? wtBotEligible_(H).length : wtqiFor_(null, false, '').e.filter(function (e) { return wtqiElig_(e, false, Date.now()); }).length, ag: ag };
     try { c.put('wtx_q', JSON.stringify(q), 30); } catch (e) {}
   }
   return { ok: true, v: WT.VER, n: q.n, ag: q.ag, me: (p._ext || {}).pic || '' };

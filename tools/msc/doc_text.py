@@ -8,7 +8,7 @@ Drive OCR của Apps Script chỉ xuất ~1.000 ký tự đầu và hay lỗi �
   ⇒ botText op=xput {text} ⇒ máy chủ quét từ khoá + quy tắc nhóm SP MMH (MMH_WatchText.gs wteScan_) và ghi sheet THEO DÕI · TỪ KHOÁ TÀI LIỆU.
 Biến môi trường: WT_BOT_KEY · DT_MIN (phút chạy, mặc định 30) · DT_N (số tài liệu / lần hỏi, 30) · DT_ONLY (1 file id để thử) · DT_DRY=1 (không ghi máy chủ)
 """
-import os, sys, json, time, re, base64, shutil, subprocess, tempfile, zipfile, urllib.request, pathlib
+import os, sys, json, time, re, base64, shutil, subprocess, tempfile, threading, zipfile, urllib.request, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 URL = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['tender-info']['url']
@@ -66,9 +66,13 @@ def docx_text(p):
     return re.sub(r'<[^>]+>', '', x).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
 
 
+OFFICE_LOCK = threading.Lock()   # LibreOffice dùng chung 1 hồ sơ người dùng ⇒ mỗi lúc 1 lượt chuyển đổi (doc_items.py chạy nhiều luồng)
+
+
 def office_text(p):
     d = tempfile.mkdtemp()
-    run(['soffice', '--headless', '--convert-to', 'txt:Text (encoded):UTF8', '--outdir', d, p], 300)
+    with OFFICE_LOCK:
+        run(['soffice', '--headless', '--convert-to', 'txt:Text (encoded):UTF8', '--outdir', d, p], 300)
     f = next((os.path.join(d, x) for x in os.listdir(d) if x.endswith('.txt')), None)
     t = open(f, encoding='utf-8', errors='replace').read() if f else ''
     shutil.rmtree(d, ignore_errors=True); return t
@@ -83,8 +87,39 @@ def xlsx_text(p):
     return '\n'.join(out)
 
 
+KNOWN_EXT = ('.pdf', '.docx', '.doc', '.rtf', '.odt', '.xlsx', '.xlsm', '.rar', '.7z', '.zip')
+
+
+def sniff(p):
+    """20/12/2026: đoán loại file theo NỘI DUNG (tên không có đuôi / đuôi lạ như .signe) ⇒ đuôi chuẩn, '' = không nhận ra.
+    Đo 13–20/12: các file này bị đọc lại ở mọi lượt với lỗi "loại file chưa hỗ trợ"."""
+    try:
+        with open(p, 'rb') as f: h = f.read(2048)
+    except OSError: return ''
+    if b'%PDF-' in h[:1024]: return '.pdf'
+    if h[:4] == b'PK\x03\x04':
+        try:
+            with zipfile.ZipFile(p) as z: names = set(z.namelist())
+        except Exception: return '.zip'
+        if 'word/document.xml' in names: return '.docx'
+        if 'xl/workbook.xml' in names: return '.xlsx'
+        return '.zip'
+    if h[:4] == b'Rar!': return '.rar'
+    if h[:6] == b'7z\xbc\xaf\x27\x1c': return '.7z'
+    if h[:8] == b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1': return '.doc'   # Word / Excel đời cũ — LibreOffice tự nhận
+    if h[:5] == b'{\\rtf': return '.rtf'
+    return ''
+
+
 def any_text(p, how, depth=0):
     n = p.lower()
+    if not n.endswith(KNOWN_EXT):
+        ext = sniff(p)
+        if ext:
+            q = p + ext
+            try: os.replace(p, q)
+            except OSError: shutil.copyfile(p, q)
+            how.add('nhận loại ' + ext[1:]); return any_text(q, how, depth)
     if n.endswith('.pdf'): return pdf_text(p, how)
     if n.endswith('.docx'): how.add('docx'); return docx_text(p)
     if n.endswith(('.doc', '.rtf', '.odt')): how.add('libreoffice'); return office_text(p)

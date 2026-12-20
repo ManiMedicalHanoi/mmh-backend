@@ -478,7 +478,7 @@ async function doJob(pg, job, cap) {
       say(`  ✓ ${job.no}: thời hạn · ${durOf(info.kqFields) || durOf(info.fields) || '(chưa thấy)'} · ${Math.round((Date.now() - t0) / 1000)} giây${d.ok === false ? ' · lỗi ' + (d.error || '') : ''}`);
       return;
     }
-    if (!(await ensureValues(pg, pk.url, 'IB\\d{8}', ['Thông báo mời thầu', 'Thông tin chung'], !wants(c, 'tbmt', 'hsmt', 'mo')))) say('    · Thông tin chung chưa hiện số TBMT');
+    if (!(await ensureValues(pg, pk.url, 'IB\\d{8}', ['Thông báo mời thầu', 'Thông tin chung'], !wants(c, 'tbmt', 'hsmt')))) say('    · Thông tin chung chưa hiện số TBMT');   // 20/12/2026: gói chỉ cần biên bản mở thầu cũng chỉ chờ 1 lần (đo 13–20/12: 71% gói tải bù mất ~85 giây chờ ô này rồi vẫn không có)
     await pg.waitForTimeout(400); await closePopups(pg);
     info.fields = await readFields(pg); delete info.fields._pkgs;
     const put = (k, v) => { if (v && !info.fields[k]) info.fields[k] = v; };
@@ -548,6 +548,26 @@ async function dropCaseKHKQ(pg) {
     await route.continue({ postData: body });
   });
 }
+/* 20/12/2026 — XIN VIỆC THEO LÔ: trước đây mỗi tab xin 1 gói / lần ⇒ 52% thời gian của tab là chờ máy chủ trả việc (đo 13–20/12, 395 gói).
+   Nay cả bot dùng chung 1 hàng đệm: hết thì xin 1 lô (gấp đôi số tab, ≤ 10); gần hết giờ chỉ xin từng gói; gói thừa lúc dừng ⇒ trả lại (botDone status=release). */
+const BUF = []; let fetching = null, drained = false, nextBusy = 0, nppN = 0;
+async function takeJob() {
+  for (;;) {
+    if (BUF.length) return BUF.shift();
+    if (drained) return null;
+    if (!fetching) fetching = (async () => {
+      const left = MIN * 60e3 - (Date.now() - T0), n = DRY ? 1 : (left > 9 * 60e3 ? Math.min(10, PAR * 2) : 1), t = Date.now();
+      const q = await api('botNext', { n, lane: process.env.WT_LANE || '' });   // 13/12/2026: WT_LANE=info ⇒ chỉ gói cần đọc trang (thời hạn hợp đồng)
+      // 29/11/2026: máy chủ bận (khoá ghi đang giữ) ≠ hết việc ⇒ chờ rồi hỏi lại (tối đa 6 lần liền)
+      if (q.ok && q.busy && nextBusy < 6) { nextBusy++; say('  · máy chủ bận — chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); return; }
+      nextBusy = 0;
+      if (!q.ok || !q.jobs || !q.jobs.length) { drained = true; return; }
+      if (!DRY) say(`  · nhận ${q.jobs.length} gói · máy chủ trả sau ${Math.round((Date.now() - t) / 100) / 10} giây${q.ms != null ? ' (xử lý ' + q.ms + ' ms)' : ''}${q.left != null ? ' · còn ' + q.left : ''}`);
+      BUF.push(...q.jobs);
+    })().finally(() => { fetching = null; });
+    await fetching;
+  }
+}
 async function worker() {
   const pg = await ctx.newPage(), cap = [];
   await dropCaseKHKQ(pg);
@@ -555,26 +575,27 @@ async function worker() {
     const m = route.request().url().match(/fileId=([\w-]+)/); if (m) cap.push(m[1]);
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });   // bot tự gọi Agent (nếu có) ⇒ trang không tải lần 2
   });
-  let busy = 0;
   for (;;) {
-    const q = await api('botNext', { n: 1, lane: process.env.WT_LANE || '' });   // 13/12/2026: WT_LANE=info ⇒ chỉ gói cần đọc trang (thời hạn hợp đồng)
-    // 29/11/2026: máy chủ bận (khoá ghi đang giữ) ≠ hết việc ⇒ chờ rồi hỏi lại (tối đa 6 lần liền)
-    if (q.ok && q.busy && busy < 6) { busy++; say('  · máy chủ bận — chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); continue; }
-    busy = 0;
-    if (!q.ok || !q.jobs || !q.jobs.length) break;
-    const job = q.jobs[0]; total++;
+    if (total >= N || Date.now() - T0 > MIN * 60e3) break;
+    const job = await takeJob();
+    if (!job) break;
+    total++;
+    if (typeof (job.info || {}).pri === 'number' && job.info.pri < 0) nppN++;   // gói ưu tiên (NPP đang dự / gói được tích theo dõi) ⇒ workflow gọi báo cáo NPP ngay
     try { await doJob(pg, job, cap); }
     catch (e) {
       say('  ✗ ' + job.no + ': ' + e.message.split('\n')[0]);
       await pg.screenshot({ path: path.join(OUT, job.no + '_loi.png') }).catch(() => {});
       await api('botDone', { hit: job.key, status: 'error', note: e.message.split('\n')[0].slice(0, 300) });
     }
-    if (total >= N || Date.now() - T0 > MIN * 60e3) break;
   }
   await pg.close();
 }
 await Promise.all(Array.from({ length: PAR }, (_, i) => new Promise(r => setTimeout(r, i * 4000)).then(worker)));   // lệch nhau 4 giây — không tranh mã reCAPTCHA
+if (BUF.length && !DRY) {   // gói đã nhận theo lô mà chưa kịp làm ⇒ trả lại hàng chờ (không tính 1 lần thử)
+  const r = await api('botDone', { status: 'release', hit: BUF.flatMap(j => [j.key].concat(j.sib || [])).filter((k, i, a) => a.indexOf(k) === i).join(',') });
+  say(`  · trả lại ${BUF.length} gói chưa làm` + (r && r.released != null ? ` (${r.released} dòng)` : ''));
+}
 await b.close();
 say(`Xong: ${total} gói.`);
 // 29/11/2026: workflow chỉ gọi lượt kế / báo cáo NPP khi lượt này thật sự lấy được gói (trước đây "0 gói" vẫn gọi lại mãi)
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `got=${total}\n`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `got=${total}\nnpp=${nppN}\n`);
