@@ -151,6 +151,13 @@ else:
         add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'warn', 'lượt %s không chạy xong (bị dừng giữa chừng) · lượt xong trước: %s' % (p.get('tick')[11:16], ', '.join('%s %s' % (a, b) for a, b in (tl.get('st') or [])[:10])), 'Máy chủ')
     elif tl.get('at'):
         add('wt:tick', 'Lượt 30 phút của máy chủ chạy hết', 'ok', 'lượt %s · %s giây' % (tl.get('at', '')[11:16], tl.get('sec', '?')), 'Máy chủ')
+    # 20/12/2026: 4 bước dựng danh sách cho app chạy ở lượt riêng (wtTickB) — cũ quá 2 giờ hoặc có bước bị bỏ ⇒ báo
+    tb = p.get('tickB') or {}
+    if tb.get('at'):
+        bad = ['%s %s' % (a, b) for a, b in (tb.get('st') or []) if str(b).startswith(('bỏ', 'lỗi'))]
+        late = hours(vn(tb.get('at'))) > 2
+        add('wt:tickb', 'Danh sách gói cho app dựng lại', 'warn' if (late or bad) else 'ok',
+            ('lượt cuối %s trước' % ago(hours(vn(tb.get('at')))) if late else 'lượt %s · %s giây' % (tb.get('at', '')[11:16], tb.get('sec', '?'))) + (' · ' + ', '.join(bad) if bad else ''), 'Máy chủ')
     wait, work, agw = int(p.get('wait') or 0), int(p.get('work') or 0), int(p.get('agWait') or 0)
     try:
         bt = dt.datetime.strptime(p.get('botSeen', '')[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=dt.timezone(dt.timedelta(hours=7)))

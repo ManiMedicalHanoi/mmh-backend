@@ -9,14 +9,14 @@
    · botMarket op=docl&all=1 ⇒ thêm ia[số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}].
    ════════════════════════════════════════════════════════════════════ */
 const WTI = {
-  VER: '1.1', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
+  VER: '1.2', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Dựng lúc', 'Trạng thái', 'Số mặt hàng', 'Có SP MMH', 'Tổng tiền (đ)', 'Danh mục (JSON)', 'Link', 'Chi phí (USD)', 'Mô hình'],
   DOC_RE: /quyết định phê duyệt khlcnt|kế hoạch lựa chọn|khlcnt|hồ sơ mời thầu|hsmt|chương\s*v\b|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|dự toán/i,
   NOT_RE: /biên bản|báo cáo đánh giá|kết quả|thông báo mời thầu|e-?tbmt|tbmt\.pdf|hợp đồng mẫu|chỉ dẫn nhà thầu|bảng dữ liệu|tiêu chuẩn đánh giá/i,
-  TRY_MAX: 3,
+  TRY_MAX: 3, Q_KEY: 'wti_q1', Q_TTL: 900, RESERVE: 3,   // v1.2: đệm hàng chờ 15 phút · chừa 3 USD hạn mức tháng cho bước Claude xác minh dòng HSMT (email thầu cần)
   /* v1.1 (18/12/2026): chương HSMT KHÔNG bao giờ có danh mục hàng hóa — trước đây tên file có chữ "HSMT" nên vẫn gửi Claude
      (lượt 18/12: 8 / 15 file "Tiêu chuẩn đánh giá", "Biểu mẫu hợp đồng", "Điều kiện cụ thể của hợp đồng"… = 0 mặt hàng) */
-  SKIP_RE: /tiêu chuẩn đánh giá|biểu mẫu|mẫu hợp đồng|điều kiện (chung|cụ thể)|chỉ dẫn nhà thầu|bảng dữ liệu|thông báo mời thầu|tư cách hợp lệ|yêu cầu về (năng lực|kinh nghiệm|tài chính|bảo đảm|nhân sự)|e-?hsdt\b(?!.*kỹ thuật)/i,
+  SKIP_RE: /tiêu chuẩn đánh giá|biểu mẫu|mẫu hợp đồng|điều kiện (chung|cụ thể)|chỉ dẫn nhà thầu|bảng dữ liệu|thông báo mời thầu|tư cách hợp lệ|yêu cầu về (năng lực|kinh nghiệm|tài chính|bảo đảm|nhân sự)|e-?hsdt\b(?!.*kỹ thuật)|quyết định phê duyệt (e-?)?hsmt|phê duyệt hồ sơ mời thầu/i,   // v1.2: QĐ phê duyệt HSMT — đo 13–20/12: 41 / 41 file không có danh mục
   KEEP_RE: /phạm vi cung cấp|danh mục|hàng hóa|yêu cầu (về )?kỹ thuật|chương\s*v\b|dự toán|khlcnt|kế hoạch lựa chọn/i
 };
 function wtiSheet_(ss) { return wtSheet_(ss || wtBook_(), WTI.SH, WTI.HEAD); }
@@ -30,7 +30,7 @@ function wtiDocOk_(sec, kind, name) {
 /** gói app cần trước (build3) — CacheService chia mảnh */
 function wtiWant_(nos) {
   const C = CacheService.getScriptCache();
-  if (nos) { const L = (Array.isArray(nos) ? nos : wtS_(nos).split(/[,;\s]+/)).map(wtBare_).filter(function (b) { return /^(IB|PL)\d{8,}$/.test(b); }).slice(0, 4000); wtBigPut_(C, 'wti_want', JSON.stringify(L), WTI.WANT_S); return L; }
+  if (nos) { const L = (Array.isArray(nos) ? nos : wtS_(nos).split(/[,;\s]+/)).map(wtBare_).filter(function (b) { return /^(IB|PL)\d{8,}$/.test(b); }).slice(0, 4000); wtBigPut_(C, 'wti_want', JSON.stringify(L), WTI.WANT_S); try { C.remove(WTI.Q_KEY); } catch (e) {} return L; }
   return wtJson_(wtBigGet_(C, 'wti_want'), []);
 }
 function wtiDone_(ss) {
@@ -42,9 +42,12 @@ function wtiDone_(ss) {
 function wtiQueue_(ss, p) {
   const from = wtS_(p && p.from) || WTI.FROM, D = wtiDone_(ss), want = {}, C = CacheService.getScriptCache(), now = Date.now();
   wtiWant_().forEach(function (b, i) { want[b] = i + 1; });
-  const read = {}; wtRows_(wteSheet_(ss), WTE.HEAD.length).forEach(function (r) { if (wtS_(r[0]) && !/^Lỗi/.test(wtS_(r[6]))) read[wtS_(r[0])] = +r[7] || 0; });
+  // v1.2 (20/12/2026): chỉ đọc 8 cột đầu sheet đọc chữ (bỏ cột JSON), GÓI TÌM THẤY đọc không có cột Thông tin, cờ giữ chỗ hỏi theo lô —
+  // trước đây mỗi lần hỏi hàng chờ mất 2–10 phút trong quỹ 15 phút của lượt dựng danh mục.
+  const read = {}, shE = wteSheet_(ss), nE = shE.getLastRow() - 1;
+  (nE > 0 ? shE.getRange(2, 1, nE, 8).getValues() : []).forEach(function (r) { if (wtS_(r[0]) && !/^Lỗi/.test(wtS_(r[6]))) read[wtS_(r[0])] = +r[7] || 0; });
   const M = {}, L = [];
-  wtHits_(ss).forEach(function (h) {
+  wtHitsLite_(ss).forEach(function (h) {
     const b = wtBare_(h.no); if (!b) return; const at = wtTs_(h.done || h.found || ''); if (at && at.slice(0, 10) < from && !want[b]) return;
     if (!M[b]) M[b] = { name: wtS_(h.name).slice(0, 220), inv: wtS_(h.investor).slice(0, 160) };
     (h.files || []).forEach(function (f) {
@@ -53,23 +56,45 @@ function wtiQueue_(ss, p) {
       if (!(f.id in read)) return;   // chưa đọc chữ được ⇒ chờ MMH_WatchText
       const d = D[f.id]; if (d && d.ok) return;
       if (d && d.err && (d.t >= WTI.TRY_MAX || now - new Date(String(d.at).replace(' ', 'T') + '+07:00').getTime() < 3 * 3600e3)) return;
-      if (C.get('wtiX:' + f.id)) return;
       L.push({ id: f.id, bare: b, sec: sec, kind: wtS_(f.kind), name: wtS_(f.name), url: wtS_(f.url), at: at, w: want[b] || 0, pkg: M[b].name, inv: M[b].inv });
     });
   });
-  L.sort(function (a, b) { return ((a.w ? 0 : 1) - (b.w ? 0 : 1)) || (a.w - b.w) || String(b.at).localeCompare(String(a.at)); });
-  return L;
+  const held = {};
+  for (let i = 0; i < L.length; i += 300) { const g = C.getAll(L.slice(i, i + 300).map(function (x) { return 'wtiX:' + x.id; })); Object.keys(g).forEach(function (k) { held[k.slice(5)] = 1; }); }
+  const seen = {}, out = L.filter(function (x) { if (held[x.id] || seen[x.id]) return false; seen[x.id] = 1; return true; });
+  out.sort(function (a, b) { return ((a.w ? 0 : 1) - (b.w ? 0 : 1)) || (a.w - b.w) || String(b.at).localeCompare(String(a.at)); });
+  return out;
+}
+/** hàng chờ có đệm (15 phút): { at, tot, wn, L (600 tài liệu đầu) } — dựng NGOÀI khoá; from khác mặc định ⇒ không đệm */
+function wtiQCached_(ss, p) {
+  const C = CacheService.getScriptCache(), custom = !!wtS_(p && p.from);
+  if (!custom && !wtTrue_(p && p.fresh)) { const o = wtJson_(wtBigGet_(C, WTI.Q_KEY), null); if (o && o.L && (o.L.length || (!o.tot && Date.now() - o.at < 300000))) return o; }
+  const all = wtiQueue_(ss, p), o = { at: Date.now(), tot: all.length, wn: all.filter(function (x) { return x.w; }).length, L: all.slice(0, 600) };
+  if (!custom) wtiQSave_(o);
+  return o;
+}
+function wtiQSave_(o) {
+  const C = CacheService.getScriptCache(), s = JSON.stringify(o), n = Math.ceil(s.length / 30000), m = {};   // 30.000 ký tự / mảnh: tên file tiếng Việt ~3 byte / ký tự (giới hạn 100 KB)
+  for (let i = 0; i < n; i++) m[WTI.Q_KEY + '_' + i] = s.slice(i * 30000, (i + 1) * 30000);
+  m[WTI.Q_KEY] = String(n);
+  try { C.putAll(m, WTI.Q_TTL); } catch (e) { try { C.remove(WTI.Q_KEY); } catch (x) {} }
 }
 function wtiQ_(p) {
-  const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_();
-  if (wtTrue_(p.peek)) { const L = wtiQueue_(ss, p); return { ok: true, total: L.length, want: L.filter(function (x) { return x.w; }).length }; }
-  const u = wteAiUse_(), cap = +PropertiesService.getScriptProperties().getProperty('WTE_AI_CAP') || 18;
-  if (u.usd >= cap) return { ok: true, over: 1, use: u, items: [], total: 0 };
+  const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_(), t0 = Date.now();
+  if (wtTrue_(p.peek)) { const o = wtiQCached_(ss, p); return { ok: true, total: o.tot, want: o.wn, ms: Date.now() - t0 }; }
+  const P = PropertiesService.getScriptProperties(), u = wteAiUse_(), cap = +P.getProperty('WTE_AI_CAP') || 18, rsv = P.getProperty('WTI_RESERVE');
+  if (u.usd >= cap - (rsv === null || rsv === '' ? WTI.RESERVE : Math.max(0, +rsv || 0))) return { ok: true, over: 1, use: u, items: [], total: 0 };
+  const o = wtiQCached_(ss, p);   // đọc sheet (nếu cần) NGOÀI khoá
   const Lk = LockService.getScriptLock(); try { Lk.waitLock(20000); } catch (e) { return { ok: true, busy: 1, items: [] }; }
   try {
-    const L = wtiQueue_(ss, p), C = CacheService.getScriptCache(), out = L.slice(0, n);
-    out.forEach(function (x) { C.put('wtiX:' + x.id, '1', WTI.HOLD_S); });
-    return { ok: true, v: WTI.VER, total: L.length, want: L.filter(function (x) { return x.w; }).length, use: u, items: out };
+    const C = CacheService.getScriptCache(), q = wtS_(p.from) ? o : (wtJson_(wtBigGet_(C, WTI.Q_KEY), null) || o);   // bản mới nhất (luồng khác vừa lấy việc)
+    const out = q.L.slice(0, n), m = {};
+    out.forEach(function (x) { m['wtiX:' + x.id] = '1'; });
+    if (out.length) { try { C.putAll(m, WTI.HOLD_S); } catch (e) {} }
+    const total = q.tot, w = q.wn;
+    q.L = q.L.slice(out.length); q.tot = Math.max(0, q.tot - out.length); q.wn = Math.max(0, q.wn - out.filter(function (x) { return x.w; }).length);
+    if (!wtS_(p.from)) wtiQSave_(q);
+    return { ok: true, v: WTI.VER, total: total, want: w, use: u, items: out, ms: Date.now() - t0 };
   } finally { try { Lk.releaseLock(); } catch (e) {} }
 }
 function wtiNum_(v) { const x = +v; return isFinite(x) && x > 0 ? Math.round(x * 100) / 100 : 0; }

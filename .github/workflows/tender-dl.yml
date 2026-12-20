@@ -32,6 +32,9 @@ jobs:
       got1: ${{ steps.dl.outputs.got1 }}
       got2: ${{ steps.dl.outputs.got2 }}
       got3: ${{ steps.dl.outputs.got3 }}
+      npp1: ${{ steps.dl.outputs.npp1 }}
+      npp2: ${{ steps.dl.outputs.npp2 }}
+      npp3: ${{ steps.dl.outputs.npp3 }}
       n: ${{ steps.peek.outputs.n }}
     env:
       WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
@@ -72,6 +75,7 @@ jobs:
           sleep $(( (${{ matrix.shard }} - 1) * 25 ))
           cp tools/msc/bot.mjs /tmp/pw/ && cd /tmp/pw && node bot.mjs
           G=$(grep -oE '^got=[0-9]+' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2); echo "got${{ matrix.shard }}=${G:-0}" >> "$GITHUB_OUTPUT"
+          P=$(grep -oE '^npp=[0-9]+' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2); echo "npp${{ matrix.shard }}=${P:-0}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: failure() && steps.peek.outputs.n != '0'
         with: { name: 'tender-dl-loi-${{ matrix.shard }}', path: /tmp/pw/wt-out/*.png, retention-days: 5, if-no-files-found: ignore }
@@ -87,7 +91,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: backends.json, sparse-checkout-cone-mode: false }
       - name: Còn gói ⇒ gọi lượt kế
-        env: { GH_TOKEN: '${{ github.token }}', G1: '${{ needs.dl.outputs.got1 }}', G2: '${{ needs.dl.outputs.got2 }}', G3: '${{ needs.dl.outputs.got3 }}' }
+        env: { GH_TOKEN: '${{ github.token }}', G1: '${{ needs.dl.outputs.got1 }}', G2: '${{ needs.dl.outputs.got2 }}', G3: '${{ needs.dl.outputs.got3 }}', P1: '${{ needs.dl.outputs.npp1 }}', P2: '${{ needs.dl.outputs.npp2 }}', P3: '${{ needs.dl.outputs.npp3 }}' }
         run: |
           GOT=$(( ${G1:-0} + ${G2:-0} + ${G3:-0} ))
           WT_URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
@@ -99,8 +103,15 @@ jobs:
           N=$(curl -sSL --max-time 90 -H 'Content-Type: application/json' -d "{\"action\":\"botPeek\",\"key\":\"$WT_BOT_KEY\",\"bot\":\"github-actions\"}" "$WT_URL" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);console.log(j.ok?j.n:0);}catch(e){console.log(0);}})")
           echo "Đã tải $GOT gói · còn $N gói"
           if [ "$N" != "0" ]; then gh workflow run tender-dl.yml --ref main -R "$GITHUB_REPOSITORY" && echo "Đã gọi lượt kế"; fi
-          # gói NPP vừa có biên bản mở thầu / kết quả ⇒ báo cáo ngay (tools/npp/npp_report.py)
-          gh workflow run tender-npp.yml --ref main -R "$GITHUB_REPOSITORY" -f mode=live >/dev/null 2>&1 && echo "Đã gọi báo cáo gói NPP" || true
+          # gói NPP vừa có biên bản mở thầu / kết quả ⇒ báo cáo ngay (tools/npp/npp_report.py).
+          # 20/12/2026: chỉ gọi khi lượt này có gói ưu tiên (NPP đang dự / gói được tích theo dõi) HOẶC lượt báo cáo trước đã cách ≥ 45 phút
+          # (báo cáo NPP còn là nhịp gọi đọc chữ hồ sơ + kiểm tra sức khoẻ). Trước: gọi sau MỌI lượt tải — bot nhanh hơn thì số lượt báo cáo tăng theo.
+          NPP=$(( ${P1:-0} + ${P2:-0} + ${P3:-0} ))
+          LAST=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tender-npp.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at' 2>/dev/null || true)
+          AGE=9999; if [ -n "$LAST" ]; then AGE=$(( ( $(date +%s) - $(date -d "$LAST" +%s) ) / 60 )); fi
+          if [ "$NPP" != "0" ] || [ "$AGE" -ge 45 ]; then
+            gh workflow run tender-npp.yml --ref main -R "$GITHUB_REPOSITORY" -f mode=live >/dev/null 2>&1 && echo "Đã gọi báo cáo gói NPP (gói ưu tiên: $NPP · lượt trước: $AGE phút)" || true
+          else echo "Báo cáo gói NPP vừa chạy $AGE phút trước, lượt này không có gói ưu tiên ⇒ chưa gọi."; fi
   # 13/12/2026 — làn riêng ĐỌC TRANG GÓI (thời hạn hợp đồng, MMH_WatchDur.gs ưu tiên thấp nhất): chạy song song bot tải hồ sơ,
   # không phải đợi hàng chờ chính hết (13/12: 588 dòng chờ, mỗi lượt kqtt-push chỉ đọc thêm ~12 gói). Không tải file nào.
   dur:

@@ -48,7 +48,7 @@ function wteRowLike_(raw, n1) {
   return tab && stt && !WTE_PROSE.test(t);   // bảng yêu cầu kỹ thuật: STT | Tên hàng | Thông số (không có cột đơn vị)
 }
 const WTE = {
-  VER: '1.7', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
+  VER: '1.8', SCAN_V: 3, EXT: /\.(pdf|doc|rtf|odt|rar|7z|zip)$/i, OCR_SHORT: 1500, TRY_MAX: 3, TRY_GAP_H: 3,
   SH: 'THEO DÕI · TỪ KHOÁ TÀI LIỆU',
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Đọc lúc', 'Trạng thái', 'Số ký tự', 'Từ khoá (JSON)', 'Link', 'Cách đọc'],
   DOC_RE: /hồ sơ mời thầu|hsmt|yêu cầu.{0,12}kỹ thuật|chương\s*v\b|phạm vi cung cấp|danh mục hàng|quyết định phê duyệt khlcnt|kế hoạch lựa chọn|báo cáo đánh giá|biên bản mở thầu/i,
@@ -238,7 +238,7 @@ function wteRunDo_(opt) {
     else done[id] = 1;
   });
   const gasPdf = PropertiesService.getScriptProperties().getProperty('WTE_GAS_PDF') === '1', CC = CacheService.getScriptCache();
-  const todo = wteTodo_(wtHits_(ss), done).filter(function (d) { return (gasPdf || !WTE.EXT.test(d.name)) && !CC.get('wteX:' + d.id); });
+  const todo = wteTodo_(wtHitsLite_(ss), done).filter(function (d) { return (gasPdf || !WTE.EXT.test(d.name)) && !CC.get('wteX:' + d.id); });
   const res = { todo: todo.length, read: 0, skip: 0, err: 0, hits: 0, retry: Object.keys(tries).length };
   const add = [];
   for (let i = 0; i < todo.length; i++) {
@@ -307,7 +307,7 @@ function wteAiUse_(add) {
 /** gói ⇒ { name, inv } (GÓI TÌM THẤY) */
 function wtePkgMeta_(ss) {
   const M = {};
-  wtHits_(ss).forEach(function (h) { const b = wtBare_(h.no); if (!b) return; const o = M[b] = M[b] || { name: '', inv: '' }; if (!o.name && h.name) o.name = wtS_(h.name).slice(0, 220); if (!o.inv && h.investor) o.inv = wtS_(h.investor).slice(0, 120); });
+  wtHitsLite_(ss).forEach(function (h) { const b = wtBare_(h.no); if (!b) return; const o = M[b] = M[b] || { name: '', inv: '' }; if (!o.name && h.name) o.name = wtS_(h.name).slice(0, 220); if (!o.inv && h.investor) o.inv = wtS_(h.investor).slice(0, 120); });
   return M;
 }
 /** hàng chờ Claude: dòng có ứng viên (v3), chưa có kết quả Claude — HSMT gói mời thầu trước, mới đọc trước */
@@ -438,13 +438,13 @@ function wteAction_(p) {
   if (op === 'errs') {   // v1.2: nhóm lỗi + tài liệu chờ đọc
     const V = wtRows_(wteSheet_(), WTE.HEAD.length), g = {}, done = {};
     V.forEach(function (r) { done[wtS_(r[0])] = 1; const st = wtS_(r[6]); if (!/^Lỗi/.test(st)) return; const k = st.replace(/[0-9a-zA-Z_-]{20,}/g, '…').slice(0, 110); (g[k] = g[k] || { n: 0, ex: [] }).n++; if (g[k].ex.length < 2) g[k].ex.push([wtS_(r[1]), wtS_(r[4]).slice(0, 80), wtS_(r[10])]); });
-    const todo = wteTodo_(wtHits_(wtBook_()), done);
+    const todo = wteTodo_(wtHitsLite_(wtBook_()), done);
     let trig = 0; try { trig = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'wteTick'; }).length; } catch (e) {}
     return { ok: true, v: WTE.VER, trig: trig, todo: todo.length, todoTb: todo.filter(function (x) { return x.tb; }).length, errs: Object.keys(g).map(function (k) { return [g[k].n, k, g[k].ex]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 15) };
   }
   if (op === 'one') {   // đọc thử 1 file, không ghi
     let id = wtS_(p.id);
-    if (!id) { const t = wteTodo_(wtHits_(wtBook_()), {}).filter(function (x) { return !p.ext || new RegExp('\\.' + wtS_(p.ext) + '$', 'i').test(x.name); })[0]; if (!t) return { ok: false, error: 'không có tài liệu' }; id = t.id; }
+    if (!id) { const t = wteTodo_(wtHitsLite_(wtBook_()), {}).filter(function (x) { return !p.ext || new RegExp('\\.' + wtS_(p.ext) + '$', 'i').test(x.name); })[0]; if (!t) return { ok: false, error: 'không có tài liệu' }; id = t.id; }
     const t0 = Date.now();
     try {
       const r = wteRead_(id);
@@ -462,7 +462,9 @@ function wteXq_(p) {
   const okId = {}, inQ = {};   // v1.7: mã có ÍT NHẤT 1 dòng đã xong ⇒ bỏ mọi dòng trùng cũ; mỗi mã vào hàng 1 lần
   const isRedo = function (r) { const st = wtS_(r[6]), how = wtS_(r[10]), chars = +r[7] || 0;
     const re2 = wteOld_(r, rsf) && WTE.EXT.test(wtS_(r[4]));
-    const redo = re2 || /^Lỗi/.test(st) || /file nén|file lớn|zip không có/.test(st) || (/^ocr\+/.test(how) && chars < WTE.OCR_SHORT);
+    // v1.8 (20/12/2026): tệp lỗi đã thử đủ WTE.TRY_MAX lần (cột Cách đọc "thử n", đếm chung máy chủ + GitHub) ⇒ thôi, không đọc lại mỗi lượt
+    const err = /^Lỗi/.test(st) && +((/thử (\d+)/.exec(how) || [])[1] || 0) < WTE.TRY_MAX;
+    const redo = re2 || err || /file nén|file lớn|zip không có/.test(st) || (/^ocr\+/.test(how) && chars < WTE.OCR_SHORT);
     return redo && (re2 || !/^github/.test(how)); };
   V.forEach(function (r) { const id = wtS_(r[0]); if (id && !isRedo(r)) okId[id] = 1; });
   V.forEach(function (r) {
@@ -470,13 +472,12 @@ function wteXq_(p) {
     if (okId[id] || inQ[id]) { done[id] = 1; return; }
     const st = wtS_(r[6]), how = wtS_(r[10]), chars = +r[7] || 0;
     const re2 = wteOld_(r, rsf) && WTE.EXT.test(wtS_(r[4]));   // v1.4: quét lại theo dòng danh mục
-    const redo = re2 || /^Lỗi/.test(st) || /file nén|file lớn|zip không có/.test(st) || (/^ocr\+/.test(how) && chars < WTE.OCR_SHORT);
-    if (redo && (re2 || !/^github/.test(how)) && (inQ[id] = 1)) again.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), url: wtS_(r[9]), at: wtTs_(r[5]), redo: st.slice(0, 60), tb: wtS_(r[2]) === 'tbmt' && /hsmt|hồ sơ mời thầu|chương|yêu cầu|phạm vi|danh mục/i.test(wtS_(r[3]) + ' ' + wtS_(r[4])) });
+    if (isRedo(r) && (inQ[id] = 1)) again.push({ id: id, bare: wtS_(r[1]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), url: wtS_(r[9]), at: wtTs_(r[5]), redo: st.slice(0, 60), tb: wtS_(r[2]) === 'tbmt' && /hsmt|hồ sơ mời thầu|chương|yêu cầu|phạm vi|danh mục/i.test(wtS_(r[3]) + ' ' + wtS_(r[4])) });
     else done[id] = 1;
   });
   again.forEach(function (x) { done[x.id] = 1; });
   const C = CacheService.getScriptCache();
-  const fresh = wteTodo_(wtHits_(ss), done).filter(function (d) { return WTE.EXT.test(d.name); });
+  const fresh = wteTodo_(wtHitsLite_(ss), done).filter(function (d) { return WTE.EXT.test(d.name); });
   const L = fresh.concat(again).filter(function (d) { return !C.get('wteX:' + d.id); });
   L.sort(function (a, b) { return (a.tb ? 0 : 1) - (b.tb ? 0 : 1) || String(b.at).localeCompare(String(a.at)); });
   if (wtTrue_(p.peek)) return { ok: true, v: WTE.VER, total: L.length, fresh: fresh.length, again: again.length, items: [] };   // chỉ đếm, không giữ chỗ
@@ -494,13 +495,17 @@ function wteXput_(p) {
   const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
   const text = String(p.text || ''), how = 'github:' + (wtS_(p.how) || 'text');
   let row;
-  if (wtS_(p.err)) row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), 'Lỗi: ' + wtS_(p.err).slice(0, 200), 0, '', wtS_(p.url), how];
+  if (wtS_(p.err)) row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), 'Lỗi: ' + wtS_(p.err).slice(0, 200), 0, '', wtS_(p.url), how];   // số lần thử ghi thêm bên dưới
   else {
     const s = wteScan_(text);
     row = [id, wtS_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), s.hits.length ? 'Có từ khoá' : 'Không có từ khoá', text.length, wteJson_({ h: s.hits, c: s.cnt, v: s.v }), wtS_(p.url), how];
   }
   const sh = wteSheet_();
   const nos = wteRowNos_(sh, id);
+  if (wtS_(p.err)) {   // v1.8: giữ số lần đã thử (máy chủ ghi "thử n") để tệp không đọc được dừng sau WTE.TRY_MAX lần
+    const prev = nos.length ? wtS_(sh.getRange(nos[0], 11).getValue()) : '';
+    row[10] = how + ' · thử ' + ((+((/thử (\d+)/.exec(prev) || [])[1] || 0) || 0) + 1);
+  }
   if (nos.length) nos.forEach(function (n) { sh.getRange(n, 1, 1, WTE.HEAD.length).setValues([row]); }); else sh.appendRow(row);
   CacheService.getScriptCache().remove('wteX:' + id);
   return { ok: true, id: id, status: row[6], chars: row[7] };

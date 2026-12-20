@@ -6,9 +6,10 @@ tender-info botText op=itq ⇒ tài liệu (QĐ phê duyệt KHLCNT, HSMT / chư
 (STT · tên · thông số ngắn · hãng · nước · ĐVT · SL · đơn giá · thành tiền · phần / lô · nhóm SP MMH theo sổ tay tools/msc/ai/so-tay-san-pham-mmh.md)
 ⇒ botText op=itput ⇒ sheet ẩn "THEO DÕI · DANH MỤC HÀNG HÓA" (MMH_WatchItems.gs) ⇒ app Tender Result (build3 ▸ botMarket op=docl&all=1).
 Chỉ chép những gì có trong tài liệu — ô không đọc được để trống / 0, không đoán.
-Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · IT_MIN (phút, mặc định 20) · IT_N (tài liệu / lần hỏi, 15) · IT_DRY=1 (không ghi) · IT_ONLY=<file id> (thử 1 file)
+Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · IT_MIN (phút, mặc định 20) · IT_N (tài liệu / lần hỏi, 15) · IT_PAR (số tài liệu làm song song, 3) · IT_DRY=1 (không ghi) · IT_ONLY=<file id> (thử 1 file)
 """
 import os, sys, json, time, re, pathlib, base64, shutil, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -18,6 +19,7 @@ ROOT = HERE.parents[1]
 MODEL = os.environ.get('IT_MODEL') or 'claude-haiku-5-5'
 MINUTES = float(os.environ.get('IT_MIN') or 20)
 N = int(os.environ.get('IT_N') or 15)
+PAR = max(1, min(6, int(os.environ.get('IT_PAR') or 3)))   # 20/12/2026: dựng song song (trước: lần lượt, 10–15 tài liệu / lượt, tồn 1.975)
 DRY = os.environ.get('IT_DRY') == '1'
 ONLY = os.environ.get('IT_ONLY') or ''
 CHUNK = 24000          # ký tự / lần hỏi
@@ -139,6 +141,9 @@ def fetch(it):
     d = tempfile.mkdtemp(); name = re.sub(r'[\\/:*?"<>|]', ' ', r.get('name') or it.get('name') or 'file')
     if 'google-apps.document' in str(r.get('mime')): name += '.pdf'
     p = os.path.join(d, name); open(p, 'wb').write(base64.b64decode(r['b64']))
+    if not p.lower().endswith(DT.KNOWN_EXT):   # tên không có đuôi / đuôi lạ ⇒ nhận loại theo nội dung
+        ext = DT.sniff(p)
+        if ext: os.replace(p, p + ext); p += ext
     try:
         if p.lower().endswith('.pdf'):
             P = pdf_pages(p)
@@ -194,25 +199,35 @@ def main():
         if not L and q.get('busy'): time.sleep(20); continue
         print(f"Chờ dựng danh mục: {q.get('total')} (gói app cần: {q.get('want')}) · lượt này {len(L)}", flush=True)
         if not L: break
-        for it in L:
-            if time.time() - T0 > MINUTES * 60: break
+        stop = []
+
+        def work(it):
+            if stop or time.time() - T0 > MINUTES * 60: return None   # hết giờ ⇒ tài liệu còn lại để lượt sau (máy chủ giữ chỗ 2 giờ)
             t1 = time.time()
             try: res = build(client, hb, it)
             except anthropic.APIStatusError as e:
-                if e.status_code in (401, 403): print('::error::Khoá API không dùng được:', e.status_code); return 1
+                if e.status_code in (401, 403): stop.append(e.status_code); return None
                 res = {'err': f'API {e.status_code}', 'usd': 0}
             except Exception as e: res = {'err': 'lỗi: ' + str(e)[:150], 'usd': 0}
-            S['docs'] += 1; S['usd'] += res.get('usd', 0)
             body = dict(action='botText', op='itput', model=MODEL, usd=round(res.get('usd', 0), 6), tin=res.get('tin', 0), tout=res.get('tout', 0),
                         **{k: it.get(k, '') for k in ('id', 'bare', 'sec', 'kind', 'name', 'url')})
-            if res.get('err'): S['err'] += 1; body['err'] = res['err']
-            else:
-                body['items'] = res['items']; body['total'] = res.get('total') or 0
-                S['items'] += len(res['items']); mm = [x for x in res['items'] if x.get('g') != 'NONE' and x.get('c') != 'low']; S['mmh'] += len(mm)
+            if res.get('err'): body['err'] = res['err']
+            else: body['items'] = res['items']; body['total'] = res.get('total') or 0
             w = {'ok': True, 'status': '(thử, không ghi)'} if DRY else DT.post(body)
-            print(f"  {it.get('bare')} · {it.get('name','')[:60]} · {res.get('err') or str(len(res.get('items') or [])) + ' mặt hàng'} · {res.get('usd',0):.4f} USD · {w.get('status') or w.get('error')} · {time.time()-t1:.0f}s", flush=True)
-            if DRY or ONLY:
-                for x in res.get('items') or []: print('     ', x.get('n'), '|', x.get('name'), '|', x.get('brand'), '|', x.get('unit'), x.get('qty'), x.get('price'), x.get('amount'), '|', x.get('g'), x.get('c'))
+            return it, res, w, time.time() - t1
+
+        with ThreadPoolExecutor(max_workers=1 if ONLY else PAR) as ex:
+            for r in ex.map(work, L):
+                if not r: continue
+                it, res, w, sec = r
+                S['docs'] += 1; S['usd'] += res.get('usd', 0)
+                if res.get('err'): S['err'] += 1
+                else:
+                    S['items'] += len(res['items']); mm = [x for x in res['items'] if x.get('g') != 'NONE' and x.get('c') != 'low']; S['mmh'] += len(mm)
+                print(f"  {it.get('bare')} · {it.get('name','')[:60]} · {res.get('err') or str(len(res.get('items') or [])) + ' mặt hàng'} · {res.get('usd',0):.4f} USD · {w.get('status') or w.get('error')} · {sec:.0f}s", flush=True)
+                if DRY or ONLY:
+                    for x in res.get('items') or []: print('     ', x.get('n'), '|', x.get('name'), '|', x.get('brand'), '|', x.get('unit'), x.get('qty'), x.get('price'), x.get('amount'), '|', x.get('g'), x.get('c'))
+        if stop: print('::error::Khoá API không dùng được:', stop[0]); return 1
         if ONLY: break
     S['usd'] = round(S['usd'], 4)
     print('Kết quả:', json.dumps(S, ensure_ascii=False))

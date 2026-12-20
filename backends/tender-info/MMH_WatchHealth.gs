@@ -18,6 +18,13 @@ function wthAction_(p) {
     const pics = (PropertiesService.getScriptProperties().getProperty('WT_HEALTH_TO') || 'Giang').split(',').map(function (x) { return x.trim(); }).filter(String);
     return { ok: true, to: pics.map(function (x) { return wtrMailOf_(x); }).filter(String) };
   }
+  if (op === 'qtime') return wtqiTime_(p);
+  if (op === 'qioff') {   // bật / tắt chỉ mục hàng chờ từ xa (v=1 ⇒ quay về cách đọc cả sheet; v trống ⇒ dùng chỉ mục)
+    const P = PropertiesService.getScriptProperties();
+    if (wtS_(p.v) === '1') P.setProperty('WT_QI_OFF', '1'); else if ('v' in p) P.deleteProperty('WT_QI_OFF');
+    try { CacheService.getScriptCache().removeAll([WTQI.KEY, 'wt_q', 'wtx_q']); } catch (e) {}
+    return { ok: true, off: P.getProperty('WT_QI_OFF') === '1' };
+  }   // 20/12/2026: đo chỉ mục hàng chờ (MMH_WatchQueue.gs), chỉ đọc; lite=1 / full=1 đo thêm đọc nhẹ / đọc cả sheet
   if (op === 'ntfix') return wthNtFix_(p);
   if (op === 'filefix') return wthFileFix_(p);
   if (op === 'tbfix') return wthTbFix_(p);
@@ -31,7 +38,7 @@ function wthAction_(p) {
         agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
     }) };
   }
-  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit' };
+  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit | qtime | qioff' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');
