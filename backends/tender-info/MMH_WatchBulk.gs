@@ -315,6 +315,7 @@ function wtbNarrow_(p) {
    ════════════════════════════════════════════════════════════════════ */
 function wtbAuto_(data, o) {
   o = o || {};
+  const tA = Date.now();   // 20/12/2026: đo từng phần (chọn gói · chờ khoá · đọc sheet · ghi) ⇒ WT_AUTO_LAST.ms, wPing ▸ autoMs
   const P = PropertiesService.getScriptProperties(), tz = 'Asia/Ho_Chi_Minh';
   const today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
   let mark = wtS_(o.from) || P.getProperty('WT_AUTO_FROM') || '';
@@ -332,7 +333,7 @@ function wtbAuto_(data, o) {
   };
   const out = { ok: true, op: 'auto', from: from, to: today, target: { kqdt: LT.kqdt.length, tbmt: LT.tbmt.length }, n: { kqdt: L.kqdt.length, tbmt: L.tbmt.length, khmt: L.khmt.length } };
   if (o.dry) { out.sampleTarget = LT.kqdt.concat(LT.tbmt).slice(-20).map(function (r) { return [r.type, r.no, r.date, r.inv, wttLabels_(TG, r.inv).join(' · '), wtS_(r.name).slice(0, 90)]; }); out.sample = L.kqdt.concat(L.tbmt, L.khmt).slice(-15).map(function (r) { return [r.type, r.no, r.date, r.inv, wtS_(r.name).slice(0, 90)]; }); return out; }
-  const lock = LockService.getScriptLock();
+  const lock = LockService.getScriptLock(), tP = Date.now();
   if (!lock.tryLock(20000)) { out.busy = 1; return out; }
   try {
     const ss = wtBook_(), t1 = Date.now();
@@ -346,9 +347,10 @@ function wtbAuto_(data, o) {
       khmt: wtbQueue_(ss, L.khmt, { want: WTB.AUTO.khmt, pri: WTB.AUTO.PRI, ag: 1, by: 'Tự động hằng ngày', ex: ex })
     };
     out.lockMs = Date.now() - t1;
+    out.ms = { pick: tP - tA, lockWait: t1 - tP, read: out.readMs, queue: out.lockMs - out.readMs };
   } finally { lock.releaseLock(); }
   P.setProperty('WT_AUTO_FROM', today);
-  P.setProperty('WT_AUTO_LAST', JSON.stringify({ at: wtNow_(), from: from, target: out.target, resTarget: out.resTarget, n: out.n, res: out.res }));
+  P.setProperty('WT_AUTO_LAST', JSON.stringify({ at: wtNow_(), from: from, target: out.target, resTarget: out.resTarget, n: out.n, res: out.res, ms: out.ms }));
   return out;
 }
 
