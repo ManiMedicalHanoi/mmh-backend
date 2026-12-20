@@ -209,8 +209,11 @@ function wtrMoQueue_(force) {
   const cand = function (h) { return h.type === 'tbmt' && (h.status === WT.ST.DONE || h.status === WT.ST.NOFILE) && !hasMo(h); };
   const H = (P.getProperty('WT_QI_OFF') === '1' ? wtHits_(ss) : wtHitsLazy_(ss, cand)).filter(cand);
   P.setProperty('WTR_MO_AT', String(now));
+  const tR = Date.now();
   const lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { busy: true };
   try {
+    const tL = Date.now();
+    res.cand = H.length;
     H.forEach(function (h) {
       if (res.n >= WTR.MO_MAX || h.type !== 'tbmt' || (h.status !== WT.ST.DONE && h.status !== WT.ST.NOFILE)) return;
       const I = h.info || {};
@@ -225,6 +228,8 @@ function wtrMoQueue_(force) {
       sh.getRange(h.row, 11, 1, 1).setValue(WT.ST.WAIT);
       res.n++;
     });
+    res.ms = { read: tR - now, lockWait: tL - tR, write: Date.now() - tL };
+    try { P.setProperty('WTR_MO_LAST', JSON.stringify({ at: wtNow_(), n: res.n, cand: res.cand, ms: res.ms })); } catch (e) {}
   } finally { lock.releaseLock(); }
   return res;
 }
