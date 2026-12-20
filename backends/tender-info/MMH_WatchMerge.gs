@@ -175,16 +175,22 @@ function wtmDrop_(B, bare) {
 
 /* ── nguồn cần gộp ── */
 function wtmSources_(force) {
-  const out = [], ss = wtBook_(), moCut = Utilities.formatDate(new Date(Date.now() - WTM.MO_DAYS * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  const out = [], moBy = {}, ss = wtBook_(), moCut = Utilities.formatDate(new Date(Date.now() - WTM.MO_DAYS * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   wtHits_(ss).forEach(function (h) {
     (h.files || []).forEach(function (f) {
       if (!f.gsheet || !f.id) return;
       const t = wtS_(f.kind) + ' ' + wtS_(f.name);
       let k = /Danh sách hàng hóa/i.test(t) ? 'hh' : /Danh sách nhà thầu/i.test(t) ? 'nt' : '';
-      if (!k && /Nhà thầu tham dự/i.test(t) && wtmMoFresh_(h, moCut)) k = 'mo';   // bảng của biên bản mở thầu ⇒ file riêng (KIND.mo)
+      if (!k && /Nhà thầu tham dự/i.test(t) && wtmMoFresh_(h, moCut)) {   // bảng của biên bản mở thầu ⇒ file riêng (KIND.mo)
+        // mỗi số TBMT chỉ 1 file (bản tải sau cùng) — 2 file cùng gói sẽ thay nhau ghi đè ở mỗi lượt
+        const b = wtmBare_(h.no), at = wtS_(h.done) || wtS_(h.last); if (!b) return;
+        if (!moBy[b] || at >= moBy[b].at) moBy[b] = { at: at, s: { k: 'mo', id: f.id, name: f.name, h: h, ver: f.id } };
+        return;
+      }
       if (k) out.push({ k: k, id: f.id, name: f.name, h: h, ver: f.id });
     });
   });
+  Object.keys(moBy).forEach(function (b) { out.push(moBy[b].s); });
   // thư mục "Gộp thủ công": .xlsx ⇒ đổi sang Google Sheet 1 lần (cạnh file gốc), Google Sheet dùng thẳng
   try {
     const P = PropertiesService.getScriptProperties(), root = DriveApp.getFolderById(P.getProperty('WT_DL_ROOT') || WTD.ROOT), drop = wtSub_(root, WTM.DROP);
@@ -239,13 +245,14 @@ function wtmMerge_(opt) {
   try {
     const S = wtmSources_(opt.force), B = {}, reg = {};
     WTM.MK.forEach(function (k) {
-      B[k] = wtmBook_(k);
+      // file mở thầu là phần thêm: không mở / tạo được thì bỏ qua loại này, KHÔNG làm hỏng lượt gộp hàng hóa + kết quả
+      try { B[k] = wtmBook_(k); } catch (e) { if (k !== 'mo') throw e; res.moErr = String(e.message || e).slice(0, 120); reg[k] = {}; return; }
       const last = B[k].src.getLastRow();
       reg[k] = {};
       if (last > 1) B[k].src.getRange(2, 1, last - 1, WTM.SRC_HEAD.length).getValues().forEach(function (r, i) { reg[k][wtS_(r[0])] = { row: i + 2, file: wtS_(r[2]), ver: wtS_(r[4]) }; });
     });
     const seenVer = {}; WTM.MK.forEach(function (k) { Object.keys(reg[k]).forEach(function (n) { seenVer[reg[k][n].ver] = 1; }); });
-    const todo = S.filter(function (s) { return opt.force || !seenVer[s.ver]; });
+    const todo = S.filter(function (s) { return (opt.force || !seenVer[s.ver]) && !(s.k === 'mo' && !B.mo); });
     // 10/12/2026 (người dùng: "gói ra kết quả từ hôm qua mà hôm nay chưa phân tích, chưa có email"): tồn 632 file, lượt 4 phút gộp ~25 file theo thứ tự CŨ ⇒ MỚI
     // ⇒ kết quả mới chờ sau gói cũ hàng ngày. Nay gộp trước: file thả tay · gói ưu tiên (NPP của MMH −1, địa bàn MMH 0, người dùng đặt 1) · ngày tin MỚI trước · tải xong gần đây trước.
     const pri = function (s) { if (s.drop) return -9; const v = s.h && s.h.info ? +s.h.info.pri : NaN; return isNaN(v) ? 2 : v; };
