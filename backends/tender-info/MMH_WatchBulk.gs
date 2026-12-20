@@ -230,7 +230,7 @@ function wtbGoodsScan_(p) {
 function wtbSheetRead_(p) {
   // file=nt ⇒ "Danh mục nhà thầu tham dự" (chỉ sheet chính) · file=sum ⇒ tab "Tổng hợp gói thầu" của Sheet "Tổng hợp tài liệu thầu đã tải"
   const isSum = wtS_(p.file) === 'sum';
-  const K = isSum ? { prop: 'WT_SUM', sheet: WTT.SUM_SHEET } : WTM.KIND[wtS_(p.file) === 'nt' ? 'nt' : 'hh'];
+  const K = isSum ? { prop: 'WT_SUM', sheet: WTT.SUM_SHEET } : WTM.KIND[wtS_(p.file) === 'nt' ? 'nt' : wtS_(p.file) === 'mo' ? 'mo' : 'hh'];
   const id = PropertiesService.getScriptProperties().getProperty(K.prop);
   if (!id) return { ok: false, error: 'Chưa có file tổng.' };
   const tab = wtS_(p.tab) || K.sheet;

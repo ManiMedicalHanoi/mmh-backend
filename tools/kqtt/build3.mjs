@@ -80,7 +80,7 @@ const rows = []; let nVia = 0; for (const a of D.rows) { if (!a[0]) continue; co
 console.log('Hàng qua đại lý ủy quyền (Hùng Vĩ / I-Care):', nVia, 'dòng');
 { let s = 0, n = 0, no = 0, un = 0; for (const r of rows) { const e = r[12]; if (e > 0) { s += e; n++; } else if (e === -1) no++; else if (e === -2) un++; } console.log('Giá trị theo giá MMH (mọi hãng):', n, 'dòng · tổng', Math.round(s), 'USD · chưa có giá', no, '· đơn vị chưa khớp', un); }
 const CUT = (() => { const d = new Date(Date.now() + 7 * 3600e3 - 118 * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();   // gói trong ~4 tháng gần nhất cho màn hình Tiến độ thầu
-const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
+const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT || (p[3] === 5 && p[0] === 1)).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
 const pkSet = new Set(packs.filter(p => p[0] !== 0).map(p => p[11])), bm = new Map();
 for (const b of D.bids || []) { if (!pkSet.has(b[0])) continue; const k = b[0] + '|' + b[2]; let o = bm.get(k); if (!o) bm.set(k, o = [b[0], 0, b[2], 0, 0]); o[3] += b[3] || 0; if (b[4]) o[4] = 1; }
 const kqk = (D.packs || []).filter(p => p[0] === 2 && !(p[1] >= CUT || p[12] >= CUT)).map(p => p[11]);
@@ -156,14 +156,22 @@ try {
   const split = L => { if (!L) return null; const o = { server: L.length, inApp: 0, old: 0, notInApp: 0, notPL: 0, notIB: 0 };
     for (const b of L) { const k = String(b).toUpperCase(); if (winNo.has(k)) o.inApp++; else if (allNo.has(k)) o.old++; else { o.notInApp++; if (/^PL/.test(k)) o.notPL++; else o.notIB++; } } return o; };
   const newest = i => (D.packs || []).filter(p => p[0] === i).reduce((m, p) => Math.max(m, p[1] || 0), 0);
-  const basis = L => [1, 2, 3].map(b => b + ':' + cnt(L, p => p[3] === b)).join(' ');
-  console.log('ĐỘ PHỦ HIỂN THỊ:', JSON.stringify({
+  const basis = L => [1, 2, 3, 4, 5].map(b => b + ':' + cnt(L, p => p[3] === b)).join(' ');
+  const COV = {
     goiTrongApp: { KH: KH.length, TBMT: TB.length, KQ: KQ.length }, moiNhat: { KH: newest(0), TBMT: newest(1), KQ: newest(2) },
     canCu: { KH: basis(KH), TBMT: basis(TB), KQ: basis(KQ) },
     keHoach: { coSo: cnt(KH, p => noOf(p[11])), danhMucDayDu: cnt(KH, p => ia[p[11]]), dongSPMMH: cnt(KH, p => dl[p[11]]) },
     moiThau: { coSo: cnt(TB, p => noOf(p[11])), danhMucDayDu: cnt(TB, p => ia[p[11]]), dongSPMMH: cnt(TB, p => dl[p[11]]), daDongThau: closed.length, daDongCoNhaThau: cnt(closed, p => p[16] > 0), conHan: TB.length - closed.length, conHanCoDanhMuc: cnt(TB.filter(p => !(p[12] && p[12] < today)), p => ia[p[11]]) },
     ketQua: { coHangHoaTrongApp: cnt(KQ, p => rowPk.has(p[11])), coNhaThauThamDu: cnt(KQ, p => p[16] > 0), coGiaTrung: cnt(KQ, p => p[6] > 0), coDongHSMT: cnt(KQ, p => dl[p[11]]) },
-    dongHSMTdaXacNhan: split(dlAll), danhMucDayDu: split(iaAll) }));
+    dongHSMTdaXacNhan: split(dlAll), danhMucDayDu: split(iaAll) };
+  // cảnh báo (workflow "Thầu — kiểm tra sức khoẻ" đọc cover.json): gói đã xác nhận có SP MMH mà không lên app · gói đã đóng thầu thiếu nhà thầu
+  const W = [], d = COV.dongHSMTdaXacNhan, m = COV.moiThau;
+  if (d && d.server >= 20 && d.notInApp / d.server > 0.15) W.push(`${d.notInApp}/${d.server} gói đã xác nhận có sản phẩm MMH trong hồ sơ không có trên app`);
+  if (m.daDongThau >= 20 && m.daDongCoNhaThau / m.daDongThau < 0.5) W.push(`chỉ ${m.daDongCoNhaThau}/${m.daDongThau} gói đã đóng thầu có danh sách nhà thầu trên app`);
+  COV.warn = W; COV.at = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+  console.log('ĐỘ PHỦ HIỂN THỊ:', JSON.stringify(COV));
+  for (const w of W) console.log('::warning::Độ phủ hiển thị Tender Result: ' + w);
+  try { const f = process.env.KQTT_COV || 'work/kq/cover.json'; fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(COV)); } catch (e) {}
 } catch (e) { console.log('Độ phủ hiển thị: lỗi', e.message); }
 /* KQTT_CHECK="IB…,PL…" (chạy tay): từng số gói có trong app không — bước nào, trong cửa sổ hiển thị, có danh mục đầy đủ / dòng SP MMH / nhà thầu / mặt hàng trúng. Chỉ in số đếm. */
 if (process.env.KQTT_CHECK) { try {

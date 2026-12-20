@@ -132,6 +132,36 @@ try {
   if (pk.rows.length < 5000) throw new Error('GÓI THEO CĐT chỉ có ' + pk.rows.length + ' dòng');
   fs.writeFileSync(OUT + '/pk.json', JSON.stringify(pk.rows.map(r => Object.fromEntries(pk.head.map((h, i) => [h, S(r[i])])))));
   stat.pk = pk.rows.length;
+
+  /* 21/12/2026 (rà soát hiển thị): 3 nguồn BỔ SUNG — lỗi thì bỏ qua (không làm hỏng lượt dựng), build2 coi như không có.
+     ⑥ bảng nhà thầu của BIÊN BẢN MỞ THẦU (gói đã mở thầu, chưa có kết quả) — file tổng riêng (MMH_WatchMerge.gs KIND.mo)
+     ⑦ gói có dòng danh mục Claude đã xác nhận là sản phẩm MMH trong HSMT / QĐ KHLCNT (botMarket op=docl) ⇒ {số gói: bit chuyên khoa 1 mắt · 2 răng · 4 ngoại}
+     ⑧ gói NPP của MMH đang dự (file thầu Hùng Vĩ / iCare còn ghi Pending) */
+  for (const f of ['mo.json', 'docl.json', 'npp.json']) fs.writeFileSync(OUT + '/hub/' + f, f === 'mo.json' ? '[]' : '{}');
+  try {
+    console.log('⑥ Nhà thầu tham dự của biên bản mở thầu');
+    await post({ action: 'botSheetPkg', file: 'mo', op: 'sig' }, 1);
+    const MOC = ['Số TBMT', 'Mã phần (lô)', 'Tên nhà thầu', 'Giá dự thầu', 'Giá dự thầu sau giảm giá'];
+    const mo = await incRead('mo', MOC, 20000), im = need(mo.head, MOC, 'file tổng mở thầu');
+    const moRows = mo.rows.map(r => [S(r[im[0]]), S(r[im[1]]), S(r[im[2]]), S(r[im[4]]) || S(r[im[3]])]).filter(r => r[0] && r[2]);
+    fs.writeFileSync(OUT + '/hub/mo.json', JSON.stringify(moRows)); stat.mo = moRows.length;
+  } catch (e) { console.log('  (bỏ qua) bảng mở thầu:', e.message); stat.mo = -1; }
+  try {
+    console.log('⑦ Gói có dòng sản phẩm MMH đã xác nhận trong hồ sơ');
+    const r = await post({ action: 'botMarket', op: 'docl' }, 3), o = {};
+    for (const [b, L] of Object.entries(r.ix || {})) { let sp = 0; for (const l of L) { const c = String(l[11] || ''); sp |= /^NK/.test(c) || l[1] === 'dent' ? 2 : /^NG/.test(c) ? 4 : 1; } o[String(b).toUpperCase().replace(/-\d+$/, '')] = sp; }
+    fs.writeFileSync(OUT + '/hub/docl.json', JSON.stringify(o)); stat.docl = Object.keys(o).length;
+  } catch (e) { console.log('  (bỏ qua) dòng hồ sơ đã xác nhận:', e.message); stat.docl = -1; }
+  try {
+    console.log('⑧ Gói NPP của MMH đang dự (file thầu NPP)');
+    const o = {}, d = new Date(Date.now() - 240 * 864e5), frm = d.getUTCFullYear() * 100 + d.getUTCMonth() + 1;
+    for (const [k, nm] of [['tender-hungvi', 'Hùng Vĩ'], ['tender-icare', 'I-Care']]) {
+      const u = (B[k] || {}).url; if (!u) continue;
+      const j = await (await fetch(u + '?action=winMap&from=' + frm, { redirect: 'follow', signal: AbortSignal.timeout(90000) })).json();
+      for (const r of j.rows || []) { const rs = String(r.result || '').trim(); if (rs && !/^pend/i.test(rs)) continue;   // cùng luật npp_report.load_npp: trống hoặc Pending const no = String(r.tbmt || '').toUpperCase().replace(/\s+/g, '').replace(/-\d+$/, ''); if (/^IB\d{8,12}$/.test(no)) o[no] = nm; }
+    }
+    fs.writeFileSync(OUT + '/hub/npp.json', JSON.stringify(o)); stat.npp = Object.keys(o).length;
+  } catch (e) { console.log('  (bỏ qua) gói NPP đang dự:', e.message); stat.npp = -1; }
 } catch (e) {
   console.error('✗ LẤY NGUỒN LỖI:', e.message);
   fs.writeFileSync(OUT + '/fetch-error.txt', e.message);

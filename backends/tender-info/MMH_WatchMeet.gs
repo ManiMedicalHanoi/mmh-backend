@@ -67,12 +67,20 @@ function wtmtBase_(fresh) {
 
 /** số nhà thầu + hạng giá của NPP ở từng phần, cho các gói `bs` (file tổng Danh sách nhà thầu) */
 function wtmtBidders_(bs) {
-  const want = {}; bs.forEach(function (b) { want[b] = 1; });
   const out = {}; if (!bs.length) return out;
-  const N = wtgOpen_('nt'); if (!N || N.last < 2) return out;
+  wtmtBiddersFrom_('nt', bs, out);
+  // 21/12/2026: gói đã mở thầu, CHƯA có kết quả ⇒ danh sách kết quả (file nt) chưa có ⇒ lấy bảng "Nhà thầu tham dự" của biên bản mở thầu (file mo, MMH_WatchMerge.gs).
+  // Bảng mở thầu không có cột Kết quả ⇒ w = -1 (chưa rõ trúng) như quy ước sẵn có.
+  const rest = bs.filter(function (b) { return !out[b]; });
+  if (rest.length) { try { wtmtBiddersFrom_('mo', rest, out); } catch (e) { Logger.log('wtmtBidders_ mo: ' + e.message); } }
+  return out;
+}
+function wtmtBiddersFrom_(kind, bs, out) {
+  const want = {}; bs.forEach(function (b) { want[b] = 1; });
+  const N = wtgOpen_(kind); if (!N || N.last < 2) return out;
   const hd = N.head, col = function (names) { for (let i = 0; i < names.length; i++) { const j = hd.indexOf(names[i]); if (j >= 0) return j; } return -1; };
   const J = { key: col(['Khoá']), no: col(['Số TBMT']), lot: col(['Mã phần (lô)']), name: col(['Tên nhà thầu']), bid: col(['Giá dự thầu']),
-    adj: col(['Giá dự thầu sau hiệu chỉnh sai lệch thừa (nếu có), giảm giá (nếu có)']),
+    adj: col(['Giá dự thầu sau hiệu chỉnh sai lệch thừa (nếu có), giảm giá (nếu có)', 'Giá dự thầu sau giảm giá']),
     lotN: col(['Tên phần (lô)']), kq: col(['Kết quả']), win: col(['Giá trúng thầu (VND)']), why: col(['Lý do không đáp ứng']) };   // 10/12/2026: phần không có nhà thầu trúng
   const kc = J.key >= 0 ? J.key : J.no; if (kc < 0 || J.name < 0) return out;
   const KC = N.sh.getRange(2, kc + 1, N.last - 1, 1).getValues(), idx = [];
@@ -97,7 +105,7 @@ function wtmtBidders_(bs) {
     const a = L[lk], b = lk.split('|')[0], lot = lk.slice(b.length + 1), seen = {};
     const uniq = a.filter(function (x) { const k = x.nm.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
     const priced = uniq.filter(function (x) { return x.pr > 0; }).sort(function (x, y) { return x.pr - y.pr; });
-    const g = out[b] = out[b] || { n: 0, lots: {} }, names = {};
+    const g = out[b] = out[b] || { n: 0, lots: {}, src: kind }, names = {};
     uniq.forEach(function (x) { names[x.nm.toLowerCase()] = 1; });
     g.lots[lot] = { n: uniq.length, min: priced.length ? priced[0].pr : 0,
       npp: uniq.filter(function (x) { return x.npp; }).map(function (x) { const r = priced.indexOf(x); return [x.npp, r >= 0 ? r + 1 : 0, x.pr]; }),
@@ -107,7 +115,7 @@ function wtmtBidders_(bs) {
       why: uniq.filter(function (x) { return x.won === 0 && x.why; }).map(function (x) { return x.why; }).filter(function (w, i, a) { return a.indexOf(w) === i; }).slice(0, 3).join('; ') };
     g.names = Object.assign(g.names || {}, names);
   });
-  Object.keys(out).forEach(function (b) { out[b].n = Object.keys(out[b].names || {}).length; delete out[b].names; });
+  Object.keys(out).forEach(function (b) { if (!out[b].names) return; out[b].n = Object.keys(out[b].names).length; delete out[b].names; });
   return out;
 }
 

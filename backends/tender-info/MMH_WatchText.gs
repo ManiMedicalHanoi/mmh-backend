@@ -293,6 +293,8 @@ function wteHitsBy_() {
     const cnt = { dent: 0, surg: 0 }; hits.forEach(function (h) { (h.spec || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
     (out[b] = out[b] || []).push({ id: wtS_(r[0]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), status: st, url: wtS_(r[9]), hits: hits, rev: rev, cnt: cnt });
   });
+  // 21/12/2026: số lượng / đơn giá của từng dòng lấy từ danh mục hàng hóa đầy đủ khi có; dòng mơ hồ ⇒ không in số lượng (MMH_WatchQty.gs)
+  if (PropertiesService.getScriptProperties().getProperty('WTQY_OFF') !== '1') { try { wtqyApply_(out); } catch (e) { Logger.log('wtqyApply_: ' + e.message); } }
   return out;
 }
 

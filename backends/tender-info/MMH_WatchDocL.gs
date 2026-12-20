@@ -14,10 +14,10 @@ function wtdlOut_(p) {
     H[b].forEach(function (d) {
       (d.hits || []).forEach(function (h) {
         if (L.length >= WTDL.LINES) return;
-        const e = h.ev || null, q = wtdyQty_(h.snip);
+        const e = h.ev || null, q = wtqyOf_(h);   // 21/12/2026: ưu tiên SL của danh mục hàng hóa đầy đủ (MMH_WatchQty.gs)
         const qty = (e && +e.q) || q.qty || 0, pu = (e && +e.pu) || q.price || 0, amt = (e && +e.pt) || q.amt || (qty && pu ? qty * pu : 0);
         L.push([wtS_(h.grp).slice(0, 60), (h.spec || [])[0] || '', wtS_(h.item || h.snip).slice(0, 140), wtS_((e && e.u) || q.unit).slice(0, 20), qty, Math.round(pu), Math.round(amt),
-          e ? wtS_(e.v) : '', e ? (e.c || []).slice(0, 4).join(', ') : '', wtS_(h.h).slice(0, 90), wtS_(d.kind).slice(0, 40)]);
+          e ? wtS_(e.v) : '', e ? (e.c || []).slice(0, 4).join(', ') : '', wtS_(h.h).slice(0, 90), wtS_(d.kind).slice(0, 40), typeof h.high === 'string' ? h.high : '']);   // [11] = mã nhóm SP (bộ dựng app xếp chuyên khoa)
       });
     });
     if (L.length) { ix[b] = L; nPk++; nL += L.length; }
