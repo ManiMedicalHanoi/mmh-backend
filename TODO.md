@@ -122,3 +122,11 @@
 - **Hồ sơ mời thầu thiếu ở 401 / 909 gói**, chỉ 75 gói ghi nhận chờ máy có VNeGP Agent — 326 gói còn lại chưa rõ lý do (không có file đính kèm hay bot bỏ sót): chưa rà.
 - 38 dòng "Đang tải" quá 30 phút đều là gói dành cho máy có Agent (`info.ag`), bot GitHub không nhận ⇒ nằm đó tới khi tiện ích trên máy Agent chạy lại.
 - Chưa chuyển dòng cũ của GÓI TÌM THẤY sang bảng lưu trữ (nhiều chỗ ghi theo số dòng ngoài khoá). Tiện ích Chrome "MMH Tải hồ sơ thầu" chưa đổi sang xin việc theo lô.
+
+## Hiển thị Tender Result + email thầu — việc còn lại sau đợt sửa 21/12/2026
+- Thông tin thầu MANI ② (NPP dự thầu) và khối "gói theo giai đoạn" đầu email (`wtsStages_`) chưa đọc file mở thầu (`WTM.KIND.mo`) ⇒ "mở thầu · chờ KQ" còn thiếu gói; TenderAuto cũng chưa dùng.
+- Email mở thầu Quảng Yên (11/12) tự mâu thuẫn: đầu thư "chưa xác định được liên danh", bảng ghi "Không tham dự"; "Nội dung gồm" hứa mục không có, đánh số mục nhảy 1 → 3 (`build_mo`).
+- Khối doanh số nha khoa trong email tuần có dòng mã thô "MK-CHI" (`revsum.py` / `MMH_WatchSum.gs`).
+- Tuần 12–18/12 mới đọc được HSMT của 61 / 383 gói mời thầu (phần lớn chờ máy có VNeGP Agent) ⇒ email tuần đúng nhưng chưa phủ hết.
+- Email sáng: chưa đọc được nội dung thật (thư về hộp @mani.inc); lượt 15/12 không gửi vì quá 20 phút (đã nâng 35 phút).
+- `pkg_eval.py ▸ qty_of` vẫn lấy số đầu tiên sau ô đơn vị; máy chủ đã chặn ở `MMH_WatchQty.gs`, nên sửa tận gốc khi tiện.
