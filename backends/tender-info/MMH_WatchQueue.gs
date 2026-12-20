@@ -36,9 +36,10 @@ function wtHitsKW_(ss) {
 
 /** như wtHitsLite_ nhưng `info` đọc KHI CẦN: dòng Chờ tải / Đang tải nạp sẵn theo khối, dòng khác đọc 1 ô lúc dùng (ghi nhớ; gán h.info = … để cập nhật).
     Chỉ dùng khi code đụng info của ÍT dòng (wtbQueue_). Vòng lặp đọc info của mọi dòng ⇒ dùng wtHits_. */
-function wtHitsLazy_(ss) {
+function wtHitsLazy_(ss, pred) {   // pred(h) = dòng cần nạp sẵn cột Thông tin (mặc định: Chờ tải / Đang tải)
   const sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHitsLite_(ss), pre = [], G = {};
-  H.forEach(function (h) { if (h.status === WT.ST.WAIT || h.status === WT.ST.WORK) pre.push(h.row); });
+  pred = pred || function (h) { return h.status === WT.ST.WAIT || h.status === WT.ST.WORK; };
+  H.forEach(function (h) { if (pred(h)) pre.push(h.row); });
   let gap = 30, blocks;
   do {
     blocks = [];

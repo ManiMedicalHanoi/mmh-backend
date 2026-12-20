@@ -62,7 +62,7 @@ function wtDo_(a, p) {
     try { q = JSON.parse(c.get('wt_q') || 'null'); } catch (e) {}
     if (!q) { q = { wait: 0, work: 0, agWait: 0 }; try { if (P.getProperty('WT_QI_OFF') === '1') wtHits_(wtBook_()).forEach(function (h) { if (h.status === WT.ST.WAIT) { if ((h.info || {}).ag) q.agWait++; else q.wait++; } else if (h.status === WT.ST.WORK) q.work++; }); else q = wtqiCounts_();   // 20/12/2026: đếm từ chỉ mục hàng chờ (MMH_WatchQueue.gs), không đọc cả sheet
       c.put('wt_q', JSON.stringify(q), 60); } catch (e) { q.err = String(e.message || e); } }
-    return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', scanOk: P.getProperty('WT_SCAN_OK') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '', tick: P.getProperty('WT_TICK') || '', tickLast: wtJson_(P.getProperty('WT_TICK_LAST') || '', null), tickB: wtJson_(P.getProperty('WT_TICKB_LAST') || '', null) };
+    return { ok: true, app: 'tender-watch', v: WT.VER, lastScan: P.getProperty('WT_LAST_SCAN') || '', scanOk: P.getProperty('WT_SCAN_OK') || '', trig: trig, invV: P.getProperty('WT_INV_V') || '', recV: P.getProperty('WT_REC_V') || '', allV: P.getProperty('WT_ALL_V') || '', wait: q.wait, work: q.work, agWait: q.agWait || 0, botSeen: P.getProperty('WT_BOT_SEEN') || '', tick: P.getProperty('WT_TICK') || '', tickLast: wtJson_(P.getProperty('WT_TICK_LAST') || '', null), tickNow: P.getProperty('WT_TICK_NOW') || '', tickB: wtJson_(P.getProperty('WT_TICKB_LAST') || '', null) };
   }
   // 05/12/2026 — MMH_WatchTau.gs: Training Hub (khoá = 8 ký tự cuối Script ID tender-info) hỏi tiến độ thật của các số TBMT đang theo dõi (Theo dõi thầu / cơ hội thầu)
   if (a === 'botTau' && !wtBotOk_(p.key) && wtauKeyOk_(p.key)) return wtauStat_(p);
@@ -699,6 +699,7 @@ function wtTick() {
   const step = function (name, fn, budget) {
     if (budget && Date.now() - t0 > budget) { log.st.push([name, 'bỏ (hết giờ)']); return; }
     const a = Date.now();
+    try { P.setProperty('WT_TICK_NOW', name + ' · từ ' + wtNow_().slice(11)); } catch (e) {}   // 20/12/2026: wPing ▸ tickNow = bước đang chạy (lượt bị dừng giữa chừng không ghi được WT_TICK_LAST)
     try { fn(); log.st.push([name, Math.round((Date.now() - a) / 1000)]); }
     catch (e) { log.st.push([name, 'lỗi: ' + String(e.message || e).slice(0, 120)]); Logger.log(name + ': ' + e.message); }
   };
@@ -726,6 +727,7 @@ function wtTick() {
     .forEach(function (x) { step(x[0], x[1], late[x[0]] ? 320000 : x[2]); });
   log.sec = Math.round((Date.now() - t0) / 1000);
   P.setProperty('WT_TICK_LAST', JSON.stringify(log));
+  P.deleteProperty('WT_TICK_NOW');
 }
 /** Lượt B (30 phút / lần, trigger riêng): dựng các danh sách app đọc — không ảnh hưởng lượt quét tin. Kết quả: WT_TICKB_LAST (wPing ▸ tickB). */
 function wtTickB() {
