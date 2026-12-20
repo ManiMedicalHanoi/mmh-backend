@@ -558,8 +558,8 @@ async function takeJob() {
     if (!fetching) fetching = (async () => {
       const left = MIN * 60e3 - (Date.now() - T0), n = DRY ? 1 : (left > 9 * 60e3 ? Math.min(10, PAR * 2) : 1), t = Date.now();
       const q = await api('botNext', { n, lane: process.env.WT_LANE || '' });   // 13/12/2026: WT_LANE=info ⇒ chỉ gói cần đọc trang (thời hạn hợp đồng)
-      // 29/11/2026: máy chủ bận (khoá ghi đang giữ) ≠ hết việc ⇒ chờ rồi hỏi lại (tối đa 6 lần liền)
-      if (q.ok && q.busy && nextBusy < 6) { nextBusy++; say('  · máy chủ bận — chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); return; }
+      // 29/11/2026: máy chủ bận (khoá ghi đang giữ) ≠ hết việc ⇒ chờ rồi hỏi lại (tối đa 9 lần liền = 3 phút; bước tự đặt tải của máy chủ giữ khoá 0,5–2 phút mỗi 30 phút)
+      if (q.ok && q.busy && nextBusy < 9) { nextBusy++; say('  · máy chủ bận — chờ 20 giây'); await new Promise(r => setTimeout(r, 20000)); return; }
       nextBusy = 0;
       if (!q.ok || !q.jobs || !q.jobs.length) { drained = true; return; }
       if (!DRY) say(`  · nhận ${q.jobs.length} gói · máy chủ trả sau ${Math.round((Date.now() - t) / 100) / 10} giây${q.ms != null ? ' (xử lý ' + q.ms + ' ms)' : ''}${q.left != null ? ' · còn ' + q.left : ''}`);

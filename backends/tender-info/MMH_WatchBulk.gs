@@ -337,8 +337,9 @@ function wtbAuto_(data, o) {
   if (!lock.tryLock(20000)) { out.busy = 1; return out; }
   try {
     const ss = wtBook_(), t1 = Date.now();
-    // 20/12/2026: đọc GÓI TÌM THẤY 1 lần, bản nhẹ (cột Thông tin chỉ nạp cho dòng đang chờ / đang tải, dòng khác đọc khi cần) — MMH_WatchQueue.gs ▸ wtHitsLazy_
-    const ex = PropertiesService.getScriptProperties().getProperty('WT_QI_OFF') === '1' ? null : wtbExMap_(wtHitsLazy_(ss));
+    // 20/12/2026: đọc GÓI TÌM THẤY ĐÚNG 1 LẦN (1 lệnh đọc cả sheet) rồi dùng chung cho 5 lượt wtbQueue_ — trước mỗi lượt đọc lại cả sheet.
+    // Đo trên máy chủ thật: 1 lệnh đọc cả sheet ~23 giây lúc vắng; bản "đọc nhẹ nhiều lệnh" (wtHitsLazy_) mất 128 giây khi các trigger khác cùng đọc ⇒ không dùng ở đây.
+    const ex = PropertiesService.getScriptProperties().getProperty('WT_QI_OFF') === '1' ? null : wtbExMap_(wtHits_(ss));
     out.readMs = Date.now() - t1;
     out.resTarget = wttQueue_(ss, LT, ex);
     out.res = {

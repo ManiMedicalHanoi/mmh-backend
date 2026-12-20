@@ -35,7 +35,8 @@ function wtHitsKW_(ss) {
 }
 
 /** như wtHitsLite_ nhưng `info` đọc KHI CẦN: dòng Chờ tải / Đang tải nạp sẵn theo khối, dòng khác đọc 1 ô lúc dùng (ghi nhớ; gán h.info = … để cập nhật).
-    Chỉ dùng khi code đụng info của ÍT dòng (wtbQueue_). Vòng lặp đọc info của mọi dòng ⇒ dùng wtHits_. */
+    ⚠ Đo trên máy chủ thật 20/12/2026: 1 lệnh đọc cả sheet (wtHits_) ~23 giây lúc vắng, còn hàm này (2 lệnh + tới 40 khối) mất 128 giây khi các trigger khác
+    cùng đọc bảng tính ⇒ KHÔNG nhanh hơn. Hiện không nơi nào dùng; giữ lại cho trường hợp chỉ cần info của vài dòng. */
 function wtHitsLazy_(ss, pred) {   // pred(h) = dòng cần nạp sẵn cột Thông tin (mặc định: Chờ tải / Đang tải)
   const sh = wtSheet_(ss, WT.SH_H, WT.HH), H = wtHitsLite_(ss), pre = [], G = {};
   pred = pred || function (h) { return h.status === WT.ST.WAIT || h.status === WT.ST.WORK; };
