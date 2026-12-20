@@ -114,3 +114,11 @@
 - ⏳ Chỗ còn thiếu của nghiên cứu: hãng nhỏ chưa có trang chính thức (Huaian Angel, Huaiyin, Medico, Lotus, Futura, Mebiphar, Healthium), số chứng chỉ CE của MANI (dao + chỉ) chưa có bản công khai — người dùng xác nhận mọi sản phẩm MANI đáp ứng CE (12/12/2026), nên xin MANI bản chứng chỉ để đính kèm khi cần;
   chưa thấy FDA 510(k) cho chỉ polypropylene MANI (1417, 1470); đọc HSMT / báo cáo đánh giá các gói trượt kỹ thuật ghi lý do chung ("xem báo cáo", "Mục 1.2.x Chương V") bằng `botComp op=files|text`.
 - **12/12/2026 (lượt 3) Tender Result trên nhánh `claude/beautiful-pasteur-pgdt8z` của kho Tender-Result (commit 05793f2, CHƯA gộp)**: thứ tự tab mới, 4 tab phân tích xem theo năm, Nhà thầu 3 cột, Thông số kỹ thuật = bảng so sánh. Đã gửi ảnh, chờ người dùng duyệt rồi mới gộp `main`. Sau khi gộp: kiểm tab Hợp đồng trên app thật + gói `hsData kind=ts` tải được; bộ dựng chính thức `tools/spec/build.*` vẫn chưa viết (app đang dùng gói dữ liệu của bản xem thử).
+
+## Luồng bot thầu — việc còn lại sau đợt tăng tốc 20/12/2026 (xem CLAUDE.md mục 20/12/2026)
+- **Theo dõi 1–2 ngày làm việc** (20/12 là Chủ nhật, hàng chờ trống): số gói mỗi lượt khi hàng chờ đầy, số lần bot báo "máy chủ bận", `wPing ▸ tickLast / autoMs`.
+- Bước **tự đặt tải** (`wtbAuto_`) còn giữ khoá ghi 23–130 giây mỗi 30 phút vì đọc cả sheet TRONG khoá (đọc ngoài khoá phải kiểm lại trạng thái từng dòng trước khi ghi — chưa làm).
+  Các trigger 30 phút (wtTick · wtTickB · wtbkTick · wtmTick) nổ cùng phút ⇒ 1 lệnh đọc 23 giây thành ~100 giây; lệch giờ các trigger là hướng tiếp theo.
+- **Hồ sơ mời thầu thiếu ở 401 / 909 gói**, chỉ 75 gói ghi nhận chờ máy có VNeGP Agent — 326 gói còn lại chưa rõ lý do (không có file đính kèm hay bot bỏ sót): chưa rà.
+- 38 dòng "Đang tải" quá 30 phút đều là gói dành cho máy có Agent (`info.ag`), bot GitHub không nhận ⇒ nằm đó tới khi tiện ích trên máy Agent chạy lại.
+- Chưa chuyển dòng cũ của GÓI TÌM THẤY sang bảng lưu trữ (nhiều chỗ ghi theo số dòng ngoài khoá). Tiện ích Chrome "MMH Tải hồ sơ thầu" chưa đổi sang xin việc theo lô.
