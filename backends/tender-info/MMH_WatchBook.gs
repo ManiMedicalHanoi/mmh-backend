@@ -175,7 +175,7 @@ function wtbkBuild_(opt) {
       const npp = wtbkNpp_(r[Q.win]);
       const grp = rule || (mani ? wtS_(r[Q.grpKw]).split(/[;·]/)[0] : '');
       if (!rule && !mani) return;                                             // chỉ khớp từ khoá rộng, không phải MANI ⇒ không vào sổ
-      const spec = wtbkSpec_(rule) || (t === 'dent' ? 'Nha khoa' : (/nhãn|mắt/i.test(wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg])) ? 'Nhãn khoa' : 'Ngoại khoa'));
+      const spec = wtbkSpec_(rule) || wtbkSpec_(grp) || (t === 'dent' ? 'Nha khoa' : (/nhãn|mắt/i.test(wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg])) ? 'Nhãn khoa' : 'Ngoại khoa'));
       const lk = b + '|' + wtS_(r[Q.lot]).toUpperCase();
       (lotGrp[lk] = lotGrp[lk] || []).push((wtbkGrpName_(grp) || 'MANI') + ': ' + wtS_(r[Q.item]).slice(0, 60));
       (lotGrp[b + '|*'] = lotGrp[b + '|*'] || []).push(spec + '|' + grp);
