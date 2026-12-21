@@ -189,7 +189,7 @@ for (const p of pk) {
   const key = st + '|' + tb; if (seen.has(key)) continue; seen.add(key);
   const h = hospId(inv), op = dmyd(p['Mở thầu']);
   packs.push([st, ymd(p['Ngày']), sp, basis, h, vnum(p['Giá gói']), vnum(p['Giá trúng']), winId(p['Nhà thầu trúng']), F.id(String(p['Hình thức'] || '').split(',')[0].trim()), op,
-    T.name.id(String(p['Tên gói']).replace(/\s+/g, ' ').trim().slice(0, 140)), T.pkg.id(tb), tr ? dmyd(tr['Đóng thầu']) : op, tr ? +tr['Số phần / lô'] || 0 : 0, it & 3 ? 1 : 0, cat, NB.has(tb) ? NB.get(tb).size : 0]);
+    T.name.id(String(p['Tên gói']).replace(/\s+/g, ' ').trim().slice(0, 140)), T.pkg.id(tb), (tr && dmyd(tr['Đóng thầu'])) || op, tr ? +tr['Số phần / lô'] || 0 : 0, it & 3 ? 1 : 0, cat, NB.has(tb) ? NB.get(tb).size : 0]);
 }
 console.log('gói theo giai đoạn:', packs.length, ['KH', 'TBMT', 'KQ'].map((s, i) => s + ' ' + packs.filter(x => x[0] === i).length).join(' · '),
   '· căn cứ:', [1, 2, 3, 4, 5].map(b => b + ':' + packs.filter(x => x[3] === b).length).join(' '));
