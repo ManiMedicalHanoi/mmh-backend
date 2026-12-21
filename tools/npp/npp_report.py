@@ -1557,7 +1557,7 @@ def main():
     DSOLO = {}
     tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
     if tgt in ('live', 'test', 'dry', 'preview') or MODE == 'plan':
-        days = int(os.environ.get('NPP_DKQ_DAYS') or 21); cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+        days = int(os.environ.get('NPP_DKQ_DAYS') or 45); cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
         mt = post({'action': 'botMeet', 'from': '2026-09-01', 'to': datetime.date.today().isoformat(), 'line': 'dent'}, tries=2)
         if mt.get('ok'):
             for r in mt.get('N') or []:

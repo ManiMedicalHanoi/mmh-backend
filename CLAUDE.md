@@ -1710,6 +1710,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   bỏ nhóm ngoài trọng tâm `wtqFocus_`) ⇒ `tools/npp/npp_report.py ▸ rel_lot`: thư kết quả chỉ liệt kê phần đó (đúng chuyên khoa); gói chưa có trong file hàng hóa ⇒ đoán theo tên phần (`lot_type` + `eye_rel`);
   không còn phần nào ⇒ KHÔNG gửi, `op=mark stage=kq none=1` (ghi nhận đã xét). NPP chỉ dự phần hàng khác ⇒ câu "không dự phần hàng nhóm SP MMH".
   Nha khoa: ① gói Hùng Vĩ / iCare có thư mở thầu phần nha khoa ⇒ thư kết quả phần nha khoa trả lời cùng luồng (`dkq`); ② gói đại lý nha khoa (Meci · S.P.I · Nam Dũng · Việt Thái) có kết quả Win / Fail trong
-  Thông tin thầu MANI ② (`botMeet line=dent`, phê duyệt ≤ `NPP_DKQ_DAYS` 21 ngày) ⇒ 1 thư kết quả phần nha khoa / gói (`dsolo`, `solo=1`: không cần thư mở thầu trước), To PIC nha khoa theo miền · CC như cũ, trạng thái `NPPD_<số>`.
+  Thông tin thầu MANI ② (`botMeet line=dent`, phê duyệt ≤ `NPP_DKQ_DAYS` 45 ngày) ⇒ 1 thư kết quả phần nha khoa / gói (`dsolo`, `solo=1`: không cần thư mở thầu trước), To PIC nha khoa theo miền · CC như cũ, trạng thái `NPPD_<số>`.
   Thông tin thầu MANI ② (MMH_WatchBook): file hàng hóa có mã phần ⇒ chỉ phần có hàng nhóm SP MMH (trước: gói có 1 phần dao ⇒ mọi phần NPP dự, kể cả thủy tinh thể, đều vào ②).
   Tổng hợp tuần NPP / PDF đánh giá gói / tổng hợp FY (`npp_weekly.pkgs_of`): chỉ dòng file NPP có mã MANI (bảng giá MANI → NPP hoặc dạng mã dao / chỉ khâu MANI) — file thầu NPP có cả thủy tinh thể; bảng phần của "Kết quả mới" lọc bằng `rel_lot`.
