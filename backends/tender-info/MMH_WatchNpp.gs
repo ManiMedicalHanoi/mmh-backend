@@ -32,7 +32,7 @@
  *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.8', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576,
+const NPPM = { VER: '1.9', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576,
   // v1.8 (03/12/2026, người dùng: "gói có cả dòng sp nha khoa thì vẫn phải gửi tới PIC sales nha khoa"): line = 'dent' ⇒ thư riêng phần nha khoa của gói,
   // To PIC nha khoa theo miền (Viet Bắc · Vinh Trung · Phuong Nam, miền theo WTD_REGION), trạng thái NPPD_<số> (thử: NPPDT_)
   DENT: { 'Miền Bắc': 'Viet', 'Miền Trung': 'Vinh', 'Miền Nam': 'Phuong' } };
@@ -55,6 +55,7 @@ function nppmAction_(p) {
   if (op === 'who') return Object.assign({ ok: true }, nppmWho_(p));
   if (op === 'quota') { let q = -1; try { q = MailApp.getRemainingDailyQuota(); } catch (e) {} return { ok: true, quota: q }; }
   if (op === 'kq') return nppmKq_(p);
+  if (op === 'rel') return nppmRel_(p);     // 21/12/2026: phần (lô) có hàng nhóm SP MMH thật của gói — thư kết quả chỉ báo các phần này
   if (op === 'send') return nppmSend_(p);
   if (op === 'prep') return nppmPrep_(p);
   if (op === 'mark') return nppmMark_(p);
@@ -78,6 +79,45 @@ function nppmAction_(p) {
   }
   if (op === 'reset') { const b = wtBare_(p.no); if (!b) return { ok: false, error: 'thiếu no' }; P.deleteProperty((wtS_(p.line) === 'dent' ? (wtS_(p.testTo) ? 'NPPDT_' : 'NPPD_') : (wtS_(p.testTo) ? 'NPPMT_' : 'NPPM_')) + b); return { ok: true, reset: b }; }
   return { ok: false, error: 'op không hợp lệ' };
+}
+
+/** 21/12/2026 (người dùng: "báo cả thủy tinh thể", "chỉ khâu không phải nhãn khoa vẫn báo") — phần (lô) của gói có hàng nhóm SP MMH THẬT:
+ *  đọc 2 tab "SP liên quan" của file tổng hàng hóa (đã phân loại chặt: dao / chỉ khâu nhãn khoa theo wtqStrict_, bỏ dòng "Không liên quan",
+ *  bỏ nhóm ngoài trọng tâm wtqFocus_: trocar, dao ngoại khoa, kim khâu) ⇒ { bare: { lots:{MÃ PHẦN:{spec, grp:[mã nhóm], items:[…]}}, coded, n } }.
+ *  Gói chưa có trong file hàng hóa ⇒ không có khoá (GitHub dùng tên phần để đoán). */
+function nppmRel_(p) {
+  const want = {}; wtS_(p.nos || p.no).split(/[,;\s]+/).forEach(function (x) { const b = wtmBare_(x); if (b) want[b] = 1; });
+  if (!Object.keys(want).length) return { ok: false, error: 'thiếu nos' };
+  const hh = wtmBook_('hh'), QH = WTQ.HEAD, qi = function (n) { return QH.indexOf(n); };
+  const Q = { no: qi('Số TBMT'), lot: qi('Mã phần/lô'), lotN: qi('Tên phần/lô'), item: qi('Danh mục hàng hóa'), code: qi('Ký mã hiệu'), rule: qi('Cùng nhóm SP MMH (khớp quy tắc)'),
+    mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), inv: qi('Chủ đầu tư'), pkg: qi('Tên gói thầu') };
+  const out = {};
+  ['dent', 'surg'].forEach(function (t) {
+    const sh = hh.book.getSheetByName(WTQ.TABS[t]); if (!sh || sh.getLastRow() < 2 || Q.no < 0) return;
+    const last = sh.getLastRow(), K = sh.getRange(2, Q.no + 1, last - 1, 1).getValues(), idx = [];
+    K.forEach(function (r, i) { if (want[wtmBare_(r[0])]) idx.push(i); });
+    const blocks = []; let s0 = -1, e0 = -1;
+    idx.forEach(function (i) { if (s0 >= 0 && i - e0 <= 40) e0 = i; else { if (s0 >= 0) blocks.push([s0, e0]); s0 = i; e0 = i; } });
+    if (s0 >= 0) blocks.push([s0, e0]);
+    blocks.forEach(function (bk) {
+      sh.getRange(2 + bk[0], 1, bk[1] - bk[0] + 1, QH.length).getValues().forEach(function (r) {
+        const b = wtmBare_(r[Q.no]); if (!want[b]) return;
+        const o = out[b] = out[b] || { lots: {}, coded: 0, n: 0 };
+        o.n++; if (wtS_(r[Q.lot])) o.coded = 1;
+        if (wtS_(r[Q.eval]) === 'Không liên quan') return;
+        const rule = wtS_(r[Q.rule]), mani = wtS_(r[Q.mani]) === 'Có' || /(?<![\p{L}\p{N}])mani(?![\p{L}\p{N}])/iu.test(wtS_(r[Q.item]) + ' ' + wtS_(r[Q.code]));
+        if (!rule && !mani) return;
+        const codes = (rule.match(/(MK|NG|NK)-[A-Z-]+/g) || []);
+        if (codes.length && !codes.some(wtqFocus_)) return;                                   // trocar, dao ngoại khoa, kim khâu ⇒ không báo
+        const spec = wtbkSpec_(rule) || (t === 'dent' ? 'Nha khoa' : (/nhãn|mắt/i.test(wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg])) ? 'Nhãn khoa' : 'Ngoại khoa'));
+        const lk = wtS_(r[Q.lot]).toUpperCase() || '*';
+        const L = o.lots[lk] = o.lots[lk] || { spec: spec, grp: [], items: [], name: wtS_(r[Q.lotN]).slice(0, 160) };
+        codes.forEach(function (c) { if (L.grp.indexOf(c) < 0) L.grp.push(c); });
+        if (L.items.length < 4) L.items.push(wtS_(r[Q.item]).slice(0, 90));
+      });
+    });
+  });
+  return { ok: true, rel: out };
 }
 
 /** dấu kết quả các gói (chuỗi "mã:dấu,…") — chia mảnh ≤ 8.000 ký tự / Script Property */
@@ -198,7 +238,9 @@ function nppmPrep_(p) {
   const c = nppmCtx_(p); if (c.err) return { ok: false, error: c.err };
   if (!c.preview && !c.testTo && c.P.getProperty('NPPM_ON') !== '1') return { ok: false, code: 'OFF', error: 'Chưa bật gửi thật (botNpp op=on).' };
   if (!c.preview && c.st[c.stage] && !wtTrue_(p.force)) return { ok: true, skip: 'đã gửi lúc ' + c.st[c.stage].at };
-  if (!c.preview && (c.stage === 'kq' || c.stage === 'ky') && !(c.st.mo && c.st.mo.at)) return { ok: false, error: 'Chưa gửi thư mở thầu.' };
+  // 21/12/2026: thư kết quả phần nha khoa của gói đại lý nha khoa dự (Thông tin thầu MANI ②) — không có thư mở thầu trước (solo = thư mới, không trả lời luồng)
+  const solo = c.stage === 'kq' && wtS_(p.line) === 'dent' && wtTrue_(p.solo);
+  if (!c.preview && (c.stage === 'kq' || c.stage === 'ky') && !(c.st.mo && c.st.mo.at) && !solo) return { ok: false, error: 'Chưa gửi thư mở thầu.' };
   let who = nppmWho_(p), fwMail = '';
   if (c.fw) {   // v1.7: gói Sales tự theo dõi ⇒ chỉ người tích
     const F = wtffWho_(c.b, c.fw);
@@ -220,6 +262,9 @@ function nppmMark_(p) {
   let who = nppmWho_(p);
   if (c.fw) { const F = wtffWho_(c.b, c.fw); who = { to: [F ? F.pic || c.fw : c.fw], cc: [] }; }
   if (c.stage === 'mo' && c.st.mo && wtTrue_(p.force)) { delete c.st.kq; delete c.st.ky; }
+  if (c.stage === 'kq' && wtS_(p.none) && !wtS_(p.msgId)) {   // 21/12/2026: kết quả không có phần hàng MMH ⇒ ghi nhận đã xét, KHÔNG gửi thư
+    c.st.kq = { at: wtNow_(), none: true, subject: wtS_(p.subject) }; c.P.setProperty(c.key, JSON.stringify(c.st)); return { ok: true, stage: 'kq', rec: c.st.kq };
+  }
   c.st[c.stage] = { at: wtNow_(), msgId: wtS_(p.msgId), subject: (c.testTo ? '[Thử] ' : '') + wtS_(p.subject), to: c.testTo || who.to.join(', '), cc: c.testTo ? '' : who.cc.join(', '), via: 'notify', replied: !!wtS_(p.replied), noKy: !!wtS_(p.noKy), none: !!wtS_(p.none),
     lots: c.stage === 'mo' ? ((typeof p.lots === 'string' ? wtJson_(p.lots, []) : p.lots) || []).slice(0, 40) : undefined };
   c.P.setProperty(c.key, JSON.stringify(c.st));
