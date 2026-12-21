@@ -1370,6 +1370,9 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     if not k.get('ok') or not k.get('hasKq') or not k.get('lots'): log('  chưa có kết quả'); return False
     fol = bool(fws) or line == 'dent'
     npre = NPP_ANY if fol else NPPRE[pk['npp']]
+    agents = pk.get('agents') or []
+    if agents: npre = '(?:%s)|%s' % (NPP_ANY, '|'.join('(?:%s)' % re.escape(nk(a)[:80]) for a in agents if nk(a)))
+    whoN = lambda name: npp_of(name) or short_bidder(name)
     dent = line == 'dent'
     skipped = []; elsewhere = []
     saved = {}
@@ -1391,7 +1394,7 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
         if me and me[3]:
             won.append((lot, me)); mmh += (saved.get(lots_key(lot)) or [0, 0])[1] or 0
         res = (K.color('TRÚNG', 'ok') if me[3] else K.color('Không trúng', 'bad')) if me else K.mute('Không dự' if fol else 'Kết quả không ghi tên ' + pk['npp'])
-        who_l = (npp_of(me[0]) if fol else pk['npp']) if me else ''
+        who_l = (whoN(me[0]) if fol else pk['npp']) if me else ''
         lnm = (info or {}).get('name') or next((e[4] for e in ents if len(e) > 4 and e[4]), '')
         its = (info or {}).get('items') or []
         lcell = H(lot.upper()) + (f'<br>{K.mute(H(lnm[:90]))}' if lnm else '') + (f'<br>{K.mute("Hàng MMH: " + H("; ".join(i[:50] for i in its[:2])))}' if its else '')
@@ -1427,10 +1430,13 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     dur = months(str(pk.get('dur') or ''), 12); start = add_month(kd, 1)
     tw = sum(e[1] for _, e in won); fy, rem, cw, fy2, nw = fy_split(tw, start, dur) if tw else (0, 0, 0, 0, 0)
     _, _, cm, _, _ = fy_split(mmh, start, dur) if mmh else (0, 0, 0, 0, 0)
-    nlab = (', '.join(sorted({npp_of(e[0]) for _, e in won})) if fol else pk['npp'])
+    nlab = (', '.join(sorted({whoN(e[0]) for _, e in won})) if fol else pk['npp'])
     anyme = any('Không dự' not in r[2] for r in rows)
     if noname and elsewhere: head = f"<b>{H(pk['npp'])} không dự phần hàng nhóm SP MMH</b> (chỉ dự phần hàng khác)"
     elif noname: head = f"<b>Danh sách nhà thầu của kết quả không có tên {H(pk['npp'])}</b> (có thể dự trong liên danh, hoặc không dự)"
+    elif won and agents and not any(npp_of(e[0]) for _, e in won):
+        head = (f"<b>{H(nlab)} trúng {len(won)}/{len(rows)} phần có hàng MANI</b> · giá trị trúng <b>{usd(tw)}</b>"
+                f"<br>{K.mute('Nhà thầu này chưa có trong danh sách nhà phân phối / đại lý đã đăng ký của MMH, có thể là đại lý phân phối hàng MANI.')}")
     elif won:
         head = f"<b>{H(nlab)} trúng {len(won)}/{len(rows)} phần</b> · giá trị trúng <b>{usd(tw)}</b>"
     elif fol and not anyme: head = '<b>Các nhà phân phối và đại lý của MMH không tham dự gói thầu này.</b>'
@@ -1567,7 +1573,23 @@ def main():
                 ds = DS.get(('T:' if tgt == 'test' else '') + no) or {}
                 if 'kq' in ds or 'mo' in ds or no in DSOLO: continue          # đã xét / đi luồng có thư mở thầu phần nha khoa
                 DSOLO[no] = {'no': no, 'npp': npp, 'hospital': inv or '', 'city': prov or '', 'tender': '', 'items': [], 'pending': False, 'dur': None}
-            log(f'Gói đại lý nha khoa có kết quả (≤ {days} ngày, chưa gửi thư): {len(DSOLO)}')
+            nag = 0
+            # 22/12/2026 (người dùng: "kết quả trúng thầu của đại lý nào, không phải các NPP này, thì cũng gửi — có thể đại lý dự chứ không phải NPP"):
+            # hàng MANI nha khoa TRÚNG (sổ Thông tin thầu MANI ①) mà nhà thầu trúng không phải NPP / đại lý đã đăng ký ⇒ cũng gửi thư kết quả phần nha khoa.
+            for r in mt.get('W') or []:
+                no = bare(r[0]); appr = str(r[5] or ''); win = (r[13] if len(r) > 13 else '') or ''; npp = r[11] or ''
+                if not re.match(r'^IB\d{8,12}$', no) or not r[10] or not win or npp or npp_of(win) or (appr and appr < cut and not ONLY): continue
+                if ONLY and no not in ONLY: continue
+                ds = DS.get(('T:' if tgt == 'test' else '') + no) or {}
+                if 'kq' in ds or 'mo' in ds: continue
+                pk = DSOLO.get(no)
+                if pk is None:
+                    pk = DSOLO[no] = {'no': no, 'npp': '', 'hospital': r[8] or '', 'city': r[9] or '', 'tender': '', 'items': [], 'pending': False, 'dur': None}
+                    nag += 1
+                pk.setdefault('agents', [])
+                if win not in pk['agents']: pk['agents'].append(win)
+                if not pk['npp']: pk['npp'] = short_bidder(win)
+            log(f'Gói đại lý nha khoa có kết quả (≤ {days} ngày, chưa gửi thư): {len(DSOLO)} · trong đó {nag} gói hàng MANI do nhà thầu khác (đại lý chưa đăng ký) trúng')
         else: log('  không đọc được sổ Thông tin thầu MANI (nha khoa):', mt.get('error'))
     for no in sorted(DSOLO):
         if tgt in ('live', 'test') or MODE in ('dry', 'preview'): todo.append((no, 'dsolo'))
