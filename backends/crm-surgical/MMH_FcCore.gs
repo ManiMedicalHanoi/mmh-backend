@@ -27,6 +27,7 @@ var FC = {
 };
 
 function fcMi_(y, m){ return y * 12 + (m - 1); }
+function fcNowMi_(){ var d = new Date(); return fcMi_(d.getFullYear(), d.getMonth() + 1); }
 /* 'yyyy-MM…' | Date | 'MM/yyyy' ⇒ chỉ số tháng (0 nếu không đọc được) */
 function fcMonth_(v){
   if(v == null || v === '') return 0;
@@ -188,7 +189,9 @@ function fcBuild_(pkgs, opt){
         var held = cur && cur.mani[it.type], hEnd = cur ? cur.end : 0;
         var b = base(cur); b.npp = p.npp || b.npp; b.tbmt = p.tb || p.tbmt || ''; b.id = 'B|' + (b.tbmt || p.hosp + '|' + p.start) + '|' + it.code + (j ? '#' + j : '');
         b.caseId = b.tbmt || ('B|' + h.hk); b.grp = held ? FC.GRP.D : FC.GRP.M; b.type = it.type; b.code = it.code; b.qty = it.qty; b.dur = p.dur || (cur && cur.dur) || 12;
-        b.start = hEnd ? nextStart(hEnd) : 0;
+        /* 22/12/2026 (người dùng: "đang dự thầu sao không có dữ liệu"): trước chỉ lấy tháng sau HĐ cũ hết (HĐ hết sớm / BV chưa có HĐ ⇒ 0 ⇒ doanh số 0).
+           Nay = muộn nhất của: tháng sau HĐ hiện tại hết · tháng sau tháng của gói (mở thầu) · tháng sau tháng hiện tại — như thư mở thầu NPP. */
+        b.start = Math.max(hEnd ? hEnd + 1 : 0, p.start ? p.start + 1 : 0, fcNowMi_() + 1);
         b.others = cur && cur.comp[it.type] ? cur.comp[it.type].reduce(function(a, x){ return a + x.qty; }, 0) : 0; b.src = p.src; b.stage = 'Đang dự thầu';
         pendType[it.type] = 1; add(b);
       });
