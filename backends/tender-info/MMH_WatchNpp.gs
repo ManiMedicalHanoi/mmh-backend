@@ -90,7 +90,7 @@ function nppmRel_(p) {
   if (!Object.keys(want).length) return { ok: false, error: 'thiếu nos' };
   const hh = wtmBook_('hh'), QH = WTQ.HEAD, qi = function (n) { return QH.indexOf(n); };
   const Q = { no: qi('Số TBMT'), lot: qi('Mã phần/lô'), lotN: qi('Tên phần/lô'), item: qi('Danh mục hàng hóa'), code: qi('Ký mã hiệu'), rule: qi('Cùng nhóm SP MMH (khớp quy tắc)'),
-    mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), inv: qi('Chủ đầu tư'), pkg: qi('Tên gói thầu') };
+    mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), inv: qi('Chủ đầu tư'), pkg: qi('Tên gói thầu'), kw: qi('Nhóm sản phẩm MMH (theo từ khoá)') };
   const out = {};
   ['dent', 'surg'].forEach(function (t) {
     const sh = hh.book.getSheetByName(WTQ.TABS[t]); if (!sh || sh.getLastRow() < 2 || Q.no < 0) return;
@@ -107,9 +107,9 @@ function nppmRel_(p) {
         if (wtS_(r[Q.eval]) === 'Không liên quan') return;
         const rule = wtS_(r[Q.rule]), mani = wtS_(r[Q.mani]) === 'Có' || /(?<![\p{L}\p{N}])mani(?![\p{L}\p{N}])/iu.test(wtS_(r[Q.item]) + ' ' + wtS_(r[Q.code]));
         if (!rule && !mani) return;
-        const codes = (rule.match(/(MK|NG|NK)-[A-Z-]+/g) || []);
+        const kw = Q.kw >= 0 ? wtS_(r[Q.kw]) : '', codes = (rule.match(/(MK|NG|NK)-[A-Z-]+/g) || []), kwc = rule ? [] : (kw.match(/(MK|NG|NK)-[A-Z-]+/g) || []).slice(0, 1);
         if (codes.length && !codes.some(wtqFocus_)) return;                                   // trocar, dao ngoại khoa, kim khâu ⇒ không báo
-        const spec = wtbkSpec_(rule) || (t === 'dent' ? 'Nha khoa' : (/nhãn|mắt/i.test(wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg])) ? 'Nhãn khoa' : 'Ngoại khoa'));
+        const spec = wtbkSpec_(rule) || wtbkSpec_(kwc[0]) || (t === 'dent' ? 'Nha khoa' : (/nhãn|mắt/i.test(wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg])) ? 'Nhãn khoa' : 'Ngoại khoa'));
         const lk = wtS_(r[Q.lot]).toUpperCase() || '*';
         const L = o.lots[lk] = o.lots[lk] || { spec: spec, grp: [], items: [], name: wtS_(r[Q.lotN]).slice(0, 160) };
         codes.forEach(function (c) { if (L.grp.indexOf(c) < 0) L.grp.push(c); });
