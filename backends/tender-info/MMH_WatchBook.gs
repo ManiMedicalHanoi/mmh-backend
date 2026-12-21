@@ -162,7 +162,7 @@ function wtbkBuild_(opt) {
     win: qi('Nhà thầu trúng thầu'), item: qi('Danh mục hàng hóa'), code: qi('Ký mã hiệu'), brand: qi('Nhãn hiệu'), maker: qi('Hãng sản xuất'), origin: qi('Xuất xứ'),
     unit: qi('Đơn vị tính'), qty: qi('Khối lượng'), price: qi('Đơn giá trúng thầu'), amt: qi('Thành tiền'), rule: qi('Cùng nhóm SP MMH (khớp quy tắc)'),
     grpKw: qi('Nhóm sản phẩm MMH (theo từ khoá)'), mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), key: qi('Khoá dòng'), cfg: qi('Cấu hình, tính năng kỹ thuật (trích)') };
-  const rows = { win: [], oth: [], npp: [], open: [] }, lotGrp = {}, lotSG = {}, seenWin = {}, stat = { goods: 0, skipDate: 0, wrong: 0 };
+  const rows = { win: [], oth: [], npp: [], open: [] }, lotGrp = {}, lotSG = {}, lotCoded = {}, seenWin = {}, stat = { goods: 0, skipDate: 0, wrong: 0 };
   ['dent', 'surg'].forEach(function (t) {
     const sh = hh.book.getSheetByName(WTQ.TABS[t]); if (!sh || sh.getLastRow() < 2) return;
     if (wtS_(sh.getRange(1, QH.length).getValue()) !== 'Khoá dòng') return;
@@ -180,6 +180,7 @@ function wtbkBuild_(opt) {
       (lotGrp[lk] = lotGrp[lk] || []).push((wtbkGrpName_(grp) || 'MANI') + ': ' + wtS_(r[Q.item]).slice(0, 60));
       (lotGrp[b + '|*'] = lotGrp[b + '|*'] || []).push(spec + '|' + grp);
       if (!lotSG[lk]) lotSG[lk] = spec + '|' + grp;                              // nhóm SP của đúng phần (lô) — tab ②
+      if (wtS_(r[Q.lot])) lotCoded[b] = 1;
       const k = wtS_(r[Q.key]) || (b + '|' + wtS_(r[Q.lot]) + '|' + wtS_(r[Q.item]));
       if (seenWin[k]) return; seenWin[k] = 1;                               // 1 mặt hàng có thể nằm ở cả 2 tab SP liên quan
       const g = Pk[b] || {}, start = g.appr || g.kqDate || '', end = wtbkAddM_(start, +g.dur || 0);
@@ -212,7 +213,9 @@ function wtbkBuild_(opt) {
       const lk = b + '|' + wtS_(LT ? LT[i][0] : '').toUpperCase();
       if (isWin(i)) (lotWin[lk] = lotWin[lk] || []).push(wtS_(NM[i][0]).slice(0, 80));
       const npp = wtbkNpp_(NM[i][0]); if (!npp) return;
-      if (!lotGrp[lk] && !lotGrp[b + '|*']) return;                            // phần / gói không có hàng nhóm SP MMH ⇒ bỏ
+      // 21/12/2026 (người dùng: "báo cả thủy tinh thể"): file hàng hóa có mã phần ⇒ CHỈ phần có hàng nhóm SP MMH; trước đây gói có 1 phần dao
+      // ⇒ mọi phần NPP dự (thủy tinh thể, vật tư khác) đều vào ②. Không có mã phần (gói không chia phần) ⇒ cả gói như cũ.
+      if (!lotGrp[lk] && !(lotGrp[b + '|*'] && !lotCoded[b])) return;
       mine.push({ i: i, b: b, lk: lk, npp: npp });
     });
     if (mine.length) {

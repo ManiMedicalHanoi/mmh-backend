@@ -1705,3 +1705,10 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ⑦ **Lượt gộp file tổng không còn gộp lại cùng một gói mãi** (`wtmSources_`): gói có 2 file cùng loại (tải lại / dòng mời thầu + dòng kết quả) thay nhau ghi đè ở MỖI lượt — đo thật 18 file hàng hóa + 17 file nhà thầu bị gộp lại mọi lượt (~240 giây,
   các bước sau của `wtmTick` không chạy, bộ dựng app thấy "đổi 18 gói" mỗi lượt). Nay mỗi số TBMT × loại chỉ lấy 1 file (bản của lần tải sau cùng).
   ⚠ `node tools/syntax.mjs` KHÔNG kiểm `tools/**/*.mjs` — sửa công cụ thì chạy thêm `node --check <file>` (21/12: 1 chú thích `//` giữa dòng nuốt nửa lệnh trong fetch.mjs, lượt dựng tự dùng bản cũ).
+- **21/12/2026 — Thư kết quả gói thầu chỉ báo phần có hàng MMH + thư kết quả NHA KHOA (người dùng: "báo cả thủy tinh thể", "chỉ khâu không phải nhãn khoa vẫn báo", "không thấy gửi kết quả nha khoa")**:
+  tender-info `botNpp op=rel {nos}` (`nppmRel_`, MMH_WatchNpp v1.9) = phần (lô) của gói có hàng nhóm SP MMH THẬT, đọc 2 tab "SP liên quan" của file tổng hàng hóa (đã lọc chặt `wtqStrict_`, bỏ "Không liên quan",
+  bỏ nhóm ngoài trọng tâm `wtqFocus_`) ⇒ `tools/npp/npp_report.py ▸ rel_lot`: thư kết quả chỉ liệt kê phần đó (đúng chuyên khoa); gói chưa có trong file hàng hóa ⇒ đoán theo tên phần (`lot_type` + `eye_rel`);
+  không còn phần nào ⇒ KHÔNG gửi, `op=mark stage=kq none=1` (ghi nhận đã xét). NPP chỉ dự phần hàng khác ⇒ câu "không dự phần hàng nhóm SP MMH".
+  Nha khoa: ① gói Hùng Vĩ / iCare có thư mở thầu phần nha khoa ⇒ thư kết quả phần nha khoa trả lời cùng luồng (`dkq`); ② gói đại lý nha khoa (Meci · S.P.I · Nam Dũng · Việt Thái) có kết quả Win / Fail trong
+  Thông tin thầu MANI ② (`botMeet line=dent`, phê duyệt ≤ `NPP_DKQ_DAYS` 21 ngày) ⇒ 1 thư kết quả phần nha khoa / gói (`dsolo`, `solo=1`: không cần thư mở thầu trước), To PIC nha khoa theo miền · CC như cũ, trạng thái `NPPD_<số>`.
+  Thông tin thầu MANI ② (MMH_WatchBook): file hàng hóa có mã phần ⇒ chỉ phần có hàng nhóm SP MMH (trước: gói có 1 phần dao ⇒ mọi phần NPP dự, kể cả thủy tinh thể, đều vào ②).

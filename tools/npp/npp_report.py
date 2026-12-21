@@ -1336,13 +1336,42 @@ def run_mo(pk, hits, stage='mo', fws=None, line=None):
         ok = ok or bool(r.get('ok'))
     return ok
 
-def run_kq(pk, hits, st, fws=None):
+REL = {}      # 21/12/2026: phần (lô) có hàng nhóm SP MMH thật của từng gói (botNpp op=rel) — nạp 1 lần ở main()
+SPECS = {'surg': ('Nhãn khoa', 'Ngoại khoa'), 'dent': ('Nha khoa',)}
+LINE_SURG = {'dao', 'chi', 'ghim', 'kim', 'moc'}
+def load_rel(nos):
+    """gói ⇒ {lots:{lots_key: {spec, grp, items, name}}, coded}. Máy chủ chưa có lệnh / lỗi ⇒ {} (đoán theo tên phần)"""
+    out = {}; nos = sorted(set(nos))
+    for i in range(0, len(nos), 40):
+        r = post({'action': 'botNpp', 'op': 'rel', 'nos': ','.join(nos[i:i + 40])}, tries=2)
+        if not r.get('ok'): log('  không đọc được phần có hàng MMH:', r.get('error')); break
+        for b, o in (r.get('rel') or {}).items():
+            out[b] = {'coded': bool(o.get('coded')), 'lots': {('*' if k == '*' else lots_key(k)): v for k, v in (o.get('lots') or {}).items()}}
+    return out
+
+def rel_lot(no, lot, ents, line='surg', inv='', saved=None):
+    """21/12/2026 (người dùng: thư kết quả báo cả thủy tinh thể, cả chỉ khâu không phải nhãn khoa): phần có hàng nhóm SP MMH thật của đúng chuyên khoa?
+    ⇒ (có báo?, thông tin phần). Ưu tiên file hàng hóa đã lọc chặt (REL); chưa có ⇒ đoán theo tên phần (lot_type + eye_rel, như phần NPP không dự)."""
+    R = REL.get(no); lk = lots_key(lot)
+    if R:                                              # gói đã có trong file hàng hóa (kết quả)
+        x = R['lots'].get(lk) or (R['lots'].get('*') if not R['coded'] else None)
+        if x is not None: return x.get('spec') in SPECS[line], x
+        return False, None                             # phần không có hàng nhóm SP MMH (thủy tinh thể, chỉ khâu thường, vật tư khác…)
+    nm = next((e[4] for e in ents if len(e) > 4 and e[4]), '')
+    if not nm: return True, None                       # không có tên phần (gói không chia phần / dữ liệu cũ) ⇒ không đủ căn cứ để bỏ
+    lt = lot_type(nm)
+    if lt: return lt in (LINE_DENT if line == 'dent' else LINE_SURG) and eye_rel(lt, nm, inv), None
+    return bool(saved is not None and lk in saved), None   # tên phần chung chung ("Phần 3") ⇒ chỉ giữ phần đã báo lúc mở thầu
+
+def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     """NPP: phần NPP dự · trúng / không trúng + lý do. Gói Sales tự theo dõi (fws): phần MMH NPP dự + phần liên quan đã lưu lúc mở thầu,
     nhà thầu trúng, lý do NPP / đại lý MMH trượt, doanh số MMH thực tế (= ước tính lúc mở thầu của các phần NPP MMH trúng)."""
     k = post({'action': 'botNpp', 'op': 'kq', 'no': pk['no']})
     if not k.get('ok') or not k.get('hasKq') or not k.get('lots'): log('  chưa có kết quả'); return False
-    fol = bool(fws)
+    fol = bool(fws) or line == 'dent'
     npre = NPP_ANY if fol else NPPRE[pk['npp']]
+    dent = line == 'dent'
+    skipped = []; elsewhere = []
     saved = {}
     for x in ((st.get('mo') or {}).get('lots') or []):
         if isinstance(x, list) and x: saved[x[0]] = x
@@ -1350,36 +1379,58 @@ def run_kq(pk, hits, st, fws=None):
     for lot, ents in k['lots'].items():
         if lot.startswith('n:'): continue
         mine_e = [e for e in ents if re.search(npre, nk(e[0]))]
+        if dent: mine_e = [e for e in mine_e if npp_of(e[0]) not in ('Hùng Vĩ', 'iCare')]   # phần nha khoa: đại lý nha khoa của MMH
         if not mine_e and lots_key(lot) not in saved: continue      # 21/12/2026: phần NPP dự lúc mở thầu (đã lưu) vẫn báo dù kết quả không ghi tên NPP
+        okl, info = rel_lot(pk['no'], lot, ents, line, pk.get('hospital', ''), saved)
+        if not okl:
+            skipped.append((ents[0][4] if ents and len(ents[0]) > 4 else '') or lot)
+            if mine_e: elsewhere.append(npp_of(mine_e[0][0]) or pk['npp'])
+            continue
         w = [e for e in ents if e[3]]
         me = mine_e[0] if mine_e else None
         if me and me[3]:
             won.append((lot, me)); mmh += (saved.get(lots_key(lot)) or [0, 0])[1] or 0
         res = (K.color('TRÚNG', 'ok') if me[3] else K.color('Không trúng', 'bad')) if me else K.mute('Không dự' if fol else 'Kết quả không ghi tên ' + pk['npp'])
         who_l = (npp_of(me[0]) if fol else pk['npp']) if me else ''
-        rows.append([lot.upper(), '<br>'.join(H(e[0][:50]) + f' — {vnd(e[1])} đ' for e in w) or 'Không rõ', (H(who_l) + '<br>' if fol and who_l else '') + res, H(me[2]) if me and not me[3] else ''])
+        lnm = (info or {}).get('name') or next((e[4] for e in ents if len(e) > 4 and e[4]), '')
+        its = (info or {}).get('items') or []
+        lcell = H(lot.upper()) + (f'<br>{K.mute(H(lnm[:90]))}' if lnm else '') + (f'<br>{K.mute("Hàng MMH: " + H("; ".join(i[:50] for i in its[:2])))}' if its else '')
+        rows.append([lcell, '<br>'.join(H(e[0][:50]) + f' — {vnd(e[1])} đ' for e in w) or 'Không rõ', (H(who_l) + '<br>' if fol and who_l else '') + res, H(me[2]) if me and not me[3] else ''])
+    if skipped: log(f'  bỏ {len(skipped)} phần không có hàng nhóm SP MMH ({"nha khoa" if dent else "dao, chỉ khâu nhãn khoa, ghim da, kìm vi phẫu, móc"}):', '; '.join(str(x)[:40] for x in skipped[:6]))
     noname = None
+    def mark_none(why):
+        log('  ' + why + ' ⇒ không gửi thư, ghi nhận đã xét')
+        if MODE == 'live' and not fws:
+            post({'action': 'botNpp', 'op': 'mark', 'no': pk['no'], 'stage': 'kq', 'none': 1, 'subject': '(' + why + ')', 'mode': 'live', 'line': 'dent' if dent else ''}, tries=2)
+        return False
     if not rows:
+        if fol and skipped and REL.get(pk['no']): return mark_none('kết quả chỉ có phần không thuộc nhóm SP MMH')
         if fol: log('  kết quả chưa có phần liên quan'); return False
         # 21/12/2026: danh sách nhà thầu của kết quả không có tên NPP ở phần nào (dự trong liên danh / không dự) ⇒ vẫn báo kết quả 1 lần,
         # không thì gói nằm mãi ở "đang dự" (Sở Y tế Quảng Ngãi IB2600565515: kết quả 09/12 mà không có thư)
         wins = {}; nolot = 0; nl = 0
         for lot, ents in k['lots'].items():
             if lot.startswith('n:'): continue
+            if not rel_lot(pk['no'], lot, ents, line, pk.get('hospital', ''))[0]: continue   # 21/12/2026: chỉ phần có hàng nhóm SP MMH
             nl += 1
             ww = [e for e in ents if e[3]]
             if not ww: nolot += 1
             for e in ww:
                 o = wins.setdefault(e[0], [0, 0]); o[0] += 1; o[1] += e[1] or 0
+        if not nl:
+            if REL.get(pk['no']) or skipped: return mark_none('kết quả không có phần hàng nhóm SP MMH')
+            log('  chưa xác định được phần có hàng MMH (file hàng hóa chưa gộp gói này) ⇒ chờ lượt sau'); return False
         noname = {'rows': [[H(n[:70]), str(c), vnd(v) + ' đ'] for n, (c, v) in sorted(wins.items(), key=lambda x: -x[1][1])[:10]], 'more': max(0, len(wins) - 10), 'nolot': nolot, 'nl': nl}
     R = {'pk': pk, 'I': {}, 'inv': pk['hospital'], 'name': pk['tender']}
+    if dent: R['line'] = 'dent'
     kd = dparse(k.get('kqDate')) or datetime.date.today()
     dur = months(str(pk.get('dur') or ''), 12); start = add_month(kd, 1)
     tw = sum(e[1] for _, e in won); fy, rem, cw, fy2, nw = fy_split(tw, start, dur) if tw else (0, 0, 0, 0, 0)
     _, _, cm, _, _ = fy_split(mmh, start, dur) if mmh else (0, 0, 0, 0, 0)
     nlab = (', '.join(sorted({npp_of(e[0]) for _, e in won})) if fol else pk['npp'])
     anyme = any('Không dự' not in r[2] for r in rows)
-    if noname: head = f"<b>Danh sách nhà thầu của kết quả không có tên {H(pk['npp'])}</b> (có thể dự trong liên danh, hoặc không dự)"
+    if noname and elsewhere: head = f"<b>{H(pk['npp'])} không dự phần hàng nhóm SP MMH</b> (chỉ dự phần hàng khác)"
+    elif noname: head = f"<b>Danh sách nhà thầu của kết quả không có tên {H(pk['npp'])}</b> (có thể dự trong liên danh, hoặc không dự)"
     elif won:
         head = f"<b>{H(nlab)} trúng {len(won)}/{len(rows)} phần</b> · giá trị trúng <b>{usd(tw)}</b>"
     elif fol and not anyme: head = '<b>Các nhà phân phối và đại lý của MMH không tham dự gói thầu này.</b>'
@@ -1412,12 +1463,13 @@ def run_kq(pk, hits, st, fws=None):
         return r
     core = K.doc(core_rows(''))
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
-    pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}", core, os.path.join(d, f"{pk['no']} - Ket qua.pdf"))
+    pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}" + (' · phần nha khoa' if dent else ''), core, os.path.join(d, f"{pk['no']} - Ket qua" + (' - nha khoa' if dent else '') + ".pdf"))
     shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))
     ok = False
     for fw, pic in (fws or [('', '')]):
         b = K.doc(core_rows(pic or to_name(R)))
-        r = send(pk['no'], 'kq', f"[Thầu] Kết quả gói thầu – {pk['hospital'][:80]} – {pk['no']}", b, [], [pdf], R, fw=fw)
+        r = send(pk['no'], 'kq', f"[Thầu] Kết quả gói thầu – {pk['hospital'][:80]} – {pk['no']}" + (' · phần nha khoa' if dent else ''), b, [], [pdf], R, fw=fw,
+                 extra={'solo': 1} if solo else None)
         ok = ok or bool(r.get('ok'))
     return ok
 
@@ -1497,6 +1549,28 @@ def main():
         live = tgt in ('live', 'test')
         if not live or 'mo' not in ds or (FORCE and ONLY): todo.append((no, 'dmo'))
         elif (ds.get('mo') or {}).get('noKy') and not (ds.get('mo') or {}).get('none') and 'ky' not in ds and pick(files, r'yêu cầu về kỹ thuật|chương v\b|chuong v|yeu cau ky thuat'): todo.append((no, 'dky'))
+        # 21/12/2026 (người dùng: "không thấy gửi kết quả bên nha khoa"): thư kết quả phần nha khoa (trả lời luồng thư mở thầu phần nha khoa)
+        if live and 'mo' in ds and not (ds.get('mo') or {}).get('none') and 'kq' not in ds and not (FORCE and ONLY):
+            if any(re.search(r'danh sách nhà thầu', f.get('kind', '') + ' ' + f.get('name', ''), re.I) for f in files) or ONLY or VN_HOUR == 18: todo.append((no, 'dkq'))
+    # 21/12/2026: gói ĐẠI LÝ NHA KHOA của MMH (Meci · S.P.I · Nam Dũng · Việt Thái) dự — không có file thầu riêng ⇒ lấy từ sổ "Thông tin thầu MANI" ②
+    # (phần có hàng nhóm SP nha khoa, đã có kết quả Win / Fail) ⇒ 1 thư kết quả phần nha khoa / gói tới PIC nha khoa theo miền (không có thư mở thầu trước).
+    DSOLO = {}
+    tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
+    if tgt in ('live', 'test', 'dry', 'preview') or MODE == 'plan':
+        days = int(os.environ.get('NPP_DKQ_DAYS') or 21); cut = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+        mt = post({'action': 'botMeet', 'from': '2026-09-01', 'to': datetime.date.today().isoformat(), 'line': 'dent'}, tries=2)
+        if mt.get('ok'):
+            for r in mt.get('N') or []:
+                no, npp, res, appr, inv, prov = bare(r[0]), r[2], r[4], str(r[6] or ''), r[7], r[8]
+                if not re.match(r'^IB\d{8,12}$', no) or res not in ('W', 'F') or npp in ('Hùng Vĩ', 'iCare') or (appr and appr < cut and not ONLY): continue
+                if ONLY and no not in ONLY: continue
+                ds = DS.get(('T:' if tgt == 'test' else '') + no) or {}
+                if 'kq' in ds or 'mo' in ds or no in DSOLO: continue          # đã xét / đi luồng có thư mở thầu phần nha khoa
+                DSOLO[no] = {'no': no, 'npp': npp, 'hospital': inv or '', 'city': prov or '', 'tender': '', 'items': [], 'pending': False, 'dur': None}
+            log(f'Gói đại lý nha khoa có kết quả (≤ {days} ngày, chưa gửi thư): {len(DSOLO)}')
+        else: log('  không đọc được sổ Thông tin thầu MANI (nha khoa):', mt.get('error'))
+    for no in sorted(DSOLO):
+        if tgt in ('live', 'test') or MODE in ('dry', 'preview'): todo.append((no, 'dsolo'))
     todo = [(no, t, None) for no, t in todo]
     tgt = os.environ.get('NPP_TARGET') if MODE == 'plan' else MODE
     for no, pk in sorted(FP.items()):                  # gói Sales tự theo dõi: mỗi người tích 1 trạng thái riêng
@@ -1520,7 +1594,7 @@ def main():
         if w_kq:
             if has_kq or ONLY or VN_HOUR == 18: todo.append((no, 'kq', w_kq))
             if not has_kq: QUEUE.append((no, ['kq', 'nt', 'hh'], 12))
-    need = sum(1 for _, t, _ in todo if t in ('mo', 'kq', 'ky', 'dmo', 'dky'))
+    need = sum(1 for _, t, _ in todo if t in ('mo', 'kq', 'ky', 'dmo', 'dky', 'dkq', 'dsolo'))
     if (MODE == 'live' or os.environ.get('NPP_TARGET') == 'live') and not st.get('on'):
         log('Gửi thật đang TẮT (botNpp op=on để bật) ⇒ chỉ đặt tải hồ sơ còn thiếu.'); need = 0
         if MODE == 'live': todo = [x for x in todo if x[1] == 'queue']
@@ -1540,15 +1614,26 @@ def main():
     if MODE in ('live', 'test', 'preview') and not NM.ready():
         log('LỖI: thiếu hộp thư mmh.notify (NOTIFY_SMTP_USER / secret NOTIFY_SMTP_PASS) ⇒ không gửi email nào.'); sys.exit(1)
     MAXN = int(os.environ.get('NPP_MAX') or (99 if MODE in ('live', 'test') or ONLY else 1)); done = 0
+    kqn = {no for no, t, _ in todo if t in ('kq', 'dkq', 'dsolo')}
+    if kqn:
+        REL.update(load_rel(kqn)); log(f'Phần có hàng nhóm SP MMH: {len(REL)}/{len(kqn)} gói đã có trong file hàng hóa')
+    miss = {no for no in DSOLO if no not in H}
+    if miss: H.update(load_hits(miss))
+    for no, pk in DSOLO.items():
+        hs = H.get(no, [])
+        pk['tender'] = next((h.get('name') for h in hs if h.get('name')), '') or pk['tender']
+        pk['hospital'] = pk['hospital'] or next((h.get('inv') for h in hs if h.get('inv')), '')
     for no, t, fws in todo:
         if t == 'queue': continue   # bước plan đã đặt tải
         if done >= MAXN: continue
         done += 1
-        pk = FP[no] if fws else (P.get(no) or LATE[no])
+        pk = FP[no] if fws else (P.get(no) or LATE.get(no) or DSOLO[no])
         log(f'== {no} ({"theo dõi: " + ", ".join(w[1] for w in fws) if fws else pk["npp"]}, {pk["hospital"]}) · {t}')
         try:
             if t in ('mo', 'ky'): run_mo(pk, H.get(no, []), t, fws=fws)
             elif t in ('dmo', 'dky'): run_mo(pk, H.get(no, []), t[1:], line='dent')
+            elif t == 'dkq': run_kq(pk, H.get(no, []), DS.get(('T:' if MODE == 'test' else '') + no) or {}, line='dent')
+            elif t == 'dsolo': run_kq(pk, H.get(no, []), {}, line='dent', solo=True)
             elif fws:
                 fst = FS.get(('T:' if MODE == 'test' else '') + no) or {}
                 st0 = next((fst[w[0]] for w in fws if (fst.get(w[0]) or {}).get('mo')), {})
