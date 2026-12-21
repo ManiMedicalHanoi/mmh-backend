@@ -120,6 +120,9 @@ def pkgs_of(rows):
         for f in ('approve', 'signed', 'bidOpen', 'bidClose'):
             if not p[f]: p[f] = N.dparse(r.get(f))
         pr = price_of(r.get('pcode'))
+        # 21/12/2026 (người dùng: "báo cả thủy tinh thể"): file thầu NPP có cả hàng NPP tự phân phối (thủy tinh thể, vật tư khác)
+        # ⇒ chỉ giữ dòng hàng MANI (mã có trong bảng giá MANI → NPP, hoặc mã dạng dao / chỉ khâu MANI); gói không còn dòng nào ⇒ bỏ khỏi tổng hợp
+        if not pr and not kind_guess(r.get('pcode')): continue
         res = str(r.get('result') or '')
         qty = num(r.get('wonQty')) if res == 'Win' and num(r.get('wonQty')) else num(r.get('qty'))
         bidv = num(r.get('total')) if res == 'Win' and num(r.get('total')) else qty * (num(r.get('wonPrice')) if res == 'Win' and num(r.get('wonPrice')) else num(r.get('price')))
@@ -127,6 +130,7 @@ def pkgs_of(rows):
         p['rows'].append({'code': str(r.get('pcode') or '').strip(), 'res': res, 'qty': qty, 'unit': r.get('unit') or '', 'price': num(r.get('price')),
                           'bid': bidv, 'mmh': pcs * pr['unit'] if pr else 0, 'kind': KIND.get(pr['kind']) if pr else kind_guess(r.get('pcode')), 'note': r.get('note') or '',
                           'pcs': pcs, 'g': pr['kind'] if pr else {'Dao nhãn khoa': 'dao', 'Chỉ khâu': 'chi'}.get(kind_guess(r.get('pcode')), '')})
+    P = {k: v for k, v in P.items() if v['rows']}
     for p in P.values():
         p['terr'] = terr(p['city'], p['hospital'] + ' ' + p['tender'])
         p['win'] = [x for x in p['rows'] if x['res'] == 'Win']
@@ -212,9 +216,12 @@ def reasons(p):
     k = N.post({'action': 'botNpp', 'op': 'kq', 'no': p['no']}, tries=2)
     if not k.get('ok') or not k.get('lots'): return {}
     npre = N.NPPRE[p['npp']]; out = {}
+    if p['no'] not in N.REL: N.REL.update(N.load_rel([p['no']]))
     for lot, ents in k['lots'].items():
+        if lot.startswith('n:'): continue
         me = [e for e in ents if re.search(npre, nk(e[0]))]
         if not me: continue
+        if not N.rel_lot(p['no'], lot, ents, 'surg', p['hospital'])[0]: continue   # 21/12/2026: chỉ phần có hàng nhóm SP MMH (bỏ thủy tinh thể, chỉ khâu thường)
         w = [e for e in ents if e[3]]
         out[lot.upper()] = {'me': me[0], 'win': w}
     return out
