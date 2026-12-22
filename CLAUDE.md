@@ -1723,3 +1723,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   hồ sơ ghi hãng thì xét theo hãng). Gói chưa có danh sách hàng hóa ⇒ chờ tối đa 5 ngày sau ngày phê duyệt. Thư nha khoa: mọi gói có hàng MANI nha khoa trúng.
   Email tuần (`tender_weekly.py ▸ won_goods / won_section`) có mục **Hàng MANI trúng thầu** (phê duyệt 14 ngày gần nhất) + sheet Excel cùng tên; email sáng (`MMH_WatchDay` v1.2 trả `ma`) hiện mã, hàng MANI lên trước; tổng hợp NPP thứ Hai ▸ Kết quả mới có tên hàng, mã, SL, giá trị.
   Lọc phụ kiện bằng chữ bỏ dấu ("co" = cọ / có) làm mất keo dán, composite có chữ "có" trong tên ⇒ `build3.mjs` bỏ chữ "có" trước khi so.
+  **Đầu thư kết quả = doanh số MMH từ thầu theo FY (22/12/2026, người dùng yêu cầu)**: `revsum.py ▸ fy_table` (botSum 2 chuyên khoa): Đã trúng · Đang tham dự · Kỳ vọng · Hợp đồng hết hạn, Sales chưa cập nhật; tổng, từng chuyên khoa, từng nhóm sản phẩm, rồi mới tới chi tiết gói.
+  CHỈ có trong thân email — KHÔNG in vào PDF / file artifact / log (kho công khai). **Gửi lại thư kết quả của 1 ngày**: workflow Gói thầu NPP ▸ `mode=resend` (`day` trống = hôm nay, `tbmt` = chỉ vài gói; `resend-dry` = đếm, không gửi) ⇒ `resend_kq`: dựng lại theo mẫu hiện tại,
+  trả lời trong đúng luồng cũ (`prep force=1` trả msgId thư kết quả đã gửi), cùng người nhận; mỗi thư chỉ gửi lại 1 lần (dấu `kq.re`).

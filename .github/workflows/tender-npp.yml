@@ -10,7 +10,8 @@ on:
     - cron: '17 0-14 * * *'   # mỗi giờ 07:17 → 21:17 giờ Việt Nam
   workflow_dispatch:
     inputs:
-      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · preview = gửi bản xem trước về tài khoản chạy máy chủ · live = gửi thật · on = BẬT gửi thật rồi chạy live · off = TẮT gửi thật · dry = chỉ dựng file (artifact) · plan = chỉ liệt kê + đặt tải', default: 'test', type: choice, options: [test, preview, live, 'on', 'off', dry, plan] }
+      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · preview = gửi bản xem trước về tài khoản chạy máy chủ · live = gửi thật · on = BẬT gửi thật rồi chạy live · off = TẮT gửi thật · dry = chỉ dựng file (artifact) · plan = chỉ liệt kê + đặt tải · resend = GỬI LẠI thư kết quả đã gửi trong ngày (ô day), trả lời trong luồng cũ · resend-dry = dựng thử, không gửi', default: 'test', type: choice, options: [test, preview, live, 'on', 'off', dry, plan, resend, resend-dry] }
+      day: { description: 'resend: ngày đã gửi (yyyy-mm-dd, trống = hôm nay)', default: '' }
       tbmt: { description: 'Số TBMT (tuỳ chọn, nhiều số cách dấu phẩy)', default: '' }
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
       force: { description: 'Gửi lại gói đã gửi (chỉ khi nhập số TBMT)', type: boolean, default: false }
@@ -27,8 +28,9 @@ jobs:
       NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
       NPP_NO: ${{ inputs.tbmt }}
       NPP_MAX: ${{ inputs.max }}
-      NPP_TARGET: ${{ (inputs.mode == 'on' && 'live') || (inputs.mode == 'off' && 'plan') || inputs.mode || 'live' }}
+      NPP_TARGET: ${{ (inputs.mode == 'on' && 'live') || (inputs.mode == 'off' && 'plan') || (inputs.mode == 'resend' && 'live') || (inputs.mode == 'resend-dry' && 'dry') || inputs.mode || 'live' }}
       NPP_SWITCH: ${{ (inputs.mode == 'on' || inputs.mode == 'off') && inputs.mode || '' }}
+      NPP_RESEND: ${{ (inputs.mode == 'resend' || inputs.mode == 'resend-dry') && (inputs.day || 'today') || '' }}
       NPP_TEST_TO: ${{ inputs.to || 'Giang' }}
       NPP_FORCE: ${{ inputs.force && '1' || '' }}
     steps:
