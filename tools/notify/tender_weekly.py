@@ -380,8 +380,21 @@ def build(d, PEND=None, SUM=None):
     PR = [r for r in part_rows(d, PEND) if r['items']]
     # 05/12/2026 (người dùng): đầu email luôn có phần số — thanh doanh số (chắc chắn · đang dự · kỳ vọng · thị trường còn lại),
     # gói theo giai đoạn, Sales tuần này cập nhật kỳ vọng, gói NPP đang dự + khả năng cao
+    # 22/12/2026 (người dùng): bảng TỔNG theo chuyên khoa + nhóm sản phẩm chỉ ở email này; thêm bảng Existing Tender / Potential theo từng Sales
+    T1 = RS.fy_table(SUM or {}, n + 1)
+    if T1: n += 1; rows += T1
+    T2 = RS.flow_table(SUM or {}, n + 1)
+    if T2: n += 1; rows += T2
     for line, gname in (('surg', 'Nhãn khoa & Ngoại khoa'), ('dent', 'Nha khoa')):
         L = [r for r in PR if r['grp'] == gname]
+        if T1 and T2:
+            S1 = (SUM or {}).get(line)
+            if S1 and S1.get('rev'):
+                rows.append(K.sub(gname))
+                rows += RS.stages_row(S1.get('stages'))
+                if L: rows.append(K.p(f"Gói nhà phân phối, đại lý của MMH đang dự, chờ kết quả: <b>{len(L)}</b> gói, khả năng cao <b>{sum(1 for r in L if r['tone'] == 'ok')}</b> gói."))
+                rows.append(RS.week_line(S1['rev'].get('week'), S1['rev'].get('gname') or {}, S1['rev'].get('unit') or {}))
+            continue
         blk = RS.block((SUM or {}).get(line), n + 1, pend=(len(L), sum(1 for r in L if r['tone'] == 'ok'), sum(r['mmh'] for r in L)))
         if blk: n += 1; rows += blk
     WG = d.get('won') or []

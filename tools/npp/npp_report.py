@@ -1338,10 +1338,10 @@ def run_mo(pk, hits, stage='mo', fws=None, line=None):
     return ok
 
 SUMS = {}     # 22/12/2026: doanh số MMH từ thầu theo FY (botSum) — đầu mọi thư kết quả, đọc 1 lần / lượt
-def fy_rows():
+def fy_rows(who, dent):   # chỉ số ĐỊA BÀN của Sales nhận thư (Existing Tender · Potential); bảng tổng chỉ ở email tổng hợp tuần (người dùng 22/12/2026)
     if not SUMS:
         for l in ('surg', 'dent'): SUMS[l] = RS.fetch(lambda b: post(b, tries=2), l)
-    try: return RS.fy_table(SUMS, 1)
+    try: return RS.person_table(SUMS.get('dent' if dent else 'surg'), who, 1)
     except Exception as e: log('  không dựng được bảng doanh số FY:', e); return []
 
 REL = {}      # 21/12/2026: phần (lô) có hàng nhóm SP MMH thật của từng gói (botNpp op=rel) — nạp 1 lần ở main()
@@ -1463,7 +1463,7 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
         if who: r.append(K.p(f'Dear {H(who)},'))
         r.append(K.p(f"Hệ thống Theo dõi thầu thông báo gói thầu tại <b>{H(pk['hospital'])}</b> đã có kết quả lựa chọn nhà thầu"
                      + (f" ngày {kd.strftime('%d/%m/%Y')}" if kqd else '') + f": {head}."))
-        fr = fy_rows() if withFy else []
+        fr = fy_rows(who, dent) if withFy else []
         if fr: n[0] = 1; r += fr
         sec('Thông tin gói thầu')
         kvp = [('Chủ đầu tư', H(pk['hospital'])), ('Gói thầu', H(pk['tender'] or '') + f'<br>{K.mute("TBMT " + pk["no"])}')]
