@@ -95,7 +95,8 @@ function wtpL2_(grp, text) {
   return '';
 }
 /* ── số lượng hàng hóa ⇒ số cái ── */
-function wtpPcs_(qty, unit, text, l2) {
+/* price (đơn giá trúng 1 đơn vị, tuỳ chọn) 22/12/2026: "hộp" trâm gai ghi 40.000 – 60.000 đ là vỉ 12 cái, không phải hộp 72 cái (72 cái ⇒ 700 đ / cái, thực tế 4.000 – 16.000 đ) */
+function wtpPcs_(qty, unit, text, l2, price) {
   const q = wtpNum_(qty); if (!(q > 0)) return { pcs: 0, how: '' };
   const u = wtpFold_(unit).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(), t = wtpFold_(unit + ' ' + text);
   if (WTP.ONE.test(u)) return { pcs: q, how: 'cái' };
@@ -105,15 +106,16 @@ function wtpPcs_(qty, unit, text, l2) {
   const m = t.match(/(\d{1,3})\s*(cai|cay|chiec|mui|soi|c)\s*\/\s*(vi|hop|goi|tui|bo|set)\b/) || t.match(/\b(?:vi|hop|goi|tui|bo|set)\s*[:/(]?\s*(\d{1,3})\s*(?:cai|cay|chiec|mui|soi)\b/);
   if (m) { const k = +(m[1]); if (k > 0 && k <= 200) return { pcs: q * k, how: 'quy cách HSMT ' + k }; }
   const box = WTP.BOX[l2.replace(/S$/, '')], pk = WTP.PACK[l2];
-  if (/^hop/.test(u) && box) return { pcs: q * box, how: 'catalogue ' + box + ' cái/hộp' };
+  const cheap = box && pk && wtpNum_(price) > 0 && wtpNum_(price) / box < 2500;
+  if (/^hop/.test(u) && box && !cheap) return { pcs: q * box, how: 'catalogue ' + box + ' cái/hộp' };
   if (pk) return { pcs: q * pk, how: 'catalogue ' + pk + ' cái/' + (wtS_(unit).toLowerCase() || u) };
   return { pcs: 0, how: '' };
 }
 /* 1 dòng hàng hóa ⇒ { l2, pcs, usd, how } (usd = 0 khi chưa quy đổi được / chưa có giá) */
-function wtpEst_(T, grp, item, code, unit, qty, cfg) {
+function wtpEst_(T, grp, item, code, unit, qty, cfg, price) {
   const text = [item, code, cfg].map(wtS_).join(' '), l2 = wtpL2_(grp, text);
   if (!l2) return { l2: '', pcs: 0, usd: 0, how: '' };
-  const pc = wtpPcs_(qty, unit, text, l2), pr = wtpPrice_(T, l2);
+  const pc = wtpPcs_(qty, unit, text, l2, price), pr = wtpPrice_(T, l2);
   return { l2: l2, pcs: pc.pcs, usd: pc.pcs && pr ? Math.round(pc.pcs * pr.usd * 100) / 100 : 0, how: pc.how, yr: pr ? pr.yr : '' };
 }
 

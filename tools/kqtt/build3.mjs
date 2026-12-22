@@ -19,9 +19,16 @@ const priceOf = (g, t) => { t = t || ''; if (g === 'NK-KEO-DAN' && /Acid/.test(t
 
 /* Giá trị theo giá MMH (USD) = SL × giá bán TB MMH → NPP của nhóm · loại — tính cho MỌI dòng của nhóm hàng MMH (người dùng 13/12/2026: dung lượng thị trường
    + thị phần MANI theo giá MMH). Hàng MANI: giá trúng < giá MMH ⇒ đơn vị chưa khớp (-2). Hàng hãng khác rẻ hơn là bình thường ⇒ chỉ coi lệch đơn vị khi rẻ hơn 4 lần. */
-function est(a) { if (!a[5]) return 0; const pr = priceOf(D.groups[a[1]].id, D.types[a[2]]); if (!pr) return a[4] ? -1 : 0;   // -1: hàng MANI chưa có giá
+function est(a) { if (!a[5]) return 0; if (a[4] && a[15] > 0) return Math.round(a[15]);   // hàng MANI nhãn khoa / ngoại khoa: giá theo từng mã, cùng số với Tender Map + email (22/12/2026)
+  const pr = priceOf(D.groups[a[1]].id, D.types[a[2]]); if (!pr) return a[4] ? -1 : 0;   // -1: hàng MANI chưa có giá
   if (a[6] > 0 && pr > (a[4] ? 1 : 4) * a[6] / RATE) return -2;                                           // -2: đơn vị chưa khớp
   return Math.round(a[5] * pr); }
+/* 22/12/2026: cùng 1 hãng viết nhiều kiểu ("Công ty cổ phần X" / "Công Ty CP X", "X Co., Ltd" / "X") ⇒ gộp về cách viết hay gặp nhất, thị phần không bị chia nhỏ */
+{ const bk = s => { const t = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+    const c = (' ' + t + ' ').replace(/ (cong ty|cty|co phan|cp|trach nhiem huu han|tnhh|mot thanh vien|mtv|joint stock company|jsc|company|limited|co ltd|coltd|ltd|llc|inc|corp|corporation|gmbh|pvt|private|s a s|sas|s p a|spa|co|kg|ag|hang san xuat|hang) /g, ' ').replace(/ (cong ty|cty|co phan|cp|tnhh|mtv|company|limited|ltd|llc|inc|corp|corporation|gmbh|pvt|private|co|kg|ag) /g, ' ').replace(/ (cong ty|cty|co phan|cp|tnhh|mtv|company|limited|ltd|co) /g, ' ').replace(/\s+/g, ''); const c2 = c.replace(/^(hangsanxuat(maychinh)?|sanxuat|maychinh)/, '').replace(/(nhatban|hanquoc|hoaky|my|duc|phap|italia|dailoan|trungquoc|vietnam|thuysi|thuysy|pakistan|ando|thailan|usa|japan|korea|germany)$/, '').replace(/^mani(hanoi|medical)$/, 'mani'); return c2.length >= 3 ? c2 : c.length >= 3 ? c : t.replace(/\s+/g, ''); };
+  const n = new Map(); for (const a of D.rows) n.set(a[3], (n.get(a[3]) || 0) + 1);
+  const best = new Map(); D.brands.forEach((b, i) => { const k = bk(b); if (!k) return; const o = best.get(k); if (o == null || (n.get(i) || 0) > (n.get(o) || 0)) best.set(k, i); });
+  let m = 0; for (const a of D.rows) { const k = bk(D.brands[a[3]]), t = k ? best.get(k) : null; if (t != null && t !== a[3]) { a[3] = t; m++; } } console.log('Gộp tên hãng viết khác kiểu:', m, 'dòng'); }
 const hRef = h => H.i(JSON.stringify([h[1], PV.i(D.provs[h[2]] || ''), h[3] || '', h[4] || '']));
 /* Thời gian thực hiện hợp đồng THẬT từ hồ sơ bot đã tải (GÓI TÌM THẤY) thay cho số còn trống; gói vẫn thiếu ⇒ xếp tải dần, ưu tiên thấp nhất (tender-info ▸ MMH_WatchDur.gs) */
 const bare = s => { const m = /IB\d{8,}/i.exec(String(s || '')); return m ? m[0].toUpperCase() : ''; };

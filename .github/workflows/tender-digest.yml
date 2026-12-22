@@ -43,6 +43,7 @@ jobs:
         run: |
           [ -d digest-out ] || exit 0
           cd digest-out && find . -type f \( -name '*.html' -o -name '*.json' \) -size -400k | head -40 | tar czf /tmp/d.tgz -T - && echo "MMHDUMP $(base64 -w 0 /tmp/d.tgz)"
+      # 22/12/2026: kho CÔNG KHAI ⇒ chỉ lưu nhật ký số đếm, không lưu thân email / PDF (có doanh số, link Google Sheet nội bộ)
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: tender-digest, path: digest-out/, retention-days: 14, if-no-files-found: ignore }
+        with: { name: tender-digest, path: 'digest-out/**/*.txt', retention-days: 14, if-no-files-found: ignore }

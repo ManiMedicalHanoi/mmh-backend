@@ -62,7 +62,8 @@ for (const r of V.slice(1)) {
   const src = /bot/.test(get('Nguồn số lượng')) ? 1 : /lịch sử/.test(get('Nguồn số lượng')) ? 0 : 2;
   rows.push([ym(get('Ngày phê duyệt / quyết định')), G.indexOf(g.id), D.type.id(type), D.brand.id(mani ? 'MANI' : brand), mani, Math.round(q),
     pOk ? Math.round(pu) : 0, Math.round(pu * q), HOSP.get(hc), D.win.id(get('Nhà thầu trúng')), D.pkg.id(tb), src, get('NPP của MMH') ? 1 : 0,
-    num(get('Thời gian thực hiện (tháng)')) || 0, D.name.id(nm.replace(/\s+/g, ' ').trim().slice(0, 110))]);
+    num(get('Thời gian thực hiện (tháng)')) || 0, D.name.id(nm.replace(/\s+/g, ' ').trim().slice(0, 110)),
+    mani && /^(MK|NG)-/.test(g.id) ? num(get('Doanh số MMH (USD, chỉ hàng MANI)')) || 0 : 0]);   // [15] 22/12/2026: doanh số MMH theo giá TỪNG MÃ (kho thị trường) ⇒ Tender Result = Tender Map = email
 }
 // giá bất thường: ngoài [trung vị / 4, trung vị × 4] (trung vị theo SỐ LƯỢNG, mỗi nhóm × loại) ⇒ không dùng tính giá (vẫn tính nhu cầu)
 const byT = new Map(); for (const r of rows) if (r[6] > 0) { const k = r[1] + ':' + r[2]; if (!byT.has(k)) byT.set(k, []); byT.get(k).push(r); }
@@ -72,7 +73,7 @@ for (const [, a] of byT) { const s = a.slice().sort((x, y) => x[6] - y[6]); cons
   for (const r of a) if (r[6] < med / 4 || r[6] > med * 4) { if (r[6] > med * 10) { r[7] = 0; vOut++; } r[6] = 0; pOut++; } }
 console.log('giá bất thường (bỏ khi tính giá):', pOut, '· giá cao bất thường ⇒ không tính giá trị:', vOut);
 const out = { v: 1, built: new Date().toISOString().slice(0, 16), spec: SPEC, groups: GROUPS.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, dims: g.dims || null })),
-  cols: ['d', 'g', 't', 'b', 'mani', 'q', 'p', 'v', 'h', 'w', 'k', 'src', 'npp', 'dur', 'nm'], names: D.name.a, pout: pOut, vout: vOut,
+  cols: ['d', 'g', 't', 'b', 'mani', 'q', 'p', 'v', 'h', 'w', 'k', 'src', 'npp', 'dur', 'nm', 'usd'], names: D.name.a, pout: pOut, vout: vOut,
   types: D.type.a, brands: D.brand.a, wins: D.win.a, pkgs: D.pkg.a, provs: D.prov.a, hosps, rows, dropped: drop.length };
 fs.writeFileSync(OUT, JSON.stringify(out));
 console.log('dòng giữ', rows.length, '· loại nhầm', drop.length, '· BV', hosps.length, '· hãng', D.brand.a.length, '· gói', D.pkg.a.length, '· kích thước', (fs.statSync(OUT).size / 1024).toFixed(0), 'KB');

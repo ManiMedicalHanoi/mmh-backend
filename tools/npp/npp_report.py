@@ -369,6 +369,18 @@ def load_hits(want):
         off = r['next']
     return H
 
+# 22/12/2026 (người dùng: "đưa nguồn thành hyperlink ngay ở gói thầu để bấm được"): tên bệnh viện / gói thầu / mặt hàng trong email = link mở thẳng file dữ liệu của gói
+# (Google Sheet Danh sách hàng hóa · Danh sách nhà thầu · Nhà thầu tham dự; chưa có ⇒ TBMT / trang gói muasamcong). Link file của gói không đổi, khác số dòng trong file tổng.
+PKPAT = {'hh': [r'danh sách hàng h[oó][aá]', r'danh sách nhà thầu', r'kết quả lựa chọn|kqlcnt'], 'nt': [r'danh sách nhà thầu', r'nhà thầu tham dự', r'kết quả lựa chọn|kqlcnt'],
+         'mo': [r'nhà thầu tham dự', r'biên bản mở thầu', r'yêu cầu (về )?kỹ thuật|chương v\b|hồ sơ mời thầu|hsmt', r'thông báo mời thầu|tbmt']}
+def pk_url(hits, kind='hh'):
+    fs = [f for h in hits or [] for f in (h.get('files') or []) if f.get('url')]
+    for pt in PKPAT[kind]:
+        for f in fs:
+            if re.search(pt, unicodedata.normalize('NFC', (f.get('kind') or '') + ' ' + (f.get('name') or '')), re.I): return f['url']
+    return next((h['url'] for h in hits or [] if h.get('url')), '') or (fs[0]['url'] if fs else '')
+def lk(url, html): return f'<a href="{H(url)}" style="color:#1F4E79">{html}</a>' if url and html else html
+
 def pick(files, *pats, ext=None):
     for p in pats:
         for f in files:
@@ -992,7 +1004,7 @@ def build_mo(pk, hits, line=None, docs=None):
         if it.get('qty') and is_mani(str(it.get('code') or '')): diff.append(f"File NPP có {it.get('code') or '(không mã)'} SL {vnd(it['qty'])} × {vnd(it.get('price') or 0)} đ — không khớp phần nào {pk['npp']} dự trong biên bản")
     whos = sorted({l['who'] for l in rel if l['mine'] >= 0 and l.get('who')})
     nppl = (', '.join(whos) or 'NPP / đại lý của MMH') if dent else (pk['npp'] or ', '.join(whos) or 'NPP của MMH')
-    return dict(pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, allO=allO, allQ=allQ, struct=struct_of(lots, rel, ktxt, byPart), ev=ev, val=val, diff=diff, jv=jv,
+    return dict(u=pk_url(hits, 'mo'), pk=pk, I=I, F=F, name=name, inv=inv, fol=fol, nppl=nppl, whos=whos, price=price, dur=dur, opened=opened, start=start, lots=lots, rel=rel, byPart=byPart, allorig=allorig, allO=allO, allQ=allQ, struct=struct_of(lots, rel, ktxt, byPart), ev=ev, val=val, diff=diff, jv=jv,
                 links={'bb': f_bb, 'nt': f_nt, 'tb': f_tb, 'ky': f_ky, 'dg': f_dg}, kytxt=bool(ktxt), line=line or ''), ''
 
 def ty(v):
@@ -1147,12 +1159,12 @@ def email_mo(R, stage='mo', who='', fw=''):
     n = 1
     rows.append(K.h(n, 'Thông tin sơ bộ'))
     rows.append(K.kv([
-        ('Chủ đầu tư', H(R['inv'])), ('Gói thầu', H(name_or(R['name'])) + f'<br>{K.mute("TBMT " + pk["no"])}'),
+        ('Chủ đầu tư', lk(R.get('u'), H(R['inv']))), ('Gói thầu', lk(R.get('u'), H(name_or(R['name']))) + f'<br>{K.mute("TBMT " + pk["no"])}'),
         ('Giá gói thầu', f"<b>{ty(R['price'])}</b>"), ('Số phần · cách chọn', f"<b>{len(R['lots'])} phần</b> · chọn nhà thầu <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b>"),
         ('Cấu trúc gói', ('<b>' + H(R['struct']['txt']) + '</b>') if R.get('struct') else K.mute('—')),
         ('Yêu cầu xuất xứ (HSMT)', (H(', '.join(R['allO'])) + ' — MANI đáp ứng') if R.get('allO') else K.mute('Không thấy yêu cầu xuất xứ' if R['kytxt'] else 'Chưa có HSMT')),
         ('Yêu cầu chất lượng (HSMT)', (H(', '.join(R['allQ'])) + ' — MANI đáp ứng') if R.get('allQ') else K.mute('Không thấy yêu cầu chứng nhận / tiêu chuẩn' if R['kytxt'] else 'Chưa có HSMT')),
-        ('Thời gian hợp đồng', f'<b>{H(dur)}</b>'), ('Mở thầu', f"{H((F['Thời điểm hoàn thành mở thầu'] or R['opened'].strftime('%d/%m/%Y'))[:10])} · <b>{H(nb)}</b> nhà thầu tham dự"),
+        ('Thời gian hợp đồng', f'<b>{H(dur)}</b>'), ('Mở thầu', f"{H((F['Thời điểm hoàn thành mở thầu'] or R['opened'].strftime('%d/%m/%Y'))[:10])} · {lk(R.get('u'), '<b>' + H(nb) + '</b> nhà thầu tham dự')}"),
         (f'{R["nppl"]} dự thầu' if mine else 'NPP / đại lý MMH', (f"<b>{len(mine)} phần</b> hàng MANI · giá dự thầu <b>{ty(tw)}</b> ({usd(tw)})" if mine else 'Không tham dự')),
         ('Tài liệu', src)]))
     # 2
@@ -1339,10 +1351,14 @@ def run_mo(pk, hits, stage='mo', fws=None, line=None):
     return ok
 
 SUMS = {}     # 22/12/2026: doanh số MMH từ thầu theo FY (botSum) — đầu mọi thư kết quả, đọc 1 lần / lượt
-def fy_rows(who, dent):   # chỉ số ĐỊA BÀN của Sales nhận thư (Existing Tender · Potential); bảng tổng chỉ ở email tổng hợp tuần (người dùng 22/12/2026)
+def sums():
     if not SUMS:
         for l in ('surg', 'dent'): SUMS[l] = RS.fetch(lambda b: post(b, tries=2), l)
-    try: return RS.person_table(SUMS.get('dent' if dent else 'surg'), who, 1)
+    return SUMS
+def fy_rows(who, dent):   # chỉ số ĐỊA BÀN của Sales nhận thư (Existing Tender · Potential); bảng tổng chỉ ở email tổng hợp tuần (người dùng 22/12/2026)
+    sums()
+    S = SUMS.get('dent' if dent else 'surg')
+    try: return RS.person_table(S, who, 1)
     except Exception as e: log('  không dựng được bảng doanh số FY:', e); return []
 
 REL = {}      # 21/12/2026: phần (lô) có hàng nhóm SP MMH thật của từng gói (botNpp op=rel) — nạp 1 lần ở main()
@@ -1356,14 +1372,14 @@ def qty_txt(q, unit=''): return (f'{q:,.0f}'.replace(',', '.') if float(q or 0).
 def goods_brand(g):
     b, m = str(g.get('brand') or '').strip(), str(g.get('maker') or '').strip()
     return b if nk(b) and nk(b) in nk(m) or not m else (m if not b or nk(m) in nk(b) else f'{b} / {m}')
-def goods_name(g, brand=False):
+def goods_name(g, brand=False, url=''):
     """22/12/2026: tên hàng · mã sản phẩm (Ký mã hiệu trong hồ sơ) · phần; hàng hãng khác ghi thêm hãng"""
     sub = ['Mã: ' + (f"<b>{H(g['code'])}</b>" if g.get('code') else 'hồ sơ không ghi')]
     if brand: sub.append('Hãng: ' + H(std_brand(g)))
     if g.get('lot'): sub.append('Phần ' + H(g['lot']))
-    return f"{H(g['name'][:150])}<br>" + K.mute(' · '.join(sub), raw=True)
-def goods_table(rows, brand=False, cap=40, hl=None):
-    r = [[goods_name(g, brand), qty_txt(g['qty'], g['unit']), vnd(g['price']) if g['price'] else '—', vnd(g['amt']) if g['amt'] else '—',
+    return lk(url, H(g['name'][:150])) + '<br>' + K.mute(' · '.join(sub), raw=True)
+def goods_table(rows, brand=False, cap=40, hl=None, url=''):
+    r = [[goods_name(g, brand, url), qty_txt(g['qty'], g['unit']), vnd(g['price']) if g['price'] else '—', vnd(g['amt']) if g['amt'] else '—',
           H(short_bidder(g['win'])) + (f"<br>{K.mute('NPP / đại lý MMH: ' + g['npp'])}" if g.get('npp') else '')] for g in rows[:cap]]
     t = K.table(['Mặt hàng trúng thầu', 'Số lượng', 'Đơn giá (đ)', 'Thành tiền (đ)', 'Nhà thầu trúng'], r, widths=[290, 80, 85, 105, 140], first_bold=False, right={1, 2, 3}, hl=hl)
     return t + (K.p(K.mute(f'+ {len(rows) - cap} mặt hàng khác (xem PDF đính kèm)')) if len(rows) > cap else '')
@@ -1489,26 +1505,27 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     if 0 < len(oth) <= 3 and brand_line([g for _, L in oth for _, gs in L for g in gs]): head += '. Hãng khác trúng: ' + brand_line([g for _, L in oth for _, gs in L for g in gs])
     elif oth: head += f". {len(oth)} loại hàng {'còn lại ' if MANI else ''}do hãng khác trúng ({H(', '.join(t.split(' (')[0].lower() for t, _ in oth))}), tên hãng ở bảng Hãng trúng theo loại hàng"
     src = K.links([(f.get('kind') or f.get('name'), f.get('url')) for f in k.get('files', []) if re.search(r'kết quả|danh sách', (f.get('kind') or '') + (f.get('name') or ''), re.I)])
+    uh, un = pk_url(hits, 'hh'), pk_url(hits, 'nt')
     lostn = sorted({npp_of(n) for n in [re.sub(r'<br>.*', '', r[2]) for r in lost]} - {''})
     def core_rows(who, cap=40, withFy=True):   # withFy=False: PDF không in bảng doanh số FY (artifact của kho công khai)
         r = []; n = [0]
         def sec(t): n[0] += 1; r.append(K.h(n[0], t))
         if who: r.append(K.p(f'Dear {H(who)},'))
-        r.append(K.p(f"Hệ thống Theo dõi thầu thông báo gói thầu tại <b>{H(pk['hospital'])}</b> đã có kết quả lựa chọn nhà thầu"
+        r.append(K.p(f"Hệ thống Theo dõi thầu thông báo gói thầu tại {lk(uh, '<b>' + H(pk['hospital']) + '</b>')} đã có kết quả lựa chọn nhà thầu"
                      + (f" ngày {kd.strftime('%d/%m/%Y')}" if kqd else '') + f": {head}."))
         fr = fy_rows(who, dent) if withFy else []
         if fr: n[0] = 1; r += fr
         sec('Thông tin gói thầu')
-        kvp = [('Chủ đầu tư', H(pk['hospital'])), ('Gói thầu', H(pk['tender'] or '') + f'<br>{K.mute("TBMT " + pk["no"])}')]
+        kvp = [('Chủ đầu tư', lk(uh, H(pk['hospital']))), ('Gói thầu', lk(uh, H(pk['tender'] or 'Xem hồ sơ gói thầu')) + f'<br>{K.mute("TBMT " + pk["no"])}')]
         if MANI:
             kvp.append(('Hàng MANI trúng', f'<b>{len(MANI)}</b> mặt hàng' + (f' · <b>{vnd(ta)} đ</b> ({usd(ta)})' if ta else '')))
-            kvp.append(('Nhà thầu trúng hàng MANI', wtxt))
+            kvp.append(('Nhà thầu trúng hàng MANI', lk(un, wtxt)))
             if ta: kvp.append((f'Giá trị trong FY{fy}', f'{usd(cw)} · hợp đồng {dur} tháng từ {start.strftime("%m/%Y")}' + ('' if pk.get('dur') else ' (tạm tính)')))
         if mmh: kvp.append(('Doanh số MMH ước tính', f'{usd(mmh / dur)}/tháng · trong FY{fy_split(mmh, start, dur)[0]} {usd(cm)}'))
         if src: kvp.append(('Tài liệu', src))
         r.append(K.kv(kvp))
         if G: sec('Hãng trúng theo loại hàng'); r.append(brand_table(G, 30 if cap < 100 else 400))
-        if MANI: sec('Chi tiết hàng MANI trúng thầu'); r.append(goods_table(MANI, cap=cap))
+        if MANI: sec('Chi tiết hàng MANI trúng thầu'); r.append(goods_table(MANI, cap=cap, url=uh))
         if lost:
             sec(f"Phần {', '.join(lostn) or 'nhà phân phối MMH'} dự thầu, không trúng")
             r.append(K.table(['Mặt hàng trúng của phần', 'Nhà thầu trúng · giá trúng', 'NPP / đại lý MMH dự thầu', 'Lý do không trúng'], lost[:cap], widths=[260, 150, 130, 160], first_bold=False, right=set()))

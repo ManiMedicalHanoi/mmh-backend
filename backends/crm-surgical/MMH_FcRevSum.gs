@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_FcRevSum.gs v1.2 (05/12/2026, người dùng: "email tổng hợp lúc nào cũng phải ra phần số: doanh số chắc chắn · đang tham dự · kỳ vọng do Sales cập nhật
+   MMH_FcRevSum.gs v1.3 (05/12/2026, người dùng: "email tổng hợp lúc nào cũng phải ra phần số: doanh số chắc chắn · đang tham dự · kỳ vọng do Sales cập nhật
    · dung lượng thị trường còn lại — 1 thanh ngang nhiều màu; tuần này Sales đã cập nhật bao nhiêu doanh số kỳ vọng, sản phẩm gì, số lượng bao nhiêu")
    action fuRevSum {key = 8 ký tự cuối ID Sheet CRM Surgical | phiên Admin} — CHỈ ĐỌC sheet "Follow up by Account", CÙNG LUẬT với Tender Map (app ▸ FA.split, v36 / v43):
      won  = ① Existing trong FY (nw = phần hợp đồng bắt đầu trong FY)  ·  bid = gói NPP đang dự thầu (nếu trúng)
@@ -8,7 +8,7 @@
    + week = dòng Sales sửa trong 7 ngày (cột Lúc sửa / người sửa): số dòng, doanh số kỳ vọng, SL theo nhóm sản phẩm.
    Tiền: VND (giá MANI → NPP). Không ghi gì.
    ════════════════════════════════════════════════════════════════════ */
-var FRS = { VER:'1.2', OUT:{ 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1, 'Không thành công':1, 'Dừng theo dõi':1 } };
+var FRS = { VER:'1.3', OUT:{ 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1, 'Không thành công':1, 'Dừng theo dõi':1 } };
 
 function faRevSum_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
@@ -61,6 +61,6 @@ function faRevSum_(p){
     return o;
   }
   fin(all); Object.keys(pics).forEach(function(k){ fin(pics[k]); });
-  return { ok:true, v:FRS.VER, cur:'VND', fy:'FY' + fy.fy, from:fy.from, to:fy.to, kinds:FC_KIND_NAME, all:all, pics:pics, n:rows.length, won:wonL, out:outL,
+  return { ok:true, v:FRS.VER, cur:'VND', fy:'FY' + fy.fy, from:fy.from, to:fy.to, kinds:FC_KIND_NAME, all:all, pics:pics, n:rows.length, url:ss().getUrl() + '#gid=' + sh.getSheetId(), won:wonL, out:outL,
     det:{ cols:['tier', 'kind', 'hosp', 'prov', 'pic', 'vnd', 'stage', 'qty', 'tn'], rows:det } };
 }

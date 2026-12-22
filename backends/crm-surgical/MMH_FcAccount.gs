@@ -289,10 +289,13 @@ function faSync_(opt){
   ['HV', 'IC'].forEach(function(k){ try{ var a = faReadNpp_(k); st.src[k] = a.length; pkgs = pkgs.concat(a); }catch(e){ st.err += FA.SRC[k].npp + ': ' + e.message + ' · '; } });
   try{ var kq = faReadKq_(); st.src.KQ = kq.length; pkgs = pkgs.concat(kq); }catch(e){ st.err += 'KQTT: ' + e.message + ' · '; }
   if(st.err){ faStatus_(st); return { ok:false, error:st.err, src:st.src }; }          /* nguồn lỗi ⇒ giữ nguyên sheet */
+  /* 22/12/2026 (MMH_FcMuasam.gs): gói MANI trúng trên muasamcong mà file NPP chưa ghi ⇒ thêm vào ① Existing (sổ gói mới / thông báo vẫn theo 3 nguồn cũ) */
+  var news0 = pkgs.slice();
+  if(typeof faReadMk_ === 'function'){ try{ var mk = faReadMk_(pkgs); st.src.MS = mk.length; pkgs = pkgs.concat(mk); }catch(e){ st.msErr = String(e && e.message || e).slice(0, 160); } }
   var auto = fcBuild_(pkgs);
   var lock = LockService.getScriptLock(); lock.waitLock(30000);
   try{
-    if(!opt.dry && typeof faNewsTrack_ === 'function'){ try{ st.news = faNewsTrack_(pkgs); }catch(e){ st.newsErr = String(e && e.message || e).slice(0, 200); } }   /* MMH_FcNews.gs — sổ gói mới + báo gói theo dõi có kết quả */
+    if(!opt.dry && typeof faNewsTrack_ === 'function'){ try{ st.news = faNewsTrack_(news0); }catch(e){ st.newsErr = String(e && e.message || e).slice(0, 200); } }   /* MMH_FcNews.gs — sổ gói mới + báo gói theo dõi có kết quả */
     var sh = faSheet_(), old = faRead_(sh), byId = {}; old.forEach(function(o){ byId[o.id] = o; });
     var first = !old.length, out = [], seen = {};
     auto.forEach(function(a){
