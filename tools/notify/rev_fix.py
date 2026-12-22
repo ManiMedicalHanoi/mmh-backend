@@ -10,14 +10,21 @@ H0 = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [H0, os.path.join(H0, '..', 'npp')]
 import mailkit as K, revsum as RS, notify_mail as NM
 
-ITEMS = [('ex', 'Existing Tender'), ('pend', 'Potential: Pending Tender'), ('exp', 'Potential: Expected'), ('no', 'Potential: Not Yet Updated'), ('pot', 'Tổng Potential')]
+TOT = 'Tổng đã ra và chưa ra hồ sơ'
+ITEMS = [('ex', 'Existing Tender'), ('pend', 'Đã ra hồ sơ (Pending Tender)'), ('exp', 'Chưa ra hồ sơ: Expected'), ('no', 'Chưa ra hồ sơ: Not Yet Updated'), ('pot', TOT)]
 N = r'\$([\d.]+)'
 PAT = re.compile(r'Existing Tender ' + N + r'.*?Potential ' + N + r' \(Pending Tender ' + N + r', Expected ' + N + r', Not Yet Updated ' + N + r'\)')
+
+PAT3 = re.compile(r'Existing Tender ' + N + r'.*?đã ra hồ sơ ' + N + r' \(Pending Tender\), chưa ra hồ sơ ' + N + r' \(Expected ' + N + r', Not Yet Updated ' + N + r'\)')   # mẫu thư từ 22/12/2026 (3 nhóm)
 
 
 def parse(html):
     """bảng doanh số của thư ⇒ {ex, pot, pend, exp, no} (USD) hoặc None"""
     t = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', html)))
+    m = PAT3.search(t)
+    if m:
+        ex, pe, un, ep, no = (int(x.replace('.', '')) for x in m.groups())
+        return dict(ex=ex, pot=pe + un, pend=pe, exp=ep, no=no)
     m = PAT.search(t)
     return dict(zip(('ex', 'pot', 'pend', 'exp', 'no'), (int(x.replace('.', '')) for x in m.groups()))) if m else None
 
@@ -33,8 +40,8 @@ def build(S, pic, day, old, new, pkgs, why=''):
     rows = [[K.esc(n), RS.usd(old[k]), (K.b if n in bad else K.esc)(RS.usd(new[k]))] for k, n in ITEMS]
     r = [K.p(f'Dear {K.esc(pic)},'),
          K.p(f'Hệ thống Theo dõi thầu xin đính chính bảng doanh số {K.esc(fy)}, {K.esc(ln)}, địa bàn {K.esc(pic)}, trong <b>{len(pkgs)}</b> thư kết quả gói thầu đã gửi ngày {d}. '
-             f'Tổng Potential đúng là <b>{RS.usd(new["pot"])}</b>, không phải {RS.usd(old["pot"])}.'),
-         K.h(1, 'Số liệu đính chính'), K.table(['Mục', 'Trong thư đã gửi', 'Số đúng'], rows, widths=[340, 180, 180], right={1, 2}, hl=lambda x: x[0] == 'Tổng Potential')]
+             f'{TOT} đúng là <b>{RS.usd(new["pot"])}</b>, không phải {RS.usd(old["pot"])}.'),
+         K.h(1, 'Số liệu đính chính'), K.table(['Mục', 'Trong thư đã gửi', 'Số đúng'], rows, widths=[340, 180, 180], right={1, 2}, hl=lambda x: x[0] == TOT)]
     if why: r.append(K.p('Lý do: ' + K.esc(why)))
     r.append(K.p('Thông tin gói thầu, hàng MANI trúng thầu, số lượng và giá trong các thư đã gửi không thay đổi.'))
     r += RS.person_table(S, pic, 2)

@@ -387,9 +387,9 @@ def build(d, PEND=None, SUM=None):
                 + f'<b>{len(d.get("part") or [])}</b> gói NPP / đại lý của MMH đang tham dự, sau đó là các gói có sản phẩm MANI theo từng bước:')]
     n = 0
     PR = [r for r in part_rows(d, PEND) if r['items']]
-    # 05/12/2026 (người dùng): đầu email luôn có phần số — thanh doanh số (chắc chắn · đang dự · kỳ vọng · thị trường còn lại),
+    # 05/12/2026 (người dùng): đầu email luôn có phần số — thanh doanh số (Existing Tender · đã ra hồ sơ · chưa ra hồ sơ · thị trường còn lại),
     # gói theo giai đoạn, Sales tuần này cập nhật kỳ vọng, gói NPP đang dự + khả năng cao
-    # 22/12/2026 (người dùng): bảng TỔNG theo chuyên khoa + nhóm sản phẩm chỉ ở email này; thêm bảng Existing Tender / Potential theo từng Sales
+    # 22/12/2026 (người dùng): bảng TỔNG theo chuyên khoa + nhóm sản phẩm chỉ ở email này; thêm bảng 3 nhóm theo từng Sales
     T1 = RS.fy_table(SUM or {}, n + 1)
     if T1: n += 1; rows += T1
     T2 = RS.flow_table(SUM or {}, n + 1)
