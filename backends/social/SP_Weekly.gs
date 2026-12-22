@@ -100,7 +100,7 @@ function spRptData_(R) {
   const lab = {}; spRead_('AI_LABELS').forEach(function (r) { if (spS_(r[1]) === 'POSTS') lab[spS_(r[0])] = r; });
   const b365 = spDayAdd_(to, -365), base = {}, cur = [], prev = [];
   spRead_('POSTS').forEach(function (r) {
-    const d = spDT_(r[3]), d10 = d.slice(0, 10), pg = spS_(r[1]), v = Number(r[7]) || Number(r[8]) || 0, e = (Number(r[9]) || 0) + (Number(r[10]) || 0) + (Number(r[11]) || 0);
+    const d = spDT_(r[3]), d10 = d.slice(0, 10), pg = spS_(r[1]), v = spPostViews_(r), e = (Number(r[9]) || 0) + (Number(r[10]) || 0) + (Number(r[11]) || 0);
     if (d10 > b365 && d10 <= to && v > 0) { const B = base[pg] || (base[pg] = { v: [], er: [] }); B.v.push(v); if (v >= 50) B.er.push(e / v); }
     const k = k01(d10); if (k < 0) return;
     const md = spJson_(spS_(r[18]), {}) || {}, lb = lab[spS_(r[0])];

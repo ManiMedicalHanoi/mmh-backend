@@ -67,11 +67,14 @@
  *        mọi việc Claude (bản tin, hỏi đáp, gắn nhãn bài, phân tích tin nhắn) vào hàng chờ tab AI_JOBS ⇒ workflow social-ai.yml (Claude Code, Sonnet,
  *        CLAUDE_CODE_OAUTH_TOKEN) làm và trả kết quả. spDigest / spAsk trả code QUEUED khi đang chờ; spAskGet {id}; spBotKey (Admin); bản tin kèm snap (số lúc viết).
  *   spBotJobs {key: SP_BOT_KEY, n} · spBotDone {key, results} (POST) · spBotKey {tk Admin, renew} · spAskGet {tk, id}
+ * v1.7 · 22/12/2026 (người dùng cần số người tiếp cận từng bài): cột POSTS "Người xem" trước luôn = 0 vì Meta trả post_total_media_view_unique 2 dòng (lifetime + day),
+ *        máy chủ lấy dòng day ⇒ nay lấy lifetime. spBoot: posts[].rc và base[16] = NGƯỜI tiếp cận (không trùng); posts[].v, base[4], báo cáo, cảnh báo = LƯỢT xem như cũ
+ *        (spPostViews_) — không trộn 2 loại số. Điền lại bài cũ: spRun {op: posts, from: 2025-01-01}.
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '1.6 · 16/12/2026',
+  VERSION: '1.7 · 22/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',
@@ -406,6 +409,9 @@ function spSetup_(me, p) {
   return { ok: true, saved: done, has: { meta: !!P.getProperty('SP_META_USER_TOKEN'), claude: !!P.getProperty('SP_CLAUDE_KEY') }, cfg: spCfg_() };
 }
 
+/** v1.7: LƯỢT xem của 1 dòng POSTS (cột I). Cột H "Người xem" là số NGƯỜI ⇒ chỉ dùng khi thiếu lượt xem, không cộng / so chung. */
+function spPostViews_(r) { return Number(r[8]) || Number(r[7]) || 0; }
+
 function spDiag_(p) {
   const P = spProps_(), op = spS_(p.op) || 'status';
   const cfg = spCfg_();
@@ -572,13 +578,13 @@ function spBootBuild_(from, to) {
     if (d10 < b365 && (d10 < from || d10 > to)) return;
     const m = spS_(r[5]), md = spJson_(spS_(r[18]), {}) || {};
     if (d10 >= from && d10 <= to) posts.push({ id: spS_(r[0]), pg: spS_(r[1]), d: d, t: spS_(r[4]),
-      m: m.slice(0, 2500), u: spS_(r[6]), v: spNum_(r[7]), im: spNum_(r[8]), re: spNum_(r[9]), co: spNum_(r[10]), sh: spNum_(r[11]),
+      m: m.slice(0, 2500), u: spS_(r[6]), v: spNum_(r[8]) || spNum_(r[7]), im: spNum_(r[8]), rc: spNum_(r[7]), re: spNum_(r[9]), co: spNum_(r[10]), sh: spNum_(r[11]),
       cl: spNum_(r[12]), vv: spNum_(r[13]), cs: cm[spS_(r[0])] || null, g: spGroup_(m),
       md: { p: md.p || '', t: md.t || '', v: md.v || '', im: md.im || [] },
       ad: spS_(r[19]) === '' ? null : { sp: spNum_(r[19]), re: spNum_(r[20]), im: spNum_(r[21]), cl: spNum_(r[22]), n: spNum_(r[23]), c: spS_(r[24]) } });
-    // v0.4: nền so sánh = mọi bài 365 ngày, dạng gọn [id, trang, ngày giờ, loại, người xem, cảm xúc, bình luận, chia sẻ, nhấp, xem video, nhóm, QC chi phí, QC tiếp cận, QC kết quả, 400 ký tự đầu]
-    if (d10 >= b365) base.push([spS_(r[0]), spS_(r[1]), d, md.t || spS_(r[4]), spNum_(r[7]) || spNum_(r[8]), spNum_(r[9]), spNum_(r[10]), spNum_(r[11]), spNum_(r[12]), spNum_(r[13]),
-      spGroup_(m), spNum_(r[19]), spNum_(r[20]), spNum_(r[23]), m.slice(0, 400), spNum_(r[21])]);   // v1.4.1: [15] = QC hiển thị (tách lượt xem tự nhiên)
+    // v0.4: nền so sánh = mọi bài 365 ngày, dạng gọn [id, trang, ngày giờ, loại, lượt xem, cảm xúc, bình luận, chia sẻ, nhấp, xem video, nhóm, QC chi phí, QC tiếp cận, QC kết quả, 400 ký tự đầu]
+    if (d10 >= b365) base.push([spS_(r[0]), spS_(r[1]), d, md.t || spS_(r[4]), spNum_(r[8]) || spNum_(r[7]), spNum_(r[9]), spNum_(r[10]), spNum_(r[11]), spNum_(r[12]), spNum_(r[13]),
+      spGroup_(m), spNum_(r[19]), spNum_(r[20]), spNum_(r[23]), m.slice(0, 400), spNum_(r[21]), spNum_(r[7])]);   // v1.4.1: [15] = QC hiển thị (tách lượt xem tự nhiên) · v1.7: [16] = người tiếp cận (không trùng, tính từ lúc đăng)
   });
   const ids = {}; posts.forEach(function (x) { ids[x.id] = 1; }); base.forEach(function (x) { ids[x[0]] = 1; });
   const ads = spRead_('ADS')
