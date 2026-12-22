@@ -108,11 +108,11 @@ def cats(fy):
     return [('cf', f'From {prev_fy(fy)} and earlier', 'hợp đồng từ năm trước, còn hiệu lực'), ('nc', f'{fy} · New', 'chuyển từ hãng khác sang MANI'),
             ('nr', f'{fy} · Remaining', 'đã dùng MANI, trúng lại'), ('nf', f'{fy} · Chưa có lịch sử thầu', 'không rõ trước đó dùng hãng nào'),
             ('bid', 'Pending Tender · nhà phân phối của MMH đang dự', 'đã nộp hồ sơ, chờ kết quả'), ('po', 'Pending Tender · đang mời thầu', 'chưa đóng thầu, chưa thấy nhà phân phối của MMH dự'),
-            ('pu', 'Pending Tender · đang chấm thầu', 'chưa có danh sách nhà thầu'), ('exp', 'Expected', 'Sales đã cập nhật'), ('no', 'Not Yet Updated', f'hết hạn trong {fy}, chưa cập nhật')]
+            ('pu', 'Pending Tender · đang chấm thầu', 'chưa có danh sách nhà thầu'), ('pd', 'Pending Tender · đã ra hồ sơ mời thầu', 'chưa xác nhận được danh mục có hàng MMH'), ('exp', 'Expected', 'Sales đã cập nhật'), ('no', 'Not Yet Updated', f'hết hạn trong {fy}, chưa cập nhật')]
 
 
 # 22/12/2026 (người dùng): Pending Tender = MỌI gói đang mở / đang chấm có hàng MMH, không chỉ gói NPP của MMH dự; px = đang chấm mà NPP của MMH không có tên ⇒ ghi riêng, KHÔNG cộng
-PE = ('bid', 'po', 'pu')
+PE = ('bid', 'po', 'pu', 'pd')
 EX, PO = ('cf', 'nc', 'nr', 'nf'), PE + ('exp', 'no')
 
 
@@ -138,7 +138,7 @@ def person_table(S, pic, n=1):
     for lab, ks, k in (('Existing Tender', EX, 'ex'), ('Potential', PO, 'pot')):
         rows.append(line(lab, ks, k, True))
         for c, nm, note in CT:
-            if c in ks and (m((c,)) or c not in ('nf', 'po', 'pu')):
+            if c in ks and (m((c,)) or c not in ('nf', 'po', 'pu', 'pd')):
                 rows.append(line('&nbsp;&nbsp;&nbsp;' + K.esc(nm) + '<br>&nbsp;&nbsp;&nbsp;' + K.mute(note), (c,), c, False))
     prov = {}
     for c in C:
