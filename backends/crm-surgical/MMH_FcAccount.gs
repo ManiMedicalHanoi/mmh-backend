@@ -99,11 +99,16 @@ function faReadNpp_(key){
     prev = o;
     var mon = fcMonth_(o.month) || 0, st = faDateMi_(o.approve, mon) || mon || faDateMi_(o.signed);
     var tb = faStr_(o.tbmt).replace(/\s+/g, ''), won = res === 'Win';
+    /* 22/12/2026: ô số TBMT ghi chữ ("MSTT", "Không có TBMT"…) ⇒ KHÔNG dùng làm khoá gói (trước đó mua sắm trực tiếp của mọi bệnh viện gộp thành 1 gói, mất doanh số);
+       ngày phê duyệt trước cả năm của số TBMT (vd. IB26… phê duyệt 2025) ⇒ gõ nhầm, bỏ ngày đó */
+    if(!/^IB\d{6,}/i.test(tb)) tb = '';
+    var yT = tb ? 2000 + (+tb.slice(2, 4)) : 0; if(yT && st && Math.floor(st / 12) < yT) st = mon && Math.floor(mon / 12) >= yT ? mon : 0;
     var qty = won ? (faNumV_(g('wonQty')) || faNumV_(g('qty'))) : faNumV_(g('qty'));
     var code = won && faStr_(g('won')) && FC_CODE_RE.test(faStr_(g('won'))) ? faStr_(g('won')) : pc; FC_CODE_RE.lastIndex = 0;
     var pkey = (tb || faStr_(o.hosp) + '|' + st) + '|' + (res || 'Pending');
     var p = P[pkey];
     if(!p){ p = P[pkey] = { src:key, npp:c.npp, region:c.region, tbmt:tb, hosp:faStr_(o.hosp), prov:faStr_(o.city), addr:faStr_(o.addr), start:st, dur:faDur_(o.dur) || 12, res:res || 'Pending', items:[] }; out.push(p); }
+    if(st > (p.start || 0)) p.start = st;
     fcSplit_(code, qty).forEach(function(it){ var t = fcType_(it.code); p.items.push({ code:it.code, type:t, qty:it.qty, mani:true, brand:'Mani' }); });
   });
   /* dòng không ghi kết quả: chỉ coi là "Đang dự thầu" khi còn mới (≤ 9 tháng, hoặc chưa có ngày); cũ hơn ⇒ bỏ */
