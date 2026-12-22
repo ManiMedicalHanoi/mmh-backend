@@ -11,7 +11,7 @@ Nguồn: tender-info botSum (MMH_WatchSum.gs) — bộ dựng kho thị trườn
 import mailkit as K
 
 TIERS = [('won', 'Chắc chắn', '#1E6B3A'), ('bid', 'Đang dự thầu', '#3A5CAA'), ('exp', 'Kỳ vọng (Sales)', '#C77700'),
-         ('no', 'Chưa cập nhật', '#E3B341'), ('rest', 'Thị trường còn lại', '#D9D9D9')]
+         ('no', 'Hết hạn, Sales chưa cập nhật', '#E3B341'), ('rest', 'Thị trường còn lại', '#D9D9D9')]
 LINE_NAME = {'surg': 'Nhãn khoa & Ngoại khoa', 'dent': 'Nha khoa'}
 
 
@@ -65,8 +65,34 @@ def by_group(t, gname):
         rows.append([K.esc(gname.get(code, code)), usd(x.get('won')), usd(x.get('bid')), usd(x.get('exp')), usd(x.get('no')), usd(x.get('rest')), f"<b>{usd(x.get('mkt'))}</b>"])
     if not rows:
         return []
-    return [K.table(['Nhóm sản phẩm', 'Chắc chắn', 'Đang dự thầu', 'Kỳ vọng', 'Chưa cập nhật', 'Thị trường còn lại', 'Dung lượng / năm'], rows,
+    return [K.table(['Nhóm sản phẩm', 'Chắc chắn', 'Đang dự thầu', 'Kỳ vọng', 'Hết hạn, chưa cập nhật', 'Thị trường còn lại', 'Dung lượng / năm'], rows,
                     widths=[190, 85, 85, 85, 85, 90, 80], right={1, 2, 3, 4, 5, 6})]
+
+
+def fy_table(SM, n=1):
+    """22/12/2026 (người dùng: "email kết quả luôn kèm phần đầu là doanh số từ thầu FY68 — đã trúng theo hợp đồng hiện tại, đang tham dự, kỳ vọng, chưa cập nhật;
+    tách nhãn khoa, nha khoa, rồi mới tới chi tiết"). SM = {'surg': botSum, 'dent': botSum} ⇒ 1 bảng: tổng · từng chuyên khoa · từng nhóm sản phẩm."""
+    C = ('won', 'bid', 'exp', 'no')
+    L = [(l, SM[l]) for l in ('surg', 'dent') if (SM.get(l) or {}).get('rev') and SM[l]['rev'].get('tot')]
+    if not L:
+        return []
+    c = lambda v: usd(v) if v else '—'
+    b = lambda s: f'<b>{s}</b>'
+    fy, at, nw = L[0][1].get('fy', ''), L[0][1].get('revAt') or '', sum(float(S['rev']['tot'].get('nw') or 0) for _, S in L)
+    rows = []
+    for l, S in L:
+        t, gn = S['rev']['tot'], S['rev'].get('gname') or {}
+        rows.append([b(K.esc(LINE_NAME[l]))] + [b(c(t.get(k))) for k in C])
+        for code, x in sorted((t.get('g') or {}).items(), key=lambda kv: -sum(float(kv[1].get(k) or 0) for k in C)):
+            if any(x.get(k) for k in C):
+                rows.append(['&nbsp;&nbsp;&nbsp;' + K.esc(gn.get(code, code))] + [c(x.get(k)) for k in C])
+    T = {k: sum(float(S['rev']['tot'].get(k) or 0) for _, S in L) for k in C}
+    rows.append([b('Tổng')] + [b(c(T[k])) for k in C])
+    return [K.h(n, f'Doanh số MMH từ thầu {fy}'),
+            K.p(f"Đã trúng <b>{usd(T['won'])}</b>" + (f" (trúng mới trong {K.esc(fy)}: {usd(nw)})" if nw else '') + f", đang tham dự {usd(T['bid'])}, kỳ vọng {usd(T['exp'])}."),
+            K.table(['Chuyên khoa · nhóm sản phẩm', 'Đã trúng', 'Đang tham dự', 'Kỳ vọng', 'Hợp đồng hết hạn, Sales chưa cập nhật'], rows, widths=[250, 105, 105, 105, 135],
+                    first_bold=False, right={1, 2, 3, 4}, hl=lambda r: r[0].startswith('<b>')),
+            K.p(K.mute(f'USD theo giá MMH bán cho nhà phân phối, phần phát sinh trong {fy} · số liệu lúc {at}.'))]
 
 
 def stages_row(st, pic=None):

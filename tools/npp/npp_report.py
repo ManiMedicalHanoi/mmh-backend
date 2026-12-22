@@ -15,6 +15,7 @@
 import notify_mail as NM
 import json, os, re, sys, base64, subprocess, unicodedata, datetime, html, time, urllib.request, csv, glob, shutil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'notify'))
+import revsum as RS   # 22/12/2026: bảng doanh số từ thầu đầu thư kết quả
 import mailkit as K   # 01/12/2026: khung email thầu chung theo mẫu WG Summary của người dùng
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1336,6 +1337,13 @@ def run_mo(pk, hits, stage='mo', fws=None, line=None):
         ok = ok or bool(r.get('ok'))
     return ok
 
+SUMS = {}     # 22/12/2026: doanh số MMH từ thầu theo FY (botSum) — đầu mọi thư kết quả, đọc 1 lần / lượt
+def fy_rows():
+    if not SUMS:
+        for l in ('surg', 'dent'): SUMS[l] = RS.fetch(lambda b: post(b, tries=2), l)
+    try: return RS.fy_table(SUMS, 1)
+    except Exception as e: log('  không dựng được bảng doanh số FY:', e); return []
+
 REL = {}      # 21/12/2026: phần (lô) có hàng nhóm SP MMH thật của từng gói (botNpp op=rel) — nạp 1 lần ở main()
 SPECS = {'surg': ('Nhãn khoa', 'Ngoại khoa'), 'dent': ('Nha khoa',), 'all': ('Nhãn khoa', 'Ngoại khoa', 'Nha khoa')}
 LINE_SURG = {'dao', 'chi', 'ghim', 'kim', 'moc'}
@@ -1449,13 +1457,15 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     elif not MANI and fws and not named: head += '; các nhà phân phối và đại lý của MMH không tham dự'
     src = K.links([(f.get('kind') or f.get('name'), f.get('url')) for f in k.get('files', []) if re.search(r'kết quả|danh sách', (f.get('kind') or '') + (f.get('name') or ''), re.I)])
     lostn = sorted({npp_of(n) for n in [re.sub(r'<br>.*', '', r[2]) for r in lost]} - {''})
-    def core_rows(who, cap=40):
-        r = []; n = [1]
+    def core_rows(who, cap=40, withFy=True):   # withFy=False: PDF không in bảng doanh số FY (artifact của kho công khai)
+        r = []; n = [0]
         def sec(t): n[0] += 1; r.append(K.h(n[0], t))
         if who: r.append(K.p(f'Dear {H(who)},'))
         r.append(K.p(f"Hệ thống Theo dõi thầu thông báo gói thầu tại <b>{H(pk['hospital'])}</b> đã có kết quả lựa chọn nhà thầu"
                      + (f" ngày {kd.strftime('%d/%m/%Y')}" if kqd else '') + f": {head}."))
-        r.append(K.h(1, 'Thông tin gói thầu'))
+        fr = fy_rows() if withFy else []
+        if fr: n[0] = 1; r += fr
+        sec('Thông tin gói thầu')
         kvp = [('Chủ đầu tư', H(pk['hospital'])), ('Gói thầu', H(pk['tender'] or '') + f'<br>{K.mute("TBMT " + pk["no"])}')]
         if MANI:
             kvp.append(('Hàng MANI trúng', f'<b>{len(MANI)}</b> mặt hàng' + (f' · <b>{vnd(ta)} đ</b> ({usd(ta)})' if ta else '')))
@@ -1475,21 +1485,57 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
         r.append(K.sign())
         return r
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
-    pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}" + (' · phần nha khoa' if dent else ''), K.doc(core_rows('', 400)), os.path.join(d, f"{pk['no']} - Ket qua" + (' - nha khoa' if dent else '') + ".pdf"))
+    pdf = make_pdf(f"Kết quả · {pk['hospital']} · {pk['no']}" + (' · phần nha khoa' if dent else ''), K.doc(core_rows('', 400, False)), os.path.join(d, f"{pk['no']} - Ket qua" + (' - nha khoa' if dent else '') + ".pdf"))
     shutil.copy(pdf, os.path.join(OUTD, os.path.basename(pdf)))
     ok = False
     for fw, pic in (fws or [('', '')]):
         b = K.doc(core_rows(pic or to_name(R)))
         subj = f"[Thầu] Kết quả gói thầu – {pk['hospital'][:80]} – {pk['no']}" + (' · phần nha khoa' if dent else '')
-        open(os.path.join(OUTD, pk['no'] + (f' - {fw}' if fw else '') + (' - nha khoa' if dent else '') + ' - ket qua.html'), 'w', encoding='utf-8').write(K.page(b, subj))
+        open(os.path.join(d, pk['no'] + (f' - {fw}' if fw else '') + (' - nha khoa' if dent else '') + ' - ket qua.html'), 'w', encoding='utf-8').write(K.page(b, subj))
         r = send(pk['no'], 'kq', subj, b, [], [pdf], R, fw=fw, extra={'solo': 1} if solo else None)
         ok = ok or bool(r.get('ok'))
     return ok
+
+def resend_kq(day):
+    """22/12/2026 (người dùng: "gửi lại các thông báo sáng nay, gửi vào đúng luồng email đã gửi"): mọi thư KẾT QUẢ đã gửi ngày `day` ⇒ dựng lại theo mẫu hiện tại,
+    trả lời ngay trong luồng cũ (máy chủ botNpp op=prep force=1 trả msgId thư kết quả đã gửi). Chỉ thư kết quả (stage kq), cùng người nhận như cũ."""
+    global FORCE
+    st = post({'action': 'botNpp', 'op': 'state'}); S, DS, FS = st.get('state') or {}, st.get('dstate') or {}, st.get('fstate') or {}
+    sent = lambda x: bool(x and str((x.get('kq') or {}).get('at') or '')[:10] == day and (x.get('kq') or {}).get('msgId') and not (x.get('kq') or {}).get('re'))   # re = đã gửi lại rồi
+    J = [(no, 'surg', x, None) for no, x in S.items() if no.startswith('IB') and sent(x)] + [(no, 'dent', x, None) for no, x in DS.items() if no.startswith('IB') and sent(x)]
+    J += [(no, 'surg', x, fw) for no, o in FS.items() if no.startswith('IB') for fw, x in o.items() if sent(x)]
+    if ONLY: J = [j for j in J if j[0] in ONLY]
+    log(f'Thư kết quả đã gửi ngày {day}: {len(J)} (phần nha khoa {sum(1 for j in J if j[1] == "dent")} · gói theo dõi riêng {sum(1 for j in J if j[3])})')
+    if not J or MODE == 'plan': return len(J)
+    nos = sorted({j[0] for j in J}); ALL = load_npp(full=True); H1 = load_hits(set(nos)); REL.update(load_rel(nos)); META = {}
+    for ln in ('surg', 'dent'):
+        mt = post({'action': 'botMeet', 'from': '2026-09-01', 'to': datetime.date.today().isoformat(), 'line': ln}, tries=2)
+        for r in mt.get('N') or []: META.setdefault(bare(r[0]), (r[7], r[8], npp_of(r[2]) or r[2]))
+        for r in mt.get('W') or []: META.setdefault(bare(r[0]), (r[8], r[9], ''))
+    FORCE = True; ONLY[:] = nos; done = 0
+    for no, ln, x, fw in sorted(J, key=lambda j: j[0]):
+        m = META.get(no) or ('', '', ''); hs = H1.get(no, [])
+        pk = dict(ALL.get(no) or {'no': no, 'npp': m[2], 'hospital': m[0], 'city': m[1], 'tender': '', 'items': [], 'dur': None})
+        pk['hospital'] = pk['hospital'] or next((h.get('inv') for h in hs if h.get('inv')), ''); pk['tender'] = pk['tender'] or next((h.get('name') for h in hs if h.get('name')), '')
+        log(f'== gửi lại {no} ({pk["hospital"]}) · {ln}' + (f' · theo dõi' if fw else ''))
+        try: done += 1 if run_kq(pk, hs, x, fws=[(fw, '')] if fw else None, line=ln, solo='mo' not in x) else 0
+        except Exception as e:
+            import traceback; log('  LỖI:', e); traceback.print_exc(); FAIL.append(no)
+    log(f'Đã gửi lại {done}/{len(J)} thư.')
+    return len(J)
 
 OUTD = os.path.join(REPO, 'npp-out'); os.makedirs(OUTD, exist_ok=True)
 
 def main():
     if not KEY: log('Thiếu WT_BOT_KEY'); sys.exit(1)
+    day = os.environ.get('NPP_RESEND') or ''
+    if day:                                              # gửi lại thư kết quả của 1 ngày (workflow mode = resend)
+        n = resend_kq(datetime.date.today().isoformat() if day == 'today' else day)
+        go = os.environ.get('GITHUB_OUTPUT')
+        if MODE == 'plan' and go: open(go, 'a').write(f'need={1 if n else 0}\n')
+        open(os.path.join(OUTD, 'log.txt'), 'w', encoding='utf-8').write('\n'.join(LOG))
+        if FAIL: log('Gửi lỗi:', ', '.join(map(str, FAIL))); sys.exit(1)
+        return
     ALL = load_npp(full=True)
     P = {k: v for k, v in ALL.items() if v['pending']}
     if ONLY: P = {k: v for k, v in P.items() if k in ONLY}

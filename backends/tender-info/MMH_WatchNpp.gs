@@ -264,7 +264,9 @@ function nppmPrep_(p) {
   let cc = c.preview || c.testTo ? [] : nppmMails_(who.cc).filter(function (m) { return to.indexOf(m) < 0; });
   to = nppmBoth_(mmhAddr_(to.filter(Boolean))); cc = nppmBoth_(mmhAddr_(cc));
   if (!to.length) return { ok: false, error: 'Không tra được email người nhận ' + who.to.join(', ') };
-  const mo = c.st.mo || {};
+  const mo = c.st.mo || {}, old = c.stage === 'kq' && !c.preview && wtTrue_(p.force) ? c.st.kq || {} : {};   // 22/12/2026: gửi lại thư kết quả ⇒ trả lời đúng thư đã gửi, cùng tiêu đề luồng
+  if (old.msgId) return { ok: true, stage: 'kq', preview: false, test: !!c.testTo, to: to, cc: cc, toNames: c.testTo ? [c.testTo] : who.to, ccNames: c.testTo ? [] : who.cc,
+    reply: { msgId: old.msgId, subject: (old.replied && mo.subject) || old.subject || wtS_(p.subject) } };
   return { ok: true, stage: c.stage, preview: c.preview, test: !!c.testTo, to: to, cc: cc, toNames: c.testTo ? [c.testTo] : who.to, ccNames: c.testTo || c.preview ? [] : who.cc,
     reply: (c.stage === 'kq' || c.stage === 'ky') && !c.preview ? { msgId: mo.msgId || '', subject: mo.subject || '' } : null };
 }
@@ -277,7 +279,7 @@ function nppmMark_(p) {
   if (c.stage === 'kq' && wtS_(p.none) && !wtS_(p.msgId)) {   // 21/12/2026: kết quả không có phần hàng MMH ⇒ ghi nhận đã xét, KHÔNG gửi thư
     c.st.kq = { at: wtNow_(), none: true, subject: wtS_(p.subject) }; c.P.setProperty(c.key, JSON.stringify(c.st)); return { ok: true, stage: 'kq', rec: c.st.kq };
   }
-  c.st[c.stage] = { at: wtNow_(), msgId: wtS_(p.msgId), subject: (c.testTo ? '[Thử] ' : '') + wtS_(p.subject), to: c.testTo || who.to.join(', '), cc: c.testTo ? '' : who.cc.join(', '), via: 'notify', replied: !!wtS_(p.replied), noKy: !!wtS_(p.noKy), none: !!wtS_(p.none),
+  c.st[c.stage] = { at: wtNow_(), msgId: wtS_(p.msgId), subject: (c.testTo ? '[Thử] ' : '') + wtS_(p.subject), to: c.testTo || who.to.join(', '), cc: c.testTo ? '' : who.cc.join(', '), via: 'notify', replied: !!wtS_(p.replied), re: c.stage === 'kq' && wtTrue_(p.force) && !!(c.st.kq && c.st.kq.msgId) || undefined, noKy: !!wtS_(p.noKy), none: !!wtS_(p.none),
     lots: c.stage === 'mo' ? ((typeof p.lots === 'string' ? wtJson_(p.lots, []) : p.lots) || []).slice(0, 40) : undefined };
   c.P.setProperty(c.key, JSON.stringify(c.st));
   if (c.stage === 'wk' && !c.testTo && typeof p.seen === 'string') nppmSeenSet_(c.P, p.seen);
