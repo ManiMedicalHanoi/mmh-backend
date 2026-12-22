@@ -30,7 +30,7 @@ WORK = os.path.join(N.WORK, 'weekly'); os.makedirs(WORK, exist_ok=True)
 log, H, vnd, nk, num, bare = N.log, N.H, N.vnd, N.nk, N.num, N.bare
 RATE = N.RATE
 N.CSS += '\ntable.kp{border-collapse:separate;border-spacing:6px 0;margin:4px -6px 10px}table.kp td{border:1px solid #BCD4E6;border-radius:6px;padding:6px 10px;background:#F7FAFD;vertical-align:top}.kv{font-size:18px;font-weight:bold;color:#2C4A5E}.kl{font-size:12px;color:#6B7785}'
-def usd(v): return '$' + f"{v / RATE:,.0f}"
+def usd(v): return '$' + f"{v / RATE:,.0f}".replace(',', '.')
 def d2(d): return d.strftime('%d/%m/%Y') if d else ''
 def m2(d): return d.strftime('%m/%Y') if d else ''
 

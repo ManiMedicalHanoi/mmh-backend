@@ -248,7 +248,7 @@ def npp_pre(x, PEND):
 
 def usd(v):
     v = float(v or 0)
-    return ('$' + f'{v:,.0f}') if v else '—'
+    return ('$' + f'{v:,.0f}'.replace(',', '.')) if v else '—'
 
 
 DENT_NPP = re.compile(r'meci|s\.?p\.?i|nam d[ũu]ng|vi[ệe]t th[áa]i', re.I)

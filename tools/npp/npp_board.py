@@ -35,7 +35,7 @@ PAR = int(os.environ.get('NPPB_PAR') or 4)
 BDIR = os.path.join(N.WORK, 'board'); os.makedirs(BDIR, exist_ok=True)
 SURG_NPP = ('Hùng Vĩ', 'iCare'); DENT_NPP = ('Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái')
 STG = [('kq', 'Đã có kết quả lựa chọn nhà thầu'), ('mo', 'Đã mở thầu, chờ kết quả'), ('ky', 'Đã có hồ sơ mời thầu'), ('kh', 'Mới có kế hoạch / chưa tải được hồ sơ')]
-def usd(v): return '$' + f"{v / RATE:,.0f}"
+def usd(v): return '$' + f"{v / RATE:,.0f}".replace(',', '.')
 def d2(d): return d.strftime('%d/%m/%Y') if d else ''
 
 # ───────────── ảnh: khoanh yêu cầu kỹ thuật trong dòng HSMT
