@@ -1534,7 +1534,9 @@ def resend_kq(day):
     trả lời ngay trong luồng cũ (máy chủ botNpp op=prep force=1 trả msgId thư kết quả đã gửi). Chỉ thư kết quả (stage kq), cùng người nhận như cũ."""
     global FORCE
     st = post({'action': 'botNpp', 'op': 'state'}); S, DS, FS = st.get('state') or {}, st.get('dstate') or {}, st.get('fstate') or {}
-    sent = lambda x: bool(x and str((x.get('kq') or {}).get('at') or '')[:10] == day and (x.get('kq') or {}).get('msgId') and not (x.get('kq') or {}).get('re'))   # re = đã gửi lại rồi
+    # đã gửi lại 1 lần rồi ⇒ thôi, trừ khi chạy tay có chọn "force" VÀ nêu đích danh số TBMT (vd. đổi mẫu thư, người dùng yêu cầu gửi lại đúng 1 gói)
+    again = bool(ONLY) and os.environ.get('NPP_FORCE') == '1'
+    sent = lambda x: bool(x and str((x.get('kq') or {}).get('at') or '')[:10] == day and (x.get('kq') or {}).get('msgId') and (again or not (x.get('kq') or {}).get('re')))   # re = đã gửi lại rồi
     J = [(no, 'surg', x, None) for no, x in S.items() if no.startswith('IB') and sent(x)] + [(no, 'dent', x, None) for no, x in DS.items() if no.startswith('IB') and sent(x)]
     J += [(no, 'surg', x, fw) for no, o in FS.items() if no.startswith('IB') for fw, x in o.items() if sent(x)]
     if ONLY: J = [j for j in J if j[0] in ONLY]
