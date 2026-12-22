@@ -12,7 +12,7 @@
    Doanh số ước tính = SL × giá bán TB MMH → NPP theo nhóm Mani cấp 2 (MMH_WatchPrice.gs); SL / đơn vị đọc từ dòng HSMT (cột ĐVT + số lượng), không đọc được ⇒ 0.
    Chỉ đọc, không ghi gì. Máy chủ KHÔNG email — GitHub dựng + gửi từ mmh.notify.
    ════════════════════════════════════════════════════════════════════ */
-const WTDY = { VER: '1.1', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
+const WTDY = { VER: '1.2', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
   NOT: /\besd\b|nội soi|noi soi|cầm máu|cam mau|endoscop|cắt đốt|cat dot|dao điện|dao dien|dao mổ điện|siêu âm|sieu am|plasma|laser/i,
   UNIT: /^(cái|cai|chiếc|chiec|sợi|soi|tép|tep|cây|cay|mũi|mui|hộp|hop|vỉ|vi|bộ|bo|gói|goi|túi|tui|tuýp|tuyp|lọ|lo|chai|ống|ong|kit|set|pcs?|ea|xilanh|xi lanh|syringe|cuộn|cuon)$/i };
 
@@ -59,11 +59,12 @@ function wtdyPkg_(st, it, sc, pp, E, T, src) {
     price: it.price || 0, open: it.open ? wtS_(it.open).slice(0, 16) : '', winner: wtS_(it.winner || '').split(/\s+-\s+/)[0].slice(0, 90), win: it.win || 0,
     grp: E.grp, page: src.page || '', doc: wtaDocUrl_(E) || src.hsmt || '', lines: [], usd: 0, usdMmh: 0 };
   if (st === 'kq' && E.goods.length) {
-    E.goods.slice(0, 40).forEach(function (g) {
+    // 22/12/2026 (người dùng: ghi rõ mặt hàng trúng, mã, số lượng): hàng MANI / NPP của MMH trúng lên trước
+    E.goods.slice().sort(function (a, b) { return (b.mani ? 2 : wtrNpp_(b.win) ? 1 : 0) - (a.mani ? 2 : wtrNpp_(a.win) ? 1 : 0); }).slice(0, 40).forEach(function (g) {
       const e = wtpEst_(T, typeof g.high === 'string' ? g.high : g.grp, g.name, '', g.unit, g.qty, g.brand);
       const npp = wtrNpp_(g.win), mine = !!(g.mani || npp);
       o.usd += e.usd || 0; if (mine) o.usdMmh += e.usd || 0;
-      if (o.lines.length < WTDY.LINES) o.lines.push({ t: wtS_(g.name).slice(0, 140), grp: wtS_(g.grp), brand: [wtS_(g.brand), wtS_(g.maker)].filter(String).join(' / ').slice(0, 60),
+      if (o.lines.length < WTDY.LINES) o.lines.push({ t: wtS_(g.name).slice(0, 140), ma: wtS_(g.ma).slice(0, 60), grp: wtS_(g.grp), brand: [wtS_(g.brand), wtS_(g.maker)].filter(String).join(' / ').slice(0, 60),
         qty: wtpNum_(g.qty), unit: wtS_(g.unit), price: wtpNum_(g.price), amt: wtpNum_(g.amt), win: wtS_(g.win).slice(0, 80), mani: !!g.mani, npp: npp, usd: e.usd || 0, pcs: e.pcs || 0 });
     });
     const fh = [].concat.apply([], (it.hits || []).map(function (h) { return h.files || []; })).filter(function (f) { return f && f.url && /hàng hóa|hàng hoá/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); })[0];

@@ -32,7 +32,7 @@
  *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.9', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576,
+const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576,
   // v1.8 (03/12/2026, người dùng: "gói có cả dòng sp nha khoa thì vẫn phải gửi tới PIC sales nha khoa"): line = 'dent' ⇒ thư riêng phần nha khoa của gói,
   // To PIC nha khoa theo miền (Viet Bắc · Vinh Trung · Phuong Nam, miền theo WTD_REGION), trạng thái NPPD_<số> (thử: NPPDT_)
   DENT: { 'Miền Bắc': 'Viet', 'Miền Trung': 'Vinh', 'Miền Nam': 'Phuong' } };
@@ -84,14 +84,18 @@ function nppmAction_(p) {
 /** 21/12/2026 (người dùng: "báo cả thủy tinh thể", "chỉ khâu không phải nhãn khoa vẫn báo") — phần (lô) của gói có hàng nhóm SP MMH THẬT:
  *  đọc 2 tab "SP liên quan" của file tổng hàng hóa (đã phân loại chặt: dao / chỉ khâu nhãn khoa theo wtqStrict_, bỏ dòng "Không liên quan",
  *  bỏ nhóm ngoài trọng tâm wtqFocus_: trocar, dao ngoại khoa, kim khâu) ⇒ { bare: { lots:{MÃ PHẦN:{spec, grp:[mã nhóm], items:[…]}}, coded, n } }.
+ *  rows = từng dòng hàng trúng [phần, tên phần, tên hàng, ký mã hiệu, nhãn hiệu, hãng, ĐVT, SL, đơn giá, thành tiền, nhà thầu trúng, chuyên khoa, mã nhóm, MANI?, NPP đã đăng ký] (22/12/2026).
  *  Gói chưa có trong file hàng hóa ⇒ không có khoá (GitHub dùng tên phần để đoán). */
 function nppmRel_(p) {
   const want = {}; wtS_(p.nos || p.no).split(/[,;\s]+/).forEach(function (x) { const b = wtmBare_(x); if (b) want[b] = 1; });
   if (!Object.keys(want).length) return { ok: false, error: 'thiếu nos' };
   const hh = wtmBook_('hh'), QH = WTQ.HEAD, qi = function (n) { return QH.indexOf(n); };
   const Q = { no: qi('Số TBMT'), lot: qi('Mã phần/lô'), lotN: qi('Tên phần/lô'), item: qi('Danh mục hàng hóa'), code: qi('Ký mã hiệu'), rule: qi('Cùng nhóm SP MMH (khớp quy tắc)'),
-    mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), inv: qi('Chủ đầu tư'), pkg: qi('Tên gói thầu'), kw: qi('Nhóm sản phẩm MMH (theo từ khoá)') };
-  const out = {};
+    mani: qi('Hãng MANI?'), eval: qi('Đánh giá (bạn điền)'), inv: qi('Chủ đầu tư'), pkg: qi('Tên gói thầu'), kw: qi('Nhóm sản phẩm MMH (theo từ khoá)'),
+    win: qi('Nhà thầu trúng thầu'), brand: qi('Nhãn hiệu'), maker: qi('Hãng sản xuất'), unit: qi('Đơn vị tính'), qty: qi('Khối lượng'), price: qi('Đơn giá trúng thầu'), amt: qi('Thành tiền'), key: qi('Khoá dòng') };
+  const out = {}, seen = {};
+  // 22/12/2026: phụ kiện đi kèm (cọ / tăm / que bôi keo, đai trám, súng bơm…) không phải keo dán / composite MANI (cùng bộ lọc tools/kqtt/build3.mjs ▸ CLEAN.not)
+  const ACC = /(^|\s)(cọ|tăm|que|chổi|bông)\s.*(bond|keo|dán|composite)|dụng cụ bôi|cọ trám|đai nhựa|que hàn|súng bơm/iu;   // xét chữ CÓ DẤU: "cọ" ≠ "có"
   ['dent', 'surg'].forEach(function (t) {
     const sh = hh.book.getSheetByName(WTQ.TABS[t]); if (!sh || sh.getLastRow() < 2 || Q.no < 0) return;
     const last = sh.getLastRow(), K = sh.getRange(2, Q.no + 1, last - 1, 1).getValues(), idx = [];
@@ -105,7 +109,10 @@ function nppmRel_(p) {
         const o = out[b] = out[b] || { lots: {}, coded: 0, n: 0 };
         o.n++; if (wtS_(r[Q.lot])) o.coded = 1;
         if (wtS_(r[Q.eval]) === 'Không liên quan') return;
-        const rule = wtS_(r[Q.rule]), mani = wtS_(r[Q.mani]) === 'Có' || /(?<![\p{L}\p{N}])mani(?![\p{L}\p{N}])/iu.test(wtS_(r[Q.item]) + ' ' + wtS_(r[Q.code]));
+        const name = wtS_(r[Q.item]), rule = wtS_(r[Q.rule]), mk = [r[Q.brand], r[Q.maker]].map(wtS_).filter(String).join(' ');
+        // 22/12/2026: hồ sơ ghi hãng ⇒ xét theo hãng (tên hàng "tương đương MANI" của hãng khác không tính); không ghi hãng ⇒ xét tên hàng + ký mã hiệu
+        const mani = /(?<![\p{L}\p{N}])(mani|gdf)(?![\p{L}\p{N}])|gesellschaft f.r dentale/iu.test(mk || (name + ' ' + wtS_(r[Q.code])));
+        if (/^NK-(KEO|COMPOSITE)/.test(rule) && ACC.test(name.normalize('NFC'))) return;
         if (!rule && !mani) return;
         const kw = Q.kw >= 0 ? wtS_(r[Q.kw]) : '', codes = (rule.match(/(MK|NG|NK)-[A-Z-]+/g) || []), kwc = rule ? [] : (kw.match(/(MK|NG|NK)-[A-Z-]+/g) || []).slice(0, 1);
         if (codes.length && !codes.some(wtqFocus_)) return;                                   // trocar, dao ngoại khoa, kim khâu ⇒ không báo
@@ -114,6 +121,11 @@ function nppmRel_(p) {
         const L = o.lots[lk] = o.lots[lk] || { spec: spec, grp: [], items: [], name: wtS_(r[Q.lotN]).slice(0, 160) };
         codes.forEach(function (c) { if (L.grp.indexOf(c) < 0) L.grp.push(c); });
         if (L.items.length < 4) L.items.push(wtS_(r[Q.item]).slice(0, 90));
+        // 22/12/2026 (người dùng: thư kết quả phải ghi rõ mặt hàng trúng, mã, số lượng): từng dòng hàng trúng
+        const rk = wtS_(r[Q.key]) || [b, lk, name, r[Q.code], r[Q.qty], r[Q.price]].join('|'); if (seen[rk]) return; seen[rk] = 1;
+        const q = wtpNum_(r[Q.qty]), pr = wtpNum_(r[Q.price]), wn = wtS_(r[Q.win]);
+        (o.rows = o.rows || []).push([lk === '*' ? '' : lk, wtS_(r[Q.lotN]).slice(0, 120), name.slice(0, 200), wtS_(r[Q.code]).slice(0, 80), wtS_(r[Q.brand]).slice(0, 60), wtS_(r[Q.maker]).slice(0, 80),
+          wtS_(r[Q.unit]).slice(0, 20), q, pr, wtpNum_(r[Q.amt]) || Math.round(q * pr), wn.slice(0, 160), spec, codes[0] || '', mani ? 1 : 0, wtrNpp_(wn)]);
       });
     });
   });

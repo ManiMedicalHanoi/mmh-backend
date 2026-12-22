@@ -127,7 +127,7 @@ def pkgs_of(rows):
         qty = num(r.get('wonQty')) if res == 'Win' and num(r.get('wonQty')) else num(r.get('qty'))
         bidv = num(r.get('total')) if res == 'Win' and num(r.get('total')) else qty * (num(r.get('wonPrice')) if res == 'Win' and num(r.get('wonPrice')) else num(r.get('price')))
         pcs = pieces(qty, r.get('unit') or '', pr)
-        p['rows'].append({'code': str(r.get('pcode') or '').strip(), 'res': res, 'qty': qty, 'unit': r.get('unit') or '', 'price': num(r.get('price')),
+        p['rows'].append({'code': str(r.get('pcode') or '').strip(), 'res': res, 'name': pr['name'] if pr else '', 'qty': qty, 'unit': r.get('unit') or '', 'price': num(r.get('price')),
                           'bid': bidv, 'mmh': pcs * pr['unit'] if pr else 0, 'kind': KIND.get(pr['kind']) if pr else kind_guess(r.get('pcode')), 'note': r.get('note') or '',
                           'pcs': pcs, 'g': pr['kind'] if pr else {'Dao nhãn khoa': 'dao', 'Chỉ khâu': 'chi'}.get(kind_guess(r.get('pcode')), '')})
     P = {k: v for k, v in P.items() if v['rows']}
@@ -362,8 +362,8 @@ def html_npp(npp, T, for_pdf=False):
             if r['res'] != 'Win' and x['rs'] and not why:
                 lotr = [v for v in x['rs'].values() if not v['me'][3]]
                 if len(lotr) == 1: why = lotr[0]['me'][2]
-            rows.append([H(r['code']), H(r['kind']), (vnd(r['qty']),), '<span class="ok">Trúng</span>' if r['res'] == 'Win' else ('<span class="no">Không trúng</span>' if r['res'] == 'Fail' else H(r['res'] or 'Chờ')), H(why[:120])])
-        b.append(tbl(['Mã', 'Nhóm SP', 'SL', 'Kết quả', 'Lý do'], rows))
+            rows.append([H(r['name'] or r['kind']) + f'<br><span class="m">Mã: <b>{H(r["code"])}</b></span>', (vnd(r['qty']) + (' ' + H(str(r['unit']).lower()) if r['unit'] else ''),), (vnd(r['bid']) if r['bid'] else '—',), '<span class="ok">Trúng</span>' if r['res'] == 'Win' else ('<span class="no">Không trúng</span>' if r['res'] == 'Fail' else H(r['res'] or 'Chờ')), H(why[:120])])
+        b.append(tbl(['Mặt hàng · mã', 'Số lượng', 'Giá trị (đ)', 'Kết quả', 'Lý do'], rows))
         if x['rs']:
             lr = [[H(lot), '<span class="ok">Trúng</span>' if v['me'][3] else '<span class="no">Không trúng</span>', '<br>'.join(H(e[0][:45]) for e in v['win']) or '—', H(v['me'][2]) if not v['me'][3] else ''] for lot, v in x['rs'].items()]
             b.append(tbl(['Phần', npp, 'Nhà thầu trúng', 'Lý do'], lr))
