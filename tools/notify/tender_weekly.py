@@ -337,11 +337,12 @@ def won_goods(d):
             no = NR.bare(r[0])
             if r[10] and fr <= str(r[5] or '')[:10] <= d['to'][:10] and re.match(r'^IB\d{8,12}$', no): P[no] = {'inv': r[8], 'prov': r[9], 'appr': str(r[5])[:10]}
     REL = NR.load_rel(list(P)) if P else {}
-    out = [dict(g, no=no, **P[no]) for no in P for g in (REL.get(no) or {}).get('rows', []) if g['mani']]
+    A = [dict(g, no=no, **P[no]) for no in P for g in (REL.get(no) or {}).get('rows', [])]; d['wonAll'] = A   # wonAll: cả hàng hãng khác của các gói đó (bảng hãng trúng theo loại hàng)
+    out = [g for g in A if g['mani']]
     return sorted(out, key=lambda g: (SPECS.index(g['spec']) if g['spec'] in SPECS else 9, g['inv'], -(g['amt'] or 0)))
 
 
-def won_section(G, n):
+def won_section(G, n, ALL=()):
     out = [K.h(n, f'Hàng MANI trúng thầu · {len(G)} mặt hàng'), K.p(K.mute('Kết quả phê duyệt trong 14 ngày gần nhất.'))]
     for spec in SPECS:
         L = [g for g in G if g['spec'] == spec]
@@ -352,6 +353,8 @@ def won_section(G, n):
               H(NR.short_bidder(g['win'])) + (f"<br>{K.mute('NPP / đại lý MMH: ' + g['npp'])}" if g['npp'] else '')] for g in L[:60]],
             widths=[180, 230, 75, 95, 120], first_bold=False, right={2, 3}))
         if len(L) > 60: out.append(K.p(K.mute(f'+{len(L) - 60} mặt hàng trong file Excel đính kèm.')))
+        X = [g for g in ALL if g['spec'] == spec]
+        if len(X) > len(L): out += [K.p(f'Hãng trúng theo loại hàng trong {len({g["no"] for g in X})} gói thầu trên:'), NR.brand_table(X, 40)]   # 22/12/2026
     return out
 
 
@@ -400,7 +403,7 @@ def build(d, PEND=None, SUM=None):
     WG = d.get('won') or []
     if WG:
         n += 1
-        rows += won_section(WG, n)
+        rows += won_section(WG, n, d.get('wonAll') or [])
     if PR:
         n += 1
         rows += part_section(PR, n)

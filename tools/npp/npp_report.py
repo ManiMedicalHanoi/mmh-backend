@@ -16,6 +16,7 @@ import notify_mail as NM
 import json, os, re, sys, base64, subprocess, unicodedata, datetime, html, time, urllib.request, csv, glob, shutil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'notify'))
 import revsum as RS   # 22/12/2026: bảng doanh số từ thầu đầu thư kết quả
+import brandstd as BS  # 22/12/2026: tên hãng chuẩn hoá (cùng bảng với kho thị trường)
 import mailkit as K   # 01/12/2026: khung email thầu chung theo mẫu WG Summary của người dùng
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -1358,7 +1359,7 @@ def goods_brand(g):
 def goods_name(g, brand=False):
     """22/12/2026: tên hàng · mã sản phẩm (Ký mã hiệu trong hồ sơ) · phần; hàng hãng khác ghi thêm hãng"""
     sub = ['Mã: ' + (f"<b>{H(g['code'])}</b>" if g.get('code') else 'hồ sơ không ghi')]
-    if brand and goods_brand(g): sub.append('Hãng: ' + H(goods_brand(g)[:50]))
+    if brand: sub.append('Hãng: ' + H(std_brand(g)))
     if g.get('lot'): sub.append('Phần ' + H(g['lot']))
     return f"{H(g['name'][:150])}<br>" + K.mute(' · '.join(sub), raw=True)
 def goods_table(rows, brand=False, cap=40, hl=None):
@@ -1366,6 +1367,36 @@ def goods_table(rows, brand=False, cap=40, hl=None):
           H(short_bidder(g['win'])) + (f"<br>{K.mute('NPP / đại lý MMH: ' + g['npp'])}" if g.get('npp') else '')] for g in rows[:cap]]
     t = K.table(['Mặt hàng trúng thầu', 'Số lượng', 'Đơn giá (đ)', 'Thành tiền (đ)', 'Nhà thầu trúng'], r, widths=[290, 80, 85, 105, 140], first_bold=False, right={1, 2, 3}, hl=hl)
     return t + (K.p(K.mute(f'+ {len(rows) - cap} mặt hàng khác (xem PDF đính kèm)')) if len(rows) > cap else '')
+# 22/12/2026 (sếp Hà: "bổ sung thêm hãng nào trúng; bên nha khoa đại lý trúng không có nghĩa là hàng MANI trúng") — hãng trúng THEO LOẠI HÀNG
+GNAME = {'NK-TRAM-TAY': 'Trâm nội nha (tay, máy)', 'NK-TRAM-MAY': 'Trâm nội nha (tay, máy)', 'NK-TRAM-BIT': 'Dụng cụ trám bít ống tủy', 'NK-MUI-KHOAN': 'Mũi khoan nha khoa', 'NK-CHI': 'Chỉ khâu nha khoa',
+         'NK-COMPOSITE': 'Composite', 'NK-KEO-DAN': 'Keo dán (bond)', 'NK-TAY-TRANG': 'Tẩy trắng răng', 'MK-DAO': 'Dao phẫu thuật nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa', 'MK-KEP': 'Kìm vi phẫu',
+         'MK-MOC-BE': 'Móc mở vùng bè', 'NG-MANIPLER': 'Kìm đính da, ghim da'}
+NOBRAND = 'Hồ sơ không ghi hãng'
+def std_brand(g): return 'MANI' if g.get('mani') else BS.std(g.get('brand'), g.get('maker'), g.get('name'), g.get('code')) or NOBRAND
+def by_brand(G):
+    """[(loại hàng, [(hãng, [dòng hàng])])] — loại có giá trị lớn trước; trong 1 loại: MANI trước, rồi hãng giá trị lớn, không ghi hãng cuối"""
+    amt = lambda L: sum(g['amt'] or 0 for g in L); T = {}
+    for g in G: T.setdefault(GNAME.get(g['grp'], 'Hàng MANI khác' if g['mani'] else 'Loại khác'), {}).setdefault(std_brand(g), []).append(g)
+    return [(t, sorted(o.items(), key=lambda x: (x[0] != 'MANI', x[0] == NOBRAND, -amt(x[1])))) for t, o in sorted(T.items(), key=lambda x: -sum(amt(v) for v in x[1].values()))]
+def brand_line(G):
+    """"Composite: Coltene, Ivoclar Vivadent; Tẩy trắng răng: Ultradent" (chỉ hãng khác MANI)"""
+    out = []
+    for t, L in by_brand(G):
+        n = [b for b, _ in L if b not in ('MANI', NOBRAND)]
+        if n: out.append(f"{H(t)}: <b>{H(', '.join(n[:4]))}</b>" + (f' và {len(n) - 4} hãng khác' if len(n) > 4 else ''))
+    return '; '.join(out)
+def brand_table(G, cap=30):
+    r = []; n = 0
+    for t, L in by_brand(G):
+        for i, (b, gs) in enumerate(L):
+            n += 1
+            if n > cap: continue
+            it = '<br>'.join(f"{H(g['name'][:80])} · {qty_txt(g['qty'], g['unit'])}" for g in gs[:4]) + ('<br>' + K.mute(f'+ {len(gs) - 4} mặt hàng khác') if len(gs) > 4 else '')
+            w = list(dict.fromkeys(g['win'] for g in gs if g['win'])); a = sum(g['amt'] or 0 for g in gs)
+            r.append([f'<b>{H(t)}</b>' if not i else '', f'<b>{H(b)}</b>' if b != NOBRAND else K.mute(b), it, vnd(a) if a else '—',
+                      '<br>'.join(H(short_bidder(x)) + (f"<br>{K.mute('NPP / đại lý MMH: ' + npp_of(x))}" if npp_of(x) else '') for x in w[:2]) + (f"<br>{K.mute(f'+ {len(w) - 2} nhà thầu')}" if len(w) > 2 else '')])
+    t = K.table(['Loại hàng', 'Hãng trúng', 'Mặt hàng · số lượng', 'Thành tiền (đ)', 'Nhà thầu trúng'], r, widths=[110, 115, 240, 100, 135], first_bold=False, right={3}, hl=lambda x: x[1] == '<b>MANI</b>')
+    return t + (K.p(K.mute(f'+ {n - cap} dòng khác (xem PDF đính kèm)')) if n > cap else '')
 def load_rel(nos):
     """gói ⇒ {lots:{lots_key: {spec, grp, items, name}}, coded}. Máy chủ chưa có lệnh / lỗi ⇒ {} (đoán theo tên phần)"""
     out = {}; nos = sorted(set(nos))
@@ -1436,13 +1467,11 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
                      f'{H(npp_of(me[0]))}<br>{vnd(me[1])} đ' + (f"<br>{K.mute('Mã chào: ' + c)}" if c else ''), H(me[2] or 'Hồ sơ không ghi lý do')])
     if nskip: log(f'  bỏ {nskip} phần không có hàng nhóm SP MMH')
     reg = pk['npp'] if npp_of(pk['npp']) or pk['npp'] in NPPRE else ''
-    REST = []
     if not MANI and not OWN and not lost:
         if not reg and not fws: return mark_none('không có hàng MANI trúng')          # gói chỉ vào danh sách vì nhà thầu ngoài trúng hàng MANI ⇒ dữ liệu đã đổi
         if not G:
             if pk['no'] in REL or nskip: return mark_none('kết quả không có phần hàng nhóm SP MMH')
             log('  chưa xác định được phần có hàng MMH ⇒ chờ lượt sau'); return False
-        REST = sorted(G, key=lambda g: -(g['amt'] or 0))
     R = {'pk': pk, 'I': {}, 'inv': pk['hospital'], 'name': pk['tender']}
     if dent: R['line'] = 'dent'
     kd = kqd or datetime.date.today(); dur = months(str(pk.get('dur') or ''), 12); start = add_month(kd, 1)
@@ -1455,6 +1484,10 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     else: head = '<b>không có hàng MANI trúng thầu</b>'
     if not MANI and reg and not named: head += f"; danh sách nhà thầu của kết quả không có tên {H(reg)} (có thể dự trong liên danh, hoặc không dự)"
     elif not MANI and fws and not named: head += '; các nhà phân phối và đại lý của MMH không tham dự'
+    BB = by_brand(G); oth = [(t, L) for t, L in BB if not any(b == 'MANI' for b, _ in L)]     # loại hàng không có MANI trúng
+    if MANI: head = head.replace(' mặt hàng</b>', ' mặt hàng</b> (' + H(', '.join(t.split(' (')[0].lower() if not t.startswith('Hàng') else t for t, L in BB if any(b == 'MANI' for b, _ in L))) + ')', 1)
+    if 0 < len(oth) <= 3 and brand_line([g for _, L in oth for _, gs in L for g in gs]): head += '. Hãng khác trúng: ' + brand_line([g for _, L in oth for _, gs in L for g in gs])
+    elif oth: head += f". {len(oth)} loại hàng {'còn lại ' if MANI else ''}do hãng khác trúng ({H(', '.join(t.split(' (')[0].lower() for t, _ in oth))}), tên hãng ở bảng Hãng trúng theo loại hàng"
     src = K.links([(f.get('kind') or f.get('name'), f.get('url')) for f in k.get('files', []) if re.search(r'kết quả|danh sách', (f.get('kind') or '') + (f.get('name') or ''), re.I)])
     lostn = sorted({npp_of(n) for n in [re.sub(r'<br>.*', '', r[2]) for r in lost]} - {''})
     def core_rows(who, cap=40, withFy=True):   # withFy=False: PDF không in bảng doanh số FY (artifact của kho công khai)
@@ -1474,14 +1507,14 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
         if mmh: kvp.append(('Doanh số MMH ước tính', f'{usd(mmh / dur)}/tháng · trong FY{fy_split(mmh, start, dur)[0]} {usd(cm)}'))
         if src: kvp.append(('Tài liệu', src))
         r.append(K.kv(kvp))
-        if MANI: sec('Hàng MANI trúng thầu'); r.append(goods_table(MANI, cap=cap))
-        if OWN: sec('Hàng hãng khác do nhà phân phối, đại lý MMH trúng'); r.append(goods_table(OWN, brand=True, cap=cap))
+        if G: sec('Hãng trúng theo loại hàng'); r.append(brand_table(G, 30 if cap < 100 else 400))
+        if MANI: sec('Chi tiết hàng MANI trúng thầu'); r.append(goods_table(MANI, cap=cap))
         if lost:
             sec(f"Phần {', '.join(lostn) or 'nhà phân phối MMH'} dự thầu, không trúng")
             r.append(K.table(['Mặt hàng trúng của phần', 'Nhà thầu trúng · giá trúng', 'NPP / đại lý MMH dự thầu', 'Lý do không trúng'], lost[:cap], widths=[260, 150, 130, 160], first_bold=False, right=set()))
             if len(lost) > cap: r.append(K.p(K.mute(f'+ {len(lost) - cap} phần khác (xem PDF đính kèm)')))
             r.append(K.p(K.mute('Muasamcong chỉ công bố mặt hàng của nhà thầu trúng, không công bố mặt hàng nhà thầu không trúng đã chào.')))
-        if REST: sec('Mặt hàng trúng thầu cùng nhóm sản phẩm MMH'); r.append(goods_table(REST, brand=True, cap=min(cap, 20)))
+        if cap >= 100 and len(G) > len(MANI): sec('Chi tiết hàng hãng khác trúng thầu'); r.append(goods_table(sorted([g for g in G if not g['mani']], key=lambda g: (GNAME.get(g['grp'], ''), -(g['amt'] or 0))), brand=True, cap=cap))   # chỉ PDF
         r.append(K.sign())
         return r
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
