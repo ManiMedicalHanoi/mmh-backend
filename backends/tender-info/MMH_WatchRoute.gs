@@ -18,14 +18,14 @@ const WTR = {
   VER: '1.0',
   HOUR: 6, MIN: 30,
   PEOPLE: [
-    { pic: 'Viet', line: 'dent', region: 'Miền Bắc', area: 'Miền Bắc và Thanh Hóa' },
-    { pic: 'Vinh', line: 'dent', region: 'Miền Trung', area: 'Miền Trung (trừ Thanh Hóa)' },
+    { pic: 'Viet', line: 'dent', region: 'Miền Bắc', area: 'Miền Bắc, Thanh Hóa, Nghệ An' },
+    { pic: 'Vinh', line: 'dent', region: 'Miền Trung', area: 'Miền Trung (trừ Thanh Hóa, Nghệ An)' },
     { pic: 'Phuong', line: 'dent', region: 'Miền Nam', area: 'Miền Nam' },
     { pic: 'Viet Ha', line: 'surg', terr: 'N', area: 'Miền Bắc đến hết Đà Nẵng cũ' },
     { pic: 'Khang', line: 'surg', terr: 'S', area: 'Từ Quảng Nam cũ đến miền Nam' }
   ],
-  // Nha khoa: tỉnh không theo miền (22/12/2026, người dùng: Thanh Hóa là địa bàn của Viet). GIỐNG tools/market/build.mjs ▸ DENT_X và Tender Map ▸ DENT_X
-  DENT_X: { thanhhoa: 'Viet' },
+  // Nha khoa: tỉnh không theo miền (22/12/2026, người dùng: Thanh Hóa, Nghệ An là địa bàn của Viet). GIỐNG tools/market/build.mjs ▸ DENT_X và Tender Map ▸ DENT_X
+  DENT_X: { thanhhoa: 'Viet', nghean: 'Viet' },
   LINE: { dent: 'Nha khoa', surg: 'Ngoại khoa & Nhãn khoa' },
   // Theo dõi thầu CRM Surgical (FU.TERR_N_PROV): tỉnh của Viet Ha; Đà Nẵng mới = Đà Nẵng cũ (Viet Ha) + Quảng Nam cũ (Khang)
   TERR_N_PROV: ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
