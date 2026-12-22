@@ -184,13 +184,13 @@ function wtmSources_(force) {
       if (!k && /Nhà thầu tham dự/i.test(t) && wtmMoFresh_(h, moCut)) {   // bảng của biên bản mở thầu ⇒ file riêng (KIND.mo)
         // mỗi số TBMT chỉ 1 file (bản tải sau cùng) — 2 file cùng gói sẽ thay nhau ghi đè ở mỗi lượt
         const b = wtmBare_(h.no), at = wtS_(h.done) || wtS_(h.last); if (!b) return;
-        if (!moBy[b] || at >= moBy[b].at) moBy[b] = { at: at, s: { k: 'mo', id: f.id, name: f.name, h: h, ver: f.id } };
+        if (!moBy[b] || at >= moBy[b].at) moBy[b] = { at: at, s: { k: 'mo', id: f.id, name: f.name, h: h, ver: f.id + (f.v ? '@' + f.v : '') } };
         return;
       }
       // 21/12/2026: mỗi số TBMT × loại chỉ 1 file (bản của lần tải sau cùng). Trước đây gói có 2 file cùng loại (tải lại / dòng mời thầu + dòng kết quả)
       // thay nhau ghi đè ở MỖI lượt gộp: đo thật 18 file hàng hóa + 17 file nhà thầu bị gộp lại mọi lượt, hết ~240 giây, các bước sau của wtmTick không chạy.
       if (k) { const b = wtmBare_(h.no) || ('id:' + f.id), kk = k + '|' + b, at = wtS_(h.done) || wtS_(h.last);
-        if (!oneBy[kk] || at >= oneBy[kk].at) oneBy[kk] = { at: at, s: { k: k, id: f.id, name: f.name, h: h, ver: f.id } }; }
+        if (!oneBy[kk] || at >= oneBy[kk].at) oneBy[kk] = { at: at, s: { k: k, id: f.id, name: f.name, h: h, ver: f.id + (f.v ? '@' + f.v : '') } }; }
     });
   });
   Object.keys(oneBy).forEach(function (kk) { out.push(oneBy[kk].s); });

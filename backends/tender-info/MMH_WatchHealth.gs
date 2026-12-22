@@ -27,6 +27,7 @@ function wthAction_(p) {
   }   // 20/12/2026: đo chỉ mục hàng chờ (MMH_WatchQueue.gs), chỉ đọc; lite=1 / full=1 đo thêm đọc nhẹ / đọc cả sheet
   if (op === 'ntfix') return wthNtFix_(p);
   if (op === 'filefix') return wthFileFix_(p);
+  if (op === 'untrash') return wtdUntrash_(p);   // 22/12/2026: khôi phục hồ sơ bị bỏ Thùng rác (link email hỏng)
   if (op === 'tbfix') return wthTbFix_(p);
   if (op === 'agfix') return wthAgFix_(p);
   if (op === 'hit') {   // chẩn đoán CHỈ ĐỌC: dòng GÓI TÌM THẤY của các số gói (nos = IB…,PL…)
@@ -113,7 +114,7 @@ function wthFileFix_(p) {
         while (it.hasNext()) {
           const fs = it.next().getFiles();
           while (fs.hasNext()) {
-            const f = fs.next(); if (f.isTrashed() || have[f.getId()] || have[f.getName()]) continue;
+            const f = fs.next(); if (f.isTrashed() || WTD_OLD_RE.test(f.getName()) || have[f.getId()] || have[f.getName()]) continue;
             have[f.getId()] = 1;
             const gs = f.getMimeType() === MimeType.GOOGLE_SHEETS, kind = (f.getName().replace(/\.[a-z0-9]+$/i, '').split(' - ').slice(1).join(' - ') || '').trim();
             add.push({ name: f.getName(), url: gs ? 'https://docs.google.com/spreadsheets/d/' + f.getId() + '/edit' : f.getUrl(), id: f.getId(), size: f.getSize(), kind: kind, sec: sec, gsheet: gs, fix: 1 });
