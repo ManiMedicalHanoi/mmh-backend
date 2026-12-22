@@ -616,20 +616,35 @@ function wtdRequeue_(p) {
 function wtdDocs_(me, p) {
   const all = wtTrue_(p.all), C = CacheService.getScriptCache(), ck = 'wt_docs';
   let rows = null;
-  try { const s = wtBigGet_(C, ck); if (s) rows = JSON.parse(s); } catch (e) {}
+  // 22/12/2026: bản đệm giữ 6 giờ, dấu `wt_docs_ok` (5 phút, xoá khi có file mới) = còn mới. p.stale=1 (chi tiết bệnh viện, wtdDocsOf_) nhận cả bản cũ
+  if (!wtTrue_(p.fresh) && (wtTrue_(p.stale) || C.get('wt_docs_ok'))) { try { const s = wtBigGet_(C, ck); if (s) rows = JSON.parse(s); } catch (e) {} }
   if (!rows) {
-    rows = wtHits_(wtBook_()).filter(function (h) { return (h.files || []).length; }).map(function (h) {
-      const I = h.info || {};
-      return { k: h.key, t: h.type, no: h.no, inv: h.investor, nm: h.name, prov: wtS_(I.prov), done: wtS_(h.done) || wtS_(h.last), date: wtS_(h.date), url: wtS_(I.url),
-        w: h.watchers, ag: (I.agentFiles || []).filter(function (a) { return a && typeof a === 'object' && !a.done; }).length,
-        f: (h.files || []).map(function (f) { return { n: f.name, u: f.url, i: f.id || '', s: f.sec || '', d: f.kind || '', g: f.gsheet ? 1 : 0, z: f.size || 0 }; }) };
-    });
-    try { wtBigPut_(C, ck, JSON.stringify(rows), 300); } catch (e) {}
+    rows = wtHits_(wtBook_()).filter(function (h) { return (h.files || []).length; }).map(wtdDocOut_);
+    try { wtBigPut_(C, ck, JSON.stringify(rows), 21600); C.put('wt_docs_ok', '1', 300); } catch (e) {}
   }
   const mine = function (r) { return (r.w || []).some(function (m) { return m === me.mail || wtLocal_(m) === me.local; }); };
   const out = rows.filter(function (r) { return all || mine(r); }).map(function (r) { const o = Object.assign({}, r); delete o.w; return o; });
   out.sort(function (a, b) { return String(b.done).localeCompare(String(a.done)); });
   return { ok: true, all: all, n: out.length, rows: out };
+}
+function wtdDocOut_(h) {
+  const I = h.info || {};
+  return { k: h.key, t: h.type, no: h.no, inv: h.investor, nm: h.name, prov: wtS_(I.prov), done: wtS_(h.done) || wtS_(h.last), date: wtS_(h.date), url: wtS_(I.url),
+    w: h.watchers, ag: (I.agentFiles || []).filter(function (a) { return a && typeof a === 'object' && !a.done; }).length,
+    f: (h.files || []).map(function (f) { return { n: f.name, u: f.url, i: f.id || '', s: f.sec || '', d: f.kind || '', g: f.gsheet ? 1 : 0, z: f.size || 0 }; }) };
+}
+/** hồ sơ đã tải của vài chủ đầu tư (keys = khoá wtNorm_) — 22/12/2026 (người dùng: mở bệnh viện trên Tender Map cứ "đang đọc gói thầu…"): KHÔNG đọc cả sheet
+    GÓI TÌM THẤY (~17.000 dòng, cột Thông tin nặng) mà chỉ đọc cột Khoá CĐT rồi đúng các dòng của chủ đầu tư ⇒ luôn mới, không phụ thuộc bản đệm wt_docs */
+function wtdDocsOf_(keys) {
+  const sh = wtSheet_(wtBook_(), WT.SH_H, WT.HH), n = sh.getLastRow() - 1, rows = [], out = [];
+  if (n < 1) return out;
+  sh.getRange(2, 5, n, 1).getValues().forEach(function (r, i) { if (keys[wtS_(r[0])]) rows.push(i + 2); });
+  let s0 = 0, e0 = 0;
+  const flush = function () { if (!s0) return; sh.getRange(s0, 1, e0 - s0 + 1, WT.HH.length).getValues().forEach(function (r, i) {
+    if (!keys[wtS_(r[4])]) return; const h = wtHitOf_(r, s0 + i); if (h.key && (h.files || []).length) out.push(wtdDocOut_(h)); }); };
+  rows.forEach(function (r) { if (s0 && r - e0 <= 60) e0 = r; else { flush(); s0 = r; e0 = r; } });
+  flush();
+  return out.sort(function (a, b) { return String(b.done).localeCompare(String(a.done)); });
 }
 /** file Drive đã tải của 1 số TBMT / KHLCNT (mọi dòng cùng số) — chỉ đọc đúng dòng của gói (TextFinder), không đọc cả sheet */
 function wtdPkFiles_(p) {
@@ -643,4 +658,4 @@ function wtdPkFiles_(p) {
   });
   return { ok: true, no: no, files: f, url: url, agent: ag, wait: wait };
 }
-function wtdDocsBust_() { try { CacheService.getScriptCache().remove('wt_docs'); } catch (e) {} }
+function wtdDocsBust_() { try { CacheService.getScriptCache().remove('wt_docs_ok'); } catch (e) {} }

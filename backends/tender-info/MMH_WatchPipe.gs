@@ -7,16 +7,16 @@
                          + tình trạng HSMT (chưa tải · cần máy Agent · đã tải chưa đọc · đã đọc)
      ③ Mở thầu        ⇒ NPP của MMH dự (Thông tin thầu MANI ②) + số nhà thầu, hạng giá NPP từng phần (wPipe ▸ file tổng Danh sách nhà thầu)
      ④ Kết quả        ⇒ nhà thầu trúng, giá trúng, NPP trúng / trượt + lý do, mặt hàng MANI trúng, doanh số MMH
-   Không mở file Sheet khi trúng đệm: chỉ mục HSMT (wtpi_doc, 15 phút, xoá khi botText ghi đánh giá) · đệm wFac theo chủ đầu tư (3 phút).
+   Không mở file Sheet khi trúng đệm: chỉ mục HSMT (wtpi_doc, giữ 6 giờ, dựng lại 30 phút / lần ở wtTickB — 22/12/2026) · đệm wFac theo chủ đầu tư (3 phút).
    API: wFac trả thêm `pipe` (MMH_WatchFac.gs) · wPipe {nos: IB…,IB…} ⇒ nhà thầu / hạng giá từng phần (đệm 30 phút / gói).
    ════════════════════════════════════════════════════════════════════ */
-const WTPI = { VER: '1.3', CK_DOC: 'wtpi_doc1', DOC_TTL: 900, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid3:', BID_TTL: 1800,
+const WTPI = { VER: '1.3', CK_DOC: 'wtpi_doc1', DOC_TTL: 21600, LINES: 12, MONTHS: 18, CK_BID: 'wtpi_bid3:', BID_TTL: 1800,
   HSMT_RE: /hsmt|hồ sơ mời thầu|chương\s*v\b|yêu cầu kỹ thuật|yêu cầu về kỹ thuật|phạm vi cung cấp|danh mục hàng hóa/i };
 
-/** chỉ mục gói ⇒ tài liệu đã đọc chữ + dòng hàng MANI Claude xác nhận (kèm đánh giá cấu hình) — đệm 15 phút */
-function wtpiDocIx_() {
+/** chỉ mục gói ⇒ tài liệu đã đọc chữ + dòng hàng MANI Claude xác nhận (kèm đánh giá cấu hình) — đệm 6 giờ, wtTickB dựng lại 30 phút / lần (fresh = đọc lại ngay) */
+function wtpiDocIx_(fresh) {
   const c = CacheService.getScriptCache();
-  try { const s = wtBigGet_(c, WTPI.CK_DOC); if (s) return JSON.parse(s); } catch (e) {}
+  if (!fresh) try { const s = wtBigGet_(c, WTPI.CK_DOC); if (s) return JSON.parse(s); } catch (e) {}
   const H = wteHitsBy_(), ix = {};
   Object.keys(H).forEach(function (b) {
     const docs = H[b], o = { d: [], L: [] };
@@ -34,7 +34,8 @@ function wtpiDocIx_() {
   try { wtBigPut_(c, WTPI.CK_DOC, JSON.stringify(ix), WTPI.DOC_TTL); } catch (e) {}
   return ix;
 }
-function wtpiBust_() { try { CacheService.getScriptCache().remove(WTPI.CK_DOC); } catch (e) {} }
+/* 22/12/2026: có đánh giá mới ⇒ KHÔNG xoá đệm (dựng lại mất nhiều giây ngay lúc người dùng mở bệnh viện); wtTickB dựng lại ≤ 30 phút */
+function wtpiBust_() {}
 
 /** ngày yyyy-mm-dd từ chuỗi bất kỳ */
 function wtpiDay_(s) {
