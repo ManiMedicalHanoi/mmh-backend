@@ -15,7 +15,8 @@ const dent = [...pad(2), CUST, c('D1', 'BỆNH VIỆN ĐA KHOA SÔNG XANH', 'Hos
   c('D5', 'Cửa hàng Bến Đò', 'Dealer', 'Hanoi', 'Viet'), c('D6', 'Công ty NPP Trăng Non', 'Distributor', 'Hanoi', 'Viet'), c('D7', 'TBD', 'Clinic', 'Hanoi', 'Viet'), c('D8', 'Bệnh viện Sông Xanh cơ sở 2', 'Hospital', 'Hanoi', 'Viet'),
   ...Array.from({ length: 40 }, (_, i) => c('C' + i, 'Nha khoa số ' + (100 + i), 'Clinic', 'Hanoi', 'Viet')), ...Array.from({ length: 70 }, (_, i) => c('P' + i, 'Phòng khám ' + (300 + i), 'Clinic', 'Ho Chi Minh', 'Phuong')), c('V1', 'Bệnh viện Biển Bạc', 'Hospital', 'Da Nang', 'Vinh')];
 const surg = [...pad(2), CUST, c('S1', 'BỆNH VIỆN MẮT ĐỒI THÔNG', 'Hospital', 'Ha Noi', 'Viet Ha', 'Private/Public: Public'), c('S2', 'BỆNH VIỆN MẮT HOA SEN', '', 'Ha Noi', 'Viet Ha', 'Private/Public: Private'), c('S3', 'BỆNH VIỆN MẮT CÁT TRẮNG', 'Hospital', 'Ho Chi Minh', 'Khang')];
-const X = makeCtx({ now: '2026-12-22T10:00:00+07:00', books: {
+const SET = [['QUIZ', ''], ['CÀI ĐẶT', ''], ['Trạng thái (Mở / Đóng)', 'Mở'], ['Số giây câu 1', 10], ['Số giây câu 2', 10], ['Số giây câu 3', 10], ['Link quiz', 'https://x/kam/?k=khoaquizgia01'], ['Link màn chiếu', 'https://x/kam/?k=khoaquizgia01&v=tv']];
+const X = makeCtx({ now: '2026-12-22T10:00:00+07:00', books: { '1aDNxU4zgH5Jl96eTqtsbc53A61Feu3tkb5ecm20yD4A': { 'HƯỚNG DẪN & CÀI ĐẶT': SET },
   '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0': { '1. CUSTOMER CODE': dent, '3. SALE ORDER': [...pad(2), ORD, o('D2', 'Nha khoa Mây Trắng', '2026-10-05', 26000000), o('D1', 'x', '2026-10-05', 26000000, '1. Đơn từ trúng thầu'), o('D5', 'x', '2025-10-05', 9e9), o('D5', 'x', '2026-10-05', 9e9, '', 'Từ chối'), o('D6', 'x', '2026-10-05', 9e9)],
     '6. WEEKLY REPORT': [...pad(2), WEEK, w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-10-01'), w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-11-01'), w('Viet', 'BỆNH VIỆN ĐA KHOA SÔNG XANH/Hospital/Hanoi/North', '2026-11-02'),
       w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-08-31'), w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-12-30'), w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-11-03', { ph: '' }), w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-11-03', { st: 'Not Started' }), w('Viet', 'Nha khoa Mây Trắng/Clinic/Hanoi/North', '2026-11-03', { act: 'Message' }), w('Viet', 'TBD/Clinic/Hanoi/North', '2026-11-03')] },
@@ -26,7 +27,7 @@ const X = makeCtx({ now: '2026-12-22T10:00:00+07:00', books: {
     'Mặt hàng': [['Chuyên khoa', 'Hàng MANI?', 'Giá trị / năm (USD)', 'Doanh số MMH / năm (USD)'], ['Nha khoa', 'MANI', 1000, 500], ['Nha khoa', '', 1000, 900], ['Nhãn khoa', 'MANI', 1000, 900]] } } });
 
 const L = X.run('kaBuild_()'); assert.equal(L.acc, 47 + 70 + 1 + 3); assert.equal(L.fy, 'FY68');
-const k = X.props.KA_KEY, ss = X.book('new1'), A = () => { const v = ss.getSheetByName('ĐỊA BÀN').getDataRange().getValues(), h = v[0]; return Object.fromEntries(v.slice(1).map(r => [r[2], Object.fromEntries(h.map((x, i) => [x, r[i]]))])); };
+const k = X.props.KA_KEY, ss = X.book('1aDNxU4zgH5Jl96eTqtsbc53A61Feu3tkb5ecm20yD4A'), A = () => { const v = ss.getSheetByName('ĐỊA BÀN').getDataRange().getValues(), h = v[0]; return Object.fromEntries(v.slice(1).map(r => [r[2], Object.fromEntries(h.map((x, i) => [x, r[i]]))])); };
 let a = A();
 assert.equal(a.D7, undefined, 'TBD không tính'); assert.equal(a.D1['Nhóm khách hàng'], 'Bệnh viện công lập'); assert.equal(a.D3['Nhóm khách hàng'], 'Bệnh viện tư nhân'); assert.equal(a.D4['Nhóm khách hàng'], 'Trường Đại học'); assert.equal(a.D5['Nhóm khách hàng'], 'Đại lý'); assert.equal(a.S2['Nhóm khách hàng'], 'Bệnh viện tư nhân');
 assert.equal(a.D2['Lượt đi địa bàn FY'], 2, 'chỉ Visiting · Completed · có ảnh · trong FY · đến hôm nay');
@@ -38,6 +39,7 @@ assert.ok(ss.getSheetByName('BỆNH VIỆN CHƯA CÓ TRÊN CRM').getDataRange().
 { const sh = ss.getSheetByName('ĐỊA BÀN'), v = sh.getDataRange().getValues(), h = v[0], i = v.findIndex(r => r[2] === 'D8'), j = v.findIndex(r => r[2] === 'D3'); sh.getRange(i + 1, h.indexOf('Gộp vào mã KH (sửa tay)') + 1).setValue('D1'); sh.getRange(j + 1, h.indexOf('Nhóm khách hàng (sửa tay)') + 1).setValue('Bệnh viện công lập'); }
 X.run('kaBuild_()'); a = A(); assert.equal(a.D8['Gộp vào mã KH'], 'D1'); assert.equal(a.D3['Nhóm khách hàng'], 'Bệnh viện công lập'); assert.equal(a.D3['Nhóm khách hàng (sửa tay)'], 'Bệnh viện công lập');
 /* quiz */
+assert.equal(k, 'khoaquizgia01', 'giữ khoá của mã QR đã gửi');
 assert.equal(X.call('kaMeta', { k: 'sai' }).code, 'KEY'); assert.equal(X.call('kaStart', { pic: 'Viet' }).code, 'KEY');
 const m = X.call('kaMeta', { k }); assert.deepEqual(m.sec, [10, 10, 10]);
 const s = X.call('kaStart', { k, pic: 'Viet' }); assert.equal(s.tiles.length, 12); assert.ok(!s.acc.some(x => x[0] === 'D6' || x[0] === 'D8')); assert.ok(s.tiles.includes('D1') && s.tiles.includes('D2')); assert.ok(!JSON.stringify(s).includes('300'), 'không gửi doanh số trước khi trả lời');

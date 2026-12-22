@@ -21,7 +21,7 @@
      kaDiag {key, op: status | build | test}      ⇒ key = 8 ký tự cuối Script ID; CHỈ trả số đếm (log GitHub công khai), không tên khách, không khoá QR
    ════════════════════════════════════════════════════════════════════ */
 var KA = {
-  VER: '1.0', BOOK: 'MMH · Khách hàng trọng điểm (quiz đào tạo)', PAGE: 'https://manimedicalhanoi.github.io/MMH-Survey/training-quiz/kam/',
+  VER: '1.0', BOOK: 'MMH · Khách hàng trọng điểm (quiz đào tạo)', BOOK_ID: '1aDNxU4zgH5Jl96eTqtsbc53A61Feu3tkb5ecm20yD4A', PAGE: 'https://manimedicalhanoi.github.io/MMH-Survey/training-quiz/kam/',
   SRC: { dent: '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0', surg: '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM', mk: '14zTCHbzld_d1nCshYJnMERFbx1myk20Rx148oOV6Txo' },
   TEAMS: { dent: { n: 'Dental Sales', sub: 'Nha khoa', spec: 'nha khoa', pics: ['Viet', 'Vinh', 'Phuong'] },
            surg: { n: 'Surgical Sales', sub: 'Nhãn khoa', spec: 'nhãn khoa', pics: ['Viet Ha', 'Khang'] } },
@@ -280,12 +280,13 @@ var KA_HEAD = {
   res: ['Thời gian', 'Nhóm', 'Sales', 'Câu 1 · chọn', 'Câu 1 · thực tế', 'Câu 1', 'Câu 2 · chọn', 'Câu 2 · nhóm được ghé nhiều nhất', 'Câu 2 · nhóm doanh số lớn nhất', 'Câu 2', 'Câu 3 · chọn', 'Câu 3 · ba khách hàng doanh số lớn nhất', 'Câu 3 · số đúng', 'Lượt đi tới 3 khách lớn nhất', 'Tổng lượt đi FY', 'Giây trả lời (câu 1 · 2 · 3)', 'Mã lượt']
 };
 function kaBook_() {
-  var P = PropertiesService.getScriptProperties(), id = P.getProperty('KA_BOOK'), ss = null;
-  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
-  if (!ss) { ss = SpreadsheetApp.create(KA.BOOK); ss.setSpreadsheetTimeZone('Asia/Ho_Chi_Minh'); P.setProperty('KA_BOOK', ss.getId()); }
+  var P = PropertiesService.getScriptProperties(), id = P.getProperty('KA_BOOK') || KA.BOOK_ID, ss = null;
+  if (id) return SpreadsheetApp.openById(id);                                       // không mở được ⇒ báo lỗi, KHÔNG tạo file mới (tránh mất phần sửa tay + khoá QR)
+  ss = SpreadsheetApp.create(KA.BOOK); P.setProperty('KA_BOOK', ss.getId());
   return ss;
 }
-function kaKey_() { var P = PropertiesService.getScriptProperties(), k = P.getProperty('KA_KEY'); if (!k) { k = Utilities.getUuid().replace(/-/g, '').slice(0, 14); P.setProperty('KA_KEY', k); } return k; }
+/** khoá trong mã QR: Script Property ⇒ link đang ghi ở tab cài đặt (QR đã gửi người dùng) ⇒ tạo mới */
+function kaKey_() { var P = PropertiesService.getScriptProperties(), k = P.getProperty('KA_KEY'); if (!k) { var sh = kaBook_().getSheetByName(KA.TAB.set); if (sh && sh.getLastRow() > 5) sh.getRange(1, 2, sh.getLastRow(), 1).getValues().forEach(function (r) { var m = /[?&]k=([\w-]{8,40})/.exec(kaS_(r[0])); if (m && !k) k = m[1]; }); if (!k) k = Utilities.getUuid().replace(/-/g, '').slice(0, 14); P.setProperty('KA_KEY', k); } return k; }
 function kaTab_(ss, name) { var sh = ss.getSheetByName(name); if (!sh) { var s0 = ss.getSheets()[0]; if (ss.getSheets().length === 1 && s0.getLastRow() === 0) { sh = s0; sh.setName(name); } else sh = ss.insertSheet(name, ss.getSheets().length); } return sh; }
 function kaRead_(sh, mark) { if (!sh || sh.getLastRow() < 2) return []; return kaRows_(sh.getDataRange().getValues(), mark); }
 function kaWrite_(ss, name, head, rows, opt) {
@@ -336,8 +337,9 @@ function kaSettings_(ss, fresh) {
   var c = CacheService.getScriptCache(), h = fresh ? null : c.get('ka_set'); if (h) return JSON.parse(h);
   var o = { open: true, sec: KA.SEC.slice(), at: '', fy: '' };
   try { var sh = (ss || kaBook_()).getSheetByName(KA.TAB.set); if (sh && sh.getLastRow() > 5) sh.getRange(1, 1, Math.min(14, sh.getLastRow()), 2).getValues().forEach(function (r) { var k = kaS_(r[0]);
+    if (/^Dựng lại lúc/.test(k)) o.at = kaS_(r[1]).split(' (')[0];
     if (/^Trạng thái/.test(k)) o.open = !/đóng/i.test(kaS_(r[1])); var m = /^Số giây câu (\d)/.exec(k); if (m && +r[1] >= 5 && +r[1] <= 120) o.sec[+m[1] - 1] = +r[1]; }); } catch (e) {}
-  var L = kaJ_('KA_LAST'); o.at = L.at || ''; o.fy = L.fy || kaFy_(kaToday_()).n;
+  var L = kaJ_('KA_LAST'); if (L.at) o.at = L.at; o.fy = L.fy || kaFy_(kaToday_()).n;
   if (!fresh) c.put('ka_set', JSON.stringify(o), 60);
   return o;
 }
@@ -348,7 +350,7 @@ function kaBuild_() {
   var t0 = Date.now(), P = PropertiesService.getScriptProperties(), step = 'mở file', T = {};
   var lap = function (n) { T[n] = Math.round((Date.now() - t0) / 1000); step = n; };
   try {
-    var ss = kaBook_(), over = {}, src = { today: kaToday_() };
+    var ss = kaBook_(), over = {}, src = { today: kaToday_() }; ss.setSpreadsheetTimeZone('Asia/Ho_Chi_Minh');
     kaRead_(ss.getSheetByName(KA.TAB.acc), 'Mã KH').forEach(function (r) { var o = { g: kaS_(r['Nhóm khách hàng (sửa tay)']), f: kaS_(r['Mã bệnh viện thầu (sửa tay)']), d: kaS_(r['Gộp vào mã KH (sửa tay)']) }; if (o.g || o.f || o.d) over[kaS_(r['Mã KH'])] = o; });
     src.over = over; lap('đọc CRM Dental');
     ['dent', 'surg'].forEach(function (sp) { var b = SpreadsheetApp.openById(P.getProperty('KA_SRC_' + sp) || KA.SRC[sp]);
@@ -383,7 +385,7 @@ function kaSoon_(sec) {
 }
 /** hwWarm 5 phút: 05:00–07:00 giờ VN, 1 lần / ngày (trước giờ làm, sau lượt dựng kho thầu ban đêm) */
 function kaTick_() {
-  var P = PropertiesService.getScriptProperties(); if (!P.getProperty('KA_BOOK')) return 'chưa dựng';
+  var P = PropertiesService.getScriptProperties();
   var h = +Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'H'), d = kaToday_(); if (h < 5 || h >= 7) return 'ngoài giờ';
   if (kaJ_('KA_LAST').day === d || P.getProperty('KA_TICK') === d) return 'xong hôm nay';
   P.setProperty('KA_TICK', d); return kaSoon_(5);
@@ -395,8 +397,8 @@ function kaPut_(k, s, ttl) { var c = CacheService.getScriptCache(), n = Math.cei
 function kaGet_(k) { var c = CacheService.getScriptCache(), h = c.get(k); if (!h) return null; h = JSON.parse(h); var ks = []; for (var i = 0; i < h.n; i++) ks.push(k + '_' + i); var m = c.getAll(ks), s = ks.map(function (x) { return m[x] || ''; }).join(''); return s.length === h.L ? s : null; }
 function kaLoad_(pic) {
   var k = 'ka_p_' + kaN_(pic), h = null; try { h = kaGet_(k); } catch (e) {} if (h) return JSON.parse(h);
-  var ss = kaBook_(), A = kaRead_(ss.getSheetByName(KA.TAB.acc), 'Mã KH'), M = kaRead_(ss.getSheetByName(KA.TAB.sum), 'Nhóm khách hàng'), L = kaJ_('KA_LAST'), out = null;
-  Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (p) { var o = kaPic_(A, M, p, { fy: L.fy || kaFy_(kaToday_()).n, at: L.at || '' }); if (!o) return; if (p === pic) out = o; try { kaPut_('ka_p_' + kaN_(p), JSON.stringify(o), 1200); } catch (e) {} }); });
+  var ss = kaBook_(), A = kaRead_(ss.getSheetByName(KA.TAB.acc), 'Mã KH'), M = kaRead_(ss.getSheetByName(KA.TAB.sum), 'Nhóm khách hàng'), L = kaSettings_(ss), out = null;
+  Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (p) { var o = kaPic_(A, M, p, { fy: L.fy, at: L.at }); if (!o) return; if (p === pic) out = o; try { kaPut_('ka_p_' + kaN_(p), JSON.stringify(o), 1200); } catch (e) {} }); });
   return out;
 }
 function kaGate_(p) {
@@ -443,7 +445,7 @@ function kaDiag_(p) {
   if (p.op === 'test') { var out = []; Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (pic) { var t0 = Date.now(), D = kaLoad_(pic); if (!D) { out.push([pic, 'không có dữ liệu']); return; }
     var s = kaStart_({ k: kaKey_(), pic: pic }), r = kaDone_({ k: kaKey_(), pic: pic, a1: '30-40', a2: 'cl', a3: s.tiles.slice(0, 3), ms: [1000, 2000, 3000], thu: '1' });
     out.push({ ok: s.ok && r.ok, tiles: s.tiles.length, acc: s.acc.length, total: r.r.q1.total, visits: r.r.q2.visits, top: r.r.q3.top.length, ranked: r.r.q3.ranked, ms: Date.now() - t0 }); }); }); return { ok: true, test: out, board: kaBoard_({ k: kaKey_() }).ok }; }
-  return { ok: true, v: KA.VER, has: !!P.getProperty('KA_BOOK'), last: kaJ_('KA_LAST'), err: kaJ_('KA_ERR'), set: kaSettings_(null, true) };
+  return { ok: true, v: KA.VER, last: kaJ_('KA_LAST'), err: kaJ_('KA_ERR'), set: kaSettings_(null, true) };
 }
 function kaRoute_(action, p) {
   try {
