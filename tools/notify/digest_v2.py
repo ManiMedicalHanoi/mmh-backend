@@ -136,13 +136,13 @@ def sec_kq(L):
         for l in lines[:nshow]:
             pr = K.b(usd_u(l['price'])) if l.get('price') else ''
             am = (' = ' + usd(l['amt'] / RATE) + ' USD') if l.get('amt') else ''
-            items.append('%s<br>%s<br>%s' % (esc(l['t'][:90]), K.mute(' · '.join(t for t in [('Mã: ' + l['ma']) if l.get('ma') else '', l.get('brand', '')[:40]] if t)),
+            items.append('%s<br>%s<br>%s' % (esc(l['t'][:90]), K.mute(' · '.join(t for t in [('Mã: ' + l['ma']) if l.get('ma') else '', ('Hãng: ' + l['brand'][:40]) if l.get('brand') else 'Hồ sơ không ghi hãng'] if t)),
                                          K.mute(' '.join(t for t in [qty(l.get('qty'), l.get('unit')), ('× ' if pr else '')] if t)) + pr + K.mute(am)))
         items = '<br>'.join(items).replace('<br>' + K.mute('') + '<br>', '<br>') + more(len(lines), nshow)
         if not lines: items = K.mute('Mặt hàng đọc từ HSMT (chưa có danh sách hàng hóa)')
-        mine = [l for l in lines if l.get('mani') or l.get('npp')]
+        mine = [l for l in lines if l.get('mani')] or [l for l in lines if l.get('npp')]   # đại lý trúng không có nghĩa là hàng MANI trúng ⇒ hàng MANI: chỉ nhà thầu trúng chính hàng đó
         if mine:
-            who = K.color('MANI trúng' if any(l.get('mani') for l in mine) else 'NPP của MMH trúng', 'ok') + '<br>' + esc(', '.join(sorted({l.get('npp') or l.get('win') for l in mine if (l.get('npp') or l.get('win'))}))[:80])
+            who = K.color('MANI trúng' if any(l.get('mani') for l in mine) else 'NPP của MMH trúng, hàng hãng khác', 'ok') + '<br>' + esc(', '.join(sorted({l.get('npp') or l.get('win') for l in mine if (l.get('npp') or l.get('win'))}))[:80])
         else:
             ws = sorted({l.get('win') for l in lines if l.get('win')}) or ([x['winner']] if x.get('winner') else [])
             who = esc(', '.join(ws)[:100]) or '—'

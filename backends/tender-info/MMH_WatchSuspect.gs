@@ -127,7 +127,7 @@ const WTQ_RULES = [
   ["NK-MUI-KHOAN", "ngu_canh", "răng|\\bnha\\b|răng hàm|hàm (trên|dưới|mặt)|ống tủy|tủy răng|mở tủy|buồng tủy|tiểu phẫu|tay khoan (chậm|nhanh)|\\bmen\\b|\\bngà\\b|mài kẽ|ipr|zekrya|lindemann|kim cương|carbide|tungsten|\\bbur\\b|\\bfg\\b|\\bra\\b|\\bhp\\b|tròn|\\btrụ\\b|ngọn lửa|chóp|endo.?z|mở tủy|nạo ngà|cổng|gate|răng khôn|ổ răng|\\bmani\\b|ss ?white|dentsply|maillefer|komet|jota|meisinger|kerr|horico|frank dental|edenta|\\bnti\\b|diatech|coltene|vdw|micro-?mega|sirona|răng hàm mặt"],
   ["NK-COMPOSITE", "ten", "compo[sz]i[td]|nhựa trám|trám thẩm mỹ|flowable|bulk ?fill|vật liệu trám (răng )?(quang|thẩm mỹ|lỏng|đặc)|trám (răng )?quang trùng hợp"],
   ["NK-COMPOSITE", "loai_tru", "lưới|mesh|nẹp|băng|xương|stent|ống thông|catheter|mắc cài|^máy|đèn|thoát vị|sợi|^cây|dụng cụ|khớp|đánh bóng|^đĩa|^đài|hàm khung|răng giả|^hàm"],
-  ["NK-KEO-DAN", "ten", "keo dán|chất dán|\\bbond|adhesive|dán ngà|dán men|xử lý bề mặt"],
+  ["NK-KEO-DAN", "ten", "keo dán|keo trám răng|chất dán|\\bbond|adhesive|dán ngà|dán men|xử lý bề mặt"],
   ["NK-KEO-DAN", "ngu_canh", "\\bnha\\b|răng|\\bngà\\b|\\bmen\\b|compo|trám|bond|adhesive|thế hệ|tự xói mòn|self.?etch|quang trùng hợp"],
   ["NK-KEO-DAN", "loai_tru", "\\blam\\b|lamen|kính|\\bda\\b|\\bmô\\b|vết thương|mắc cài|chỉnh nha|dermabond|histoacryl|mạch|xương|phẫu thuật|ống|catheter|điện cực|^băng"],
   ["NK-TAY-TRANG", "ten", "tẩy trắng|làm trắng|whitening|bleach|bảo vệ (nướu|lợi)|che (nướu|lợi)|tái khoáng|ê buốt|giảm nhạy cảm"],
