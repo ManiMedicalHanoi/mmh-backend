@@ -795,10 +795,14 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
         const w = { cat, b, v: base * sh, prov: (fr && fr.prov) || prov, pic: fr ? fr.pic : picOf(prov, I.inv, g), name: (fr && fr.name) || I.inv || b, g, close };
         putPen(k, w); } }
     /* gói đang mời thầu ở Thông tin thầu MANI ④ (HSMT đã đọc, Claude xác nhận) + bệnh viện đã ra HSMT mà chưa đọc được danh mục (TBMT mới theo tên gói, ≤ 4 tháng, chưa có kết quả) ⇒ pd */
+    let nPd = 0; const PD_FY1 = mi((FY_NOW + 1958) + '-09-01') + 11, PD_NOT = t => /\b(implant|phuc hinh|chinh nha|cay ghep)\b/.test(t) || (/\b(khop|noi soi|thuy tinh the|chan thuong chinh hinh|can thiep|tim mach|xet nghiem)\b/.test(t) && !/\b(mat|nhan khoa|rang|nha khoa|noi nha|khau|dao|phaco|composite)\b/.test(t));
     for (const r of FROWS) { const k = r.id + '|' + r.g, need = r.needUsd || 0, mk = (cat, b, close) => ({ cat, b, v: need * fyShare(mi(close || TODAY) + 2, 12), prov: r.prov, pic: r.pic, name: r.name, g: r.g, close });
       for (const o of OPENBY[k] || []) { if (hasKq(o.b)) continue; const c = cl8((PKI[o.b] || {}).close) || cl8(o.close), bd = BIDN[o.b], npp = bd && [...bd].some(n => nppOf(n)); if (c && c < lim) continue; putPen(k, mk(npp ? 'npp' : c && c < TODAY ? (bd ? 'px' : 'pu') : 'po', o.b, c)); }
-      for (const m of String(r.sig || '').matchAll(/TBMT ((?:IB|DC)\d+)\S* · (\d\d)\/(\d\d)\/(\d{4})/g)) { const b = bare(m[1]), d = m[4] + '-' + m[3] + '-' + m[2]; if (d < lim || hasKq(b)) continue; const bd = BIDN[b]; putPen(k, mk(bd && ![...bd].some(n => nppOf(n)) ? 'px' : 'pd', b, cl8((PKI[b] || {}).close))); } }
-    log('Pending Tender: gói đọc được hàng MMH, chưa có kết quả:', nP, '(đã có kết quả', nR + ', quá hạn / chưa rõ ngày ' + nO + ') · dòng bệnh viện × nhóm SP:', PEN.size, JSON.stringify([...PEN.values()].reduce((m, x) => (m[x.cat] = (m[x.cat] || 0) + 1, m), {})));
+      /* 22/12/2026: chỉ tính khi hợp đồng nhóm hàng đó hết trong FY (hoặc chưa rõ) và tên gói không phải mảng khác — trước đó BV RHM Trung ương Hà Nội (gói Implant, phục hình;
+         hợp đồng còn tới 03/2028) bị cộng cả 8 nhóm hàng vào Pending Tender */
+      if (r.end && mi(r.end) > PD_FY1) { if (/TBMT/.test(r.sig || '')) nPd++; continue; }
+      for (const m of String(r.sig || '').matchAll(/TBMT ((?:IB|DC)\d+)\S* · (\d\d)\/(\d\d)\/(\d{4}) · ([^\n]*)/g)) { const b = bare(m[1]), d = m[4] + '-' + m[3] + '-' + m[2]; if (d < lim || hasKq(b)) continue; if (PD_NOT(fold(m[5]))) { nPd++; continue; } const bd = BIDN[b]; putPen(k, mk(bd && ![...bd].some(n => nppOf(n)) ? 'px' : 'pd', b, cl8((PKI[b] || {}).close))); } }
+    log('Pending Tender: gói đọc được hàng MMH, chưa có kết quả:', nP, '(đã có kết quả', nR + ', quá hạn / chưa rõ ngày ' + nO + ' · chưa rõ danh mục, bỏ vì HĐ còn quá FY hoặc gói mảng khác ' + nPd + ') · dòng bệnh viện × nhóm SP:', PEN.size, JSON.stringify([...PEN.values()].reduce((m, x) => (m[x.cat] = (m[x.cat] || 0) + 1, m), {})));
   } catch (e) { log('Pending Tender lỗi', e.message); }
   const penOf = (hosp, prov, g) => { const o = PEN.get((idOf(hosp, prov) || '-') + '|' + g); return o && o.cat !== 'npp' ? o : null; };
   /* Ngoại khoa & Nhãn khoa: Follow up by Account (VND ⇒ USD) */
