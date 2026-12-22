@@ -38,12 +38,15 @@ if (process.env.KQTT_LIVE && !Object.keys(PT.rows).length) { console.error('Khô
    (gam / tuýp: số ghi trong tên, không có ⇒ 4 g đặc · 2 g lỏng) · ② phụ kiện không phải hàng của nhóm (cọ / tăm bôi bond, cọ trám, đai trám, que, súng bơm…) ⇒ bỏ khỏi nhóm
    · ③ giá / đơn vị thấp hơn 1/20 mức thấp nhất của nhóm (thường ghi giá nghìn đồng) ⇒ giữ số lượng, bỏ giá + giá trị. Khoảng giá = MMH_WatchVerify.gs (WTV.G). */
 const fo0 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-const CLEAN = { lo: { 'MK-DAO': 40000, 'MK-CHI': 15000, 'MK-KEP': 1500000, 'NG-MANIPLER': 60000, 'NK-TRAM-TAY': 6000, 'NK-TRAM-MAY': 15000, 'NK-TRAM-BIT': 12000,
+const CLEAN = { lab: /epitope|khang (nguyen|the)|(hoa mo|dinh kieu|suy giam) mien dich|bond (wash|dewax|polymer|enzyme|primary|refine)/, rut: /(panh|kep|keo|nhip|dung cu) (rut|cat|cot|buoc|thao|gap) chi/, lo: { 'MK-DAO': 40000, 'MK-CHI': 15000, 'MK-KEP': 1500000, 'NG-MANIPLER': 60000, 'NK-TRAM-TAY': 6000, 'NK-TRAM-MAY': 15000, 'NK-TRAM-BIT': 12000,
     'NK-MUI-KHOAN': 12000, 'NK-CHI': 5000, 'NK-COMPOSITE': 70000, 'NK-KEO-DAN': 200000, 'NK-TAY-TRANG': 80000 },
   not: { 'NK-COMPOSITE': /\b(co|tam|dai|que|sung|chuoi|cay)\b.*(tram|bong|compo|han)|co tram|dai nhua|que han|sung bom|rang (nhua|gia|tam)|bon (tam|rua)|chi neo|\bchem\b|dao tram/,
     'NK-KEO-DAN': /\b(co|tam|que|choi|bong)\b.*(bond|keo|dan)|^(co|tam|que) |dung cu boi/ } };
 { const cnt = { mass: 0, acc: 0, price: 0 }, gram = t => { const m = /(\d+(?:[.,]\d+)?)\s*(g|gr|gam|gram)\b/.exec(t); const v = m ? parseFloat(m[1].replace(',', '.')) : 0; return v >= 1 && v <= 20 ? v : 0; };
-  for (const a of D.rows) { const g = D.groups[a[1]].id, lo = CLEAN.lo[g]; if (!lo) continue; const nm = fo0(D.names[a[14]] || '');
+  for (const a of D.rows) { const g = D.groups[a[1]].id, lo = CLEAN.lo[g], nm = fo0(D.names[a[14]] || '');
+    /* 22/12/2026: hóa chất xét nghiệm lẫn vào nhóm hàng (vd. "Bond Epitope Retrieval Solution" ⇒ keo dán, "Kháng thể Oct-4" ⇒ máy OCT) · panh / kéo rút, cắt chỉ KHÔNG phải chỉ khâu */
+    if (CLEAN.lab.test(nm) || (/-CHI$/.test(g) && CLEAN.rut.test(nm))) { a[0] = 0; cnt.acc++; continue; }
+    if (!lo) continue;
     if (CLEAN.not[g] && CLEAN.not[g].test(fo0(String(D.names[a[14]] || '').normalize('NFC').replace(/(^|\s)có(?=\s)/gi, ' ')))) { a[0] = 0; cnt.acc++; continue; }   // a[0] = 0 ⇒ dòng bị bỏ ở bước dựng rows
     const q = a[5], v = a[7]; if (!(q > 0 && v > 0)) continue; const u = v / q;
     if (g === 'NK-COMPOSITE' && u < 1500) { const per = gram(nm) || (/long|flow/.test(nm + ' ' + fo0(D.types[a[2]])) ? 2 : 4), grams = q / 1000;

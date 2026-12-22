@@ -181,6 +181,8 @@ function wtqGroups_() {
 /** quy tắc làm sạch (như classify() của kqtt_merge.py): name = tên hàng, ctx = tên + cấu hình + nhãn hiệu + hãng + CĐT ⇒ [mã nhóm]
     v1.4 (02/12/2026): ex = { buyer: tên chủ đầu tư, cfg: cấu hình, price: đơn giá } ⇒ thêm lọc CHẶT cho dao / chỉ khâu nhãn khoa (wtqStrict_) */
 function wtqClassify_(name, ctx, ex) {
+  /* 22/12/2026: hóa chất xét nghiệm có chữ Bond / Oct ("Bond Epitope Retrieval Solution", "Bond Wash", "Kháng thể Oct-4") không phải hàng nha khoa / nhãn khoa */
+  if (/epitope|khang (nguyen|the)|(hoa mo|dinh kieu|suy giam) mien dich|bond (wash|dewax|polymer|enzyme|primary|refine)/.test(wtqFold_(name))) return [];
   const X = wtqRules_(), n = wtqFold_(name), c = n + ' | ' + wtqFold_(ctx), hits = [];
   X.order.forEach(function (code) {
     const g = X.R[code];
