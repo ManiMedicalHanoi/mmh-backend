@@ -141,7 +141,7 @@ function wtbkPkgs_() {
 /** PIC phụ trách theo chuyên khoa + tỉnh (+ Khang: Manipler Đà Nẵng cũ, như Theo dõi thầu CRM Surgical FU.XTRA) */
 function wtbkPic_(spec, prov, text, grp) {
   const pr = wtrProv_(prov, text, ''), region = pr[1];
-  if (spec === 'Nha khoa') { const p = WTR.PEOPLE.filter(function (x) { return x.line === 'dent' && x.region === region; })[0]; return p ? p.pic : ''; }
+  if (spec === 'Nha khoa') return wtrDentPic_(pr[0] || prov, region);
   if (!spec) return '';
   const t = wtrTerr_(pr[0] || prov, text);
   if (t === 'N' && /NG-MANIPLER/.test(grp || '') && wtrPk_(pr[0] || prov) === 'danang') return 'Khang';

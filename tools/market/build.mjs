@@ -180,7 +180,8 @@ function priceOf(g, code, name) {
 const N_PROV = ['Hà Nội', 'Bắc Ninh', 'Quảng Ninh', 'Hải Phòng', 'Hưng Yên', 'Ninh Bình', 'Cao Bằng', 'Tuyên Quang', 'Lào Cai', 'Thái Nguyên', 'Lạng Sơn', 'Phú Thọ', 'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế'];
 const QNAM = /\b(quang nam|tam ky|hoi an|dien ban|duy xuyen|que son|thang binh|nui thanh|phu ninh|dai loc|nong son|hiep duc|tien phuoc|tra my|phuoc son|nam giang|dong giang|tay giang|chu lai)\b/;
 const REGION = p => !p ? '' : N_PROV.slice(0, 15).includes(p) ? 'Miền Bắc' : ['Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế', 'Đà Nẵng', 'Quảng Ngãi', 'Gia Lai', 'Đắk Lắk', 'Khánh Hòa', 'Lâm Đồng'].includes(p) ? 'Miền Trung' : 'Miền Nam';
-const picOf = (p, txt, g) => { if (!p) return ''; if (isNK(g)) { const r = REGION(p); return r === 'Miền Bắc' ? 'Viet' : r === 'Miền Trung' ? 'Vinh' : 'Phuong'; } if (p === 'Đà Nẵng') return QNAM.test(' ' + fold(txt) + ' ') ? 'Khang' : (g === 'NG-MANIPLER' ? 'Khang' : 'Viet Ha'); return N_PROV.includes(p) ? 'Viet Ha' : 'Khang'; };
+const DENT_X = { 'Thanh Hóa': 'Viet' };   // nha khoa: tỉnh không theo miền (GIỐNG WTR.DENT_X ở MMH_WatchRoute.gs)
+const picOf = (p, txt, g) => { if (!p) return ''; if (isNK(g)) { if (DENT_X[p]) return DENT_X[p]; const r = REGION(p); return r === 'Miền Bắc' ? 'Viet' : r === 'Miền Trung' ? 'Vinh' : 'Phuong'; } if (p === 'Đà Nẵng') return QNAM.test(' ' + fold(txt) + ' ') ? 'Khang' : (g === 'NG-MANIPLER' ? 'Khang' : 'Viet Ha'); return N_PROV.includes(p) ? 'Viet Ha' : 'Khang'; };
 
 /* ══════════ 1. ĐỌC NGUỒN ══════════ */
 if (!KEY) { console.log('Thiếu WT_BOT_KEY'); process.exit(1); }

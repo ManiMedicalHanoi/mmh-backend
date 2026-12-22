@@ -18,12 +18,14 @@ const WTR = {
   VER: '1.0',
   HOUR: 6, MIN: 30,
   PEOPLE: [
-    { pic: 'Viet', line: 'dent', region: 'Miền Bắc', area: 'Miền Bắc' },
-    { pic: 'Vinh', line: 'dent', region: 'Miền Trung', area: 'Miền Trung' },
+    { pic: 'Viet', line: 'dent', region: 'Miền Bắc', area: 'Miền Bắc và Thanh Hóa' },
+    { pic: 'Vinh', line: 'dent', region: 'Miền Trung', area: 'Miền Trung (trừ Thanh Hóa)' },
     { pic: 'Phuong', line: 'dent', region: 'Miền Nam', area: 'Miền Nam' },
     { pic: 'Viet Ha', line: 'surg', terr: 'N', area: 'Miền Bắc đến hết Đà Nẵng cũ' },
     { pic: 'Khang', line: 'surg', terr: 'S', area: 'Từ Quảng Nam cũ đến miền Nam' }
   ],
+  // Nha khoa: tỉnh không theo miền (22/12/2026, người dùng: Thanh Hóa là địa bàn của Viet). GIỐNG tools/market/build.mjs ▸ DENT_X và Tender Map ▸ DENT_X
+  DENT_X: { thanhhoa: 'Viet' },
   LINE: { dent: 'Nha khoa', surg: 'Ngoại khoa & Nhãn khoa' },
   // Theo dõi thầu CRM Surgical (FU.TERR_N_PROV): tỉnh của Viet Ha; Đà Nẵng mới = Đà Nẵng cũ (Viet Ha) + Quảng Nam cũ (Khang)
   TERR_N_PROV: ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
@@ -102,13 +104,20 @@ function wtrMailOf_(pic) {
   } catch (e) {}
   return /@/.test(wtS_(pic)) ? wtS_(pic) : '';
 }
+/** PIC nha khoa của 1 tỉnh: ngoại lệ WTR.DENT_X trước, rồi theo miền */
+function wtrDentPic_(prov, region) {
+  const x = WTR.DENT_X[wtrPk_(prov)];
+  if (x) return x;
+  const p = WTR.PEOPLE.filter(function (y) { return y.line === 'dent' && y.region === region; })[0];
+  return p ? p.pic : '';
+}
 /** tin này thuộc phạm vi của người p? 'area' · 'addon' · '' */
 function wtrScope_(p, it) {
   if (p.cust && wtcWhy_(p, it)) return 'cust';   // khách hàng CRM của PIC (MMH_WatchArea v1.2)
   if (p.addon[it.invKey]) return 'addon';
   if (p.addProv && p.addProv[wtrPk_(it.prov)]) return 'addon';
   if (!p.line || p.line === 'all') return '';
-  if (p.line === 'dent') return it.region === p.region ? 'area' : '';
+  if (p.line === 'dent') return wtrDentPic_(it.prov, it.region) === p.pic ? 'area' : '';
   return it.terr === p.terr ? 'area' : '';
 }
 
