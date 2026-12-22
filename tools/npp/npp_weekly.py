@@ -381,6 +381,12 @@ def email_body(parts, rows, tot, hl):
     k = 1
     if bh: k += 1; rr += [K_.h(k, 'Mã bán chạy nhất (đang cung cấp, 2 NPP)'), K_.raw(K_.from_html(bh.replace('<p><b></b></p>', '')))]
     if hl: k += 1; rr += [K_.h(k, 'Cần chú ý'), K_.ul(hl)]
+    # 22/12/2026 (người dùng): hợp đồng đang cung cấp theo nhà phân phối, tên nhà phân phối = link Google Sheet nguồn (chỉ trong thân email)
+    try:
+        import revsum as RS
+        S = RS.fetch(lambda b: N.post(b, tries=2), 'surg'); sp = RS.supply(S, k + 1)
+        rr += sp
+    except Exception as e: log('nguồn dữ liệu:', e)
     rr.append(K_.sign())
     return K_.doc(rr)
 
@@ -399,11 +405,14 @@ def main():
     except Exception as e: log('Không đọc được trạng thái thư kết quả:', e)
     P = pkgs_of(load_rows())
     want = {p['no'] for p in P.values() if p['pend'] and re.match(r'^IB\d', p['no'])}
-    hits = N.load_hits(want)
+    HT = N.load_hits({p['no'] for p in P.values() if re.match(r'^IB\d', p['no'])}); hits = {k: v for k, v in HT.items() if k in want}
+    for p in P.values():                             # 22/12/2026: tên bệnh viện = link file dữ liệu của gói (Danh sách hàng hóa / nhà thầu); chưa tải ⇒ cột Link document của file thầu
+        u = N.pk_url(HT.get(p['no']), 'hh' if p['win'] or p['fail'] else 'mo') if HT.get(p['no']) else ''
+        if u: p['link'] = u
     pdfs, sums, parts = [], [], []
     for npp in ('Hùng Vĩ', 'iCare'):
         T = build(npp, P, hits, seen)
-        log(f'{npp}: MMH FY{FYC} {usd(T["fy"])} · hiệu lực {len(T["act"])} · hết hạn 6 tháng {len(T["exp"])} · trúng mới FY {len(T["newfy"])} · chờ KQ {len(T["pend"])} (đã có thư kết quả, chờ NPP sửa file: {len(T.get("kqwait") or [])}) · KQ mới {len(T["new"])}')
+        log(f'{npp}: hiệu lực {len(T["act"])} · hết hạn 6 tháng {len(T["exp"])} · trúng mới FY {len(T["newfy"])} · chờ KQ {len(T["pend"])} (đã có thư kết quả, chờ NPP sửa file: {len(T.get("kqwait") or [])}) · KQ mới {len(T["new"])}')
         if os.environ.get('NPPW_DEBUG'):
             wr = [x for a in T['fyc'] for x in a['p']['win']]
             log(f'  dòng trúng {len(wr)} · không có giá MANI→NPP {sum(1 for x in wr if not x["mmh"])} · đơn vị: ' + json.dumps(dict(__import__('collections').Counter(x['unit'] for x in wr)), ensure_ascii=False))

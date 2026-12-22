@@ -38,6 +38,55 @@ def fetch(post, line):
         return None
 
 
+# 22/12/2026 (người dùng: "thông tin tổng hợp hay gói thầu nào cũng phải trích nguồn… không để dòng nguồn ở cuối, đưa thành hyperlink ngay ở gói thầu, con số để bấm được"):
+# tên nhà phân phối, nhóm hàng, Sales, con số trong bảng = link mở thẳng tab Google Sheet nguồn. Link lấy từ máy chủ (botSum ▸ links), không ghi ID file vào kho công khai.
+T_FL, T_SUP, T_FA, T_FAC = 'Doanh số FY theo cách chia', 'MANI đang cung cấp', 'Follow up by Account', 'Bệnh viện × sản phẩm'
+T_BID, T_OPEN = 'Thông tin thầu MANI · NPP của MMH dự thầu', 'Thông tin thầu MANI · Đang mời thầu'
+
+
+def tab_of(cat, line):
+    """loại doanh số ⇒ tab nguồn"""
+    if cat in ('won', 'cf', 'nc', 'nr', 'nf', 'ex'): return T_SUP if line == 'dent' else T_FA
+    if cat in ('bid', 'pend'): return T_BID
+    if cat == 'po': return T_OPEN
+    if cat in ('no', 'pu', 'pd', 'px'): return T_FAC
+    if cat == 'exp': return T_FL if line == 'dent' else T_FA
+    return T_FL
+
+
+def links_of(SM):
+    """SM = botSum hoặc {'surg': botSum, 'dent': botSum} ⇒ {tên tab: url}"""
+    if not SM: return {}
+    if 'links' in SM or 'rev' in SM: return SM.get('links') or {}
+    for S in SM.values():
+        if S and S.get('links'): return S['links']
+    return {}
+
+
+def a(SM, tab, html, rng=''):
+    """bọc chữ (HTML đã escape) thành link tới tab Google Sheet nguồn; không có link / ô trống ⇒ giữ nguyên chữ"""
+    u = links_of(SM).get(tab)
+    if not u or not html or html in ('—', '<b>—</b>'): return html
+    return f'<a href="{K.esc(u + ("&range=" + rng if rng else ""))}" style="color:#1F4E79">{html}</a>'
+
+
+def supply(S, n=None, pic=None, top=15):
+    """hợp đồng hàng MANI đang cung cấp theo nhà phân phối, đại lý (rev.sup) — bấm tên nhà thầu ⇒ đúng các dòng hàng của họ ở tab MANI đang cung cấp"""
+    sup = ((S or {}).get('rev') or {}).get('sup') or []
+    if not sup: return []
+    fy, ln = S.get('fy', ''), LINE_NAME.get(S.get('line'), '')
+    reg, oth = [x for x in sup if x[1]], [x for x in sup if not x[1]]
+    show = reg + oth[:max(0, top - len(reg))]
+    rest = oth[max(0, top - len(reg)):]
+    row = lambda x: [a(S, T_SUP, K.esc(x[0]), x[7] if len(x) > 7 else '') + ('' if x[1] else '<br>' + K.mute('nhà thầu ngoài danh sách nhà phân phối')), nfmt(x[6]), nfmt(x[3]), usd(x[4]), nfmt(x[5]) if x[5] else '—']
+    rows = [row(x) for x in show]
+    if rest: rows.append([K.mute(f'{len(rest)} nhà thầu khác'), nfmt(sum(x[6] for x in rest)), '—', usd(sum(x[4] for x in rest)), nfmt(sum(x[5] for x in rest)) or '—'])
+    ttl = f'Hợp đồng hàng MANI đang cung cấp theo nhà phân phối, đại lý · {ln}'
+    return [K.h(n, ttl) if n else K.sub(ttl),
+            K.p(f'<b>{len(reg)}</b> nhà phân phối, đại lý của MMH và <b>{len(oth)}</b> nhà thầu khác có hợp đồng hàng MANI phát sinh doanh số trong {fy}.'),
+            K.table(['Nhà phân phối, nhà thầu', 'Gói đang hiệu lực', 'Bệnh viện', f'Doanh số MMH trong {fy}', 'Gói hết hạn ≤ 6 tháng'], rows, widths=[290, 95, 85, 125, 105], first_bold=False, right={1, 2, 3, 4})]
+
+
 def bar(t):
     """thanh ngang 700 px nhiều màu + chú thích (giá trị, % dung lượng)"""
     vals = [(k, n, c, max(0, float(t.get(k) or 0))) for k, n, c in TIERS]
@@ -84,10 +133,10 @@ def fy_table(SM, n=1):
     rows = []
     for l, S in L:
         t, gn = S['rev']['tot'], S['rev'].get('gname') or {}
-        rows.append([b(K.esc(LINE_NAME[l]))] + [b(c(t.get(k))) for k in C])
+        rows.append([b(a(S, T_FL, K.esc(LINE_NAME[l])))] + [a(S, tab_of(k, l), b(c(t.get(k)))) for k in C])
         for code, x in sorted((t.get('g') or {}).items(), key=lambda kv: -sum(float(kv[1].get(k) or 0) for k in C)):
             if any(x.get(k) for k in C):
-                rows.append(['&nbsp;&nbsp;&nbsp;' + K.esc(gn.get(code, code))] + [c(x.get(k)) for k in C])
+                rows.append(['&nbsp;&nbsp;&nbsp;' + a(S, T_FL, K.esc(gn.get(code, code)))] + [a(S, tab_of(k, l), c(x.get(k))) for k in C])
     T = {k: sum(float(S['rev']['tot'].get(k) or 0) for _, S in L) for k in C}
     rows.append([b('Tổng')] + [b(c(T[k])) for k in C])
     return [K.h(n, f'Doanh số MMH từ thầu {fy}'),
@@ -133,13 +182,15 @@ def person_table(S, pic, n=1):
     v = lambda x: usd(x) if round(x) else '—'
     cols = [[g] for g in top] + ([more] if more else [])
     h = lambda k: nfmt(nh.get(pic + '|' + k)) if nh.get(pic + '|' + k) else '—'
-    line = lambda lab, ks, k, bold: [('<b>%s</b>' % lab) if bold else lab, ('<b>%s</b>' if bold else '%s') % h(k), '<b>%s</b>' % v(m(ks))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g))) for g in cols]
+    ln = S.get('line'); fr = (R.get('flr') or {}).get(pic); rng = 'A%d:G%d' % tuple(fr) if fr else ''
+    tb = lambda k, x: a(S, tab_of(k, ln), x) if k not in ('ex', 'pot') else a(S, T_FL, x, rng)
+    line = lambda lab, ks, k, bold: [('<b>%s</b>' % lab) if bold else lab, tb(k, ('<b>%s</b>' if bold else '%s') % h(k)), tb(k, '<b>%s</b>' % v(m(ks)))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g))) for g in cols]
     rows, CT = [], cats(fy)
     for lab, ks, k in (('Existing Tender', EX, 'ex'), ('Potential', PO, 'pot')):
         rows.append(line(lab, ks, k, True))
         for c, nm, note in CT:
             if c in ks and (m((c,)) or c not in ('nf', 'po', 'pu', 'pd')):
-                rows.append(line('&nbsp;&nbsp;&nbsp;' + K.esc(nm) + '<br>&nbsp;&nbsp;&nbsp;' + K.mute(note), (c,), c, False))
+                rows.append(line('&nbsp;&nbsp;&nbsp;' + a(S, tab_of(c, ln), K.esc(nm)) + '<br>&nbsp;&nbsp;&nbsp;' + K.mute(note), (c,), c, False))
     prov = {}
     for c in C:
         prov[c[0]] = prov.get(c[0], 0) + c[4]
@@ -164,10 +215,10 @@ def flow_table(SM, n=1):
     for l, S in L:
         C = S['rev']['cells']
         m = lambda ks, pic=None: sum(c[4] for c in C if c[3] in ks and (pic is None or c[1] == pic))
-        rows.append(['<b>%s</b>' % K.esc(LINE_NAME[l])] + [v(m(g), True) for g in G])
+        rows.append(['<b>%s</b>' % a(S, T_FL, K.esc(LINE_NAME[l]))] + [a(S, tab_of(g[0], l), v(m(g), True)) for g in G])
         for pic in sorted({c[1] for c in C}, key=lambda p: -m(EX + PO, p)):
             if m(EX + PO, pic) and pic != '—':
-                rows.append(['&nbsp;&nbsp;&nbsp;' + K.esc(pic)] + [v(m(g, pic)) for g in G])
+                fr = (S['rev'].get('flr') or {}).get(pic); rows.append(['&nbsp;&nbsp;&nbsp;' + a(S, T_FL, K.esc(pic), 'A%d:G%d' % tuple(fr) if fr else '')] + [a(S, tab_of(g[0], l), v(m(g, pic))) for g in G])
     return [K.h(n, f'Doanh số {fy} theo Sales: Existing Tender và Potential'),
             K.table(['Chuyên khoa · Sales', f'Existing · từ {prev_fy(fy)}', f'Existing · {fy} New', f'Existing · {fy} Remaining', 'Potential · Pending Tender', 'Potential · Expected', 'Potential · Not Yet Updated'], rows,
                     widths=[190, 85, 85, 85, 85, 85, 85], first_bold=False, right={1, 2, 3, 4, 5, 6}, hl=lambda r: r[0].startswith('<b>'))]

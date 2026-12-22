@@ -185,7 +185,7 @@ function wtbkBuild_(opt) {
       if (seenWin[k]) return; seenWin[k] = 1;                               // 1 mặt hàng có thể nằm ở cả 2 tab SP liên quan
       const g = Pk[b] || {}, start = g.appr || g.kqDate || '', end = wtbkAddM_(start, +g.dur || 0);
       const tab = (mani || npp) ? 'win' : 'oth';
-      const est = PT ? wtpEst_(PT, rule || grp, r[Q.item], r[Q.code], r[Q.unit], r[Q.qty], Q.cfg >= 0 ? r[Q.cfg] : '') : { pcs: 0, usd: 0, l2: '' };
+      const est = PT ? wtpEst_(PT, rule || grp, r[Q.item], r[Q.code], r[Q.unit], r[Q.qty], Q.cfg >= 0 ? r[Q.cfg] : '', r[Q.price]) : { pcs: 0, usd: 0, l2: '' };
       if (est.usd) { lotUsd[lk] = (lotUsd[lk] || 0) + est.usd; pkgUsd[b] = (pkgUsd[b] || 0) + est.usd; stat.est = (stat.est || 0) + 1; } else if (est.l2) stat.noEst = (stat.noEst || 0) + 1;
       rows[tab].push({ key: k, spec: spec, grp: wtbkGrpName_(grp) || (mani ? 'Hàng MANI' : ''), reg: wtS_(r[Q.reg]), prov: wtS_(r[Q.prov]),
         pic: wtbkPic_(spec, wtS_(r[Q.prov]) || g.prov, wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg]), rule), inv: wtS_(r[Q.inv]) || g.inv, pkg: wtS_(r[Q.pkg]) || g.name, no: wtS_(r[Q.no]) || b, b: b,

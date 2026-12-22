@@ -200,6 +200,16 @@ function wtqClassify_(name, ctx, ex) {
    "kim không mắt" hoặc liệt kê "…, nhãn khoa, tiêu hóa, sản khoa…"; catgut; chỉ van tim) và ~1/5 số dao là lưỡi dao mổ thường số 11 / 15 / 20 (~4.000 đ)
    do bệnh viện mắt mua. Hàm thuần (bộ dựng kho tools/market/build.mjs nạp chính file này). Trả '' = giữ, chữ = lý do bỏ. */
 const WTQS = {
+  NOT: { 'NK-TAY-TRANG': [/gốc (oxy|oxi|clo|chlor)|chlorine|javen|sát khuẩn|tẩy (máu|màu|ố|vết)|đồ vải|giặt|cách ly|bảo vệ (lợi|nướu)/u, 'hóa chất tẩy trắng giặt là / sát khuẩn'],
+    'NK-KEO-DAN': [/cầm máu|keo (dán )?sinh học|chân răng|trụ implant|màng dán|adhesive (film|cover)|^bondex|bond ?elut|microamp|chiết pha rắn|bondmax|van khí/u, 'không phải keo dán nha khoa'],
+    'NK-COMPOSITE': [/^răng (bằng )?compo|răng nhựa|trám bít|bồn (rửa|tắm)|vít|biocomposite|đai trám|súng bơm|chậu rửa/u, 'không phải composite trám răng (răng giả, xi măng trám bít ống tủy, bồn rửa, vít, đai trám, súng bơm)'],
+    'NK-MUI-KHOAN': [/tuyến yên|thần kinh|sọ não|khoan sọ|cuống sống|cột sống|đốt sống|chọc dò|cho vít|mũi khoan (mini|maxi)(?![\p{L}])|hàm mặt đường kính|mũi khoan hàm mặt|nội soi|mài xương loại|đường kính 20 ?mm/u, 'mũi khoan phẫu thuật thần kinh, cột sống, hàm mặt'],
+    'NK-TRAM-TAY': [/hộp (đựng|hấp)|in máng|file scan|giữ file|dây file|thân sống|cổ tử cung|dẫn đường|than trâm|thán trâm|^vật liệu trám bít|gutta percha/u, 'không phải trâm nội nha'],
+    'NK-TRAM-BIT': [/đốt sống|cột sống|vít|rỗng nòng|xi măng sinh học|banh phẫu thuật/u, 'dụng cụ bơm xi măng cột sống'],
+    'MK-KEP': [/nhổ răng/u, 'kìm nhổ răng'],
+    'MK-CHI': [/^(kìm|kềm|kẹp|panh|kéo|nhíp)(?![\p{L}])|làm đầy|khâu gân|căng da/u, 'dụng cụ kẹp kim, chỉ thẩm mỹ, chỉ khâu gân'] },
+  /* giá trúng / cái · sợi · tuýp cao hơn mức này ⇒ không phải hàng của nhóm (vd. mũi khoan mài sọ não 3–21 triệu đ / cái, chỉ vi phẫu mạch máu 1,5–3 triệu đ / sợi) */
+  PCMAX: { 'NK-MUI-KHOAN': 900000, 'NK-TRAM-TAY': 900000, 'NK-TRAM-BIT': 1100000, 'NK-COMPOSITE': 4000000, 'NK-KEO-DAN': 6000000, 'MK-CHI': 900000, 'MK-KEP': 12000000 },
   EYE: /nhãn khoa|nội nhãn|nhãn cầu|nhãn áp|(?<![\p{L}])mắt(?![\p{L}])|giác mạc|kết mạc|củng mạc|mộng thịt|cắt mộng|(?<![\p{L}])lác(?![\p{L}])|mi mắt|thủy tinh thể|phaco|võng mạc|dịch kính|glôcôm|glocom|glaucom|ophthalm|(?<![\p{L}])iol(?![\p{L}])|lệ đạo|tiền phòng|bè củng/u,
   NEEDLE: /spatula|trape|kim hình thang|kim lục giác/u,
   SIZE: /(?<![\d.,])(\d{1,2}) ?[\/.\-] ?[0o](?![\d]| ?(mm|cm))/gu,
@@ -222,6 +232,11 @@ function wtqFocus_(code) {
 }
 function wtqSizes_(t) { const out = []; let m; WTQS.SIZE.lastIndex = 0; while ((m = WTQS.SIZE.exec(t))) { const v = +m[1]; if (v >= 1 && v <= 12) out.push(v); } if (WTQS.SO.test(t)) out.push(+WTQS.SO.exec(t)[1]); return out; }
 function wtqStrict_(code, name, ex) {
+  /* 22/12/2026 (rà soát số liệu app): 73% "tẩy trắng răng" là hóa chất giặt là gốc oxy / clo của khoa kiểm soát nhiễm khuẩn; keo cầm máu, chân răng implant, màng dán xét nghiệm lẫn vào keo dán;
+     "Răng composite" là răng giả; kìm kẹp kim, kẹp mang kim không phải chỉ khâu */
+  const NO = WTQS.NOT[code]; if (NO && NO[0].test(wtqFold_(name))) return NO[1];
+  const PM = WTQS.PCMAX[code], pc0 = ex && typeof ex.pc === 'number' ? ex.pc : 0;
+  if (PM && pc0 > PM) return 'đơn giá ' + Math.round(pc0).toLocaleString('vi-VN') + ' đ — cao hơn mức của nhóm hàng (' + PM.toLocaleString('vi-VN') + ' đ)';
   if (code !== 'MK-DAO' && code !== 'MK-CHI') return '';
   ex = ex || {};
   const n = wtqFold_(name), cf = wtqFold_(ex.cfg), buyer = wtqFold_(ex.buyer), price = typeof ex.price === 'number' ? ex.price : wtqNum_(ex.price);

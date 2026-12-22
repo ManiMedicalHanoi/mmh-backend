@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchMkFac.gs v1.3 (22/12/2026: ty = loại nhu cầu, build.mjs mục 9) · v1.2 (14/12/2026: opp · needV = cơ hội / nhu cầu / năm theo giá MMH, USD) · v1.1 (05/12/2026: thị phần + SL theo MỌI gói còn hiệu lực — brA · qA · qAM · aEst · aEnd · nA) · v1.0 (04/12/2026, người dùng duyệt ảnh mẫu Tender Map v43) — BỆNH VIỆN × SẢN PHẨM cho Tender Map.
+   MMH_WatchMkFac.gs v1.4 (22/12/2026: ty = loại nhu cầu, build.mjs mục 9) · v1.2 (14/12/2026: opp · needV = cơ hội / nhu cầu / năm theo giá MMH, USD) · v1.1 (05/12/2026: thị phần + SL theo MỌI gói còn hiệu lực — brA · qA · qAM · aEst · aEnd · nA) · v1.0 (04/12/2026, người dùng duyệt ảnh mẫu Tender Map v43) — BỆNH VIỆN × SẢN PHẨM cho Tender Map.
    Đọc tab "Bệnh viện × sản phẩm" của kho Thị trường thầu · MMH (tools/market/build.mjs) ⇒ mỗi bệnh viện × nhóm sản phẩm
    (dao · chỉ khâu · ghim da · kìm vi phẫu · móc mở vùng bè; nha khoa khi spec=dent): nhóm khách hàng (mã A M B K C D E), mức ưu tiên,
    hạn hợp đồng, nhu cầu / năm, hãng + nhà thầu đang giữ, SL đang hiệu lực / MANI, Sales đã cập nhật, NPP dự / trúng / trượt.
@@ -11,7 +11,7 @@ function wtmfFac_(me, p) {
   const book = wtmkBook_('surg');
   const fac = book.getSheetByName('Bệnh viện × sản phẩm'), items = book.getSheetByName('Mặt hàng');
   if (!fac || fac.getLastRow() < 2) return { ok: true, cols: [], rows: [], at: '' };
-  const fl = fac.getLastRow(), il = items ? items.getLastRow() : 0, c = CacheService.getScriptCache(), key = 'wmf4_' + spec + '_' + fl + '_' + il;
+  const fl = fac.getLastRow(), il = items ? items.getLastRow() : 0, c = CacheService.getScriptCache(), key = 'wmf5_' + spec + '_' + fl + '_' + il;
   const hit = wtBigGet_(c, key); if (hit) { try { return JSON.parse(hit); } catch (e) {} }
   const fh = fac.getRange(1, 1, 1, fac.getLastColumn()).getValues()[0].map(function (h) { return wtS_(h); });
   const fx = function (n) { return fh.indexOf(n); };
@@ -50,7 +50,7 @@ function wtmfFac_(me, p) {
       if (e && e >= today) {
         const ak = (wtS_(r[I.id]) || (wtS_(r[I.name]) + '|' + wtS_(r[I.prov]))) + '|' + wtS_(r[I.grp]);
         const a = AC[ak] = AC[ak] || { b: {}, q: 0, qm: 0, est: 0, end: '', tb: {} };
-        a.b[br] = (a.b[br] || 0) + q; a.q += q; if (mn) a.qm += q; if (est) a.est = 1; if (e > a.end) a.end = e; a.tb[wtS_(r[I.tb])] = 1;
+        a.b[br] = (a.b[br] || 0) + q; a.q += q; if (mn) a.qm += q; { const u = I.up >= 0 ? (+r[I.up] || 0) : 0; if (u) { a.v = (a.v || 0) + u * q; a.vq = (a.vq || 0) + q; } } if (est) a.est = 1; if (e > a.end) a.end = e; a.tb[wtS_(r[I.tb])] = 1;
       }
       const up = I.up >= 0 ? (+r[I.up] || 0) : 0; if (up) { x.v += up * q; x.q += q; }
     });
@@ -69,7 +69,8 @@ function wtmfFac_(me, p) {
     rows.push([id, name, prov, s('pic', 30), sp, g, s('st', 2), s('pr', 30), n('need'), n('other'), F.end >= 0 ? ds(r[F.end]) : '', left,
       s('holder', 80), s('winner', 120), s('fu', 120), n('rev'), s('type', 40), F.last >= 0 ? ds(r[F.last]) : '', lastB,
       n('qLast'), n('qAct'), n('qMani'), n('q12'), n('dur'), n('bid'), n('win'), n('lose'), s('open', 60), s('pend', 60), s('sig', 120),
-      brands, bx && bx.q ? Math.round(bx.v / bx.q) : 0, brA, ax ? Math.round(ax.q) : 0, ax ? Math.round(ax.qm) : 0, ax ? ax.est : 0, ax ? ax.end : '', ax ? Object.keys(ax.tb).length : 0, n('opp'), n('needV'), s('ty', 4)]);
+      brands, ax && ax.vq ? Math.round(ax.v / ax.vq) : bx && bx.q ? Math.round(bx.v / bx.q) : 0,   /* 22/12/2026: giá bình quân MỌI gói còn hiệu lực (trước: chỉ gói gần nhất ⇒ 1 gói hàng đắt làm thổi phồng cả nhu cầu năm) */
+      brA, ax ? Math.round(ax.q) : 0, ax ? Math.round(ax.qm) : 0, ax ? ax.est : 0, ax ? ax.end : '', ax ? Object.keys(ax.tb).length : 0, n('opp'), n('needV'), s('ty', 4)]);
   });
   const out = { ok: true, cols: ['id', 'name', 'prov', 'pic', 'spec', 'grp', 'st', 'pr', 'need', 'other', 'end', 'left', 'holder', 'winner', 'fu', 'rev', 'type', 'last', 'lastB',
     'qLast', 'qAct', 'qMani', 'q12', 'dur', 'bid', 'win', 'lose', 'open', 'pend', 'sig', 'brands', 'up', 'brA', 'qA', 'qAM', 'aEst', 'aEnd', 'nA', 'opp', 'needV', 'ty'], rows: rows, at: wtNow_(), spec: spec };

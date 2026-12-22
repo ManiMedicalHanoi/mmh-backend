@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchSum.gs v1.0 (05/12/2026, người dùng: "xem tổng quan toàn bộ gói thầu theo giai đoạn — bao nhiêu gói đang ở kế hoạch, ra hồ sơ, mở thầu, đã có kết quả;
+   MMH_WatchSum.gs v1.1 (05/12/2026, người dùng: "xem tổng quan toàn bộ gói thầu theo giai đoạn — bao nhiêu gói đang ở kế hoạch, ra hồ sơ, mở thầu, đã có kết quả;
    luôn có phần số: doanh số chắc chắn · đang tham dự · kỳ vọng Sales · thị trường còn lại — Tender Map và mọi email tổng hợp")
    ① DOANH SỐ 4 TẦNG + THỊ TRƯỜNG CÒN LẠI: bộ dựng kho thị trường (tools/market/build.mjs ▸ mục 9, 6 lượt / ngày) tính rồi gửi botMarket op=revput ⇒ lưu Script Property
       WTS_REV_<i> (chia mảnh ≤ 8.000 ký tự). USD tỷ giá 26.000. lines.surg / lines.dent: tot · pics · week (Sales cập nhật kỳ vọng 7 ngày) · weekPics · gname · unit.
@@ -9,7 +9,7 @@
       Mỗi giai đoạn: số gói, theo PIC, danh sách ≤ 80 gói [số, chủ đầu tư, tỉnh, PIC, ngày, ghi chú].
    Lệnh: wSum {tk, line: surg|dent} (phiên email) · botSum {key, line} (khoá bot — email GitHub) ⇒ { rev, stages }. Đệm giai đoạn 15 phút (fresh=1 bỏ đệm).
    ════════════════════════════════════════════════════════════════════ */
-const WTSM = { VER: '1.0', PK: 'WTS_REV_', CHUNK: 8000, TTL: 900, MAXL: 80 };
+const WTSM = { VER: '1.1', PK: 'WTS_REV_', CHUNK: 8000, TTL: 900, MAXL: 80 };
 
 function wtsRevPut_(p) {
   const data = typeof p.data === 'string' ? p.data : JSON.stringify(p.data || {});
@@ -81,9 +81,28 @@ function wtsStages_(line, fresh) {
   return out;
 }
 
+/** 22/12/2026 (người dùng: "thông tin tổng hợp hay gói thầu nào cũng phải trích nguồn, có file Google Sheet dữ liệu"): link từng tab nguồn ⇒ email ghi dòng "Nguồn dữ liệu".
+ *  Kho thị trường + Follow up by Account do bộ dựng kho gửi kèm (revput ▸ links); Thông tin thầu MANI + 3 file tổng lấy tại đây. Đệm 6 giờ. */
+function wtsLinks_(R) {
+  const c = CacheService.getScriptCache(); let o = null;
+  try { const s = c.get('wts_lnk1'); if (s) o = JSON.parse(s); } catch (e) {}
+  if (!o) {
+    o = {}; const P = PropertiesService.getScriptProperties();
+    const add = function (id, names) { if (!id) return; try { const b = SpreadsheetApp.openById(id), u = b.getUrl().replace(/[?#].*$/, '');
+      Object.keys(names).forEach(function (k) { const sh = b.getSheetByName(names[k]); if (sh) o[k] = u + '#gid=' + sh.getSheetId(); }); } catch (e) {} };
+    add(P.getProperty(WTBK.PROP), { 'Thông tin thầu MANI · Trúng thầu MANI': WTBK.TABS.win, 'Thông tin thầu MANI · NPP của MMH dự thầu': WTBK.TABS.npp, 'Thông tin thầu MANI · Hãng khác trúng': WTBK.TABS.oth, 'Thông tin thầu MANI · Đang mời thầu': WTBK.TABS.open });
+    ['hh', 'nt', 'mo'].forEach(function (k) { const K = WTM.KIND[k]; add(P.getProperty(K.prop), { hh: { 'Danh sách hàng hóa trúng thầu': K.sheet }, nt: { 'Danh sách nhà thầu tham dự': K.sheet }, mo: { 'Biên bản mở thầu': K.sheet } }[k]); });
+    add(P.getProperty('WT_SUM'), { 'Tổng hợp gói thầu': WTT.SUM_SHEET, 'Tài liệu thầu đã tải': 'Tài liệu' });
+    try { c.put('wts_lnk1', JSON.stringify(o), 21600); } catch (e) {}
+  }
+  const out = {}; [o, (R && R.links) || {}].forEach(function (x) { Object.keys(x).forEach(function (k) { out[k] = x[k]; }); });
+  return out;
+}
+
 function wtsAction_(p) {
   const line = wtS_(p.line) === 'dent' ? 'dent' : 'surg', R = wtsRevGet_();
   let stages = null, err = '';
   if (wtS_(p.stages) !== '0') try { stages = wtsStages_(line, wtTrue_(p.fresh)); } catch (e) { err = String(e.message || e).slice(0, 200); }
-  return { ok: true, v: WTSM.VER, line: line, rev: R && R.lines ? R.lines[line] : null, fy: R ? R.fy : '', revAt: R ? R.at : '', rate: R ? R.rate : 26000, stages: stages, stagesErr: err || undefined };
+  let links = {}; try { links = wtsLinks_(R); } catch (e) {}
+  return { ok: true, v: WTSM.VER, links: links, line: line, rev: R && R.lines ? R.lines[line] : null, fy: R ? R.fy : '', revAt: R ? R.at : '', rate: R ? R.rate : 26000, stages: stages, stagesErr: err || undefined };
 }

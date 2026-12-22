@@ -1,6 +1,6 @@
 // KQTT Hub — taxonomy v0.1 (bản thử 11/12/2026). MỘT nơi khai báo: chuyên khoa → nhóm SP → loại chi tiết + luật nhận diện + luật loại nhầm.
 // Mẫu so trên chữ đã bỏ dấu, chữ thường (fold). Thứ tự loại = thứ tự xét (loại đứng trước thắng).
-export const fold = s => String(s == null ? '' : s).replace(/[đĐ]/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+export const fold = s => String(s == null ? '' : s).replace(/[đĐ]/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/rang ?[-–] ?ham ?[-–] ?mat/g, 'rang ham mat');   // 22/12/2026: "Răng - Hàm - Mặt" từng bị coi là bệnh viện mắt
 
 export const SPEC = [
   { id: 'mat', name: 'Nhãn khoa' },
