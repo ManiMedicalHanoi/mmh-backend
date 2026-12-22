@@ -87,6 +87,14 @@ if (MODE === 'knife' || MODE === 'knife-dry' || MODE === 'targets' || MODE === '
 }
 if (MODE === 'route' || MODE === 'text' || MODE === 'book' || MODE === 'ext' || MODE === 'cover' || MODE === 'tau' || MODE === 'merge' || MODE === 'health' || MODE === 'kqtt') {   // kqtt (14/12/2026) = botKqtt (re: op=status · op=setto&kw=chỉ&to=2023-12-31)   // health (13/12/2026) = botHealth (re: op=get · op=ntfix · op=ntfix&run=1)   // merge (10/12/2026) = chạy 1 lượt gộp 2 file tổng ngay (botMerge, re: force=1) ⇒ hh · nt · rows · left (còn chờ) · skip   // MMH_WatchRoute.gs / MMH_WatchText.gs / MMH_WatchBook.gs (Thông tin thầu MANI) — BULK_RE = tham số dạng "op=find&min=3" / "op=backfill&run=1"
   const q = Object.fromEntries(new URLSearchParams(RE === 'mắt' ? (MODE === 'ext' ? 'hours=24' : MODE === 'cover' ? 'fresh=1' : MODE === 'tau' ? 'op=nf' : MODE === 'merge' ? '' : MODE === 'health' ? 'op=get' : 'op=status') : RE));
+  if (MODE === 'health' && q.op === 'untrash' && q.loop) {   // 22/12/2026: khôi phục hồ sơ trong Thùng rác, 4 phần song song, lặp tới khi hết hoặc 17 phút
+    const parts = 4, t0 = Date.now(), sum = { restored: 0, err: 0, left: 0 };
+    await Promise.all(Array.from({ length: parts }, async (_, part) => { for (let k = 0; k < 8 && Date.now() - t0 < 12.5 * 60e3; k++) {
+      let r; try { r = await post({ action: 'botHealth', op: 'untrash', days: q.days || 7, run: 1, parts, part }); } catch (e) { r = { ok: false, error: e.message }; }
+      console.log('phần', part, JSON.stringify({ ok: r.ok, found: r.found, restored: r.restored, err: r.err, one: r.one, more: r.more, lastErr: r.lastErr, error: r.error })); sum.restored += r.restored || 0; sum.err += r.err || 0;
+      if (r.ok && !r.more) return; if (!r.ok) await new Promise(z => setTimeout(z, 15000)); } sum.left++; }));
+    console.log('KHÔI PHỤC:', JSON.stringify(sum)); process.exit(0);
+  }
   const r = await post(Object.assign({ action: MODE === 'route' ? 'botRoute' : MODE === 'book' ? 'botBook' : MODE === 'ext' ? 'botExtDiag' : MODE === 'cover' ? 'botCover' : MODE === 'tau' ? 'botTau' : MODE === 'merge' ? 'botMerge' : MODE === 'health' ? 'botHealth' : MODE === 'kqtt' ? 'botKqtt' : 'botText' }, q));
   const out = JSON.stringify(r, null, 1);
   console.log(out.length > 60000 ? out.slice(0, 60000) + '\n…(cắt bớt)' : out);

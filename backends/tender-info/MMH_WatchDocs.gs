@@ -114,13 +114,18 @@ function wtdOldClean_(force) {
 function wtdUntrash_(p) {
   const days = Math.min(30, Math.max(1, +p.days || 7)), run = wtS_(p.run) === '1', t0 = Date.now(), since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 19);
   const out = { ok: true, op: 'untrash', days: days, run: run, found: 0, restored: 0, err: 0, sample: [] }; let tok = null;
+  const parts = Math.min(6, Math.max(1, +p.parts || 1)), part = (+p.part || 0) % parts;   // chia phần theo mã file ⇒ chạy song song, không đụng nhau
   do {
     const r = Drive.Files.list({ q: "trashed = true and 'me' in owners and modifiedDate > '" + since + "'", maxResults: 500, pageToken: tok, fields: 'nextPageToken,items(id,title,mimeType)' });
     (r.items || []).forEach(function (f) {
       if (!/^(IB|PL|DC|CI)\d{8,}[-\d]* - /.test(f.title) || /folder$/.test(f.mimeType) || WTD_OLD_RE.test(f.title)) return;
+      if (parts > 1 && f.id.charCodeAt(f.id.length - 2) % parts !== part) return;
       out.found++; if (out.sample.length < 5) out.sample.push(f.title.slice(0, 60));
       if (!run) return; if (Date.now() - t0 > 240000) { out.more = true; return; }
-      try { Drive.Files.untrash(f.id); Drive.Files.patch({ title: wtdOldName_(f.title) }, f.id); out.restored++; } catch (e) { out.err++; out.lastErr = String(e.message || e).slice(0, 160); }
+      try {
+        const d = out.one === 0 ? null : Drive.Files.patch({ title: wtdOldName_(f.title), labels: { trashed: false } }, f.id);   // 1 lệnh; Drive không nhận ⇒ 2 lệnh
+        if (d && d.labels && d.labels.trashed === false) out.one = 1; else { out.one = 0; Drive.Files.untrash(f.id); if (!d) Drive.Files.patch({ title: wtdOldName_(f.title) }, f.id); }
+        out.restored++; } catch (e) { out.err++; out.lastErr = String(e.message || e).slice(0, 160); }
     });
     tok = out.more ? null : r.nextPageToken;
   } while (tok && Date.now() - t0 < 240000);
