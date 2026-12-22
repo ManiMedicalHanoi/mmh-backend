@@ -32,10 +32,11 @@
  *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576,
+const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576
   // v1.8 (03/12/2026, người dùng: "gói có cả dòng sp nha khoa thì vẫn phải gửi tới PIC sales nha khoa"): line = 'dent' ⇒ thư riêng phần nha khoa của gói,
   // To PIC nha khoa theo miền (Viet Bắc · Vinh Trung · Phuong Nam, miền theo WTD_REGION), trạng thái NPPD_<số> (thử: NPPDT_)
-  DENT: { 'Miền Bắc': 'Viet', 'Miền Trung': 'Vinh', 'Miền Nam': 'Phuong' } };
+  // PIC: wtrDentPic_ (theo miền + ngoại lệ WTR.DENT_X, vd. Thanh Hóa = Viet)
+};
 
 function nppmAction_(p) {
   const op = wtS_(p.op) || 'state', P = PropertiesService.getScriptProperties();
@@ -148,8 +149,8 @@ function nppmSeenSet_(P, s) {
 /** người nhận theo địa bàn (tỉnh bệnh viện) — chỉ trả TÊN, email tra lúc gửi */
 function nppmWho_(p) {
   if (wtS_(p.line) === 'dent') {
-    const rg = wtdProvince_(wtS_(p.prov))[1] || wtdProvince_(wtS_(p.text))[1];
-    return { terr: rg, to: [NPPM.DENT[rg] || 'Vinh'], cc: NPPM.CC.slice() };
+    let pv = wtdProvince_(wtS_(p.prov)); if (!pv[1]) pv = wtdProvince_(wtS_(p.text));
+    return { terr: pv[1], to: [wtrDentPic_(pv[0], pv[1]) || 'Vinh'], cc: NPPM.CC.slice() };
   }
   if (wtS_(p.stage) === 'wk') return { terr: 'NS', to: [NPPM.TO.N, NPPM.TO.S], cc: NPPM.CC.slice() };
   const terr = wtrTerr_(wtS_(p.prov), wtS_(p.text)) || (/khang/i.test(wtS_(p.force)) ? 'S' : 'N');
