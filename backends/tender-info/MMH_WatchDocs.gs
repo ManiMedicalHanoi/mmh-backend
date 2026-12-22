@@ -64,23 +64,68 @@ function wtdDir_(sec) {
 function wtdPkgFolder_(sec, no, inv) {
   return wtSub_(wtdDir_(sec), (no + (inv ? ' - ' + inv : '')).slice(0, 120));
 }
-/** Lưu 1 file vào Drive; Excel ⇒ Google Sheet. Trả { id, url, name, gsheet } */
+/* ── LINK FILE KHÔNG CHẾT (22/12/2026, người dùng: "bấm vào link file toàn báo bị xoá… lưu lại 1 tuần rồi hãy xoá") ──
+   Nguyên nhân: mỗi lần bot / tiện ích tải lại 1 hồ sơ, bản cũ cùng tên bị bỏ vào Thùng rác và tạo file MỚI ⇒ link đã gửi trong email, app hỏng. Nay:
+   · nội dung y hệt (md5) ⇒ giữ nguyên file cũ, không tạo thêm · Google Sheet ⇒ ghi đè nội dung vào CHÍNH file cũ (link giữ nguyên; trả v để wtmMergeAll biết đọc lại)
+   · PDF / Word khác nội dung ⇒ tạo bản mới, bản cũ đổi tên "… (bản cũ yyyy-MM-dd)" giữ WTD_KEEP ngày rồi wtdOldClean_ mới bỏ vào Thùng rác. */
+const WTD_KEEP = 7, WTD_OLD_RE = /\(bản cũ (\d{4}-\d\d-\d\d)\)/;
+function wtdMd5_(bytes) { return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, bytes).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join(''); }
+function wtdOldName_(name) { const m = /^(.*?)(\.[a-z0-9]{2,5})?$/i.exec(name), t = ' (bản cũ ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') + ')'; return m[1] + t + (m[2] || ''); }
+function wtdLive_(folder, name) { const out = [], it = folder.getFilesByName(name); while (it.hasNext()) { const f = it.next(); if (!f.isTrashed()) out.push(f); } return out; }
+/** Lưu 1 file vào Drive; Excel ⇒ Google Sheet. Trả { id, url, name, gsheet, v? } */
 function wtdSave_(folder, name, bytes, mime) {
-  const ext = (name.match(/\.([a-z0-9]+)$/i) || [])[1] || '';
+  const ext = (name.match(/\.([a-z0-9]+)$/i) || [])[1] || '', md5 = wtdMd5_(bytes);
   const base = name.replace(/\.[a-z0-9]+$/i, '');
   if (/^xlsx?$/i.test(ext)) {
     try {
-      const old = folder.getFilesByName(base);
-      while (old.hasNext()) old.next().setTrashed(true);
-      const blob = Utilities.newBlob(bytes, mime || MimeType.MICROSOFT_EXCEL, name);
-      const f = Drive.Files.insert({ title: base, mimeType: MimeType.GOOGLE_SHEETS, parents: [{ id: folder.getId() }] }, blob, { convert: true, supportsAllDrives: true });
-      return { id: f.id, url: 'https://docs.google.com/spreadsheets/d/' + f.id + '/edit', name: base, gsheet: true };
+      const gUrl = function (id) { return 'https://docs.google.com/spreadsheets/d/' + id + '/edit'; };
+      const blob = Utilities.newBlob(bytes, mime || MimeType.MICROSOFT_EXCEL, name), old = wtdLive_(folder, base).filter(function (f) { return f.getMimeType() === MimeType.GOOGLE_SHEETS; })[0];
+      if (old) {
+        if (wtS_(old.getDescription()) === 'src:' + md5) return { id: old.getId(), url: gUrl(old.getId()), name: base, gsheet: true, v: md5.slice(0, 10) };
+        Drive.Files.update({ title: base, description: 'src:' + md5 }, old.getId(), blob, { convert: true, supportsAllDrives: true });
+        return { id: old.getId(), url: gUrl(old.getId()), name: base, gsheet: true, v: md5.slice(0, 10) };
+      }
+      const f = Drive.Files.insert({ title: base, description: 'src:' + md5, mimeType: MimeType.GOOGLE_SHEETS, parents: [{ id: folder.getId() }] }, blob, { convert: true, supportsAllDrives: true });
+      return { id: f.id, url: gUrl(f.id), name: base, gsheet: true, v: md5.slice(0, 10) };
     } catch (e) { Logger.log('wtdSave_ chuyển Google Sheet lỗi: ' + e.message); }
   }
-  const old = folder.getFilesByName(name);
-  while (old.hasNext()) old.next().setTrashed(true);
+  const olds = wtdLive_(folder, name);
+  for (let i = 0; i < olds.length; i++) {
+    let m = ''; try { if (olds[i].getSize() === bytes.length) m = wtS_(Drive.Files.get(olds[i].getId(), { supportsAllDrives: true, fields: 'md5Checksum' }).md5Checksum); } catch (e) {}
+    if (m === md5) return { id: olds[i].getId(), url: olds[i].getUrl(), name: name, gsheet: false };
+  }
   const f = folder.createFile(Utilities.newBlob(bytes, mime || 'application/octet-stream', name));
+  olds.forEach(function (o) { try { o.setName(wtdOldName_(name)); } catch (e) {} });
   return { id: f.getId(), url: f.getUrl(), name: name, gsheet: false };
+}
+/** bản cũ quá WTD_KEEP ngày ⇒ Thùng rác (Google tự xoá hẳn sau 30 ngày) — 1 lần / ngày ở wtTickB */
+function wtdOldClean_(force) {
+  const P = PropertiesService.getScriptProperties(), today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  if (!force && P.getProperty('WTD_CLEAN_DAY') === today) return { ok: true, skip: today };
+  const cut = Utilities.formatDate(new Date(Date.now() - WTD_KEEP * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), t0 = Date.now(); let tok = null, n = 0, seen = 0;
+  do {
+    const r = Drive.Files.list({ q: "title contains 'bản cũ' and trashed = false and 'me' in owners", maxResults: 200, pageToken: tok, fields: 'nextPageToken,items(id,title)' });
+    (r.items || []).forEach(function (f) { const m = WTD_OLD_RE.exec(f.title); if (!m) return; seen++; if (m[1] < cut && Date.now() - t0 < 60000) { try { Drive.Files.trash(f.id); n++; } catch (e) {} } });
+    tok = r.nextPageToken;
+  } while (tok && Date.now() - t0 < 60000);
+  P.setProperty('WTD_CLEAN_DAY', today); return { ok: true, seen: seen, trashed: n };
+}
+/** khôi phục hồ sơ thầu bị bỏ Thùng rác trong `days` ngày (tên "<Số TBMT / KHLCNT> - …"); đặt tên "(bản cũ …)" ⇒ link cũ mở lại được, tự dọn sau WTD_KEEP ngày */
+function wtdUntrash_(p) {
+  const days = Math.min(30, Math.max(1, +p.days || 7)), run = wtS_(p.run) === '1', t0 = Date.now(), since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 19);
+  const out = { ok: true, op: 'untrash', days: days, run: run, found: 0, restored: 0, err: 0, sample: [] }; let tok = null;
+  do {
+    const r = Drive.Files.list({ q: "trashed = true and 'me' in owners and modifiedDate > '" + since + "'", maxResults: 500, pageToken: tok, fields: 'nextPageToken,items(id,title,mimeType)' });
+    (r.items || []).forEach(function (f) {
+      if (!/^(IB|PL|DC|CI)\d{8,}[-\d]* - /.test(f.title) || /folder$/.test(f.mimeType) || WTD_OLD_RE.test(f.title)) return;
+      out.found++; if (out.sample.length < 5) out.sample.push(f.title.slice(0, 60));
+      if (!run) return; if (Date.now() - t0 > 240000) { out.more = true; return; }
+      try { Drive.Files.untrash(f.id); Drive.Files.patch({ title: wtdOldName_(f.title) }, f.id); out.restored++; } catch (e) { out.err++; out.lastErr = String(e.message || e).slice(0, 160); }
+    });
+    tok = out.more ? null : r.nextPageToken;
+  } while (tok && Date.now() - t0 < 240000);
+  if (tok) out.more = true;
+  return out;
 }
 
 /* ── Sheet tổng hợp ở thư mục mẹ ── */
@@ -496,7 +541,7 @@ function wtdUpload_(me, p) {
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH); cur = wtHitOne_(ss, h.key) || h;
     const files = (cur.files || []).filter(function (x) { return x.name !== sv.name; });
-    files.push({ name: sv.name, url: sv.url, id: sv.id, size: bytes.length, kind: docType, sec: sec, gsheet: sv.gsheet, by: me.pic });
+    files.push({ name: sv.name, url: sv.url, id: sv.id, size: bytes.length, kind: docType, sec: sec, gsheet: sv.gsheet, by: me.pic, v: sv.v || undefined });
     const info = Object.assign({}, cur.info);
     info.agentFiles = (info.agentFiles || []).map(function (a) { return a && orig && a.name === orig ? Object.assign({}, a, { done: wtNow_(), url: sv.url, file: sv.name }) : a; });
     sh.getRange(cur.row, 7).setValue(JSON.stringify(info));
@@ -580,5 +625,17 @@ function wtdDocs_(me, p) {
   const out = rows.filter(function (r) { return all || mine(r); }).map(function (r) { const o = Object.assign({}, r); delete o.w; return o; });
   out.sort(function (a, b) { return String(b.done).localeCompare(String(a.done)); });
   return { ok: true, all: all, n: out.length, rows: out };
+}
+/** file Drive đã tải của 1 số TBMT / KHLCNT (mọi dòng cùng số) — chỉ đọc đúng dòng của gói (TextFinder), không đọc cả sheet */
+function wtdPkFiles_(p) {
+  const no = wtS_(p.no).toUpperCase(); if (!/^[A-Z]{2}\d{8,}/.test(no)) return { ok: false, error: 'Thiếu số gói.' };
+  const seen = {}, f = []; let url = '', ag = 0, wait = 0;
+  wtHitsNo_(wtBook_(), no).forEach(function (h) {
+    if (wtBare_(h.no) !== wtBare_(no)) return; const I = h.info || {}; url = url || wtS_(I.url);
+    if (h.status === WT.ST.WAIT || h.status === WT.ST.WORK) wait = 1;
+    ag += (I.agentFiles || []).filter(function (a) { return a && typeof a === 'object' && !a.done; }).length;
+    (h.files || []).forEach(function (x) { if (!x || !x.url || seen[x.id || x.url]) return; seen[x.id || x.url] = 1; f.push({ n: wtS_(x.name), u: x.url, s: wtS_(x.sec), d: wtS_(x.kind) }); });
+  });
+  return { ok: true, no: no, files: f, url: url, agent: ag, wait: wait };
 }
 function wtdDocsBust_() { try { CacheService.getScriptCache().remove('wt_docs'); } catch (e) {} }

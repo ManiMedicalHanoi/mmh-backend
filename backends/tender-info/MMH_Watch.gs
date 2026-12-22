@@ -152,6 +152,7 @@ function wtDo_(a, p) {
   if (a === 'wKwSave') return wtkSave_(me, p);
   if (a === 'wAgentReq') return wtaReq_(me, p);
   if (a === 'wDocs') return wtdDocs_(me, p);
+  if (a === 'wPkFiles') return wtdPkFiles_(p);   // 22/12/2026: file Drive của 1 gói (Tender Result ▸ hồ sơ gói thầu)
   if (a === 'wPkgs') return wtdPkgs_(me, p);
   if (a === 'wRecent') return wtdRecent_(me, p);
   if (a === 'wAll') return wtdAll_(me, p);
@@ -743,6 +744,7 @@ function wtTickB() {
     };
     let data = null;
     step('đọc dữ liệu', function () { data = wtLoad_(wtBook_()); });
+    step('dọn bản cũ', function () { wtdOldClean_(); });
     if (data) {
       const prev = wtJson_(P.getProperty('WT_TICKB_LAST') || '', {}) || {}, late = {};
       (prev.st || []).forEach(function (x) { if (/^bỏ/.test(String(x[1]))) late[x[0]] = 1; });
@@ -894,7 +896,7 @@ function wtBotFile_(p) {
   try {
     const sh = wtSheet_(ss, WT.SH_H, WT.HH), cur = wtHitOne_(ss, h.key) || h;
     const files = (cur.files || []).filter(function (x) { return x.name !== name && x.name !== sv.name; });
-    files.push({ name: sv.name, url: f.getUrl(), id: f.getId(), size: bytes.length, kind: wtS_(p.kind), sec: sec, gsheet: sv.gsheet });
+    files.push({ name: sv.name, url: f.getUrl(), id: f.getId(), size: bytes.length, kind: wtS_(p.kind), sec: sec, gsheet: sv.gsheet, v: sv.v || undefined });
     sh.getRange(cur.row, 12).setValue(JSON.stringify(files));
   } finally { if (held) lock.releaseLock(); }
   wtdDocsBust_();

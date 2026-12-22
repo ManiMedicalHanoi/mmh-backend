@@ -84,6 +84,6 @@ function wtsStages_(line, fresh) {
 function wtsAction_(p) {
   const line = wtS_(p.line) === 'dent' ? 'dent' : 'surg', R = wtsRevGet_();
   let stages = null, err = '';
-  try { stages = wtsStages_(line, wtTrue_(p.fresh)); } catch (e) { err = String(e.message || e).slice(0, 200); }
+  if (wtS_(p.stages) !== '0') try { stages = wtsStages_(line, wtTrue_(p.fresh)); } catch (e) { err = String(e.message || e).slice(0, 200); }
   return { ok: true, v: WTSM.VER, line: line, rev: R && R.lines ? R.lines[line] : null, fy: R ? R.fy : '', revAt: R ? R.at : '', rate: R ? R.rate : 26000, stages: stages, stagesErr: err || undefined };
 }
