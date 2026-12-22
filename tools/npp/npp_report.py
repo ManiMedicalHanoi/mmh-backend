@@ -76,7 +76,7 @@ def num(s):
     except Exception: return 0
 def vnd(v): return f"{round(v):,}".replace(',', '.')
 def tr(v): return (f"{v/1e6:,.1f}".replace(',', 'X').replace('.', ',').replace('X', '.')) + ' tr đ'
-def usd(v): return '$' + f"{v/RATE:,.0f}"
+def usd(v): return '$' + f"{v/RATE:,.0f}".replace(',', '.')
 def H(s): return html.escape(str(s or ''))
 def pct(a, b): return (f"{(a/b-1)*100:+.1f}%".replace('.', ',')) if b else ''
 
