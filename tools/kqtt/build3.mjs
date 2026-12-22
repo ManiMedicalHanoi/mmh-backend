@@ -44,7 +44,7 @@ const CLEAN = { lo: { 'MK-DAO': 40000, 'MK-CHI': 15000, 'MK-KEP': 1500000, 'NG-M
     'NK-KEO-DAN': /\b(co|tam|que|choi|bong)\b.*(bond|keo|dan)|^(co|tam|que) |dung cu boi/ } };
 { const cnt = { mass: 0, acc: 0, price: 0 }, gram = t => { const m = /(\d+(?:[.,]\d+)?)\s*(g|gr|gam|gram)\b/.exec(t); const v = m ? parseFloat(m[1].replace(',', '.')) : 0; return v >= 1 && v <= 20 ? v : 0; };
   for (const a of D.rows) { const g = D.groups[a[1]].id, lo = CLEAN.lo[g]; if (!lo) continue; const nm = fo0(D.names[a[14]] || '');
-    if (CLEAN.not[g] && CLEAN.not[g].test(nm)) { a[0] = 0; cnt.acc++; continue; }   // a[0] = 0 ⇒ dòng bị bỏ ở bước dựng rows
+    if (CLEAN.not[g] && CLEAN.not[g].test(fo0(String(D.names[a[14]] || '').normalize('NFC').replace(/(^|\s)có(?=\s)/gi, ' ')))) { a[0] = 0; cnt.acc++; continue; }   // a[0] = 0 ⇒ dòng bị bỏ ở bước dựng rows
     const q = a[5], v = a[7]; if (!(q > 0 && v > 0)) continue; const u = v / q;
     if (g === 'NK-COMPOSITE' && u < 1500) { const per = gram(nm) || (/long|flow/.test(nm + ' ' + fo0(D.types[a[2]])) ? 2 : 4), grams = q / 1000;
       a[5] = Math.max(1, Math.round(grams / per)); a[6] = Math.round(v / a[5]); cnt.mass++; continue; }

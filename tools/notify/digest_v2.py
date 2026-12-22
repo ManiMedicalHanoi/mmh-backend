@@ -131,12 +131,14 @@ def sec_kq(L):
     for x in L:
         lines = x.get('lines') or []
         items = []
-        for l in lines[:3]:
+        # 22/12/2026 (người dùng): mặt hàng trúng = tên · mã sản phẩm · hãng · số lượng; hàng MANI trúng hiện đủ, hàng hãng khác tối đa 3 dòng
+        nshow = max(3, sum(1 for l in lines if l.get('mani')))
+        for l in lines[:nshow]:
             pr = K.b(usd_u(l['price'])) if l.get('price') else ''
             am = (' = ' + usd(l['amt'] / RATE) + ' USD') if l.get('amt') else ''
-            items.append('%s%s<br>%s' % (esc(l['t'][:90]), (' · ' + esc(l['brand'][:40])) if l.get('brand') else '',
+            items.append('%s<br>%s<br>%s' % (esc(l['t'][:90]), K.mute(' · '.join(t for t in [('Mã: ' + l['ma']) if l.get('ma') else '', l.get('brand', '')[:40]] if t)),
                                          K.mute(' '.join(t for t in [qty(l.get('qty'), l.get('unit')), ('× ' if pr else '')] if t)) + pr + K.mute(am)))
-        items = '<br>'.join(items) + more(len(lines), 3)
+        items = '<br>'.join(items).replace('<br>' + K.mute('') + '<br>', '<br>') + more(len(lines), nshow)
         if not lines: items = K.mute('Mặt hàng đọc từ HSMT (chưa có danh sách hàng hóa)')
         mine = [l for l in lines if l.get('mani') or l.get('npp')]
         if mine:
@@ -150,7 +152,7 @@ def sec_kq(L):
         v = x.get('usdMmh') or 0
         val = (K.color(usd(v), 'ok') + '<br>' + dur_note(x)) if v else (('—<br>' + K.mute('nhóm SP MMH trong gói ' + usd(x.get('usd')) + ' USD')) if x.get('usd') else '—')
         rows.append([pkg_cell(x, dmy(x.get('day'))), items or '—', who, val, usd(fy_part(v, x, 'kq'))])
-    return K.table(['Gói thầu', 'Mặt hàng · SL × đơn giá trúng (USD)', 'Nhà thầu trúng · giá trúng (USD)', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
+    return K.table(['Gói thầu', 'Mặt hàng trúng · mã · SL × đơn giá (USD)', 'Nhà thầu trúng · giá trúng (USD)', 'Doanh số ước tính (USD)', 'Ước tính FY%d (USD)' % FY], rows,
                    widths=[190, 220, 140, 80, 70], first_bold=False, right={3, 4},
                    hl=lambda r: 'MANI trúng' in r[2] or 'NPP của MMH' in r[2])
 

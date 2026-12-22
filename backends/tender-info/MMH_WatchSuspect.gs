@@ -331,7 +331,7 @@ function wtqFromTabs_(only) {
       const a0 = r[25], atv = a0 instanceof Date ? Utilities.formatDate(a0, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss') : wtS_(a0); if (atv > (P0.at || '')) P0.at = atv;
       const best = wtS_(r[22]), high = !!best, mani = wtS_(r[24]) === 'Có', kwTxt = wtS_(r[19]), grp = best || wtS_(r[20]);
       const brand = [wtS_(r[11]), wtS_(r[12])].filter(String).join(' / ');
-      const ln = { name: wtS_(r[9]), brand: wtS_(r[11]), maker: wtS_(r[12]), win: wtS_(r[8]), qty: r[15], unit: wtS_(r[14]), price: r[16], amt: r[17],
+      const ln = { name: wtS_(r[9]), ma: wtS_(r[10]), brand: wtS_(r[11]), maker: wtS_(r[12]), win: wtS_(r[8]), qty: r[15], unit: wtS_(r[14]), price: r[16], amt: r[17],
         lot: [wtS_(r[6]), wtS_(r[7])].filter(String).join(' · '), kw: kwTxt, grp: grp, high: high, mani: mani, tabs: [t] };
       if (rk) seen[rk] = ln;
       if ((P0.lines = P0.lines || []).length < 80) P0.lines.push(ln);
@@ -417,7 +417,7 @@ function wtqBuild_(opt) {
     P0.n++;
     const at0 = g(r, 'at'), atv = at0 instanceof Date ? Utilities.formatDate(at0, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss') : wtS_(at0); if (atv > (P0.at || '')) P0.at = atv;
     // v1.2 — đủ chi tiết cho báo cáo sáng theo PIC / email 1 gói (MMH_WatchRoute.gs): mọi dòng liên quan (≤ 80) + nhóm nha khoa / ngoại khoa
-    if ((P0.lines = P0.lines || []).length < 80) P0.lines.push({ name: name, brand: wtS_(g(r, 'brand')), maker: wtS_(g(r, 'maker')), win: wtS_(g(r, 'win')),
+    if ((P0.lines = P0.lines || []).length < 80) P0.lines.push({ name: name, ma: wtS_(g(r, 'code')), brand: wtS_(g(r, 'brand')), maker: wtS_(g(r, 'maker')), win: wtS_(g(r, 'win')),
       qty: g(r, 'qty'), unit: wtS_(g(r, 'unit')), price: g(r, 'price'), amt: g(r, 'amt'), lot: [wtS_(g(r, 'lot')), wtS_(g(r, 'lotN'))].filter(String).join(' · '),
       kw: kwTxt, grp: best || grpTxt, high: !!rh.length, mani: !!mani, tabs: Object.keys(tabs) });
     if ((P0.top = P0.top || []).length < 6) P0.top.push({ name: name, brand: [wtS_(g(r, 'brand')), wtS_(g(r, 'maker'))].filter(String).join(' / '), kw: kwTxt, grp: best || grpTxt, high: !!rh.length });
