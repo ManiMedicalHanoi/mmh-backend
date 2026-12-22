@@ -26,7 +26,7 @@ var KA = {
   TEAMS: { dent: { n: 'Dental Sales', sub: 'Nha khoa', spec: 'nha khoa', pics: ['Viet', 'Vinh', 'Phuong'] },
            surg: { n: 'Surgical Sales', sub: 'Nhãn khoa', spec: 'nhãn khoa', pics: ['Viet Ha', 'Khang'] } },
   GRP: { cl: 'Bệnh viện công lập', tn: 'Bệnh viện tư nhân', pk: 'Phòng khám', dh: 'Trường Đại học', dl: 'Đại lý', kh: 'Khác' },
-  BANDS: [['30-40', 0, 40], ['40-50', 41, 50], ['50-100', 51, 100], ['>100', 101, 1e9]],
+  BANDS: [['100-200', 0, 200], ['200-500', 201, 500], ['500-800', 501, 800], ['>800', 801, 1e9]],   // 22/12/2026: người dùng chia lại khoảng (trang quiz tự đọc theo kaMeta)
   SEC: [10, 10, 10], USD: 26000, TILES: 12,
   TAB: { set: 'HƯỚNG DẪN & CÀI ĐẶT', sum: 'TỔNG HỢP THEO SALES', acc: 'ĐỊA BÀN', bid: 'THẦU THEO BỆNH VIỆN', miss: 'BỆNH VIỆN CHƯA CÓ TRÊN CRM', res: 'KẾT QUẢ QUIZ' },
   C: { navy: '#2C4A5E', soft: '#EAF2F8', line: '#BCD4E6', cream: '#FBE9B7' },
@@ -443,7 +443,7 @@ function kaDiag_(p) {
   var P = PropertiesService.getScriptProperties();
   if (p.op === 'build') { kaBook_(); kaKey_(); return { ok: true, build: kaSoon_(3), last: kaJ_('KA_LAST'), err: kaJ_('KA_ERR') }; }
   if (p.op === 'test') { var out = []; Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (pic) { var t0 = Date.now(), D = kaLoad_(pic); if (!D) { out.push([pic, 'không có dữ liệu']); return; }
-    var s = kaStart_({ k: kaKey_(), pic: pic }), r = kaDone_({ k: kaKey_(), pic: pic, a1: '30-40', a2: 'cl', a3: s.tiles.slice(0, 3), ms: [1000, 2000, 3000], thu: '1' });
+    var s = kaStart_({ k: kaKey_(), pic: pic }), r = kaDone_({ k: kaKey_(), pic: pic, a1: KA.BANDS[0][0], a2: 'cl', a3: s.tiles.slice(0, 3), ms: [1000, 2000, 3000], thu: '1' });
     out.push({ ok: s.ok && r.ok, tiles: s.tiles.length, acc: s.acc.length, total: r.r.q1.total, visits: r.r.q2.visits, top: r.r.q3.top.length, ranked: r.r.q3.ranked, ms: Date.now() - t0 }); }); }); return { ok: true, test: out, board: kaBoard_({ k: kaKey_() }).ok }; }
   return { ok: true, v: KA.VER, last: kaJ_('KA_LAST'), err: kaJ_('KA_ERR'), set: kaSettings_(null, true) };
 }

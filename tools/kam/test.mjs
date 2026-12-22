@@ -43,12 +43,15 @@ assert.equal(k, 'khoaquizgia01', 'giữ khoá của mã QR đã gửi');
 assert.equal(X.call('kaMeta', { k: 'sai' }).code, 'KEY'); assert.equal(X.call('kaStart', { pic: 'Viet' }).code, 'KEY');
 const m = X.call('kaMeta', { k }); assert.deepEqual(m.sec, [10, 10, 10]);
 const s = X.call('kaStart', { k, pic: 'Viet' }); assert.equal(s.tiles.length, 12); assert.ok(!s.acc.some(x => x[0] === 'D6' || x[0] === 'D8')); assert.ok(s.tiles.includes('D1') && s.tiles.includes('D2')); assert.ok(!JSON.stringify(s).includes('300'), 'không gửi doanh số trước khi trả lời');
-const r = X.call('kaDone', { k, pic: 'Viet', a1: '40-50', a2: 'cl', a3: ['D1', 'D2', 'D4', 'D5'], ms: [1000, 2000, 9000], rid: 'r1' }).r;
+const r = X.call('kaDone', { k, pic: 'Viet', a1: '100-200', a2: 'cl', a3: ['D1', 'D2', 'D4', 'D5'], ms: [1000, 2000, 9000], rid: 'r1' }).r;
 assert.equal(r.q1.total, 47); assert.equal(r.q1.ok, 1); assert.equal(r.q2.byVisit, 'Phòng khám'); assert.equal(r.q2.ok, 0); assert.equal(r.q2.byRev, 'Phòng khám'); assert.equal(r.q3.picks.length, 3); assert.equal(r.q3.hit, 2); assert.equal(r.q3.topV, 3); assert.deepEqual(r.q3.top.map(e => e.c), ['D2', 'D1']);
-X.call('kaDone', { k, pic: 'Viet', a1: '40-50', a2: 'cl', a3: ['D1'], rid: 'r1' }); X.call('kaDone', { k, pic: 'Phuong', a1: '', a2: '', a3: [], rid: 'r2', thu: '1' });
+X.call('kaDone', { k, pic: 'Viet', a1: '100-200', a2: 'cl', a3: ['D1'], rid: 'r1' }); X.call('kaDone', { k, pic: 'Phuong', a1: '', a2: '', a3: [], rid: 'r2', thu: '1' });
 assert.equal(ss.getSheetByName('KẾT QUẢ QUIZ').getLastRow(), 2, 'gửi lại cùng lượt / chạy thử không ghi thêm');
 const e = X.call('kaDone', { k, pic: 'Vinh', a1: '', a2: '', a3: [], rid: 'r3' }).r; assert.equal(e.q1.total, 1); assert.equal(e.q2.byVisit, ''); assert.equal(e.q3.hit, 0);
-const bd = X.call('kaBoard', { k }); assert.deepEqual(bd.rows.map(x => x.pic), ['Viet', 'Vinh']); assert.equal(bd.rows[0].hit, 2); assert.equal(bd.rows[0].a1, '40-50');
+const bd = X.call('kaBoard', { k }); assert.deepEqual(bd.rows.map(x => x.pic), ['Viet', 'Vinh']); assert.equal(bd.rows[0].hit, 2); assert.equal(bd.rows[0].a1, '100-200');
+/* khoảng đáp án câu 1: liền nhau, mốc đầu / cuối đúng khoảng */
+assert.deepEqual(m.bands, ['100-200', '200-500', '500-800', '>800']);
+for (const [n, b] of [[1, 0], [200, 0], [201, 1], [500, 1], [501, 2], [800, 2], [801, 3], [5000, 3]]) { const q = X.run(`JSON.stringify(kaJudge_({ pic: 'Viet', grp: [['Phòng khám', ${n}, 0, 0, 0]], ent: [] }, { a1: '${m.bands[b]}', a2: '', a3: [] }).q1)`); assert.equal(JSON.parse(q).ok, 1, n + ' địa bàn'); }
 /* đóng quiz trên Sheet */
 { const sh = ss.getSheetByName('HƯỚNG DẪN & CÀI ĐẶT'); sh.getRange(3, 2).setValue('Đóng'); sh.getRange(6, 2).setValue(20); delete X.cache.ka_set; assert.equal(X.call('kaMeta', { k }).code, 'CLOSED'); sh.getRange(3, 2).setValue('Mở'); delete X.cache.ka_set; assert.deepEqual(X.call('kaMeta', { k }).sec, [10, 10, 20]); X.run('kaBuild_()'); assert.deepEqual(X.call('kaMeta', { k }).sec, [10, 10, 20], 'cài đặt giữ khi dựng lại'); }
 /* chẩn đoán không lộ khoá QR, tên khách */
