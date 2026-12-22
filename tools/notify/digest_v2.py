@@ -273,8 +273,14 @@ def build(P, other, day, fr, to, SUM=None):
     for S in (SUM or {}).values():
         if S and S.get('rev') and P['pic'] in ((S['rev'].get('pics') or {})):
             hi = sum(1 for x in pend if x.get('top') or any(r.get('rank') == 1 or r.get('n') == 1 for r in x.get('lots_r') or []))
-            rows += RS.block(S, None, pic=P['pic'], groups=False, pend=(len(pend), hi, s_pd),
-                             title='Số liệu %s %s của bạn' % (RS.LINE_NAME.get(S.get('line'), ''), S.get('fy', '')))
+            pt = RS.person_table(S, P['pic'], None)   # 22/12/2026: Existing Tender · Potential của đúng địa bàn (không dùng bảng tổng)
+            if pt:
+                rows += pt
+                rows.append(K.p(f"Gói nhà phân phối của MMH đang dự, chờ kết quả: <b>{len(pend)}</b> gói, khả năng cao <b>{hi}</b> gói" + (f", doanh số MMH nếu trúng <b>{usd(s_pd)}</b>" if s_pd else '') + '.'))
+                rows.append(RS.week_line((S['rev'].get('weekPics') or {}).get(P['pic']), S['rev'].get('gname') or {}, S['rev'].get('unit') or {}, 'bạn'))
+            else:
+                rows += RS.block(S, None, pic=P['pic'], groups=False, pend=(len(pend), hi, s_pd),
+                                 title='Số liệu %s %s của bạn' % (RS.LINE_NAME.get(S.get('line'), ''), S.get('fy', '')))
     rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
     rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
     rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, chưa có kết quả · %d gói' % len(pend)))

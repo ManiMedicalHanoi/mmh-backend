@@ -95,6 +95,78 @@ def fy_table(SM, n=1):
             K.p(K.mute(f'USD theo giá MMH bán cho nhà phân phối, phần phát sinh trong {fy} · số liệu lúc {at}.'))]
 
 
+# 22/12/2026 (người dùng): thống kê TỪNG SALES chia Existing Tender (từ FY trước · FY này: New chuyển từ hãng khác / Remaining) và Potential (Expected · Not Yet Updated);
+# bảng tổng (fy_table) CHỈ ở email tổng hợp tuần. Nguồn: rev.cells = [tỉnh, PIC, nhóm SP, loại, USD, số bệnh viện] (tools/market/build.mjs mục 9) — cùng nguồn với Tender Map.
+def prev_fy(fy):
+    try: return 'FY%d' % (int(str(fy).replace('FY', '')) - 1)
+    except ValueError: return 'FY trước'
+
+
+def cats(fy):
+    return [('cf', f'From {prev_fy(fy)} and earlier', 'hợp đồng từ năm trước, còn hiệu lực'), ('nc', f'{fy} · New', 'chuyển từ hãng khác sang MANI'),
+            ('nr', f'{fy} · Remaining', 'đã dùng MANI, trúng lại'), ('nf', f'{fy} · Chưa có lịch sử thầu', 'không rõ trước đó dùng hãng nào'),
+            ('bid', 'Submitted, awaiting result', 'nhà phân phối đã nộp hồ sơ'), ('exp', 'Expected', 'Sales đã cập nhật'), ('no', 'Not Yet Updated', f'hết hạn trong {fy}, chưa cập nhật')]
+
+
+EX, PO = ('cf', 'nc', 'nr', 'nf'), ('bid', 'exp', 'no')
+
+
+def has_pic(S, pic):
+    return bool(pic and S and S.get('rev') and any(c[1] == pic for c in S['rev'].get('cells') or []))
+
+
+def person_table(S, pic, n=1):
+    """1 Sales, 1 chuyên khoa: chỉ địa bàn người đó phụ trách. Không có số của người đó ⇒ [] (không thay bằng số tổng)."""
+    if not has_pic(S, pic):
+        return []
+    R, fy = S['rev'], S.get('fy', '')
+    C = [c for c in R['cells'] if c[1] == pic and c[3] in EX + PO]
+    gn, nh = R.get('gname') or {}, R.get('nh') or {}
+    gs = sorted({c[2] for c in C}, key=lambda g: -sum(c[4] for c in C if c[2] == g))
+    top, more = gs[:4] if len(gs) <= 4 else gs[:3], [] if len(gs) <= 4 else gs[3:]
+    m = lambda ks, g=None: sum(c[4] for c in C if c[3] in ks and (g is None or c[2] in g))
+    v = lambda x: usd(x) if round(x) else '—'
+    cols = [[g] for g in top] + ([more] if more else [])
+    h = lambda k: nfmt(nh.get(pic + '|' + k)) if nh.get(pic + '|' + k) else '—'
+    line = lambda lab, ks, k, bold: [('<b>%s</b>' % lab) if bold else lab, ('<b>%s</b>' if bold else '%s') % h(k), '<b>%s</b>' % v(m(ks))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g))) for g in cols]
+    rows, CT = [], cats(fy)
+    for lab, ks, k in (('Existing Tender', EX, 'ex'), ('Potential', PO, 'po')):
+        rows.append(line(lab, ks, k, True))
+        for c, nm, note in CT:
+            if c in ks and (m((c,)) or c not in ('nf',)):
+                rows.append(line('&nbsp;&nbsp;&nbsp;' + K.esc(nm) + '<br>&nbsp;&nbsp;&nbsp;' + K.mute(note), (c,), c, False))
+    prov = {}
+    for c in C:
+        prov[c[0]] = prov.get(c[0], 0) + c[4]
+    w = max(60, int(270 / len(cols))) if cols else 270
+    names = [K.esc((gn.get(g[0], g[0]) if len(g) == 1 else 'Nhóm khác').replace(' nhãn khoa', '').replace(' nha khoa', '').replace(' (MMG)', '')) for g in cols]
+    ttl = f"Doanh số MMH từ thầu {fy} · {LINE_NAME.get(S.get('line'), '')} · địa bàn {pic}"
+    return [K.h(n, ttl) if n else K.sub(ttl),
+            K.p(f"Existing Tender <b>{usd(m(EX))}</b> (từ {prev_fy(fy)}: {usd(m(('cf',)))}, trúng trong {fy}: {usd(m(('nc', 'nr', 'nf')))}), Potential <b>{usd(m(PO))}</b> (đã nộp hồ sơ {usd(m(('bid',)))}, Expected {usd(m(('exp',)))}, Not Yet Updated {usd(m(('no',)))})."),
+            K.table(['Loại', 'Số bệnh viện', 'Tổng'] + names, rows, widths=[265, 75, 90] + [w] * len(cols), first_bold=False, right=set(range(1, 3 + len(cols))), hl=lambda r: r[0].startswith('<b>')),
+            K.p(K.mute(f"USD theo giá MMH bán cho nhà phân phối, phần phát sinh trong {fy}, {len(prov)} tỉnh thành phụ trách · số liệu lúc {K.esc(S.get('revAt') or '')}."))]
+
+
+def flow_table(SM, n=1):
+    """email tổng hợp tuần: cùng cách chia, theo chuyên khoa và từng Sales"""
+    L = [(l, SM[l]) for l in ('surg', 'dent') if (SM.get(l) or {}).get('rev') and SM[l]['rev'].get('cells')]
+    if not L:
+        return []
+    fy = L[0][1].get('fy', '')
+    v = lambda x, b=False: (('<b>%s</b>' if b else '%s') % usd(x)) if round(x) else '—'
+    rows, G = [], [('cf',), ('nc', 'nf'), ('nr',), ('bid',), ('exp',), ('no',)]
+    for l, S in L:
+        C = S['rev']['cells']
+        m = lambda ks, pic=None: sum(c[4] for c in C if c[3] in ks and (pic is None or c[1] == pic))
+        rows.append(['<b>%s</b>' % K.esc(LINE_NAME[l])] + [v(m(g), True) for g in G])
+        for pic in sorted({c[1] for c in C}, key=lambda p: -m(EX + PO, p)):
+            if m(EX + PO, pic) and pic != '—':
+                rows.append(['&nbsp;&nbsp;&nbsp;' + K.esc(pic)] + [v(m(g, pic)) for g in G])
+    return [K.h(n, f'Doanh số {fy} theo Sales: Existing Tender và Potential'),
+            K.table(['Chuyên khoa · Sales', f'Existing · từ {prev_fy(fy)}', f'Existing · {fy} New', f'Existing · {fy} Remaining', 'Potential · đã nộp hồ sơ', 'Potential · Expected', 'Potential · Not Yet Updated'], rows,
+                    widths=[190, 85, 85, 85, 85, 85, 85], first_bold=False, right={1, 2, 3, 4, 5, 6}, hl=lambda r: r[0].startswith('<b>'))]
+
+
 def stages_row(st, pic=None):
     """1 bảng: số gói theo giai đoạn (từ đầu FY, chỉ gói đọc được dữ liệu có sản phẩm MMH)"""
     if not st:

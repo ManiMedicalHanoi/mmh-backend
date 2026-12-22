@@ -33,6 +33,4 @@ jobs:
         if: ${{ success() && (inputs.mode || 'run') == 'run' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh workflow run kqtt-push.yml --ref main -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && echo "Đã gọi kqtt-push" || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: market-summary, path: work/market-*.json, retention-days: 7, if-no-files-found: ignore }
+      # 22/12/2026: KHÔNG tải market-*.json lên artifact nữa — kho công khai, trong đó có doanh số
