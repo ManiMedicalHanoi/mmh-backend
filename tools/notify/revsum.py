@@ -178,8 +178,6 @@ def prev_fy(fy):
 def cats(fy):
     """dòng con của bảng từng Sales: (khoá đếm bệnh viện, mã loại, nhãn, ghi chú)"""
     return [('cf', ('cf',), f'Từ {prev_fy(fy)}', 'hợp đồng từ năm trước, còn hiệu lực'), ('nw', NW, f'Có kết quả trong {fy}', ''),
-            ('bid', ('bid',), 'Nhà phân phối của MMH đang dự', 'đã nộp hồ sơ, chờ kết quả'), ('po', ('po',), 'Đang mời thầu', 'chưa đóng thầu, chưa thấy nhà phân phối của MMH dự'),
-            ('pu', ('pu',), 'Đang chấm thầu', 'chưa có danh sách nhà thầu'), ('pd', ('pd',), 'Chưa rõ danh mục', 'đã ra hồ sơ mời thầu, chưa xác nhận có hàng MMH'),
             ('exp', ('exp',), 'Expected', 'Sales đã cập nhật'), ('no', ('no',), 'Not Yet Updated', f'hết hạn trong {fy}, Sales chưa cập nhật')]
 
 
@@ -187,6 +185,11 @@ def cats(fy):
 PE = ('bid', 'po', 'pu', 'pd')
 NW, UN = ('nc', 'nr', 'nf'), ('exp', 'no')
 EX, PO = ('cf',) + NW, PE + UN
+
+
+def step(c):
+    """bước thầu của 1 dòng rev.cells: m đang mời thầu · c đang chấm thầu (bản dữ liệu cũ chưa có phần tử thứ 7 ⇒ theo loại)"""
+    return (c[6] if len(c) > 6 and c[6] else '') or {'bid': 'c', 'po': 'm', 'pu': 'c', 'pd': 'm'}.get(c[3], '')
 
 
 def has_pic(S, pic):
@@ -202,21 +205,27 @@ def person_table(S, pic, n=1):
     gn, nh = R.get('gname') or {}, R.get('nh') or {}
     gs = sorted({c[2] for c in C}, key=lambda g: -sum(c[4] for c in C if c[2] == g))
     top, more = gs[:4] if len(gs) <= 4 else gs[:3], [] if len(gs) <= 4 else gs[3:]
-    m = lambda ks, g=None: sum(c[4] for c in C if c[3] in ks and (g is None or c[2] in g))
+    m = lambda ks, g=None, st='': sum(c[4] for c in C if c[3] in ks and (g is None or c[2] in g) and (not st or step(c) == st))
     v = lambda x: usd(x) if round(x) else '—'
     cols = [[g] for g in top] + ([more] if more else [])
     h = lambda k: nfmt(nh.get(pic + '|' + k)) if nh.get(pic + '|' + k) else '—'
     ln = S.get('line'); fr = (R.get('flr') or {}).get(pic); rng = 'A%d:G%d' % tuple(fr) if fr else ''
     tb = lambda k, x: a(S, tab_of(k, ln), x) if k not in ('ex', 'pend', 'nout') else a(S, T_FL, x, rng)
-    line = lambda lab, ks, k, bold: [('<b>%s</b>' % lab) if bold else lab, tb(k, ('<b>%s</b>' if bold else '%s') % h(k)), tb(k, '<b>%s</b>' % v(m(ks)))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g))) for g in cols]
+    line = lambda lab, ks, k, bold, st='', tab='': [('<b>%s</b>' % lab) if bold else lab, tb(tab or k, ('<b>%s</b>' if bold else '%s') % h(k)), tb(tab or k, ('%s' if tab in PE and len(ks) == 1 else '<b>%s</b>') % v(m(ks, None, st)))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g, st))) for g in cols]
     rows, CT = [], cats(fy)
     nwn = ', '.join(f'{x} {usd(m((k,)))}' for k, x in (('nc', 'New'), ('nr', 'Remaining'), ('nf', 'chưa có lịch sử thầu')) if round(m((k,))))
     for lab, ks, k in (('Existing Tender', EX, 'ex'), ('Đã ra hồ sơ (Pending Tender)', PE, 'pend'), ('Chưa ra hồ sơ', UN, 'nout')):
         rows.append(line(lab, ks, k, True))
         for c, cs, nm, note in CT:
-            if cs[0] in ks and (round(m(cs)) or c not in ('po', 'pu', 'pd')):
+            if cs[0] in ks:
                 note = nwn if c == 'nw' else note
                 rows.append(line('&nbsp;&nbsp;&nbsp;' + a(S, tab_of(c, ln), K.esc(nm)) + ('<br>&nbsp;&nbsp;&nbsp;' + K.mute(note) if note else ''), cs, c, False))
+        if k == 'pend':   # nhà phân phối của MMH dự = tập con của bước đang mời / đang chấm, không phải mục ngang hàng (người dùng 22/12/2026)
+            for st, nm, tab in (('m', 'Đang mời thầu', 'po'), ('c', 'Đang chấm thầu', 'pu')):
+                rows.append(line('&nbsp;&nbsp;&nbsp;' + a(S, tab_of(tab, ln), nm), PE, 'st_' + st, False, st, tab))
+                for c, sub in (('bid', 'nhà phân phối của MMH dự'), ('pd', 'chưa xác nhận được danh mục')):
+                    if round(m((c,), None, st)):
+                        rows.append(line('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + K.mute('trong đó ' + sub), (c,), c + '_' + st, False, st, c))
     prov = {}
     for c in C:
         prov[c[0]] = prov.get(c[0], 0) + c[4]
