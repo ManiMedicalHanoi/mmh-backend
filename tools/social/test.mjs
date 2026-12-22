@@ -160,8 +160,12 @@ function makeMeta(state) {
     if ((m = /^(\d+)\/posts$/.exec(p))) return { data: (state.posts || []).filter((x) => x.page === m[1]).map((x) => x.obj) };
     if ((m = /^(\d+_\d+)\/insights$/.exec(p))) {
       const metrics = q.metric.split(',');
-      if (metrics.includes('post_impressions')) return { error: { code: 100, message: '(#100) invalid metric' } };
-      return { data: metrics.map((name) => ({ name, period: 'lifetime', values: [{ value: state.postView || 100 }] })) };
+      if (metrics.includes('post_impressions') || metrics.includes('post_impressions_unique')) return { error: { code: 100, message: '(#100) invalid metric' } };
+      if (state.uniqErr && metrics.includes('post_total_media_view_unique')) return { error: { code: 1, message: 'Please reduce the amount of data' } };
+      // như Meta thật (v27, 22/12/2026): số người xem của bài về 2 dòng — lifetime rồi day
+      return { data: metrics.flatMap((name) => name === 'post_total_media_view_unique'
+        ? [{ name, period: 'lifetime', values: [{ value: state.postReach || 60 }] }, { name, period: 'day', values: [{ value: 0 }, { value: 0 }] }]
+        : [{ name, period: 'lifetime', values: [{ value: state.postView || 100 }] }]) };
     }
     if (p === '' && q.ids) { const o = {}; q.ids.split(',').forEach((id) => { const x = (state.posts || []).find((y) => y.obj.id === id); if (x) o[id] = { id, full_picture: 'https://scontent/new_' + id + '.jpg', attachments: x.obj.attachments }; }); return o; }
     if ((m = /^(\d+_\d+)\/comments$/.exec(p))) { state.commentQ = q; return { data: state.comments || [] }; }
@@ -295,7 +299,17 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.ctx.spRun_('hourly', {});
   const p2 = rows(env, 'POSTS');
   const old = p2.find((r) => r[0] === PG + '_1');
-  check('S-07 bài mới thêm dòng, bài cũ cập nhật số', p1.length === 1 && p2.length === 2 && old[9] === 25 && old[7] === 100 && old[8] === 100, JSON.stringify(p2));
+  check('S-07 bài mới thêm dòng, bài cũ cập nhật số', p1.length === 1 && p2.length === 2 && old[9] === 25 && old[7] === 60 && old[8] === 100, JSON.stringify(p2));
+  {
+    const bt = env.call({ action: 'spBoot', tk: ADMIN_TK, from: day(-27), to: day(0), fresh: 1 }), bp = (bt.posts || []).find((x) => x.id === PG + '_1'), bb = (bt.base || []).find((x) => x[0] === PG + '_1');
+    check('S-07b spBoot: người tiếp cận riêng (rc, base[16]), lượt xem giữ nguyên nghĩa (v, im, base[4])', bp && bp.rc === 60 && bp.v === 100 && bp.im === 100 && bb && bb[4] === 100 && bb[16] === 60, JSON.stringify([bp, bb]).slice(0, 500));
+    state.uniqErr = 1; state.postView = 130; env.ctx.spRun_('hourly', {});
+    const e1 = rows(env, 'POSTS').find((r) => r[0] === PG + '_1');
+    check('S-07c Meta lỗi mã 1 ở số người ⇒ vẫn lấy lượt xem mới, giữ số người cũ', e1[7] === 60 && e1[8] === 130, JSON.stringify(e1));
+    state.uniqErr = 0; state.fail = (p) => /_\d+\/insights$/.test(p); env.ctx.spRun_('hourly', {}); state.fail = null;
+    const e2 = rows(env, 'POSTS').find((r) => r[0] === PG + '_1');
+    check('S-07d Meta lỗi cả lệnh ⇒ giữ mọi số cũ', e2[7] === 60 && e2[8] === 130 && /130/.test(e2[15]), JSON.stringify(e2));
+  }
   const cs = rows(env, 'COMMENTS_STATS');
   const all = JSON.stringify(env.book().sheets.map((s) => s.data));
   check('S-08a đếm đúng: 3 bình luận khách, 2 chưa trả lời, 1 chưa trả lời > 24 giờ, trả lời TB 2 giờ', cs.length === 1 && cs[0][2] === 3 && cs[0][3] === 2 && cs[0][4] === 1 && cs[0][5] === 2, JSON.stringify(cs));
@@ -405,7 +419,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const f2 = env.call({ action: 'spFresh', tk: STAFF_TK });
   check('S-22c bấm lại trong 60 giây ⇒ không gọi Meta lần nữa', f2.ok && f2.recent, JSON.stringify(f2));
   const b = env.call({ action: 'spBoot', tk: STAFF_TK });
-  check('S-22d spBoot có bài mới, base 365 ngày, sync, gen', b.posts.some((x) => x.id === PG + '_2') && b.base.length === 2 && b.base[0].length === 16 && b.sync && b.gen === g1.gen, JSON.stringify({ n: b.base.length, sync: b.sync }));
+  check('S-22d spBoot có bài mới, base 365 ngày, sync, gen', b.posts.some((x) => x.id === PG + '_2') && b.base.length === 2 && b.base[0].length === 17 && b.sync && b.gen === g1.gen, JSON.stringify({ n: b.base.length, sync: b.sync }));
   check('S-22e quảng cáo hôm nay được lấy (số tạm)', rows(env, 'ADS').some((r) => r[3] === 'C1'));
   const bad = env.call({ action: 'spFresh' });
   check('S-22f không đăng nhập ⇒ từ chối', !bad.ok && bad.code === 'AUTH', JSON.stringify(bad));

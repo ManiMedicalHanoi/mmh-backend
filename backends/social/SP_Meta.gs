@@ -156,11 +156,19 @@ function spInsights_(objId, metrics, token, params) {
   const want = metrics.filter(function (m) { return !bad[m]; });
   const out = { values: {}, errors: [] };
   if (!want.length) return out;
-  const take = function (r) { (r.data || []).forEach(function (x) { out.values[x.name] = x.values || []; }); };
+  // v1.7: chỉ số của BÀI (không truyền period) có thể về 2 dòng cùng tên: lifetime (tổng) + day (riêng hôm đó, thường 0).
+  //       Trước lấy dòng cuối ⇒ người xem mọi bài = 0. Nay ưu tiên dòng lifetime (dòng không ghi period coi như lifetime).
+  const perObj = !(params && params.period);
+  const life = {};
+  const take = function (r) { (r.data || []).forEach(function (x) {
+    if (perObj && x.period && x.period !== 'lifetime') { if (life[x.name] || out.values[x.name] || /_unique$/.test(x.name)) return; }   // số người theo ngày không phải tổng ⇒ thà để trống
+    else life[x.name] = 1;
+    out.values[x.name] = x.values || [];
+  }); };
   const base = Object.assign({}, params || {});
   let r = spGraph_(objId + '/insights', Object.assign({ metric: want.join(',') }, base), token);
   if (!r.error) { take(r); return out; }
-  if (String(r.error.code) !== '100') { out.errors.push(r.error.message); return out; }
+  if (String(r.error.code) !== '100' && !(perObj && String(r.error.code) === '1')) { out.errors.push(r.error.message); return out; }   // v1.7: mã 1 = 1 chỉ số của bài lỗi ⇒ cũng thử từng cái
   want.forEach(function (m) {                                  // 1 chỉ số sai làm hỏng cả lệnh ⇒ thử từng chỉ số
     const r1 = spGraph_(objId + '/insights', Object.assign({ metric: m }, base), token);
     if (r1.error) {
@@ -189,7 +197,7 @@ function spMetricProbe_(p) {
   if (pid) {
     SPM.POST_METRICS.forEach(function (m) {
       const r = spGraph_(pid + '/insights', { metric: m }, tok);
-      out.post_metrics[m] = r.error ? 'LỖI ' + r.error.code + ': ' + r.error.message : (r.data && r.data[0] ? (r.data[0].values || []).map(function (v) { return v.value; }) : 'trống');
+      out.post_metrics[m] = r.error ? 'LỖI ' + r.error.code + ': ' + r.error.message : (r.data || []).map(function (x) { return [x.period || '', (x.values || []).map(function (v) { return v.value; })]; });   // v1.7: mọi dòng + period
     });
   }
   out.post = pid || (posts.error ? posts.error.message : 'không có bài');
@@ -429,9 +437,10 @@ function spTaskPosts_(task, deadline) {
     const v = {};
     Object.keys(ins.values).forEach(function (m) { const a = ins.values[m]; v[m] = a.length ? a[a.length - 1].value : ''; });
     if (ins.errors.length && errs.length < 3) errs.push(ins.errors[0]);
+    const pk = function (c) { const y = spPick_(v, c); return y === '' && ins.errors.length ? undefined : y; };   // v1.7: Meta lỗi ⇒ giữ số cũ, không ghi đè ô trống
     rows.push([x.id, id, name, Utilities.formatDate(new Date(x.c), SP.TZ, 'yyyy-MM-dd HH:mm'), x.ty, x.m, x.u,
-      spPick_(v, SPM.POST_COLS.viewers), spPick_(v, SPM.POST_COLS.views), x.re, x.co, x.sh, spPick_(v, SPM.POST_COLS.clicks), spPick_(v, SPM.POST_COLS.video),
-      undefined, JSON.stringify(v), cfg.graphV, spNow_(), x.pic || '']);          // cột "Có quảng cáo" + QC: việc postAds ghi, giữ nguyên
+      pk(SPM.POST_COLS.viewers), pk(SPM.POST_COLS.views), x.re, x.co, x.sh, pk(SPM.POST_COLS.clicks), pk(SPM.POST_COLS.video),
+      undefined, ins.errors.length && !Object.keys(v).length ? undefined : JSON.stringify(v), cfg.graphV, spNow_(), x.pic || '']);          // cột "Có quảng cáo" + QC: việc postAds ghi, giữ nguyên
     if (task.comments && Number(x.co) > 0) {
       const cs = spCommentStats_(x.id, id, tok);
       if (cs.error) { if (errs.length < 3) errs.push('Bình luận: ' + cs.error); }

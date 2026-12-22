@@ -31,9 +31,9 @@ function spAlertScan_(opt) {
   });
   // ② bài lan toả mạnh chưa chạy quảng cáo
   const PO = spRead_('POSTS'), byPg = {};
-  PO.forEach(function (r) { const d = spDT_(r[3]).slice(0, 10), v = Number(r[7]) || Number(r[8]) || 0; if (d >= spDayAdd_(today, -94) && d < spDayAdd_(today, -SPA.POST_DAYS) && v > 0) (byPg[spS_(r[1])] = byPg[spS_(r[1])] || []).push(v); });
+  PO.forEach(function (r) { const d = spDT_(r[3]).slice(0, 10), v = spPostViews_(r); if (d >= spDayAdd_(today, -94) && d < spDayAdd_(today, -SPA.POST_DAYS) && v > 0) (byPg[spS_(r[1])] = byPg[spS_(r[1])] || []).push(v); });
   PO.forEach(function (r) {
-    const d = spDT_(r[3]), v = Number(r[7]) || Number(r[8]) || 0, pg = spS_(r[1]);
+    const d = spDT_(r[3]), v = spPostViews_(r), pg = spS_(r[1]);
     if (d.slice(0, 10) < spDayAdd_(today, -SPA.POST_DAYS + 1) || spS_(r[19]) !== '' || spS_(r[14]) === 'Có') return;
     const a = (byPg[pg] || []).slice().sort(function (x, y) { return x - y; }); if (a.length < 5) return;
     const med = a.length % 2 ? a[a.length >> 1] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
