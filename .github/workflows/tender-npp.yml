@@ -14,7 +14,7 @@ on:
       day: { description: 'resend: ngày đã gửi (yyyy-mm-dd, trống = hôm nay)', default: '' }
       tbmt: { description: 'Số TBMT (tuỳ chọn, nhiều số cách dấu phẩy)', default: '' }
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
-      force: { description: 'Gửi lại gói đã gửi (chỉ khi nhập số TBMT)', type: boolean, default: false }
+      force: { description: 'Gửi lại gói đã gửi (chỉ khi nhập số TBMT; với resend: gửi lại cả gói đã gửi lại 1 lần)', type: boolean, default: false }
       max: { description: 'Số gói tối đa lượt này (trống = preview 1 · live tất cả)', default: '' }
 concurrency: { group: tender-npp, cancel-in-progress: false }
 permissions: { contents: read, actions: write }

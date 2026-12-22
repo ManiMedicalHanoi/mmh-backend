@@ -1763,3 +1763,4 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Nay `wtdDocsOf_(keys)` chỉ đọc cột Khoá CĐT + đúng các dòng của chủ đầu tư; đệm chữ hồ sơ (`wtpiDocIx_`) và Thông tin thầu MANI (`wtfBookIx_`) giữ 6 giờ, `wtTickB` ▸ `wtfWarm_` dựng lại 30 phút / lần (không xoá đệm khi có dữ liệu mới).
   Dấu `wt_docs_ok` (5 phút) = bản đệm `wt_docs` còn mới. Đo: workflow tải hàng loạt mode `health`, ô re `op=fac&src=csyt&name=<bệnh viện>&prov=<tỉnh>` (`&cold=1` = dựng lại đệm).
   Quy tắc mũi khoan nha khoa nhận thêm ngữ cảnh "đặt chốt", "Coltène" (dòng "Mũi khoan đặt chốt" bị bỏ sót vì tên không có chữ răng / nha).
+  Gửi lại thư kết quả LẦN NỮA cho đúng vài gói (mỗi thư mặc định chỉ gửi lại 1 lần): workflow Gói thầu NPP ▸ `mode=resend` + `tbmt` + tích `force`.
