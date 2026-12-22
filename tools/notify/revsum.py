@@ -211,7 +211,7 @@ def person_table(S, pic, n=1):
     h = lambda k: nfmt(nh.get(pic + '|' + k)) if nh.get(pic + '|' + k) else '—'
     ln = S.get('line'); fr = (R.get('flr') or {}).get(pic); rng = 'A%d:G%d' % tuple(fr) if fr else ''
     tb = lambda k, x: a(S, tab_of(k, ln), x) if k not in ('ex', 'pend', 'nout') else a(S, T_FL, x, rng)
-    line = lambda lab, ks, k, bold, st='', tab='': [('<b>%s</b>' % lab) if bold else lab, tb(tab or k, ('<b>%s</b>' if bold else '%s') % h(k)), tb(tab or k, '<b>%s</b>' % v(m(ks, None, st)))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g, st))) for g in cols]
+    line = lambda lab, ks, k, bold, st='', tab='': [('<b>%s</b>' % lab) if bold else lab, tb(tab or k, ('<b>%s</b>' if bold else '%s') % h(k)), tb(tab or k, ('%s' if tab in PE and len(ks) == 1 else '<b>%s</b>') % v(m(ks, None, st)))] + [(('<b>%s</b>' if bold else '%s') % v(m(ks, g, st))) for g in cols]
     rows, CT = [], cats(fy)
     nwn = ', '.join(f'{x} {usd(m((k,)))}' for k, x in (('nc', 'New'), ('nr', 'Remaining'), ('nf', 'chưa có lịch sử thầu')) if round(m((k,))))
     for lab, ks, k in (('Existing Tender', EX, 'ex'), ('Đã ra hồ sơ (Pending Tender)', PE, 'pend'), ('Chưa ra hồ sơ', UN, 'nout')):
