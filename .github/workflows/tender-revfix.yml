@@ -1,0 +1,31 @@
+name: Theo dõi thầu — đính chính doanh số
+# 22/12/2026 (người dùng yêu cầu): 1 email đính chính bảng doanh số FY của 1 Sales trong các thư kết quả đã gửi (tools/notify/rev_fix.py), từ mmh.notify, đúng To / CC cũ.
+# Chỉ chạy tay. Kho công khai ⇒ log chỉ in số đếm, không artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'dry = kiểm tra, không gửi · live = gửi', default: 'dry', type: choice, options: [dry, live] }
+      pic: { description: 'Tên Sales', default: '' }
+      line: { description: 'Chuyên khoa', default: 'dent', type: choice, options: [dent, surg] }
+      day: { description: 'Ngày đã gửi thư kết quả (yyyy-mm-dd, trống = hôm nay)', default: '' }
+      why: { description: 'Lý do, 1 câu (không ghi số tiền)', default: '' }
+concurrency: { group: tender-revfix, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      RF_MODE: ${{ inputs.mode }}
+      RF_PIC: ${{ inputs.pic }}
+      RF_LINE: ${{ inputs.line }}
+      RF_DAY: ${{ inputs.day }}
+      RF_WHY: ${{ inputs.why }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 tools/notify/rev_fix.py
