@@ -30,6 +30,8 @@ def fetch(post, line):
     """post = hàm gọi tender-info (dict ⇒ dict). Lỗi ⇒ None (email vẫn gửi phần khác)"""
     try:
         r = post({'action': 'botSum', 'line': line})
+        for c in ((r or {}).get('rev') or {}).get('cells') or []:   # nx = Not Yet Updated bổ sung từ kho thị trường
+            if c[3] == 'nx': c[3] = 'no'
         return r if r and r.get('ok') else None
     except Exception as e:
         print('botSum lỗi', line, e)
