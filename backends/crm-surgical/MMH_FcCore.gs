@@ -151,7 +151,8 @@ function fcBuild_(pkgs, opt){
     });
     /* NPP đã có hàng MANI ⇒ bỏ hàng MANI của KQ cùng TBMT (tránh cộng 2 lần) */
     Object.keys(res).forEach(function(k){ var r = res[k]; if(r.fromNpp) Object.keys(r.mani).forEach(function(t){ r.mani[t] = r.mani[t].filter(function(it){ return it.src !== 'KQ'; }); if(!r.mani[t].length) delete r.mani[t]; }); });
-    var W = Object.keys(res).map(function(k){ var r = res[k]; r.end = r.start ? r.start + (r.dur || 12) - 1 : 0; return r; })
+    /* 22/12/2026: hợp đồng bắt đầu THÁNG SAU ngày có kết quả (quy tắc người dùng chốt, cùng Tender Result · kho thị trường · email; trước tính ngay tháng phê duyệt) */
+    var W = Object.keys(res).map(function(k){ var r = res[k]; if(r.start) r.start += 1; r.end = r.start ? r.start + (r.dur || 12) - 1 : 0; return r; })
       .filter(function(r){ return Object.keys(r.mani).length || Object.keys(r.comp).length; })
       .sort(function(a, b){ return (b.start || 0) - (a.start || 0); });
     var npp = function(r){ return (r && r.npp) || h.npp || (/south|nam/i.test(h.region) ? 'I-Care' : /north|bac/i.test(h.region) ? 'Hùng Vĩ' : ''); };
@@ -182,7 +183,7 @@ function fcBuild_(pkgs, opt){
     var cur = W[0] || null;
     var nextStart = function(end){ return end >= FY0 - 1 ? end + 1 : 0; };     /* hết đúng T08 ⇒ bắt đầu T09; hết sớm hơn ⇒ chưa rõ mốc (trống) */
     /* đang dự thầu (NPP, chưa có kết quả) mới hơn gói gần nhất ⇒ là gói kế tiếp */
-    var pend = h.pk.filter(function(p){ return p.src !== 'KQ' && p.res === 'Pending' && (!cur || !p.start || p.start >= (cur.start || 0)); });
+    var pend = h.pk.filter(function(p){ return p.src !== 'KQ' && p.res === 'Pending' && (!cur || !p.start || p.start + 1 >= (cur.start || 0)); });
     var pendType = {};
     pend.forEach(function(p){
       p.items.forEach(function(it, j){

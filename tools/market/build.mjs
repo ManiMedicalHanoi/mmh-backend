@@ -58,7 +58,7 @@ async function post(b, tries = 8) {
   }
   throw new Error('Không gọi được tender-info ' + b.action + ' ' + (b.op || ''));
 }
-if (MODE === 'dash') { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', JSON.stringify(r)); process.exit(r.ok ? 0 : 1); }   // chỉ dựng lại tab Dashboard
+if (MODE === 'dash') { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? 'đã dựng' : JSON.stringify(r)); process.exit(r.ok ? 0 : 1); }   // chỉ dựng lại tab Dashboard
 async function pages(fn) { const out = []; let off = 0, guard = 0; for (;;) { const r = await fn(off); out.push(r); if (!(r.next > 0) || ++guard > 200) break; off = r.next; } return out; }
 function csv(text) {   // RFC 4180
   const rows = []; let row = [], cell = '', q = false;
@@ -998,7 +998,7 @@ if (MODE === 'run') {
   }
   if (FAURL) LINKS['Follow up by Account'] = FAURL;
   { const r = await post({ action: 'botMarket', op: 'revput', data: REVSUM }); log('Doanh số 4 tầng ⇒ máy chủ:', r.ok ? r.n + ' mảnh' : 'lỗi ' + r.error); }
-  { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? r.url : 'lỗi ' + r.error); }   // tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
+  { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? 'đã dựng' : 'lỗi ' + r.error); }   // tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (NOTE.length) { const r = await post({ action: 'botMarket', op: 'notify', items: NOTE.slice(0, 150) }); log('báo trước / đổi nhóm ⇒ RH_Notify:', r.sent, r.error || ''); }
   for (let t = 0; t < 3; t++) {   // tự theo dõi: dùng chung khoá ghi với các luồng tải ⇒ bận thì thử lại
     const r = await post({ action: 'botMarket', op: 'autowatch', items: AUTO });

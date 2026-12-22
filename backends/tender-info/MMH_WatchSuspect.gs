@@ -201,8 +201,8 @@ function wtqClassify_(name, ctx, ex) {
    do bệnh viện mắt mua. Hàm thuần (bộ dựng kho tools/market/build.mjs nạp chính file này). Trả '' = giữ, chữ = lý do bỏ. */
 const WTQS = {
   NOT: { 'NK-TAY-TRANG': [/gốc (oxy|oxi|clo|chlor)|chlorine|javen|sát khuẩn|tẩy (máu|màu|ố|vết)|đồ vải|giặt|cách ly|bảo vệ (lợi|nướu)/u, 'hóa chất tẩy trắng giặt là / sát khuẩn'],
-    'NK-KEO-DAN': [/cầm máu|keo (dán )?sinh học|chân răng|trụ implant|màng dán|adhesive (film|cover)|^bondex|bond ?elut|microamp|chiết pha rắn|bondmax|van khí/u, 'không phải keo dán nha khoa'],
-    'NK-COMPOSITE': [/^răng (bằng )?compo|răng nhựa|trám bít|bồn (rửa|tắm)|vít|biocomposite|đai trám|súng bơm|chậu rửa/u, 'không phải composite trám răng (răng giả, xi măng trám bít ống tủy, bồn rửa, vít, đai trám, súng bơm)'],
+    'NK-KEO-DAN': [/^(cọ|tăm|que|chổi|bông|dụng cụ bôi|cây bôi)(?![\p{L}])|cầm máu|keo (dán )?sinh học|chân răng|trụ implant|màng dán|adhesive (film|cover)|^bondex|bond ?elut|microamp|chiết pha rắn|bondmax|van khí/u, 'không phải keo dán nha khoa'],
+    'NK-COMPOSITE': [/^(cọ|tăm|que|chổi|dụng cụ bôi|cây bôi)(?![\p{L}])|^răng (bằng )?compo|răng nhựa|trám bít|bồn (rửa|tắm)|vít|biocomposite|đai trám|súng bơm|chậu rửa/u, 'không phải composite trám răng (răng giả, xi măng trám bít ống tủy, bồn rửa, vít, đai trám, súng bơm)'],
     'NK-MUI-KHOAN': [/tuyến yên|thần kinh|sọ não|khoan sọ|cuống sống|cột sống|đốt sống|chọc dò|cho vít|mũi khoan (mini|maxi)(?![\p{L}])|hàm mặt đường kính|mũi khoan hàm mặt|nội soi|mài xương loại|đường kính 20 ?mm/u, 'mũi khoan phẫu thuật thần kinh, cột sống, hàm mặt'],
     'NK-TRAM-TAY': [/hộp (đựng|hấp)|in máng|file scan|giữ file|dây file|thân sống|cổ tử cung|dẫn đường|than trâm|thán trâm|^vật liệu trám bít|gutta percha/u, 'không phải trâm nội nha'],
     'NK-TRAM-BIT': [/đốt sống|cột sống|vít|rỗng nòng|xi măng sinh học|banh phẫu thuật/u, 'dụng cụ bơm xi măng cột sống'],
