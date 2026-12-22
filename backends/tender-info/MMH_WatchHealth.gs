@@ -19,6 +19,7 @@ function wthAction_(p) {
     return { ok: true, to: pics.map(function (x) { return wtrMailOf_(x); }).filter(String) };
   }
   if (op === 'qtime') return wtqiTime_(p);
+  if (op === 'fac') return wtfTime_(p);   // 22/12/2026: đo thời gian mở 1 bệnh viện (MMH_WatchFac.gs)
   if (op === 'qioff') {   // bật / tắt chỉ mục hàng chờ từ xa (v=1 ⇒ quay về cách đọc cả sheet; v trống ⇒ dùng chỉ mục)
     const P = PropertiesService.getScriptProperties();
     if (wtS_(p.v) === '1') P.setProperty('WT_QI_OFF', '1'); else if ('v' in p) P.deleteProperty('WT_QI_OFF');
@@ -39,7 +40,7 @@ function wthAction_(p) {
         agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
     }) };
   }
-  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit | qtime | qioff' };
+  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit | qtime | fac | qioff' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');

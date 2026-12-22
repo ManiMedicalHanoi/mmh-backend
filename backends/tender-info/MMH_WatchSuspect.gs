@@ -16,7 +16,7 @@
    Chạy ngay / xem: action botSuspect {key, op: status|run|dry} (khoá bot) · wSuspect (quản lý, app). Chạy tay: wtqRunNow().
    ════════════════════════════════════════════════════════════════════ */
 const WTQ = {
-  VER: '1.4',
+  VER: '1.5',
   KW_SHEET: 'Từ khoá sản phẩm MMH',
   GR_SHEET: 'Nhóm sản phẩm MMH',
   TABS: { dent: 'SP liên quan · Nha khoa', surg: 'SP liên quan · Ngoại khoa & Nhãn khoa' },
@@ -124,7 +124,7 @@ const WTQ_RULES = [
   ["NK-TRAM-TAY", "loai_tru", "profile|bóng nong|stent|catheter|ống thông|guide ?wire|dây dẫn|mạch|xương|^máy|hóa chất|dung dịch|chất (bôi trơn|hàn|trám)|côn|giấy|thước đo|khám răng|kéo|móc|^bộ dụng cụ|thám trâm"],
   ["NK-MUI-KHOAN", "ten", "mũi (khoan|mài|cắt|kim cương|tungsten|carbide|phá|mở tủy)|^mũi (endo|nạo|ngọn|phẫu|phẩu|mở|nội nha|tạo hình|chỉnh)|\\bburs?\\b|carbide bur|mài kẽ|\\bipr\\b|zekrya|lindemann"],
   ["NK-MUI-KHOAN", "loai_tru", "implant|cột sống|\\bsọ\\b|chỉnh hình|chấn thương|nội soi|tai mũi họng|\\btai\\b|xoang|stent|mạch vành|^máy|^tay khoan|động cơ|motor|hộp đựng|giá (đỡ|cắm)|\\btủ\\b|khoan ngược|taro|tự dừng|đầu chụp|dây dẫn|bào mảng xơ|khớp (gối|háng|vai)|nội soi khớp|dây chằng|^mũi đánh bóng|cao su"],
-  ["NK-MUI-KHOAN", "ngu_canh", "răng|\\bnha\\b|răng hàm|hàm (trên|dưới|mặt)|ống tủy|tủy răng|mở tủy|buồng tủy|tiểu phẫu|tay khoan (chậm|nhanh)|\\bmen\\b|\\bngà\\b|mài kẽ|ipr|zekrya|lindemann|kim cương|carbide|tungsten|\\bbur\\b|\\bfg\\b|\\bra\\b|\\bhp\\b|tròn|\\btrụ\\b|ngọn lửa|chóp|endo.?z|mở tủy|nạo ngà|cổng|gate|răng khôn|ổ răng|\\bmani\\b|ss ?white|dentsply|maillefer|komet|jota|meisinger|kerr|horico|frank dental|edenta|\\bnti\\b|diatech|coltene|vdw|micro-?mega|sirona|răng hàm mặt"],
+  ["NK-MUI-KHOAN", "ngu_canh", "đặt chốt|colt[eè]ne|răng|\\bnha\\b|răng hàm|hàm (trên|dưới|mặt)|ống tủy|tủy răng|mở tủy|buồng tủy|tiểu phẫu|tay khoan (chậm|nhanh)|\\bmen\\b|\\bngà\\b|mài kẽ|ipr|zekrya|lindemann|kim cương|carbide|tungsten|\\bbur\\b|\\bfg\\b|\\bra\\b|\\bhp\\b|tròn|\\btrụ\\b|ngọn lửa|chóp|endo.?z|mở tủy|nạo ngà|cổng|gate|răng khôn|ổ răng|\\bmani\\b|ss ?white|dentsply|maillefer|komet|jota|meisinger|kerr|horico|frank dental|edenta|\\bnti\\b|diatech|coltene|vdw|micro-?mega|sirona|răng hàm mặt"],
   ["NK-COMPOSITE", "ten", "compo[sz]i[td]|nhựa trám|trám thẩm mỹ|flowable|bulk ?fill|vật liệu trám (răng )?(quang|thẩm mỹ|lỏng|đặc)|trám (răng )?quang trùng hợp"],
   ["NK-COMPOSITE", "loai_tru", "lưới|mesh|nẹp|băng|xương|stent|ống thông|catheter|mắc cài|^máy|đèn|thoát vị|sợi|^cây|dụng cụ|khớp|đánh bóng|^đĩa|^đài|hàm khung|răng giả|^hàm"],
   ["NK-KEO-DAN", "ten", "keo dán|keo trám răng|chất dán|\\bbond|adhesive|dán ngà|dán men|xử lý bề mặt"],

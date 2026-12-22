@@ -8,7 +8,7 @@
             ⇒ { st: auto|ok|ask|no|none, inv, also, cands (khi ask), n {open, kq, kh, tbmt, all}, cols, pkgs, docs, book {win, npp, open}, watch, app }
      wWatch {inv, on: 1|0}  ⇒ đăng ký / bỏ theo dõi chủ đầu tư cho chính người bấm (đủ 3 loại tin, tự tải hồ sơ) — tin mới vào nút "Nhắc tôi" + email sáng "Cập nhật thầu"
    ════════════════════════════════════════════════════════════════════ */
-const WTF = { VER: '1.1', PKG_N: 12, DOC_N: 8, BOOK_TTL: 1200, CK_BOOK: 'wtf_bkb', INV_TTL: 180 };
+const WTF = { VER: '1.1', PKG_N: 12, DOC_N: 8, BOOK_TTL: 21600, CK_BOOK: 'wtf_bkb', INV_TTL: 180 };
 
 function wtfFac_(me, p) {
   // 01/12/2026: Tender Map ▸ Gói thầu ▸ tìm chủ đầu tư ⇒ tên chủ đầu tư muasamcong có sẵn (không cần đối chiếu khách / cơ sở)
@@ -53,8 +53,7 @@ function wtfInvPart_(me, p, names, keys) {
   // hồ sơ đã tải của các gói thuộc chủ đầu tư này (mọi người tải, không riêng người xem)
   let DA = [];
   try {
-    const D = wtdDocs_(me, { all: 1 }).rows || [];
-    DA = D.filter(function (r) { return keys[wtNorm_(r.inv)]; });
+    DA = wtdDocsOf_(keys);   // 22/12/2026: chỉ đọc dòng của chủ đầu tư này (trước: đọc cả sheet mỗi khi đệm wt_docs bị xoá)
     out.docs = DA.slice(0, WTF.DOC_N)
       .map(function (r) { return { k: r.k, t: r.t, no: r.no, nm: r.nm, done: r.done, url: r.url, ag: r.ag, f: (r.f || []).slice(0, 12).map(function (f) { return { n: f.n, u: f.u, d: f.d, s: f.s }; }) }; });
   } catch (e) { out.docsErr = String(e.message || e).slice(0, 160); }
@@ -85,16 +84,16 @@ function wtfWatchOf_(me, keys, out) {
   return out;
 }
 
-/* chỉ mục Thông tin thầu MANI theo chủ đầu tư (khoá wtNorm_), đệm 20 phút, xoá khi file được ghi lại (wtfBookBust_ ở wtbkBuild_) */
+/* chỉ mục Thông tin thầu MANI theo chủ đầu tư (khoá wtNorm_), đệm 6 giờ, dựng lại khi file được ghi lại (wtfBookBust_ ở wtbkBuild_) + 30 phút / lần ở wtTickB */
 const WTF_BK = {
   win: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Danh mục hàng hóa', 'Ký mã hiệu', 'Số lượng', 'Đơn vị tính', 'Đơn giá trúng (VND)', 'Nhà thầu trúng', 'NPP của MMH',
     'Hiệu lực HĐ đến (ước tính)', 'Còn hiệu lực?', 'Trang gói', 'Ngày phê duyệt kết quả', 'SL quy đổi (cái)', 'Doanh số MMH ước tính (USD)', 'Hàng MANI?', 'Hãng sản xuất', 'Nhãn hiệu'],   // 05/12/2026: + hãng ⇒ Tender Map ghi đúng "MANI trúng" / "NPP của MMH trúng (hãng …)"
   npp: ['Số TBMT', 'Tên gói thầu', 'Tên phần/lô', 'NPP của MMH', 'Giá dự thầu (VND)', 'Kết quả', 'Nhà thầu trúng phần này', 'Lý do không đáp ứng', 'Ngày phê duyệt kết quả', 'Trang gói', 'Doanh số MMH nếu NPP trúng (USD, ước tính)'],
   open: ['Số TBMT', 'Tên gói thầu', 'Nhóm sản phẩm MMH', 'Giá gói thầu (VND)', 'Đóng thầu', 'Còn (ngày)', 'Đoạn trích HSMT / tên hàng', 'NPP của MMH đã dự', 'Trang gói']
 };
-function wtfBookIx_() {
+function wtfBookIx_(fresh) {
   const c = CacheService.getScriptCache();
-  try { const s = wtBigGet_(c, WTF.CK_BOOK); if (s) return JSON.parse(s); } catch (e) {}
+  if (!fresh) try { const s = wtBigGet_(c, WTF.CK_BOOK); if (s) return JSON.parse(s); } catch (e) {}
   const book = wtbkBook_(), ix = {}, out = { cols: WTF_BK, ix: ix, url: book.getUrl(), at: wtNow_() };
   ['win', 'npp', 'open'].forEach(function (k) {
     const sh = book.getSheetByName(WTBK.TABS[k]); if (!sh || sh.getLastRow() < 2) return;
@@ -109,7 +108,25 @@ function wtfBookIx_() {
   try { wtBigPut_(c, WTF.CK_BOOK, JSON.stringify(out), WTF.BOOK_TTL); } catch (e) {}
   return out;
 }
-function wtfBookBust_() { try { CacheService.getScriptCache().remove(WTF.CK_BOOK); } catch (e) {} }
+function wtfBookBust_() { try { wtfBookIx_(true); } catch (e) { try { CacheService.getScriptCache().remove(WTF.CK_BOOK); } catch (e2) {} } }
+/** làm nóng đệm của chi tiết bệnh viện (wtTickB, 22/12/2026) ⇒ người dùng mở bệnh viện không phải chờ dựng */
+function wtfWarm_() { wtpiDocIx_(true); wtfBookIx_(true); wnMaps_(); }
+/** botHealth op=fac (chỉ đọc): đo thời gian từng phần khi mở 1 bệnh viện (src, code, name, prov) */
+function wtfTime_(p) {
+  const me = { mail: 'x@x', local: 'x', pic: '' }, out = { ok: true, op: 'fac', ms: {} }, t0 = Date.now();
+  const step = function (k, fn) { const t = Date.now(); let r = null; try { r = fn(); } catch (e) { out.ms[k + '_err'] = String(e.message || e).slice(0, 160); } out.ms[k] = Date.now() - t; return r; };
+  const a = step('ten', function () { return wnAcct_(me, p); }) || {};
+  out.st = a.st; out.inv = a.inv; if (!a.inv) return out;
+  const keys = {}; [a.inv].concat(a.also || []).forEach(function (n) { keys[wtNorm_(n)] = 1; });
+  const D = step('hoSo', function () { return wtdDocsOf_(keys); }) || []; out.docs = D.length;
+  step('chuDaDoc', function () { return wtpiDocIx_(wtTrue_(p.cold)); });
+  step('thongTinMani', function () { return wtfBookIx_(wtTrue_(p.cold)); });
+  out.ms.tungPhan = Date.now() - t0;
+  const r = step('ca_lenh', function () { return wtfFac_(me, Object.assign({}, p, { fresh: 1, pkgN: 40 })); }) || {};
+  out.n = r.n; out.kb = Math.round(JSON.stringify(r).length / 1024); out.err = r.pipeErr || r.docsErr || r.bookErr || '';
+  out.pipe = (r.pipe || []).slice(0, 12).map(function (x) { return [x.b, x.stage, x.date, (x.docs || []).length, x.rel ? 1 : 0, (x.name || '').slice(0, 60)].join(' | '); });
+  return out;
+}
 
 /* đăng ký / bỏ theo dõi 1 chủ đầu tư — hoặc 1 TỈNH (p.prov, 30/11/2026) — cho chính người bấm.
    v1.1 (30/11/2026): khoá chung bận > 8 giây ⇒ xếp hàng chờ (MMH_WatchPend.gs), trả kết quả ngay — không còn báo "Máy chủ đang bận". */

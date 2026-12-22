@@ -752,7 +752,8 @@ function wtTickB() {
         ['chủ đầu tư', function () { wtdInvBuild_(data); }, 240000],
         ['gói theo CĐT', function () { wtdPkgBuild_(data); }, 250000],
         ['gói gần đây', function () { wtdRecentBuild_(data); }, 290000],
-        ['mọi gói', function () { wtdAllBuild_(data); }, 310000]
+        ['mọi gói', function () { wtdAllBuild_(data); }, 310000],
+        ['đệm chi tiết bệnh viện', function () { wtfWarm_(); }, 300000]
       ];
       S.filter(function (x) { return late[x[0]]; }).concat(S.filter(function (x) { return !late[x[0]]; }))
         .forEach(function (x) { step(x[0], x[1], late[x[0]] ? 320000 : x[2]); });

@@ -404,7 +404,7 @@ function wtbRefind_(p) {
     if (k) rg.setValues(v);
     out.reset = k;
   } finally { lock.releaseLock(); }
-  try { CacheService.getScriptCache().removeAll(['wt_docs', 'wt_q']); } catch (e) {}
+  try { CacheService.getScriptCache().removeAll(['wt_docs_ok', 'wt_q']); } catch (e) {}
   return out;
 }
 
