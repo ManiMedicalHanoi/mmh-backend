@@ -75,6 +75,7 @@ function hwWarm() {
   try { if (typeof hsTick_ === 'function') out.hs = hsTick_(); } catch (e) { out.errors.push('hs: ' + e); }   // ★ v3.70 — lượt cào website bệnh viện hằng đêm (RH_Hosp.gs)
   try { if (typeof sfsTick_ === 'function') out.sfs = sfsTick_(); } catch (e) { out.errors.push('sfs: ' + e); }   // ★ v3.69 — StockFlow ghi đơn sang 2 file Sheet thật (RH_StockFlowSheet.gs)   // ★ v3.67 — MMH StockFlow nhắc việc / leo thang (RH_StockFlow.gs)
   try { out.dyp = dypTick_(); } catch (e) { out.errors.push('dyp: ' + e); }        // ★ v3.51 — báo số podcast mới (RH_DailySocial.gs)             // ★ v3.50 — Chíp nhắc học (RH_DailyAcct.gs)            // ★ v3.49 — số MMH Daily Podcast mỗi sáng đúng giờ (RH_DailyKick.gs)
+  try { if (typeof kaTick_ === 'function') out.ka = kaTick_(); } catch (e) { out.errors.push('ka: ' + e); }   // ★ v3.87 — dữ liệu quiz khách hàng trọng điểm 05:00–07:00 (RH_KeyAcc.gs)
   try { if (typeof monTick_ === 'function') out.mon = monTick_(); } catch (e) { out.errors.push('mon: ' + e); }   // ★ v3.82 — Giám sát hệ thống (RH_Monitor.gs)
   out.ms = Date.now() - t0;
   try { PropertiesService.getScriptProperties().setProperty('HW_LAST', JSON.stringify({ at: new Date().toISOString(), r: out })); } catch (e) {}
