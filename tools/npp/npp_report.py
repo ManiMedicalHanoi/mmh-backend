@@ -1355,7 +1355,7 @@ def sums():
     if not SUMS:
         for l in ('surg', 'dent'): SUMS[l] = RS.fetch(lambda b: post(b, tries=2), l)
     return SUMS
-def fy_rows(who, dent):   # chỉ số ĐỊA BÀN của Sales nhận thư (Existing Tender · Potential); bảng tổng chỉ ở email tổng hợp tuần (người dùng 22/12/2026)
+def fy_rows(who, dent):   # chỉ số ĐỊA BÀN của Sales nhận thư (Existing Tender · đã ra hồ sơ · chưa ra hồ sơ); bảng tổng chỉ ở email tổng hợp tuần (người dùng 22/12/2026)
     sums()
     S = SUMS.get('dent' if dent else 'surg')
     try: return RS.person_table(S, who, 1)

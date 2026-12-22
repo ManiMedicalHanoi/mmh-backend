@@ -268,12 +268,12 @@ def build(P, other, day, fr, to, SUM=None):
             ], widths=[230, 55, 115, 170, 130], right={1, 2, 3, 4}),
             K.p(K.mute('Tiền tính bằng USD (tỷ giá 26.000), riêng giá gói / giá kế hoạch / giá dự thầu ghi VND. Doanh số ước tính = số lượng × giá bán trung bình MMH → NPP theo nhóm sản phẩm (cả hợp đồng). Ước tính FY%d = phần rơi vào kỳ này, chia đều theo thời gian thực hiện hợp đồng. Giá kế hoạch' % FY + ' đọc từ bảng danh mục trong HSMT / QĐ KHLCNT. '
                        'Hồ sơ mời thầu mới không gồm gói NPP của MMH đã dự (ở phần 2). Bấm tên chủ đầu tư để mở thẳng hồ sơ mời thầu.'))]
-    # 05/12/2026 (người dùng): email tổng hợp luôn có phần số của PIC — doanh số chắc chắn · đang dự · kỳ vọng · thị trường còn lại (thanh ngang),
+    # 05/12/2026 (người dùng): email tổng hợp luôn có phần số của PIC — Existing Tender · đã ra hồ sơ · chưa ra hồ sơ · thị trường còn lại (thanh ngang),
     # gói thầu theo giai đoạn từ đầu FY, tuần này đã cập nhật kỳ vọng bao nhiêu, gói NPP đang dự + khả năng cao (hạng 1 sau mở thầu)
     for S in (SUM or {}).values():
         if S and S.get('rev') and P['pic'] in ((S['rev'].get('pics') or {})):
             hi = sum(1 for x in pend if x.get('top') or any(r.get('rank') == 1 or r.get('n') == 1 for r in x.get('lots_r') or []))
-            pt = RS.person_table(S, P['pic'], None)   # 22/12/2026: Existing Tender · Potential của đúng địa bàn (không dùng bảng tổng)
+            pt = RS.person_table(S, P['pic'], None)   # 22/12/2026: 3 nhóm của đúng địa bàn (không dùng bảng tổng)
             if pt:
                 rows += pt
                 rows.append(K.p(f"Gói nhà phân phối của MMH đang dự, chờ kết quả: <b>{len(pend)}</b> gói, khả năng cao <b>{hi}</b> gói" + (f", doanh số MMH nếu trúng <b>{usd(s_pd)}</b>" if s_pd else '') + '.'))
