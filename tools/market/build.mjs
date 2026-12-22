@@ -106,6 +106,7 @@ const NPP_RE = [['Hùng Vĩ', /hung vi/], ['I-Care', /\bi ?-? ?care\b|\bicare\b/
 const nppOf = s => { const b = fold(s); const m = NPP_RE.find(x => x[1].test(b)); return m ? m[0] : ''; };
 // tên nhà thầu trúng: NPP của MMH viết nhiều kiểu (CÔNG TY TNHH Y TẾ ICARE · I-CARE · Liên danh … ICARE) ⇒ 1 tên chuẩn; tên gốc giữ ở cột riêng
 const winNm = s => nppOf(s) || String(s == null ? '' : s).trim();
+const isMmg = (g, brand) => isNK(g) && /\bmmg\b|mani medical germany/.test(fold(brand));   // vật liệu nha khoa MMG = hàng MMH
 const isMani = (...a) => a.some(x => /\bmani\b/i.test(fold(x)));
 const usd = v => Math.round(v / RATE);
 
@@ -222,11 +223,33 @@ log('NPP HV', hv.rows.length, 'IC', ic.rows.length, '· KQ dao', kq.rows.length,
 /* ══════════ 2. MÃ BỆNH VIỆN (mã định danh chủ đầu tư) ══════════ */
 const FAC = {};                       // id ⇒ { id, names:{tên: {src:Set, last}}, prov, txt }
 const byTb = {}, byKey = {};          // số gói ⇒ id · khoá tên|tỉnh ⇒ Set(id)
+/* 22/12/2026 (rà độ phủ địa bàn): 1 bệnh viện viết 2 kiểu tên (vd. "Hữu Nghị Việt Nam - Cu Ba" ⇄ "… Cu Ba Hà Nội", TTYT huyện X ⇄ TTYT khu vực X sau sáp nhập 2025) ⇒ 2 địa bàn, nhu cầu tính 2 lần.
+   coreKey = tên bỏ chữ chung + cấp hành chính + tỉnh ở cuối; tên chỉ còn chữ chung (đa khoa tỉnh X, Mắt X) ⇒ giữ tỉnh + cấp (tỉnh ≠ khu vực ≠ thành phố). Chỉ dùng để gộp tên CHƯA có mã định danh vào đúng 1 bệnh viện có mã cùng tỉnh;
+   2 bệnh viện đều có mã thì không bao giờ gộp. */
+const byCore = {};
+const OLDP = 'an giang|kien giang|ba ria vung tau|vung tau|bac giang|bac kan|bac lieu|bac ninh|ben tre|binh dinh|binh duong|binh phuoc|binh thuan|ca mau|can tho|cao bang|da nang|dak lak|dak nong|dien bien|dong nai|dong thap|gia lai|ha giang|ha nam|ha noi|ha tinh|hai duong|hai phong|hau giang|hoa binh|ho chi minh|hung yen|khanh hoa|kon tum|lai chau|lam dong|lang son|lao cai|long an|nam dinh|nghe an|ninh binh|ninh thuan|phu tho|phu yen|quang binh|quang nam|quang ngai|quang ninh|quang tri|soc trang|son la|tay ninh|thai binh|thai nguyen|thanh hoa|thua thien hue|hue|tien giang|tra vinh|tuyen quang|vinh long|vinh phuc|yen bai';
+const GENW = new Set('da khoa mat rang ham y hoc duoc co truyen phuc hoi chuc nang san nhi phu lao phoi ung buou tam than noi tiet tim mach cong an quan dan trung va uong lieu chan thuong chinh hinh dong dai truong'.split(' '));
+function coreKey(name, prov) {
+  let t = ' ' + fold(name).replace(/\bbvdk(kv)?\b/g, (m, k) => 'benh vien da khoa' + (k ? ' khu vuc' : '')).replace(/\bbv\b/g, 'benh vien').replace(/\bttyt\b/g, 'trung tam y te').replace(/\btp\b/g, 'thanh pho').replace(/\bhcm\b/g, 'ho chi minh').replace(/\bdk\b/g, 'da khoa') + ' ';
+  const kind = / trung tam y te /.test(t) ? 't' : / benh vien /.test(t) ? 'b' : ''; if (!kind) return '';
+  t = t.replace(/ (benh vien|trung tam y te) /g, ' ').replace(/ (cong ty co phan|cong ty tnhh|truc thuoc so y te) /g, ' ');
+  let pv = ''; const m = new RegExp(' (?:(tinh|thanh pho) )?(' + OLDP + ') $').exec(t), city = !!m && m[1] === 'thanh pho' && !/^(ha noi|ho chi minh|hai phong|da nang|can tho|hue)$/.test(m[2]); if (m) { pv = m[2]; t = t.slice(0, m.index) + ' '; }
+  const lv = city ? 'tp' : / khu vuc /.test(t) ? 'kv' : '';
+  const w = t.replace(/ (khu vuc|thanh pho|thi xa|huyen|tinh)(?= )/g, ' ').replace(/ quan (?!y |doi |dan |khu )/g, ' ').trim().split(/\s+/).filter(Boolean);
+  const own = w.filter(x => !GENW.has(x)); if (!own.length) return pv ? [kind, w.join(' '), pv, lv].join('|') : '';   // tên chỉ có chữ chung, không ghi tỉnh ⇒ không đoán
+  return kind + '|' + w.join(' ').replace(/\bda khoa\b/g, '').replace(/\s+/g, ' ').trim();
+}
+/* tỉnh (sau sáp nhập) của huyện / quận có trong tên khi hồ sơ không ghi địa điểm: thiếu tỉnh ⇒ không lên bản đồ, không có PIC */
+const DIST34 = { 'minh hoa': 'Quảng Trị', 'dong ha': 'Quảng Trị', 'soc son': 'Hà Nội', 'trung gia': 'Hà Nội', 'gia lam': 'Hà Nội', 'ha dong': 'Hà Nội', 'ba ria': 'Hồ Chí Minh', 'thu dau mot': 'Hồ Chí Minh', 'dau tieng': 'Hồ Chí Minh', 'binh gia': 'Lạng Sơn', 'le chan': 'Hải Phòng', 'ngo quyen': 'Hải Phòng',
+  'mong cai': 'Quảng Ninh', 'tien du': 'Bắc Ninh', 'hoa lu': 'Ninh Bình', 'y yen': 'Ninh Bình', 'thuong xuan': 'Thanh Hóa', 'thieu hoa': 'Thanh Hóa', 'cam khe': 'Phú Thọ', 'vinh hung': 'Tây Ninh', 'nga bay': 'Cần Thơ' };
+const provGuess = name => { const t = ' ' + fold(name) + ' ', k = Object.keys(DIST34).find(x => t.includes(' ' + x + ' ')); return k ? DIST34[k] : ''; };
+const MERGED = {};
 const facAdd = (id, name, src, date, prov, txt) => {
   if (!id || !name) return; const f = FAC[id] = FAC[id] || { id, names: {}, prov: '', txt: '' };
-  const n = f.names[name] = f.names[name] || { src: new Set(), last: '' }; n.src.add(src); if (date > n.last) n.last = date;
+  const n = f.names[name] = f.names[name] || { src: new Set(), last: '' }; n.src.add(src); n.c = (n.c || 0) + 1; if (date > n.last) n.last = date;
   if (prov && !f.prov) f.prov = prov; if (txt && f.txt.length < 300) f.txt += ' ' + txt;
   const k = nkey(name) + '|' + (prov || ''); (byKey[k] = byKey[k] || new Set()).add(id);
+  if (!id.startsWith('tên:')) { const c = coreKey(name, prov); if (c) (byCore[c + '@' + (prov || f.prov || '')] = byCore[c + '@' + (prov || f.prov || '')] || new Set()).add(id); }
 };
 for (const r of hist) {
   const id = String(r['Mã định danh CĐT'] || '').trim().toLowerCase(); if (!id) continue;
@@ -238,9 +261,12 @@ const VN_ID = /\b(vn\d{10}(?:-\d{3})?)\b/i;
 for (const r of pk) { const m = VN_ID.exec(String(r[9] || '')); const b = bare(r[0]); if (m && b && !byTb[b]) byTb[b] = m[1].toLowerCase(); }
 const nameOnly = {}; for (const k of Object.keys(byKey)) { const nk = k.split('|')[0]; (nameOnly[nk] = nameOnly[nk] || new Set()); byKey[k].forEach(i => nameOnly[nk].add(i)); }
 function resolve(tb, name, prov, src, date, txt, look) {
-  const b = bare(tb); let id = b && byTb[b], how = id ? 'TBMT' : '';
+  const b = bare(tb); let id = b && byTb[b], how = id ? 'TBMT' : ''; prov = prov || provGuess(name);
   if (!id) { const s = byKey[nkey(name) + '|' + (prov || '')]; if (s && s.size === 1) { id = [...s][0]; how = 'tên + tỉnh'; } }
   if (!id) { const s = nameOnly[nkey(name)]; if (s && s.size === 1 && !prov) { id = [...s][0]; how = 'tên'; } }
+  if (!id) { const c = coreKey(name, prov), s0 = c && prov ? [...(byCore[c + '@' + prov] || [])] : [];   // cùng tên lõi + cùng tỉnh: 1 mã ⇒ gộp; nhiều mã ⇒ mã có đúng tên này nhiều lần nhất (≥ 3 lần mã kế)
+    const n = i => Object.entries(FAC[i].names).filter(x => nkey(x[0]) === nkey(name)).reduce((a, x) => a + (x[1].c || 0), 0), L = s0.map(i => [i, n(i)]).sort((x, y) => y[1] - x[1]);
+    if (L.length === 1 || (L.length > 1 && L[0][1] >= 3 * Math.max(1, L[1][1]))) { id = L[0][0]; how = 'tên lõi + tỉnh'; if (!look) MERGED[name + ' ⇒ ' + showName(FAC[id])] = 1; } }
   if (!id) { id = 'tên:' + nkey(name) + (prov ? '|' + fold(prov).replace(/\s+/g, '') : ''); how = 'chưa có mã'; }
   if (look) return [id, how];
   if (b && !byTb[b] && !id.startsWith('tên:')) byTb[b] = id;
@@ -248,6 +274,7 @@ function resolve(tb, name, prov, src, date, txt, look) {
   return [id, how];
 }
 
+const provFix = () => { for (const p of Object.values(PK)) if (!p.prov) p.prov = (FAC[p.id] || {}).prov || ''; };
 /* ══════════ 3. GÓI THẦU ══════════ */
 const SRC = { H: 'Kết quả muasamcong (KQTT lịch sử)', BOT: 'Kết quả muasamcong (bot tải)', KQ: 'Data xử lý (KQTT dao nhập tay)', NPP: 'File thầu NPP (gói chưa có kết quả muasamcong)' };
 const PKI = {}; pk.forEach(r => { const b = bare(r[0]); if (!b) return; const o = PKI[b] = PKI[b] || {}; const d = durOf(r[6]); if (d) o.dur = d; if (iso(r[5])) o.approve = iso(r[5]); o.close = o.close || r[7]; o.open = o.open || r[8]; if (r[1] === 'tbmt') o.tbDate = iso(r[4]); if (r[1] === 'kqdt') o.kqDate = iso(r[4]); o.inv = o.inv || r[2]; o.prov = o.prov || r[3]; o.status = r[10] || o.status; });
@@ -265,7 +292,7 @@ for (const r of hist) {
   const [id, how] = resolve(b, name, p0, 'KQTT lịch sử', date, r['Địa điểm']);
   const p = pkg(b, { id, how, name, prov: p0, date, txt: r['Địa điểm'] }); p.srcs.add(SRC.H); p.srcMsc = true;
   const brand = r['Hãng sản xuất'] || r['Nhãn hiệu'];
-  p.items.push({ src: SRC.H, g, name: r['Tên thiết bị, vật tư y tế'], code: r['Ký mã hiệu'] || r['Chủng loại (model)'], brand, mani: r['hang_mani'] === 'Có' || (!brand && !!nppOf(r['Tên NT trúng thầu'])),
+  p.items.push({ src: SRC.H, g, name: r['Tên thiết bị, vật tư y tế'], code: r['Ký mã hiệu'] || r['Chủng loại (model)'], brand, mani: r['hang_mani'] === 'Có' || isMmg(g, brand) || (!brand && !!nppOf(r['Tên NT trúng thầu'])),
     winner: winNm(r['Tên NT trúng thầu']), winRaw: r['Tên NT trúng thầu'], unit: r['Đơn vị tính'], qty: q, q0: num(r['Khối lượng']), conv, price: num(r['Đơn giá trúng thầu']), method: r['Hình thức LCNT'], bidders: r['Số nhà thầu tham dự'] });
 }
 // b) Danh sách hàng hóa bot tải hằng ngày (gói chưa có trong lịch sử)
@@ -278,7 +305,7 @@ for (const r of hh) {
   const [id, how] = resolve(b, name, p0, 'Bot tải muasamcong', date, '');
   const p = pkg(b, { id, how, name, prov: p0, date, txt: '' }); p.srcs.add(SRC.BOT); p.srcMsc = true;
   const brand = r['Hãng sản xuất'] || r['Nhãn hiệu'];
-  p.items.push({ src: SRC.BOT, lot: String(r['Mã phần/lô'] || '').trim(), g, name: r['Danh mục hàng hóa'], code: r['Ký mã hiệu'], brand, mani: !!String(r['Hãng MANI?'] || '').trim() || isMani(r['Hãng sản xuất'], r['Nhãn hiệu']) || (isNK(g) && /\bmmg\b|mani medical germany/.test(fold([r['Hãng sản xuất'], r['Nhãn hiệu']].join(' ')))) || (!brand && !!nppOf(r['Nhà thầu trúng thầu'])),
+  p.items.push({ src: SRC.BOT, lot: String(r['Mã phần/lô'] || '').trim(), g, name: r['Danh mục hàng hóa'], code: r['Ký mã hiệu'], brand, mani: !!String(r['Hãng MANI?'] || '').trim() || isMani(r['Hãng sản xuất'], r['Nhãn hiệu']) || isMmg(g, [r['Hãng sản xuất'], r['Nhãn hiệu']].join(' ')) || (!brand && !!nppOf(r['Nhà thầu trúng thầu'])),
     winner: winNm(r['Nhà thầu trúng thầu']), winRaw: r['Nhà thầu trúng thầu'], unit: r['Đơn vị tính'], qty: q, q0: num(r['Khối lượng']), conv, price: num(r['Đơn giá trúng thầu']), method: '', bidders: '' });
 }
 // c) KQTT dao "Data xử lý" (nhập tay) — chỉ gói muasamcong chưa có; gói đã có ⇒ chỉ lấy thời gian thực hiện
@@ -396,6 +423,7 @@ function planRel(name, g, eyeFac) {
 const ST = { A: 'Đang cung cấp (MANI trúng, HĐ còn hiệu lực)', M: 'Đang mời thầu – có sản phẩm này', B: 'NPP của MMH đang dự thầu – chờ kết quả',
   K: 'Có kế hoạch LCNT / TBMT mới – chưa rõ danh mục', C: 'Đã ra thầu – NPP của MMH trượt', D: 'Đã ra thầu – NPP của MMH không dự', E: 'Chưa ra thầu (hợp đồng gói gần nhất đã hết)' };
 const ST_ORDER = 'AMBKCDE';
+provFix(); log('Gộp tên viết khác vào bệnh viện có mã:', Object.keys(MERGED).length, Object.keys(MERGED).join(' ; ').slice(0, 1500));
 const FG = {};
 for (const p of Object.values(PK)) for (const g of new Set(p.items.map(i => i.g).concat(Object.values(p.npp).flatMap(e => [...e.g])))) {
   if (!GRP[g]) continue; const k = p.id + '|' + g; (FG[k] = FG[k] || { id: p.id, g, pk: [] }).pk.push(p);
@@ -937,7 +965,9 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
   { const HC = 'Loại nhu cầu (mã)', at = T.fac.head.length - 1; T.fac.head.splice(at, 0, HC); const N = {};
     FROWS.forEach((r, i) => { const key = r.id + '|' + r.g + '|', k2 = nkName(r.name) + '|' + r.g + '|', has = c => SEENH.has(key + c) || SEENH.has(k2 + c), M = /MANI/i.test(r.holder || '');
       let ty = ['bid', 'po', 'pu', 'pd', 'px', 'exp', 'no', 'nx', 'nc', 'nr', 'nf', 'cf'].find(has) || (has('out') ? 'out' : !r.end ? (M ? 'km' : 'ko') : mi(r.end) > FY1 ? (M ? 'cf' : 'oa') : 'no');
-      if (ty === 'nx') ty = 'no'; if (ty === 'bid' && stepBid(r.name, r.prov, r.g) === 'm') ty = 'bidm'; if (ty === 'pd') { const w = PEN.get(r.id + '|' + r.g); if (w && stepW(w) === 'c') ty = 'pdc'; } N[ty] = (N[ty] || 0) + 1; T.fac.rows[i].splice(at, 0, ty); }); log('Loại nhu cầu:', JSON.stringify(N)); }
+      /* hợp đồng MANI đã hết, gói hiện tại hãng khác trúng ⇒ không còn là Existing (doanh số FY đã tính ở phần Existing của bảng doanh số, đây là nhu cầu từ nay về sau) */
+      if (/^(cf|n[crf])$/.test(ty) && r.end && !(r.maniYear > 0) && !(r.qMani > 0) && !M) ty = mi(r.end) > FY1 ? 'oa' : 'no';
+      if (ty === 'nx') ty = 'no'; if (ty === 'bid' && stepBid(r.name, r.prov, r.g) === 'm') ty = 'bidm'; if (ty === 'pd') { const w = PEN.get(r.id + '|' + r.g); if (w && stepW(w) === 'c') ty = 'pdc'; } N[ty] = (N[ty] || 0) + 1; T.fac.rows[i].splice(at, 0, ty); }); log('Loại nhu cầu:', JSON.stringify(N)); const NP = [...new Set(FROWS.filter(r => !r.prov).map(r => r.name))]; log('Độ phủ địa bàn: chưa rõ tỉnh', NP.length, NP.join(' ; ').slice(0, 600)); }
   REVSUM.lines = L;
   { const CN = { cf: 'Existing Tender · từ FY trước', nc: 'Existing Tender · có kết quả trong FY này · New (từ hãng khác)', nr: 'Existing Tender · có kết quả trong FY này · Remaining', nf: 'Existing Tender · có kết quả trong FY này · chưa có lịch sử thầu', bid: 'NPP của MMH dự', po: '', pu: 'chưa có danh sách nhà thầu', pd: 'chưa xác nhận danh mục', px: 'Không cộng · đang chấm, NPP của MMH không dự', me: 'Đã chuyển từ Expected sang Pending', mn: 'Đã chuyển từ Not Yet Updated sang Pending', exp: 'Chưa ra hồ sơ · Expected', no: 'Chưa ra hồ sơ · Not Yet Updated', nx: 'Chưa ra hồ sơ · Not Yet Updated', out: 'Không cộng · trượt / không dự / dừng' };
     T.fl = { head: ['Chuyên khoa', 'Tỉnh', 'PIC', 'Nhóm sản phẩm', 'Loại', 'Doanh số MMH trong FY (USD)', 'Số bệnh viện'], rows: ['surg', 'dent'].flatMap(ln => L[ln].cells.slice().sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'vi') || b[4] - a[4]).map(c => [ln === 'surg' ? 'Nhãn khoa & Ngoại khoa' : 'Nha khoa', c[0], c[1], GRP[c[2]] || c[2], ['bid', 'po', 'pu', 'pd'].includes(c[3]) ? ['Đã ra hồ sơ', c[6] === 'm' ? 'đang mời thầu' : 'đang chấm thầu', CN[c[3]]].filter(Boolean).join(' · ') : CN[c[3]] || c[3], c[4], c[5]])) };
