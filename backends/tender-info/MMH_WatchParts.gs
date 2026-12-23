@@ -53,6 +53,41 @@ function wtmVirt_(k, main) {
 /** gói đã gộp trước đó được gộp lại ⇒ xoá dòng cũ của gói ở các phần lưu */
 function wtmDropParts_(k, head, bare) { let n = 0; wtmPartSheets_(k).forEach(function (p) { n += wtmDrop_({ sh: p.sh, head: head }, bare); }); return n; }
 
+/** ⚠️ deleteRows trên dòng đang bị BỘ LỌC của người dùng ẩn KHÔNG xoá gì, KHÔNG báo lỗi (23/12/2026: lần cắt đầu chỉ mất 174 / 183.025 dòng) ⇒ gỡ bộ lọc trước, trả hàm đặt lại */
+function wtmUnfilter_(sh) {
+  const f = sh.getFilter ? sh.getFilter() : null; if (!f) return function () {};
+  const rg = f.getRange(), c0 = rg.getColumn(), nc = rg.getNumColumns(), crit = {};
+  for (let c = c0; c < c0 + nc; c++) { try { const k = f.getColumnFilterCriteria(c); if (k) crit[c] = k.copy().build(); } catch (e) {} }
+  f.remove(); SpreadsheetApp.flush();
+  return function () { try { const nf = sh.getRange(1, c0, Math.max(2, sh.getLastRow()), nc).createFilter(); Object.keys(crit).forEach(function (c) { try { nf.setColumnFilterCriteria(+c, crit[c]); } catch (e) {} }); } catch (e) { Logger.log('đặt lại bộ lọc: ' + e.message); } };
+}
+/** xoá n dòng từ hàng r, đọc lại để chắc đã mất đúng n dòng */
+function wtmDelRows_(sh, r, n) {
+  const a = sh.getMaxRows(); sh.deleteRows(r, n); SpreadsheetApp.flush();
+  if (sh.getMaxRows() !== a - n) throw new Error('Xoá dòng không đủ: cần ' + n + ', mất ' + (a - sh.getMaxRows()));
+}
+/** sửa lần cắt dở: file chính còn dòng đã có ở phần lưu cuối ⇒ xoá đúng đoạn đầu trùng (đối chiếu Khoá: đoạn đầu phải là dãy con của phần lưu, sau đoạn đó không còn khoá trùng) */
+function wtmSplitFix_(k, run) {
+  const sc = CacheService.getScriptCache(); if (run) { if (sc.get('wtm:run')) return { ok: true, skip: 'đang gộp' }; sc.put('wtm:run', '1', 350); }
+  try { return wtmSplitFixDo_(k, run); } finally { if (run) sc.remove('wtm:run'); }
+}
+function wtmSplitFixDo_(k, run) {
+  const B = wtmBook_(k), ps = wtmPartSheets_(k); if (!ps.length) return { ok: false, error: 'chưa có phần lưu' };
+  const A = ps[ps.length - 1].sh, KA = wtmKeyCol_(A, B.head, 2, A.getLastRow() - 1), n = B.sh.getLastRow() - 1, KM = wtmKeyCol_(B.sh, B.head, 2, n), set = {};
+  KA.forEach(function (x) { set[x] = 1; });
+  let L = 0; while (L < n && set[KM[L]]) L++;
+  let j = 0, i = 0; for (; i < L; i++) { while (j < KA.length && KA[j] !== KM[i]) j++; if (j >= KA.length) break; j++; }
+  let after = 0; for (let q = L; q < n; q++) if (set[KM[q]]) after++;
+  // gói nằm ở ≥ 2 đoạn rời nhau (sau đoạn trùng) = từng bị nhân đôi khi gộp lại
+  const seg = {}; [KA, KM.slice(L)].forEach(function (a) { for (let q = 0; q < a.length; q++) if (a[q] && (!q || a[q] !== a[q - 1])) seg[a[q]] = (seg[a[q]] || 0) + 1; });
+  const multi = Object.keys(seg).filter(function (x) { return seg[x] > 1; });
+  const out = { multi: multi.length, multiEx: multi.slice(0, 12), pkgs: Object.keys(seg).length, ok: i === L, part: KA.length, main: n, dup: L, subseq: i === L, after: after };
+  if (!run || i !== L || !L) return out;
+  const back = wtmUnfilter_(B.sh); try { let left = L; while (left > 0) { const d = Math.min(left, WTPT.CHUNK); wtmDelRows_(B.sh, 2, d); left -= d; } } finally { back(); }
+  PropertiesService.getScriptProperties().setProperty('WTQ_DIRTY', '1');
+  out.mainAfter = B.sh.getLastRow() - 1; out.all = out.mainAfter + KA.length; out.cells = wtmCells_(B.book); return out;
+}
+
 function wtmCells_(book) { return book.getSheets().reduce(function (t, s) { return t + s.getMaxRows() * s.getMaxColumns(); }, 0); }
 function wtmKeyCol_(sh, head, r, n) { return n > 0 ? sh.getRange(r, head.length, n, 1).getValues().map(function (x) { return wtS_(x[0]); }) : []; }
 function wtmHash_(a) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, a.join('\n'), Utilities.Charset.UTF_8)); }
@@ -100,7 +135,8 @@ function wtmSplitDo_(k, opt) {
   if (st.step === 'trim') {
     const C = SpreadsheetApp.openById(st.id), cs = C.getSheetByName(WTM.KIND[k].sheet);
     C.getSheets().forEach(function (s) { if (s.getSheetId() !== cs.getSheetId()) C.deleteSheet(s); });
-    while (cs.getMaxRows() > st.m + 1 && Date.now() - t0 < 270000) { const extra = cs.getMaxRows() - st.m - 1, d = Math.min(extra, WTPT.CHUNK); cs.deleteRows(cs.getMaxRows() - d + 1, d); SpreadsheetApp.flush(); }
+    if (cs.getFilter && cs.getFilter()) cs.getFilter().remove();
+    while (cs.getMaxRows() > st.m + 1 && Date.now() - t0 < 270000) { const extra = cs.getMaxRows() - st.m - 1, d = Math.min(extra, WTPT.CHUNK); wtmDelRows_(cs, cs.getMaxRows() - d + 1, d); }
     if (cs.getMaxRows() > st.m + 1) return Object.assign(info, { ms: Date.now() - t0 });
     // đối chiếu Khoá từng dòng: bản lưu = đúng m dòng đầu của file chính
     const a = wtmHash_(wtmKeyCol_(cs, B.head, 2, st.m)), b = wtmHash_(wtmKeyCol_(B.sh, B.head, 2, st.m));
@@ -109,7 +145,8 @@ function wtmSplitDo_(k, opt) {
   }
   if (st.step === 'cut') {
     let left = st.m - (st.n0 - (B.sh.getLastRow() - 1));   // mọi lượt gộp đang bị chặn ⇒ số dòng chỉ giảm do chính bước này
-    while (left > 0 && Date.now() - t0 < 270000) { const d = Math.min(left, WTPT.CHUNK); B.sh.deleteRows(2, d); SpreadsheetApp.flush(); left -= d; }
+    const back = wtmUnfilter_(B.sh);
+    try { while (left > 0 && Date.now() - t0 < 240000) { const d = Math.min(left, WTPT.CHUNK); wtmDelRows_(B.sh, 2, d); left -= d; } } finally { back(); }
     if (left > 0) return Object.assign(info, { left: left, ms: Date.now() - t0 });
     const before = wtmPartSheets_(k).reduce(function (t, x) { return t + Math.max(0, x.sh.getLastRow() - 1); }, 0), L = wtmPartList_(k); L.push({ id: st.id, name: st.name, at: wtNow_(), n: st.m });
     P.setProperty(WTM.KIND[k].prop + '_PARTS', JSON.stringify(L)); P.deleteProperty('WT_MG_SPLIT'); WTPT_C = {};
