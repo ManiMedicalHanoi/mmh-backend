@@ -343,7 +343,11 @@ def main():
         if send:
             if not NM.ready(): log('::error::Thiếu NOTIFY_SMTP_PASS — không gửi được'); return 1
             if live: to = [people.get(to_n)]; cc = [people.get(x) for x in cc_n]; s2 = subj
-            else: to = [people.get(CFG.get('previewTo'))]; cc = []; s2 = '[Xem trước] ' + subj
+            else:
+                to = [people.get(CFG.get('previewTo'))]; cc = []; s2 = '[Xem trước] ' + subj
+                note = (f'<div style="font-family:Aptos,Arial,sans-serif;font-size:13px;color:#B54708;border:1px solid #F2C94C;background:#FFF8E5;padding:8px 12px;margin:0 0 12px 0;max-width:700px">'
+                        f'Bản xem trước. Bản thật gửi <b>To:</b> {K.esc(to_n)}' + (f' · <b>CC:</b> {K.esc(", ".join(cc_n))}' if cc_n else ' · không CC') + '</div>')
+                html = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + note, html, count=1)
             to = [x for x in to if x]; cc = [x for x in cc if x and x not in to]
             if not to: log('::error::Không tìm thấy email người nhận của nhóm', tk); continue
             NM.send(to, cc, s2, html, name='MMH CRM · Hoạt động ngày')
