@@ -1811,3 +1811,4 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   ⚠ Kho công khai: bot tuần + bot ngày chỉ in số đếm theo nhóm (không tên PIC / email), artifact chỉ `out/*.txt` (trước đây visit-bot tải cả HTML email có tên khách).
   **Bài học 23/12/2026 — bộ lọc trên Sheet**: `deleteRows` với dòng đang bị BỘ LỌC của người dùng ẩn không xoá gì và KHÔNG báo lỗi (lần cắt đầu tiên file chính chỉ mất 174 / 183.025 dòng ⇒ trùng với phần lưu; `op=splitfix[&run=1]` đã xoá đoạn trùng).
   Xoá dòng ở file tổng: `wtmUnfilter_` (gỡ, trả hàm đặt lại) + `wtmDelRows_` (đọc lại số dòng, thiếu ⇒ báo lỗi). `wtmDrop_` cũng dùng ⇒ gói gộp lại không còn bị nhân đôi. Tách file: bước `wait` chặn lượt gộp trước rồi mới đếm dòng.
+  Gói từng bị nhân đôi vì lỗi bộ lọc: `op=mergedup[&k=nt][&run=1]` (`wtmDupFix_`: so số dòng với Nguồn đã gộp, giữ đoạn cuối).
