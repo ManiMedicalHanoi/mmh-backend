@@ -39,6 +39,7 @@ T0 = time.time()
 
 # ── nhóm lỗi: thứ tự = ưu tiên khi xếp (khớp đầu tiên thắng) ──
 CATS = [
+    ('claude',  'Claude API',             r'specified API usage limits|giới hạn chi tiêu|Illegal header value'),   # hết tiền / chạm trần chi tiêu / khoá dán thừa ký tự
     ('quota',   'Hạn mức / quota',        r'\b429\b|quota|too many times|rate.?limit|RESOURCE_EXHAUSTED|hạn mức|sending limit|limit exceeded'),
     ('claude',  'Claude API',             r'anthropic|claude.{0,40}(error|lỗi|fail)|credit balance|overloaded_error|x-api-key|authentication_error'),
     ('eleven',  'ElevenLabs (giọng đọc)', r'elevenlabs|xi-api-key|quota_exceeded|character_limit'),
@@ -72,7 +73,7 @@ HINT = {
     'down': 'Web app không trả lời / trả trang lỗi — kiểm deploy gần nhất.',
 }
 WARN_PAT = [   # lỗi ẩn trong lượt THÀNH CÔNG
-    ('claude', r'credit balance is too low|rate_limit_error|overloaded_error|authentication_error|invalid x-api-key|Your credit balance'),
+    ('claude', r'specified API usage limits|giới hạn chi tiêu|Illegal header value|credit balance is too low|rate_limit_error|overloaded_error|authentication_error|invalid x-api-key|Your credit balance'),
     ('eleven', r'(?i)elevenlabs[^\n]{0,80}(quota|credit|limit|40[12]|429|lỗi|hết|fail)|quota_exceeded|hết credit ElevenLabs'),
     ('mail', r'SMTPAuthenticationError|Daily user sending limit|5\.4\.5|SMTPDataError|SMTPRecipientsRefused|SMTPServerDisconnected'),
     ('quota', r'Service invoked too many times|Quota exceeded for quota|RESOURCE_EXHAUSTED'),

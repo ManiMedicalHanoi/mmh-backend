@@ -26,7 +26,7 @@
       GitHub (tools/msc/ai_verify.py, chạy sau doc_text.py) lấy op=aiq ⇒ hỏi Claude theo sổ tay tools/msc/ai/so-tay-san-pham-mmh.md ⇒ op=aiput {id, rows:[{i,g,c,it,w}]}.
       wteHitsBy_ CHỈ trả dòng Claude xác nhận (nhóm SP MMH, độ chắc high | medium) — high = mã nhóm Claude chọn; dòng low ⇒ rev (không gửi);
       chưa có kết quả Claude ⇒ không gửi (status "Chờ Claude xác minh"). Script Property WTE_AI_OFF = 1 ⇒ bỏ cổng, chỉ dòng khớp QUY TẮC (không còn dòng chỉ khớp từ khoá).
-      Hạn mức: WTE_AI_CAP (USD / tháng, mặc định 18) — đếm ở WTE_AI_USE; vượt ⇒ aiq trả rỗng. op=aisample = các dòng Claude đã xét (cho người dùng đánh dấu đúng / sai).
+      Hạn mức: WTE_AI_CAP (USD / tháng, mặc định 35 từ 23/12/2026, trước 18) — đếm ở WTE_AI_USE; vượt ⇒ aiq trả rỗng. op=aisample = các dòng Claude đã xét (cho người dùng đánh dấu đúng / sai).
    ════════════════════════════════════════════════════════════════════ */
 const WTE_UNIT = '(?:cái|chiếc|sợi|tép|hộp|hộp\\/\\d+\\s*\\S+|vỉ|bộ|gói|ống|lọ|chai|tuýp|tube|mũi|cây|túi|cuộn|tấm|kit|test|lít|ml|đôi|thanh|viên|cặp|liều|kg|vial|pcs|box|set|ea|đơn vị|cái\\/hộp|sợi\\/hộp)';
 const WTE_UNIT_CELL = new RegExp('(?:(?:^|\\||\\t| {2,})\\s*|\\d\\s*)' + WTE_UNIT + '(?=\\s*(?:$|\\||\\t| {2,}|\\d|[,;)]))', 'i');
@@ -303,7 +303,7 @@ function wteAiUse_(add) {
   const P = PropertiesService.getScriptProperties(), m = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM');
   let u = wtJson_(P.getProperty('WTE_AI_USE'), null); if (!u || u.m !== m) u = { m: m, usd: 0, docs: 0, rows: 0, in: 0, out: 0 };
   if (add) { const L = LockService.getScriptLock(); try { L.waitLock(8000); } catch (e) {} u = wtJson_(P.getProperty('WTE_AI_USE'), null); if (!u || u.m !== m) u = { m: m, usd: 0, docs: 0, rows: 0, in: 0, out: 0 }; ['usd', 'docs', 'rows', 'in', 'out'].forEach(function (k) { u[k] = Math.round(((+u[k] || 0) + (+add[k] || 0)) * 1e6) / 1e6; }); P.setProperty('WTE_AI_USE', JSON.stringify(u)); try { L.releaseLock(); } catch (e) {} }
-  u.cap = +(P.getProperty('WTE_AI_CAP') || 18);
+  u.cap = +(P.getProperty('WTE_AI_CAP') || 35);
   return u;
 }
 /** gói ⇒ { name, inv } (GÓI TÌM THẤY) */

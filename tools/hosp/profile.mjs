@@ -7,7 +7,7 @@ import { PROC, MMH } from './taxonomy.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), DB = path.join(ROOT, 'research/hosp/db');
 const MAX = +(process.env.HOSP_PROF_MAX || 30), VER = 2;   // 2 (09/12/2026): tong_quan không viết câu nói về dữ liệu ⇒ dựng lại hồ sơ cũ
 if (!process.env.ANTHROPIC_API_KEY) { console.log('Không có ANTHROPIC_API_KEY — bỏ qua hồ sơ.'); process.exit(0); }
-const client = new Anthropic();
+const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY.trim() });
 
 const SYS = `Bạn là chuyên viên phân tích khách hàng của MANI Medical Hanoi (MMH) — phân phối dụng cụ, vật tư nhãn khoa, nha khoa, ngoại khoa (MANI Nhật, MMG Đức).
 Sản phẩm MMH: ${Object.values(MMH).join('; ')}.

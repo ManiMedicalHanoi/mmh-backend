@@ -34,10 +34,10 @@
     }
   },
   "daily": {
-    "_ghi_chu": "Báo cáo hoạt động ngày (daily.py, 07:23 giờ VN thứ Hai → thứ Bảy, chỉ ngày làm việc theo lịch MMH). live = true ⇒ gửi thật tới to / cc của nhóm; false ⇒ chỉ gửi bản xem trước cho previewTo. model trống = như bot tuần (VB_MODEL, mặc định claude-opus-5-5); 'claude-haiku-5-5' rẻ hơn ~40 lần. effort: low · medium · high.",
+    "_ghi_chu": "Báo cáo hoạt động ngày (daily.py, 07:23 giờ VN thứ Hai → thứ Bảy, chỉ ngày làm việc theo lịch MMH). live = true ⇒ gửi thật tới to / cc của nhóm; false ⇒ chỉ gửi bản xem trước cho previewTo. model = tên dòng ('opus' · 'sonnet' · 'haiku', tự lấy bản mới nhất); trống = như bot tuần (opus). haiku rẻ hơn ~40 lần. effort: low · medium · high.",
     "live": true,
     "model": "",
-    "effort": "low",
+    "effort": "medium",
     "teams": {
       "surg": {
         "to": "Giang",

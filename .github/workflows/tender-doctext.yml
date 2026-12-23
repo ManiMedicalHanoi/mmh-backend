@@ -57,6 +57,24 @@ jobs:
         if: ${{ always() && inputs.sample == '' }}
         env: { EV_MIN: '8', EV_DRY: '${{ inputs.dry && ''1'' || '''' }}' }
         run: python3 tools/msc/pkg_eval.py
+  # 23/12/2026 (người dùng: "nâng chất lượng và tốc độ phần thầu"): job RIÊNG xác minh SONG SONG với bước đọc chữ (trước: chờ đọc xong hết, có lượt 35 phút).
+  # AI_FOLLOW ⇒ hết việc thì chờ tài liệu mới đọc xong. Bước "Claude xác minh" ở job read vẫn giữ để vét phần đọc cuối. Máy chủ giữ chỗ từng tài liệu ⇒ không xét trùng.
+  verify:
+    if: ${{ inputs.sample == '' && inputs.id == '' && (inputs.ai_min || '20') != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claude xác minh dòng danh mục (song song)
+        env:
+          WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_MIN: ${{ inputs.minutes || '35' }}
+          AI_FOLLOW: '1'
+          AI_DRY: ${{ inputs.dry && '1' || '' }}
+        run: |
+          pip install -q "anthropic==2.15.0"
+          python3 tools/msc/ai_verify.py
   # 14/12/2026 (người dùng: "bấm thông báo kế hoạch mà không thấy trong đó có sản phẩm nào"): TOÀN BỘ danh mục hàng hóa của QĐ phê duyệt KHLCNT / HSMT
   # (Claude Haiku dựng lại bảng từ chữ / OCR) ⇒ tender-info MMH_WatchItems.gs ⇒ app Tender Result hiện bảng danh mục + chỉ đưa gói vào nhóm SP khi có dòng của nhóm đó.
   # 20/12/2026: tách thành job RIÊNG chạy song song với đọc chữ — trước là bước cuối, quỹ 15 phút, 10–15 tài liệu / lượt (đo 14–20/12: tồn 2.619 ⇒ 1.975).

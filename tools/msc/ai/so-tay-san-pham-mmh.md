@@ -27,7 +27,7 @@ Tên bệnh viện mắt / răng hàm mặt hoặc tên gói chỉ là ngữ c�
 - Kim nhãn khoa: kim spatula (dẹt), spatula hai đầu, kim tam giác ngược (reverse cutting), kim tròn (taper point), cut taper, lancet; độ cong 3/8, 1/2, 1/4, thẳng; dài kim 4–13 mm.
 - Ngữ cảnh mắt: giác mạc, kết mạc, củng mạc, mộng, lác, mi mắt, glôcôm, ghép giác mạc, phaco, thể thủy tinh nhân tạo, võng mạc.
 - Cỡ 4-0 · 5-0 · 6-0 chỉ `high` / `medium` khi có ngữ cảnh mắt hoặc kim ≤ 13 mm; không có thì `low`.
-- Loại: chỉ khâu ngoại khoa tổng quát (cỡ 0, 1, 2, 2-0, 3-0 để khâu da, cân, cơ, ổ bụng, sản khoa; kim ≥ 20 mm; chỉ dài 75–150 cm), catgut / chromic, PDS / polydioxanone, chỉ thép / chỉ kim loại, chỉ tim mạch / mạch máu, chỉ không có kim, chỉ treo / chỉ nâng cơ thẩm mỹ, chỉ tiêu nhanh, kim khâu rời không chỉ, băng dính khâu (steri-strip). Chữ "chỉ" trong "chỉ định", "chỉ thị", "chỉ số", "chỉ tiêu" ⇒ NONE.
+- Loại: chỉ khâu ngoại khoa tổng quát (cỡ 0, 1, 2, 2-0, 3-0 để khâu da, cân, cơ, ổ bụng, sản khoa; kim ≥ 20 mm; chỉ dài 75–150 cm), catgut / chromic, PDS / polydioxanone, chỉ thép / chỉ kim loại, chỉ tim mạch / mạch máu, chỉ không có kim, chỉ treo / chỉ nâng cơ thẩm mỹ, chỉ tiêu nhanh, kim khâu rời không chỉ, băng dính khâu (steri-strip). Chữ "chỉ" trong "chỉ định", "chỉ thị", "chỉ số", "chỉ tiêu" (nghĩa là mục tiêu, kế hoạch) ⇒ NONE. NGOẠI LỆ: "chỉ tiêu" / "chỉ tự tiêu" đi với chất liệu (PGA, polyglactin…) hoặc cỡ (5-0, 8-0…) là chỉ khâu TỰ TIÊU ⇒ xét như chỉ khâu, vd. "Chỉ tiêu PGA 8-0".
 
 **MK-TROCAR — Trocar cắt dịch kính** (MANI Trocar Kit 23G · 25G · 27G, có van)
 - Nhận: bộ trocar / cannula xuyên củng mạc cho phẫu thuật cắt dịch kính 23G · 25G · 27G, bộ trocar có van, cổng truyền dịch dịch kính.

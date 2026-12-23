@@ -13,7 +13,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 import doc_text as DT   # noqa: E402  (post, one = tải + đọc chữ)
+import claude_api as CA   # noqa: E402
 
 ROOT = HERE.parents[1]
 MODEL = os.environ.get('IT_MODEL') or 'claude-haiku-5-5'
@@ -185,9 +187,9 @@ def main():
         go = os.environ.get('GITHUB_OUTPUT')
         if go: open(go, 'a').write(f'it={n}\n')
         return 0
-    if not os.environ.get('ANTHROPIC_API_KEY'): print('Chưa có ANTHROPIC_API_KEY — bỏ qua'); return 0
+    if not CA.key(): print('Chưa có ANTHROPIC_API_KEY — bỏ qua'); return 0
     import anthropic
-    client = anthropic.Anthropic(max_retries=4)
+    client = CA.client()
     hb = (ROOT / 'tools/msc/ai/so-tay-san-pham-mmh.md').read_text(encoding='utf-8')
     T0 = time.time(); S = {'docs': 0, 'items': 0, 'mmh': 0, 'err': 0, 'usd': 0.0}
     while time.time() - T0 < MINUTES * 60:
@@ -206,8 +208,11 @@ def main():
             t1 = time.time()
             try: res = build(client, hb, it)
             except anthropic.APIStatusError as e:
-                if e.status_code in (401, 403): stop.append(e.status_code); return None
-                res = {'err': f'API {e.status_code}', 'usd': 0}
+                if CA.limit(e): stop.append('Claude API lỗi, tài khoản đã chạm giới hạn chi tiêu: ' + CA.limit(e)); return None
+                if e.status_code in (401, 403): stop.append(f'Claude API lỗi {e.status_code}: khoá không dùng được'); return None
+                if e.status_code != 400: return it, {'err': f'API {e.status_code} (thử lại lượt sau)'}, {'status': 'không ghi'}, time.time() - t1   # máy chủ API bận ⇒ không tính vào 3 lần thử
+                res = {'err': 'Claude không nhận nội dung (400)', 'usd': 0}
+            except anthropic.APIConnectionError: return it, {'err': 'mất kết nối API (thử lại lượt sau)'}, {'status': 'không ghi'}, time.time() - t1
             except Exception as e: res = {'err': 'lỗi: ' + str(e)[:150], 'usd': 0}
             body = dict(action='botText', op='itput', model=MODEL, usd=round(res.get('usd', 0), 6), tin=res.get('tin', 0), tout=res.get('tout', 0),
                         **{k: it.get(k, '') for k in ('id', 'bare', 'sec', 'kind', 'name', 'url')})
@@ -227,7 +232,7 @@ def main():
                 print(f"  {it.get('bare')} · {it.get('name','')[:60]} · {res.get('err') or str(len(res.get('items') or [])) + ' mặt hàng'} · {res.get('usd',0):.4f} USD · {w.get('status') or w.get('error')} · {sec:.0f}s", flush=True)
                 if DRY or ONLY:
                     for x in res.get('items') or []: print('     ', x.get('n'), '|', x.get('name'), '|', x.get('brand'), '|', x.get('unit'), x.get('qty'), x.get('price'), x.get('amount'), '|', x.get('g'), x.get('c'))
-        if stop: print('::error::Khoá API không dùng được:', stop[0]); return 1
+        if stop: print('::error::' + stop[0]); return 1
         if ONLY: break
     S['usd'] = round(S['usd'], 4)
     print('Kết quả:', json.dumps(S, ensure_ascii=False))

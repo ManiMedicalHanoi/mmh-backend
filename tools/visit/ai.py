@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Claude viết bản nhận định đi địa bàn cho 1 PIC từ bộ dữ kiện (facts.py) — 11/12/2026.
 Đầu ra JSON (structured output): lead · headline · stats · sections — bot.py dựng email + ghi nhật ký cho trang KPI của CRM.
-Khoá: ANTHROPIC_API_KEY (GitHub secret). Model: VB_MODEL (mặc định claude-opus-5-5).
+Khoá: ANTHROPIC_API_KEY (GitHub secret). Model: VB_MODEL (tên dòng ⇒ bản mới nhất; mặc định dòng opus, 23/12/2026).
 """
-import json, os, time
+import json, os, sys, time
 
-MODEL = os.environ.get('VB_MODEL') or 'claude-opus-5-5'
-EFFORT = os.environ.get('VB_EFFORT') or 'medium'
-# USD / 1 triệu token (bảng giá công bố) — chỉ để ghi chi phí ước tính vào log
-PRICE = {'claude-opus-5-5': (4.0, 20.0, 0.40), 'claude-haiku-5-5': (0.10, 0.50, 0.01), 'claude-sonnet-5-5': (2.0, 10.0, 0.10)}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import claude_api as CA   # noqa: E402
+
+MODEL = os.environ.get('VB_MODEL') or 'opus'
+SAFE = 'claude-opus-5-5'                             # không hỏi được danh sách model ⇒ dùng bản này
+EFFORT = os.environ.get('VB_EFFORT') or 'high'       # báo cáo tuần / tháng / họp: suy nghĩ kỹ hơn (23/12/2026)
 
 BLOCK = {'type': 'object', 'additionalProperties': False,
          'required': ['type', 'text', 'tone', 'items', 'head', 'rows'],
@@ -42,6 +44,7 @@ DỮ KIỆN (JSON, mọi số đã tính sẵn):
 - rev (USD, Surgical): won = chắc chắn, bid = đang dự thầu, exp = kỳ vọng Sales nhập, no = HĐ hết hạn trong FY chưa cập nhật. followUp: doanh số ước tính FY theo bệnh viện. opp (Dental): cơ hội thầu / mua sắm.
 - newAccount: case Mở mới / SKU mới trong kỳ (usd = giá trị đơn đầu); newAccountFy: lũy kế case đã duyệt từ đầu FY.
 - plan (chỉ kỳ "họp"): KẾ HOẠCH TUẦN TỚI đã nhập trên CRM — n (số việc), visits (lượt gặp trực tiếp), list (ngày, khách, tỉnh, việc, sản phẩm, mục đích "plan", mk thông tin thầu), present (buổi giới thiệu sản phẩm đã lên lịch), trips (công tác), priorityPlanned (bệnh viện ưu tiên thầu có trong kế hoạch).
+- ky_truoc (có thể không có): cùng PIC trong KỲ LIỀN TRƯỚC (from → to) — visitsDone / visits / accounts / visitDays / tasks, byProduct, byProv, newAccounts (khách lần đầu gặp), noPhoto, newAccount (số case Mở mới), con_mo = việc của kỳ trước ĐẾN NAY vẫn chưa hoàn thành (n = tổng số).
 
 QUY TẮC VIẾT:
 1. Tiếng Việt, trang trọng, câu ngắn, đi thẳng vào ý. Không xưng "em", "anh/chị". Gọi nhân viên bằng tên như trong CRM (vd. "Khang", "Viet Ha"). Không đoán giới tính.
@@ -50,8 +53,9 @@ QUY TẮC VIẾT:
 4. Tên sản phẩm chuẩn: dao phẫu thuật nhãn khoa (dao phaco, dao mổ mộng…), chỉ khâu nhãn khoa, Kìm đính da Manipler (ghim da), kìm vi phẫu, móc mở vùng bè, trâm, mũi khoan, composite, keo dán (bond), tẩy trắng. Giữ nguyên mã sản phẩm như dữ kiện.
 5. "lead": 2–4 câu: kỳ + PIC, số lượt / khách / ngày, trọng tâm hoạt động, 1 điểm mạnh và 1 điểm cần cải thiện. Không bắt đầu bằng "Hệ thống CRM gửi…" (bot tự thêm câu mở đầu email).
 6. "headline": 1 câu ≤ 20 chữ, ý chính nhất (dùng trong bảng tổng quan của nhóm).
-7. "stats": 3–5 ô số nổi bật (label ngắn, value là số, note ≤ 8 chữ).
+7. "stats": 3–5 ô số nổi bật (label ngắn, value là số, note ≤ 8 chữ). Có ky_truoc ⇒ note ghi mức so với kỳ trước (vd. "kỳ trước 12").
 8. "sections" theo thứ tự (bỏ mục không có dữ liệu):
+   - "So với kỳ trước" (chỉ khi có ky_truoc): 2–4 gạch đầu dòng — chỉ nêu thay đổi ĐÁNG KỂ (lượt gặp, khách, sản phẩm / địa bàn chuyển hướng) kèm hai con số; việc kỳ trước còn mở (con_mo) cần chốt. Số ngày làm việc hai kỳ có thể khác nhau, không kết luận tốt / xấu chỉ vì chênh vài lượt; không suy đoán nguyên nhân khi CRM không ghi.
    - "Địa bàn và sản phẩm tập trung": bảng hoặc gạch đầu dòng theo sản phẩm / tỉnh / loại khách, kèm kết quả nổi bật.
    - "Hiệu quả gặp khách": block sub "Tích cực" (tone ok) + ul; block sub "Phản hồi cần xử lý" (tone warn) + ul — phản hồi tiêu cực lặp lại, rào cản (giá, thầu, thói quen dùng hãng khác), câu hỏi của bác sĩ.
    - "Doanh số ước tính": Surgical dùng rev + followUp + newAccount; Dental dùng orders + opp + newAccount. Bảng ngắn, ghi rõ USD hay VND.
@@ -74,13 +78,10 @@ Trường tone của block không phải sub: "info"."""
 
 def _client():
     import anthropic
-    return anthropic.Anthropic(max_retries=4)
+    return CA.client()
 
 
-def cost(model, u):
-    pi, po, pc = PRICE.get(model, PRICE['claude-opus-5-5'])
-    tin = (u.input_tokens or 0) + (getattr(u, 'cache_creation_input_tokens', 0) or 0) * 1.25
-    return round((tin * pi + (getattr(u, 'cache_read_input_tokens', 0) or 0) * pc + (u.output_tokens or 0) * po) / 1e6, 4)
+def cost(model, u): return round(CA.usd(model, u), 4)
 
 
 def write(meta, facts, client=None, system=None, schema=None, effort=None, model=None, prompt=None):
@@ -88,7 +89,7 @@ def write(meta, facts, client=None, system=None, schema=None, effort=None, model
     23/12/2026: system / schema / effort / model / prompt tuỳ chọn — báo cáo hoạt động ngày (daily.py) dùng lời dặn + khung riêng."""
     import anthropic
     client = client or _client()
-    model = model or MODEL
+    model = CA.pick(client, model or MODEL) or SAFE
     if prompt is None:
         prompt = (f"Kỳ: {meta['label']} ({meta['kind']}). Nhóm: {meta['teamName']}. PIC: {meta['pic']}.\n"
                   f"Từ {meta['from']} đến {meta['to']}.\n\nDỮ KIỆN:\n" + json.dumps(facts, ensure_ascii=False))
@@ -118,6 +119,7 @@ def write(meta, facts, client=None, system=None, schema=None, effort=None, model
             raise
         usd = cost(m.model or model, m.usage)
         if m.stop_reason == 'refusal': return None, usd, 'Claude từ chối trả lời'
+        if m.stop_reason == 'schema_enforcement_failed' and i < 2: continue   # trả lời sai khung ⇒ hỏi lại
         if m.stop_reason == 'max_tokens': return None, usd, 'trả lời bị cắt (max_tokens)'
         txt = next((b.text for b in m.content if b.type == 'text'), '')
         try:

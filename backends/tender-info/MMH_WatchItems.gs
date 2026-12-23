@@ -9,7 +9,7 @@
    · botMarket op=docl&all=1 ⇒ thêm ia[số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}].
    ════════════════════════════════════════════════════════════════════ */
 const WTI = {
-  VER: '1.2', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
+  VER: '1.3', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Dựng lúc', 'Trạng thái', 'Số mặt hàng', 'Có SP MMH', 'Tổng tiền (đ)', 'Danh mục (JSON)', 'Link', 'Chi phí (USD)', 'Mô hình'],
   DOC_RE: /quyết định phê duyệt khlcnt|kế hoạch lựa chọn|khlcnt|hồ sơ mời thầu|hsmt|chương\s*v\b|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|dự toán/i,
   NOT_RE: /biên bản|báo cáo đánh giá|kết quả|thông báo mời thầu|e-?tbmt|tbmt\.pdf|hợp đồng mẫu|chỉ dẫn nhà thầu|bảng dữ liệu|tiêu chuẩn đánh giá/i,
@@ -27,6 +27,11 @@ function wtiDocOk_(sec, kind, name) {
   if (WTI.SKIP_RE.test(wtS_(name)) && !WTI.KEEP_RE.test(wtS_(name))) return false;   // v1.1: chương không có danh mục ⇒ không gọi Claude
   return WTI.DOC_RE.test(t) || sec === 'kh' || sec === 'khmt';
 }
+/** v1.3 (23/12/2026): đo 1.088 tài liệu — QĐ phê duyệt HSMT 95% và văn bản sửa đổi HSMT 51% không có danh mục ⇒ xếp CUỐI hàng chờ (vẫn dựng) */
+function wtiLow_(kind, name) {
+  const t = wtS_(kind) + ' ' + wtS_(name);
+  return /phê duyệt (e-?hsmt|hsmt|hồ sơ mời thầu)|sửa đổi (e-?hsmt|hsmt|hồ sơ mời thầu)/i.test(t) && !/khlcnt|kế hoạch lựa chọn|danh mục|phạm vi cung cấp|yêu cầu.{0,12}kỹ thuật/i.test(t) ? 1 : 0;
+}
 /** gói app cần trước (build3) — CacheService chia mảnh */
 function wtiWant_(nos) {
   const C = CacheService.getScriptCache();
@@ -34,7 +39,8 @@ function wtiWant_(nos) {
   return wtJson_(wtBigGet_(C, 'wti_want'), []);
 }
 function wtiDone_(ss) {
-  const d = {}; wtRows_(wtiSheet_(ss), WTI.HEAD.length).forEach(function (r) { const id = wtS_(r[0]); if (!id) return; const st = wtS_(r[6]); const t = (st.match(/lần (\d+)/) || [])[1];
+  const d = {}; wtRows_(wtiSheet_(ss), WTI.HEAD.length).forEach(function (r) { const id = wtS_(r[0]); if (!id) return; const st = wtS_(r[6]); let t = (st.match(/lần (\d+)/) || [])[1];
+    if (/: API \d{3}$|: lỗi: (Connection error|Request timed out)/.test(st)) t = 1;   // v1.3: lỗi do khoá / hết hạn mức / mạng, không phải do tài liệu ⇒ không tính vào 3 lần thử (tài liệu bị bỏ tự vào lại hàng chờ)
     d[id] = /^Lỗi/.test(st) ? { err: 1, t: +t || 1, at: wtTs_(r[5]) } : { ok: 1 }; });
   return d;
 }
@@ -56,13 +62,13 @@ function wtiQueue_(ss, p) {
       if (!(f.id in read)) return;   // chưa đọc chữ được ⇒ chờ MMH_WatchText
       const d = D[f.id]; if (d && d.ok) return;
       if (d && d.err && (d.t >= WTI.TRY_MAX || now - new Date(String(d.at).replace(' ', 'T') + '+07:00').getTime() < 3 * 3600e3)) return;
-      L.push({ id: f.id, bare: b, sec: sec, kind: wtS_(f.kind), name: wtS_(f.name), url: wtS_(f.url), at: at, w: want[b] || 0, pkg: M[b].name, inv: M[b].inv });
+      L.push({ id: f.id, bare: b, sec: sec, kind: wtS_(f.kind), name: wtS_(f.name), url: wtS_(f.url), at: at, w: want[b] || 0, lo: wtiLow_(f.kind, f.name), pkg: M[b].name, inv: M[b].inv });
     });
   });
   const held = {};
   for (let i = 0; i < L.length; i += 300) { const g = C.getAll(L.slice(i, i + 300).map(function (x) { return 'wtiX:' + x.id; })); Object.keys(g).forEach(function (k) { held[k.slice(5)] = 1; }); }
   const seen = {}, out = L.filter(function (x) { if (held[x.id] || seen[x.id]) return false; seen[x.id] = 1; return true; });
-  out.sort(function (a, b) { return ((a.w ? 0 : 1) - (b.w ? 0 : 1)) || (a.w - b.w) || String(b.at).localeCompare(String(a.at)); });
+  out.sort(function (a, b) { return (a.lo - b.lo) || ((a.w ? 0 : 1) - (b.w ? 0 : 1)) || (a.w - b.w) || String(b.at).localeCompare(String(a.at)); });
   return out;
 }
 /** hàng chờ có đệm (15 phút): { at, tot, wn, L (600 tài liệu đầu) } — dựng NGOÀI khoá; from khác mặc định ⇒ không đệm */
@@ -82,7 +88,7 @@ function wtiQSave_(o) {
 function wtiQ_(p) {
   const n = Math.max(1, Math.min(60, +p.n || 20)), ss = wtBook_(), t0 = Date.now();
   if (wtTrue_(p.peek)) { const o = wtiQCached_(ss, p); return { ok: true, total: o.tot, want: o.wn, ms: Date.now() - t0 }; }
-  const P = PropertiesService.getScriptProperties(), u = wteAiUse_(), cap = +P.getProperty('WTE_AI_CAP') || 18, rsv = P.getProperty('WTI_RESERVE');
+  const P = PropertiesService.getScriptProperties(), u = wteAiUse_(), cap = u.cap, rsv = P.getProperty('WTI_RESERVE');
   if (u.usd >= cap - (rsv === null || rsv === '' ? WTI.RESERVE : Math.max(0, +rsv || 0))) return { ok: true, over: 1, use: u, items: [], total: 0 };
   const o = wtiQCached_(ss, p);   // đọc sheet (nếu cần) NGOÀI khoá
   const Lk = LockService.getScriptLock(); try { Lk.waitLock(20000); } catch (e) { return { ok: true, busy: 1, items: [] }; }
