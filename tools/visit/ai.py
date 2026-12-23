@@ -110,7 +110,7 @@ def write(meta, facts, client=None, system=None, schema=None, effort=None, model
         except anthropic.APIStatusError as e:
             if e.status_code in (401, 403): return None, 0, f'khoá API không dùng được ({e.status_code})'
             if e.status_code == 400 and fb: fb = False; continue      # nền tảng không nhận fallbacks ⇒ gửi lại không kèm
-            return None, 0, f'API {e.status_code}'
+            return None, 0, f'API {e.status_code}: ' + str(getattr(e, 'message', '') or e)[:240]   # câu lỗi của API (không có dữ liệu nội bộ)
         except anthropic.APIConnectionError:
             time.sleep(15 * (i + 1)); continue
         except TypeError:
