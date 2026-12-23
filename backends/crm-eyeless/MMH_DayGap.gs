@@ -11,9 +11,10 @@
  *   · Thiếu ⇒ sendWeeklyReport (option team / pic) trả { ok:false, code:'DAY_GAPS', cur, next } — KHÔNG gửi.
  *     App CRM đọc trước bằng action dayGaps {pic, from, to, week=1} (chỉ đọc; phiên tk hoặc key = 8 ký tự cuối ID Sheet).
  *   · Bật theo nhóm DG.TEAMS (Dental · Surgical). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
+ *  v1.1 (23/12/2026): kiểm 1 lần ~8–16 giây ⇒ app hỏi dayGaps thấy đủ ngày thì nhớ 5 phút (CacheService dgok|PIC|tuần) ⇒ sendWeeklyReport ngay sau đó không kiểm lại (dgGate_).
  *  Không dùng dịch vụ Google mới (SpreadsheetApp / PropertiesService đã có) ⇒ không phải cấp quyền lại.
  * ═══════════════════════════════════════════════════════════════════════ */
-var DG = { VER:'1.0', TEAMS:{ dental:1, surgical:1 }, SPAN:7, FROM:'2026-12-21' };
+var DG = { VER:'1.1', TEAMS:{ dental:1, surgical:1 }, SPAN:7, FROM:'2026-12-21' };
 var DG_DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 function dgS_(v){ return v == null ? '' : String(v).trim(); }
@@ -96,6 +97,12 @@ function dgCheck_(pic, thisFrom, thisTo, all){
   out.n = out.cur.length + out.next.length; out.nextFrom = nf; out.nextTo = nt;
   return out;
 }
+function dgOkKey_(pic, from){ return 'dgok|' + dgS_(pic).toLowerCase() + '|' + dgIso_(from); }
+/* dùng ở sendWeeklyReport: vừa kiểm đủ ngày (≤ 5 phút) ⇒ không kiểm lại */
+function dgGate_(pic, thisFrom, thisTo, all){
+  try{ if(CacheService.getScriptCache().get(dgOkKey_(pic, thisFrom))) return { cur:[], next:[], n:0, cached:true }; }catch(e){}
+  return dgCheck_(pic, thisFrom, thisTo, all);
+}
 function dgMsg_(r){
   var L = function(a){ return a.map(dgLabel_).join(', '); };
   var parts = [];
@@ -120,6 +127,7 @@ function dgApi_(user, p){
     var r = dgCheck_(pic, p.from, p.to);
     out.cur = r.cur; out.next = r.next; out.n = r.n; out.nextFrom = r.nextFrom; out.nextTo = r.nextTo;
     if(r.n) out.message = dgMsg_(r);
+    else try{ CacheService.getScriptCache().put(dgOkKey_(pic, p.from), '1', 300); }catch(e){}
   } else {
     out.gaps = dgGaps_(pic, p.from, p.to);
   }
