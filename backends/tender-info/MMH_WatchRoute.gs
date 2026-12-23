@@ -52,6 +52,26 @@ function wtrProv_(prov, inv, name) {
   let p = wtdProvince_(prov); if (!p[0]) p = wtdProvince_(inv); if (!p[0]) p = wtdProvince_(name);
   return p;
 }
+/* 23/12/2026: nhiều tin Báo Đấu Thầu để TRỐNG tỉnh (Xanh Pôn, Cù Lao Minh…) ⇒ gói không vào địa bàn của ai. Tra thêm: trang gói bot đã tải (địa điểm thực hiện)
+   ⇒ gói khác của cùng chủ đầu tư ⇒ bảng TÊN CHUNG · ĐỐI CHIẾU (khách CRM / danh mục cơ sở y tế đã khớp). */
+let WTR_PM = null;
+function wtrPlaceMap_(H) {
+  if (WTR_PM) return WTR_PM;
+  const no = {}, inv = {}, cnt = {};
+  H.forEach(function (h) {
+    const I = h.info || {}, b = wtBare_(h.no); let p = wtdProvince_(I.prov); if (!p[0]) p = wtdProvince_((I.fields || {})['Địa điểm thực hiện gói thầu']);
+    if (!p[0]) return;
+    if (b && !no[b]) no[b] = p;
+    [h.invKey, wtNorm_(h.investor)].forEach(function (k) { if (!k || k.indexOf('tinh:') === 0) return; const c = cnt[k] = cnt[k] || {}; c[p[0]] = (c[p[0]] || 0) + 1; });
+  });
+  Object.keys(cnt).forEach(function (k) { const c = cnt[k], best = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; })[0]; inv[k] = wtdProvince_(best); });
+  try { wnRead_(wtBook_()).rows.forEach(function (x) { const k = x.invKey || wtNorm_(x.inv || ''); if (k && !inv[k] && (x.st === WN.ST.AUTO || x.st === WN.ST.OK)) { const p = wtdProvince_(x.prov); if (p[0]) inv[k] = p; } }); } catch (e) {}
+  return (WTR_PM = { no: no, inv: inv });
+}
+function wtrProvX_(r, M) {
+  let p = wtrProv_(r.prov, r.inv, r.name); if (p[0] || !M) return p;
+  return M.no[wtBare_(r.no)] || M.inv[r.invKey] || M.inv[wtNorm_(r.inv)] || p;
+}
 /** 'N' (Viet Ha) · 'S' (Khang) · '' */
 function wtrTerr_(prov, text) {
   const k = wtrPk_(prov); if (!k) return '';
@@ -284,8 +304,9 @@ function wtrGather_(fromDay, toDay, fromAt) {
   let T = {}; try { T = wttTargets_(); } catch (e) {} wtrT_('targets');
   const inDay = function (d) { return d && d > fromDay && d <= toDay; };
   const fromTs = Utilities.formatDate(new Date(fromAt), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm:ss');
+  let PM = null; try { PM = wtrPlaceMap_(H); } catch (e) { Logger.log('wtrPlaceMap_: ' + e.message); }
   const mk = function (stage, r, extra) {
-    const b = wtBare_(r.no), pr = wtrProv_(r.prov, r.inv, r.name);
+    const b = wtBare_(r.no), pr = wtrProvX_(r, PM);
     return Object.assign({ stage: stage, bare: b, no: r.no, inv: r.inv, invKey: r.invKey || wtNorm_(r.inv), name: r.name, proj: r.proj || '', price: wtrNum_(r.price),
       form: r.form || '', day: r.upd || r.date, prov: pr[0] || r.prov, region: pr[1], terr: wtrTerr_(pr[0] || r.prov, r.inv + ' ' + r.name),
       targets: wttLabels_(T, r.inv), hits: hb[b] || [], docs: DOC[b] || [] }, extra || {});

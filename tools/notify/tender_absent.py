@@ -6,7 +6,7 @@ Máy chủ: tender-info ▸ botAbsent (MMH_WatchAbsent.gs). Phần (lô) có hà
   Không có tên ⇒ 1 email / Sales / lượt, gộp mọi gói mới, sản phẩm + nhà thầu + giá dự thầu + link biên bản / HSMT.
 Chạy: workflow "Thầu — gói mở thầu NPP không dự" (tender-absent.yml), TA_MODE = live | test (gửi TA_TO) | dry (chỉ in số đếm). Kho công khai ⇒ nhật ký chỉ có số đếm.
 """
-import datetime, json, os, re, sys, pathlib
+import datetime, json, os, re, sys, pathlib, unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / 'npp'))
@@ -30,10 +30,19 @@ def vnd(v):
     return f'{v:,.0f} đồng'.replace(',', '.')
 
 
+def cap(w):
+    return w if (len(w) <= 2 and w.isascii()) else w[:1].upper() + w[1:].lower()
+
+
 def short(n):
-    n = re.sub(r'(?i)^(công ty|cty)\s+(tnhh|trách nhiệm hữu hạn|cổ phần|cp)?\s*(một thành viên|mtv)?\s*', '', str(n or '')).strip()
-    n = re.sub(r'(?i)^(thương mại( và)? )?(dịch vụ )?(thiết bị y tế|trang thiết bị y tế)\s+(?=\S)', '', n) or n
-    return n[:1].upper() + n[1:60] if n.upper() != n else n.title()[:60]
+    """bỏ loại hình doanh nghiệp ở đầu tên, chữ HOA toàn bộ ⇒ viết hoa đầu từ"""
+    n = re.sub(r'\s+', ' ', unicodedata.normalize('NFC', str(n or ''))).strip(' .')
+    t = re.sub(r'(?i)^(công ty|cty)\s+', '', n)
+    while True:
+        k = re.sub(r'(?i)^(trách nhiệm hữu hạn|tnhh|cổ phần|cp|một thành viên|mtv)(?=\s|$)\s*', '', t)
+        if k == t or not k: break
+        t = k
+    return (' '.join(cap(w) for w in t.split()) if n.upper() == n else t[:1].upper() + t[1:])[:70]
 
 
 def judge(x, spec, NR):
@@ -79,22 +88,20 @@ def agents(rows, NR):
 
 
 def pkg_html(x, spec, res, hit, NR):
-    allb = []
-    items = []
+    items, tot = [], {}
     for z, L in hit:
         for l in L:
             q = f" × {l['q']:,.0f} {l.get('u') or ''}".replace(',', '.').rstrip() if l.get('q') else ''
             items.append(f"{K.b(l['item'])}{K.esc(q)}")
-        for n in (z or {}).get('all') or []:
-            if n[0] not in [a[0] for a in allb]: allb.append(n)
-    if not hit[0][0]:
-        for v in x['lots'].values():
-            for n in v.get('all') or []:
-                if n[0] not in [a[0] for a in allb]: allb.append(n)
-    allb.sort(key=lambda a: a[1] or 9e18)
+    use = [z for z, _ in hit if z] or [{'all': v.get('all') or []} for v in x['lots'].values()]
+    for z in use:
+        for n in z.get('all') or []:
+            t = tot.setdefault(short(n[0]), [0, 0, n[0]]); t[0] += float(n[1] or 0); t[1] += 1
+    allb = sorted(([k, v[0], v[1], v[2]] for k, v in tot.items()), key=lambda a: (-a[2], a[1] or 9e18))
+    many = len(use) > 1
     lots = ', '.join(dict.fromkeys(z['name'] or z['code'] for z, _ in hit if z and (z['name'] or z['code'])))
-    bid = '<br>'.join(K.esc(short(n[0])) + (' · ' + K.esc(vnd(n[1])) if n[1] else '') for n in allb[:8]) + (('<br>' + K.mute(f'và {len(allb) - 8} nhà thầu khác')) if len(allb) > 8 else '')
-    ag = agents(allb, NR) if spec == 'surg' else []
+    bid = '<br>'.join(K.esc(n[0]) + (f' · dự {n[2]}/{len(use)} phần' if many else '') + (' · ' + K.esc(vnd(n[1])) if n[1] else '') for n in allb[:8]) + (('<br>' + K.mute(f'và {len(allb) - 8} nhà thầu khác')) if len(allb) > 8 else '')
+    ag = agents([[n[3]] for n in allb], NR) if spec == 'surg' else []
     if res == 'phankhac':
         who = list(dict.fromkeys(NR.npp_of(n[0]) for v in x['lots'].values() for n in v.get('all') or [] if NR.npp_of(n[0])))
         where = [v.get('nm') or k for k, v in x['lots'].items() if any(NR.npp_of(n[0]) for n in v.get('all') or [])]
@@ -106,7 +113,7 @@ def pkg_html(x, spec, res, hit, NR):
     if lots: rows.append(('Phần có sản phẩm MMH', K.esc(lots)))
     rows += [('Sản phẩm nhóm MMH', '<br>'.join(dict.fromkeys(items[:10]))), ('Nhà phân phối của MMH', npp), (f'{len(allb)} nhà thầu tham dự', bid or K.mute('Chưa đọc được')),
              ('Tài liệu', K.links([('Biên bản mở thầu', x['src'].get('mo')), ('Hồ sơ mời thầu', x['src'].get('hsmt')), ('Trang gói thầu', x['src'].get('page'))]) or K.mute('—'))]
-    return K.sub(f"{x['inv']}{' · ' + x['prov'] if x.get('prov') else ''}") + K.kv(rows)
+    return K.sub(f"{x['inv']} · {x.get('prov') or 'chưa rõ tỉnh, đề nghị Sales kiểm tra địa bàn'}") + K.kv(rows)
 
 
 def build(pic, spec, L, NR):
@@ -137,12 +144,13 @@ def main():
     if not d.get('ok'): print('::error::' + str(d.get('error') or d)[:200]); return 1
     send, mark, cnt = {}, [], {}
     for x in d['pkgs']:
-        for spec, pic in x['pics'].items():
+        for spec, pics in x['pics'].items():
             res, hit = judge(x, spec, NR); cnt[res] = cnt.get(res, 0) + 1
-            row = [x['no'], spec, pic, '', x['inv'], x['prov'], x['close']]
+            row = [x['no'], spec, ', '.join(pics), '', x['inv'], x['prov'], x['close']]
             if res == 'du': row[3] = 'NPP có dự'; mark.append(row)
-            else: send.setdefault((pic, spec), []).append((x, res, hit, row))
-    print('Gói đã mở thầu có sản phẩm MMH:', len(d['pkgs']), '· chưa có biên bản:', d.get('wait'), '· kết quả xét:', cnt, '· email cần gửi:', len(send), '·', d.get('ms'), 'ms')
+            else:
+                for pic in pics: send.setdefault((pic, spec), []).append((x, res, hit, row))
+    print('Gói đã mở thầu có sản phẩm MMH:', len(d['pkgs']), '· chưa có biên bản:', d.get('wait'), '· chưa rõ tỉnh:', d.get('noProv'), '· kết quả xét:', cnt, '· email cần gửi:', len(send), '·', d.get('ms'), 'ms')
     if MODE == 'live' and not d.get('on'): print('Chưa bật gửi thật (mode = on).'); return 0
     if MODE == 'dry':
         out = pathlib.Path(os.environ.get('TA_OUT') or 'absent-out'); out.mkdir(exist_ok=True)
