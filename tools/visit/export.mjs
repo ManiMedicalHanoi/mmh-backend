@@ -47,9 +47,17 @@ for (const [t, k] of [['dent', 'crm-dental'], ['surg', 'crm-surgical']]) {
   save(t + '_present', await get(k, { action: 'list', tab: 'present', pic: '' }));
   save(t + '_order', await get(k, { action: 'list', tab: 'order', pic: '' }));
   save(t + '_cbc', await get(k, { action: 'list', tab: 'cbc', pic: '' }));
-  save(t + '_vb', await get(k, { action: 'vbData', key: SK(k) }));
+  /* 23/12/2026 — báo cáo hoạt động ngày (daily.py): Công việc khác (ALL TASK) có ngày trong khoảng VB_AT_FROM → VB_AT_TO */
+  const AT = process.env.VB_AT_FROM ? { at: '1', from: process.env.VB_AT_FROM, to: process.env.VB_AT_TO || TO } : {};
+  save(t + '_vb', await get(k, Object.assign({ action: 'vbData', key: SK(k) }, AT)));
   /* 18/12/2026: lịch công tác (file Business Trip) — kế hoạch tuần tới của bản tổng hợp họp nhóm sáng thứ Sáu */
   save(t + '_trips', await get(k, { action: 'tfTrips', pics: JSON.stringify(CFGV.teams[t].pics) }));
+  /* 23/12/2026 — ngày làm việc chưa có task (MMH_DayGap.gs, lịch MMH) của từng PIC trong VB_GAPS_FROM → VB_GAPS_TO */
+  if (process.env.VB_GAPS_FROM) {
+    const g = {};
+    for (const pic of CFGV.teams[t].pics) g[pic] = await get(k, { action: 'dayGaps', key: SK(k), pic, from: process.env.VB_GAPS_FROM, to: process.env.VB_GAPS_TO || TO });
+    save(t + '_gaps', g);
+  }
 }
 // Tender Map: cập nhật của Sales (Theo dõi thầu, Surgical)
 const fu = [];

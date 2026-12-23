@@ -83,17 +83,20 @@ def cost(model, u):
     return round((tin * pi + (getattr(u, 'cache_read_input_tokens', 0) or 0) * pc + (u.output_tokens or 0) * po) / 1e6, 4)
 
 
-def write(meta, facts, client=None):
-    """meta = {kind, label, team, pic}; facts = dữ kiện 1 PIC ⇒ (dict nhận định, usd, lỗi)"""
+def write(meta, facts, client=None, system=None, schema=None, effort=None, model=None, prompt=None):
+    """meta = {kind, label, team, pic}; facts = dữ kiện 1 PIC ⇒ (dict nhận định, usd, lỗi).
+    23/12/2026: system / schema / effort / model / prompt tuỳ chọn — báo cáo hoạt động ngày (daily.py) dùng lời dặn + khung riêng."""
     import anthropic
     client = client or _client()
-    prompt = (f"Kỳ: {meta['label']} ({meta['kind']}). Nhóm: {meta['teamName']}. PIC: {meta['pic']}.\n"
-              f"Từ {meta['from']} đến {meta['to']}.\n\nDỮ KIỆN:\n" + json.dumps(facts, ensure_ascii=False))
-    kw = dict(model=MODEL, max_tokens=32000,
-              system=[{'type': 'text', 'text': SYSTEM, 'cache_control': {'type': 'ephemeral'}}],
-              output_config={'effort': EFFORT, 'format': {'type': 'json_schema', 'schema': SCHEMA}},
+    model = model or MODEL
+    if prompt is None:
+        prompt = (f"Kỳ: {meta['label']} ({meta['kind']}). Nhóm: {meta['teamName']}. PIC: {meta['pic']}.\n"
+                  f"Từ {meta['from']} đến {meta['to']}.\n\nDỮ KIỆN:\n" + json.dumps(facts, ensure_ascii=False))
+    kw = dict(model=model, max_tokens=32000,
+              system=[{'type': 'text', 'text': system or SYSTEM, 'cache_control': {'type': 'ephemeral'}}],
+              output_config={'effort': effort or EFFORT, 'format': {'type': 'json_schema', 'schema': schema or SCHEMA}},
               messages=[{'role': 'user', 'content': prompt}])
-    fb = 'haiku' not in MODEL
+    fb = 'haiku' not in model
     for i in range(3):
         try:
             if fb:
@@ -113,7 +116,7 @@ def write(meta, facts, client=None):
         except TypeError:
             if fb: fb = False; continue                                # SDK cũ chưa có tham số fallbacks
             raise
-        usd = cost(m.model or MODEL, m.usage)
+        usd = cost(m.model or model, m.usage)
         if m.stop_reason == 'refusal': return None, usd, 'Claude từ chối trả lời'
         if m.stop_reason == 'max_tokens': return None, usd, 'trả lời bị cắt (max_tokens)'
         txt = next((b.text for b in m.content if b.type == 'text'), '')

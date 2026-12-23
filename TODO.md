@@ -130,3 +130,8 @@
 - Tuần 12–18/12 mới đọc được HSMT của 61 / 383 gói mời thầu (phần lớn chờ máy có VNeGP Agent) ⇒ email tuần đúng nhưng chưa phủ hết.
 - Email sáng: chưa đọc được nội dung thật (thư về hộp @mani.inc); lượt 15/12 không gửi vì quá 20 phút (đã nâng 35 phút).
 - `pkg_eval.py ▸ qty_of` vẫn lấy số đầu tiên sau ô đơn vị; máy chủ đã chặn ở `MMH_WatchQty.gs`, nên sửa tận gốc khi tiện.
+
+## 23/12/2026 — báo cáo ngày + mỗi ngày làm việc có task (chờ người dùng)
+- Luật "mỗi ngày làm việc có task" đang bật cho Dental + Surgical VN từ tuần 21/12/2026. Hỏi: áp dụng cho Eyeless (Trang) và 2 nhóm Thái không? (`DG.TEAMS` + app `v408-js`).
+- Ngày nghỉ phép hiện phải thêm 1 Công việc khác "Nghỉ phép"; nếu cần nút "Nghỉ phép" riêng thì làm thêm.
+- Bot ngày dùng model của bot tuần (Opus 5.5, effort low, 1 lần gọi / nhóm / ngày). Đổi sang Haiku: `tools/visit/config.json ▸ daily.model`.

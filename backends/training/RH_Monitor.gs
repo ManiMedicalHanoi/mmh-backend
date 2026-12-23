@@ -20,7 +20,7 @@
 var MON = {
   FILE: 'monitor.gz.b64', GZ: 'mongz_', WF: 'monitor.yml', GAP_MIN: 32, APP: 'Giám sát hệ thống',
   URL: 'https://manimedicalhanoi.github.io/MMH-Survey/so-viec/#gs',   // tab Giám sát trong Sổ việc Claude (trang riêng: MMH-Survey/giam-sat/)
-  LAST_KEYS: ['HW_LAST', 'MR_LAST', 'WTK_LAST', 'DK_LAST', 'FK_LAST', 'MKK_LAST', 'RHNM_LAST', 'RHP_LAST', 'TKK_LAST', 'VBK_LAST', 'DYP_LAST', 'CRA_LAST', 'HS_LAST', 'TS_LAST', 'SF_KICK_LAST', 'SF_SHEET_LAST', 'TRK_LAST', 'HB_LAST', 'XH_KICK_LAST', 'MON_KICK']
+  LAST_KEYS: ['HW_LAST', 'MR_LAST', 'WTK_LAST', 'DK_LAST', 'FK_LAST', 'MKK_LAST', 'RHNM_LAST', 'RHP_LAST', 'TKK_LAST', 'VBK_LAST', 'VBK_LAST_D', 'DYP_LAST', 'CRA_LAST', 'HS_LAST', 'TS_LAST', 'SF_KICK_LAST', 'SF_SHEET_LAST', 'TRK_LAST', 'HB_LAST', 'XH_KICK_LAST', 'MON_KICK']
 };
 
 function monRoute_(action, p) {

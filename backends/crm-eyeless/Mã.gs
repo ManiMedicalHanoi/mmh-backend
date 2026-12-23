@@ -489,7 +489,8 @@ function handle(e, method){
       if (_st){ if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, _st); return reply(_st, callback); }
     }
     /* ⭐ 10/10/2026 — MMH_TripFlow.gs: Giám đốc duyệt công tác từ web (tfPending / tfDecide) · nhật ký đề xuất (tfLog) */
-    if (String(action) === 'tkfData' && typeof cmData_ === 'function') return reply(cmData_(p), callback);   /* 11/12/2026 — MMH_CrmMiss.gs: việc CRM quá hạn cho email 7:00 + trừ KBI (khoá file) */
+    if (String(action) === 'tkfData' && typeof cmData_ === 'function') return reply(cmData_(p), callback);
+    if (String(action) === 'dayGaps' && typeof dgApi_ === 'function') return reply(dgApi_(user, p), callback);   /* 23/12/2026 — MMH_DayGap.gs: ngày làm việc chưa có task (chỉ đọc; app kiểm trước khi gửi báo cáo tuần) */   /* 11/12/2026 — MMH_CrmMiss.gs: việc CRM quá hạn cho email 7:00 + trừ KBI (khoá file) */
     if (/^tf[A-Z]/.test(String(action)) && typeof tfRoute_ === 'function'){
       out = tfRoute_(String(action), user, p) || { ok:false, error:'Unknown action: ' + action };
       if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, out);
@@ -2938,6 +2939,11 @@ function sendWeeklyReport(user, p){
     if (phc0.n && !phcNote_(user.pic, thisFrom))
       return { ok:false, code:'PHOTO_NOTE', n:phc0.n, chains:phc0.chains,
                error:'Bạn có ' + phc0.n + ' ảnh cuộc gặp khách hàng cách nhau dưới 15 phút — cần giải trình trước khi gửi báo cáo.' };
+  }
+  /* ⭐ 23/12/2026 — MMH_DayGap.gs: báo cáo tuần của Sales cần MỖI NGÀY LÀM VIỆC (lịch MMH) của tuần này + tuần sau có ít nhất 1 task */
+  if ((option === 'team' || option === 'pic') && typeof dgCheck_ === 'function' && dgOn_()){
+    var dgPic = option === 'team' ? user.pic : S(p.toPic), dg0 = dgCheck_(dgPic, thisFrom, thisTo, all);
+    if (dg0.n) return { ok:false, code:'DAY_GAPS', pic:dgPic, cur:dg0.cur, next:dg0.next, error:dgMsg_(dg0) };
   }
   var sent = [], pdfErrs = [];
   targets.forEach(function(t){

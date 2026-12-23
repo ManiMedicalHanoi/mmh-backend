@@ -44,4 +44,4 @@ jobs:
         run: python3 tools/visit/bot.py
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
-        with: { name: visit-bot, path: out/, retention-days: 14 }
+        with: { name: visit-bot, path: out/*.txt, retention-days: 14 }   # kho công khai: chỉ nhật ký, không tải HTML email (có tên khách)
