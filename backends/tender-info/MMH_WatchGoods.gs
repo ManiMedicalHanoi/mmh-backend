@@ -18,8 +18,9 @@ function wtgOpen_(k) {
   const id = PropertiesService.getScriptProperties().getProperty(WTM.KIND[k].prop);
   if (!id) return null;
   try {
-    const sh = SpreadsheetApp.openById(id).getSheetByName(WTM.KIND[k].sheet);
+    let sh = SpreadsheetApp.openById(id).getSheetByName(WTM.KIND[k].sheet);
     if (!sh) return null;
+    sh = wtmVirt_(k, sh);   // 23/12/2026: ghép các phần lưu (MMH_WatchParts.gs)
     const last = sh.getLastRow(), lc = sh.getLastColumn();
     return { sh: sh, last: last, lc: lc, head: last >= 1 ? sh.getRange(1, 1, 1, lc).getValues()[0].map(wtS_) : [] };
   } catch (e) { return null; }

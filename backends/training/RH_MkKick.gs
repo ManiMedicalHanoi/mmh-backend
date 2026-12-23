@@ -23,3 +23,31 @@ function mkkTick_() {
   P.setProperty('MKK_LAST', JSON.stringify(out));
   return out;
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   NHỊP LUỒNG THẦU GẦN THỜI GIAN THỰC (23/12/2026, người dùng: "dữ liệu tải về, đẩy lên app, email phải real time")
+   Lịch cron GitHub trễ 2–5 giờ (23/12: lượt quét hẹn 06:07 chạy lúc 10:15) ⇒ hwWarm (5 phút / lần) giữ nhịp: workflow nào quá `gap` phút chưa có lượt mới ⇒ gọi.
+   Mỗi workflow hỏi GitHub ≤ 1 lần / 10 phút. Tắt: Script Property THK_OFF = 1. Lượt cuối: THK_LAST.
+   ════════════════════════════════════════════════════════════════════ */
+var THK = { WF: [
+  { f: 'tender-sweep.yml', gap: 330, h: [6, 20], inp: { mode: 'run' } },      // quét chủ đầu tư: 3 lượt / ngày
+  { f: 'market-build.yml', gap: 120, h: [7, 21], inp: { mode: 'run' } },      // kho thị trường (hàng hóa trúng thầu) ⇒ tự gọi kqtt-push
+  { f: 'kqtt-push.yml', gap: 45, h: [7, 21], inp: { mode: 'run' } },          // gói dữ liệu app Tender Result: mời thầu, biên bản mở thầu, kế hoạch
+  { f: 'tender-absent.yml', gap: 30, h: [7, 20], days: [1, 2, 3, 4, 5, 6], inp: { mode: 'live' } }   // email gói đã mở thầu mà NPP không dự
+] };
+function thkTick_() {
+  var P = PropertiesService.getScriptProperties(), sc = CacheService.getScriptCache(), now = new Date();
+  if (P.getProperty('THK_OFF') === '1' || !wtkTok_()) return { skip: 'tắt / chưa có token' };
+  var h = +Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'H'), dw = +Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'u'), out = [];
+  THK.WF.forEach(function (w) {
+    if (h < w.h[0] || h > w.h[1] || (w.days && w.days.indexOf(dw) < 0)) return;
+    var ck = 'thk:' + w.f; if (sc.get(ck)) return; sc.put(ck, '1', 540);
+    var r = wtkGh_('get', '/actions/workflows/' + w.f + '/runs?per_page=3'); if (r.code !== 200) { out.push(w.f + ' đọc lỗi ' + r.code); return; }
+    var L = (r.json.workflow_runs || []).filter(function (x) { return x.conclusion !== 'cancelled'; }), last = L[0];
+    if (last && last.status !== 'completed') return;                                     // đang chạy / đang chờ
+    if (last && (now - new Date(last.created_at)) / 6e4 < w.gap) return;
+    var d = wtkGh_('post', '/actions/workflows/' + w.f + '/dispatches', { ref: 'main', inputs: w.inp }); out.push(w.f + ' ' + d.code);
+  });
+  if (out.length) P.setProperty('THK_LAST', JSON.stringify({ at: Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm'), did: out }));
+  return { did: out };
+}

@@ -69,3 +69,27 @@ function wtlReread_(id) {
     wteRowNos_(x[0], id).forEach(function (n) { x[0].getRange(n, 6, 1, 2).setValues([[old, x[1]]]); if (x[2]) x[0].getRange(n, x[2]).setValue(''); });
   });
 }
+/** botHealth op=disk (23/12/2026, người dùng hỏi "khôi phục file vậy có dễ tràn ổ không") — CHỈ ĐỌC: hạn mức Drive của tài khoản, dung lượng hồ sơ thầu,
+    bản trùng y hệt (cùng md5), mức tăng 7 ngày. Chỉ trả số đếm, không trả tên / link file. */
+function wtlDisk_(p) {
+  const t0 = Date.now(), out = { ok: true }, seen = {}, by = {}, now = Date.now();
+  try { const a = Drive.About.get(); out.quota = { type: a.quotaType, totalGB: wtlGB_(a.quotaBytesTotal), usedGB: wtlGB_(a.quotaBytesUsed), trashGB: wtlGB_(a.quotaBytesUsedInTrash), allGB: wtlGB_(a.quotaBytesUsedAggregate) }; } catch (e) { out.quotaErr = String(e.message || e).slice(0, 160); }
+  const S = { n: 0, b: 0, dupN: 0, dupB: 0, w7n: 0, w7b: 0, sheets: 0 }; let tok = null;
+  do {
+    const r = Drive.Files.list({ q: "trashed = false and 'me' in owners and (title contains 'IB' or title contains 'PL' or title contains 'DC') and mimeType != 'application/vnd.google-apps.folder'",
+      maxResults: 1000, pageToken: tok, fields: 'nextPageToken,items(title,mimeType,quotaBytesUsed,md5Checksum,createdDate)' });
+    (r.items || []).forEach(function (f) {
+      if (!/^(IB|PL|DC|CI)\d{8,}[-\d]* - /.test(f.title)) return;
+      const b = +f.quotaBytesUsed || 0, k = (/\.([a-z0-9]{2,5})$/i.exec(f.title) || ['', /spreadsheet/.test(f.mimeType) ? 'gsheet' : 'khác'])[1].toLowerCase();
+      S.n++; S.b += b; if (/spreadsheet/.test(f.mimeType)) S.sheets++;
+      (by[k] = by[k] || [0, 0]); by[k][0]++; by[k][1] += b;
+      if (now - new Date(f.createdDate).getTime() < 7 * 864e5) { S.w7n++; S.w7b += b; }
+      if (f.md5Checksum) { if (seen[f.md5Checksum]) { S.dupN++; S.dupB += b; } else seen[f.md5Checksum] = 1; }
+    });
+    tok = r.nextPageToken;
+  } while (tok && Date.now() - t0 < 240000);
+  out.files = { n: S.n, gb: wtlGB_(S.b), gsheet: S.sheets, dup: S.dupN, dupGB: wtlGB_(S.dupB), new7: S.w7n, new7GB: wtlGB_(S.w7b), more: !!tok };
+  out.by = Object.keys(by).sort(function (a, b) { return by[b][1] - by[a][1]; }).slice(0, 8).map(function (k) { return k + ' ' + by[k][0] + ' file ' + wtlGB_(by[k][1]) + ' GB'; });
+  out.ms = Date.now() - t0; return out;
+}
+function wtlGB_(b) { return Math.round((+b || 0) / 1073741824 * 100) / 100; }

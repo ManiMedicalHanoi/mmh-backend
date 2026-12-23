@@ -31,6 +31,8 @@ function wthAction_(p) {
   if (op === 'untrash') return wtdUntrash_(p);   // 22/12/2026: khôi phục hồ sơ bị bỏ Thùng rác (link email hỏng)
   if (op === 'linkchk') return wtlCheck_(p, false);   // 23/12/2026: link hồ sơ đang trỏ vào Thùng rác (MMH_WatchLinks.gs), chỉ đếm
   if (op === 'linkfix') return wtlCheck_(p, true);
+  if (op === 'split') return wtmSplitStep_(wtS_(p.k) === 'nt' ? 'nt' : 'hh', { run: wtTrue_(p.run), force: wtTrue_(p.force) });   // MMH_WatchParts.gs: tách file tổng khi gần đầy
+  if (op === 'disk') return wtlDisk_(p);   // 23/12/2026: dung lượng Drive + hồ sơ trùng, chỉ đếm
   if (op === 'tbfix') return wthTbFix_(p);
   if (op === 'agfix') return wthAgFix_(p);
   if (op === 'hit') {   // chẩn đoán CHỈ ĐỌC: dòng GÓI TÌM THẤY của các số gói (nos = IB…,PL…)
@@ -42,7 +44,7 @@ function wthAction_(p) {
         agent: (I.agentFiles || []).map(function (a) { return a && typeof a === 'object' ? [a.tab, a.type, a.name, a.done ? 'xong' : 'chờ'].join(' · ') : String(a); }) };
     }) };
   }
-  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit | linkchk | linkfix | qtime | fac | qioff' };
+  return { ok: false, error: 'op = get | put | to | ntfix | filefix | tbfix | agfix | hit | linkchk | linkfix | disk | split | qtime | fac | qioff' };
 }
 function wthGet_() {
   const s = PropertiesService.getScriptProperties().getProperty('WT_HEALTH');

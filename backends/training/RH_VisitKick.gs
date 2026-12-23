@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   RH_VisitKick.gs v1.2 (23/12/2026, HUB v3.88) — đánh thức BOT ĐI ĐỊA BÀN khi lịch GitHub trễ
+   RH_VisitKick.gs v1.2 (23/12/2026, HUB v3.89) — đánh thức BOT ĐI ĐỊA BÀN khi lịch GitHub trễ
    v1.0 (11/12/2026, HUB v3.75): bot tổng hợp tuần / tháng (mmh-backend ▸ visit-bot.yml) — thứ Bảy 16:00–20:30 giờ VN.
    v1.1 (18/12/2026): thêm thứ Sáu 07:00–10:30 — bản chuẩn bị HỌP NHÓM (bot tự chọn kỳ "họp" khi chạy thứ Sáu).
    v1.2 (23/12/2026, người dùng yêu cầu): BÁO CÁO HOẠT ĐỘNG NGÀY (visit-daily.yml) — thứ Hai → thứ Bảy 07:30–10:30 giờ VN.

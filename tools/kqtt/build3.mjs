@@ -53,6 +53,8 @@ const CLEAN = { lab: /epitope|khang (nguyen|the)|(hoa mo|dinh kieu|suy giam) mie
   for (const a of D.rows) { const g = D.groups[a[1]].id, lo = CLEAN.lo[g], nm = fo0(D.names[a[14]] || '');
     /* 22/12/2026: hóa chất xét nghiệm lẫn vào nhóm hàng (vd. "Bond Epitope Retrieval Solution" ⇒ keo dán, "Kháng thể Oct-4" ⇒ máy OCT) · panh / kéo rút, cắt chỉ KHÔNG phải chỉ khâu */
     if (CLEAN.lab.test(nm) || (/-CHI$/.test(g) && CLEAN.rut.test(nm))) { a[0] = 0; cnt.acc++; continue; }
+    /* 23/12/2026: mũi mài nội soi cột sống (joimax, Reger Medizintechnik) lẫn vào mũi khoan nha khoa */
+    if (g === 'NK-MUI-KHOAN' && /joimax|reger mediz/i.test(D.brands[a[3]] || '')) { a[0] = 0; cnt.acc++; continue; }
     if (!lo) continue;
     if (CLEAN.not[g] && CLEAN.not[g].test(fo0(String(D.names[a[14]] || '').normalize('NFC').replace(/(^|\s)có(?=\s)/gi, ' ')))) { a[0] = 0; cnt.acc++; continue; }   // a[0] = 0 ⇒ dòng bị bỏ ở bước dựng rows
     const q = a[5], v = a[7]; if (!(q > 0 && v > 0)) continue; const u = v / q;

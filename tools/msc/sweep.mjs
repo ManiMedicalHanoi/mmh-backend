@@ -34,6 +34,9 @@ async function api(action, body) {
 
 /* ── trình duyệt ── */
 const b = await chromium.launch();
+/* 23/12/2026: 1 tab chỉ quét được ~22 chủ đầu tư / 40 phút trong khi 237 chủ đầu tư chờ (5 ngày mới hết 1 vòng) ⇒ mỗi lượt SW_PAR tab song song,
+   workflow chạy SW_SHARDS máy, máy chủ chia chủ đầu tư theo phần (shard / of) ⇒ không trùng. Mỗi tab có trình duyệt con + thân yêu cầu WANT riêng. */
+async function mkTab() {
 const ctx = await b.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 }, userAgent: UA });
 const pg = await ctx.newPage();
 let WANT = null;   // thân yêu cầu muốn gửi ở lượt tìm kế tiếp
@@ -51,7 +54,7 @@ async function closePopups() {
   }
 }
 async function home() {
-  await pg.goto(HOME, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await pg.goto(HOME, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await pg.waitForSelector('input[placeholder*="IB000202"]:visible', { timeout: 45000 });
   await pg.waitForTimeout(1500); await closePopups();
 }
@@ -135,12 +138,16 @@ async function sweepInv(inv) {
   return out;
 }
 
+return sweepInv;
+}
+
 /* ── chạy ── */
 const LOG = [];
 let total = { inv: 0, items: 0, added: { khmt: 0, tbmt: 0, kqdt: 0 } };
 if (MODE === 'local') {
   const names = (process.env.SW_INVS || 'Bệnh viện đa khoa Đồng Nai').split(';').map(s => s.trim()).filter(Boolean);
   const since = process.env.SW_SINCE || new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+  const sweepInv = await mkTab();
   for (const name of names) {
     say('▶', name);
     const r = await sweepInv({ name, since });
@@ -152,24 +159,34 @@ if (MODE === 'local') {
 } else {
   if (!URL0 || !KEY) { console.error('Thiếu WT_URL / WT_BOT_KEY'); process.exit(1); }
   const dry = MODE === 'dry';
-  for (let round = 0; round < 40 && Date.now() - T0 < MAX_MS; round++) {
-    const L = await api('botSweepList', { n: +process.env.SW_N || 15, only: process.env.SW_ONLY || '', peek: dry ? 1 : '' });
-    if (!L.ok) { say('Lỗi danh sách:', L.error || JSON.stringify(L).slice(0, 200)); break; }
-    if (!L.invs || !L.invs.length) { say('Không còn chủ đầu tư đến lượt quét.'); break; }
-    say(`Lượt ${round + 1}: ${L.invs.length} chủ đầu tư (còn ${L.left} đến lượt)`);
-    for (const inv of L.invs) {
-      if (Date.now() - T0 > MAX_MS) break;
-      say('▶', inv.name, inv.code || '', 'từ', inv.since);
+  const PAR = Math.max(1, Math.min(4, +process.env.SW_PAR || 2)), SH = +process.env.SW_SHARD || 0, OF = +process.env.SW_SHARDS || 1;
+  const queue = []; let done = false, asking = null, rounds = 0;
+  const more = async () => {   // hỏi thêm chủ đầu tư đến lượt (chỉ 1 tab hỏi 1 lúc)
+    if (done || queue.length) return;
+    if (!asking) asking = (async () => {
+      const L = await api('botSweepList', { n: +process.env.SW_N || 12, only: process.env.SW_ONLY || '', peek: dry ? 1 : '', shard: SH, of: OF });
+      if (!L.ok) { say('Lỗi danh sách:', L.error || JSON.stringify(L).slice(0, 200)); done = true; }
+      else if (!L.invs || !L.invs.length) { say('Không còn chủ đầu tư đến lượt quét.'); done = true; }
+      else { say(`Lượt ${++rounds}: ${L.invs.length} chủ đầu tư (còn ${L.left} đến lượt)`); queue.push(...L.invs); if (dry) done = true; }
+    })().finally(() => { asking = null; });
+    await asking;
+  };
+  await Promise.all(Array.from({ length: PAR }, async (_, t) => {
+    await new Promise(r => setTimeout(r, t * 8000));
+    const sweepInv = await mkTab();
+    while (Date.now() - T0 < MAX_MS) {
+      if (!queue.length) await more();
+      const inv = queue.shift(); if (!inv) { if (done) break; continue; }
+      say(`[${t + 1}] ▶`, inv.name, inv.code || '', 'từ', inv.since);
       const r = await sweepInv(inv);
       total.inv++; total.items += r.items.length;
       const P = await api('botSweepPut', { k: inv.k, name: inv.name, code: r.code, items: r.items, pages: r.pages, seen: r.seen, err: r.err, cut: r.cut || 0, dry: dry ? 1 : '' });
       const a = P.added || {};
       ['khmt', 'tbmt', 'kqdt'].forEach(k => total.added[k] += a[k] || 0);
-      say(`  ${r.items.length} gói đọc được · mới: KHLCNT ${a.khmt || 0} · TBMT ${a.tbmt || 0} · KQ ${a.kqdt || 0}${P.ok ? '' : ' · LỖI ' + (P.error || '')}`);
+      say(`[${t + 1}]   ${inv.name.slice(0, 40)}: ${r.items.length} gói đọc được · mới: KHLCNT ${a.khmt || 0} · TBMT ${a.tbmt || 0} · KQ ${a.kqdt || 0}${P.ok ? '' : ' · LỖI ' + (P.error || '')}`);
       LOG.push({ name: inv.name, code: r.code, pages: r.pages, items: r.items.length, added: a, err: P.ok ? '' : P.error });
     }
-    if (dry) break;
-  }
+  }));
 }
 fs.writeFileSync(path.join(OUT, 'sweep.json'), JSON.stringify({ mode: MODE, at: new Date().toISOString(), min: Math.round((Date.now() - T0) / 6e4), total, log: LOG }, null, 1));
 say('XONG', JSON.stringify(total), Math.round((Date.now() - T0) / 6e4) + ' phút');

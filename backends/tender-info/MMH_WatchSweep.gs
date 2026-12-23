@@ -25,7 +25,7 @@ const WSW = {
   HEAD: ['Khoá chủ đầu tư', 'Chủ đầu tư', 'Mã định danh (muasamcong)', 'Lần quét cuối', 'Giữ chỗ đến', 'Lượt tìm', 'Dòng đọc được',
     'Thêm KHLCNT', 'Thêm TBMT', 'Thêm KQ', 'Tổng đã thêm', 'Ghi chú'],
   SRC: 'Bot quét muasamcong',
-  EVERY_H: 20, FIRST_DAYS: 150, BACK_DAYS: 120, KH_BACK_DAYS: 10, LEASE_MIN: 30, MAX_N: 40,
+  EVERY_H: 5, FIRST_DAYS: 150, BACK_DAYS: 120, KH_BACK_DAYS: 10, LEASE_MIN: 30, MAX_N: 40,
   FORM: { DTRR: 'Đấu thầu rộng rãi', DTHC: 'Đấu thầu hạn chế', CHCT: 'Chào hàng cạnh tranh', CHCTRG: 'Chào hàng cạnh tranh rút gọn',
     CGTT: 'Chào giá trực tuyến', CGTTRG: 'Chào giá trực tuyến rút gọn', CGTTTT: 'Chào giá trực tuyến theo quy trình thông thường',
     CDT: 'Chỉ định thầu', CDTRG: 'Chỉ định thầu rút gọn', MSTT: 'Mua sắm trực tiếp', TTH: 'Tự thực hiện', DPCT: 'Đàm phán giá' },
@@ -56,6 +56,8 @@ function wswInvs_(ss) {
 }
 
 function wswList_(p) {
+  // 23/12/2026: 4 máy quét cùng lúc ⇒ chia chủ đầu tư theo phần (shard / of), chủ đầu tư nào luôn thuộc 1 phần ⇒ không trùng
+  const of = Math.max(1, +p.of || 1), shard = (+p.shard || 0) % of, hs = function (k) { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % of; };
   const ss = wtBook_(), only = wtNorm_(p.only), n = Math.min(+p.n || 15, WSW.MAX_N);
   // Không dùng khoá chung (bot tải hồ sơ, wtTick hay giữ lâu): sheet trạng thái chỉ luồng B ghi,
   // workflow tender-sweep chạy 1 lượt / lúc (concurrency) ⇒ không tranh ghi.
@@ -63,6 +65,7 @@ function wswList_(p) {
     const X = wswInvs_(ss);
     const due = X.list.filter(function (x) {
       if (only && x.k.indexOf(only) < 0) return false;
+      if (of > 1 && hs(x.k) !== shard) return false;
       if (x.lease && wswAge_(x.lease) < 0) return false;   // đang có lượt khác giữ chỗ
       return !x.last || wswAge_(x.last) >= WSW.EVERY_H;
     }).sort(function (a, b) { return (a.last ? 1 : 0) - (b.last ? 1 : 0) || (a.last < b.last ? -1 : a.last > b.last ? 1 : 0); });
@@ -74,7 +77,10 @@ function wswList_(p) {
         if (x.row) X.sh.getRange(x.row, 5).setValue("'" + until);
         else add.push([x.k, x.name, '', '', "'" + until, 0, 0, 0, 0, 0, 0, '']);
       });
-      if (add.length) X.sh.getRange(X.sh.getLastRow() + 1, 1, add.length, WSW.HEAD.length).setValues(add);
+      if (add.length) {   // nhiều máy cùng thêm dòng ⇒ giữ khoá lúc ghi cuối sheet
+        const lk = LockService.getScriptLock(); if (!lk.tryLock(25000)) return { ok: false, busy: true };
+        try { X.sh.getRange(X.sh.getLastRow() + 1, 1, add.length, WSW.HEAD.length).setValues(add); SpreadsheetApp.flush(); } finally { lk.releaseLock(); }
+      }
     }
     return { ok: true, left: due.length - pick.length, invs: pick.map(function (x) {
       const last = x.last ? new Date(x.last.replace(' ', 'T') + '+07:00').getTime() : 0;

@@ -39,7 +39,7 @@ const WTR = {
   MAIL_MAX: 180000,                                 // byte thân email tối đa
   CAP_PDF: { kh: 200, tb: 200, mo: 80, kq: 400 },
   BID_MAX: 25,                                       // số file "Nhà thầu tham dự" đọc / PIC / lượt (mở thầu)
-  MO_AFTER_H: 2, MO_WITHIN_D: 20, MO_MAX: 40,
+  MO_AFTER_H: 0.4, MO_GAP: [0, 1.5, 3, 6, 20, 24, 24], MO_WITHIN_D: 20, MO_MAX: 40,
   C: { navy: '#2C4A5E', steel: '#5A84A6', line: '#BCD4E6', cream: '#FBE9B7', ink: '#1F2937', mute: '#6B7280', soft: '#F4F8FB' }
 };
 const WTR_STAGE = { kh: 'Kế hoạch lựa chọn nhà thầu', tb: 'Thông báo mời thầu', mo: 'Mở thầu', kq: 'Kết quả lựa chọn nhà thầu' };
@@ -213,7 +213,9 @@ function wtrMoQueue_(force) {
   const ss = wtBook_(), sh = wtSheet_(ss, WT.SH_H, WT.HH), now = Date.now(), res = { n: 0 }, P = PropertiesService.getScriptProperties();
   // 20/12/2026: bước này nằm trong lượt quét 30 phút và trước đây đọc CẢ sheet 17.000 dòng mỗi lượt (vài phút / lần).
   // Nay: 3 giờ / lần là đủ (chỉ xét gói đã qua giờ đóng thầu ≥ 2 giờ). Vẫn 1 lệnh đọc cả sheet (~23 giây lúc vắng) — đo thật: nhanh hơn đọc nhẹ nhiều lệnh.
-  if (!force && now - (+P.getProperty('WTR_MO_AT') || 0) < 3 * 3600e3) return { skip: 'chưa tới 3 giờ' };
+  // 23/12/2026 (người dùng: cần gần thời gian thực): 7–20h xét MỖI lượt 30 phút, lấy biên bản từ 25 phút sau giờ đóng thầu (trước: ≥ 2 giờ + 3 giờ / lần ⇒ gói Uông Bí về muộn 2 giờ 24 phút)
+  const hr = +Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'H');
+  if (!force && now - (+P.getProperty('WTR_MO_AT') || 0) < (hr >= 7 && hr < 20 ? 25 * 6e4 : 3 * 3600e3)) return { skip: 'chưa tới lượt' };
   const hasMo = function (h) { return (h.files || []).some(function (f) { return /nhà thầu tham dự|biên bản mở thầu/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }); };
   const cand = function (h) { return h.type === 'tbmt' && (h.status === WT.ST.DONE || h.status === WT.ST.NOFILE) && !hasMo(h); };
   const H = wtHits_(ss).filter(cand);
@@ -226,13 +228,13 @@ function wtrMoQueue_(force) {
     H.forEach(function (h) {
       if (res.n >= WTR.MO_MAX || h.type !== 'tbmt' || (h.status !== WT.ST.DONE && h.status !== WT.ST.NOFILE)) return;
       const I = h.info || {};
-      if (I.moAt && ((+I.moTry || 1) >= 3 || now - new Date(String(I.moAt).replace(' ', 'T') + '+07:00').getTime() < 864e5)) return;   // thử lại ≤ 3 lần, cách 1 ngày
+      if (I.moAt && ((+I.moTry || 1) >= WTR.MO_GAP.length || now - new Date(String(I.moAt).replace(' ', 'T') + '+07:00').getTime() < WTR.MO_GAP[+I.moTry || 1] * 36e5)) return;   // biên bản chưa đăng ⇒ thử lại sau 1,5 · 3 · 6 · 20 · 24 · 24 giờ
       if ((h.files || []).some(function (f) { return /nhà thầu tham dự|biên bản mở thầu/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); })) return;
       const c = wtS_(I.close || (I.fields || {})['Thời điểm đóng thầu'] || I.open), m = c.match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
       if (!m) return;
       const t = new Date(m[3] + '-' + m[2] + '-' + m[1] + 'T' + (m[4] || '10') + ':' + (m[5] || '00') + ':00+07:00').getTime();
       if (!(now > t + WTR.MO_AFTER_H * 36e5 && now < t + WTR.MO_WITHIN_D * 864e5)) return;
-      const info = Object.assign({}, I, { want: ['mo'], moAt: wtNow_(), moTry: (+I.moTry || 0) + 1, pri: typeof I.pri === 'number' ? Math.min(I.pri, 1) : 1 }); delete info.ag;
+      const info = Object.assign({}, I, { want: ['mo'], moAt: wtNow_(), moTry: (+I.moTry || 0) + 1, pri: typeof I.pri === 'number' ? Math.min(I.pri, 0) : 0 }); delete info.ag;
       sh.getRange(h.row, 7).setValue(JSON.stringify(info));
       sh.getRange(h.row, 11, 1, 1).setValue(WT.ST.WAIT);
       res.n++;

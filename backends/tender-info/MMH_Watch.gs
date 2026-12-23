@@ -105,6 +105,7 @@ function wtDo_(a, p) {
     if (a === 'botDigest') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtzAction_(p); }   // MMH_WatchDigest.gs
     if (a === 'botWeek') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtwWeek_(p); }   // MMH_WatchWeekly.gs (30/11/2026): tổng hợp tuần gói có thể có SP MANI
     if (a === 'botKqtt') return kqAction_(p);   // MMH_WatchKqtt.gs (11/12/2026) — KQTT theo từ khoá (tiện ích + khoá bot)
+    if (a === 'botAbsent') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtabAction_(p); }   // MMH_WatchAbsent.gs (23/12/2026): gói đã mở thầu có SP MMH mà NPP của MMH không dự
     if (a === 'botNpp') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return nppmAction_(p); }   // MMH_WatchNpp.gs (28/11/2026) — báo cáo gói NPP tham dự
     if (a === 'botRoute') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtrAction_(p); }   // MMH_WatchRoute.gs
     if (a === 'botExtDiag') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtxDiag_(p); }   // MMH_WatchExt.gs (chỉ đọc)

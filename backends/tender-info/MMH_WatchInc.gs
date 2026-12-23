@@ -15,8 +15,9 @@ function wtiOpen_(file) {
   const K = WTM.KIND[wtS_(file) === 'nt' ? 'nt' : wtS_(file) === 'mo' ? 'mo' : 'hh'];   // mo (21/12/2026) = bảng nhà thầu của biên bản mở thầu
   const id = PropertiesService.getScriptProperties().getProperty(K.prop);
   if (!id) return null;
-  const ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName(K.sheet);
-  if (!sh) return null;
+  const ss = SpreadsheetApp.openById(id), sh0 = ss.getSheetByName(K.sheet);
+  if (!sh0) return null;
+  const sh = wtmVirt_(wtS_(file) === 'nt' ? 'nt' : wtS_(file) === 'mo' ? 'mo' : 'hh', sh0);   // 23/12/2026: ghép các phần lưu
   const lc = sh.getLastColumn(), last = sh.getLastRow(), head = sh.getRange(1, 1, 1, lc).getValues()[0].map(wtS_);
   const kc = head.lastIndexOf('Khoá') + 1;
   return { K: K, ss: ss, sh: sh, lc: lc, last: last, head: head, kc: kc };
