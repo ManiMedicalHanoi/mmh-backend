@@ -88,6 +88,29 @@ function wtmSplitFixDo_(k, run) {
   out.mainAfter = B.sh.getLastRow() - 1; out.all = out.mainAfter + KA.length; out.cells = wtmCells_(B.book); return out;
 }
 
+/** gói bị nhân đôi khi gộp lại (dòng cũ bị bộ lọc ẩn nên không xoá được): so số dòng thật với sheet Nguồn đã gộp; nhiều đoạn rời mà đoạn CUỐI đủ số dòng ⇒ xoá các đoạn trước */
+function wtmDupFix_(k, run) {
+  const sc = CacheService.getScriptCache(); if (run) { if (sc.get('wtm:run')) return { ok: true, skip: 'đang gộp' }; sc.put('wtm:run', '1', 350); }
+  try {
+    const B = wtmBook_(k), SH = wtmPartSheets_(k).map(function (x) { return x.sh; }).concat([B.sh]), exp = {}, blk = {}; let rows = 0;
+    wtRows_(B.src, 8).forEach(function (r) { const b = wtS_(r[0]); if (b && b.indexOf('dup:') !== 0) exp[b] = +r[5] || 0; });
+    SH.forEach(function (sh, si) { const a = wtmKeyCol_(sh, B.head, 2, sh.getLastRow() - 1); rows += a.length;
+      for (let q = 0; q < a.length;) { let e = q; while (e + 1 < a.length && a[e + 1] === a[q]) e++; if (a[q]) (blk[a[q]] = blk[a[q]] || []).push([si, q + 2, e - q + 1]); q = e + 1; } });
+    const out = { ok: true, k: k, rows: rows, pkgs: Object.keys(blk).length, wrong: 0, fixPkgs: 0, fixRows: 0, other: [] }, del = [];
+    Object.keys(blk).forEach(function (b) {
+      const L = blk[b], t = L.reduce(function (x, y) { return x + y[2]; }, 0); if (!(b in exp) || t === exp[b]) return;
+      out.wrong++;
+      if (L.length > 1 && L[L.length - 1][2] === exp[b]) { out.fixPkgs++; L.slice(0, -1).forEach(function (x) { del.push(x); out.fixRows += x[2]; }); }
+      else if (out.other.length < 15) out.other.push(b + ':' + t + '/' + exp[b] + ' (' + L.length + ' đoạn)');
+    });
+    if (!run || !del.length) return out;
+    SH.forEach(function (sh, si) { const D = del.filter(function (x) { return x[0] === si; }).sort(function (x, y) { return y[1] - x[1]; }); if (!D.length) return;
+      const back = wtmUnfilter_(sh); try { D.forEach(function (x) { wtmDelRows_(sh, x[1], x[2]); }); } finally { back(); } });
+    PropertiesService.getScriptProperties().setProperty('WTQ_DIRTY', '1');
+    out.rowsAfter = SH.reduce(function (t, sh) { return t + sh.getLastRow() - 1; }, 0); return out;
+  } finally { if (run) sc.remove('wtm:run'); }
+}
+
 function wtmCells_(book) { return book.getSheets().reduce(function (t, s) { return t + s.getMaxRows() * s.getMaxColumns(); }, 0); }
 function wtmKeyCol_(sh, head, r, n) { return n > 0 ? sh.getRange(r, head.length, n, 1).getValues().map(function (x) { return wtS_(x[0]); }) : []; }
 function wtmHash_(a) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, a.join('\n'), Utilities.Charset.UTF_8)); }
