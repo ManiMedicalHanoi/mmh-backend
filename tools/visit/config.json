@@ -3,7 +3,50 @@
   "live": false,
   "previewTo": "Giang",
   "teams": {
-    "surg": { "team": "surgical", "crm": "crm-surgical", "name": "Ngoại khoa & Nhãn khoa", "pics": ["Viet Ha", "Khang"], "to": "Giang", "cc": ["Tuyen", "Nguyen Ha"] },
-    "dent": { "team": "dental", "crm": "crm-dental", "name": "Nha khoa", "pics": ["Viet", "Vinh", "Phuong"], "to": "Viet", "cc": ["Tuyen", "Nguyen Ha"] }
+    "surg": {
+      "team": "surgical",
+      "crm": "crm-surgical",
+      "name": "Ngoại khoa & Nhãn khoa",
+      "pics": [
+        "Viet Ha",
+        "Khang"
+      ],
+      "to": "Giang",
+      "cc": [
+        "Tuyen",
+        "Nguyen Ha"
+      ]
+    },
+    "dent": {
+      "team": "dental",
+      "crm": "crm-dental",
+      "name": "Nha khoa",
+      "pics": [
+        "Viet",
+        "Vinh",
+        "Phuong"
+      ],
+      "to": "Viet",
+      "cc": [
+        "Tuyen",
+        "Nguyen Ha"
+      ]
+    }
+  },
+  "daily": {
+    "_ghi_chu": "Báo cáo hoạt động ngày (daily.py, 07:23 giờ VN thứ Hai → thứ Bảy, chỉ ngày làm việc theo lịch MMH). live = true ⇒ gửi thật tới to / cc của nhóm; false ⇒ chỉ gửi bản xem trước cho previewTo. model trống = như bot tuần (VB_MODEL, mặc định claude-opus-5-5); 'claude-haiku-5-5' rẻ hơn ~40 lần. effort: low · medium · high.",
+    "live": true,
+    "model": "",
+    "effort": "low",
+    "teams": {
+      "surg": {
+        "to": "Giang",
+        "cc": []
+      },
+      "dent": {
+        "to": "Tuyen",
+        "cc": []
+      }
+    }
   }
 }

@@ -10,8 +10,10 @@
        (Drive "MMH CRM · Tổng hợp đi địa bàn", Script Property VB_LOG để đổi file).
      vbList {tk} (phiên email) — bản tổng hợp của nhóm này: PIC chỉ thấy bản của mình (bỏ phần "Việc quản lý nên làm"),
        người nhận email (Gửi tới / CC) · Admin · Giám đốc · HOD thấy cả nhóm.
+   v1.2 (23/12/2026): BÁO CÁO HOẠT ĐỘNG NGÀY (tools/visit/daily.py, sáng hôm sau) — vbData {at=1, from, to} trả thêm `at` = sub-task Công việc khác (ALL TASK)
+     có ngày bắt đầu / hạn / hoàn thành trong khoảng; dòng nhật ký Loại kỳ "ngày" KHÔNG vào vbList mặc định (tránh đẩy bản tuần / tháng ra khỏi 80 dòng) — vbList {kind:'ngày'} mới trả.
    ════════════════════════════════════════════════════════════════════ */
-var VB = { VER:'1.1', LOG:'18ZTx1c3HYv_5KNRcMVAroevP7zw9abNXSPFAfFZ6rbU',
+var VB = { VER:'1.2', LOG:'18ZTx1c3HYv_5KNRcMVAroevP7zw9abNXSPFAfFZ6rbU',
   HEAD:['Thời điểm tạo','Loại kỳ','Từ','Đến','Nhóm','PIC','Gửi tới','CC','Tiêu đề','Kết luận','Doanh số Mở mới FY68 (USD)','Google Doc','Trạng thái','Nội dung (JSON)'],
   MGR_RE:/quản lý nên|việc quản lý|cho quản lý|manager/i, MAX:80 };
 function vbS_(v){ return v == null ? '' : String(v).trim(); }
@@ -55,7 +57,7 @@ function vbSave_(p){
       sh.getRange(row, 1, 1, lc).setNumberFormat('@').setValues([r]);
       at[k(r)] = row; done.push(row);
     });
-    try{ CacheService.getScriptCache().remove('vbl_' + String(TEAM())); }catch(e){}
+    try{ CacheService.getScriptCache().removeAll(['vbl2_' + String(TEAM()), 'vbl2_' + String(TEAM()) + '_d']); }catch(e){}
     return { ok:true, rows:done };
   } finally { lock.releaseLock(); }
 }
@@ -63,8 +65,8 @@ function vbSave_(p){
 function vbList_(p){
   var me = (typeof tfWho_ === 'function') ? tfWho_(p) : { err:'no auth' };
   if(!me || me.err) return { ok:false, code:'AUTH', error:(me && me.err) || 'Cần đăng nhập bằng email công ty.' };
-  var team = String(TEAM()), c = CacheService.getScriptCache(), raw = null;
-  try{ raw = c.get('vbl_' + team); }catch(e){}
+  var team = String(TEAM()), c = CacheService.getScriptCache(), raw = null, day = vbS_(p.kind) === 'ngày', ck = 'vbl2_' + team + (day ? '_d' : '');
+  try{ raw = c.get(ck); }catch(e){}
   var all;
   if(raw) all = JSON.parse(raw);
   else {
@@ -72,7 +74,7 @@ function vbList_(p){
     if(last >= 2){
       var lc = Math.max(VB.HEAD.length, sh.getLastColumn());
       sh.getRange(2, 1, last - 1, lc).getDisplayValues().forEach(function(r){
-        if(vbS_(r[ix['Nhóm']]) !== team) return;
+        if(vbS_(r[ix['Nhóm']]) !== team || (vbS_(r[ix['Loại kỳ']]) === 'ngày') !== day) return;
         var j = {}; try{ j = JSON.parse(r[ix['Nội dung (JSON)']] || '{}'); }catch(e){}
         all.push({ at:r[ix['Thời điểm tạo']], kind:r[ix['Loại kỳ']], from:r[ix['Từ']], to:r[ix['Đến']], pic:r[ix['PIC']], toName:r[ix['Gửi tới']], cc:r[ix['CC']],
           subject:r[ix['Tiêu đề']], status:r[ix['Trạng thái']], doc:r[ix['Google Doc']], rev:r[ix['Doanh số Mở mới FY68 (USD)']],
@@ -81,7 +83,7 @@ function vbList_(p){
     }
     all.sort(function(a, b){ return a.to < b.to ? 1 : a.to > b.to ? -1 : (a.pic < b.pic ? -1 : 1); });
     all = all.slice(0, VB.MAX);
-    try{ var js = JSON.stringify(all); if(js.length < 95000) c.put('vbl_' + team, js, 600); }catch(e){}
+    try{ var js = JSON.stringify(all); if(js.length < 95000) c.put(ck, js, 600); }catch(e){}
   }
   var low = function(s){ return vbS_(s).toLowerCase(); }, pic = low(me.pic);
   var boss = !!me.admin || /director|hod/.test(String(me.level || ''));
@@ -117,6 +119,18 @@ function vbData_(p){
       });
       if(typeof faRevSum_ === 'function') out.rev = faRevSum_(p);
     }catch(e){ out.faErr = String(e && e.message || e); }
+  }
+  /* v1.2: sub-task Công việc khác (ALL TASK) có ngày trong khoảng from → to — báo cáo hoạt động ngày */
+  if(vbS_(p.at) === '1' && typeof stRead_ === 'function'){
+    try{
+      var f0 = vbS_(p.from), t0 = vbS_(p.to); out.at = [];
+      (stRead_().keys || []).forEach(function(k){ (k.subs || []).forEach(function(s){
+        var ds = [s.start, s.planned, s.revised, s.actual].filter(function(x){ return !!x; });
+        if(f0 && t0 && !ds.some(function(x){ return x >= f0 && x <= t0; })) return;
+        out.at.push({ pic:s.pic || k.pic, key:k.keyTask, sub:s.subTask, start:s.start, due:s.revised || s.planned, actual:s.actual,
+          status:s.status, prog:s.progress, result:vbS_(s.result).slice(0, 300) });
+      }); });
+    }catch(e){ out.atErr = String(e && e.message || e); }
   }
   if(typeof oppRows_ === 'function'){
     try{ out.opp = oppLatest_(oppRows_()).filter(function(r){ return !r.del; }).map(function(r){ delete r.rid; delete r.del; return r; }); }

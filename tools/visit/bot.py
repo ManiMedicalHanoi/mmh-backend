@@ -161,7 +161,7 @@ def main():
             d0, d1 = str(p['from']), str(p['to'])
             pk = lambda pic: '|'.join([p['kind'], d0, d1, T['team'], pic])
             if live and all(done.get(pk(pic), '').startswith('Đã gửi') for pic in T['pics']):
-                log(f"Bỏ qua {T['name']} {p['label']}: đã gửi"); continue
+                log(f"Bỏ qua nhóm {tk} {p['kind']}: đã gửi"); continue
             mt = p['kind'] == 'họp'
             fx = F.build(W, tk, T['pics'], d0, d1, str(p['p0']) if mt else None, str(p['p1']) if mt else None)
             txt = json.dumps(fx, ensure_ascii=False, default=F.json_default)
@@ -179,7 +179,7 @@ def main():
                     a = {'lead': (f"CRM không có lượt nào của **{pic}** trong {p['label']}." if not Pf.get('tasks') else
                                   f"{pic} có **{Pf.get('visitsDone', 0)} lượt gặp hoàn thành / {Pf.get('accounts', 0)} khách** trong {p['label']}." + (f' (Chưa có nhận định: {err}.)' if err else '')),
                          'headline': 'Không có lượt nào trên CRM' if not Pf.get('tasks') else '', 'stats': fallback_note(Pf), 'sections': []}
-                log(f"  {T['name']} · {p['kind']} · {pic}: {Pf.get('tasks', 0)} việc · {Pf.get('visitsDone', 0)} lượt gặp · {usd:.3f} USD" + (f' · lỗi: {err}' if err else ''))
+                log(f"  nhóm {tk} · {p['kind']} · PIC {i - 1}: {usd:.3f} USD" + (f' · lỗi: {err}' if err else ''))   # kho công khai: không in tên / số liệu
                 nf = (Pf.get('newAccountFy') or {})
                 over.append([f'<b>{K.esc(pic)}</b>', str(Pf.get('visitsDone', 0)), str(Pf.get('accounts', 0)), str(Pf.get('visitDays', 0)),
                              str(len(Pf.get('newAccount') or [])), md(a.get('headline') or '')])
@@ -212,7 +212,7 @@ def main():
                 NM.send(to, cc, s2, html, name='MMH CRM · ' + ('Chuẩn bị họp nhóm' if mt else 'Tổng hợp đi địa bàn'))
                 now = (DT.datetime.now(DT.timezone.utc).replace(tzinfo=None) + DT.timedelta(hours=7)).strftime('%d/%m/%Y %H:%M')
                 status = ('Đã gửi email ' if live else 'Xem trước (chỉ gửi ' + CFG['previewTo'] + ') ') + now
-                log(f"Đã gửi {'thật' if live else 'xem trước'}: {s2} → {', '.join(to)}" + (f" · CC {', '.join(cc)}" if cc else ''))
+                log(f"Đã gửi {'thật' if live else 'xem trước'}: nhóm {tk} · {p['kind']} ({len(to)} To · {len(cc)} CC)")
             if send or os.environ.get('VB_SAVE_DRY'):
                 save = []
                 for x in rows:

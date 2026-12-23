@@ -46,6 +46,7 @@
   "mmh-backend:tender-doctext.yml",
   "mmh-backend:hosp-crawl.yml",
   "mmh-backend:visit-bot.yml",
+  "mmh-backend:visit-daily.yml",
   "mmh-backend:mail-relay.yml",
   "mmh-backend:tender-digest.yml",
   "mmh-backend:tender-npp.yml",
@@ -124,6 +125,10 @@
   "visit-bot.yml": [
    "MMH CRM",
    "Email tổng hợp đi địa bàn (thứ Bảy)"
+  ],
+  "visit-daily.yml": [
+   "MMH CRM",
+   "Email báo cáo hoạt động ngày (sáng)"
   ],
   "visit-export.yml": [
    "MMH CRM",

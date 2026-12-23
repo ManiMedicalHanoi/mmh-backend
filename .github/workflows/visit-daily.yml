@@ -1,0 +1,42 @@
+name: Đi địa bàn — báo cáo hoạt động ngày
+# 23/12/2026: tóm tắt hoạt động CRM của ngày làm việc trước, sáng hôm sau (tools/visit/daily.py):
+# Ngoại khoa & Nhãn khoa To Giang · Nha khoa To Tuyen (tools/visit/config.json ▸ daily). Chỉ ngày làm việc theo lịch MMH Việt Nam.
+# 07:23 giờ VN thứ Hai → thứ Bảy; Training Hub vbkTick_ (RH_VisitKick.gs) đánh thức khi lịch GitHub trễ; bot tự bỏ qua ngày đã gửi.
+# Chạy tay: mode = auto (theo config daily.live) · preview (chỉ gửi bản xem trước cho previewTo) · live · dry (không gửi, không ghi).
+# day = yyyy-mm-dd: coi như "hôm nay" là ngày đó (báo cáo ngày làm việc liền trước). Kho công khai ⇒ artifact chỉ có nhật ký .txt.
+on:
+  schedule:
+    - cron: '23 0 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'auto · preview · live · dry', default: 'auto' }
+      day: { description: 'Hôm nay = yyyy-mm-dd (trống = hôm nay)', default: '' }
+      teams: { description: 'surg,dent (trống = cả 2)', default: '' }
+      force: { description: '1 = gửi lại ngày đã gửi', default: '' }
+concurrency: { group: visit-daily, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      VB_MODE: ${{ inputs.mode || 'auto' }}
+      VB_DAY: ${{ inputs.day }}
+      VB_TEAMS: ${{ inputs.teams }}
+      VB_FORCE: ${{ inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q anthropic
+      - name: Báo cáo hoạt động ngày
+        run: python3 tools/visit/daily.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: visit-daily, path: out/*.txt, retention-days: 14 }
