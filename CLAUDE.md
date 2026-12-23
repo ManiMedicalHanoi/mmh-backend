@@ -1796,6 +1796,8 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Quét chủ đầu tư: 4 máy song song (`shard` / `of`, mỗi máy 2 tab) — trước 1 lượt chỉ xong 22 / 237 chủ đầu tư.
   ③ **Tách file tổng** (`MMH_WatchParts.gs`): Google Sheet tối đa 20 triệu ô / file; quá `WTPT.AT` 14 triệu ⇒ đêm tự chuyển ~65% dòng cũ sang "<tên> · phần lưu n" (nhân bản ⇒ đối chiếu Khoá từng dòng ⇒ mới xoá ở file chính).
   **Đọc tab chính của file tổng hàng hóa / nhà thầu: LUÔN qua `wtmVirt_(k, sheet)`** (sheet ảo ghép mọi phần; wtgOpen_, wtiOpen_, wtbSheetRead_, wtqBuild_, wt57 đã dùng), không getSheetByName thẳng. Xem / chạy: mode `health`, ô re `op=split[&run=1&force=1&k=hh|nt]`; dung lượng Drive `op=disk`.
+  **Tin để TRỐNG tỉnh (rất nhiều)**: trước đây gói đó không vào địa bàn của ai (tin thầu hằng ngày bỏ sót) ⇒ `wtrPlaceMap_` / `wtrProvX_` (`MMH_WatchRoute.gs`): trang gói bot đã tải ⇒ gói khác cùng chủ đầu tư ⇒ TÊN CHUNG;
+  vẫn không ra ⇒ gửi mọi Sales của chuyên khoa, ghi rõ, KHÔNG đoán. Chia Sales mới: dùng `wtrProvX_` + `wtbkPic_`, không dùng thẳng `r.prov` (`nppmWho_` mặc định Viet Ha / Vinh khi không rõ tỉnh).
 - **23/12/2026 — BÁO CÁO TUẦN CỦA SALES CẦN MỖI NGÀY LÀM VIỆC CÓ TASK + BÁO CÁO HOẠT ĐỘNG NGÀY (người dùng yêu cầu)**:
   ① `MMH_DayGap.gs` (GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless; bật theo `DG.TEAMS` = Dental + Surgical, Eyeless chưa áp dụng): ngày làm việc = lịch MMH Việt Nam (`rplWork_` của MMH_ReportLog.gs),
   xét tuần báo cáo + tuần sau; 1 ngày có task khi có lượt Báo cáo tuần (tab 6, trừ account TBD, trừ Cancel; Start → Finish ≤ 7 ngày) · sub-task ALL TASK (trừ Cancel; dài > 7 ngày chỉ tính ngày bắt đầu + hạn) · Thuyết trình (tab 7) · công tác (`tfTrips`, trừ bị từ chối).
