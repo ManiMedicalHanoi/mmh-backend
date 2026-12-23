@@ -138,15 +138,29 @@ def day_facts(W, tk, pic, Pf, d0, d1, t, at_rows, gaps, trips, visits_all):
 
 
 # ── Claude: 1 lần gọi / nhóm ──
-BLOCK = A.BLOCK
+# khung PHẲNG (mỗi mục = tiêu đề + đoạn văn + 1 bảng + gạch đầu dòng) — 23/12/2026: khung lồng blocks trong sections trong pics bị API trả 400
+SEC_D = {'type': 'object', 'additionalProperties': False, 'required': ['title', 'text', 'items', 'head', 'rows'],
+         'properties': {'title': {'type': 'string'}, 'text': {'type': 'string'}, 'items': {'type': 'array', 'items': {'type': 'string'}},
+                        'head': {'type': 'array', 'items': {'type': 'string'}}, 'rows': {'type': 'array', 'items': {'type': 'array', 'items': {'type': 'string'}}}}}
 SCHEMA_DAY = {'type': 'object', 'additionalProperties': False, 'required': ['lead', 'manager', 'pics'],
               'properties': {
                   'lead': {'type': 'string'},
                   'manager': {'type': 'array', 'items': {'type': 'string'}},
                   'pics': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['pic', 'headline', 'lead', 'sections'],
                                                       'properties': {'pic': {'type': 'string'}, 'headline': {'type': 'string'}, 'lead': {'type': 'string'},
-                                                                     'sections': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['title', 'blocks'],
-                                                                                                             'properties': {'title': {'type': 'string'}, 'blocks': {'type': 'array', 'items': BLOCK}}}}}}}}}
+                                                                     'sections': {'type': 'array', 'items': SEC_D}}}}}}
+
+
+def sec_render(secs):
+    out = []
+    for x in secs or []:
+        bl = []
+        if x.get('text'): bl.append({'p': x['text']})
+        if x.get('rows'): bl.append({'table': {'head': x.get('head') or [], 'rows': x['rows']}})
+        if x.get('items'): bl.append({'ul': x['items']})
+        if bl: out.append({'title': x.get('title') or '', 'blocks': bl})
+    return out
+
 
 SYSTEM_DAY = """Bạn là trợ lý theo dõi hoạt động bán hàng của MANI Medical Hanoi (MMH) — nhà phân phối dụng cụ nha khoa (MANI, MMG) và dụng cụ nhãn khoa / ngoại khoa (dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler / ghim da, kìm vi phẫu, móc mở vùng bè) tại Việt Nam.
 Nhiệm vụ: đọc dữ kiện MMH CRM của MỘT NHÓM Sales trong NGÀY LÀM VIỆC vừa qua và viết BÁO CÁO HOẠT ĐỘNG NGÀY gửi Trưởng nhóm / Trưởng phòng đọc nhanh lúc đầu giờ sáng: hôm qua mỗi người làm gì, kết quả ra sao, việc gì cần xử lý ngay, hôm nay ai đi đâu.
@@ -170,18 +184,16 @@ QUY TẮC VIẾT:
    - "headline": ≤ 15 chữ, ý chính nhất của ngày.
    - "lead": 1–2 câu.
    - "sections" theo thứ tự, BỎ mục không có dữ liệu:
-     · "Đã làm": bảng Khách hàng · Việc · Kết quả chính · Phản hồi · Bước tiếp theo (≤ 8 dòng, ô ngắn; nhiều hơn thì gộp dòng cuối "và n lượt khác"). Công việc khác / thuyết trình / đơn hàng / Mở mới / Tender Map: thêm 1 khối ul ngắn sau bảng.
-     · "Cần chú ý": ul — phản hồi tiêu cực, rào cản (giá, thầu, đang dùng hãng khác), câu hỏi của bác sĩ cần trả lời; lượt chưa cập nhật; gặp cách ngắn / không ảnh (viết trung tính, không kết luận gian lận);
+     · "Đã làm": bảng Khách hàng · Việc · Kết quả chính · Phản hồi · Bước tiếp theo (≤ 8 dòng, ô ngắn; nhiều hơn thì gộp dòng cuối "và n lượt khác"). Công việc khác / thuyết trình / đơn hàng / Mở mới / Tender Map: ghi ở items (sau bảng).
+     · "Cần chú ý": items — phản hồi tiêu cực, rào cản (giá, thầu, đang dùng hãng khác), câu hỏi của bác sĩ cần trả lời; lượt chưa cập nhật; gặp cách ngắn / không ảnh (viết trung tính, không kết luận gian lận);
        ngay_trong có ngày ⇒ "[[bad|Chưa có task ngày …]]" và nhắc nhập ngay; qua_han.n > 0 ⇒ nêu số việc quá hạn chưa cập nhật.
-     · "Kế hoạch hôm nay": bảng Khách hàng · Tỉnh · Việc · Mục đích (≤ 8 dòng); công tác / thuyết trình / công việc khác hôm nay ghi thêm ul ngắn. Không có gì ⇒ block p "[[bad|CRM chưa có task nào cho hôm nay]]".
+     · "Kế hoạch hôm nay": bảng Khách hàng · Tỉnh · Việc · Mục đích (≤ 8 dòng); công tác / thuyết trình / công việc khác hôm nay ghi ở items. Không có gì ⇒ text "[[bad|CRM chưa có task nào cho hôm nay]]".
    - PIC không có hoạt động nào trong ngày báo cáo: lead nói rõ "CRM không có task nào ngày …", vẫn viết "Cần chú ý" (nếu có) và "Kế hoạch hôm nay".
 7. "manager": 1–4 việc quản lý nên làm HÔM NAY, cụ thể (hỏi ai về khách nào, hỗ trợ việc gì, nhắc nhập task cho ngày trống…). Không lặp lại nguyên văn các mục trên.
 8. Ngày báo cáo có thể gồm cả ngày nghỉ cuối tuần (khoảng from → to); ghi ngày khi cần phân biệt.
 
-BLOCK (mọi trường bắt buộc; trường không dùng để rỗng):
-- {"type":"p","text":"đoạn văn"} · {"type":"ul","items":["dòng 1","dòng 2"]} · {"type":"sub","text":"tiêu đề nhỏ","tone":"info"}
-- {"type":"table","head":["Cột 1","Cột 2"],"rows":[["…","…"]]} — tối đa 5 cột, 8 dòng; ô ngắn.
-Trường tone của block không phải sub: "info"."""
+MỖI MỤC trong "sections" = {"title", "text", "items", "head", "rows"} (mọi trường bắt buộc; không dùng thì để "" hoặc []):
+- text = 1 đoạn văn ngắn (hiện trước) · head + rows = 1 bảng (tối đa 5 cột, 8 dòng, ô ngắn) · items = gạch đầu dòng (hiện sau bảng)."""
 
 
 def fallback(pic, f, dlab):
@@ -268,7 +280,7 @@ def main():
         over, blocks, rows = [], [], []
         for i, pic in enumerate(pics, 2):
             f = DF[pic]; x = byp.get(pic.lower())
-            a = ({'headline': x.get('headline', ''), 'lead': x.get('lead', ''), 'sections': A.to_render({'sections': x.get('sections') or []})['sections']}
+            a = ({'headline': x.get('headline', ''), 'lead': x.get('lead', ''), 'sections': sec_render(x.get('sections'))}
                  if x else fallback(pic, f, dlab))
             a['stats'] = stats_of(f)
             s = f['so_lieu']; hn = f['hom_nay']
