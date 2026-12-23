@@ -103,6 +103,7 @@ jobs:
           IT_MIN: ${{ inputs.it_min || '30' }}
           IT_N: '40'
           IT_PAR: '3'
+          OMP_THREAD_LIMIT: '1'   # 23/12/2026: 3 tài liệu song song, mỗi lần OCR chiếm cả 4 nhân ⇒ tranh nhau, 1 trang quá 300 giây; giới hạn 1 luồng: 3 trang 2,9 giây, chữ giống hệt
           IT_DRY: ${{ inputs.dry && '1' || '' }}
           IT_ONLY: ${{ inputs.id }}
         run: python3 tools/msc/doc_items.py
