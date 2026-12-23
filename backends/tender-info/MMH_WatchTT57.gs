@@ -35,7 +35,8 @@ function wt57Action_(p) {
     return out;
   }
   if (op === 'rows') {
-    const b = wt57Book_(wtS_(p.book)), sh = b.getSheetByName(wtS_(p.tab));
+    const b = wt57Book_(wtS_(p.book)), sh0 = b.getSheetByName(wtS_(p.tab)), bk = wtS_(p.book);
+    const sh = sh0 && WTM.KIND[bk] && WTM.KIND[bk].sheet === sh0.getName() ? wtmVirt_(bk, sh0) : sh0;   // file tổng đã tách phần lưu (MMH_WatchParts.gs)
     if (!sh) return { ok: false, error: 'Không có tab ' + p.tab };
     const last = sh.getLastRow(), lc = sh.getLastColumn();
     const head = lc ? sh.getRange(1, 1, 1, lc).getValues()[0].map(String) : [];
