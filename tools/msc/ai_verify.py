@@ -4,7 +4,7 @@
 tender-info botText op=aiq ⇒ tài liệu có dòng danh mục ứng viên (MMH_WatchText.gs v1.5 wteScan_: dòng, tiêu đề phần / lô, dòng trước / sau, nhóm gợi ý)
 ⇒ Claude Haiku đọc theo sổ tay tools/msc/ai/so-tay-san-pham-mmh.md (system prompt, có cache) ⇒ mỗi dòng: nhóm SP MMH | NONE + độ chắc high / medium / low
 ⇒ botText op=aiput. Máy chủ chỉ gửi email dòng high / medium.
-Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · AI_MIN (phút, mặc định 20) · AI_N (tài liệu / lần hỏi, 20) · AI_DRY=1 (không ghi máy chủ, in kết quả)
+Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · AI_MIN (phút, mặc định 20) · AI_N (tài liệu / lần hỏi, 40) · AI_DRY=1 (không ghi máy chủ, in kết quả)
 23/12/2026 (người dùng duyệt phương án nâng chất lượng + tốc độ): xét 4 tài liệu CÙNG LÚC (AI_PAR); dòng model nhanh CHƯA CHẮC (low / medium, NONE không high)
 được model mạnh hơn (AI_PRO, mặc định dòng opus bản mới nhất) xét lại, kết quả sau thay kết quả trước. Trần: AI_PRO_RUN USD / lượt, và ngừng xét lại khi hạn mức tháng còn < AI_PRO_KEEP USD
 (bước lọc cơ bản luôn còn tiền chạy). AI_FOLLOW=1 ⇒ hết việc thì chờ rồi hỏi lại tới hết AI_MIN (chạy song song với bước đọc chữ: đọc xong tài liệu nào xét ngay tài liệu đó).
@@ -20,7 +20,7 @@ URL = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['tender-info']['
 KEY = os.environ.get('WT_BOT_KEY', '')
 MODEL = os.environ.get('AI_MODEL') or 'claude-haiku-5-5'
 MINUTES = float(os.environ.get('AI_MIN') or 20)
-N = int(os.environ.get('AI_N') or 20)
+N = int(os.environ.get('AI_N') or 40)
 DRY = os.environ.get('AI_DRY') == '1'
 PAR = max(1, min(6, int(os.environ.get('AI_PAR') or 4)))
 FOLLOW = os.environ.get('AI_FOLLOW') == '1'
@@ -44,6 +44,7 @@ T0 = time.time()
 STAT = {'docs': 0, 'rows': 0, 'yes': 0, 'none': 0, 'low': 0, 'err': 0, 'usd': 0.0, 'pro_rows': 0, 'pro_chg': 0, 'pro_usd': 0.0}
 LK = threading.Lock()
 PROST = {'model': '', 'on': False}
+SEEN = set()
 
 
 def post(body, tries=3, timeout=330):
@@ -148,6 +149,7 @@ def main():
         if q.get('over'): print('::warning::Đã chạm hạn mức tháng (WTE_AI_CAP) — dừng'); break
         L = q.get('items') or []
         if not L and q.get('busy'): time.sleep(20); continue   # luồng khác đang giữ khoá
+        L = [x for x in L if x['id'] not in SEEN]; SEEN.update(x['id'] for x in L)   # bộ nhớ đệm máy chủ chỉ giữ ~1.000 chỗ ⇒ có thể trả lại tài liệu vừa hỏi: mỗi lượt chỉ xét 1 lần
         if not L:
             if FOLLOW and MINUTES * 60 - (time.time() - T0) > 120: time.sleep(100); continue   # bước đọc chữ đang chạy ⇒ chờ tài liệu mới
             break
