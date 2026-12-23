@@ -107,9 +107,10 @@ function wtdSave_(folder, name, bytes, mime) {
   olds.forEach(function (o) { try { o.setName(wtdOldName_(name)); } catch (e) {} });
   return { id: f.getId(), url: f.getUrl(), name: name, gsheet: false };
 }
-/** bản cũ quá WTD_KEEP ngày ⇒ Thùng rác (Google tự xoá hẳn sau 30 ngày) — 1 lần / ngày ở wtTickB */
+/** ĐÃ TẮT từ 23/12/2026 (giữ luôn bản cũ). Khi bật WTD_CLEAN_ON = 1: bản cũ quá WTD_KEEP ngày ⇒ Thùng rác, trừ file còn được dữ liệu trỏ tới — 1 lần / ngày ở wtTickB */
 function wtdOldClean_(force) {
   const P = PropertiesService.getScriptProperties(), today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  if (P.getProperty('WTD_CLEAN_ON') !== '1') return { ok: true, off: true };   // 23/12/2026 (người dùng: "Giữ luôn bản cũ") — link trong email, thông báo cũ phải mở được mãi; muốn dọn lại ⇒ Script Property WTD_CLEAN_ON = 1
   if (!force && P.getProperty('WTD_CLEAN_DAY') === today) return { ok: true, skip: today };
   const cut = Utilities.formatDate(new Date(Date.now() - WTD_KEEP * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), t0 = Date.now(); let tok = null, n = 0, seen = 0, kept = 0;
   const REF = wtlRefs_();   // 23/12/2026: file còn được dữ liệu trỏ tới ⇒ không bỏ Thùng rác; đọc danh sách lỗi ⇒ ném lỗi, hôm đó không dọn gì
