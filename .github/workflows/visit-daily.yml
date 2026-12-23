@@ -13,6 +13,7 @@ on:
       day: { description: 'Hôm nay = yyyy-mm-dd (trống = hôm nay)', default: '' }
       teams: { description: 'surg,dent (trống = cả 2)', default: '' }
       force: { description: '1 = gửi lại ngày đã gửi', default: '' }
+      preview_email: { description: 'preview: gửi bản xem trước tới email công ty này (trống = previewTo)', default: '' }
 concurrency: { group: visit-daily, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
@@ -26,6 +27,7 @@ jobs:
       NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
       VB_MODE: ${{ inputs.mode || 'auto' }}
       VB_DAY: ${{ inputs.day }}
+      VB_PREVIEW_EMAIL: ${{ inputs.preview_email }}
       VB_TEAMS: ${{ inputs.teams }}
       VB_FORCE: ${{ inputs.force }}
     steps:
