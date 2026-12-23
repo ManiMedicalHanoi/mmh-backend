@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools/msc'))
 import ai_verify as V
 PRICE = {'haiku': (0.10, 0.50), 'sonnet': (2, 10), 'opus': (4, 20)}   # USD / 1 triệu token
-client = anthropic.Anthropic(max_retries=4)
+client = anthropic.Anthropic(api_key=os.environ['ANTHROPIC_API_KEY'].strip(), max_retries=4)   # khoá dán có thể thừa khoảng trắng / xuống dòng
 ALL = list(client.models.list(limit=100))
 M = {}
 for fam in PRICE:
