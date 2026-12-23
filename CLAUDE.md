@@ -1788,7 +1788,7 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Đếm / khôi phục ngay: workflow tải hàng loạt mode `health`, ô re `op=linkchk[&nos=IB…]` · `op=linkfix`.
 - **23/12/2026 — Luồng thầu gần thời gian thực + email gói NPP không dự + tách file tổng (người dùng: "real time", "gói Uông Bí mở mà không ai báo", "tách dần file Google Sheet")**:
   ① **Email gói đã mở thầu có sản phẩm nhóm MMH mà NPP của MMH không có tên**: tender-info `MMH_WatchAbsent.gs` ▸ `botAbsent` (op list | mark | reset | stat, sheet ẩn THEO DÕI · GÓI NPP KHÔNG DỰ, mỗi gói × chuyên khoa báo 1 lần)
-  + `tools/notify/tender_absent.py` + workflow **Thầu — gói mở thầu NPP không dự** (`tender-absent.yml`, mode live | test | dry). KHÔNG cần bấm Theo dõi; To CHỈ Sales phụ trách địa bàn, từ mmh.notify, 07:00–21:30 T2–T7;
+  + `tools/notify/tender_absent.py` + workflow **Thầu — gói mở thầu NPP không dự** (`tender-absent.yml`, mode live | test | dry). KHÔNG cần bấm Theo dõi; To Sales phụ trách địa bàn · CC chị Tuyên (`WTAB.CC`), từ mmh.notify, 07:00–21:30 T2–T7;
   chỉ gói đã đọc được bảng nhà thầu. Hàng MMH = danh mục hàng hóa đầy đủ (`wtabItems_`) + dòng Claude xác nhận; ghép phần: số phần (I, II, 3…) ⇒ mã phần ⇒ tên ⇒ loại hàng. NPP có tên ở phần khác mà chưa ghép được phần ⇒ mục "cần kiểm tra", không kết luận.
   Không đoán lý do NPP không dự. Email tuần (`wtwClosed_`) cũng dùng danh mục đầy đủ.
   ② **Nhịp**: cron GitHub trễ nhiều giờ ⇒ Training Hub v3.88 `RH_MkKick.gs ▸ thkTick_` (hwWarm 5 phút): tender-sweep 5,5 giờ · market-build 2 giờ · kqtt-push 45 phút · tender-absent 30 phút (tắt `THK_OFF = 1`, lượt cuối `THK_LAST`);

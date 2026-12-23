@@ -3,7 +3,7 @@
 Trước đây chỉ gói NPP tự ghi trong file thầu, hoặc gói Sales bấm "Theo dõi gói này", mới có thư mở thầu ⇒ gói Uông Bí IB2600626884 không ai được báo.
 Máy chủ: tender-info ▸ botAbsent (MMH_WatchAbsent.gs). Phần (lô) có hàng MMH: ghép mặt hàng với phần bằng npp_report.jv_lot_of.
   NPP có tên ở phần đó, hoặc gói đang ở file thầu NPP ⇒ không gửi (thư mở thầu của gói NPP dự đã có luồng riêng), chỉ ghi đã xét.
-  Không có tên ⇒ 1 email / Sales / lượt, gộp mọi gói mới, sản phẩm + nhà thầu + giá dự thầu + link biên bản / HSMT.
+  Không có tên ⇒ 1 email / Sales / lượt, CC WTAB.CC (chị Tuyên, người dùng yêu cầu 23/12/2026; bản thử không CC), gộp mọi gói mới, sản phẩm + nhà thầu + giá dự thầu + link biên bản / HSMT.
 Chạy: workflow "Thầu — gói mở thầu NPP không dự" (tender-absent.yml), TA_MODE = live | test (gửi TA_TO) | dry (chỉ in số đếm). Kho công khai ⇒ nhật ký chỉ có số đếm.
 """
 import datetime, json, os, re, sys, pathlib, unicodedata
@@ -150,7 +150,7 @@ def main():
             if res == 'du': row[3] = 'NPP có dự'; mark.append(row)
             else:
                 for pic in pics: send.setdefault((pic, spec), []).append((x, res, hit, row))
-    print('Gói đã mở thầu có sản phẩm MMH:', len(d['pkgs']), '· chưa có biên bản:', d.get('wait'), '· chưa rõ tỉnh:', d.get('noProv'), '· kết quả xét:', cnt, '· email cần gửi:', len(send), '·', d.get('ms'), 'ms')
+    print('Gói đã mở thầu có sản phẩm MMH:', len(d['pkgs']), '· người CC:', len(d.get('cc') or []), '· chưa có biên bản:', d.get('wait'), '· chưa rõ tỉnh:', d.get('noProv'), '· kết quả xét:', cnt, '· email cần gửi:', len(send), '·', d.get('ms'), 'ms')
     if MODE == 'live' and not d.get('on'): print('Chưa bật gửi thật (mode = on).'); return 0
     if MODE == 'dry':
         out = pathlib.Path(os.environ.get('TA_OUT') or 'absent-out'); out.mkdir(exist_ok=True)
@@ -159,13 +159,15 @@ def main():
     if not notify_mail.ready(): print('::error::Thiếu mật khẩu ứng dụng mmh.notify'); return 1
     bad = 0
     tests = (NR.post({'action': 'botAbsent', 'op': 'mails', 'pic': TO}).get('mails') or []) if MODE == 'test' else []
+    cc = [m for m in (d.get('cc') or []) if m] if MODE == 'live' else []
+    if MODE == 'live' and not cc: print('::warning::Không tra được email CC, thư chỉ gửi Sales')
     for (pic, spec), L in send.items():
         L.sort(key=lambda z: z[0]['close'], reverse=True)
         for i in range(0, len(L), 12):                      # ≤ 12 gói / thư
             part = L[i:i + 12]; subj, html = build(pic, spec, [z[:3] for z in part], NR)
             to = [d['mails'].get(pic)] if MODE == 'live' else tests
             if not any(to): print('Không tra được email người nhận'); bad += 1; continue
-            try: notify_mail.send(to, [], ('[Thử] ' if MODE == 'test' else '') + subj, html, name='(Mở thầu, NPP không dự) Theo dõi thầu')
+            try: notify_mail.send(to, [m for m in cc if m not in to], ('[Thử] ' if MODE == 'test' else '') + subj, html, name='(Mở thầu, NPP không dự) Theo dõi thầu')
             except Exception as e: print('Gửi lỗi:', type(e).__name__); bad += 1; continue
             if MODE == 'live':
                 for z in part: z[3][3] = 'Đã báo Sales · ' + {'vang': 'NPP không dự', 'khongro': 'NPP không dự, chưa ghép được phần', 'phankhac': 'NPP dự phần khác, chưa ghép được phần'}[z[1]]
