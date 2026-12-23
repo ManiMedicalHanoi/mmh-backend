@@ -82,17 +82,6 @@ def cut(s, n): s = re.sub(r'\s+', ' ', str(s or '')).strip(); return s if len(s)
 
 
 # ── dữ kiện 1 ngày cho 1 PIC (rút gọn từ facts.build) ──
-def week_pair(d0, d1):
-    """tuần này tính đến hết ngày báo cáo (thứ Hai → d1) và đúng khoảng đó của tuần trước"""
-    a = d1 - DT.timedelta(days=d1.weekday()); w = DT.timedelta(days=7)
-    return (a, d1), (a - w, d1 - w)
-
-
-def week_sum(P, a, b):
-    n = sum(1 for i in range((b - a).days + 1) if is_work(a + DT.timedelta(days=i)))
-    return {'tu': str(a), 'den': str(b), 'ngay_lam_viec': n, 'gap_xong': P.get('visitsDone', 0), 'gap_len_lich': P.get('visits', 0), 'khach': P.get('accounts', 0), 'viec': P.get('tasks', 0)}
-
-
 def day_facts(W, tk, pic, Pf, d0, d1, t, at_rows, gaps, trips, visits_all):
     t_iso = str(t)
     done = []
@@ -184,7 +173,6 @@ DỮ KIỆN (JSON, mọi số đã tính sẵn) — theo từng PIC:
 - qua_han: số việc CRM đã quá ngày mà chưa cập nhật (luật trừ KBI từ 15/12/2026) + vài việc cũ nhất.
 - ngay_trong: NGÀY LÀM VIỆC (lịch MMH) từ ngày báo cáo đến hôm nay mà PIC CHƯA CÓ TASK NÀO trên CRM (null = không đọc được). Luật mới: báo cáo tuần bị chặn nếu còn ngày làm việc trống.
 - hom_nay: kế hoạch HÔM NAY đã nhập trên CRM (lịch khách hàng, công việc khác, công tác, thuyết trình).
-- luy_ke (có thể không có): tuan_nay = thứ Hai → hết ngày báo cáo, tuan_truoc = đúng khoảng đó của tuần trước (ngay_lam_viec, lượt gặp xong / lên lịch, khách, mọi việc).
 
 QUY TẮC VIẾT:
 1. Tiếng Việt, trang trọng, câu ngắn, đi thẳng vào ý. Không xưng "em", "anh/chị". Gọi nhân viên bằng tên như trong CRM. Không đoán giới tính.
@@ -194,7 +182,7 @@ QUY TẮC VIẾT:
 5. "lead" (cả nhóm, 2–3 câu): tổng lượt gặp hoàn thành / số khách của nhóm, 1 điểm nổi bật nhất, 1 vấn đề cần xử lý nhất. Không mở đầu bằng "Hệ thống CRM gửi…".
 6. "pics": đúng thứ tự PIC trong dữ kiện, mỗi PIC 1 mục:
    - "headline": ≤ 15 chữ, ý chính nhất của ngày.
-   - "lead": 1–2 câu. Có luy_ke và chênh lệch đáng kể ⇒ thêm 1 câu ngắn: tuần này đến nay x lượt gặp, cùng kỳ tuần trước y (nhắc số ngày làm việc nếu khác nhau; không suy đoán nguyên nhân).
+   - "lead": 1–2 câu.
    - "sections" theo thứ tự, BỎ mục không có dữ liệu:
      · "Đã làm": bảng Khách hàng · Việc · Kết quả chính · Phản hồi · Bước tiếp theo (≤ 8 dòng, ô ngắn; nhiều hơn thì gộp dòng cuối "và n lượt khác"). Công việc khác / thuyết trình / đơn hàng / Mở mới / Tender Map: ghi ở items (sau bảng).
      · "Cần chú ý": items — phản hồi tiêu cực, rào cản (giá, thầu, đang dùng hãng khác), câu hỏi của bác sĩ cần trả lời; lượt chưa cập nhật; gặp cách ngắn / không ảnh (viết trung tính, không kết luận gian lận);
@@ -314,12 +302,6 @@ def main():
         trips = (F.load(W, tk + '_trips') or {}).get('trips') or []
         gaps = F.load(W, tk + '_gaps') or {}
         DF = {pic: day_facts(W, tk, pic, fx['people'].get(pic) or {}, D0, D1, t, vb.get('at') or [], gaps, trips, visits_all) for pic in pics}
-        (a0, a1), (b0, b1) = week_pair(d0, d1)
-        try:   # so tuần này với cùng khoảng của tuần trước
-            fa, fb = (F.build(W, tk, pics, str(x), str(y))['people'] for x, y in ((a0, a1), (b0, b1)))
-            if b0 >= fy0:
-                for pic in pics: DF[pic]['luy_ke'] = {'tuan_nay': week_sum(fa.get(pic) or {}, a0, a1), 'tuan_truoc': week_sum(fb.get(pic) or {}, b0, b1)}
-        except Exception as e: log('  không so được tuần trước:', type(e).__name__)
         ai, usd, err = None, 0.0, ''
         if client and any(f['so_lieu']['tat_ca_viec'] or f['hom_nay']['lich'] or f['cong_viec_khac'] or f['ngay_trong'] for f in DF.values()):
             prompt = (f"Nhóm: {T['name']} (PIC: {', '.join(pics)}). Ngày báo cáo: {dlab} (from {D0} → to {D1}). Hôm nay: {dlabel(t)}.\n\n"
