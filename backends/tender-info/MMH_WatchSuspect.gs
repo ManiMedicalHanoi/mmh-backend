@@ -366,8 +366,8 @@ function wtqFromTabs_(only) {
 function wtqBuild_(opt) {
   opt = opt || {};
   const P = PropertiesService.getScriptProperties(), t0 = Date.now();
-  const B = wtmBook_('hh'), book = B.book, KL = wtqKwLoad_(book), KW = KL.list, G = wtqGroups_();
-  const last = B.sh.getLastRow(), nRows = Math.max(last - 1, 0);
+  const B = wtmBook_('hh'), book = B.book, KL = wtqKwLoad_(book), KW = KL.list, G = wtqGroups_(), S0 = wtmVirt_('hh', B.sh);   // S0 = file tổng + các phần lưu
+  const last = S0.getLastRow(), nRows = Math.max(last - 1, 0);
   const sig = [nRows, KL.sig, WTQ.VER].join('|');   // + cờ WTQ_DIRTY (wtmMerge_ ghi dòng hàng hóa mới / wtqPend_)
   if (opt.only || opt.since) opt.dry = true;   // dựng 1 phần ⇒ không bao giờ ghi tab
   if (!opt.force && !opt.dry && P.getProperty('WTQ_DIRTY') !== '1' && P.getProperty('WTQ_SIG') === sig) return { skip: 'unchanged' };
@@ -380,7 +380,7 @@ function wtqBuild_(opt) {
   const bares = {};
   if (nRows && (opt.only || opt.since)) {
     // v1.3.1: đọc 1 phần (báo cáo sáng / phân tích gói) — file tổng rất lớn, đọc cả bảng mất vài phút ⇒ chỉ đọc cột Khoá / Số TBMT + Gộp lúc, rồi đọc đúng các khối dòng cần
-    const kc = I.key >= 0 ? I.key : I.no, K = B.sh.getRange(2, kc + 1, nRows, 1).getValues(), A = I.at >= 0 ? B.sh.getRange(2, I.at + 1, nRows, 1).getValues() : null, want = [];
+    const kc = I.key >= 0 ? I.key : I.no, K = S0.getRange(2, kc + 1, nRows, 1).getValues(), A = I.at >= 0 ? S0.getRange(2, I.at + 1, nRows, 1).getValues() : null, want = [];
     K.forEach(function (r, i) {
       const b = wtmBare_(r[0]); if (!b) return; bares[b] = 1;
       let ok = opt.only && opt.only[b];
@@ -388,10 +388,10 @@ function wtqBuild_(opt) {
       if (ok) want.push(i);
     });
     let s0 = -1, e0 = -1;
-    const flush = function () { if (s0 >= 0) V = V.concat(B.sh.getRange(2 + s0, 1, e0 - s0 + 1, H.length).getValues()); };
+    const flush = function () { if (s0 >= 0) V = V.concat(S0.getRange(2 + s0, 1, e0 - s0 + 1, H.length).getValues()); };
     want.forEach(function (i) { if (s0 >= 0 && i - e0 <= 40) e0 = i; else { flush(); s0 = i; e0 = i; } });
     flush();
-  } else if (nRows) V = B.sh.getRange(2, 1, nRows, H.length).getValues();
+  } else if (nRows) V = S0.getRange(2, 1, nRows, H.length).getValues();
   const g = function (r, k) { return I[k] >= 0 ? r[I[k]] : ''; };
   const out = { dent: [], surg: [] }, per = {}, occ = {};
   const RE_MANI = /(?<![\p{L}\p{N}])mani(?![\p{L}\p{N}])/iu;

@@ -65,6 +65,7 @@ function hwWarm() {
   try { if (typeof rhnmWkTick_ === 'function') out.rhnmWk = rhnmWkTick_(); } catch (e) { out.errors.push('rhnmWk: ' + e); }   // ★ 11/12/2026 — 2 email thầu tuần đúng giờ
   try { if (typeof vbkTick_ === 'function') out.vbk = vbkTick_(); } catch (e) { out.errors.push('vbk: ' + e); }   // ★ v3.75 — bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs)
   try { out.mkk = mkkTick_(); } catch (e) { out.errors.push('mkk: ' + e); }      // ★ v3.60 — dựng kho Thị trường thầu mỗi sáng (RH_MkKick.gs)   // ★ v3.56 — đánh thức email sáng Cập nhật thầu (RH_NotifyMail.gs)
+  try { if (typeof thkTick_ === 'function') out.thk = thkTick_(); } catch (e) { out.errors.push('thk: ' + e); }   // ★ v3.88 — nhịp luồng thầu gần thời gian thực (RH_MkKick.gs)
   try { out.dk = dkTick_(); } catch (e) { out.errors.push('dk: ' + e); }
   try { out.dy = dyTick_(); } catch (e) { out.errors.push('dy: ' + e); }
   try { if (typeof sfTick_ === 'function') out.sf = sfTick_(); } catch (e) { out.errors.push('sf: ' + e); }

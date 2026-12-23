@@ -235,8 +235,9 @@ function wtbSheetRead_(p) {
   if (!id) return { ok: false, error: 'Chưa có file tổng.' };
   const tab = wtS_(p.tab) || K.sheet;
   if (tab !== K.sheet && (K !== WTM.KIND.hh || (tab.indexOf('SP liên quan') !== 0 && tab.indexOf('LỌC · ') !== 0))) return { ok: false, error: 'Tab không được phép.' };
-  const sh = SpreadsheetApp.openById(id).getSheetByName(tab);
+  let sh = SpreadsheetApp.openById(id).getSheetByName(tab);
   if (!sh) return { ok: false, error: 'Không có tab ' + tab };
+  if (!isSum && tab === K.sheet) sh = wtmVirt_(wtS_(p.file) === 'nt' ? 'nt' : wtS_(p.file) === 'mo' ? 'mo' : 'hh', sh);   // 23/12/2026: ghép các phần lưu
   const last = sh.getLastRow(), lc = sh.getLastColumn();
   let hr = 1; const top = sh.getRange(1, 1, Math.min(3, last), lc).getValues();
   for (let i = 0; i < top.length; i++) { if (top[i].filter(String).length >= 5) { hr = i + 1; break; } }

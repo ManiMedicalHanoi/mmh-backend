@@ -243,6 +243,7 @@ function wtmInfo_(bare, h, ctx) {
 function wtmMerge_(opt) {
   opt = opt || {};
   const sc = CacheService.getScriptCache();
+  if (PropertiesService.getScriptProperties().getProperty('WT_MG_SPLIT')) return { busy: true, split: true };   // đang tách file (MMH_WatchParts.gs)
   if (sc.get('wtm:run') && !opt.force) return { busy: true };
   sc.put('wtm:run', '1', 330);
   const t0 = Date.now(), res = { hh: 0, nt: 0, mo: 0, rows: 0, skip: [], left: 0, did: [] }, ctx = {};
@@ -286,7 +287,7 @@ function wtmMerge_(opt) {
       if (res.did.length < 40) res.did.push(k + ':' + bare + (cur ? ' (thay file khác)' : ''));
       const info = wtmInfo_(bare, s.h || null, ctx), now = wtNow_();
       const rows = p.rows.map(function (r) { return [info.region, info.prov, info.inv, info.name || p.name, p.no || bare].concat(r, [s.name, now, bare]); });
-      wtmDrop_(B[k], bare);
+      wtmDrop_(B[k], bare); if (cur) wtmDropParts_(k, B[k].head, bare);
       if (rows.length) B[k].sh.getRange(B[k].sh.getLastRow() + 1, 1, rows.length, B[k].head.length).setValues(rows);
       wtmReg_(B[k], reg[k], bare, s, rows.length, p.miss.length ? 'thiếu cột: ' + p.miss.slice(0, 6).join(', ') + (p.miss.length > 6 ? '…' : '') : '');
       if (loser) wtmDup_(B[k], reg[k], loser, bare);
@@ -315,6 +316,7 @@ function wtmReg_(B, reg, bare, s, n, note) {
 /** trigger 15 phút (tự cài ở wtEnsureTrig_) */
 function wtmTick() {
   const t0 = Date.now();
+  try { if (wtmSplitTick_()) return; } catch (e) { Logger.log('wtmSplitTick_: ' + e.message); }
   try { wtpTry_(5000); } catch (e) { Logger.log('wtpTry_: ' + e.message); }   // MMH_WatchPend.gs
   try { wtaFeedTick_(); } catch (e) { Logger.log('wtaFeedTick_: ' + e.message); }   // MMH_WatchArea.gs: tin thầu theo địa bàn mỗi sáng
   try { wtmMerge_({}); } catch (e) { Logger.log('wtmTick: ' + e.message); }

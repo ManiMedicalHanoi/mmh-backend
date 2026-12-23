@@ -67,16 +67,16 @@ function wtmtBase_(fresh) {
 }
 
 /** số nhà thầu + hạng giá của NPP ở từng phần, cho các gói `bs` (file tổng Danh sách nhà thầu) */
-function wtmtBidders_(bs) {
+function wtmtBidders_(bs, full) {   // full = 1 ⇒ mỗi phần kèm all = mọi nhà thầu [tên, giá] (MMH_WatchAbsent.gs)
   const out = {}; if (!bs.length) return out;
-  wtmtBiddersFrom_('nt', bs, out);
+  wtmtBiddersFrom_('nt', bs, out, full);
   // 21/12/2026: gói đã mở thầu, CHƯA có kết quả ⇒ danh sách kết quả (file nt) chưa có ⇒ lấy bảng "Nhà thầu tham dự" của biên bản mở thầu (file mo, MMH_WatchMerge.gs).
   // Bảng mở thầu không có cột Kết quả ⇒ w = -1 (chưa rõ trúng) như quy ước sẵn có.
   const rest = bs.filter(function (b) { return !out[b]; });
-  if (rest.length) { try { wtmtBiddersFrom_('mo', rest, out); } catch (e) { Logger.log('wtmtBidders_ mo: ' + e.message); } }
+  if (rest.length) { try { wtmtBiddersFrom_('mo', rest, out, full); } catch (e) { Logger.log('wtmtBidders_ mo: ' + e.message); } }
   return out;
 }
-function wtmtBiddersFrom_(kind, bs, out) {
+function wtmtBiddersFrom_(kind, bs, out, full) {
   const want = {}; bs.forEach(function (b) { want[b] = 1; });
   const N = wtgOpen_(kind); if (!N || N.last < 2) return out;
   const hd = N.head, col = function (names) { for (let i = 0; i < names.length; i++) { const j = hd.indexOf(names[i]); if (j >= 0) return j; } return -1; };
@@ -114,6 +114,7 @@ function wtmtBiddersFrom_(kind, bs, out) {
       /* w = số nhà thầu trúng ở phần (-1 = chưa có cột Kết quả) · nm = tên phần · why = lý do không đáp ứng (khi w = 0) */
       w: uniq.some(function (x) { return x.won < 0; }) ? -1 : uniq.filter(function (x) { return x.won > 0; }).length, nm: (uniq[0] || {}).ln || '',
       why: uniq.filter(function (x) { return x.won === 0 && x.why; }).map(function (x) { return x.why; }).filter(function (w, i, a) { return a.indexOf(w) === i; }).slice(0, 3).join('; ') };
+    if (full) g.lots[lot].all = priced.concat(uniq.filter(function (x) { return !(x.pr > 0); })).slice(0, 25).map(function (x) { return [x.nm.slice(0, 90), x.pr, x.won]; });
     g.names = Object.assign(g.names || {}, names);
   });
   Object.keys(out).forEach(function (b) { if (!out[b].names) return; out[b].n = Object.keys(out[b].names).length; delete out[b].names; });

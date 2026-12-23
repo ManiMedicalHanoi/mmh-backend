@@ -1,0 +1,116 @@
+/* ════════════════════════════════════════════════════════════════════
+   MMH_WatchParts.gs v1.0 (23/12/2026, người dùng: "đọc dần sang Google Sheet rồi tách dần file khi chuẩn bị đến giới hạn")
+   TÁCH FILE TỔNG THÀNH NHIỀU PHẦN. Google Sheet tối đa 20 triệu ô / file (từ 09/2026); file tổng hàng hóa trúng thầu tăng ~8 nghìn dòng × 38 cột mỗi ngày.
+   · File CHÍNH (WT_MG_HH…) luôn nhận dòng mới, giữ tab SP liên quan, Từ khoá, Nguồn đã gộp. Khi quá WTPT.AT ô ⇒ phần dòng CŨ NHẤT chuyển sang file
+     "<tên> · phần lưu n" (cùng thư mục), danh sách phần ở Script Property <prop>_PARTS = [{id, name, at}] (cũ trước).
+   · ĐỌC: wtmVirt_(k, sheet chính) ⇒ một "sheet ảo" ghép các phần + file chính, dùng y như Sheet (getLastRow · getLastColumn · getRange().getValues() · createTextFinder)
+     ⇒ mọi nơi đọc cả file tổng không cần biết đã tách. Chưa tách ⇒ trả đúng sheet chính (không đổi gì).
+   · TÁCH (wtmSplitStep_): nhân bản cả file (Drive) ⇒ ở bản sao xoá dòng mới + tab khác ⇒ so Khoá từng dòng ⇒ khớp mới xoá dòng cũ ở file chính. Dở dang ⇒ lượt sau làm tiếp
+     (Script Property WT_MG_SPLIT); trong lúc tách không gộp dòng mới. Tự chạy 0–4 giờ sáng khi quá AT; chạy tay: botHealth op=split&run=1 (bỏ run = chỉ xem).
+   ════════════════════════════════════════════════════════════════════ */
+const WTPT = { AT: 14e6, NOW: 18e6, FRAC: 0.65, CHUNK: 60000 };
+let WTPT_C = {};
+
+function wtmPartList_(k) { return wtJson_(PropertiesService.getScriptProperties().getProperty(WTM.KIND[k].prop + '_PARTS'), []) || []; }
+/** các sheet phần lưu đang mở: [{sh, n}] (n = số dòng dữ liệu) */
+function wtmPartSheets_(k) {
+  if (WTPT_C[k]) return WTPT_C[k];
+  return (WTPT_C[k] = wtmPartList_(k).map(function (p) {
+    const sh = SpreadsheetApp.openById(p.id).getSheetByName(WTM.KIND[k].sheet);
+    if (!sh) throw new Error('Phần lưu ' + p.name + ' thiếu tab ' + WTM.KIND[k].sheet);
+    return { sh: sh, id: p.id };
+  }));
+}
+function wtmVirt_(k, main) {
+  const parts = wtmPartSheets_(k); if (!parts.length || !main) return main;
+  const segs = parts.map(function (p) { return { sh: p.sh, n: Math.max(0, p.sh.getLastRow() - 1) }; }).concat([{ sh: main, n: Math.max(0, main.getLastRow() - 1) }]);
+  let off = 2; segs.forEach(function (s) { s.r0 = off; off += s.n; });
+  const total = off - 1, lc = main.getLastColumn();
+  const each = function (r, nr, fn) {   // khối dòng ảo [r, r+nr) ⇒ từng đoạn thật
+    const end = r + nr;
+    if (r <= 1) { fn(main, 1, 1, 1); r = 2; }
+    segs.forEach(function (s) { const a = Math.max(r, s.r0), b = Math.min(end, s.r0 + s.n); if (b > a) fn(s.sh, a - s.r0 + 2, b - a, a); });
+  };
+  const range = function (r, c, nr, nc) {
+    nr = nr || 1; nc = nc || 1;
+    const read = function (m) { let V = []; each(r, nr, function (sh, rr, n) { const x = sh.getRange(rr, c, n, nc)[m](); V = V.length ? V.concat(x) : x; }); return V; };
+    return { getValues: function () { return read('getValues'); }, getDisplayValues: function () { return read('getDisplayValues'); }, getValue: function () { return read('getValues')[0][0]; },
+      createTextFinder: function (t) {
+        const op = [], F = { findAll: function () {
+          const out = [];
+          each(r, nr, function (sh, rr, n, v0) {
+            let f = sh.getRange(rr, c, n, nc).createTextFinder(t); op.forEach(function (o) { f = f[o[0]](o[1]); });
+            f.findAll().forEach(function (x) { const row = x.getRow() - rr + v0; out.push({ getRow: function () { return row; }, getColumn: function () { return x.getColumn(); }, getValue: function () { return x.getValue(); } }); });
+          });
+          return out;
+        }, findNext: function () { return F.findAll()[0] || null; } };
+        ['matchCase', 'matchEntireCell', 'matchFormulaText', 'ignoreDiacritics', 'useRegularExpression'].forEach(function (m) { F[m] = function (v) { op.push([m, v]); return F; }; });
+        return F;
+      } };
+  };
+  return { getLastRow: function () { return 1 + segs.reduce(function (t, s) { return t + Math.max(0, s.sh.getLastRow() - 1); }, 0); }, getLastColumn: function () { return lc; }, getMaxRows: function () { return total; }, getName: function () { return main.getName(); }, getRange: range, _virt: segs.length };
+}
+/** gói đã gộp trước đó được gộp lại ⇒ xoá dòng cũ của gói ở các phần lưu */
+function wtmDropParts_(k, head, bare) { let n = 0; wtmPartSheets_(k).forEach(function (p) { n += wtmDrop_({ sh: p.sh, head: head }, bare); }); return n; }
+
+function wtmCells_(book) { return book.getSheets().reduce(function (t, s) { return t + s.getMaxRows() * s.getMaxColumns(); }, 0); }
+function wtmKeyCol_(sh, head, r, n) { return n > 0 ? sh.getRange(r, head.length, n, 1).getValues().map(function (x) { return wtS_(x[0]); }) : []; }
+function wtmHash_(a) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, a.join('\n'), Utilities.Charset.UTF_8)); }
+
+/** 1 bước tách; trả trạng thái. st = {k, step: copy | trim | cut, m: số dòng chuyển, n0: số dòng lúc đầu, id, hash} */
+function wtmSplitStep_(k, opt) {
+  opt = opt || {};
+  const P = PropertiesService.getScriptProperties(), sc = CacheService.getScriptCache(), t0 = Date.now();
+  let st = wtJson_(P.getProperty('WT_MG_SPLIT'), null);
+  if (st) k = st.k;
+  const B = wtmBook_(k), n = B.sh.getLastRow() - 1, cells = wtmCells_(B.book);
+  const info = { ok: true, k: k, cells: cells, rows: n, parts: wtmPartList_(k).length, at: WTPT.AT, step: st ? st.step : '' };
+  if (!opt.run) return info;
+  if (!st) {
+    if (cells < WTPT.AT && !opt.force) return Object.assign(info, { skip: 'chưa tới ngưỡng' });
+    if (sc.get('wtm:run')) return Object.assign(info, { skip: 'đang gộp' });
+    let m = Math.floor(n * WTPT.FRAC); const K = wtmKeyCol_(B.sh, B.head, m + 1, 3000);   // khoá các dòng m+1… (dòng dữ liệu thứ m nằm ở hàng m+1)
+    let j = 1; while (j < K.length && K[j] === K[0]) j++;                                      // cắt ở ranh giới gói
+    m = m + j - 1;
+    if (m < 1000 || m >= n) return Object.assign(info, { skip: 'quá ít dòng' });
+    st = { k: k, step: 'copy', m: m, n0: n, at: wtNow_() }; P.setProperty('WT_MG_SPLIT', JSON.stringify(st));
+  }
+  const save = function () { P.setProperty('WT_MG_SPLIT', JSON.stringify(st)); info.step = st.step; };
+  if (st.step === 'copy') {
+    const root = DriveApp.getFolderById(P.getProperty('WT_DL_ROOT') || WTD.ROOT);
+    const name = WTM.KIND[k].name + ' · phần lưu ' + (wtmPartList_(k).length + 1);
+    if (!st.id) { const f = DriveApp.getFileById(B.book.getId()).makeCopy(name, root); st.id = f.getId(); st.name = name; }
+    st.step = 'trim'; save(); if (Date.now() - t0 > 150000) return Object.assign(info, { ms: Date.now() - t0 });
+  }
+  if (st.step === 'trim') {
+    const C = SpreadsheetApp.openById(st.id), cs = C.getSheetByName(WTM.KIND[k].sheet);
+    C.getSheets().forEach(function (s) { if (s.getSheetId() !== cs.getSheetId()) C.deleteSheet(s); });
+    while (cs.getMaxRows() > st.m + 1 && Date.now() - t0 < 270000) { const extra = cs.getMaxRows() - st.m - 1, d = Math.min(extra, WTPT.CHUNK); cs.deleteRows(cs.getMaxRows() - d + 1, d); SpreadsheetApp.flush(); }
+    if (cs.getMaxRows() > st.m + 1) return Object.assign(info, { ms: Date.now() - t0 });
+    // đối chiếu Khoá từng dòng: bản lưu = đúng m dòng đầu của file chính
+    const a = wtmHash_(wtmKeyCol_(cs, B.head, 2, st.m)), b = wtmHash_(wtmKeyCol_(B.sh, B.head, 2, st.m));
+    if (a !== b || B.sh.getLastRow() - 1 !== st.n0) { try { DriveApp.getFileById(st.id).setTrashed(true); } catch (e) {} P.deleteProperty('WT_MG_SPLIT'); return Object.assign(info, { ok: false, error: 'Bản lưu không khớp file chính ⇒ huỷ lần tách, dữ liệu giữ nguyên.' }); }
+    st.step = 'cut'; save(); if (Date.now() - t0 > 150000) return Object.assign(info, { ms: Date.now() - t0 });
+  }
+  if (st.step === 'cut') {
+    let left = st.m - (st.n0 - (B.sh.getLastRow() - 1));   // mọi lượt gộp đang bị chặn ⇒ số dòng chỉ giảm do chính bước này
+    while (left > 0 && Date.now() - t0 < 270000) { const d = Math.min(left, WTPT.CHUNK); B.sh.deleteRows(2, d); SpreadsheetApp.flush(); left -= d; }
+    if (left > 0) return Object.assign(info, { left: left, ms: Date.now() - t0 });
+    const before = wtmPartSheets_(k).reduce(function (t, x) { return t + Math.max(0, x.sh.getLastRow() - 1); }, 0), L = wtmPartList_(k); L.push({ id: st.id, name: st.name, at: wtNow_(), n: st.m });
+    P.setProperty(WTM.KIND[k].prop + '_PARTS', JSON.stringify(L)); P.deleteProperty('WT_MG_SPLIT'); WTPT_C = {};
+    P.setProperty('WTQ_DIRTY', '1');
+    const v = wtmVirt_(k, B.sh);
+    return Object.assign(info, { step: 'xong', parts: L.length, rowsMain: B.sh.getLastRow() - 1, rowsAll: v.getLastRow() - 1, same: v.getLastRow() - 1 === st.n0 + before, cells: wtmCells_(B.book), ms: Date.now() - t0 });
+  }
+  return Object.assign(info, { ms: Date.now() - t0 });
+}
+/** đầu wtmTick: đang tách dở ⇒ làm tiếp; quá ngưỡng ⇒ bắt đầu (đêm, hoặc ngay khi quá NOW). true = lượt này dành cho việc tách */
+function wtmSplitTick_() {
+  const P = PropertiesService.getScriptProperties(), h = +Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'H');
+  if (P.getProperty('WT_MG_SPLIT')) { const r = wtmSplitStep_('', { run: 1 }); P.setProperty('WT_MG_SPLIT_LAST', JSON.stringify(r)); return true; }
+  const day = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') + (h < 4 ? 'a' : 'b');
+  if (P.getProperty('WT_MG_CELLS_AT') === day) return false;
+  P.setProperty('WT_MG_CELLS_AT', day);
+  for (const k of ['hh', 'nt']) { const i = wtmSplitStep_(k, {}); if (i.cells > WTPT.NOW || (i.cells > WTPT.AT && h < 4)) { const r = wtmSplitStep_(k, { run: 1 }); P.setProperty('WT_MG_SPLIT_LAST', JSON.stringify(r)); return true; } }
+  return false;
+}

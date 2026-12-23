@@ -7,7 +7,8 @@ on:
     paths: ['research/sweep/run.txt']
   schedule:
     - cron: '7 23 * * *'    # 06:07 giờ VN
-    - cron: '37 5 * * *'    # 12:37 giờ VN (lượt 2: chủ đầu tư còn lại / lượt sáng hết giờ)
+    - cron: '37 5 * * *'    # 12:37 giờ VN
+    - cron: '37 11 * * *'   # 18:37 giờ VN (23/12/2026: 3 lượt / ngày; Training Hub RH_MkKick.gs gọi bù khi lịch GitHub trễ)
   workflow_dispatch:
     inputs:
       mode: { description: 'run | dry (không ghi) | local (không gọi máy chủ)', default: 'run' }
@@ -19,6 +20,7 @@ jobs:
     if: ${{ github.event_name != 'push' || github.ref_name != 'main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3] } }   # 23/12/2026: 4 máy × 2 tab (trước 1 tab, 237 chủ đầu tư mất 5 ngày / vòng)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,7 +32,12 @@ jobs:
       - name: Quét
         env:
           WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+          SW_SHARD: ${{ matrix.shard }}
+          SW_SHARDS: ${{ github.event_name == 'push' && '1' || '4' }}
+          SW_PAR: '2'
         run: |
+          [ "${{ github.event_name }}" = "push" ] && [ "${{ matrix.shard }}" != "0" ] && exit 0
+          sleep $(( ${{ matrix.shard }} * 12 ))
           export WT_URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
           if [ "${{ github.event_name }}" = "push" ]; then set -a; grep -E '^[A-Z_0-9]+=' research/sweep/run.txt > /tmp/env.txt || true; . /tmp/env.txt; set +a; fi
           export SW_MODE="${SW_MODE:-${{ inputs.mode || 'run' }}}"   # lịch tự chạy: ghi mọi gói hàng hóa (HH)
@@ -39,9 +46,9 @@ jobs:
       - name: Lưu nhật ký lượt quét
         if: ${{ !cancelled() && github.event_name != 'push' }}
         uses: actions/upload-artifact@v4
-        with: { name: sweep-log, path: /tmp/pw/out/sweep.json, retention-days: 14, if-no-files-found: ignore }
+        with: { name: 'sweep-log-${{ matrix.shard }}', path: /tmp/pw/out/sweep.json, retention-days: 14, if-no-files-found: ignore }
       - name: Ghi kết quả thử lên nhánh
-        if: ${{ !cancelled() && github.event_name == 'push' }}
+        if: ${{ !cancelled() && github.event_name == 'push' && matrix.shard == 0 }}
         run: |
           git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
           mkdir -p research/sweep/out && cp -r /tmp/pw/out/. research/sweep/out/ 2>/dev/null || true

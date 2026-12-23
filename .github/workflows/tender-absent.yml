@@ -1,0 +1,27 @@
+name: Thầu — gói mở thầu NPP không dự
+# 23/12/2026 (người dùng yêu cầu): gói có sản phẩm nhóm MMH vừa mở thầu mà nhà phân phối của MMH không có tên ⇒ email ngay cho Sales phụ trách (mmh.notify).
+# Gọi bởi: Training Hub (RH_MkKick.gs ▸ thkTick_, 30 phút / lần 7–20h T2–T7) + cuối mỗi lượt tải hồ sơ (tender-dl.yml). Mỗi gói báo 1 lần.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'live = gửi thật · test = gửi thử cho Giang · dry = chỉ đếm · on / off = bật / tắt gửi thật', default: 'dry', type: choice, options: [live, test, dry, 'on', 'off'] }
+      no: { description: 'Chỉ 1 số TBMT (trống = tất cả)', default: '' }
+      days: { description: 'Gói mở thầu trong bao nhiêu ngày gần nhất', default: '10' }
+concurrency: { group: tender-absent, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  absent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      TA_MODE: ${{ inputs.mode }}
+      TA_NO: ${{ inputs.no }}
+      TA_DAYS: ${{ inputs.days }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 tools/notify/tender_absent.py

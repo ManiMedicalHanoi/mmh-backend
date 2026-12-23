@@ -101,11 +101,11 @@ function wtmkAction_(p) {
   }
   if (op === 'write') return wtmkWrite_(p);
   if (op === 'lots') {   // 03/12/2026: cấu trúc phần / lô từng gói (file tổng hàng hóa) ⇒ bộ dựng kho biết gói chào từng mặt hàng hay bundle
-    const B = wtmBook_('hh'), H = B.head, n = B.sh.getLastRow() - 1;
+    const B = wtmBook_('hh'), H = B.head, S0 = wtmVirt_('hh', B.sh), n = S0.getLastRow() - 1;
     if (n < 1) return { ok: true, pk: {} };
     const ix = function (nm) { return H.indexOf(nm); }, cK = ix('Khoá') >= 0 ? ix('Khoá') : ix('Số TBMT'), cL = ix('Mã phần/lô'), cI = ix('Danh mục hàng hóa'), cB = ix('Mặt hàng dự thầu');
     if (cK < 0 || cL < 0) return { ok: false, error: 'file tổng hàng hóa thiếu cột Khoá / Mã phần/lô' };
-    const col = function (c) { return c >= 0 ? B.sh.getRange(2, c + 1, n, 1).getValues() : null; };
+    const col = function (c) { return c >= 0 ? S0.getRange(2, c + 1, n, 1).getValues() : null; };
     const K = col(cK), L = col(cL), I = col(cI), Bd = col(cB), M = {};
     for (let i = 0; i < n; i++) {
       const b = wtmBare_(K[i][0]); if (!b) continue;

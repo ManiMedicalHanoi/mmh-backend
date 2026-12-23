@@ -174,11 +174,12 @@ function wtwClosed_(data, DOC, from, to, crm, wins, H, PEND) {
   const NB = {};
   try { const base = wtmtBase_(), ci = {}; WTMT.COLS.N.forEach(function (c, i) { ci[c] = i; });
     base.N.forEach(function (r) { (NB[r[ci.b]] = NB[r[ci.b]] || []).push({ npp: r[ci.npp], lot: r[ci.lot], res: r[ci.res], bid: +r[ci.bid] || 0, winner: r[ci.winner], why: r[ci.why] }); }); } catch (e) {}
-  const out = [], seen = {}, src = wteSrcMap_(H);
+  const out = [], seen = {}, src = wteSrcMap_(H); let IA = {}; try { IA = wtabItems_(); } catch (e) {}
   (data.tbmt || []).forEach(function (r) {
     const cl = wtwDay_(r.open), b = wtBare_(r.no); if (!b || seen[b] || !cl || cl < from || cl > to) return;
     const lines = [];
     (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) { if (lines.length < 8) lines.push({ grp: h.grp, item: wtS_(h.item).slice(0, 90), snip: wtS_(h.snip).slice(0, 200), ev: h.ev || null, iq: h.iq || null, url: dc.url || '' }); }); });
+    if (!lines.length) (IA[b] || []).forEach(function (l) { if (lines.length < 8) lines.push({ grp: l.grp, item: l.item, snip: l.lot, ev: null, iq: l.q ? { q: l.q, u: l.u } : null, url: l.url }); });   // 23/12/2026: gói Uông Bí chỉ có trong danh mục hàng hóa đầy đủ ⇒ email tuần từng bỏ sót
     const npp = NB[b] || [];
     if (!lines.length && !npp.length && !PEND[b]) return;
     seen[b] = 1;
