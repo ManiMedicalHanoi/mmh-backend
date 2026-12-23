@@ -31,7 +31,7 @@ function wtabSpec_(code) { return /^NK-/.test(code) ? 'dent' : 'surg'; }
 
 function wtabAction_(p) {
   const op = wtS_(p.op) || 'list';
-  if (op === 'mails') { const m = nppmMails_([wtS_(p.pic)])[0] || ''; return { ok: true, mail: m ? mmhAddr_(m) : '' }; }
+  if (op === 'mails') { const m = nppmMails_([wtS_(p.pic)])[0] || ''; return { ok: true, mails: m ? nppmBoth_([mmhAddr_(m)]) : [] }; }
   const P = PropertiesService.getScriptProperties();
   if (op === 'on' || op === 'off') { P.setProperty('WTAB_ON', op === 'on' ? '1' : '0'); return { ok: true, on: op === 'on' }; }   // công tắc gửi thật
   const ss = wtBook_(), sh = wtSheet_(ss, WTAB.SH, WTAB.HEAD);

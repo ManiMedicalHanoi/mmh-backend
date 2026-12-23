@@ -150,20 +150,18 @@ def main():
         return 0
     if not notify_mail.ready(): print('::error::Thiếu mật khẩu ứng dụng mmh.notify'); return 1
     bad = 0
+    tests = (NR.post({'action': 'botAbsent', 'op': 'mails', 'pic': TO}).get('mails') or []) if MODE == 'test' else []
     for (pic, spec), L in send.items():
         L.sort(key=lambda z: z[0]['close'], reverse=True)
         for i in range(0, len(L), 12):                      # ≤ 12 gói / thư
             part = L[i:i + 12]; subj, html = build(pic, spec, [z[:3] for z in part], NR)
-            to = d['mails'].get(pic) if MODE == 'live' else os.environ.get('TA_MAIL') or ''
-            if MODE == 'test' and not to:
-                w = NR.post({'action': 'botAbsent', 'op': 'mails', 'pic': TO}); to = w.get('mail') or ''
-            if not to: print('Không tra được email người nhận'); bad += 1; continue
-            try: notify_mail.send([to], [], ('[Thử] ' if MODE == 'test' else '') + subj, html, name='(Mở thầu, NPP không dự) Theo dõi thầu')
+            to = [d['mails'].get(pic)] if MODE == 'live' else tests
+            if not any(to): print('Không tra được email người nhận'); bad += 1; continue
+            try: notify_mail.send(to, [], ('[Thử] ' if MODE == 'test' else '') + subj, html, name='(Mở thầu, NPP không dự) Theo dõi thầu')
             except Exception as e: print('Gửi lỗi:', type(e).__name__); bad += 1; continue
             if MODE == 'live':
                 for z in part: z[3][3] = 'Đã báo Sales · ' + {'vang': 'NPP không dự', 'khongro': 'NPP không dự, chưa ghép được phần', 'phankhac': 'NPP dự phần khác, chưa ghép được phần'}[z[1]]
                 NR.post({'action': 'botAbsent', 'op': 'mark', 'rows': [z[3] for z in part]})
-        if MODE == 'test': break
     if MODE == 'live' and mark: NR.post({'action': 'botAbsent', 'op': 'mark', 'rows': mark})
     print('Xong.', 'Lỗi gửi: %d' % bad if bad else '')
     return 1 if bad else 0
