@@ -197,37 +197,70 @@ MỖI MỤC trong "sections" = {"title", "text", "items", "head", "rows"} (mọi
 
 
 def fallback(pic, f, dlab):
-    """không có nhận định của Claude ⇒ bảng dựng sẵn từ dữ kiện"""
+    """không có nhận định của Claude (chưa có khoá / hết hạn mức API / lỗi) ⇒ bản dựng sẵn đầy đủ từ dữ kiện"""
     secs = []
+    kq = lambda x: x.get('ket_qua') or {}
     if f['da_lam']:
-        rows = [[x['acc'], x['viec'], cut((x['ket_qua'] or {}).get('act') or (x['ket_qua'] or {}).get('free') or x['tt'], 90), cut(x.get('phan_hoi'), 40), cut(x.get('buoc_tiep'), 40)]
-                for x in f['da_lam'][:8]]
+        rows = [[x['acc'] + (' (' + x['tinh'] + ')' if x.get('tinh') else ''), x['viec'] + ('' if x['tt'] == 'Completed' else ' · ' + x['tt']),
+                 cut(kq(x).get('act') or kq(x).get('free') or kq(x).get('sit') or '', 110), cut(kq(x).get('fb') or x.get('phan_hoi'), 70),
+                 cut(kq(x).get('next') or x.get('buoc_tiep'), 60)] for x in f['da_lam'][:10]]
+        if len(f['da_lam']) > 10: rows.append([f"và {len(f['da_lam']) - 10} lượt khác", '', '', '', ''])
         secs.append({'title': 'Đã làm', 'blocks': [{'table': {'head': ['Khách hàng', 'Việc', 'Kết quả chính', 'Phản hồi', 'Bước tiếp theo'], 'rows': rows}}]})
+    more = [f"Công việc khác: {x['viec']} · {x['tt']}" + (f" · {x['ket_qua']}" if x.get('ket_qua') else '') for x in f['cong_viec_khac'][:6]]
+    more += [f"Thuyết trình: {x.get('acc') or ''} · mục tiêu {x.get('target') or '—'} · thực tế {x.get('actual') or '—'}" for x in f['thuyet_trinh'][:3]]
+    if f['don_hang']: more.append(f"{len({x.get('no') for x in f['don_hang']})} đơn hàng hỗ trợ NPP ({len(f['don_hang'])} dòng sản phẩm)")
+    more += [f"Mở mới / SKU mới: {x.get('acc') or ''} · {x.get('st') or ''}" for x in f['mo_moi'][:3]]
+    more += [f"Theo dõi thầu: {x.get('cơ sở') or ''} · {x.get('giai đoạn') or ''}" for x in f['tender_map'][:3]]
+    if f['khach_lan_dau']: more.append('Khách gặp lần đầu: ' + ', '.join(f['khach_lan_dau'][:5]))
+    if more:
+        if secs: secs[-1]['blocks'].append({'ul': more})
+        else: secs.append({'title': 'Đã làm', 'blocks': [{'ul': more}]})
     att = []
     if f['ngay_trong']: att.append('[[bad|Chưa có task ngày ' + ', '.join(dshort(x) for x in f['ngay_trong']) + ']]')
+    neg = [x for x in f['da_lam'] if re.search(r'kh[oô]ng|ch[eê]|đắt|dat|cao|t[ừu] ch[ốo]i|h[ãa]ng kh[áa]c', str(kq(x).get('fb') or x.get('phan_hoi') or ''), re.I)]
+    att += [f"{x['acc']}: {cut(kq(x).get('fb') or x.get('phan_hoi'), 90)}" for x in neg[:3]]
     if f['qua_han']['n']:
         n1 = len(f['chua_cap_nhat_trong_ngay'])
         att.append(f"{f['qua_han']['n']} việc CRM đã quá ngày mà chưa cập nhật" + (f" (trong đó {n1} lượt của ngày báo cáo)" if n1 else ''))
-    if f['gap_cach_ngan']: att.append(f"{len(f['gap_cach_ngan'])} lần 2 lượt gặp liên tiếp cách nhau dưới 20 phút (theo giờ ảnh)")
+    if f['gap_cach_ngan']: att.append(f"{len(f['gap_cach_ngan'])} lần 2 lượt gặp liên tiếp cách nhau dưới 20 phút (theo giờ ảnh, có thể ghi bù)")
+    if f['khong_anh']: att.append(f"{f['khong_anh']} lượt gặp hoàn thành không có ảnh")
     if att: secs.append({'title': 'Cần chú ý', 'blocks': [{'ul': att}]})
-    hn = f['hom_nay']
-    if hn['lich']:
-        secs.append({'title': 'Kế hoạch hôm nay', 'blocks': [{'table': {'head': ['Khách hàng', 'Tỉnh', 'Việc', 'Mục đích'],
-                                                                       'rows': [[x['acc'], x.get('tinh') or '', x['viec'], cut(x.get('muc_dich'), 80)] for x in hn['lich'][:8]]}}]})
-    else:
-        secs.append({'title': 'Kế hoạch hôm nay', 'blocks': [{'p': '[[bad|CRM chưa có task nào cho hôm nay]]' if not (hn['cong_viec_khac'] or hn['cong_tac'] or hn['thuyet_trinh'])
-                                                                    else 'Không có lịch gặp khách; có công việc khác / công tác / thuyết trình trên CRM.'}]})
+    hn = f['hom_nay']; extra = [f"Công tác: {x['viec']}" for x in hn['cong_tac']] + [f"Công việc khác: {x['viec']}" for x in hn['cong_viec_khac'][:5]] + \
+        [f"Thuyết trình: {x.get('acc') or ''}" for x in hn['thuyet_trinh']]
+    bl = []
+    if hn['lich']: bl.append({'table': {'head': ['Khách hàng', 'Tỉnh', 'Việc', 'Mục đích'], 'rows': [[x['acc'], x.get('tinh') or '', x['viec'], cut(x.get('muc_dich'), 90)] for x in hn['lich'][:8]]}})
+    if extra: bl.append({'ul': extra})
+    if not bl: bl.append({'p': '[[bad|CRM chưa có task nào cho hôm nay]]'})
+    secs.append({'title': 'Kế hoạch hôm nay', 'blocks': bl})
     s = f['so_lieu']
     lead = (f"CRM không có task nào của **{pic}** {dlab}." if not s['tat_ca_viec']
             else f"{pic} có **{s['luot_gap_xong']} lượt gặp hoàn thành / {s['khach']} khách** ({s['tat_ca_viec']} việc trên CRM).")
-    return {'headline': '', 'lead': lead, 'sections': secs}
+    head = ('Chưa có task' if not s['tat_ca_viec'] else f"{s['luot_gap_xong']} lượt gặp · {s['khach']} khách") + (' · [[bad|ngày trống]]' if f['ngay_trong'] else '')
+    return {'headline': head, 'lead': lead, 'sections': secs}
+
+
+def team_auto(pics, DF, dlab):
+    """tóm tắt nhóm + việc quản lý nên làm khi không có Claude"""
+    vis = sum(f['so_lieu']['luot_gap_xong'] for f in DF.values()); acc = sum(f['so_lieu']['khach'] for f in DF.values())
+    lead = f"Nhóm có **{vis} lượt gặp hoàn thành / {acc} khách** {dlab}."
+    man = []
+    for p in pics:
+        f = DF[p]
+        if f['ngay_trong']: man.append(f"Nhắc {p} nhập task cho {', '.join(dshort(x) for x in f['ngay_trong'])} (báo cáo tuần sẽ không gửi được nếu còn ngày trống).")
+        elif not (f['hom_nay']['lich'] or f['hom_nay']['cong_viec_khac'] or f['hom_nay']['cong_tac']): man.append(f"Hỏi {p} kế hoạch hôm nay (CRM chưa có task).")
+        if f['qua_han']['n'] >= 5: man.append(f"Nhắc {p} cập nhật {f['qua_han']['n']} việc CRM đã quá ngày.")
+    return lead, man[:5]
+
+
+def today_n(hn):
+    return len(hn['lich']) + len(hn['cong_viec_khac']) + len(hn['cong_tac']) + len(hn['thuyet_trinh'])
 
 
 def stats_of(f):
     s = f['so_lieu']; hn = f['hom_nay']
     return [['Lượt gặp', f"{s['luot_gap_xong']}/{s['luot_gap_lich']}", 'hoàn thành / lên lịch'], ['Khách', str(s['khach']), ''],
             ['Việc khác', str(max(0, s['tat_ca_viec'] - s['luot_gap_lich']) + len(f['cong_viec_khac'])), 'gọi, tin nhắn, công việc khác'],
-            ['Hôm nay', str(len(hn['lich']) + len(hn['cong_viec_khac']) + len(hn['cong_tac'])), 'việc đã lên lịch']]
+            ['Hôm nay', str(today_n(hn)), 'việc đã lên lịch']]
 
 
 def main():
@@ -285,11 +318,12 @@ def main():
             a['stats'] = stats_of(f)
             s = f['so_lieu']; hn = f['hom_nay']
             over.append([f'<b>{K.esc(pic)}</b>', f"{s['luot_gap_xong']}/{s['luot_gap_lich']}", str(s['khach']), str(f['qua_han']['n']),
-                         str(len(hn['lich'])), md(a.get('headline') or ('[[bad|Chưa có task]]' if not s['tat_ca_viec'] else ''))])
+                         str(today_n(hn)), md(a.get('headline') or ('[[bad|Chưa có task]]' if not s['tat_ca_viec'] else ''))])
             blocks += BOT.pic_block(i, pic, a)
             rows.append({'pic': pic, 'a': a})
         man = [m for m in ((ai or {}).get('manager') or []) if m]
         lead = (ai or {}).get('lead') or ''
+        if not ai: lead, man = team_auto(pics, DF, dlab)
         subj = f"[MMH CRM] Hoạt động {('ngày ' + d1.strftime('%d/%m/%Y')) if d0 == d1 else (d0.strftime('%d/%m') + ' – ' + d1.strftime('%d/%m/%Y'))} · {T['name']}"
         to_n, cc_n = T.get('to') or '', T.get('cc') or []
         body = [K.p(md('Dear ' + to_n + ',')),
