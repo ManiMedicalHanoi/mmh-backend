@@ -744,7 +744,8 @@ function wtTickB() {
     };
     let data = null;
     step('đọc dữ liệu', function () { data = wtLoad_(wtBook_()); });
-    step('dọn bản cũ', function () { wtdOldClean_(); });
+    step('khôi phục link hồ sơ', function () { wtlHeal_(); });   // MMH_WatchLinks.gs (23/12/2026)
+    step('dọn bản cũ', function () { wtdOldClean_(); }, 45000);   // lượt vừa khôi phục link ⇒ để lượt sau
     if (data) {
       const prev = wtJson_(P.getProperty('WT_TICKB_LAST') || '', {}) || {}, late = {};
       (prev.st || []).forEach(function (x) { if (/^bỏ/.test(String(x[1]))) late[x[0]] = 1; });

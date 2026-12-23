@@ -67,7 +67,7 @@ function wtdPkgFolder_(sec, no, inv) {
 /* ── LINK FILE KHÔNG CHẾT (22/12/2026, người dùng: "bấm vào link file toàn báo bị xoá… lưu lại 1 tuần rồi hãy xoá") ──
    Nguyên nhân: mỗi lần bot / tiện ích tải lại 1 hồ sơ, bản cũ cùng tên bị bỏ vào Thùng rác và tạo file MỚI ⇒ link đã gửi trong email, app hỏng. Nay:
    · nội dung y hệt (md5) ⇒ giữ nguyên file cũ, không tạo thêm · Google Sheet ⇒ ghi đè nội dung vào CHÍNH file cũ (link giữ nguyên; trả v để wtmMergeAll biết đọc lại)
-   · PDF / Word khác nội dung ⇒ tạo bản mới, bản cũ đổi tên "… (bản cũ yyyy-MM-dd)" giữ WTD_KEEP ngày rồi wtdOldClean_ mới bỏ vào Thùng rác. */
+   · PDF / Word khác nội dung ⇒ (từ 23/12/2026) cũng ghi đè vào chính file cũ; ghi đè lỗi mới tạo bản mới, bản cũ đổi tên "… (bản cũ yyyy-MM-dd)" giữ WTD_KEEP ngày rồi wtdOldClean_ mới bỏ vào Thùng rác. */
 const WTD_KEEP = 7, WTD_OLD_RE = /\(bản cũ (\d{4}-\d\d-\d\d)\)/;
 function wtdMd5_(bytes) { return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, bytes).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join(''); }
 function wtdOldName_(name) { const m = /^(.*?)(\.[a-z0-9]{2,5})?$/i.exec(name), t = ' (bản cũ ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') + ')'; return m[1] + t + (m[2] || ''); }
@@ -94,6 +94,15 @@ function wtdSave_(folder, name, bytes, mime) {
     let m = ''; try { if (olds[i].getSize() === bytes.length) m = wtS_(Drive.Files.get(olds[i].getId(), { supportsAllDrives: true, fields: 'md5Checksum' }).md5Checksum); } catch (e) {}
     if (m === md5) return { id: olds[i].getId(), url: olds[i].getUrl(), name: name, gsheet: false };
   }
+  // 23/12/2026 (người dùng: link vẫn báo "Tệp nằm trong thùng rác"): có bản cũ ⇒ ghi đè nội dung vào CHÍNH file đó, mã file + link không đổi (Drive tự giữ lịch sử phiên bản)
+  if (olds.length) {
+    const o = olds[0], size0 = o.getSize();
+    try {
+      Drive.Files.update({ title: name }, o.getId(), Utilities.newBlob(bytes, mime || o.getMimeType() || 'application/octet-stream', name), { supportsAllDrives: true });
+      if (size0 !== bytes.length) { try { wtlReread_(o.getId()); } catch (e) { Logger.log('wtlReread_: ' + e.message); } }   // PDF trang tự dựng khác vài byte ngày giờ mà cùng cỡ ⇒ khỏi đọc lại
+      return { id: o.getId(), url: o.getUrl(), name: name, gsheet: false };
+    } catch (e) { Logger.log('wtdSave_ ghi đè lỗi, tạo bản mới: ' + e.message); }
+  }
   const f = folder.createFile(Utilities.newBlob(bytes, mime || 'application/octet-stream', name));
   olds.forEach(function (o) { try { o.setName(wtdOldName_(name)); } catch (e) {} });
   return { id: f.getId(), url: f.getUrl(), name: name, gsheet: false };
@@ -102,13 +111,14 @@ function wtdSave_(folder, name, bytes, mime) {
 function wtdOldClean_(force) {
   const P = PropertiesService.getScriptProperties(), today = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   if (!force && P.getProperty('WTD_CLEAN_DAY') === today) return { ok: true, skip: today };
-  const cut = Utilities.formatDate(new Date(Date.now() - WTD_KEEP * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), t0 = Date.now(); let tok = null, n = 0, seen = 0;
+  const cut = Utilities.formatDate(new Date(Date.now() - WTD_KEEP * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), t0 = Date.now(); let tok = null, n = 0, seen = 0, kept = 0;
+  const REF = wtlRefs_();   // 23/12/2026: file còn được dữ liệu trỏ tới ⇒ không bỏ Thùng rác; đọc danh sách lỗi ⇒ ném lỗi, hôm đó không dọn gì
   do {
     const r = Drive.Files.list({ q: "title contains 'bản cũ' and trashed = false and 'me' in owners", maxResults: 200, pageToken: tok, fields: 'nextPageToken,items(id,title)' });
-    (r.items || []).forEach(function (f) { const m = WTD_OLD_RE.exec(f.title); if (!m) return; seen++; if (m[1] < cut && Date.now() - t0 < 60000) { try { Drive.Files.trash(f.id); n++; } catch (e) {} } });
+    (r.items || []).forEach(function (f) { const m = WTD_OLD_RE.exec(f.title); if (!m) return; seen++; if (REF[f.id]) { kept++; return; } if (m[1] < cut && Date.now() - t0 < 120000) { try { Drive.Files.trash(f.id); n++; } catch (e) {} } });
     tok = r.nextPageToken;
-  } while (tok && Date.now() - t0 < 60000);
-  P.setProperty('WTD_CLEAN_DAY', today); return { ok: true, seen: seen, trashed: n };
+  } while (tok && Date.now() - t0 < 120000);
+  P.setProperty('WTD_CLEAN_DAY', today); return { ok: true, seen: seen, kept: kept, trashed: n };
 }
 /** khôi phục hồ sơ thầu bị bỏ Thùng rác trong `days` ngày (tên "<Số TBMT / KHLCNT> - …"); đặt tên "(bản cũ …)" ⇒ link cũ mở lại được, tự dọn sau WTD_KEEP ngày */
 function wtdUntrash_(p) {
