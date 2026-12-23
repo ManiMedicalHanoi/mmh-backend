@@ -168,8 +168,9 @@ function wtmDrop_(B, bare) {
   const last = B.sh.getLastRow(); if (last < 2) return 0;
   const f = B.sh.getRange(2, B.head.length, last - 1, 1).createTextFinder(bare).matchEntireCell(true).matchCase(true).findAll();
   const rows = f.map(function (c) { return c.getRow(); }).sort(function (a, b) { return b - a; });
-  let i = 0, n = 0;
-  while (i < rows.length) { let j = i; while (j + 1 < rows.length && rows[j + 1] === rows[j] - 1) j++; B.sh.deleteRows(rows[j], rows[i] - rows[j] + 1); n += rows[i] - rows[j] + 1; i = j + 1; }
+  if (!rows.length) return 0;
+  let i = 0, n = 0; const back = wtmUnfilter_(B.sh);   // 23/12/2026: dòng bị bộ lọc ẩn thì deleteRows không xoá ⇒ gói gộp lại bị nhân đôi
+  try { while (i < rows.length) { let j = i; while (j + 1 < rows.length && rows[j + 1] === rows[j] - 1) j++; B.sh.deleteRows(rows[j], rows[i] - rows[j] + 1); n += rows[i] - rows[j] + 1; i = j + 1; } } finally { back(); }
   return n;
 }
 
