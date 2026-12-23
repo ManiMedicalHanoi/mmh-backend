@@ -2942,7 +2942,7 @@ function sendWeeklyReport(user, p){
   }
   /* ⭐ 23/12/2026 — MMH_DayGap.gs: báo cáo tuần của Sales cần MỖI NGÀY LÀM VIỆC (lịch MMH) của tuần này + tuần sau có ít nhất 1 task */
   if ((option === 'team' || option === 'pic') && typeof dgCheck_ === 'function' && dgOn_()){
-    var dgPic = option === 'team' ? user.pic : S(p.toPic), dg0 = dgCheck_(dgPic, thisFrom, thisTo, all);
+    var dgPic = option === 'team' ? user.pic : S(p.toPic), dg0 = (typeof dgGate_ === 'function' ? dgGate_ : dgCheck_)(dgPic, thisFrom, thisTo, all);
     if (dg0.n) return { ok:false, code:'DAY_GAPS', pic:dgPic, cur:dg0.cur, next:dg0.next, error:dgMsg_(dg0) };
   }
   var sent = [], pdfErrs = [];
