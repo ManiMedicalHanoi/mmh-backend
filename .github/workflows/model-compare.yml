@@ -1,0 +1,19 @@
+name: So sánh model (thử, chỉ đọc)
+# Chạy khi sửa research/model-compare/ trên nhánh claude/**: in kết quả ra log, không gửi email, không ghi máy chủ.
+on:
+  push:
+    branches: ['claude/so-sanh-model']
+    paths: ['research/model-compare/**']
+permissions: { contents: read }
+concurrency: { group: model-compare, cancel-in-progress: false }
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: So sánh
+        env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: |
+          pip install -q "anthropic==2.15.0"
+          python3 research/model-compare/run.py

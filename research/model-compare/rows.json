@@ -1,0 +1,1690 @@
+[
+{
+"g0": "MK-KEP",
+"line": "Panh bóc màng dùng trong phẫu thuật dịch kính võng mạc (Chất liệu phần hoạt động: thép không gỉ; Chất liệu phầ",
+"hosp": "Bệnh viện Mắt Nghệ An",
+"hint": [
+"MK-KEP"
+],
+"i": 0
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Săng mổ vô trùng có lỗ 7,5x6,5cm kích thước 1,2x1,4m có túi nylon, có băng keo",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [],
+"i": 1
+},
+{
+"g0": "MK-DAO",
+"line": "Dao 2.2mm-3.2mm (dao mổ phaco)",
+"hosp": "BỆNH VIỆN MẮT - TAI MŨI HỌNG - RĂNG HÀM MẶT AN GIANG",
+"hint": [
+"MK-DAO"
+],
+"i": 2
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Kim đưa chất hàn răng vào ống tuỷ (Lentulo nha các cỡ)",
+"hosp": "BỆNH VIỆN ĐA KHOA KHU VỰC HẢI LĂNG",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 3
+},
+{
+"g0": "NKL-TRAM-KHAC",
+"line": "Hàn răng Fuji 9 màu A3 (Hộp lớn)",
+"hosp": "Bệnh viện Quân y 13",
+"hint": [],
+"i": 4
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ không tan tự nhiên Silk số 7/0",
+"hosp": "BỆNH VIỆN MẮT PHÚ YÊN",
+"hint": [
+"MK-CHI"
+],
+"i": 5
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Bình chứa gas SF6",
+"hosp": "Bệnh viện Mắt",
+"hint": [],
+"i": 6
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Nèn ống tủy số 15-25",
+"hosp": "Bệnh viện đa khoa quận Ngô Quyền",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 7
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ phẫu thuật dùng trong, dùng ngoài tự tiêu số 4/0, dài ≥75, kim tròn dài ~20mm",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+"hint": [
+"NK-CHI"
+],
+"i": 8
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ tan tổng hợp polyglactin đa sợi 3/0 dài 75cm không nhuộm, 1 kim tam giác 19 mm, 3/8C hoặc tương đương",
+"hosp": "Bệnh Viện Răng Hàm Mặt Thành Phố Hồ Chí Minh",
+"hint": [
+"NK-CHI"
+],
+"i": 9
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Keo dán 2 bước nha khoa",
+"hosp": "Bệnh viện Đa khoa Tân Bình",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 10
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Composit : màu A1",
+"hosp": "TRUNG TÂM Y TẾ THỊ XÃ VĨNH CHÂU",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 11
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ phaco 3.0 mm",
+"hosp": "Bệnh viện Mắt Tp HCM",
+"hint": [
+"MK-DAO"
+],
+"i": 12
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ không tan Nylon số 10/0",
+"hosp": "Bệnh viện đa khoa Thạch Thất",
+"hint": [
+"MK-CHI"
+],
+"i": 13
+},
+{
+"g0": "MK-DAO",
+"line": "Dao Crescent",
+"hosp": "Bệnh viện đa khoa Vân Đình",
+"hint": [
+"MK-DAO"
+],
+"i": 14
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Panh gắp dụng cụ không mấu",
+"hosp": "Bệnh viện Mắt Hải Phòng",
+"hint": [],
+"i": 15
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Kẹp bầm khâu da skin stapler",
+"hosp": "Bệnh viện Lê Văn Thịnh",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 16
+},
+{
+"g0": "MK-KEP",
+"line": "Đầu kẹp bóc màng ngăn trong 25G đầu hình càng cua (EndGrasping/ end gripping) có cán tháo lắp",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-KEP"
+],
+"i": 17
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm Protaper for Hand Fhu đủ số SX-F3 dài 21,25 hoặc tương đương",
+"hosp": "BỆNH VIỆN ĐA KHOA BƯU ĐIỆN",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 18
+},
+{
+"g0": "MKL-PHACO",
+"line": "Đầu kim Phaco 2.8",
+"hosp": "Bệnh viện đa khoa Bắc Kạn",
+"hint": [],
+"i": 19
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Composite nhộng A3",
+"hosp": "TRUNG TÂM Y TẾ QUẬN CẦU GIẤY",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 20
+},
+{
+"g0": "NKL-CHINH-NHA",
+"line": "Dây cong ngược chỉnh nha các cỡ",
+"hosp": "Bệnh Viện Răng - Hàm - Mặt thành phố Đà Nẵng",
+"hint": [],
+"i": 21
+},
+{
+"g0": "NKL-TRAM-KHAC",
+"line": "Đầu dò siêu âm tim sử dụng cho máy siêu âm ARIETTA Hãng sản xuất Fujifilm Healthacare Corporation",
+"hosp": "Trạm Y tế phường Việt Hưng",
+"hint": [],
+"i": 22
+},
+{
+"g0": "MKL-PHACO",
+"line": "Đầu chụp tip Phaco Silicon 20G",
+"hosp": "Bệnh viện Nguyễn Trãi",
+"hint": [],
+"i": 23
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan xương đường kính các loại",
+"hosp": "Bệnh viện đa khoa Sóc Trăng",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 24
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ Nylon (số: 2/0 có kim)",
+"hosp": "Bệnh Viện Đa khoa Vĩnh Lợi",
+"hint": [
+"NK-CHI"
+],
+"i": 25
+},
+{
+"g0": "NKL-CHINH-NHA",
+"line": "Mắc cài răng 7",
+"hosp": "Bệnh Viện Răng Hàm Mặt Thành Phố Hồ Chí Minh",
+"hint": [],
+"i": 26
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ không tan tự nhiên số 8/0",
+"hosp": "Bệnh viện Mắt - Răng Hàm Mặt thành phố Cần Thơ",
+"hint": [
+"NK-CHI"
+],
+"i": 27
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Panh xé bao Utrata",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [],
+"i": 28
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Đầu phát quang laser nội nhãn cong 23G",
+"hosp": "Bệnh viện Trung ương Quân đội 108",
+"hint": [],
+"i": 29
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Nhộng composit lỏng",
+"hosp": "Bệnh viện Dệt May",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 30
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ Nylon/Polyamide 10/0 dài 30cm, 2 kim hình thang 3/8C - 6mm",
+"hosp": "Bệnh viện Quân y 175",
+"hint": [
+"MK-CHI"
+],
+"i": 31
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan phẫu thuật cắt xương ổ răng (nhổ răng số 8) mũi 702",
+"hosp": "Học viện Quân y",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 32
+},
+{
+"g0": "NKL-NOI-NHA",
+"line": "ENDOSEAL MTA",
+"hosp": "CỤC HẬU CẦN - KỸ THUẬT/BINH CHỦNG CÔNG BINH",
+"hint": [],
+"i": 33
+},
+{
+"g0": "MKL-CTR",
+"line": "Bộ thiết bị kéo mống mắt (Flexible iris retractors)",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [],
+"i": 34
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Keo dán kết dính trong nha khoa",
+"hosp": "BỆNH VIỆN ĐA KHOA BÌNH PHÚ",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 35
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ không tan tự nhiên 6/0, dài 75cm, kim tam giác 1/2c, dài 13mm",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh",
+"hint": [
+"NK-CHI"
+],
+"i": 36
+},
+{
+"g0": "MK-CHI",
+"line": "Kẹp chỉ",
+"hosp": "Bệnh viện đa khoa Xanh Pôn",
+"hint": [
+"MK-CHI"
+],
+"i": 37
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Trâm đưa xi măng vào ống tủy (Lenlulo số 25 dài 21 mm)",
+"hosp": "Bệnh viện đa khoa khu vực Quảng Ninh, tỉnh Quảng Trị",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 38
+},
+{
+"g0": "MKL-CTR",
+"line": "Vòng căng bao thủy tinh thể các loại, các cỡ",
+"hosp": "Bệnh viện Đa khoa Đống Đa",
+"hint": [],
+"i": 39
+},
+{
+"g0": "MK-KEP",
+"line": "Đầu kẹp bóc màng ngăn trong 25G đầu hình càng cua (End-Grasping/end -gripping) có cán tháo lắp",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-KEP"
+],
+"i": 40
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ mắt 2.8mm",
+"hosp": "Bệnh viện đa khoa Bắc Kạn",
+"hint": [
+"MK-DAO"
+],
+"i": 41
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Vật liệu bôi giảm ê buốt và ngăn ngừa sâu răng",
+"hosp": "Bệnh viện Bưu Điện",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 42
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Trâm thăm dò ống tuỷ (D file) các số 10,12,15 chiều dài 25mm",
+"hosp": "Bệnh viện đa khoa Trung ương Huế",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 43
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm máy các loại",
+"hosp": "Bệnh viện Đại học Y Thái Bình",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 44
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Nong ống tủy (dùng cho máy điều trị tủy)",
+"hosp": "Bệnh viện 19-8, Bộ Công an",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 45
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ nylon 2 kim số 10/0",
+"hosp": "Bệnh viện đa khoa Ba Vì",
+"hint": [
+"MK-CHI"
+],
+"i": 46
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan ống mang chốt số 1",
+"hosp": "Trường Đại học Y Dược Cần Thơ",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 47
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ tiêu tổng hợp sợi bện số 1, sợi dài 90cm, kim tròn 30mm, độ cong 1/2",
+"hosp": "Bệnh viện Da liễu Trung ương",
+"hint": [
+"NK-CHI"
+],
+"i": 48
+},
+{
+"g0": "NKL-TRAM-KHAC",
+"line": "Chất hàn tạm Caviton dùng trong nha khoa",
+"hosp": "Bệnh viện Đa khoa Thọ Xuân",
+"hint": [],
+"i": 49
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ phẫu thuật tan tổng hợp đơn sợi Monosyn 4/0 hoặc tương đương",
+"hosp": "BỆNH VIỆN RĂNG HÀM MẶT HUẾ",
+"hint": [
+"NK-CHI"
+],
+"i": 50
+},
+{
+"g0": "MK-KEP",
+"line": "Panh bóc màng",
+"hosp": "Bệnh viện Trung ương Quân đội 108",
+"hint": [
+"MK-KEP"
+],
+"i": 51
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Dụng cụ khâu da",
+"hosp": "Bệnh viện Quân Y 103",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 52
+},
+{
+"g0": "MK-DAO",
+"line": "Dao bẻ góc 15 độ kiều I",
+"hosp": "Bệnh viện Đa khoa Chánh Hưng",
+"hint": [
+"MK-DAO"
+],
+"i": 53
+},
+{
+"g0": "NKL-DUNG-CU",
+"line": "Bàn để dụng cụ nhổ răng",
+"hosp": "Ban Quản lý dự án đầu tư xây dựng khu vực 3",
+"hint": [],
+"i": 54
+},
+{
+"g0": "NKL-TRAM-KHAC",
+"line": "Vật liệu trám răng - Canalpro Irrigation Products (hoặc tương đương)",
+"hosp": "Bệnh viện Quân y 175",
+"hint": [],
+"i": 55
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ Nylon số 10/0, dài 30cm, 2 kim hình thang 3/8c, dài 6mm",
+"hosp": "BỆNH VIỆN ĐA KHOA NGUYỄN THỊ THẬP",
+"hint": [
+"MK-CHI"
+],
+"i": 56
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan tròn trám",
+"hosp": "Bệnh viện Quân Dân y tỉnh Trà Vinh",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 57
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ Polyglactin 910 số 1/0, dài 90 cm, kim tròn 1/2c, dài 40 mm",
+"hosp": "BỆNH VIỆN RĂNG HÀM MẶT HUẾ",
+"hint": [
+"NK-CHI"
+],
+"i": 58
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm dũa nội nha Niti bằng tay mặt cắt tam giác lồi, góc xoắn và bước xoắn thay đổi dọc theo lưỡi cắt, lưỡi kh",
+"hosp": "Bệnh viện Đa khoa Tân Bình",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 59
+},
+{
+"g0": "MK-MOC-BE",
+"line": "Dụng cụ mở bè phải (Harms Trabeculotomy Probe Right)",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-MOC-BE"
+],
+"i": 60
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Composit : màu A4",
+"hosp": "TRUNG TÂM Y TẾ THỊ XÃ VĨNH CHÂU",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 61
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm protaper quay tay",
+"hosp": "Bệnh viện sản nhi Phú Yên",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 62
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Cọ quét keo",
+"hosp": "Bệnh Viện Răng - Hàm - Mặt thành phố Đà Nẵng",
+"hint": [],
+"i": 63
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Kẹp cơ trực",
+"hosp": "Bệnh viện Mắt Ninh Thuận",
+"hint": [],
+"i": 64
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ tiêu sinh học 4/0",
+"hosp": "Bệnh viện Mắt tỉnh Tiền Giang",
+"hint": [
+"MK-CHI"
+],
+"i": 65
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Panh thẳng không mấu",
+"hosp": "Bệnh viện Mắt Hải Phòng",
+"hint": [],
+"i": 66
+},
+{
+"g0": "MK-CHI",
+"line": "Kẹp chỉ thẳng",
+"hosp": "Bệnh Viện Mắt Nam Quảng Trị",
+"hint": [
+"MK-CHI"
+],
+"i": 67
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ tan tổng hợp đa sợi Polyglactin 910 số 6/0 nhãn khoa",
+"hosp": "Bệnh viện Thống Nhất",
+"hint": [
+"MK-CHI"
+],
+"i": 68
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Composite đặc 4g A3",
+"hosp": "BỆNH VIỆN GIAO THÔNG VẬN TẢI HỒ CHÍ MINH",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 69
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ mộng",
+"hosp": "Bệnh viện Bắc Thăng Long",
+"hint": [
+"MK-DAO"
+],
+"i": 70
+},
+{
+"g0": "NKL-NOI-NHA",
+"line": "Vật liệu hàn ống tủy răng sữa",
+"hosp": "Bệnh viện Đại học Y Hà Nội",
+"hint": [],
+"i": 71
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ Phaco 2,2mm; 2,8mm",
+"hosp": "Bệnh viện Mắt Nghệ An",
+"hint": [
+"MK-DAO"
+],
+"i": 72
+},
+{
+"g0": "MK-DAO",
+"line": "Dao lưỡi liềm 15 cm",
+"hosp": "Bệnh viện Bạch Mai",
+"hint": [
+"MK-DAO"
+],
+"i": 73
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ mắt có cán 15 độ",
+"hosp": "Bệnh viện Trung ương Quân đội 108",
+"hint": [
+"MK-DAO"
+],
+"i": 74
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Tẩy trắng răng tại chỗ 40%",
+"hosp": "Bệnh viện Thống Nhất",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 75
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Kim đưa xi măng vào ống tủy",
+"hosp": "Bệnh viện Trường Đại học Trà Vinh",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 76
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Vật liệu quay thuốc vào ống tủy",
+"hosp": "Bệnh viện Thanh Nhàn",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 77
+},
+{
+"g0": "NKL-NOI-NHA",
+"line": "Máy xúc bánh lốp (Model: XNW58W)-Ống tuy ô thủy lực dưới gầm máy 6",
+"hosp": "CỤC HẬU CẦN - KỸ THUẬT/BINH CHỦNG CÔNG BINH",
+"hint": [],
+"i": 78
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Dụng cụ đóng da (Kẹp bấm khâu da)",
+"hosp": "Bệnh viện Đa khoa Bạc Liêu",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 79
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm điều trị tủy răng (Protaper máy F4 )",
+"hosp": "BỆNH VIỆN ĐA KHOA TRẦN LÃM",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 80
+},
+{
+"g0": "NKL-CHINH-NHA",
+"line": "Dây cung cong ngược Niti SE.016x .022 trên, dưới",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh",
+"hint": [],
+"i": 81
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Kem đánh răng ngừa sâu răng, chống ê buốt răng, giảm hình thành mảng bám",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 82
+},
+{
+"g0": "NKL-DUNG-CU",
+"line": "Nậy nhổ răng người lớn",
+"hosp": "Bệnh viện đa khoa huyện Minh Hóa",
+"hint": [],
+"i": 83
+},
+{
+"g0": "NKL-IMPLANT",
+"line": "Bột xương nhân tạo 10cc",
+"hosp": "Bệnh Viện Quân Y 105",
+"hint": [],
+"i": 84
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ tan chậm thiên nhiên tan số 7/0",
+"hosp": "Bệnh viện Mắt - Răng Hàm Mặt thành phố Cần Thơ",
+"hint": [
+"NK-CHI"
+],
+"i": 85
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Cây lèn ngang đủ số",
+"hosp": "Viện Đào tạo Răng Hàm Mặt",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 86
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ không tan tổng hợp Polypropylene số 10/0, kim tròn 3/8c, dài 5 mm",
+"hosp": "Bệnh viện Đa khoa Lãnh Binh Thăng",
+"hint": [
+"MK-CHI"
+],
+"i": 87
+},
+{
+"g0": "MK-DAO",
+"line": "Dao phẫu thuật mắt 2.2mm SK22215/ Dao phẫu thuật mắt 2.8mm SK28215/ Dao phẫu thuật mắt 3.2mm SK32215",
+"hosp": "Bệnh viện Đa khoa Châu Đốc",
+"hint": [
+"MK-DAO"
+],
+"i": 88
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ mộng mắt",
+"hosp": "Bệnh viện đa khoa Ba Vì",
+"hint": [
+"MK-DAO"
+],
+"i": 89
+},
+{
+"g0": "NKL-NOI-NHA",
+"line": "Edta ( bôi trơn ống tủy)",
+"hosp": "Bệnh viện C",
+"hint": [],
+"i": 90
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Chất tẩy trắng nội tủy",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 91
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Đai trám thẩm mỹ",
+"hosp": "BỆNH VIỆN ĐÀ NẴNG",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 92
+},
+{
+"g0": "MKL-PHACO",
+"line": "Kim rửa, hút dành cho máy Phaco",
+"hosp": "Bệnh Viện đa khoa Cà Mau",
+"hint": [],
+"i": 93
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Trâm nội nha số 25",
+"hosp": "Bệnh viện đa khoa huyện Minh Hóa",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 94
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "trâm dũa H file : số 40 # 21mm",
+"hosp": "TRUNG TÂM Y TẾ THỊ XÃ VĨNH CHÂU",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 95
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Vành mi",
+"hosp": "TRUNG TÂM MẮT TỈNH QUẢNG NGÃI",
+"hint": [],
+"i": 96
+},
+{
+"g0": "MK-DAO",
+"line": "Dao Mổ Mắt 15 Độ",
+"hosp": "Trung tâm y tế Cẩm Xuyên",
+"hint": [
+"MK-DAO"
+],
+"i": 97
+},
+{
+"g0": "NKL-DUNG-CU",
+"line": "Bộ dụng cụ khám Răng – Hàm – Mặt",
+"hosp": "Công an tỉnh Lâm Đồng",
+"hint": [],
+"i": 98
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan trụ thuôn đầu bằng",
+"hosp": "Trường Đại học Kỹ thuật Y-Dược Đà Nẵng",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 99
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Dụng cụ điều trị nội nha H- File số 8",
+"hosp": "Bệnh viện Đa khoa Cẩm Phả",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 100
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ phẫu thuật 10/0",
+"hosp": "Bệnh viện Mắt thành phố Đà Nẵng",
+"hint": [
+"MK-CHI"
+],
+"i": 101
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Keo dán nha khoa Mani Bond 5ml",
+"hosp": "Bệnh viện Nhi Thanh Hóa",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 102
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Dụng cụ tháo ghim loại 3",
+"hosp": "Bệnh viện Trung ương Quân đội 108",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 103
+},
+{
+"g0": "NKL-CHINH-NHA",
+"line": "Dao cắt cơ vòng, chiều dài dây cung 25mm",
+"hosp": "BỆNH VIỆN ĐA KHOA TIỀN GIANG",
+"hint": [],
+"i": 104
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Ghim bấm da tiệt trùng",
+"hosp": "Bệnh viện chấn thương - chỉnh hình Nghệ An",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 105
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ tan tổng hợp đa sợi 5/0",
+"hosp": "Bệnh viện Mắt - Răng Hàm Mặt thành phố Cần Thơ",
+"hint": [
+"NK-CHI"
+],
+"i": 106
+},
+{
+"g0": "NKL-IMPLANT",
+"line": "Trụ giả chân răng nhân tạo (Implant analog) các cỡ.",
+"hosp": "Viện Y học Phòng không - Không quân",
+"hint": [],
+"i": 107
+},
+{
+"g0": "MK-DAO",
+"line": "Dao bẻ góc 15 độ (dùng trong PT PHACO) L15022HT",
+"hosp": "Bệnh viện đa khoa khu vực Vân Hồ",
+"hint": [
+"MK-DAO"
+],
+"i": 108
+},
+{
+"g0": "MKL-PHACO",
+"line": "Chopper phaco",
+"hosp": "Bệnh viện đa khoa Nghi Sơn",
+"hint": [],
+"i": 109
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ không tan tổng hợp đơn sợi Polyamid 6/66 số 5/0 kim 3/8c 16mm",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh",
+"hint": [
+"NK-CHI"
+],
+"i": 110
+},
+{
+"g0": "MK-DAO",
+"line": "Dao phẩu thuật tạo vết mổ phụ dùng trong phẩu thuật Phaco",
+"hosp": "Bệnh viện Nguyễn Đình Chiểu",
+"hint": [
+"MK-DAO"
+],
+"i": 111
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan mài nhám",
+"hosp": "Học viện Quân y",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 112
+},
+{
+"g0": "MKL-PHACO",
+"line": "Cassette dùng cho Hệ thống phẫu thuật phaco",
+"hosp": "Bệnh viện Đa khoa Bình Dương",
+"hint": [],
+"i": 113
+},
+{
+"g0": "MK-KEP",
+"line": "Kẹp gắp có đầu nhám 23G dùng trong phẫu thuật dịch kính võng mạc",
+"hosp": "Bệnh viện Mắt Tp HCM",
+"hint": [
+"MK-KEP"
+],
+"i": 114
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan Kim cương số 31",
+"hosp": "Bệnh viện Đa khoa Khu vực Yên Hoa, tỉnh Tuyên Quang",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 115
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Bond 3M",
+"hosp": "Bệnh viện 331",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 116
+},
+{
+"g0": "NKL-TRAM-KHAC",
+"line": "Eugenol - Chất khử trùng tại chỗ",
+"hosp": "Trung tâm Y tế khu vực Cẩm Lệ",
+"hint": [],
+"i": 117
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ mắt - Mẫu 1",
+"hosp": "Bệnh viện đa khoa khu vực Tiên Yên",
+"hint": [
+"MK-DAO"
+],
+"i": 118
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ phẫu thuật không tiêu liền kim(hộp 12c) sz 5/0",
+"hosp": "Trạm Y tế xã Hoà Xá",
+"hint": [
+"NK-CHI"
+],
+"i": 119
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi mài nhựa",
+"hosp": "Bệnh Viện Răng - Hàm - Mặt thành phố Đà Nẵng",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 120
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Composite đặc Z250 A2",
+"hosp": "Học viện Quân y",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 121
+},
+{
+"g0": "NKL-NOI-NHA",
+"line": "Dụng cụ điều trị tủy lại D1, D2, D3",
+"hosp": "Bệnh viện Đại học Y Dược Thành phố Hồ Chí Minh",
+"hint": [],
+"i": 122
+},
+{
+"g0": "MKL-PHACO",
+"line": "Bộ mổ Phaco",
+"hosp": "BỆNH VIỆN MẮT TỈNH PHÚ THỌ",
+"hint": [],
+"i": 123
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Vật liệu tẩy trắng răng tại chỗ",
+"hosp": "Bệnh viện Đa khoa Phú Nhuận",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 124
+},
+{
+"g0": "MK-KEP",
+"line": "Kẹp bóc màng ngăn trong 23G, đầu hình càng cua (End-Grasping/end - gripping) cán liền",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-KEP"
+],
+"i": 125
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ khâu không tiêu Nylon liền kim nhãn khoa số 10/0",
+"hosp": "Bệnh viện đa khoa Nghi Lộc",
+"hint": [
+"MK-CHI"
+],
+"i": 126
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Đầu laser nội nhãn",
+"hosp": "Bệnh viện Mắt Hà Đông",
+"hint": [],
+"i": 127
+},
+{
+"g0": "MKL-PHACO",
+"line": "Chop phaco Nagahara",
+"hosp": "Bệnh viện Đa khoa Kiên Giang",
+"hint": [],
+"i": 128
+},
+{
+"g0": "NKL-NOI-NHA",
+"line": "Dụng cụ lèn nhiệt ống tủy",
+"hosp": "BỆNH VIỆN ĐA KHOA HÀ GIANG TỈNH TUYÊN QUANG",
+"hint": [],
+"i": 129
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "trâm dũa H file : số 08 # 21mm",
+"hosp": "TRUNG TÂM Y TẾ THỊ XÃ VĨNH CHÂU",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 130
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ Prolen 5.0",
+"hosp": "Bệnh viện Mắt Thái Nguyên",
+"hint": [
+"MK-CHI"
+],
+"i": 131
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Bo mạch điều khiển chức năng cắt dịch kính",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [],
+"i": 132
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan kim cương (Búp lửa viền vàng)",
+"hosp": "Bệnh viện Đa khoa Củ Chi",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 133
+},
+{
+"g0": "NK-COMPOSITE",
+"line": "Composite đặc màu A3 (dentin)",
+"hosp": "Bệnh viện Nội tiết Trung ương",
+"hint": [
+"NK-COMPOSITE"
+],
+"i": 134
+},
+{
+"g0": "NKL-IMPLANT",
+"line": "Dụng cụ nâng màng xương Cottle 19cm 46.0540.19",
+"hosp": "Trung tâm y tế Krông Pắc",
+"hint": [],
+"i": 135
+},
+{
+"g0": "MKL-PHACO",
+"line": "Cassette dùng nhiều lần cho máy phaco",
+"hosp": "Bệnh viện Đại học Y Hà Nội",
+"hint": [],
+"i": 136
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Đầu cắt dịch kính 23G kèm phụ kiện",
+"hosp": "Bệnh viện Quân Y 103",
+"hint": [],
+"i": 137
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Keo trám bonding",
+"hosp": "Bệnh viện đa khoa khu vực Thạch Hãn",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 138
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Dụng cụ đưa chất trám bít vào ống tủy",
+"hosp": "Bệnh viện Đa khoa Thủ Đức",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 139
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Kẹp bấm da các cỡ",
+"hosp": "BỆNH VIỆN ĐA KHOA KHU VỰC HÓC MÔN",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 140
+},
+{
+"g0": "MK-DAO",
+"line": "Dao mổ phaco ≥ 2,8-3,2mm liền cán",
+"hosp": "Trung tâm kiểm soát bệnh tật tỉnh Điện Biên",
+"hint": [
+"MK-DAO"
+],
+"i": 141
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Gas C3F8, mã tự động",
+"hosp": "Bệnh viện Mắt",
+"hint": [],
+"i": 142
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Chống ê buốt nha khoa",
+"hosp": "TRUNG TÂM Y TẾ KHU VỰC DĨ AN",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 143
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Catset dùng cho máy cắt dịch kính Megatron S4",
+"hosp": "Bệnh Viện Mắt Huế",
+"hint": [],
+"i": 144
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Kim Khoan Răng H-Files 21Mm Size 08 (6 Cái/Hộp)",
+"hosp": "Trường Đại học Y - Dược thuộc Đại học Thái Nguyên",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 145
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Kim khoan răng (Reamers) các cỡ",
+"hosp": "Bệnh viện đa khoa khu vực Đồng Hới",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 146
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ tan tổng hợp polyglactin đa sợi 5/0 dài 45 cm không nhuộm, 1 kim tam giác ngược 16mm, 3/8C hoặc tương đươn",
+"hosp": "Bệnh Viện Răng Hàm Mặt Thành Phố Hồ Chí Minh",
+"hint": [
+"NK-CHI"
+],
+"i": 147
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm máy điều trị nội nha Protaper 21mm",
+"hosp": "Bệnh viện đa khoa Xanh Pôn",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 148
+},
+{
+"g0": "MK-MOC-BE",
+"line": "Dụng cụ mở bè trái (Harms Trabeculotomy Probe Left)",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-MOC-BE"
+],
+"i": 149
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Dây dẫn sáng chandelier 25G phù hợp với máy cắt dịch kính Constellation.",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [],
+"i": 150
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan cắt răng 8 dài 28mm",
+"hosp": "BỆNH VIỆN ĐA KHOA TRẦN LÃM",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 151
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Tẩy trắng Opa 20%",
+"hosp": "Bệnh viện Hữu Nghị Việt Nam Cu Ba Hà Nội",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 152
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Ghim da",
+"hosp": "Bệnh viện Đại học Y Hà Nội",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 153
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Dụng cụ tháo ghim khâu da (Tay cầm bằng thép không gỉ)",
+"hosp": "Bệnh viện Đa khoa Lãnh Binh Thăng",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 154
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Dụng cụ nong ống tủy",
+"hosp": "Trường Đại học Y Hà Nội",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 155
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan tròn xanh lá BR-46C",
+"hosp": "Trung tâm Y tế Bình Giang",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 156
+},
+{
+"g0": "MK-KEP",
+"line": "Kẹp bóc màng trước võng mạc 25G đầu vát cán liền",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-KEP"
+],
+"i": 157
+},
+{
+"g0": "NKL-IMPLANT",
+"line": "Lóc màng xương",
+"hosp": "Bệnh viện đa khoa Khánh Hòa",
+"hint": [],
+"i": 158
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Thủy tinh thể nhân tạo mềm kéo dài tiêu điểm, chất liệu kỵ nước hoàn toàn, hai càng, vùng quang học màu vàng, ",
+"hosp": "Bệnh viện Quân Y 103",
+"hint": [],
+"i": 159
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm máy dẻo Neolix C1",
+"hosp": "Trung tâm Y tế Phú Vang",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 160
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ Nylon đơn sợi số 10-0",
+"hosp": "Bệnh viện đa khoa khu vực Sông Mã",
+"hint": [
+"MK-CHI"
+],
+"i": 161
+},
+{
+"g0": "NK-TRAM-BIT",
+"line": "Lentulo đỏ chiều dài 21mm",
+"hosp": "BỆNH VIỆN ĐA KHOA BÌNH PHÚ",
+"hint": [
+"NK-TRAM-BIT"
+],
+"i": 162
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Panh giác mạc Colibri",
+"hosp": "Bệnh viện Bạch Mai",
+"hint": [],
+"i": 163
+},
+{
+"g0": "NKL-TB",
+"line": "Ghế nha khoa (Máy ghế răng)",
+"hosp": "Bệnh viện Đa khoa khu vực Lệ Thủy",
+"hint": [],
+"i": 164
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Kẹp kim bấm da",
+"hosp": "Bệnh viện Đa khoa Thủ Đức",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 165
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ tan dùng cho phẫu thuật mắt 6/0",
+"hosp": "Bệnh viện Quân Y 103",
+"hint": [
+"MK-CHI"
+],
+"i": 166
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi cắt cầu",
+"hosp": "Bệnh viện Nội tiết tỉnh Lào Cai",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 167
+},
+{
+"g0": "NG-MANIPLER",
+"line": "Ghim khâu da cỡ vừa số lượng 35 ghim kích thước khi chưa đóng là 11.6mm, khi đóng là 5.88 mm dễ dàng thao ghim",
+"hosp": "Bệnh viện 19-8, Bộ Công an",
+"hint": [
+"NG-MANIPLER"
+],
+"i": 168
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "Trâm dũa H-File số 25",
+"hosp": "Trung tâm Y tế Khu vực Cư Jút",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 169
+},
+{
+"g0": "MK-DAO",
+"line": "Dao Phẫu Thuật Nhãn Khoa 60 độ, vát lên, chiều rộng lưỡi cắt 2.3mm",
+"hosp": "Bệnh Viện Mắt Hà Nội",
+"hint": [
+"MK-DAO"
+],
+"i": 170
+},
+{
+"g0": "NK-TAY-TRANG",
+"line": "Gel chống ê buốt răng: GC TOOTH MOUSSE PLUS (10 tubeX40g/box)",
+"hosp": "TRUNG TÂM HỢP TÁC VÀ PHÁT TRIỂN ĐÀO TẠO",
+"hint": [
+"NK-TAY-TRANG"
+],
+"i": 171
+},
+{
+"g0": "MK-KEP",
+"line": "Kẹp bóc màng trước võng mạc 23G đầu thẳng có khía",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [
+"MK-KEP"
+],
+"i": 172
+},
+{
+"g0": "NKL-TRAM-KHAC",
+"line": "Vật liệu trám răng màu A3.5",
+"hosp": "TRUNG TÂM Y TẾ HUYỆN EA KAR",
+"hint": [],
+"i": 173
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm máy 15.04; L=25mm",
+"hosp": "TRUNG TÂM Y TẾ KHU VỰC THUẬN AN",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 174
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan kim cương 1.0mm (dùng cho máy XPS Microdebrider) hoặc tương đương",
+"hosp": "BỆNH VIỆN TAI MŨI HỌNG",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 175
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ không tan tổng hợp (Nylon) số 10/0, dài 30 cm, 2 kim hình thang 3/8c, dài 6 mm",
+"hosp": "Bệnh viện đa khoa Tân Phú",
+"hint": [
+"MK-CHI"
+],
+"i": 176
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ Nylon số 10/0, dài 30 cm, 2 kim hình thang 3/8c, dài 6 mm",
+"hosp": "Trung Tâm Y Tế Ayun Pa",
+"hint": [
+"MK-CHI"
+],
+"i": 177
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ tan 5-0",
+"hosp": "Bệnh viện Mắt Tp HCM",
+"hint": [
+"MK-CHI"
+],
+"i": 178
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan đánh bóng CE-16EF",
+"hosp": "Bệnh viện Đa khoa tỉnh Lạng Sơn",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 179
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Bonding (keo trám)",
+"hosp": "BỆNH VIỆN ĐA KHOA NGUYỄN THỊ THẬP",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 180
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Keo dán nha khoa, dùng trong phục hình các miếng trám nứt vỡ trong nha khoa",
+"hosp": "Bệnh viện Đa khoa Quỳnh Lưu",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 181
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Cọ bonding Hủ /100",
+"hosp": "BỆNH VIỆN NHI ĐỒNG THÀNH PHỐ",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 182
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "HF Bond Elut 1cc LRC-C18, 100mg, 50/PK",
+"hosp": "Công an tp Đà Nẵng",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 183
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ tiêu PGA 8-0",
+"hosp": "Bệnh viện Đa khoa Chánh Hưng",
+"hint": [
+"MK-CHI"
+],
+"i": 184
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ tan tổng hợp đa sợi số 8/0, 45cm, 2 kim hình thang, dài 6.5mm, cong 3/8C",
+"hosp": "Bệnh viện Đa khoa Bình Chánh",
+"hint": [
+"MK-CHI"
+],
+"i": 185
+},
+{
+"g0": "NK-KEO-DAN",
+"line": "Chất xử lý bề mặt và tạo liên kết phục hình",
+"hosp": "Bệnh viện Đại học Y Dược - Cơ sở Linh Đàm",
+"hint": [
+"NK-KEO-DAN"
+],
+"i": 186
+},
+{
+"g0": "NKL-TB",
+"line": "Dầu tra tay khoan (chai 550ml) (dạng xịt)",
+"hosp": "TRẠM Y TẾ PHƯỜNG BÀ RỊA",
+"hint": [],
+"i": 187
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Đầu phát quang laser nội nhãn thẳng 25G phù hợp với máy cắt dịch kính Eva - D.O.R.C",
+"hosp": "Bệnh viện Mắt Trung ương",
+"hint": [],
+"i": 188
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan phẫu thuật SURGICAL BURS hoặc tương đương chiều dài 25mm",
+"hosp": "Bệnh Viện An Bình",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 189
+},
+{
+"g0": "NK-TRAM-MAY",
+"line": "Trâm máy dẻo dùng trong nội nha",
+"hosp": "Bệnh viện đa khoa Phú Xuyên",
+"hint": [
+"NK-TRAM-MAY"
+],
+"i": 190
+},
+{
+"g0": "MKL-DUNG-CU",
+"line": "Kẹp kết mạc Bonaccolto",
+"hosp": "Bệnh viện Sản Nhi tỉnh Phú Thọ",
+"hint": [],
+"i": 191
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ khâu không tiêu số 9",
+"hosp": "Bệnh viện Đa khoa Hòa Bình",
+"hint": [
+"MK-CHI"
+],
+"i": 192
+},
+{
+"g0": "NK-CHI",
+"line": "Chỉ không tan tự nhiên 3-0 Không kim, 150 cm, không kim, dài 150cm",
+"hosp": "Bệnh viện Răng Hàm Mặt Trung ương Thành phố Hồ Chí Minh",
+"hint": [
+"NK-CHI"
+],
+"i": 193
+},
+{
+"g0": "NKL-TB",
+"line": "Óc tay khoan nhanh ( Bạc đạn tay khoan)",
+"hosp": "Bệnh viện Đa khoa khu vực Đông Triều",
+"hint": [],
+"i": 194
+},
+{
+"g0": "NK-TRAM-TAY",
+"line": "File tay H 8,10,15,20,25,30",
+"hosp": "Trung tâm y tế huyện Yên Sơn",
+"hint": [
+"NK-TRAM-TAY"
+],
+"i": 195
+},
+{
+"g0": "MK-CHI",
+"line": "Chỉ Polyester 5-0",
+"hosp": "Bệnh Viện Mắt Hà Nội",
+"hint": [
+"MK-CHI"
+],
+"i": 196
+},
+{
+"g0": "MK-DAO",
+"line": "MSL28/MSL30/MSL32",
+"hosp": "Bệnh Viện Mắt Hà Nội",
+"hint": [
+"MK-DAO"
+],
+"i": 197
+},
+{
+"g0": "MKL-DICH-KINH",
+"line": "Khí gas SF6 bơm nội nhãn",
+"hosp": "Bệnh viện Mắt Nghệ An",
+"hint": [],
+"i": 198
+},
+{
+"g0": "NK-MUI-KHOAN",
+"line": "Mũi khoan Mini dài cho vít 2.0",
+"hosp": "Bệnh Viện đa khoa Cà Mau",
+"hint": [
+"NK-MUI-KHOAN"
+],
+"i": 199
+}
+]
