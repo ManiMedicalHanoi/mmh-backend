@@ -5,12 +5,12 @@
    · bảng nhà thầu của biên bản mở thầu (wtmtBidders_) · Thông tin thầu MANI ② · file thầu NPP (GitHub gửi `pend`).
    botAbsent {key, op}:
      op=list {days = 10, pend: [số TBMT NPP đang dự]} ⇒ {pkgs: [{no, b, name, inv, prov, price, close, lines: [{grp, code, spec, item, lot, q, u}], lots: {mã phần: {nm, n, all: [[tên, giá, trúng]]}},
-        npp: [NPP ở Thông tin thầu ②], pics: {surg: [PIC], dent: [PIC]}, mails: {PIC: email}, src: {page, hsmt, mo}}], wait: gói chưa có biên bản}   — bỏ gói đã xét
+        npp: [NPP ở Thông tin thầu ②], pics: {surg: [PIC], dent: [PIC]}, mails: {PIC: email}, cc: [email CC], src: {page, hsmt, mo}}], wait: gói chưa có biên bản}   — bỏ gói đã xét
      op=mark {rows: [[số TBMT, chuyên khoa, PIC, kết quả xét, chủ đầu tư, tỉnh, đóng thầu]]} ⇒ ghi sheet ẩn THEO DÕI · GÓI NPP KHÔNG DỰ (mỗi gói × chuyên khoa 1 lần)
      op=on | off = bật / tắt gửi thật (Script Property WTAB_ON) · op=reset {no} ⇒ xoá dấu đã xét của 1 gói (gửi lại) · op=stat ⇒ số đếm
    Phần nào có hàng MMH, NPP có dự phần đó không: máy GitHub xét (tools/notify/tender_absent.py) rồi gửi từ mmh.notify. Máy chủ KHÔNG gửi email.
    ════════════════════════════════════════════════════════════════════ */
-const WTAB = { VER: '1.0', SH: 'THEO DÕI · GÓI NPP KHÔNG DỰ', HEAD: ['Khoá', 'Số TBMT', 'Chuyên khoa', 'PIC', 'Kết quả xét', 'Lúc', 'Chủ đầu tư', 'Tỉnh', 'Đóng thầu'], MAX: 120 };
+const WTAB = { VER: '1.1', CC: ['Tuyen'], SH: 'THEO DÕI · GÓI NPP KHÔNG DỰ', HEAD: ['Khoá', 'Số TBMT', 'Chuyên khoa', 'PIC', 'Kết quả xét', 'Lúc', 'Chủ đầu tư', 'Tỉnh', 'Đóng thầu'], MAX: 120 };
 
 /** mặt hàng nhóm SP MMH trong danh mục hàng hóa đầy đủ: {số gói: [{grp, code, item, lot, q, u, url}]} */
 function wtabItems_() {
@@ -86,5 +86,6 @@ function wtabAction_(p) {
     const s = src[b] || {}, mo = (s.files || []).filter(function (f) { return /tham dự|mở thầu/i.test(JSON.stringify(f)); })[0];
     x.src = { page: s.page || '', hsmt: s.hsmt || '', mo: mo ? wtS_(mo.u) : '' }; delete x.t; out.push(x);
   });
-  return { ok: true, v: WTAB.VER, on: P.getProperty('WTAB_ON') === '1', days: days, pkgs: out, wait: wait, noProv: noProv, mails: mails, ms: Date.now() - T0 };
+  let cc = []; try { cc = nppmMails_(WTAB.CC).map(function (m) { return mmhAddr_(m); }); } catch (e) { Logger.log('cc: ' + e.message); }   // 23/12/2026 (người dùng): CC chị Tuyên
+  return { ok: true, v: WTAB.VER, cc: cc, on: P.getProperty('WTAB_ON') === '1', days: days, pkgs: out, wait: wait, noProv: noProv, mails: mails, ms: Date.now() - T0 };
 }
