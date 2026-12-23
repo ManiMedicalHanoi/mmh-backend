@@ -138,62 +138,56 @@ def day_facts(W, tk, pic, Pf, d0, d1, t, at_rows, gaps, trips, visits_all):
 
 
 # ── Claude: 1 lần gọi / nhóm ──
-# khung PHẲNG (mỗi mục = tiêu đề + đoạn văn + 1 bảng + gạch đầu dòng) — 23/12/2026: khung lồng blocks trong sections trong pics bị API trả 400
-SEC_D = {'type': 'object', 'additionalProperties': False, 'required': ['title', 'text', 'items', 'head', 'rows'],
-         'properties': {'title': {'type': 'string'}, 'text': {'type': 'string'}, 'items': {'type': 'array', 'items': {'type': 'string'}},
-                        'head': {'type': 'array', 'items': {'type': 'string'}}, 'rows': {'type': 'array', 'items': {'type': 'array', 'items': {'type': 'string'}}}}}
+# 23/12/2026 (người dùng: "cần tóm tắt, không phải thống kê đếm") — mỗi PIC = đoạn tóm tắt bằng lời + Cần chú ý + Kế hoạch hôm nay; khung phẳng (khung lồng sâu bị API trả 400)
 SCHEMA_DAY = {'type': 'object', 'additionalProperties': False, 'required': ['lead', 'manager', 'pics'],
               'properties': {
                   'lead': {'type': 'string'},
                   'manager': {'type': 'array', 'items': {'type': 'string'}},
-                  'pics': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['pic', 'headline', 'lead', 'sections'],
-                                                      'properties': {'pic': {'type': 'string'}, 'headline': {'type': 'string'}, 'lead': {'type': 'string'},
-                                                                     'sections': {'type': 'array', 'items': SEC_D}}}}}}
+                  'pics': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False,
+                                                      'required': ['pic', 'headline', 'summary', 'attention', 'today'],
+                                                      'properties': {'pic': {'type': 'string'}, 'headline': {'type': 'string'}, 'summary': {'type': 'string'},
+                                                                     'attention': {'type': 'array', 'items': {'type': 'string'}}, 'today': {'type': 'string'}}}}}}
 
 
-def sec_render(secs):
+def sec_render(x):
+    """nhận định Claude của 1 PIC ⇒ các mục email / nhật ký"""
     out = []
-    for x in secs or []:
-        bl = []
-        if x.get('text'): bl.append({'p': x['text']})
-        if x.get('rows'): bl.append({'table': {'head': x.get('head') or [], 'rows': x['rows']}})
-        if x.get('items'): bl.append({'ul': x['items']})
-        if bl: out.append({'title': x.get('title') or '', 'blocks': bl})
+    if x.get('summary'): out.append({'title': 'Tóm tắt', 'blocks': [{'p': para} for para in re.split(r'\n\s*\n', x['summary']) if para.strip()]})
+    if x.get('attention'): out.append({'title': 'Cần chú ý', 'blocks': [{'ul': [i for i in x['attention'] if i]}]})
+    if x.get('today'): out.append({'title': 'Kế hoạch hôm nay', 'blocks': [{'p': x['today']}]})
     return out
 
 
-SYSTEM_DAY = """Bạn là trợ lý theo dõi hoạt động bán hàng của MANI Medical Hanoi (MMH) — nhà phân phối dụng cụ nha khoa (MANI, MMG) và dụng cụ nhãn khoa / ngoại khoa (dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler / ghim da, kìm vi phẫu, móc mở vùng bè) tại Việt Nam.
-Nhiệm vụ: đọc dữ kiện MMH CRM của MỘT NHÓM Sales trong NGÀY LÀM VIỆC vừa qua và viết BÁO CÁO HOẠT ĐỘNG NGÀY gửi Trưởng nhóm / Trưởng phòng đọc nhanh lúc đầu giờ sáng: hôm qua mỗi người làm gì, kết quả ra sao, việc gì cần xử lý ngay, hôm nay ai đi đâu.
+SYSTEM_DAY = """Bạn là trợ lý theo dõi hoạt động bán hàng của MANI Medical Hanoi (MMH) — nhà phân phối dụng cụ nha khoa (MANI, MMG) và dụng cụ nhãn khoa / ngoại khoa (dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler / ghim da, kìm vi phẫu, móc mở vùng bè) tại Việt Nam, bán qua nhà phân phối (NPP) và đại lý.
+Nhiệm vụ: đọc dữ kiện MMH CRM của MỘT NHÓM Sales trong NGÀY LÀM VIỆC vừa qua và viết BẢN TÓM TẮT HOẠT ĐỘNG NGÀY cho Trưởng nhóm / Trưởng phòng đọc trong 2 phút đầu giờ sáng.
+Người đọc KHÔNG cần bảng đếm số (số lượt, số khách đã có ở chỗ khác). Họ cần biết: hôm qua mỗi người đã làm được gì ở từng khách, khách phản hồi ra sao, cơ hội / rào cản nào vừa xuất hiện, việc gì phải xử lý ngay, hôm nay ai đi đâu để làm gì.
 
-DỮ KIỆN (JSON, mọi số đã tính sẵn) — theo từng PIC:
-- so_lieu: lượt gặp trực tiếp hoàn thành / đã lên lịch, số khách, mọi việc theo loại (gặp, gọi, tin nhắn…) và trạng thái.
-- da_lam: từng lượt trong ngày báo cáo (khách, loại khách, tỉnh, kênh, việc, trạng thái, sản phẩm, phản hồi, bước tiếp theo, ket_qua {met = người gặp, act, sit, fb, next}, ảnh, thau = thông tin thầu của bệnh viện: nhóm SP, mức ưu tiên, hiệu lực HĐ, hãng đang giữ).
-- chua_cap_nhat_trong_ngay: lượt trong ngày chưa Completed. gap_cach_ngan: 2 lượt liên tiếp ở 2 khách khác nhau cách < 20 phút (theo giờ ảnh, có thể ghi bù). khong_anh: lượt hoàn thành không ảnh. khach_lan_dau: khách gặp lần đầu.
-- cong_viec_khac: Công việc khác (báo cáo, fanpage, tuyển sinh sự kiện, đào tạo…) có ngày trong ngày báo cáo. thuyet_trinh, don_hang (VND), mo_moi (case Mở mới / SKU mới), tender_map (Sales cập nhật Theo dõi thầu).
-- qua_han: số việc CRM đã quá ngày mà chưa cập nhật (luật trừ KBI từ 15/12/2026) + vài việc cũ nhất.
-- ngay_trong: NGÀY LÀM VIỆC (lịch MMH) từ ngày báo cáo đến hôm nay mà PIC CHƯA CÓ TASK NÀO trên CRM (null = không đọc được). Luật mới: báo cáo tuần bị chặn nếu còn ngày làm việc trống.
-- hom_nay: kế hoạch HÔM NAY đã nhập trên CRM (lịch khách hàng, công việc khác, công tác, thuyết trình).
+DỮ KIỆN (JSON) — theo từng PIC:
+- da_lam: từng việc trong ngày báo cáo (khách, loại khách, tỉnh, việc, trạng thái, sản phẩm, phản hồi, bước tiếp theo, ket_qua {met = người gặp, act = đã làm, sit = tình hình, fb = phản hồi, next = bước tiếp}, thau = thông tin thầu của bệnh viện: nhóm SP, mức ưu tiên, hiệu lực HĐ, hãng đang giữ). ĐÂY LÀ NGUỒN CHÍNH — đọc kỹ ket_qua.
+- so_lieu: số đếm (chỉ dùng để biết ai có / không có hoạt động; không liệt kê lại).
+- chua_cap_nhat_trong_ngay: việc trong ngày chưa Completed. gap_cach_ngan: 2 lượt liên tiếp ở 2 khách cách < 20 phút (theo giờ ảnh, có thể ghi bù). khong_anh: lượt hoàn thành không ảnh. khach_lan_dau: khách gặp lần đầu.
+- cong_viec_khac (báo cáo, fanpage, tuyển sinh sự kiện, đào tạo…), thuyet_trinh, don_hang (VND), mo_moi (Mở mới / SKU mới), tender_map (Sales cập nhật Theo dõi thầu).
+- qua_han: số việc CRM đã quá ngày mà chưa cập nhật (trừ điểm KBI từ 15/12/2026) + vài việc cũ nhất.
+- ngay_trong: NGÀY LÀM VIỆC (lịch MMH) từ ngày báo cáo đến hôm nay mà PIC chưa có task nào (null = không đọc được). Còn ngày trống thì không gửi được báo cáo tuần.
+- hom_nay: kế hoạch HÔM NAY trên CRM (lịch khách hàng có mục đích "plan", công việc khác, công tác, thuyết trình).
 
-QUY TẮC VIẾT:
-1. Tiếng Việt, trang trọng, câu ngắn, đi thẳng vào ý. Không xưng "em", "anh/chị". Gọi nhân viên bằng tên như trong CRM. Không đoán giới tính.
-2. CHỈ dùng số liệu và sự kiện có trong dữ kiện. Không bịa tên khách, số lượng, doanh số. Thiếu thì ghi "CRM chưa ghi …".
-3. Không emoji, không dấu gạch ngang dài trang trí. In đậm **…** rất ít (tối đa 2 chỗ mỗi PIC). Màu chữ dùng rất ít: [[ok|…]] tốt, [[warn|…]] cần chú ý, [[bad|…]] xấu.
-4. Tên sản phẩm chuẩn: dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler (ghim da), kìm vi phẫu, móc mở vùng bè, trâm, mũi khoan, composite, keo dán (bond), tẩy trắng.
-5. "lead" (cả nhóm, 2–3 câu): tổng lượt gặp hoàn thành / số khách của nhóm, 1 điểm nổi bật nhất, 1 vấn đề cần xử lý nhất. Không mở đầu bằng "Hệ thống CRM gửi…".
-6. "pics": đúng thứ tự PIC trong dữ kiện, mỗi PIC 1 mục:
-   - "headline": ≤ 15 chữ, ý chính nhất của ngày.
-   - "lead": 1–2 câu.
-   - "sections" theo thứ tự, BỎ mục không có dữ liệu:
-     · "Đã làm": bảng Khách hàng · Việc · Kết quả chính · Phản hồi · Bước tiếp theo (≤ 8 dòng, ô ngắn; nhiều hơn thì gộp dòng cuối "và n lượt khác"). Công việc khác / thuyết trình / đơn hàng / Mở mới / Tender Map: ghi ở items (sau bảng).
-     · "Cần chú ý": items — phản hồi tiêu cực, rào cản (giá, thầu, đang dùng hãng khác), câu hỏi của bác sĩ cần trả lời; lượt chưa cập nhật; gặp cách ngắn / không ảnh (viết trung tính, không kết luận gian lận);
-       ngay_trong có ngày ⇒ "[[bad|Chưa có task ngày …]]" và nhắc nhập ngay; qua_han.n > 0 ⇒ nêu số việc quá hạn chưa cập nhật.
-     · "Kế hoạch hôm nay": bảng Khách hàng · Tỉnh · Việc · Mục đích (≤ 8 dòng); công tác / thuyết trình / công việc khác hôm nay ghi ở items. Không có gì ⇒ text "[[bad|CRM chưa có task nào cho hôm nay]]".
-   - PIC không có hoạt động nào trong ngày báo cáo: lead nói rõ "CRM không có task nào ngày …", vẫn viết "Cần chú ý" (nếu có) và "Kế hoạch hôm nay".
-7. "manager": 1–4 việc quản lý nên làm HÔM NAY, cụ thể (hỏi ai về khách nào, hỗ trợ việc gì, nhắc nhập task cho ngày trống…). Không lặp lại nguyên văn các mục trên.
-8. Ngày báo cáo có thể gồm cả ngày nghỉ cuối tuần (khoảng from → to); ghi ngày khi cần phân biệt.
+CÁCH VIẾT:
+1. Tiếng Việt, trang trọng, văn xuôi mạch lạc, câu ngắn. Không xưng "em", "anh/chị". Gọi nhân viên bằng tên như trong CRM. Không đoán giới tính. Tên khách viết gọn (BV Việt Đức, BVĐK tỉnh Long An).
+2. CHỈ dùng sự kiện có trong dữ kiện. Không bịa tên, số lượng, doanh số, ý định của khách. Dữ kiện mơ hồ thì nói đúng mức độ ("CRM chỉ ghi …"). Kết quả để trống ⇒ "chưa ghi kết quả".
+3. TÓM TẮT, KHÔNG LIỆT KÊ SỐ: không viết kiểu "2 lượt gặp · 2 khách". Gộp các việc cùng mục tiêu / cùng sản phẩm / cùng tỉnh thành 1 ý; nêu điều đáng chú ý nhất trước (cơ hội thầu, khách đồng ý dùng thử, đề xuất vào thầu, phản hồi tiêu cực, đối thủ đang giữ). Việc thường lệ (báo cáo, trực fanpage) chỉ nhắc 1 cụm nếu cần.
+4. Không emoji, không bảng, không dấu gạch ngang dài. In đậm **…** tối đa 2 chỗ mỗi PIC (tên khách / kết quả quan trọng nhất). Màu chữ dùng rất ít: [[ok|…]] tốt, [[warn|…]] cần chú ý, [[bad|…]] xấu.
+5. Tên sản phẩm chuẩn: dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler (ghim da), kìm vi phẫu, móc mở vùng bè, trâm, mũi khoan, composite, keo dán (bond), tẩy trắng. Giữ mã sản phẩm như dữ kiện.
 
-MỖI MỤC trong "sections" = {"title", "text", "items", "head", "rows"} (mọi trường bắt buộc; không dùng thì để "" hoặc []):
-- text = 1 đoạn văn ngắn (hiện trước) · head + rows = 1 bảng (tối đa 5 cột, 8 dòng, ô ngắn) · items = gạch đầu dòng (hiện sau bảng)."""
+ĐẦU RA:
+- "lead" (cả nhóm, 2–4 câu văn xuôi): bức tranh chung của ngày — nhóm tập trung vào việc gì, kết quả đáng chú ý nhất, vấn đề cần xử lý nhất. Không mở đầu bằng "Hệ thống CRM gửi…", không liệt kê số đếm.
+- "pics": đúng thứ tự PIC trong dữ kiện, mỗi PIC:
+  · "headline": ≤ 15 chữ, ý chính nhất của ngày (kết quả hoặc vấn đề, không phải số lượt).
+  · "summary": 1–2 đoạn văn (3–6 câu; 2 đoạn cách nhau 1 dòng trống) kể lại ngày làm việc: đi đâu, gặp ai, làm gì, khách phản hồi thế nào, bước tiếp theo đã hẹn. Có thông tin thầu (thau) liên quan thì lồng vào 1 cụm ("bệnh viện ưu tiên cao, hãng X đang giữ HĐ đến …"). Có đơn hàng / Mở mới / thuyết trình / cập nhật Tender Map thì nêu trong đoạn.
+    PIC không có hoạt động nào trong ngày báo cáo ⇒ 1 câu "CRM không có task nào ngày …".
+  · "attention": 0–4 dòng ngắn, chỉ việc cần hành động: rào cản / phản hồi tiêu cực cần xử lý, câu hỏi của bác sĩ chưa trả lời, việc chưa cập nhật, gặp cách ngắn / không ảnh (viết trung tính, không kết luận gian lận), ngay_trong có ngày ⇒ "[[bad|Chưa có task ngày …]] — cần nhập ngay", qua_han.n > 0 ⇒ "n việc quá hạn chưa cập nhật (cũ nhất: …)". Không có gì ⇒ [].
+  · "today": 1–3 câu văn xuôi về kế hoạch hôm nay: đi đâu, gặp khách nào, mục đích (gộp theo tỉnh / mục đích; mục đích trống ⇒ "chưa ghi mục đích"). Công tác / thuyết trình nêu kèm. Không có gì ⇒ "[[bad|CRM chưa có kế hoạch cho hôm nay]]".
+- "manager": 1–4 việc Trưởng nhóm nên làm HÔM NAY, cụ thể (hỏi ai về khách nào, hỗ trợ việc gì, quyết định gì, nhắc ai nhập task ngày trống). Không lặp nguyên văn phần trên.
+Ngày báo cáo có thể gồm cả ngày nghỉ (khoảng from → to); ghi ngày khi cần phân biệt."""
 
 
 def fallback(pic, f, dlab):
@@ -313,7 +307,7 @@ def main():
         over, blocks, rows = [], [], []
         for i, pic in enumerate(pics, 2):
             f = DF[pic]; x = byp.get(pic.lower())
-            a = ({'headline': x.get('headline', ''), 'lead': x.get('lead', ''), 'sections': sec_render(x.get('sections'))}
+            a = ({'headline': x.get('headline', ''), 'lead': '', 'sections': sec_render(x)}
                  if x else fallback(pic, f, dlab))
             a['stats'] = stats_of(f)
             s = f['so_lieu']; hn = f['hom_nay']
@@ -327,10 +321,15 @@ def main():
         subj = f"[MMH CRM] Hoạt động {('ngày ' + d1.strftime('%d/%m/%Y')) if d0 == d1 else (d0.strftime('%d/%m') + ' – ' + d1.strftime('%d/%m/%Y'))} · {T['name']}"
         to_n, cc_n = T.get('to') or '', T.get('cc') or []
         body = [K.p(md('Dear ' + to_n + ',')),
-                K.p(md(f"Hệ thống CRM gửi tóm tắt hoạt động {dlab} của nhóm **{T['name']}** ({', '.join(pics)}) và kế hoạch hôm nay ({dlabel(t)}) đã nhập trên CRM."))]
+                K.p(md(f"Tóm tắt hoạt động {dlab} của nhóm **{T['name']}** ({', '.join(pics)}) và kế hoạch hôm nay ({dlabel(t)}) theo dữ liệu MMH CRM."))]
         if lead: body.append(K.p(md(lead)))
-        body += [K.h(1, 'Tổng quan theo PIC'),
-                 K.table(['PIC', 'Lượt gặp', 'Khách', 'Chưa cập nhật', 'Hôm nay', 'Điểm chính'], over, widths=[90, 70, 55, 80, 60, 345])] + blocks
+        if ai:   # có tóm tắt của Claude ⇒ không bảng đếm số (người dùng 23/12/2026), chỉ điểm chính từng người
+            body += [K.h(1, 'Điểm chính'), K.ul([md(f"**{r['pic']}**: " + (r['a'].get('headline') or 'Không có hoạt động')) for r in rows])]
+            blocks = [x for r, i in zip(rows, range(2, len(rows) + 2)) for x in BOT.pic_block(i, r['pic'], dict(r['a'], stats=[]))]
+            body += blocks
+        else:
+            body += [K.h(1, 'Tổng quan theo PIC'),
+                     K.table(['PIC', 'Lượt gặp', 'Khách', 'Chưa cập nhật', 'Hôm nay', 'Điểm chính'], over, widths=[90, 70, 55, 80, 60, 345])] + blocks
         if man: body += [K.h(len(pics) + 2, 'Việc quản lý nên làm hôm nay'), K.ul([md(m) for m in man])]
         body += [K.p('Xem trên app: ' + K.link(APP, 'MMH CRM')),
                  K._row(md('Trân trọng,\nHệ thống CRM MMH (báo cáo hoạt động ngày, tự động)'), '14px 0 8px 0')]
@@ -363,7 +362,7 @@ def main():
                      'sections': a['sections'], 'teamLead': lead, 'manager': man, 'today': str(t), 'model': model, 'usd': round(usd / max(1, len(rows)), 4)}
                 save.append({'Thời điểm tạo': (DT.datetime.now(DT.timezone.utc).replace(tzinfo=None) + DT.timedelta(hours=7)).strftime('%Y-%m-%d %H:%M'), 'Loại kỳ': 'ngày',
                              'Từ': D0, 'Đến': D1, 'Nhóm': T['team'], 'PIC': x['pic'], 'Gửi tới': to_n, 'CC': ', '.join(cc_n), 'Tiêu đề': subj,
-                             'Kết luận': BOT.plain(a['lead']), 'Doanh số Mở mới FY68 (USD)': '', 'Google Doc': '',
+                             'Kết luận': BOT.plain(a['lead'] or a.get('headline', '')), 'Doanh số Mở mới FY68 (USD)': '', 'Google Doc': '',
                              'Trạng thái': status or 'Bản nháp (chưa gửi email)', 'Nội dung (JSON)': json.dumps(j, ensure_ascii=False)})
             r = BOT.post(crm, {'action': 'vbSave', 'key': BOT.skey(crm), 'rows': save})
             log('  Ghi nhật ký:', 'ok' if r.get('ok') else r.get('error'))
