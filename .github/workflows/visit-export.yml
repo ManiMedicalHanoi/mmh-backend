@@ -1,35 +1,42 @@
 name: Đi địa bàn — xuất dữ liệu tổng hợp (chỉ đọc)
-# 11/12/2026: dữ liệu đi địa bàn CRM Dental / Surgical + Tender Map + kho thị trường thầu cho bản tổng hợp AI tuần / tháng
-# (tools/visit/export.mjs, CHỈ ĐỌC) ⇒ mã hoá bằng research/visit/pub.pem ⇒ commit lên nhánh phiên Claude (không chạy trên main).
+# Nhánh xem thử: chạy bot tuần + ngày ở chế độ dry (không gửi, không ghi), kết quả MÃ HOÁ bằng research/visit/pub-xem-thu.pem ⇒ artifact 1 ngày.
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/**']
-    paths: ['research/visit/run.txt']
-concurrency: { group: visit-export, cancel-in-progress: false }
-permissions: { contents: write }
+concurrency: { group: visit-xem-thu, cancel-in-progress: false }
+permissions: { contents: read }
 jobs:
-  export:
+  thu:
     if: ${{ github.ref_name != 'main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ky: tuan, lenh: 'python3 tools/visit/bot.py' }
+          - { ky: ngay, lenh: 'python3 tools/visit/daily.py' }
     env:
       WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      VB_MODE: dry
+      VB_KINDS: ${{ matrix.ky == 'tuan' && 'week' || '' }}
+      VB_FROM: ''
+      VB_TO: ''
+      VB_DAY: ${{ matrix.ky == 'ngay' && '2026-12-24' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node tools/visit/export.mjs
-      - name: Ghi kết quả (mã hoá) lên nhánh
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q anthropic
+      - run: ${{ matrix.lenh }}
+      - name: Mã hoá kết quả
         if: ${{ !cancelled() }}
         run: |
-          git config user.name "mmh-bot"; git config user.email "mmh-bot@users.noreply.github.com"
-          if [ -d work ] && [ -n "$(ls -A work)" ]; then
-            mkdir -p research/visit/enc; TS=$(date -u +%Y%m%d-%H%M%S)
-            tar -czf /tmp/w.tgz work; openssl rand -out /tmp/k.bin 32
-            openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/w.tgz -out research/visit/enc/$TS.tgz.enc -pass file:/tmp/k.bin
-            openssl pkeyutl -encrypt -pubin -inkey research/visit/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out research/visit/enc/$TS.key.enc
-          fi
-          git add -A research/visit
-          git commit -m "Đi địa bàn: dữ liệu tổng hợp $(date -u +%F' '%H:%M)" || exit 0
-          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((i*5)); done
+          mkdir -p enc; tar -czf /tmp/w.tgz out work; openssl rand -out /tmp/k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/w.tgz -out enc/w.tgz.enc -pass file:/tmp/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey research/visit/pub-xem-thu.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out enc/k.enc
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'xem-thu-${{ matrix.ky }}', path: enc/*, retention-days: 1 }
