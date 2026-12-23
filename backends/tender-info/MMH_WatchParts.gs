@@ -57,22 +57,37 @@ function wtmCells_(book) { return book.getSheets().reduce(function (t, s) { retu
 function wtmKeyCol_(sh, head, r, n) { return n > 0 ? sh.getRange(r, head.length, n, 1).getValues().map(function (x) { return wtS_(x[0]); }) : []; }
 function wtmHash_(a) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, a.join('\n'), Utilities.Charset.UTF_8)); }
 
-/** 1 bước tách; trả trạng thái. st = {k, step: copy | trim | cut, m: số dòng chuyển, n0: số dòng lúc đầu, id, hash} */
+/** 1 bước tách; trả trạng thái. st = {k, step: wait | copy | trim | cut, m: số dòng chuyển, n0: số dòng lúc đầu, id}
+ *  23/12/2026 (lần tách thật đầu tiên bị huỷ vì 1 lượt gộp ghi thêm dòng giữa chừng): đặt WT_MG_SPLIT TRƯỚC (chặn lượt gộp mới) ⇒ chờ lượt gộp đang chạy xong (bước wait)
+ *  ⇒ mới đếm dòng, nhân bản. Mỗi lúc chỉ 1 lượt tách (khoá wtm:split) — lịch 15 phút và lệnh chạy tay không chồng nhau. */
 function wtmSplitStep_(k, opt) {
   opt = opt || {};
+  if (!opt.run) return wtmSplitDo_(k, opt);
+  const sc = CacheService.getScriptCache(), lk = LockService.getScriptLock();
+  if (!lk.tryLock(20000)) return { ok: true, skip: 'máy chủ bận' };
+  let own = false; try { own = !sc.get('wtm:split'); if (own) sc.put('wtm:split', '1', 400); } finally { lk.releaseLock(); }
+  if (!own) return { ok: true, skip: 'đang có lượt tách khác' };
+  try { return wtmSplitDo_(k, opt); } finally { sc.remove('wtm:split'); }
+}
+function wtmSplitDo_(k, opt) {
   const P = PropertiesService.getScriptProperties(), sc = CacheService.getScriptCache(), t0 = Date.now();
   let st = wtJson_(P.getProperty('WT_MG_SPLIT'), null);
   if (st) k = st.k;
+  if (opt.run && opt.force && !st) { st = { k: k, step: 'wait', at: wtNow_(), ts: Date.now() }; P.setProperty('WT_MG_SPLIT', JSON.stringify(st)); }
   const B = wtmBook_(k), n = B.sh.getLastRow() - 1, cells = wtmCells_(B.book);
   const info = { ok: true, k: k, cells: cells, rows: n, parts: wtmPartList_(k).length, at: WTPT.AT, step: st ? st.step : '' };
   if (!opt.run) return info;
   if (!st) {
-    if (cells < WTPT.AT && !opt.force) return Object.assign(info, { skip: 'chưa tới ngưỡng' });
-    if (sc.get('wtm:run')) return Object.assign(info, { skip: 'đang gộp' });
+    if (cells < WTPT.AT) return Object.assign(info, { skip: 'chưa tới ngưỡng' });
+    st = { k: k, step: 'wait', at: wtNow_(), ts: Date.now() }; P.setProperty('WT_MG_SPLIT', JSON.stringify(st)); info.step = 'wait';
+  }
+  if (st.step === 'wait') {
+    // lượt gộp bắt đầu trước khi đặt cờ dừng ở ≤ 6 phút (giới hạn Google) ⇒ chờ cờ wtm:run hết VÀ đủ 6,5 phút
+    if (sc.get('wtm:run') || Date.now() - st.ts < 390000) return Object.assign(info, { wait: Math.max(0, Math.round((390000 - (Date.now() - st.ts)) / 1000)) });
     let m = Math.floor(n * WTPT.FRAC); const K = wtmKeyCol_(B.sh, B.head, m + 1, 3000);   // khoá các dòng m+1… (dòng dữ liệu thứ m nằm ở hàng m+1)
     let j = 1; while (j < K.length && K[j] === K[0]) j++;                                      // cắt ở ranh giới gói
     m = m + j - 1;
-    if (m < 1000 || m >= n) return Object.assign(info, { skip: 'quá ít dòng' });
+    if (m < 1000 || m >= n) { P.deleteProperty('WT_MG_SPLIT'); return Object.assign(info, { skip: 'quá ít dòng' }); }
     st = { k: k, step: 'copy', m: m, n0: n, at: wtNow_() }; P.setProperty('WT_MG_SPLIT', JSON.stringify(st));
   }
   const save = function () { P.setProperty('WT_MG_SPLIT', JSON.stringify(st)); info.step = st.step; };
@@ -89,7 +104,7 @@ function wtmSplitStep_(k, opt) {
     if (cs.getMaxRows() > st.m + 1) return Object.assign(info, { ms: Date.now() - t0 });
     // đối chiếu Khoá từng dòng: bản lưu = đúng m dòng đầu của file chính
     const a = wtmHash_(wtmKeyCol_(cs, B.head, 2, st.m)), b = wtmHash_(wtmKeyCol_(B.sh, B.head, 2, st.m));
-    if (a !== b || B.sh.getLastRow() - 1 !== st.n0) { try { DriveApp.getFileById(st.id).setTrashed(true); } catch (e) {} P.deleteProperty('WT_MG_SPLIT'); return Object.assign(info, { ok: false, error: 'Bản lưu không khớp file chính ⇒ huỷ lần tách, dữ liệu giữ nguyên.' }); }
+    if (a !== b || B.sh.getLastRow() - 1 !== st.n0) { try { DriveApp.getFileById(st.id).setTrashed(true); } catch (e) {} P.deleteProperty('WT_MG_SPLIT'); return Object.assign(info, { ok: false, rowsNow: B.sh.getLastRow() - 1, n0: st.n0, sameKeys: a === b, error: 'Bản lưu không khớp file chính ⇒ huỷ lần tách, dữ liệu giữ nguyên.' }); }
     st.step = 'cut'; save(); if (Date.now() - t0 > 150000) return Object.assign(info, { ms: Date.now() - t0 });
   }
   if (st.step === 'cut') {
