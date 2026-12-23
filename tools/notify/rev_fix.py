@@ -11,17 +11,18 @@ sys.path[:0] = [H0, os.path.join(H0, '..', 'npp')]
 import mailkit as K, revsum as RS, notify_mail as NM
 
 TOT = 'Tổng đã ra và chưa ra hồ sơ'
-ITEMS = [('ex', 'Existing Tender'), ('pend', 'Đã ra hồ sơ (Pending Tender)'), ('exp', 'Chưa ra hồ sơ: Expected'), ('no', 'Chưa ra hồ sơ: Not Yet Updated'), ('pot', TOT)]
+ITEMS = [('ex', 'MANI đang cung cấp'), ('pend', 'Đã ra hồ sơ'), ('exp', 'Chưa ra hồ sơ: Sales đã cập nhật'), ('no', 'Chưa ra hồ sơ: Sales chưa cập nhật'), ('pot', TOT)]
 N = r'\$([\d.]+)'
 PAT = re.compile(r'Existing Tender ' + N + r'.*?Potential ' + N + r' \(Pending Tender ' + N + r', Expected ' + N + r', Not Yet Updated ' + N + r'\)')
 
-PAT3 = re.compile(r'Existing Tender ' + N + r'.*?đã ra hồ sơ ' + N + r' \(Pending Tender\), chưa ra hồ sơ ' + N + r' \(Expected ' + N + r', Not Yet Updated ' + N + r'\)')   # mẫu thư từ 22/12/2026 (3 nhóm)
+PAT3 = re.compile(r'Existing Tender ' + N + r'.*?đã ra hồ sơ ' + N + r' \(Pending Tender\), chưa ra hồ sơ ' + N + r' \(Expected ' + N + r', Not Yet Updated ' + N + r'\)')   # mẫu thư 22/12/2026 (3 nhóm)
+PAT4 = re.compile(r'MANI đang cung cấp ' + N + r'.*?đã ra hồ sơ ' + N + r', chưa ra hồ sơ ' + N + r' \(Sales đã cập nhật ' + N + r', Sales chưa cập nhật ' + N + r'\)')   # mẫu thư từ 23/12/2026 (tên nhóm theo app)
 
 
 def parse(html):
     """bảng doanh số của thư ⇒ {ex, pot, pend, exp, no} (USD) hoặc None"""
     t = re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', '', html)))
-    m = PAT3.search(t)
+    m = PAT4.search(t) or PAT3.search(t)
     if m:
         ex, pe, un, ep, no = (int(x.replace('.', '')) for x in m.groups())
         return dict(ex=ex, pot=pe + un, pend=pe, exp=ep, no=no)
@@ -91,7 +92,7 @@ def main():
     if len(kinds) != 1 or len(addr) != 1: sys.exit('Các thư không cùng số / người nhận ⇒ dừng, không gửi')
     old = dict(next(iter(kinds))); to, cc = (list(x) for x in next(iter(addr)))
     ok = all(abs(v['pend'] + v['exp'] + v['no'] - v['pot']) <= 3 for v in (old, new))
-    print('Số khớp tổng:', ok, '· Existing giữ nguyên:', abs(old['ex'] - new['ex']) <= 1, '· mục thay đổi:', ', '.join(n for k, n in ITEMS if abs(old[k] - new[k]) > 1), '· To', len(to), '· CC', len(cc))
+    print('Số khớp tổng:', ok, '· Đang cung cấp giữ nguyên:', abs(old['ex'] - new['ex']) <= 1, '· mục thay đổi:', ', '.join(n for k, n in ITEMS if abs(old[k] - new[k]) > 1), '· To', len(to), '· CC', len(cc))
     if not ok or not to: sys.exit('Số liệu không khớp ⇒ không gửi')
     html = build(S, pic, day, old, new, [v[1] for _, v in sorted(bad.items())], E('RF_WHY') or '')
     if mode != 'live': print('dry: không gửi'); return
