@@ -7,7 +7,7 @@ import { STREAMS, PROC, MMH } from './taxonomy.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..'), DB = path.join(ROOT, 'research/hosp/db');
 const MAX = +(process.env.HOSP_AI_MAX || 260), BATCH = 10;
 if (!process.env.ANTHROPIC_API_KEY) { console.log('Không có ANTHROPIC_API_KEY — bỏ qua bước Claude.'); process.exit(0); }
-const client = new Anthropic();
+const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY.trim() });
 const since = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
 
 const SYS = `Bạn là chuyên viên phân tích thị trường của MANI Medical Hanoi (MMH) — nhà phân phối dụng cụ, vật tư nha khoa và nhãn khoa / ngoại khoa của MANI (Nhật) và MMG (Đức) tại Việt Nam.

@@ -74,6 +74,16 @@ def periods(t, kinds=None, d0=None, d1=None):
     return out
 
 
+def prev_range(kind, a, b):
+    """kỳ liền trước để so sánh: tháng ⇒ tháng trước · quý ⇒ 3 tháng trước · tuần / họp / khác ⇒ lùi 7 ngày (khoảng dài hơn 7 ngày ⇒ lùi đúng độ dài)"""
+    n = {'tháng': 1, 'quý': 3}.get(kind)
+    if n:
+        e = a - DT.timedelta(days=1); s = e.replace(day=1)
+        for _ in range(n - 1): s = (s - DT.timedelta(days=1)).replace(day=1)
+        return s, e
+    d = DT.timedelta(days=max(7, (b - a).days + 1)); return a - d, b - d
+
+
 def meet_period(a, b):
     """18/12/2026 (người dùng): bản tổng hợp cho HỌP NHÓM sáng thứ Sáu — kết quả thứ Bảy tuần trước → hôm nay + kế hoạch 8 ngày tới (thứ Bảy → thứ Bảy).
     Lưu nhật ký Loại kỳ "họp" ⇒ app CRM ▸ Họp nhóm ▸ Tình hình & kế hoạch đi địa bàn hiện bản này."""
@@ -166,13 +176,18 @@ def main():
             fx = F.build(W, tk, T['pics'], d0, d1, str(p['p0']) if mt else None, str(p['p1']) if mt else None)
             txt = json.dumps(fx, ensure_ascii=False, default=F.json_default)
             fx = json.loads(txt)
+            q0, q1 = prev_range(p['kind'], p['from'], p['to']); before = {}
+            if q0 >= fy0:   # dữ liệu xuất từ đầu FY ⇒ kỳ trước nằm ngoài thì không so sánh (tránh báo 0 lượt sai)
+                try: before = json.loads(json.dumps(F.before(F.build(W, tk, T['pics'], str(q0), str(q1)), str(q0), str(q1)), ensure_ascii=False, default=F.json_default))
+                except Exception as e: log('  không so được kỳ trước:', type(e).__name__)
             blocks, rows, over = [], [], []
             for i, pic in enumerate(T['pics'], 2):
                 Pf = fx['people'].get(pic) or {}
+                facts = dict(Pf, ky_truoc=before[pic]) if before.get(pic) else Pf
                 meta = {'kind': p['kind'], 'label': p['label'] + (f" · kế hoạch tuần tới {p['plabel']}" if mt else ''), 'teamName': T['name'], 'pic': pic, 'from': d0, 'to': d1}
                 a, usd, err = None, 0, ''
                 if (Pf.get('tasks', 0) or (Pf.get('plan') or {}).get('n')) and client:
-                    raw, usd, err = A.write(meta, Pf, client)
+                    raw, usd, err = A.write(meta, facts, client)
                     if raw: a = A.to_render(raw)
                 usd_all += usd
                 if not a:

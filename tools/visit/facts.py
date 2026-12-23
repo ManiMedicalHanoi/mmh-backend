@@ -212,6 +212,17 @@ def build(w, team, pics, d0, d1, p0=None, p1=None):
     return out
 
 
+def before(fx, frm, to):
+    """23/12/2026: tóm tắt KỲ LIỀN TRƯỚC (fx = build() của kỳ đó) cho từng PIC ⇒ Claude so sánh hai kỳ. con_mo = việc kỳ trước tới nay vẫn chưa xong / chưa huỷ."""
+    out = {}
+    for pic, P in (fx.get('people') or {}).items():
+        mo = [x for x in P.get('notDone') or [] if not str(x.get('st') or '').lower().startswith(('cancel', 'stop'))]
+        out[pic] = {'from': frm, 'to': to, **{k: P.get(k, 0) for k in ('visitsDone', 'visits', 'accounts', 'visitDays', 'tasks', 'noPhoto')},
+                    'byProduct': (P.get('byProduct') or [])[:6], 'byProv': (P.get('byProv') or [])[:6], 'newAccounts': len(P.get('newAccounts') or []),
+                    'newAccount': len(P.get('newAccount') or []), 'con_mo': {'n': len(mo), 'list': mo[:10]}}
+    return out
+
+
 def json_default(o):
     if isinstance(o, set): return sorted(o)
     if isinstance(o, C.Counter): return dict(o)
