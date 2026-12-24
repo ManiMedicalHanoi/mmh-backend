@@ -20,8 +20,10 @@ function ehFormOff_(s){
   var m = /^D([+-]\d+)?$/.exec(t); if (!m) return null;
   return m[1] ? +m[1] : 0;
 }
+/* v2.5: đã đặt nguồn "Master v…" (MKT_EventHubFormV3.gs) ⇒ đọc nguồn đó, chưa đặt ⇒ sheet Event form_Task như cũ */
+function ehFormTpl_(force){ var src = ehV3Src_(); return src ? ehV3Tpl_(src, force) : ehFormTplOld_(force); }
 /* đọc sheet Event form_Task ⇒ { forms: { EXHIBITION: { label, phases:[{ no, name, tasks:[{ no, title, pic, s, e, sText, eText, key }] }] } } } */
-function ehFormTpl_(force){
+function ehFormTplOld_(force){
   var c = CacheService.getScriptCache(), hit = !force && c.get('eh_form');
   if (hit){ try { return JSON.parse(hit); } catch(e){} }
   var book = ss(), sh = null;
@@ -77,22 +79,28 @@ function ehFormTasks_(e, picks, me, existing){
   var F = ehFormTpl_(); if (!F.ok) throw new Error(F.error);
   var fk = ehFormKeyOf_(e.type), form = F.forms[fk] || F.forms.SEMINAR; if (!form) throw new Error('Không có mẫu cho loại sự kiện này.');
   var want = {}; (picks || []).forEach(function(p){ if (p && p.key) want[String(p.key)] = p; });
-  var out = [], order = 0, have = {}, parents = {};
+  var out = [], order = 0, have = {}, haveT = {}, parents = {}, smp = ehS_(e.sample) ? 'x' : '';
   (existing || []).forEach(function(t){ if (ehS_(t.eventId) !== e.id) return; order = Math.max(order, +t.order || 0);
     if (!ehS_(t.parentId) && ehS_(t.phase)) parents[ehS_(t.phase)] = ehS_(t.id);
-    have[ehS_(t.phase) + '|' + ehNorm_(t.title)] = 1; });
+    have[ehS_(t.phase) + '|' + ehNorm_(t.title)] = 1; haveT[ehNorm_(t.title)] = 1; });
   form.phases.forEach(function(ph){
-    var chosen = ph.tasks.filter(function(t){ return want[t.key]; });
-    if (!chosen.length) return;
     var pname = ph.no + ' · ' + ph.name;
+    var chosen = ph.tasks.filter(function(t){ return want[t.key] && !have[pname + '|' + ehNorm_(t.title)] && !(F.v3 && haveT[ehNorm_(t.title)]); });   /* việc đã có ⇒ bỏ */
+    if (!chosen.length) return;
     if (!parents[pname]){
       var pid = ehId_('T'); parents[pname] = pid;
-      out.push({ id: pid, eventId: e.id, parentId: '', group: pname, title: ph.name, role: '', pic: '', due: '', offset: '', unit: '', dueManual: '', status: 'Chưa làm',
-                 proof: '', hint: '', note: '', order: ++order, doneAt: '', updatedAt: ehNow_(), updatedBy: me.pic, createdBy: me.pic, phase: pname, formKey: fk });
+      out.push({ id: pid, eventId: e.id, parentId: '', group: pname, title: ph.name, role: F.v3 ? 'Owner' : '', pic: F.v3 ? ehS_(e.Owner) : '', due: '', offset: '', unit: '', dueManual: '', status: 'Chưa làm',
+                 proof: '', hint: '', note: '', order: ++order, doneAt: '', updatedAt: ehNow_(), updatedBy: me.pic, createdBy: me.pic, phase: pname, formKey: fk, sample: smp });
     }
     chosen.forEach(function(t){
-      if (have[pname + '|' + ehNorm_(t.title)]) return;
-      var p = want[t.key], s = p.s != null && p.s !== '' ? +p.s : t.s, en = p.e != null && p.e !== '' ? +p.e : t.e;
+      var p = want[t.key];
+      if (F.v3){   /* v2.5: việc theo Master v… — thêm loại việc, tần suất, đầu mục cần nộp, form, ghi chú, người cùng làm */
+        var o = { id: ehId_('T'), eventId: e.id, parentId: parents[pname], group: pname, title: t.title, status: 'Chưa làm', note: '', order: ++order, doneAt: '', updatedAt: ehNow_(),
+                  updatedBy: me.pic, createdBy: me.pic, phase: pname, formKey: fk + ' v' + F.v3, milestone: '-', sample: smp }, x = ehV3Fields_(e, t, p);
+        for (var k in x) o[k] = x[k];
+        out.push(o); return;
+      }
+      var s = p.s != null && p.s !== '' ? +p.s : t.s, en = p.e != null && p.e !== '' ? +p.e : t.e;
       /* hạn ghi chữ ("Theo hạn BTC") ⇒ để trống hạn, Owner tự đặt; ghi chữ vào gợi ý */
       var dueOff = en != null ? en : (t.eText ? null : s);
       out.push({ id: ehId_('T'), eventId: e.id, parentId: parents[pname], group: pname, title: ehS_(p.title) || t.title, role: '', pic: ehS_(p.pic) || ehFormPic_(t.pic),
@@ -108,11 +116,16 @@ function ehFormPickOp_(ss, me, d, evBy){
   var e = evBy[ehS_(d.eventId)]; if (!e) return { ok:false, error:'Không thấy sự kiện.' };
   if (!ehCanEv_(me, e)) return { ok:false, code:'PERM', error:'Chỉ Owner sự kiện hoặc quản lý được thêm việc theo mẫu.' };
   var tasks = ehFormTasks_(e, d.picks, me, ehRead_(ss, 'TASKS'));
+  if ((d.picks || []).length && !tasks.length) return { ok:false, code:'STALE', error:'Mẫu việc vừa được sửa hoặc các việc này đã có — bấm "đọc lại" rồi chọn lại.' };
+  if (d.late === 'nen'){   /* v2.5: hạn mẫu đã qua ⇒ dồn từ hôm nay (cùng luật lập kế hoạch muộn) */
+    var left = ehCompress_(e, tasks, ehIso_(new Date()));
+    if (left && !ehS_(e.latePlan)){ e.latePlan = String(left); ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, e); }
+  }
   if (tasks.length) ehAppend_(ss, 'TASKS', EH.COLS.TASKS, tasks);
   ehLog_(ss, me, 'Thêm việc theo mẫu', e.id, '', tasks.filter(function(t){ return t.parentId; }).length + ' việc · mẫu ' + ehFormKeyOf_(e.type));
   var cnt = {}; tasks.forEach(function(t){ if (t.pic && t.parentId && t.pic !== me.pic) cnt[t.pic] = (cnt[t.pic] || 0) + 1; });
   Object.keys(cnt).forEach(function(p){ EH_N.push({ to: p, kind: 'team', ev: e, role: 'việc theo mẫu', count: cnt[p] }); });
-  return { ok:true, tasks: tasks };
+  return { ok:true, tasks: tasks, event: ehClean2_(e) };
 }
 
 /* ③ tuyển sinh từ file Data đăng ký tổng ⇒ { <tên chuẩn hoá>: { name, n, done, cancel, pending, other, mani, npp, unk, days } } (đệm 10 phút) */
@@ -178,8 +191,9 @@ function ehFormTrashFiles_(ss, me, tk, why){
 /* action ehForm — op=tpl (mặc định: mẫu 3 khối, cho app) · op=reg (số đăng ký file tổng theo sự kiện) · force=1 đọc lại.
    Phiên email (ehMe_) hoặc key = 8 ký tự cuối EH.ROOT (workflow Kiểm tra). */
 function ehFormApi_(p){
-  var op = String(p.op || 'tpl'), force = String(p.force || '') === '1';
-  if (String(p.key || '') !== ehKey_()){ var me = ehMe_(p, ehBook_()); if (me.err) return { ok:false, code:'AUTH', error: me.err }; }
+  var op = String(p.op || 'tpl'), force = String(p.force || '') === '1', me = null;
+  if (String(p.key || '') !== ehKey_()){ me = ehMe_(p, ehBook_()); if (me.err) return { ok:false, code:'AUTH', error: me.err }; }
+  if (op === 'src') return ehV3SrcApi_(p, me);   /* v2.5: đặt nguồn mẫu việc (chỉ phiên quản lý, không nhận khoá) */
   if (op === 'reg'){
     var M = ehRegMaster_(force); if (M._err) return { ok:false, error: M._err };
     var ev = ehRead_(ehBook_(), 'EVENTS'), hit = [], miss = [];
@@ -189,6 +203,7 @@ function ehFormApi_(p){
     return { ok:true, events: hit, unmatched: miss };
   }
   var F = ehFormTpl_(force); if (!F.ok) return F;
+  if (F.v3) return me ? ehV3Out_(F, me) : ehV3Count_(F);   /* gọi bằng khoá ⇒ chỉ số đếm (nhật ký workflow công khai) */
   if (String(p.brief || '') === '1'){   /* chẩn đoán gọn */
     var b = {}; Object.keys(F.forms).forEach(function(k){ b[k] = F.forms[k].phases.map(function(ph){ return ph.no + ' ' + ph.name + ' (' + ph.tasks.length + ')'; }); });
     return { ok:true, sheet: F.sheet, forms: b, sample: (F.forms.SEMINAR || F.forms[Object.keys(F.forms)[0]] || { phases: [{ tasks: [] }] }).phases[0].tasks.slice(0, 4) };

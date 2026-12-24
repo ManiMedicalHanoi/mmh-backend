@@ -21,11 +21,12 @@
  * v1.5 (03/11/2026): lập kế hoạch muộn = dồn hạn (không tự Bỏ qua) · đóng sự kiện · biên bản họp ⇒ việc · trạng thái Pending · cập nhật tuần (CHECKINS) ·
  *       mốc quan trọng · số liệu follow-up khách · nhắc theo bậc · việc sự kiện ⇒ sub Report Hub — xem MKT_EventHubFlow.gs.
  * v1.6 (09/11/2026): tải app nhanh — đệm dữ liệu lớn chia mảnh, giữ đệm nóng, không mở Sheet khi trúng đệm — MKT_EventHubFast.gs.
+ * v2.5 (24/12/2026): mẫu việc theo SOP "Master v3" (4 giai đoạn, 7 loại việc, đầu mục cần nộp, form, việc có điều kiện) — MKT_EventHubFormV3.gs.
  * v1.7 (11/11/2026, người dùng yêu cầu): việc cần "bằng chứng" (file / ảnh / link) chuyển Xong được khi có KẾT QUẢ BẰNG CHỮ (cột TASKS.result,
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '2.4',
+  VER: '2.5',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -44,7 +45,8 @@ var EH = {
     TASKS: ['id', 'eventId', 'parentId', 'group', 'title', 'role', 'pic', 'due', 'offset', 'unit', 'dueManual', 'status', 'proof', 'hint', 'note', 'order',
             'doneAt', 'updatedAt', 'updatedBy', 'createdBy', 'priority', 'sample', 'block', 'milestone', 'noteId', 'fuTotal', 'fuDone', 'fuOrder',   /* v1.5 */
             'result',    /* v1.7: kết quả bằng chữ — thay được file / link khi chuyển Xong */
-            'phase', 'startAt', 'formKey'],   /* v1.9: việc theo mẫu Event form_Task (MKT_EventHubForm.gs) */
+            'phase', 'startAt', 'formKey',   /* v1.9: việc theo mẫu Event form_Task (MKT_EventHubForm.gs) */
+            'type', 'freq', 'deliver', 'got', 'form', 'tnote', 'pic2', 'sOffset'],   /* v2.5: việc theo Master v3 (MKT_EventHubFormV3.gs) */
     FILES: ['id', 'eventId', 'taskId', 'kind', 'name', 'url', 'driveId', 'mime', 'size', 'by', 'at', 'note', 'thumb', 'sample'],
     COMMENTS: ['id', 'eventId', 'taskId', 'by', 'at', 'text', 'mentions', 'sample'],
     MEETINGS: ['id', 'eventId', 'date', 'title', 'attendees', 'content', 'actions', 'by', 'at', 'updatedAt', 'updatedBy', 'sample'],   /* v1.4 — biên bản họp */
@@ -120,6 +122,8 @@ function ehDue_(ev, offset, unit){
   if (offset === '' || offset == null || !ev.start) return '';
   var n = Number(offset), s = ehDate_(ev.start), e = ehDate_(ev.end || ev.start);
   if (!(s instanceof Date)) return '';
+  if (unit === 'Ngày cuối'){ e.setDate(e.getDate() + n); return ehIso_(e); }                      /* v2.5: D của việc trong / sau sự kiện nhiều ngày = ngày bế mạc */
+  if (unit === 'Cuối tháng') return ehIso_(new Date(e.getFullYear(), e.getMonth() + 1, 0));
   if (n <= 0){ s.setDate(s.getDate() + n); return ehIso_(s); }
   if (unit === 'Làm việc') return ehIso_(ehAddWork_(e, n, ehHoli_()));
   e.setDate(e.getDate() + n); return ehIso_(e);
@@ -479,12 +483,8 @@ function ehSync_(opt){
     pr.setProperty('EH_GEN', JSON.stringify(gen));
     var moved = 0;
     tasks.forEach(function(t){
-      if (ehS_(t.dueManual) || ehS_(t.offset) === '') return;
       var e = byId[ehS_(t.eventId)]; if (!e) return;
-      var d = ehDue_(e, t.offset, ehS_(t.unit)); if (d && d !== ehS_(t.due)){
-        var d0 = ehDate_(ehS_(t.due)), sa = ehDate_(ehS_(t.startAt));   /* v1.9: ngày bắt đầu dời cùng hạn */
-        if (d0 && sa){ sa.setDate(sa.getDate() + Math.round((ehDate_(d) - d0) / 864e5)); t.startAt = ehIso_(sa); }
-        t.due = d; ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); moved++; }
+      if (ehRedate_(e, t)){ ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); moved++; }   /* v1.9: ngày bắt đầu dời cùng hạn · v2.5: ehRedate_ */
     });
     rep.dueMoved = moved;
 
@@ -675,8 +675,8 @@ function ehSave_(p){
     /* v1.1: đổi ngày ⇒ dời hạn các việc chưa đổi hạn tay */
     if (ehS_(ev.start) !== oldStart || ehS_(ev.end) !== oldEnd){
       tasks.forEach(function(t){
-        if (ehS_(t.eventId) !== ev.id || ehS_(t.dueManual) || ehS_(t.offset) === '') return;
-        var nd = ehDue_(ev, t.offset, ehS_(t.unit)); if (nd && nd !== ehS_(t.due)){ t.due = nd; ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); if (!moved.some(function(m){ return m.id === t.id; })) moved.push(ehClean2_(t)); }
+        if (ehS_(t.eventId) !== ev.id || !ehRedate_(ev, t)) return;   /* v2.5: ngày bắt đầu cũng dời (trước chỉ dời hạn) */
+        ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); moved = moved.filter(function(m){ return m.id !== t.id; }); moved.push(ehClean2_(t));
       });
     }
     ehLog_(ss, me, 'Sửa sự kiện', ev.id, '', ch.join(' · ').slice(0, 480));
@@ -702,7 +702,7 @@ function ehSave_(p){
   var tk = tBy[ehS_(d.id)];
   if (op === 'task.update' || op === 'task.delete'){
     if (!tk) return { ok:false, error:'Không thấy việc (có thể đã bị xoá).' };
-    var ev3 = evBy[ehS_(tk.eventId)], boss = ehCanEv_(me, ev3), mine = ehS_(tk.pic) === me.pic;
+    var ev3 = evBy[ehS_(tk.eventId)], boss = ehCanEv_(me, ev3), mine = ehMine_(tk, me.pic);   /* v2.5: + người cùng làm */
     if (op === 'task.delete'){
       if (!boss) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc Owner được xoá việc.' };
       var dels = tasks2.filter(function(t){ return t.id === tk.id || ehS_(t.parentId) === tk.id; }).map(function(t){ return t._r; }).sort(function(a, b){ return b - a; });
@@ -711,7 +711,7 @@ function ehSave_(p){
       return { ok:true, deleted: tasks2.filter(function(t){ return t.id === tk.id || ehS_(t.parentId) === tk.id; }).map(function(t){ return t.id; }) };
     }
     if (!boss && !mine) return { ok:false, code:'PERM', error:'Bạn không phụ trách việc này.' };
-    var bossKeys = ['title', 'pic', 'due', 'proof', 'role', 'priority', 'milestone'], anyKeys = ['status', 'note', 'block', 'fuTotal', 'fuDone', 'fuOrder', 'result'], ch2 = [], st0 = ehS_(tk.status);
+    var bossKeys = ['title', 'pic', 'due', 'proof', 'role', 'priority', 'milestone'], anyKeys = ['status', 'note', 'block', 'fuTotal', 'fuDone', 'fuOrder', 'result', 'got'], ch2 = [], st0 = ehS_(tk.status);
     (boss ? bossKeys.concat(anyKeys) : anyKeys).forEach(function(k){ if (k in d && ehS_(d[k]) !== ehS_(tk[k])){ ch2.push(k); tk['_old_' + k] = tk[k]; tk[k] = ehS_(d[k]); } });
     if ('due' in d && ch2.indexOf('due') >= 0) tk.dueManual = 'x';
     if (ehS_(tk.status) === 'Vướng') tk.status = 'Pending';   /* app bản cũ còn gửi "Vướng" */
@@ -724,7 +724,7 @@ function ehSave_(p){
     if (ch2.indexOf('status') >= 0){
       if (tk.status === 'Xong'){
         var need = ehS_(tk.proof);
-        if (need && !ehS_(tk.result)){   /* v1.7: có kết quả bằng chữ ⇒ đủ, không bắt tải file */
+        if (need && !ehS_(tk.result) && !ehGotAll_(tk)){   /* v1.7: có kết quả bằng chữ ⇒ đủ, không bắt tải file · v2.5: tick đủ đầu mục cũng đủ */
           var fl = ehRead_(ss, 'FILES').filter(function(f){ return ehS_(f.taskId) === tk.id && (need !== 'image' || ehS_(f.kind) === 'image' || /^image\//.test(ehS_(f.mime))); });
           if (!fl.length) return { ok:false, code:'PROOF', error: (need === 'link' ? 'Dán link' : 'Tải ' + (need === 'image' ? 'ảnh' : 'file')) + ' hoặc ghi kết quả bằng chữ trước khi chuyển Xong.' };
         }
@@ -753,7 +753,7 @@ function ehSave_(p){
     var url = ehS_(d.url); if (!/^https?:\/\//i.test(url)) return { ok:false, error:'Link phải bắt đầu bằng http:// hoặc https://' };
     var ev4 = evBy[ehS_(d.eventId)]; if (!ev4) return { ok:false, error:'Không thấy sự kiện.' };
     var t4 = d.taskId ? tBy[ehS_(d.taskId)] : null;
-    if (t4 && !ehCanEv_(me, ev4) && ehS_(t4.pic) !== me.pic) return { ok:false, code:'PERM', error:'Bạn không phụ trách việc này.' };
+    if (t4 && !ehCanEv_(me, ev4) && !ehMine_(t4, me.pic)) return { ok:false, code:'PERM', error:'Bạn không phụ trách việc này.' };
     var f = { id: ehId_('F'), eventId: ev4.id, taskId: t4 ? t4.id : '', kind: 'link', name: ehS_(d.name) || ehLinkName_(url), url: url, driveId: '', mime: '', size: '', by: me.pic, at: now, note: ehS_(d.note) };
     ehAppend_(ss, 'FILES', EH.COLS.FILES, [f]);
     ehLog_(ss, me, 'Thêm link', ev4.id, f.taskId, f.name + ' · ' + url);
@@ -786,7 +786,7 @@ function ehUpload_(p){
   if (!ev) return { ok:false, error:'Không thấy sự kiện.' };
   var tk = p.taskId ? ehRead_(ss, 'TASKS').filter(function(t){ return ehS_(t.id) === ehS_(p.taskId); })[0] : null;
   var team = EH.ROLES.map(function(r){ return ehS_(ev[r]); });
-  if (!ehCanEv_(me, ev) && !(tk && ehS_(tk.pic) === me.pic) && team.indexOf(me.pic) < 0) return { ok:false, code:'PERM', error:'Chỉ người trong đội sự kiện được tải tệp lên.' };
+  if (!ehCanEv_(me, ev) && !ehMine_(tk, me.pic) && team.indexOf(me.pic) < 0) return { ok:false, code:'PERM', error:'Chỉ người trong đội sự kiện được tải tệp lên.' };
   var b64 = String(p.data || '').replace(/^data:[^,]*,/, ''); if (!b64) return { ok:false, error:'Thiếu nội dung file.' };
   if (b64.length * 0.75 > EH.MAX_MB * 1048576) return { ok:false, error:'File lớn hơn ' + EH.MAX_MB + ' MB — tải lên Drive rồi dán link.' };
   var name = ehS_(p.name) || 'tep', mime = ehS_(p.mime) || 'application/octet-stream', fo = null, sub = null;

@@ -176,9 +176,10 @@ var EHG_GATES = [   /* theo "Quy trình tổ chức sự kiện" (20261021_MMH_Q
 function ehgGates_(e, tasks, R, partners, today){
   var L = tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id) && ehS_(t.parentId) && ehS_(t.status) !== 'Bỏ qua'; });
   if (!L.length) L = tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id) && ehS_(t.status) !== 'Bỏ qua'; });
-  var find = function(re){ return L.filter(function(t){ return re.test(ehNorm_(t.title)); }); };
   var doneAll = function(arr){ return arr.length ? arr.every(function(t){ return ehS_(t.status) === 'Xong'; }) : null; };
-  var task = function(label, re){ var a = find(re), d = doneAll(a); return d === null ? null : { t: label, ok: d }; };
+  /* v2.5: việc theo Master v3 (có cột type) dò bằng re3 vì tên việc khác mẫu cũ; label3 = tên hiện khi khớp việc v3 */
+  var task = function(label, re, re3, label3){ var a = L.filter(function(t){ return (re3 && ehS_(t.type) ? re3 : re).test(ehNorm_(t.title)); }), d = doneAll(a);
+    return d === null ? null : { t: label3 && a.some(function(t){ return ehS_(t.type); }) ? label3 : label, ok: d }; };
   var st = ehgStats_(e, R, partners, today), roles = EH.ROLES.filter(function(r){ return ehS_(e[r]); }).length;
   var dS = ehDate_(ehS_(e.start)), dE = ehDate_(ehS_(e.end || e.start));
   var at = function(g){ var b = g.end ? dE : dS; if (!b) return ''; var d = new Date(b.getTime() + g.off * 864e5); return ehIso_(d); };
@@ -187,15 +188,15 @@ function ehgGates_(e, tasks, R, partners, today){
   var npp = ehS_(e.npp), nP = (partners || []).filter(function(p){ return ehS_(p.eventId) === ehS_(e.id); }).length, web = /webinar|online|zoom/.test(ehNorm_(ehS_(e.type) + ' ' + ehS_(e.format)));
   var C = {
     G1: [{ t: 'Đủ đội sự kiện (Owner + ≥ 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, { t: 'Có mục tiêu số khách', ok: st.target > 0 },
-         task('File kế hoạch tổng quan', /ke hoach tong quan|file ke hoach/),
-         task('Chốt KOL (hợp đồng, lịch di chuyển)', /hop dong kol/), task('Phân công công việc', /phan cong cong viec|chia viec/),
+         task('File kế hoạch tổng quan', /ke hoach tong quan|file ke hoach/, /^hop duyet ke hoach/, 'Họp duyệt kế hoạch tổng thể'),
+         task('Chốt KOL (hợp đồng, lịch di chuyển)', /hop dong kol/), task('Phân công công việc', /phan cong cong viec|chia viec/, /^phan cong nhan su|^phan chia nhiem vu|^thong nhat phuong an/, 'Phân công nhân sự, chia việc với đối tác'),
          task('Form đăng ký (khảo sát trước, đồng ý dữ liệu)', /form dang ky/), ehgExpo_(e) ? null : { t: 'Kết nối file đăng ký (ghi rõ nguồn từng khách)', ok: !!(R && R.via === 'file') },
          npp || nP ? { t: 'Khai báo đối tác / NPP nhận thông báo', ok: nP > 0 } : null],
     G2: [left(7, 'Design', 'ấn phẩm & in ấn'), web ? null : left(7, 'Trade', 'hậu cần (địa điểm, đồ MKT, gửi đồ)')],
     G3: [task('Họp với NPP (muộn nhất D−3)', /hop voi npp/), task('Rà soát dữ liệu khách', /ra soat danh sach|ra soat du lieu/),
          st.target && R && R.via === 'file' ? { t: 'Đăng ký ≥ 80% mục tiêu (' + st.reg + '/' + st.target + ')', ok: st.reg >= st.target * .8 } : null, left(3, '', 'chuẩn bị')],
-    G4: [task(web ? 'Báo cáo người tham dự Zoom' : 'Check-in có chữ ký', /check in|check-in/), task('Khảo sát sau sự kiện', /khao sat/), { t: 'Có số khách tham dự', ok: (+e.actual || 0) > 0 || st.conf > 0 }],
-    G5: [task('Đối chiếu dữ liệu khách', /doi chieu du lieu/), task('Báo cáo sự kiện', /bao cao su kien/), task('Email báo cáo toàn MMH', /email bao cao/),
+    G4: [task(web ? 'Báo cáo người tham dự Zoom' : 'Check-in có chữ ký', /check in|check-in/, /^check in|^thu lead/, ehgExpo_(e) ? 'Thu lead có đồng ý dữ liệu' : ''), task('Khảo sát sau sự kiện', /khao sat/, /^khao sat|khach lam khao sat/), { t: 'Có số khách tham dự', ok: (+e.actual || 0) > 0 || st.conf > 0 }],
+    G5: [task('Đối chiếu dữ liệu khách', /doi chieu du lieu/), task('Báo cáo sự kiện', /bao cao su kien/, /^lap bao cao/), task('Email báo cáo toàn MMH', /email bao cao/),
          L.some(function(t){ return /follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)); }) ? { t: 'Số follow-up khách đã nhập', ok: L.some(function(t){ return ehgNum_(t.fuTotal) > 0; }) } : null,
          { t: 'Owner đóng sự kiện', ok: !!ehS_(e.closedAt) }]
   };
