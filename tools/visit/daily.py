@@ -257,6 +257,107 @@ def stats_of(f):
             ['Hôm nay', str(today_n(hn)), 'việc đã lên lịch']]
 
 
+# ── 24/12/2026: email theo QUY CHUẨN BIÊN TẬP (quy_chuan_email.md, người dùng chốt) ──
+STD = open(os.path.join(HERE, 'quy_chuan_email.md'), encoding='utf-8').read()
+
+
+def tbd(n): return bool(re.match(r'^tbd\b', str(n or ''), re.I))
+def done_st(s): return bool(re.match(r'complet', str(s or ''), re.I))
+def mine_at(at_rows, pic): return [x for x in at_rows if str(x.get('pic') or '').strip().lower() == pic.lower() and str(x.get('sub') or '').strip()]
+
+
+def crm_rows(visits_all, pic, a, b):
+    """lượt CRM (tab Báo cáo tuần) của PIC có ngày bắt đầu trong [a, b], bỏ account TBD + huỷ"""
+    return [r for r in visits_all if r.get('pic') == pic and not tbd(r.get('accName')) and not CANCEL.search(str(r.get('status') or ''))
+            and a <= iso(r.get('start')) <= b]
+
+
+def at_in(at_rows, pic, a, b):
+    return [x for x in mine_at(at_rows, pic) if not CANCEL.search(str(x.get('status') or '')) and a <= (iso(x.get('due')) or iso(x.get('start'))) <= b]
+
+
+def tally(pic, a, b, visits_all, at_rows):
+    """(lượt gặp hoàn thành, số khách, việc xong, tổng việc) trong [a, b] — việc = mọi task CRM + Công việc khác"""
+    rs = crm_rows(visits_all, pic, a, b); ats = at_in(at_rows, pic, a, b)
+    vis = [r.get('account') or r.get('accName') for r in rs if r.get('typeAction') in F.VISIT and done_st(r.get('status'))]
+    tasks = len(rs) + len(ats); tdone = sum(done_st(r.get('status')) for r in rs) + sum(done_st(x.get('status')) for x in ats)
+    return len(vis), len(set(vis)), tdone, tasks
+
+
+def day_row(pic, f, D0, D1, visits_all, at_rows):
+    rs = crm_rows(visits_all, pic, D0, D1); ats = at_in(at_rows, pic, D0, D1)
+    oth = [r for r in rs if r.get('typeAction') not in F.VISIT]
+    o_done = sum(done_st(r.get('status')) for r in oth) + sum(done_st(x.get('status')) for x in ats)
+    o_tot = len(oth) + len(ats)
+    notup = sum(1 for r in rs if not DONE.search(str(r.get('status') or ''))) + sum(1 for x in ats if not done_st(x.get('status')))
+    s = f['so_lieu']
+    return {'luot': f"{s['luot_gap_xong']}/{s['luot_gap_lich']}" if s['luot_gap_lich'] else '0', 'xong': s['luot_gap_xong'], 'lich': s['luot_gap_lich'],
+            'khach': s['khach'], 'moi': len(f['khach_lan_dau']), 'tt': len(f['thuyet_trinh']), 'od': o_done, 'ot': o_tot, 'cu': notup,
+            'trong': f['ngay_trong'] or []}
+
+
+def today_row(f):
+    hn = f['hom_nay']; lich = hn['lich']
+    v = [x for x in lich if x.get('viec') in F.VISIT]
+    kh = len({x.get('acc') for x in v if not tbd(x.get('acc'))})
+    other = len(lich) - len(v) + len(hn['cong_viec_khac'])
+    tot = len(lich) + len(hn['cong_viec_khac']) + len(hn['thuyet_trinh'])
+    trip = '; '.join(cut(x.get('viec'), 40) for x in hn['cong_tac'] if x.get('viec')) or ('Có' if hn['cong_tac'] else '—')
+    return {'tong': tot, 'gap': len(v), 'khach': kh, 'khac': other, 'cong_tac': trip}
+
+
+SCHEMA_STD = {'type': 'object', 'additionalProperties': False, 'required': ['warn', 'opps', 'other', 'actions', 'plan', 'progress'],
+              'properties': {k: {'type': 'array', 'items': {'type': 'string'}} for k in ('warn', 'opps', 'other', 'actions', 'plan', 'progress')}}
+
+SYSTEM_STD = """Bạn là trợ lý theo dõi hoạt động bán hàng của MANI Medical Hanoi (MMH) — nhà phân phối dụng cụ nha khoa (MANI, MMG) và dụng cụ nhãn khoa / ngoại khoa (dao phẫu thuật nhãn khoa, chỉ khâu nhãn khoa, Kìm đính da Manipler / ghim da, kìm vi phẫu, móc mở vùng bè) tại Việt Nam, bán qua nhà phân phối (NPP) và đại lý.
+Nhiệm vụ: viết PHẦN CHỮ của email báo cáo hoạt động ngày cho quản lý nhóm Sales, theo đúng QUY CHUẨN dưới đây. Các bảng số (mục 1, 4, 5) hệ thống đã tính sẵn và in vào email — bạn nhận bản sao ở "bang" để viết khớp số, KHÔNG viết lại số đã có trong bảng.
+
+DỮ KIỆN (JSON) theo từng PIC:
+- da_lam: từng việc trong ngày báo cáo (khách, loại khách, tỉnh, việc, trạng thái, sản phẩm, phản hồi, bước tiếp theo, ket_qua {met = người gặp, act = đã làm, sit = tình hình, fb = phản hồi, next = bước tiếp}, thau = thông tin thầu của bệnh viện). Nguồn chính — đọc kỹ ket_qua.
+- chua_cap_nhat_trong_ngay · gap_cach_ngan (2 lượt liên tiếp ở 2 khách cách < 20 phút theo giờ ảnh — có thể do ghi bù, chỉ "cần xác nhận lại") · khong_anh · khach_lan_dau.
+- cong_viec_khac (báo cáo, fanpage, tuyển sinh sự kiện, đào tạo…), thuyet_trinh, don_hang, mo_moi (Mở mới / SKU mới), tender_map.
+- qua_han: việc CRM đã quá ngày chưa cập nhật (từ 15/12/2026 mỗi việc trừ 1 điểm KBI).
+- ngay_trong: ngày làm việc chưa có task nào (còn ngày trống thì không gửi được báo cáo tuần).
+- hom_nay: kế hoạch hôm nay trên CRM (lịch khách hàng + mục đích, công việc khác, công tác, thuyết trình).
+
+QUY CHUẨN:
+""" + STD + """
+
+ĐẦU RA (mỗi phần tử = 1 câu tiếng Việt, không emoji, không màu; in đậm **…** tối đa 3 chỗ trong CẢ email, chỉ cho điều quan trọng nhất; gọi nhân viên đúng tên CRM, không đoán giới tính, không xưng "em", "anh/chị"):
+- "warn": 1–3 câu tình hình hoạt động & cảnh báo (bắt đầu "Cảnh báo lịch gặp: …" / "Tình hình hoạt động: …"). Không có bất thường ⇒ đúng 1 câu "Tình hình hoạt động: Các lượt gặp được ghi nhận đầy đủ, không phát hiện bất thường cần xử lý."
+- "opps": 0–4 câu kết quả & cơ hội kinh doanh, dạng "Tên khách hàng (PIC): tình trạng / nhu cầu → kết quả hoặc cơ hội tiếp theo." Ý giá trị nhất trước. Không có ⇒ [].
+- "other": 0–2 câu công việc khác đáng theo dõi (bắt đầu "Công việc khác: …"). Không có ⇒ [].
+- "actions": 1–5 câu việc cần xử lý, dạng "Khách hàng / vấn đề: hành động cần thực hiện (PIC)." Việc quan trọng trước; có ngày trống ⇒ nêu hệ quả với báo cáo tuần; qua_han.n lớn ⇒ nhắc cập nhật.
+- "plan": 0–2 câu dưới bảng kế hoạch hôm nay, dạng "PIC: trọng tâm …". Mục đích trống ⇒ "CRM chưa ghi mục đích …"; PIC không có kế hoạch ⇒ "CRM chưa có kế hoạch …".
+- "progress": 0–2 câu xu hướng / tồn tại trong tuần và tháng có ý nghĩa quản lý (không diễn giải lại số). Không có gì đáng nói ⇒ []."""
+
+
+def std_clean(arr, budget):
+    """bỏ màu [[x|…]], giữ tối đa `budget[0]` chỗ in đậm trong cả email"""
+    out = []
+    for t in arr or []:
+        t = re.sub(r'\[\[\w+\|(.+?)\]\]', r'\1', str(t or '')).strip()
+        if not t: continue
+        def keep(m):
+            if budget[0] > 0: budget[0] -= 1; return m.group(0)
+            return m.group(1)
+        out.append(re.sub(r'\*\*(.+?)\*\*', keep, t))
+    return out
+
+
+def std_fallback(pics, DF):
+    warn, act = [], []
+    for p in pics:
+        f = DF[p]
+        if f['gap_cach_ngan']: warn.append(f"Cảnh báo lịch gặp: {p} có {len(f['gap_cach_ngan'])} cặp lượt gặp ở 2 khách khác nhau cách nhau dưới 20 phút; cần xác nhận lại thời gian thực tế.")
+        if f['ngay_trong']:
+            warn.append(f"Tình hình hoạt động: CRM chưa ghi nhận task nào của {p} ngày {', '.join(dshort(x) for x in f['ngay_trong'])}.")
+            act.append(f"{p} cần nhập kế hoạch cho {', '.join(dshort(x) for x in f['ngay_trong'])} để gửi được báo cáo tuần ({p}).")
+        if f['qua_han']['n']: act.append(f"{f['qua_han']['n']} việc CRM đã quá ngày chưa cập nhật: cần cập nhật kết quả ({p}).")
+    if not warn: warn = ['Tình hình hoạt động: Các lượt gặp được ghi nhận đầy đủ, không phát hiện bất thường cần xử lý.']
+    return {'warn': warn, 'opps': [], 'other': [], 'actions': act[:5], 'plan': [], 'progress': []}
+
+
 def main():
     t = DT.date.fromisoformat(os.environ['VB_DAY']) if os.environ.get('VB_DAY') else BOT.today_vn()
     pr = period(t)
@@ -272,7 +373,8 @@ def main():
     log('Ngày báo cáo:', D0, '→', D1, '· kế hoạch hôm nay', t)
     teams = [x for x in (os.environ.get('VB_TEAMS') or '').split(',') if x] or list(DCFG.get('teams') or {})
     fy0 = DT.date(d0.year if d0.month >= 9 else d0.year - 1, 9, 1)
-    env = dict(os.environ, VB_FROM=str(fy0), VB_TO=str(t), VB_AT_FROM=DUE_FROM, VB_AT_TO=str(t), VB_GAPS_FROM=D0, VB_GAPS_TO=str(t))
+    m0 = d1.replace(day=1); w0 = d1 - DT.timedelta(days=d1.weekday())
+    env = dict(os.environ, VB_FROM=str(fy0), VB_TO=str(t), VB_AT_FROM=min(DUE_FROM, str(m0), str(w0)), VB_AT_TO=str(t), VB_GAPS_FROM=D0, VB_GAPS_TO=str(t))
     if not os.environ.get('VB_SKIP_EXPORT'):
         subprocess.run(['node', os.path.join(HERE, 'export.mjs')], cwd=ROOT, env=env, check=True)
     W = os.path.join(ROOT, 'work')
@@ -296,48 +398,73 @@ def main():
         trips = (F.load(W, tk + '_trips') or {}).get('trips') or []
         gaps = F.load(W, tk + '_gaps') or {}
         DF = {pic: day_facts(W, tk, pic, fx['people'].get(pic) or {}, D0, D1, t, vb.get('at') or [], gaps, trips, visits_all) for pic in pics}
+        at_rows = vb.get('at') or []
+        R1 = {p: day_row(p, DF[p], D0, D1, visits_all, at_rows) for p in pics}
+        R4 = {p: today_row(DF[p]) for p in pics}
+        R5 = {p: (tally(p, str(w0), D1, visits_all, at_rows), tally(p, str(m0), D1, visits_all, at_rows)) for p in pics}
+        bang = {'muc1': R1, 'muc4': R4, 'muc5': {p: {'tuan': dict(zip(('luot', 'khach', 'viec_xong', 'viec_tong'), R5[p][0])),
+                                                     'thang': dict(zip(('luot', 'khach', 'viec_xong', 'viec_tong'), R5[p][1]))} for p in pics}}
         ai, usd, err = None, 0.0, ''
-        if client and any(f['so_lieu']['tat_ca_viec'] or f['hom_nay']['lich'] or f['cong_viec_khac'] or f['ngay_trong'] for f in DF.values()):
-            prompt = (f"Nhóm: {T['name']} (PIC: {', '.join(pics)}). Ngày báo cáo: {dlab} (from {D0} → to {D1}). Hôm nay: {dlabel(t)}.\n\n"
-                      "DỮ KIỆN THEO PIC:\n" + json.dumps(DF, ensure_ascii=False))
-            ai, usd, err = A.write({}, None, client, system=SYSTEM_DAY, schema=SCHEMA_DAY, effort=effort, model=model, prompt=prompt)
+        if client:
+            prompt = (f"Nhóm: {T['name']} (PIC: {', '.join(pics)}). Ngày báo cáo: {dlab} (from {D0} → to {D1}). Hôm nay: {dlabel(t)}. "
+                      f"Tuần tính từ {w0.strftime('%d/%m')}, tháng từ {m0.strftime('%d/%m')}, đến {d1.strftime('%d/%m')}.\n\n"
+                      "BANG (đã in trong email):\n" + json.dumps(bang, ensure_ascii=False) + "\n\nDỮ KIỆN THEO PIC:\n" + json.dumps(DF, ensure_ascii=False))
+            ai, usd, err = A.write({}, None, client, system=SYSTEM_STD, schema=SCHEMA_STD, effort=effort, model=model, prompt=prompt)
         usd_all += usd
-        byp = {}
-        for x in (ai or {}).get('pics') or []: byp[str(x.get('pic') or '').strip().lower()] = x
-        over, blocks, rows = [], [], []
-        for i, pic in enumerate(pics, 2):
-            f = DF[pic]; x = byp.get(pic.lower())
-            a = ({'headline': x.get('headline', ''), 'lead': '', 'sections': sec_render(x)}
-                 if x else fallback(pic, f, dlab))
-            a['stats'] = stats_of(f)
-            s = f['so_lieu']; hn = f['hom_nay']
-            over.append([f'<b>{K.esc(pic)}</b>', f"{s['luot_gap_xong']}/{s['luot_gap_lich']}", str(s['khach']), str(f['qua_han']['n']),
-                         str(today_n(hn)), md(a.get('headline') or ('[[bad|Chưa có task]]' if not s['tat_ca_viec'] else ''))])
-            blocks += BOT.pic_block(i, pic, a)
-            rows.append({'pic': pic, 'a': a})
-        man = [m for m in ((ai or {}).get('manager') or []) if m]
-        lead = (ai or {}).get('lead') or ''
-        if not ai: lead, man = team_auto(pics, DF, dlab)
+        X = ai or std_fallback(pics, DF)
+        bud = [3]
+        warn, opps, other, acts, plan, prog = (std_clean(X.get(k), bud) for k in ('warn', 'opps', 'other', 'actions', 'plan', 'progress'))
+        dd = d1.strftime('%d/%m') if d0 == d1 else f"{d0.strftime('%d/%m')} – {d1.strftime('%d/%m')}"
+        N = lambda v: str(v)
+        # mục 1
+        has_gap = any(R1[p]['trong'] for p in pics)
+        h1 = ['PIC', 'Lượt gặp hoàn thành', 'Khách', 'Khách mới', 'Thuyết trình', 'Việc khác (xong/tổng)', 'Chưa cập nhật'] + (['Ngày chưa có task'] if has_gap else [])
+        r1 = []
+        for p in pics:
+            x = R1[p]
+            r1.append([K.esc(p), x['luot'], N(x['khach']), N(x['moi']), N(x['tt']), f"{x['od']}/{x['ot']}" if x['ot'] else '0', N(x['cu'])]
+                      + ([K.esc(', '.join(DT.date.fromisoformat(d).strftime('%d/%m') for d in x['trong'])) or '—'] if has_gap else []))
+        sx = lambda k: sum(R1[p][k] for p in pics)
+        r1.append(['Nhóm', f"{sx('xong')}/{sx('lich')}" if sx('lich') else '0', N(sx('khach')), N(sx('moi')), N(sx('tt')),
+                   f"{sx('od')}/{sx('ot')}" if sx('ot') else '0', N(sx('cu'))] + (['—'] if has_gap else []))
+        # mục 4
+        r4 = [[K.esc(p), N(R4[p]['tong']), N(R4[p]['gap']), N(R4[p]['khach']), N(R4[p]['khac']), K.esc(R4[p]['cong_tac'])] for p in pics]
+        s4 = lambda k: sum(R4[p][k] for p in pics)
+        r4.append(['Nhóm', N(s4('tong')), N(s4('gap')), N(s4('khach')), N(s4('khac')), '—'])
+        # mục 5
+        f5 = lambda a: f"{a[0]}/{a[1]}"
+        r5 = [[K.esc(p), f5(R5[p][0][:2]), f5(R5[p][0][2:]), f5(R5[p][1][:2]), f5(R5[p][1][2:])] for p in pics]
+        tw = [sum(R5[p][0][i] for p in pics) for i in range(4)]; tm = [sum(R5[p][1][i] for p in pics) for i in range(4)]
+        r5.append(['Nhóm', f5(tw[:2]), f5(tw[2:]), f5(tm[:2]), f5(tm[2:])])
         subj = f"[MMH CRM] Hoạt động {('ngày ' + d1.strftime('%d/%m/%Y')) if d0 == d1 else (d0.strftime('%d/%m') + ' – ' + d1.strftime('%d/%m/%Y'))} · {T['name']}"
         to_n, cc_n = T.get('to') or '', T.get('cc') or []
-        body = [K.p(md('Dear ' + to_n + ',')),
-                K.p(md(f"Tóm tắt hoạt động {dlab} của nhóm **{T['name']}** ({', '.join(pics)}) và kế hoạch hôm nay ({dlabel(t)}) theo dữ liệu MMH CRM."))]
-        if lead: body.append(K.p(md(lead)))
-        if ai:   # có tóm tắt của Claude ⇒ không bảng đếm số (người dùng 23/12/2026), chỉ điểm chính từng người
-            body += [K.h(1, 'Điểm chính'), K.ul([md(f"**{r['pic']}**: " + (r['a'].get('headline') or 'Không có hoạt động')) for r in rows])]
-            blocks = [x for r, i in zip(rows, range(2, len(rows) + 2)) for x in BOT.pic_block(i, r['pic'], dict(r['a'], stats=[]))]
-            body += blocks
-        else:
-            body += [K.h(1, 'Tổng quan theo PIC'),
-                     K.table(['PIC', 'Lượt gặp', 'Khách', 'Chưa cập nhật', 'Hôm nay', 'Điểm chính'], over, widths=[90, 70, 55, 80, 60, 345])] + blocks
-        if man: body += [K.h(len(pics) + 2, 'Việc quản lý nên làm hôm nay'), K.ul([md(m) for m in man])]
-        body += [K.p('Xem trên app: ' + K.link(APP, 'MMH CRM')),
-                 K._row(md('Trân trọng,\nHệ thống CRM MMH (báo cáo hoạt động ngày, tự động)'), '14px 0 8px 0')]
+        dear = 'chị Tuyên' if to_n == 'Tuyen' else to_n
+        body = [K.p(md('Dear ' + dear + ',')),
+                K.p(md(f"Dưới đây là kết quả hoạt động ngày {dd} và kế hoạch làm việc hôm nay của nhóm {T['name']}.")),
+                K.h(1, f'Kết quả công việc ngày {dd}'), K.table(h1, r1, first_bold=True, hl=None),
+                K.h(2, 'Điểm đáng chú ý'), K.ul([md(x) for x in warn + opps + other])]
+        body += [K.h(3, 'Việc cần xử lý'), K.ul([md(x) for x in acts]) if acts else K.p('Không có việc tồn đọng cần xử lý.')]
+        body += [K.h(4, 'Kế hoạch làm việc hôm nay'), K.table(['PIC', 'Tổng việc', 'Lượt gặp khách', 'Số khách', 'Việc khác', 'Công tác'], r4)]
+        if plan: body.append(K.ul([md(x) for x in plan]))
+        body += [K.h(5, 'Tiến độ trong tuần và tháng'),
+                 K.table(['PIC', 'Gặp khách tuần (lượt/khách)', 'Việc tuần (xong/tổng)', 'Gặp khách tháng (lượt/khách)', 'Việc tháng (xong/tổng)'], r5)]
+        if prog: body.append(K.ul([md(x) for x in prog]))
+        body.append(K._row(md('Trân trọng,\nMMH CRM'), '14px 0 8px 0'))
         html = K.page(K.doc(body), subj).replace('Calibri', 'Aptos')
         open(os.path.join(OUT, f"{tk}_ngay_{D1}.html"), 'w').write(html)
         tot = sum(f['so_lieu']['luot_gap_xong'] for f in DF.values())
         log(f"Nhóm {tk}: {len(pics)} PIC · {tot} lượt gặp hoàn thành · {sum(1 for f in DF.values() if f['ngay_trong'])} PIC có ngày trống · "
             f"nhận định {'Claude' if ai else 'dựng sẵn'} · {usd:.3f} USD" + (f' · lỗi: {err}' if err else ''))
+        lead = ' '.join(BOT.plain(x) for x in warn[:1]); man = acts
+        rows = []
+        for p in pics:
+            x = R1[p]
+            secs = [{'title': 'Điểm đáng chú ý', 'blocks': [{'ul': warn + opps + other}]}, {'title': 'Việc cần xử lý', 'blocks': [{'ul': acts}]}]
+            if plan: secs.append({'title': 'Kế hoạch hôm nay', 'blocks': [{'ul': plan}]})
+            if prog: secs.append({'title': 'Tiến độ tuần và tháng', 'blocks': [{'ul': prog}]})
+            rows.append({'pic': p, 'a': {'headline': '', 'lead': '', 'sections': secs,
+                                         'stats': [['Lượt gặp', x['luot'], ''], ['Khách', str(x['khach']), ''], ['Việc khác', f"{x['od']}/{x['ot']}", 'xong / tổng'],
+                                                   ['Hôm nay', str(R4[p]['tong']), 'việc đã lên lịch']]}})
         status = ''
         if send:
             if not NM.ready(): log('::error::Thiếu NOTIFY_SMTP_PASS — không gửi được'); return 1

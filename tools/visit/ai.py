@@ -76,6 +76,24 @@ BLOCK (mọi trường bắt buộc; trường không dùng để rỗng):
 Trường tone của block không phải sub: "info"."""
 
 
+
+# 24/12/2026 — người dùng chốt QUY CHUẨN BIÊN TẬP (quy_chuan_email.md) cho email báo cáo ngày VÀ câu chữ bản tổng hợp tuần / tháng / quý / họp.
+def _std_parts():
+    import os as _os, re as _re
+    t = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'quy_chuan_email.md'), encoding='utf-8').read()
+    keep = [b for b in _re.split(r'\n(?=## )', t) if _re.match(r'## (I|IV|V)\. ', b)]
+    return '\n\n'.join(keep)
+
+
+SYSTEM += """
+
+QUY CHUẨN CÂU CHỮ (người dùng chốt 24/12/2026 — khi khác quy tắc trên thì theo quy chuẩn này; giữ nguyên cấu trúc lead / headline / stats / sections ở trên):
+- Viết dưới góc nhìn quản lý: chọn lọc, không kể lại hết; thứ tự Kết quả → Cơ hội → Vấn đề → Hành động → Tiến độ.
+- Mỗi gạch đầu dòng tối đa 1 câu. Không dùng màu chữ [[…]]; in đậm **…** tối đa 3 chỗ cho cả bản của 1 PIC.
+- Cơ hội viết "Tên khách hàng: tình trạng / nhu cầu → kết quả hoặc cơ hội tiếp theo"; việc cần làm viết "Khách hàng / vấn đề: hành động (người thực hiện)".
+
+""" + _std_parts()
+
 def _client():
     import anthropic
     return CA.client()
