@@ -22,10 +22,14 @@
      setto {kw, to}            ⇒ (khoá bot) đặt "đã có tới ngày" — nhập dữ liệu cũ (tools/kqtt/import.py)
      status                    ⇒ trạng thái + link
      pri {kws, clear}          ⇒ (khoá bot, 16/12/2026) từ khoá ưu tiên — trả lên đầu danh sách list ⇒ tiện ích tải trước
+     batch {title, kws, clear} ⇒ (khoá bot, 24/12/2026) BỘ TỪ KHOÁ: tải bộ này trước mọi từ khoá khác, đủ cả bộ thì EMAIL ngay (số dòng từng từ khoá + link file)
+   v1.3 (24/12/2026) — tải theo LƯỢT NGẮN: tiện ích tự bỏ lượt chạy quá 3 giờ, mà mỗi từ khoá mới phải tải ~13 khoảng ngày ⇒ list chỉ bật (on) số từ khoá vừa ~KQ.RUN_SPANS khoảng,
+     xong lượt thì tiện ích hỏi list lại và chạy tiếp phần kế (không cần cài lại tiện ích). Tháng "đã tải" khi MỌI từ khoá đã có dữ liệu tới tháng này (không tin số lượt).
+     Từ khoá vừa lỗi nghỉ KQ.FAIL_REST giờ rồi mới thử lại (trước đây thử lại liên tục không dừng).
    Lịch: wtTick ▸ kqTick_() — từ ngày KQ_DAY (mặc định 01) hằng tháng, 08:00–21:00 T2–T7: tháng chưa tải ⇒ email nhắc đăng nhập (1 lần + nhắc lại sau 2 ngày làm việc).
    ════════════════════════════════════════════════════════════════════ */
 const KQ = {
-  VER: '1.2',
+  VER: '1.3',
   DIR_NAME: 'KQTT theo từ khoá',
   CTRL_NAME: 'KQTT theo từ khoá · Danh mục & nhật ký',
   FROM_DEF: '2024-01-01',
@@ -39,7 +43,9 @@ const KQ = {
     ['MK-TB', 'Nhãn khoa', 'Thiết bị nhãn khoa'], ['NK-TB', 'Nha khoa', 'Thiết bị nha khoa'],   // 14/12/2026: từ khoá thiết bị (người dùng yêu cầu)   // 13/12/2026: từ khoá mảng liên quan nhãn khoa (chất nhầy, thuốc nhuộm, lệ đạo, dầu silicon…)
     ['MK-DAO', 'Nhãn khoa', 'Dao phẫu thuật nhãn khoa'], ['MK-CHI', 'Nhãn khoa', 'Chỉ khâu nhãn khoa'], ['MK-TROCAR', 'Nhãn khoa', 'Trocar cắt dịch kính'],
     ['MK-KEP', 'Nhãn khoa', 'Kìm vi phẫu nhãn khoa'], ['MK-MOC-BE', 'Nhãn khoa', 'Móc mở vùng bè'],
-    ['NG-MANIPLER', 'Ngoại khoa', 'Kìm đính da (Manipler)'], ['NG-DAO', 'Ngoại khoa', 'Dao ngoại khoa'], ['NG-KIM', 'Ngoại khoa', 'Kim khâu và kim thép']
+    ['NG-MANIPLER', 'Ngoại khoa', 'Kìm đính da (Manipler)'], ['NG-DAO', 'Ngoại khoa', 'Dao ngoại khoa'], ['NG-KIM', 'Ngoại khoa', 'Kim khâu và kim thép'],
+    // 24/12/2026 (người dùng yêu cầu): mặt hàng cho biết SỐ CA MỔ của các chuyên khoa có thể dùng ghim da — tách file vì mỗi từ khoá hàng chục nghìn dòng × 28 cột
+    ['NG-KHOP', 'Ngoại khoa', 'Thay khớp háng, khớp gối'], ['NG-CTCH', 'Ngoại khoa', 'Kết hợp xương (nẹp, đinh)'], ['NG-CK', 'Ngoại khoa', 'Phẫu thuật chuyên khoa khác']
   ],
   // 39 từ khoá người dùng đã tải tay ngày 28/10/2026 (Tender-Result ▸ raw/KQTT/keywords.csv) — [từ khoá, chuyên khoa, nhóm, mức liên quan]
   SEED: [["mũi khoan","Nha khoa",["NK-MUI-KHOAN"],"Cao"],["Carbide","Nha khoa",["NK-MUI-KHOAN"],"Trung bình"],["Mài kẽ","Nha khoa",["NK-MUI-KHOAN"],"Trung bình"],
@@ -67,7 +73,12 @@ const KQ = {
   LOG_HEAD: ['Thời gian', 'Từ khoá', 'Từ ngày', 'Đến ngày', 'Kết quả trên trang', 'Dòng mới', 'Trùng (bỏ qua)', 'Máy · người', 'Ghi chú'],
   GRP_HEAD: ['Mã nhóm', 'Chuyên khoa', 'Nhóm sản phẩm', 'File Google Sheet', 'Số từ khoá'],
   TO_DEF: ['Giang'],   // người nhận nhắc hằng tháng (Script Property KQ_TO = tên PIC cách dấu phẩy)
-  REMIND_GAP: 2        // nhắc lại sau 2 ngày làm việc nếu tháng chưa tải
+  REMIND_GAP: 2,       // nhắc lại sau 2 ngày làm việc nếu tháng chưa tải
+  RUN_SPANS: 60,       // 1 lượt tiện ích tải tối đa ~60 khoảng ngày (mỗi khoảng ≤ 92 ngày) — dưới mốc 3 giờ của tiện ích
+  SPAN: 92,            // = KQ_SPAN của tiện ích
+  FAIL_REST: 3,        // từ khoá lỗi: nghỉ 3 giờ
+  FAIL_REST_B: 1,      // từ khoá của bộ đang chờ email: nghỉ 1 giờ
+  FAIL_MAX: 3          // trong 1 bộ: lỗi 3 lần ⇒ thôi chờ, email ghi rõ
 };
 
 /* ══════════ ĐIỀU PHỐI ══════════ */
@@ -83,6 +94,7 @@ function kqAction_(p) {
   if (op === 'setto') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqSetTo_(p); }
   if (op === 'onoff') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqOnOff_(p); }
   if (op === 'pri') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqPri_(p); }
+  if (op === 'batch') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqBatch_(p); }
   if (op === 'remind') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return kqRemind_(wtTrue_(p.run), true); }
   return { ok: false, error: 'op không hợp lệ: ' + op };
 }
@@ -197,12 +209,99 @@ function kqPri_(p) {
   return { ok: true, pri: cur };
 }
 function kqList_(p) {
-  const ctrl = kqCtrl_(), pri = kqPriList_(), K = kqKws_(ctrl).map(function (k, i) { return [k, i]; })
+  const ctrl = kqCtrl_(), B = kqBatchGet_(), pri = (B ? B.kws.map(kqKey_) : []).concat(kqPriList_()), all = kqKws_(ctrl), K = all.map(function (k, i) { return [k, i]; })
     .sort(function (a, b) { const x = pri.indexOf(kqKey_(a[0].kw)), y = pri.indexOf(kqKey_(b[0].kw)); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y) || a[1] - b[1]; })
     .map(function (x) { return x[0]; });
-  return { ok: true, v: KQ.VER, today: kqToday_(), from: KQ.FROM_DEF, app: KQ.APP, due: kqDue_(), ctrl: ctrl.getUrl(), dir: 'https://drive.google.com/drive/folders/' + kqDir_().getId(),
+  const due = kqDue_(), plan = kqPlan_(K, B, due, kqToday_(), wtNow_());
+  return { ok: true, v: KQ.VER, today: kqToday_(), from: KQ.FROM_DEF, app: KQ.APP, due: Object.assign(due, { need: plan.need }), ctrl: ctrl.getUrl(), dir: 'https://drive.google.com/drive/folders/' + kqDir_().getId(),
+    batch: B ? { title: B.title, n: B.kws.length, left: kqBatchLeft_(B, all).length } : null, left: plan.left,
     groups: KQ.GROUPS.map(function (g) { return { c: g[0], ck: g[1], t: g[2] }; }),
-    kws: K.map(function (k) { return { kw: k.kw, ck: k.ck, g: k.g, mode: k.mode, on: k.on, to: k.to, last: k.last, n: k.n, st: k.st }; }) };
+    kws: K.map(function (k) { return { kw: k.kw, ck: k.ck, g: k.g, mode: k.mode, on: k.on && plan.run.indexOf(k) >= 0, off: k.on ? 0 : 1, to: k.to, last: k.last, n: k.n, st: k.st }; }) };
+}
+/** v1.3 — từ khoá của LƯỢT NÀY. K: đã xếp ưu tiên. Có bộ (batch) chưa xong ⇒ chỉ bộ đó; tháng chưa tải ⇒ từ khoá chưa có dữ liệu tháng này; tháng đã tải ⇒ mọi từ khoá (người dùng bấm cập nhật).
+ *  ⇒ {run: [từ khoá chạy lượt này], left: số từ khoá còn chờ, need: tiện ích có tự chạy không}. Hàm thuần (thử được bằng Node). */
+function kqPlan_(K, B, due, today, now) {
+  const on = K.filter(function (k) { return k.on; }), m0 = due.month + '-01';
+  const inB = B ? B.kws.map(kqKey_) : [], rest = function (k) { return /^Lỗi/.test(k.st) && k.last && kqHours_(k.last, now) < (inB.indexOf(kqKey_(k.kw)) >= 0 ? KQ.FAIL_REST_B : KQ.FAIL_REST); };
+  let pool = B ? kqBatchLeft_(B, on) : [], need = false, max = KQ.RUN_SPANS;
+  if (pool.some(function (k) { return !rest(k); })) need = true;
+  else {
+    const old = on.filter(function (k) { return !k.to || k.to < m0; });
+    if (due.done) { if (!pool.length) { pool = on; max *= 4; } }           // tháng đã tải: chỉ chạy khi người dùng bấm — mỗi từ khoá chỉ còn vài ngày nên chạy hết 1 lượt
+    else if (old.length) { pool = old; need = due.need && old.some(function (k) { return !rest(k); }); }
+    else { pool = on; need = due.need; }                                  // đủ dữ liệu mà chưa đánh dấu tháng ⇒ 1 lượt để chốt
+  }
+  const fresh = pool.filter(function (k) { return !rest(k); }), use = fresh.length ? fresh : pool, run = [];
+  let n = 0;
+  use.forEach(function (k) {
+    const c = Math.max(1, Math.ceil((kqDays_(k.to || KQ.FROM_DEF, today) + 3) / KQ.SPAN));
+    if (run.length && n + c > max) { n = 1e9; return; }          // dừng ở từ khoá đầu tiên không vừa (giữ đúng thứ tự ưu tiên)
+    n += c; run.push(k);
+  });
+  return { run: run, left: pool.length, need: need };
+}
+function kqDays_(a, b) { return Math.max(0, Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5)); }
+function kqHours_(a, b) { const t = function (x) { const m = wtS_(x).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : NaN; }; const h = (t(b) - t(a)) / 36e5; return isNaN(h) ? 999 : h; }
+
+/* ── BỘ TỪ KHOÁ (24/12/2026): tải trước, đủ bộ ⇒ email ngay ── */
+/** Script Property KQ_BATCH = {title, kws, day, at, f: {từ khoá: số lần lỗi}} */
+function kqBatchGet_() { const B = wtJson_(kqP_().getProperty('KQ_BATCH'), null); return B && B.kws && B.kws.length ? B : null; }
+/** từ khoá của bộ chưa có dữ liệu tới ngày đặt bộ (bỏ từ khoá đã ngừng / lỗi đủ KQ.FAIL_MAX lần) */
+function kqBatchLeft_(B, K) {
+  const w = B.kws.map(kqKey_), f = B.f || {};
+  return K.filter(function (k) { return k.on && w.indexOf(kqKey_(k.kw)) >= 0 && (!k.to || k.to < B.day) && (f[kqKey_(k.kw)] || 0) < KQ.FAIL_MAX; });
+}
+function kqBatch_(p) {
+  const P = kqP_();
+  if (wtTrue_(p.clear)) { P.deleteProperty('KQ_BATCH'); if (!wtS_(p.kws)) return { ok: true, batch: null }; }
+  const kws = wtS_(p.kws).split(/[;|]\s*/).map(function (x) { return x.trim(); }).filter(String), K = kqKws_(kqCtrl_());
+  if (!kws.length) { const B0 = kqBatchGet_(); return { ok: true, batch: B0, left: B0 ? kqBatchLeft_(B0, K).map(function (k) { return k.kw + ' (tới ' + (k.to || '-') + ')'; }) : [], last: P.getProperty('KQ_BATCH_LAST') || '' }; }
+  const miss = kws.filter(function (x) { return !K.some(function (k) { return k.on && kqKey_(k.kw) === kqKey_(x); }); });
+  if (miss.length) return { ok: false, error: 'Chưa có trong danh mục (hoặc đang ngừng): ' + miss.join(', '), miss: miss };
+  const B = { title: wtS_(p.title).slice(0, 120) || 'bộ từ khoá mới', kws: kws.slice(0, 80), day: kqToday_(), at: wtNow_(), f: {} };
+  P.setProperty('KQ_BATCH', JSON.stringify(B));
+  return { ok: true, batch: B, left: kqBatchLeft_(B, K).map(function (k) { return k.kw; }) };
+}
+/** gọi sau mỗi từ khoá xong / lỗi: đủ bộ ⇒ xoá bộ + email. failKw: từ khoá vừa lỗi (đếm lần) */
+function kqBatchTick_(ctrl, failKw) {
+  const B = kqBatchGet_(); if (!B) return false;
+  const w = B.kws.map(kqKey_), P = kqP_();
+  if (failKw) { const f = kqKey_(failKw); if (w.indexOf(f) < 0) return false; B.f = B.f || {}; B.f[f] = (B.f[f] || 0) + 1; P.setProperty('KQ_BATCH', JSON.stringify(B)); }
+  const K = kqKws_(ctrl);
+  if (kqBatchLeft_(B, K).length) return false;
+  P.deleteProperty('KQ_BATCH');   // xoá trước khi gửi ⇒ không gửi 2 lần
+  const files = wtJson_(P.getProperty('KQ_FILES'), {}) || {}, bad = [], rows = [];
+  let tot = 0;
+  KQ.GROUPS.forEach(function (g) {
+    const L = K.filter(function (k) { return w.indexOf(kqKey_(k.kw)) >= 0 && k.g[0] === g[0]; }); if (!L.length) return;
+    let ss = null; try { if (files[g[0]]) ss = SpreadsheetApp.openById(files[g[0]]); } catch (e) {}
+    const li = L.map(function (k) {
+      const sh = ss && ss.getSheetByName(kqTab_(k.kw)), n = sh ? Math.max(0, sh.getLastRow() - 1) : 0; tot += n;
+      if ((!k.to || k.to < B.day)) bad.push(k.kw + ' (mới có tới ' + (k.to ? kqVn_(k.to) : 'chưa có') + '; ' + k.st + ')');
+      return mstE_(k.kw) + ' ' + n.toLocaleString('vi-VN');
+    });
+    rows.push([ss ? mstA_(g[2], ss.getUrl()) : mstE_(g[2]), li.join(' · ')]);
+  });
+  P.setProperty('KQ_BATCH_LAST', JSON.stringify({ title: B.title, at: wtNow_(), set: B.at, n: B.kws.length, rows: tot, bad: bad.length }));
+  kqBatchMail_(ctrl, B, rows, tot, bad);
+  return true;
+}
+function kqBatchMail_(ctrl, B, rows, tot, bad) {
+  const people = kqTo_().map(function (pic) { return { pic: pic, mail: wtrMailOf_(pic) }; }).filter(function (x) { return x.mail; });
+  const T = 'Đã tải xong kết quả trúng thầu: ' + B.title;
+  people.forEach(function (x) {
+    const html = mstDoc_([
+      mstP_('Dear ' + mstE_(x.pic) + ','),
+      mstP_('Hệ thống đã tải xong kết quả trúng thầu của bộ từ khoá <b>' + mstE_(B.title) + '</b> trên muasamcong: <b>' + B.kws.length + ' từ khoá</b>, <b>' + tot.toLocaleString('vi-VN') + ' dòng</b>, dữ liệu tới ' + kqVn_(B.day) + (bad.length ? ', ' + mstC_('còn ' + bad.length + ' từ khoá chưa tải đủ', 'warn') + ' (mục 2)' : '') + '.'),
+      mstH_('1. FILE DỮ LIỆU'),
+      mstTable_(['File (bấm để mở)', 'Từ khoá và số dòng (mỗi từ khoá là 1 tab)'], rows),
+      mstP_('Một mặt hàng có thể nằm ở nhiều từ khoá nên không cộng số dòng của các tab để ra số mặt hàng.'),
+      bad.length ? mstH_('2. TỪ KHOÁ CHƯA TẢI ĐỦ') : '', bad.length ? mstUl_(bad.map(mstE_)) : '',
+      mstH_((bad.length ? '3' : '2') + '. LIÊN KẾT'), mstUl_([mstA_('Danh mục từ khoá và nhật ký tải', ctrl.getUrl())]),
+      mstSign_('Hệ thống Theo dõi thầu MMH')], T);
+    try { mmhAutoMail_({ to: x.mail, subject: '[Thầu] ' + T, htmlBody: html, name: 'Theo dõi thầu MMH' }, 'kqtt'); } catch (e) { Logger.log('kqBatchMail_: ' + e.message); }
+  });
+  try { wtFeed_(people.map(function (x) { return wtFeedRow_(x.pic, 'kqtt', T, B.kws.length + ' từ khoá · ' + tot.toLocaleString('vi-VN') + ' dòng' + (bad.length ? ' · ' + bad.length + ' từ khoá chưa đủ' : ''), ctrl.getUrl()); })); } catch (e) {}
 }
 function kqCheck_(p) {
   const kw = kqKey_(p.kw); if (!kw) return { ok: false, error: 'Chưa nhập từ khoá.' };
@@ -330,6 +429,7 @@ function kqPut_(p) {
       const sh = kqSh_(ctrl, 'Từ khoá'), newTo = !k.to || to > k.to ? to : k.to;
       sh.getRange(k.row, 7, 1, 4).setNumberFormat('@').setValues([[newTo, wtNow_(), String(tot.add), 'Xong ' + (from ? kqVn_(from) + ' – ' : '') + kqVn_(to)]]);
       kqLog_(ctrl, [wtNow_(), k.kw, from, to, wtS_(p.total), tot.add, tot.dup, kqWho_(p), '']);
+      try { kqBatchTick_(ctrl); } catch (e) { Logger.log('kqBatchTick_: ' + e.message); }
     }
     return Object.assign({ ok: true, kw: k.kw }, res);
   } finally { c.remove(lk); }
@@ -342,12 +442,13 @@ function kqFail_(p) {
   const err = wtS_(p.err).slice(0, 300) || 'lỗi';
   if (k) kqSh_(ctrl, 'Từ khoá').getRange(k.row, 8, 1, 3).setNumberFormat('@').setValues([[wtNow_(), '', 'Lỗi: ' + err]]);
   kqLog_(ctrl, [wtNow_(), wtS_(p.kw), kqIso_(p.from), kqIso_(p.to), '', '', '', kqWho_(p), 'Lỗi: ' + err]);
+  try { kqBatchTick_(ctrl, p.kw); } catch (e) { Logger.log('kqBatchTick_: ' + e.message); }
   return { ok: true };
 }
 function kqStatus_() {
   const ctrl = kqCtrl_(), K = kqKws_(ctrl), P = kqP_();
   return { ok: true, v: KQ.VER, due: kqDue_(), ctrl: ctrl.getUrl(), files: wtJson_(P.getProperty('KQ_FILES'), {}), n: K.length, on: K.filter(function (k) { return k.on; }).length,
-    oldest: K.filter(function (k) { return k.on; }).map(function (k) { return k.to; }).sort()[0] || '', rem: P.getProperty('KQ_REM') || '', last: P.getProperty('KQ_LAST') || '' };
+    oldest: K.filter(function (k) { return k.on; }).map(function (k) { return k.to; }).sort()[0] || '', rem: P.getProperty('KQ_REM') || '', last: P.getProperty('KQ_LAST') || '', batch: kqBatchGet_(), batchLast: P.getProperty('KQ_BATCH_LAST') || '' };
 }
 
 /* ══════════ HẰNG THÁNG ══════════ */
@@ -403,26 +504,33 @@ function kqWorkDaysSince_(iso) {
   while (t < end) { t.setDate(t.getDate() + 1); if (t < end && kqWorkDay_(t)) n++; }
   return n;
 }
-/** tiện ích chạy xong 1 lượt đủ mọi từ khoá ⇒ đánh dấu tháng + email tóm tắt ngắn */
+/** tiện ích chạy xong 1 LƯỢT (v1.3: 1 phần danh sách) ⇒ cộng dồn; mọi từ khoá đã có dữ liệu tháng này ⇒ đánh dấu tháng + email tóm tắt.
+ *  Còn từ khoá lỗi, không còn gì khác để tải ⇒ email báo lỗi (≤ 1 lần / ngày). Chưa xong ⇒ không email (tiện ích tự chạy lượt kế). */
 function kqFinish_(p) {
-  const P = kqP_(), d = kqDue_(), ctrl = kqCtrl_();
-  const sum = { at: wtNow_(), n: +p.n || 0, rows: +p.rows || 0, errs: (Array.isArray(p.errs) ? p.errs : wtJson_(p.errs, [])).slice(0, 20), by: kqWho_(p) };
-  P.setProperty('KQ_LAST', JSON.stringify(sum));
-  const all = !sum.errs.length;
-  if (all) P.setProperty('KQ_MONTH', d.month);
-  if (wtTrue_(p.mail) || d.need) {
+  const P = kqP_(), d = kqDue_(), ctrl = kqCtrl_(), now = wtNow_();
+  const errs = (Array.isArray(p.errs) ? p.errs : wtJson_(p.errs, [])) || [];
+  const old = wtJson_(P.getProperty('KQ_ACC'), {}) || {}, acc = old.m === d.month ? old : { m: d.month, n: 0, rows: 0 };
+  acc.n += +p.n || 0; acc.rows += +p.rows || 0;
+  P.setProperty('KQ_LAST', JSON.stringify({ at: now, n: +p.n || 0, rows: +p.rows || 0, errs: errs.slice(0, 20), by: kqWho_(p) }));
+  const K = kqKws_(ctrl), on = K.filter(function (k) { return k.on; }), m0 = d.month + '-01';
+  const rest = on.filter(function (k) { return !k.to || k.to < m0; }), done = !rest.length;
+  if (done) P.setProperty('KQ_MONTH', d.month);
+  const stuck = !done && !kqBatchGet_() && rest.every(function (k) { return /^Lỗi/.test(k.st); }) && P.getProperty('KQ_ERRMAIL') !== kqToday_();
+  const mail = (done && (d.need || wtTrue_(p.mail))) || stuck;
+  if (stuck) P.setProperty('KQ_ERRMAIL', kqToday_());
+  if (mail && done) P.deleteProperty('KQ_ACC'); else P.setProperty('KQ_ACC', JSON.stringify(acc));
+  if (mail) {
     const people = kqTo_().map(function (pic) { return { pic: pic, mail: wtrMailOf_(pic) }; }).filter(function (x) { return x.mail; });
-    const K = kqKws_(ctrl);
     people.forEach(function (x) {
       const html = mstDoc_([
         mstP_('Dear ' + mstE_(x.pic) + ','),
-        mstP_('Hệ thống đã tải xong kết quả trúng thầu theo từ khoá: <b>' + sum.n + ' từ khoá</b>, <b>' + sum.rows.toLocaleString('vi-VN') + ' dòng mới</b>' + (all ? '.' : ', ' + mstC_(sum.errs.length + ' từ khoá lỗi', 'warn') + ' (tải lại bằng nút "Cập nhật KQTT mới nhất").')),
-        sum.errs.length ? mstUl_(sum.errs.map(function (e) { return mstE_(e); })) : '',
+        mstP_((done ? 'Hệ thống đã tải xong kết quả trúng thầu theo từ khoá: <b>' + on.length + ' từ khoá</b>' : 'Hệ thống đã tải kết quả trúng thầu theo từ khoá, còn ' + mstC_(rest.length + ' từ khoá lỗi', 'warn')) + ', <b>' + acc.rows.toLocaleString('vi-VN') + ' dòng mới</b>.'),
+        done ? '' : mstUl_(rest.slice(0, 20).map(function (k) { return mstE_(k.kw + ': ' + k.st); })),
         mstUl_([mstA_('Danh mục từ khoá & nhật ký tải', ctrl.getUrl())].concat(KQ.GROUPS.filter(function (g) { return K.some(function (k) { return k.g.indexOf(g[0]) >= 0; }); })
           .map(function (g) { const id = (wtJson_(P.getProperty('KQ_FILES'), {}) || {})[g[0]]; return id ? mstA_('KQTT · ' + g[2], 'https://docs.google.com/spreadsheets/d/' + id + '/edit') : ''; }).filter(String))),
         mstSign_('Hệ thống Theo dõi thầu MMH')], 'KQTT theo từ khoá đã cập nhật');
-      try { mmhAutoMail_({ to: x.mail, subject: '[Thầu] Đã cập nhật KQTT theo từ khoá – ' + sum.rows + ' dòng mới', htmlBody: html, name: 'Theo dõi thầu MMH' }, 'kqtt'); } catch (e) {}
+      try { mmhAutoMail_({ to: x.mail, subject: '[Thầu] ' + (done ? 'Đã cập nhật KQTT theo từ khoá – ' + acc.rows + ' dòng mới' : 'KQTT theo từ khoá: ' + rest.length + ' từ khoá lỗi'), htmlBody: html, name: 'Theo dõi thầu MMH' }, 'kqtt'); } catch (e) {}
     });
   }
-  return { ok: true, month: d.month, done: all };
+  return { ok: true, month: d.month, done: done, left: rest.length };
 }

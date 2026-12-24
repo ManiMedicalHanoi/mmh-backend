@@ -133,3 +133,30 @@ Máy chủ tự nhớ ID ở Script Properties của tender-info: `KQ_CTRL` (fil
 - Danh mục & nhật ký: https://docs.google.com/spreadsheets/d/1QHaP-B6gw_YLrVYNry54rkg7Jlq1Zq0lBxpsvDhuVRs/edit (tab Nhóm sản phẩm = link mọi file sản phẩm)
 - Ví dụ file sản phẩm: Composite (MMG) `1XV_l43z4Sw-YvmZ0Yh7pxUTEqNoE2VngC5APtDlETuw` · Trâm nội nha cầm tay `15Vw6lee-ojA07ZpC7nNXoqRypVKAba2uj3CIKxMYBIE` · Kìm đính da (Manipler) `1zLqBkobPgOuk0SaHqfN6EQp448d9zcQHsJcG0IgoDP8`
 - Xem đủ link: `botKqtt op=status` (trả `ctrl` + `files`).
+
+---
+
+## C. BỘ TỪ KHOÁ GHIM DA + SỐ CA MỔ (24/12/2026, người dùng yêu cầu)
+
+Mục đích: ① không sót dòng ghim da nào · ② đếm số ca mổ của các chuyên khoa có thể đóng da bằng ghim, từ mặt hàng mà **mỗi ca dùng đúng 1 cái / 1 bộ**.
+Trang tìm đúng từng chữ có dấu ⇒ dùng từ gốc 1 chữ. Từ mới tải từ 01/01/2024.
+
+| Nhóm (1 file Sheet) | Từ khoá | Dùng để |
+|---|---|---|
+| `NG-MANIPLER` Kìm đính da | da · bấm · Skin · Staple · Staples · Manipler · đóng vết · vết mổ | phủ đủ tên ghim da + cách đóng da khác (keo, băng dán); đã có sẵn: Ghim · Stapler · Khâu da · Đính da · kìm · kẹp |
+| `NG-KHOP` Thay khớp háng, gối | háng · khớp · gối · chỏm · chuôi · cối · xi măng | 1 bộ khớp háng / gối = 1 ca |
+| `NG-CTCH` Kết hợp xương | nẹp · đinh | 1 nẹp hoặc 1 đinh nội tủy ≈ 1 ca |
+| `NG-CK` Chuyên khoa khác | sống · đĩa đệm · đa trục | mổ cột sống |
+| | sọ · não · vá màng | mổ sọ não (1 miếng vá màng cứng / 1 bộ vá sọ ≈ 1 ca) |
+| | phổi · van tim · mạch nhân tạo | mổ tim hở (1 phổi nhân tạo = 1 ca) |
+| | khâu nối · thoát vị · bụng | mổ bụng mở, thoát vị (1 lưới = 1 ca) |
+| | đẻ · lấy thai · sanh · sản khoa | mổ lấy thai (bộ khăn mổ lấy thai) |
+| | bỏng | ghép da (ghép / lấy da đã có trong "da") |
+| | khăn · săng · toan | bộ khăn mổ theo chuyên khoa (1 bộ = 1 ca) — con số đối chiếu chung |
+| | dẫn lưu | bộ dẫn lưu vết mổ kín ≈ 1 ca mổ lớn |
+
+Không thêm: **vít** (mỗi ca nhiều vít, không suy ra số ca; vít cột sống đã có trong "sống" / "đa trục") · đùi, chày (đã có trong "nẹp", "đinh", "xương") · tim, vú, giáp, áp lực (nhiều dòng không liên quan).
+Khi phân tích: một mặt hàng nằm ở nhiều tab ⇒ gộp theo số TBMT + tên hàng + nhà thầu trước khi cộng; số ca suy ra là **ước tính** từ hàng trúng thầu của bệnh viện công lập.
+
+**Tải theo lượt ngắn + email khi xong (máy chủ v1.3)**: tiện ích tự bỏ lượt chạy quá 3 giờ ⇒ `op=list` chỉ bật số từ khoá vừa ~60 khoảng ngày, xong lượt tiện ích tự hỏi lại và chạy tiếp.
+`op=batch {title, kws}` = bộ tải trước mọi từ khoá khác; đủ bộ ⇒ 1 email (số dòng từng từ khoá + link file), KHÔNG đánh dấu tháng. Đặt bộ: workflow **KQTT theo từ khoá — áp dụng bộ từ khoá** ▸ mode `run`, batch `1`; xem còn chờ gì: `op=batch` không tham số.
