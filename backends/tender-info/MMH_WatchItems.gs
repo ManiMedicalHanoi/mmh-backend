@@ -123,7 +123,13 @@ function wtiPut_(p) {
     const all = R.length, tot = wtiNum_(p.total) || R.reduce(function (s, r) { return s + (r[8] || 0); }, 0);
     const o = { v: 1, t: tot, r: R }; let s = JSON.stringify(o);
     if (s.length > WTI.CELL) { R.forEach(function (r) { r[2] = r[2].slice(0, 50); r[1] = r[1].slice(0, 110); }); s = JSON.stringify(o); }
-    while (s.length > WTI.CELL && o.r.length > 1) { o.r.pop(); o.cut = all; s = JSON.stringify(o); }
+    // 25/12/2026: ô Sheet tối đa 50.000 ký tự ⇒ bỏ dòng KHÔNG thuộc nhóm SP MMH trước (từ cuối lên) — trước đây cắt thẳng từ cuối nên mất dòng dao ở STT 378, 379 của danh mục 400 dòng
+    while (s.length > WTI.CELL && o.r.length > 1) {
+      let k = Math.max(1, Math.ceil(o.r.length * 0.04)); o.cut = all;
+      for (let i = o.r.length - 1; i >= 0 && k > 0; i--) if (!o.r[i][10]) { o.r.splice(i, 1); k--; }
+      while (k-- > 0 && o.r.length > 1) o.r.pop();
+      s = JSON.stringify(o);
+    }
     const mmh = R.filter(function (r) { return r[10] && r[11] !== 'low'; }).map(function (r) { return r[10]; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
     row = [id, wtBare_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), all ? 'Có danh mục' : 'Không có danh mục', all, mmh.join(', '), tot, s, wtS_(p.url), +p.usd || 0, wtS_(p.model).slice(0, 40)];
   }
@@ -132,6 +138,12 @@ function wtiPut_(p) {
   wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: 0, in: +p.tin || 0, out: +p.tout || 0 });
   return { ok: true, id: id, status: row[6], n: row[7], mmh: row[8] };
 }
+/** ≤ maxR dòng: mọi dòng nhóm SP MMH + các dòng đầu tiên còn lại, giữ thứ tự tài liệu (trước đây chỉ lấy maxR dòng đầu ⇒ mất hàng nằm cuối danh mục dài) */
+function wtiPick_(R, maxR) {
+  if (R.length <= maxR) return R;
+  let n = maxR - R.filter(function (x) { return x[10] && x[11] !== 'low'; }).length;
+  return R.filter(function (x) { return (x[10] && x[11] !== 'low') || n-- > 0; }).slice(0, Math.max(maxR, 300));
+}
 /** đọc mọi danh mục đã dựng: ix[số gói] = [{k, u, n, t, r}] (≤ maxR dòng / tài liệu) */
 function wtiAll_(maxR) {
   const ix = {}; maxR = maxR || 80;
@@ -139,7 +151,7 @@ function wtiAll_(maxR) {
     const b = wtS_(r[1]); if (!b || !/^Có danh mục|^Không có danh mục/.test(wtS_(r[6]))) return;
     const j = wtJson_(wtS_(r[10]), null); if (!j) return;
     (ix[b] = ix[b] || []).push({ k: wtS_(r[3]) || wtS_(r[4]), s: wtS_(r[2]), u: wtS_(r[11]), n: +r[7] || 0, t: +j.t || 0, at: wtTs_(r[5]).slice(0, 10),
-      r: (j.r || []).slice(0, maxR).map(function (x) { return [x[1].slice(0, 100), x[3], x[5], x[6], x[7], x[8], x[11] === 'low' ? '' : x[10], x[9].slice(0, 60)]; }) });
+      r: wtiPick_(j.r || [], maxR).map(function (x) { return [x[1].slice(0, 100), x[3], x[5], x[6], x[7], x[8], x[11] === 'low' ? '' : x[10], x[9].slice(0, 60)]; }) });
   });
   return ix;
 }

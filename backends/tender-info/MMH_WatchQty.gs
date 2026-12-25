@@ -51,7 +51,7 @@ function wtqyIndex_(want) {
         const b = wtS_(r[1]); if (!want[b] || !/^Có danh mục/.test(wtS_(r[6]))) return;
         const j = wtJson_(wtS_(r[10]), null); if (!j || !j.r) return;
         const L = ix[b] = ix[b] || [];
-        j.r.forEach(function (x) { if (L.length < 400 && wtS_(x[1])) L.push([wtS_(x[1]).slice(0, 160), wtS_(x[5]).slice(0, 20), +x[6] || 0, +x[7] || 0, +x[8] || 0, x[11] === 'low' ? '' : wtS_(x[10]), wtS_(x[9]).slice(0, 60)]); });
+        j.r.forEach(function (x) { if ((L.length < 400 || (x[10] && x[11] !== 'low')) && wtS_(x[1])) L.push([wtS_(x[1]).slice(0, 160), wtS_(x[5]).slice(0, 20), +x[6] || 0, +x[7] || 0, +x[8] || 0, x[11] === 'low' ? '' : wtS_(x[10]), wtS_(x[9]).slice(0, 60)]); });
       });
     });
   }

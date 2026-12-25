@@ -25,7 +25,12 @@ PAR = max(1, min(6, int(os.environ.get('IT_PAR') or 3)))   # 20/12/2026: dựng 
 DRY = os.environ.get('IT_DRY') == '1'
 ONLY = os.environ.get('IT_ONLY') or ''
 CHUNK = 24000          # ký tự / lần hỏi
-MAXC = 120000          # tối đa ký tự vùng bảng / tài liệu
+MAXC = 240000          # tối đa ký tự vùng bảng / tài liệu
+# 25/12/2026 (người dùng: gói PL2600470696 có 2 dòng dao ở STT 378, 379 mà email chỉ hiện 1): bản scan dài bị cắt ở 24 trang đầu và đọc tuần tự quá lâu nên không bao giờ dựng xong
+PG_FIRST, PG_MAX, PG_PART = 24, 80, 4   # 24 trang bảng đầu + mọi trang sau có từ khoá sản phẩm MMH (tổng ≤ 80), mỗi lần hỏi 4 trang
+OCR_PAR, ASK_PAR = 4, 4
+os.environ.setdefault('OMP_THREAD_LIMIT', '1')   # Tesseract 1 luồng / trang, chạy 4 trang cùng lúc nhanh hơn
+PROD = re.compile(r'\bdao\b|phaco|nhãn khoa|nhan khoa|chỉ (khâu|phẫu|không|tiêu|nylon|poly|lụa|silk)|trâm|composite|trám răng|mũi khoan|bond|keo dán|tẩy trắng|ghim|đính da|nội nha|ống tủy|kẹp|kìm|panh', re.I)
 PRICE = {'in': 0.10, 'out': 0.50, 'cw': 0.125, 'cr': 0.01}   # USD / 1 triệu token (Claude Haiku 5.5), như ai_verify.py
 GROUPS = ['NK-TRAM-TAY', 'NK-TRAM-MAY', 'NK-TRAM-BIT', 'NK-MUI-KHOAN', 'NK-CHI', 'NK-COMPOSITE', 'NK-KEO-DAN', 'NK-TAY-TRANG',
           'MK-DAO', 'MK-CHI', 'MK-TROCAR', 'MK-KEP', 'MK-MOC-BE', 'NG-MANIPLER', 'NG-DAO', 'NG-KIM', 'NONE']
@@ -114,16 +119,15 @@ def ask(client, hb, it, part, k, nk):
 def pdf_pages(path):
     """[(trang, chữ, scan?)] — trang ít chữ ⇒ OCR (để biết trang nào có bảng)"""
     r = DT.run(['pdfinfo', path], 60); m = re.search(rb'Pages:\s+(\d+)', r.stdout or b''); n = int(m.group(1)) if m else 0
-    out = []
-    for i in range(1, n + 1):
+    def one(i):
         t = DT.run(['pdftotext', '-layout', '-f', str(i), '-l', str(i), path, '-'], 120).stdout.decode('utf-8', 'replace'); scan = False
         if len(re.sub(r'\s', '', t)) < 80 and i <= DT.OCR_PAGES:
             d = tempfile.mkdtemp(); DT.run(['pdftoppm', '-r', '200', '-gray', '-f', str(i), '-l', str(i), '-png', path, os.path.join(d, 'pg')], 180)
             img = next((os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.png')), None)
             if img: t = DT.run(['tesseract', img, '-', '-l', 'vie+eng', '--psm', '6'], 300).stdout.decode('utf-8', 'replace')
             shutil.rmtree(d, ignore_errors=True); scan = True
-        out.append((i, t, scan))
-    return out
+        return i, t, scan
+    with ThreadPoolExecutor(max_workers=OCR_PAR) as ex: return list(ex.map(one, range(1, n + 1)))
 
 
 def page_jpg(path, i):
@@ -149,9 +153,10 @@ def fetch(it):
     try:
         if p.lower().endswith('.pdf'):
             P = pdf_pages(p)
-            if any(sc for _, _, sc in P):   # có trang scan ⇒ gửi ẢNH các trang có bảng (≤ 24 trang)
+            if any(sc for _, _, sc in P):   # có trang scan ⇒ gửi ẢNH các trang có bảng
                 mk = [i for i, t, _ in P if region(t).strip() and region(t) != t[:CHUNK] or re.search(r'\d{1,3}(?:[.,]\d{3}){1,}', t)]
-                pick = sorted(set(mk))[:24] or [i for i, _, _ in P][:8]
+                T = {i: t for i, t, _ in P}; mk = sorted(set(mk))
+                pick = sorted((mk[:PG_FIRST] + [i for i in mk[PG_FIRST:] if PROD.search(T[i])])[:PG_MAX]) or [i for i, _, _ in P][:8]
                 return {'pages': [(i, page_jpg(p, i)) for i in pick], 'how': 'ảnh trang (scan)'}
             return {'text': '\n'.join(t for _, t, _ in P), 'how': 'pdftotext'}
         how = set(); t = DT.any_text(p, how)
@@ -159,18 +164,30 @@ def fetch(it):
     finally: shutil.rmtree(d, ignore_errors=True)
 
 
+def ask_split(client, hb, it, part, k, nk, depth=0):
+    """câu trả lời bị cắt (danh mục quá dài) ⇒ chia đôi phần đó hỏi lại, trước đây bỏ cả tài liệu"""
+    r = ask(client, hb, it, part, k, nk)
+    if 'max_tokens' not in str(r.get('err') or '') or depth > 3 or len(part) < 2: return r
+    if isinstance(part, list): h = len(part) // 2; A, B = part[:h], part[h:]
+    else: L = part.split('\n'); h = len(L) // 2; A, B = '\n'.join(L[:h]), '\n'.join(L[max(0, h - 6):])
+    a, b = ask_split(client, hb, it, A, k, max(2, nk), depth + 1), ask_split(client, hb, it, B, k, max(2, nk), depth + 1)
+    o = {x: r.get(x, 0) + a.get(x, 0) + b.get(x, 0) for x in ('usd', 'tin', 'tout')}
+    if a.get('err') and b.get('err'): return dict(o, err=a['err'])
+    return dict(o, items=(a.get('items') or []) + (b.get('items') or []), total=a.get('total') or b.get('total') or 0, has=True)
+
+
 def build(client, hb, it):
     r = fetch(it)
     if r.get('err'): return {'err': r['err'], 'usd': 0}
     if r.get('pages'):
-        pg = [x for x in r['pages'] if x[1]]; P = [pg[i:i + 8] for i in range(0, len(pg), 8)]
+        pg = [x for x in r['pages'] if x[1]]; P = [pg[i:i + PG_PART] for i in range(0, len(pg), PG_PART)]
     else:
         reg = region(r['text'])
         if not reg.strip(): return {'items': [], 'total': 0, 'usd': 0, 'how': r.get('how'), 'note': 'không thấy bảng'}
         P = chunks(reg)
     items, tot, acc = [], 0, {'usd': 0, 'tin': 0, 'tout': 0}
-    for k, part in enumerate(P, 1):
-        res = ask(client, hb, it, part, k, len(P))
+    with ThreadPoolExecutor(max_workers=ASK_PAR) as ex: R = list(ex.map(lambda z: ask_split(client, hb, it, z[1], z[0], len(P)), enumerate(P, 1)))
+    for res in R:
         for x in ('usd', 'tin', 'tout'): acc[x] += res.get(x, 0)
         if res.get('err'): return dict(acc, err=res['err'])
         seen = {(str(x.get('n')), (x.get('name') or '')[:40].lower()) for x in items}

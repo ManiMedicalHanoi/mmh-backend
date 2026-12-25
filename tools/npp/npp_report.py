@@ -302,7 +302,8 @@ def knife_basis(R):
 
 def mani_match(ltype, lot_name, spec):
     """⇒ {'codes': mã đáp ứng, 'basis': thông số HSMT đã đối chiếu, 'why': lý do không có mã, 'check': hàm kiểm 1 mã}"""
-    if not spec: return {'codes': [], 'basis': [], 'why': 'Chưa đọc được yêu cầu kỹ thuật của phần này trong HSMT', 'check': lambda c: None}
+    lot_name, spec = str(lot_name or '').replace('°', ' độ '), str(spec or '').replace('°', ' độ ')     # 25/12/2026: "góc 15°" = "15 độ"
+    if not spec.strip(): return {'codes': [], 'basis': [], 'why': 'Chưa đọc được yêu cầu kỹ thuật của phần này trong HSMT', 'check': lambda c: None}
     if ltype == 'chi':
         R = sut_req(lot_name, spec)
         if not R['mat'] or not R['size']:
