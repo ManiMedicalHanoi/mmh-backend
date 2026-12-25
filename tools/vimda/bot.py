@@ -6,7 +6,7 @@
 Dòng "Chưa đọc tài liệu" của lượt trước được làm lại ở lượt này.
 
 Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · VM_MODE run | dry (không ghi) · VM_FORCE=1 (chạy dù tháng này đã xong) · VM_CTY (tên công ty, cách dấu phẩy)
-VM_MAX (hồ sơ mới tối đa / lượt, 120) · VM_MIN (phút, 200) · VM_BOOK (ID bản sao thử, tên bắt đầu bằng "THỬ") · VM_GIA=n (thử: coi n hồ sơ mới nhất mỗi công ty là chưa có) · VM_USD (trần Claude / lượt, 1)
+VM_MAX (hồ sơ mới tối đa / lượt, 120) · VM_MIN (phút, 200) · VM_BOOK (ID bản sao thử, tên bắt đầu bằng "THỬ") · VM_GIA=n (thử: coi n hồ sơ mới nhất mỗi công ty là chưa có) · VM_LAI (mã hồ sơ cần viết lại mô tả) · VM_USD (trần Claude / lượt, 1)
 ⚠ Kho công khai, log ai cũng đọc được: chỉ in tên công ty, mã hồ sơ, số đếm. Không in chữ trong tài liệu.
 """
 import base64, collections, datetime, json, os, pathlib, re, sys, time, urllib.request
@@ -79,6 +79,10 @@ def main():
     if K['thang'] == thang and not E('VM_FORCE') and not E('VM_BOOK') and CHAY: log('Tháng', thang, 'đã xong, dừng'); return 0
     rieng = K['ids'] is None; K['ids'] = K['ids'] or []; co = {str(i) for i, _ in K['ids']}; cua = collections.Counter(n for _, n in K['ids']); cho = dict((str(i), d) for i, d in K['cho']); bang = hang.bang(K['hang']); gia = int(E('VM_GIA') or 0)
 
+    lai_ma = set(re.findall(r'\d+', E('VM_LAI') or ''))          # viết lại mô tả cho đúng các hồ sơ này (đã có trong Sheet, đã có file trên Drive)
+    if lai_ma:
+        loc = sorted({n for i, n in K['ids'] if str(i) in lai_ma}); CT = [c for c in CT if c['ten'] in loc]; cho.update({str(i): cho.get(str(i), 1) for i, _ in K['ids'] if str(i) in lai_ma})
+
     # ── quét danh sách ──
     m = cong.do()
     log('Cổng Bộ Y tế:', m)
@@ -101,6 +105,7 @@ def main():
     for t, (c, d) in DS.items():
         if t not in hong: mat += [str(i) for i, n in K['ids'] if n == t and str(i) not in d]
     MOI = [(c, r) for c, d in DS.values() for j, r in enumerate(d.values()) if (gia and j < gia) or (not rieng and (r['hs'] not in co or r['hs'] in cho))]
+    if lai_ma: MOI = [x for x in MOI if x[1]['hs'] in lai_ma]
     tong = len(MOI); MOI = MOI[:int(E('VM_MAX') or 120)]
     log('Đã quét', len(DS), 'công ty,', sum(len(d) for _, d in DS.values()), 'hồ sơ · cần làm', tong, '(làm lại', sum(r['hs'] in cho for _, r in MOI), ') · không còn trên cổng', len(mat), '· quét hỏng', len(hong))
 
