@@ -70,6 +70,8 @@ function wtDo_(a, p) {
   if (a === 'botComp') return (wtBotOk_(p.key) || wtauKeyOk_(p.key)) ? wtcpAction_(p) : { ok: false, code: 'KEY', error: 'Khoá không đúng.' };
   // 10/12/2026 — MMH_SheetReplace.gs: ghi đè nội dung 1 Google Sheet bằng file .xlsx (giữ link), khoá = 8 ký tự cuối Script ID
   if (a === 'botSheetReplace') return wtauKeyOk_(p.key) ? wtsrDo_(p) : { ok: false, code: 'KEY', error: 'Khoá không đúng.' };
+  // 25/12/2026 — MMH_Vimda.gs: bot hồ sơ đăng ký cổng Bộ Y tế (docs/ho-so-byt.md). Ghi cần khoá bot; op=stat (số đếm) nhận cả 8 ký tự cuối Script ID
+  if (a === 'botVm') { const bot = wtBotOk_(p.key); if (!bot && !wtauKeyOk_(p.key)) return { ok: false, code: 'KEY', error: 'Khoá không đúng.' }; return vmAction_(Object.assign({}, p, { _doc: bot ? 0 : 1 })); }
   if (/^bot/.test(a)) {
     if (!wtBotOk_(p.key)) {
       // v1.9 — tiện ích Chrome / Edge "MMH Tải hồ sơ thầu" dùng PHIÊN EMAIL của người cài (không cần khoá bot), chỉ các lệnh tải (MMH_WatchExt.gs)

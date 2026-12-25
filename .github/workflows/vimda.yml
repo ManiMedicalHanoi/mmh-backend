@@ -1,0 +1,44 @@
+name: Hồ sơ Bộ Y tế — bot tải + viết mô tả
+# 25/12/2026 (người dùng: "lưu vào back end, cả rules, cài bot tải thông tin luôn"): quét cổng vimda.moh.gov.vn cho 39 công ty (tools/vimda/congty.json)
+# ⇒ hồ sơ mới: tải tài liệu, che thông tin cá nhân, đưa lên Drive, Claude viết mô tả, thêm dòng vào Google Sheet "Danh mục hàng đăng ký Bộ Y tế". Quy tắc: docs/ho-so-byt.md
+# Lịch: 05:20 giờ VN các ngày 02 → 06 hằng tháng; tháng đã xong thì lượt sau dừng ngay (chạy nhiều ngày vì lịch GitHub hay bỏ lượt và cổng hay quá tải).
+# ⚠ Kho công khai: log chỉ có tên công ty, mã hồ sơ, số đếm; không lưu artifact.
+on:
+  schedule:
+    - cron: '20 22 1-5 * *'
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run = ghi thật · dry = chỉ xem, không ghi', type: choice, options: [run, dry], default: run }
+      force: { description: 'Chạy dù tháng này đã xong', type: boolean, default: true }
+      cty: { description: 'Chỉ các công ty này (tên như congty.json, cách dấu phẩy) — trống = tất cả', default: '' }
+      max: { description: 'Số hồ sơ mới tối đa / lượt', default: '120' }
+      book: { description: 'ID bản sao thử của Google Sheet (tên bắt đầu bằng THỬ) — trống = file thật', default: '' }
+      gia: { description: 'Thử: coi n hồ sơ mới nhất mỗi công ty là chưa có (chỉ dùng với bản thử hoặc dry)', default: '' }
+  push:      # sửa bot trên nhánh ⇒ kiểm + chạy thử 2 công ty, không ghi gì
+    branches: ['claude/**']
+    paths: ['tools/vimda/**', '.github/workflows/vimda.yml']
+concurrency: { group: "vimda-${{ github.ref }}", cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Công cụ đọc PDF, đọc chữ trên ảnh
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils ghostscript tesseract-ocr tesseract-ocr-vie >/dev/null
+          pip install -q beautifulsoup4 lxml pypdf pymupdf "anthropic==2.15.0"
+      - name: Kiểm quy tắc
+        run: python3 tools/vimda/test_vimda.py
+      - name: Quét cổng, tải, viết mô tả, ghi Sheet
+        env:
+          WT_BOT_KEY: ${{ secrets.WT_BOT_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          VM_MODE: ${{ github.event_name == 'push' && 'dry' || inputs.mode || 'run' }}
+          VM_FORCE: ${{ inputs.force && '1' || '' }}
+          VM_CTY: ${{ github.event_name == 'push' && 'Anh Duy,Hải Long' || inputs.cty }}
+          VM_MAX: ${{ inputs.max || '120' }}
+          VM_BOOK: ${{ inputs.book }}
+          VM_GIA: ${{ github.event_name == 'push' && '2' || inputs.gia }}
+        run: python3 tools/vimda/bot.py
