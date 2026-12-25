@@ -75,9 +75,9 @@ def main():
     K = may_chu('known')
     if not K.get('ok'):
         if CHAY or not E('VM_GIA'): log('Máy chủ không trả danh sách đã có:', K.get('code') or K.get('error')); return 1
-        log('Máy chủ chưa có lệnh botVm, chạy thử không cần máy chủ'); K = dict(ids=[], hang=[], loai=[], cho=[], thang='')
+        log('Máy chủ chưa có lệnh botVm, chạy thử không cần máy chủ'); K = dict(ids=None, hang=[], loai=[], cho=[], thang='')
     if K['thang'] == thang and not E('VM_FORCE') and not E('VM_BOOK') and CHAY: log('Tháng', thang, 'đã xong, dừng'); return 0
-    co = {str(i) for i, _ in K['ids']}; cua = collections.Counter(n for _, n in K['ids']); cho = dict((str(i), d) for i, d in K['cho']); bang = hang.bang(K['hang']); gia = int(E('VM_GIA') or 0)
+    rieng = K['ids'] is None; K['ids'] = K['ids'] or []; co = {str(i) for i, _ in K['ids']}; cua = collections.Counter(n for _, n in K['ids']); cho = dict((str(i), d) for i, d in K['cho']); bang = hang.bang(K['hang']); gia = int(E('VM_GIA') or 0)
 
     # ── quét danh sách ──
     m = cong.do()
@@ -100,7 +100,7 @@ def main():
     hong = [c['ten'] for c in can]          # không kết luận gì về các công ty này
     for t, (c, d) in DS.items():
         if t not in hong: mat += [str(i) for i, n in K['ids'] if n == t and str(i) not in d]
-    MOI = [(c, r) for c, d in DS.values() for j, r in enumerate(d.values()) if r['hs'] not in co or r['hs'] in cho or (gia and j < gia)]
+    MOI = [(c, r) for c, d in DS.values() for j, r in enumerate(d.values()) if (gia and j < gia) or (not rieng and (r['hs'] not in co or r['hs'] in cho))]
     tong = len(MOI); MOI = MOI[:int(E('VM_MAX') or 120)]
     log('Đã quét', len(DS), 'công ty,', sum(len(d) for _, d in DS.values()), 'hồ sơ · cần làm', tong, '(làm lại', sum(r['hs'] in cho for _, r in MOI), ') · không còn trên cổng', len(mat), '· quét hỏng', len(hong))
 
