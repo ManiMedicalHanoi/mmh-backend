@@ -1,0 +1,168 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════
+   RH_NewMember.gs — v1.0 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
+   (người dùng yêu cầu: "Viet Ha, Khang đang làm việc thế nào thì Thang như vậy").
+   Khai báo người mới ở NM.WHO (tên PIC, phần trước @, đồng nghiệp mẫu) — chỉ nhận người khai báo sẵn, không nhận tên / email từ URL.
+   Workflow "Kiểm tra" ▸ ping = training?action=nmTeam&key=<8 ký tự cuối Script ID>&op=…&full=1
+     · op=lists&f=<khoá file NM.FILES>[&run=1] : ô chọn (Data validation) của file có tên đồng nghiệp mẫu mà chưa có người mới
+         – danh sách gõ thẳng ⇒ thêm tên vào danh sách · danh sách lấy từ vùng ô ⇒ ghi tên vào ô TRỐNG đầu tiên sau tên cuối của vùng
+         – vùng hết chỗ / vùng là công thức ⇒ chỉ báo, không sửa. Không xoá, không ghi đè ô nào.
+     · op=files[&run=1]  : quyền từng file NM.FILES — đồng nghiệp mẫu có quyền mà người mới chưa có ⇒ cấp CÙNG mức (không gửi email của Google)
+     · op=drives[&run=1] : Drive dùng chung có CẢ HAI đồng nghiệp mẫu là thành viên ⇒ thêm người mới cùng mức (mức thấp hơn trong hai người)
+     · op=shared         : đếm file / folder khác cả hai đồng nghiệp mẫu cùng được chia sẻ (chỉ đếm)
+   Mặc định chỉ xem trước; run=1 mới ghi. Log Actions công khai ⇒ không trả email, không trả nội dung ô.
+   ════════════════════════════════════════════════════════════════════════════════════════ */
+var NM = {
+  WHO: { pic: 'Thang', local: 'mmh.hanoi3', like: [['Viet Ha', 'mmh.hanoi2'], ['Khang', 'mmh.saigon1']] },
+  DOM: 'manimedicalhanoi.com',
+  FILES: {
+    marketing: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8', management: '1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ',
+    backoffice: '1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', training: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',
+    trip: '15dAQYOG1aJRX-jByVmRFeSFOIPRtdVW7wDvwC_nxJUA', 'mkt-online': '1JbuvmdfJAX2f8fl49tpcJhgepyGLm81GOS4xXiEKSfc',
+    'mkt-offline': '16vIDYRhm6Cj9DN4C26rvbBPW1hF3vAnZ7lgl6Bd02w8', kpi: '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0',
+    'crm-dental': '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0', 'crm-surgical': '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM',
+    'crm-eyeless': '1FxMj1uWZBi6yimnAlPCOG0dh2OF0dFfWIQntFXVduZA', 'cust-data': '1fJlW-23rgyZEdYXPfcojTRX0P9xEDrgI4QUxw5kUXgw',
+    turnover: '1bujnLrxerjUM1gR3aOoy3r4gvTp4pNyPwJM-ra5iFe8', 'asset-out': '1ePdhd69If-OACzbB34pGn00-K3WWaGLrUAa5oJzc4jc',
+    'expense-giang': '14vzawICf83AW6UNNBjy9pQYMSsMIOxcnz-xWn9QukG8', 'tender-info': '1KdaCm3DZbOMvRwtZW-nGiRrpkaEhywg69MKCrTs80Nk',
+    'tender-icare': '1VfJVBJ4XTTOnjF2z3ZyZAq9PTIeIvB8Nf5a8fikT9Zs', 'tender-hungvi': '1N42yeU1hSOMZT9BgVPZ8x625BGaNI705u5REkc1Uzx8',
+    'tender-kqtt': '1lI1s1nEyRtSluQiCJu2sdkgZdP38A35qYFdzOvVXE7I', 'ophth-tskt': '17fNu-K41-QfkCBc3Hxz5fuFl7MNqH4UuelyzRtr_I-Y',
+    'mkt-reg': '1fzV1vc-C0U-PdFq3O8P7mceOWs9hj5qGKY6eyYSvkS0', 'product-data': '1IQmW_8kD-YqlxVR_FVvmyYvtZwMLBmvuMIfySbgKmAo',
+    'na-surgical (folder)': '1-xIoO2okkelHJwUHDkUqtSDIEdhRfdgr'
+  },
+  RANK: { reader: 1, commenter: 2, writer: 3, fileOrganizer: 4, organizer: 5 }
+};
+
+function apiNmTeam(p) {
+  if (hubNorm(p.key) !== ScriptApp.getScriptId().slice(-8)) return {ok: false, code: 'KEY'};
+  var op = hubNorm(p.op), run = hubNorm(p.run) === '1';
+  if (op === 'lists') return nmLists_(hubNorm(p.f), run);
+  if (op === 'files') return nmFiles_(run);
+  if (op === 'drives') return nmDrives_(run);
+  if (op === 'shared') return nmShared_();
+  return {ok: false, error: 'op = lists | files | drives | shared'};
+}
+
+/* ───────── danh sách chọn ───────── */
+function nmHas_(arr, name) { var k = hubKeyV(name); return arr.some(function(v){ return hubKeyV(v) === k; }); }
+function nmNeed_(arr) { return NM.WHO.like.some(function(x){ return nmHas_(arr, x[0]); }) && !nmHas_(arr, NM.WHO.pic); }
+function nmLists_(f, run) {
+  var id = NM.FILES[f]; if (!id || /folder/.test(f)) return {ok: false, error: 'f = ' + Object.keys(NM.FILES).join(' | ')};
+  var ss = SpreadsheetApp.openById(id), T = SpreadsheetApp.DataValidationCriteria, seen = {}, out = [];
+  ss.getSheets().forEach(function(sh){
+    var lr = sh.getMaxRows(), lc = sh.getLastColumn(); if (!lc || !sh.getLastRow()) return;
+    var n = Math.min(60, lr), D;
+    try { D = sh.getRange(1, 1, n, lc).getDataValidations(); } catch (e) { out.push({sheet: sh.getName(), err: String(e.message || e).slice(0, 80)}); return; }
+    for (var c = 0; c < lc; c++) {
+      var done = {};
+      for (var r = 0; r < n; r++) {
+        var dv = D[r][c]; if (!dv) continue;
+        var t = dv.getCriteriaType(), a = dv.getCriteriaValues();
+        if (t === T.VALUE_IN_LIST) {
+          var L = (a[0] || []).map(String), lk = 'L' + L.join('|'); if (done[lk]) continue; done[lk] = 1;
+          if (!nmNeed_(L)) continue;
+          var it = {sheet: sh.getName(), col: c + 1, kind: 'danh sách gõ', n: L.length, strict: !dv.getAllowInvalid()};
+          if (run) { try { it.cells = nmFixList_(sh, c + 1); } catch (e1) { it.err = String(e1.message || e1).slice(0, 120); } }
+          out.push(it);
+        } else if (t === T.VALUE_IN_RANGE) {
+          var g = a[0]; if (!g) continue;
+          var gk = g.getSheet().getName() + '!' + g.getA1Notation(); if (seen[gk]) { continue; } seen[gk] = 1;
+          var V = g.getDisplayValues(), flat = V.map(function(x){ return x[0]; });
+          if (!nmNeed_(flat)) continue;
+          var o = {sheet: sh.getName(), col: c + 1, kind: 'vùng ô', src: gk, strict: !dv.getAllowInvalid()};
+          var last = -1; flat.forEach(function(v, i){ if (String(v).trim()) last = i; });
+          var F = g.getFormulas(), hasF = F.some(function(x){ return !!x[0]; });
+          if (hasF) o.note = 'vùng có công thức';
+          else if (g.getNumColumns() > 1) o.note = 'vùng nhiều cột';
+          else if (last + 1 >= flat.length) o.note = 'hết chỗ trong vùng';
+          else {
+            o.row = g.getRow() + last + 1;
+            if (run) { g.getSheet().getRange(o.row, g.getColumn()).setValue(NM.WHO.pic); o.done = true; }
+          }
+          out.push(o);
+        }
+      }
+    }
+  });
+  if (run) { SpreadsheetApp.flush(); hubLog('INFO', 'nmTeam', 'lists ' + f + ': ' + out.length, ''); }
+  return {ok: true, f: f, run: run, n: out.length, items: out};
+}
+/* thêm tên vào mọi ô của cột có danh sách gõ thẳng chứa đồng nghiệp mẫu */
+function nmFixList_(sh, col) {
+  var T = SpreadsheetApp.DataValidationCriteria, rg = sh.getRange(1, col, sh.getMaxRows(), 1), D = rg.getDataValidations(), n = 0, from = -1, to = -1, memo = {};
+  D.forEach(function(x, i){
+    var dv = x[0]; if (!dv || dv.getCriteriaType() !== T.VALUE_IN_LIST) return;
+    var a = dv.getCriteriaValues(), L = (a[0] || []).map(String); if (!nmNeed_(L)) return;
+    var k = L.join('|') + '#' + a[1] + dv.getAllowInvalid();
+    if (!memo[k]) { var at = -1; L.forEach(function(v, j){ if (NM.WHO.like.some(function(q){ return hubKeyV(q[0]) === hubKeyV(v); })) at = j; });
+      var M = L.slice(); M.splice(at + 1, 0, NM.WHO.pic); memo[k] = dv.copy().requireValueInList(M, a[1] !== false).build(); }
+    D[i][0] = memo[k]; n++; if (from < 0) from = i; to = i;
+  });
+  if (n) sh.getRange(from + 1, col, to - from + 1, 1).setDataValidations(D.slice(from, to + 1));
+  return n;
+}
+
+/* ───────── quyền Google Drive (Drive API v3 bằng quyền tài khoản chủ script) ───────── */
+function nmApi_(method, path, body) {
+  var r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/' + path, {method: method, muteHttpExceptions: true, contentType: 'application/json',
+    headers: {Authorization: 'Bearer ' + ScriptApp.getOAuthToken()}, payload: body ? JSON.stringify(body) : undefined});
+  var c = r.getResponseCode(), j = {}; try { j = JSON.parse(r.getContentText() || '{}'); } catch (e) {}
+  if (c >= 300) throw new Error(c + ' ' + ((j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason) || ''));
+  return j;
+}
+function nmPerms_(id) {
+  var out = [], tk = '';
+  do {
+    var j = nmApi_('get', 'files/' + id + '/permissions?supportsAllDrives=true&pageSize=100&fields=nextPageToken,permissions(id,type,role,emailAddress,domain,permissionDetails(inherited,role))' + (tk ? '&pageToken=' + encodeURIComponent(tk) : ''));
+    out = out.concat(j.permissions || []); tk = j.nextPageToken || '';
+  } while (tk);
+  return out;
+}
+function nmRole_(P, local) {
+  var h = P.filter(function(x){ return x.type === 'user' && hubPrefix(x.emailAddress) === local; })[0];
+  if (!h) return null;
+  var det = h.permissionDetails || [];
+  return {role: h.role === 'owner' ? 'writer' : h.role, inh: det.length ? det.every(function(d){ return d.inherited; }) : false};
+}
+function nmGrant_(id, role) {
+  nmApi_('post', 'files/' + id + '/permissions?supportsAllDrives=true&sendNotificationEmail=false&fields=id', {type: 'user', role: role, emailAddress: NM.WHO.local + '@' + NM.DOM});
+}
+function nmFiles_(run) {
+  var out = [];
+  Object.keys(NM.FILES).forEach(function(k){
+    var o = {f: k};
+    try {
+      var P = nmPerms_(NM.FILES[k]), a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local);
+      o.like = a.map(function(x){ return x ? x.role + (x.inh ? ' (kế thừa)' : '') : '-'; }); o.now = me ? me.role : '-';
+      var g = P.filter(function(x){ return x.type === 'domain' || x.type === 'anyone' || x.type === 'group'; }).map(function(x){ return x.type + ':' + x.role; }); if (g.length) o.chung = g;
+      var best = a.filter(Boolean).sort(function(x, y){ return NM.RANK[y.role] - NM.RANK[x.role]; })[0];
+      if (best && (!me || NM.RANK[me.role] < NM.RANK[best.role])) { o.need = best.role; if (run) { nmGrant_(NM.FILES[k], best.role === 'organizer' || best.role === 'fileOrganizer' ? 'writer' : best.role); o.done = true; } }
+    } catch (e) { o.err = String(e.message || e).slice(0, 100); }
+    out.push(o);
+  });
+  if (run) hubLog('INFO', 'nmTeam', 'files: ' + out.filter(function(x){ return x.done; }).length, '');
+  return {ok: true, run: run, items: out};
+}
+function nmDrives_(run) {
+  var D = [], tk = '', out = [];
+  do { var j = nmApi_('get', 'drives?pageSize=100&fields=nextPageToken,drives(id,name)' + (tk ? '&pageToken=' + encodeURIComponent(tk) : '')); D = D.concat(j.drives || []); tk = j.nextPageToken || ''; } while (tk);
+  D.forEach(function(d){
+    var o = {drive: d.name};
+    try {
+      var P = nmPerms_(d.id), a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local);
+      o.like = a.map(function(x){ return x ? x.role : '-'; }); o.now = me ? me.role : '-';
+      if (a.every(Boolean) && !me) { o.need = a.map(function(x){ return x.role; }).sort(function(x, y){ return NM.RANK[x] - NM.RANK[y]; })[0]; if (run) { nmGrant_(d.id, o.need); o.done = true; } }
+    } catch (e) { o.err = String(e.message || e).slice(0, 100); }
+    out.push(o);
+  });
+  if (run) hubLog('INFO', 'nmTeam', 'drives: ' + out.filter(function(x){ return x.done; }).length, '');
+  return {ok: true, run: run, n: out.length, items: out};
+}
+function nmShared_() {
+  var q = NM.WHO.like.map(function(x){ var e = x[1] + '@' + NM.DOM; return "('" + e + "' in writers or '" + e + "' in readers)"; }).join(' and ') + ' and trashed=false';
+  var tk = '', n = 0, by = {}, t0 = Date.now();
+  do {
+    var j = nmApi_('get', 'files?corpora=allDrives&includeItemsFromAllDrives=true&supportsAllDrives=true&pageSize=1000&fields=nextPageToken,files(id,mimeType,driveId)&q=' + encodeURIComponent(q) + (tk ? '&pageToken=' + encodeURIComponent(tk) : ''));
+    (j.files || []).forEach(function(f){ n++; var k = (f.driveId ? 'drive chung' : 'My Drive') + ' · ' + String(f.mimeType).replace(/^application\/vnd\.google-apps\./, ''); by[k] = (by[k] || 0) + 1; });
+    tk = j.nextPageToken || '';
+  } while (tk && Date.now() - t0 < 45000);
+  return {ok: true, n: n, more: !!tk, by: by};
+}

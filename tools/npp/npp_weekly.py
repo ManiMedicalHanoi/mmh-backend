@@ -374,7 +374,7 @@ def email_body(parts, rows, tot, hl):
     K_ = N.K
     bh = best_html(best([x for _, T in parts for x in T['bestp']]), '')
     secs = ['Chỉ số chính theo NPP'] + (['Mã bán chạy nhất (đang cung cấp)'] if bh else []) + (['Các điểm cần chú ý'] if hl else [])
-    rr = [K_.p('Dear Viet Ha, Khang,'),
+    rr = [K_.p('Dear Viet Ha, Khang, Thang,'),
           K_.p(f'Hệ thống Theo dõi thầu gửi tổng hợp thầu của NPP Hùng Vĩ, iCare tuần <b>{d2(WSTART)} – {d2(WEND)}</b>: doanh số MMH ước tính FY{FYC} <b>{usd(tot["fy"])}</b>. Nội dung gồm:'),
           K_.ul([H(x) for x in secs]), K_.p('Chi tiết từng NPP (hợp đồng còn hiệu lực, hết hạn, chờ kết quả, kết quả mới) trong file PDF đính kèm; file "Đánh giá gói thầu" có từng gói NPP dự: hồ sơ mời thầu, biên bản mở thầu, kết quả và kết luận.'),
           K_.h(1, 'Chỉ số chính theo NPP'), K_.raw(K_.from_html(tbl(['Chỉ số', 'Hùng Vĩ', 'iCare', 'Tổng'], rows)))]

@@ -57,6 +57,7 @@ var USER_MAP = {
   /* ⭐ v9: Surgical Sales — làm được mọi thao tác như PIC Marketing */
   'mmh.hanoi2@manimedicalhanoi.com'    : { pic:'Viet Ha',   initials:'VH', role:'pic',     level:'pic',      title:'Surgical Sales PIC — North',  dept:'Sales & Marketing VN', team:'Surgical Sales Team', canAssign:false },
   'mmh.saigon1@manimedicalhanoi.com'   : { pic:'Khang',     initials:'KH', role:'pic',     level:'pic',      title:'Surgical Sales PIC — South',  dept:'Sales & Marketing VN', team:'Surgical Sales Team', canAssign:false },
+  'mmh.hanoi3@manimedicalhanoi.com'    : { pic:'Thang',     initials:'TG', role:'pic',     level:'pic',      title:'Surgical Sales PIC',          dept:'Sales & Marketing VN', team:'Surgical Sales Team', canAssign:false },   /* 25/12/2026 */
   'vtt.hoa@manimedicalhanoi.com'       : { pic:'Hoa',       initials:'HO', role:'manager', level:'hod',      title:'Head of Back Office',         dept:'Back-office', team:'Back-office', canAssign:true },
   'mmh.backoffice@manimedicalhanoi.com': { pic:'Dam Ha',    initials:'DH', role:'pic',     level:'lead',     title:'Stock Team Leader',           dept:'Back-office', team:'Stock Team', canAssign:false },
   'mmh.backoffice1@manimedicalhanoi.com':{ pic:'Hau',       initials:'HU', role:'pic',     level:'pic',      title:'Stock PIC',                   dept:'Back-office', team:'Stock Team', canAssign:false },

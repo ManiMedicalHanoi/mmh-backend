@@ -10,7 +10,7 @@ function mtaCfg_(team){
   var d = team ? team === 'dental' : /dental/.test(String(TEAM() || '').toLowerCase());
   return d ? { label:'Dental', tp:'TEAMDENTAL', pics:['Viet', 'Vinh', 'Phuong'],
                secs:[['fc','Forecast'], ['td','Sales opportunities'], ['od','Distributor support orders'], ['vis','Field visits & plan'], ['pr','Product presentations'], ['oth','Other matters']] }
-           : { label:'Surgical', tp:'TEAMSURGICAL', pics:['Viet Ha', 'Khang'],
+           : { label:'Surgical', tp:'TEAMSURGICAL', pics:['Viet Ha', 'Khang', 'Thang'],
                secs:[['fc','Forecast'], ['td','Sales opportunities'], ['vis','Field visits & plan'], ['pr','Product presentations'], ['oth','Other matters']] };
 }
 function mtaPk_(p){ return String(p || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]/g, ''); }

@@ -27,7 +27,7 @@ var AO = {
     ['Giang', 'mmh.product', 'smk'], ['Thuong', 'marketing.mmh', 'smk'], ['Trang', 'marketing.mmh2', 'smk'],
     ['Duc Anh', 'marketing.mmh1', 'smk'], ['Minh Trang', 'mmh.admin', 'smk'],
     ['Minh Viet', 'mmh.hanoi', 'smk'], ['Vinh', 'mmh.danang', 'smk'], ['Phuong', 'mmh.saigon', 'smk'],
-    ['Viet Ha', 'mmh.hanoi2', 'smk'], ['Khang', 'mmh.saigon1', 'smk'],
+    ['Viet Ha', 'mmh.hanoi2', 'smk'], ['Khang', 'mmh.saigon1', 'smk'], ['Thang', 'mmh.hanoi3', 'smk'],
     ['Dam Ha', 'mmh.backoffice', 'bo'], ['Hau', 'mmh.backoffice1', 'bo'], ['Ngoc', 'mmh.hanoi1', 'bo'],
     ['Mai', 'mmh.account', 'bo'], ['Dam Viet', 'mmh.order', 'bo'],
     ['Dao', 'manithailand', 'th'], ['Sui', 'manithailand1', 'th'], ['Yong', 'manithailand2', 'th'], ['Man', 'manithailand3', 'th']

@@ -202,6 +202,7 @@ function vsSetDentalSource(){
 var VS_PIC_ALIAS = {
   'viet ha': 'Viet Ha',  'vietha': 'Viet Ha',
   'khang': 'Khang',      'le thanh khang': 'Khang',
+  'thang': 'Thang',      'thắng': 'Thang',      /* 25/12/2026 — Surgical Sales PIC mới */
   'trang': 'Trang',      'nguyen trang': 'Trang',   /* ⭐ v2.2 — Eyeless Sales PIC */
   'vinh': 'Vinh',        'phuong': 'Phuong',
   'viet': 'Viet',        'minh viet': 'Viet'      // ⭐ USER_MAP dùng "Viet"

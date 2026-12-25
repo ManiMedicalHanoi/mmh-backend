@@ -9,10 +9,11 @@
  * Chạy ở tripMaster / tripPropose (≤ 1 lần / 6 giờ / backend, CacheService).                                          */
 var RHX_PEOPLE = [
   /* [tên PIC trên file Business Trip, email PIC, email Director, email HOD, CC (trống = chép CC của người cùng HOD)] */
-  ['Mai', 'mmh.account@manimedicalhanoi.com', 'nt.ha@manimedicalhanoi.com', 'vtt.hoa@manimedicalhanoi.com', '']
+  ['Mai', 'mmh.account@manimedicalhanoi.com', 'nt.ha@manimedicalhanoi.com', 'vtt.hoa@manimedicalhanoi.com', ''],
+  ['Thang', 'mmh.hanoi3@manimedicalhanoi.com', 'nt.ha@manimedicalhanoi.com', 'tt.tuyen@manimedicalhanoi.com', '']   /* 25/12/2026 — Surgical Sales */
 ];
 function rhxEnsurePeople_(force){
-  var c = CacheService.getScriptCache(), ck = 'rhx_people_v1';
+  var c = CacheService.getScriptCache(), ck = 'rhx_people_v2';
   if(!force && c.get(ck)) return { ok:true, cached:true };
   var out = { ok:true, addedE:[], addedI:[] };
   var ms = SpreadsheetApp.openById(RHX.TRIP_SHEET_ID).getSheetByName('Master');
