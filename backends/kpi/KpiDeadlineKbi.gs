@@ -20,11 +20,12 @@
    Chạy: kscTick ▸ kdkTick_ (≤ 1 lần / 60 phút, 07:30–22:00 giờ VN). Sửa file KBI ⇒ nguồn KBI của KPI Sync tự đọc lại (L3-xx).
    v1.2 (17/12/2026, người dùng yêu cầu): việc CRM có HẠN trước KDK.CRM_FROM (việc cũ sales chưa đóng từ trước khi có luật)
      KHÔNG trừ điểm (skip.crmOld); dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại.
-   v1.3 (25/12/2026, người dùng yêu cầu): việc REPORT HUB có HẠN trước KDK.RH_DUE_FROM (15/12/2026) cũng KHÔNG trừ điểm (skip.rhOld), mọi nhân sự,
-     cùng mốc với CRM; dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại. Không xoá task, không xoá sổ _DEADLINE_MISS.
+   v1.3 (25/12/2026, người dùng yêu cầu): việc REPORT HUB có HẠN trước KDK.RH_DUE_FROM cũng KHÔNG trừ điểm (skip.rhOld), mọi nhân sự,
+     dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại. Không xoá task, không xoá sổ _DEADLINE_MISS.
+   v1.4 (25/12/2026, người dùng đính chính): mốc Report Hub = 04/12/2026 (ngày luật bắt đầu), KHÔNG phải 15/12; CRM giữ mốc 15/12/2026.
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
-  VER: '1.3',
+  VER: '1.4',
   FROM: '2026-12-04',
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
@@ -36,7 +37,7 @@ var KDK = {
     { k: 'crm-eyeless',  lb: 'CRM Eyeless',  id: '1FxMj1uWZBi6yimnAlPCOG0dh2OF0dFfWIQntFXVduZA', crm: 1 }
   ],
   CRM_FROM: '2026-12-15',                                                /* ngày bắt đầu trừ KBI việc CRM (Script Property KDK_CRM_FROM để đổi) */
-  RH_DUE_FROM: '2026-12-15',                                             /* v1.3: việc Report Hub có hạn trước ngày này không trừ (Script Property KDK_RH_DUE_FROM để đổi) */
+  RH_DUE_FROM: '2026-12-04',                                             /* v1.4: việc Report Hub có hạn trước ngày này không trừ (Script Property KDK_RH_DUE_FROM để đổi) */
   MISS: '_DEADLINE_MISS',
   REQ: '_DEADLINE_REQUESTS',
   EXCL_HDR: 'Không trừ KBI (lý do)',
@@ -90,7 +91,7 @@ function kdkCollect_() {
       if (/^test/i.test(pic)) { skip.test++; return; }
       if (!last || last < from) { skip.early++; return; }
       if (s.crm && due < from) { skip.crmOld++; return; }                /* v1.2: việc CRM có hạn trước ngày áp dụng luật */
-      if (!s.crm && due < rhDue) { skip.rhOld++; return; }               /* v1.3: việc Report Hub có hạn trước 15/12/2026 */
+      if (!s.crm && due < rhDue) { skip.rhOld++; return; }               /* v1.4: việc Report Hub có hạn trước 04/12/2026 */
       if (exI >= 0 && kdkS_(r._r[exI])) { skip.excl++; return; }
       var rq = req[no + '|' + due];
       if (rq === 'ok') { skip.req++; return; }
