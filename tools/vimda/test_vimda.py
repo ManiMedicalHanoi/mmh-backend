@@ -33,6 +33,11 @@ with tempfile.TemporaryDirectory() as t:
     d.save(t + '/a.pdf'); d.close(); K = che.che_file(t + '/a.pdf', {0: False}); s = F.open(t + '/a.pdf')[0].get_text()
     dung('số CCCD đã mất khỏi file', '012345678901' in s or 'a@b.vn' in s, False); dung('chữ sản phẩm còn nguyên', 'ABC-15' in s, True); dung('không phải bỏ cả trang', K[0], 0)
 
+with tempfile.TemporaryDirectory() as t:      # nén thật bằng Ghostscript: ảnh to phải nhỏ lại, đủ trang
+    d = F.open(); px = F.Pixmap(F.csRGB, F.IRect(0, 0, 1800, 1800), False); px.set_rect(px.irect, (200, 120, 60)); [px.set_pixel(i * 7 % 1800, i % 1800, (i % 255, i * 3 % 255, i * 7 % 255)) for i in range(60000)]
+    [d.new_page().insert_image(F.Rect(0, 0, 595, 595), pixmap=px) for _ in range(2)]; d.save(t + '/a.pdf'); d.close(); tai_lieu._nen(t + '/a.pdf', t + '/b.pdf', 110); import os
+    dung('nén PDF', (F.open(t + '/b.pdf').page_count, os.path.getsize(t + '/b.pdf') < os.path.getsize(t + '/a.pdf')), (2, True))
+
 L = {'Dao phẫu thuật mắt'}; k = dict(mt='Dao rạch giác mạc vô trùng, lưỡi thép, cỡ 2,2 mm, dùng một lần trong phẫu thuật mắt.', l='Dao phẫu thuật mắt')
 dung('mô tả đạt', mo_ta.soat(k, 'dao 2.2 mm', L), []); dung('con số bịa', len(mo_ta.soat(k, 'dao', L)), 1); dung('chữ quảng cáo', len(mo_ta.soat(dict(k, mt=k['mt'] + ' Công nghệ tiên tiến.'), 'dao 2.2 mm', L)), 1)
 dung('phụ lục dài lấy rải đều', 'cuoi' in mo_ta.tom_phu_luc(' '.join(f'loai{i}x ten{i}y' for i in range(900)) + ' dong cuoi'), True)

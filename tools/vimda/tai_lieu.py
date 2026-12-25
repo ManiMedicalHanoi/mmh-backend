@@ -65,8 +65,11 @@ def doc_chu(f):
 
 
 def _nen(a, b, dpi):
-    subprocess.run(['gs', '-q', '-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.6', '-dDetectDuplicateImages=true', '-dPDFSETTINGS=/ebook', '-dDownsampleColorImages=true', f'-dColorImageResolution={dpi}',
-                    '-dColorImageDownsampleThreshold=1.05', '-dDownsampleGrayImages=true', f'-dGrayImageResolution={dpi}', '-dGrayImageDownsampleThreshold=1.05', '-dMonoImageResolution=300', f'-sOutputFile={b}', a], timeout=900, stderr=subprocess.DEVNULL)
+    "nén ảnh trong PDF. Đưa file qua stdin / stdout: Ghostscript trên máy GitHub (AppArmor) không được tự mở file trong thư mục làm việc"
+    with open(a, 'rb') as vao, open(b, 'wb') as ra:
+        subprocess.run(['gs', '-q', '-dNOPAUSE', '-dBATCH', '-dSAFER', '-sDEVICE=pdfwrite', '-sstdout=%stderr', '-dCompatibilityLevel=1.6', '-dDetectDuplicateImages=true', '-dPDFSETTINGS=/ebook', '-dDownsampleColorImages=true', f'-dColorImageResolution={dpi}',
+                        '-dColorImageDownsampleThreshold=1.05', '-dDownsampleGrayImages=true', f'-dGrayImageResolution={dpi}', '-dGrayImageDownsampleThreshold=1.05', '-dMonoImageResolution=300', '-sOutputFile=-', '-'],
+                       stdin=vao, stdout=ra, stderr=subprocess.DEVNULL, timeout=900)
 
 
 def gop_ho_so(ma, ds, ra):

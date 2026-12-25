@@ -28,7 +28,7 @@ def may_chu(op, lan=4, **b):
     for k in range(lan):
         try: r = json.loads(urllib.request.urlopen(urllib.request.Request(U, data=d, headers={'Content-Type': 'application/json'}), timeout=330).read().decode('utf8', 'replace'))
         except Exception as e: r = {'ok': False, 'error': type(e).__name__}
-        if r.get('ok') or r.get('code') == 'KEY': break
+        if r.get('ok') or r.get('code') == 'KEY' or 'Không có lệnh' in str(r.get('error')): break
         time.sleep(12 * (k + 1))
     return r
 
@@ -122,7 +122,7 @@ def main():
     with ProcessPoolExecutor(int(E('VM_PAR') or os.cpu_count() or 2)) as x:
         for ma, D, g in x.map(doc_ho_so, [(i, d, ra) for i, d in TL.items() if d]):
             CHU[ma] = D; GOP[ma] = g; sche[0] += g[3][0]; sche[1] += g[3][1]
-    log('Đã đọc', len(CHU), 'hồ sơ ·', sum(g[1] for g in GOP.values()), 'trang · bỏ', sche[0], 'trang giấy tờ cá nhân, che dòng', sche[1], 'trang')
+    log('Đã đọc', len(CHU), 'hồ sơ ·', sum(g[1] for g in GOP.values()), 'trang · gộp hỏng', sum(not g[0] for g in GOP.values()), '· bỏ', sche[0], 'trang giấy tờ cá nhân, che dòng', sche[1], 'trang')
 
     # ── mô tả ──
     loai = collections.defaultdict(set); [loai[k].add(l) for k, _, l in K['loai']]; [loai[o['k']].add(o['l']) for o in R.values()]
