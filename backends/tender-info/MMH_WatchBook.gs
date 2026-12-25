@@ -23,7 +23,7 @@
    Chạy: trigger wtbkTick 30 phút (wtEnsureTrig_), chỉ dựng lại khi nguồn đổi. Lệnh: botBook {key, op: status|run|dry|base} · wBook (app, phiên email).
    ════════════════════════════════════════════════════════════════════ */
 const WTBK = {
-  VER: '1.3', PROP: 'WTBK_ID', FROM: '2026-09-01', FMT: '2',   // v1.2 (29/11/2026): cột Doanh số MMH ước tính (MMH_WatchPrice.gs)
+  VER: '1.4', PROP: 'WTBK_ID', FROM: '2026-09-01', FMT: '3', DATE: /^(Ngày đăng TBMT|Ngày phê duyệt kết quả|Hiệu lực HĐ (từ|đến) \(ước tính\)|Đóng thầu)$/,   // v1.2 (29/11/2026): cột Doanh số MMH ước tính (MMH_WatchPrice.gs)
   NAME: 'Thông tin thầu MANI — gói thầu có sản phẩm MANI (tổng hợp tự động)',
   TABS: { win: 'Trúng thầu MANI', npp: 'NPP của MMH dự thầu', oth: 'Hãng khác trúng (cùng nhóm SP)', open: 'Đang mời thầu · có hàng MANI', info: 'Cách đọc sổ' },
   MAX: { win: 20000, npp: 20000, oth: 30000, open: 5000 },
@@ -52,6 +52,9 @@ WTBK.HEAD = {
 function wtbkFrom_() { return PropertiesService.getScriptProperties().getProperty('WTBK_FROM') || WTBK.FROM; }
 function wtbkToday_() { return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
 function wtbkIso_(v) { return wttDay_(v); }                      // Date / yyyy-mm-dd / dd/mm/yyyy ⇒ yyyy-mm-dd
+/** 26/12/2026: ghi ngày bằng chữ yyyy-mm-dd — ghi "02/12/2026" thì Google Sheet (vùng Mỹ) hiểu là 12 tháng 2, ngày > 12 lại nằm yên dạng chữ
+    ⇒ email, Tender Map, theo dõi thầu, kho thị trường đọc sai ngày phê duyệt / hiệu lực của các ngày 01–12 hằng tháng */
+function wtbkCellDate_(v) { const m = /^(\d{2})\/(\d{2})\/(\d{4})(?:\D+(\d{2}:\d{2}))?/.exec(wtS_(v)); return m ? m[3] + '-' + m[2] + '-' + m[1] + (m[4] ? ' ' + m[4] : '') : v; }
 function wtbkVn_(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
 function wtbkAddM_(iso, n) {   // ngày + n tháng − 1 ngày
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (!m || !(n > 0)) return '';
@@ -290,6 +293,7 @@ function wtbkBuild_(opt) {
     const V = L.map(function (x) {
       const row = [x.spec, x.grp, x.reg, x.prov, x.pic, x.inv, x.pkg, x.no].concat(x.v);
       while (row.length < W) row.push('');
+      head.forEach(function (h, i) { if (WTBK.DATE.test(h)) row[i] = wtbkCellDate_(row[i]); });
       const o = old[x.key];
       keepIx.forEach(function (j) { row[j] = o ? (o[head[j]] == null ? '' : o[head[j]]) : ''; });
       row[iFirst] = o && o['Lần đầu thấy'] ? o['Lần đầu thấy'] : now;
@@ -310,6 +314,7 @@ function wtbkBuild_(opt) {
       sh.setFrozenRows(1); sh.setFrozenColumns(3);
       head.forEach(function (h, i) { sh.setColumnWidth(i + 1, /Tên gói|Danh mục|Đoạn trích|Chủ đầu tư|Tài liệu|Ghi chú|Mặt hàng/.test(h) ? 240 : /Khoá dòng/.test(h) ? 10 : 110); });
       head.forEach(function (h, i) { if (/\(VND\)|Số lượng|\(USD|SL quy đổi/.test(h)) sh.getRange(2, i + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setNumberFormat('#,##0.##'); });
+      head.forEach(function (h, i) { if (WTBK.DATE.test(h)) sh.getRange(2, i + 1, Math.max(sh.getMaxRows() - 1, 1), 1).setNumberFormat(h === 'Đóng thầu' ? 'dd/mm/yyyy hh:mm' : 'dd/mm/yyyy'); });
       try { sh.hideColumns(W); } catch (e) {}
       P.setProperty('WTBK_FMT_' + k, WTBK.FMT);
     }

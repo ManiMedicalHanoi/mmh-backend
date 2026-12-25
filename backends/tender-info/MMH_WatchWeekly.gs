@@ -21,7 +21,7 @@
    kh  = giá kế hoạch các mặt hàng nhóm SP MMH (hồ sơ ⇒ quyết định kế hoạch ⇒ suy từ bảo đảm dự thầu)
    est = giá trị ước tính theo giá bán trung bình MMH (MMH_WatchPrice.gs) của từng gói
    late = gói đăng ở tuần trước nhưng hệ thống đọc được hồ sơ sau khi email tuần đó đã gửi ⇒ đưa vào tuần này (trước đây bị bỏ sót) */
-const WTW = { VER: '1.8', BACK: 120, LATE: 21, STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.9', BACK: 120, LATE: 21, STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang', 'Thang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -88,17 +88,27 @@ function wtwWeek_(p) {
     P0.getKeys().forEach(function (k) { const m = /^WTW_NOS_(\d{4}-\d\d-\d\d)$/.exec(k); if (m && m[1] < cut) P0.deleteProperty(k); });
     return { ok: true, sent: w, n: ['kh', 'tb', 'kq'].map(function (k) { return (N[k] || []).length; }) };
   }
-  const T0 = Date.now(), R = wtwRange_(p), from = R[0], to = R[1];
+  // v1.9 (26/12/2026): 1 lượt làm hết việc mất ~5 phút, thêm gói đóng thầu 4 tháng thì vượt 6 phút của Google ⇒ GitHub gọi 4 lượt nhỏ:
+  // part = pk (kế hoạch, hồ sơ mời thầu) · mo (đóng thầu chờ kết quả) · kq (có kết quả) · npp (nhà phân phối đang dự); trống = tất cả (cách cũ).
+  // Thời gian từng bước ghi vào Script Property WTW_PROF_<part> ngay khi xong bước ⇒ lượt bị Google dừng vẫn biết dừng ở đâu (op=prof). Kết quả giữ 8 phút ⇒ GitHub gọi lại không phải tính lại.
+  if (wtS_(p.op) === 'prof') { const o = {}; ['all', 'pk', 'mo', 'kq', 'npp'].forEach(function (k) { o[k] = wtJson_(P0.getProperty('WTW_PROF_' + k), null); }); return { ok: true, prof: o }; }
+  const T0 = Date.now(), R = wtwRange_(p), from = R[0], to = R[1], part_ = /^(pk|mo|kq|npp)$/.test(wtS_(p.part)) ? wtS_(p.part) : '', need = function (k) { return !part_ || part_ === k; };
+  const Ch = CacheService.getScriptCache(), rk = 'wtw_r_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify([WTW.VER, from, to, part_, p.pend || '', p.wins || '', p.testTo || '']), Utilities.Charset.UTF_8)).slice(0, 22);
+  if (part_ && !wtTrue_(p.fresh)) { const o = wtJson_(wtBigGet_(Ch, rk), null); if (o && o.ok) { o.cached = 1; return o; } }
+  const PF = []; let t1 = T0;
+  const lap = function (k) { const n = Date.now(); PF.push([k, n - t1]); t1 = n; try { P0.setProperty('WTW_PROF_' + (part_ || 'all'), JSON.stringify({ at: wtNow_(), T: PF }).slice(0, 8000)); } catch (e) {} };
+  const done = function (o) { o.part_ = part_; o.prof = PF; o.ms = Date.now() - T0; if (part_) { try { wtBigPut_(Ch, rk, JSON.stringify(o).replace(/[^\x00-\x7f]/g, function (c) { return '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4); }), 480); } catch (e) {} } return o; };
   // v1.6: số TBMT NPP của MMH đang dự (GitHub đọc file thầu NPP) ⇒ gói vào email dù HSMT chưa đọc được
   const PEND = {}; (typeof p.pend === 'string' ? wtJson_(p.pend, []) : (p.pend || [])).forEach(function (n) { const b = wtBare_(n); if (b) PEND[b] = 1; });
   const ss = wtBook_(), data = wtLoad_(ss), G = wtqGroups_(), KW = wtrKw_(), byName = {};
-  Object.keys(G).forEach(function (c) { byName[G[c].name] = G[c]; });
-  let DOC = {}; try { DOC = wteHitsBy_(); } catch (e) {}
-  let crm = {}; try { crm = wnMaps_().inv || {}; } catch (e) {}
+  Object.keys(G).forEach(function (c) { byName[G[c].name] = G[c]; }); lap('tin');
+  let DOC = {}; try { if (part_ !== 'kq') DOC = wteHitsBy_(); } catch (e) {} lap('hồ sơ');
+  let crm = {}; try { if (part_ !== 'kq' && part_ !== 'npp') crm = wnMaps_().inv || {}; } catch (e) {} lap('crm');
   const wins = wtwWinKeys_(typeof p.wins === 'string' ? wtJson_(p.wins, []) : p.wins);
   const H = wtHits_(ss), hb = {}; H.forEach(function (h) { const b = wtBare_(h.no); if (b) (hb[b] = hb[b] || []).push(h); });
   const SRC = wteSrcMap_(H);   // v1.8: tính 1 lần (trước đây dựng lại cho TỪNG tin ⇒ lượt chạy gần 5 phút)
-  let IA = {}; try { IA = wtabItems_(); } catch (e) {}
+  lap('gói tìm thấy');
+  let IA = {}; try { if (part_ !== 'kq') IA = wtabItems_(); } catch (e) {} lap('danh mục');
   const PT = wtpTable_(false), META = wtwMeta_(H), LATE = wtwLateFn_(P0, to), lateFrom = wtrDay_(new Date(new Date(from + 'T12:00:00+07:00').getTime() - WTW.LATE * 864e5));
   const vt = wtbNameFn_(wtbVtP_(false)), vtK = wtbNameFn_(wtbVtP_(true)), EXC = new RegExp(WTB.VT.exc, 'i');
   const clean = function (txt, inv) {
@@ -108,7 +118,7 @@ function wtwWeek_(p) {
     return t.replace(WTW.STOP, ' ');
   };
   const STG = { khmt: 'Kế hoạch LCNT', tbmt: 'Mời thầu' }, pick = {}, vtList = [], stat = { kh: 0, tb: 0, inRange: 0, hsmtRead: 0, hsmtNot: 0 };
-  ['khmt', 'tbmt'].forEach(function (type) {
+  if (need('pk')) ['khmt', 'tbmt'].forEach(function (type) {
     (data[type] || []).forEach(function (r) {
       const d = wtwDay_(r.upd || r.date); if (!d || d < lateFrom || d > to) return;
       const old = d < from; if (old && !LATE(type === 'khmt' ? 'kh' : 'tb', wtBare_(r.no), d, wtwReadAt_(DOC[wtBare_(r.no)]))) return;
@@ -124,7 +134,7 @@ function wtwWeek_(p) {
       const docs = DOC[wtBare_(r.no)] || [], hs = hb[wtBare_(r.no)] || [];
       const read = docs.some(function (x) { return /từ khoá/.test(x.status); });
       const hasFile = hs.some(function (h) { return (h.files || []).some(function (f) { return f && WTE.DOC_RE.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }) || ((h.info || {}).agentFiles || []).some(function (a) { return a && /chương|hsmt|yêu cầu/i.test(wtS_(a.type) + ' ' + wtS_(a.name)); }); });
-      const LL = wtwLines_(wtBare_(r.no), DOC, IA), plan = wtwPlan_(LL, wtBare_(r.no), IA, META, null);
+      const LL = wtwLines_(wtBare_(r.no), DOC, IA), plan = wtwPlan_(LL, wtBare_(r.no), IA, META, null, PT);
       LL.forEach(function (h) {
         const g = byName[h.grp] || null, specs = g ? wtwSpecs_(g.spec) : [h.sp === 'dent' ? 'Nha khoa' : 'Nhãn khoa'];
         specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.lv, kw: h.kw, where: h.kind, snip: h.snip, url: h.url, item: h.item, ev: h.ev, iq: h.iq }); });   // v1.5: ev = đánh giá cấu hình (pkg_eval.py)
@@ -146,7 +156,8 @@ function wtwWeek_(p) {
   });
   const pkgs = Object.keys(pick).map(function (k) { return pick[k]; });
   // v1.3 (01/12/2026, người dùng: tránh trùng): gói đã báo trong email sáng / chuông (RH_Notify 3 app thầu) trong tuần ⇒ nhãn "đã báo dd/mm"
-  try { const SN = wtwSeen_(from); pkgs.concat(vtList).forEach(function (x) { const z = SN[wtBare_(String(x.no || '').toUpperCase())]; if (z) x.seen = { at: z.at, who: z.who.slice(0, 6) }; }); stat.seen = pkgs.filter(function (x) { return x.seen; }).length; }
+  lap('kế hoạch, mời thầu');
+  if (need('pk')) try { const SN = wtwSeen_(from); pkgs.concat(vtList).forEach(function (x) { const z = SN[wtBare_(String(x.no || '').toUpperCase())]; if (z) x.seen = { at: z.at, who: z.who.slice(0, 6) }; }); stat.seen = pkgs.filter(function (x) { return x.seen; }).length; }
   catch (e) { stat.seenErr = String(e.message || e).slice(0, 120); }
   pkgs.forEach(function (x) { x.lv = x.hits.some(function (h) { return h.lv === 'rule'; }) ? 'rule' : x.npp ? 'npp' : 'kw'; if (x.type === 'khmt') stat.kh++; else stat.tb++; });
   const ORD = { cust: 0, win: 1, new: 2 };
@@ -154,18 +165,20 @@ function wtwWeek_(p) {
   // v1.5 (04/12/2026, người dùng: "tổng hợp theo các bước, giảm dần: đã đóng thầu (MANI tham dự ⇒ bảng nhà thầu + đánh giá sơ bộ) · đã ra HSMT (MANI dự? cấu hình mở / đóng)
   // · đã ra kế hoạch (dao hay chỉ…)"): gói ĐÓNG THẦU trong tuần có sản phẩm MANI (HSMT đã đọc) hoặc NPP của MMH dự (Thông tin thầu MANI ②) + nhà thầu / hạng giá.
   const KQS = wtwKqSet_(data);
-  const mo = wtwClosed_(data, DOC, from, to, crm, wins, SRC, PEND, IA, PT, KQS, META);
+  lap('đã báo');
+  const mo = need('mo') ? wtwClosed_(data, DOC, from, to, crm, wins, SRC, PEND, IA, PT, KQS, META) : []; lap('đóng thầu');
   const moWk = mo.filter(function (x) { return x.wk; }), mo0 = mo.filter(function (x) { return !x.wk; }); stat.mo = moWk.length; stat.mo0 = mo0.length;
-  let kq = []; try { kq = wtwResults_(data, from, to, lateFrom, PEND, KQS, LATE, SRC); } catch (e) { stat.kqErr = String(e.message || e).slice(0, 160); }
-  stat.kq = kq.length;
+  let kq = []; if (need('kq')) try { kq = wtwResults_(data, from, to, lateFrom, PEND, KQS, LATE, SRC); } catch (e) { stat.kqErr = String(e.message || e).slice(0, 160); }
+  stat.kq = kq.length; lap('kết quả');
   // v1.7 (04/12/2026, người dùng: "đầu email tổng hợp toàn bộ gói NPP / đại lý của MANI đang tham dự, theo nhóm, mặt hàng, giá trị USD, khả năng cao / thấp, doanh số")
-  let part = []; try { part = wtwPart_(data, DOC, PEND, SRC, IA, PT, KQS, META); } catch (e) { stat.partErr = String(e.message || e).slice(0, 160); }
-  stat.part = part.length;
+  let part = []; if (need('npp')) try { part = wtwPart_(data, DOC, PEND, SRC, IA, PT, KQS, META); } catch (e) { stat.partErr = String(e.message || e).slice(0, 160); }
+  stat.part = part.length; lap('nhà phân phối dự');
   const P = PropertiesService.getScriptProperties(), cfg = wtJson_(P.getProperty('WTW_TO'), {}) || {};
   const mails = function (L) { const o = []; (L || []).forEach(function (pic) { const m = wtrMailOf_(pic); if (m && o.indexOf(m) < 0) o.push(m); }); return nppmBoth_(mmhAddr_(o)); };   // mmh.product nhận cả @mani.inc + @manimedicalhanoi.com (như email thầu NPP)
   const test = wtS_(p.testTo), toN = test ? [test] : cfg.to || WTW.TO, ccN = test ? [] : cfg.cc || WTW.CC;
-  return { ok: true, v: WTW.VER, from: from, to: to, mo: moWk, mo0: mo0, kq: kq, part: part, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
-    winKeys: Object.keys(wins).length, sent: P0.getProperty('WTW_SENT_' + to) || '', toNames: toN, ccNames: ccN, toMails: mails(toN), ccMails: mails(ccN).filter(function (m) { return mails(toN).indexOf(m) < 0; }), ms: Date.now() - T0 };
+  if (part_ && part_ !== 'pk') return done(part_ === 'mo' ? { ok: true, from: from, to: to, mo: moWk, mo0: mo0, stat: stat } : part_ === 'kq' ? { ok: true, from: from, to: to, kq: kq, stat: stat } : { ok: true, from: from, to: to, part: part, stat: stat });
+  return done({ ok: true, v: WTW.VER, from: from, to: to, mo: moWk, mo0: mo0, kq: kq, part: part, pkgs: pkgs.slice(0, WTW.MAX), more: Math.max(0, pkgs.length - WTW.MAX), vt: vtList.slice(0, 200), stat: stat,
+    winKeys: Object.keys(wins).length, sent: P0.getProperty('WTW_SENT_' + to) || '', toNames: toN, ccNames: ccN, toMails: mails(toN), ccMails: mails(ccN).filter(function (m) { return mails(toN).indexOf(m) < 0; }) });
 }
 
 /** v1.3: số TBMT / KHLCNT đã có trong thông báo thầu (RH_Notify, Training Master) từ ngày `from` ⇒ { no: {at:'dd/MM', who:[PIC]} } — ngày báo SỚM nhất.
@@ -231,7 +244,7 @@ function wtwLines_(b, DOC, IA) {
 function wtwLotNo_(s) { const m = /(?:phần|phan|lô|lo)\D{0,4}(\d{1,4})\b|^\s*(\d{1,4})\s*$/i.exec(wtS_(s)); return m ? String(+(m[1] || m[2])) : ''; }
 /** v1.8 — GIÁ KẾ HOẠCH của các dòng hàng nhóm SP MMH (đồng). Thứ tự: ① đơn giá / thành tiền ghi trong chính hồ sơ ② quyết định phê duyệt kế hoạch của gói (Mã KHLCNT), cùng mặt hàng + cùng số lượng
     ③ suy từ bảo đảm dự thầu của phần (chỉ sau khi mở thầu). Ghi thẳng vào l.iq.pu / pt, l.iq.src = 'hs' | 'kh' | 'bd'. ⇒ { vnd, n (số dòng có giá), m (số dòng), src } */
-function wtwPlan_(L, b, IA, meta, bid) {
+function wtwPlan_(L, b, IA, meta, bid, PT) {
   const o = { vnd: 0, n: 0, m: L.length, src: '' }, M = meta[b] || {}, S = {}, seen = {};
   const PL = M.plan && IA[M.plan] ? IA[M.plan].filter(function (l) { return l.pu > 0 || l.pt > 0; }).map(function (l) { return [l.item, l.u, l.q, l.pu || 0, l.pt || 0, l.code, l.lot]; }) : [];
   const k = M.sec > 0 && M.price > 0 ? M.sec / M.price : 0, lots = (bid && bid.lots) || {}, LN = {};
@@ -244,6 +257,11 @@ function wtwPlan_(L, b, IA, meta, bid) {
       const same = no ? L.filter(function (y) { return wtwLotNo_(y.h || y.snip) === no; }).length : 0;
       if (ks.length === 1 && same <= 1) { amt = LN[ks[0]].v; src = 'bd'; } }
     if (!amt || amt > 5e11) return;
+    // 26/12/2026: chặn số vô lý — phần thầu gồm nhiều mặt hàng thì giá suy từ bảo đảm là của CẢ PHẦN (Đức Giang: 3,34 tỷ cho 1 dòng chỉ 10/0) ⇒ giá suy ra chỉ nhận khi có số lượng
+    // và bằng 0,8–8 lần giá MMH bán nhà phân phối; giá đọc từ hồ sơ bỏ khi lệch quá 25 lần (đọc nhầm cột)
+    const e = PT && q.q > 0 ? wtpEst_(PT, l.code, l.item, '', wtwUnit_(q.u), q.q, wtS_(q.u) + ' ' + wtS_(l.snip), 0) : null, k0 = e && e.usd ? amt / 26000 / e.usd : 0;
+    if (src === 'bd' && !(k0 >= 0.8 && k0 <= 8)) return;
+    if (src !== 'bd' && k0 && (k0 > 25 || k0 < 0.04)) { q.pu = 0; q.pt = 0; return; }
     if (!q.pu && q.q) q.pu = Math.round(amt / q.q);
     if (!q.pt) q.pt = Math.round(amt); q.src = src; S[src] = 1;
     const key = [l.grp, l.item, q.q, q.pu].join('|'); if (seen[key] && src !== 'bd') return; seen[key] = 1;   // cùng dòng nằm ở 2 tài liệu
@@ -261,9 +279,10 @@ function wtwMeta_(H) {
 }
 /** giá trị ước tính (USD) của 1 gói theo giá bán trung bình MMH: danh mục hàng hóa đầy đủ trước; chưa có ⇒ tài liệu đọc được nhiều nhất (không cộng nhiều tài liệu, tránh tính 2 lần).
     ⇒ { usd, n: số mặt hàng tính được, m: số mặt hàng nhóm SP MMH } */
+/** đơn vị ghi ghép: "sợi/tép", "cái/chiếc" ⇒ cái; "Hộp/6 cây" ⇒ hộp (số cây trong hộp đọc từ chữ) */
+function wtwUnit_(u) { const A = wtpFold_(u).split(/[\/,;]|\bhoac\b/).map(function (x) { return x.replace(/[^a-z]/g, ''); }).filter(String); return A.length > 1 ? (A.every(function (x) { return WTP.ONE.test(x); }) ? 'cái' : WTP.PACKU.test(A[0]) ? A[0] : u) : u; }
 function wtwPkgEst_(PT, b, DOC, IA) {
-  // đơn vị ghi ghép: "sợi/tép", "cái/chiếc" ⇒ cái; "Hộp/6 cây" ⇒ hộp (số cây trong hộp đọc từ chữ)
-  const unit = function (u) { const A = wtpFold_(u).split(/[\/,;]|\bhoac\b/).map(function (x) { return x.replace(/[^a-z]/g, ''); }).filter(String); return A.length > 1 ? (A.every(function (x) { return WTP.ONE.test(x); }) ? 'cái' : WTP.PACKU.test(A[0]) ? A[0] : u) : u; };
+  const unit = wtwUnit_;
   const sum = function (L) { const o = { usd: 0, n: 0, m: L.length }; L.forEach(function (l) { if (!(l.q > 0) || l.q > 1e6) return; const e = wtpEst_(PT, l.code, l.item, '', unit(l.u), l.q, l.u + ' ' + (l.snip || '')); if (e.usd) { o.usd += e.usd; o.n++; } }); return o; };
   let best = sum((IA[b] || []).map(function (l) { return { code: l.code, item: l.item, u: l.u, q: l.q, snip: l.lot }; }));
   (DOC[b] || []).forEach(function (d) {
@@ -324,7 +343,7 @@ function wtwClosed_(data, DOC, from, to, crm, wins, src, PEND, IA, PT, KQS, META
       link: WTW.MAP + '?pk=' + encodeURIComponent(wtS_(r.no)) + '&pv=' + encodeURIComponent(wtS_(r.prov)) });
   });
   if (out.length) { try { const B = wtmtBidders_(out.map(function (x) { return x.b; })); out.forEach(function (x) { x.bid = B[x.b] || null; }); } catch (e) {} }
-  out.forEach(function (x) { x.kh = wtwPlan_(x._L, x.b, IA, META, x.bid); delete x._L; });
+  out.forEach(function (x) { x.kh = wtwPlan_(x._L, x.b, IA, META, x.bid, PT); delete x._L; });
   out.sort(function (a, b) { return ((b.npp.length || b.pend) ? 1 : 0) - ((a.npp.length || a.pend) ? 1 : 0) || String(b.close).localeCompare(String(a.close)); });
   out.sort(function (a, b) { return b.wk - a.wk; });   // gói đóng trong tuần trước (giữ thứ tự bên trong)
   return out.slice(0, 300);
@@ -352,7 +371,7 @@ function wtwPart_(data, DOC, PEND, src, IA, PT, KQS, META) {
   });
   const shut = out.filter(function (x) { return x.close && x.close <= today; }).map(function (x) { return x.b; });
   if (shut.length) { try { const B = wtmtBidders_(shut.slice(0, 120)); out.forEach(function (x) { if (B[x.b]) x.bid = B[x.b]; }); } catch (e) {} }
-  out.forEach(function (x) { x.kh = wtwPlan_(x._L, x.b, IA, META || {}, x.bid); delete x._L; });
+  out.forEach(function (x) { x.kh = wtwPlan_(x._L, x.b, IA, META || {}, x.bid, PT); delete x._L; });
   out.sort(function (a, b) { return String(a.close || '9').localeCompare(String(b.close || '9')); });
   return out.slice(0, 200);
 }
