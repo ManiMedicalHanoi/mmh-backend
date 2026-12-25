@@ -203,7 +203,7 @@ function wtaArea_(me) {
 /* ══════════ v1.2 — KHÁCH HÀNG MMH CỦA TỪNG PIC ⇒ chủ đầu tư / nhà thầu trên muasamcong ══════════ */
 function wtcCust_() {
   const c = CacheService.getScriptCache();
-  let hit = null; try { hit = wtBigGet_(c, 'wtc_cust'); } catch (e) {}
+  let hit = null; try { hit = wtBigGet_(c, 'wtc_cust2'); } catch (e) {}
   if (hit) { try { return JSON.parse(hit); } catch (e) {} }
   const out = { inv: {}, dealer: {} };
   try {
@@ -218,7 +218,9 @@ function wtcCust_() {
       names.forEach(function (n) { const k = wtNorm_(n); if (k) (out.inv[pk] = out.inv[pk] || {})[k] = [x.name, near ? 1 : 0]; });
     });
   } catch (e) { Logger.log('wtcCust_: ' + e.message); }
-  try { wtBigPut_(c, 'wtc_cust', JSON.stringify(out), 1800); } catch (e) {}
+  Object.keys(WTR.MATE).forEach(function (own) { WTR.MATE[own].forEach(function (m) { ['inv', 'dealer'].forEach(function (k) {   // người đi cùng địa bàn: thêm khách của người đứng tên
+    const a = out[k][own.toLowerCase()]; if (a) out[k][m.toLowerCase()] = Object.assign({}, a, out[k][m.toLowerCase()] || {}); }); }); });
+  try { wtBigPut_(c, 'wtc_cust2', JSON.stringify(out), 1800); } catch (e) {}
   return out;
 }
 /** tin này là của khách hàng PIC (chủ đầu tư khớp khách CRM, hoặc nhà thầu trúng là đại lý / NPP khách CRM) ⇒ tên khách, '' nếu không */

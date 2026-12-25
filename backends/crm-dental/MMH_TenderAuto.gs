@@ -313,6 +313,7 @@ function tauWriteOpp_(ev, made, notes){
 }
 /** 1 thông báo / người (nút "Nhắc tôi" của Report Hub / CRM) */
 function tauNotify_(notes){
+  if(typeof fuMateX_ === 'function') notes = fuMateX_(notes);   /* người đi cùng địa bàn (crm-surgical FU.MATE) */
   var by = {}; notes.forEach(function(n){ if(n.to) (by[n.to] = by[n.to] || []).push(n); });
   var rows = Object.keys(by).map(function(to){
     var L = by[to];
