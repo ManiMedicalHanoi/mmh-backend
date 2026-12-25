@@ -11,3 +11,4 @@
 - `MKT_EventHubGate.gs` (v1.8, app v3.0) = tuyển sinh theo sự kiện (tab REG, chỉ số đếm từ file đăng ký / CUSTOMER LIST), đối tác / NPP (PARTNERS), luật thông báo đối tác theo sự kiện + hàng chờ gửi (PNOTICE),
   5 cổng kiểm soát theo Quy trình tổ chức sự kiện 21/10/2026 (G1 D−30 · G2 D−7 · G3 D−3 · G4 D+1 · G5 D+14), trang đối tác `ehPartner` (token), báo quản lý khi tắc cổng / tuyển sinh chậm.
 - `MKT_EventHubDiag.gs` = rà Drive chỉ đọc (`ehDriveDiag`): cây thư mục Event FY68, file đăng ký / Form, cấu trúc tab (che SĐT / email), chữ file Word quy trình.
+- `MKT_EventHubKho.gs` (v2.7, app v7.0) = kho mẫu in / quà / tài liệu (tab KHO_ANH, tự quét thư mục Product Data, chỉ đọc), ảnh thiết kế của từng sự kiện (tab ẩn EV_ANH), ảnh thu nhỏ `ehAnh`, danh sách khách `ehGuests` (không trả SĐT, email, giấy tờ). Thử: `test_kho.js`.
