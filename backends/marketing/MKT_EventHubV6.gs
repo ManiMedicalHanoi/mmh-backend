@@ -53,6 +53,15 @@ function ehPutRuns_(ss, name, cols, objs){
 }
 /* việc sinh theo mẫu mà chưa ai động tới (app ▸ isTpl) */
 function ehIsTpl_(t){ var u = ehS_(t.updatedBy); return ehS_(t.createdBy) === 'Hệ thống' && (!u || u === 'Hệ thống') && (ehS_(t.status) || 'Chưa làm') === 'Chưa làm' && ehS_(t.dueManual) !== 'x' && !ehS_(t.noteId) && !ehS_(t.result); }
+/* v2.6.1 (người dùng chốt 25/12/2026): sự kiện đã qua ngày kết thúc ⇒ việc có hạn trước hôm nay coi như HOÀN THÀNH. Chỉ tính khi đọc, KHÔNG ghi đè cột status trên Sheet
+   (ghi Xong thật lúc đóng sự kiện). Còn mở: việc có hạn từ hôm nay trở đi, và việc có người chuyển lại Đang làm / Pending / Chờ duyệt SAU khi sự kiện kết thúc (tính từ EH_QUA_TU). App ▸ qua62() GIỐNG HỆT. */
+var EH_QUA_TU = '2026-12-25T13:00:00';
+function ehQua_(t, e, today){
+  var st = ehS_(t.status), en = e ? ehS_(e.end || e.start).slice(0, 10) : '', due = ehS_(t.due).slice(0, 10), up = ehS_(t.updatedAt).replace(' ', 'T');
+  if (!en || en >= today || /^(Xong|Bỏ qua)$/.test(st) || (due && due >= today)) return false;
+  return !(/^(Đang làm|Pending|Chờ duyệt)$/.test(st) && up > EH_QUA_TU && up.slice(0, 10) > en && !/^(|Hệ thống)$/.test(ehS_(t.updatedBy)));
+}
+function ehQuaList_(tasks, evBy, today){ return tasks.map(function(t){ if (!ehQua_(t, evBy[ehS_(t.eventId)], today)) return t; var c = {}; for (var k in t) c[k] = t[k]; c.status = 'Xong'; return c; }); }
 var EH_MOVE = ['FILES', 'COMMENTS', 'MEETINGS', 'CHECKINS', 'PARTNERS', 'PNOTICE', 'APPROVALS'];
 function ehMoveRows_(ss, tab, ids, to, only){   /* đổi eventId; trả các mã dòng đã chuyển */
   var sh = ss.getSheetByName(tab); if (!sh) return []; var L = ehRead_(ss, tab); if (!L.length) return [];
@@ -147,7 +156,8 @@ function ehEvid_(e, L, X, R, st, today){   /* L = việc lá đang tính của s
   var T = { art: [], logi: [], reg: [] }; L.forEach(function(t){ var s = ehStm_(t); if (T[s]) T[s].push({ ok: ehS_(t.status) === 'Xong', due: ehS_(t.due), id: ehS_(t.id) }); });
   var ds = (k.designs || []).filter(function(d){ return !/cancel|hu[yỷ]/i.test(d.st || ''); }).map(function(d){ return { ok: /complete|hoàn thành|xong/i.test(d.st || '') || !!d.done, d: ehS_(d.dl) }; });
   (X.apv || []).forEach(function(a){ if (ehS_(a.eventId) === id && ehS_(a.kind) !== 'post') ds.push({ ok: /^Đã/.test(ehS_(a.status)), d: ehS_(a.due) }); });
-  var web = /webinar|online|zoom|truc tuyen/.test(ehNorm_([e.type, e.format, off.form].map(ehS_).join(' '))), ck = (PL.checklist || []).filter(function(c){ return c.item; }).map(function(c){ return { ok: EH_OKRE.test(ehNorm_(c.status)) }; }).concat(T.logi), nCk = ck.filter(function(c){ return c.ok; }).length;
+  if (past) ds.forEach(function(x){ if (!x.d || x.d < today) x.ok = true; });   /* v2.6.1: sự kiện đã qua ⇒ hạng mục ở file nguồn coi như xong */
+  var web = /webinar|online|zoom|truc tuyen/.test(ehNorm_([e.type, e.format, off.form].map(ehS_).join(' '))), ck = (PL.checklist || []).filter(function(c){ return c.item; }).map(function(c){ return { ok: past || EH_OKRE.test(ehNorm_(c.status)) }; }).concat(T.logi), nCk = ck.filter(function(c){ return c.ok; }).length;
   return { purl: ehS_(e.planUrl), kol: ehS_(off.kol) || ehS_((PL.info || {}).speakers) || ehS_(e.speakers), reg: st.reg, regLate: T.reg.some(function(t){ return !t.ok && t.due && t.due < today; }), pre: ds.filter(function(d){ return !d.d || !ehS_(e.start) || d.d <= ehS_(e.start); }),
            logiN: nCk, logiM: ck.length, logiOk: ck.length > 0 && nCk === ck.length, web: web, fair: ehgExpo_(e), left: left, past: past, act: (+e.actual || 0) || (+off.aPart || 0) || (past ? +((k.cust || {}).conf) || 0 : 0), rv: ehS_(off.review).trim() };
 }

@@ -153,8 +153,8 @@ function ehSave3_(ss, me, op, d, events, evBy, now){
     if (op === 'event.reopen'){   /* việc bị "Bỏ qua" lúc đóng ⇒ trả lại Chưa làm */
       var back = [];
       ehRead_(ss, 'TASKS').forEach(function(t){
-        if (ehS_(t.eventId) !== ev.id || ehS_(t.status) !== 'Bỏ qua' || !/^Đóng sự kiện: /.test(ehS_(t.note))) return;
-        t.status = 'Chưa làm'; t.note = ehS_(t.note).split('\n').slice(1).join('\n'); t.updatedAt = now; t.updatedBy = me.pic; ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); back.push(ehClean2_(t));
+        if (ehS_(t.eventId) !== ev.id || !/^(Bỏ qua|Xong)$/.test(ehS_(t.status)) || !/^Đóng sự kiện: /.test(ehS_(t.note))) return;
+        t.status = 'Chưa làm'; t.doneAt = ''; t.note = ehS_(t.note).split('\n').slice(1).join('\n'); t.updatedAt = now; t.updatedBy = me.pic; ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); back.push(ehClean2_(t));
       });
       ev.closedAt = ''; ev.closedBy = ''; ev.closeNote = ''; ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev);
       ehLog_(ss, me, 'Mở lại sự kiện', ev.id, '', ehS_(ev.name) + (back.length ? ' · mở lại ' + back.length + ' việc' : ''));
@@ -163,11 +163,13 @@ function ehSave3_(ss, me, op, d, events, evBy, now){
     var T = ehRead_(ss, 'TASKS'), par = {}, note = ehS_(d.note).slice(0, 500);
     T.forEach(function(t){ if (ehS_(t.parentId)) par[t.parentId] = 1; });
     var open = T.filter(function(t){ return ehS_(t.eventId) === ev.id && (ehS_(t.parentId) || !par[t.id]) && !/^(Xong|Bỏ qua)$/.test(ehS_(t.status)); });
+    var td = ehIso_(new Date()), qua = open.filter(function(t){ return ehQua_(t, ev, td); }); open = open.filter(function(t){ return qua.indexOf(t) < 0; });   /* v2.6.1: việc của sự kiện đã qua ⇒ ghi Xong, không cần lý do */
     if (open.length && !note) return { ok:false, code:'OPEN', open: open.length, error:'Còn ' + open.length + ' việc chưa xong — ghi lý do để đóng sự kiện (các việc đó sẽ chuyển "Bỏ qua").' };
     var changed = [];
     open.forEach(function(t){ t.status = 'Bỏ qua'; t.note = 'Đóng sự kiện: ' + note + (ehS_(t.note) ? '\n' + ehS_(t.note) : ''); t.updatedAt = now; t.updatedBy = me.pic; ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); changed.push(ehClean2_(t)); });
+    qua.forEach(function(t){ t.status = 'Xong'; t.doneAt = now; t.block = ''; t.note = 'Đóng sự kiện: coi như hoàn thành' + (ehS_(t.note) ? '\n' + ehS_(t.note) : ''); t.updatedAt = now; t.updatedBy = me.pic; ehPut_(ss, 'TASKS', EH.COLS.TASKS, t); changed.push(ehClean2_(t)); });
     ev.closedAt = now; ev.closedBy = me.pic; ev.closeNote = note; ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev);
-    ehLog_(ss, me, 'Đóng sự kiện', ev.id, '', ehS_(ev.name) + (open.length ? ' · bỏ qua ' + open.length + ' việc: ' + note : ''));
+    ehLog_(ss, me, 'Đóng sự kiện', ev.id, '', ehS_(ev.name) + (qua.length ? ' · ghi Xong ' + qua.length + ' việc' : '') + (open.length ? ' · bỏ qua ' + open.length + ' việc: ' + note : ''));
     return { ok:true, event: ehClean2_(ev), tasks: changed };
   }
   if (op === 'checkin.save'){

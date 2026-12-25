@@ -174,6 +174,7 @@ var EHG_GATES = [   /* theo "Quy trình tổ chức sự kiện" (20261021_MMH_Q
   { k: 'G5', name: 'Báo cáo & đóng', phase: 'Sau sự kiện', off: 14, end: true }
 ];
 function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): bằng chứng ở file nguồn (v2.6) */
+  var own1 = {}; own1[ehS_(e.id)] = e; tasks = ehQuaList_(tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id); }), own1, today);   /* v2.6.1: sự kiện đã qua ⇒ việc coi như hoàn thành */
   tasks = tasks.filter(function(t){ return !ehIsTpl_(t) && !ehS_(t.noteId); });   /* v2.6: việc theo mẫu chưa ai xác nhận, việc sau họp không quyết định cổng */
   var L = tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id) && ehS_(t.parentId) && ehS_(t.status) !== 'Bỏ qua'; });
   if (!L.length) L = tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id) && ehS_(t.status) !== 'Bỏ qua'; });
@@ -187,6 +188,7 @@ function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): b�
   var before = function(n, role){ if (!dS) return 0; var lim = ehIso_(new Date(dS.getTime() - n * 864e5)); return L.filter(function(t){ return ehS_(t.due) && ehS_(t.due) <= lim && ehS_(t.status) !== 'Xong' && (!role || ehS_(t.role) === role); }).length; };
   var left = function(n, role, lab){ var k = before(n, role); return { t: k ? k + ' việc ' + lab + ' (hạn ≤ D−' + n + ') chưa xong' : 'Việc ' + lab + ' đến D−' + n + ' đã xong', ok: !k }; };
   var npp = ehS_(e.npp), nP = (partners || []).filter(function(p){ return ehS_(p.eventId) === ehS_(e.id); }).length, web = /webinar|online|zoom/.test(ehNorm_(ehS_(e.type) + ' ' + ehS_(e.format)));
+  var EV = ehEvid_(e, L, X, R, st, today);
   var C = {
     G1: [{ t: 'Đủ đội sự kiện (Owner + ≥ 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, { t: 'Có mục tiêu số khách', ok: st.target > 0 },
          task('File kế hoạch tổng quan', /ke hoach tong quan|file ke hoach/, /^hop duyet ke hoach/, 'Họp duyệt kế hoạch tổng thể'),
@@ -198,12 +200,13 @@ function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): b�
          st.target && R && R.via === 'file' ? { t: 'Đăng ký ≥ 80% mục tiêu (' + st.reg + '/' + st.target + ')', ok: st.reg >= st.target * .8 } : null, left(3, '', 'chuẩn bị')],
     G4: [task(web ? 'Báo cáo người tham dự Zoom' : 'Check-in có chữ ký', /check in|check-in/, /^check in|^thu lead/, ehgExpo_(e) ? 'Thu lead có đồng ý dữ liệu' : ''), task('Khảo sát sau sự kiện', /khao sat/, /^khao sat|khach lam khao sat/), { t: 'Có số khách tham dự', ok: (+e.actual || 0) > 0 || st.conf > 0 }],
     G5: [task('Đối chiếu dữ liệu khách', /doi chieu du lieu/), task('Báo cáo sự kiện', /bao cao su kien/, /^lap bao cao/), task('Email báo cáo toàn MMH', /email bao cao/),
-         L.some(function(t){ return /follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)); }) ? { t: 'Số follow-up khách đã nhập', ok: L.some(function(t){ return ehgNum_(t.fuTotal) > 0; }) } : null,
+         L.some(function(t){ return /follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)); }) ? { t: 'Số follow-up khách đã nhập', ok: L.some(function(t){ return ehgNum_(t.fuTotal) > 0; }) || (EV.past && L.every(function(t){ return !/follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)) || ehS_(t.status) === 'Xong'; })) } : null,
          { t: 'Owner đóng sự kiện', ok: !!ehS_(e.closedAt) }]
   };
-  var prev = true, EV = ehEvid_(e, L, X, R, st, today);
+  var prev = true;
   return EHG_GATES.map(function(g){
-    var crit = ehGateEvid_(g.k, C[g.k].filter(Boolean), EV, L), miss = crit.filter(function(c){ return !c.ok; }), due = at(g), pass = !miss.length && crit.length > 0;
+    var crit = ehGateEvid_(g.k, C[g.k].filter(Boolean), EV, L); if (EV.past && /^G[123]$/.test(g.k)) crit.forEach(function(c){ c.ok = true; });   /* đã diễn ra ⇒ các cổng trước sự kiện coi như đã qua */
+    var miss = crit.filter(function(c){ return !c.ok; }), due = at(g), pass = !miss.length && crit.length > 0;
     var s = pass ? 'pass' : (due && due < today ? 'late' : due && ehDays_(today, due) <= 5 ? 'risk' : 'open');
     var o = { k: g.k, name: g.name, phase: g.phase, due: due, state: s, crit: crit, miss: miss.map(function(c){ return c.t; }), cur: prev && !pass };
     if (!pass) prev = false;
