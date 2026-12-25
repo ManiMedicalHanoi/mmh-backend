@@ -179,7 +179,7 @@ def _tip(C, k, ix, gname, top=6):
     o = {}
     for c in C:
         if c[3] in KIND[k]: o[c[ix]] = o.get(c[ix], 0) + c[4]
-    L = sorted(o.items(), key=lambda x: -x[1])
+    L = sorted((x for x in o.items() if round(x[1])), key=lambda x: -x[1])
     if not L: return ''
     return ' · '.join(f"{gname.get(a, a) if ix == 2 else a or 'chưa rõ tỉnh'} {usd(v)}" for a, v in L[:top]) + (f' · {len(L) - top} {"tỉnh" if ix == 0 else "nhóm"} khác' if len(L) > top else '')
 
