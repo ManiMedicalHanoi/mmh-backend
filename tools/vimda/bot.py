@@ -126,8 +126,9 @@ def main():
 
     # ── mô tả ──
     loai = collections.defaultdict(set); [loai[k].add(l) for k, _, l in K['loai']]; [loai[o['k']].add(o['l']) for o in R.values()]
+    nhom = collections.defaultdict(set); [nhom[(k, l)].add(g) for k, g, l in K['loai']]; may = {x for x, g in nhom.items() if g == {'Thiết bị'}}
     M = {i: (R[i]['k'], mo_ta.muc(R[i], CHU.get(i, []))) for i in doc if TL.get(i) is not None}
-    MT, usd, e = mo_ta.viet(M, loai) if M else ({}, 0, '')
+    MT, usd, e = mo_ta.viet(M, loai, may=may) if M else ({}, 0, '')
     log('Mô tả đạt', len(MT), '/', len(M), f'· {usd:.3f} USD', '· ' + e if e else '')
     if E('VM_XEM'): (cong.LAM / 'xem.json').write_text(json.dumps({i: dict(MT.get(i, {}), ten=R[i]['ten'], hang=R[i]['hang']) for i in doc}, ensure_ascii=False, indent=1))
 
