@@ -1,11 +1,12 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   RH_NewMember.gs — v1.5 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
+   RH_NewMember.gs — v1.6 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
    (người dùng yêu cầu: "Viet Ha, Khang đang làm việc thế nào thì Thang như vậy").
    Khai báo người mới ở NM.WHO (tên PIC, phần trước @, đồng nghiệp mẫu) — chỉ nhận người khai báo sẵn, không nhận tên / email từ URL.
    Workflow "Kiểm tra" ▸ ping = training?action=nmTeam&key=<8 ký tự cuối Script ID>&op=…&full=1
      · op=lists&f=<khoá file NM.FILES>[&run=1] : ô chọn (Data validation) của file có tên đồng nghiệp mẫu mà chưa có người mới
          – danh sách gõ thẳng ⇒ thêm tên vào danh sách · danh sách lấy từ vùng ô ⇒ ghi tên vào ô TRỐNG đầu tiên sau tên cuối của vùng
          – vùng hết chỗ mà ô ngay dưới trống ⇒ ghi tên vào ô đó và nới vùng của mọi ô chọn đang dùng vùng này thêm 1 dòng
+         – lists&run=1&ins=1 (chỉ crm-surgical: mỗi cột MASTER LIST là 1 danh sách độc lập): chèn 1 ô ngay trước tên cuối ⇒ Sheet tự nới mọi ô chọn đang dùng vùng
          – ô dưới có dữ liệu / vùng là công thức / nhiều cột ⇒ chỉ báo, không sửa. Không xoá, không ghi đè ô nào.
      · op=files[&run=1]  : quyền từng file NM.FILES — đồng nghiệp mẫu có quyền mà người mới chưa có ⇒ cấp CÙNG mức (không gửi email của Google)
      · op=drives[&run=1] : Drive dùng chung có CẢ HAI đồng nghiệp mẫu là thành viên ⇒ thêm người mới cùng mức (mức thấp hơn trong hai người)
@@ -57,7 +58,7 @@ function apiNmTeam(p) {
   if (op === 'status') return nmStatus_();
   if (op === 'last') return nmLast_(hubNorm(p.f));
   if (op === 'roots') return run ? nmRootsRun_() : nmRoots_();
-  if (op === 'lists') { if (run && NM.WRITE.indexOf(hubNorm(p.f)) < 0) return {ok: false, error: 'file này chỉ xem trước'}; o = nmLists_(hubNorm(p.f), run); }
+  if (op === 'lists') { if (run && NM.WRITE.indexOf(hubNorm(p.f)) < 0) return {ok: false, error: 'file này chỉ xem trước'}; o = nmLists_(hubNorm(p.f), run, hubNorm(p.ins) === '1' && hubNorm(p.f) === 'crm-surgical'); }
   else if (op === 'files') o = nmFiles_(run);
   else if (op === 'drives') o = nmDrives_(run);
   else if (op === 'pack') o = nmPack_(run);
@@ -86,7 +87,7 @@ function nmLast_(f) {
   var V = sh.getRange(2, 1, n - 1, 5).getDisplayValues().filter(function(r){ return r[2] === 'lists · ' + f; }); if (!V.length) return {ok: true, op: 'last', f: f, n: 0};
   var at = V[V.length - 1][0], X = V.filter(function(r){ return r[0] === at; }), J = X.map(function(r){ try { return JSON.parse(r[4]); } catch (e) { return {err: 1}; } });
   return {ok: true, op: 'last', f: f, at: at, run: X[0][3], n: J.filter(function(x){ return !x.trong; }).length, done: J.filter(function(x){ return x.done || x.cells > 0; }).length,
-    note: J.filter(function(x){ return x.note; }).map(function(x){ return x.note + (x.strict ? ' · đang chặn' : ''); }), err: J.filter(function(x){ return x.err; }).length};
+    note: J.filter(function(x){ return x.note; }).map(function(x){ return x.note + (x.strict ? ' · đang chặn' : ''); }), err: J.filter(function(x){ return x.err; }).length, chan: J.filter(function(x){ return x.strict; }).length};
 }
 var NM_ROOT = 'NHÂN SỰ MỚI · FILE CHUNG';
 function nmRoots_() {
@@ -137,7 +138,7 @@ function nmStatus_() {
 /* ───────── danh sách chọn ───────── */
 function nmHas_(arr, name) { var k = hubKeyV(name); return arr.some(function(v){ return hubKeyV(v) === k; }); }
 function nmNeed_(arr) { return NM.WHO.like.some(function(x){ return nmHas_(arr, x[0]); }) && !nmHas_(arr, NM.WHO.pic); }
-function nmLists_(f, run) {
+function nmLists_(f, run, ins) {
   var id = NM.FILES[f]; if (!id || /folder/.test(f)) return {ok: false, error: 'f = ' + Object.keys(NM.FILES).join(' | ')};
   var ss = SpreadsheetApp.openById(id), T = SpreadsheetApp.DataValidationCriteria, seen = {}, out = [], ext = [];
   ss.getSheets().forEach(function(sh){
@@ -183,6 +184,12 @@ function nmLists_(f, run) {
   });
   if (run) ext.forEach(function(x){
     try {
+      if (ins) {
+        var M = x.g.getSheet(), col = x.g.getColumn(), end = x.g.getLastRow(), old = M.getRange(end + 1, col);
+        if (hubKeyV(old.getDisplayValue()) === hubKeyV(NM.WHO.pic)) old.clearContent();      // tên ghi dở ở lượt trước, nằm ngay dưới vùng
+        else if (old.getDisplayValue()) throw new Error('ô dưới có dữ liệu');
+        M.getRange(end, col).insertCells(SpreadsheetApp.Dimension.ROWS); M.getRange(end, col).setValue(NM.WHO.pic); x.o.done = true; return;
+      }
       var S0 = x.g.getSheet(), ng = S0.getRange(x.g.getRow(), x.g.getColumn(), x.g.getNumRows() + 1, 1), done = {};
       ng.getCell(ng.getNumRows(), 1).setValue(NM.WHO.pic); x.o.cells = 0;
       seen[x.o.ext].forEach(function(u){ var k = u[0].getSheetId() + '|' + u[1]; if (done[k]) return; done[k] = 1; x.o.cells += nmFixRange_(u[0], u[1], x.o.ext, ng); });
