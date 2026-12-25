@@ -20,9 +20,11 @@
    Chạy: kscTick ▸ kdkTick_ (≤ 1 lần / 60 phút, 07:30–22:00 giờ VN). Sửa file KBI ⇒ nguồn KBI của KPI Sync tự đọc lại (L3-xx).
    v1.2 (17/12/2026, người dùng yêu cầu): việc CRM có HẠN trước KDK.CRM_FROM (việc cũ sales chưa đóng từ trước khi có luật)
      KHÔNG trừ điểm (skip.crmOld); dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại.
+   v1.3 (25/12/2026, người dùng yêu cầu): việc REPORT HUB có HẠN trước KDK.RH_DUE_FROM (15/12/2026) cũng KHÔNG trừ điểm (skip.rhOld), mọi nhân sự,
+     cùng mốc với CRM; dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại. Không xoá task, không xoá sổ _DEADLINE_MISS.
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
-  VER: '1.2',
+  VER: '1.3',
   FROM: '2026-12-04',
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
@@ -34,6 +36,7 @@ var KDK = {
     { k: 'crm-eyeless',  lb: 'CRM Eyeless',  id: '1FxMj1uWZBi6yimnAlPCOG0dh2OF0dFfWIQntFXVduZA', crm: 1 }
   ],
   CRM_FROM: '2026-12-15',                                                /* ngày bắt đầu trừ KBI việc CRM (Script Property KDK_CRM_FROM để đổi) */
+  RH_DUE_FROM: '2026-12-15',                                             /* v1.3: việc Report Hub có hạn trước ngày này không trừ (Script Property KDK_RH_DUE_FROM để đổi) */
   MISS: '_DEADLINE_MISS',
   REQ: '_DEADLINE_REQUESTS',
   EXCL_HDR: 'Không trừ KBI (lý do)',
@@ -53,6 +56,7 @@ function kdkIso_(v) {
 function kdkDm_(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
 function kdkFrom_() { if (KDK._from) return KDK._from; try { return kdkIso_(PropertiesService.getScriptProperties().getProperty('KDK_FROM')) || KDK.FROM; } catch (e) { return KDK.FROM; } }
 function kdkCrmFrom_() { if (KDK._from) return KDK._from; try { return kdkIso_(PropertiesService.getScriptProperties().getProperty('KDK_CRM_FROM')) || KDK.CRM_FROM; } catch (e) { return KDK.CRM_FROM; } }
+function kdkRhDue_() { if (KDK._from) return KDK._from; try { return kdkIso_(PropertiesService.getScriptProperties().getProperty('KDK_RH_DUE_FROM')) || KDK.RH_DUE_FROM; } catch (e) { return KDK.RH_DUE_FROM; } }
 function kdkTab_(ss, name) {
   var sh = ss.getSheetByName(name); if (!sh || sh.getLastRow() < 2) return { sh: sh, hd: [], rows: [] };
   var V = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues(), hd = V[0].map(kdkS_);
@@ -61,7 +65,7 @@ function kdkTab_(ss, name) {
 
 /* ① đọc sổ miss + yêu cầu gia hạn của 3 phòng ban ⇒ danh sách dòng việc bị trừ điểm */
 function kdkCollect_() {
-  var from0 = kdkFrom_(), all = [], err = [], skip = { early: 0, req: 0, pend: 0, excl: 0, test: 0, crmOld: 0 };
+  var from0 = kdkFrom_(), rhDue = kdkRhDue_(), all = [], err = [], skip = { early: 0, req: 0, pend: 0, excl: 0, test: 0, crmOld: 0, rhOld: 0 };
   KDK.SRC.forEach(function (s) {
     var from = s.crm ? kdkCrmFrom_() : from0, fromYm = +from.slice(0, 7).replace('-', '');
     if (s.crm && kdkIso_(Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd')) < from && !KDK._from) { skip.crmWait = from; return; }
@@ -86,6 +90,7 @@ function kdkCollect_() {
       if (/^test/i.test(pic)) { skip.test++; return; }
       if (!last || last < from) { skip.early++; return; }
       if (s.crm && due < from) { skip.crmOld++; return; }                /* v1.2: việc CRM có hạn trước ngày áp dụng luật */
+      if (!s.crm && due < rhDue) { skip.rhOld++; return; }               /* v1.3: việc Report Hub có hạn trước 15/12/2026 */
       if (exI >= 0 && kdkS_(r._r[exI])) { skip.excl++; return; }
       var rq = req[no + '|' + due];
       if (rq === 'ok') { skip.req++; return; }
@@ -101,7 +106,7 @@ function kdkCollect_() {
     var k = x.src + '|' + x.no + '|' + x.task.toLowerCase() + '|' + x.ym;
     if (seen[k]) return; seen[k] = 1; list.push(x);
   });
-  return { from: from0, crmFrom: kdkCrmFrom_(), list: list, err: err, skip: skip };
+  return { from: from0, crmFrom: kdkCrmFrom_(), rhDueFrom: rhDue, list: list, err: err, skip: skip };
 }
 
 /* ② gom theo PIC + tháng ⇒ số điểm trừ + dòng lý do */
@@ -121,7 +126,7 @@ function kdkGroups_(list) {
 /* ③ ghi vào Detail report */
 function kdkApply_(run, depth) {
   var C = kdkCollect_(), G = kdkGroups_(C.list), kss = SpreadsheetApp.openById(KSC_KBI.ID), K = kscKbiRead_(kss);
-  var out = { ok: true, ver: KDK.VER, from: C.from, crmFrom: C.crmFrom, run: !!run, misses: C.list.length, skip: C.skip, err: C.err, groups: [], noRow: [], writes: 0 };
+  var out = { ok: true, ver: KDK.VER, from: C.from, crmFrom: C.crmFrom, rhDueFrom: C.rhDueFrom, run: !!run, misses: C.list.length, skip: C.skip, err: C.err, groups: [], noRow: [], writes: 0 };
   if (K.err) { out.ok = false; out.error = K.err; return out; }
   var sh = K.sheet, lc = sh.getLastColumn(), hd = null, hr = 0;
   var top = sh.getRange(1, 1, Math.min(10, sh.getLastRow()), lc).getValues();
