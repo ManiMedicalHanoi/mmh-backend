@@ -45,12 +45,14 @@ def log(*a):
 def post(body, tries=4, timeout=330):
     data = json.dumps(dict({'key': KEY}, **body)).encode()
     for i in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(URL, data=data, headers={'Content-Type': 'application/json'})
             t = urllib.request.urlopen(req, timeout=timeout).read().decode('utf-8', 'replace')
+            if time.time() - t0 > 20: log(f"  {body.get('action')} {body.get('op', '')}: {time.time() - t0:.0f}s")     # 26/12/2026: biết lượt nào chờ lâu
             try: return json.loads(t)
             except Exception: log('Phản hồi không phải JSON:', t[:200])
-        except Exception as e: log('Lỗi mạng:', e)
+        except Exception as e: log('Lỗi mạng:', body.get('action'), body.get('op', ''), f'{time.time() - t0:.0f}s', e)
         time.sleep(5 * (i + 1))
     return {'ok': False, 'error': 'không gọi được máy chủ'}
 
@@ -368,9 +370,11 @@ def pending_now(S=None, P=None):
 
 # ───────────── hồ sơ đã tải
 def load_hits(want):
-    H, off = {}, 0
+    """26/12/2026: gửi danh sách số gói ⇒ máy chủ lọc, 1 lần gọi (flt = 1). Trước đây lật hết ~18.000 dòng GÓI TÌM THẤY, mỗi trang máy chủ đọc lại cả sheet"""
+    H, off = {}, 0; want = {bare(x) for x in want if x}
+    if not want: return H
     while True:
-        r = post({'action': 'botTT57', 'op': 'hits', 'off': off, 'n': 3000})
+        r = post({'action': 'botTT57', 'op': 'hits', 'off': off, 'n': 3000, 'nos': ','.join(sorted(want))})
         if not r.get('ok'): log('Lỗi đọc danh sách gói:', r.get('error')); break
         for h in r['hits']:
             b = bare(h['no'])

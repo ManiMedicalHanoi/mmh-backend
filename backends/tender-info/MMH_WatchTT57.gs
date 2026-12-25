@@ -4,7 +4,7 @@
    · op=status                      — các file / tab có thể đọc + số dòng, số cột
    · op=rows {book, tab, off, n, cols} — đọc 1 đoạn dòng (book: hh = file tổng hàng hóa · nt = file tổng nhà thầu · sum = "Tổng hợp tài liệu thầu đã tải" · tender = file Báo Đấu Thầu);
                                       off = dòng bắt đầu (1 = dòng tiêu đề), cols = tên cột cần lấy (cách dấu |, trống = mọi cột)
-   · op=hits {off, n}               — GÓI TÌM THẤY dạng gọn (số, loại, CĐT, ngày, trạng thái, file đã tải, file cần Agent)
+   · op=hits {off, n, nos}          — GÓI TÌM THẤY dạng gọn (số, loại, CĐT, ngày, trạng thái, file đã tải, file cần Agent); nos = chỉ các số này
    · op=blob {id, maxMb}            — nguyên file (base64), Google Docs ⇒ PDF; workflow tự đọc chữ
    · op=text {id, max}              — chữ của 1 tài liệu Drive (cách đọc như MMH_WatchText.gs: docx / OCR pdf / sheet), KHÔNG ghi gì
    · op=prio {keys, pri}            — đặt ưu tiên tải file "cần Agent" (info.agPri: số nhỏ tải trước) cho các gói (khoá GÓI TÌM THẤY, cách dấu phẩy); pri trống = bỏ ưu tiên
@@ -54,7 +54,11 @@ function wt57Action_(p) {
     return { ok: true, tab: sh.getName(), last: last, cols: lc, head: idx.map(function (i) { return head[i]; }), off: off, n: rows.length, rows: rows, next: off + rows.length <= last ? off + rows.length : 0 };
   }
   if (op === 'hits') {
-    const H = wtHits_(wtBook_()), off = Math.max(0, parseInt(p.off, 10) || 0), n = Math.min(3000, parseInt(p.n, 10) || 1500);
+    /* 26/12/2026: nos = danh sách số gói ⇒ lọc ngay ở đây, trả 1 lần (trước: phía GitHub lật hết ~18.000 dòng, mỗi trang máy chủ đọc lại cả sheet ⇒ email tuần mất thêm ~8 phút).
+       flt = 1 báo cho phía gọi biết máy chủ đã lọc. */
+    const W = {}; let flt = 0;
+    wtS_(p.nos).split(',').forEach(function (x) { x = wtBare_(x); if (x) { W[x] = 1; flt = 1; } });
+    const H = wtHits_(wtBook_()).filter(function (h) { return !flt || W[wtBare_(h.no)]; }), off = Math.max(0, parseInt(p.off, 10) || 0), n = Math.min(3000, parseInt(p.n, 10) || 1500);
     const part = H.slice(off, off + n).map(function (h) {
       const I = h.info || {};
       return {
@@ -65,7 +69,7 @@ function wt57Action_(p) {
         files: (h.files || []).filter(Boolean).map(function (f) { return { id: f.id || '', kind: f.kind || '', name: f.name || '', sec: f.sec || '', url: f.url || '', gsheet: !!f.gsheet }; })
       };
     });
-    return { ok: true, total: H.length, off: off, n: part.length, next: off + part.length < H.length ? off + part.length : 0, hits: part };
+    return { ok: true, total: H.length, off: off, n: part.length, next: off + part.length < H.length ? off + part.length : 0, flt: flt, hits: part };
   }
   if (op === 'text') {
     const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };

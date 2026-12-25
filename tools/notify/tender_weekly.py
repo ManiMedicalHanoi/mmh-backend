@@ -37,13 +37,16 @@ def H(s): return html.escape(str(s if s is not None else ''))
 
 def post(body, tries=4):
     data = json.dumps(dict({'key': KEY}, **body)).encode()
-    err = None
+    err = None; nm = ' '.join(str(body[k]) for k in ('action', 'op', 'part', 'line') if body.get(k))
     for i in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(URL, data=data, headers={'Content-Type': 'application/json'})
-            return json.loads(urllib.request.urlopen(req, timeout=330).read().decode('utf-8', 'replace'))
+            r = json.loads(urllib.request.urlopen(req, timeout=330).read().decode('utf-8', 'replace'))
+            if time.time() - t0 > 20 and body.get('action') != 'botWeek': print(f'  {nm}: {time.time() - t0:.0f}s', flush=True)     # 26/12/2026: biết lượt nào chờ lâu (chỉ tên lệnh, số giây)
+            return r
         except Exception as e:
-            err = e; time.sleep(10 * (i + 1))
+            err = e; print(f'  {nm}: lần {i + 1} lỗi sau {time.time() - t0:.0f}s ({type(e).__name__}), gọi lại', flush=True); time.sleep(10 * (i + 1))
     raise err
 
 
