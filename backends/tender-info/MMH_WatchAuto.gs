@@ -40,7 +40,7 @@ function wtauRun_(p) {
     const k = wtauKey_(x.inv); if (!k) return;
     const o = BY[k] = BY[k] || { key: k, inv: _normalizeInvestor(wtS_(x.inv)), names: {}, prov: wtS_(x.prov), pics: {}, lines: {}, grps: {}, end: '', st: {}, id: wtS_(x.id) };
     [x.inv].concat(x.names || []).forEach(function (n) { n = wtS_(n).normalize('NFC').replace(/\s+/g, ' ').trim(); if (n) o.names[n] = 1; });
-    if (wtS_(x.pic)) o.pics[wtS_(x.pic)] = 1;
+    wtrMates_(wtS_(x.pic)).forEach(function (q) { o.pics[q] = 1; });
     if (wtS_(x.line)) o.lines[wtS_(x.line)] = 1;
     if (wtS_(x.grp)) o.grps[wtS_(x.grp)] = 1;
     if (wtS_(x.st)) o.st[wtS_(x.st)] = 1;

@@ -1270,7 +1270,7 @@ def name_or(s): return s or 'Không rõ'
 
 def to_name(R):
     w = post({'action': 'botNpp', 'op': 'who', 'prov': R['pk']['city'] or R['I'].get('prov', ''), 'text': R['inv'] + ' ' + R['pk']['hospital'], 'line': R.get('line') or ''})
-    return (w.get('to') or ['Vinh' if R.get('line') == 'dent' else 'Viet Ha'])[0]
+    return ', '.join(w.get('to') or ['Vinh' if R.get('line') == 'dent' else 'Viet Ha'])
 
 def make_pdf(title, body_html, out):
     page = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS} @page{{size:A4;margin:12mm}} h1{{font-size:15pt;color:#1F4E79;font-family:Calibri,Arial,sans-serif;margin:0 0 10px}}</style></head><body style="margin:0"><h1>{H(title)}</h1>{body_html}</body></html>'

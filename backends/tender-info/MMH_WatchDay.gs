@@ -137,7 +137,7 @@ function wtdyPend_(T) {
       const b = wtBare_(no);
       const P = out[b] = out[b] || { stage: 'pend', no: no, inv: wtS_(r['Chủ đầu tư']), name: wtS_(r['Tên gói thầu']).slice(0, 200), prov: wtS_(r['Tỉnh thành']),
         spec: wtS_(r['Chuyên khoa']), grp: [], pics: [], npp: [], lots: [], bid: 0, usd: 0, first: wtS_(r['Lần đầu thấy']).slice(0, 10), page: wtS_(r['Trang gói']) };
-      wtS_(r['PIC phụ trách']).split(/\s*[,;·]\s*/).forEach(function (x) { x = x.trim().toLowerCase(); if (x && P.pics.indexOf(x) < 0) P.pics.push(x); });
+      wtS_(r['PIC phụ trách']).split(/\s*[,;·]\s*/).forEach(function (x0) { wtrMates_(x0.trim()).forEach(function (x) { x = x.toLowerCase(); if (x && P.pics.indexOf(x) < 0) P.pics.push(x); }); });
       const g = wtbkGrpName_(r['Nhóm sản phẩm MMH']); if (g && P.grp.indexOf(g) < 0) P.grp.push(g);
       const n = wtS_(r['NPP của MMH']); if (n && P.npp.indexOf(n) < 0) P.npp.push(n);
       const bid = wtpNum_(r['Giá sau hiệu chỉnh / giảm giá (VND)']) || wtpNum_(r['Giá dự thầu (VND)']);

@@ -80,6 +80,7 @@ function fnResTxt_(o){
 }
 function fnNotify_(items){
   if(!items.length) return 0;
+  items = fuMateX_(items);
   var HDR = ['Id', 'At', 'To', 'App', 'Kind', 'Title', 'Text', 'Url', 'By', 'EventId', 'TaskId', 'SeenAt'], now = new Date();
   var rows = items.map(function(x){ return ['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, x.to, 'Theo dõi thầu', x.kind, x.title.slice(0, 300), String(x.text || '').slice(0, 900), x.url, 'Tender Map', '', x.id || '', '']; });
   var book = SpreadsheetApp.openById(TF.MASTER_ID), sh = book.getSheetByName('RH_Notify');

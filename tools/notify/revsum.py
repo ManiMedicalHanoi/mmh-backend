@@ -11,6 +11,14 @@ Nguồn: tender-info botSum (MMH_WatchSum.gs) — bộ dựng kho thị trườn
 """
 import mailkit as K
 
+# 25/12/2026: người đi cùng địa bàn (chưa chia lại) ⇒ email dùng số của người đứng tên. GIỐNG tender-info WTR.MATE
+MATE = {'Thang': 'Viet Ha'}
+
+
+def own(pic):
+    p = str(pic or '').split(',')[0].strip()
+    return MATE.get(p, p)
+
 # màu = map/v71.css ▸ .z-c .z-w .z-p .f-exp .z-n (Tender Map), sửa 1 nơi chép nơi kia
 def tiers(fy):
     return [('old', f'MANI đang cung cấp, chuyển tiếp từ {prev_fy(fy)}', '#1B6B45'), ('nw', f'MANI đang cung cấp, trúng trong {fy}', '#62B58C'), ('bid', 'Đã ra hồ sơ', '#3A5CAA'),
@@ -199,6 +207,7 @@ def has_pic(S, pic):
 
 def person_table(S, pic, n=1):
     """1 Sales, 1 chuyên khoa: chỉ địa bàn người đó phụ trách. Không có số của người đó ⇒ [] (không thay bằng số tổng)."""
+    pic = own(pic)
     if not has_pic(S, pic):
         return []
     R, fy = S['rev'], S.get('fy', '')
@@ -285,6 +294,7 @@ def block(S, n=None, pic=None, pend=None, week=True, groups=True, title=None):
     if not S or not S.get('rev'):
         return []
     R = S['rev']
+    pic = own(pic) if pic else pic
     t = (R.get('pics') or {}).get(pic) if pic else R.get('tot')
     if not t:
         return []

@@ -72,6 +72,8 @@ var FU = {
   MAX_ITEMS: 40,
   /* v1.6 — địa bàn phụ trách theo tỉnh (34 tỉnh mới + tên cũ); tỉnh không thuộc danh sách Viet Ha ⇒ Khang */
   TERR_N: 'Viet Ha', TERR_S: 'Khang',
+  /* 25/12/2026 — người đi cùng địa bàn (chưa chia lại): nhận cùng thông báo; cột PIC phụ trách địa bàn vẫn ghi người đứng tên. GIỐNG tender-info WTR.MATE */
+  MATE: { 'Viet Ha': ['Thang'] },
   TERR_N_PROV: ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
     'Cao Bằng', 'Tuyên Quang', 'Hà Giang', 'Lào Cai', 'Yên Bái', 'Thái Nguyên', 'Bắc Kạn', 'Lạng Sơn', 'Phú Thọ', 'Vĩnh Phúc', 'Hòa Bình', 'Hoà Bình',
     'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Thanh Hoá', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Quảng Bình', 'Huế', 'Thừa Thiên Huế', 'Đà Nẵng'],
@@ -92,6 +94,14 @@ function fuTerrOf_(prov, addr, ll){
   }
   if(!FU._tn){ FU._tn = {}; FU.TERR_N_PROV.forEach(function(x){ FU._tn[fuPk_(x)] = 1; }); }
   return FU._tn[k] ? FU.TERR_N : FU.TERR_S;
+}
+function fuMates_(pic){ return pic ? [pic].concat((FU.MATE || {})[pic] || []) : []; }
+/* nhân bản thông báo {to,…} cho người đi cùng địa bàn (bỏ trùng) */
+function fuMateX_(L, key){
+  var seen = {}, out = [];
+  (L || []).forEach(function(x){ fuMates_(x.to).forEach(function(p){ var k = p + '|' + (key ? key(x) : JSON.stringify([x.title, x.text, x.line, x.url])); if(seen[k]) return; seen[k] = 1;
+    var o = {}; for(var i in x) o[i] = x[i]; o.to = p; out.push(o); }); });
+  return out;
 }
 /* người nhận nhắc việc của 1 gói = PIC phụ trách địa bàn (app ghi sẵn ở cột "PIC phụ trách địa bàn"); không có ⇒ đoán theo tỉnh; không rõ tỉnh ⇒ người cập nhật cuối */
 /* v1.11 — phụ trách thêm theo loại sản phẩm: Khang = ghim da (Manipler) ở Đà Nẵng cũ. kinds = mảng loại SP của gói. Trả PIC hoặc '' */
@@ -343,6 +353,7 @@ function fuPlan_(today){
 /* ghi thông báo vào RH_Notify (Training Master) — cùng cột với app Sự kiện MKT; App = "Theo dõi thầu" (nút "Nhắc tôi" hiện thẳng tên này) */
 function fuNotify_(plan){
   if(!plan.length) return 0;
+  plan = fuMateX_(plan);
   var HDR = ['Id', 'At', 'To', 'App', 'Kind', 'Title', 'Text', 'Url', 'By', 'EventId', 'TaskId', 'SeenAt'], now = new Date();
   var rows = plan.map(function(x){ return ['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, x.to, 'Theo dõi thầu', 'remind', x.title.slice(0, 300), String(x.text || '').slice(0, 900), fuLink_(x.c), 'Tender Map', '', x.c.id, '']; });
   var book = SpreadsheetApp.openById(TF.MASTER_ID), sh = book.getSheetByName('RH_Notify');
@@ -374,7 +385,7 @@ function fuWeekly_(dry){
   var isStale = function(c){ return fuDays_(String(c.at).slice(0, 10), t) >= FU.STALE_DAYS; };
   var line = function(c){ var at = String(c.at).slice(0, 10), age = fuDays_(at, t);
     return '• ' + c.hosp + ' · ' + c.stageName + (c.due ? ' · mốc ' + fuD2_(c.due) : '') + ' · cập nhật ' + fuD2_(at) + (age >= FU.STALE_DAYS ? ' (' + age + ' ngày)' : ''); };
-  var row = function(to, title, text){ rows.push(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, to, 'Theo dõi thầu', 'week', title.slice(0, 300), text.slice(0, 900), url, 'Tender Map', '', '', '']); };
+  var row = function(to0, title, text){ fuMates_(to0).forEach(function(to){ rows.push(['N' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, to, 'Theo dõi thầu', 'week', title.slice(0, 300), text.slice(0, 900), url, 'Tender Map', '', '', '']); }); };
   Object.keys(by).forEach(function(pic){
     var L = sortL(by[pic]), st = L.filter(isStale).length;
     row(pic, 'Tuần ' + fuD2_(t) + ': ' + L.length + ' gói đang theo dõi' + (st ? ' · ' + st + ' gói ≥ ' + FU.STALE_DAYS + ' ngày chưa cập nhật' : ''),
