@@ -27,7 +27,7 @@
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '2.7.1',
+  VER: '2.8',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -624,6 +624,7 @@ function ehRoute_(action, user, p){
     if (action === 'ehAnhGoc') return ehAnhGoc_(p);   /* v2.7.1 — tệp in khổ lớn: gửi từng khúc để app tự thu nhỏ */
     if (action === 'ehAnhThu') return ehAnhThu_(p);
     if (action === 'ehGuests') return ehGuests_(p);   /* v2.7 — danh sách khách khi bấm khu ghế */
+    if (action === 'ehNotice') return ehNotice_(p);   /* v2.8 — nội dung một thư đã gửi đối tác (MKT_EventHubTuyen.gs) */
     if (action === 'ehKho') return ehKhoApi_(p);   /* v2.7 — chẩn đoán kho ảnh, chỉ số đếm */
     if (action === 'ehUpload') return ehOnce_(p, function(){ return ehUpload_(p); });
     if (action === 'ehSync'){

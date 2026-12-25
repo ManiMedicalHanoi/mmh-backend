@@ -12,3 +12,4 @@
   5 cổng kiểm soát theo Quy trình tổ chức sự kiện 21/10/2026 (G1 D−30 · G2 D−7 · G3 D−3 · G4 D+1 · G5 D+14), trang đối tác `ehPartner` (token), báo quản lý khi tắc cổng / tuyển sinh chậm.
 - `MKT_EventHubDiag.gs` = rà Drive chỉ đọc (`ehDriveDiag`): cây thư mục Event FY68, file đăng ký / Form, cấu trúc tab (che SĐT / email), chữ file Word quy trình.
 - `MKT_EventHubKho.gs` (v2.7, app v7.0) = kho mẫu in / quà / tài liệu (tab KHO_ANH, tự quét thư mục Product Data, chỉ đọc), ảnh thiết kế của từng sự kiện (tab ẩn EV_ANH), ảnh thu nhỏ `ehAnh`, danh sách khách `ehGuests` (không trả SĐT, email, giấy tờ). Thử: `test_kho.js`.
+- `MKT_EventHubTuyen.gs` (v2.8, app v8.0) = tuyển sinh theo NGƯỜI MỜI (MMH, nhà phân phối và đại lý, đơn vị khác, chưa ghi) × TÌNH TRẠNG (hoàn tất, đã điền thông tin chưa hoàn tất, hủy), gửi email nhiều bên một lần (`notice.many`), đọc lại thư đã gửi (`ehNotice`). Thử: `test_tuyen.js`.
