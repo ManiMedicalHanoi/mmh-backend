@@ -16,7 +16,7 @@
    Chạy ngay / xem: action botSuspect {key, op: status|run|dry} (khoá bot) · wSuspect (quản lý, app). Chạy tay: wtqRunNow().
    ════════════════════════════════════════════════════════════════════ */
 const WTQ = {
-  VER: '1.5',
+  VER: '1.6',
   KW_SHEET: 'Từ khoá sản phẩm MMH',
   GR_SHEET: 'Nhóm sản phẩm MMH',
   TABS: { dent: 'SP liên quan · Nha khoa', surg: 'SP liên quan · Ngoại khoa & Nhãn khoa' },
@@ -133,7 +133,9 @@ const WTQ_RULES = [
   ["NK-TAY-TRANG", "ten", "tẩy trắng|làm trắng|whitening|bleach|bảo vệ (nướu|lợi)|che (nướu|lợi)|tái khoáng|ê buốt|giảm nhạy cảm"],
   ["NK-TAY-TRANG", "ngu_canh", "răng|\\bnha\\b|\\bmen\\b|nướu|\\blợi\\b|tại phòng|tại nhà|peroxide|carbamide|hydro"],
   ["NK-TAY-TRANG", "loai_tru", "đồ vải|quần áo|giặt|bột giặt|\\bda\\b|tẩy rửa dụng cụ|^máng|^đèn|^máy"],
-  ["NG-MANIPLER", "ten", "đính da|ghim (khâu )?da|kìm (bấm|khâu|đính) da|kẹp bấm da|bấm (ghim )?da|(stapler|máy|dụng cụ) (khâu|bấm|dập ghim|đóng) da|skin stapler|tháo ghim|gỡ ghim|staple remover|manipler|khâu da (bằng )?ghim|dập ghim da"],
+  /* 25/12/2026: thêm các cách gọi kìm đính da từng bị bỏ sót — "ghim đóng da", "ghim đóng vết mổ", "kẹp da (stapler)", "kẹp khâu da", "kềm bấm khâu da", "bấm ghim đóng da", "tháo kẹp da"
+     (rà 74.353 dòng KQTT: thêm 27 dòng, không mất dòng nào). Sửa ở đây ⇒ sửa cả Tender-Result ▸ rules/kqtt_rules.csv; tools/npp/npp_report.py đọc thẳng dòng này. */
+  ["NG-MANIPLER", "ten", "đính da|ghim ((khâu|đóng|bấm|dập|đính|kẹp) )*(da\\b|ngoài da|vết mổ|vết thương)|bấm ((ghim|khâu|đóng) )*da\\b|(kìm|kềm|kẹp) ((bấm|khâu|đóng|đính|dập|ghim) )+da\\b|(^|[|\\d.)] ?)kẹp da\\b(?! đầu)|(stapler|máy|dụng cụ)( \\([^)]*\\))? ((khâu|bấm|đóng|dập|ghim) )+da\\b|skin stapler|tháo ghim|gỡ ghim|tháo kẹp ((bấm|khâu) )?da\\b|staple remover|manipler|khâu da (bằng )?ghim"],
   ["NG-MANIPLER", "loai_tru", "kim khâu|miếng dán|\\bchỉ\\b|băng dán|nội soi|tiêu hóa|cắt nối|\\btrĩ\\b|khâu nối"]
 ];
 

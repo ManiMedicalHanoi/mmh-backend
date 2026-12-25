@@ -111,12 +111,21 @@ SUT = list(csv.DictReader(open(os.path.join(ROOT, 'data/mani_sutures.csv'), enco
 
 MAT = [('polypropylene', ['polypropylene', 'prolene']), ('nylon', ['nylon', 'polyamide', 'polyamid']), ('pga', ['polyglactin', 'polyglycolic', 'polyglicolic', 'polyglycolid', 'pga', 'vicryl', 'axit polyglycolic']),
        ('polyester', ['polyester']), ('silk', ['silk', 'lua tu nhien', 'chi lua'])]
+def _ghim_re():
+    """tên gọi kìm đính da: đọc thẳng quy tắc NG-MANIPLER của tender-info (1 nguồn, không chép lại)"""
+    try:
+        s = open(os.path.join(REPO, 'backends/tender-info/MMH_WatchSuspect.gs'), encoding='utf-8').read()
+        return re.compile(json.loads(re.search(r'^  (\["NG-MANIPLER", "ten", ".*"\]),$', s, re.M).group(1))[2])
+    except Exception: return None
+GHIM_RE = _ghim_re()
 def lot_type(name):
     t = nk(name)
     if re.search(r'\bdao\b|knife|keratome|\bmvr\b|crescent', t): return 'dao'
     if re.search(r'\bchi (khau|phau thuat|khong tieu|tieu|nylon|polypro|pga|polyglact|polyester|lua|silk)|\bsuture', t): return 'chi'
     if re.search(r'bang dan|noi soi|luoi|thoat vi|cat noi|tieu hoa|tri\b|mach mau', t) and not re.search(r'ghim (khau )?da|dinh da|manipler|skin', t): pass   # 03/12/2026: ghim nội soi / băng đạn ≠ ghim da
     elif re.search(r'ghim (khau )?da|dap ghim da|kim dinh da|kim bam da|dinh da|manipler|skin stapler|ghim khau (vet mo|ngoai da)', t): return 'ghim'
+    # 25/12/2026: "ghim đóng da", "kẹp da (stapler)", "kềm bấm khâu da"… (xét chữ có dấu; dụng cụ tháo ghim không đối chiếu mã kìm)
+    elif GHIM_RE and GHIM_RE.search(unicodedata.normalize('NFC', str(name or '')).lower()) and not re.search(r'thao (ghim|kep)|go ghim|remover|kim khau', t): return 'ghim'
     if re.search(r'(kim|kep|panh) (vi phau|boc mang)|micro ?forcep', t): return 'kim'
     if re.search(r'moc mo (vung )?be|trabecul', t): return 'moc'
     # 30/11/2026: nhóm nha khoa (gói Sales tự theo dõi) — chỉ để gom nhóm / lọc phần liên quan, không đối chiếu mã
