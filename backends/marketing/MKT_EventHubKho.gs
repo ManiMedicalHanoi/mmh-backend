@@ -35,7 +35,7 @@ var EHK_SP = [
 ];
 var EHK_EV = /\bdr\b|\bdrs?[. ]|\bbcv\b|bao cao vien|su ?kien|\bskien\b|\bseminar\b|\bevent\b|hoi (thao|nghi)|\bws\b|videc|haidec|nikkori|tuyen sinh|noi nha|journey|chan doan|\bsup ?mi\b/;
 /* quà, đồ trưng bày: tên tiếng Anh trên tệp ⇒ tên đang dùng trong checklist */
-var EHK_DO = [[/raincoat|ao mua/, 'Áo mưa'], [/umbrella|\bo mani\b/, 'Ô'], [/tote|tui coi|tui vai/, 'Túi cói'], [/non ?woven/, 'Túi vải không dệt'], [/paper bag|tui giay/, 'Túi giấy'], [/backpack|ba lo/, 'Ba lô'], [/thermos cup/, 'Cốc giữ nhiệt'], [/thermos|binh/, 'Bình giữ nhiệt'],
+var EHK_DO = [[/raincoat|ao mua/, 'Áo mưa'], [/umbrella|\bo mani\b/, 'Ô gấp'], [/tote|tui coi|tui vai/, 'Túi cói'], [/non ?woven/, 'Túi vải không dệt'], [/paper bag|tui giay/, 'Túi giấy'], [/backpack|ba lo/, 'Ba lô'], [/thermos cup/, 'Cốc giữ nhiệt'], [/thermos|binh/, 'Bình giữ nhiệt'],
   [/handheld fan|quat/, 'Quạt cầm tay'], [/land?yard|day deo/, 'Dây đeo thẻ'], [/so tay|notebook/, 'Sổ tay'], [/hands on box/, 'Hộp thực hành'], [/knife (display )?stand/, 'Kệ dao nhãn khoa'], [/suture (display )?stand/, 'Kệ chỉ khâu'], [/suture display/, 'Hộp đèn chỉ khâu'], [/knife suture stands?/, 'Kệ dao và chỉ khâu'], [/^stage\b/, 'Bục trưng bày']];
 /* bỏ phần kỹ thuật khỏi tên tệp: ngày, mã ngôn ngữ, cỡ in, hậu tố công ty, số bản */
 function ehkSach_(name){
@@ -62,7 +62,7 @@ function ehkTen_(name, kind){
   if (skien){
     var e = c.chu.replace(/\bskien\b/gi, 'sự kiện').replace(/\bbcv\b/gi, 'báo cáo viên').replace(/\bdr\b\.?\s*/gi, 'Dr ').replace(/\s+/g, ' ').trim(); if (/^apsoprs/i.test(ten)) e = 'APSOPRS';
     e = e.replace(/(^|\s)\d{1,4}( \d{1,2})?(?=\s|$)/g, ' ').replace(/\bqr\b|\bfanpage( mani)?\b/gi, ' ').replace(/\bjizai journey\b/gi, 'Jizai Journey').replace(/\bjizai\b/gi, 'Jizai').replace(/\s+/g, ' ').trim();
-    e = e.replace(/(^|\s)(dr )(\S)/gi, function(m, a, b, x){ return a + 'Dr ' + x.toUpperCase(); }).replace(/^(Dr .+?)[ ,+]+$/, '$1'); if (e.length > 38) e = e.slice(0, 38).replace(/\s+\S*$/, ''); if (e.length < 3) return null; ten = e.charAt(0).toUpperCase() + e.slice(1); g = 3;
+    e = e.replace(/(^|\s)(dr )(\S)/gi, function(m, a, b, x){ return a + 'Dr ' + x.toUpperCase(); }).replace(/^(Dr .+?)[ ,+]+$/, '$1'); if (e.length > 48) e = e.slice(0, 48).replace(/\s+\S*$/, ''); if (e.length < 3) return null; ten = e.charAt(0).toUpperCase() + e.slice(1); g = 3;
   } else if (!ten){ if (kind === 'tl' || kind === 'tb') return null; ten = c.chu; if (ten.length < 3) return null; ten = ten.charAt(0).toUpperCase() + ten.slice(1); }
   if (ten === 'APSOPRS') g = 3;
   if (kind === 'tl') ten = (/flyer|leaflet|to roi/.test(t) ? 'Flyer ' : /bro(n)?chue|brochure/.test(t) ? 'Brochure ' : 'Catalogue ') + (/^Sản phẩm/.test(ten) ? 's' + ten.slice(1) : ten);
@@ -163,7 +163,7 @@ function ehkGop_(ss, moi, me){   /* dòng cũ giữ nguyên id; dòng sửa tay 
   if (n || doi) ehRewrite_(ss, EHK.TAB, EH.COLS.KHO_ANH, L);
   return { moi: n, doi: doi, tong: L.length };
 }
-function ehkTabs_(ss){ [[EHK.TAB, 0], [EHK.EV, 1]].forEach(function(t){ var sh = ss.getSheetByName(t[0]), c = EH.COLS[t[0]]; if (sh) return; sh = ss.insertSheet(t[0]); sh.getRange(1, 1, 1, c.length).setValues([c]).setFontWeight('bold').setBackground('#003047').setFontColor('#FFFFFF'); sh.setFrozenRows(1); if (t[1]) sh.hideSheet(); }); }
+function ehkTabs_(ss){ [[EHK.TAB, 0], [EHK.EV, 1]].forEach(function(t){ var sh = ss.getSheetByName(t[0]), c = EH.COLS[t[0]]; if (sh && ehS_(sh.getRange(1, 1, 1, 1).getValues()[0][0]) === c[0]) return; /* lượt trước bị ngắt giữa chừng ⇒ tab còn thiếu dòng tiêu đề, ghi bù */ sh = sh || ss.insertSheet(t[0]); sh.getRange(1, 1, 1, c.length).setValues([c]).setFontWeight('bold').setBackground('#003047').setFontColor('#FFFFFF'); sh.setFrozenRows(1); if (t[1]) sh.hideSheet(); }); }
 /* quét: đọc Drive NGOÀI khoá, chỉ giữ khoá lúc ghi */
 function ehkTick_(opt){
   opt = opt || {}; var c = CacheService.getScriptCache(), T0 = Date.now(), rep = { ok: true, tep: 0, moi: 0, doi: 0, tong: 0, suKien: 0, loi: 0 };

@@ -59,4 +59,9 @@ const gon = L => L.map(r => r[2]), EV = (i, o) => Object.assign({ id: i, name: '
   ok('chưa đăng nhập ⇒ từ chối', () => assert.strictEqual(w.goi('ehGuests', { eventId: 'A', tk: 'la' }).code, 'AUTH'));
   ok('chẩn đoán chỉ có số đếm', () => { const s = JSON.stringify(w.goi('ehKho', { key: w.run('ehKey_()'), tk: 'la' })); assert(/"ok":true/.test(s) && !/Lan|An Phát/.test(s), s); }); }
 
+/* ⑤ Google Sheets quá giờ */
+{ const w = moi(); w.them('EVENTS', [EV('A', { folderId: 'THUMUCA' })]); w.DRV.THUMUCA = [thu('Event Access', 'EA')]; w.DRV.EA = [tep('20261221_vn_standee_dr lan_80x200cm_MMH.png')];
+  ok('lượt trước dừng giữa chừng, tab ảnh thiếu tiêu đề ⇒ tự ghi bù, ảnh vẫn lên app', () => { const h = w.ss.insertSheet('EV_ANH'); assert.strictEqual(h.getLastRow(), 0); assert(w.ghi('kho.scan', {}).ok); const b = w.goi('ehBoot', {}); assert(b.ea.A && b.ea.A.length === 1, JSON.stringify(b.ea)); });
+  ok('không mở được sổ ⇒ báo thử lại, KHÔNG tạo sổ mới', () => { const o = w.ctx.SpreadsheetApp.openById, id = w.props.EH_BOOK; let lan = 0, tao = 0; w.ctx.SpreadsheetApp.create = () => { tao++; throw new Error('không được tạo'); }; w.ctx.SpreadsheetApp.openById = () => { lan++; throw new Error('Service Spreadsheets timed out'); }; assert.throws(() => w.run('ehBook_()'), /thử lại/); assert.deepStrictEqual([lan, tao, w.props.EH_BOOK], [2, 0, id]); let k = 0; w.ctx.SpreadsheetApp.openById = i => { if (!k++) throw new Error('timed out'); return o(i); }; assert(w.run('ehBook_()')); w.ctx.SpreadsheetApp.openById = o; }); }
+
 console.log(hong ? hong + ' phép kiểm hỏng, ' + n + ' đạt' : 'ĐẠT ' + n + ' phép kiểm'); process.exit(hong ? 1 : 0);

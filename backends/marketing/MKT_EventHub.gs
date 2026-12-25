@@ -27,7 +27,7 @@
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '2.7.0',
+  VER: '2.7.1',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -134,7 +134,8 @@ function ehDue_(ev, offset, unit){
 /* ── sổ dữ liệu ── */
 function ehBook_(){
   var pr = PropertiesService.getScriptProperties(), id = pr.getProperty('EH_BOOK'), ss = null;
-  if (id){ try { ss = SpreadsheetApp.openById(id); } catch(e){ ss = null; } }
+  /* v2.7.1: đã có mã sổ mà mở không được (Google Sheets quá giờ) ⇒ thử lại 1 lần rồi báo lỗi, KHÔNG tạo sổ mới (sẽ mất liên kết với dữ liệu đang có) */
+  if (id){ try { ss = SpreadsheetApp.openById(id); } catch(e){ Utilities.sleep(1500); try { ss = SpreadsheetApp.openById(id); } catch(e2){ throw new Error('Google Sheets đang phản hồi chậm, chưa mở được sổ dữ liệu sự kiện. Vui lòng thử lại sau ít phút.'); } } }
   if (!ss){
     ss = SpreadsheetApp.create(EH.BOOK_NAME);
     try { DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(EH.ROOT)); } catch(e){}
