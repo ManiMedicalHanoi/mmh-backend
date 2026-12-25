@@ -130,7 +130,7 @@ function ehFormPickOp_(ss, me, d, evBy){
 
 /* ③ tuyển sinh từ file Data đăng ký tổng ⇒ { <tên chuẩn hoá>: { name, n, done, cancel, pending, other, mani, npp, unk, days } } (đệm 10 phút) */
 function ehRegMaster_(force){
-  var c = CacheService.getScriptCache(), hit = !force && c.get('eh_regm');
+  var c = CacheService.getScriptCache(), hit = !force && c.get('eh_regm2');
   if (hit){ try { return JSON.parse(hit); } catch(e){} }
   var out = {}, book;
   try { book = SpreadsheetApp.openById(EH_REG_MASTER); } catch(e){ return { _err: 'Chưa mở được file Data đăng ký tổng.' }; }
@@ -138,25 +138,24 @@ function ehRegMaster_(force){
     var lr = sh.getLastRow(), lc = Math.min(45, sh.getLastColumn()); if (lr < 2 || lc < 2) return;
     var H = sh.getRange(1, 1, 1, lc).getValues()[0].map(function(x){ return ehNorm_(x); });
     var cE = H.indexOf('event name'); if (cE < 0) return;
-    var cT = -1, cS = -1, cTime = -1;
-    H.forEach(function(h, j){ if (cT < 0 && /^tien trinh/.test(h)) cT = j; if (cS < 0 && /biet den su kien/.test(h)) cS = j; if (cTime < 0 && /^(timestamp|dau thoi gian)/.test(h)) cTime = j; });
-    sh.getRange(2, 1, lr - 1, lc).getValues().forEach(function(r){
+    var cT = -1, cS = -1, cTime = -1, cP = -1, cN = -1, cK = -1;
+    H.forEach(function(h, j){ if (cT < 0 && /^tien trinh/.test(h)) cT = j; if (cS < 0 && /biet den su kien/.test(h)) cS = j; if (cTime < 0 && /^(timestamp|dau thoi gian)/.test(h)) cTime = j;
+      if (cP < 0 && /^(so dien thoai|sdt|dien thoai)/.test(h)) cP = j; if (cN < 0 && /^(ho ten|ho va ten)\b/.test(h)) cN = j; if (cK < 0 && ehtLaCk_(h)) cK = j; });
+    sh.getRange(2, 1, lr - 1, lc).getValues().forEach(function(r, i){
       var en = String(r[cE] || '').trim(); if (!en) return;
-      var k = ehNorm_(en), o = out[k] = out[k] || { name: en, n: 0, done: 0, cancel: 0, pending: 0, other: 0, mani: 0, npp: 0, unk: 0, days: {}, tabs: {} };
-      o.n++; o.tabs[sh.getName()] = 1;
-      var st = cT >= 0 ? ehNorm_(r[cT]) : '';
-      if (/^(done|hoan thanh|xong|da xac nhan|da dang ky|ok)/.test(st)) o.done++; else if (/(cancel|huy|khong tham)/.test(st)) o.cancel++; else if (/(pending|cho|dang)/.test(st)) o.pending++; else o.other++;
-      var src = cS >= 0 ? ehNorm_(r[cS]) : '';
-      if (!src) o.unk++; else if (/\bmani\b|\bmmh\b|mani medical/.test(src)) o.mani++; else o.npp++;
-      if (cTime >= 0 && r[cTime] instanceof Date){ var dd = ehIso_(r[cTime]); o.days[dd] = (o.days[dd] || 0) + 1; }
+      var k = ehNorm_(en), o = out[k] = out[k] || { name: en, n: 0, tabs: {}, K: ehtMo_() };
+      o.n++; o.tabs[sh.getName()] = 1; if (cT >= 0) o.K.tt = 1; if (cK >= 0) o.K.ck = 1;
+      /* v2.8: mỗi khách tính một lần (theo SĐT), kèm người mời và tình trạng hoàn tất */
+      ehtCong_(o.K, { ph: cP >= 0 ? r[cP] : '', ten: cN >= 0 ? ehS_(r[cN]) : cP < 0 ? 'dong ' + sh.getSheetId() + ' ' + i : '', src: cS >= 0 ? r[cS] : '', tt: cT >= 0 ? r[cT] : '', ck: cK >= 0 ? r[cK] : '', day: cTime >= 0 && r[cTime] instanceof Date ? ehIso_(r[cTime]) : '' });
     });
   });
+  Object.keys(out).forEach(function(k){ out[k].g = ehtGon_(out[k].K); delete out[k].K; });
   Object.keys(out).forEach(function(k){ out[k].tabs = Object.keys(out[k].tabs); });
-  try { var js = JSON.stringify(out); if (js.length < 90000) c.put('eh_regm', js, 600); } catch(e){}
+  try { var js = JSON.stringify(out); if (js.length < 90000) c.put('eh_regm2', js, 600); } catch(e){}
   return out;
 }
 /* khớp sự kiện ⇒ số đếm (tên trùng hoặc chứa nhau, ≥ 12 ký tự) */
-function ehRegMasterFor_(e, M){
+function ehRegMasterFor_(e, M, P){
   if (!M || M._err) return null;
   var names = [ehNorm_(e.name), ehNorm_(e.offlineName)].filter(function(x){ return x && x.length >= 8; }), best = null;
   Object.keys(M).forEach(function(k){
@@ -174,8 +173,9 @@ function ehRegMasterFor_(e, M){
     }
   });
   if (!best) return null;
-  return { name: best.name, n: best.n, act: best.n - best.cancel, done: best.done, cancel: best.cancel, pending: best.pending, other: best.other,
-           mani: best.mani, npp: best.npp, unk: best.unk, days: best.days, tabs: best.tabs };
+  var E = ehtKet_(ehtNo_(best.g), P), so = function(k){ return E.kh.o[k][0] + E.kh.o[k][1]; };
+  return { name: best.name, n: best.n, act: E.reg, done: E.conf, cancel: E.cancel, pending: E.pending, other: E.other, src: E.src, kh: E.kh,
+           mani: so('m'), npp: so('n'), khac: so('k'), unk: so('u'), days: E.days, tabs: best.tabs };
 }
 
 /* ④ Owner trả lại việc chờ duyệt ⇒ file đã nộp vào Thùng rác Drive */

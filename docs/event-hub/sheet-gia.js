@@ -28,7 +28,7 @@ function drive(){
   return { tat, goc: (id, ten) => tat[id] || nut(id, ten || id, null), app: { getFolderById: lay, getFileById: lay, Access: {}, Permission: {} } };
 }
 function world(){ const DR = drive(); DR.goc('F', 'Tệp tải lên');
-  const mk = sheets => ({ getId: () => 'x', getUrl: () => 'https://docs/x', getSheets: () => sheets, getSheetByName: n => sheets.find(s => s.name === n) || null, insertSheet(n){ const s = sheet(n); sheets.push(s); return s; }, deleteSheet(s){ sheets.splice(sheets.indexOf(s), 1); } });
+  const mk = sheets => ({ getId: () => 'x', getName: () => 'Sổ thử', getUrl: () => 'https://docs/x', getSheets: () => sheets, getSheetByName: n => sheets.find(s => s.name === n) || null, insertSheet(n){ const s = sheet(n); sheets.push(s); return s; }, deleteSheet(s){ sheets.splice(sheets.indexOf(s), 1); } });
   const users = [['Email', 'Pic', 'Level', 'Admin', 'Active']].concat(['Lan', 'Mai', 'Nam', 'Hoa'].map(n => ['x', n, '', '', ''])), BOOKS = { HUB: mk([sheet('Sheet1')]), MASTER: mk([sheet('RH_Users', users)]) }, props = { EH_BOOK: 'HUB', EH_FILES: 'F' }, cache = {}, pad = x => String(x).padStart(2, '0');
   const cs = { get: k => cache[k] == null ? null : cache[k], put(k, v){ assert(Buffer.byteLength(String(v)) < 100000, 'đệm > 100 KB'); cache[k] = String(v); }, putAll(o){ for (const k in o) cs.put(k, o[k]); }, getAll: a => Object.fromEntries(a.filter(k => k in cache).map(k => [k, cache[k]])), remove(k){ delete cache[k]; }, removeAll(a){ a.forEach(k => delete cache[k]); } };
   const ctx = { console, Date: D2, SpreadsheetApp: { openById: id => { if (!BOOKS[id]) throw new Error('không mở được ' + id); return BOOKS[id]; }, flush(){} }, DriveApp: DR.app, ScriptApp: {}, Session: {}, MimeType: {}, Logger: { log(){} },

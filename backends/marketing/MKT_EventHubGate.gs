@@ -30,12 +30,12 @@ var EHG = {
     { id: 'final', on: true, at: 'D-1',               to: 'all',      mode: 'confirm' },
     { id: 'int',   on: true, at: 'D-21,D-14,D-7,D-3', to: 'internal', mode: 'auto' }
   ],
-  RULE_VI: { prog: 'Cập nhật tình hình tuyển sinh', low: 'Nhắc đối tác chưa đạt chỉ tiêu', final: 'Nhắc lịch trước 1 ngày', int: 'Báo nội bộ khi tuyển sinh chậm', manual: 'Thông báo gửi tay' },
-  KINDS: ['NPP', 'Trường / Viện', 'Hội / Bệnh viện', 'KOL', 'Khác'],
+  RULE_VI: { prog: 'Cập nhật tình hình tuyển sinh', low: 'Nhắc đối tác chưa đạt chỉ tiêu', final: 'Nhắc lịch trước 1 ngày', int: 'Báo nội bộ khi tuyển sinh chậm', manual: 'Thông báo gửi tay', thieu: 'Báo thiếu khách, nhờ mời thêm' },
+  KINDS: ['NPP', 'Đại lý', 'Trường / Viện', 'Hội / Bệnh viện', 'KOL', 'Khác'],
   APP_P: 'https://manimedicalhanoi.github.io/MMH-Event-MKTOnline/doi-tac.html'
 };
 EH.COLS.PARTNERS = ['id', 'eventId', 'name', 'kind', 'contact', 'email', 'cc', 'quota', 'srcKey', 'token', 'active', 'note', 'by', 'at', 'sample'];
-EH.COLS.PNOTICE  = ['id', 'key', 'eventId', 'ruleId', 'partnerId', 'to', 'cc', 'subject', 'mode', 'status', 'due', 'sentAt', 'by', 'note', 'sample'];
+EH.COLS.PNOTICE  = ['id', 'key', 'eventId', 'ruleId', 'partnerId', 'to', 'cc', 'subject', 'mode', 'status', 'due', 'sentAt', 'by', 'note', 'sample', 'snap', 'body', 'lot'];   /* v2.8: snap = số liệu lúc gửi, body = nội dung thư, lot = cùng một lần bấm gửi */
 EH.COLS.REG      = ['eventId', 'readAt', 'json'];
 
 /* ── nhịp tuyển sinh: tỉ lệ mục tiêu lẽ ra đã đạt ở ngày `iso` (nội suy giữa các mốc D−n) ── */
@@ -56,15 +56,16 @@ function ehgRules_(e){
 }
 
 /* ══════════ ① TUYỂN SINH ══════════ */
-var EHG_COL = {
+var EHG_TT_ = /^(tien trinh|trang thai|tinh trang)\b/, EHG_COL = {
   time: /^(dau thoi gian|timestamp|thoi gian|thoi gian dang ky|ngay dang ky|ngay gio dang ky|ngay)$/,
   phone: /(so dien thoai|^sdt|dien thoai|phone|^tel|mobile|zalo)/,
   name: /(ho ten|ho va ten|full name|^name$|ten bac si|ten khach|^ten$)/,
   src: /(nha phan phoi|\bnpp\b|dai ly|distributor|\bnguon\b|gioi thieu|sales phu trach|nguoi phu trach|kenh dang ky|don vi moi|qua ai|partner|biet den|dang ky ho|nguoi dang ky)/,
-  conf: /(xac nhan|check ?in|confirm|^tham du)/
+  conf: /(xac nhan tham du|^xac nhan|check ?in|confirm|^tham du)/,
+  tt: EHG_TT_
 };
 /* đọc file đăng ký (Google Sheet) ⇒ số đếm. Chỉ trả SỐ, không trả tên / SĐT. */
-function ehgRegRead_(url){
+function ehgRegRead_(url, P){
   var m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(String(url || '')); if (!m) return { issue: 'Link chưa đúng — dán link Google Sheet câu trả lời của Form đăng ký.' };
   if (/\/forms\//.test(url)) return { issue: 'Đây là link Form — mở Form ▸ Câu trả lời ▸ Liên kết với Trang tính, rồi dán link file Sheet đó.' };
   var ss; try { ss = SpreadsheetApp.openById(m[1]); } catch(e){ return { issue: 'Chưa mở được file — chia sẻ quyền xem file cho tài khoản hệ thống mmh.product.' }; }
@@ -74,24 +75,20 @@ function ehgRegRead_(url){
     var top = sh.getRange(1, 1, Math.min(10, lr), lc).getValues(), hr = -1, hs = 0, col = {};
     top.forEach(function(r, i){
       var c = {}, sc = 0;
-      r.forEach(function(h, j){ var k = ehNorm_(h); if (!k || k.length > 60) return; for (var t in EHG_COL) if (!(t in c) && EHG_COL[t].test(k)){ c[t] = j; sc++; } });
+      r.forEach(function(h, j){ var k = ehNorm_(h); if (!k) return; if (!('ck' in c) && ehtLaCk_(k)) c.ck = j; if (k.length > 60) return; for (var t in EHG_COL) if (!(t in c) && EHG_COL[t].test(k)){ c[t] = j; sc++; } });
       if (sc > hs && ('phone' in c || 'name' in c)){ hs = sc; hr = i; col = c; }
     });
     if (hr < 0) return;
     var n = lr - hr - 1; if (!best || hs > best.hs || (hs === best.hs && n > best.n)) best = { sh: sh, hr: hr, col: col, hs: hs, n: n, lc: lc };
   });
   if (!best) return { issue: 'Không thấy cột Họ tên / Số điện thoại trong file.' };
-  var V = best.n > 0 ? best.sh.getRange(best.hr + 2, 1, best.n, best.lc).getValues() : [], C = best.col, seen = {}, out = { reg: 0, conf: 0, days: {}, src: {}, cols: Object.keys(C), sheet: best.sh.getName(), file: ss.getName() };
+  var V = best.n > 0 ? best.sh.getRange(best.hr + 2, 1, best.n, best.lc).getValues() : [], C = best.col, K = ehtMo_(), out = { reg: 0, conf: 0, days: {}, src: {}, cols: Object.keys(C), sheet: best.sh.getName(), file: ss.getName() };
+  var cT = 'tt' in C ? C.tt : 'conf' in C ? C.conf : -1; K.tt = cT >= 0 ? 1 : 0; K.ck = 'ck' in C ? 1 : 0;
   V.forEach(function(r){
-    var ph = 'phone' in C ? String(r[C.phone]).replace(/\D/g, '') : '', nm = 'name' in C ? ehNorm_(r[C.name]) : '';
-    if (!ph && !nm) return;
-    var key = ph.length >= 9 ? 'p' + ph.slice(-9) : 'n' + nm; if (seen[key]) return; seen[key] = 1;
-    out.reg++;
-    if ('time' in C){ var t = r[C.time], d = t instanceof Date ? ehIso_(t) : (/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t)) ? (function(x){ return x[3] + '-' + ('0' + x[2]).slice(-2) + '-' + ('0' + x[1]).slice(-2); })(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t))) : ''); if (d) out.days[d] = (out.days[d] || 0) + 1; }
-    if ('src' in C){ var s = String(r[C.src] == null ? '' : r[C.src]).replace(/\s+/g, ' ').trim().slice(0, 50) || '(không ghi)'; out.src[s] = (out.src[s] || 0) + 1; }
-    if ('conf' in C && /^(co|yes|x|da|ky tay|online|zoom|xac nhan|tham du|true|1|ok)/.test(ehNorm_(r[C.conf]))) out.conf++;
+    var d = ''; if ('time' in C){ var t = r[C.time], q = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t)); d = t instanceof Date ? ehIso_(t) : q ? q[3] + '-' + ('0' + q[2]).slice(-2) + '-' + ('0' + q[1]).slice(-2) : ''; }
+    ehtCong_(K, { ph: 'phone' in C ? r[C.phone] : '', ten: 'name' in C ? ehS_(r[C.name]) : '', src: 'src' in C ? r[C.src] : '', tt: cT >= 0 ? r[cT] : '', ck: 'ck' in C ? r[C.ck] : '', day: d });
   });
-  if (!('conf' in C)) delete out.conf;
+  var E = ehtKet_(K, P); out.reg = E.reg; out.days = E.days; out.src = E.src; out.kh = E.kh; if (cT >= 0) out.conf = E.conf; else delete out.conf;   /* v2.8: khách hủy không tính vào số đăng ký */
   var keys = Object.keys(out.src); if (keys.length > 40){ var top2 = keys.sort(function(a, b){ return out.src[b] - out.src[a]; }), o2 = {}; top2.slice(0, 39).forEach(function(k){ o2[k] = out.src[k]; }); o2['Khác'] = top2.slice(39).reduce(function(a, k){ return a + out.src[k]; }, 0); out.src = o2; }
   return out;
 }
@@ -99,7 +96,7 @@ function ehgRegTick_(force){
   var c = CacheService.getScriptCache(); if (!force && c.get('ehg_tick')) return null; c.put('ehg_tick', '1', EHG.EVERY);
   var ss = ehBook_(), today = ehIso_(new Date()), events = ehRead_(ss, 'EVENTS'), link = {}, old = {}, rows = [], rep = { read: 0, kept: 0, issues: 0 };
   try { link = ehLinkGet_(ss); } catch(e){}
-  var M = null;
+  var M = null, PP = {}; ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
   ehRead_(ss, 'REG').forEach(function(r){ try { old[ehS_(r.eventId)] = JSON.parse(r.json); } catch(e){} });
   events.forEach(function(e){
     var id = ehS_(e.id), o = old[id] || {}, x = { hist: o.hist || {} }, url = ehS_(e.regUrl), cu = (link[id] || {}).cust, en = ehS_(e.end || e.start);
@@ -108,16 +105,16 @@ function ehgRegTick_(force){
     if (!live){ rows.push({ eventId: id, readAt: o.at || '', json: JSON.stringify(o) }); rep.kept++; return; }
     if (url){
       var mod = ''; try { var fm = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url); if (fm) mod = String(+DriveApp.getFileById(fm[1]).getLastUpdated()); } catch(er){}
-      if (!force && o.url === url && mod && o.mod === mod && o.f){ x.f = o.f; }
-      else { var r = ehgRegRead_(url); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
+      if (!force && o.url === url && mod && o.mod === mod && o.f && o.f.kh){ x.f = o.f; ehtLai_(x.f.kh, PP[id]); }
+      else { var r = ehgRegRead_(url, PP[id]); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
       x.url = url; x.mod = mod;
     }
     if (!url && !ehS_(e.sample)){   /* v1.9: chưa dán link riêng ⇒ file Data đăng ký tổng (MKT_EventHubForm.gs), chỉ số đếm */
       if (M === null){ try { M = ehRegMaster_(force); } catch(er){ M = {}; } }
-      var mm = ehRegMasterFor_(e, M);
-      if (mm){ var sm = {}; if (mm.mani) sm['MANI'] = mm.mani; if (mm.npp) sm['NPP'] = mm.npp; if (mm.unk) sm['(không ghi)'] = mm.unk;
-        x.f = { reg: mm.act, conf: mm.done, days: mm.days, src: sm, file: 'Data đăng ký sự kiện (tổng)', sheet: mm.tabs.join(', ').slice(0, 200), master: 1,
-                cancel: mm.cancel, pending: mm.pending, other: mm.other, mani: mm.mani, npp: mm.npp }; rep.master = (rep.master || 0) + 1; }
+      var mm = ehRegMasterFor_(e, M, PP[id]);
+      if (mm){
+        x.f = { reg: mm.act, conf: mm.done, days: mm.days, src: mm.src, kh: mm.kh, cols: ['time', 'phone', 'name', 'src', 'conf'], file: 'Data đăng ký sự kiện (tổng)', sheet: mm.tabs.join(', ').slice(0, 200), master: 1,
+                cancel: mm.cancel, pending: mm.pending, other: mm.other, mani: mm.mani, npp: mm.npp, khac: mm.khac }; rep.master = (rep.master || 0) + 1; }
     }
     if (ehS_(e.sample)) x.f = ehgSampleReg_(e, today);
     if (cu) x.c = { reg: +cu.reg || 0, conf: +cu.conf || 0, ok: +cu.ok || 0 };
@@ -148,7 +145,8 @@ function ehgSampleReg_(e, today){
     var n = Math.max(0, Math.round(tgt * (k > 21 ? .012 : k > 7 ? .03 : .045) + ((seed + k) % 3) - 1)); if (!n) continue;
     out.days[iso] = n; out.reg += n; for (var j = 0; j < n; j++){ var s = NPP[(seed + k + j) % 3]; out.src[s] = (out.src[s] || 0) + 1; }
   }
-  out.conf = ehS_(e.end || e.start) < today ? Math.round(out.reg * .8) : 0;
+  var past = ehS_(e.end || e.start) < today; out.kh = { tt: 1, ck: 1, ng: Object.keys(out.src).map(function(k){ var n = out.src[k], ok = Math.round(n * (past ? .8 : .65)); return [k, 'n', ok, n - ok, 0, Math.floor((n - ok) / 3)]; }) }; ehtLai_(out.kh, [{ name: 'Đăng ký trực tiếp', kind: 'Khác' }]);
+  out.conf = out.kh.ng.reduce(function(a, x){ return a + x[2]; }, 0);
   return out;
 }
 
@@ -260,55 +258,57 @@ function ehSave4_(ss, me, op, d, events, evBy, now){
     var ch = [];
     if ('regUrl' in d && ehS_(d.regUrl) !== ehS_(ev.regUrl)){ ev.regUrl = ehS_(d.regUrl); ch.push('Nguồn đăng ký'); }
     if ('target' in d && ehgNum_(d.target) !== ehgNum_(ev.target)){ ev.target = ehgNum_(d.target) || ''; ch.push('Mục tiêu ' + ev.target); }
-    var chk = ev.regUrl ? ehgRegRead_(ev.regUrl) : null;
+    var chk = ev.regUrl ? ehgRegRead_(ev.regUrl, P) : null;
     if (ch.length){ ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev); ehLog_(ss, me, 'Tuyển sinh', ev.id, '', ch.join(' · ')); }
     try { CacheService.getScriptCache().remove('ehg_tick'); ehgRegTick_(true); } catch(e){}
     var R = ehgRegGet_(ss)[ev.id] || null;
     return { ok:true, event: ehClean2_(ev), reg: R, check: chk ? { issue: chk.issue || '', reg: chk.reg, cols: chk.cols, file: chk.file, sheet: chk.sheet } : null };
   }
   /* ── thông báo ── */
+  if (op === 'notice.many') return ehtGui_(ss, me, d, ev, now);   /* v2.8 — MKT_EventHubTuyen.gs */
   var NT = ehRead_(ss, 'PNOTICE'), R2 = ehgRegGet_(ss)[ev.id] || {}, today = ehIso_(new Date());
   if (op === 'notice.preview' || op === 'notice.send'){
     var nn = d.nid ? NT.filter(function(x){ return ehS_(x.id) === ehS_(d.nid); })[0] : null;
     var pid = nn ? ehS_(nn.partnerId) : ehS_(d.pid), rule = nn ? ehS_(nn.ruleId) : (ehS_(d.ruleId) || 'manual');
-    var pt = P.filter(function(x){ return ehS_(x.id) === pid; })[0]; if (!pt) return { ok:false, error:'Không thấy đối tác.' };
-    var m = ehgMail_(ev, pt, rule, ehgStats_(ev, R2, P, today), d.intro);
+    var pt = P.filter(function(x){ return ehS_(x.id) === pid; })[0];
+    if (!pt && op === 'notice.preview' && d.pt && ehS_(d.pt.name)) pt = { id: '', eventId: ev.id, name: ehS_(d.pt.name).slice(0, 80), kind: ehS_(d.pt.kind) || 'NPP', contact: ehS_(d.pt.contact), email: ehS_(d.pt.email), cc: '', quota: '', srcKey: '', token: 'xem-truoc', active: 'Có' };   /* v2.8: xem trước thư cho nơi nhận chưa lưu */
+    if (!pt) return { ok:false, error:'Không thấy đối tác.' };
+    var st2 = ehgStats_(ev, R2, P, today), m = ehgMail_(ev, pt, rule, st2, d.intro, R2), snap = JSON.stringify(ehtSo_(st2, R2));
     if (op === 'notice.preview') return { ok:true, mail: m };
     if (d.self){   /* Owner tự gửi từ hộp thư của mình ⇒ chỉ ghi nhận */
-      if (nn){ nn.status = 'Tự gửi'; nn.sentAt = now; nn.by = me.pic; ehPut_(ss, 'PNOTICE', EH.COLS.PNOTICE, nn); }
-      else ehAppend_(ss, 'PNOTICE', EH.COLS.PNOTICE, [{ id: 'PN' + ehgTok_().slice(0, 10), key: '', eventId: ev.id, ruleId: rule, partnerId: pid, to: m.to, cc: m.cc, subject: m.subject, mode: 'self', status: 'Tự gửi', due: today, sentAt: now, by: me.pic, note: '', sample: ehS_(ev.sample) ? 'x' : '' }]);
+      if (nn){ nn.status = 'Tự gửi'; nn.sentAt = now; nn.by = me.pic; nn.snap = snap; nn.body = m.text; ehPut_(ss, 'PNOTICE', EH.COLS.PNOTICE, nn); }
+      else ehAppend_(ss, 'PNOTICE', EH.COLS.PNOTICE, [{ id: 'PN' + ehgTok_().slice(0, 10), key: '', eventId: ev.id, ruleId: rule, partnerId: pid, to: m.to, cc: m.cc, subject: m.subject, mode: 'self', status: 'Tự gửi', due: today, sentAt: now, by: me.pic, note: '', sample: ehS_(ev.sample) ? 'x' : '', snap: snap, body: m.text }]);
       ehLog_(ss, me, 'Thông báo đối tác', ev.id, '', 'Tự gửi: ' + ehS_(pt.name) + ' · ' + m.subject);
-      return { ok:true, notices: ehRead_(ss, 'PNOTICE').filter(function(x){ return ehS_(x.eventId) === ev.id; }).map(ehClean2_) };
+      return { ok:true, notices: ehRead_(ss, 'PNOTICE').filter(function(x){ return ehS_(x.eventId) === ev.id; }).map(ehtNt_) };
     }
     var res = ehgSend_(ev, pt, m, me);
-    if (nn){ nn.status = res.ok ? 'Đã gửi' : 'Lỗi'; nn.sentAt = now; nn.by = me.pic; nn.note = res.err || ''; nn.to = m.to; nn.cc = m.cc; nn.subject = m.subject; ehPut_(ss, 'PNOTICE', EH.COLS.PNOTICE, nn); }
-    else ehAppend_(ss, 'PNOTICE', EH.COLS.PNOTICE, [{ id: 'PN' + ehgTok_().slice(0, 10), key: '', eventId: ev.id, ruleId: rule, partnerId: pid, to: m.to, cc: m.cc, subject: m.subject, mode: 'manual', status: res.ok ? 'Đã gửi' : 'Lỗi', due: today, sentAt: now, by: me.pic, note: res.err || '', sample: ehS_(ev.sample) ? 'x' : '' }]);
+    if (nn){ nn.status = res.ok ? 'Đã gửi' : 'Lỗi'; nn.sentAt = now; nn.by = me.pic; nn.note = res.err || ''; nn.to = m.to; nn.cc = m.cc; nn.subject = m.subject; nn.snap = snap; nn.body = m.text; ehPut_(ss, 'PNOTICE', EH.COLS.PNOTICE, nn); }
+    else ehAppend_(ss, 'PNOTICE', EH.COLS.PNOTICE, [{ id: 'PN' + ehgTok_().slice(0, 10), key: '', eventId: ev.id, ruleId: rule, partnerId: pid, to: m.to, cc: m.cc, subject: m.subject, mode: 'manual', status: res.ok ? 'Đã gửi' : 'Lỗi', due: today, sentAt: now, by: me.pic, note: res.err || '', sample: ehS_(ev.sample) ? 'x' : '', snap: snap, body: m.text }]);
     ehLog_(ss, me, 'Thông báo đối tác', ev.id, '', (res.ok ? 'Đã gửi: ' : 'Lỗi gửi: ') + ehS_(pt.name) + ' · ' + m.subject);
     if (!res.ok) return { ok:false, error: res.err };
-    return { ok:true, sent: res.note || 'Đã gửi', notices: ehRead_(ss, 'PNOTICE').filter(function(x){ return ehS_(x.eventId) === ev.id; }).map(ehClean2_) };
+    return { ok:true, sent: res.note || 'Đã gửi', notices: ehRead_(ss, 'PNOTICE').filter(function(x){ return ehS_(x.eventId) === ev.id; }).map(ehtNt_) };
   }
   if (op === 'notice.skip'){
     var ns = NT.filter(function(x){ return ehS_(x.id) === ehS_(d.nid); })[0]; if (!ns) return { ok:true };
     ns.status = 'Bỏ qua'; ns.by = me.pic; ns.sentAt = now; ehPut_(ss, 'PNOTICE', EH.COLS.PNOTICE, ns);
-    return { ok:true, notices: ehRead_(ss, 'PNOTICE').filter(function(x){ return ehS_(x.eventId) === ev.id; }).map(ehClean2_) };
+    return { ok:true, notices: ehRead_(ss, 'PNOTICE').filter(function(x){ return ehS_(x.eventId) === ev.id; }).map(ehtNt_) };
   }
   return { ok:false, error:'Không rõ thao tác ' + op };
 }
 
 /* ── email gửi đối tác (thư thường, tiếng Việt trang trọng; tên người gửi = Owner) ── */
-function ehgMail_(ev, pt, rule, st, intro){
+function ehgMail_(ev, pt, rule, st, intro, R){
   var U = ehUsers_(), ow = ehS_(ev.Owner) || 'Marketing', owMail = U[ow] ? U[ow].email : '', title = U[ow] && U[ow].title ? U[ow].title : 'Marketing';
   var when = ehgDmy_(ev.start) + (ehS_(ev.end) && ev.end !== ev.start ? ' – ' + ehgDmy_(ev.end) : '');
   var where = [ehS_(ev.venue), ehS_(ev.city)].filter(String).join(', ');
   var link = EHG.APP_P + '?k=' + encodeURIComponent(ehS_(pt.token));
-  var mine = st.byP.filter(function(x){ return x.id === ehS_(pt.id); })[0] || {}, rows = [];
+  var rows = [];
   rows.push(['Sự kiện', ehS_(ev.name)], ['Thời gian', when + (st.dleft != null && st.dleft >= 0 ? ' (còn ' + st.dleft + ' ngày)' : '')]);
   if (where) rows.push(['Địa điểm', where]);
-  rows.push(['Tổng số đăng ký', st.reg + (st.target ? ' / mục tiêu ' + st.target + ' (' + st.pct + '%)' : '')]);
-  if (st.conf) rows.push(['Đã xác nhận tham dự', String(st.conf)]);
-  if (mine.n != null) rows.push(['Đăng ký qua ' + ehS_(pt.name), mine.n + (mine.quota ? ' / chỉ tiêu ' + mine.quota + ' (' + Math.round(mine.n / mine.quota * 100) + '%)' : '')]);
+  rows = rows.concat(ehtDong_(ev, pt, st, R));   /* v2.8: hoàn tất / chưa hoàn tất, MMH mời / nhà phân phối mời, còn thiếu */
   var lead = intro ? String(intro) :
     rule === 'final' ? 'MANI Medical Hanoi xin nhắc lịch sự kiện diễn ra vào ngày mai. Kính đề nghị Quý đối tác thông báo lại tới khách hàng đã đăng ký và hỗ trợ đón tiếp theo kế hoạch đã thống nhất.' :
+    rule === 'thieu' ? 'MANI Medical Hanoi xin cập nhật tình hình đăng ký của sự kiện. Số khách hiện chưa đủ so với mục tiêu; kính mong Quý đối tác hỗ trợ mời thêm khách và nhắc các khách đã điền thông tin hoàn tất đăng ký.' :
     rule === 'low' ? 'MANI Medical Hanoi xin cập nhật tình hình đăng ký của sự kiện. Số khách đăng ký qua Quý đối tác hiện chưa đạt nhịp cần thiết so với chỉ tiêu đã thống nhất; kính mong Quý đối tác hỗ trợ đẩy mạnh mời khách trong những ngày tới.' :
     'MANI Medical Hanoi xin gửi Quý đối tác cập nhật tình hình đăng ký tham dự sự kiện đồng tổ chức như sau:';
   var td = 'padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid #E3EAF2';
@@ -319,7 +319,7 @@ function ehgMail_(ev, pt, rule, st, intro){
     '<p>Mọi trao đổi xin vui lòng phản hồi email này.</p><p>Trân trọng,<br><b>' + ehH_(ow) + '</b><br>' + ehH_(title) + ' · MANI Medical Hanoi</p></div>';
   var text = 'Kính gửi Quý đối tác ' + ehS_(pt.name) + ',\n\n' + lead + '\n\n' + rows.map(function(r){ return '- ' + r[0] + ': ' + r[1]; }).join('\n') +
     '\n\nXem số đăng ký cập nhật hằng ngày: ' + link + '\n\nTrân trọng,\n' + ow + '\n' + title + ' · MANI Medical Hanoi';
-  var subj = (rule === 'final' ? 'Nhắc lịch' : 'Cập nhật đăng ký') + ' — ' + ehS_(ev.name) + ' (' + when + ')';
+  var subj = (rule === 'final' ? 'Nhắc lịch' : rule === 'thieu' ? 'Mời thêm khách' : 'Cập nhật đăng ký') + ' — ' + ehS_(ev.name) + ' (' + when + ')';
   var cc = [ehS_(pt.cc), owMail].filter(String).join(',');
   return { to: ehS_(pt.email), cc: cc, subject: subj, html: html, text: text, from: ow };
 }
@@ -363,9 +363,9 @@ function ehgDaily_(opt){
         var pt = P.filter(function(x){ return ehS_(x.id) === bp.id; })[0]; if (!pt || !ehS_(pt.email)) return;
         if (r.to === 'below' && !(bp.quota && bp.n != null && bp.n < bp.quota * pace * .9)) return;
         var key = e.id + '|' + r.id + '|' + bp.id + '|' + today; if (have[key]) return; have[key] = 1;
-        var m = ehgMail_(e, pt, r.id, st), row = { id: 'PN' + ehgTok_().slice(0, 10), key: key, eventId: e.id, ruleId: r.id, partnerId: bp.id, to: m.to, cc: m.cc, subject: m.subject,
+        var m = ehgMail_(e, pt, r.id, st, '', REG[e.id]), row = { id: 'PN' + ehgTok_().slice(0, 10), key: key, eventId: e.id, ruleId: r.id, partnerId: bp.id, to: m.to, cc: m.cc, subject: m.subject,
           mode: r.mode, status: 'Chờ gửi', due: today, sentAt: '', by: 'Hệ thống', note: '', sample: ehS_(e.sample) ? 'x' : '' };
-        if (r.mode === 'auto' && !opt.dry){ var res = ehgSend_(e, pt, m, null); row.status = res.ok ? 'Đã gửi' : 'Lỗi'; row.sentAt = now; row.note = res.err || res.note || ''; if (res.ok) sent++; }
+        if (r.mode === 'auto' && !opt.dry){ var res = ehgSend_(e, pt, m, null); row.status = res.ok ? 'Đã gửi' : 'Lỗi'; row.sentAt = now; row.note = res.err || res.note || ''; row.snap = JSON.stringify(ehtSo_(st, REG[e.id])); row.body = m.text; if (res.ok) sent++; }
         else if (ehS_(e.Owner)) (owners[ehS_(e.Owner)] = owners[ehS_(e.Owner)] || []).push({ e: e, pt: pt, row: row });
         add.push(row);
       });
