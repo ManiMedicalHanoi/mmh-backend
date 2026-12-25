@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   RH_NewMember.gs — v1.1 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
+   RH_NewMember.gs — v1.2 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
    (người dùng yêu cầu: "Viet Ha, Khang đang làm việc thế nào thì Thang như vậy").
    Khai báo người mới ở NM.WHO (tên PIC, phần trước @, đồng nghiệp mẫu) — chỉ nhận người khai báo sẵn, không nhận tên / email từ URL.
    Workflow "Kiểm tra" ▸ ping = training?action=nmTeam&key=<8 ký tự cuối Script ID>&op=…&full=1
@@ -9,6 +9,9 @@
      · op=files[&run=1]  : quyền từng file NM.FILES — đồng nghiệp mẫu có quyền mà người mới chưa có ⇒ cấp CÙNG mức (không gửi email của Google)
      · op=drives[&run=1] : Drive dùng chung có CẢ HAI đồng nghiệp mẫu là thành viên ⇒ thêm người mới cùng mức (mức thấp hơn trong hai người)
      · op=shared         : đếm file / folder khác cả hai đồng nghiệp mẫu cùng được chia sẻ (chỉ đếm)
+     · op=last&f=<file>  : kết quả lượt lists gần nhất của file (file lớn chạy > 60 giây ⇒ lệnh gọi hết giờ nhưng máy chủ vẫn chạy xong)
+     · op=roots          : lập danh sách thư mục / file GỐC mà cả hai đồng nghiệp mẫu cùng có quyền ⇒ sheet "NHÂN SỰ MỚI · FILE CHUNG" (Training Master),
+                           cột A tick sẵn; người dùng bỏ tick mục không liên quan. op=roots&run=1 ⇒ chỉ cấp quyền các dòng còn tick
      · op=status         : người mới đã có trong RH_Users / HUB_Users chưa (có / chưa)
    Mặc định chỉ xem trước; run=1 mới ghi. LOG GITHUB CÔNG KHAI ⇒ mọi lệnh CHỈ TRẢ SỐ ĐẾM; chi tiết (tên file, sheet, mức quyền)
    ghi vào sheet ẨN "_NHÂN SỰ MỚI" của Training Master (chỉ người có quyền file mới xem được).
@@ -40,13 +43,15 @@ function apiNmTeam(p) {
   if (hubNorm(p.key) !== ScriptApp.getScriptId().slice(-8)) return {ok: false, code: 'KEY'};
   var op = hubNorm(p.op), run = hubNorm(p.run) === '1', o = null;
   if (op === 'status') return nmStatus_();
+  if (op === 'last') return nmLast_(hubNorm(p.f));
+  if (op === 'roots') return run ? nmRootsRun_() : nmRoots_();
   if (op === 'lists') { if (run && NM.WRITE.indexOf(hubNorm(p.f)) < 0) return {ok: false, error: 'file này chỉ xem trước'}; o = nmLists_(hubNorm(p.f), run); }
   else if (op === 'files') o = nmFiles_(run);
   else if (op === 'drives') o = nmDrives_(run);
   else if (op === 'shared') { o = nmShared_(); if (o.ok) o.items = [{by: o.by, n: o.n, more: o.more}]; }
   else return {ok: false, error: 'op = status | lists | files | drives | shared'};
   if (!o.ok) return o;
-  nmLog_(op + (o.f ? ' · ' + o.f : ''), run, o.items || []);
+  nmLog_(op + (o.f ? ' · ' + o.f : ''), run, (o.items || []).length ? o.items : [{trong: true}]);
   var c = function(fn){ return (o.items || []).filter(fn).length; };
   if (op === 'shared') return {ok: true, op: op, n: o.n, more: o.more};
   return {ok: true, op: op, f: o.f || '', run: run, n: (o.items || []).length, need: c(function(x){ return !!x.need || !!x.row || x.kind === 'danh sách gõ'; }),
@@ -63,10 +68,55 @@ function nmLog_(what, run, items) {
     sh.getRange(sh.getLastRow() + 1, 1, R.length, 5).setValues(R);
   });
 }
+function nmLast_(f) {
+  var sh = hubSS().getSheetByName(NM.LOG), n = sh ? sh.getLastRow() : 0; if (n < 2) return {ok: true, op: 'last', f: f, n: 0};
+  var V = sh.getRange(2, 1, n - 1, 5).getDisplayValues().filter(function(r){ return r[2] === 'lists · ' + f; }); if (!V.length) return {ok: true, op: 'last', f: f, n: 0};
+  var at = V[V.length - 1][0], X = V.filter(function(r){ return r[0] === at; }), J = X.map(function(r){ try { return JSON.parse(r[4]); } catch (e) { return {err: 1}; } });
+  return {ok: true, op: 'last', f: f, at: at, run: X[0][3], n: J.filter(function(x){ return !x.trong; }).length, done: J.filter(function(x){ return x.done || x.cells > 0; }).length,
+    note: J.filter(function(x){ return x.note; }).length, err: J.filter(function(x){ return x.err; }).length};
+}
+var NM_ROOT = 'NHÂN SỰ MỚI · FILE CHUNG';
+function nmRoots_() {
+  var q = NM.WHO.like.map(function(x){ var e = x[1] + '@' + NM.DOM; return "('" + e + "' in writers or '" + e + "' in readers)"; }).join(' and ') + ' and trashed=false';
+  var tk = '', L = [], ids = {};
+  do {
+    var j = nmApi_('get', 'files?corpora=allDrives&includeItemsFromAllDrives=true&supportsAllDrives=true&pageSize=1000&fields=nextPageToken,files(id,name,mimeType,parents,webViewLink)&q=' + encodeURIComponent(q) + (tk ? '&pageToken=' + encodeURIComponent(tk) : ''));
+    L = L.concat(j.files || []); tk = j.nextPageToken || '';
+  } while (tk);
+  L.forEach(function(f){ ids[f.id] = 1; });
+  var R = L.filter(function(f){ return !(f.parents || []).some(function(x){ return ids[x]; }); }), t0 = Date.now(), rows = [], left = 0;
+  R.sort(function(a, b){ return (/folder$/.test(b.mimeType) ? 1 : 0) - (/folder$/.test(a.mimeType) ? 1 : 0) || String(a.name).localeCompare(String(b.name)); });
+  R.forEach(function(f){
+    if (Date.now() - t0 > 240000) { left++; return; }
+    var P; try { P = nmPerms_(f.id); } catch (e) { return; }
+    var a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local); if (me || !a.every(Boolean)) return;
+    var role = a.map(function(x){ return x.role; }).sort(function(x, y){ return NM.RANK[x] - NM.RANK[y]; })[0];
+    rows.push([true, f.name, /folder$/.test(f.mimeType) ? 'Thư mục' : 'File', role, f.webViewLink || '', f.id, '']);
+  });
+  hubWithLock(function(){
+    var ss = hubSS(), sh = ss.getSheetByName(NM_ROOT) || ss.insertSheet(NM_ROOT); sh.clear(); sh.getRange(1, 1, sh.getMaxRows(), 1).clearDataValidations();
+    sh.getRange(1, 1, 1, 7).setValues([['Cấp quyền', 'Tên', 'Loại', 'Mức quyền', 'Link', 'Mã', 'Kết quả']]).setFontWeight('bold'); sh.setFrozenRows(1);
+    if (rows.length) { sh.getRange(2, 1, rows.length, 7).setValues(rows); sh.getRange(2, 1, rows.length, 1).insertCheckboxes(); }
+  });
+  PropertiesService.getScriptProperties().setProperty('NM_ROOTS', JSON.stringify({n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, left: left}));
+  return {ok: true, op: 'roots', n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, left: left};
+}
+function nmRootsRun_() {
+  var sh = hubSS().getSheetByName(NM_ROOT); if (!sh || sh.getLastRow() < 2) return {ok: false, error: 'chưa có danh sách'};
+  var V = sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues(), t0 = Date.now(), done = 0, err = 0, left = 0;
+  V.forEach(function(r, i){
+    if (r[0] !== true || r[6] === 'Đã cấp') return;
+    if (Date.now() - t0 > 240000) { left++; return; }
+    try { nmGrant_(r[5], NM.RANK[r[3]] > 3 ? 'writer' : r[3]); r[6] = 'Đã cấp'; done++; } catch (e) { r[6] = 'Lỗi: ' + String(e.message || e).slice(0, 80); err++; }
+    sh.getRange(i + 2, 7).setValue(r[6]);
+  });
+  return {ok: true, op: 'roots', run: true, done: done, err: err, left: left};
+}
 function nmStatus_() {
   var u = rhUsers().filter(function(x){ return x.local === NM.WHO.local; })[0], sh = hubUsersSheet(), n = sh.getLastRow();
   var h = n >= 2 && sh.getRange(2, 1, n - 1, 1).getValues().some(function(r){ return hubPrefix(r[0]) === NM.WHO.local; });
-  return {ok: true, op: 'status', dangNhap: !!(u && u.active), trainingHub: !!h};
+  var rt = {}; try { rt = JSON.parse(PropertiesService.getScriptProperties().getProperty('NM_ROOTS') || '{}'); } catch (e) {}
+  return {ok: true, op: 'status', dangNhap: !!(u && u.active), trainingHub: !!h, roots: rt};
 }
 
 /* ───────── danh sách chọn ───────── */
