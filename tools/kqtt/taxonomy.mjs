@@ -104,8 +104,8 @@ export const GROUPS = [
   { id: 'NG-MANIPLER', sp: 'ngoai', kho: 'Ghim da (kìm đính da)', name: 'Ghim da (kìm đính da)', short: 'Ghim da', unit: 'cái', glyph: 'stapler',
     noise: [/giay|van phong|ghim giay/],
     types: [
-      ['remover', 'Dụng cụ tháo ghim', /thao ghim|go ghim|remover|nho ghim/],
-      ['stapler', 'Kìm đính da (stapler)', /ghim|bam|dinh da|stapler|khau da|skin/]
+      ['remover', 'Dụng cụ tháo ghim', /thao ghim|thao kep|go ghim|remover|nho ghim/],
+      ['stapler', 'Kìm đính da (stapler)', /ghim|bam|dinh da|kep da|stapler|khau da|skin/]
     ] }
 ];
 

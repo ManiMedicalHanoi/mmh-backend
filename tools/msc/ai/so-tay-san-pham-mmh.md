@@ -43,7 +43,7 @@ Tên bệnh viện mắt / răng hàm mặt hoặc tên gói chỉ là ngữ c�
 
 ### Ngoại khoa
 **NG-MANIPLER — Kìm đính da Manipler** (dập ghim da dùng 1 lần, 35 ghim; dụng cụ tháo ghim)
-- Nhận: kìm / súng / dụng cụ dập ghim da, stapler khâu da, ghim khâu da dùng 1 lần, dụng cụ tháo ghim da.
+- Nhận: kìm / súng / dụng cụ dập ghim da, stapler khâu da, ghim khâu da dùng 1 lần, dụng cụ tháo ghim da. Tên gọi khác của cùng mặt hàng: ghim đóng da, ghim đóng vết mổ, kẹp da (stapler), kẹp khâu da, kềm bấm khâu da, dụng cụ bấm ghim đóng da.
 - Loại: stapler nội soi / stapler cắt nối tiêu hóa, stapler vòng, ghim mạch máu (clip, Hem-o-lok), ghim kẹp titan, máy dập ghim văn phòng, dụng cụ khâu nối.
 
 **NG-KIM — Kim khâu và kim thép**: kim khâu không lỗ (Eyeless Needle) dùng để gắn chỉ, kim thép Cosmo Wire. Hiếm gặp trong thầu; chỉ nhận khi dòng ghi rõ.

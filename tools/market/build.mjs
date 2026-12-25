@@ -397,7 +397,7 @@ const PLAN_EYE = /mắt|nhãn khoa|nhãn cầu|phaco|dịch kính|glôcôm|gloco
 const PLAN_NO = /xét nghiệm|thuốc|doanh cụ|nội thất|lắp đặt|sửa chữa|bảo trì|bảo dưỡng|hiệu chuẩn|kiểm định|dịch vụ/iu;
 const PLAN_EQ = /kính hiển vi|máy|tay cầm|cassette|hệ thống|thủy tinh thể|thuỷ tinh thể|(?<![\p{L}])iol(?![\p{L}])|siêu âm|hàn mạch|plasma|điện|vít|(?<![\p{L}])neo(?![\p{L}])|nội khí quản|khâu nối|băng ghim|nội soi|laser|dịch nhầy|chất nhầy|chất nhuộm/iu;
 const PLAN_CON = /vật tư|tiêu hao|dụng cụ|vtyt|vtth|phẫu thuật|(?<![\p{L}])dao(?![\p{L}])|chỉ khâu/iu;
-const PLAN_G = { 'MK-DAO': /(?<![\p{L}])dao(?![\p{L}])(?! động)/iu, 'MK-CHI': /chỉ khâu|chỉ phẫu thuật|(?<![\p{L}])khâu(?![\p{L}])/iu, 'NG-MANIPLER': /ghim (khâu )?da|đính da|bấm da|stapler da|skin stapler/iu,
+const PLAN_G = { 'MK-DAO': /(?<![\p{L}])dao(?![\p{L}])(?! động)/iu, 'MK-CHI': /chỉ khâu|chỉ phẫu thuật|(?<![\p{L}])khâu(?![\p{L}])/iu, 'NG-MANIPLER': /ghim ((khâu|đóng|bấm|dập|đính) )*(da(?![\p{L}])|vết mổ)|đính da|(bấm|kẹp) ((ghim|khâu|đóng) )*da(?![\p{L}])(?! đầu)|stapler da|skin stapler/iu,
   'MK-KEP': /kẹp|kìm|panh|forcep/iu, 'MK-MOC-BE': /móc|trabecul/iu,
   'NK-TRAM-TAY': /trâm|file|nội nha/iu, 'NK-TRAM-MAY': /trâm máy|niti|nội nha/iu, 'NK-TRAM-BIT': /trám bít|gutta|côn giấy|nội nha/iu, 'NK-MUI-KHOAN': /mũi khoan|mũi mài|(?<![\p{L}])bur/iu,
   'NK-CHI': /chỉ khâu|chỉ phẫu thuật/iu, 'NK-COMPOSITE': /composite|trám răng|vật liệu trám/iu, 'NK-KEO-DAN': /keo dán|bond|xoi mòn|etching/iu, 'NK-TAY-TRANG': /tẩy trắng/iu };

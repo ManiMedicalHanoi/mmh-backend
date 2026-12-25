@@ -42,7 +42,7 @@ export function collect(head, rows) {
     const g = GOF(r[I.g]); if (!g) continue;
     const d = day(r[I.d]); if (d && d < FROM) continue;
     const mk = /^MK-/.test(g), nk = /^NK-/.test(g);   // bảng noise chỉ dành cho dao / chỉ nhãn khoa
-    if (String(r[I.mani] || '').trim() || (mk && NOISE_N.test(fold(r[I.nm]))) || (g === 'NG-MANIPLER' && /thao ghim|go ghim|kep cam mau|scalp/.test(fold(r[I.nm]))) || (nk && NK_ACC.test(fold(r[I.nm])))) continue;
+    if (String(r[I.mani] || '').trim() || (mk && NOISE_N.test(fold(r[I.nm]))) || (g === 'NG-MANIPLER' && /thao ghim|thao kep|go ghim|kep cam mau|scalp/.test(fold(r[I.nm]))) || (nk && NK_ACC.test(fold(r[I.nm])))) continue;
     const raw = String(r[I.b] || '').trim();
     let b = alias(raw, I.b0 >= 0 ? r[I.b0] : '', r[I.code]);
     if (b === 'MANI' || (mk && NOISE.has(b)) || (nk && NK_SKIPB.test(fold(b)))) continue;
