@@ -22,8 +22,12 @@ const WTR = {
     { pic: 'Vinh', line: 'dent', region: 'Miền Trung', area: 'Miền Trung (trừ Thanh Hóa, Nghệ An)' },
     { pic: 'Phuong', line: 'dent', region: 'Miền Nam', area: 'Miền Nam' },
     { pic: 'Viet Ha', line: 'surg', terr: 'N', area: 'Miền Bắc đến hết Đà Nẵng cũ' },
-    { pic: 'Khang', line: 'surg', terr: 'S', area: 'Từ Quảng Nam cũ đến miền Nam' }
+    { pic: 'Khang', line: 'surg', terr: 'S', area: 'Từ Quảng Nam cũ đến miền Nam' },
+    { pic: 'Thang', line: 'surg', terr: 'N', area: 'Miền Bắc đến hết Đà Nẵng cũ' }
   ],
+  // 25/12/2026 (người dùng): Thang phụ trách CHUNG địa bàn với Viet Ha, sẽ chia lại sau. Người đứng tên địa bàn (cột PIC phụ trách, doanh số) vẫn là Viet Ha ⇒ số liệu không cộng 2 lần;
+  // MATE = người đi cùng nhận cùng tin / email. Chia lại địa bàn ⇒ sửa MATE + dòng Thang ở PEOPLE, FU.MATE (crm-surgical), PIC_SHARE (app CRM), TERR (Tender Map), revsum.py ▸ MATE.
+  MATE: { 'Viet Ha': ['Thang'] },
   // Nha khoa: tỉnh không theo miền (22/12/2026, người dùng: Thanh Hóa, Nghệ An là địa bàn của Viet). GIỐNG tools/market/build.mjs ▸ DENT_X và Tender Map ▸ DENT_X
   DENT_X: { thanhhoa: 'Viet', nghean: 'Viet' },
   LINE: { dent: 'Nha khoa', surg: 'Ngoại khoa & Nhãn khoa' },
@@ -124,6 +128,8 @@ function wtrMailOf_(pic) {
   } catch (e) {}
   return /@/.test(wtS_(pic)) ? wtS_(pic) : '';
 }
+/** người đứng tên địa bàn + người đi cùng */
+function wtrMates_(pic) { return pic ? [pic].concat(WTR.MATE[pic] || []) : []; }
 /** PIC nha khoa của 1 tỉnh: ngoại lệ WTR.DENT_X trước, rồi theo miền */
 function wtrDentPic_(prov, region) {
   const x = WTR.DENT_X[wtrPk_(prov)];

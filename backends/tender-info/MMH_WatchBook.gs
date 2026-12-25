@@ -363,9 +363,9 @@ function wtbkNotify_(events, url) {
     const line = e.k === 'win' ? 'Trúng thầu MANI · ' + x.inv + ' · ' + String(v[9] || '').slice(0, 60) + (v[15] ? ' × ' + v[15] : '') + (v[18] ? ' — ' + String(v[18]).slice(0, 40) : '')
       : e.k === 'npp' ? x.npp + ' ' + (x.res === 'Win' ? 'TRÚNG' : x.res === 'Fail' ? 'không trúng' : 'dự thầu') + ' · ' + x.inv + ' · ' + x.no + (v[0] ? ' phần ' + v[0] : '') + (v[1] ? ' · ' + String(v[1]).replace(/\s+/g, ' ').slice(0, 60) : '')
       : 'Mời thầu có ' + (x.grp || 'hàng MANI') + ' · ' + x.inv + ' · đóng thầu ' + (v[3] || '?');
-    add(x.pic, { k: e.k, t: line });
+    const own = wtrMates_(x.pic); own.forEach(function (q) { add(q, { k: e.k, t: line }); });
     let ik = ''; try { ik = wtNorm_(_normalizeInvestor(x.inv)); } catch (er) { ik = wtNorm_(x.inv); }
-    W.forEach(function (w) { if (w.invKey && w.invKey === ik && w.pic && w.pic !== x.pic) add(w.pic, { k: e.k, t: line }); });
+    W.forEach(function (w) { if (w.invKey && w.invKey === ik && w.pic && own.indexOf(w.pic) < 0) add(w.pic, { k: e.k, t: line }); });
   });
   const feed = [];
   Object.keys(byPic).forEach(function (pic) {
