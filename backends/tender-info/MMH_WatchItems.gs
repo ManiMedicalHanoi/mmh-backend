@@ -16,6 +16,7 @@ const WTI = {
   TRY_MAX: 3, Q_KEY: 'wti_q1', Q_TTL: 900, RESERVE: 3,   // v1.2: đệm hàng chờ 15 phút · chừa 3 USD hạn mức tháng cho bước Claude xác minh dòng HSMT (email thầu cần)
   /* v1.1 (18/12/2026): chương HSMT KHÔNG bao giờ có danh mục hàng hóa — trước đây tên file có chữ "HSMT" nên vẫn gửi Claude
      (lượt 18/12: 8 / 15 file "Tiêu chuẩn đánh giá", "Biểu mẫu hợp đồng", "Điều kiện cụ thể của hợp đồng"… = 0 mặt hàng) */
+  FIX_AT: '2026-12-26 08:00',
   SKIP_RE: /tiêu chuẩn đánh giá|biểu mẫu|mẫu hợp đồng|điều kiện (chung|cụ thể)|chỉ dẫn nhà thầu|bảng dữ liệu|thông báo mời thầu|tư cách hợp lệ|yêu cầu về (năng lực|kinh nghiệm|tài chính|bảo đảm|nhân sự)|e-?hsdt\b(?!.*kỹ thuật)|quyết định phê duyệt (e-?)?hsmt|phê duyệt hồ sơ mời thầu/i,   // v1.2: QĐ phê duyệt HSMT — đo 13–20/12: 41 / 41 file không có danh mục
   KEEP_RE: /phạm vi cung cấp|danh mục|hàng hóa|yêu cầu (về )?kỹ thuật|chương\s*v\b|dự toán|khlcnt|kế hoạch lựa chọn/i
 };
@@ -41,6 +42,7 @@ function wtiWant_(nos) {
 function wtiDone_(ss) {
   const d = {}; wtRows_(wtiSheet_(ss), WTI.HEAD.length).forEach(function (r) { const id = wtS_(r[0]); if (!id) return; const st = wtS_(r[6]); let t = (st.match(/lần (\d+)/) || [])[1];
     if (/: API \d{3}$|: lỗi: (Connection error|Request timed out)/.test(st)) t = 1;   // v1.3: lỗi do khoá / hết hạn mức / mạng, không phải do tài liệu ⇒ không tính vào 3 lần thử (tài liệu bị bỏ tự vào lại hàng chờ)
+    if (t && wtTs_(r[5]) < WTI.FIX_AT) t = 1;   // lỗi của bộ đọc cũ (tài liệu dài, câu trả lời bị cắt) ⇒ đọc lại bằng bộ đọc mới; lỗi ghi sau mốc này vẫn đếm đủ 3 lần
     d[id] = /^Lỗi/.test(st) ? { err: 1, t: +t || 1, at: wtTs_(r[5]) } : { ok: 1 }; });
   return d;
 }
@@ -156,9 +158,9 @@ function wtiAll_(maxR) {
   return ix;
 }
 function wtiStat_() {
-  const st = {}, n = { docs: 0, items: 0, mmh: 0 };
-  wtRows_(wtiSheet_(), WTI.HEAD.length).forEach(function (r) { const k = wtS_(r[6]).split(':')[0].replace(/ lần \d+/, ''); st[k] = (st[k] || 0) + 1; n.docs++; n.items += +r[7] || 0; if (wtS_(r[8])) n.mmh++; });
-  return { ok: true, v: WTI.VER, status: st, n: n, queue: wtiQ_({ peek: 1 }), use: wteAiUse_() };
+  const st = {}, er = {}, n = { docs: 0, items: 0, mmh: 0 };
+  wtRows_(wtiSheet_(), WTI.HEAD.length).forEach(function (r) { const k = wtS_(r[6]).split(':')[0].replace(/ lần \d+/, ''); st[k] = (st[k] || 0) + 1; if (/^Lỗi/.test(k)) { const e = wtS_(r[6]).replace(/^Lỗi lần \d+: /, '').slice(0, 60); er[e] = (er[e] || 0) + 1; } n.docs++; n.items += +r[7] || 0; if (wtS_(r[8])) n.mmh++; });
+  return { ok: true, v: WTI.VER, status: st, errs: er, n: n, queue: wtiQ_({ peek: 1 }), use: wteAiUse_() };
 }
 function wtiAction_(p, op) {
   if (op === 'itq') return wtiQ_(p);
@@ -166,7 +168,7 @@ function wtiAction_(p, op) {
   if (op === 'itwant') return { ok: true, n: wtiWant_(p.nos || []).length };
   if (op === 'itstat') return wtiStat_();
   if (op === 'itget') {   // chẩn đoán 1 gói (chỉ đọc)
-    const b = wtBare_(p.no), ix = wtiAll_(400); return { ok: true, no: b, docs: ix[b] || [] };
+    const b = wtBare_(p.no), ix = wtiAll_(400); return { ok: true, no: b, docs: ix[b] || [], st: wtRows_(wtiSheet_(), WTI.HEAD.length).filter(function (r) { return wtBare_(r[1]) === b; }).map(function (r) { return [wtS_(r[4]).slice(0, 80), wtTs_(r[5]), wtS_(r[6]).slice(0, 160), +r[7] || 0]; }) };
   }
   return null;
 }

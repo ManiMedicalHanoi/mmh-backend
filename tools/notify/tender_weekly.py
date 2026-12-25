@@ -397,7 +397,7 @@ def part_table(rows, d=None):
 def _part_cells(r):
     return [pkg_cell(r['inv'], r['name'], r['x']['b'], pu(r['x']['b'], 'mo') or r['x'].get('page') or r['x']['link'], 'đóng thầu ' + dd(r['x']['close']) if r['x'].get('close') else '', r['specs']),
           H(', '.join(r['npp']) or 'Nhà phân phối của MMH') + '<br>' + K.mute(', '.join(r['items'][:6]) + (f" và {len(r['items']) - 6} mã khác" if len(r['items']) > 6 else '')),
-          f"Dự thầu {usd(r['val'])}<br>MMH {usd(r['mmh'])}",
+          f"Dự thầu {usd(r['val'])}<br>MMH {usd(r['mmh'])}" + (f"<br>Kế hoạch {money(plan_of(r['x']))}" if plan_of(r['x']) else ''),
           '<br>'.join(t for t in (K.color(r['ch'], r['tone'], bold=False), r['mo'], K.mute('Hồ sơ mời thầu: ' + r['hs']) if r['hs'] else '') if t)]
 
 
