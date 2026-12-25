@@ -241,9 +241,12 @@ def goods_cell(lines, n=4):
     return '<br>'.join(out) or K.mute('—')
 
 
+RE_REMOVER = re.compile(r'(tháo|gỡ|nhổ)\s+(bỏ\s+)?(kẹp|ghim|kim bấm)', re.I)     # dụng cụ tháo ghim / kẹp da cùng nhóm Manipler nhưng không phải kìm ⇒ không ghi mã kìm
+
+
 def ev_txt(lines):
     """kết luận cấu hình từ đánh giá từng dòng HSMT (tools/msc/pkg_eval.py)"""
-    E = [l.get('ev') for l in lines if l.get('ev')]
+    E = [{'v': 'gen'} if RE_REMOVER.search(str(l.get('item') or '')) else l.get('ev') for l in lines if l.get('ev')]
     if not E: return K.mute('Chưa đối chiếu thông số' if lines else 'Chưa đọc được hồ sơ mời thầu')
     ok = [e for e in E if e.get('v') == 'ok']; no = [e for e in E if e.get('v') == 'no']; gen = [e for e in E if e.get('v') == 'gen']
     out = []
@@ -397,7 +400,7 @@ def part_table(rows, d=None):
 def _part_cells(r):
     return [pkg_cell(r['inv'], r['name'], r['x']['b'], pu(r['x']['b'], 'mo') or r['x'].get('page') or r['x']['link'], 'đóng thầu ' + dd(r['x']['close']) if r['x'].get('close') else '', r['specs']),
           H(', '.join(r['npp']) or 'Nhà phân phối của MMH') + '<br>' + K.mute(', '.join(r['items'][:6]) + (f" và {len(r['items']) - 6} mã khác" if len(r['items']) > 6 else '')),
-          f"Dự thầu {usd(r['val'])}<br>MMH {usd(r['mmh'])}" + (f"<br>Kế hoạch {money(plan_of(r['x']))}" if plan_of(r['x']) else ''),
+          f"Dự thầu {usd(r['val'])}<br>MMH {usd(r['mmh'])}" + (f"<br>Kế hoạch {money(plan_of(r['x']))}" if r['val'] and .6 <= plan_of(r['x']) / (r['val'] * 26000) <= 2 else ''),     # giá kế hoạch là của mọi mặt hàng cùng nhóm ⇒ chỉ ghi khi khớp phạm vi phần nhà phân phối dự
           '<br>'.join(t for t in (K.color(r['ch'], r['tone'], bold=False), r['mo'], K.mute('Hồ sơ mời thầu: ' + r['hs']) if r['hs'] else '') if t)]
 
 
@@ -451,7 +454,8 @@ def oth_table(L, REL, cap=20):
         for t, B in (NR.by_brand(G) if G else [])[:4]: out.append(K.mute(t) + '<br>' + H(cut(', '.join(b for b, _ in B if b != NR.NOBRAND) or 'hồ sơ không ghi hãng', 90)))
         return [pkg_cell(x['inv'], x['name'], x['no'], pu(x['no'], 'hh') or x.get('page') or x['link'], ' · '.join((['phê duyệt ' + dd(x['appr'])] if x.get('appr') else []) + kq_note(x)), specs_of(G) or specs_of([{'grp': g} for g in x.get('grp') or []])),
                 '<br>'.join(out) or K.mute(', '.join(x.get('grp') or []) or '—'), est_txt(x.get('usd')) or K.mute('chưa tính được')]
-    rows = [cells(x) for x in L[:cap]]
+    L = sorted(L, key=lambda x: 1 if x.get('late') else 0); wk = [x for x in L if not x.get('late')]; old = [x for x in L if x.get('late')][:max(0, cap - len(wk))]
+    rows = ([{'band': f'<b>Đăng kết quả trong tuần · {len(wk)} gói</b>'}] if wk and old else []) + [cells(x) for x in wk[:cap]] + ([{'band': f'<b>Đăng trước đó, nay mới tải được · {len(L) - len(wk)} gói</b>'}] if old else []) + [cells(x) for x in old]
     if len(L) > cap: rows.append({'band': K.mute(f'và {len(L) - cap} gói khác trong file Excel đính kèm')})
     return K.table(['Chủ đầu tư · gói', 'Hãng trúng theo loại hàng', 'Ước tính MMH'], rows, widths=[340, 255, 105], first_bold=False, right={2})
 
@@ -516,7 +520,7 @@ def build(d, PEND=None, SUM=None, outdir=''):
     W3 = [('Nhà phân phối của MMH có dự', PRc), ('Nhà phân phối của MMH không dự', NO), ('Chưa có biên bản mở thầu, chưa rõ có dự', NB)]
     WAIT = PRc + NO + NB; ww = wkn(WAIT)
     late = lambda L: f"gồm {sum(1 for x in L if x.get('late'))} gói đăng tuần trước, nay mới đọc được" if any(x.get('late') for x in L) else ''
-    manip = [x for x in KQ if x.get('mani')]
+    manip = [x for x in KQ if x.get('mani')]; nl = sum(1 for x in KQ if x.get('late')); WP.sort(key=lambda p: 1 if (KQb.get(p[0]) or {}).get('late') else 0)     # đăng kết quả trong tuần xếp trước
     has = lambda L: sum(1 for x in L if (x['mmh'] if 'mmh' in x else x.get('usd') if 'usd' in x else est_of(x)))
     totn, totk = len(KH) + len(TB) + len(WAIT) + len(KQ), has(KH) + has(TB) + has(WAIT) + has(KQ)
     build.nos = {'kh': [x['no'] for x in KH], 'tb': [x['no'] for x in d['pkgs'] if x['type'] == 'tbmt' and x.get('hits')], 'kq': [x['b'] for x in KQ if not x.get('nodata')]}
@@ -527,7 +531,7 @@ def build(d, PEND=None, SUM=None, outdir=''):
     rows = [K.p('Dear all,'), K.p(f'Hệ thống Theo dõi thầu thông báo tổng hợp thầu tuần <b>{dd(d["from"])} – {dd(d["to"])}</b>:'),
             K.stats([('Kế hoạch mới', f'{len(KH)} gói', note(KH, late(KH)), est_txt(ev(KH))), ('Hồ sơ mời thầu mới', f'{len(TB)} gói', note(TB, late(TB)), est_txt(ev(TB))),
                      ('Đã đóng thầu, chờ kết quả', f'{len(WAIT)} gói', note(WAIT, f'{len(ww)} gói đóng trong tuần, {len(WAIT) - len(ww)} gói đóng trước đó'), est_txt(ev(WAIT))),
-                     ('Có kết quả trong tuần', f'{len(KQ)} gói', f'MANI trúng {len(manip)} gói' + (f", ≈ {usd(sum(x.get('usdM') or 0 for x in manip))}" if any(x.get('usdM') for x in manip) else ''), est_txt(sum(x.get('usd') or 0 for x in KQ)))])]
+                     ('Có kết quả', f'{len(KQ)} gói', f'MANI trúng {len(manip)} gói' + (f", ≈ {usd(sum(x.get('usdM') or 0 for x in manip))}" if any(x.get('usdM') for x in manip) else '') + (f'\n{len(KQ) - nl} gói đăng kết quả trong tuần, {nl} gói đăng trước đó, nay mới tải được' if nl else '\nđăng kết quả trong tuần'), est_txt(sum(x.get('usd') or 0 for x in KQ)))])]
     if totk: rows.append(K.foot(f'≈ Giá trị ước tính: số lượng các mặt hàng cùng nhóm sản phẩm MMH × giá bán trung bình của MMH. Giá kế hoạch chỉ tính các mặt hàng đó, lấy từ quyết định kế hoạch, hồ sơ mời thầu hoặc suy từ bảo đảm dự thầu; giá MANI để so là giá thấp nhất cho bệnh viện công. Ước tính được {totk}/{totn} gói, gói còn lại hồ sơ chưa đọc được số lượng.'))
     n = 0
     if KH:
@@ -569,7 +573,7 @@ def build(d, PEND=None, SUM=None, outdir=''):
         if NB: rows.append(K.p(K.mute(f'{len(NB)} gói chưa có biên bản mở thầu: xem danh sách trong file Excel, hệ thống tự cập nhật khi biên bản được đăng.')))
     if KQ:
         n += 1
-        rows.append(K.h(n, f'Có kết quả trong tuần · {len(KQ)} gói'))
+        rows.append(K.h(n, f'Có kết quả · {len(KQ)} gói' if nl else f'Có kết quả trong tuần · {len(KQ)} gói'))
         if WP: rows += [K.sub(f'Hàng MANI trúng · {len(WP)} gói'), K.p(K.mute('Chỉ các loại hàng cùng nhóm sản phẩm MMH. Dòng tô vàng là hàng MANI.')), won_table(WP, KQ=KQb)]
         if OT:
             OT.sort(key=lambda x: (0 if x.get('npp') else 1, -(x.get('usd') or 0))); RL = {}
@@ -655,6 +659,22 @@ def excel(d, path, SUM=None, PEND=None):
     wb.save(path); return path
 
 
+def week_data(q):
+    """26/12/2026: máy chủ tính cả tuần trong 1 lượt mất hơn 5 phút (Google dừng ở 6 phút) ⇒ gọi 4 phần, 2 phần cùng lúc. Phần npp / kq lỗi ⇒ dừng, không gửi email thiếu nhóm."""
+    from concurrent.futures import ThreadPoolExecutor
+    def one(k):
+        t = time.time(); r = post({**q, 'part': k}); print(f"  botWeek {k}: {time.time() - t:.0f}s · máy chủ {r.get('ms')} ms · {'ok' if r.get('ok') else r.get('error')} · {json.dumps(r.get('prof') or [], ensure_ascii=False)}", flush=True); return r
+    with ThreadPoolExecutor(max_workers=2) as ex: R = list(ex.map(one, ('pk', 'mo', 'kq', 'npp')))
+    bad = next((r for r in R if not r.get('ok')), None)
+    if bad: return bad
+    d = R[0]
+    for r, ks in zip(R[1:], (('mo', 'mo0'), ('kq',), ('part',))):
+        d.update({k: r.get(k) or [] for k in ks}); d['stat'].update({k: v for k, v in (r.get('stat') or {}).items() if k in ks + ('kqErr', 'partErr')})
+    d['ms'] = sum(r.get('ms') or 0 for r in R)
+    err = {k: d['stat'][k] for k in ('kqErr', 'partErr') if d['stat'].get(k)}
+    return {'ok': False, 'error': json.dumps(err, ensure_ascii=False)} if err else d
+
+
 def main():
     if not KEY: print('::error::Thiếu WT_BOT_KEY'); return 1
     if MODE == 'live':                                   # 11/12/2026: lượt cron trễ sang đêm / sang thứ Bảy ⇒ bỏ (chỉ gửi thứ Sáu 16:30–21:30)
@@ -666,7 +686,7 @@ def main():
     q = {'action': 'botWeek', 'wins': W, 'pend': sorted(PEND)}
     if os.environ.get('TW_FROM') and os.environ.get('TW_TO'): q.update(**{'from': os.environ['TW_FROM'], 'to': os.environ['TW_TO']})
     if MODE == 'test': q['testTo'] = TEST_TO
-    d = post(q)
+    d = week_data(q)
     if not d.get('ok'): print('::error::' + str(d.get('error'))); return 1
     print(f"Tuần {d['from']} → {d['to']}: {len(d['pkgs'])} gói (+{d.get('more', 0)}) · vật tư KH chưa đọc HSMT {len(d.get('vt') or [])} · {d.get('stat')} · {d.get('ms')} ms")
     if MODE == 'live' and d.get('sent') and not FORCE: print('Tuần này đã gửi lúc', d['sent'], '— bỏ qua.'); return 0
