@@ -189,18 +189,21 @@ def line_qty(l):
 
 
 def goods_cell(lines, n=4):
-    """mặt hàng gom theo nhóm sản phẩm: tên nhóm chữ xám 1 lần, bên dưới là từng mặt hàng × số lượng; 2 dòng giống hệt nhau chỉ in 1 lần"""
+    """mặt hàng gom theo nhóm sản phẩm: tên nhóm chữ xám 1 lần, bên dưới là từng mặt hàng × số lượng; 2 dòng giống hệt nhau chỉ in 1 lần.
+    Nhóm nào cũng có ít nhất 1 mặt hàng trước khi thêm mặt hàng thứ hai (gói có cả nhãn khoa và nha khoa phải thấy đủ hai bên, khớp với nhãn chuyên khoa)"""
     G, seen = {}, {}
-    for l in lines or []:
+    for l in sorted(lines or [], key=lambda l: {'Nhãn khoa': 0, 'Ngoại khoa': 1}.get(spec_of(l), 2)):
         k = (l.get('grp') or '', cut(l.get('item'), 80).lower(), line_qty(l))
         if k in seen: seen[k] += 1; continue
         seen[k] = 1; G.setdefault(l.get('grp') or 'Nhóm khác', []).append((k, l))
-    out, left = [], n
+    take, left = {g: 0 for g in G}, n
+    while left > 0 and any(take[g] < len(L) for g, L in G.items()):
+        for g, L in G.items():
+            if left > 0 and take[g] < len(L): take[g] += 1; left -= 1
+    out = []
     for g, L in G.items():
-        if left <= 0: break
-        out.append(K.mute(g))
-        for k, l in L[:left]: out.append((H(cut(l.get('item'), 80)) or '(tên hàng chưa rõ)') + line_qty(l) + (f' ({seen[k]} phần)' if seen[k] > 1 else ''))
-        left -= len(L[:left])
+        if take[g]: out.append(K.mute(g))
+        for k, l in L[:take[g]]: out.append((H(cut(l.get('item'), 80)) or '(tên hàng chưa rõ)') + line_qty(l) + (f' ({seen[k]} phần)' if seen[k] > 1 else ''))
     more = len(seen) - (n - left)
     if more > 0: out.append(K.mute(f'và {more} mặt hàng khác'))
     return '<br>'.join(out) or K.mute('—')
@@ -234,7 +237,7 @@ def bid_eval(x):
         for z in L.get('npp') or []:
             if z[1]: R.append((z[1], L.get('n') or 0, (z[2] / L['min'] - 1) * 100 if L.get('min') and z[2] and z[1] != 1 else 0))
     if not R:
-        who = ', '.join(sorted({str(r.get('npp') or '') for r in x.get('npp') or [] if r.get('npp')})) or 'nhà phân phối của MMH'
+        who = ', '.join(x.get('who') or sorted({str(r.get('npp') or '') for r in x.get('npp') or [] if r.get('npp')})) or 'nhà phân phối của MMH'
         return 'lo', f'Biên bản mở thầu không có tên {H(who)}' + (f" ({B.get('n')} nhà thầu)" if B.get('n') else '')
     r1 = sum(1 for r in R if r[0] == 1)
     lv = 'hi' if r1 == len(R) else 'part' if r1 else 'mid' if any(r[0] == 2 for r in R) else 'lo'
@@ -310,7 +313,7 @@ def part_rows(d, PEND):
         if not items: items = [(l.get('grp') or '') + (' · ' + l['item'] if l.get('item') else '') for l in (x.get('lines') or [])[:3]]
         spec = ' '.join(str(r.get('spec') or '') for r in x.get('npp') or []) + ' ' + ' '.join(str(l.get('spec') or '') for l in x.get('lines') or [])
         grp = 'Nha khoa' if (re.search(r'nha khoa|dent', spec, re.I) or any(DENT_NPP.search(n) for n in nppn)) else 'Nhãn khoa & Ngoại khoa'
-        ch, tone, hs, mo = part_eval(x)
+        ch, tone, hs, mo = part_eval(dict(x, who=nppn))
         out.append(dict(x=x, grp=grp, specs=specs_of(x.get('lines'), ['Nha khoa'] if grp == 'Nha khoa' else [] if specs_of(x.get('lines')) else ['Nhãn khoa']), npp=nppn, items=items, val=val / RATE, mmh=mmh / RATE, ch=ch, tone=tone, hs=hs, mo=mo,
                         inv=x.get('inv') or P.get('hosp') or '', name=x.get('name') or P.get('tender') or x['b']))
     return out
@@ -354,7 +357,7 @@ def pu(no, kind):
 
 def pk_name(no):
     """tên gói thầu (từ danh sách gói đã tải)"""
-    return next((re.sub(r'^\s*Mã TBMT\s*:\s*\S+\s*', '', str(h['name'])) for h in PH.get(NR.bare(no)) or [] if h.get('name')), '')
+    return next((re.sub(r'^\s*Mã TBMT\s*:\s*[A-Z]{2}\d+(-\d+)?[\s:–-]*', '', str(h['name'])) for h in PH.get(NR.bare(no)) or [] if h.get('name')), '')
 
 
 def won_pkgs(ALL):

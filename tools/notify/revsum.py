@@ -268,8 +268,8 @@ def supply_all(SM, n, name=str, top=5):
         if not sup: continue
         reg, oth = [x for x in sup if x[1]], [x for x in sup if not x[1]]
         rows.append({'band': f'<b>{K.esc(LINE_NAME[l])}</b> · {len(reg)} nhà phân phối của MMH, {len(oth)} nhà thầu khác'})
-        rows += [row(K.esc(x[0]), x) for x in reg]
-        rows += [row(K.esc(name(x[0])) + ' ' + K.mute('(nhà thầu khác)'), x) for x in oth[:top]]
+        rows += [row(K.esc(x[0]) + K.mute(' · nhà phân phối của MMH'), x) for x in reg]
+        rows += [row(K.esc(name(x[0])), x) for x in oth[:top]]
         rest = oth[top:]
         if rest: rows.append([K.mute(f'{len(rest)} nhà thầu còn lại'), nfmt(sum(x[6] for x in rest)), '—', usd(sum(x[4] for x in rest)), nfmt(sum(x[5] for x in rest)) or '—'])
     return [K.h(n, 'Nhà phân phối đang cung cấp hàng MANI'),
