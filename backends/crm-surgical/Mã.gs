@@ -499,6 +499,12 @@ function handle(e, method){
     }
     /* ⭐ 10/10/2026 — MMH_TripFlow.gs: Giám đốc duyệt công tác từ web (tfPending / tfDecide) · nhật ký đề xuất (tfLog) */
     if (String(action) === 'tkfData' && typeof cmData_ === 'function') return reply(cmData_(p), callback);
+    /* ⭐ 25/12/2026 — MMH_Leave.gs: nghỉ phép (lvList / lvSave / lvDel, phiên tk) */
+    if (/^lv(List|Save|Del)$/.test(String(action)) && typeof lvRoute_ === 'function'){
+      out = lvRoute_(String(action), p);
+      if (_rid && WRITE_ACTIONS[action]) idemEnd_(_rid, out);
+      return reply(out, callback);
+    }
     if (String(action) === 'dayGaps' && typeof dgApi_ === 'function') return reply(dgApi_(user, p), callback);   /* 23/12/2026 — MMH_DayGap.gs: ngày làm việc chưa có task (chỉ đọc; app kiểm trước khi gửi báo cáo tuần) */   /* 11/12/2026 — MMH_CrmMiss.gs: việc CRM quá hạn cho email 7:00 + trừ KBI (khoá file) */
     if (/^tf[A-Z]/.test(String(action)) && typeof tfRoute_ === 'function'){
       out = tfRoute_(String(action), user, p) || { ok:false, error:'Unknown action: ' + action };
@@ -618,7 +624,7 @@ function isManager(user){ return user && user.role === 'manager'; }
 var WRITE_ACTIONS = { fuSave:1, fuLocSave:1, fuFcSave:1, fuFcDel:1, weeklyReport:1, monthlyReport:1, tripPropose2:1, tfDecide:1, addKey:1, addSub:1, atImport:1, saveOrders:1, saveOrder:1, saveCustomer:1, saveCBC:1, saveCustomerCbc:1, cbcEnsure:1, saveWeekly:1, saveMonthly:1,
                       savePresentation:1, saveADP:1, deleteRow:1, deleteOrder:1, deleteAccount:1, uploadPhoto:1,
                       naSave:1, naSubmit:1, naDecide:1, naDelete:1, orderDoc:1, orderDecide:1, orderRequest:1,
-                      updateKey:1, updateSub:1, updateProgress:1, updateStatus:1, deleteKey:1, deleteSub:1, deletePhoto:1 };   /* ⭐ v10.11 — ALL TASK + xoá ảnh cũng chống trùng theo rid */
+                      updateKey:1, updateSub:1, updateProgress:1, updateStatus:1, deleteKey:1, deleteSub:1, deletePhoto:1, lvSave:1, lvDel:1 };   /* ⭐ v10.11 — ALL TASK + xoá ảnh cũng chống trùng theo rid */
 
 /* CÁC CỘT LÀ CÔNG THỨC, TUYỆT ĐỐI KHÔNG GHI ĐÈ */
 var FORMULA_FIELDS = {
@@ -2683,7 +2689,8 @@ function wrRowsOf_(groups){
 }
 function buildCombinedEmailBody(user, tFrom, tTo, tKeys, nFrom, nTo, nKeys, oCur, oNext){
   return wrBody_({ lang:'vi', pic:user.pic, title:user.title, team:reportTeamName_(), from:tFrom, to:tTo, nf:nFrom, nt:nTo,
-                   cur:wrRowsOf_(tKeys), next:wrRowsOf_(nKeys), otherCur:oCur, otherNext:oNext });
+                   cur:wrRowsOf_(tKeys), next:wrRowsOf_(nKeys), otherCur:oCur, otherNext:oNext,
+                   leaveCur:lvFor_(user.pic, tFrom, tTo), leaveNext:lvFor_(user.pic, nFrom, nTo) });   /* ⭐ 25/12/2026 — MMH_Leave.gs */
 }
 function pdfProgBar(pct){
   var p = Math.max(0, Math.min(100, Math.round(pct)));
@@ -2742,6 +2749,8 @@ function buildCombinedReportHtml(user, tFrom, tTo, tKeys, nFrom, nTo, nKeys, oCu
   var n = weeklyPdfBlocks(nKeys, true);
   var nOc = otherCount_(oCur), nOn = otherCount_(oNext);
   var issued = fmtVN(todayISO());
+  var lvC = lvFor_(user.pic, tFrom, tTo), lvN = lvFor_(user.pic, nFrom, nTo);   /* ⭐ 25/12/2026 — MMH_Leave.gs */
+  var no = 0, N = function(){ return String.fromCharCode(0x2460 + no++) + ' '; };
   return '<html><head><meta charset="utf-8"><style>' +
     '@page{size:A4 landscape;margin:11mm}' +
     'body{font-family:Aptos,\'Segoe UI\',Calibri,Arial,sans-serif;color:#1A2340;font-size:10px;margin:0}' +
@@ -2774,24 +2783,26 @@ function buildCombinedReportHtml(user, tFrom, tTo, tKeys, nFrom, nTo, nKeys, oCu
       '<div class="meta">Report week: <b>' + fmtVN(tFrom) + ' → ' + fmtVN(tTo) + '</b> &nbsp;|&nbsp; Issued by: <b>' + esc(user.pic) + '</b>' + (user.title ? ' (' + esc(user.title) + ')' : '') + ' &nbsp;|&nbsp; Team: ' + reportTeamName_() + '</div>' +
     '</div>' +
 
-    '<div class="sec">\u2460 This week — Đi địa bàn (' + fmtVN(tFrom) + ' → ' + fmtVN(tTo) + ')</div>' +
+    '<div class="sec">' + N() + 'This week — Đi địa bàn (' + fmtVN(tFrom) + ' → ' + fmtVN(tTo) + ')</div>' +
     '<div class="summary"><div class="sm"><b>' + t.keyCount + '</b>Type task</div><div class="sm"><b>' + t.totalSubs + '</b>Hoạt động</div>' +
       '<div class="sm"><b>' + t.accounts + '</b>Account</div>' +
       (t.overdue ? '<div class="sm od"><b>' + t.overdue + '</b>Quá hạn</div>' : '') + '</div>' +
     t.blocks +
 
-    '<div class="sec other">\u2461 This week — Công việc khác / Other tasks</div>' +
+    '<div class="sec other">' + N() + 'This week — Công việc khác / Other tasks</div>' +
     '<div class="summary"><div class="sm"><b>' + (oCur || []).length + '</b>Key task</div><div class="sm"><b>' + nOc + '</b>Tổng đầu việc</div></div>' +
     otherPdfBlock(oCur, false) +
+    (lvC.length ? '<div class="sec">' + N() + 'This week — Nghỉ phép / Leave</div>' + lvEmail_(lvC, 'vi') : '') +
 
-    '<div class="sec next">\u2462 Next week — Đi địa bàn (' + fmtVN(nFrom) + ' → ' + fmtVN(nTo) + ')</div>' +
+    '<div class="sec next">' + N() + 'Next week — Đi địa bàn (' + fmtVN(nFrom) + ' → ' + fmtVN(nTo) + ')</div>' +
     '<div class="summary"><div class="sm"><b>' + n.keyCount + '</b>Type task</div><div class="sm"><b>' + n.totalSubs + '</b>Kế hoạch</div>' +
       '<div class="sm"><b>' + n.accounts + '</b>Account</div></div>' +
     n.blocks +
 
-    '<div class="sec next">\u2463 Next week — Công việc khác / Other tasks</div>' +
+    '<div class="sec next">' + N() + 'Next week — Công việc khác / Other tasks</div>' +
     '<div class="summary"><div class="sm"><b>' + (oNext || []).length + '</b>Key task</div><div class="sm"><b>' + nOn + '</b>Tổng đầu việc</div></div>' +
     otherPdfBlock(oNext, true) +
+    (lvN.length ? '<div class="sec next">' + N() + 'Next week — Nghỉ phép / Leave</div>' + lvEmail_(lvN, 'vi') : '') +
 
     '<div class="foot"><span>Auto-generated by ' + appName_() + ' — ' + reportTeamName_() + '.</span><span>issued ' + issued + '</span></div>' +
     '</body></html>';
@@ -6817,18 +6828,23 @@ function wrBody_(o){
   var en = o.lang === 'en', L = function(vi, e){ return en ? e : vi; }, today = wkToday_();
   var base = { lang: o.lang, today: today };
   var h3 = function(txt, col){ return '<h3 style="margin:16px 0 6px;font-size:12.5pt;color:#1F3A6B;border-left:4px solid ' + col + ';padding-left:8px">' + txt + '</h3>'; };
+  /* ⭐ 25/12/2026 — mục Nghỉ phép (chỉ khi có ngày nghỉ) ⇒ số thứ tự các mục chạy theo số mục thật */
+  var no = 0, N = function(){ return String.fromCharCode(0x2460 + no++) + ' '; };
+  var lv = function(list, vi, e, col){ return list && list.length ? h3(N() + L(vi, e), col) + lvEmail_(list, o.lang) : ''; };
   return '<div style="font-family:Aptos,Calibri,\'Segoe UI\',Arial,sans-serif;font-size:11pt;color:#1A2340;line-height:1.5">' +
     '<p style="margin:0 0 10px">Dear all,</p>' +
     '<p style="margin:0 0 12px">' + L('Em xin gửi báo cáo tuần và kế hoạch tuần sau như dưới đây.', 'Please find below my weekly report and the plan for next week.') + '</p>' +
     '<p style="margin:0 0 12px"><b>' + L('Người báo cáo:', 'Report by:') + '</b> ' + wrE_(o.pic) + (o.title ? ' (' + wrE_(o.title) + ')' : '') + '</p>' +
-    h3('\u2460 ' + L('Tuần này — Đi địa bàn', 'This week — Field visits') + ' (' + wrDmy_(o.from) + ' – ' + wrDmy_(o.to) + ')', '#3A5CAA') +
+    h3(N() + L('Tuần này — Đi địa bàn', 'This week — Field visits') + ' (' + wrDmy_(o.from) + ' – ' + wrDmy_(o.to) + ')', '#3A5CAA') +
     wrVisitTable_(o.cur, Object.assign({ isNext: false, from: o.from, to: o.to }, base)) +
-    h3('\u2461 ' + L('Tuần này — Công việc khác', 'This week — Other tasks'), '#6B4A9E') +
+    h3(N() + L('Tuần này — Công việc khác', 'This week — Other tasks'), '#6B4A9E') +
     wrOtherTable_(o.otherCur, Object.assign({ isNext: false }, base)) +
-    h3('\u2462 ' + L('Tuần sau — Đi địa bàn', 'Next week — Field visits') + ' (' + wrDmy_(o.nf) + ' – ' + wrDmy_(o.nt) + ')', '#E0A21B') +
+    lv(o.leaveCur, 'Tuần này — Nghỉ phép', 'This week — Leave', '#5B7C99') +
+    h3(N() + L('Tuần sau — Đi địa bàn', 'Next week — Field visits') + ' (' + wrDmy_(o.nf) + ' – ' + wrDmy_(o.nt) + ')', '#E0A21B') +
     wrVisitTable_(o.next, Object.assign({ isNext: true, from: o.nf, to: o.nt }, base)) +
-    h3('\u2463 ' + L('Tuần sau — Công việc khác', 'Next week — Other tasks'), '#E0A21B') +
+    h3(N() + L('Tuần sau — Công việc khác', 'Next week — Other tasks'), '#E0A21B') +
     wrOtherTable_(o.otherNext, Object.assign({ isNext: true }, base)) +
+    lv(o.leaveNext, 'Tuần sau — Nghỉ phép', 'Next week — Leave', '#E0A21B') +
     '<p style="margin:16px 0 2px">' + L('Trân trọng,', 'Best regards,') + '</p>' +
     '<p style="margin:0"><b>' + wrE_(o.pic) + '</b>' + (o.title ? ' \u2014 ' + wrE_(o.title) : '') + '</p>' +
     '<p style="margin:0;color:#5A6A8A;font-size:10pt">MANI Medical Hanoi \u00b7 ' + wrE_(o.team || '') + '</p>' +

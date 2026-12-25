@@ -43,6 +43,7 @@ DỮ KIỆN (JSON, mọi số đã tính sẵn):
 - present: buổi giới thiệu sản phẩm. orders: đơn hàng hỗ trợ NPP (VND). tenderMap: cập nhật trên Tender Map (Surgical).
 - rev (USD, Surgical): won = chắc chắn, bid = đang dự thầu, exp = kỳ vọng Sales nhập, no = HĐ hết hạn trong FY chưa cập nhật. followUp: doanh số ước tính FY theo bệnh viện. opp (Dental): cơ hội thầu / mua sắm.
 - newAccount: case Mở mới / SKU mới trong kỳ (usd = giá trị đơn đầu); newAccountFy: lũy kế case đã duyệt từ đầu FY.
+- leave: các ngày PIC nghỉ phép trong kỳ (nếu có) ⇒ không nhận xét những ngày đó thiếu hoạt động; nêu ngắn gọn khi giải thích số lượt ít.
 - plan (chỉ kỳ "họp"): KẾ HOẠCH TUẦN TỚI đã nhập trên CRM — n (số việc), visits (lượt gặp trực tiếp), list (ngày, khách, tỉnh, việc, sản phẩm, mục đích "plan", mk thông tin thầu), present (buổi giới thiệu sản phẩm đã lên lịch), trips (công tác), priorityPlanned (bệnh viện ưu tiên thầu có trong kế hoạch).
 - ky_truoc (có thể không có): cùng PIC trong KỲ LIỀN TRƯỚC (from → to) — visitsDone / visits / accounts / visitDays / tasks, byProduct, byProv, newAccounts (khách lần đầu gặp), noPhoto, newAccount (số case Mở mới), con_mo = việc của kỳ trước ĐẾN NAY vẫn chưa hoàn thành (n = tổng số).
 
@@ -68,6 +69,7 @@ QUY TẮC VIẾT:
    - 1 ô stats "Kế hoạch tuần tới" (value = plan.visits lượt gặp, note = số tỉnh / công tác).
    - Mục "Kế hoạch tuần tới" ĐẶT NGAY TRƯỚC "Việc quản lý nên làm": bảng Ngày · Khách hàng · Tỉnh · Việc · Mục đích (≤ 8 dòng, gộp ngày nhiều lượt cùng tỉnh nếu cần), rồi 1–3 gạch đầu dòng nhận xét: kế hoạch có đi bệnh viện ưu tiên thầu không (priorityPlanned, so với priorityNotMet), có nối tiếp các việc dở của tuần này không (notDone, phản hồi cần xử lý), mục đích từng lượt đã rõ chưa. Buổi giới thiệu sản phẩm / công tác đã lên lịch thì nêu.
    - plan.n = 0 ⇒ mục này ghi rõ "[[bad|CRM chưa có kế hoạch tuần tới]]" và đưa việc nhập kế hoạch vào "Việc quản lý nên làm".
+   - plan.leave = các ngày PIC NGHỈ PHÉP trong tuần tới: ghi rõ ngày nghỉ (vd. "Nghỉ phép 29/12 đến 31/12"); nghỉ cả tuần thì KHÔNG coi là thiếu kế hoạch.
    - "Việc quản lý nên làm" viết thành các điểm cần CHỐT TRONG BUỔI HỌP (câu hỏi cho Sales, quyết định cần đưa ra).
 
 BLOCK (mọi trường bắt buộc; trường không dùng để rỗng):

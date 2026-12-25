@@ -82,8 +82,15 @@ def cut(s, n): s = re.sub(r'\s+', ' ', str(s or '')).strip(); return s if len(s)
 
 
 # ── dữ kiện 1 ngày cho 1 PIC (rút gọn từ facts.build) ──
-def day_facts(W, tk, pic, Pf, d0, d1, t, at_rows, gaps, trips, visits_all):
+def day_facts(W, tk, pic, Pf, d0, d1, t, at_rows, gaps, trips, visits_all, vb=None):
     t_iso = str(t)
+    # 25/12/2026: nghỉ phép (MMH_Leave.gs) — các ngày làm việc nghỉ trong kỳ báo cáo + hôm nay
+    off = []
+    for x in F.leave(vb, pic, d0, t_iso):
+        a = DT.date.fromisoformat(x['from'])
+        while str(a) <= x['to']:
+            if is_work(a): off.append(str(a))
+            a += DT.timedelta(days=1)
     done = []
     for it in Pf.get('list') or []:
         r = it.get('res') or {}
@@ -133,7 +140,8 @@ def day_facts(W, tk, pic, Pf, d0, d1, t, at_rows, gaps, trips, visits_all):
         'mo_moi': Pf.get('newAccount') or [], 'tender_map': [{k: v for k, v in x.items() if k in ('lúc', 'cơ sở', 'giai đoạn', 'ghi chú', 'tỉnh')} for x in (Pf.get('tenderMap') or [])][:8],
         'qua_han': {'n': len(od), 'cu_nhat': od[:6]},
         'ngay_trong': [x for x in (gl or []) if x <= t_iso] if gl is not None else None,
-        'hom_nay': {'ngay': t_iso, 'lich': today[:15], 'cong_viec_khac': oth_today[:8], 'cong_tac': trip_today, 'thuyet_trinh': pres_today},
+        'nghi_phep': [x for x in off if x <= d1],
+        'hom_nay': {'ngay': t_iso, 'nghi_phep': t_iso in off, 'lich': today[:15], 'cong_viec_khac': oth_today[:8], 'cong_tac': trip_today, 'thuyet_trinh': pres_today},
     }
 
 
@@ -241,7 +249,7 @@ def team_auto(pics, DF, dlab):
     for p in pics:
         f = DF[p]
         if f['ngay_trong']: man.append(f"Nhắc {p} nhập task cho {', '.join(dshort(x) for x in f['ngay_trong'])} (báo cáo tuần sẽ không gửi được nếu còn ngày trống).")
-        elif not (f['hom_nay']['lich'] or f['hom_nay']['cong_viec_khac'] or f['hom_nay']['cong_tac']): man.append(f"Hỏi {p} kế hoạch hôm nay (CRM chưa có task).")
+        elif not (f['hom_nay']['nghi_phep'] or f['hom_nay']['lich'] or f['hom_nay']['cong_viec_khac'] or f['hom_nay']['cong_tac']): man.append(f"Hỏi {p} kế hoạch hôm nay (CRM chưa có task).")
         if f['qua_han']['n'] >= 5: man.append(f"Nhắc {p} cập nhật {f['qua_han']['n']} việc CRM đã quá ngày.")
     return lead, man[:5]
 
@@ -291,9 +299,9 @@ def day_row(pic, f, D0, D1, visits_all, at_rows):
     o_tot = len(oth) + len(ats)
     notup = sum(1 for r in rs if not DONE.search(str(r.get('status') or ''))) + sum(1 for x in ats if not done_st(x.get('status')))
     s = f['so_lieu']
-    return {'luot': f"{s['luot_gap_xong']}/{s['luot_gap_lich']}" if s['luot_gap_lich'] else '0', 'xong': s['luot_gap_xong'], 'lich': s['luot_gap_lich'],
+    return {'luot': f"{s['luot_gap_xong']}/{s['luot_gap_lich']}" if s['luot_gap_lich'] else ('Nghỉ phép' if f['nghi_phep'] else '0'), 'xong': s['luot_gap_xong'], 'lich': s['luot_gap_lich'],
             'khach': s['khach'], 'moi': len(f['khach_lan_dau']), 'tt': len(f['thuyet_trinh']), 'od': o_done, 'ot': o_tot, 'cu': notup,
-            'trong': f['ngay_trong'] or []}
+            'trong': f['ngay_trong'] or [], 'nghi': f['nghi_phep']}
 
 
 def today_row(f):
@@ -303,6 +311,7 @@ def today_row(f):
     other = len(lich) - len(v) + len(hn['cong_viec_khac'])
     tot = len(lich) + len(hn['cong_viec_khac']) + len(hn['thuyet_trinh'])
     trip = '; '.join(cut(x.get('viec'), 40) for x in hn['cong_tac'] if x.get('viec')) or ('Có' if hn['cong_tac'] else '—')
+    if hn['nghi_phep']: trip = 'Nghỉ phép'
     return {'tong': tot, 'gap': len(v), 'khach': kh, 'khac': other, 'cong_tac': trip}
 
 
@@ -318,6 +327,7 @@ DỮ KIỆN (JSON) theo từng PIC:
 - cong_viec_khac (báo cáo, fanpage, tuyển sinh sự kiện, đào tạo…), thuyet_trinh, don_hang, mo_moi (Mở mới / SKU mới), tender_map.
 - qua_han: việc CRM đã quá ngày chưa cập nhật (từ 15/12/2026 mỗi việc trừ 1 điểm KBI).
 - ngay_trong: ngày làm việc chưa có task nào (còn ngày trống thì không gửi được báo cáo tuần).
+- nghi_phep: các ngày PIC NGHỈ PHÉP trong kỳ báo cáo; hom_nay.nghi_phep = true ⇒ hôm nay nghỉ phép. Ngày nghỉ phép KHÔNG phải thiếu hoạt động / thiếu kế hoạch: không cảnh báo, chỉ nêu "nghỉ phép" khi cần.
 - hom_nay: kế hoạch hôm nay trên CRM (lịch khách hàng + mục đích, công việc khác, công tác, thuyết trình).
 
 QUY CHUẨN:
@@ -397,7 +407,7 @@ def main():
         visits_all = (F.load(W, tk + '_visit') or {}).get('rows', [])
         trips = (F.load(W, tk + '_trips') or {}).get('trips') or []
         gaps = F.load(W, tk + '_gaps') or {}
-        DF = {pic: day_facts(W, tk, pic, fx['people'].get(pic) or {}, D0, D1, t, vb.get('at') or [], gaps, trips, visits_all) for pic in pics}
+        DF = {pic: day_facts(W, tk, pic, fx['people'].get(pic) or {}, D0, D1, t, vb.get('at') or [], gaps, trips, visits_all, vb) for pic in pics}
         at_rows = vb.get('at') or []
         R1 = {p: day_row(p, DF[p], D0, D1, visits_all, at_rows) for p in pics}
         R4 = {p: today_row(DF[p]) for p in pics}

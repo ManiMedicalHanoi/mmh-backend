@@ -186,6 +186,8 @@ def build(w, team, pics, d0, d1, p0=None, p1=None):
                             'st': x.get('status'), 'usd': round(float(x.get('amount') or 0) / RATE) if str(x.get('amount') or '').replace('.', '', 1).isdigit() else 0}
                            for x in na if d0 <= nday(x) <= d1]
         okFy = [x for x in na if x.get('status') == 'Approved' and fy0 <= nday(x) <= d1]
+        lvc = leave(vb, pic, d0, d1)
+        if lvc: P['leave'] = lvc
         P['newAccountFy'] = {'n': len(okFy), 'usd': sum(round(float(x.get('amount') or 0) / RATE) for x in okFy
                                                          if str(x.get('amount') or '').replace('.', '', 1).isdigit())}
         if p0 and p1:
@@ -205,11 +207,23 @@ def build(w, team, pics, d0, d1, p0=None, p1=None):
                          'list': PL[:40],
                          'present': [{'d': x.get('day'), 'acc': str(x.get('account', '')).split('/')[0], 'target': x.get('target')} for x in pres2],
                          'trips': [{'from': x.get('start'), 'to': x.get('planned'), 'what': x.get('subTask'), 'approval': x.get('approval')} for x in trips]}
+            lvp = leave(vb, pic, p0, p1)
+            if lvp: P['plan']['leave'] = lvp
             # bệnh viện ưu tiên đã có trong kế hoạch tuần tới
             pn = {nk(x['acc']) for x in PL}
             P['plan']['priorityPlanned'] = [x['bv'] for x in miss if nk(x['bv']) in pn][:10]
         out['people'][pic] = P
     return out
+
+
+def leave(vb, pic, a, b):
+    """25/12/2026: nghỉ phép của PIC (vbData ▸ lv, MMH_Leave.gs) trong [a, b] ⇒ [{'from','to'}] cắt đúng khoảng"""
+    out = []
+    for x in (vb or {}).get('lv') or []:
+        if str(x.get('pic') or '').strip().lower() != pic.lower(): continue
+        f, t = max(str(x.get('from') or ''), a), min(str(x.get('to') or ''), b)
+        if f and t and f <= t: out.append({'from': f, 'to': t})
+    return sorted(out, key=lambda x: x['from'])
 
 
 def before(fx, frm, to):
