@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   RH_NewMember.gs — v1.4 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
+   RH_NewMember.gs — v1.5 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
    (người dùng yêu cầu: "Viet Ha, Khang đang làm việc thế nào thì Thang như vậy").
    Khai báo người mới ở NM.WHO (tên PIC, phần trước @, đồng nghiệp mẫu) — chỉ nhận người khai báo sẵn, không nhận tên / email từ URL.
    Workflow "Kiểm tra" ▸ ping = training?action=nmTeam&key=<8 ký tự cuối Script ID>&op=…&full=1
@@ -9,6 +9,8 @@
          – ô dưới có dữ liệu / vùng là công thức / nhiều cột ⇒ chỉ báo, không sửa. Không xoá, không ghi đè ô nào.
      · op=files[&run=1]  : quyền từng file NM.FILES — đồng nghiệp mẫu có quyền mà người mới chưa có ⇒ cấp CÙNG mức (không gửi email của Google)
      · op=drives[&run=1] : Drive dùng chung có CẢ HAI đồng nghiệp mẫu là thành viên ⇒ thêm người mới cùng mức (mức thấp hơn trong hai người)
+     · op=pack[&run=1]   : bộ dữ liệu thầu · dao · chỉ khâu · NPP · đối thủ (NM.PACK, người dùng yêu cầu 25/12/2026) ⇒ cấp quyền XEM cho người mới
+                           (đã có quyền ⇒ giữ nguyên, không hạ; không gửi email của Google)
      · op=shared         : đếm file / folder khác cả hai đồng nghiệp mẫu cùng được chia sẻ (chỉ đếm)
      · op=last&f=<file>  : kết quả lượt lists gần nhất của file (file lớn chạy > 60 giây ⇒ lệnh gọi hết giờ nhưng máy chủ vẫn chạy xong)
      · op=roots          : lập danh sách thư mục / file GỐC mà cả hai đồng nghiệp mẫu cùng có quyền ⇒ sheet "NHÂN SỰ MỚI · FILE CHUNG" (Training Master),
@@ -35,6 +37,15 @@ var NM = {
     'mkt-reg': '1fzV1vc-C0U-PdFq3O8P7mceOWs9hj5qGKY6eyYSvkS0', 'product-data': '1IQmW_8kD-YqlxVR_FVvmyYvtZwMLBmvuMIfySbgKmAo',
     'na-surgical (folder)': '1-xIoO2okkelHJwUHDkUqtSDIEdhRfdgr'
   },
+  PACK: {
+    'Tender Information': '1KdaCm3DZbOMvRwtZW-nGiRrpkaEhywg69MKCrTs80Nk', 'Thầu Hùng Vĩ': '1N42yeU1hSOMZT9BgVPZ8x625BGaNI705u5REkc1Uzx8',
+    'Thầu iCare': '1VfJVBJ4XTTOnjF2z3ZyZAq9PTIeIvB8Nf5a8fikT9Zs', 'KQTT dao toàn quốc': '1lI1s1nEyRtSluQiCJu2sdkgZdP38A35qYFdzOvVXE7I',
+    'Tự động tải thông tin thầu (thư mục)': '1sYXQx1_h3PBkm_zor8GhsIAM_ZMG5yxv', 'KQTT theo từ khoá (thư mục)': '1IUWgE6kLPnVZqAwL_NroL3_x5s-h18EX',
+    'Thông tin thầu MANI': '1_g48VJyZRDvOoXVSNH5zt2pwZyok1RRcLEhb5lQY6m0', 'Thị trường thầu MMH': '14zTCHbzld_d1nCshYJnMERFbx1myk20Rx148oOV6Txo',
+    'TSKT dao, chỉ khâu': '17fNu-K41-QfkCBc3Hxz5fuFl7MNqH4UuelyzRtr_I-Y', 'CRM Surgical': '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM',
+    'Danh mục đăng ký Bộ Y tế': '1iE4hqqzWA3sR_CGD_kuNE4CiiYlrJ4SBxhgaEKnh2O0',
+    'Nghiên cứu đối thủ (thư mục)': '@MC_ROOT', 'Kho thông số đối thủ': '@TS_BOOK', 'Danh mục nghiên cứu': '@MC_BOOK'
+  },
   WRITE: ['marketing', 'management', 'backoffice', 'training', 'mkt-online', 'mkt-offline', 'crm-surgical', 'cust-data', 'asset-out'],
   LOG: '_NHÂN SỰ MỚI',
   RANK: { reader: 1, commenter: 2, writer: 3, fileOrganizer: 4, organizer: 5 }
@@ -49,8 +60,9 @@ function apiNmTeam(p) {
   if (op === 'lists') { if (run && NM.WRITE.indexOf(hubNorm(p.f)) < 0) return {ok: false, error: 'file này chỉ xem trước'}; o = nmLists_(hubNorm(p.f), run); }
   else if (op === 'files') o = nmFiles_(run);
   else if (op === 'drives') o = nmDrives_(run);
+  else if (op === 'pack') o = nmPack_(run);
   else if (op === 'shared') { o = nmShared_(); if (o.ok) o.items = [{by: o.by, n: o.n, more: o.more}]; }
-  else return {ok: false, error: 'op = status | lists | files | drives | shared'};
+  else return {ok: false, error: 'op = status | lists | files | pack | drives | shared'};
   if (!o.ok) return o;
   nmLog_(op + (o.f ? ' · ' + o.f : ''), run, (o.items || []).length ? o.items : [{trong: true}]);
   var c = function(fn){ return (o.items || []).filter(fn).length; };
@@ -251,6 +263,22 @@ function nmFiles_(run) {
     out.push(o);
   });
   if (run) hubLog('INFO', 'nmTeam', 'files: ' + out.filter(function(x){ return x.done; }).length, '');
+  return {ok: true, run: run, items: out};
+}
+function nmPack_(run) {
+  var P0 = PropertiesService.getScriptProperties(), L = Object.keys(NM.PACK).map(function(k){ var v = NM.PACK[k]; return [k, v.charAt(0) === '@' ? P0.getProperty(v.slice(1)) : v]; });
+  /* thư mục tài liệu cạnh file danh mục Bộ Y tế: chỉ nhận khi đúng là thư mục riêng của bộ hồ sơ */
+  try { var pr = DriveApp.getFileById(NM.PACK['Danh mục đăng ký Bộ Y tế']).getParents(); if (pr.hasNext()) { var d = pr.next(); if (/bộ y tế|đăng ký|hồ sơ/i.test(d.getName())) L.push(['Tài liệu Bộ Y tế (thư mục)', d.getId()]); } } catch (e) {}
+  var out = L.map(function(x){
+    var o = {f: x[0]};
+    try {
+      if (!x[1]) throw new Error('chưa có mã');
+      var me = nmRole_(nmPerms_(x[1]), NM.WHO.local); o.now = me ? me.role : '-';
+      if (!me) { o.need = 'reader'; if (run) { nmGrant_(x[1], 'reader'); o.done = true; } }
+    } catch (e) { o.err = String(e.message || e).slice(0, 100); }
+    return o;
+  });
+  if (run) hubLog('INFO', 'nmTeam', 'pack: ' + out.filter(function(x){ return x.done; }).length, '');
   return {ok: true, run: run, items: out};
 }
 function nmDrives_(run) {
