@@ -13,7 +13,7 @@ import base64, collections, datetime, json, os, pathlib, re, sys, time, urllib.r
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 DAY = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(DAY))
-import cong, hang, mo_ta, phan_nhom, tai_lieu   # noqa: E402
+import che, cong, hang, mo_ta, phan_nhom, tai_lieu   # noqa: E402
 
 E = os.environ.get
 CHAY = E('VM_MODE', 'run') == 'run'; T0 = time.time(); HET = float(E('VM_MIN') or 200) * 60
@@ -61,7 +61,9 @@ def dong(r, mt=None, drive=None):
 def doc_ho_so(a):
     "chạy ở tiến trình riêng: đọc chữ + gộp + nén + che 1 hồ sơ"
     ma, ds, ra = a
-    D = [(m, n, tai_lieu.doc_chu(f)) for m, n, f in ds]
+    D = []
+    for m, n, f in ds:          # trang có số giấy tờ cá nhân: không đưa vào đoạn trích gửi Claude
+        P = tai_lieu.doc_chu(f); x = che.trang_can(m, n, P); D.append((m, n, ['' if q in x else p for q, p in enumerate(P, 1)]))
     try: g = tai_lieu.gop_ho_so(ma, ds, ra)
     except Exception as e: g = (None, 0, [], [0, 0], type(e).__name__)
     return ma, D, g
@@ -78,6 +80,9 @@ def main():
     co = {str(i) for i, _ in K['ids']}; cua = collections.Counter(n for _, n in K['ids']); cho = dict((str(i), d) for i, d in K['cho']); bang = hang.bang(K['hang']); gia = int(E('VM_GIA') or 0)
 
     # ── quét danh sách ──
+    m = cong.do()
+    log('Cổng Bộ Y tế:', m)
+    if not m.startswith('200'): log('Không mở được cổng, dừng (lượt sau chạy lại)'); return 1
     DS, hong, mat = {}, [], []
     def quet(c):
         try: return c, cong.danh_sach(c), ''
@@ -113,11 +118,11 @@ def main():
     with ThreadPoolExecutor(4) as x:
         for i, ds, l in x.map(tai, doc): TL[i] = ds; loi_tai += l
     log('Chi tiết', len(R), '· nhãn khoa, nha khoa', len(doc), '· file tải', sum(len(d or []) for d in TL.values()), '· tải lỗi', loi_tai)
-    CHU, GOP, che = {}, {}, [0, 0]
+    CHU, GOP, sche = {}, {}, [0, 0]
     with ProcessPoolExecutor(int(E('VM_PAR') or os.cpu_count() or 2)) as x:
         for ma, D, g in x.map(doc_ho_so, [(i, d, ra) for i, d in TL.items() if d]):
-            CHU[ma] = D; GOP[ma] = g; che[0] += g[3][0]; che[1] += g[3][1]
-    log('Đã đọc', len(CHU), 'hồ sơ ·', sum(g[1] for g in GOP.values()), 'trang · bỏ', che[0], 'trang giấy tờ cá nhân, che', che[1], 'dòng')
+            CHU[ma] = D; GOP[ma] = g; sche[0] += g[3][0]; sche[1] += g[3][1]
+    log('Đã đọc', len(CHU), 'hồ sơ ·', sum(g[1] for g in GOP.values()), 'trang · bỏ', sche[0], 'trang giấy tờ cá nhân, che dòng', sche[1], 'trang')
 
     # ── mô tả ──
     loai = collections.defaultdict(set); [loai[k].add(l) for k, _, l in K['loai']]; [loai[o['k']].add(o['l']) for o in R.values()]

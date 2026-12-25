@@ -52,6 +52,16 @@ def tai(u, trang=False, lan=5, giay=None):
     raise IOError('tải không được: ' + e)
 
 
+def do(lan=6):
+    "mở thử trang đầu của cổng ⇒ '200 1.2s' hoặc lỗi cuối (cổng hay quá tải ⇒ thử lại trong khoảng 5 phút)"
+    e = ''
+    for k in range(lan):
+        r = subprocess.run(['curl', '-sS', '-m', '40', '--cacert', _ca(), '-o', '/dev/null', '-w', '%{http_code} %{time_total}s', GOC + '/web/guest/van-ban-cong-bo'], capture_output=True, text=True); e = (r.stdout + ' ' + r.stderr[:120]).strip()
+        if e.startswith('200'): break
+        time.sleep(15 * (k + 1))
+    return e
+
+
 chu = lambda e: re.sub(r'\s+', ' ', e.get_text(' ', strip=True))
 
 
