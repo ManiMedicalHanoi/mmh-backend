@@ -30,7 +30,7 @@ def tai_ho_so(o):
         for j in _thu_tu(len(L)):
             if sl >= SO_FILE[m] or trung >= 2: break
             n, u = L[j]
-            try: f = cong.tai(u, lan=3)
+            try: f = cong.tai(u, lan=2)
             except IOError: loi += 1; continue
             h = hashlib.sha256(open(f, 'rb').read()).hexdigest()
             if h in thay: trung += 1; continue

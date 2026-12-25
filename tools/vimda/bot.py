@@ -117,12 +117,13 @@ def main():
         except Exception as e: sot.append(r['hs']); log('! hồ sơ', r['hs'], type(e).__name__); return None
     with ThreadPoolExecutor(3) as x: R = {o['id']: o for o in x.map(chi_tiet, MOI) if o}
     doc = [i for i, o in R.items() if o['k'] != 'Khác']; TL, loi_tai = {}, 0
-    def tai(i):
+    cong.HAN = time.time() + con() - HET * .3
+    def tai(i):          # hết giờ khi đang tải dở ⇒ coi như chưa tải, dòng để "Chưa đọc tài liệu", lượt sau làm lại
         if con() < HET * .4: return i, None, 0
-        return (i, *tai_lieu.tai_ho_so(R[i]))
+        ds, l = tai_lieu.tai_ho_so(R[i]); return (i, None, 0) if time.time() > cong.HAN - 20 else (i, ds, l)
     with ThreadPoolExecutor(4) as x:
         for i, ds, l in x.map(tai, doc): TL[i] = ds; loi_tai += l
-    log('Chi tiết', len(R), '· nhãn khoa, nha khoa', len(doc), '· file tải', sum(len(d or []) for d in TL.values()), '· tải lỗi', loi_tai)
+    log('Chi tiết', len(R), '· nhãn khoa, nha khoa', len(doc), '· file tải', sum(len(d or []) for d in TL.values()), '· tải lỗi', loi_tai, '· hết giờ chưa tải', sum(d is None for d in TL.values()))
     CHU, GOP, sche = {}, {}, [0, 0]
     with ProcessPoolExecutor(int(E('VM_PAR') or os.cpu_count() or 2)) as x:
         for ma, D, g in x.map(doc_ho_so, [(i, d, ra) for i, d in TL.items() if d]):
@@ -160,7 +161,7 @@ def main():
         r = may_chu('add', rows=them[a:a + 40]); n += r.get('n', 0); loi = loi or (not r.get('ok') and (r.get('error') or r.get('code'))) or r.get('loi') or ''
     for a in range(0, len(lam), 25):
         r = may_chu('upd', rows=lam[a:a + 25]); upd += r.get('n', 0); giu += r.get('giu', 0); loi = loi or (not r.get('ok') and (r.get('error') or r.get('code'))) or ''
-    xong = not (hong or sot or loi or hong_len) and tong == len(MOI) and not loc
+    xong = not (hong or sot or loi or hong_len or [i for i in doc if not du(i)]) and tong == len(MOI) and not loc          # còn hồ sơ chưa đọc ⇒ hôm sau chạy tiếp
     ten_cty = collections.Counter(R[d['Mã hồ sơ']]['nt'] for d in them); con_lai = sum(1 for d in them if d['Trạng thái'].startswith('Chưa') and d['Chuyên khoa'] != 'Khác')
     chu = [f'Bot quét cổng Bộ Y tế {VN:%d/%m/%Y}: ' + (f"thêm {n} hồ sơ ({', '.join(f'{a} {b}' for a, b in ten_cty.most_common(12))})" if n else 'không có hồ sơ mới')]
     if upd: chu.append(f'viết thêm mô tả cho {upd} hồ sơ')
