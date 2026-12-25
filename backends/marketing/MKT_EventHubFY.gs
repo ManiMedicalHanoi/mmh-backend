@@ -31,6 +31,7 @@ function ehTaskFix_(title){
 function ehFySrc_(ss){ var m = {}; try { ehRead_(ss, EH_SRC_TAB).forEach(function(r){ var id = ehS_(r.eventId); if (id && !m[id]) m[id] = { name: ehS_(r.name), url: ehS_(r.url) }; }); } catch(e){} return m; }
 /* lý do không gửi sự kiện về app ('' = gửi) */
 function ehFyHide_(e, nTask, src, plan){
+  if (ehS_(e.mergedTo)) return 'Đã gộp vào ' + ehS_(e.mergedTo);   /* v2.6 */
   var st = ehS_(e.start).slice(0, 10), from = EH.FY_FROM;
   if (st && st < from) return 'Trước FY68 (' + st + ')';
   if (!st && !/^(APP|SAMPLE)$/.test(ehS_(e.src))) return 'Chưa có ngày';
@@ -45,8 +46,9 @@ function ehFyTrim_(o, ss){
   var src = ehFySrc_(ss), nT = {};
   (o.tasks || []).forEach(function(t){ var k = ehS_(t.eventId); nT[k] = (nT[k] || 0) + 1; });
   var keep = {};
+  o.merged = (o.events || []).filter(function(e){ return ehS_(e.mergedTo); }).map(function(e){ return { id: ehS_(e.id), name: ehS_(e.name), start: ehS_(e.start), to: ehS_(e.mergedTo) }; });   /* v2.6 */
   o.events = (o.events || []).filter(function(e){ var id = ehS_(e.id); if (ehFyHide_(e, nT[id] || 0, src[id], (o.plan || {})[id] || null)) return false; keep[id] = 1; return true; });
-  o.events.forEach(function(e){ var s = src[ehS_(e.id)]; if (s){ e.planName = s.name; if (!ehS_(e.planUrl)) e.planUrl = s.url; } });
+  o.events.forEach(function(e){ delete e.mergedInfo; var s = src[ehS_(e.id)]; if (s){ e.planName = s.name; if (!ehS_(e.planUrl)) e.planUrl = s.url; } });
   var byEv = function(x){ var id = ehS_(x.eventId); return !id || keep[id]; };
   ['tasks', 'files', 'log', 'comments', 'meetings', 'checkins', 'partners', 'pnotice', 'notify'].forEach(function(k){ if (o[k]) o[k] = o[k].filter(byEv); });
   var drop = {};
