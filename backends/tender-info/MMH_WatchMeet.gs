@@ -10,12 +10,12 @@
    Trả dạng gọn, app CRM tự lọc theo PIC: cols W / N / O / P (xem WTMT.COLS). Đệm 15 phút theo from|to|line (fresh=1 bỏ đệm).
    ════════════════════════════════════════════════════════════════════ */
 const WTMT = {
-  VER: '1.1', TTL: 900,
+  VER: '1.2', TTL: 900,
   SPEC: { surg: ['Nhãn khoa', 'Ngoại khoa'], dent: ['Nha khoa'] },
   COLS: {
-    W: ['b', 'pic', 'grp', 'qty', 'usd', 'appr', 'end', 'live', 'inv', 'prov', 'mani', 'npp', 'spec', 'winner'],
+    W: ['b', 'pic', 'grp', 'qty', 'usd', 'appr', 'end', 'live', 'inv', 'prov', 'mani', 'npp', 'spec', 'winner', 'first'],
     N: ['b', 'pic', 'npp', 'lot', 'res', 'usd', 'appr', 'inv', 'prov', 'winner', 'why', 'bid', 'grp', 'close', 'spec'],
-    O: ['b', 'pic', 'grp', 'qty', 'appr', 'maker', 'winner', 'spec'],
+    O: ['b', 'pic', 'grp', 'qty', 'appr', 'maker', 'winner', 'spec', 'usd', 'first'],   // 25/12/2026 v1.2: thêm usd (doanh số ước tính) + first (lần đầu thấy) ở CUỐI
     P: ['b', 'pic', 'grp', 'tb', 'close', 'inv', 'prov', 'npp', 'strong', 'spec']
   }
 };
@@ -40,7 +40,7 @@ function wtmtBase_(fresh) {
     out.W.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'Nhóm sản phẩm MMH')), qtyOf(o), wtmtNum_(g(o, 'Doanh số MMH ước tính (USD)')),
       wttDay_(g(o, 'Ngày phê duyệt kết quả')), wttDay_(g(o, 'Hiệu lực HĐ đến (ước tính)')), wtS_(g(o, 'Còn hiệu lực?')) === 'Còn' ? 1 : wtS_(g(o, 'Còn hiệu lực?')) === 'Hết' ? 0 : '',
       wtS_(g(o, 'Chủ đầu tư')).slice(0, 120), wtS_(g(o, 'Tỉnh thành')), wtS_(g(o, 'Hàng MANI?')) === 'Có' ? 1 : 0, wtS_(g(o, 'NPP của MMH')), wtS_(g(o, 'Chuyên khoa')),
-      wtS_(g(o, 'Nhà thầu trúng')).slice(0, 160)]); });   // 22/12/2026 v1.1: thêm nhà thầu trúng (thư kết quả nha khoa qua đại lý bất kỳ)
+      wtS_(g(o, 'Nhà thầu trúng')).slice(0, 160), wtTs_(g(o, 'Lần đầu thấy'))]); });   // 22/12/2026 v1.1: thêm nhà thầu trúng (thư kết quả nha khoa qua đại lý bất kỳ)
   const N = tab('npp');
   Object.keys(N).forEach(function (k) { const o = N[k];
     out.N.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'NPP của MMH')), wtS_(g(o, 'Mã phần/lô')), wtmtRes_(g(o, 'Kết quả')),
@@ -50,7 +50,7 @@ function wtmtBase_(fresh) {
   const O = tab('oth');
   Object.keys(O).forEach(function (k) { const o = O[k];
     out.O.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'Nhóm sản phẩm MMH')), qtyOf(o), wttDay_(g(o, 'Ngày phê duyệt kết quả')),
-      (wtS_(g(o, 'Hãng sản xuất')) || wtS_(g(o, 'Nhãn hiệu'))).slice(0, 60), wtS_(g(o, 'Nhà thầu trúng')).slice(0, 80), wtS_(g(o, 'Chuyên khoa'))]); });
+      (wtS_(g(o, 'Hãng sản xuất')) || wtS_(g(o, 'Nhãn hiệu'))).slice(0, 60), wtS_(g(o, 'Nhà thầu trúng')).slice(0, 80), wtS_(g(o, 'Chuyên khoa')), wtmtNum_(g(o, 'Doanh số MMH ước tính (USD)')), wtTs_(g(o, 'Lần đầu thấy'))]); });
   const Pn = tab('open');
   Object.keys(Pn).forEach(function (k) { const o = Pn[k];
     out.P.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'Nhóm sản phẩm MMH')), wttDay_(g(o, 'Ngày đăng TBMT')), wttDay_(g(o, 'Đóng thầu')),
