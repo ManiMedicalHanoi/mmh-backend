@@ -1894,3 +1894,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - **26/12/2026 — Ngày trong file Thông tin thầu MANI bị đảo ngày ↔ tháng (`MMH_WatchBook.gs` v1.4)**: file vùng Mỹ, ghi chữ "02/12/2026" ⇒ Sheet hiểu 12 tháng 2; ngày > 12 nằm yên dạng chữ. Nay các cột `WTBK.DATE` ghi chữ yyyy-mm-dd (`wtbkCellDate_`) + định dạng dd/mm/yyyy; file dựng lại lượt kế là đúng.
   Trước đó Hiệu lực HĐ, ngày phê duyệt của mọi kết quả ngày 01 đến 12 sai ở email, Tender Map, theo dõi thầu tự cập nhật (`MMH_TenderAuto.gs`), kho thị trường. **Ghi ngày vào Google Sheet: luôn chữ yyyy-mm-dd, không bao giờ dd/mm/yyyy.**
   Cùng đợt: ~90 tài liệu scan từng bị bỏ vì đọc quá 300 giây / trang trước 23/12 được đọc lại (`WTI.FIX_AT`).
+  **v1.10 (26/12/2026)**: dòng hồ sơ chỉ có số lượng ở bước đối chiếu cấu hình (`h.ev`) nay được tính ước tính và bị chặn khi số lượng × đơn giá vô lý (`wtwHitQ_`, `s = 'ev'` / `'amb'` ⇒ không in số nào); chỉ khâu 9-0 trở lên, hoặc 8-0 trong gói chuyên khoa mắt, là nhãn khoa (`wtwCode_`); "liếp" chỉ khâu = 1 sợi (`wtpPcs_`).
+  `botTT57 op=hits` nhận `nos` ⇒ máy chủ lọc, 1 lần gọi (trước: 7 lần, 6 phút / thư) — phía GitHub gọi qua `npp_report.load_hits`. Nhật ký email ghi các lượt gọi > 20 giây.
+  **Kiểm ngày trong Google Sheet: xem giá trị LƯU (userEnteredValue), không tin chữ hiển thị** — ô "03/12/2026" có thể đang lưu ngày 12 tháng 3.

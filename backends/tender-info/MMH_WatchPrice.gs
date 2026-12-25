@@ -100,6 +100,7 @@ function wtpPcs_(qty, unit, text, l2, price) {
   const q = wtpNum_(qty); if (!(q > 0)) return { pcs: 0, how: '' };
   const u = wtpFold_(unit).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(), t = wtpFold_(unit + ' ' + text);
   if (WTP.ONE.test(u)) return { pcs: q, how: 'cái' };
+  if (u === 'liep' && /^4(11|21|24)$/.test(l2)) return { pcs: q, how: '1 liếp = 1 sợi' };     // 26/12/2026: chỉ khâu ghi "liếp" (Đồng Hới: 120 liếp chỉ 10/0, giá kế hoạch 330.000 đ / liếp)
   if (WTP.MMG[l2] && /^(tuyp|ong|xi lanh|syringe|lo|chai|hop|bo|kit|set|cai|goi)$/.test(u)) return { pcs: q * WTP.MMG[l2], how: 'MMG: 1 ' + (wtS_(unit).toLowerCase() || u) };
   if (!WTP.PACKU.test(u)) return { pcs: 0, how: '' };
   // số cái ghi trong hồ sơ: "hộp 6 cây", "6 cái/vỉ", "vỉ/5 mũi", "(12 sợi)"

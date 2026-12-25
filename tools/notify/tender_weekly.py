@@ -8,6 +8,7 @@ tách Nha khoa · Nhãn khoa · Ngoại khoa và loại sản phẩm; chủ đ�
 Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
 """
 import os, sys, json, html, time, pathlib, datetime, urllib.request, re, unicodedata
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve()
 ROOT = HERE.parents[2]
@@ -37,13 +38,16 @@ def H(s): return html.escape(str(s if s is not None else ''))
 
 def post(body, tries=4):
     data = json.dumps(dict({'key': KEY}, **body)).encode()
-    err = None
+    err = None; nm = ' '.join(str(body[k]) for k in ('action', 'op', 'part', 'line') if body.get(k))
     for i in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(URL, data=data, headers={'Content-Type': 'application/json'})
-            return json.loads(urllib.request.urlopen(req, timeout=330).read().decode('utf-8', 'replace'))
+            r = json.loads(urllib.request.urlopen(req, timeout=330).read().decode('utf-8', 'replace'))
+            if time.time() - t0 > 20 and body.get('action') != 'botWeek': print(f'  {nm}: {time.time() - t0:.0f}s', flush=True)     # 26/12/2026: biết lượt nào chờ lâu (chỉ tên lệnh, số giây)
+            return r
         except Exception as e:
-            err = e; time.sleep(10 * (i + 1))
+            err = e; print(f'  {nm}: lần {i + 1} lỗi sau {time.time() - t0:.0f}s ({type(e).__name__}), gọi lại', flush=True); time.sleep(10 * (i + 1))
     raise err
 
 
@@ -661,7 +665,6 @@ def excel(d, path, SUM=None, PEND=None):
 
 def week_data(q):
     """26/12/2026: máy chủ tính cả tuần trong 1 lượt mất hơn 5 phút (Google dừng ở 6 phút) ⇒ gọi 4 phần, 2 phần cùng lúc. Phần npp / kq lỗi ⇒ dừng, không gửi email thiếu nhóm."""
-    from concurrent.futures import ThreadPoolExecutor
     def one(k):
         t = time.time(); r = post({**q, 'part': k}); print(f"  botWeek {k}: {time.time() - t:.0f}s · máy chủ {r.get('ms')} ms · {'ok' if r.get('ok') else r.get('error')} · {json.dumps(r.get('prof') or [], ensure_ascii=False)}", flush=True); return r
     with ThreadPoolExecutor(max_workers=2) as ex: R = list(ex.map(one, ('pk', 'mo', 'kq', 'npp')))
@@ -700,7 +703,7 @@ def main():
     try:
         PH.update(NR.load_hits({NR.bare(n) for n in [g['no'] for g in d['won']] + [x['b'] for x in d.get('part') or []] + [x['no'] for x in (d.get('mo') or []) + (d.get('mo0') or []) + (d.get('kq') or [])]}) if NR else {})
     except Exception as e: print('Không đọc được hồ sơ gói:', e)
-    SUM = {l: RS.fetch(post, l) for l in ('surg', 'dent')}
+    with ThreadPoolExecutor(2) as ex: SUM = dict(zip(('surg', 'dent'), ex.map(lambda l: RS.fetch(post, l), ('surg', 'dent'))))     # 26/12/2026: 2 chuyên khoa cùng lúc (126 + 79 giây nếu lần lượt)
     print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
     subj, body, imgs = build(d, PEND, SUM, str(OUT))
     if build.empty:

@@ -21,7 +21,7 @@
    kh  = giá kế hoạch các mặt hàng nhóm SP MMH (hồ sơ ⇒ quyết định kế hoạch ⇒ suy từ bảo đảm dự thầu)
    est = giá trị ước tính theo giá bán trung bình MMH (MMH_WatchPrice.gs) của từng gói
    late = gói đăng ở tuần trước nhưng hệ thống đọc được hồ sơ sau khi email tuần đó đã gửi ⇒ đưa vào tuần này (trước đây bị bỏ sót) */
-const WTW = { VER: '1.9', BACK: 120, LATE: 21, STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
+const WTW = { VER: '1.10', BACK: 120, LATE: 21, STOP: /phục hồi chức năng|chỉ định|chỉ thị|chỉ tiêu|chỉ số|dao mổ điện|dao điện|dao mổ siêu âm|dao siêu âm|dao động|dao cắt đốt|(?:bệnh viện|bv|trung tâm y tế|viện|khoa)\s+(?:răng[\s-]+hàm[\s-]+mặt|mắt)(?:\s+(?:trung ương|thành phố|tỉnh|tp\.?)[^,;:()]*)?/gi,
   WEAK: /xét nghiệm/i, TO: ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang', 'Thang'], CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX: 800,
   MAP: 'https://manimedicalhanoi.github.io/Tender-Result/map/' };
 
@@ -134,7 +134,7 @@ function wtwWeek_(p) {
       const docs = DOC[wtBare_(r.no)] || [], hs = hb[wtBare_(r.no)] || [];
       const read = docs.some(function (x) { return /từ khoá/.test(x.status); });
       const hasFile = hs.some(function (h) { return (h.files || []).some(function (f) { return f && WTE.DOC_RE.test(wtS_(f.kind) + ' ' + wtS_(f.name)); }) || ((h.info || {}).agentFiles || []).some(function (a) { return a && /chương|hsmt|yêu cầu/i.test(wtS_(a.type) + ' ' + wtS_(a.name)); }); });
-      const LL = wtwLines_(wtBare_(r.no), DOC, IA), plan = wtwPlan_(LL, wtBare_(r.no), IA, META, null, PT);
+      const ctx = wtS_(r.name) + ' ' + inv, LL = wtwLines_(wtBare_(r.no), DOC, IA, ctx), plan = wtwPlan_(LL, wtBare_(r.no), IA, META, null, PT);
       LL.forEach(function (h) {
         const g = byName[h.grp] || null, specs = g ? wtwSpecs_(g.spec) : [h.sp === 'dent' ? 'Nha khoa' : 'Nhãn khoa'];
         specs.forEach(function (s) { hits.push({ spec: s, grp: h.grp || '(từ khoá ' + h.kw + ')', lv: h.lv, kw: h.kw, where: h.kind, snip: h.snip, url: h.url, item: h.item, ev: h.ev, iq: h.iq }); });   // v1.5: ev = đánh giá cấu hình (pkg_eval.py)
@@ -147,7 +147,7 @@ function wtwWeek_(p) {
       const src = SRC[wtBare_(r.no)] || {};   // v1.4 (01/12/2026): link nguồn — HSMT, tài liệu đã tải, trang gói muasamcong
       it.src = { page: src.page || '', hsmt: src.hsmt || '', files: src.files || [], doc: (hits.filter(function (h) { return h.url; })[0] || {}).url || '' };
       if (old) { it.late = 1; stat.late = (stat.late || 0) + 1; }
-      if (hits.length) { it.hits = hits.slice(0, 40); it.kh = plan; it.est = wtwPkgEst_(PT, wtBare_(r.no), DOC, IA); pick[key] = it; return; }
+      if (hits.length) { it.hits = hits.slice(0, 40); it.kh = plan; it.est = wtwPkgEst_(PT, wtBare_(r.no), DOC, IA, ctx); pick[key] = it; return; }
       if (old) return;
       if (type === 'tbmt' && PEND[wtBare_(r.no)]) { it.hits = []; it.npp = 1; pick[key] = it; return; }
       // không có từ khoá: gói vật tư chung của khách hàng MANI mà HSMT chưa đọc được ⇒ cần xem tay
@@ -227,18 +227,34 @@ function wtwLateFn_(P0, to) {
 /** v1.8 — MỌI dòng hàng nhóm SP MMH của 1 gói: dòng Claude xác nhận khi đọc chữ (DOC) + dòng chỉ có trong danh mục hàng hóa đầy đủ (IA — đọc thẳng ảnh trang scan).
     25/12/2026: gói PL2600470696 có 2 dòng dao (STT 378, 379), bản đọc chữ dính 2 dòng làm một nên email chỉ hiện 1.
     ⇒ [{grp, code, sp: dent|surg, item, snip, ev, iq: {q, u, pu, pt, s}, url, kind}] */
-function wtwLines_(b, DOC, IA) {
+function wtwLines_(b, DOC, IA, ctx) {
   const rows = (IA[b] || []).map(function (l) { return [l.item, l.u, l.q, l.pu || 0, l.pt || 0, l.code, l.lot, l]; }), used = [], out = [];
   (DOC[b] || []).forEach(function (dc) { (dc.hits || []).forEach(function (h) {
-    const m = wtqyMatch_(rows, h), q = h.iq || (function (z) { return z && z.qty ? { q: z.qty, u: z.unit, pu: z.price || 0, pt: z.amt || 0 } : null; })(wtqyOf_(h));
+    const m = wtqyMatch_(rows, h), q = wtwHitQ_(h), cd = wtwCode_(typeof h.high === 'string' ? h.high : '', wtS_(h.item) || h.snip, ctx), mv = cd && cd !== h.high && wtqGroups_()[cd];
     if (m) used.push(m[7]);
-    out.push({ grp: h.grp, code: typeof h.high === 'string' ? h.high : '', sp: (h.spec || [])[0] || '', item: wtS_(h.item).slice(0, 90), snip: wtS_(h.snip).slice(0, 300), ev: h.ev || null, iq: q || h.iq || null, url: dc.url || '', kind: dc.kind || dc.name || 'hồ sơ', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', h: wtS_(h.h).slice(0, 80) });
+    out.push({ grp: mv ? mv.name : h.grp, code: cd, sp: mv ? wtabSpec_(cd) : (h.spec || [])[0] || '', item: wtS_(h.item).slice(0, 90), snip: wtS_(h.snip).slice(0, 300), ev: h.ev || null, iq: q, url: dc.url || '', kind: dc.kind || dc.name || 'hồ sơ', lv: h.high ? 'rule' : 'kw', kw: h.kw || '', h: wtS_(h.h).slice(0, 80) });
   }); });
   (IA[b] || []).forEach(function (l) {
     if (used.indexOf(l) >= 0) return;
-    out.push({ grp: l.grp, code: l.code, sp: wtabSpec_(l.code), item: wtS_(l.item).slice(0, 90), snip: l.lot || '', ev: null, iq: l.q ? { q: l.q, u: l.u, pu: l.pu || 0, pt: l.pt || 0, s: 'dm' } : (l.pu ? { q: 0, u: l.u, pu: l.pu, pt: l.pt || 0 } : null), url: l.url || '', kind: l.k || 'Danh mục hàng hóa', lv: 'rule', kw: '', h: l.lot || '' });
+    const cd = wtwCode_(l.code, l.item, ctx), mv = cd !== l.code && wtqGroups_()[cd];
+    out.push({ grp: mv ? mv.name : l.grp, code: cd, sp: wtabSpec_(cd), item: wtS_(l.item).slice(0, 90), snip: l.lot || '', ev: null, iq: l.q ? { q: l.q, u: l.u, pu: l.pu || 0, pt: l.pt || 0, s: 'dm' } : (l.pu ? { q: 0, u: l.u, pu: l.pu, pt: l.pt || 0 } : null), url: l.url || '', kind: l.k || 'Danh mục hàng hóa', lv: 'rule', kw: '', h: l.lot || '' });
   });
   return out;
+}
+/** 26/12/2026: số lượng · đơn giá của 1 dòng hồ sơ: danh mục hàng hóa đầy đủ / dòng chữ trước (wtqyOf_), không có ⇒ số đọc ở bước đối chiếu cấu hình (h.ev, s = 'ev').
+    Trước đây dòng chỉ có số ở h.ev không được tính giá trị ước tính và lọt qua bước chặn giá vô lý (An Bình: composite 138 triệu đồng / tuýp). */
+function wtwHitQ_(h) {
+  const z = wtqyOf_(h) || {}, e = h.ev || {};
+  if (z.src === 'amb') return { q: 0, u: wtS_(z.unit), pu: 0, pt: 0, s: 'amb' };
+  const o = { q: +z.qty || 0, u: wtS_(z.unit), pu: +z.price || 0, pt: +z.amt || 0, s: wtS_(z.src) };
+  if (!o.q && +e.q > 0) { o.q = +e.q; o.u = o.u || wtS_(e.u); o.pu = o.pu || +e.pu || 0; o.pt = o.pt || +e.pt || 0; o.s = 'ev'; }
+  return o;
+}
+/** 26/12/2026: chỉ khâu cỡ 9-0 trở lên, hoặc 8-0 trong gói chuyên khoa mắt, là chỉ khâu nhãn khoa dù bước đọc hồ sơ xếp vào nha khoa (BV ĐK Trung ương Cần Thơ) */
+function wtwCode_(code, item, ctx) {
+  if (code !== 'NK-CHI') return code;
+  const m = /(?:^|\D)(\d{1,2})\s*[-\/.,]\s*0(?!\d)/.exec(wtS_(item)), z = m ? +m[1] : 0;
+  return z <= 12 && (z >= 9 || (z === 8 && /mắt|nhãn khoa/i.test(wtS_(ctx).normalize('NFC')))) ? 'MK-CHI' : code;
 }
 /** số phần trong tên phần / cột phần: "Lô/phần 2" · "Phần 378" · "2" ⇒ '2' */
 function wtwLotNo_(s) { const m = /(?:phần|phan|lô|lo)\D{0,4}(\d{1,4})\b|^\s*(\d{1,4})\s*$/i.exec(wtS_(s)); return m ? String(+(m[1] || m[2])) : ''; }
@@ -251,17 +267,19 @@ function wtwPlan_(L, b, IA, meta, bid, PT) {
   if (k >= 0.008 && k <= 0.032) Object.keys(lots).forEach(function (lk) { const z = lots[lk]; if (!z.bd) return; const v = z.bd / k; if (z.min && v < z.min * 0.9 && z.n > 1) return; const no = wtwLotNo_(z.nm); LN[lk] = { v: v, no: no, cd: wtqClassify_(wtS_(z.nm).slice(0, 200), wtS_(z.nm))[0] || '', tk: z.nm }; });
   L.forEach(function (l) {
     const q = l.iq = l.iq || {}; let amt = q.s === 'amb' ? 0 : (q.pt || (q.q && q.pu ? q.q * q.pu : 0)), src = amt ? 'hs' : '';
-    if (!amt && !q.pu && l.ev && (l.ev.pt || l.ev.pu)) { q.pu = l.ev.pu || 0; amt = l.ev.pt || (q.q || l.ev.q || 0) * q.pu; src = amt ? 'hs' : ''; }
-    if (!amt && PL.length) { const m = wtqyMatch_(PL, { item: l.item, snip: l.snip, high: l.code }); if (m && (!q.q || !m[2] || +m[2] === +q.q)) { amt = m[4] || m[2] * m[3]; q.pu = m[3]; if (!q.q && m[2]) { q.q = m[2]; q.u = q.u || m[1]; } src = 'kh'; } }
+    const tl = function (v) { const e = PT && q.q > 0 ? wtpEst_(PT, l.code, l.item, '', wtwUnit_(q.u), q.q, wtS_(q.u) + ' ' + wtS_(l.snip), 0) : null; return e && e.usd ? v / 26000 / e.usd : 0; }, odd = function (k0) { return k0 && (k0 > 25 || k0 < 0.04); };
+    if (q.s === 'ev' && amt && odd(tl(amt))) { amt = 0; src = ''; q.q = 0; q.pu = 0; q.pt = 0; q.s = 'amb'; }   // số lượng và giá cùng đọc từ 1 dòng chữ mà không khớp nhau ⇒ không in số nào
+    if (!amt && !q.pu && q.s !== 'amb' && l.ev && (l.ev.pt || l.ev.pu)) { q.pu = l.ev.pu || 0; amt = l.ev.pt || (q.q || l.ev.q || 0) * q.pu; src = amt ? 'hs' : ''; }
+    if (!amt && PL.length) { const m = wtqyMatch_(PL, { item: l.item, snip: l.snip, high: l.code }); if (m && (!q.q || q.s === 'ev' || !m[2] || +m[2] === +q.q)) { amt = m[4] || m[2] * m[3]; q.pu = m[3]; if ((!q.q || q.s === 'ev') && m[2]) { q.q = m[2]; q.u = m[1] || q.u; } if (amt && q.q) q.s = 'dm'; src = 'kh'; } }
     if (!amt) { const no = wtwLotNo_(l.h || l.snip), ks = Object.keys(LN).filter(function (x) { return (no && LN[x].no === no) || (l.h && l.h.toUpperCase().indexOf(x) >= 0 && x); });
       const same = no ? L.filter(function (y) { return wtwLotNo_(y.h || y.snip) === no; }).length : 0;
       if (ks.length === 1 && same <= 1) { amt = LN[ks[0]].v; src = 'bd'; } }
     if (!amt || amt > 5e11) return;
     // 26/12/2026: chặn số vô lý — phần thầu gồm nhiều mặt hàng thì giá suy từ bảo đảm là của CẢ PHẦN (Đức Giang: 3,34 tỷ cho 1 dòng chỉ 10/0) ⇒ giá suy ra chỉ nhận khi có số lượng
     // và bằng 0,8–8 lần giá MMH bán nhà phân phối; giá đọc từ hồ sơ bỏ khi lệch quá 25 lần (đọc nhầm cột)
-    const e = PT && q.q > 0 ? wtpEst_(PT, l.code, l.item, '', wtwUnit_(q.u), q.q, wtS_(q.u) + ' ' + wtS_(l.snip), 0) : null, k0 = e && e.usd ? amt / 26000 / e.usd : 0;
+    const k0 = tl(amt);
     if (src === 'bd' && !(k0 >= 0.8 && k0 <= 8)) return;
-    if (src !== 'bd' && k0 && (k0 > 25 || k0 < 0.04)) { q.pu = 0; q.pt = 0; return; }
+    if (src !== 'bd' && odd(k0)) { q.pu = 0; q.pt = 0; return; }
     if (!q.pu && q.q) q.pu = Math.round(amt / q.q);
     if (!q.pt) q.pt = Math.round(amt); q.src = src; S[src] = 1;
     const key = [l.grp, l.item, q.q, q.pu].join('|'); if (seen[key] && src !== 'bd') return; seen[key] = 1;   // cùng dòng nằm ở 2 tài liệu
@@ -281,12 +299,12 @@ function wtwMeta_(H) {
     ⇒ { usd, n: số mặt hàng tính được, m: số mặt hàng nhóm SP MMH } */
 /** đơn vị ghi ghép: "sợi/tép", "cái/chiếc" ⇒ cái; "Hộp/6 cây" ⇒ hộp (số cây trong hộp đọc từ chữ) */
 function wtwUnit_(u) { const A = wtpFold_(u).split(/[\/,;]|\bhoac\b/).map(function (x) { return x.replace(/[^a-z]/g, ''); }).filter(String); return A.length > 1 ? (A.every(function (x) { return WTP.ONE.test(x); }) ? 'cái' : WTP.PACKU.test(A[0]) ? A[0] : u) : u; }
-function wtwPkgEst_(PT, b, DOC, IA) {
+function wtwPkgEst_(PT, b, DOC, IA, ctx) {
   const unit = wtwUnit_;
-  const sum = function (L) { const o = { usd: 0, n: 0, m: L.length }; L.forEach(function (l) { if (!(l.q > 0) || l.q > 1e6) return; const e = wtpEst_(PT, l.code, l.item, '', unit(l.u), l.q, l.u + ' ' + (l.snip || '')); if (e.usd) { o.usd += e.usd; o.n++; } }); return o; };
+  const sum = function (L) { const o = { usd: 0, n: 0, m: L.length }; L.forEach(function (l) { if (!(l.q > 0) || l.q > 1e6) return; const e = wtpEst_(PT, wtwCode_(l.code, l.item, ctx), l.item, '', unit(l.u), l.q, l.u + ' ' + (l.snip || '')); const k = e.usd && l.s === 'ev' && l.pu > 0 ? l.q * l.pu / 26000 / e.usd : 0; if (e.usd && !(k > 25 || (k && k < 0.04))) { o.usd += e.usd; o.n++; } }); return o; };
   let best = sum((IA[b] || []).map(function (l) { return { code: l.code, item: l.item, u: l.u, q: l.q, snip: l.lot }; }));
   (DOC[b] || []).forEach(function (d) {
-    const seen = {}, o = sum((d.hits || []).map(function (h) { const q = wtqyOf_(h) || {}; return { code: typeof h.high === 'string' ? h.high : '', item: wtS_(h.item || h.snip).slice(0, 160), u: q.unit || '', q: +q.qty || 0, snip: wtS_(h.snip) }; })
+    const seen = {}, o = sum((d.hits || []).map(function (h) { const q = wtwHitQ_(h); return { code: typeof h.high === 'string' ? h.high : '', item: wtS_(h.item || h.snip).slice(0, 160), u: q.u, q: q.q, pu: q.pu, s: q.s, snip: wtS_(h.snip) }; })
       .filter(function (l) { const k = l.snip || l.item; if (seen[k]) return false; seen[k] = 1; return true; }));
     if (o.usd > best.usd || (!best.usd && o.m > best.m)) best = o;
   });
@@ -331,14 +349,14 @@ function wtwClosed_(data, DOC, from, to, crm, wins, src, PEND, IA, PT, KQS, META
   const out = [], seen = {};
   (data.tbmt || []).forEach(function (r) {
     const cl = wtwDay_(r.open), b = wtBare_(r.no); if (!b || seen[b] || !cl || cl < back || cl > to || KQS[b]) return;
-    const LL = wtwLines_(b, DOC, IA), lines = LL.slice(0, 12);
+    const ctx = wtS_(r.name) + ' ' + wtS_(r.inv), LL = wtwLines_(b, DOC, IA, ctx), lines = LL.slice(0, 12);
     const npp = NB[b] || [];
     if (!lines.length && !npp.length && !PEND[b]) return;
     if (npp.length && npp.every(function (x) { return x.res !== 'P'; })) return;   // Thông tin thầu MANI đã có kết quả
     seen[b] = 1;
     const inv = wtS_(r.inv), ik = wtNorm_(inv), cust = (crm[ik] || []).map(function (x) { return { pic: x[4] }; });
     const sm = src[b] || {};
-    out.push({ no: wtS_(r.no), b: b, pend: PEND[b] ? 1 : 0, name: wtS_(r.name).slice(0, 300), inv: inv, prov: wtS_(r.prov), close: cl, price: wtrNum_(r.price), wk: cl >= from ? 1 : 0, est: wtwPkgEst_(PT, b, DOC, IA), _L: LL, tag: cust.length ? 'cust' : wins[wnKey_(inv)] ? 'win' : 'new',
+    out.push({ no: wtS_(r.no), b: b, pend: PEND[b] ? 1 : 0, name: wtS_(r.name).slice(0, 300), inv: inv, prov: wtS_(r.prov), close: cl, price: wtrNum_(r.price), wk: cl >= from ? 1 : 0, est: wtwPkgEst_(PT, b, DOC, IA, ctx), _L: LL, tag: cust.length ? 'cust' : wins[wnKey_(inv)] ? 'win' : 'new',
       cust: cust.slice(0, 3), lines: lines, npp: npp, src: { page: sm.page || '', hsmt: sm.hsmt || '', files: (sm.files || []).slice(0, 6) },
       link: WTW.MAP + '?pk=' + encodeURIComponent(wtS_(r.no)) + '&pv=' + encodeURIComponent(wtS_(r.prov)) });
   });
@@ -364,9 +382,9 @@ function wtwPart_(data, DOC, PEND, src, IA, PT, KQS, META) {
   Object.keys(want).forEach(function (b) {
     if (KQS[b]) return;   // đã đăng kết quả ⇒ nhóm Có kết quả (wtwResults_)
     const r = TB[b] || {}, N = NB[b] || [], sm = src[b] || {};
-    const LL = wtwLines_(b, DOC, IA), lines = LL.slice(0, 12); lines.forEach(function (l) { l.spec = l.sp; });
+    const ctx = wtS_(r.name) + ' ' + wtS_(r.inv), LL = wtwLines_(b, DOC, IA, ctx), lines = LL.slice(0, 12); lines.forEach(function (l) { l.spec = l.sp; });
     out.push({ b: b, no: wtS_(r.no) || b, name: wtS_(r.name).slice(0, 300), inv: wtS_(r.inv) || (N[0] || {}).inv || '', prov: wtS_(r.prov) || (N[0] || {}).prov || '',
-      close: wtwDay_(r.open) || (N[0] || {}).close || '', price: wtrNum_(r.price), est: wtwPkgEst_(PT, b, DOC, IA), _L: LL, lines: lines, npp: N, page: sm.page || '', hsmt: sm.hsmt || '',
+      close: wtwDay_(r.open) || (N[0] || {}).close || '', price: wtrNum_(r.price), est: wtwPkgEst_(PT, b, DOC, IA, ctx), _L: LL, lines: lines, npp: N, page: sm.page || '', hsmt: sm.hsmt || '',
       link: WTW.MAP + '?pk=' + encodeURIComponent(b) + '&pv=' + encodeURIComponent(wtS_(r.prov)) });
   });
   const shut = out.filter(function (x) { return x.close && x.close <= today; }).map(function (x) { return x.b; });
