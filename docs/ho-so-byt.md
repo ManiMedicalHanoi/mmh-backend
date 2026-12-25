@@ -16,7 +16,7 @@ Kho này công khai: chỉ để quy tắc và mã chạy. Tài liệu, mô tả
 
 ## Lịch và cách chạy
 - 05:20 giờ VN ngày 02 → 06 hằng tháng. Tháng đã xong (`VM_THANG`) thì các lượt sau dừng ngay; chạy nhiều ngày vì lịch GitHub hay bỏ lượt và cổng hay quá tải (503).
-- Chạy ngay: workflow ▸ Run workflow. `dry` = chỉ xem. `cty` = vài công ty. Thử có ghi: tạo bản sao Sheet tên bắt đầu bằng "THỬ" trong 1 thư mục riêng, đưa ID vào `book`, `gia` = 1 hoặc 2.
+- Chạy ngay: workflow ▸ Run workflow. `dry` = chỉ xem. `cty` = vài công ty. `lai` = mã hồ sơ cần viết lại mô tả (ô người dùng đã sửa vẫn giữ). Thử có ghi: tạo bản sao Sheet tên bắt đầu bằng "THỬ" trong 1 thư mục riêng, đưa ID vào `book`, `gia` = 1 hoặc 2.
 - Mỗi tháng khoảng 35 đến 55 hồ sơ mới. Claude Haiku viết mô tả, mục chưa đạt hỏi lại 1 lần bằng Sonnet; trần 1 USD / lượt (`VM_USD`), dùng chung khoá `ANTHROPIC_API_KEY` với bot thầu.
 - Đẩy nhánh `claude/**` có sửa `tools/vimda` ⇒ workflow tự kiểm quy tắc + chạy thử 2 công ty, không ghi gì.
 - Xem số đếm: ping `tender-info?action=botVm&op=stat&key=<8 ký tự cuối Script ID>`.
@@ -31,6 +31,7 @@ Kho này công khai: chỉ để quy tắc và mã chạy. Tài liệu, mô tả
 ## Quy tắc phân nhóm
 - **Thiết bị**: máy, hệ thống, bàn ghế, bộ đo khám. **Dụng cụ**: cầm tay, dùng lại sau tiệt khuẩn. **Vật tư**: dùng 1 lần, tiêu hao, cấy ghép.
 - Bảng quy tắc xếp trước theo tên + công dụng; Claude đọc tài liệu xong được sửa nhóm / loại khi tài liệu ghi rõ. Loại chỉ chọn trong danh sách đang có ở Sheet.
+- Máy chốt lại sau Claude (`mo_ta.py ▸ chot`): loại mà cả danh mục đang có đều là Thiết bị thì luôn là Thiết bị (vỏ bọc dùng một lần không biến cảm biến X-quang thành vật tư); dao dùng lại sang "Dụng cụ phẫu thuật mắt cầm tay", loại "Dao phẫu thuật mắt" chỉ còn dao dùng một lần.
 - Đo 25/12/2026: bảng quy tắc khớp 2.028 / 2.043 hồ sơ đã rà. 15 hồ sơ lệch là loại xếp tay sau khi mở tài liệu (tên hồ sơ không nói dùng cho mắt): hồ sơ mới kiểu này sẽ vào "Khác", sửa tay ở cột Chuyên khoa.
 - Hãng = chủ sở hữu trên hồ sơ, viết theo đúng cách đang có trong Sheet.
 

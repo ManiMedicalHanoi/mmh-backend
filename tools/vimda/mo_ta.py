@@ -76,8 +76,16 @@ def _hoi(cl, model, chu, loai, lo):
     return {x['id']: x for x in json.loads(next(b.text for b in m.content if b.type == 'text'))['muc']}, usd
 
 
-def viet(M, loai_theo_khoa, cl=None, lo_co=5):
-    """M = {mã: (khoa, chữ của mục)} ⇒ ({mã: {mt, g, l, cc, gc}}, USD, lỗi chung). Thiếu khoá / hết hạn mức ⇒ trả rỗng, bot vẫn chạy tiếp"""
+def chot(k, khoa, may):
+    "luật chắc chắn, không để Claude tự đổi: loại mà cả danh mục đang có đều là Thiết bị ⇒ Thiết bị; dao dùng lại không nằm chung loại với dao dùng một lần"
+    if (khoa, k['l']) in may: k['g'] = 'Thiết bị'
+    if k.get('cc'): k['cc'] = ', '.join(x if not j or x[1:2].isupper() else x[:1].lower() + x[1:] for j, x in enumerate(y.strip() for y in k['cc'].split(',') if y.strip()))
+    if k['l'] == 'Dao phẫu thuật mắt' and k['g'] == 'Dụng cụ': k['l'] = 'Dụng cụ phẫu thuật mắt cầm tay'
+    return k
+
+
+def viet(M, loai_theo_khoa, cl=None, lo_co=5, may=()):
+    """M = {mã: (khoa, chữ của mục)}, may = {(khoa, loại chỉ có Thiết bị)} ⇒ ({mã: {mt, g, l, cc, gc}}, USD, lỗi chung). Thiếu khoá / hết hạn mức ⇒ trả rỗng, bot vẫn chạy tiếp"""
     if not cl:
         if not CA.key(): return {}, 0, 'chưa có ANTHROPIC_API_KEY'
         cl = CA.client()
@@ -99,6 +107,6 @@ def viet(M, loai_theo_khoa, cl=None, lo_co=5):
                 for i in nhom:
                     e = soat(K[i], M[i][1], loai) if i in K else ['thiếu mục này']
                     if e: hong[i] = '; '.join(e)
-                    else: ra[i] = {x: re.sub(r'\s+', ' ', K[i][x]).strip() for x in ('mt', 'g', 'l', 'cc', 'gc')}; hong.pop(i, None)
+                    else: ra[i] = chot({x: re.sub(r'\s+', ' ', K[i][x]).strip() for x in ('mt', 'g', 'l', 'cc', 'gc')}, khoa, may); hong.pop(i, None)
             if not hong or not CA.pick(cl, 'sonnet'): break
     return ra, usd, loi

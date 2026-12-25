@@ -18,6 +18,9 @@ BO_LOAI = re.compile(r'IVD|đủ điều kiện|quảng cáo|lưu hành tự do|
 MO_DAU = (b'%PDF', b'PK\x03\x04', b'\xd0\xcf\x11\xe0', b'\x89PNG', b'Rar!', b'7z\xbc\xaf')
 
 
+HAN = None      # mốc giờ (time.time) phải ngừng tải tài liệu, bot đặt; quá mốc ⇒ tai() báo lỗi ngay
+
+
 def _ca():
     LAM.mkdir(parents=True, exist_ok=True); (LAM / 'cache').mkdir(exist_ok=True)
     f = LAM / 'ca.pem'
@@ -42,7 +45,9 @@ def tai(u, trang=False, lan=5, giay=None):
     if os.path.exists(f): return f
     t, ca = f + '.t', _ca()
     for k in range(lan):
-        r = subprocess.run(['curl', '-sS', '-L', '-m', str(giay or (90 if trang else 900)), '--speed-limit', '300', '--speed-time', '60', '--cacert', ca, '-o', t, '-w', '%{http_code}', u], capture_output=True, text=True)
+        con = 1800 if trang or not HAN else HAN - time.time()      # cổng có lúc chỉ 25 KB/s mỗi kết nối, không tải tiếp được file dở ⇒ cho file lớn tới 30 phút
+        if con < 20: raise IOError('hết giờ tải')
+        r = subprocess.run(['curl', '-sS', '-L', '-m', str(giay or (90 if trang else int(min(1800, con)))), '--speed-limit', '300', '--speed-time', '60', '--cacert', ca, '-o', t, '-w', '%{http_code}', u], capture_output=True, text=True)
         e = r.stdout[:3] + ' ' + r.stderr[:100].strip()
         if os.path.exists(t):
             if r.returncode == 0 and _du(t, trang): os.replace(t, f); time.sleep(.3); return f
