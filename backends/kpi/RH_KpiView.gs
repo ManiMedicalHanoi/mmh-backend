@@ -59,7 +59,6 @@ function rkvRoute0_(p) {
   if (a === 'rhKpiMailSend') return rkvMail_(p, 'send');
   if (a === 'rhSeSend') return rkvSeSend_(p);                     /* ⭐ 23/10/2026: email tự đánh giá quý (file Word) */
   if (a === 'rhKpiSent') return rkvSent_(p);                       /* ⭐ v1.5 (09/11/2026): người dùng bấm "Đã gửi" (tự gửi từ email của mình) ⇒ thống kê gửi báo cáo */
-  if (a === 'nmKpi') return nmKpiApi_(p);                      /* 25/12/2026: KPI nhân sự mới (KpiNewMember.gs) */
   if (a === 'thdKpi') return kscThdApi_(p);                    /* 11/11/2026: KPI Dental Thailand theo file 04/11/2026 của Owen san (KpiThdFix.gs) */
   if (a === 'thAudit') return kscThAudit_(p);                   /* 30/11/2026: rà soát KPI nhóm Thái (chỉ đọc, KpiThaiAudit.gs) */
   if (a === 'kbiMiss') return kdkApi_(p);                         /* 02/12/2026: trễ hạn Report Hub ⇒ trừ điểm KBI (KpiDeadlineKbi.gs) */
