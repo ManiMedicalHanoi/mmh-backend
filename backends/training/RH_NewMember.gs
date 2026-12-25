@@ -85,28 +85,30 @@ function nmRoots_() {
     L = L.concat(j.files || []); tk = j.nextPageToken || '';
   } while (tk);
   L.forEach(function(f){ ids[f.id] = 1; });
-  var R = L.filter(function(f){ return !(f.parents || []).some(function(x){ return ids[x]; }); }), t0 = Date.now(), rows = [], left = 0, has = 0, bad = 0;
+  var R = L.filter(function(f){ return !(f.parents || []).some(function(x){ return ids[x]; }); }), t0 = Date.now(), rows = [], left = 0, has = 0, bad = 0, why = {}, hands = [];
+  var hand = function(f, t){ hands.push([false, f.name, /folder$/.test(f.mimeType) ? 'Thư mục' : 'File', '', f.webViewLink || '', f.id, t]); };
   R.sort(function(a, b){ return (/folder$/.test(b.mimeType) ? 1 : 0) - (/folder$/.test(a.mimeType) ? 1 : 0) || String(a.name).localeCompare(String(b.name)); });
   R.forEach(function(f){
     if (Date.now() - t0 > 240000) { left++; return; }
-    var P; try { P = nmPerms_(f.id); } catch (e) { bad++; return; }
-    var a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local); if (me) { has++; return; } if (!a.every(Boolean)) { bad++; return; }
+    var P; try { P = nmPerms_(f.id); } catch (e) { bad++; var w = String(e.message || e).slice(0, 60); why[w] = (why[w] || 0) + 1; hand(f, 'Không đọc được quyền (' + w + ') — người quản lý thư mục thêm tay'); return; }
+    var a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local); if (me) { has++; return; } if (!a.every(Boolean)) { bad++; var g = P.some(function(x){ return x.type === 'group'; }) ? 'qua nhóm Google' : 'qua cấp trên / miền'; why[g] = (why[g] || 0) + 1; hand(f, 'Hai người có quyền ' + g + ' — kiểm tra, thêm tay nếu cần'); return; }
     var role = a.map(function(x){ return x.role; }).sort(function(x, y){ return NM.RANK[x] - NM.RANK[y]; })[0];
     rows.push([true, f.name, /folder$/.test(f.mimeType) ? 'Thư mục' : 'File', role, f.webViewLink || '', f.id, '']);
   });
+  var all = rows.concat(hands);
   hubWithLock(function(){
     var ss = hubSS(), sh = ss.getSheetByName(NM_ROOT) || ss.insertSheet(NM_ROOT); sh.clear(); sh.getRange(1, 1, sh.getMaxRows(), 1).clearDataValidations();
     sh.getRange(1, 1, 1, 7).setValues([['Cấp quyền', 'Tên', 'Loại', 'Mức quyền', 'Link', 'Mã', 'Kết quả']]).setFontWeight('bold'); sh.setFrozenRows(1);
-    if (rows.length) { sh.getRange(2, 1, rows.length, 7).setValues(rows); sh.getRange(2, 1, rows.length, 1).insertCheckboxes(); }
+    if (all.length) { sh.getRange(2, 1, all.length, 7).setValues(all); sh.getRange(2, 1, all.length, 1).insertCheckboxes(); }
   });
   PropertiesService.getScriptProperties().setProperty('NM_ROOTS', JSON.stringify({n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, left: left}));
-  return {ok: true, op: 'roots', n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, tong: R.length, coSan: has, khongDoc: bad, left: left};
+  return {ok: true, op: 'roots', n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, tong: R.length, coSan: has, khongDoc: bad, why: why, left: left};
 }
 function nmRootsRun_() {
   var sh = hubSS().getSheetByName(NM_ROOT); if (!sh || sh.getLastRow() < 2) return {ok: false, error: 'chưa có danh sách'};
   var V = sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues(), t0 = Date.now(), done = 0, err = 0, left = 0;
   V.forEach(function(r, i){
-    if (r[0] !== true || r[6] === 'Đã cấp') return;
+    if (r[0] !== true || !r[3] || r[6] === 'Đã cấp') return;
     if (Date.now() - t0 > 240000) { left++; return; }
     try { nmGrant_(r[5], NM.RANK[r[3]] > 3 ? 'writer' : r[3]); r[6] = 'Đã cấp'; done++; } catch (e) { r[6] = 'Lỗi: ' + String(e.message || e).slice(0, 80); err++; }
     sh.getRange(i + 2, 7).setValue(r[6]);
