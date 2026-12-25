@@ -30,6 +30,8 @@ jobs:
         run: node tools/social/test.mjs
       - name: Test quiz khách hàng trọng điểm (dữ liệu giả)
         run: node tools/kam/test.mjs
+      - name: Test nghỉ phép + ngày trống + báo cáo tuần CRM (dữ liệu giả)
+        run: node tools/crm/leave_test.mjs
   status:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

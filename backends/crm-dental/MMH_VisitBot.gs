@@ -12,8 +12,9 @@
        người nhận email (Gửi tới / CC) · Admin · Giám đốc · HOD thấy cả nhóm.
    v1.2 (23/12/2026): BÁO CÁO HOẠT ĐỘNG NGÀY (tools/visit/daily.py, sáng hôm sau) — vbData {at=1, from, to} trả thêm `at` = sub-task Công việc khác (ALL TASK)
      có ngày bắt đầu / hạn / hoàn thành trong khoảng; dòng nhật ký Loại kỳ "ngày" KHÔNG vào vbList mặc định (tránh đẩy bản tuần / tháng ra khỏi 80 dòng) — vbList {kind:'ngày'} mới trả.
+   v1.3 (25/12/2026): vbData trả thêm `lv` = nghỉ phép (MMH_Leave.gs) 60 ngày trước → về sau: pic · from · to (KHÔNG trả ghi chú / lý do nghỉ).
    ════════════════════════════════════════════════════════════════════ */
-var VB = { VER:'1.2', LOG:'18ZTx1c3HYv_5KNRcMVAroevP7zw9abNXSPFAfFZ6rbU',
+var VB = { VER:'1.3', LOG:'18ZTx1c3HYv_5KNRcMVAroevP7zw9abNXSPFAfFZ6rbU',
   HEAD:['Thời điểm tạo','Loại kỳ','Từ','Đến','Nhóm','PIC','Gửi tới','CC','Tiêu đề','Kết luận','Doanh số Mở mới FY68 (USD)','Google Doc','Trạng thái','Nội dung (JSON)'],
   MGR_RE:/quản lý nên|việc quản lý|cho quản lý|manager/i, MAX:80 };
 function vbS_(v){ return v == null ? '' : String(v).trim(); }
@@ -131,6 +132,11 @@ function vbData_(p){
           status:s.status, prog:s.progress, result:vbS_(s.result).slice(0, 300) });
       }); });
     }catch(e){ out.atErr = String(e && e.message || e); }
+  }
+  /* v1.3: nghỉ phép — bot không coi ngày nghỉ là ngày không có hoạt động / kế hoạch */
+  if(typeof lvRows_ === 'function'){
+    try{ var m0 = dgAdd_(lvToday_(), -60); out.lv = lvRows_().filter(function(x){ return x.to >= m0; }).map(function(x){ return { pic:x.pic, from:x.from, to:x.to }; }); }
+    catch(e){ out.lvErr = String(e && e.message || e); }
   }
   if(typeof oppRows_ === 'function'){
     try{ out.opp = oppLatest_(oppRows_()).filter(function(r){ return !r.del; }).map(function(r){ delete r.rid; delete r.del; return r; }); }

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
- *  MMH_DayGap.gs v1.0 (23/12/2026, người dùng yêu cầu) — GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi kia)
+ *  MMH_DayGap.gs v1.2 (23/12/2026, người dùng yêu cầu) — GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi kia)
  *  BÁO CÁO TUẦN CỦA SALES: MỖI NGÀY LÀM VIỆC phải có ít nhất 1 task — không được để trống ngày.
  *   · Ngày làm việc = lịch MMH Việt Nam (RPL_CAL của MMH_ReportLog.gs: T2–T6 trừ ngày nghỉ, thứ 7 đi làm theo lịch, CN nghỉ).
  *   · Xét tuần báo cáo (from → to app gửi) + tuần sau (kế hoạch, +7 ngày).
@@ -7,14 +7,15 @@
  *       – lượt ở Báo cáo tuần (tab 6, mọi loại việc) của PIC, không phải account TBD, không Cancel — mọi ngày Start → Finish (≤ 7 ngày);
  *       – sub-task Công việc khác (ALL TASK) của PIC, không Cancel — ngày bắt đầu → hạn (≤ 7 ngày; dài hơn ⇒ chỉ ngày bắt đầu + ngày hạn);
  *       – buổi Thuyết trình sản phẩm (tab 7) của PIC;
- *       – chuyến công tác của PIC (file Business Trip, trừ bị từ chối) — mọi ngày của chuyến.
+ *       – chuyến công tác của PIC (file Business Trip, trừ bị từ chối) — mọi ngày của chuyến;
+ *       – NGHỈ PHÉP của PIC (MMH_Leave.gs, v1.2 — 25/12/2026) — mọi ngày nghỉ.
  *   · Thiếu ⇒ sendWeeklyReport (option team / pic) trả { ok:false, code:'DAY_GAPS', cur, next } — KHÔNG gửi.
  *     App CRM đọc trước bằng action dayGaps {pic, from, to, week=1} (chỉ đọc; phiên tk hoặc key = 8 ký tự cuối ID Sheet).
  *   · Bật theo nhóm DG.TEAMS (Dental · Surgical). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
  *  v1.1 (23/12/2026): kiểm 1 lần ~8–16 giây ⇒ app hỏi dayGaps thấy đủ ngày thì nhớ 5 phút (CacheService dgok|PIC|tuần) ⇒ sendWeeklyReport ngay sau đó không kiểm lại (dgGate_).
  *  Không dùng dịch vụ Google mới (SpreadsheetApp / PropertiesService đã có) ⇒ không phải cấp quyền lại.
  * ═══════════════════════════════════════════════════════════════════════ */
-var DG = { VER:'1.1', TEAMS:{ dental:1, surgical:1 }, SPAN:7, FROM:'2026-12-21' };
+var DG = { VER:'1.2', TEAMS:{ dental:1, surgical:1 }, SPAN:7, FROM:'2026-12-21' };
 var DG_DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 function dgS_(v){ return v == null ? '' : String(v).trim(); }
@@ -78,6 +79,9 @@ function dgCover_(pic, from, to, all){
       });
     }
   }catch(e){}
+  try{   /* v1.2 — nghỉ phép: ngày nghỉ = đã có kế hoạch */
+    if(typeof lvDays_ === 'function'){ var lv = lvDays_(pic, from, to); for(var d in lv) (have[d] = have[d] || {}).l = 1; }
+  }catch(e){}
   return have;
 }
 /* ngày làm việc (from → to) chưa có task */
@@ -108,7 +112,7 @@ function dgMsg_(r){
   var parts = [];
   if(r.cur && r.cur.length) parts.push(L(r.cur) + ' (tuần này)');
   if(r.next && r.next.length) parts.push(L(r.next) + ' (tuần sau)');
-  return 'Vui lòng nhập kế hoạch công việc cho các ngày: ' + parts.join(' · ') + '. Mỗi ngày làm việc cần ít nhất 1 task (đi địa bàn, gọi điện, công việc khác, thuyết trình hoặc công tác).';
+  return 'Vui lòng nhập kế hoạch công việc cho các ngày: ' + parts.join(' · ') + '. Mỗi ngày làm việc cần ít nhất 1 task (đi địa bàn, gọi điện, công việc khác, thuyết trình hoặc công tác); ngày nghỉ thì đánh dấu Nghỉ phép.';
 }
 /* action dayGaps — chỉ đọc. week=1 ⇒ tuần báo cáo + tuần sau; không ⇒ đúng khoảng from → to */
 function dgApi_(user, p){
