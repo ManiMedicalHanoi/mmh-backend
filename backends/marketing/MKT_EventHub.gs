@@ -27,7 +27,7 @@
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '2.6.1',
+  VER: '2.6.2',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -176,11 +176,21 @@ function ehRead_(ss, name){
   var V = sh.getRange(1, 1, last, lc).getValues(), H = V[0].map(ehS_), out = [];
   for (var i = 1; i < V.length; i++){
     if (!V[i].some(function(x){ return x !== '' && x != null; })) continue;
-    var o = { _r: i + 1 }; H.forEach(function(h, j){ if (h) o[h] = V[i][j] instanceof Date ? ehIso_(V[i][j]) : V[i][j]; }); out.push(o);
+    var o = { _r: i + 1 }; H.forEach(function(h, j){ if (h) o[h] = V[i][j] instanceof Date ? (EH_ATCOL.test(h) ? ehIsoT_(V[i][j]) : ehIso_(V[i][j])) : V[i][j]; }); out.push(o);
   }
   return out;
 }
-function ehRow_(cols, o){ return cols.map(function(c){ var v = o[c]; return v == null ? '' : v; }); }
+/* 25/12/2026 — ĐỌC / GHI Ô ĐÚNG NHƯ NGƯỜI DÙNG NHẬP. Google Sheet tự đổi kiểu dữ liệu khi ghi: mốc thời gian ⇒ ô ngày giờ (trước đây đọc lại chỉ lấy ngày ⇒ mất giờ, ghi lại dòng là mất hẳn);
+   "15/12" ⇒ ngày, "0912…" ⇒ số mất số 0 đầu, "50%" ⇒ 0,5, "=…" "+…" ⇒ công thức. Nay cột mốc thời gian đọc cả giờ; chữ dễ bị đổi được ghi kèm dấu nháy đầu ô (Sheet hiểu là chữ, không hiện dấu nháy). */
+var EH_ATCOL = /^(at|createdAt|updatedAt|doneAt|closedAt|sentAt|readAt)$/, EH_NUMCOL = /^(target|actual|budgetPlan|budgetActual|fuTotal|fuDone|fuOrder|offset|order|size|scale|fee)$/;
+function ehIsoT_(d){ var s = (d instanceof Date && !isNaN(d.getTime())) ? Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', "yyyy-MM-dd'T'HH:mm:ss") : ''; return s.replace(/T00:00:00$/, ''); }
+function ehCell_(c, v){
+  if (typeof v !== 'string' || !v) return v;
+  if (/^['=+@]/.test(v) || (v.charAt(0) === '-' && !EH_NUMCOL.test(c)) || (!EH_ATCOL.test(c) && /^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?$/.test(v))) return "'" + v;
+  if (EH_NUMCOL.test(c) || v.length > 60 || !/\d|^(true|false)$/i.test(v) || /^\d{4}-\d\d-\d\d([T ]\d\d:\d\d(:\d\d)?)?$/.test(v)) return v;
+  return /^(true|false)$/i.test(v) || !/[^\d\s.,:;\/%()+\-$€£¥₫đ]/i.test(v.replace(/jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?|thg|tháng|th|sat(urday)?|sun(day)?|mon(day)?|tue(s|sday)?|wed(nesday)?|thu(rs|rsday)?|fri(day)?|\b(am|pm|usd|vnd|e)\b|(\d)e(?=[+\-]?\d)/gi, '0')) ? "'" + v : v;
+}
+function ehRow_(cols, o){ return cols.map(function(c){ var v = o[c]; return v == null ? '' : ehCell_(c, v); }); }
 function ehAppend_(ss, name, cols, objs){
   if (!objs.length) return;
   var sh = ss.getSheetByName(name), r = sh.getLastRow() + 1;
@@ -818,6 +828,6 @@ function ehUpload_(p){
             size: Math.round(b64.length * 0.75), by: me.pic, at: ehNow_(), note: ehS_(p.note) };
   ehAppend_(ss, 'FILES', EH.COLS.FILES, [f]);
   ehLog_(ss, me, 'Tải tệp', ev.id, f.taskId, name);
-  return { ok:true, file: f, folderUrl: fo.getUrl() };
+  return { ok:true, file: f, folderUrl: fo.getUrl(), folderId: fo.getId() };
 }
 function ehSyncNow(){ var r = ehSync_({ force: true }); Logger.log(JSON.stringify(r, null, 2)); return r; }
