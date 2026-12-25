@@ -53,7 +53,7 @@ const WTE = {
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Đọc lúc', 'Trạng thái', 'Số ký tự', 'Từ khoá (JSON)', 'Link', 'Cách đọc'],
   DOC_RE: /hồ sơ mời thầu|hsmt|yêu cầu.{0,12}kỹ thuật|chương\s*v\b|phạm vi cung cấp|danh mục hàng|quyết định phê duyệt khlcnt|kế hoạch lựa chọn|báo cáo đánh giá|biên bản mở thầu/i,
   MAX_MB: 15,
-  MAX_HITS: 30, CELL: 45000,
+  MAX_HITS: 60, CELL: 45000,
   SNIP: 170
 };
 function wteSheet_(ss) {
@@ -145,7 +145,7 @@ function wteScan_(text) {
     rh.forEach(function (c) { const t = wtqTabOf_((G[c] || {}).spec || ''); if (t) specs[t] = 1; });
     if (!rh.length) kh.forEach(function (k) { k.spec.forEach(function (s) { const t = wtqTabOf_(s); if (t) specs[t] = 1; }); });
     Object.keys(specs).forEach(function (t) { cnt[t]++; });
-    if (out.length >= WTE.MAX_HITS) return;
+    if (out.length >= 400) return;   // 25/12/2026: gom hết rồi mới chọn (dòng khớp quy tắc trước) — trước đây dừng ở 30 dòng đầu nên mất hàng nằm cuối danh mục dài
     let snip = ln; if (snip.length < 60 && raw[i + 1] && !wteRowLike_(raw[i + 1], raw[i + 2])) snip += ' ' + one(raw[i + 1], 400);   // v1.5: không gộp dòng hàng kế tiếp
     snip = snip.slice(0, WTE.SNIP * 2);
     const k = snip.slice(0, 80); if (seen[k]) return; seen[k] = 1;
@@ -157,7 +157,7 @@ function wteScan_(text) {
       h: head && head !== one(r0, 180) ? head : '', p: i > 0 ? one(raw[i - 1], 160) : '', n: one(raw[i + 1], 160), row: 1 });
   });
   out.sort(function (a, b) { return (b.high ? 1 : 0) - (a.high ? 1 : 0) || a.i - b.i; });
-  return { hits: out, cnt: cnt, v: WTE.SCAN_V };
+  return { hits: out.slice(0, WTE.MAX_HITS), cnt: cnt, v: WTE.SCAN_V };
 }
 /** v1.5: JSON ô "Từ khoá (JSON)" luôn hợp lệ (ô Sheet ≤ 50.000 ký tự) — bớt ngữ cảnh rồi bớt dòng cuối, KHÔNG cắt chuỗi giữa chừng */
 function wteJson_(o) {
@@ -292,7 +292,7 @@ function wteHitsBy_() {
       else { rev = all; st = 'Chờ Claude xác minh'; }
     }
     const cnt = { dent: 0, surg: 0 }; hits.forEach(function (h) { (h.spec || []).forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
-    (out[b] = out[b] || []).push({ id: wtS_(r[0]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), status: st, url: wtS_(r[9]), hits: hits, rev: rev, cnt: cnt });
+    (out[b] = out[b] || []).push({ id: wtS_(r[0]), sec: wtS_(r[2]), kind: wtS_(r[3]), name: wtS_(r[4]), at: wtTs_(r[5]), aiAt: j && j.ai ? wtS_(j.ai.at) : '', status: st, url: wtS_(r[9]), hits: hits, rev: rev, cnt: cnt });
   });
   // 21/12/2026: số lượng / đơn giá của từng dòng lấy từ danh mục hàng hóa đầy đủ khi có; dòng mơ hồ ⇒ không in số lượng (MMH_WatchQty.gs)
   if (PropertiesService.getScriptProperties().getProperty('WTQY_OFF') !== '1') { try { wtqyApply_(out); } catch (e) { Logger.log('wtqyApply_: ' + e.message); } }

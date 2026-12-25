@@ -9,7 +9,7 @@
       Mỗi giai đoạn: số gói, theo PIC, danh sách ≤ 80 gói [số, chủ đầu tư, tỉnh, PIC, ngày, ghi chú].
    Lệnh: wSum {tk, line: surg|dent} (phiên email) · botSum {key, line} (khoá bot — email GitHub) ⇒ { rev, stages }. Đệm giai đoạn 15 phút (fresh=1 bỏ đệm).
    ════════════════════════════════════════════════════════════════════ */
-const WTSM = { VER: '1.1', PK: 'WTS_REV_', CHUNK: 8000, TTL: 900, MAXL: 80 };
+const WTSM = { VER: '1.2', PK: 'WTS_REV_', CHUNK: 8000, TTL: 900, MAXL: 80 };
 
 function wtsRevPut_(p) {
   const data = typeof p.data === 'string' ? p.data : JSON.stringify(p.data || {});
@@ -61,10 +61,10 @@ function wtsStages_(line, fresh) {
   let Pk = null; try { Pk = wtbkPkgs_(); } catch (e) { Pk = {}; }
   Object.keys(D).forEach(function (b) {
     if (!/^PL/i.test(b) || K[b] || MO[b] || TB[b]) return;
-    const L = (D[b].L || []).filter(function (l) { return ok(l.sp); }); if (!L.length) return;
+    const L = (D[b].L || []).filter(function (l) { return l.sp === line; }); if (!L.length) return;   // 25/12/2026: l.sp = 'dent' | 'surg' (wtqTabOf_), trước so với tên chuyên khoa ⇒ luôn 0 gói
     const g = Pk[b] || {}, h = (g.hs || [])[0] || {}, date = wtbkIso_(h.date) || '';
     if (date && date < from) return;
-    put(KH, b, { inv: g.inv || '', prov: g.prov || '', pic: wtbkPic_(L[0].sp, g.prov || '', g.inv || '', L[0].g), date: date, grp: L[0].g, note: L.slice(0, 2).map(function (l) { return l.it || l.g; }).join('; ').slice(0, 120) });
+    put(KH, b, { inv: g.inv || '', prov: g.prov || '', pic: wtbkPic_(line === 'dent' ? 'Nha khoa' : /đính da|ghim|ngoại khoa|kim khâu/i.test(L[0].g) ? 'Ngoại khoa' : 'Nhãn khoa', g.prov || '', g.inv || '', L[0].g), date: date, grp: L[0].g, note: L.slice(0, 2).map(function (l) { return l.it || l.g; }).join('; ').slice(0, 120) });
   });
   const pack = function (M) {
     const L = Object.keys(M).map(function (b) { return M[b]; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });

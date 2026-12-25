@@ -20,8 +20,8 @@ function wtabItems_() {
       (d.r || []).forEach(function (x) {   // [tên, hãng, ĐVT, SL, đơn giá, thành tiền, mã nhóm, phần]
         const code = wtS_(x[6]); if (!code || !G[code] || !wtqFocus_(code)) return;
         if (wtqStrict_(code, x[0], { buyer: '' })) return;
-        const L = out[b] = out[b] || [], it = wtS_(x[0]); if (L.length >= 30 || L.some(function (y) { return y.item === it && y.lot === wtS_(x[7]); })) return;
-        L.push({ grp: G[code].name, code: code, item: it, lot: wtS_(x[7]), q: +x[3] || 0, u: wtS_(x[2]), url: wtS_(d.u) });
+        const L = out[b] = out[b] || [], it = wtS_(x[0]); if (L.length >= 60 || L.some(function (y) { return y.item === it && y.lot === wtS_(x[7]); })) return;
+        L.push({ grp: G[code].name, code: code, item: it, lot: wtS_(x[7]), q: +x[3] || 0, u: wtS_(x[2]), pu: +x[4] || 0, pt: +x[5] || 0, k: d.k, url: wtS_(d.u) });
       });
     });
   });

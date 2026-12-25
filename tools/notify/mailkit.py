@@ -123,12 +123,18 @@ def kv(pairs, w1=170):
 
 
 def stats(cells):
-    """1 hàng số nổi bật: [(nhãn, số, ghi chú)] ⇒ bảng tiêu đề xám + số in đậm cỡ lớn"""
+    """1 hàng số nổi bật: [(nhãn, số, ghi chú[, giá trị])] ⇒ bảng tiêu đề xám + số in đậm cỡ lớn; giá trị (25/12/2026) = dòng thứ hai, vd. "≈ $12.300" """
     w = W // max(1, len(cells))
-    th = ''.join(f'<th align="left" width="{w}" style="{HEAD}"><span style="font-size:9pt;font-weight:bold">{esc(str(l).upper())}</span></th>' for l, _, _ in cells)
+    th = ''.join(f'<th align="left" width="{w}" style="{HEAD}"><span style="font-size:9pt;font-weight:bold">{esc(str(l).upper())}</span></th>' for l, *_ in cells)
     td = ''.join(f'<td valign="top" width="{w}" style="{CELL}"><span style="font-size:14pt;font-weight:bold">{esc(v)}</span>'
-                 + (f'<br><span style="color:{TONE["mute"]};font-size:9pt">{esc(n)}</span>' if n else '') + '</td>' for _, v, n in cells)
+                 + (f'<br><span style="font-size:10.5pt">{esc(x[0])}</span>' if x and x[0] else '')
+                 + (f'<br><span style="color:{TONE["mute"]};font-size:9pt">{esc(n).replace(chr(10), "<br>")}</span>' if n else '') + '</td>' for _, v, n, *x in cells)
     return f'<tr><td style="padding:0 0 6px 0"><table cellpadding="0" cellspacing="0" border="0" width="{W}" style="border-collapse:collapse"><tr>{th}</tr><tr>{td}</tr></table></td></tr>'
+
+
+def foot(s):
+    """ghi chú rất nhỏ ngay dưới bảng"""
+    return f'<tr><td style="{FONT};font-size:8pt;color:{TONE["mute"]};line-height:1.3;padding:0 0 8px 0">{esc(s)}</td></tr>'
 
 
 def img(src, cap=''):

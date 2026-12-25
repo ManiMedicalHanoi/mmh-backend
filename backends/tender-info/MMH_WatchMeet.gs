@@ -10,12 +10,12 @@
    Trả dạng gọn, app CRM tự lọc theo PIC: cols W / N / O / P (xem WTMT.COLS). Đệm 15 phút theo from|to|line (fresh=1 bỏ đệm).
    ════════════════════════════════════════════════════════════════════ */
 const WTMT = {
-  VER: '1.1', TTL: 900,
+  VER: '1.2', TTL: 900,
   SPEC: { surg: ['Nhãn khoa', 'Ngoại khoa'], dent: ['Nha khoa'] },
   COLS: {
-    W: ['b', 'pic', 'grp', 'qty', 'usd', 'appr', 'end', 'live', 'inv', 'prov', 'mani', 'npp', 'spec', 'winner'],
+    W: ['b', 'pic', 'grp', 'qty', 'usd', 'appr', 'end', 'live', 'inv', 'prov', 'mani', 'npp', 'spec', 'winner', 'first'],
     N: ['b', 'pic', 'npp', 'lot', 'res', 'usd', 'appr', 'inv', 'prov', 'winner', 'why', 'bid', 'grp', 'close', 'spec'],
-    O: ['b', 'pic', 'grp', 'qty', 'appr', 'maker', 'winner', 'spec'],
+    O: ['b', 'pic', 'grp', 'qty', 'appr', 'maker', 'winner', 'spec', 'usd', 'first'],   // 25/12/2026 v1.2: thêm usd (doanh số ước tính) + first (lần đầu thấy) ở CUỐI
     P: ['b', 'pic', 'grp', 'tb', 'close', 'inv', 'prov', 'npp', 'strong', 'spec']
   }
 };
@@ -40,7 +40,7 @@ function wtmtBase_(fresh) {
     out.W.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'Nhóm sản phẩm MMH')), qtyOf(o), wtmtNum_(g(o, 'Doanh số MMH ước tính (USD)')),
       wttDay_(g(o, 'Ngày phê duyệt kết quả')), wttDay_(g(o, 'Hiệu lực HĐ đến (ước tính)')), wtS_(g(o, 'Còn hiệu lực?')) === 'Còn' ? 1 : wtS_(g(o, 'Còn hiệu lực?')) === 'Hết' ? 0 : '',
       wtS_(g(o, 'Chủ đầu tư')).slice(0, 120), wtS_(g(o, 'Tỉnh thành')), wtS_(g(o, 'Hàng MANI?')) === 'Có' ? 1 : 0, wtS_(g(o, 'NPP của MMH')), wtS_(g(o, 'Chuyên khoa')),
-      wtS_(g(o, 'Nhà thầu trúng')).slice(0, 160)]); });   // 22/12/2026 v1.1: thêm nhà thầu trúng (thư kết quả nha khoa qua đại lý bất kỳ)
+      wtS_(g(o, 'Nhà thầu trúng')).slice(0, 160), wtTs_(g(o, 'Lần đầu thấy'))]); });   // 22/12/2026 v1.1: thêm nhà thầu trúng (thư kết quả nha khoa qua đại lý bất kỳ)
   const N = tab('npp');
   Object.keys(N).forEach(function (k) { const o = N[k];
     out.N.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'NPP của MMH')), wtS_(g(o, 'Mã phần/lô')), wtmtRes_(g(o, 'Kết quả')),
@@ -50,7 +50,7 @@ function wtmtBase_(fresh) {
   const O = tab('oth');
   Object.keys(O).forEach(function (k) { const o = O[k];
     out.O.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'Nhóm sản phẩm MMH')), qtyOf(o), wttDay_(g(o, 'Ngày phê duyệt kết quả')),
-      (wtS_(g(o, 'Hãng sản xuất')) || wtS_(g(o, 'Nhãn hiệu'))).slice(0, 60), wtS_(g(o, 'Nhà thầu trúng')).slice(0, 80), wtS_(g(o, 'Chuyên khoa'))]); });
+      (wtS_(g(o, 'Hãng sản xuất')) || wtS_(g(o, 'Nhãn hiệu'))).slice(0, 60), wtS_(g(o, 'Nhà thầu trúng')).slice(0, 80), wtS_(g(o, 'Chuyên khoa')), wtmtNum_(g(o, 'Doanh số MMH ước tính (USD)')), wtTs_(g(o, 'Lần đầu thấy'))]); });
   const Pn = tab('open');
   Object.keys(Pn).forEach(function (k) { const o = Pn[k];
     out.P.push([wtmBare_(g(o, 'Số TBMT')), wtS_(g(o, 'PIC phụ trách')), wtS_(g(o, 'Nhóm sản phẩm MMH')), wttDay_(g(o, 'Ngày đăng TBMT')), wttDay_(g(o, 'Đóng thầu')),
@@ -76,13 +76,32 @@ function wtmtBidders_(bs, full) {   // full = 1 ⇒ mỗi phần kèm all = mọ
   if (rest.length) { try { wtmtBiddersFrom_('mo', rest, out, full); } catch (e) { Logger.log('wtmtBidders_ mo: ' + e.message); } }
   return out;
 }
+/** "10.396.000 (Cam kết trong đơn dự thầu)" ⇒ 10396000 */
+function wtmtSec_(v) { if (typeof v === 'number') return isFinite(v) ? v : 0; const m = /^\s*(\d[\d.,]*)/.exec(wtS_(v)); return m ? +m[1].replace(/\D/g, '') || 0 : 0; }
+/** 25/12/2026 (người dùng: "biết giá trị bảo đảm dự thầu thì suy ngược ra giá kế hoạch được"): biên bản mở thầu ghi TỔNG bảo đảm của mỗi nhà thầu cho các phần họ dự
+    ⇒ nhà thầu chỉ dự 1 phần cho biết bảo đảm của phần đó, rồi trừ dần ra các phần khác ⇒ lots[lot].bd (đồng). Giá kế hoạch phần = bd ÷ (tổng bảo đảm của gói ÷ giá gói) — wtwPlan_.
+    Bảo lãnh ngân hàng có thể cao hơn mức yêu cầu ⇒ lấy giá trị NHỎ NHẤT trong các nhà thầu cùng suy ra 1 phần. Đã thử: IB2600618162 (2,9%) ra 2.099.999.991 đ, giá dự thầu 2.100.000.000 đ. */
+function wtmtSecLots_(L, out) {
+  const P = {};
+  Object.keys(L).forEach(function (lk) { const b = lk.split('|')[0], lot = lk.slice(b.length + 1); L[lk].forEach(function (x) { if (!x.sec) return; const p = P[b] = P[b] || {}, z = p[x.nm] = p[x.nm] || { s: x.sec, l: {} }; z.l[lot] = 1; }); });
+  Object.keys(P).forEach(function (b) {
+    const g = out[b], N = Object.keys(P[b]).map(function (k) { return { s: P[b][k].s, l: Object.keys(P[b][k].l) }; }), val = {}; if (!g || !g.lots) return;
+    for (let i = 0; i < 40; i++) {
+      const c = {};
+      N.forEach(function (z) { const un = z.l.filter(function (l) { return !(l in val); }); if (un.length !== 1) return;
+        const v = z.s - z.l.reduce(function (a, l) { return a + (val[l] || 0); }, 0); if (v > 0 && (!c[un[0]] || v < c[un[0]])) c[un[0]] = v; });
+      const k = Object.keys(c); if (!k.length) break; k.forEach(function (l) { val[l] = c[l]; });
+    }
+    Object.keys(val).forEach(function (l) { if (g.lots[l]) g.lots[l].bd = Math.round(val[l]); });
+  });
+}
 function wtmtBiddersFrom_(kind, bs, out, full) {
   const want = {}; bs.forEach(function (b) { want[b] = 1; });
   const N = wtgOpen_(kind); if (!N || N.last < 2) return out;
   const hd = N.head, col = function (names) { for (let i = 0; i < names.length; i++) { const j = hd.indexOf(names[i]); if (j >= 0) return j; } return -1; };
   const J = { key: col(['Khoá']), no: col(['Số TBMT']), lot: col(['Mã phần (lô)']), name: col(['Tên nhà thầu']), bid: col(['Giá dự thầu']),
     adj: col(['Giá dự thầu sau hiệu chỉnh sai lệch thừa (nếu có), giảm giá (nếu có)', 'Giá dự thầu sau giảm giá']),
-    lotN: col(['Tên phần (lô)']), kq: col(['Kết quả']), win: col(['Giá trúng thầu (VND)']), why: col(['Lý do không đáp ứng']) };   // 10/12/2026: phần không có nhà thầu trúng
+    lotN: col(['Tên phần (lô)']), sec: col(['Bảo đảm dự thầu']), kq: col(['Kết quả']), win: col(['Giá trúng thầu (VND)']), why: col(['Lý do không đáp ứng']) };   // 10/12/2026: phần không có nhà thầu trúng
   const kc = J.key >= 0 ? J.key : J.no; if (kc < 0 || J.name < 0) return out;
   const KC = N.sh.getRange(2, kc + 1, N.last - 1, 1).getValues(), idx = [];
   KC.forEach(function (r, i) { if (want[wtmBare_(r[0])]) idx.push(i); });
@@ -98,7 +117,7 @@ function wtmtBiddersFrom_(kind, bs, out, full) {
       const pr = (J.adj >= 0 ? wtmtNum_(r[J.adj]) : 0) || (J.bid >= 0 ? wtmtNum_(r[J.bid]) : 0);
       const kqk = J.kq >= 0 ? wtmK_(r[J.kq]) : '', wp = J.win >= 0 ? wtmtNum_(r[J.win]) : 0;
       const won = J.kq < 0 ? -1 : ((/trung/.test(kqk) && !/khong|truot|loai|huy/.test(kqk)) || wp > 0) ? 1 : 0;
-      const lk = b + '|' + lot; (L[lk] = L[lk] || []).push({ nm: nm, pr: pr, npp: wtbkNpp_(nm), won: won, ln: J.lotN >= 0 ? wtS_(r[J.lotN]).slice(0, 120) : '',
+      const lk = b + '|' + lot; (L[lk] = L[lk] || []).push({ nm: nm, pr: pr, sec: J.sec >= 0 ? wtmtSec_(r[J.sec]) : 0, npp: wtbkNpp_(nm), won: won, ln: J.lotN >= 0 ? wtS_(r[J.lotN]).slice(0, 120) : '',
         why: J.why >= 0 ? wtS_(r[J.why]).slice(0, 80) : '' });
     });
   });
@@ -117,6 +136,7 @@ function wtmtBiddersFrom_(kind, bs, out, full) {
     if (full) g.lots[lot].all = priced.concat(uniq.filter(function (x) { return !(x.pr > 0); })).slice(0, 25).map(function (x) { return [x.nm.slice(0, 90), x.pr, x.won]; });
     g.names = Object.assign(g.names || {}, names);
   });
+  if (J.sec >= 0) wtmtSecLots_(L, out);
   Object.keys(out).forEach(function (b) { if (!out[b].names) return; out[b].n = Object.keys(out[b].names).length; delete out[b].names; });
   return out;
 }
