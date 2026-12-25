@@ -80,25 +80,41 @@ def ul(items, inner=False):
 NUM = re.compile(r'^\s*[-+]?[$]?[\d.,]+\s*(%|đ|tr đ|tỷ đ|cái|sợi|hộp|vỉ|phần|gói|USD)?\s*$')
 
 
-def table(head, rows, widths=None, first_bold=True, hl=None, right=None, inner=False):
-    """head = [chữ]; rows = [[HTML đã escape]]; widths = [px]; hl(row) ⇒ True = tô kem; right = {chỉ số cột canh phải} (mặc định: tự nhận ô số)"""
+def table(head, rows, widths=None, first_bold=True, hl=None, right=None, inner=False, top=None):
+    """head = [chữ]; rows = [[HTML đã escape]]; widths = [px]; hl(row) ⇒ True = tô kem; right = {chỉ số cột canh phải} (mặc định: tự nhận ô số)
+    25/12/2026: 1 dòng = {'band': HTML} ⇒ dải nền xám trải hết bảng (tên gói thầu / nhóm) · ô = None ⇒ ô gộp với ô trên (ô trên = (HTML, số dòng)) · top = [(chữ, số cột)] ⇒ dòng tiêu đề nhóm cột phía trên"""
     ws = widths or []
     th = ''.join(f'<th align="left" valign="middle"{f" width={ws[i]}" if i < len(ws) and ws[i] else ""} style="{HEAD}"><span style="font-size:9pt;font-weight:bold">{esc(str(c).upper())}</span></th>'
                  for i, c in enumerate(head)) if head else ''
+    if top:
+        th = ''.join(f'<th align="left" valign="middle" colspan="{n}" style="{HEAD}"><span style="font-size:9pt;font-weight:bold">{esc(str(c).upper()) or "&nbsp;"}</span></th>' for c, n in top) + '</tr><tr>' + th
     tr = []
     for r in rows:
+        if isinstance(r, dict):
+            tr.append(f'<tr><td colspan="{len(head or []) or 1}" valign="top" style="{CELL};background:#F3F3F3">{r["band"]}</td></tr>'); continue
         bg = f';background:{HL}' if hl and hl(r) else ''
         tds = []
         for i, c in enumerate(r):
+            if c is None and any(isinstance(z, list) and i < len(z) and isinstance(z[i], tuple) for z in rows): continue   # ô đã gộp vào ô phía trên
+            span = ''
+            if isinstance(c, tuple): c, n = c; span = f' rowspan="{n}"' if n > 1 else ''
             c = '' if c is None else str(c)
             plain = re.sub(r'<[^>]+>', '', c)
             al = ';text-align:right;white-space:nowrap' if ((right is not None and i in right) or (right is None and i > 0 and plain and NUM.match(plain))) else ''
             bold = ';font-weight:bold' if first_bold and i == 0 else ''
-            tds.append(f'<td valign="top"{f" width={ws[i]}" if i < len(ws) and ws[i] else ""} style="{CELL}{bold}{al}{bg}">{c or "&nbsp;"}</td>')
+            tds.append(f'<td valign="top"{span}{f" width={ws[i]}" if i < len(ws) and ws[i] else ""} style="{CELL}{bold}{al}{"" if span else bg}">{c or "&nbsp;"}</td>')
         tr.append('<tr>' + ''.join(tds) + '</tr>')
     t = f'<table cellpadding="0" cellspacing="0" border="0" width="{W}" style="border-collapse:collapse"><tr>{th}</tr>{"".join(tr)}</table>' if th else \
         f'<table cellpadding="0" cellspacing="0" border="0" width="{W}" style="border-collapse:collapse">{"".join(tr)}</table>'
     return t if inner else f'<tr><td style="padding:0 0 6px 0">{t}</td></tr>'
+
+
+# 25/12/2026 (người dùng: "phải có cái tag gói thầu nha khoa hay nhãn khoa"): nhãn chuyên khoa, chữ đậm trên nền nhạt (không dùng padding cho Outlook ⇒ thêm khoảng trắng 2 đầu)
+TAGS = {'Nhãn khoa': ('#DCE9F7', '#1F4E79'), 'Nha khoa': ('#DDF0E4', '#1E6B3A'), 'Ngoại khoa': ('#F7E6CF', '#8A4B08')}
+
+
+def tag(*names):
+    return ' '.join(f'<span style="background:{TAGS[n][0]};color:{TAGS[n][1]};font-size:9pt;font-weight:bold;padding:1px 4px;border-radius:3px;white-space:nowrap">&nbsp;{esc(n)}&nbsp;</span>' for n in names if n in TAGS)
 
 
 def kv(pairs, w1=170):

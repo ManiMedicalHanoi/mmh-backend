@@ -8,7 +8,7 @@ on:
     - cron: '37 12 * * 5'    # chạy bù 19:37 (tuần đã gửi ⇒ bỏ qua)
   workflow_dispatch:
     inputs:
-      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng file (artifact) · live = gửi thật', default: 'test', type: choice, options: [test, dry, live] }
+      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng, in số đếm (kho công khai ⇒ không in thân email ra nhật ký; xem mẫu ⇒ dùng test) · live = gửi thật', default: 'test', type: choice, options: [test, dry, live] }
       to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
       from_day: { description: 'Từ ngày yyyy-mm-dd (trống = thứ Bảy tuần này)', default: '' }
       to_day: { description: 'Đến ngày yyyy-mm-dd (trống = thứ Sáu)', default: '' }
@@ -32,13 +32,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q openpyxl
+      # 25/12/2026: Pillow + font để vẽ 2 biểu đồ tròn nhúng trong thư (tools/notify/donut.py); không cài được font ⇒ dùng DejaVu / font sẵn của Pillow
+      - run: |
+          pip install -q openpyxl pillow
+          (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-crosextra-carlito) >/dev/null 2>&1 || true
       - run: python3 tools/notify/tender_weekly.py
-      - name: In bản dựng thử ra log (dry — để phiên Claude xem mẫu email)
-        if: ${{ always() && inputs.mode == 'dry' }}
-        run: |
-          [ -d weekly-out ] || exit 0
-          cd weekly-out && find . -type f \( -name '*.html' -o -name '*.json' \) -size -400k | head -40 | tar czf /tmp/d.tgz -T - && echo "MMHDUMP $(base64 -w 0 /tmp/d.tgz)"
       # 22/12/2026: kho CÔNG KHAI ⇒ chỉ lưu nhật ký số đếm, không lưu thân email / PDF (có doanh số, link Google Sheet nội bộ)
       - uses: actions/upload-artifact@v4
         if: always()

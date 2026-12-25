@@ -208,7 +208,7 @@ const WTQS = {
     'NK-MUI-KHOAN': [/tuyến yên|thần kinh|sọ não|khoan sọ|cuống sống|cột sống|đốt sống|chọc dò|cho vít|mũi khoan (mini|maxi)(?![\p{L}])|hàm mặt đường kính|mũi khoan hàm mặt|nội soi|mài xương loại|đường kính 20 ?mm/u, 'mũi khoan phẫu thuật thần kinh, cột sống, hàm mặt'],
     'NK-TRAM-TAY': [/hộp (đựng|hấp)|in máng|file scan|giữ file|dây file|thân sống|cổ tử cung|dẫn đường|than trâm|thán trâm|^vật liệu trám bít|gutta percha/u, 'không phải trâm nội nha'],
     'NK-TRAM-BIT': [/đốt sống|cột sống|vít|rỗng nòng|xi măng sinh học|banh phẫu thuật/u, 'dụng cụ bơm xi măng cột sống'],
-    'MK-KEP': [/nhổ răng/u, 'kìm nhổ răng'],
+    'MK-KEP': [/nhổ răng|(?<![\p{L}])rốn(?![\p{L}])|kelly|sinh thiết/u, 'kìm nhổ răng, kẹp rốn, kẹp Kelly, kìm sinh thiết'],   // 25/12/2026: "Kẹp rốn" từng lên email tuần như kìm vi phẫu
     'MK-CHI': [/^(kìm|kềm|kẹp|panh|kéo|nhíp)(?![\p{L}])|làm đầy|khâu gân|căng da/u, 'dụng cụ kẹp kim, chỉ thẩm mỹ, chỉ khâu gân'] },
   /* giá trúng / cái · sợi · tuýp cao hơn mức này ⇒ không phải hàng của nhóm (vd. mũi khoan mài sọ não 3–21 triệu đ / cái, chỉ vi phẫu mạch máu 1,5–3 triệu đ / sợi) */
   PCMAX: { 'NK-MUI-KHOAN': 900000, 'NK-TRAM-TAY': 900000, 'NK-TRAM-BIT': 1100000, 'NK-COMPOSITE': 4000000, 'NK-KEO-DAN': 6000000, 'MK-CHI': 900000, 'MK-KEP': 12000000 },
