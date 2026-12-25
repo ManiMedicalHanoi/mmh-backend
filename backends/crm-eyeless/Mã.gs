@@ -269,6 +269,7 @@ var USER_MAP = {
   'nt.ha@manimedicalhanoi.com'       : { pic:'Nguyen Ha', initials:'NH', role:'manager', level:'director', title:'Director',                     dept:'Sales & Marketing VN', team:'Management' },
   'mmh.hanoi2@manimedicalhanoi.com'  : { pic:'Viet Ha',   initials:'VH', role:'pic',     level:'pic',      title:'Surgical Sales PIC — North',   dept:'Sales & Marketing VN', team:'Surgical Sales Team' },
   'mmh.saigon1@manimedicalhanoi.com' : { pic:'Khang',     initials:'KH', role:'pic',     level:'pic',      title:'Surgical Sales PIC — South',   dept:'Sales & Marketing VN', team:'Surgical Sales Team' },
+  'mmh.hanoi3@manimedicalhanoi.com'  : { pic:'Thang',     initials:'TG', role:'pic',     level:'pic',      title:'Surgical Sales PIC',           dept:'Sales & Marketing VN', team:'Surgical Sales Team' },   /* 25/12/2026 — nhân sự mới (Thắng) */
   'marketing.mmh2@manimedicalhanoi.com' : { pic:'Trang',  initials:'TR', role:'pic',     level:'pic',      title:'Eyeless Sales PIC',            dept:'Sales & Marketing VN', team:'Eyeless Sales Team' }
 };
 
@@ -5421,8 +5422,10 @@ var NA_ENV = {
   title: function(pic){ var u = userByPic(S(pic)); return u ? u.title : ''; },
   teamPics: function(){
     var sp = K68_SPEC[TEAM()];
-    if (sp && sp.pics && sp.pics.length) return sp.pics.map(function(x){ return x.pic; });
-    var t = reportTeamName_(), out = []; for (var e in USER_MAP) if (USER_MAP[e].team === t) out.push(USER_MAP[e].pic); return out;
+    /* 25/12/2026: PIC có trong USER_MAP của nhóm mà chưa có dòng KPI (nhân sự mới, vd. Thang) vẫn là người của nhóm */
+    var t = reportTeamName_(), out = (sp && sp.pics) ? sp.pics.map(function(x){ return x.pic; }) : [];
+    for (var e in USER_MAP) if (USER_MAP[e].team === t && out.indexOf(USER_MAP[e].pic) < 0) out.push(USER_MAP[e].pic);
+    return out;
   },
   approvers: function(pic){ var c = NA_APPROVERS[TEAM()] || {}; return (c[S(pic)] || c['*'] || []).filter(function(x){ return x !== S(pic); }); },
   admins: NA_ADMINS, deciders: NA_DECIDERS,

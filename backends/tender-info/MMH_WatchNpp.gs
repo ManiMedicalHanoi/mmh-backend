@@ -32,7 +32,7 @@
  *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576
+const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, WK: ['Thang'], MAX_B64: 24 * 1048576
   // v1.8 (03/12/2026, người dùng: "gói có cả dòng sp nha khoa thì vẫn phải gửi tới PIC sales nha khoa"): line = 'dent' ⇒ thư riêng phần nha khoa của gói,
   // To PIC nha khoa theo miền (Viet Bắc · Vinh Trung · Phuong Nam, miền theo WTD_REGION), trạng thái NPPD_<số> (thử: NPPDT_)
   // PIC: wtrDentPic_ (theo miền + ngoại lệ WTR.DENT_X, vd. Thanh Hóa = Viet)
@@ -152,7 +152,8 @@ function nppmWho_(p) {
     let pv = wtdProvince_(wtS_(p.prov)); if (!pv[1]) pv = wtdProvince_(wtS_(p.text));
     return { terr: pv[1], to: [wtrDentPic_(pv[0], pv[1]) || 'Vinh'], cc: NPPM.CC.slice() };
   }
-  if (wtS_(p.stage) === 'wk') return { terr: 'NS', to: [NPPM.TO.N, NPPM.TO.S], cc: NPPM.CC.slice() };
+  if (wtS_(p.stage) === 'wk') return { terr: 'NS', to: [NPPM.TO.N, NPPM.TO.S].concat(NPPM.WK),   /* 25/12/2026: + Thang (tổng hợp tuần gửi cả nhóm) */
+    cc: NPPM.CC.slice() };
   const terr = wtrTerr_(wtS_(p.prov), wtS_(p.text)) || (/khang/i.test(wtS_(p.force)) ? 'S' : 'N');
   return { terr: terr, to: [NPPM.TO[terr] || NPPM.TO.N], cc: NPPM.CC.slice() };
 }

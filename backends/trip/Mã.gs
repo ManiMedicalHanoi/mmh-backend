@@ -392,7 +392,7 @@ function getHODApprovalData(sheet, hodEmail) {
   const hodEmailLower = hodEmail.toLowerCase().trim();
   
   const hodToPICs = {
-    'tt.tuyen': ['Dao', 'Yong', 'Man', 'Sui', 'Thuong', 'Trang', 'Duc Anh', 'Giang', 'Vinh', 'Minh Viet', 'Phuong', 'Khang', 'Viet Ha', 'Ngoc'],
+    'tt.tuyen': ['Dao', 'Yong', 'Man', 'Sui', 'Thuong', 'Trang', 'Duc Anh', 'Giang', 'Vinh', 'Minh Viet', 'Phuong', 'Khang', 'Viet Ha', 'Thang', 'Ngoc'],
     'vtt.hoa': ['Quynh Anh', 'Hau', 'Dam Viet', 'Dam Ha', 'Mai', 'Tuyen'],   // 19/11/2026: thêm Mai (Accounting)
     'nt.ha': []
   };
@@ -4930,6 +4930,7 @@ function getDefaultEmailsForPIC(picName) {
     'Phuong':   { hod: 'tt.tuyen@mani.inc', director: 'nt.ha@mani.inc' },
     'Khang':    { hod: 'tt.tuyen@mani.inc', director: 'nt.ha@mani.inc' },
     'Viet Ha':  { hod: 'tt.tuyen@mani.inc', director: 'nt.ha@mani.inc' },
+    'Thang':    { hod: 'tt.tuyen@mani.inc', director: 'nt.ha@mani.inc' },   // 25/12/2026
     'Ngoc':     { hod: 'tt.tuyen@mani.inc', director: 'nt.ha@mani.inc' },
     'Quynh Anh':{ hod: 'vtt.hoa@mani.inc', director: 'nt.ha@mani.inc' },
     'Hau':      { hod: 'vtt.hoa@mani.inc', director: 'nt.ha@mani.inc' },
@@ -5666,6 +5667,7 @@ function getPICNameFromEmail(email) {
     'mmh.saigon@mani.inc': 'Phuong',
     'mmh.hanoi2@mani.inc': 'Viet Ha',
     'mmh.saigon1@mani.inc': 'Khang',
+    'mmh.hanoi3@mani.inc': 'Thang',                      // 25/12/2026
     'vtt.hoa@mani.inc': 'Hoa',
     'mmh.hanoi1@mani.inc': 'Ngoc',
     'mmh.backoffice1@mani.inc': 'Hau',
@@ -5690,6 +5692,7 @@ function getPICNameFromEmail(email) {
     'mmh.saigon@manimedicalhanoi.com': 'Phuong',
     'mmh.hanoi2@manimedicalhanoi.com': 'Viet Ha',
     'mmh.saigon1@manimedicalhanoi.com': 'Khang',
+    'mmh.hanoi3@manimedicalhanoi.com': 'Thang',          // 25/12/2026
     'vtt.hoa@manimedicalhanoi.com': 'Hoa',
     'mmh.hanoi1@manimedicalhanoi.com': 'Ngoc',
     'mmh.backoffice1@manimedicalhanoi.com': 'Hau',
@@ -9130,7 +9133,7 @@ var DEPT_MEMBERS = {
   'CEO': ['Nguyen Ha'],
   'HOD': ['Tuyen', 'Hoa'],
   'Dental Sales Team': ['Minh Viet', 'Phuong', 'Vinh'],
-  'Surgical Sales Team': ['Khang', 'Viet Ha'],
+  'Surgical Sales Team': ['Khang', 'Viet Ha', 'Thang'],
   'Product Team': ['Giang'],
   'Marketing Team': ['Thuong', 'Bui Trang', 'Quynh Anh', 'Duc Anh'],
   'Stock Team': ['Dam Ha', 'Minh Viet', 'Hau', 'Ngoc']

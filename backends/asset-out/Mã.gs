@@ -26,6 +26,7 @@ var EMAIL_MAP = {
   "Phuong": "mmh.saigon@manimedicalhanoi.com",
   "Viet Ha": "mmh.hanoi2@manimedicalhanoi.com",
   "Khang": "mmh.saigon1@manimedicalhanoi.com",
+  "Thang": "mmh.hanoi3@manimedicalhanoi.com",
   "Hoa": "vtt.hoa@manimedicalhanoi.com",
   "Ngoc": "mmh.hanoi1@manimedicalhanoi.com",
   "Hau": "mmh.backoffice1@manimedicalhanoi.com",
@@ -48,7 +49,7 @@ var TEST_CC = "mmh.product@manimedicalhanoi.com";
 
 // HOD mapping: HOD name → list of PICs they manage
 var HOD_TEAMS = {
-  "Tuyen": ["Thuong", "Trang", "Duc Anh", "Giang", "Minh Trang", "Vinh", "Minh Viet", "Phuong", "Viet Ha", "Khang"],
+  "Tuyen": ["Thuong", "Trang", "Duc Anh", "Giang", "Minh Trang", "Vinh", "Minh Viet", "Phuong", "Viet Ha", "Khang", "Thang"],
   "Hoa": ["Ngoc", "Hau", "Dam Viet", "Dam Ha", "Mai"]
 };
 

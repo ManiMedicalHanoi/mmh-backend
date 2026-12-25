@@ -14,7 +14,7 @@
  */
 
 var RH_ENSURE = {
-  VER: 'th3',
+  VER: 'vn4',
   /** [phần trước @, PIC (đúng tên trong CRM / Report Hub), level, Dept, Title] */
   USERS: [
     ['manithailand',  'Dao',  'lead', 'Sales & Marketing TH', 'Thailand Surgical Team Leader'],
@@ -25,7 +25,9 @@ var RH_ENSURE = {
     /* 17/11/2026 — Owen san: manager of the Thailand Dental team (e-mail @mani.inc ⇒ full address) */
     ['owen-yth@mani.inc', 'Owen', 'lead', 'Sales & Marketing TH', 'Thailand Dental Manager'],
     /* 09/12/2026 — Mai (Kế toán, Back office): có trong SEED nhưng SEED chỉ dùng khi tạo sheet ⇒ thêm nếu thiếu */
-    ['mmh.account', 'Mai', 'pic', 'Back-office', 'Accounting PIC']
+    ['mmh.account', 'Mai', 'pic', 'Back-office', 'Accounting PIC'],
+    /* 25/12/2026 — Thắng: nhân sự Surgical Sales mới */
+    ['mmh.hanoi3', 'Thang', 'pic', 'Sales & Marketing VN', 'Surgical Sales PIC']
   ]
 };
 
@@ -114,7 +116,7 @@ function apiRhUsersDiag(p) {
  *  còn thiếu theo dòng của họ trong HUB_DIRECTORY (không sửa người đã có), rồi chạy rhEnsureUsers_() nếu RH_ENSURE đổi.
  *  Thêm người mới: thêm vào HUB_DIRECTORY + HUB_DIR_ADD.LOCALS, đổi VER.
  * ============================================================================ */
-var HUB_DIR_ADD = { VER: 'mai-20261209', LOCALS: ['mmh.account'] };
+var HUB_DIR_ADD = { VER: 'thang-20261225', LOCALS: ['mmh.account', 'mmh.hanoi3'] };
 
 function hubDirTick_() {
   var P = PropertiesService.getScriptProperties();

@@ -45,6 +45,7 @@ var RH_AUTH = {
     ['mmh.saigon',      'Phuong',     'pic'],
     ['mmh.hanoi2',      'Viet Ha',    'pic'],
     ['mmh.saigon1',     'Khang',      'pic'],
+    ['mmh.hanoi3',      'Thang',      'pic'],
     ['vtt.hoa',         'Hoa',        'hod'],
     ['mmh.backoffice',  'Dam Ha',     'lead'],
     ['mmh.backoffice1', 'Hau',        'pic'],

@@ -171,7 +171,7 @@
 
 var HUB = {
 
-  VERSION: '3.89',   // ★ 23/12/2026 — v3.89 vbkTick_: đánh thức bot BÁO CÁO HOẠT ĐỘNG NGÀY của Sales VN (visit-daily.yml, RH_VisitKick.gs v1.2); trước: v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
+  VERSION: '3.90',   // ★ 25/12/2026 — v3.90 thêm Thang (Surgical Sales) + nmTeam (RH_NewMember.gs); trước: v3.89 vbkTick_: đánh thức bot BÁO CÁO HOẠT ĐỘNG NGÀY của Sales VN (visit-daily.yml, RH_VisitKick.gs v1.2); trước: v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
   // VERSION: '3.88',   // ★ 23/12/2026 — v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
   // VERSION: '3.87',   // ★ 22/12/2026 — v3.87 quiz mở đầu bài đào tạo Quản lý khách hàng trọng điểm (RH_KeyAcc.gs: kaMeta / kaStart / kaDone / kaBoard / kaDiag, hwWarm ▸ kaTick_, MMH_NameMatch.gs); trước: ★ 19/12/2026 — v3.86 Claim theo MMH-SOP-008 bản chốt: 4.1 khiếu nại giao hàng ⇒ MMH Sale Support, 4.2 chất lượng ⇒ PTL (RH_Claim.gs v1.2); v3.85 Claim theo MMHSOP_008 R7 bản 19/12: 5 bước, nhánh MMHSOP_002 ⇒ Purchasing & Sales Support Executive (RH_Claim.gs v1.1); v3.84 Google Form CCF ⇒ hồ sơ Claim (RH_ClaimForm.gs: clmForm, hwWarm ▸ clfTick_); v3.83 hệ thống Claim MMHSOP_008 (RH_Claim.gs: clmBoot / clmGet / clmCreate / clmAct / clmUpload / clmMonth / clmSetup, hwWarm ▸ clmTick_); trước: ★ 13/12/2026 — v3.82 Giám sát hệ thống (RH_Monitor.gs: monState / monSnap / monPut / monData / monSave, hwWarm ▸ monTick_); trước: ★ 12/12/2026 — v3.81 kho thông số kỹ thuật đối thủ dao + chỉ khâu nhãn khoa (RH_SpecStore.gs: tsGet / tsPutBrand / tsNew / tsReq, hsPut kind=ts); trước: ★ 11/12/2026 — v3.78 kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs: mcList / mcReq / mcGet / mcStep / mcFile / mcPut); trước: ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
                      // 3.29 — claimCert: nút Nhận chứng chỉ (tạo / gửi lại chứng chỉ qua email)
@@ -308,6 +308,7 @@ var HUB_DIRECTORY = [
   {name:'Phuong',    email:'mmh.saigon@mani.inc',       dept:'Dental Sale Team',     position:'Sales Rep — Ho Chi Minh',      role:'trainer', manager:'mmh.hanoi@mani.inc'},
   {name:'Viet Ha',   email:'mmh.hanoi2@mani.inc',       dept:'Surgical Sale Team',   position:'Sales Rep — North',            role:'trainer', manager:'mmh.product@mani.inc'},
   {name:'Khang',     email:'mmh.saigon1@mani.inc',      dept:'Surgical Sale Team',   position:'Sales Rep — South',            role:'trainer', manager:'mmh.product@mani.inc'},
+  {name:'Thang',     email:'mmh.hanoi3@mani.inc',       dept:'Surgical Sale Team',   position:'Sales Rep — Surgical',         role:'trainer', manager:'mmh.product@mani.inc'},   // ★ 25/12/2026
   {name:'Trang',     email:'marketing.mmh2@mani.inc',   dept:'Eyeless Sale Team',    position:'Sales Rep — Eyeless',          role:'trainer', manager:'tt.tuyen@mani.inc'},
   // --- Back office -----------------------------------------------------------
   {name:'Hoa',       email:'vtt.hoa@mani.inc',          dept:'Back Office',          position:'HOD Back Office',              role:'trainer', manager:'nt.ha@mani.inc'},
@@ -325,14 +326,14 @@ var HUB_DIRECTORY = [
 
 /** Nhóm người nhận dựng sẵn — khớp cột "Target Audience" của sheet Master */
 var HUB_GROUPS = {
-  'MMH - All member'     : ['mmh.admin','mmh.product','marketing.mmh1','marketing.mmh','marketing.mmh2','tt.tuyen','mmh.saigon1','mmh.hanoi2','mmh.hanoi','mmh.saigon','mmh.danang','vtt.hoa','mmh.hanoi1','mmh.order','mmh.backoffice','mmh.backoffice1','mmh.account'],
-  'MMH - Sales team'     : ['mmh.saigon1','mmh.hanoi2','mmh.hanoi','mmh.saigon','mmh.danang','tt.tuyen','marketing.mmh2'],
+  'MMH - All member'     : ['mmh.admin','mmh.product','marketing.mmh1','marketing.mmh','marketing.mmh2','tt.tuyen','mmh.saigon1','mmh.hanoi2','mmh.hanoi3','mmh.hanoi','mmh.saigon','mmh.danang','vtt.hoa','mmh.hanoi1','mmh.order','mmh.backoffice','mmh.backoffice1','mmh.account'],
+  'MMH - Sales team'     : ['mmh.saigon1','mmh.hanoi2','mmh.hanoi3','mmh.hanoi','mmh.saigon','mmh.danang','tt.tuyen','marketing.mmh2'],
   'MMH - Marketing team' : ['mmh.admin','mmh.product','marketing.mmh1','marketing.mmh','marketing.mmh2','tt.tuyen'],
   'MMH - Back office team':['vtt.hoa','mmh.hanoi1','mmh.order','mmh.backoffice','mmh.backoffice1','mmh.account'],
   'MMH - Sales Dental'   : ['mmh.hanoi','mmh.saigon','mmh.danang','tt.tuyen'],
-  'MMH - Sales Surgical' : ['mmh.saigon1','mmh.hanoi2','tt.tuyen'],
-  'MMH - Sales & MKT'    : ['mmh.saigon1','mmh.hanoi2','mmh.hanoi','mmh.saigon','mmh.danang','tt.tuyen','mmh.admin','mmh.product','marketing.mmh1','marketing.mmh','marketing.mmh2'],
-  'MMH - Product Team'   : ['mmh.product','mmh.hanoi2','mmh.saigon1','marketing.mmh2'],
+  'MMH - Sales Surgical' : ['mmh.saigon1','mmh.hanoi2','mmh.hanoi3','tt.tuyen'],
+  'MMH - Sales & MKT'    : ['mmh.saigon1','mmh.hanoi2','mmh.hanoi3','mmh.hanoi','mmh.saigon','mmh.danang','tt.tuyen','mmh.admin','mmh.product','marketing.mmh1','marketing.mmh','marketing.mmh2'],
+  'MMH - Product Team'   : ['mmh.product','mmh.hanoi2','mmh.hanoi3','mmh.saigon1','marketing.mmh2'],
   'MMH - Leaders'        : ['nt.ha','tt.tuyen','vtt.hoa','mmh.product','marketing.mmh','mmh.hanoi','mmh.backoffice','manithailand']
 };
 
@@ -629,6 +630,7 @@ var HUB_ROUTES = {
   'rhUsersDiag'     : {fn:'apiRhUsersDiag',     auth:0},   // ★ v3.42 — rà soát RH_Users + cấp lại quyền nhóm Thái (RH_UsersFix.gs, cần key)
   'teDiag'          : {fn:'apiTeDiag',          auth:0},
   'rhFolderMk'      : {fn:'apiRhFolderMk',      auth:0},
+  'nmTeam'          : {fn:'apiNmTeam',          auth:0},   // ★ 25/12/2026 — thêm nhân sự mới vào danh sách chọn + quyền file (RH_NewMember.gs, cần key)
   'rhExtTrain2'     : {fn:'apiRhExtTrain2',     auth:0},   // ★ 03/12/2026 — ghi buổi đào tạo đại lý NPP S.P.I 21/11/2026 (RH_ExtTrain2.gs, cần key)   // ★ 03/12/2026 — tạo thư mục buổi đào tạo theo ngày / chủ đề (RH_FolderMk.gs, cần key)
   'rhMonthTrain'    : {fn:'apiRhMonthTrain',    auth:0},   // ★ v3.63 (04/12/2026) — tổng hợp đào tạo theo tháng cho báo cáo tháng Report Hub (RH_MonthTrain.gs, rhKey hoặc key)
   'rhMonthPlan'     : {fn:'apiRhMonthPlan',     auth:0},   // ★ v3.63 — ghi 4 buổi kế hoạch tháng 12/2026 của Giang (RH_MonthTrain.gs, cần key)

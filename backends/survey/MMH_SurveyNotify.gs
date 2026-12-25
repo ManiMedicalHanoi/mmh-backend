@@ -13,7 +13,7 @@
  * Người được gửi: người tạo khảo sát, Admin / Director / HOD.
  */
 var NS_SELF = { 'Giang': 'Anh' };   // cách người gửi tự xưng trong email (người dùng: "anh gửi team…"); chưa có ⇒ "Mình"
-var NS_VN = { 'Thuong': 'Thương', 'Tuyen': 'Tuyên', 'Nguyen Ha': 'Nguyễn Hà', 'Duc Anh': 'Đức Anh', 'Hoa': 'Hòa', 'Viet': 'Việt', 'Viet Ha': 'Việt Hà', 'Phuong': 'Phương' };   // tên hiển thị có dấu trong email
+var NS_VN = { 'Thuong': 'Thương', 'Tuyen': 'Tuyên', 'Nguyen Ha': 'Nguyễn Hà', 'Duc Anh': 'Đức Anh', 'Hoa': 'Hòa', 'Viet': 'Việt', 'Viet Ha': 'Việt Hà', 'Thang': 'Thắng', 'Phuong': 'Phương' };   // tên hiển thị có dấu trong email
 function nsVN_(pic) { return NS_VN[pic] || pic; }
 function nsVNs_(a) { return (a || []).map(nsVN_); }
 function nsHubCall_(body) {
