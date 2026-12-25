@@ -621,6 +621,8 @@ function ehRoute_(action, user, p){
     if (action === 'ehPartner') return ehPartner_(p);   /* v1.8 — trang đối tác (không đăng nhập, chỉ số đếm) */
     if (action === 'ehGate') return ehGateApi_(p);   /* 17/11/2026 — rà Drive (chỉ đọc), MKT_EventHubDiag.gs */
     if (action === 'ehAnh') return ehAnh_(p);   /* v2.7 — ảnh thu nhỏ (MKT_EventHubKho.gs) */
+    if (action === 'ehAnhGoc') return ehAnhGoc_(p);   /* v2.7.1 — tệp in khổ lớn: gửi từng khúc để app tự thu nhỏ */
+    if (action === 'ehAnhThu') return ehAnhThu_(p);
     if (action === 'ehGuests') return ehGuests_(p);   /* v2.7 — danh sách khách khi bấm khu ghế */
     if (action === 'ehKho') return ehKhoApi_(p);   /* v2.7 — chẩn đoán kho ảnh, chỉ số đếm */
     if (action === 'ehUpload') return ehOnce_(p, function(){ return ehUpload_(p); });
