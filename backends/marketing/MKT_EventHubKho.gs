@@ -14,6 +14,7 @@
  *************************************************************************************************/
 var EHK = {
   EVERY: 21600, EV_EVERY: 1800, BUDGET: 60000,
+  LON: 45e6, KHUC: 5e6, NHO: 'Ảnh xem trước',   /* v2.7.1 — tệp in khổ lớn: cỡ tệp tối đa nhận thu nhỏ, cỡ 1 khúc, thư mục cất bản nhỏ */
   TAB: 'KHO_ANH', EV: 'EV_ANH',
   KIND: { sd: 'Standee', po: 'Poster', bd: 'Backdrop', led: 'Màn hình', tl: 'Tài liệu', qua: 'Quà tặng', tb: 'Trưng bày' },
   GRP: ['Nha khoa', 'Nhãn khoa', 'Thương hiệu', 'Sự kiện', 'Khác'],
@@ -35,7 +36,7 @@ var EHK_SP = [
 ];
 var EHK_EV = /\bdr\b|\bdrs?[. ]|\bbcv\b|bao cao vien|su ?kien|\bskien\b|\bseminar\b|\bevent\b|hoi (thao|nghi)|\bws\b|videc|haidec|nikkori|tuyen sinh|noi nha|journey|chan doan|\bsup ?mi\b/;
 /* quà, đồ trưng bày: tên tiếng Anh trên tệp ⇒ tên đang dùng trong checklist */
-var EHK_DO = [[/raincoat|ao mua/, 'Áo mưa'], [/umbrella|\bo mani\b/, 'Ô'], [/tote|tui coi|tui vai/, 'Túi cói'], [/non ?woven/, 'Túi vải không dệt'], [/paper bag|tui giay/, 'Túi giấy'], [/backpack|ba lo/, 'Ba lô'], [/thermos cup/, 'Cốc giữ nhiệt'], [/thermos|binh/, 'Bình giữ nhiệt'],
+var EHK_DO = [[/raincoat|ao mua/, 'Áo mưa'], [/umbrella|\bo mani\b/, 'Ô gấp'], [/tote|tui coi|tui vai/, 'Túi cói'], [/non ?woven/, 'Túi vải không dệt'], [/paper bag|tui giay/, 'Túi giấy'], [/backpack|ba lo/, 'Ba lô'], [/thermos cup/, 'Cốc giữ nhiệt'], [/thermos|binh/, 'Bình giữ nhiệt'],
   [/handheld fan|quat/, 'Quạt cầm tay'], [/land?yard|day deo/, 'Dây đeo thẻ'], [/so tay|notebook/, 'Sổ tay'], [/hands on box/, 'Hộp thực hành'], [/knife (display )?stand/, 'Kệ dao nhãn khoa'], [/suture (display )?stand/, 'Kệ chỉ khâu'], [/suture display/, 'Hộp đèn chỉ khâu'], [/knife suture stands?/, 'Kệ dao và chỉ khâu'], [/^stage\b/, 'Bục trưng bày']];
 /* bỏ phần kỹ thuật khỏi tên tệp: ngày, mã ngôn ngữ, cỡ in, hậu tố công ty, số bản */
 function ehkSach_(name){
@@ -45,7 +46,7 @@ function ehkSach_(name){
     .replace(/(^|[\s-])0?\d{1,2}(-0?\d{1,2})*\s*$/, ' ').replace(/[()\-–+_]+/g, ' ').replace(/\s+/g, ' ').trim();
   return { ym: d && d[1] ? d[1] + d[2] : '', so: so ? +so[1] : 0, nt: nt, chu: k };
 }
-function ehkHang_(f){ return /^image\/(png|jpe?g|webp)$/.test(f.mime) ? 3 : f.mime === 'application/pdf' ? 2 : /postscript|illustrator/.test(f.mime) || /\.ai$/i.test(f.name) ? 1 : /photoshop/.test(f.mime) || /\.psd$/i.test(f.name) ? 0 : -1; }
+function ehkHang_(f){ return /^image\/(png|jpe?g|webp)$/.test(f.mime) ? (f.tn === 0 ? 1.5 : 3) : f.mime === 'application/pdf' ? 2 : /postscript|illustrator/.test(f.mime) || /\.ai$/i.test(f.name) ? 1 : /photoshop/.test(f.mime) || /\.psd$/i.test(f.name) ? 0 : -1; }
 /* tệp ⇒ { kind, name, grp, ym, so } hoặc null */
 function ehkTen_(name, kind){
   var c = ehkSach_(name), t = ' ' + c.nt.replace(/\b20\d{4,7}\b/g, ' ').replace(/\s+/g, ' ') + ' ', i, ten = '', g = 4;
@@ -62,7 +63,7 @@ function ehkTen_(name, kind){
   if (skien){
     var e = c.chu.replace(/\bskien\b/gi, 'sự kiện').replace(/\bbcv\b/gi, 'báo cáo viên').replace(/\bdr\b\.?\s*/gi, 'Dr ').replace(/\s+/g, ' ').trim(); if (/^apsoprs/i.test(ten)) e = 'APSOPRS';
     e = e.replace(/(^|\s)\d{1,4}( \d{1,2})?(?=\s|$)/g, ' ').replace(/\bqr\b|\bfanpage( mani)?\b/gi, ' ').replace(/\bjizai journey\b/gi, 'Jizai Journey').replace(/\bjizai\b/gi, 'Jizai').replace(/\s+/g, ' ').trim();
-    e = e.replace(/(^|\s)(dr )(\S)/gi, function(m, a, b, x){ return a + 'Dr ' + x.toUpperCase(); }).replace(/^(Dr .+?)[ ,+]+$/, '$1'); if (e.length > 38) e = e.slice(0, 38).replace(/\s+\S*$/, ''); if (e.length < 3) return null; ten = e.charAt(0).toUpperCase() + e.slice(1); g = 3;
+    e = e.replace(/(^|\s)(dr )(\S)/gi, function(m, a, b, x){ return a + 'Dr ' + x.toUpperCase(); }).replace(/^(Dr .+?)[ ,+]+$/, '$1'); if (e.length > 48) e = e.slice(0, 48).replace(/\s+\S*$/, ''); if (e.length < 3) return null; ten = e.charAt(0).toUpperCase() + e.slice(1); g = 3;
   } else if (!ten){ if (kind === 'tl' || kind === 'tb') return null; ten = c.chu; if (ten.length < 3) return null; ten = ten.charAt(0).toUpperCase() + ten.slice(1); }
   if (ten === 'APSOPRS') g = 3;
   if (kind === 'tl') ten = (/flyer|leaflet|to roi/.test(t) ? 'Flyer ' : /bro(n)?chue|brochure/.test(t) ? 'Brochure ' : 'Catalogue ') + (/^Sản phẩm/.test(ten) ? 's' + ten.slice(1) : ten);
@@ -94,10 +95,10 @@ function ehkApi_(urls){
   var H = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }; if (!urls.length) return [];
   return UrlFetchApp.fetchAll(urls.map(function(u){ return { url: u, headers: H, muteHttpExceptions: true }; }));
 }
-function ehkRow_(f){ var m = f.imageMediaMetadata || {}, q = +m.rotation % 2; return { id: f.id, name: f.name, mime: f.mimeType || '', mtime: String(f.modifiedTime || '').slice(0, 10), size: +f.size || 0, url: 'https://drive.google.com/file/d/' + f.id + '/view', w: +(q ? m.height : m.width) || 0, h: +(q ? m.width : m.height) || 0 }; }
+function ehkRow_(f){ var m = f.imageMediaMetadata || {}, q = +m.rotation % 2; return { id: f.id, name: f.name, mime: f.mimeType || '', mtime: String(f.modifiedTime || '').slice(0, 10), size: +f.size || 0, tn: f.hasThumbnail === false ? 0 : 1, url: 'https://drive.google.com/file/d/' + f.id + '/view', w: +(q ? m.height : m.width) || 0, h: +(q ? m.width : m.height) || 0 }; }
 /* các thư mục ⇒ { mã thư mục: [tệp + thư mục con] }. Drive API (1 lệnh / thư mục, song song); không dùng được ⇒ DriveApp */
 function ehkLs_(ids){
-  var out = {}, F = 'files(id,name,mimeType,modifiedTime,size,imageMediaMetadata(width,height,rotation))', R = [];
+  var out = {}, F = 'files(id,name,mimeType,modifiedTime,size,hasThumbnail,imageMediaMetadata(width,height,rotation))', R = [];
   try { R = ehkApi_(ids.map(function(id){ return 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent("'" + id + "' in parents and trashed=false") + '&pageSize=300&orderBy=' + encodeURIComponent('modifiedTime desc') + '&fields=' + encodeURIComponent(F) + '&supportsAllDrives=true&includeItemsFromAllDrives=true'; })); } catch(e){ R = []; }
   ids.forEach(function(id, i){
     var r = R[i]; if (r && r.getResponseCode() === 200){ out[id] = (JSON.parse(r.getContentText()).files || []).map(ehkRow_); return; }
@@ -163,7 +164,7 @@ function ehkGop_(ss, moi, me){   /* dòng cũ giữ nguyên id; dòng sửa tay 
   if (n || doi) ehRewrite_(ss, EHK.TAB, EH.COLS.KHO_ANH, L);
   return { moi: n, doi: doi, tong: L.length };
 }
-function ehkTabs_(ss){ [[EHK.TAB, 0], [EHK.EV, 1]].forEach(function(t){ var sh = ss.getSheetByName(t[0]), c = EH.COLS[t[0]]; if (sh) return; sh = ss.insertSheet(t[0]); sh.getRange(1, 1, 1, c.length).setValues([c]).setFontWeight('bold').setBackground('#003047').setFontColor('#FFFFFF'); sh.setFrozenRows(1); if (t[1]) sh.hideSheet(); }); }
+function ehkTabs_(ss){ [[EHK.TAB, 0], [EHK.EV, 1]].forEach(function(t){ var sh = ss.getSheetByName(t[0]), c = EH.COLS[t[0]]; if (sh && ehS_(sh.getRange(1, 1, 1, 1).getValues()[0][0]) === c[0]) return; /* lượt trước bị ngắt giữa chừng ⇒ tab còn thiếu dòng tiêu đề, ghi bù */ sh = sh || ss.insertSheet(t[0]); sh.getRange(1, 1, 1, c.length).setValues([c]).setFontWeight('bold').setBackground('#003047').setFontColor('#FFFFFF'); sh.setFrozenRows(1); if (t[1]) sh.hideSheet(); }); }
 /* quét: đọc Drive NGOÀI khoá, chỉ giữ khoá lúc ghi */
 function ehkTick_(opt){
   opt = opt || {}; var c = CacheService.getScriptCache(), T0 = Date.now(), rep = { ok: true, tep: 0, moi: 0, doi: 0, tong: 0, suKien: 0, loi: 0 };
@@ -215,18 +216,36 @@ function ehkDuoc_(ss){   /* tập mã tệp app được phép xin ảnh */
 function ehAnh_(p){
   var who = tfWho_(p); if (who.err) return { ok:false, code:'AUTH', error: who.err };
   var w = Math.max(200, Math.min(1000, +p.w || 520)), ids = String(p.ids || '').split(',').map(function(x){ return x.trim(); }).filter(function(x, i, L){ return /^[-\w]{20,80}$/.test(x) && L.indexOf(x) === i; }).slice(0, 8), out = {}, c = CacheService.getScriptCache(), book = null, ss = function(){ return book || (book = ehBook_()); };
-  if (!ids.length) return { ok:true, anh: out }; var hit = c.getAll(ids.map(function(i){ return 'ehi_' + w + i; })), can = []; ids.forEach(function(i){ var h = hit['ehi_' + w + i]; if (h) out[i] = h === '-' ? '' : h; else can.push(i); });
+  var lon = {}, K = function(i){ return 'ehi_' + w + i; }; if (!ids.length) return { ok:true, anh: out };
+  var hit = c.getAll(ids.map(K)), can = []; ids.forEach(function(i){ var h = hit[K(i)]; if (!h) return can.push(i); if (h.charAt(0) === '-'){ out[i] = ''; if (h.length > 1) lon[i] = +h.slice(1); } else out[i] = h; });
   if (can.length){
     var ok = ehkDuoc_(ss); can = can.filter(function(i){ if (ok[i]) return true; out[i] = ''; return false; });
-    var M = ehkApi_(can.map(function(i){ return 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(i) + '?fields=thumbnailLink,mimeType,size&supportsAllDrives=true'; })), L = [];
-    can.forEach(function(i, k){ var j = {}; try { if (M[k].getResponseCode() === 200) j = JSON.parse(M[k].getContentText()); } catch(e){} if (j.thumbnailLink) L.push([i, j.thumbnailLink.replace(/=s\d+(-[a-z0-9-]+)?$/, '') + '=s' + w + '-rj']); else L.push([i, '']); });
-    var co = L.filter(function(x){ return x[1]; }), R = ehkApi_(co.map(function(x){ return x[1]; })), anh = {}; co.forEach(function(x, k){ var r = R[k]; if (r && r.getResponseCode() === 200) anh[x[0]] = r.getBlob(); });
+    var M = ehkMeta_(can), P = PropertiesService.getScriptProperties(), nho = {}, L = [];
+    can.forEach(function(i){ var j = M[i]; if (j.thumbnailLink) return L.push([i, j.thumbnailLink]); var v = String(P.getProperty('EHT_' + i) || '').split('|'); if (v[1] && v[0] === String(j.size)) nho[i] = v[1]; else if (j.mimeType === 'image/png' && +j.size && +j.size <= EHK.LON) lon[i] = +j.size; });
+    var N = Object.keys(nho), M2 = N.length ? ehkMeta_(N.map(function(i){ return nho[i]; })) : {}; N.forEach(function(i){ var j = M2[nho[i]]; if (j && j.thumbnailLink) L.push([i, j.thumbnailLink]); });
+    var R = ehkApi_(L.map(function(x){ return x[1].replace(/=s\d+(-[a-z0-9-]+)?$/, '') + '=s' + w + '-rj'; })), anh = {}; L.forEach(function(x, k){ var r = R[k]; if (r && r.getResponseCode() === 200) anh[x[0]] = r.getBlob(); });
     can.forEach(function(i){
-      var b = anh[i]; if (!b){ try { b = DriveApp.getFileById(i).getThumbnail(); } catch(e){ b = null; } } var s = ''; if (b){ var by = b.getBytes(); if (by.length > 300 && by.length < 900000) s = 'data:' + (b.getContentType() || 'image/jpeg') + ';base64,' + Utilities.base64Encode(by); }
-      out[i] = s; try { if (s.length < 99000) c.put('ehi_' + w + i, s || '-', s ? 21600 : 900); } catch(e){}
+      var b = anh[i]; if (!b && !lon[i]){ try { b = nho[i] ? DriveApp.getFileById(nho[i]).getBlob() : DriveApp.getFileById(i).getThumbnail(); } catch(e){ b = null; } } var s = ''; if (b){ var by = b.getBytes(); if (by.length > 300 && by.length < 900000) s = 'data:' + (b.getContentType() || 'image/jpeg') + ';base64,' + Utilities.base64Encode(by); }
+      out[i] = s; try { if (s.length < 99000) c.put(K(i), s || '-' + (lon[i] || ''), s ? 21600 : 900); } catch(e){}
     });
   }
-  return { ok:true, anh: out, w: w };
+  return { ok:true, anh: out, w: w, lon: lon };
+}
+function ehkMeta_(ids){ var M = ehkApi_(ids.map(function(i){ return 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(i) + '?fields=thumbnailLink,mimeType,size&supportsAllDrives=true'; })), o = {}; ids.forEach(function(i, k){ o[i] = {}; try { if (M[k].getResponseCode() === 200) o[i] = JSON.parse(M[k].getContentText()) || {}; } catch(e){} }); return o; }
+/* v2.7.1 — tệp in khổ lớn (backdrop 5 m có thể 500 triệu điểm ảnh): Google Drive không tạo ảnh xem trước. App trên máy tính đầu tiên cần ảnh xin tệp gốc theo từng khúc (ehAnhGoc), tự thu nhỏ rồi gửi lại
+   bản nhỏ (ehAnhThu) ⇒ cất ở thư mục "Ảnh xem trước" trong Event Hub · Tệp tải lên, nhớ ở Script Property EHT_<mã tệp> = cỡ tệp|mã bản nhỏ ⇒ từ đó mọi máy xem ngay. Tệp gốc không bị đụng tới. */
+function ehkMotTep_(p){ var who = tfWho_(p); if (who.err) return { ok:false, code:'AUTH', error: who.err }; var i = ehS_(p.id); if (!/^[-\w]{20,80}$/.test(i) || !ehkDuoc_(ehBook_)[i]) return { ok:false, code:'PERM', error:'Tệp này không có trong kho mẫu hoặc trong sự kiện.' }; var m = ehkMeta_([i])[i]; return m.mimeType === 'image/png' && +m.size && +m.size <= EHK.LON && !m.thumbnailLink ? { ok:true, id: i, size: +m.size, pic: who.pic || '' } : { ok:false, code:'KHONG', error:'Tệp này không cần thu nhỏ.' }; }
+function ehAnhGoc_(p){
+  var t = ehkMotTep_(p); if (!t.ok) return t; var off = Math.max(0, +p.off || 0), N = EHK.KHUC, cuoi = Math.min(t.size, off + N) - 1; if (off >= t.size) return { ok:false, error:'Quá cuối tệp.' };
+  var r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + t.id + '?alt=media&supportsAllDrives=true', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + off + '-' + cuoi }, muteHttpExceptions: true }), c = r.getResponseCode();
+  if (c !== 206 && c !== 200) return { ok:false, error:'Google Drive chưa trả tệp (mã ' + c + ').' }; var b = r.getContent(); if (c === 200 && b.length > cuoi - off + 1) b = b.slice(off, cuoi + 1);
+  return { ok:true, size: t.size, off: off, khuc: N, b64: Utilities.base64Encode(b) };
+}
+function ehAnhThu_(p){
+  var t = ehkMotTep_(p); if (!t.ok) return t; var P = PropertiesService.getScriptProperties(), k = 'EHT_' + t.id, cu = String(P.getProperty(k) || '').split('|'); if (cu[0] === String(t.size) && cu[1]) return { ok:true, co: 1 };
+  var s = String(p.b64 || ''); if (+p.size !== t.size || !/^\/9j\//.test(s) || s.length < 1500 || s.length > 1200000) return { ok:false, error:'Ảnh thu nhỏ không hợp lệ.' };
+  var goc = ehFilesRoot_(), it = goc.getFoldersByName(EHK.NHO), f = it.hasNext() ? it.next() : goc.createFolder(EHK.NHO), a = f.createFile(Utilities.newBlob(Utilities.base64Decode(s), 'image/jpeg', t.id + '.jpg'));
+  P.setProperty(k, t.size + '|' + a.getId()); try { CacheService.getScriptCache().removeAll([400, 520, 800, 1000].map(function(w){ return 'ehi_' + w + t.id; })); } catch(e){} return { ok:true };
 }
 
 /* ══════════ ④ danh sách khách ══════════ */
@@ -259,6 +278,8 @@ function ehKhoApi_(p){
   var ss = ehBook_(), me = String(p.key || '') === ehKey_() ? { manager: true } : ehMe_(p, ss); if (me.err) return { ok:false, code:'AUTH', error: me.err }; if (!me.manager) return { ok:false, code:'PERM', error:'Chỉ quản lý.' };
   var rep = null; if (String(p.op || '') === 'scan') rep = ehkTick_({ force: 1 }); var K = ehkGet_(ss), dem = {}, nhom = {}, e = 0; K.kho.forEach(function(r){ dem[r[1]] = (dem[r[1]] || 0) + 1; if (r[1] === 'sd') nhom[r[3]] = (nhom[r[3]] || 0) + 1; }); Object.keys(K.ea).forEach(function(k){ e += K.ea[k].length; });
   var last = {}; try { last = JSON.parse(PropertiesService.getScriptProperties().getProperty('EHK_LAST') || '{}'); } catch(x){}
-  var thu = null; if (String(p.op || '') === 'anh'){ var id = (K.kho.filter(function(r){ return r[1] === 'sd'; })[0] || [])[4]; if (id){ var M = ehkApi_(['https://www.googleapis.com/drive/v3/files/' + id + '?fields=thumbnailLink&supportsAllDrives=true'])[0], j = {}; try { j = JSON.parse(M.getContentText()); } catch(x){} var r2 = j.thumbnailLink ? ehkApi_([j.thumbnailLink.replace(/=s\d+(-[a-z0-9-]+)?$/, '') + '=s520-rj'])[0] : null; thu = { api: M.getResponseCode(), co: !!j.thumbnailLink, anh: r2 && r2.getResponseCode(), kb: r2 && Math.round(r2.getBlob().getBytes().length / 1024), loai: r2 && r2.getBlob().getContentType() }; } }
+  var thu = null; if (String(p.op || '') === 'anh'){ var ID = {}; K.kho.forEach(function(r){ ID[r[4]] = 1; }); Object.keys(K.ea).forEach(function(k){ K.ea[k].forEach(function(x){ ID[x[2]] = 1; }); }); ID = Object.keys(ID).filter(Boolean).slice(0, 260); var MT = ehkMeta_(ID), PR = PropertiesService.getScriptProperties().getProperties(); thu = { tep: ID.length, co: 0, thieu: {}, lon: 0, daThu: 0, khongDoc: 0 }; var mau = '';
+    ID.forEach(function(i){ var j = MT[i]; if (!j.mimeType) return thu.khongDoc++; if (j.thumbnailLink){ thu.co++; mau = mau || j.thumbnailLink; return; } thu.thieu[j.mimeType] = (thu.thieu[j.mimeType] || 0) + 1; if (PR['EHT_' + i]) thu.daThu++; else if (j.mimeType === 'image/png' && +j.size <= EHK.LON) thu.lon++; }); if (mau){ var r2 = ehkApi_([mau.replace(/=s\d+(-[a-z0-9-]+)?$/, '') + '=s520-rj'])[0]; thu.anh = r2.getResponseCode(); thu.kb = Math.round(r2.getBlob().getBytes().length / 1024); }
+    var big = ID.filter(function(i){ return MT[i].mimeType === 'image/png' && !MT[i].thumbnailLink; })[0]; if (big){ var g = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + big + '?alt=media&supportsAllDrives=true', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=0-999' }, muteHttpExceptions: true }); thu.khuc = [g.getResponseCode(), g.getContent().length]; } }
   return { ok:true, ver: EH.VER, kho: K.kho.length, loai: dem, standee: nhom, an: K.kho.filter(function(r){ return r[6]; }).length, suKien: Object.keys(K.ea).length, anhSuKien: e, last: last, rep: rep, thu: thu };
 }
