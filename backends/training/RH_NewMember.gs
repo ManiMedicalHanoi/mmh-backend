@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   RH_NewMember.gs — v1.3 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
+   RH_NewMember.gs — v1.4 (25/12/2026) · THÊM NHÂN SỰ MỚI vào danh sách chọn + quyền file Google, theo đồng nghiệp cùng vị trí
    (người dùng yêu cầu: "Viet Ha, Khang đang làm việc thế nào thì Thang như vậy").
    Khai báo người mới ở NM.WHO (tên PIC, phần trước @, đồng nghiệp mẫu) — chỉ nhận người khai báo sẵn, không nhận tên / email từ URL.
    Workflow "Kiểm tra" ▸ ping = training?action=nmTeam&key=<8 ký tự cuối Script ID>&op=…&full=1
@@ -156,6 +156,7 @@ function nmLists_(f, run) {
           else if (last + 1 >= flat.length) {
             var ss2 = g.getSheet(), below = g.getLastRow() + 1;
             if (below > ss2.getMaxRows()) o.note = 'hết chỗ, hết dòng';
+            else if (hubKeyV(ss2.getRange(below, g.getColumn()).getDisplayValue()) === hubKeyV(NM.WHO.pic)) { o.row = below; o.ext = gk; ext.push({o: o, g: g}); }   /* tên đã ghi ở lượt bị dừng giữa chừng ⇒ chỉ còn nới vùng */
             else if (String(ss2.getRange(below, g.getColumn()).getDisplayValue()).trim() || ss2.getRange(below, g.getColumn()).getFormula()) o.note = 'hết chỗ, ô dưới có dữ liệu';
             else { o.row = below; o.ext = gk; ext.push({o: o, g: g}); }
           }
@@ -179,16 +180,21 @@ function nmLists_(f, run) {
   if (run) { SpreadsheetApp.flush(); hubLog('INFO', 'nmTeam', 'lists ' + f + ': ' + out.length, ''); }
   return {ok: true, f: f, run: run, n: out.length, items: out};
 }
-/* đổi mọi ô của cột đang lấy danh sách từ vùng key ⇒ vùng mới ng */
+/* đổi các ô của cột đang lấy danh sách từ vùng key ⇒ vùng mới ng. Đọc từng ô của cả cột mất > 6 phút (Google dừng lượt) ⇒ kiểm 40 ô rải đều:
+   cả đoạn có ô chọn phải cùng 1 vùng thì ghi 1 lần; lẫn vùng khác ⇒ không ghi, báo lỗi */
 function nmFixRange_(sh, col, key, ng) {
-  var T = SpreadsheetApp.DataValidationCriteria, D = sh.getRange(1, col, sh.getMaxRows(), 1).getDataValidations(), n = 0, from = -1, to = -1, memo = {};
-  D.forEach(function(x, i){
-    var dv = x[0]; if (!dv || dv.getCriteriaType() !== T.VALUE_IN_RANGE) return;
-    var a = dv.getCriteriaValues(), g = a[0]; if (!g || g.getSheet().getName() + '!' + g.getA1Notation() !== key) return;
-    var k = a[1] + '|' + dv.getAllowInvalid(); if (!memo[k]) memo[k] = dv.copy().requireValueInRange(ng, a[1] !== false).build();
-    D[i][0] = memo[k]; n++; if (from < 0) from = i; to = i;
-  });
-  if (n) sh.getRange(from + 1, col, to - from + 1, 1).setDataValidations(D.slice(from, to + 1));
+  var T = SpreadsheetApp.DataValidationCriteria, D = sh.getRange(1, col, sh.getMaxRows(), 1).getDataValidations(), ix = [];
+  D.forEach(function(x, i){ if (x[0]) ix.push(i); }); if (!ix.length) return 0;
+  var same = function(dv){ if (dv.getCriteriaType() !== T.VALUE_IN_RANGE) return false; var g = dv.getCriteriaValues()[0]; return !!g && g.getSheet().getName() + '!' + g.getA1Notation() === key; };
+  var step = Math.max(1, Math.floor(ix.length / 40)), from = -1, bad = 0, base = null;
+  for (var k = 0; k < Math.min(ix.length, 60) && from < 0; k++) if (same(D[ix[k]][0])) { from = k; base = D[ix[k]][0]; }
+  if (from < 0) return 0;
+  for (var q = from; q < ix.length; q += step) if (!same(D[ix[q]][0])) bad++;
+  if (!same(D[ix[ix.length - 1]][0])) bad++;
+  if (bad) throw new Error('cột lẫn nhiều danh sách (' + bad + ')');
+  var a = base.getCriteriaValues(), nv = base.copy().requireValueInRange(ng, a[1] !== false).build(), n = 0;
+  for (var s0 = from; s0 < ix.length;) { var e0 = s0; while (e0 + 1 < ix.length && ix[e0 + 1] === ix[e0] + 1) e0++;
+    sh.getRange(ix[s0] + 1, col, e0 - s0 + 1, 1).setDataValidation(nv); n += e0 - s0 + 1; s0 = e0 + 1; }
   return n;
 }
 /* thêm tên vào mọi ô của cột có danh sách gõ thẳng chứa đồng nghiệp mẫu */
