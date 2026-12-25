@@ -13,6 +13,7 @@ on:
       cty: { description: 'Chỉ các công ty này (tên như congty.json, cách dấu phẩy) — trống = tất cả', default: '' }
       max: { description: 'Số hồ sơ mới tối đa / lượt', default: '120' }
       book: { description: 'ID bản sao thử của Google Sheet (tên bắt đầu bằng THỬ) — trống = file thật', default: '' }
+      lai: { description: 'Viết lại mô tả cho các mã hồ sơ này (cách dấu phẩy) — ô bạn đã sửa vẫn giữ', default: '' }
       gia: { description: 'Thử: coi n hồ sơ mới nhất mỗi công ty là chưa có (chỉ dùng với bản thử hoặc dry)', default: '' }
   push:      # sửa bot trên nhánh ⇒ kiểm + chạy thử 2 công ty, không ghi gì
     branches: ['claude/**']
@@ -40,5 +41,6 @@ jobs:
           VM_CTY: ${{ github.event_name == 'push' && 'Anh Duy,Hải Long' || inputs.cty }}
           VM_MAX: ${{ inputs.max || '120' }}
           VM_BOOK: ${{ inputs.book }}
+          VM_LAI: ${{ inputs.lai }}
           VM_GIA: ${{ github.event_name == 'push' && '2' || inputs.gia }}
         run: python3 tools/vimda/bot.py

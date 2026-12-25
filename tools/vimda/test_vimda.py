@@ -40,6 +40,16 @@ with tempfile.TemporaryDirectory() as t:      # nén thật bằng Ghostscript: 
 
 L = {'Dao phẫu thuật mắt'}; k = dict(mt='Dao rạch giác mạc vô trùng, lưỡi thép, cỡ 2,2 mm, dùng một lần trong phẫu thuật mắt.', l='Dao phẫu thuật mắt')
 dung('mô tả đạt', mo_ta.soat(k, 'dao 2.2 mm', L), []); dung('con số bịa', len(mo_ta.soat(k, 'dao', L)), 1); dung('chữ quảng cáo', len(mo_ta.soat(dict(k, mt=k['mt'] + ' Công nghệ tiên tiến.'), 'dao 2.2 mm', L)), 1)
+may = {('Nha khoa', 'X-quang, CT, hình ảnh nha khoa')}
+dung('cảm biến X-quang có vỏ bọc dùng một lần vẫn là Thiết bị', mo_ta.chot(dict(g='Vật tư', l='X-quang, CT, hình ảnh nha khoa'), 'Nha khoa', may)['g'], 'Thiết bị')
+dung('dao dùng lại không chung loại với dao dùng một lần', mo_ta.chot(dict(g='Dụng cụ', l='Dao phẫu thuật mắt'), 'Nhãn khoa', may)['l'], 'Dụng cụ phẫu thuật mắt cầm tay')
+dung('dao dùng một lần giữ nguyên', mo_ta.chot(dict(g='Vật tư', l='Dao phẫu thuật mắt'), 'Nhãn khoa', may), dict(g='Vật tư', l='Dao phẫu thuật mắt'))
+dung('căn cứ viết thống nhất', mo_ta.chot(dict(g='Vật tư', l='x', cc='Hướng dẫn sử dụng, Phụ lục mã'), '', may)['cc'], 'Hướng dẫn sử dụng, phụ lục mã')
+dung('giấy ủy quyền không tải', [bool(tai_lieu.BO.search(x)) for x in ('Nha Khoa - UQ - 20.05.2026', 'Uy quyen 2026', 'Brochure Aquq 200')], [True, True, False])
 dung('phụ lục dài lấy rải đều', 'cuoi' in mo_ta.tom_phu_luc(' '.join(f'loai{i}x ten{i}y' for i in range(900)) + ' dong cuoi'), True)
+import cong, time; cong.HAN = time.time() + 5
+try: cong.tai('https://vimda.moh.gov.vn/khong-goi'); e = ''
+except IOError as x: e = str(x)
+cong.HAN = None; dung('hết giờ thì không tải nữa', e, 'hết giờ tải')
 dung('cắt câu', bot.gon('a ' * 300, 50)[-1], '…'); dung('chọn file rải đều', tai_lieu._thu_tu(40)[:4], [0, 1, 20, 21])
 print('LỖI' if loi else 'ĐẠT', '·', len(loi), 'sai'); sys.exit(bool(loi))

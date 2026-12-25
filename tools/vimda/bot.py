@@ -6,7 +6,7 @@
 Dòng "Chưa đọc tài liệu" của lượt trước được làm lại ở lượt này.
 
 Biến môi trường: WT_BOT_KEY · ANTHROPIC_API_KEY · VM_MODE run | dry (không ghi) · VM_FORCE=1 (chạy dù tháng này đã xong) · VM_CTY (tên công ty, cách dấu phẩy)
-VM_MAX (hồ sơ mới tối đa / lượt, 120) · VM_MIN (phút, 200) · VM_BOOK (ID bản sao thử, tên bắt đầu bằng "THỬ") · VM_GIA=n (thử: coi n hồ sơ mới nhất mỗi công ty là chưa có) · VM_USD (trần Claude / lượt, 1)
+VM_MAX (hồ sơ mới tối đa / lượt, 120) · VM_MIN (phút, 200) · VM_BOOK (ID bản sao thử, tên bắt đầu bằng "THỬ") · VM_GIA=n (thử: coi n hồ sơ mới nhất mỗi công ty là chưa có) · VM_LAI (mã hồ sơ cần viết lại mô tả) · VM_USD (trần Claude / lượt, 1)
 ⚠ Kho công khai, log ai cũng đọc được: chỉ in tên công ty, mã hồ sơ, số đếm. Không in chữ trong tài liệu.
 """
 import base64, collections, datetime, json, os, pathlib, re, sys, time, urllib.request
@@ -79,6 +79,10 @@ def main():
     if K['thang'] == thang and not E('VM_FORCE') and not E('VM_BOOK') and CHAY: log('Tháng', thang, 'đã xong, dừng'); return 0
     rieng = K['ids'] is None; K['ids'] = K['ids'] or []; co = {str(i) for i, _ in K['ids']}; cua = collections.Counter(n for _, n in K['ids']); cho = dict((str(i), d) for i, d in K['cho']); bang = hang.bang(K['hang']); gia = int(E('VM_GIA') or 0)
 
+    lai_ma = set(re.findall(r'\d+', E('VM_LAI') or ''))          # viết lại mô tả cho đúng các hồ sơ này (đã có trong Sheet, đã có file trên Drive)
+    if lai_ma:
+        loc = sorted({n for i, n in K['ids'] if str(i) in lai_ma}); CT = [c for c in CT if c['ten'] in loc]; cho.update({str(i): cho.get(str(i), 1) for i, _ in K['ids'] if str(i) in lai_ma})
+
     # ── quét danh sách ──
     m = cong.do()
     log('Cổng Bộ Y tế:', m)
@@ -101,6 +105,7 @@ def main():
     for t, (c, d) in DS.items():
         if t not in hong: mat += [str(i) for i, n in K['ids'] if n == t and str(i) not in d]
     MOI = [(c, r) for c, d in DS.values() for j, r in enumerate(d.values()) if (gia and j < gia) or (not rieng and (r['hs'] not in co or r['hs'] in cho))]
+    if lai_ma: MOI = [x for x in MOI if x[1]['hs'] in lai_ma]
     tong = len(MOI); MOI = MOI[:int(E('VM_MAX') or 120)]
     log('Đã quét', len(DS), 'công ty,', sum(len(d) for _, d in DS.values()), 'hồ sơ · cần làm', tong, '(làm lại', sum(r['hs'] in cho for _, r in MOI), ') · không còn trên cổng', len(mat), '· quét hỏng', len(hong))
 
@@ -112,12 +117,13 @@ def main():
         except Exception as e: sot.append(r['hs']); log('! hồ sơ', r['hs'], type(e).__name__); return None
     with ThreadPoolExecutor(3) as x: R = {o['id']: o for o in x.map(chi_tiet, MOI) if o}
     doc = [i for i, o in R.items() if o['k'] != 'Khác']; TL, loi_tai = {}, 0
-    def tai(i):
+    cong.HAN = time.time() + con() - HET * .3
+    def tai(i):          # hết giờ khi đang tải dở ⇒ coi như chưa tải, dòng để "Chưa đọc tài liệu", lượt sau làm lại
         if con() < HET * .4: return i, None, 0
-        return (i, *tai_lieu.tai_ho_so(R[i]))
+        ds, l = tai_lieu.tai_ho_so(R[i]); return (i, None, 0) if time.time() > cong.HAN - 20 else (i, ds, l)
     with ThreadPoolExecutor(4) as x:
         for i, ds, l in x.map(tai, doc): TL[i] = ds; loi_tai += l
-    log('Chi tiết', len(R), '· nhãn khoa, nha khoa', len(doc), '· file tải', sum(len(d or []) for d in TL.values()), '· tải lỗi', loi_tai)
+    log('Chi tiết', len(R), '· nhãn khoa, nha khoa', len(doc), '· file tải', sum(len(d or []) for d in TL.values()), '· tải lỗi', loi_tai, '· hết giờ chưa tải', sum(d is None for d in TL.values()))
     CHU, GOP, sche = {}, {}, [0, 0]
     with ProcessPoolExecutor(int(E('VM_PAR') or os.cpu_count() or 2)) as x:
         for ma, D, g in x.map(doc_ho_so, [(i, d, ra) for i, d in TL.items() if d]):
@@ -126,8 +132,9 @@ def main():
 
     # ── mô tả ──
     loai = collections.defaultdict(set); [loai[k].add(l) for k, _, l in K['loai']]; [loai[o['k']].add(o['l']) for o in R.values()]
+    nhom = collections.defaultdict(set); [nhom[(k, l)].add(g) for k, g, l in K['loai']]; may = {x for x, g in nhom.items() if g == {'Thiết bị'}}
     M = {i: (R[i]['k'], mo_ta.muc(R[i], CHU.get(i, []))) for i in doc if TL.get(i) is not None}
-    MT, usd, e = mo_ta.viet(M, loai) if M else ({}, 0, '')
+    MT, usd, e = mo_ta.viet(M, loai, may=may) if M else ({}, 0, '')
     log('Mô tả đạt', len(MT), '/', len(M), f'· {usd:.3f} USD', '· ' + e if e else '')
     if E('VM_XEM'): (cong.LAM / 'xem.json').write_text(json.dumps({i: dict(MT.get(i, {}), ten=R[i]['ten'], hang=R[i]['hang']) for i in doc}, ensure_ascii=False, indent=1))
 
@@ -154,7 +161,7 @@ def main():
         r = may_chu('add', rows=them[a:a + 40]); n += r.get('n', 0); loi = loi or (not r.get('ok') and (r.get('error') or r.get('code'))) or r.get('loi') or ''
     for a in range(0, len(lam), 25):
         r = may_chu('upd', rows=lam[a:a + 25]); upd += r.get('n', 0); giu += r.get('giu', 0); loi = loi or (not r.get('ok') and (r.get('error') or r.get('code'))) or ''
-    xong = not (hong or sot or loi or hong_len) and tong == len(MOI) and not loc
+    xong = not (hong or sot or loi or hong_len or [i for i in doc if not du(i)]) and tong == len(MOI) and not loc          # còn hồ sơ chưa đọc ⇒ hôm sau chạy tiếp
     ten_cty = collections.Counter(R[d['Mã hồ sơ']]['nt'] for d in them); con_lai = sum(1 for d in them if d['Trạng thái'].startswith('Chưa') and d['Chuyên khoa'] != 'Khác')
     chu = [f'Bot quét cổng Bộ Y tế {VN:%d/%m/%Y}: ' + (f"thêm {n} hồ sơ ({', '.join(f'{a} {b}' for a, b in ten_cty.most_common(12))})" if n else 'không có hồ sơ mới')]
     if upd: chu.append(f'viết thêm mô tả cho {upd} hồ sơ')

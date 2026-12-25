@@ -9,7 +9,7 @@ from pypdf import PdfReader, PdfWriter
 
 SO_FILE = dict(hd=12, kt=6, khac=6, pl=1, ptn=1)
 TEN = {'hd': 'Hướng dẫn sử dụng', 'kt': 'Tài liệu kỹ thuật', 'khac': 'Tài liệu khác', 'pl': 'Phụ lục mã', 'ptn': 'Bản thông tin công bố'}
-BO = re.compile(r'đkkd|gcn|uy ?quyen|giải trình|giai trinh|thông báo|thong bao|ủy quyền|loa\b|đăng ký|dang ky|iso|cfs|warrant|bảo hành|cam kết|label|nhãn|nhan\b|GPKD|GPĐK|giấy phép|đkdn|certificate|kinh doanh', re.I)
+BO = re.compile(r'đkkd|gcn|uy ?quyen|(?<![a-z])uq(?![a-z])|giải trình|giai trinh|thông báo|thong bao|ủy quyền|loa\b|đăng ký|dang ky|iso|cfs|warrant|bảo hành|cam kết|label|nhãn|nhan\b|GPKD|GPĐK|giấy phép|đkdn|certificate|kinh doanh', re.I)
 MAX_FILE = 24e6     # máy chủ nhận tối đa 35 MB / file
 MAX_OCR = 60        # số trang ảnh quét đọc máy tối đa / tài liệu
 
@@ -30,7 +30,7 @@ def tai_ho_so(o):
         for j in _thu_tu(len(L)):
             if sl >= SO_FILE[m] or trung >= 2: break
             n, u = L[j]
-            try: f = cong.tai(u, lan=3)
+            try: f = cong.tai(u, lan=2)
             except IOError: loi += 1; continue
             h = hashlib.sha256(open(f, 'rb').read()).hexdigest()
             if h in thay: trung += 1; continue
