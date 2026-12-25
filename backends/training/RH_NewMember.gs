@@ -55,7 +55,7 @@ function apiNmTeam(p) {
   var c = function(fn){ return (o.items || []).filter(fn).length; };
   if (op === 'shared') return {ok: true, op: op, n: o.n, more: o.more};
   return {ok: true, op: op, f: o.f || '', run: run, n: (o.items || []).length, need: c(function(x){ return !!x.need || !!x.row || x.kind === 'danh sách gõ'; }),
-    done: c(function(x){ return !!x.done || x.cells > 0; }), note: c(function(x){ return !!x.note; }), err: c(function(x){ return !!x.err; })};
+    done: c(function(x){ return !!x.done || x.cells > 0; }), note: c(function(x){ return !!x.note; }), coSan: c(function(x){ return !!x.now && x.now !== '-'; }), caHai: c(function(x){ return !!x.like && x.like.every(function(y){ return y !== '-'; }); }), err: c(function(x){ return !!x.err; })};
 }
 /* chi tiết ⇒ sheet ẩn của Training Master */
 function nmLog_(what, run, items) {
@@ -84,12 +84,12 @@ function nmRoots_() {
     L = L.concat(j.files || []); tk = j.nextPageToken || '';
   } while (tk);
   L.forEach(function(f){ ids[f.id] = 1; });
-  var R = L.filter(function(f){ return !(f.parents || []).some(function(x){ return ids[x]; }); }), t0 = Date.now(), rows = [], left = 0;
+  var R = L.filter(function(f){ return !(f.parents || []).some(function(x){ return ids[x]; }); }), t0 = Date.now(), rows = [], left = 0, has = 0, bad = 0;
   R.sort(function(a, b){ return (/folder$/.test(b.mimeType) ? 1 : 0) - (/folder$/.test(a.mimeType) ? 1 : 0) || String(a.name).localeCompare(String(b.name)); });
   R.forEach(function(f){
     if (Date.now() - t0 > 240000) { left++; return; }
-    var P; try { P = nmPerms_(f.id); } catch (e) { return; }
-    var a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local); if (me || !a.every(Boolean)) return;
+    var P; try { P = nmPerms_(f.id); } catch (e) { bad++; return; }
+    var a = NM.WHO.like.map(function(x){ return nmRole_(P, x[1]); }), me = nmRole_(P, NM.WHO.local); if (me) { has++; return; } if (!a.every(Boolean)) { bad++; return; }
     var role = a.map(function(x){ return x.role; }).sort(function(x, y){ return NM.RANK[x] - NM.RANK[y]; })[0];
     rows.push([true, f.name, /folder$/.test(f.mimeType) ? 'Thư mục' : 'File', role, f.webViewLink || '', f.id, '']);
   });
@@ -99,7 +99,7 @@ function nmRoots_() {
     if (rows.length) { sh.getRange(2, 1, rows.length, 7).setValues(rows); sh.getRange(2, 1, rows.length, 1).insertCheckboxes(); }
   });
   PropertiesService.getScriptProperties().setProperty('NM_ROOTS', JSON.stringify({n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, left: left}));
-  return {ok: true, op: 'roots', n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, left: left};
+  return {ok: true, op: 'roots', n: rows.length, folder: rows.filter(function(x){ return x[2] === 'Thư mục'; }).length, tong: R.length, coSan: has, khongDoc: bad, left: left};
 }
 function nmRootsRun_() {
   var sh = hubSS().getSheetByName(NM_ROOT); if (!sh || sh.getLastRow() < 2) return {ok: false, error: 'chưa có danh sách'};
