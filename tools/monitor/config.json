@@ -60,7 +60,9 @@
   "mmh-backend:daily-push.yml",
   "mmh-backend:tender-health.yml"
  ],
- "gap": {},
+ "gap": {
+  "vimda.yml": 648
+ },
  "names": {
   "pages-build-deployment": "Đăng trang GitHub Pages"
  },
