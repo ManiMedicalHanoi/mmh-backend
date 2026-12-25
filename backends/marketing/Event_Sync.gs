@@ -75,12 +75,13 @@ function evsDates_(dateCell, monthCell, name){
   var out = { start:'', end:'', approx:false };
   /* 08/12/2026: ô Date trống (PLAN_EVENT) mà tên bắt đầu bằng ngày "20261201-03 …" ⇒ lấy ngày từ tên (trước: cả tháng ⇒ Lịch Report Hub hiện mọi ngày 01–31) */
   if (name && (dateCell === '' || dateCell === null || dateCell === undefined)){
-    var nm = /^(\d{8}(?:\s*[-–]\s*(?:\d{4}|\d{2}))?)(?!\d)/.exec(evsS_(name));
+    var nm = /^(\d{8}(?:\s*[-–]\s*(?:\d{4}|\d{2}))?)(?!\d)/.exec(typeof ehFix9_ === 'function' ? ehFix9_(evsS_(name)) : evsS_(name));   /* 25/12/2026: "202611027…" ⇒ 27/11 */
     if (nm && +nm[1].slice(4, 6) >= 1 && +nm[1].slice(4, 6) <= 12) { var o2 = evsDates_(nm[1], monthCell); o2.nameDate = true; return o2; }
   }
   if (dateCell instanceof Date && !isNaN(dateCell.getTime())){ out.start = out.end = evsIso_(dateCell); return out; }
   var s = evsS_(dateCell);
   if (typeof dateCell === 'number') s = String(Math.round(dateCell));
+  if (typeof ehFix9_ === 'function') s = ehFix9_(s);
   var m = /^(\d{4})(\d{2})(\d{2})(?:\s*[-–]\s*(\d{4}|\d{2}))?/.exec(s.replace(/\s+/g, ''));
   if (m){
     out.start = m[1] + '-' + m[2] + '-' + m[3];

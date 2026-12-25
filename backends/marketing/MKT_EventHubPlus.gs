@@ -457,7 +457,7 @@ function ehSample_(p){
     var removed = ids.length ? ehDropEvents_(ss, ids) : 0;
     var out = { ok:true, removed: removed };
     if (op === 'seed') out.seeded = ehSampleSeed_(ss, me);
-    SpreadsheetApp.flush(); CacheService.getScriptCache().remove('eh_boot');
+    SpreadsheetApp.flush(); ehBust_();
     out.counts = cnt(); out.book = ss.getUrl();
     return out;
   } finally { try { lock.releaseLock(); } catch(e){} }

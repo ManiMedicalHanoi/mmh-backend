@@ -35,7 +35,7 @@ function ehMgrs_(ss){
 function ehRoleOf_(ev, pic){ var r = EH.ROLES.filter(function(x){ return ehS_(ev[x]) === pic; })[0]; return r || 'Owner'; }
 /* sự kiện còn phải theo dõi: chưa huỷ, Theo dõi = Có, chưa đóng; sắp diễn ra / đang diễn ra / đã diễn ra ≤ EH_AFTER_DAYS ngày */
 function ehActive_(e, today){
-  if (!e || ehS_(e.sample) || ehS_(e.state) === 'Huỷ' || ehS_(e.follow) === 'Không' || ehS_(e.closedAt) || !ehS_(e.start)) return false;
+  if (!e || ehS_(e.sample) || ehS_(e.mergedTo) || ehS_(e.state) === 'Huỷ' || ehS_(e.follow) === 'Không' || ehS_(e.closedAt) || !ehS_(e.start)) return false;
   return ehDays_(ehS_(e.end || e.start), today) <= EH_AFTER_DAYS;
 }
 
@@ -75,7 +75,7 @@ function ehFlowMigrate_(){
       evs++;
     });
     pr.setProperty('EH_FLOW_V', EH_FLOW_VER);
-    if (n){ CacheService.getScriptCache().remove('eh_boot'); ehLog_(ss, null, 'Nâng cấp', '', '', 'v1.5: ' + n + ' việc "Bỏ qua" tự động ở ' + evs + ' sự kiện chưa diễn ra ⇒ Chưa làm, hạn dồn lại'); }
+    if (n){ ehBust_(); ehLog_(ss, null, 'Nâng cấp', '', '', 'v1.5: ' + n + ' việc "Bỏ qua" tự động ở ' + evs + ' sự kiện chưa diễn ra ⇒ Chưa làm, hạn dồn lại'); }
     return { tasks: n, events: evs };
   } finally { try { lock.releaseLock(); } catch(e){} }
 }

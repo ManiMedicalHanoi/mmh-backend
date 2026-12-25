@@ -22,11 +22,12 @@
  *       mốc quan trọng · số liệu follow-up khách · nhắc theo bậc · việc sự kiện ⇒ sub Report Hub — xem MKT_EventHubFlow.gs.
  * v1.6 (09/11/2026): tải app nhanh — đệm dữ liệu lớn chia mảnh, giữ đệm nóng, không mở Sheet khi trúng đệm — MKT_EventHubFast.gs.
  * v2.5 (24/12/2026): mẫu việc theo SOP "Master v3" (4 giai đoạn, 7 loại việc, đầu mục cần nộp, form, việc có điều kiện) — MKT_EventHubFormV3.gs.
+ * v2.6 (25/12/2026): app v6.0 — tải lại nhẹ (gen / fmt=2), rà soát nhiều việc 1 lần, gộp / tách bản ghi trùng, nhận ra sự kiện đổi tên / đổi ngày, cổng theo bằng chứng — MKT_EventHubV6.gs.
  * v1.7 (11/11/2026, người dùng yêu cầu): việc cần "bằng chứng" (file / ảnh / link) chuyển Xong được khi có KẾT QUẢ BẰNG CHỮ (cột TASKS.result,
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '2.5',
+  VER: '2.6',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -41,7 +42,8 @@ var EH = {
              'npp', 'sales', 'kpi', 'products', 'state', 'follow', 'Owner', 'Digital', 'Design', 'Trade', 'Sales', 'planFileId', 'planUrl',
              'folderId', 'folderUrl', 'src', 'offlineName', 'dateWarn', 'note', 'updatedAt', 'updatedBy',
              'cover', 'target', 'actual', 'budgetPlan', 'budgetActual', 'sample', 'closedAt', 'closedBy', 'closeNote', 'latePlan',   /* v1.5: đóng sự kiện, lập kế hoạch muộn */
-             'regUrl', 'rules'],   /* v1.8: nguồn số đăng ký + luật thông báo đối tác (MKT_EventHubGate.gs) */
+             'regUrl', 'rules',   /* v1.8: nguồn số đăng ký + luật thông báo đối tác (MKT_EventHubGate.gs) */
+             'mergedTo', 'mergedInfo'],   /* v2.6: bản ghi trùng đã gộp vào sự kiện khác (MKT_EventHubV6.gs) */
     TASKS: ['id', 'eventId', 'parentId', 'group', 'title', 'role', 'pic', 'due', 'offset', 'unit', 'dueManual', 'status', 'proof', 'hint', 'note', 'order',
             'doneAt', 'updatedAt', 'updatedBy', 'createdBy', 'priority', 'sample', 'block', 'milestone', 'noteId', 'fuTotal', 'fuDone', 'fuOrder',   /* v1.5 */
             'result',    /* v1.7: kết quả bằng chữ — thay được file / link khi chuyển Xong */
@@ -330,7 +332,7 @@ function ehParsePlan_(ss){
 var EH_CITY = [['hai phong', 'Hải Phòng'], ['haiphong', 'Hải Phòng'], ['ninh binh', 'Ninh Bình'], ['hanoi', 'Hà Nội'], ['ha noi', 'Hà Nội'],
                ['ho chi minh', 'TP.HCM'], ['hcm', 'TP.HCM'], ['da nang', 'Đà Nẵng'], ['can tho', 'Cần Thơ'], ['nghe an', 'Nghệ An']];
 function ehNameMeta_(name){
-  var m = /^(\d{8})(?:\s*[-–]\s*(\d{4}(?!\d)|\d{2}(?!\d)))?/.exec(String(name).replace(/\s+/g, ''));   /* v2.0: "-0102" (sang tháng) đọc trước "-02" */
+  var m = /^(\d{8})(?:\s*[-–]\s*(\d{4}(?!\d)|\d{2}(?!\d)))?/.exec(ehFix9_(name).replace(/\s+/g, ''));   /* v2.0: "-0102" (sang tháng) đọc trước "-02" */
   if (!m) return null;
   var y = m[1].slice(0, 4), mo = m[1].slice(4, 6), d = m[1].slice(6, 8), start = y + '-' + mo + '-' + d, end = start;
   if (m[2] && m[2].length === 2) end = y + '-' + mo + '-' + m[2];
@@ -404,7 +406,7 @@ function ehSync_(opt){
       if (meta.start < EH.FY_FROM || meta.start > EH.FY_TO) { sr.issue = 'Ngoài FY68'; return; }
       var ev = events.filter(function(e){ return ehS_(e.planFileId) === f.id; })[0];
       if (!ev){   /* khớp sự kiện chỉ có ở file Offline cùng ngày */
-        var cand = events.filter(function(e){ return !ehS_(e.planFileId) && !ehS_(e.sample) && ehS_(e.start) === meta.start; });
+        var cand = events.filter(function(e){ return !ehS_(e.planFileId) && !ehS_(e.sample) && !ehS_(e.mergedTo) && ehS_(e.start) === meta.start; });
         if (cand.length > 1){ var w = ehWords_(f.name); cand.sort(function(a, b){ return ehOverlap_(w, b) - ehOverlap_(w, a); }); }
         ev = cand[0];
       }
@@ -442,15 +444,19 @@ function ehSync_(opt){
     });
 
     /* ② sự kiện ở file MKT Offline (PLAN_EVENT / REPORT_EVENT) chưa có file kế hoạch */
-    var off = preOff || []; if (preOffErr) rep.issues.push('File MKT Offline: ' + preOffErr);
+    var off = preOff || [], inFile = {}; off.forEach(function(o){ inFile[o.nk] = 1; }); if (preOffErr) rep.issues.push('File MKT Offline: ' + preOffErr);
     off.forEach(function(o){
       if (o.approx || o.nameDate /* 08/12/2026: ngày lấy từ tên (ô Date trống) ⇒ vẫn không tự tạo sự kiện như trước */ || o.start < EH.FY_FROM || o.start > EH.FY_TO) return;
       var ev = events.filter(function(e){ return ehS_(e.offlineName) && evsNorm_(e.offlineName) === o.nk; })[0];
       if (!ev){
-        var cand = events.filter(function(e){ return !ehS_(e.offlineName) && !ehS_(e.sample) && ehS_(e.start) === o.start; });
+        var cand = events.filter(function(e){ return !ehS_(e.offlineName) && !ehS_(e.sample) && !ehS_(e.mergedTo) && ehS_(e.start) === o.start; });
         if (cand.length > 1){ var w = ehWords_(o.name + ' ' + o.place); cand.sort(function(a, b){ return ehOverlap_(w, b) - ehOverlap_(w, a); });
           if (ehOverlap_(w, cand[0]) === ehOverlap_(w, cand[1])) cand = [];   /* v2.4.1: hoà điểm ⇒ không ghép chéo (lỗi 09/10: Văn Lang ↔ HUBT) */ }
         ev = cand[0];
+      }
+      if (!ev && (ev = ehRenamed_(events, inFile, o))){   /* v2.6: đổi tên / đổi ngày ⇒ vẫn là sự kiện cũ */
+        ehLog_(ss, null, 'Đổi theo file MKT Offline', ev.id, '', ehS_(ev.offlineName) + ' (' + ehS_(ev.start) + ') ⇒ ' + o.name + ' (' + o.start + ')'); inFile[evsNorm_(ehS_(ev.offlineName))] = 1; rep.renamed = (rep.renamed || 0) + 1;
+        ev.offlineName = o.name; if (ev.src === 'OFFLINE' || !ehS_(ev.planFileId)){ ev.name = o.name; ev.start = o.start; ev.end = o.end; } dirty.ev[ev.id] = 1;
       }
       if (!ev){ ev = { id: 'EV' + o.start.replace(/-/g, '').slice(2) + '-' + evsHash_(o.nk).slice(0, 4).toUpperCase(), name: o.name, start: o.start, end: o.end,
                        type: ehType_(o.form + ' ' + o.type), city: o.place, src: 'OFFLINE', follow: o.start >= today ? 'Có' : 'Không', state: '' };
@@ -498,7 +504,7 @@ function ehSync_(opt){
     rep.message = 'Event Hub — ' + rep.files + ' file kế hoạch (đọc lại ' + rep.parsed + ') · ' + rep.events + ' sự kiện (mới ' + rep.evNew + ') · tạo ' + rep.tasksNew + ' việc · ' + rep.seconds + 's' +
       (rep.issues.length ? ' · ' + rep.issues.join(' | ') : '');
     pr.setProperty('EH_LAST', JSON.stringify({ at: Date.now(), msg: rep.message }));
-    CacheService.getScriptCache().remove('eh_boot');
+    ehBust_();
     return rep;
   } catch(err){ return { ok:false, error: String(err && err.message || err) }; }
   finally { try { lock.releaseLock(); } catch(e){} }
@@ -621,24 +627,28 @@ function ehOnce_(p, fn){
   var lock = LockService.getScriptLock(); if (!lock.tryLock(25000)) return { ok:false, busy:true, error:'Hệ thống đang bận, thử lại sau vài giây.' };
   var out; try { out = fn(); SpreadsheetApp.flush(); } finally { try { lock.releaseLock(); } catch(e){} }
   if (rid && out && out.ok && typeof ridPut === 'function') ridPut(key, out);
-  CacheService.getScriptCache().remove('eh_boot');
+  if (!ehNoWrite_(p, out)) ehBust_();   /* v2.6: lệnh bị từ chối ⇒ không xoá đệm */
   return out;
 }
 function ehClean2_(o){ var x = {}; for (var k in o) if (k !== '_r') x[k] = o[k]; return x; }
 function ehBoot_(p){   /* v1.6: trúng đệm ⇒ không mở file Sheet (MKT_EventHubFast.gs) */
   var who = tfWho_(p); if (who.err) return { ok:false, code:'AUTH', error:who.err };
   var ss = null, book = function(){ return ss || (ss = ehBook_()); };
+  var sync = function(){ try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('EH_LAST') || '{}'); } catch(e){ return {}; } };
+  if (ehS_(p.since)){ var g0 = ehGen_(who); if (g0 && g0 === ehS_(p.since)) return { ok:true, same:true, gen:g0, sync:sync(), ver:EH.VER }; }   /* v2.6 */
   var base = ehBigGet_('eh_boot'); if (base && !base.fyFrom) base = null;   /* v2.4: đệm cũ (chưa lọc FY68) ⇒ dựng lại */
   var hit = !!base;
-  if (!base){ base = ehBootBuild_(book()); ehBigPut_('eh_boot', base, EH_BC.TTL); }
+  if (!base) base = ehBootBase_(book);   /* v2.6 */
   var mgr = !!who.admin || /^(director|hod|manager|leader)$/.test(who.level) || (base.mgrs || []).indexOf(who.pic) >= 0;
-  var last = {}; try { last = JSON.parse(PropertiesService.getScriptProperties().getProperty('EH_LAST') || '{}'); } catch(e){}
+  var last = sync();
   try { base.link = ehBigGet_('eh_link') || ehLinkGet_(book()); } catch(e){ base.link = {}; }
   try { base.reg = ehBigGet_('eh_reg') || ehgRegGet_(book()); } catch(e){ base.reg = {}; }   /* v1.8 */   /* v1.2: dữ liệu file MKT Offline / Digital theo sự kiện */
   try { base.rhk = ehRhKeys_(base.events); } catch(e){ base.rhk = {}; }   /* v2.2: Key task Report Hub theo sự kiện (MKT_EventHubRH.gs) */
   base.ok = true; base.me = { pic: who.pic, manager: mgr, admin: !!who.admin, level: who.level }; base.sync = last; base.ver = EH.VER; base.cfg = ehCfg_(); base.cached = hit;
   if (!mgr) base.notify = (base.notify || []).filter(function(n){ return n.to === who.pic || n.by === who.pic; });
   delete base.mgrs;
+  base.gen = ehGen_(who);
+  if (+p.fmt === 2){ base.fmt = 2; ['tasks', 'events', 'files', 'log', 'comments'].forEach(function(k){ base[k] = ehPack_(base[k]); }); }   /* v2.6 */
   return base;
 }
 /* ehSave: op = task.add | task.update | task.delete | event.update | link.add | file.delete (+ MKT_EventHubPlus.gs ▸ ehSave2_, MKT_EventHubFlow.gs ▸ ehSave3_) */
@@ -647,6 +657,7 @@ function ehSave_(p){
   var op = String(p.op || ''), d = p.data || {}; if (typeof d === 'string'){ try { d = JSON.parse(d); } catch(e){ d = {}; } }
   var events = ehRead_(ss, 'EVENTS'), evBy = {}; events.forEach(function(e){ evBy[ehS_(e.id)] = e; });
   var now = ehNow_();
+  var x6 = ehSave6_(ss, me, op, d, events, evBy, now); if (x6) return x6;   /* v2.6 — MKT_EventHubV6.gs: task.bulk / event.merge / event.unmerge */
   if (/^apv\./.test(op)) return ehApvOp_(ss, me, op, d, evBy);   /* v2.3 — duyệt ấn phẩm / bài đăng 3 cấp (MKT_EventHubApv.gs) */
   var x2 = ehSave2_(ss, me, op, d, events, evBy, now); if (x2) return x2;   /* v1.1 — MKT_EventHubPlus.gs */
   var x3 = ehSave3_(ss, me, op, d, events, evBy, now); if (x3) return x3;
@@ -743,7 +754,7 @@ function ehSave_(p){
     var trashed = 0;
     if (ch2.indexOf('status') >= 0 && st0 === 'Chờ duyệt' && /^(Đang làm|Chưa làm)$/.test(keep.status) && boss && d.trash !== false){   /* v1.9: trả lại ⇒ file đã nộp vào Thùng rác */
       try { trashed = ehFormTrashFiles_(ss, me, keep, ehS_(d.reason)); } catch(x){}
-      if (trashed){ try { CacheService.getScriptCache().remove('eh_boot'); } catch(x){} }
+      if (trashed){ try { ehBust_(); } catch(x){} }
     }
     if (ch2.indexOf('status') >= 0 && st0 === 'Chờ duyệt' && /^(Đang làm|Chưa làm)$/.test(keep.status) && keep.pic && keep.pic !== me.pic)
       EH_N.push({ to: keep.pic, kind: 'return', ev: ev3, task: keep, text: ehS_(d.reason || keep.note) + (trashed ? ' · ' + trashed + ' file đã nộp được chuyển vào Thùng rác' : '') });

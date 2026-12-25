@@ -129,7 +129,7 @@ function ehgRegTick_(force){
     rows.push({ eventId: id, readAt: x.at, json: JSON.stringify(x).slice(0, 48000) });
   });
   ehRewrite_(ss, 'REG', EH.COLS.REG, rows);
-  CacheService.getScriptCache().remove('eh_reg'); CacheService.getScriptCache().remove('eh_boot');
+  CacheService.getScriptCache().remove('eh_reg'); ehBust_();
   rep.events = rows.length; PropertiesService.getScriptProperties().setProperty('EHG_LAST', JSON.stringify({ at: ehNow_(), rep: rep }));
   return rep;
 }
@@ -173,14 +173,15 @@ var EHG_GATES = [   /* theo "Quy trình tổ chức sự kiện" (20261021_MMH_Q
   { k: 'G4', name: 'Tổ chức & check-in', phase: 'Ngày D', off: 1, end: true },
   { k: 'G5', name: 'Báo cáo & đóng', phase: 'Sau sự kiện', off: 14, end: true }
 ];
-function ehgGates_(e, tasks, R, partners, today){
+function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): bằng chứng ở file nguồn (v2.6) */
+  tasks = tasks.filter(function(t){ return !ehIsTpl_(t) && !ehS_(t.noteId); });   /* v2.6: việc theo mẫu chưa ai xác nhận, việc sau họp không quyết định cổng */
   var L = tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id) && ehS_(t.parentId) && ehS_(t.status) !== 'Bỏ qua'; });
   if (!L.length) L = tasks.filter(function(t){ return ehS_(t.eventId) === ehS_(e.id) && ehS_(t.status) !== 'Bỏ qua'; });
   var doneAll = function(arr){ return arr.length ? arr.every(function(t){ return ehS_(t.status) === 'Xong'; }) : null; };
   /* v2.5: việc theo Master v3 (có cột type) dò bằng re3 vì tên việc khác mẫu cũ; label3 = tên hiện khi khớp việc v3 */
   var task = function(label, re, re3, label3){ var a = L.filter(function(t){ return (re3 && ehS_(t.type) ? re3 : re).test(ehNorm_(t.title)); }), d = doneAll(a);
     return d === null ? null : { t: label3 && a.some(function(t){ return ehS_(t.type); }) ? label3 : label, ok: d }; };
-  var st = ehgStats_(e, R, partners, today), roles = EH.ROLES.filter(function(r){ return ehS_(e[r]); }).length;
+  var st = ehEvidStats_(ehgStats_(e, R, partners, today), e, X), roles = EH.ROLES.filter(function(r){ return ehS_(e[r]); }).length;
   var dS = ehDate_(ehS_(e.start)), dE = ehDate_(ehS_(e.end || e.start));
   var at = function(g){ var b = g.end ? dE : dS; if (!b) return ''; var d = new Date(b.getTime() + g.off * 864e5); return ehIso_(d); };
   var before = function(n, role){ if (!dS) return 0; var lim = ehIso_(new Date(dS.getTime() - n * 864e5)); return L.filter(function(t){ return ehS_(t.due) && ehS_(t.due) <= lim && ehS_(t.status) !== 'Xong' && (!role || ehS_(t.role) === role); }).length; };
@@ -200,9 +201,9 @@ function ehgGates_(e, tasks, R, partners, today){
          L.some(function(t){ return /follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)); }) ? { t: 'Số follow-up khách đã nhập', ok: L.some(function(t){ return ehgNum_(t.fuTotal) > 0; }) } : null,
          { t: 'Owner đóng sự kiện', ok: !!ehS_(e.closedAt) }]
   };
-  var prev = true;
+  var prev = true, EV = ehEvid_(e, L, X, R, st, today);
   return EHG_GATES.map(function(g){
-    var crit = C[g.k].filter(Boolean), miss = crit.filter(function(c){ return !c.ok; }), due = at(g), pass = !miss.length && crit.length > 0;
+    var crit = ehGateEvid_(g.k, C[g.k].filter(Boolean), EV, L), miss = crit.filter(function(c){ return !c.ok; }), due = at(g), pass = !miss.length && crit.length > 0;
     var s = pass ? 'pass' : (due && due < today ? 'late' : due && ehDays_(today, due) <= 5 ? 'risk' : 'open');
     var o = { k: g.k, name: g.name, phase: g.phase, due: due, state: s, crit: crit, miss: miss.map(function(c){ return c.t; }), cur: prev && !pass };
     if (!pass) prev = false;
@@ -369,10 +370,10 @@ function ehgDaily_(opt){
   });
   /* cổng quá mốc chưa đạt ⇒ báo 1 lần / cổng (Owner + quản lý) */
   var pr = PropertiesService.getScriptProperties(), seen = {}, first = !pr.getProperty('EHG_LATE'); try { seen = JSON.parse(pr.getProperty('EHG_LATE') || '{}'); } catch(e){}
-  var stuck = [];   /* lần chạy đầu: chỉ ghi nhận các cổng đang tắc (không dồn email), từ hôm sau mới báo cổng MỚI tắc */
+  var stuck = [], X6 = ehEvidCtx_(ss);   /* lần chạy đầu: chỉ ghi nhận các cổng đang tắc (không dồn email), từ hôm sau mới báo cổng MỚI tắc */
   events.forEach(function(e){
     if (ehS_(e.sample) || ehS_(e.state) === 'Huỷ' || ehS_(e.follow) === 'Không' || ehS_(e.closedAt) || !ehS_(e.start) || !ehActive_(e, today)) return;
-    var G = ehgGates_(e, T, REG[e.id], P, today), g = ehgStuck_(G); if (!g) return;
+    var G = ehgGates_(e, T, REG[e.id], P, today, X6), g = ehgStuck_(G); if (!g) return;
     var k = e.id + '|' + g.k; if (seen[k]) return; seen[k] = today; if (!first) stuck.push({ e: e, g: g });
   });
   var out = { ok: true, dry: !!opt.dry, notices: add.length, sent: sent, owners: Object.keys(owners), internal: internal.length, stuck: stuck.map(function(x){ return x.e.name + ' · ' + x.g.k + ' ' + x.g.name + ': ' + x.g.miss.join(', '); }) };
@@ -406,15 +407,15 @@ function ehgDaily_(opt){
     });
   }
   if (feed.length) ehFeed_(feed);
-  CacheService.getScriptCache().remove('eh_boot');
+  ehBust_();
   return out;
 }
 /* thứ Hai — bảng tuyển sinh + cổng cho quản lý (nối vào email tổng hợp tuần của ehDaily_) */
 function ehgWeekly_(events, T, today){
-  var ss = ehBook_(), REG = ehgRegGet_(ss), P = ehRead_(ss, 'PARTNERS'), rows = [];
+  var ss = ehBook_(), REG = ehgRegGet_(ss), P = ehRead_(ss, 'PARTNERS'), rows = [], X6 = ehEvidCtx_(ss);
   events.filter(function(e){ return !ehS_(e.sample) && ehActive_(e, today) && ehS_(e.start) && ehDays_(today, ehS_(e.start)) <= 45; })
     .sort(function(a, b){ return a.start < b.start ? -1 : 1; }).forEach(function(e){
-      var st = ehgStats_(e, REG[e.id], P, today), G = ehgGates_(e, T, REG[e.id], P, today), cur = G.filter(function(g){ return g.cur; })[0], sk = ehgStuck_(G);
+      var st = ehgStats_(e, REG[e.id], P, today), G = ehgGates_(e, T, REG[e.id], P, today, X6), cur = G.filter(function(g){ return g.cur; })[0], sk = ehgStuck_(G);
       rows.push({ e: e, st: st, cur: cur, sk: sk });
     });
   if (!rows.length) return { html: '', text: '' };

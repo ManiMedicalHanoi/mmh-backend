@@ -15,7 +15,8 @@ var EH_BC = { TTL: 1500, CHUNK: 30000, MAX: 90 };
 function ehBigPut_(key, obj, ttl){
   try {
     var js = JSON.stringify(obj), n = Math.max(1, Math.ceil(js.length / EH_BC.CHUNK)); if (n > EH_BC.MAX) return false;
-    var v = Utilities.getUuid().replace(/-/g, '').slice(0, 8), all = {};
+    var v, all = {};
+    try { v = ehHash_(js.replace(/"builtAt":"[^"]*"/, '')); } catch(x){ v = Utilities.getUuid().replace(/-/g, '').slice(0, 8); }   /* v2.6: phiên bản = dấu nội dung ⇒ dựng lại mà không đổi thì app không phải tải */
     for (var i = 0; i < n; i++) all[key + '_' + v + '_' + i] = js.substr(i * EH_BC.CHUNK, EH_BC.CHUNK);
     var c = CacheService.getScriptCache(); c.putAll(all, ttl || EH_BC.TTL); c.put(key, JSON.stringify({ v: v, n: n, at: Date.now() }), ttl || EH_BC.TTL);
     return true;
@@ -46,7 +47,7 @@ function ehBootBuild_(ss){
 function ehBootWarm_(){
   var b0 = ehBigGet_('eh_boot'); if (b0 && b0.fyFrom) return 'warm';
   var lock = LockService.getScriptLock(); if (!lock.tryLock(1000)) return 'busy';
-  try { var ss = ehBook_(); ehBigPut_('eh_boot', ehBootBuild_(ss), EH_BC.TTL); try { ehLinkGet_(ss); } catch(e){} return 'built'; }
+  try { var ss = ehBook_(), w = ehW_(), b1 = ehBootBuild_(ss); if (ehW_() === w) ehBigPut_('eh_boot', b1, EH_BC.TTL); try { ehLinkGet_(ss); } catch(e){} return 'built'; }
   finally { try { lock.releaseLock(); } catch(e){} }
 }
 /* ehBook_ ▸ kiểm / tạo tab: 1 lần / 6 giờ / phiên bản */

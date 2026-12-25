@@ -114,7 +114,7 @@ function ehUnlinkApi_(p){
     base.before = ehuSummary_(sc); delete base.before.top;
     base.clear = ehuClear_(sh, rows, sc, what.join('+'));
     try { PropertiesService.getScriptProperties().setProperty('EHU_LAST', JSON.stringify({ at: Date.now(), what: what, n: base.clear.n, err: base.clear.error || '' })); } catch(e){}
-    try { CacheService.getScriptCache().remove('eh_boot'); } catch(e){}
+    try { ehBust_(); } catch(e){}
   } finally { try { lock.releaseLock(); } catch(e){} }
   try { base.after = ehuSummary_(ehuScan_(sh)); base.after.top = base.after.top.slice(0, 10); } catch(e){}
   return base;

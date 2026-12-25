@@ -60,7 +60,7 @@ function ehTeamFix_(force){
     });
     if (rep.events || rep.tasks || rep.team.length) ehLog_(ss, { pic: 'Hệ thống' }, 'Giao theo vai trò', '', '', 'Người mặc định: ' + JSON.stringify(cur) + ' · ' + rep.events + ' sự kiện · ' + rep.tasks + ' việc (không gửi email)');
     pr.setProperty('EH_TEAM_V', EH_TEAM_VER);
-    CacheService.getScriptCache().remove('eh_boot');
+    ehBust_();
     rep.message = 'Đội mặc định — ' + JSON.stringify(cur) + ' · điền ' + rep.events + ' sự kiện · giao ' + rep.tasks + ' việc chưa có người' + (rep.missing.length ? ' · ' + rep.missing.join('; ') : '');
     return rep;
   } catch(err){ return { ok: false, error: String(err && err.message || err) }; }
