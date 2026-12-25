@@ -279,6 +279,7 @@ function wteHitsBy_() {
       ((j.ev && j.ev.r) || []).forEach(function (e) { EVX[e.i] = e; });
       all.forEach(function (h) {
         const x = V[h.i]; if (!x || !G[x.g]) return;
+        const NO = WTQS.NOT[x.g]; if (NO && NO[0].test(wtqFold_(x.it))) return;   // 25/12/2026: cùng danh sách loại trừ với kết quả trúng thầu (vd. kẹp rốn ≠ kìm vi phẫu)
         const t = wtqTabOf_(G[x.g].spec || '');
         const o = Object.assign({}, h, { high: x.g, grp: G[x.g].name, spec: t ? [t] : [], item: wtS_(x.it), why: wtS_(x.w), conf: x.c });
         if (EVX[h.i]) o.ev = EVX[h.i];   // v1.6: đánh giá cấu hình / mã MANI đáp ứng (tools/msc/pkg_eval.py)
