@@ -79,6 +79,7 @@ def _hoi(cl, model, chu, loai, lo):
 def chot(k, khoa, may):
     "luật chắc chắn, không để Claude tự đổi: loại mà cả danh mục đang có đều là Thiết bị ⇒ Thiết bị; dao dùng lại không nằm chung loại với dao dùng một lần"
     if (khoa, k['l']) in may: k['g'] = 'Thiết bị'
+    if k.get('cc'): k['cc'] = ', '.join(x if not j or x[1:2].isupper() else x[:1].lower() + x[1:] for j, x in enumerate(y.strip() for y in k['cc'].split(',') if y.strip()))
     if k['l'] == 'Dao phẫu thuật mắt' and k['g'] == 'Dụng cụ': k['l'] = 'Dụng cụ phẫu thuật mắt cầm tay'
     return k
 

@@ -44,6 +44,7 @@ may = {('Nha khoa', 'X-quang, CT, hình ảnh nha khoa')}
 dung('cảm biến X-quang có vỏ bọc dùng một lần vẫn là Thiết bị', mo_ta.chot(dict(g='Vật tư', l='X-quang, CT, hình ảnh nha khoa'), 'Nha khoa', may)['g'], 'Thiết bị')
 dung('dao dùng lại không chung loại với dao dùng một lần', mo_ta.chot(dict(g='Dụng cụ', l='Dao phẫu thuật mắt'), 'Nhãn khoa', may)['l'], 'Dụng cụ phẫu thuật mắt cầm tay')
 dung('dao dùng một lần giữ nguyên', mo_ta.chot(dict(g='Vật tư', l='Dao phẫu thuật mắt'), 'Nhãn khoa', may), dict(g='Vật tư', l='Dao phẫu thuật mắt'))
+dung('căn cứ viết thống nhất', mo_ta.chot(dict(g='Vật tư', l='x', cc='Hướng dẫn sử dụng, Phụ lục mã'), '', may)['cc'], 'Hướng dẫn sử dụng, phụ lục mã')
 dung('giấy ủy quyền không tải', [bool(tai_lieu.BO.search(x)) for x in ('Nha Khoa - UQ - 20.05.2026', 'Uy quyen 2026', 'Brochure Aquq 200')], [True, True, False])
 dung('phụ lục dài lấy rải đều', 'cuoi' in mo_ta.tom_phu_luc(' '.join(f'loai{i}x ten{i}y' for i in range(900)) + ' dong cuoi'), True)
 import cong, time; cong.HAN = time.time() + 5

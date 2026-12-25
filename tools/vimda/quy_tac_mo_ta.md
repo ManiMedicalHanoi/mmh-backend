@@ -22,7 +22,9 @@ Trả đủ MỌI mục, mỗi mục gồm:
 Hồ sơ nhiều sản phẩm:
 - Phụ lục mã có từ 2 dòng hoặc 2 loại hàng trở lên: `mt` PHẢI kể tên 3 đến 5 dòng (tên thương mại) hoặc loại chính có trong phụ lục, không chỉ tả 1 mã và không viết chung chung "nhiều dòng". Hướng dẫn chỉ nói về 1 loại mà phụ lục có nhiều loại thì theo phụ lục.
   Ví dụ tốt: "Dụng cụ gấp và đặt thủy tinh thể nhân tạo vào mắt khi mổ Phaco, gồm các dòng Accuject Dual, Accuject Pro, Ergoject và Viscoject." · "Nhóm dụng cụ đặt, tháo implant và làm phục hình, gồm mũi khoan, đầu vặn lục giác, bộ siết lực, dụng cụ nâng xoang và dụng cụ lấy dấu."
-- Phụ lục cho thấy nhiều loại khác hẳn nhau thì chọn loại "Nhiều loại (xem phụ lục)" nếu danh sách có.
+- Kể TÊN dòng hoặc tên loại hàng, không kể dãy mã số ("D20-3650, D20-3700"); phụ lục chỉ có mã số thì tả theo tên hồ sơ và hướng dẫn.
+- Loại "Nhiều loại (xem phụ lục)" chỉ dùng khi hàng trong phụ lục thuộc từ 2 loại khác hẳn nhau của danh sách và không loại nào chiếm đa số (ví dụ máy nội nha + máy cạo vôi + máy laser; lưỡi cưa + mũi khoan + ống hút). Nhiều dụng cụ cầm tay khác nhau vẫn là "Dụng cụ nha khoa cầm tay" (hoặc "Dụng cụ phẫu thuật mắt cầm tay"); phần lớn là dụng cụ chỉnh nha thì "Dụng cụ chỉnh nha".
+- Loại theo bản chất sản phẩm, không theo tên hồ sơ: hồ sơ tên "Vật liệu hàn răng" mà sản phẩm là màu, men phủ sứ thì là "Phục hình răng".
 - Gồm cả loại dùng lại và dùng một lần: xếp nhóm theo loại chiếm đa số, ghi `gc` "Có cả loại dùng một lần" hoặc "Có cả loại dùng lại".
 - Thấu kính khám mắt cầm tay dùng lại là Dụng cụ; chỉ gồm loại dùng một lần là Vật tư.
 - Implant, xương ghép, chỉ khâu, nẹp vít, vật liệu trám, vật liệu lấy dấu, phục hình là Vật tư. Trâm, mũi khoan: giữ nhóm đang xếp, nêu dùng một lần hay dùng lại chỉ khi đoạn trích ghi.
