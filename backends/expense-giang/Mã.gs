@@ -54,7 +54,6 @@ const CONFIG = {
     'Phuong':     pic_('mmh.saigon@manimedicalhanoi.com',      TUYEN_, '1-yucOYhfEx6C8NJKcHBvMabluz_GDPKF'),
     'Viet Ha':    pic_('mmh.hanoi2@manimedicalhanoi.com',      TUYEN_, '1q_GN-bqhraCrUaX_nvjERuz56tRNYaYL'),
     'Khang':      pic_('mmh.saigon2@manimedicalhanoi.com',     TUYEN_, '1q_GN-bqhraCrUaX_nvjERuz56tRNYaYL'),
-    'Thang':      pic_('mmh.hanoi3@manimedicalhanoi.com',      TUYEN_, '1q_GN-bqhraCrUaX_nvjERuz56tRNYaYL'),
     'Hoa':        pic_('vtt.hoa@manimedicalhanoi.com',         HOA_,   '1-Gpq_xjlMPtxvlVzjvuEf-VS1C2f7Rg-'),
     'Ngoc':       pic_('mmh.hanoi1@manimedicalhanoi.com',      HOA_,   '1-Gpq_xjlMPtxvlVzjvuEf-VS1C2f7Rg-'),
     'Hang':       pic_('ntt.hang@manimedicalhanoi.com',        HOA_,   '1VWlOCHBek5GKHjuXmYusBrItOcpRqHao'),
