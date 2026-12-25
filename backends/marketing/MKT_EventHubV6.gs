@@ -18,10 +18,10 @@
 function ehBust_(){ var c = CacheService.getScriptCache(); c.remove('eh_boot'); try { c.put('eh_w', Utilities.getUuid(), 21600); } catch(e){} }
 function ehW_(){ return CacheService.getScriptCache().get('eh_w') || ''; }
 function ehHash_(s){ return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, s, Utilities.Charset.UTF_8).map(function(b){ return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('').slice(0, 12); }
-/* dấu nội dung = phiên bản 3 bộ đệm (dữ liệu chung · file MKT · số đăng ký) + cài đặt + quyền của người hỏi */
+/* dấu nội dung = phiên bản 4 bộ đệm (dữ liệu chung · file MKT · số đăng ký · kho ảnh) + cài đặt + quyền của người hỏi */
 function ehGen_(who){
   try {
-    var c = CacheService.getScriptCache(), g = c.getAll(['eh_boot', 'eh_link', 'eh_reg']), v = ['eh_boot', 'eh_link', 'eh_reg'].map(function(k){ return g[k] ? JSON.parse(g[k]).v : ''; });
+    var c = CacheService.getScriptCache(), g = c.getAll(['eh_boot', 'eh_link', 'eh_reg', 'eh_kho']), v = ['eh_boot', 'eh_link', 'eh_reg', 'eh_kho'].map(function(k){ return g[k] ? JSON.parse(g[k]).v : ''; });
     if (!v[0]) return '';
     return v.join('.') + '.' + ehHash_(JSON.stringify([ehCfg_(), who.pic, who.level, !!who.admin, EH.VER]));
   } catch(e){ return ''; }

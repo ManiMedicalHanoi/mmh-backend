@@ -39,6 +39,6 @@ function world(){ const DR = drive(); DR.goc('F', 'Tệp tải lên');
   const W = { ql: { pic: 'Lan', level: 'admin', admin: true }, mai: { pic: 'Mai', level: 'staff' }, nam: { pic: 'Nam', level: 'staff' } }; ctx.tfWho_ = p => W[p.tk] || { err: 'chưa đăng nhập' };
   ctx.ehPlanFill_ = () => {}; ctx.ridGet = () => null; ctx.ridPut = () => {}; ctx.ehRhKeys_ = () => ({}); ctx.mmhMail_ = () => {}; ctx.evsReadEvents_ = () => ctx.OFF || []; ctx.ehPlanFiles_ = () => ctx.PF || [];
   const run = c => vm.runInContext(c, ctx), ss = run('ehBook_()'), tab = n => run(`ehRead_(ehBook_(), ${JSON.stringify(n)})`), them = (n, L) => { ctx.__L = L; run(`ehAppend_(ehBook_(), '${n}', EH.COLS['${n}'], __L)`); }, goi = (a, p) => { ctx.__p = Object.assign({ tk: 'ql' }, p); return JSON.parse(JSON.stringify(run(`ehRoute_('${a}', '', __p)`))); }, ghi = (op, data, tk) => goi('ehSave', { op, data, tk: tk || 'ql' });
-  DR.goc(run('EH.ROOT'), 'Event'); return { ctx, run, ss, tab, them, goi, ghi, cache, props, drive: DR };
+  DR.goc(run('EH.ROOT'), 'Event'); return { ctx, run, ss, tab, them, goi, ghi, cache, props, drive: DR, books: BOOKS, mk };
 }
 module.exports = { world, sheet, NOW, datNow: d => { NOW = d; } };
