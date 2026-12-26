@@ -1,5 +1,9 @@
 /*************************************************************************************************
- * MMH_MonthlyKeys.gs  (v2.0 · 13/10/2026) — FILE GIỐNG HỆT NHAU ở marketing / backoffice / management
+ * MMH_MonthlyKeys.gs  (v3.0 · 26/12/2026) — FILE GIỐNG HỆT NHAU ở marketing / backoffice / management
+ * ─────────────────────────────────────────────────────────────────────────────────────────────
+ * v3.0: từ tháng 12/2026 (sau MK_LAST) KHÔNG tạo Key task họp trong sheet nữa — họp định kỳ chuyển sang RH_Meeting.gs (Training Hub): Meeting 1 / Meeting 2 của từng nhóm +
+ *   MMH Monthly Meeting có sẵn mỗi tháng, 1 người ghi meeting note, mọi thành viên cùng thấy ở Report Hub + CRM. Key đã có sub-task / nội dung giữ nguyên.
+ *   Dọn 1 lần (MK_CLEAN_V3): dòng tháng 01/2027 hệ thống đã tạo trước (chưa ai ghi gì) + key "Internal Meeting 122026 · …" chưa có sub-task ⇒ xoá, không đụng dòng đã có nội dung.
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  * KEY TASK HỌP CHUNG — tránh mỗi người tự tạo "Internal Meeting", "Họp tháng", "Họp team…"
  *   v2.0 (người dùng yêu cầu 13/10/2026) — CHỈ còn:
@@ -63,6 +67,23 @@ function mkCleanOld_(sh){
   P.setProperty('MK_CLEAN_V2', '1');
   return rows.length;
 }
+var MK_LAST = '202611';
+/* 1 lần (v3.0): xoá dòng hệ thống tạo sẵn mà chưa ai dùng — key từ 12/2026 không có sub-task, còn nguyên câu tự động, chưa xong; sub "202701" của MMH Monthly Meeting còn trống */
+function mkCleanV3_(sh){
+  var P = PropertiesService.getScriptProperties(); if (P.getProperty('MK_CLEAN_V3')) return 0;
+  var keys = mkKeys_(sh), rows = [], todo = function(r){ return !/complet|cancel/i.test(String(sh.getRange(r, 14).getValue() || '')); };
+  Object.keys(keys).forEach(function(k){
+    var m = /^internal meeting (\d{2})(\d{4}) · /.exec(k), info = keyBlockInfo(sh, keys[k].no); if (!info.keyRow) return;
+    if (m && m[2] + m[1] > MK_LAST){
+      if (info.lastRow === info.keyRow && /^Họp nội bộ tháng của nhóm [^\n]*không tạo key họp riêng\)\.$/.test(String(sh.getRange(info.keyRow, 9).getValue() || '').trim()) && todo(info.keyRow)) rows.push(info.keyRow);
+    } else if (/^mmh monthly meeting fy\d+$/.test(k) && info.lastRow > info.keyRow){
+      sh.getRange(info.keyRow + 1, 7, info.lastRow - info.keyRow, 3).getValues().forEach(function(r, i){ if (String(r[0]).trim() === '202701' && !String(r[2] || '').trim() && todo(info.keyRow + 1 + i)) rows.push(info.keyRow + 1 + i); });
+    }
+  });
+  rows.sort(function(a, b){ return b - a; }).forEach(function(r){ sh.deleteRow(r); });
+  P.setProperty('MK_CLEAN_V3', 'xoá ' + rows.length + ' dòng · ' + new Date().toISOString());
+  return rows.length;
+}
 function mkEnsureMonthly_(force){
   try {
     if (!force && typeof throttleOk === 'function' && !throttleOk('mk_month', 3600)) return { ok:true, skipped:true };
@@ -70,12 +91,14 @@ function mkEnsureMonthly_(force){
     var teams = MK_TEAMS[src] || [], fyk = MK_FY[src] || null;
     var now = new Date(), months = [new Date(now.getFullYear(), now.getMonth(), 1)];
     if (now.getDate() >= 25) months.push(new Date(now.getFullYear(), now.getMonth() + 1, 1));
+    months = months.filter(function(m){ return mkYm6_(m) <= MK_LAST; });   /* v3.0 */
+    try { if (!months.length && PropertiesService.getScriptProperties().getProperty('MK_CLEAN_V3')) return { ok:true, skipped:true }; } catch(eP){}
     var sh = shWeekly(); if (!sh) return { ok:false };
     var lock = LockService.getScriptLock();
     if (!lock.tryLock(15000)) return { ok:false, error:'busy' };
     var made = 0, cleaned = 0;
     try {
-      try { cleaned = mkCleanOld_(sh); } catch(eC){}
+      try { cleaned = mkCleanOld_(sh) + mkCleanV3_(sh); } catch(eC){}
       var have = mkKeys_(sh), type = null, ty = function(){ if (type === null) type = mkType_(); return type; };
       /* ① họp nội bộ hằng tháng của từng nhóm */
       months.forEach(function(m){ teams.forEach(function(t){
