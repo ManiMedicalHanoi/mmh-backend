@@ -1,4 +1,4 @@
-BV_N=0
-BV_OF=6
+BV_N=1
+BV_OF=1
 BV_GUI=0
 BV_WEB=0

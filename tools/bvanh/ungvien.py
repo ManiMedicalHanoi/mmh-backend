@@ -1,6 +1,6 @@
 """Kho ảnh bệnh viện công lập — bước 1: gom ảnh ứng viên cho từng cơ sở (26/12/2026).
 Nguồn công khai, không dùng công cụ tìm ảnh (Bing, Google, DuckDuckGo chặn máy tự động):
-· trang danh bạ / bài hướng dẫn khám của các trang y tế, lấy địa chỉ từ sitemap họ công bố (YouMed, Docosan, Alobacsi, BookingCare, Medpro, BCare, IVIE…), khớp theo tên cơ sở trong đường dẫn;
+· trang danh bạ / bài hướng dẫn khám của các trang y tế, lấy địa chỉ từ sitemap họ công bố (YouMed, Long Châu, Docosan, Alobacsi, BookingCare, Medpro, BCare, IVIE…), khớp theo tên cơ sở trong đường dẫn;
 · bài báo trên Báo Mới có đúng tên cơ sở trong tiêu đề.
 Danh sách cơ sở = danh mục csyt của Tender Map, own = cl (công lập). Ra research/bvanh/ungvien.json: {mã: {n, al, p, o, t, lv, c: [{u, t, ti, pg, s}]}} cho chon.py.
 Chạy: python3 tools/bvanh/ungvien.py [từ] [đến] [số phút]   (cơ sở đã có trong file thì bỏ qua)"""
@@ -16,14 +16,14 @@ def fold(s):
     s=unicodedata.normalize('NFD',str(s or '')); s=''.join(c for c in s if not unicodedata.combining(c)).replace('đ','d').replace('Đ','D').lower(); return re.sub('[^a-z0-9]+',' ',s).strip()
 CK=['mat','rang ham mat','san nhi','nhi','phu san','san','ung buou','phoi','lao','tam than','y hoc co truyen','yhct','phuc hoi chuc nang','dieu duong','da lieu','noi tiet','tai mui hong','tim','chan thuong chinh hinh','nhiet doi','lao khoa','truyen mau','quan y','quan dan y','da khoa']
 loc=lambda t:re.findall(r'<loc>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</loc>',t)
-root={'youmed':['https://youmed.vn/tin-tuc/sitemap_index.xml'],'ivie':['https://ivie.vn/sitemap.xml','https://ivie.vn/robots.txt'],'alo':['https://alobacsi.com/sitemap-hospital.xml'],'doco':['https://www.docosan.com/clinic.xml'],'booking':['https://bookingcare.vn/sitemaps/clinic.xml','https://bookingcare.vn/sitemaps/cam-nang.xml'],'medpro':['https://medpro.vn/sitemap/post-medical-sitemap.xml','https://medpro.vn/sitemap/post-service-sitemap.xml'],'medlatec':['https://medlatec.vn/sitemap-tin-tuc.xml'],'vinmec':['https://www.vinmec.com/sitemap.xml'],'bcare':['https://bcare.vn/sitemap.xml'],'hongngoc':['https://hongngochospital.vn/sitemap.xml'],'hellodoctors':['https://hellodoctors.vn/sitemap.xml'],'tamanh':['https://tamanhhospital.vn/sitemap_index.xml'],'bacsivietnam':['https://bacsivietnam.vn/sitemap.xml'],'toplist':['https://toplist.vn/sitemap.xml'],'docosanblog':['https://www.docosan.com/blog/sitemap_index.xml']}
+root={'longchau':['https://nhathuoclongchau.com.vn/sitemap.xml'],'ttthuoc':['https://trungtamthuoc.com/sitemap_news.xml','https://trungtamthuoc.com/sitemap_news2.xml'],'youmed':['https://youmed.vn/tin-tuc/sitemap_index.xml'],'ivie':['https://ivie.vn/sitemap.xml','https://ivie.vn/robots.txt'],'alo':['https://alobacsi.com/sitemap-hospital.xml'],'doco':['https://www.docosan.com/clinic.xml'],'booking':['https://bookingcare.vn/sitemaps/clinic.xml','https://bookingcare.vn/sitemaps/cam-nang.xml'],'medpro':['https://medpro.vn/sitemap/hospital-sitemap.xml','https://medpro.vn/sitemap/post-medical-sitemap.xml','https://medpro.vn/sitemap/post-service-sitemap.xml'],'medlatec':['https://medlatec.vn/sitemap-tin-tuc.xml'],'vinmec':['https://www.vinmec.com/sitemap.xml'],'bcare':['https://bcare.vn/sitemap.xml'],'hongngoc':['https://hongngochospital.vn/sitemap.xml'],'hellodoctors':['https://hellodoctors.vn/sitemap.xml'],'tamanh':['https://tamanhhospital.vn/sitemap_index.xml'],'bacsivietnam':['https://bacsivietnam.vn/sitemap.xml'],'toplist':['https://toplist.vn/sitemap.xml'],'docosanblog':['https://www.docosan.com/blog/sitemap_index.xml']}
 def run(k):
     A=set()
     for u in root[k]:
         _,s,t,_f=g(u); L=loc(t); sub=[x for x in L if x.endswith('.xml') or '.xml' in x]; A|={x for x in L if '.xml' not in x}
         if s!=200: print(k,s,u)
         for x in sub[:70]:
-            if re.search('image|author|category|tag|drug|thuoc|doctor|video',x): continue
+            if re.search('image|author|category|tag|drug|thuoc|doctor|video|my-pham|cham-soc',re.sub('^https?://[^/]+','',x)): continue
             A|={y for y in loc(g(x)[2]) if '.xml' not in y}
     return k,sorted(A)
 
@@ -66,10 +66,10 @@ def dirs(r):
             if ck(sl)!=ck(fold(n)): continue
             x=re.sub('benh vien|trung tam y te|ttyt|bv|da khoa|khu vuc|thanh pho|thi xa|huyen|tinh|tp|quan|quoc te','',mid).strip()
             if x and x not in c: continue
-            aft=sl[m.end():].split()[:3]; s=3-(0 if not x else 1)-(1.0 if len(c.split())==1 and aft and ' '.join(aft[:2]) not in prov else 0)+(1 if k in('youmed','ivie') else .5 if k in('doco','alo','bcare') else 0)
+            aft=sl[m.end():].split()[:3]; s=3-(0 if not x else 1)-(1.0 if len(c.split())==1 and aft and ' '.join(aft[:2]) not in prov else 0)+(1 if k in('youmed','ivie','longchau') else .5 if k in('doco','alo','bcare') else 0)
             o[u]=max(o.get(u,-9),s)
     return sorted(o.items(),key=lambda x:-x[1])[:5]
-SKIP=re.compile(r'logo|icon|avatar|banner|zalo|phone|app-?store|google-?play|favicon|sprite|docosan-dat-lich|/doctor/.*bs|default|placeholder|qr|author|\.svg|\.gif|pixel|facebook|loading',re.I)
+SKIP=re.compile(r'logo|icon|avatar|banner|zalo|phone|app-?store|google-?play|favicon|sprite|docosan-dat-lich|/doctor/.*bs|default|placeholder|qr|author|BG_[0-9a-f]|Bg_Header|\.svg|\.gif|pixel|facebook|loading',re.I)
 def trang(u,r):
     s,t=g(u)[1:3]
     if not t: return []
@@ -135,4 +135,7 @@ if __name__=='__main__':
             if v is None: continue
             R[i]=v; k+=1
             if k%60==0: json.dump(R,open(out,'w'),ensure_ascii=False); print(k,'/',len(T),'có ứng viên',sum(bool(x['c']) for x in R.values()),round(time.time()-t0),'s',flush=True)
+    # ảnh xuất hiện ở từ 4 cơ sở trở lên là ảnh quảng cáo / giao diện của trang
+    import collections; cnt=collections.Counter(x['u'].split('/')[-1] for v in R.values() for x in v['c'])
+    for v in R.values(): v['c']=[x for x in v['c'] if cnt[x['u'].split('/')[-1]]<4]
     json.dump(R,open(out,'w'),ensure_ascii=False); print('XONG',k,'/',len(T),'có ứng viên',sum(bool(x['c']) for x in R.values()),round(time.time()-t0),'s')
