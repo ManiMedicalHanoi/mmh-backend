@@ -149,11 +149,11 @@ function dgApi_(user, p){
     who = (typeof tfWho_ === 'function') ? tfWho_(p) : null;
     if(!who || who.err) return { ok:false, code:'AUTH', error:(who && who.err) || 'Cần đăng nhập bằng email công ty.' };
   }
+  if(keyOk && dgS_(p.diag) === '1') return dgDiag_(p);
   var pic = dgS_(p.pic) || (who && who.pic) || (user && user.pic) || '';
   if(!pic) return { ok:false, error:'Thiếu PIC' };
   var on = dgOn_(), out = { ok:true, v:DG.VER, on:on, pic:pic, from:dgFrom_() };
   if(!on && !keyOk) { out.cur = []; out.next = []; out.n = 0; return out; }
-  if(keyOk && dgS_(p.diag) === '1') return dgDiag_(p);
   if(dgS_(p.week) === '1'){
     var r = dgCheck_(pic, p.from, p.to);
     out.cur = r.cur; out.next = r.next; out.n = r.n; out.nextFrom = r.nextFrom; out.nextTo = r.nextTo;
