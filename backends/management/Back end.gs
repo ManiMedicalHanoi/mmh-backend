@@ -1315,6 +1315,7 @@ function updateWeeklyRow(user, p){
   if(!row) return { ok:false, stale:true, error:'Không tìm thấy task '+(p.no||p.row||'')+STALE_MSG };
   var pic = String(sh.getRange(row, weeklyPicCol()).getValue()||'');   // ⭐ v5.2: cột PIC theo header
   if(!canEditPic(user, pic)) return { ok:false, error:'Bạn chỉ được sửa task của mình ('+pic+' không phải bạn).' };
+  var _oldRes = String(sh.getRange(row,9).getValue()||'');   /* 26/12/2026 — MMH_ReportReady.gs: nhật ký ghi rõ lần đổi kết quả */
   var _prevSt = String(sh.getRange(row,14).getValue()||'');   /* ⭐ v12.4: trạng thái TRƯỚC khi sửa */
   var u = p.updates;
   if(typeof u === 'string'){ try{ u = JSON.parse(u); }catch(e){ u = null; } }
@@ -1341,7 +1342,7 @@ function updateWeeklyRow(user, p){
   if(_n.status!==_st) sh.getRange(row,14).setValue(_n.status);
   if(_n.pct!==_pc)    sh.getRange(row,15).setValue(pctToCell(_n.pct));
   if(/complet/i.test(String(sh.getRange(row,14).getValue()||''))){ stampDone(sh, row, _prevSt); clampDoneFuture(sh, row); }   /* ⭐ v13.2 */
-  try{ var _nm=String(sh.getRange(row,7).getValue()||sh.getRange(row,6).getValue()||''); logActivity(user.pic,'update','cập nhật công việc "'+_nm+'"','',String(sh.getRange(row,2).getValue()||'')); }catch(e){}
+  try{ var _nm=String(sh.getRange(row,7).getValue()||sh.getRange(row,6).getValue()||''); logActivity(user.pic,'update','cập nhật công việc "'+_nm+'"'+(rrChanged_(_oldRes,u.result)?' · kết quả':''),'',String(sh.getRange(row,2).getValue()||'')); }catch(e){}
   /* ⭐ 03/12/2026: chọn trạng thái ngay trên dòng KEY TASK (hộp Sửa Key Task) ⇒ giữ đúng lựa chọn, không tự tính lại từ sub-task
      trong lượt này (sub-task đổi sau đó thì key lại tính theo sub-task; key Cancelled giữ nguyên — xem syncKeyRollup). */
   var _rowNo = String(sh.getRange(row,2).getValue()||'').trim().replace(/\.0$/,'');
@@ -1355,9 +1356,10 @@ function updateResultOnly(user, p){
   if(!row) return { ok:false, stale:true, error:'Không tìm thấy task '+(p.no||'')+STALE_MSG };
   var pic = String(sh.getRange(row, weeklyPicCol()).getValue()||'');   // ⭐ v5.2: cột PIC theo header
   if(!canEditPic(user, pic)) return { ok:false, error:'Bạn chỉ được sửa task của mình.' };
+  var _oldRes = String(sh.getRange(row, 9).getValue()||'');
   sh.getRange(row, 9).setValue(String(p.result==null?'':p.result));
   var nm=String(sh.getRange(row,7).getValue()||sh.getRange(row,6).getValue()||'');
-  logActivity(user.pic,'update','cập nhật kết quả "'+nm+'"','',String(sh.getRange(row,2).getValue()||''));
+  logActivity(user.pic,'update','cập nhật kết quả "'+nm+'"'+(rrChanged_(_oldRes,p.result)?' · kết quả':''),'',String(sh.getRange(row,2).getValue()||''));
   return { ok:true, message:'Đã lưu kết quả' };
 }
 /* ══════════════ ⭐ v8.1: TỰ TỔNG HỢP % + TRẠNG THÁI CHO KEY TASK ══════════════
@@ -2371,7 +2373,7 @@ function rrLog_(since){
       for(var i = v.length - 1; i >= 0; i--){
         var d = v[i][0]; d = Object.prototype.toString.call(d) === '[object Date]' ? Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') : String(d || '').slice(0, 10);
         if(!d) continue; if(d < since){ stop = true; break; }
-        if(!/update|progress|complete|add/.test(String(v[i][2]))) continue;
+        if(!/^(update|progress|complete|add)$/.test(String(v[i][2])) || !rrLogOk_(String(v[i][2]), v[i][3], d)) continue;
         var m = /"([\s\S]*)"/.exec(String(v[i][3] || '')); if(m) L[rrNm_(m[1])] = 1; if(v[i][4]) L[rrNm_(v[i][4])] = 1;
       }
       end = st - 1;

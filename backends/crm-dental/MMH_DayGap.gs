@@ -130,7 +130,8 @@ function dgReady_(pic, from, to, all){
     it.push({ k:'task', no:s.no, row:s.row, name:s.subTask, key:k.keyTask, start:a, end:b, status:s.status, progress:s.progress, result:s.result });
   }); }); }catch(e){}
   return rrCheck_(it, f, function(){
-    var L = {}; readActivity(3000).forEach(function(x){ if(x.tab === 'alltask' && /add|update/.test(x.action) && x.time.slice(0, 10) >= f) L[rrNm_(x.target)] = 1; }); return L;
+    var L = {}; readActivity(3000).forEach(function(x){ var d = x.time.slice(0, 10); if(d < f || !/^(add|update)$/.test(x.action)) return;
+      if(x.tab === 'alltask'){ if(rrLogOk_(x.action, x.detail, d)) L[rrNm_(x.target)] = 1; } else if(x.tab === 'weekly') L['v|' + rrNm_(x.target.split('/')[0])] = 1; }); return L;
   });
 }
 /* chỉ số đếm: ?action=dayGaps&diag=1&key=…&from= */
