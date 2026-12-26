@@ -678,6 +678,19 @@ def week_data(q):
     return {'ok': False, 'error': json.dumps(err, ensure_ascii=False)} if err else d
 
 
+def extended(d):
+    """26/12/2026: gói GIA HẠN (thông báo mời thầu mới có giờ đóng thầu sau tuần báo cáo) ⇒ chưa đóng thầu: bỏ khỏi nhóm chờ kết quả, gói NPP dự dùng giờ đóng thầu mới. Trả danh sách số TBMT."""
+    b = lambda no: re.sub(r'-\d+$', '', str(no or '').upper()); N = {}
+    for x in d.get('pkgs') or []:
+        c = str(x.get('close') or '')
+        if x['type'] == 'tbmt' and x.get('hits') and c[:10] > d['to'][:10]: N[b(x['no'])] = max(c, N.get(b(x['no']), ''))
+    hit = {b(x['no']) for k in ('mo', 'mo0') for x in d.get(k) or [] if b(x['no']) in N}
+    for k in ('mo', 'mo0'): d[k] = [x for x in d.get(k) or [] if b(x['no']) not in N]
+    for x in d.get('part') or []:
+        if x.get('b') in N and str(x.get('close') or '') < N[x['b']]: x['close'] = N[x['b']]; hit.add(x['b'])
+    return sorted(hit)
+
+
 def only_mails(d, names):
     """mode send (26/12/2026): chỉ gửi cho những người ghi ở ô to, lấy email trong danh sách nhận của tuần. Không khớp chắc chắn ⇒ None (không gửi)."""
     M = {}
@@ -707,6 +720,7 @@ def main():
     print(f"Tuần {d['from']} → {d['to']}: {len(d['pkgs'])} gói (+{d.get('more', 0)}) · vật tư KH chưa đọc HSMT {len(d.get('vt') or [])} · {d.get('stat')} · {d.get('ms')} ms")
     if MODE == 'live' and d.get('sent') and not FORCE: print('Tuần này đã gửi lúc', d['sent'], '— bỏ qua.'); return 0
     OUT.mkdir(exist_ok=True)
+    print('Gói gia hạn, chưa đóng thầu:', len(extended(d)))
     print('Gói NPP của MMH đang dự (file NPP):', len(PEND), '· đang dự (gộp):', len(d.get('part') or []), '· đóng thầu trong tuần:', len(d.get('mo') or []))
     try: d['won'] = won_goods(d)
     except Exception as e: print('Lỗi đọc hàng MANI trúng:', e); d['won'] = []
