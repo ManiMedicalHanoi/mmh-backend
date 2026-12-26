@@ -9,9 +9,9 @@ var MTA_SURG_ID = '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM';   /* file CRM 
 function mtaCfg_(team){
   var d = team ? team === 'dental' : /dental/.test(String(TEAM() || '').toLowerCase());
   return d ? { label:'Dental', tp:'TEAMDENTAL', pics:['Viet', 'Vinh', 'Phuong'],
-               secs:[['fc','Forecast'], ['td','Sales opportunities'], ['od','Distributor support orders'], ['vis','Field visits & plan'], ['pr','Product presentations'], ['oth','Other matters']] }
+               secs:[['fc','Forecast'], ['td','Sales opportunities'], ['od','Distributor support orders'], ['vis','Field visits & plan'], ['pr','Product presentations'], ['oth','Meeting note']] }
            : { label:'Surgical', tp:'TEAMSURGICAL', pics:['Viet Ha', 'Khang', 'Thang'],
-               secs:[['fc','Forecast'], ['td','Sales opportunities'], ['vis','Field visits & plan'], ['pr','Product presentations'], ['oth','Other matters']] };
+               secs:[['fc','Forecast'], ['td','Sales opportunities'], ['vis','Field visits & plan'], ['pr','Product presentations'], ['oth','Meeting note']] };
 }
 function mtaPk_(p){ return String(p || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function mtaEsc_(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -41,7 +41,7 @@ function mtaHtml_(cfg, w, rec, e){
   else cfg.secs.forEach(function(s, i){
     var k = s[0];
     h += '<p style="margin:16px 0 4px"><b>' + (i + 1) + '. ' + mtaEsc_(s[1]) + '</b></p>';
-    if(k === 'oth'){ h += String(d.other || '').trim() ? '<p style="margin:0 0 8px">' + mtaNl_(d.other) + '</p>' : '<p style="margin:0 0 8px">No other matters.</p>'; return; }
+    if(k === 'oth'){ h += String(d.other || '').trim() ? '<p style="margin:0 0 8px">' + mtaNl_(d.other) + '</p>' : '<p style="margin:0 0 8px">No meeting note for this period.</p>'; return; }
     var x = sm[k];
     if(x && x.res){ h += '<p style="margin:6px 0 0"><b><u>Results (' + mtaWk_(w, e) + ')</u></b></p>' + mtaUl_(x.res) +
       '<p style="margin:6px 0 0"><b><u>Plan for next week (' + mtaWk_(nx) + ')</u></b></p>' + (x.plan && x.plan.length ? mtaUl_(x.plan) : '<p style="margin:0 0 8px">—</p>'); }
