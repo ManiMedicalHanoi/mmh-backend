@@ -12,9 +12,10 @@
  *    RH_MeetingTeams nhóm · người ghi meeting note · thành viên (cách nhau dấu phẩy; nhóm MMH = mọi nhóm + người ghi ở ô này). Chưa có người ghi ⇒ thành viên nào tạo trước thì người đó phụ trách.
  *  API (GET hoặc POST payload JSON, phiên email tk; đi thẳng ở doGet / doPost ▸ mtgRoute_):
  *    mtgBoot {since}                                       ⇒ {gen, me, teams, items, people (HOD / Giám đốc / Admin)} | {same:true}
- *    mtgSave {slot, id?, ver?, date, from, to, pics, note, rid} ⇒ {item} · lỗi: PERM · EXISTS · STALE · INPUT
+ *    mtgSave {slot, id?, ver?, date, from, to, pics, note, acts?, rid} ⇒ {item} · lỗi: PERM · EXISTS · STALE · INPUT
  *    mtgDel  {id, ver, rid}                                ⇒ {id}
  *    mtgTeam {team, note:[PIC], members:[PIC]}             ⇒ {teams} (HOD / Giám đốc / Admin)
+ *    mtgAct · mtgFollow                                    việc cần làm sau họp: RH_MeetFollow.gs
  *    mtgDiag {key}  key = 8 ký tự cuối Script ID ⇒ chỉ số đếm
  *  Backend phòng ban + CRM đọc 2 sheet này để đưa cuộc họp vào báo cáo tuần: MMH_Meeting.gs.
  * ============================================================================
@@ -86,7 +87,7 @@ function mtgRows_() {
 function mtgFind_(id) { id = hubNorm(id); return mtgRows_().filter(function (x) { return x.id === id && !x.del; })[0] || null; }
 function mtgAt_(slot) { return mtgRows_().filter(function (x) { return x.slot === slot && !x.del; })[0] || null; }
 function mtgGen_() { return PropertiesService.getScriptProperties().getProperty('MTG_GEN') || '0'; }
-function mtgBust_() { MTG_MEM = {}; PropertiesService.getScriptProperties().setProperty('MTG_GEN', String(Date.now())); try { hubSC().remove('mtg:boot'); } catch (e) {} }
+function mtgBust_() { MTG_MEM = {}; PropertiesService.getScriptProperties().setProperty('MTG_GEN', String(Math.max(Date.now(), (+mtgGen_() || 0) + 1))); }
 /* người đang đăng nhập */
 function mtgWho_(p) {
   var c = rhCheck(p.tk); if (c.err) return { err: c.err };
@@ -99,17 +100,19 @@ function mtgEdit_(me, x) { var t = mtgTeam_(x.team); return me.admin || mtgSame_
 function mtgOut_(x, me) {
   var see = me.boss || mtgHas_(x.pics, me.pic) || mtgHas_((mtgTeam_(x.team) || {}).members, me.pic) || mtgSame_(x.by, me.pic);
   var o = { id: x.id, slot: x.slot, team: x.team, ym: x.ym, n: x.n, date: x.date, from: x.from, to: x.to, by: x.by, pics: x.pics, note: see ? x.note : '', done: !!x.note, at: x.at, ver: x.ver };
-  if (!see) o.hid = 1; return o;
+  if (!see) o.hid = 1; o.acts = see && typeof mfOf_ === 'function' ? mfOf_(x.id).map(mfOut_) : []; return o;
 }
 
 /* ------------------------------------------------------------------ API */
 function mtgRoute_(action, p) {
   try {
     if (action === 'mtgDiag') return mtgDiag_(p);
+    if (action === 'mtgFollow') return mfApi_(p);
     var me = mtgWho_(p); if (me.err) return { ok: false, code: 'AUTH', error: me.err };
     if (action === 'mtgBoot') return mtgBoot_(p, me);
     if (hubNorm(p.tm) === '1') return { ok: false, code: 'TEST', error: 'Chế độ TEST không ghi vào họp định kỳ.' };
     if (action === 'mtgSave') return mtgRid_(p, function () { return mtgSave_(p, me); });
+    if (action === 'mtgAct') return mtgRid_(p, function () { var r = mfAct_(p, me); if (r.ok) mfFlush_(); return r; });   /* việc sau họp: RH_MeetFollow.gs */
     if (action === 'mtgDel') return mtgRid_(p, function () { return mtgDel_(p, me); });
     if (action === 'mtgTeam') return mtgTeamSave_(p, me);
     return { ok: false, error: 'Lệnh không hợp lệ: ' + action };
@@ -167,9 +170,10 @@ function mtgSave_(p, me) {
     var x = { id: cur ? cur.id : 'MT' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), slot: sl.slot, team: sl.team, ym: sl.ym, n: sl.n, date: hubNorm(p.date), from: mtgHm_(p.from), to: mtgHm_(p.to), by: by, pics: pics,
       note: String(p.note == null ? '' : p.note).replace(/\r/g, '').trim(), at: mtgNow_(), upBy: me.pic, ver: cur ? cur.ver + 1 : 1 };
     var bad = mtgBad_(sl, x); if (bad) return { ok: false, code: 'INPUT', error: bad };
+    var fu = p.acts == null ? '' : mfSync_(x, p.acts, me); if (typeof fu === 'string' && fu) return { ok: false, code: 'INPUT', error: fu };
     var sh = mtgSh_('m'), row = cur ? cur.row : Math.max(2, sh.getLastRow() + 1);
     mtgWrite_(row, x, cur ? mtgS_(sh.getRange(row, 11).getValue()) : x.at);
-    mtgBust_(); return { ok: true, item: mtgOut_(x, me) };
+    if (fu) fu(); mtgBust_(); return { ok: true, item: mtgOut_(x, me) };
   });
 }
 function mtgDel_(p, me) {
@@ -177,7 +181,7 @@ function mtgDel_(p, me) {
     MTG_MEM = {}; var x = mtgFind_(p.id); if (!x) return { ok: true, id: hubNorm(p.id), gone: 1 };
     if (!mtgEdit_(me, x)) return { ok: false, code: 'PERM', error: 'Chỉ người ghi meeting note (' + x.by + ') được xoá.' };
     if (hubNorm(p.ver) && +p.ver !== x.ver) return { ok: false, code: 'STALE', error: 'Meeting note vừa được sửa ở nơi khác.', item: mtgOut_(x, me) };
-    var sh = mtgSh_('m'); x.del = true; x.ver++; x.at = mtgNow_(); x.upBy = me.pic; mtgWrite_(x.row, x, mtgS_(sh.getRange(x.row, 11).getValue()));
+    var sh = mtgSh_('m'); x.del = true; x.ver++; x.at = mtgNow_(); x.upBy = me.pic; mtgWrite_(x.row, x, mtgS_(sh.getRange(x.row, 11).getValue())); mfDrop_(x.id, me);
     mtgBust_(); return { ok: true, id: x.id };
   });
 }
