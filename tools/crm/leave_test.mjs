@@ -6,7 +6,7 @@ const ok = (c, t, x) => { n++; if (!c) { fail++; console.log('  ✗ ' + t, x ===
 
 for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical', 'Khang', 'Viet Ha'], ['crm-eyeless', 'Khang', 'Viet Ha']]) {
   console.log(dir);
-  const { c, book, run } = ctx(dir);
+  const { c, book, run } = ctx(dir); run('var _q = 0; Math.random = function(){ return (_q = (_q + 0.0137) % 1); }');   // giờ máy cố định ⇒ mã nghỉ phép trùng nhau khi số ngẫu nhiên trùng (lỗi oan ở CI 26/12/2026)
   Object.assign(c, { ME: { pic: me, level: 'pic', admin: false }, WK: [], TRIPS: [], MAILS: [] });
   run(`tfWho_ = function(){ return ME; }; ss = function(){ return book; }; ssReal_ = ss; readTab = function(k){ return k === 'weekly' ? WK : []; }; stRead_ = function(){ return { keys:[] }; };
        tfTrips = function(){ return { trips:TRIPS }; }; mmhMail_ = function(o){ MAILS.push(o); }; savePdfToDrive_ = function(){ return { ok:true }; }; rplAdd_ = rpMark_ = logAct = function(){}; phcDetect_ = function(){ return { n:0, chains:[] }; }; phcHtml_ = function(){ return ''; };`);
