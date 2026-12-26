@@ -2,10 +2,23 @@ name: Kho ảnh bệnh viện — nguồn miễn phí (website cơ sở, Commons
 # 26/12/2026: ảnh từ website của chính cơ sở + Wikimedia Commons, chấm bằng mô hình CLIP mở trên máy GitHub (không tốn phí) ⇒ artifact để xem bằng mắt rồi chọn (tools/bvanh/web_bv.py).
 on:
   workflow_dispatch:
+    inputs:
+      buoc: { description: 'tim = lấy ảnh ứng viên · gui = đưa ảnh đã chọn (research/bvanh/web_chon.json) lên Drive', default: 'tim' }
 permissions: { contents: read }
 concurrency: { group: bv-nguon, cancel-in-progress: true }
 jobs:
+  gui:
+    if: ${{ github.event.inputs.buoc == 'gui' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pillow
+          python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" > /tmp/e; set -a; . /tmp/e; set +a
+          python3 tools/bvanh/gui_web.py
   do:
+    if: ${{ github.event.inputs.buoc != 'gui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 100
     strategy: { fail-fast: false, matrix: { sh: [0, 1, 2, 3, 4, 5] } }
