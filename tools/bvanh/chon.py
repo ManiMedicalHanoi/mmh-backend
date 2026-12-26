@@ -129,7 +129,7 @@ ONLY = [x for x in (os.environ.get('BV_ONLY') or '').split(',') if x]
 OF = int(os.environ.get('BV_OF', '1')); N = int(os.environ.get('BV_N') or 0)
 DA = set()
 if os.environ.get('TH_URL') and not ONLY:   # cơ sở đã có ảnh trên Drive thì bỏ qua
-    try: DA = set(json.load(urllib.request.urlopen(os.environ['TH_URL'] + '?action=hsImgMap&key=' + urllib.parse.quote(os.environ['TH_KEY'], safe=''), timeout=90)).get('map') or {})
+    try: j = json.load(urllib.request.urlopen(os.environ['TH_URL'] + '?action=hsImgMap&key=' + urllib.parse.quote(os.environ['TH_KEY'], safe=''), timeout=90)); DA = set(j.get('map') or {}) - set(j.get('mp') or {})   # ảnh mô phỏng coi như chưa có ảnh
     except Exception as e: print('Chưa đọc được danh sách đã có ảnh:', str(e)[:80])
 I = [i for i in R if (i in ONLY if ONLY else i not in DA)]; I = [i for k, i in enumerate(I) if k % OF == int(SH)]; I = I[:N] if N else I; R = {i: R[i] for i in I}; print(len(R), 'cơ sở lượt này, đã có ảnh', len(DA))
 K = {}

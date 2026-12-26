@@ -1,0 +1,23 @@
+name: Kho ảnh bệnh viện — nguồn miễn phí (website cơ sở, Commons)
+# 26/12/2026: ảnh từ website của chính cơ sở + Wikimedia Commons, chấm bằng mô hình CLIP mở trên máy GitHub (không tốn phí) ⇒ artifact để xem bằng mắt rồi chọn (tools/bvanh/web_bv.py).
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: bv-nguon, cancel-in-progress: true }
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy: { fail-fast: false, matrix: { sh: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install -q pillow open_clip_torch torch torchvision --extra-index-url https://download.pytorch.org/whl/cpu
+          python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" >> $GITHUB_ENV
+      - run: python3 tools/bvanh/web_bv.py
+        env: { BV_SHARD: '${{ matrix.sh }}', BV_OF: '6' }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'web-${{ matrix.sh }}', path: work/web, retention-days: 7 }
