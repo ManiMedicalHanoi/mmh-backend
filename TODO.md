@@ -135,3 +135,8 @@
 - Luật "mỗi ngày làm việc có task" đang bật cho Dental + Surgical VN từ tuần 21/12/2026. Hỏi: áp dụng cho Eyeless (Trang) và 2 nhóm Thái không? (`DG.TEAMS` + app `v408-js`).
 - Ngày nghỉ phép hiện phải thêm 1 Công việc khác "Nghỉ phép"; nếu cần nút "Nghỉ phép" riêng thì làm thêm.
 - Bot ngày dùng model của bot tuần (Opus 5.5, effort low, 1 lần gọi / nhóm / ngày). Đổi sang Haiku: `tools/visit/config.json ▸ daily.model`.
+
+## Bệnh viện trọng tâm (26/12/2026, Giám đốc hỏi: "danh mục rõ ràng các viện và action, Sales tập trung vào account nào")
+- ⏳ Bản chạy thử đã gửi người dùng (file HTML có dữ liệu thật, KHÔNG đưa vào kho). Khung + cách chọn: `tools/focus/` (doc_kho.py, crm3.py đọc file kho thị trường + 2 file CRM ⇒ chon.mjs chọn 20 bệnh viện / Sales ⇒ dulieu.mjs ⇒ mau.html).
+  Cách chọn: bệnh viện × nhóm SP đến kỳ (có gói mới, NPP đang dự, hợp đồng còn ≤ 6 tháng hoặc đã hết ≤ 12 tháng), xếp theo giá trị / năm = phần hãng khác giữ + doanh số MANI sắp hết hạn.
+- Chờ người dùng duyệt rồi mới làm thật: danh sách chốt theo quý (trưởng nhóm), 1 form cập nhật (bước · vừa làm · việc tiếp theo · hạn), Họp nhóm CRM chạy theo danh sách, email sáng thứ Hai từng Sales, màn toàn cảnh cho Giám đốc.
