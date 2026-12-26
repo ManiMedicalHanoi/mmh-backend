@@ -8,8 +8,8 @@ on:
     - cron: '37 12 * * 5'    # chạy bù 19:37 (tuần đã gửi ⇒ bỏ qua)
   workflow_dispatch:
     inputs:
-      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng, in số đếm (kho công khai ⇒ không in thân email ra nhật ký; xem mẫu ⇒ dùng test) · live = gửi thật', default: 'test', type: choice, options: [test, dry, live] }
-      to: { description: 'test: tên PIC nhận thư thử', default: 'Giang' }
+      mode: { description: 'test = gửi THỬ cho 1 người (ô to) · dry = chỉ dựng, in số đếm (kho công khai ⇒ không in thân email ra nhật ký; xem mẫu ⇒ dùng test) · live = gửi thật mọi người · send = gửi thật CHỈ những người ở ô to', default: 'test', type: choice, options: [test, dry, live, send] }
+      to: { description: 'test: tên PIC nhận thư thử · send: các tên PIC, cách dấu phẩy', default: 'Giang' }
       from_day: { description: 'Từ ngày yyyy-mm-dd (trống = thứ Bảy tuần này)', default: '' }
       to_day: { description: 'Đến ngày yyyy-mm-dd (trống = thứ Sáu)', default: '' }
       force: { description: 'Gửi lại tuần đã gửi', type: boolean, default: false }
