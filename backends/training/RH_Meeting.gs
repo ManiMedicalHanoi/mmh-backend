@@ -22,7 +22,7 @@
  */
 var MTG = {
   FROM: '202612', T: { m: 'RH_Meetings', t: 'RH_MeetingTeams' },
-  H: ['Id', 'Slot', 'Month', 'Team', 'Date', 'From', 'To', 'NoteTaker', 'Attendees', 'Note', 'CreatedAt', 'UpdatedAt', 'UpdatedBy', 'Ver', 'Deleted'],
+  H: ['Id', 'Slot', 'Month', 'Team', 'Date', 'From', 'To', 'NoteTaker', 'Attendees', 'Note', 'CreatedAt', 'UpdatedAt', 'UpdatedBy', 'Ver', 'Deleted', 'MailAt'],
   HT: ['Team', 'Name', 'NoteTaker', 'Members', 'UpdatedAt', 'UpdatedBy'],
   TEAMS: [
     ['MKT', 'Marketing', '', 'Thuong, Minh Trang, Duc Anh, Trang, Tuyen'],
@@ -80,7 +80,7 @@ function mtgRows_() {
   if (last > 1) sh.getRange(2, 1, last - 1, MTG.H.length).getValues().forEach(function (r, i) {
     var sl = mtgSlot_(r[1]); if (!hubNorm(r[0]) || !sl) return;
     out.push({ row: i + 2, id: hubNorm(r[0]), slot: sl.slot, team: sl.team, ym: sl.ym, n: sl.n, date: mtgS_(r[4]).slice(0, 10), from: mtgS_(r[5]), to: mtgS_(r[6]), by: hubNorm(r[7]),
-               pics: mtgList_(r[8]), note: String(r[9] == null ? '' : r[9]).trim(), at: mtgS_(r[11]), upBy: hubNorm(r[12]), ver: +r[13] || 1, del: !!hubNorm(r[14]) });
+               pics: mtgList_(r[8]), note: String(r[9] == null ? '' : r[9]).trim(), at: mtgS_(r[11]), upBy: hubNorm(r[12]), ver: +r[13] || 1, del: !!hubNorm(r[14]), mail: hubNorm(r[15]) });
   });
   return (MTG_MEM.m = out);
 }
@@ -99,7 +99,7 @@ function mtgCan_(me, t) { return me.admin || (t.note.length ? mtgHas_(t.note, me
 function mtgEdit_(me, x) { var t = mtgTeam_(x.team); return me.admin || mtgSame_(x.by, me.pic) || !!(t && mtgHas_(t.note, me.pic)); }
 function mtgOut_(x, me) {
   var see = me.boss || mtgHas_(x.pics, me.pic) || mtgHas_((mtgTeam_(x.team) || {}).members, me.pic) || mtgSame_(x.by, me.pic);
-  var o = { id: x.id, slot: x.slot, team: x.team, ym: x.ym, n: x.n, date: x.date, from: x.from, to: x.to, by: x.by, pics: x.pics, note: see ? x.note : '', done: !!x.note, at: x.at, ver: x.ver };
+  var o = { id: x.id, slot: x.slot, team: x.team, ym: x.ym, n: x.n, date: x.date, from: x.from, to: x.to, by: x.by, pics: x.pics, note: see ? x.note : '', done: !!x.note, at: x.at, ver: x.ver, mail: x.mail || '' };
   if (!see) o.hid = 1; o.acts = see && typeof mfOf_ === 'function' ? mfOf_(x.id).map(mfOut_) : []; return o;
 }
 
@@ -112,7 +112,8 @@ function mtgRoute_(action, p) {
     if (action === 'mtgBoot') return mtgBoot_(p, me);
     if (hubNorm(p.tm) === '1') return { ok: false, code: 'TEST', error: 'Chế độ TEST không ghi vào họp định kỳ.' };
     if (action === 'mtgSave') return mtgRid_(p, function () { return mtgSave_(p, me); });
-    if (action === 'mtgAct') return mtgRid_(p, function () { var r = mfAct_(p, me); if (r.ok) mfFlush_(); return r; });   /* việc sau họp: RH_MeetFollow.gs */
+    if (action === 'mtgAct') return mtgRid_(p, function () { var r = mfAct_(p, me); if (r.ok) mfFlush_(); return r; });   /* việc cần follow sau họp: RH_MeetFollow.gs */
+    if (action === 'mtgMail') return mtgRid_(p, function () { return mfMail_(p, me); });
     if (action === 'mtgDel') return mtgRid_(p, function () { return mtgDel_(p, me); });
     if (action === 'mtgTeam') return mtgTeamSave_(p, me);
     return { ok: false, error: 'Lệnh không hợp lệ: ' + action };
@@ -151,7 +152,7 @@ function mtgBad_(sl, d) {
 function mtgWrite_(row, x, created) {
   var sh = mtgSh_('m'), rg = sh.getRange(row, 1, 1, MTG.H.length), txt = function (s) { return /^[=+]/.test(s) ? ' ' + s : s; };   /* chữ bắt đầu bằng = không thành công thức */
   rg.setNumberFormat('@');   /* mọi ô là chữ ⇒ Sheet không tự đổi ngày, giờ, "=…" */
-  rg.setValues([[x.id, x.slot, x.ym, x.team, x.date, x.from, x.to, x.by, x.pics.join(', '), txt(x.note), created, x.at, x.upBy, String(x.ver), x.del ? 'x' : '']]);
+  rg.setValues([[x.id, x.slot, x.ym, x.team, x.date, x.from, x.to, x.by, x.pics.join(', '), txt(x.note), created, x.at, x.upBy, String(x.ver), x.del ? 'x' : '', x.mail || '']]);
 }
 function mtgSave_(p, me) {
   var id = hubNorm(p.id), sl = mtgSlot_(p.slot);
@@ -168,7 +169,7 @@ function mtgSave_(p, me) {
     if (!hubNorm(p.pics)) pics = t.members.slice();
     if (mtgHas_(t.members, by) && !mtgHas_(pics, by)) pics.unshift(by);
     var x = { id: cur ? cur.id : 'MT' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), slot: sl.slot, team: sl.team, ym: sl.ym, n: sl.n, date: hubNorm(p.date), from: mtgHm_(p.from), to: mtgHm_(p.to), by: by, pics: pics,
-      note: String(p.note == null ? '' : p.note).replace(/\r/g, '').trim(), at: mtgNow_(), upBy: me.pic, ver: cur ? cur.ver + 1 : 1 };
+      note: String(p.note == null ? '' : p.note).replace(/\r/g, '').trim(), at: mtgNow_(), upBy: me.pic, ver: cur ? cur.ver + 1 : 1, mail: cur ? cur.mail : '' };
     var bad = mtgBad_(sl, x); if (bad) return { ok: false, code: 'INPUT', error: bad };
     var fu = p.acts == null ? '' : mfSync_(x, p.acts, me); if (typeof fu === 'string' && fu) return { ok: false, code: 'INPUT', error: fu };
     var sh = mtgSh_('m'), row = cur ? cur.row : Math.max(2, sh.getLastRow() + 1);

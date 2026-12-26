@@ -58,7 +58,7 @@ function hwWarm() {
   try { out.wtk = wtkTick_(false); } catch (e) { out.errors.push('wtk: ' + e); }   // ★ v3.47 — đánh thức bot tải hồ sơ thầu
   try { out.fk = fkTick_(); } catch (e) { out.errors.push('fk: ' + e); }
   try { if (typeof craTick_ === 'function') out.cra = craTick_(); } catch (e) { out.errors.push('cra: ' + e); }   // ★ v3.74 — nhắc sáng việc giao trên CRM (RH_CrmAssign.gs)
-  try { if (typeof mfTick_ === 'function') out.mf = mfTick_(); } catch (e) { out.errors.push('mf: ' + e); }   // ★ v3.92 — việc sau họp: email sáng (RH_MeetFollow.gs)
+  try { if (typeof mfTick_ === 'function') out.mf = mfTick_(); } catch (e) { out.errors.push('mf: ' + e); }   // ★ v3.92 — việc follow-up: email sáng (RH_MeetFollow.gs)
   try { out.tkk = tkkTick_(); } catch (e) { out.errors.push('tkk: ' + e); }
   try { out.mr = mrTick_(); } catch (e) { out.errors.push('mr: ' + e); }        // ★ v3.61 — hàng chờ email tự động mmh.notify (RH_MailRelay.gs)      // ★ v3.58 — email quá hạn 7:00 + tổng hợp tuần HOD (RH_TaskKick.gs)         // ★ v3.54 — đồng bộ / nhắc việc Theo dõi thầu CRM Surgical (RH_FuKick.gs)
   try { out.rhp = rhpTick_(false); } catch (e) { out.errors.push('rhp: ' + e); }   // ★ v3.62 — thông báo đẩy Tender Map (RH_TenderPush.gs)

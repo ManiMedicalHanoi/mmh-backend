@@ -3,7 +3,7 @@
  * HỌP ĐỊNH KỲ (Meeting 1 giữa tháng · Meeting 2 cuối tháng của từng nhóm, MMH Monthly Meeting đầu tháng) vào BÁO CÁO TUẦN của MỌI người tham dự.
  *   · Dữ liệu do Training Hub ghi (RH_Meeting.gs, sheet RH_Meetings của Training Master) — ở đây CHỈ ĐỌC, không chép vào sheet WEEKLY / ALL TASK.
  *   · mtgKeys_(): Key task ảo, 1 sub-task / người tham dự (cùng dạng readWeekly / stRead_) ⇒ có trong email + PDF báo cáo tuần, ngày họp tính là đã có việc (MMH_PlanGap / MMH_DayGap).
- *   · Việc sau họp (sheet RH_MeetActions, RH_MeetFollow.gs): sub-task của đúng PIC. Đã lên kế hoạch ⇒ như việc thường (cần cập nhật kết quả, tính quá hạn); chưa lên kế hoạch ⇒ chỉ hiện, không chặn.
+ *   · Việc cần follow sau họp (sheet RH_MeetActions, RH_MeetFollow.gs): sub-task của đúng người phụ trách, như việc thường (cần cập nhật kết quả, tính quá hạn).
  *   · Chưa có meeting note mà đã tới ngày họp ⇒ chỉ NGƯỜI GHI bị nhắc cập nhật (MMH_ReportReady.gs), người tham dự không bị chặn, không tính quá hạn.
  * Lỗi đọc ⇒ trả rỗng, báo cáo vẫn gửi. Tắt khẩn cấp: Script Property MTG_OFF = 1. Không thêm dịch vụ Google mới.
  * ═══════════════════════════════════════════════════════════════════════ */
@@ -51,9 +51,8 @@ function mtgKeys_(){
         result:done ? x.note : me ? '' : 'Meeting note: ' + x.by + ' sẽ cập nhật.', vSrc:me ? '' : 'meet', __noOd:!me, __src:MTGV.SRC };
     });
     (x.acts || []).forEach(function(a){
-      var op = a.st === 'open', nm2 = op ? 'Việc sau họp: ' + a.work.replace(/\s+/g, ' ').slice(0, 120) : a.task;
-      k.subs.push({ no:'M', row:0, parentNo:'M', name:nm2, subTask:nm2, type:'Meeting', pic:a.pic, start:op ? x.date : a.start, planned:op ? x.date : a.due, revised:'', actual:'', status:a.st === 'done' ? 'Completed' : op || !a.pct ? 'To Do' : 'In Progress', progress:a.st === 'done' ? 100 : a.pct,
-        result:op ? 'Chưa lên kế hoạch.' : a.res, vSrc:a.st === 'plan' ? '' : 'meet', __noOd:op, __src:MTGV.SRC });
+      k.subs.push({ no:'M', row:0, parentNo:'M', name:a.task, subTask:a.task, type:'Meeting', pic:a.pic, start:x.date, planned:a.due, revised:'', actual:'', status:a.st === 'done' ? 'Completed' : a.pct ? 'In Progress' : 'To Do', progress:a.st === 'done' ? 100 : a.pct,
+        result:a.res, vSrc:a.st === 'done' ? 'meet' : '', __noOd:false, __src:MTGV.SRC });
     });
     return k;
   }); }catch(e){ return []; }
