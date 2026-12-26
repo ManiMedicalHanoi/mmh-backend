@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Report Hub · Màn hình Hôm nay (bản mẫu)</title>
+<meta name="claude:search" content="Bản mẫu bấm thử của màn hình mở đầu Report Hub: một cảnh 3D cho thấy việc chính hôm nay, việc được giao và được nhắc, tiến độ từng việc, KPI và tóm tắt tuần. Người xem đổi vai trò, thêm việc, cập nhật kết quả, đọc giải thích và ghi góp ý theo từng phần. Dữ liệu là dữ liệu mẫu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="js/man-hinh.js">
+<link rel="modulepreload" href="js/du-lieu.js">
+<link rel="modulepreload" href="js/canh.js">
+<link rel="modulepreload" href="js/do-vat.js">
+<link rel="modulepreload" href="js/do-that.js">
+<link rel="modulepreload" href="js/mau-bo.js">
+<link rel="modulepreload" href="js/nguoi.js">
+<link rel="modulepreload" href="lib3/three.module.min.js">
+<link rel="modulepreload" href="lib3/RoomEnvironment.js">
+<link rel="modulepreload" href="lib3/RoundedBoxGeometry.js">
+</head>
+<body>
+<header class="thu" id="thu">
+  <span class="thu-ten"><b>Bản mẫu</b><span>dữ liệu hư cấu</span></span>
+  <div class="vai" id="vai" role="group" aria-label="Xem theo vai trò"></div>
+  <label class="vai-chon"><span>Xem vai</span><select id="vaiChon"></select></label>
+  <button class="gop-nut" id="gopNut" type="button"><span>Giải thích</span><span class="dai"> và</span><span class="ngan">,</span><span> góp ý</span><i id="gopSo" hidden></i></button>
+</header>
+
+<main class="app" id="app">
+  <div class="san" id="san"><div class="tram-lop" id="tramLop"></div></div>
+
+  <div class="dau" id="dau">
+    <div class="dau-hang">
+      <span class="hieu"><img src="img/mani.svg" alt="MANI"><span class="hieu-ten">Report Hub</span><span class="hieu-ngay" id="ngayNho"></span></span>
+      <span class="dau-phai">
+        <button class="kpi" id="kpiNut" type="button" aria-expanded="false"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle id="kpiVong" cx="22" cy="22" r="18" pathLength="100"/></svg><b id="kpiSo"></b><span>KPI quý này</span></button>
+        <button class="day-nut" id="dayNut" type="button">Report Hub đầy đủ</button>
+        <button class="anh-ng" id="anhNg" type="button"></button>
+      </span>
+    </div>
+    <div class="tieu" id="tieu">
+      <p class="ngay" id="ngay"></p>
+      <h1><span class="so" id="so"></span><span class="don" id="don"></span></h1>
+      <p class="phu" id="phu"></p>
+      <button class="them-nua" id="nua" type="button" hidden></button>
+    </div>
+    <div class="chon">
+      <div class="doan" id="pv" role="group" aria-label="Phạm vi xem"></div>
+      <div class="doan" id="ky" role="group" aria-label="Thời gian"></div>
+    </div>
+  </div>
+  <button class="lui" id="lui" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Quay lại</span></button>
+
+  <div class="chan" id="chan">
+    <button class="tuan" id="tuan" type="button"><span class="tuan-chu"><b id="tuanTen"></b><span id="tuanTom"></span></span><span class="tuan-cot" id="tuanCot" aria-hidden="true"></span></button>
+    <form class="them" id="them" autocomplete="off">
+      <div class="th-mo" id="thMo" hidden>
+        <div class="th-goi" id="thGoi"></div>
+        <div class="th-xem" id="thXem" hidden>
+          <img id="thAnh" alt="" width="132" height="104">
+          <div class="th-o">
+            <label>Loại việc<select id="thLoai"></select></label>
+            <label>Hạn<select id="thHan"></select></label>
+            <label id="thAiO">Người làm<select id="thAi"></select></label>
+            <label>Thuộc Key task<select id="thKt"></select></label>
+          </div>
+        </div>
+      </div>
+      <div class="th-hang"><label class="an-chu" for="thO">Thêm việc mới</label><input id="thO" type="text" enterkeyhint="done" placeholder="Thêm việc mới"><button class="chinh" type="submit">Thêm việc</button></div>
+    </form>
+  </div>
+
+  <aside class="phieu" id="phieu" hidden aria-label="Chi tiết việc"></aside>
+  <div class="bao" id="bao" role="status" aria-live="polite"></div>
+  <div class="hop" id="hop" hidden></div>
+  <div class="nap" id="cho">Đang dựng màn hình…</div>
+</main>
+<aside class="gy" id="gy" hidden aria-label="Giải thích và góp ý"></aside>
+<div class="soi" id="soi" hidden aria-hidden="true"></div>
+<section class="day-du" id="dayDu" hidden aria-label="Report Hub đầy đủ"></section>
+<script type="module" src="js/man-hinh.js"></script>
+</body>
+</html>
