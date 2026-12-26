@@ -5,7 +5,7 @@ Lưới an toàn, không phụ thuộc việc Sales có bấm theo dõi: gói kh
 tách Nha khoa · Nhãn khoa · Ngoại khoa và loại sản phẩm; chủ đầu tư chia 3 nhóm: Khách hàng MANI (có PIC chăm sóc trong CRM) ·
 Đã có lịch sử trúng thầu MANI · Chủ đầu tư mới. Dữ liệu: tender-info ▸ botWeek (MMH_WatchWeekly.gs). Gửi bằng mmh.notify (tools/npp/notify_mail.py).
 
-Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry | send (gửi thật, CHỈ những người ở TW_TEST_TO, cách dấu phẩy; không đánh dấu tuần đã gửi) · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
+Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry | send (gửi thật, CHỈ những người ở TW_TEST_TO, cách dấu phẩy; chỉ ghi nhận tuần đã gửi khi đủ mọi Sales) · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
 """
 import os, sys, json, html, time, pathlib, datetime, urllib.request, re, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -760,13 +760,14 @@ def main():
     if MODE == 'send':
         N = [x.strip() for x in TEST_TO.split(',') if x.strip()]; L = only_mails(d, N)
         if not L: print('::error::Không khớp được người nhận', N, '— không gửi.'); return 1
+        full = set(d.get('toNames') or []) <= set(N)          # gửi đủ mọi Sales ⇒ ghi nhận như thư chính của tuần (tuần sau không báo lại các gói này)
         to, cc, d['toNames'], d['ccNames'] = [m for x in L for m in x], [], N, []
     if not to: print('::error::Không tra được email người nhận', d.get('toNames')); return 1
     notify_mail.send(to, cc, ('[Thử] ' if MODE == 'test' else '') + subj, body, 'Vui lòng xem email ở chế độ HTML.', inline=imgs, attach=[xl] if xl else [],
                      name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI')
     mask = lambda e: re.sub(r'^(.{2})[^@]*', r'\1***', e)
     print('Đã gửi tới', ', '.join(d.get('toNames') or []), '(' + ', '.join(mask(x) for x in to) + ') · CC', ', '.join(d.get('ccNames') or []), '(' + ', '.join(mask(x) for x in cc) + ')')
-    if MODE == 'live': post({'action': 'botWeek', 'op': 'mark', 'to': d['to'], 'nos': build.nos})
+    if MODE == 'live' or (MODE == 'send' and full): post({'action': 'botWeek', 'op': 'mark', 'to': d['to'], 'nos': build.nos})
     return 0
 
 
