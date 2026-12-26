@@ -30,7 +30,7 @@ var EHG = {
     { id: 'final', on: true, at: 'D-1',               to: 'all',      mode: 'confirm' },
     { id: 'int',   on: true, at: 'D-21,D-14,D-7,D-3', to: 'internal', mode: 'auto' }
   ],
-  RULE_VI: { prog: 'Cập nhật tình hình tuyển sinh', low: 'Nhắc đối tác chưa đạt chỉ tiêu', final: 'Nhắc lịch trước 1 ngày', int: 'Báo nội bộ khi tuyển sinh chậm', manual: 'Thông báo gửi tay', thieu: 'Báo thiếu khách, nhờ mời thêm' },
+  RULE_VI: { prog: 'Cập nhật tuyển sinh', low: 'Thông báo đối tác chưa đạt chỉ tiêu', final: 'Thông báo lịch sự kiện', int: 'Báo nội bộ khi tuyển sinh chậm', manual: 'Thông báo gửi tay', thieu: 'Thông báo số khách còn thiếu' },
   KINDS: ['NPP', 'Đại lý', 'Trường / Viện', 'Hội / Bệnh viện', 'KOL', 'Khác'],
   APP_P: 'https://manimedicalhanoi.github.io/MMH-Event-MKTOnline/doi-tac.html'
 };
@@ -312,10 +312,10 @@ function ehgMail_(ev, pt, rule, st, intro, R){
   if (where) rows.push(['Địa điểm', where]);
   rows = rows.concat(ehtDong_(ev, pt, st, R));   /* v2.8: hoàn tất / chưa hoàn tất, MMH mời / nhà phân phối mời, còn thiếu */
   var lead = intro ? String(intro) :
-    rule === 'final' ? 'MANI Medical Hanoi xin nhắc lịch sự kiện diễn ra vào ngày mai. Kính đề nghị Quý đối tác thông báo lại tới khách hàng đã đăng ký và hỗ trợ đón tiếp theo kế hoạch đã thống nhất.' :
-    rule === 'thieu' ? 'MANI Medical Hanoi xin cập nhật tình hình đăng ký của sự kiện. Số khách hiện chưa đủ so với mục tiêu; kính mong Quý đối tác hỗ trợ mời thêm khách và nhắc các khách đã điền thông tin hoàn tất đăng ký.' :
-    rule === 'low' ? 'MANI Medical Hanoi xin cập nhật tình hình đăng ký của sự kiện. Số khách đăng ký qua Quý đối tác hiện chưa đạt nhịp cần thiết so với chỉ tiêu đã thống nhất; kính mong Quý đối tác hỗ trợ đẩy mạnh mời khách trong những ngày tới.' :
-    'MANI Medical Hanoi xin gửi Quý đối tác cập nhật tình hình đăng ký tham dự sự kiện đồng tổ chức như sau:';
+    rule === 'final' ? (st.dleft === 1 ? 'MANI Medical Hanoi xin thông báo sự kiện diễn ra vào ngày mai, thông tin chi tiết như sau:' : 'MANI Medical Hanoi xin thông báo lịch sự kiện, thông tin chi tiết như sau:') :
+    rule === 'thieu' ? 'MANI Medical Hanoi xin thông báo số khách đăng ký hiện chưa đạt mục tiêu của sự kiện, thông tin chi tiết như sau:' :
+    rule === 'low' ? 'MANI Medical Hanoi xin thông báo số khách đăng ký qua Quý đối tác hiện chưa đạt chỉ tiêu đã thống nhất, thông tin chi tiết như sau:' :
+    'MANI Medical Hanoi xin gửi Quý đối tác cập nhật tuyển sinh của sự kiện như sau:';
   var td = 'padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid #E3EAF2';
   var html = '<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;line-height:1.55;color:#232C36">' +
     '<p>Kính gửi Quý đối tác ' + ehH_(ehS_(pt.name)) + (ehS_(pt.contact) ? ' (' + ehH_(pt.contact) + ')' : '') + ',</p><p>' + ehH_(lead).replace(/\n/g, '<br>') + '</p>' +
@@ -324,7 +324,7 @@ function ehgMail_(ev, pt, rule, st, intro, R){
     '<p>Mọi trao đổi xin vui lòng phản hồi email này.</p><p>Trân trọng,<br><b>' + ehH_(ow) + '</b><br>' + ehH_(title) + ' · MANI Medical Hanoi</p></div>';
   var text = 'Kính gửi Quý đối tác ' + ehS_(pt.name) + ',\n\n' + lead + '\n\n' + rows.map(function(r){ return '- ' + r[0] + ': ' + r[1]; }).join('\n') +
     '\n\nXem số đăng ký cập nhật hằng ngày: ' + link + '\n\nTrân trọng,\n' + ow + '\n' + title + ' · MANI Medical Hanoi';
-  var subj = (rule === 'final' ? 'Nhắc lịch' : rule === 'thieu' ? 'Mời thêm khách' : 'Cập nhật đăng ký') + ' — ' + ehS_(ev.name) + ' (' + when + ')';
+  var subj = (rule === 'final' ? 'Thông báo lịch sự kiện' : rule === 'thieu' || rule === 'low' ? 'Thông báo số khách còn thiếu' : 'Cập nhật tuyển sinh') + ': ' + ehS_(ev.name) + ' (' + when + ')';
   var cc = [ehS_(pt.cc), owMail].filter(String).join(',');
   return { to: ehS_(pt.email), cc: cc, subject: subj, html: html, text: text, from: ow };
 }
