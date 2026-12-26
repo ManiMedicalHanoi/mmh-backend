@@ -106,6 +106,8 @@ def mot(a):
     if os.environ.get('BV_WEB') == '1' and CL and not any(c['chac'] >= 2 for _, _, c in ch):
         W = tim_web(r)
         if W: c2, ly2, loi = nhin(r, W); ch, ly = (c2, 'tìm web · ' + ly2) if c2 or not ch else (ch, ly)
+    if r['t'] == 'ttyt' and any(re.match(r'(bệnh viện|bv)\b', x.lower()) for x in r['gan']):   # có bệnh viện riêng cùng địa danh ⇒ biển phải ghi Trung tâm Y tế
+        ch = [x for x in ch if not re.search(r'bệnh viện', x[2]['bien'].lower()) or 'trung tâm' in x[2]['bien'].lower()]
     out['a'] = []; out['ly'] = ly
     if loi and not ch: out['loi'] = 1
     for k, (im, x, c) in enumerate(ch):
