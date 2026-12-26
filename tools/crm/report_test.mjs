@@ -1,0 +1,66 @@
+// Thử BÁO CÁO TUẦN của 8 backend cùng 1 kiểu (MMH_ReportFmt.gs): chạy đúng hàm gửi thật (sendWeeklyReport / sendReport_) với dữ liệu bịa, soát email + PDF.
+// Chạy: node tools/crm/report_test.mjs   (OUT=<thư mục> ⇒ ghi email / PDF dạng HTML để mở xem)
+import fs from 'node:fs'; import path from 'node:path'; import { ctx, ROOT } from './gas_ctx.mjs';
+let fail = 0, n = 0;
+const ok = (c, t, x) => { n++; if (!c) { fail++; console.log('  ✗ ' + t, x === undefined ? '' : JSON.stringify(x).slice(0, 500)); } };
+const same = (d, f) => fs.readFileSync(path.join(ROOT, 'backends', d, f), 'utf8');
+const ALL = ['marketing', 'backoffice', 'management', 'crm-dental', 'crm-surgical', 'crm-eyeless', 'crm-thai', 'crm-thai-dental'];
+ok(new Set(ALL.map(d => same(d, 'MMH_ReportFmt.gs'))).size === 1, 'MMH_ReportFmt.gs giống hệt ở 8 backend');
+ok(new Set(ALL.slice(0, 3).map(d => same(d, 'MMH_WeeklyExtra.gs'))).size === 1, 'MMH_WeeklyExtra.gs giống hệt ở 3 backend');
+
+const HEAD = ['No.', null, 'Start date', 'Deadline', 'Progress', 'Plan &amp; result', 'Status'], long = Array.from({ length: 40 }, (_, i) => 'Dòng ' + (i + 1)).join('\n');
+const text = h => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+function look(dir, m, o) {
+  const h = m.htmlBody, p = m.attachments[0].html, T = text(h), P = text(p);
+  ok(/<p[^>]*>Dear All,<\/p>/.test(h) && !/Dear all/.test(h), 'lời chào Dear All,');
+  ok(T.includes('Please find below my weekly report and the plan for next week. Report by: ' + o.name + ' (' + o.title + ')'), 'câu mở đầu + họ tên + chức danh', T.slice(0, 260));
+  ok(T.includes('Best regards, ' + o.name + ' — ' + o.title) && P.includes('Weekly Report &amp; Next-Week Plan – ' + o.name), 'chữ ký + đầu PDF có họ tên');
+  ok(m.subject === 'RE: Weekly Report (' + o.dept + ') ' + o.name + ' — Week 21/12/2026–27/12/2026' + (o.test || ''), 'tiêu đề', m.subject);
+  ok(m.name === o.name + ' (' + o.app + ')', 'tên người gửi', m.name); ok(m.attachments[0].n === o.file, 'tên file PDF', m.attachments[0].n);
+  const heads = [...h.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(x => x[1].replace(/&nbsp;.*/, '').trim()); ok(JSON.stringify(heads) === JSON.stringify(o.heads), 'các mục', heads);
+  const th = [...h.matchAll(/<thead>(.*?)<\/thead>/g)].map(x => [...x[1].matchAll(/<th [^>]*>(.*?)<\/th>/g)].map(y => y[1])); ok(th.length && th.every(r => r.length === 7 && r.every((c, i) => HEAD[i] === null || c === HEAD[i])), 'mọi bảng cùng 7 cột', th);
+  ok((p.match(/<thead>/g) || []).length === 1 && p.includes('print-color-adjust:exact') && p.includes('size:A4 landscape'), 'PDF 1 bảng, 1 hàng tiêu đề, in kèm màu');
+  for (const s of [h, p]) { ok(!/undefined|\[object|NaN/.test(s), 'không lộ undefined / NaN', (s.match(/.{60}(undefined|\[object|NaN).{40}/) || [])[0]); ok((s.match(/<table/g) || []).length === (s.match(/<\/table>/g) || []).length && (s.match(/<tbody/g) || []).length === (s.match(/<\/tbody>/g) || []).length, 'thẻ đóng đủ'); }
+  for (const w of o.words) ok(T.includes(w) && P.includes(w), 'có nội dung: ' + w);
+  ok(!/Tuần này|Tuần sau|Tiến độ|Quá hạn|Kế hoạch tuần/.test(T.replace(/GÕ TAY.*?HẾT/g, '')), 'chữ của mẫu không lẫn tiếng Việt');
+  if (process.env.OUT) { fs.writeFileSync(path.join(process.env.OUT, dir + '-email.html'), '<meta charset="utf-8">' + h); fs.writeFileSync(path.join(process.env.OUT, dir + '-pdf.html'), p); }
+}
+const users = (run, m) => run('rfmtNames_ = function(){ return ' + JSON.stringify(m) + '; }');
+
+// ── 3 backend Report Hub
+for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing Team Leader', 'Marketing & Product', 'MKT'], ['backoffice', 'Mai', 'Accounting PIC', 'Back Office', 'BO'], ['management', 'Hoa', 'Head of Back Office', 'Management', 'MGMT']]) {
+  console.log(dir); const { c, run } = ctx(dir), J = x => JSON.parse(JSON.stringify(x)); c.MAILS = []; c.LOGS = [];
+  c.KEYS = [{ no: '12', keyTask: 'Việc <A> & B', type: 'Financial', pic: 'Hau', __src: 'Back Office', subs: [
+      { no: '12.1', name: 'Đã xong', pic, start: '2026-12-21', planned: '2026-12-23', status: 'Completed', progress: 100, result: '**I. Mục 1**\nGhi chú: xong\nhttps://vi.du/a?b=1&c=2' },
+      { no: '12.2', name: 'Đang làm', pic, start: '2026-12-22', planned: '2026-12-30', status: 'In Progress', progress: 40, result: long },
+      { no: '12.3', name: 'Trễ hạn', pic, start: '2026-12-01', planned: '2026-12-10', status: 'In Progress', progress: 0, result: '' }] }];
+  run('xsReadWeeklyAll = function(){ return KEYS; }; mmhMail_ = function(o){ MAILS.push(o); }; logActivity = function(){}; rplAdd_ = function(){ LOGS.push(arguments); };'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ', hau: 'Lê Văn Giả' });
+  const u = J(c.userByPic(pic)); let r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, trnPic: pic, trn: JSON.stringify([{ d: '2026-12-29', tp: 'Buổi học', ro: 'tr', tm: '09:00', st: 'Plan' }]) }));
+  ok(r.ok && c.MAILS.length === 1 && c.LOGS.length === 1, 'gửi chính thức ⇒ 1 thư + ghi nhật ký', r);
+  const o = { name: 'Trần Thị Đỗ', title, dept, app: 'MMH Report Hub', file: 'MMH_' + tag + '_Weekly_TranThiDo_2026-12-21.pdf',
+    heads: ['① This week (21/12/2026 – 27/12/2026)', '② Overdue tasks — past deadline, not completed (1)', '③ Plan for next week (28/12/2026 – 03/01/2027)'],
+    words: ['Back Office · Financial · PIC: Lê Văn Giả', 'Việc &lt;A&gt; &amp; B', 'I. Mục 1', 'Dòng 40', 'OVERDUE', 'Training (Training Hub)', 'Role: Trainer'] };
+  look(dir, c.MAILS[0], o); ok(/<b>Ghi chú:<\/b> xong/.test(c.MAILS[0].htmlBody) && /<a href="https:\/\/vi\.du\/a\?b=1&amp;c=2"/.test(c.MAILS[0].htmlBody), 'nhãn in đậm, link bấm được');
+  ok(!c.MAILS[0].htmlBody.includes('#fff;border-radius') && c.MAILS[0].attachments[0].html.includes('<tbody><tr>'), 'ô rất dài được ngắt trang');
+  c.MAILS.length = c.LOGS.length = 0; r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'self' })); ok(r.ok && c.MAILS[0].to === u.email && !c.MAILS[0].cc && !c.LOGS.length && / \(test\)$/.test(c.MAILS[0].subject), 'gửi thử ⇒ chỉ mình, không ghi nhật ký');
+  c.KEYS = []; c.MAILS.length = 0; r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept' })); ok(r.ok && ['No task recorded for this week.', 'No overdue task.', 'No planned task for next week.'].every(x => c.MAILS[0].htmlBody.includes(x) && c.MAILS[0].attachments[0].html.includes(x)), 'tuần trống vẫn đủ 3 mục');
+}
+
+// ── 5 backend CRM
+const V = (pic, no, acc, d, st, x) => ({ no, _row: +no, pic, account: acc + '/Hospital/Hà Nội/', accName: acc, accType: 'Hospital', accProv: 'Hà Nội', typeTask: 'Sale-Hospital', typeAction: 'Visiting', start: '2026-12-' + d, finish: '2026-12-' + d, status: st, plan: 'Hẹn bác sĩ', result: 'Người gặp: Dr.Giả\n1. Actions Taken: đã gặp', ...x });
+const other = pic => ({ [pic]: { cur: [{ no: '3', type: 'Sales', keyTask: 'Báo cáo T12.2026', status: 'To Do', progress: 0, result: '', subs: [{ no: '3.1', subTask: 'Họp nhóm', pic, status: 'Completed', progress: 100, start: '2026-12-25', planned: '2026-12-25', result: 'Xong' }] }], next: [] } });
+for (const [dir, pic, dept, tag] of [['crm-dental', 'Phuong', 'Dental', 'Dental'], ['crm-surgical', 'Khang', 'Surgical', 'Surgical'], ['crm-eyeless', 'Khang', 'Eyeless', 'Eyeless'], ['crm-thai', 'Miew', 'Thailand Surgical', 'Thailand_Surgical'], ['crm-thai-dental', 'Yong', 'Thailand Dental', 'Thailand_Dental']]) {
+  console.log(dir); const { c, book, run } = ctx(dir), J = x => JSON.parse(JSON.stringify(x)), th = /thai/.test(dir); c.MAILS = []; c.BOOK = book;
+  c.WK = [V(pic, '10', 'BV Thử', '21', 'Completed', { photo: 'https://a.b/1\nhttps://a.b/2' }), V(pic, '11', 'BV Hai', '22', 'Completed'), V(pic, '12', 'BV Ba', '23', 'In Progress'), V(pic, '13', 'BV Bốn', '29', 'Not Started')];
+  run('mmhMail_ = function(o){ MAILS.push(o); }; savePdfToDrive_ = function(){ return { ok:true }; }; rplAdd_ = function(){};'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ' });
+  let r, title;
+  if (th) { run('weeklyRows_ = function(){ return WK; }; menTagged_ = function(){ return []; }; otherFromSheet_ = function(){ return []; }; log_ = function(){}; pdf_ = function(h, n){ return { html:h, n:n + ".pdf", getName: function(){ return this.n; }, getBytes: function(){ return []; } }; };');
+    title = c.USERS[pic].title; r = J(c.sendReport_({ pic }, { from: '2026-12-21', to: '2026-12-27', option: 'team', other: other(pic) }, 'week')); }
+  else { run('ss = function(){ return BOOK; }; ssReal_ = ss; readTab = function(k){ return k === "weekly" ? WK : []; }; rpMark_ = logAct = function(){}; dgOn_ = function(){ return false; }; _TEAM = "' + dir.slice(4) + '";');
+    title = J(c.userByPic(pic)).title; c.PH = [1]; run('phcDetect_ = function(){ return { n:0, chains:[] }; };'); r = J(c.sendWeeklyReport(J(c.whoAmI({ pic })), { from: '2026-12-21', to: '2026-12-27', option: 'team', other: other(pic) })); }
+  ok(r.ok && c.MAILS.length === 1, 'gửi được', r); if (!c.MAILS.length) continue;
+  look(dir, c.MAILS[0], { name: 'Trần Thị Đỗ', title, dept, app: 'MMH CRM', file: 'MMH_' + tag + '_Weekly_TranThiDo_2026-12-21.pdf',
+    heads: ['① This week — Field visits (21/12/2026 – 27/12/2026)', '② This week — Other tasks', '③ Next week — Field visits (28/12/2026 – 03/01/2027)', '④ Next week — Other tasks'],
+    words: ['Field visits · weekly summary', 'Visited 2 accounts', '1 of 3 appointments not carried out as planned, details:', '✓ 21/12 · BV Thử — Completed', '✗ 23/12 · BV Ba — In Progress (overdue)', 'Sale-Hospital', 'Người gặp: Dr.Giả', 'Photo 1', 'Photo 2', 'Báo cáo T12.2026', 'Họp nhóm', 'PIC: Trần Thị Đỗ', 'Hẹn bác sĩ', 'No other task planned for next week.', 'Planned'] });
+}
+console.log(fail ? 'HỎNG ' + fail + '/' + n : 'Đạt ' + n + '/' + n); process.exit(fail ? 1 : 0);

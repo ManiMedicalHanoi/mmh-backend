@@ -32,6 +32,8 @@ jobs:
         run: node tools/kam/test.mjs
       - name: Test nghỉ phép + ngày trống + báo cáo tuần CRM (dữ liệu giả)
         run: node tools/crm/leave_test.mjs
+      - name: Test báo cáo tuần cùng 1 kiểu ở 8 backend (dữ liệu giả)
+        run: node tools/crm/report_test.mjs
   status:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

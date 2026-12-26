@@ -58,13 +58,13 @@ function phcHtml_(ch, note){
   var d2 = function(iso){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso); return m ? m[3] + '/' + m[2] : iso; };
   var list = ch.chains.map(function(c){
     return '<li style="margin:2px 0">' + d2(c.day) + ': ' + c.items.map(function(x, i){
-      return '<b>' + x.hm + '</b> ' + phcEsc_(x.acc) + (i ? ' <span style="color:#8A5A00">(' + x.gap + ' phút)</span>' : ''); }).join(' → ') +
-      (c.items.some(function(x){ return x.src === 'up'; }) ? ' <span style="color:#6B7A90">· có ảnh chỉ có giờ tải</span>' : '') + '</li>';
+      return '<b>' + x.hm + '</b> ' + phcEsc_(x.acc) + (i ? ' <span style="color:#8A5A00">(' + x.gap + ' min)</span>' : ''); }).join(' → ') +
+      (c.items.some(function(x){ return x.src === 'up'; }) ? ' <span style="color:#6B7A90">· some photos have upload time only</span>' : '') + '</li>';
   }).join('');
   return '<div style="font-family:Aptos,Calibri,Arial,sans-serif;border:1.5px solid #D9981F;background:#FFF8E8;border-radius:8px;padding:12px 16px;margin:0 0 16px;color:#3A2A00;font-size:13px;line-height:1.5">' +
-    '<div style="font-weight:700;font-size:14px;color:#8A3B00;margin-bottom:4px">CẢNH BÁO VỀ ĐỘ TIN CẬY CỦA THÔNG TIN CẬP NHẬT</div>' +
-    '<div>Có <b>' + ch.n + ' ảnh</b> cuộc gặp khách hàng chụp cách nhau dưới ' + PHC.GAP + ' phút (ở các khách khác nhau):</div>' +
+    '<div style="font-weight:700;font-size:14px;color:#8A3B00;margin-bottom:4px">WARNING: RELIABILITY OF THE REPORTED VISITS</div>' +
+    '<div><b>' + ch.n + ' visit photos</b> were taken less than ' + PHC.GAP + ' minutes apart at different accounts:</div>' +
     '<ul style="margin:6px 0 8px 18px;padding:0">' + list + '</ul>' +
-    (note ? '<div><b>Giải trình của sales</b> (' + phcEsc_(note.at) + (note.by ? ' · ' + phcEsc_(note.by) : '') + '):<br>' + phcEsc_(note.text).replace(/\n/g, '<br>') + '</div>'
-          : '<div style="color:#B83A2E"><b>Chưa có giải trình.</b></div>') + '</div>';
+    (note ? '<div><b>Explanation from sales</b> (' + phcEsc_(note.at) + (note.by ? ' · ' + phcEsc_(note.by) : '') + '):<br>' + phcEsc_(note.text).replace(/\n/g, '<br>') + '</div>'
+          : '<div style="color:#B83A2E"><b>No explanation yet.</b></div>') + '</div>';
 }
