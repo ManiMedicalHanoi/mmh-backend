@@ -1130,15 +1130,14 @@ function weeklyHtml_(pic, from, to, other){
   try{ cur = cur.concat(menTagged_(pic, from, to)); nxt = nxt.concat(menTagged_(pic, nf, nt)); }catch(eM){}   /* 17/11/2026 — TH_Mention.gs: tasks where a colleague tagged this PIC */
   var oc = (other && other[pic] && other[pic].cur) || otherFromSheet_(pic, from, to);
   var on = (other && other[pic] && other[pic].next) || otherFromSheet_(pic, nf, nt);
-  /* v1.16 — same layout as the Vietnam teams (shared wrBody_, English) */
+  /* 26/12/2026 — same layout as every MMH team: MMH_ReportFmt.gs */
   var norm = function(w){ return { no: w.no, accName: w.accName, accType: w.accType, accProv: w.accProv, typeTask: w.typeTask, typeAction: w.typeAction,
     start: w.start, finish: w.finish, status: w.status, plan: w.plan, result: w.result, nextAction: w.nextAction, photo: w.photo }; };
-  var body = wrBody_({ lang: 'en', pic: pic, title: (USERS[pic] || {}).title || '', team: CFG.TEAM_LABEL, from: from, to: to, nf: nf, nt: nt,
+  var data = ({ pic: pic, title: (USERS[pic] || {}).title || '', team: CFG.TEAM_LABEL, from: from, to: to, nf: nf, nt: nt,
                        cur: cur.map(norm), next: nxt.map(norm), otherCur: oc, otherNext: on });
-  return { html: '<html><head><meta charset="utf-8"><style>@page{size:A4 landscape;margin:12mm}body{margin:0}</style></head><body>' + body + '</body></html>',
-    subject: '[' + CFG.TEAM + '] Weekly report ' + dmy_(from) + ' – ' + dmy_(to) + ' — ' + pic, count: oc.length };
-}
-/* ⭐ báo cáo tháng: bỏ hạng mục KPI (Management-KPI) · đưa Marketing (Event cuối cùng) xuống cuối */
+  return { html: rfmtCrm_(data, true), mail: rfmtCrm_(data, false), from: rfmtName_(pic) + ' (MMH CRM)', fname: rfmtFile_('Thailand_Surgical', pic, from).replace(/\.pdf$/, ''),
+    subject: rfmtSubject_(CFG.TEAM, pic, from, to), count: oc.length };
+}/* ⭐ báo cáo tháng: bỏ hạng mục KPI (Management-KPI) · đưa Marketing (Event cuối cùng) xuống cuối */
 function mnTypeRank_(t){ t = String(t || '').toLowerCase(); return /event/.test(t) && /marketing|mkt/.test(t) ? 3 : /^(marketing|mkt)/.test(t) ? 2 : 1; }
 function mnTypeCmp_(a, b){ return (mnTypeRank_(a) - mnTypeRank_(b)) || String(a).localeCompare(String(b)); }
 function mnPrep_(rows){
@@ -1226,7 +1225,7 @@ function sendReport_(user, p, kind){
   pics.forEach(function(pic){
     var R = kind === 'week' ? weeklyHtml_(pic, iso_(p.from), iso_(p.to), other) : monthlyHtml_(pic, p.month);
     cnt += R.count || 0;
-    var fname = 'MMH_Thailand_Surgical_' + (kind === 'week' ? 'Weekly_' + pic.replace(/\s+/g, '') + '_' + iso_(p.from) : 'Monthly_' + pic.replace(/\s+/g, '') + '_' + p.month);
+    var fname = R.fname || 'MMH_Thailand_Surgical_' + (kind === 'week' ? 'Weekly_' + pic.replace(/\s+/g, '') + '_' + iso_(p.from) : 'Monthly_' + pic.replace(/\s+/g, '') + '_' + p.month);
     var blob = pdf_(R.html, fname);
     if(option === 'download'){ files.push({ name: fname + '.pdf', b64: Utilities.base64Encode(blob.getBytes()) }); return; }
     if(option !== 'self' && kind === 'week'){ var sv = savePdfToDrive_(blob); if(!sv.ok) pdfErr.push(pic + ': ' + sv.error); }   /* ⭐ v1.1 */
@@ -1235,7 +1234,7 @@ function sendReport_(user, p, kind){
     else { var r = mailRule_(pic); to = r.to; cc = r.cc.filter(function(e){ return to.indexOf(e) < 0; }); }
     if(!to.length) throw new Error('No e-mail address for ' + user.pic);
     mmhMail_({ to: to.join(','), cc: cc.join(','), replyTo: (USERS[pic] || {}).email || '', subject: R.subject,
-      htmlBody: R.html, attachments: [blob], name: 'MMH CRM — ' + CFG.TEAM });
+      htmlBody: R.mail || R.html, attachments: [blob], name: R.from || 'MMH CRM — ' + CFG.TEAM });
     if(kind === 'week' && option !== 'self') mmhSelfLog_('rplAdd_', ['week', pic, iso_(p.from), { to: iso_(p.to), by: user.pic, opt: option, cal: 'TH' }]);   /* ⭐ MMH_ReportLog.gs */
     sent.push(pic + ' → ' + to.join(', ') + (cc.length ? ' (cc ' + cc.join(', ') + ')' : ''));
   });
@@ -1243,7 +1242,6 @@ function sendReport_(user, p, kind){
   if(option === 'download') return { ok: true, download: true, files: files, message: 'PDF created', otherCount: cnt };
   return { ok: true, message: 'Report sent: ' + sent.join(' · ') + (pdfErr.length ? ' · ⚠️ ' + pdfErr.join(' | ') : ''), otherCount: cnt };
 }
-
 /* ══════════════ ROUTER ══════════════ */
 function doGet(e){ return handle_(e, 'GET'); }
 function doPost(e){ return handle_(e, 'POST'); }
@@ -3789,28 +3787,6 @@ function wrE_(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 function wrN_(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function wrDmy_(iso){ iso = wkIso_(iso); return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : ''; }
 function wrDm_(iso){ iso = wkIso_(iso); return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
-function wrColor_(p){ return p >= 100 ? '#1E7B34' : p >= 70 ? '#2E8B57' : p >= 40 ? '#C98A1A' : p > 0 ? '#D9663A' : '#8A97B5'; }
-function wrBar_(p){
-  p = Math.max(0, Math.min(100, Math.round(p || 0)));
-  var c = p > 0 ? wrColor_(p) : '#C9D2E0';
-  var fill = p <= 0 ? '' : '<td width="' + p + '%" style="background:' + c + ';height:11px;line-height:11px;font-size:0">&nbsp;</td>';
-  var empty = p >= 100 ? '' : '<td width="' + (100 - p) + '%" style="background:#E3E9F4;height:11px;line-height:11px;font-size:0">&nbsp;</td>';
-  return '<table cellpadding="0" cellspacing="0" style="width:88px;border-collapse:collapse;table-layout:fixed"><tr>' + fill + empty + '</tr></table>' +
-    '<div style="font-size:9pt;font-weight:700;color:' + (p > 0 ? c : '#5A6A8A') + ';text-align:center;margin-top:2px">' + p + '%</div>';
-}
-function wrRich_(txt){
-  txt = String(txt || '').trim();
-  if(!txt) return '<span style="color:#B0B8C8">—</span>';
-  var safe = wrE_(txt).replace(/^([^\n:]{1,32}:)/gm, '<b>$1</b>').replace(/\n/g, '<br>');
-  return safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#3A5CAA">$1</a>');
-}
-function wrPhoto_(url, lang){
-  var u = String(url || '').trim(); if(!u) return '';
-  var links = u.split(/\s|\n/).filter(function(x){ return /^https?:/.test(x); });
-  if(!links.length) return '';
-  return ' <a href="' + wrE_(links[0]) + '" style="background:#E8EEF9;color:#3A5CAA;font-size:8pt;font-weight:700;padding:1px 6px;border-radius:8px;text-decoration:none;white-space:nowrap">' +
-    links.length + (lang === 'en' ? ' photo' + (links.length > 1 ? 's' : '') : ' ảnh') + '</a>';
-}
 function wrIsOffice_(r){ var n = wrN_(r.accName); return n === 'mmh' || /^mmh\b/.test(n) && /office|van phong/.test(wrN_(r.accType)); }
 function wrIsTbd_(r){ return /^tbd$/i.test(String(r.accName || '').trim()); }
 function wrFuture_(r, today){ var s = wkIso_(r.start); return !!s && s > today; }
@@ -3833,165 +3809,14 @@ function wrOverdue_(r, today){
   var f = wkIso_(r.finish || r.start);
   return !!f && f < today;
 }
-function wrStStyle_(txt){
-  if(/complet/i.test(txt)) return 'color:#1E6B3A;font-weight:700';
-  if(/progress/i.test(txt)) return 'color:#3A5CAA;font-weight:700';
-  if(/cancel/i.test(txt)) return 'color:#8A1C1C;font-weight:700';
-  return 'color:#5A6A8A';
-}
-var WR_TD = 'padding:6px 9px;border-top:1px solid #EEF1F7;';
-function wrRowHtml_(r, i, o){
-  var today = o.today, en = o.lang === 'en';
-  var pct = wrPct_(r, today), od = !o.isNext && wrOverdue_(r, today);
-  var meta = [r.accType, r.accProv].filter(String).join(' · ');
-  var body = o.isNext ? (r.plan || r.nextAction) : (r.result || r.plan);
-  var stTxt = wrStatus_(r, today, o.lang);
-  return '<tr style="' + (od ? 'background:#FFECEC;' : '') + '">' +
-    '<td style="' + WR_TD + 'color:#8A97B5;text-align:center;white-space:nowrap">' + wrE_(r.no || (i + 1)) + '</td>' +
-    '<td style="' + WR_TD + '"><b>' + wrE_(r.accName || '—') + '</b>' +
-      (od ? ' <span style="background:#D9433F;color:#fff;font-size:8pt;font-weight:700;padding:1px 6px;border-radius:8px;white-space:nowrap">' + (en ? 'OVERDUE' : 'QUÁ HẠN') + '</span>' : '') +
-      (meta || r.typeAction ? '<div style="font-size:8.5pt;color:#8A97B5">' + wrE_(meta) + (r.typeAction ? (meta ? ' · ' : '') + wrE_(r.typeAction) : '') + '</div>' : '') + '</td>' +
-    '<td style="' + WR_TD + 'text-align:center;white-space:nowrap">' + wrE_(wrDmy_(r.start)) + '</td>' +
-    '<td style="' + WR_TD + 'text-align:center;white-space:nowrap;' + (od ? 'color:#D9433F;font-weight:700' : '') + '">' + wrE_(wrDmy_(r.finish || r.start)) + '</td>' +
-    '<td style="' + WR_TD + 'text-align:center">' + wrBar_(pct) + '</td>' +
-    '<td style="' + WR_TD + 'font-size:9.5pt;line-height:1.5">' + wrRich_(body) + wrPhoto_(r.photo, o.lang) + '</td>' +
-    '<td style="' + WR_TD + 'text-align:center;white-space:nowrap;' + wrStStyle_(stTxt) + '">' + wrE_(stTxt) + '</td></tr>';
-}
-function wrGroupHead_(label, n, pct, color){
-  return '<tr style="background:#EEF3FB"><td colspan="7" style="padding:6px 9px;font-weight:700;color:#0E2F5F">' +
-    '<span style="display:inline-block;background:' + (color || '#3A5CAA') + ';color:#fff;border-radius:4px;padding:1px 6px;font-size:8.5pt;font-weight:700;margin-right:6px">' + n + '</span>' +
-    wrE_(label) + (pct == null ? '' : ' &nbsp;<span style="font-weight:800;color:' + wrColor_(pct) + '">' + pct + '%</span>') + '</td></tr>';
-}
 /* bảng đi địa bàn: ① dòng tổng "Đi địa bàn" · ② theo Type task · ③ Làm việc văn phòng / họp team */
-function wrVisitTable_(rows, o){
-  var en = o.lang === 'en', today = o.today, L = function(vi, e){ return en ? e : vi; };
-  rows = (rows || []).slice().sort(function(a, b){ return String(wkIso_(a.start)).localeCompare(String(wkIso_(b.start))); });
-  var tbd = rows.filter(wrIsTbd_), office = rows.filter(function(r){ return !wrIsTbd_(r) && wrIsOffice_(r); });
-  var field = rows.filter(function(r){ return !wrIsTbd_(r) && !wrIsOffice_(r); });
-  var act = field.filter(function(r){ return !/cancel/i.test(String(r.status || '')); });
-  var done = act.filter(function(r){ return !wrFuture_(r, today) && /complet/i.test(String(r.status || '')); });
-  var body = '';
-  /* ① dòng tổng */
-  if(act.length || tbd.length){
-    var t = tbd[0] || {}, pct = 0, res = '', st = '';
-    if(o.isNext){
-      res = String(t.plan || '').trim() || L('Kế hoạch ' + act.length + ' cuộc hẹn đi địa bàn trong tuần', act.length + ' field appointment(s) planned this week');
-      st = L('Kế hoạch', 'Planned');
-    } else {
-      pct = act.length ? Math.round(done.length / act.length * 100) : (/complet/i.test(String(t.status || '')) ? 100 : 0);
-      var accs = {}; done.forEach(function(r){ accs[wrN_(r.accName)] = 1; });
-      var nAcc = Object.keys(accs).length, miss = act.length - done.length;
-      var head = String(t.result || '').trim() || L('Đã tiếp cận ' + ('0' + nAcc).slice(-2) + ' địa bàn / account', 'Visited ' + ('0' + nAcc).slice(-2) + ' account(s)');
-      var lines = act.map(function(r){
-        var ok = !wrFuture_(r, today) && /complet/i.test(String(r.status || ''));
-        var od = wrOverdue_(r, today);
-        return (ok ? '✓ ' : '✗ ') + wrDm_(r.start) + ' · ' + (r.accName || '—') + ' — ' + (ok ? 'Completed' : wrStatus_(r, today, o.lang) + (od ? L(' (quá hạn)', ' (overdue)') : ''));
-      });
-      res = head + '\n' + (act.length
-        ? (miss > 0 ? L(('0' + miss).slice(-2) + ' cuộc hẹn không được thực hiện theo kế hoạch, chi tiết:', ('0' + miss).slice(-2) + ' appointment(s) not carried out as planned, details:')
-                    : L('Tất cả ' + act.length + ' cuộc hẹn đã thực hiện theo kế hoạch:', 'All ' + act.length + ' appointment(s) carried out as planned:')) + '\n' + lines.join('\n')
-        : L('Chưa có cuộc hẹn đi địa bàn cụ thể nào trong tuần.', 'No specific field appointment this week.'));
-      st = act.length && done.length === act.length ? 'Completed' : (done.length + '/' + act.length);
-    }
-    body += wrGroupHead_(L('Đi địa bàn · tổng hợp tuần', 'Field visits · weekly summary'), act.length, o.isNext ? null : pct, '#1E7B34') +
-      '<tr style="background:#F6FBF7"><td style="' + WR_TD + 'color:#1E7B34;text-align:center;font-weight:800">Σ</td>' +
-      '<td style="' + WR_TD + '"><b>' + L('Đi địa bàn', 'Field visits') + '</b><div style="font-size:8.5pt;color:#8A97B5">' +
-        (tbd.length ? L('Kế hoạch tuần · ', 'Weekly plan · ') : '') + act.length + L(' cuộc hẹn đã lên kế hoạch', ' planned appointment(s)') + '</div></td>' +
-      '<td style="' + WR_TD + 'text-align:center;white-space:nowrap">' + wrDmy_(o.from) + '</td>' +
-      '<td style="' + WR_TD + 'text-align:center;white-space:nowrap">' + wrDmy_(o.to) + '</td>' +
-      '<td style="' + WR_TD + 'text-align:center">' + wrBar_(pct) + '</td>' +
-      '<td style="' + WR_TD + 'font-size:9.5pt;line-height:1.55">' + wrRich_(res) + '</td>' +
-      '<td style="' + WR_TD + 'text-align:center;white-space:nowrap;' + wrStStyle_(st) + '">' + wrE_(st) + '</td></tr>';
-  }
-  /* ② theo Type task */
-  var g = {}, order = [];
-  field.forEach(function(r){ var k = String(r.typeTask || '').trim() || L('— Chưa phân loại —', '— No type —'); if(!g[k]){ g[k] = []; order.push(k); } g[k].push(r); });
-  order.sort(function(a, b){ return a.localeCompare(b); });
-  order.forEach(function(k){
-    var items = g[k], a2 = items.filter(function(r){ return !/cancel/i.test(String(r.status || '')); });
-    var gp = a2.length ? Math.round(a2.reduce(function(s, r){ return s + wrPct_(r, today); }, 0) / a2.length) : 0;
-    body += wrGroupHead_(k, items.length, gp);
-    items.forEach(function(r, i){ body += wrRowHtml_(r, i, o); });
-  });
-  /* ③ văn phòng / họp team */
-  if(office.length){
-    var a3 = office.filter(function(r){ return !/cancel/i.test(String(r.status || '')); });
-    var op = a3.length ? Math.round(a3.reduce(function(s, r){ return s + wrPct_(r, today); }, 0) / a3.length) : 0;
-    body += wrGroupHead_(L('Làm việc ở văn phòng / Họp team', 'Office work / team meeting'), office.length, op, '#6B7A90');
-    office.forEach(function(r, i){ body += wrRowHtml_(r, i, o); });
-  }
-  if(!body) body = '<tr><td colspan="7" style="padding:14px;text-align:center;color:#8A97B5">' + (o.isNext ? L('Chưa có kế hoạch đi địa bàn cho tuần sau.', 'No planned activity for next week.') : L('Chưa ghi nhận hoạt động nào trong tuần.', 'No activity recorded for this week.')) + '</td></tr>';
-  return '<table style="border-collapse:collapse;width:100%;font-size:10.5pt;margin-bottom:6px">' +
-    '<thead><tr style="background:#3A5CAA;color:#fff">' +
-      '<th style="padding:7px 9px;width:42px;text-align:center">No.</th>' +
-      '<th style="padding:7px 9px;text-align:left">Account</th>' +
-      '<th style="padding:7px 9px;width:82px;text-align:center">' + (o.isNext ? 'Planned start' : 'Start date') + '</th>' +
-      '<th style="padding:7px 9px;width:82px;text-align:center">Finish date</th>' +
-      '<th style="padding:7px 9px;width:100px;text-align:center">' + L('Tiến độ', 'Progress') + '</th>' +
-      '<th style="padding:7px 9px;text-align:left">Plan &amp; result</th>' +
-      '<th style="padding:7px 9px;width:110px;text-align:center">Status</th>' +
-    '</tr></thead><tbody>' + body + '</tbody></table>';
-}
 function wrOtherPct_(x){
   var p = Number(x && x.progress);
   if(!isNaN(p) && x.progress !== '' && x.progress != null) return Math.max(0, Math.min(100, Math.round(p <= 1 && p > 0 && String(x.progress).indexOf('.') >= 0 ? p * 100 : p)));
   var st = String((x && x.status) || '');
   return /complet/i.test(st) ? 100 : /progress/i.test(st) ? 50 : 0;
 }
-function wrOtherTable_(list, o){
-  var en = o.lang === 'en', today = o.today, L = function(vi, e){ return en ? e : vi; };
-  if(!list || !list.length)
-    return '<p style="margin:4px 0 12px;font-size:10.5pt;color:#8A97B5">' + (o.isNext ? L('Chưa có công việc khác cho tuần sau.', 'No other task planned for next week.') : L('Chưa ghi nhận công việc khác trong tuần.', 'No other task recorded for this week.')) + '</p>';
-  var fut = function(x){ var s = wkIso_(x.start || x.planned); return o.isNext && !!s && s > today; };
-  var rows = '';
-  list.forEach(function(g){
-    var kp = fut(g) ? 0 : wrOtherPct_(g), kst = fut(g) && /complet/i.test(String(g.status || '')) ? L('Kế hoạch', 'Planned') : (g.status || 'To Do');
-    rows += '<tr style="background:#EEF3FB"><td style="' + WR_TD + 'color:#3A5CAA;font-weight:700;white-space:nowrap">' + wrE_(g.type || 'Other') + '</td>' +
-      '<td style="' + WR_TD + '" colspan="2"><b>' + wrE_(g.keyTask || '—') + '</b>' +
-        ((!o.isNext && String(g.result || '').trim()) ? '<div style="font-size:9.5pt;color:#41506B;margin-top:3px;line-height:1.5">' + wrRich_(g.result) + '</div>' : '') + '</td>' +
-      '<td style="' + WR_TD + 'text-align:center">' + wrBar_(kp) + '</td>' +
-      '<td style="' + WR_TD + 'text-align:center;white-space:nowrap;' + wrStStyle_(kst) + '">' + wrE_(kst) + '</td></tr>';
-    (g.subs || []).forEach(function(x){
-      var p2 = fut(x) ? 0 : wrOtherPct_(x), sst = fut(x) && /complet/i.test(String(x.status || '')) ? L('Kế hoạch', 'Planned') : (x.status || 'To Do');
-      rows += '<tr><td style="' + WR_TD + 'text-align:center;color:#8A97B5;white-space:nowrap">' + wrE_(wrDmy_(x.planned) || '—') + '</td>' +
-        '<td style="' + WR_TD + '">' + wrE_(x.subTask || '—') +
-          ((!o.isNext && String(x.result || '').trim()) ? '<div style="font-size:9.5pt;color:#41506B;margin-top:3px;line-height:1.5">' + wrRich_(x.result) + '</div>' : '') + '</td>' +
-        '<td style="' + WR_TD + 'text-align:center;white-space:nowrap">' + wrE_(x.pic || '—') + '</td>' +
-        '<td style="' + WR_TD + 'text-align:center">' + wrBar_(p2) + '</td>' +
-        '<td style="' + WR_TD + 'text-align:center;white-space:nowrap;' + wrStStyle_(sst) + '">' + wrE_(sst) + '</td></tr>';
-    });
-  });
-  return '<table style="border-collapse:collapse;width:100%;font-size:10.5pt;margin-bottom:6px">' +
-    '<thead><tr style="background:#3A5CAA;color:#fff">' +
-      '<th style="padding:7px 9px;width:112px;text-align:left">' + L('Loại / Hạn', 'Type / Due') + '</th>' +
-      '<th style="padding:7px 9px;text-align:left">' + L('Key task &amp; đầu việc con', 'Key task &amp; sub-tasks') + '</th>' +
-      '<th style="padding:7px 9px;width:90px;text-align:center">PIC</th>' +
-      '<th style="padding:7px 9px;width:100px;text-align:center">' + L('Tiến độ', 'Progress') + '</th>' +
-      '<th style="padding:7px 9px;width:110px;text-align:center">Status</th>' +
-    '</tr></thead><tbody>' + rows + '</tbody></table>';
-}
 /* toàn bộ thân email báo cáo tuần */
-function wrBody_(o){
-  var en = o.lang === 'en', L = function(vi, e){ return en ? e : vi; }, today = wkToday_();
-  var base = { lang: o.lang, today: today };
-  var h3 = function(txt, col){ return '<h3 style="margin:16px 0 6px;font-size:12.5pt;color:#1F3A6B;border-left:4px solid ' + col + ';padding-left:8px">' + txt + '</h3>'; };
-  return '<div style="font-family:Aptos,Calibri,\'Segoe UI\',Arial,sans-serif;font-size:11pt;color:#1A2340;line-height:1.5">' +
-    '<p style="margin:0 0 10px">Dear all,</p>' +
-    '<p style="margin:0 0 12px">' + L('Em xin gửi báo cáo tuần và kế hoạch tuần sau như dưới đây.', 'Please find below my weekly report and the plan for next week.') + '</p>' +
-    '<p style="margin:0 0 12px"><b>' + L('Người báo cáo:', 'Report by:') + '</b> ' + wrE_(o.pic) + (o.title ? ' (' + wrE_(o.title) + ')' : '') + '</p>' +
-    h3('\u2460 ' + L('Tuần này — Đi địa bàn', 'This week — Field visits') + ' (' + wrDmy_(o.from) + ' – ' + wrDmy_(o.to) + ')', '#3A5CAA') +
-    wrVisitTable_(o.cur, Object.assign({ isNext: false, from: o.from, to: o.to }, base)) +
-    h3('\u2461 ' + L('Tuần này — Công việc khác', 'This week — Other tasks'), '#6B4A9E') +
-    wrOtherTable_(o.otherCur, Object.assign({ isNext: false }, base)) +
-    h3('\u2462 ' + L('Tuần sau — Đi địa bàn', 'Next week — Field visits') + ' (' + wrDmy_(o.nf) + ' – ' + wrDmy_(o.nt) + ')', '#E0A21B') +
-    wrVisitTable_(o.next, Object.assign({ isNext: true, from: o.nf, to: o.nt }, base)) +
-    h3('\u2463 ' + L('Tuần sau — Công việc khác', 'Next week — Other tasks'), '#E0A21B') +
-    wrOtherTable_(o.otherNext, Object.assign({ isNext: true }, base)) +
-    '<p style="margin:16px 0 2px">' + L('Trân trọng,', 'Best regards,') + '</p>' +
-    '<p style="margin:0"><b>' + wrE_(o.pic) + '</b>' + (o.title ? ' \u2014 ' + wrE_(o.title) : '') + '</p>' +
-    '<p style="margin:0;color:#5A6A8A;font-size:10pt">MANI Medical Hanoi \u00b7 ' + wrE_(o.team || '') + '</p>' +
-  '</div>';
-}
 
 /* ═════════════ ⑥ TRIP — ĐỀ XUẤT CÔNG TÁC GHI THẲNG FILE BUSINESS TRIP ═════════════ */
 var TRIP_FILE_ID = '15dAQYOG1aJRX-jByVmRFeSFOIPRtdVW7wDvwC_nxJUA';
@@ -4085,7 +3910,7 @@ function tripPropose2(user, p){
   try{
     if(mm.to.length){
       var td = 'border:1px solid #BFBFBF;padding:6px 9px;font-size:13px;vertical-align:top;';
-      var rowH = function(k, v){ return '<tr><td style="' + td + 'background:#F2F2F2;font-weight:bold;width:170px">' + k + '</td><td style="' + td + '">' + wrRich_(v) + '</td></tr>'; };
+      var rowH = function(k, v){ return '<tr><td style="' + td + 'background:#F2F2F2;font-weight:bold;width:170px">' + k + '</td><td style="' + td + '">' + rfmtRich_(v) + '</td></tr>'; };
       var html = '<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;color:#000;line-height:1.5">' +
         '<p>Dear Sir/Madam,</p><p>Please review and approve the business trip proposal below (saved to the Business Trip file, row ' + row + ', Approval Status = Not Yet).</p>' +
         '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse">' +

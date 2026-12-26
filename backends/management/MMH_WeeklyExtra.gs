@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * MMH_WeeklyExtra.gs — v1.1 (23/10/2026)
+ * MMH_WeeklyExtra.gs — v1.2 (26/12/2026: chữ của mẫu bằng tiếng Anh, khung trình bày ở MMH_ReportFmt.gs)
  * GIỐNG HỆT NHAU ở marketing / backoffice / management (sửa 1 nơi ⇒ chép sang nơi khác).
  *
  * Báo cáo tuần (email + PDF) thêm khối "Đào tạo (Training Hub)": các buổi đào tạo
@@ -24,23 +24,23 @@ function wxTrnKey_(list, pic, from, to, isNext){
     var done = /complet/i.test(st);
     if (isNext && done) return;
     var lines = [];
-    if (t.tm) lines.push('Thời gian: ' + t.tm);
-    lines.push('Vai trò: ' + (t.ro === 'tr' ? 'Trainer' : 'Học viên'));
+    if (t.tm) lines.push('Time: ' + t.tm);
+    lines.push('Role: ' + (t.ro === 'tr' ? 'Trainer' : 'Trainee'));
     if (t.tr) lines.push('Trainer: ' + t.tr);
     var kind = [t.ty, t.ca].filter(function(x){ return x; }).join(' · ');
-    if (kind) lines.push('Loại: ' + kind);
-    if (t.pu) lines.push('Mục đích: ' + t.pu);
-    if (t.au) lines.push('Học viên: ' + t.au);
-    if (t.f)  lines.push('Tài liệu: ' + t.f);
-    subs.push({ no:'', name:String(t.tp || 'Buổi đào tạo'), pic:pic, result:lines.join('\n'),
+    if (kind) lines.push('Type: ' + kind);
+    if (t.pu) lines.push('Purpose: ' + t.pu);
+    if (t.au) lines.push('Audience: ' + t.au);
+    if (t.f)  lines.push('Materials: ' + t.f);
+    subs.push({ no:'', name:String(t.tp || 'Training session'), pic:pic, result:lines.join('\n'),
                 start:d, planned:d, revised:'', actual:done ? d : '',
-                status: done ? 'Completed' : (d < today ? 'Chờ cập nhật' : 'Kế hoạch'),
+                status: done ? 'Completed' : (d < today ? 'To be updated' : 'Planned'),
                 progress: done ? 100 : 0, __noOd:true, __src:'Training Hub' });
   });
   if (!subs.length) return null;
   subs.sort(function(a, b){ return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
-  subs.forEach(function(s, i){ s.no = 'ĐT.' + (i + 1); });
-  var k = { no:'ĐT', keyTask:'Đào tạo (Training Hub)', type:'Training', pic:pic, __src:'Training Hub', subs:subs };
+  subs.forEach(function(s, i){ s.no = 'TR.' + (i + 1); });
+  var k = { no:'TR', keyTask:'Training (Training Hub)', type:'Training', pic:pic, __src:'Training Hub', subs:subs };
   k.__kpct = ktPctGS(k); k.__ksubs = subs.length;
   return k;
 }
@@ -82,19 +82,4 @@ function wxMergeOd_(a, b){
 function wxOverdue_(thisKeys, nextKeys){
   var a = wxSplitOd_(thisKeys), b = wxSplitOd_(nextKeys);
   return { t:a.keep, n:b.keep, o:wxMergeOd_(a.od, b.od) };
-}
-function wxOdCount_(keys){ var n = 0; (keys || []).forEach(function(k){ n += (k.subs || []).length; }); return n; }
-function wxOdEmail_(keys){
-  if (!keys) return '';
-  var n = wxOdCount_(keys);
-  return '<h3 style="margin:18px 0 6px;font-size:12.5pt;color:#8A1C1C;border-left:4px solid #D9433F;padding-left:8px">② Overdue tasks — past deadline, not completed ('+n+')</h3>'+
-    (n ? weeklyEmailTable(keys, false)
-       : '<p style="margin:0 0 6px;color:#5A6A8A;font-size:10pt">No overdue task.</p>');
-}
-function wxOdPdf_(keys){
-  if (!keys) return '';
-  var n = weeklyPdfBlocks(keys, false);
-  return '<div class="sec" style="border-left-color:#D9433F;background:#FFF3F3;color:#8A1C1C">② Overdue tasks — past deadline, not completed</div>'+
-    '<div class="summary"><div class="sm od"><b>'+n.totalSubs+'</b>Overdue sub-tasks</div><div class="sm"><b>'+n.keyCount+'</b>Key tasks</div></div>'+
-    (n.totalSubs ? n.blocks : '<p style="color:#5A6A8A;font-size:11px">No overdue task.</p>');
 }

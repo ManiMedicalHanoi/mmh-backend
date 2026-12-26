@@ -10,7 +10,7 @@
  *       lvList {}                                     ⇒ { items, work: ngày làm việc theo lịch MMH, boss } — PIC chỉ thấy của mình; trưởng nhóm / HOD / Giám đốc / Admin thấy cả nhóm
  *       lvSave { id?, forPic, from, to, note, was, rid } ⇒ thêm / sửa (was = "từ|đến" lúc mở form; lệch ⇒ STALE)
  *       lvDel  { id, was, rid }
- *   · Hàm cho nơi khác: lvDays_(pic, a, b) ⇒ { iso:1 } · lvFor_(pic, a, b) ⇒ đợt nghỉ cắt theo khoảng · lvEmail_(list, lang) ⇒ bảng cho email / PDF.
+ *   · Hàm cho nơi khác: lvDays_(pic, a, b) ⇒ { iso:1 } · lvFor_(pic, a, b) ⇒ đợt nghỉ cắt theo khoảng
  *  Không dùng dịch vụ Google mới ⇒ không phải cấp quyền lại.
  * ═══════════════════════════════════════════════════════════════════════ */
 var LV = { VER:'1.0', SHEET:'NGHỈ PHÉP', HDR:3, DATA:4, MAX:200,
@@ -69,17 +69,6 @@ function lvFor_(pic, a, b){
 }
 function lvEsc_(s){ return lvS_(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '<br>'); }
 /* bảng Nghỉ phép trong email / PDF báo cáo tuần */
-function lvEmail_(list, lang){
-  var en = lang === 'en', L = function(vi, e){ return en ? e : vi; }, td = 'padding:6px 9px;border-top:1px solid #EEF1F7;color:#1A2340;';
-  return '<table style="border-collapse:collapse;width:100%;font-size:10.5pt;margin-bottom:6px"><thead><tr style="background:#3A5CAA;color:#fff">' +
-    '<th style="padding:7px 9px;width:230px;text-align:left">' + L('Ngày nghỉ', 'Days off') + '</th>' +
-    '<th style="padding:7px 9px;width:130px;text-align:center">' + L('Số ngày làm việc', 'Working days') + '</th>' +
-    '<th style="padding:7px 9px;text-align:left">' + L('Ghi chú', 'Note') + '</th></tr></thead><tbody>' +
-    list.map(function(x){
-      return '<tr><td style="' + td + 'white-space:nowrap"><b>' + (x.from === x.to ? lvLab_(x.from, en) : lvLab_(x.from, en) + ' – ' + lvLab_(x.to, en)) + '</b></td>' +
-        '<td style="' + td + 'text-align:center">' + x.days + '</td><td style="' + td + '">' + (lvEsc_(x.note) || '—') + '</td></tr>'; }).join('') +
-    '</tbody></table>';
-}
 function lvLab_(iso, en){
   var d = dgDate_(iso).getDay();
   return (en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d] : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d]) + ' ' + iso.slice(8, 10) + '/' + iso.slice(5, 7);

@@ -1,36 +1,8 @@
 // Thử Nghỉ phép (MMH_Leave.gs) + kiểm ngày trống (MMH_DayGap.gs) + mục Nghỉ phép trong báo cáo tuần — nạp ĐỦ mã của từng backend CRM VN, giả lập Google Sheet.
 // Chạy: node tools/crm/leave_test.mjs   (dữ liệu bịa; không gọi mạng). Sheet giả tự đổi chữ "25/12/2026" thành ngày ở ô KHÔNG định dạng '@' (như Sheet thật).
-import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import crypto from 'node:crypto';
-const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '../..');
-const NOW = '2026-12-25T02:00:00Z';                                    // 9:00 thứ Sáu 25/12/2026 giờ VN
+import fs from 'node:fs'; import path from 'node:path'; import { ctx } from './gas_ctx.mjs';
 let fail = 0, n = 0;
 const ok = (c, t, x) => { n++; if (!c) { fail++; console.log('  ✗ ' + t, x === undefined ? '' : JSON.stringify(x).slice(0, 400)); } };
-
-function ctx(dir) {
-  const RD = Date; class D extends RD { constructor(...a) { a.length ? super(...a) : super(NOW); } static now() { return new RD(NOW).getTime(); } static [Symbol.hasInstance](x) { return Object.prototype.toString.call(x) === '[object Date]'; } }
-  class Rng { constructor(s, r, c, h = 1, w = 1) { Object.assign(this, { s, r, c, h, w }); }
-    getValues() { return Array.from({ length: this.h }, (_, i) => Array.from({ length: this.w }, (_, j) => (this.s.d[this.r + i] || [])[this.c + j] ?? '')); } getValue() { return this.getValues()[0][0]; }
-    setValues(v) { if (v.length !== this.h || v[0].length !== this.w) throw new Error('kích thước không khớp'); v.forEach((row, i) => { const R = this.s.d[this.r + i] = this.s.d[this.r + i] || []; row.forEach((x, j) => { const at = (this.s.f[this.r + i] || [])[this.c + j] === '@'; let m;
-      if (!at && typeof x === 'string' && (m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(x))) x = new RD(+m[3], m[1] - 1, +m[2]); R[this.c + j] = x; }); }); return this; }
-    setValue(v) { return new Rng(this.s, this.r, this.c).setValues([[v]]) && this; }
-    setNumberFormat(f) { for (let i = 0; i < this.h; i++) for (let j = 0; j < this.w; j++) (this.s.f[this.r + i] = this.s.f[this.r + i] || [])[this.c + j] = f; return this; } }
-  for (const k of ['setFontWeight', 'setFontSize', 'setFontColor', 'setBackground', 'setWrap']) Rng.prototype[k] = function () { return this; };
-  class Sh { constructor(nm) { this.nm = nm; this.d = []; this.f = []; this.mr = 1000; } getName() { return this.nm; } getMaxRows() { return this.mr; } getMaxColumns() { return 26; } insertRowsAfter(_, k) { this.mr += k; }
-    getLastRow() { for (let i = this.d.length - 1; i > 0; i--) if ((this.d[i] || []).some(x => x !== '' && x != null)) return i; return 0; } getRange(r, c, h, w) { return new Rng(this, r, c, h, w); } setFrozenRows() {} setColumnWidth() {} }
-  const book = { sh: [], getId: () => 'ID_GIA_LAP_12345678', getSheets() { return this.sh; }, getSheetByName(x) { return this.sh.find(s => s.nm === x) || null; }, insertSheet(x) { const s = new Sh(x); this.sh.push(s); return s; } };
-  const cache = {}, props = {}, vn = d => new RD(d.getTime() + 7 * 36e5).toISOString(), any = () => new Proxy(function () {}, { get: (_, k) => k === Symbol.toPrimitive ? () => '' : any(), apply: () => any() });
-  const lock = { tryLock: () => true, waitLock() {}, releaseLock() {} };
-  const c = vm.createContext({ console, Date: D, book,
-    SpreadsheetApp: { flush() {}, openById: () => book, getActiveSpreadsheet: () => book, CopyPasteType: {} }, LockService: { getScriptLock: () => lock, getDocumentLock: () => lock },
-    CacheService: { getScriptCache: () => ({ get: k => cache[k] ?? null, put: (k, v) => { cache[k] = v; }, remove: k => { delete cache[k]; }, removeAll() {}, getAll: () => ({}), putAll() {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = v; }, deleteProperty: k => { delete props[k]; }, getProperties: () => props }) },
-    Session: { getScriptTimeZone: () => 'Asia/Ho_Chi_Minh', getActiveUser: any, getEffectiveUser: any },
-    Utilities: { formatDate: (d, tz, f) => { const s = vn(d); return f.replace(/yyyy/g, s.slice(0, 4)).replace(/MM/g, s.slice(5, 7)).replace(/dd/g, s.slice(8, 10)).replace(/HH/g, s.slice(11, 13)).replace(/mm/g, s.slice(14, 16)).replace(/ss/g, s.slice(17, 19)); }, sleep() {}, getUuid: () => crypto.randomUUID(), base64Encode: () => 'b64', DigestAlgorithm: {}, computeDigest: () => [1], base64EncodeWebSafe: () => 'x' },
-    HtmlService: { createHtmlOutput: h => ({ getBlob: () => ({ getAs: () => ({ html: h, n: '', setName(x) { this.n = x; return this; }, getName() { return this.n; }, getBytes: () => [] }) }) }) },
-    ContentService: { createTextOutput: t => ({ t, setMimeType() { return this; } }), MimeType: {} }, DriveApp: any(), MailApp: any(), GmailApp: any(), UrlFetchApp: any(), ScriptApp: any(), Logger: any() });
-  for (const f of fs.readdirSync(path.join(ROOT, 'backends', dir)).filter(x => x.endsWith('.gs'))) vm.runInContext(fs.readFileSync(path.join(ROOT, 'backends', dir, f), 'utf8'), c, { filename: f });
-  return { c, book, run: s => vm.runInContext(s, c) };
-}
 
 for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical', 'Khang', 'Viet Ha'], ['crm-eyeless', 'Khang', 'Viet Ha']]) {
   console.log(dir);
@@ -70,10 +42,10 @@ for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical
   r = lv('lvSave', { from: '2026-12-24', to: '2026-12-25', note: 'Việc gia đình' }); ok(r.ok, 'thêm nghỉ 24 – 25/12', r);
   r = send('2026-12-21', '2026-12-27'); ok(r.ok && c.MAILS.length === 1, 'đủ ngày nhờ nghỉ phép ⇒ gửi được', r);
   const h = (c.MAILS[0] || {}).htmlBody || '', heads = [...h.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(x => x[1]);
-  ok(heads.length === 6 && /^③ Tuần này — Nghỉ phép/.test(heads[2]) && /^⑥ Tuần sau — Nghỉ phép/.test(heads[5]), 'email có mục ③ và ⑥ Nghỉ phép', heads);
-  ok(/T5 24\/12 – T6 25\/12/.test(h) && /T2 28\/12 – T5 31\/12/.test(h) && /Việc gia đình/.test(h), 'email ghi đúng ngày + ghi chú'); ok(c.MAILS[0].attachments[0].html.includes('Tuần sau — Nghỉ phép'), 'PDF đính kèm có mục Nghỉ phép');
+  ok(heads.length === 6 && /^③ This week — Leave/.test(heads[2]) && /^⑥ Next week — Leave/.test(heads[5]), 'email có mục ③ và ⑥ Leave', heads);
+  ok(/Thu 24\/12 – Fri 25\/12/.test(h) && /Mon 28\/12 – Thu 31\/12/.test(h) && /Việc gia đình/.test(h), 'email ghi đúng ngày + ghi chú'); ok(c.MAILS[0].attachments[0].html.includes('Next week — Leave'), 'PDF đính kèm có mục Nghỉ phép');
   if (process.env.OUT) fs.writeFileSync(path.join(process.env.OUT, dir + '-email.html'), '<meta charset="utf-8">' + h);
-  const pdf = c.buildCombinedReportHtml({ pic: me }, '2026-12-21', '2026-12-27', [], '2026-12-28', '2027-01-03', [], [], []); ok((pdf.match(/Nghỉ phép \/ Leave/g) || []).length === 2 && pdf.includes('⑥ '), 'PDF tải về có 2 mục Nghỉ phép');
+  const pdf = c.rfmtCrm_(c.rptData_({ pic: me }, '2026-12-21', '2026-12-27', [], '2026-12-28', '2027-01-03', [], [], []), true); ok((pdf.match(/week — Leave/g) || []).length === 2 && pdf.includes('⑥ '), 'PDF tải về có 2 mục Nghỉ phép');
   // ── đợt vắt qua 2 tuần: mỗi tuần chỉ ghi phần của tuần đó
   ok(J(c.lvFor_(me, '2026-12-30', '2027-01-03')).map(x => x.from + x.to + x.days).join() === '2026-12-302026-12-312', 'cắt đúng khoảng tuần', J(c.lvFor_(me, '2026-12-30', '2027-01-03')));
   // ── bỏ nghỉ
