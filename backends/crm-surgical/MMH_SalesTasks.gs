@@ -221,7 +221,7 @@ function stUpdate_(me, p, isKey){
     if(!t.subs && t.parentNo) stRollup_(t.parentNo);
     stRenumber_();
   } finally { L.releaseLock(); }
-  stLog_(me, 'update', t.keyTask || t.subTask, (p.status || '') + (p.progress !== undefined ? ' · ' + p.progress + '%' : ''), t.row);
+  stLog_(me, 'update', t.keyTask || t.subTask, (p.status || '') + (p.progress !== undefined ? ' · ' + p.progress + '%' : '') + (p.result !== undefined && typeof rrChanged_ === 'function' && rrChanged_(t.result, p.result) ? ' · kết quả' : ''), t.row);
   return stResp_('Đã cập nhật task trong sheet ALL TASK', t.row);
 }
 function stDelete_(me, p, isKey){

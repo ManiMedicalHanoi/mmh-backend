@@ -947,7 +947,7 @@ function atUpdate_(user, p, isKey){
     atWrite_(t.row, o); SpreadsheetApp.flush();
     if(!t.subs && t.parentNo) atRollup_(t.parentNo);
   } finally { L.releaseLock(); }
-  log_(user.pic, 'update', 'alltask', t.keyTask || t.subTask, (p.status || '') + (p.progress !== undefined ? ' · ' + p.progress + '%' : ''), t.row);
+  log_(user.pic, 'update', 'alltask', t.keyTask || t.subTask, (p.status || '') + (p.progress !== undefined ? ' · ' + p.progress + '%' : '') + (p.result !== undefined && rrChanged_(t.result, p.result) ? ' · kết quả' : ''), t.row);
   return atResp_('Task updated in sheet ALL TASK', t.row);
 }
 function atProgress_(user, p){ var q = { no: p.no, status: p.status, progress: p.progress }; if(p.revised !== undefined && p.revised !== '') q.revised = p.revised;   /* v38.2: finish date chosen in the app */
@@ -1224,7 +1224,8 @@ function rrItems_(pic, f, t){
     if(!a || a > t || (b < f && /complet/i.test(x.status) && !(ac >= f && ac <= t))) return;
     it.push({ k: 'task', no: x.no, row: x.row, name: x.subTask, key: k.keyTask, start: a, end: b, status: x.status, progress: x.progress, result: x.result }); }); }); }catch(e){}
   return rrCheck_(it, f, function(){
-    var L = {}; activity_(3000).forEach(function(x){ if((x.tab === TAB_LABEL.alltask || /ALL TASK|OTHERS TASK/.test(x.tab)) && /add|update/.test(x.action) && x.time.slice(0, 10) >= f) L[rrNm_(x.target)] = 1; }); return L;
+    var L = {}; activity_(3000).forEach(function(x){ var d = x.time.slice(0, 10); if(d < f || !/^(add|update)$/.test(x.action)) return;
+      if(x.tab === TAB_LABEL.alltask || /ALL TASK|OTHERS TASK/.test(x.tab)){ if(rrLogOk_(x.action, x.detail, d)) L[rrNm_(x.target)] = 1; } else if(x.tab === TAB_LABEL.weekly) L['v|' + rrNm_(x.target)] = 1; }); return L;
   });
 }
 function rptGate_(pic, from, to, plan){ from = iso_(from); return rrJoin_(pgGate_(plan || pgItems_(), pic, from, 'TH'), rrItems_(pic, from, iso_(to) || addDaysIso_(from, 6)), pic, true); }
