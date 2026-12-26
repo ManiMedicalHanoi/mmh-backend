@@ -1,0 +1,3 @@
+BV_N=14
+BV_OF=1
+BV_GUI=0

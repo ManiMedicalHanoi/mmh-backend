@@ -1,0 +1,50 @@
+name: Kho ảnh bệnh viện công lập
+# 26/12/2026: tìm ảnh theo tên từng cơ sở công lập (tools/bvanh/tim.mjs) ⇒ tải, Claude nhìn ảnh chọn ảnh toà nhà / cổng / biển tên (chon.py) ⇒ Training Hub hsAnh ⇒ thư mục Drive + bảng danh mục (gui.py).
+# Thử trên nhánh claude/**: sửa research/bvanh/run.txt (dòng biến=giá trị: BV_N, BV_OF, BV_ONLY, BV_GUI=1 để gửi lên Drive). Ảnh lấy từ web công khai, dùng nội bộ, luôn ghi trang nguồn.
+on:
+  workflow_dispatch:
+    inputs:
+      n:    { description: 'Số cơ sở / máy (0 = hết)', default: '0' }
+      of:   { description: 'Số máy chạy song song (1 đến 10)', default: '10' }
+      only: { description: 'Mã cơ sở (cách dấu phẩy), trống = cơ sở chưa có ảnh', default: '' }
+      gui:  { description: '1 = gửi lên Drive · 0 = chỉ thử', default: '1' }
+  push:
+    branches: ['claude/**']
+    paths: ['research/bvanh/run.txt']
+concurrency: { group: bv-anh, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  chia:
+    runs-on: ubuntu-latest
+    outputs: { m: '${{ steps.m.outputs.m }}', n: '${{ steps.m.outputs.n }}', only: '${{ steps.m.outputs.only }}', of: '${{ steps.m.outputs.of }}', gui: '${{ steps.m.outputs.gui }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { N: '${{ github.event.inputs.n }}', OF: '${{ github.event.inputs.of }}', ONLY: '${{ github.event.inputs.only }}', GUI: '${{ github.event.inputs.gui }}' }
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then get(){ grep -E "^$1=" research/bvanh/run.txt | tail -1 | cut -d= -f2- | tr -cd 'A-Za-z0-9_,-'; }; N=$(get BV_N); OF=$(get BV_OF); ONLY=$(get BV_ONLY); GUI=$(get BV_GUI); fi
+          OF=${OF:-1}; case "$OF" in [1-9]|10) ;; *) OF=1;; esac
+          echo "m=$(python3 -c "print(list(range($OF)))")" >> $GITHUB_OUTPUT
+          { echo "n=${N:-0}"; echo "of=$OF"; echo "only=$(echo "$ONLY" | tr -cd 'A-Za-z0-9_,-')"; echo "gui=${GUI:-0}"; } >> $GITHUB_OUTPUT
+  anh:
+    needs: chia
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { sh: '${{ fromJSON(needs.chia.outputs.m) }}' } }
+    env: { BV_SHARD: '${{ matrix.sh }}', BV_OF: '${{ needs.chia.outputs.of }}', BV_N: '${{ needs.chia.outputs.n }}', BV_ONLY: '${{ needs.chia.outputs.only }}', BV_GUI: '${{ needs.chia.outputs.gui }}', BV_CH: chrome }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm i --no-save playwright@1 && pip install -q pillow anthropic
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
+      - name: Tìm ảnh
+        run: node tools/bvanh/tim.mjs
+      - name: Tải và chọn ảnh
+        run: python3 tools/bvanh/chon.py
+        env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'bvanh-${{ matrix.sh }}', path: work/bvanh, retention-days: 7 }
