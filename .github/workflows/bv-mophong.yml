@@ -1,0 +1,42 @@
+name: Kho ảnh bệnh viện — dựng ảnh mô phỏng
+# 26/12/2026 (người dùng: chưa có ảnh thật thì dựng ảnh mô phỏng): mỗi cơ sở 1 toà nhà 3D có bảng tên, góc ảnh ghi "Ảnh mô phỏng" (tools/bvanh/mo_phong/nha.mjs) ⇒ hsImgPut mp: 1.
+# Không tốn phí API. Cơ sở có ảnh thật thì bỏ qua; sau này có ảnh thật thì ảnh mô phỏng tự được thay.
+on:
+  workflow_dispatch:
+    inputs:
+      only:  { description: 'Mã cơ sở (cách dấu phẩy), trống = mọi cơ sở chưa có ảnh', default: '' }
+      force: { description: '1 = dựng lại cả ảnh mô phỏng đã có', default: '0' }
+      gui:   { description: '1 = lưu lên Drive · 0 = chỉ dựng thử', default: '1' }
+permissions: { contents: read }
+concurrency: { group: bv-mophong, cancel-in-progress: false }
+env: { BV_FORCE: '${{ github.event.inputs.force }}', BV_ONLY: '${{ github.event.inputs.only }}' }
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { sh: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" >> $GITHUB_ENV
+      - run: python3 tools/bvanh/mo_phong/ds.py
+      - name: Cài bộ dựng
+        run: |
+          mkdir -p /tmp/mp && cd /tmp/mp && npm init -y >/dev/null && npm i --silent three@0.170.0 esbuild@0.24.0 playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-inter >/dev/null || true
+          cd "$GITHUB_WORKSPACE/tools/bvanh/mo_phong" && NODE_PATH=/tmp/mp/node_modules /tmp/mp/node_modules/.bin/esbuild nha.mjs --bundle --minify --format=iife --outfile=nha.js --log-level=warning
+      - run: NODE_PATH=/tmp/mp/node_modules node tools/bvanh/mo_phong/dung.cjs work/mp/ds.json work/mp/anh ${{ matrix.sh }} 4
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: 'mp-${{ matrix.sh }}', path: work/mp/anh, retention-days: 7 }
+  gui:
+    needs: dung
+    if: ${{ !cancelled() && github.event.inputs.gui == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: work/mp/anh, pattern: 'mp-*' }
+      - run: |
+          python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" > /tmp/e; set -a; . /tmp/e; set +a
+          python3 tools/bvanh/mo_phong/ds.py && python3 tools/bvanh/mo_phong/ds.py gui

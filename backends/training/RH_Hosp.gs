@@ -30,6 +30,7 @@ function hsRoute_(action, p) {
       case 'hsImgPut': return hsImgPut_(p);     // v1.4 (26/12/2026): kho ảnh bệnh viện công lập — RH_HospImg.gs
       case 'hsImgMap': return hsImgMap_(p);
       case 'hsImgStat': return hsImgStat_(p);
+      case 'hsImgTake': return hsImgTake_(p);   // v1.5: nạp ảnh Sales chụp khi đi địa bàn từ 1 thư mục Drive
     }
     return { ok: false, error: 'Lệnh không hợp lệ: ' + action };
   } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
