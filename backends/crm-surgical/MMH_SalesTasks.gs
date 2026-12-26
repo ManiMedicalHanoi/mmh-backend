@@ -12,8 +12,10 @@
    · v1.2 (16/10/2026): Sales chỉ dùng 3 Key task cố định theo tháng (Báo cáo và kế hoạch · Trực fanpage và tư vấn · Tuyển sinh sự kiện Tmm.yyyy, hết FY68);
      không tạo / đổi tên key khác, không thêm sub vào key khác (quản lý / Director / HOD / Admin vẫn tự do). Thêm key đã có ⇒ dùng lại.
    · v1.3 (17/10/2026): thêm key thứ 4 "Đào tạo và nghiên cứu" (nghiên cứu sản phẩm, đối thủ, thông tin thị trường, đào tạo).
+   · v1.5 (25/12/2026, Thắng báo "Không tìm thấy Key task toq…"): app gửi MÃ TẠM của việc vừa thêm ("t" + rid) khi form mở trước lúc việc đó ghi xong ⇒ stUntmp_ đổi sang việc thật
+     (kết quả đã nhớ theo rid; không còn ⇒ Key task cố định DUY NHẤT của PIC trong tháng). Key task cố định trùng tên giữa các PIC ⇒ stFind_ ưu tiên đúng PIC (parentPic / expectPic).
    ════════════════════════════════════════════════════════════════════════════════════════ */
-var ST = { VER:'1.3', SHEET:'ALL TASK', HDR:5, DATA:7, W:21,
+var ST = { VER:'1.5', SHEET:'ALL TASK', HDR:5, DATA:7, W:21,
   HEAD:['No','FY','Month','Type','Key Task','Sub Task','PIC','Task result / Link','Start','Planned Deadline','Revised Deadline',
         'Leadtime','Status','% Progress','Actual finish','Behavior','Priority','Priority mail at','','Sync key','Sync meta'],
   ACTIONS:{ weekly:1, boot:1, addKey:1, addSub:1, updateKey:1, updateSub:1, updateProgress:1, updateStatus:1, deleteKey:1, deleteSub:1, atImport:1 } };
@@ -96,10 +98,37 @@ function stFind_(no, expect, pic){
   var all = stRead_().all, hit = all.filter(function(x){ return x.no === no; })[0] || null, ex = stNorm_(expect);
   if(!ex) return hit;
   var nm = function(x){ return stNorm_(x.keyTask || x.subTask || x.name); };
-  if(hit && nm(hit) === ex) return hit;
-  var c = all.filter(function(x){ return nm(x) === ex && (!pic || !x.pic || stNorm_(x.pic) === stNorm_(pic)); });
+  var same = function(x){ return !pic || !x.pic || stNorm_(x.pic) === stNorm_(pic); };
+  if(hit && nm(hit) === ex && same(hit)) return hit;
+  var c = all.filter(function(x){ return nm(x) === ex && same(x); });
   if(c.length) return c[0];
+  if(hit && nm(hit) === ex) return hit;                 /* đúng No + tên, chỉ khác PIC (vừa đổi người phụ trách) */
   var e = new Error('Việc "' + stS_(expect) + '" đã đổi trên sheet ALL TASK — tải lại rồi thử lại.'); e.stale = true; throw e;
+}
+/* ⭐ v1.5 — mã tạm "toq…" của app ⇒ No + tên + PIC thật (sửa thẳng p). Không chắc ⇒ báo lỗi, không đoán. */
+var ST_TMP = /^t(oq[a-z0-9]{10,})$/;
+function stUntmp_(me, p){
+  var was = function(no){ var m = ST_TMP.exec(stS_(no)); if(!m) return null;
+    var o = null; try{ o = idemGet_(m[1]); }catch(e){} return (o && o.task) || {}; };
+  var who = stS_(p.pic) || me.pic, t = was(p.parentNo);
+  if(t){
+    if(!t.keyTask && !stS_(p.parentName)){
+      var ym = stYm_(stIso_(p.start) || stToday_());
+      var c = stRead_().keys.filter(function(k){ var f = stFixedOf_(k.keyTask); return f && f.ym === ym && stNorm_(k.pic) === stNorm_(who); });
+      if(c.length !== 1) throw new Error('Chưa rõ đầu việc này thuộc Key task nào của tháng ' + ym.slice(4) + '/' + ym.slice(0, 4) + ' — chọn lại Key task.');
+      t = c[0];
+    }
+    if(t.keyTask){ p.parentNo = t.no; p.parentName = t.keyTask; p.parentPic = t.pic; }
+  }
+  t = was(p.no);
+  if(t){
+    var nm = t.keyTask || t.subTask;
+    if(nm){ p.no = t.no; p.expect = nm; p.expectPic = t.pic; }
+    else if(!stS_(p.expect)){
+      var want = stNorm_(p.keyTask || p.name), d = want ? stRead_().all.filter(function(x){ return stNorm_(x.keyTask || x.subTask) === want && stNorm_(x.pic) === stNorm_(who); }) : [];
+      if(d.length === 1){ p.no = d[0].no; p.expect = d[0].keyTask || d[0].subTask; p.expectPic = d[0].pic; }
+    }
+  }
 }
 function stKeyEnd_(key){ var s = key.subs || []; return s.length ? s[s.length - 1].row : key.row; }
 function stLastRow_(){ var a = stRead_().all; return a.length ? a[a.length - 1].row : ST.DATA - 1; }
@@ -182,7 +211,7 @@ function stAddSub_(me, p){
   var name = stS_(p.name || p.subTask); if(!name) throw new Error('Thiếu tên Sub task');
   var L = stLock_(), row;
   try{
-    var key = stFind_(p.parentNo, p.parentName || p.expectKey, '');
+    var key = stFind_(p.parentNo, p.parentName || p.expectKey, p.parentPic);
     if(!key || !key.subs) throw new Error('Không tìm thấy Key task ' + p.parentNo + ' — tải lại rồi thử lại.');
     if(!stFixedOf_(key.keyTask) && !stFree_(me)) throw new Error(stFixedErr_());   /* v1.2 — sub chỉ thêm vào 3 key cố định */
     var sh = stSheet_(), after = stKeyEnd_(key);
@@ -279,6 +308,7 @@ function stRoute_(action, p){
   if(stS_(p.at) !== '1' || !ST.ACTIONS[action]) return null;
   var me = stMe_(p);
   try{
+    if(action !== 'weekly' && action !== 'boot') stUntmp_(me, p);
     switch(action){
       case 'weekly': case 'boot': return { ok:true, keyTasks:stRead_().keys, source:'crm', statusOptions:['To Do','In Progress','Completed','Cancelled'] };
       case 'addKey': return stAddKey_(me, p);
