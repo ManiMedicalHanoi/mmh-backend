@@ -2352,6 +2352,7 @@ function xsReadWeeklyAll(){
     if(key === SOURCE) return;
     xsReadWeekly(key).forEach(function(k){ out.push(k); });
   });
+  if(typeof mtgKeys_==='function') mtgKeys_().forEach(function(k){ out.push(k); });   /* ⭐ 26/12/2026: họp định kỳ của mọi người tham dự (MMH_Meeting.gs) */
   return out;
 }
 

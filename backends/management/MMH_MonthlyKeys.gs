@@ -1,5 +1,8 @@
 /*************************************************************************************************
- * MMH_MonthlyKeys.gs  (v2.0 · 13/10/2026) — FILE GIỐNG HỆT NHAU ở marketing / backoffice / management
+ * MMH_MonthlyKeys.gs  (v3.0 · 26/12/2026) — FILE GIỐNG HỆT NHAU ở marketing / backoffice / management
+ * ─────────────────────────────────────────────────────────────────────────────────────────────
+ * v3.0: từ tháng 12/2026 (sau MK_LAST) KHÔNG tạo Key task họp trong sheet nữa — họp định kỳ chuyển sang RH_Meeting.gs (Training Hub): Meeting 1 / Meeting 2 của từng nhóm +
+ *   MMH Monthly Meeting có sẵn mỗi tháng, 1 người ghi meeting note, mọi thành viên cùng thấy ở Report Hub + CRM. Dòng đã có trong sheet giữ nguyên (không tự xoá).
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  * KEY TASK HỌP CHUNG — tránh mỗi người tự tạo "Internal Meeting", "Họp tháng", "Họp team…"
  *   v2.0 (người dùng yêu cầu 13/10/2026) — CHỈ còn:
@@ -63,6 +66,7 @@ function mkCleanOld_(sh){
   P.setProperty('MK_CLEAN_V2', '1');
   return rows.length;
 }
+var MK_LAST = '202611';
 function mkEnsureMonthly_(force){
   try {
     if (!force && typeof throttleOk === 'function' && !throttleOk('mk_month', 3600)) return { ok:true, skipped:true };
@@ -70,6 +74,8 @@ function mkEnsureMonthly_(force){
     var teams = MK_TEAMS[src] || [], fyk = MK_FY[src] || null;
     var now = new Date(), months = [new Date(now.getFullYear(), now.getMonth(), 1)];
     if (now.getDate() >= 25) months.push(new Date(now.getFullYear(), now.getMonth() + 1, 1));
+    months = months.filter(function(m){ return mkYm6_(m) <= MK_LAST; });   /* v3.0 */
+    if (!months.length) return { ok:true, skipped:true };
     var sh = shWeekly(); if (!sh) return { ok:false };
     var lock = LockService.getScriptLock();
     if (!lock.tryLock(15000)) return { ok:false, error:'busy' };
