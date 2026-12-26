@@ -5,7 +5,7 @@ Lưới an toàn, không phụ thuộc việc Sales có bấm theo dõi: gói kh
 tách Nha khoa · Nhãn khoa · Ngoại khoa và loại sản phẩm; chủ đầu tư chia 3 nhóm: Khách hàng MANI (có PIC chăm sóc trong CRM) ·
 Đã có lịch sử trúng thầu MANI · Chủ đầu tư mới. Dữ liệu: tender-info ▸ botWeek (MMH_WatchWeekly.gs). Gửi bằng mmh.notify (tools/npp/notify_mail.py).
 
-Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
+Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry | send (gửi thật, CHỈ những người ở TW_TEST_TO, cách dấu phẩy; không đánh dấu tuần đã gửi) · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
 """
 import os, sys, json, html, time, pathlib, datetime, urllib.request, re, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -678,6 +678,19 @@ def week_data(q):
     return {'ok': False, 'error': json.dumps(err, ensure_ascii=False)} if err else d
 
 
+def only_mails(d, names):
+    """mode send (26/12/2026): chỉ gửi cho những người ghi ở ô to, lấy email trong danh sách nhận của tuần. Không khớp chắc chắn ⇒ None (không gửi)."""
+    M = {}
+    for ns, ms in ((d.get('toNames') or [], d.get('toMails') or []), (d.get('ccNames') or [], d.get('ccMails') or [])):
+        i = 0
+        for n in ns:
+            if i >= len(ms): return None
+            loc = ms[i].split('@')[0]; M[n] = []
+            while i < len(ms) and ms[i].split('@')[0] == loc: M[n].append(ms[i].lower()); i += 1
+        if i != len(ms): return None
+    return [M[n] for n in names] if names and all(M.get(n) for n in names) else None
+
+
 def main():
     if not KEY: print('::error::Thiếu WT_BOT_KEY'); return 1
     if MODE == 'live':                                   # 11/12/2026: lượt cron trễ sang đêm / sang thứ Bảy ⇒ bỏ (chỉ gửi thứ Sáu 16:30–21:30)
@@ -706,6 +719,10 @@ def main():
     with ThreadPoolExecutor(2) as ex: SUM = dict(zip(('surg', 'dent'), ex.map(lambda l: RS.fetch(post, l), ('surg', 'dent'))))     # 26/12/2026: 2 chuyên khoa cùng lúc (126 + 79 giây nếu lần lượt)
     print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
     subj, body, imgs = build(d, PEND, SUM, str(OUT))
+    if MODE == 'send' and d.get('sent'):                 # tuần này đã có email gửi mọi người ⇒ ghi rõ đây là bản cập nhật
+        at = re.search(r'(\d{4})-(\d\d)-(\d\d)', str(d['sent'])); ng = f' ngày {at[3]}/{at[2]}/{at[1]}' if at else ''
+        a, b = subj.split(' · ', 1); subj = f'{a} (bản cập nhật) · {b}'
+        body = body.replace(K.p('Dear all,'), K.p('Dear all,') + K.p(f'Email này là bản cập nhật, thay cho bản đã gửi{ng}.'), 1)
     if build.empty:
         print('Không còn gói nào đã đọc được dữ liệu — không gửi.'); return 0
     (OUT / 'weekly.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
@@ -726,6 +743,10 @@ def main():
         return 0
     if not notify_mail.ready(): print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
     to = [str(x).lower() for x in d.get('toMails') or []]; cc = [str(x).lower() for x in d.get('ccMails') or []]
+    if MODE == 'send':
+        N = [x.strip() for x in TEST_TO.split(',') if x.strip()]; L = only_mails(d, N)
+        if not L: print('::error::Không khớp được người nhận', N, '— không gửi.'); return 1
+        to, cc, d['toNames'], d['ccNames'] = [m for x in L for m in x], [], N, []
     if not to: print('::error::Không tra được email người nhận', d.get('toNames')); return 1
     notify_mail.send(to, cc, ('[Thử] ' if MODE == 'test' else '') + subj, body, 'Vui lòng xem email ở chế độ HTML.', inline=imgs, attach=[xl] if xl else [],
                      name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI')
