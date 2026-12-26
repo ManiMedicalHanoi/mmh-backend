@@ -6,7 +6,7 @@ on:
       nos: { description: 'Các số TBMT cần thử (cách nhau dấu cách)', default: 'IB2600578840 DC2600100862 IB2600560840 IB2600466091' }
       botdry: { description: 'Chạy thử bot tải (không ghi máy chủ) với các số này — để trống nếu không cần', default: '' }
       drywant: { description: 'Chạy thử bot: chỉ phần này (vd. info = chỉ đọc thời hạn hợp đồng) — để trống = mọi phần', default: '' }
-      p1: { description: '0 = bỏ phần dò lựa chọn (chỉ thử bỏ bộ lọc caseKHKQ + mở trang chi tiết) · 3 = chỉ thử các lựa chọn cạnh ô tìm kiếm (chào giá trực tuyến rút gọn, YCBG…) × bỏ bộ lọc · lr = mục Làm rõ trên trang gói', default: '0' }
+      p1: { description: '0 = bỏ phần dò lựa chọn (chỉ thử bỏ bộ lọc caseKHKQ + mở trang chi tiết) · 3 = chỉ thử các lựa chọn cạnh ô tìm kiếm (chào giá trực tuyến rút gọn, YCBG…) × bỏ bộ lọc · lr = mục Làm rõ trên trang gói · lamro = bot làm rõ, chỉ đọc', default: '0' }
 permissions: { contents: read }
 jobs:
   probe:
@@ -28,7 +28,7 @@ jobs:
       - name: Dò
         if: inputs.botdry == ''
         env: { PROBE_NOS: '${{ inputs.nos }}', PROBE_OUT: /tmp/pw/probe-out, PROBE_P1: '${{ inputs.p1 }}' }
-        run: cp tools/msc/probe.mjs tools/msc/probe_lr.mjs /tmp/pw/ && cd /tmp/pw && if [ "$PROBE_P1" = lr ]; then node probe_lr.mjs; else node probe.mjs; fi
+        run: cp tools/msc/probe.mjs tools/msc/probe_lr.mjs tools/msc/lamro.mjs /tmp/pw/ && cd /tmp/pw && if [ "$PROBE_P1" = lr ]; then node probe_lr.mjs; elif [ "$PROBE_P1" = lamro ]; then LR_MODE=local LR_NOS="$PROBE_NOS" node lamro.mjs; else node probe.mjs; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: probe-out, path: /tmp/pw/probe-out, retention-days: 7, if-no-files-found: ignore }
