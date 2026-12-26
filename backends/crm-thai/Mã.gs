@@ -1117,9 +1117,9 @@ function otherFromSheet_(pic, from, to){
   atRead_().keys.forEach(function(k){
     if(/customer\s*visiting/i.test(k.keyTask)) return;
     var subs = (k.subs || []).filter(function(x){ return picEq_(x.pic, pic) && inRange_(x.start, x.revised || x.planned, from, to); });
-    if(subs.length) out.push({ keyTask: k.keyTask, type: k.type, status: k.status, progress: k.progress, result: k.result,
-      subs: subs.map(function(x){ return { subTask: x.subTask, pic: x.pic, status: x.status, progress: x.progress, planned: x.revised || x.planned, result: x.result }; }) });
-    else if(!(k.subs || []).length && picEq_(k.pic, pic) && inRange_(k.start, k.revised || k.planned, from, to)) out.push({ keyTask: k.keyTask, type: k.type, status: k.status, progress: k.progress, result: k.result, subs: [] });
+    if(subs.length) out.push({ no: k.no, keyTask: k.keyTask, type: k.type, status: k.status, progress: k.progress, result: k.result,
+      subs: subs.map(function(x){ return { no: x.no, subTask: x.subTask, pic: x.pic, status: x.status, progress: x.progress, start: x.start, planned: x.revised || x.planned, result: x.result }; }) });
+    else if(!(k.subs || []).length && picEq_(k.pic, pic) && inRange_(k.start, k.revised || k.planned, from, to)) out.push({ no: k.no, keyTask: k.keyTask, type: k.type, status: k.status, progress: k.progress, result: k.result, subs: [] });
   });
   return out;
 }
@@ -1128,8 +1128,8 @@ function weeklyHtml_(pic, from, to, other){
   var cur = mine.filter(function(w){ return spanHit_(w.start, w.finish, from, to); });
   var nxt = mine.filter(function(w){ return spanHit_(w.start, w.finish, nf, nt); });
   try{ cur = cur.concat(menTagged_(pic, from, to)); nxt = nxt.concat(menTagged_(pic, nf, nt)); }catch(eM){}   /* 17/11/2026 — TH_Mention.gs: tasks where a colleague tagged this PIC */
-  var oc = (other && other[pic] && other[pic].cur) || otherFromSheet_(pic, from, to);
-  var on = (other && other[pic] && other[pic].next) || otherFromSheet_(pic, nf, nt);
+  var oc = otherFromSheet_(pic, from, to);   /* 26/12/2026 — always from the sheet (revised deadline first): an old app version picked tasks by the old planned deadline */
+  var on = otherFromSheet_(pic, nf, nt);
   /* 26/12/2026 — same layout as every MMH team: MMH_ReportFmt.gs */
   var norm = function(w){ return { no: w.no, accName: w.accName, accType: w.accType, accProv: w.accProv, typeTask: w.typeTask, typeAction: w.typeAction,
     start: w.start, finish: w.finish, status: w.status, plan: w.plan, result: w.result, nextAction: w.nextAction, photo: w.photo }; };
@@ -1228,13 +1228,22 @@ function rrItems_(pic, f, t){
       if(x.tab === TAB_LABEL.alltask || /ALL TASK|OTHERS TASK/.test(x.tab)){ if(rrLogOk_(x.action, x.detail, d)) L[rrNm_(x.target)] = 1; } else if(x.tab === TAB_LABEL.weekly) L['v|' + rrNm_(x.target)] = 1; }); return L;
   });
 }
+/* 26/12/2026 — an official weekly report always covers Monday → Sunday. A free range (e.g. 21/12 → 30/12) moved "Next week" in the e-mail to another
+   week than the one checked by MMH_PlanGap.gs. Period = week of the start date; a Sunday start means the week that begins the next day. */
+function rpWeek_(p){
+  var f = iso_(p.from); if(!f) return p;
+  var w = pgD_(f).getDay(); f = w === 0 ? (iso_(p.to) > f ? addDaysIso_(f, 1) : addDaysIso_(f, -6)) : addDaysIso_(f, 1 - w);
+  p.from = f; p.to = addDaysIso_(f, 6); return p;
+}
 function rptGate_(pic, from, to, plan){ from = iso_(from); return rrJoin_(pgGate_(plan || pgItems_(), pic, from, 'TH'), rrItems_(pic, from, iso_(to) || addDaysIso_(from, 6)), pic, true); }
 /* read only — the app asks before sending the weekly report */
 function pgApi_(user, p){
+  rpWeek_(p);
   var pic = str_(p.pic) || user.pic, g = rptGate_(pic, p.from, p.to) || { next: [], upd: [], error: '' };
   return { ok: true, on: true, pic: pic, cur: [], next: g.next, n: g.next.length, upd: g.upd || [], nu: g.nu || 0, message: g.error };
 }
 function sendReport_(user, p, kind){
+  if(kind === 'week') rpWeek_(p);
   var option = p.option || 'self', who = str_(p.toPic) || user.pic;
   /* ⭐ Admin test mode (CRM v30.6): testTo = Admin's company e-mail ⇒ send the test copy only to Admin, no CC, no log */
   var _tt = String(p.testTo || '').trim().toLowerCase();
