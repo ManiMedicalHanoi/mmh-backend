@@ -1,7 +1,8 @@
 """Kho ảnh bệnh viện công lập — bước 1: gom ảnh ứng viên cho từng cơ sở (26/12/2026).
 Nguồn công khai, không dùng công cụ tìm ảnh (Bing, Google, DuckDuckGo chặn máy tự động):
 · trang danh bạ / bài hướng dẫn khám của các trang y tế, lấy địa chỉ từ sitemap họ công bố (YouMed, Long Châu, Docosan, Alobacsi, BookingCare, Medpro, BCare, IVIE…), khớp theo tên cơ sở trong đường dẫn;
-· bài báo trên Báo Mới có đúng tên cơ sở trong tiêu đề.
+· bài báo trên Báo Mới có đúng tên cơ sở trong tiêu đề;
+· Toplist: bài xếp hạng bệnh viện từng tỉnh, tên cơ sở nằm trong tên tệp ảnh.
 Danh sách cơ sở = danh mục csyt của Tender Map, own = cl (công lập). Ra research/bvanh/ungvien.json: {mã: {n, al, p, o, t, lv, c: [{u, t, ti, pg, s}]}} cho chon.py.
 Chạy: python3 tools/bvanh/ungvien.py [từ] [đến] [số phút]   (cơ sở đã có trong file thì bỏ qua)"""
 import sys, re, json, time, html, gzip, os, urllib.request, urllib.parse, unicodedata, threading, concurrent.futures as cf
@@ -89,6 +90,32 @@ def d2(r):
             h=w[:len(c)+4]; ex=[x for x in h[:max([h.index(x) for x in cs if x in h],default=0)+1] if x not in cs]
             if all(x in h for x in cs) and all(x in EX for x in ex): o[u]=2.5+(1 if k in('youmed','longchau','ttthuoc') else .4)
     return sorted(o.items(),key=lambda x:-x[1])[:4]
+# Toplist: bài "bệnh viện tốt nhất tỉnh …", tên cơ sở nằm trong tên tệp ảnh; các bài nối nhau nên đi theo link
+TL=[]
+def toplist(phut=6):
+    H='https://toplist.vn'; seen=set(); Q=['/top-list/benh-vien-kham-va-dieu-tri-chat-luong-nhat-tai-tinh-son-la-51152.htm']; t0=time.time(); M={}
+    ok=re.compile(r'^/top-list/(?!.*(nha-khoa|tham-my|thu-y|tay|thai-san|sinh-con|nam-khoa))[a-z0-9-]*benh-vien[a-z0-9-]*\.htm$')
+    xa=re.compile('tot nhat|kinh nghiem|kham |bac si|chi phi|lich |giay to|vi sao|quoc te|tu nhan|dich vu|khoa .* benh vien|goi ')
+    with cf.ThreadPoolExecutor(5) as ex:
+        while Q and time.time()-t0<phut*60:
+            B,Q=Q[:15],Q[15:]; seen|=set(B)
+            for u,(_,s,t,_f) in zip(B,ex.map(lambda x:g(H+x),B)):
+                ti=(re.findall(r'<title[^>]*>(.*?)</title>',t,re.S) or [''])[0].strip()
+                for f,sl in re.findall(r'(/images/800px/([a-z0-9-]+)-\d+\.(?:jpg|png|jpeg|webp))',t): M.setdefault(H+f,(sl.replace('-',' '),H+u,ti))
+                for v in set(re.findall(r'href="(?:https://toplist\.vn)?(/top-list/[^"]+)"',t)):
+                    if ok.match(v) and v not in seen and v not in Q: Q.append(v)
+    for u,(sl,pg,ti) in M.items():
+        if re.match(r'(benh vien|trung tam y te|bv|ttyt|vien) ',sl) and not xa.search(sl): TL.append((u,pg,ti,sl,core(sl).split(),ck(sl),sl.startswith(('trung tam y te','ttyt')),' '+fold(ti)+' '+fold(pg.split('/')[-1])+' '))
+    print('toplist',len(seen),'trang',len(TL),'ảnh có tên')
+def anh_ten(r):
+    pv=set((fold(r['p'])+' '+fold(r['o'] or '')).split()); o={}; EY=EX-{'co','le'}|pv
+    for n in names(r):
+        c=set(core(n).split()); k0=ck(fold(n)); tt='trung tam y te' in fold(n)
+        for u,pg,ti,sl,w,kk,t2,T in TL:
+            w=set(w)
+            if not c or not w or kk!=k0 or t2!=tt or not(w==c or (c<=w and w-c<=EY) or (w<=c and len(w)>1 and c-w<=EY)): continue
+            if any(x and (' '+fold(x)+' ' in T or fold(x) in sl) for x in (r['p'],r['o'])): o[u]=dict(u=u,t=u,ti=sl+' · '+ti[:90],pg=pg,s=7 if w==c else 6)
+    return sorted(o.values(),key=lambda x:-x['s'])[:4]
 SKIP=re.compile(r'logo|icon|avatar|banner|zalo|phone|app-?store|google-?play|favicon|sprite|docosan-dat-lich|/doctor/.*bs|default|placeholder|qr|author|BG_[0-9a-f]|Bg_Header|\.svg|\.gif|pixel|facebook|loading',re.I)
 def trang(u,r):
     s,t=g(u)[1:3]
@@ -142,15 +169,15 @@ def mot(r):
     try: b=bao(r)
     except Exception: b=[]
     for x in b: x['s']=round(x['s']+2,1)
-    c+=b; seen=set(); c=[x for x in sorted(c,key=lambda x:-x['s']) if x['u'] not in seen and not seen.add(x['u'])]
-    return r['id'],dict(n=r['n'],al=r.get('alias') or '',p=r['p'],o=r['o'],t=r['t'],lv=r['lv'],c=c[:9])
+    c+=b+anh_ten(r); seen=set(); c=[x for x in sorted(c,key=lambda x:-x['s']) if x['u'] not in seen and not seen.add(x['u'])]
+    return r['id'],dict(n=r['n'],al=r.get('alias') or '',p=r['p'],o=r['o'],t=r['t'],lv=r['lv'],c=c[:10])
 if __name__=='__main__':
     A=sys.argv[1:]; a=int(A[0]) if A else 0; b=int(A[1]) if len(A)>1 else 99999; mins=float(A[2]) if len(A)>2 else 40; out='research/bvanh/ungvien.json'
     rk=lambda r:(0 if r['t']=='bv' else 5)+(0 if r['sp'] in('mat','rhm') else 1 if r['lv']=='Trung ương' else 2 if r['lv']=='Tỉnh' else 3)
     L.sort(key=lambda r:(rk(r),r['id']))
     try: R=json.load(open(out))
     except Exception: R={}
-    T=[r for r in L[a:b] if r['id'] not in R]; t0=time.time(); k=0
+    toplist(); T=[r for r in L[a:b] if r['id'] not in R]; t0=time.time(); k=0
     with cf.ThreadPoolExecutor(6) as ex:
         for i,v in ex.map(lambda r: mot(r) if time.time()-t0<mins*60 else (r['id'],None),T):
             if v is None: continue
