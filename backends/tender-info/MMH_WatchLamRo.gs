@@ -131,6 +131,7 @@ function lrPut_(p) {
       S.sh.getRange(c.row, 1, 1, LR.HEAD.length).setValues([lrVals_(x)]);
     });
     if (add.length) S.sh.getRange(S.sh.getLastRow() + 1, 1, add.length, LR.HEAD.length).setValues(add.map(lrVals_));
+    SpreadsheetApp.flush();   // ghi xong thật rồi mới nhả khoá (26/12/2026: thiếu bước này ⇒ máy khác đọc số dòng cũ, ghi đè mất 1 đợt 25 gói)
   } finally { lock.releaseLock(); }
   if (out.changed) { try { CacheService.getScriptCache().removeAll(['lr_map', 'wtx_q', 'wtx_ag']); } catch (e) {} }
   // dòng "Yêu cầu làm rõ HSMT" ở sheet Tổng hợp tài liệu thầu đã tải (~10 giây / gói, chỉ lần đầu, còn giờ mới ghi)
@@ -188,7 +189,7 @@ function lrAgentPut_(p) {
       const net = WTA_NET_RE.test(wtS_(p.err)); f.tries = (+f.tries || 0) + 1; if (net) { f.netTries = (+f.netTries || 0) + 1; f.net = (+f.net || 0) + 1; } else f.net = 0;
       f.lastErr = wtS_(p.err).slice(0, 160) || 'không có dữ liệu'; f.at = wtNow_();
     });
-    S.sh.getRange(x.row, 11).setValue(JSON.stringify(x.files));
+    S.sh.getRange(x.row, 11).setValue(JSON.stringify(x.files)); SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   try { PropertiesService.getScriptProperties().setProperty('WT_AGW_LAST', JSON.stringify({ at: wtNow_(), no: no, name: orig, ok: !!sv, err: sv ? undefined : wtS_(p.err).slice(0, 160) })); } catch (e) {}
   return sv ? { ok: true, name: sv.name, url: sv.url, gsheet: sv.gsheet } : { ok: true, recorded: true };
