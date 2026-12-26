@@ -1929,3 +1929,5 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   hiện ảnh bằng `drive.google.com/thumbnail?id=`. Mã + tên = danh mục `csyt` của Tender Map (own = cl).
   Nguồn: bài giới thiệu / hướng dẫn khám ở trang y tế theo sitemap họ công bố + báo có đúng tên cơ sở ở tiêu đề (`ungvien.py` ⇒ `research/bvanh/ungvien.json`); Claude Haiku nhìn ảnh, ĐỌC BIỂN TÊN, loại ảnh bệnh viện khác (`chon.py`, khoảng 0,15 USD / cả danh mục); chỉ gửi ảnh mức chắc ≥ 2 (`gui.py`).
   Bing, Google, DuckDuckGo trả trang trống cho máy tự động ⇒ không dùng. Cơ sở chưa ra ảnh: ô `web` = 1 tìm web bằng công cụ chính thức của Claude API (khoảng 0,01 USD / cơ sở). Cơ sở đã có ảnh thì bỏ qua (`only` = làm lại đúng mã đó).
+  Luôn nhìn bảng ảnh trước khi tin: lượt đầu có trung tâm y tế khu vực nhận ảnh bệnh viện cùng quận, ảnh công trường, lễ khởi công ⇒ `chon.py` nay đưa tên các cơ sở cùng địa danh cho Claude, `gui.py` không gắn 1 ảnh cho 2 cơ sở;
+  ảnh sai ghi vào `research/bvanh/sua.json` (`bo` ảnh loại · `al` tên khác đúng · `them` cơ sở danh mục đang gộp nhầm) rồi chạy workflow với `only` = các mã đó, `force` = 1 (không ra ảnh khác thì gỡ ảnh cũ).

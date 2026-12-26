@@ -19,6 +19,18 @@ def goi(items):
 R = {}
 for f in sorted(glob.glob(D + '/**/chon-*.json', recursive=True)):
     for i, v in json.load(open(f)).items(): v['_d'] = os.path.dirname(f); R[i] = v
+# một ảnh bị gắn cho nhiều cơ sở khác nhau cùng tỉnh ⇒ giữ cho cơ sở có tên khớp biển tên nhất, bệnh viện trước trung tâm y tế
+import unicodedata
+tu = lambda t: set(''.join(c for c in unicodedata.normalize('NFD', str(t).lower()) if not unicodedata.combining(c)).replace('đ', 'd').replace('-', ' ').replace('hcm', 'ho chi minh').replace('tp.', 'thanh pho ').replace('tp ', 'thanh pho ').split()) - {'da', 'khoa'}
+CU = {}
+for i, v in R.items():
+    for x in v['a']: CU.setdefault((v['p'], x['src']), []).append(i)
+for (p, src), I in CU.items():
+    if len({R[i]['n'].lower() for i in I}) < 2: continue
+    b = next(x['bien'] for x in R[I[0]]['a'] if x['src'] == src); d = lambda i: (len(tu(R[i]['n']) & tu(b)) - len(tu(b) - tu(R[i]['n'])) - .5 * len(tu(R[i]['n']) - tu(b)), R[i]['t'] == 'bv')
+    g = max(I, key=d)
+    for i in I:
+        if i != g and tu(R[i]['n']) != tu(R[g]['n']): R[i]['a'] = [x for x in R[i]['a'] if x['src'] != src]
 lo, sz, ok, anh, bo, t0 = [], 0, 0, 0, 0, time.time()
 for n, (i, v) in enumerate(R.items()):
     if v.get('loi'): continue

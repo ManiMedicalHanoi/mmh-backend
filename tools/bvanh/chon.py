@@ -62,8 +62,9 @@ def tai(x):
 
 
 SYS = """Bạn chọn ảnh đại diện cho bệnh viện / trung tâm y tế ở Việt Nam. Ảnh đúng là ảnh chụp BÊN NGOÀI cơ sở đó: toà nhà, cổng, biển tên, khuôn viên, toàn cảnh. Ảnh phối cảnh dự án của đúng cơ sở chấp nhận được, xếp sau ảnh thật.
-Không chọn: ảnh chân dung, người bệnh, ca mổ, cuộc họp, logo, bản đồ, ảnh ghép nhiều hình, ảnh có chữ quảng cáo lớn, ảnh của bệnh viện khác.
+Không chọn: công trường đang xây, lễ khởi công, đám cháy, xe cứu hoả, sảnh hoặc hành lang bên trong, ảnh mà người đứng trước là chủ thể chính, ảnh chân dung, người bệnh, ca mổ, cuộc họp, logo, bản đồ, ảnh ghép nhiều hình, ảnh có chữ quảng cáo lớn, ảnh của bệnh viện khác.
 Đọc biển tên trong ảnh. Biển ghi tên cơ sở KHÁC (khác tỉnh, khác tên) thì loại ngay, kể cả khi tiêu đề nói đúng. Tên cũ của cùng cơ sở (bệnh viện huyện X = trung tâm y tế huyện X = trung tâm y tế khu vực X; tỉnh cũ trước sáp nhập) coi là đúng.
+Nếu đề bài liệt kê "Cơ sở khác cùng địa danh" thì đó là các đơn vị RIÊNG: ảnh có biển tên của đơn vị đó phải loại, không coi là tên cũ. Trung tâm y tế có bệnh viện riêng cùng địa danh thì biển phải ghi Trung tâm Y tế.
 Trả về các ảnh dùng được, xếp ảnh đẹp và rõ nhất lên đầu (tối đa 3). chac: 3 = đọc được biển tên đúng cơ sở; 2 = không đọc được biển tên nhưng tiêu đề trang nguồn nói rõ đúng cơ sở này và ảnh đúng là bên ngoài một cơ sở y tế; 1 = nghi ngờ. Không ảnh nào dùng được thì trả danh sách rỗng."""
 SCH = {'type': 'object', 'additionalProperties': False, 'required': ['anh', 'ly'], 'properties': {'ly': {'type': 'string', 'description': 'lý do ngắn, dưới 20 từ'}, 'anh': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['so', 'loai', 'bien', 'chac'], 'properties': {
     'so': {'type': 'integer'}, 'loai': {'type': 'string', 'enum': ['toa_nha', 'cong', 'bien_ten', 'toan_canh', 'phoi_canh']}, 'bien': {'type': 'string', 'description': 'chữ đọc được trên biển tên, trống nếu không đọc được'}, 'chac': {'type': 'integer', 'enum': [1, 2, 3]}}}}}}
@@ -83,7 +84,7 @@ def nhin(r, C):
         if len(ims) >= 6: break
     if not ims: return [], 'không tải được ảnh nào hợp lệ', 0
     if not CL: return [(im, x, dict(loai='toa_nha', bien='', chac=1)) for im, x in ims][:KEEP], '', 0
-    ct = [{'type': 'text', 'text': f"Cơ sở: {r['n']}. Tên khác: {r['al'] or 'không có'}. Tỉnh hiện nay: {r['p']}. Tỉnh cũ: {r['o'] or r['p']}."}]
+    ct = [{'type': 'text', 'text': f"Cơ sở: {r['n']}. Tên khác: {r['al'] or 'không có'}. Tỉnh hiện nay: {r['p']}. Tỉnh cũ: {r['o'] or r['p']}.{' Cơ sở khác cùng địa danh: ' + '; '.join(r['gan']) + '.' if r.get('gan') else ''}"}]
     for k, (im, x) in enumerate(ims):
         ct += [{'type': 'text', 'text': f"Ảnh {k + 1}. Tiêu đề: {str(x.get('ti') or '')[:160]}. Trang: {str(x.get('pg') or '')[:160]}"}, {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64(im)}}]
     e = ''
@@ -114,7 +115,15 @@ def mot(a):
 
 
 CL = CA.client() if CA.key() and not os.environ.get('BV_NOAI') else None; MD = CA.pick(CL, 'haiku') if CL else ''
-R = json.load(open('research/bvanh/ungvien.json')); ONLY = [x for x in (os.environ.get('BV_ONLY') or '').split(',') if x]
+import ungvien as UV0
+R = json.load(open('research/bvanh/ungvien.json')); SUA = json.load(open('research/bvanh/sua.json')); R.update(SUA['them'])   # sua.json: ảnh sai đã loại bằng mắt, tên khác đúng, cơ sở danh mục đang gộp nhầm
+for i, u in SUA['bo'].items(): R[i]['c'] = [x for x in R[i]['c'] if x['u'] not in u and x.get('t') not in u]
+for i, a in SUA['al'].items(): R[i]['al'] = a
+GN = lambda t: frozenset(re.sub(r'\bbv\b', 'benh vien', UV0.fold(t).replace('hcm', 'ho chi minh')).split()) - {'tinh', 'tp', 'thanh', 'pho', 'da', 'khoa'} | ({'tp'} if re.search(r'\b(tp|thanh pho)\b', UV0.fold(t)) else set())   # cùng tên, chỉ khác dấu / chữ "tỉnh" ⇒ là một
+DD = lambda r: ' '.join(w for w in UV0.core(r['n']).split() if w not in ('quan', 'huyen', 'tp', 'tinh', 'khu', 'vuc', 'thanh', 'pho')); NH = {}
+for i, r in R.items(): r['_dd'] = DD(r); NH.setdefault((r['p'], r['_dd']), []).append(i)
+for i, r in R.items(): r['gan'] = [R[k]['n'] for k in NH[(r['p'], r['_dd'])] if k != i and GN(R[k]['n']) != GN(r['n'])][:6] if len(r['_dd']) > 1 else []
+ONLY = [x for x in (os.environ.get('BV_ONLY') or '').split(',') if x]
 OF = int(os.environ.get('BV_OF', '1')); N = int(os.environ.get('BV_N') or 0)
 DA = set()
 if os.environ.get('TH_URL') and not ONLY:   # cơ sở đã có ảnh trên Drive thì bỏ qua
