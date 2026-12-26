@@ -77,8 +77,8 @@ export function khoDo(khiCoAnh = () => {}) {
     },
     /* ấn phẩm: standee, poster trên giá, bàn duyệt mẫu in */
     anpham(b, a) {
-      b.san = M.san; b.nhom(-.62, 0, -.5, .22, q => { q(deCuon(.84), M.bac); q(hop(.85, 2.0, .008, .003), M.trang, 0, 1.08, 0); q.anh("mau-standee-3", .835, 1.96, 0, 1.08, .006); });
-      b.nhom(.62, 0, -.52, -.24, q => { const w = .92, h = 1.3; [-1, 1].forEach(e => q(thang([e * .34, 0, .18], [e * .1, 2.02, -.08], .02, 8), M.go)); q(thang([0, 0, -.55], [0, 1.9, -.07], .02, 8), M.go); q(hop(1.0, .04, .07, .01), M.go, 0, .52, .13); q.nhom(0, 1.19, .085, 0, k => { k(hop(w, h, .022, .005), M.trang); k.anh(a || "mau-poster-3", w - .03, h - .03, 0, 0, .013); }, 1, -.115); });
+      a = a || "mau-poster-2"; b.san = M.san; b.nhom(-.62, 0, -.5, .22, q => { q(deCuon(.84), M.bac); q(hop(.85, 2.0, .008, .003), M.trang, 0, 1.08, 0); q.anh(a.replace("poster", "standee"), .835, 1.96, 0, 1.08, .006); });
+      b.nhom(.62, 0, -.52, -.24, q => { const w = .92, h = 1.3; [-1, 1].forEach(e => q(thang([e * .34, 0, .18], [e * .1, 2.02, -.08], .02, 8), M.go)); q(thang([0, 0, -.55], [0, 1.9, -.07], .02, 8), M.go); q(hop(1.0, .04, .07, .01), M.go, 0, .52, .13); q.nhom(0, 1.19, .085, 0, k => { k(hop(w, h, .022, .005), M.trang); k.anh(a, w - .03, h - .03, 0, 0, .013); }, 1, -.115); });
       banDai(b, .1, .62, 1.3, .52, 0, M.trang); b.anh("mau-flyer-1", .3, .42, -.32, .763, .6, .25, -PI / 2); b.anh("mau-flyer-1", .3, .42, .02, .764, .63, -.12, -PI / 2);
       ["#2c4a5e", "#5a84a6", "#bcd4e6", "#ffe100", "#c0452f"].forEach((c, i) => b(hop(.07, .006, .34, .002), v(c, .6), .46 + i * .012, .764 + i * .006, .6, -.5 + i * .26));
     },

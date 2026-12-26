@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><base href="/"><style>body{margin:0}#s{position:relative;width:320px;height:272px;overflow:hidden}canvas{display:block}</style><div id=s></div>
+<script type=module>
+import { taoCanh } from "/js/canh.js";
+const c = taoCanh(document.getElementById('s'), { giam: true, soMau: 16, dpr: 2, khiYen: () => { window.yen = 1; } }); c.co(320, 272);
+/* cùng công thức đặt chỗ với màn hình: ảnh tĩnh và cảnh 3D trùng khung */
+window.ve = async (loai, hinh, a) => { const w = 320, h = 272, r = 112.2; window.yen = 0; c.hien({ tram: [{ id: 'x' + loai + hinh, loai, hinh, x: w / 2, y: 177, r, yaw: -.26, buoc: [], sang: false, ng: [] }], duong: null, o: [{ x: -80, y: -80, w: 480, h: 432, a }] }, true); await c.yen(); };
+window.san = 1;
+</script>
