@@ -5,7 +5,7 @@ Lưới an toàn, không phụ thuộc việc Sales có bấm theo dõi: gói kh
 tách Nha khoa · Nhãn khoa · Ngoại khoa và loại sản phẩm; chủ đầu tư chia 3 nhóm: Khách hàng MANI (có PIC chăm sóc trong CRM) ·
 Đã có lịch sử trúng thầu MANI · Chủ đầu tư mới. Dữ liệu: tender-info ▸ botWeek (MMH_WatchWeekly.gs). Gửi bằng mmh.notify (tools/npp/notify_mail.py).
 
-Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
+Biến môi trường: WT_BOT_KEY · TW_MODE live | test | dry | send (gửi thật, CHỈ những người ở TW_TEST_TO, cách dấu phẩy; chỉ ghi nhận tuần đã gửi khi đủ mọi Sales) · TW_TEST_TO (test, tên PIC — mặc định Giang) · TW_FROM / TW_TO (yyyy-mm-dd, tuỳ chọn) · TW_FORCE=1 gửi lại tuần đã gửi
 """
 import os, sys, json, html, time, pathlib, datetime, urllib.request, re, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +20,7 @@ except Exception as _e:
     NR = None; print('Không nạp được npp_report (giá MANI → NPP):', _e)
 RATE = 26000
 import mailkit as K  # noqa: E402
+import lamro as LR  # noqa: E402  26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
 import revsum as RS  # noqa: E402  05/12/2026: thanh doanh số + gói theo giai đoạn đầu email  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 B = json.load(open(ROOT / 'backends.json', encoding='utf-8'))
@@ -183,7 +184,7 @@ def spec_key(x):
 
 def pkg_cell(inv, name, no, url, meta='', specs=()):
     """ô Chủ đầu tư · gói: nhãn chuyên khoa · tên bệnh viện · tên gói (chữ thường) · số thông báo (bấm mở hồ sơ) · ngày, giá"""
-    return ((K.tag(*specs) + '<br>') if specs else '') + f"<b>{H(nice(inv))}</b><br>{H(cut(name, 120))}<br>{K.link(url, no)}" + (K.mute(' · ' + meta) if meta else '')
+    return ((K.tag(*specs) + '<br>') if specs else '') + f"<b>{H(nice(inv))}</b><br>{H(cut(name, 120))}<br>{K.link(url, no)}" + (K.mute(' · ' + meta) if meta else '') + LR.note(no)     # LR: "Có n yêu cầu làm rõ HSMT" (26/12/2026)
 
 
 def line_qty(l):
@@ -678,6 +679,32 @@ def week_data(q):
     return {'ok': False, 'error': json.dumps(err, ensure_ascii=False)} if err else d
 
 
+def extended(d):
+    """26/12/2026: gói GIA HẠN (thông báo mời thầu mới có giờ đóng thầu sau tuần báo cáo) ⇒ chưa đóng thầu: bỏ khỏi nhóm chờ kết quả, gói NPP dự dùng giờ đóng thầu mới. Trả danh sách số TBMT."""
+    b = lambda no: re.sub(r'-\d+$', '', str(no or '').upper()); N = {}
+    for x in d.get('pkgs') or []:
+        c = str(x.get('close') or '')
+        if x['type'] == 'tbmt' and x.get('hits') and c[:10] > d['to'][:10]: N[b(x['no'])] = max(c, N.get(b(x['no']), ''))
+    hit = {b(x['no']) for k in ('mo', 'mo0') for x in d.get(k) or [] if b(x['no']) in N}
+    for k in ('mo', 'mo0'): d[k] = [x for x in d.get(k) or [] if b(x['no']) not in N]
+    for x in d.get('part') or []:
+        if x.get('b') in N and str(x.get('close') or '') < N[x['b']]: x['close'] = N[x['b']]; hit.add(x['b'])
+    return sorted(hit)
+
+
+def only_mails(d, names):
+    """mode send (26/12/2026): chỉ gửi cho những người ghi ở ô to, lấy email trong danh sách nhận của tuần. Không khớp chắc chắn ⇒ None (không gửi)."""
+    M = {}
+    for ns, ms in ((d.get('toNames') or [], d.get('toMails') or []), (d.get('ccNames') or [], d.get('ccMails') or [])):
+        i = 0
+        for n in ns:
+            if i >= len(ms): return None
+            loc = ms[i].split('@')[0]; M[n] = []
+            while i < len(ms) and ms[i].split('@')[0] == loc: M[n].append(ms[i].lower()); i += 1
+        if i != len(ms): return None
+    return [M[n] for n in names] if names and all(M.get(n) for n in names) else None
+
+
 def main():
     if not KEY: print('::error::Thiếu WT_BOT_KEY'); return 1
     if MODE == 'live':                                   # 11/12/2026: lượt cron trễ sang đêm / sang thứ Bảy ⇒ bỏ (chỉ gửi thứ Sáu 16:30–21:30)
@@ -694,6 +721,7 @@ def main():
     print(f"Tuần {d['from']} → {d['to']}: {len(d['pkgs'])} gói (+{d.get('more', 0)}) · vật tư KH chưa đọc HSMT {len(d.get('vt') or [])} · {d.get('stat')} · {d.get('ms')} ms")
     if MODE == 'live' and d.get('sent') and not FORCE: print('Tuần này đã gửi lúc', d['sent'], '— bỏ qua.'); return 0
     OUT.mkdir(exist_ok=True)
+    print('Gói gia hạn, chưa đóng thầu:', len(extended(d)))
     print('Gói NPP của MMH đang dự (file NPP):', len(PEND), '· đang dự (gộp):', len(d.get('part') or []), '· đóng thầu trong tuần:', len(d.get('mo') or []))
     try: d['won'] = won_goods(d)
     except Exception as e: print('Lỗi đọc hàng MANI trúng:', e); d['won'] = []
@@ -703,9 +731,14 @@ def main():
     try:
         PH.update(NR.load_hits({NR.bare(n) for n in [g['no'] for g in d['won']] + [x['b'] for x in d.get('part') or []] + [x['no'] for x in (d.get('mo') or []) + (d.get('mo0') or []) + (d.get('kq') or [])]}) if NR else {})
     except Exception as e: print('Không đọc được hồ sơ gói:', e)
+    LR.load(post, [g['no'] for g in d['won']] + [x.get('b') or x['no'] for k in ('part', 'mo', 'mo0', 'kq', 'pkgs') for x in d.get(k) or []])
     with ThreadPoolExecutor(2) as ex: SUM = dict(zip(('surg', 'dent'), ex.map(lambda l: RS.fetch(post, l), ('surg', 'dent'))))     # 26/12/2026: 2 chuyên khoa cùng lúc (126 + 79 giây nếu lần lượt)
     print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
     subj, body, imgs = build(d, PEND, SUM, str(OUT))
+    if MODE == 'send' and d.get('sent'):                 # tuần này đã có email gửi mọi người ⇒ ghi rõ đây là bản cập nhật
+        at = re.search(r'(\d{4})-(\d\d)-(\d\d)', str(d['sent'])); ng = f' ngày {at[3]}/{at[2]}/{at[1]}' if at else ''
+        a, b = subj.split(' · ', 1); subj = f'{a} (bản cập nhật) · {b}'
+        body = body.replace(K.p('Dear all,'), K.p('Dear all,') + K.p(f'Email này là bản cập nhật, thay cho bản đã gửi{ng}.'), 1)
     if build.empty:
         print('Không còn gói nào đã đọc được dữ liệu — không gửi.'); return 0
     (OUT / 'weekly.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
@@ -726,12 +759,17 @@ def main():
         return 0
     if not notify_mail.ready(): print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
     to = [str(x).lower() for x in d.get('toMails') or []]; cc = [str(x).lower() for x in d.get('ccMails') or []]
+    if MODE == 'send':
+        N = [x.strip() for x in TEST_TO.split(',') if x.strip()]; L = only_mails(d, N)
+        if not L: print('::error::Không khớp được người nhận', N, '— không gửi.'); return 1
+        full = set(d.get('toNames') or []) <= set(N)          # gửi đủ mọi Sales ⇒ ghi nhận như thư chính của tuần (tuần sau không báo lại các gói này)
+        to, cc, d['toNames'], d['ccNames'] = [m for x in L for m in x], [], N, []
     if not to: print('::error::Không tra được email người nhận', d.get('toNames')); return 1
     notify_mail.send(to, cc, ('[Thử] ' if MODE == 'test' else '') + subj, body, 'Vui lòng xem email ở chế độ HTML.', inline=imgs, attach=[xl] if xl else [],
                      name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI')
     mask = lambda e: re.sub(r'^(.{2})[^@]*', r'\1***', e)
     print('Đã gửi tới', ', '.join(d.get('toNames') or []), '(' + ', '.join(mask(x) for x in to) + ') · CC', ', '.join(d.get('ccNames') or []), '(' + ', '.join(mask(x) for x in cc) + ')')
-    if MODE == 'live': post({'action': 'botWeek', 'op': 'mark', 'to': d['to'], 'nos': build.nos})
+    if MODE == 'live' or (MODE == 'send' and full): post({'action': 'botWeek', 'op': 'mark', 'to': d['to'], 'nos': build.nos})
     return 0
 
 

@@ -1,0 +1,42 @@
+name: Theo dõi gói thầu — yêu cầu làm rõ
+# 26/12/2026 (người dùng yêu cầu): đọc tab "Làm rõ HSMT" trên muasamcong của mọi gói còn mời thầu (và 1 lần sau khi đóng thầu) ⇒ Drive: thư mục gói ▸ "Yêu cầu làm rõ HSMT"
+# (bản tổng hợp hỏi đáp + tệp gốc). Tệp gốc cần VNeGP Agent ⇒ tiện ích Chrome trên máy có Agent tải. Máy chủ: tender-info ▸ MMH_WatchLamRo.gs · bot: tools/msc/lamro.mjs
+# Kho công khai ⇒ nhật ký chỉ có số TBMT + số đếm. Training Hub RH_MkKick.gs gọi bù khi lịch GitHub trễ.
+on:
+  schedule:
+    - cron: '23 22 * * *'   # 05:23 giờ VN (trước email sáng)
+    - cron: '53 3 * * *'    # 10:53
+    - cron: '23 9 * * *'    # 16:23
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'run | dry (hỏi danh sách, đọc, không ghi) | stat (chỉ xem số đếm)', default: 'run', type: choice, options: [run, dry, stat] }
+      nos: { description: 'chỉ các số TBMT này (cách nhau dấu cách) — trống = mọi gói đến lượt', default: '' }
+concurrency: { group: tender-lamro, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  lamro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2] } }
+    env: { WT_BOT_KEY: '${{ secrets.WT_BOT_KEY }}', LR_SHARD: '${{ matrix.shard }}', LR_SHARDS: '3', LR_PAR: '3', LR_MIN: '30', LR_MODE: "${{ inputs.mode || 'run' }}", LR_NOS: '${{ inputs.nos }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "backends.json\ntools/msc", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Số đếm đang có
+        if: matrix.shard == 0
+        run: |
+          export WT_URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
+          curl -sSL -m 120 -H 'Content-Type: application/json' -d "{\"action\":\"botLr\",\"key\":\"$WT_BOT_KEY\",\"op\":\"stat\"}" "$WT_URL" | cut -c1-600
+      - name: Cài trình duyệt
+        if: inputs.mode != 'stat'
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Đọc yêu cầu làm rõ
+        if: inputs.mode != 'stat'
+        run: |
+          sleep $(( ${{ matrix.shard }} * 10 ))
+          export WT_URL=$(node -e "console.log(require('./backends.json')['tender-info'].url)")
+          cp tools/msc/lamro.mjs /tmp/pw/ && cd /tmp/pw && node lamro.mjs

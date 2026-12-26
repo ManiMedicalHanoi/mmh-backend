@@ -30,7 +30,7 @@ var EHG = {
     { id: 'final', on: true, at: 'D-1',               to: 'all',      mode: 'confirm' },
     { id: 'int',   on: true, at: 'D-21,D-14,D-7,D-3', to: 'internal', mode: 'auto' }
   ],
-  RULE_VI: { prog: 'Cập nhật tình hình tuyển sinh', low: 'Nhắc đối tác chưa đạt chỉ tiêu', final: 'Nhắc lịch trước 1 ngày', int: 'Báo nội bộ khi tuyển sinh chậm', manual: 'Thông báo gửi tay', thieu: 'Báo thiếu khách, nhờ mời thêm' },
+  RULE_VI: { prog: 'Cập nhật tuyển sinh', low: 'Thông báo đối tác chưa đạt chỉ tiêu', final: 'Thông báo lịch sự kiện', int: 'Báo nội bộ khi tuyển sinh chậm', manual: 'Thông báo gửi tay', thieu: 'Thông báo số khách còn thiếu' },
   KINDS: ['NPP', 'Đại lý', 'Trường / Viện', 'Hội / Bệnh viện', 'KOL', 'Khác'],
   APP_P: 'https://manimedicalhanoi.github.io/MMH-Event-MKTOnline/doi-tac.html'
 };
@@ -96,25 +96,30 @@ function ehgRegTick_(force){
   var c = CacheService.getScriptCache(); if (!force && c.get('ehg_tick')) return null; c.put('ehg_tick', '1', EHG.EVERY);
   var ss = ehBook_(), today = ehIso_(new Date()), events = ehRead_(ss, 'EVENTS'), link = {}, old = {}, rows = [], rep = { read: 0, kept: 0, issues: 0 };
   try { link = ehLinkGet_(ss); } catch(e){}
-  var M = null, PP = {}; ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
+  var M = null, AU = null, PP = {}; ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
   ehRead_(ss, 'REG').forEach(function(r){ try { old[ehS_(r.eventId)] = JSON.parse(r.json); } catch(e){} });
   events.forEach(function(e){
-    var id = ehS_(e.id), o = old[id] || {}, x = { hist: o.hist || {} }, url = ehS_(e.regUrl), cu = (link[id] || {}).cust, en = ehS_(e.end || e.start);
+    var id = ehS_(e.id), o = old[id] || {}, x = { hist: o.hist || {} }, url = ehS_(e.regUrl), tim = null, cu = (link[id] || {}).cust, en = ehS_(e.end || e.start);
     var live = ehS_(e.start) && ehDays_(today, ehS_(e.start)) <= 150 && (!en || ehDays_(en, today) <= 30) && ehS_(e.state) !== 'Huỷ';
     if (!live && !old[id]) return;
     if (!live){ rows.push({ eventId: id, readAt: o.at || '', json: JSON.stringify(o) }); rep.kept++; return; }
-    if (url){
+    var docFile = function(){
       var mod = ''; try { var fm = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url); if (fm) mod = String(+DriveApp.getFileById(fm[1]).getLastUpdated()); } catch(er){}
       if (!force && o.url === url && mod && o.mod === mod && o.f && o.f.kh){ x.f = o.f; ehtLai_(x.f.kh, PP[id]); }
       else { var r = ehgRegRead_(url, PP[id]); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
       x.url = url; x.mod = mod;
-    }
+    };
+    if (url) docFile();
     if (!url && !ehS_(e.sample)){   /* v1.9: chưa dán link riêng ⇒ file Data đăng ký tổng (MKT_EventHubForm.gs), chỉ số đếm */
       if (M === null){ try { M = ehRegMaster_(force); } catch(er){ M = {}; } }
       var mm = ehRegMasterFor_(e, M, PP[id]);
       if (mm){
         x.f = { reg: mm.act, conf: mm.done, days: mm.days, src: mm.src, kh: mm.kh, cols: ['time', 'phone', 'name', 'src', 'conf'], file: 'Data đăng ký sự kiện (tổng)', sheet: mm.tabs.join(', ').slice(0, 200), master: 1,
                 cancel: mm.cancel, pending: mm.pending, other: mm.other, mani: mm.mani, npp: mm.npp, khac: mm.khac }; rep.master = (rep.master || 0) + 1; }
+    }
+    if (!url && !x.f && !ehS_(e.sample)){   /* v2.9: file câu trả lời của Form tự tìm theo tên sự kiện (MKT_EventHubTuTim.gs) */
+      if (AU === null) AU = ehaTim_(events, today, force); tim = AU[id];
+      if (tim){ url = tim.url; docFile(); if (x.issue && !x.f){ delete x.issue; delete x.url; delete x.mod; rep.issues--; } else { x.auto = 1; delete x.issue; rep.auto = (rep.auto || 0) + 1; if (!o.auto || o.url !== url) try { ehLog_(ss, { pic: 'Hệ thống' }, 'Tự nối file đăng ký', id, '', tim.ten); } catch(er){} } }
     }
     if (ehS_(e.sample)) x.f = ehgSampleReg_(e, today);
     if (cu) x.c = { reg: +cu.reg || 0, conf: +cu.conf || 0, ok: +cu.ok || 0 };
@@ -307,10 +312,10 @@ function ehgMail_(ev, pt, rule, st, intro, R){
   if (where) rows.push(['Địa điểm', where]);
   rows = rows.concat(ehtDong_(ev, pt, st, R));   /* v2.8: hoàn tất / chưa hoàn tất, MMH mời / nhà phân phối mời, còn thiếu */
   var lead = intro ? String(intro) :
-    rule === 'final' ? 'MANI Medical Hanoi xin nhắc lịch sự kiện diễn ra vào ngày mai. Kính đề nghị Quý đối tác thông báo lại tới khách hàng đã đăng ký và hỗ trợ đón tiếp theo kế hoạch đã thống nhất.' :
-    rule === 'thieu' ? 'MANI Medical Hanoi xin cập nhật tình hình đăng ký của sự kiện. Số khách hiện chưa đủ so với mục tiêu; kính mong Quý đối tác hỗ trợ mời thêm khách và nhắc các khách đã điền thông tin hoàn tất đăng ký.' :
-    rule === 'low' ? 'MANI Medical Hanoi xin cập nhật tình hình đăng ký của sự kiện. Số khách đăng ký qua Quý đối tác hiện chưa đạt nhịp cần thiết so với chỉ tiêu đã thống nhất; kính mong Quý đối tác hỗ trợ đẩy mạnh mời khách trong những ngày tới.' :
-    'MANI Medical Hanoi xin gửi Quý đối tác cập nhật tình hình đăng ký tham dự sự kiện đồng tổ chức như sau:';
+    rule === 'final' ? (st.dleft === 1 ? 'MANI Medical Hanoi xin thông báo sự kiện diễn ra vào ngày mai, thông tin chi tiết như sau:' : 'MANI Medical Hanoi xin thông báo lịch sự kiện, thông tin chi tiết như sau:') :
+    rule === 'thieu' ? 'MANI Medical Hanoi xin thông báo số khách đăng ký hiện chưa đạt mục tiêu của sự kiện, thông tin chi tiết như sau:' :
+    rule === 'low' ? 'MANI Medical Hanoi xin thông báo số khách đăng ký qua Quý đối tác hiện chưa đạt chỉ tiêu đã thống nhất, thông tin chi tiết như sau:' :
+    'MANI Medical Hanoi xin gửi Quý đối tác cập nhật tuyển sinh của sự kiện như sau:';
   var td = 'padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid #E3EAF2';
   var html = '<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;line-height:1.55;color:#232C36">' +
     '<p>Kính gửi Quý đối tác ' + ehH_(ehS_(pt.name)) + (ehS_(pt.contact) ? ' (' + ehH_(pt.contact) + ')' : '') + ',</p><p>' + ehH_(lead).replace(/\n/g, '<br>') + '</p>' +
@@ -319,7 +324,7 @@ function ehgMail_(ev, pt, rule, st, intro, R){
     '<p>Mọi trao đổi xin vui lòng phản hồi email này.</p><p>Trân trọng,<br><b>' + ehH_(ow) + '</b><br>' + ehH_(title) + ' · MANI Medical Hanoi</p></div>';
   var text = 'Kính gửi Quý đối tác ' + ehS_(pt.name) + ',\n\n' + lead + '\n\n' + rows.map(function(r){ return '- ' + r[0] + ': ' + r[1]; }).join('\n') +
     '\n\nXem số đăng ký cập nhật hằng ngày: ' + link + '\n\nTrân trọng,\n' + ow + '\n' + title + ' · MANI Medical Hanoi';
-  var subj = (rule === 'final' ? 'Nhắc lịch' : rule === 'thieu' ? 'Mời thêm khách' : 'Cập nhật đăng ký') + ' — ' + ehS_(ev.name) + ' (' + when + ')';
+  var subj = (rule === 'final' ? 'Thông báo lịch sự kiện' : rule === 'thieu' || rule === 'low' ? 'Thông báo số khách còn thiếu' : 'Cập nhật tuyển sinh') + ': ' + ehS_(ev.name) + ' (' + when + ')';
   var cc = [ehS_(pt.cc), owMail].filter(String).join(',');
   return { to: ehS_(pt.email), cc: cc, subject: subj, html: html, text: text, from: ow };
 }

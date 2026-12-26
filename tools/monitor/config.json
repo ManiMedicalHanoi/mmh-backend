@@ -195,7 +195,7 @@
   "tender-dl.yml": [
    "Theo dõi gói thầu",
    "Bot tải hồ sơ muasamcong"
-  ],
+  ], "tender-lamro.yml": ["Theo dõi gói thầu", "Yêu cầu làm rõ HSMT"],
   "tender-bulk.yml": [
    "Theo dõi gói thầu",
    "Tải hàng loạt"

@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / 'npp'))
 import mailkit as K
 import notify_mail
+import lamro as LR   # 26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
 
 MODE = os.environ.get('TA_MODE') or 'dry'
 TO = os.environ.get('TA_TO') or 'Giang'
@@ -109,7 +110,7 @@ def pkg_html(x, spec, res, hit, NR):
     else: npp = K.color('Không có tên ' + NPPN[spec], 'bad') + ('' if res == 'vang' else '<br>' + K.mute('Chưa xác định được phần có sản phẩm; đã xét toàn bộ danh sách nhà thầu.'))
     if ag: npp += '<br>' + K.esc(', '.join(ag) + ' có tham dự; đại lý này từng phân phối hàng của Hùng Vĩ, I-Care, cần hỏi lại hãng chào.')
     d = '/'.join(reversed(x['close'].split('-')))
-    rows = [('Gói thầu', K.link(APP + x['b'], x['b']) + '<br>' + K.esc(x['name'])), ('Mở thầu', K.esc(d) + (' · giá gói ' + K.esc(vnd(x['price'])) if x.get('price') else ''))]
+    rows = [('Gói thầu', K.link(APP + x['b'], x['b']) + '<br>' + K.esc(x['name']) + LR.note(x['b'])), ('Mở thầu', K.esc(d) + (' · giá gói ' + K.esc(vnd(x['price'])) if x.get('price') else ''))]
     if lots: rows.append(('Phần có sản phẩm MMH', K.esc(lots)))
     rows += [('Sản phẩm nhóm MMH', '<br>'.join(dict.fromkeys(items[:10]))), ('Nhà phân phối của MMH', npp), (f'{len(allb)} nhà thầu tham dự', bid or K.mute('Chưa đọc được')),
              ('Tài liệu', K.links([('Biên bản mở thầu', x['src'].get('mo')), ('Hồ sơ mời thầu', x['src'].get('hsmt')), ('Trang gói thầu', x['src'].get('page'))]) or K.mute('—'))]
@@ -142,6 +143,7 @@ def main():
     except Exception as e: print('Không đọc được file thầu NPP ⇒ dừng, tránh báo nhầm:', str(e)[:120]); return 1
     d = NR.post({'action': 'botAbsent', 'op': 'list', 'days': int(os.environ.get('TA_DAYS') or 10), 'pend': sorted(P), 'no': NO})
     if not d.get('ok'): print('::error::' + str(d.get('error') or d)[:200]); return 1
+    LR.load(NR.post, [x['b'] for x in d['pkgs']])
     send, mark, cnt = {}, [], {}
     for x in d['pkgs']:
         for spec, pics in x['pics'].items():

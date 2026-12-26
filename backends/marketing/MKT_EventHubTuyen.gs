@@ -28,8 +28,8 @@ function ehtMoi_(s, P){
 function ehtMo_(){ return { seen: {}, n: 0, tt: 0, ck: 0 }; }
 function ehtCong_(K, r){   /* r = { ph, ten, src, tt, ck, day } */
   var ph = String(r.ph == null ? '' : r.ph).replace(/\D/g, ''), k = ph.length >= 9 ? 'p' + ph.slice(-9) : r.ten ? 'n' + ehNorm_(r.ten) : ''; if (!k || k === 'n') return 0;
-  var o = K.seen[k], st = ehkTT_(r.tt); if (!o){ K.seen[k] = { s: ehS_(r.src).replace(/\s+/g, ' ').slice(0, 50), t: st, c: ehtCoCk_(r.ck) ? 1 : 0, d: r.day || '' }; K.n++; return 1; }
-  if (st) o.t = st; if (!o.s && r.src) o.s = ehS_(r.src).replace(/\s+/g, ' ').slice(0, 50); if (ehtCoCk_(r.ck)) o.c = 1; return 0;
+  var o = K.seen[k], st = ehkTT_(r.tt); if (!o){ K.seen[k] = { s: ehS_(r.src).replace(/\s+/g, ' ').slice(0, 80), t: st, c: ehtCoCk_(r.ck) ? 1 : 0, d: r.day || '' }; K.n++; return 1; }
+  if (st) o.t = st; if (!o.s && r.src) o.s = ehS_(r.src).replace(/\s+/g, ' ').slice(0, 80); if (ehtCoCk_(r.ck)) o.c = 1; return 0;
 }
 /* ⇒ { reg, conf, cancel, pending, other, days, src: { tên: số khách chưa hủy }, kh } */
 function ehtKet_(K, P){
@@ -56,7 +56,7 @@ function ehtDong_(ev, pt, st, R){
   var s = ehtSo_(st, R), L = [], chua = s.ck ? 'Đã điền thông tin, chưa hoàn tất chuyển khoản' : 'Đã điền thông tin, chưa hoàn tất đăng ký';
   L.push(['Tổng số khách đăng ký', st.reg + (st.target ? ' / mục tiêu ' + st.target + ' (' + st.pct + '%)' : '')]);
   if (s.ok != null) L.push(['Đã hoàn tất đăng ký', String(s.ok)], [chua, String(s.cho)]);
-  if (st.target > st.reg && st.dleft != null && st.dleft >= 0) L.push(['Cần mời thêm', (st.target - st.reg) + ' khách']);
+  if (st.target > st.reg && st.dleft != null && st.dleft >= 0) L.push(['Còn thiếu so với mục tiêu', (st.target - st.reg) + ' khách']);
   if (s.m != null && (s.m || s.n || s.k)){ L.push(['MANI Medical Hanoi mời', s.m + ' khách'], ['Nhà phân phối, đại lý mời', s.n + ' khách']); if (s.k) L.push(['Đơn vị khác mời', s.k + ' khách']); }
   var me = st.byP.filter(function(x){ return x.id === ehS_(pt.id); })[0] || {}, a = ehtCua_(pt, R);
   if (me.n != null) L.push(['Đăng ký qua ' + ehS_(pt.name), me.n + (me.quota ? ' / chỉ tiêu ' + me.quota : '') + ' khách' + (a && (a[0] || a[1]) ? ' (hoàn tất ' + a[0] + ', chưa hoàn tất ' + a[1] + ')' : '')]);

@@ -276,6 +276,7 @@ def enrich_all(D, L):
             nos += NO_RE.findall(' '.join(str(o.get(k) or '') for k in ('title', 'text')))
     PS.load(nos)
     PS.enrich(pends)
+    V2.LR.load(ti_post, [x.get('no') for P in D.get('people') or [] for k in ('kq', 'tb', 'pend') for x in P.get(k) or []])
     print('Tình hình gói đang dự: %d gói · %d đã mở thầu' % (len(pends), sum(1 for x in pends if x.get('lots_r'))))
     for p in L.get('people') or []:
         for o in p.get('items') or []:

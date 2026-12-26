@@ -97,11 +97,13 @@ function wtaList_(p) {
     n += fs.length;
   });
   try { if (Object.keys(put).length) C.putAll(put, 900); } catch (e) {}
-  return { ok: true, items: items, n: n, held: skip, pkgs: wtaPkgs_() };
+  const lr = lrAgentItems_(C, who);   // 26/12/2026: tệp yêu cầu làm rõ HSMT + trả lời (MMH_WatchLamRo.gs) — chỗ riêng ≤ LR.SLOT tệp / lượt, đứng đầu danh sách
+  return { ok: true, items: lr.items.concat(items), n: lr.n + n, held: skip, pkgs: wtaPkgs_() };
 }
 
 function wtaPut_(p) {
   wtaSeen_(p);
+  if (/^lr:/.test(wtS_(p.hit))) return lrAgentPut_(p);
   const key = wtS_(p.hit), orig = wtS_(p.orig);
   const ss = wtBook_(), h = wtHitOne_(ss, key);
   if (!h) return { ok: false, error: 'Không tìm thấy gói ' + key };
