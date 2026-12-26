@@ -96,25 +96,30 @@ function ehgRegTick_(force){
   var c = CacheService.getScriptCache(); if (!force && c.get('ehg_tick')) return null; c.put('ehg_tick', '1', EHG.EVERY);
   var ss = ehBook_(), today = ehIso_(new Date()), events = ehRead_(ss, 'EVENTS'), link = {}, old = {}, rows = [], rep = { read: 0, kept: 0, issues: 0 };
   try { link = ehLinkGet_(ss); } catch(e){}
-  var M = null, PP = {}; ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
+  var M = null, AU = null, PP = {}; ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
   ehRead_(ss, 'REG').forEach(function(r){ try { old[ehS_(r.eventId)] = JSON.parse(r.json); } catch(e){} });
   events.forEach(function(e){
-    var id = ehS_(e.id), o = old[id] || {}, x = { hist: o.hist || {} }, url = ehS_(e.regUrl), cu = (link[id] || {}).cust, en = ehS_(e.end || e.start);
+    var id = ehS_(e.id), o = old[id] || {}, x = { hist: o.hist || {} }, url = ehS_(e.regUrl), tim = null, cu = (link[id] || {}).cust, en = ehS_(e.end || e.start);
     var live = ehS_(e.start) && ehDays_(today, ehS_(e.start)) <= 150 && (!en || ehDays_(en, today) <= 30) && ehS_(e.state) !== 'Huỷ';
     if (!live && !old[id]) return;
     if (!live){ rows.push({ eventId: id, readAt: o.at || '', json: JSON.stringify(o) }); rep.kept++; return; }
-    if (url){
+    var docFile = function(){
       var mod = ''; try { var fm = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url); if (fm) mod = String(+DriveApp.getFileById(fm[1]).getLastUpdated()); } catch(er){}
       if (!force && o.url === url && mod && o.mod === mod && o.f && o.f.kh){ x.f = o.f; ehtLai_(x.f.kh, PP[id]); }
       else { var r = ehgRegRead_(url, PP[id]); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
       x.url = url; x.mod = mod;
-    }
+    };
+    if (url) docFile();
     if (!url && !ehS_(e.sample)){   /* v1.9: chưa dán link riêng ⇒ file Data đăng ký tổng (MKT_EventHubForm.gs), chỉ số đếm */
       if (M === null){ try { M = ehRegMaster_(force); } catch(er){ M = {}; } }
       var mm = ehRegMasterFor_(e, M, PP[id]);
       if (mm){
         x.f = { reg: mm.act, conf: mm.done, days: mm.days, src: mm.src, kh: mm.kh, cols: ['time', 'phone', 'name', 'src', 'conf'], file: 'Data đăng ký sự kiện (tổng)', sheet: mm.tabs.join(', ').slice(0, 200), master: 1,
                 cancel: mm.cancel, pending: mm.pending, other: mm.other, mani: mm.mani, npp: mm.npp, khac: mm.khac }; rep.master = (rep.master || 0) + 1; }
+    }
+    if (!url && !x.f && !ehS_(e.sample)){   /* v2.9: file câu trả lời của Form tự tìm theo tên sự kiện (MKT_EventHubTuTim.gs) */
+      if (AU === null) AU = ehaTim_(events, today, force); tim = AU[id];
+      if (tim){ url = tim.url; docFile(); if (x.issue && !x.f){ delete x.issue; delete x.url; delete x.mod; rep.issues--; } else { x.auto = 1; delete x.issue; rep.auto = (rep.auto || 0) + 1; if (!o.auto || o.url !== url) try { ehLog_(ss, { pic: 'Hệ thống' }, 'Tự nối file đăng ký', id, '', tim.ten); } catch(er){} } }
     }
     if (ehS_(e.sample)) x.f = ehgSampleReg_(e, today);
     if (cu) x.c = { reg: +cu.reg || 0, conf: +cu.conf || 0, ok: +cu.ok || 0 };

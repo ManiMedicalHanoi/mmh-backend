@@ -1,0 +1,34 @@
+/* Thử phần tự nối file câu trả lời của Form đăng ký v2.9 (MKT_EventHubTuTim.gs). Google Sheet và Drive giả lập, tên người và sự kiện bịa.   Chạy: node docs/event-hub/test_tutim.js */
+const assert = require('assert'), { world, sheet, datNow } = require('./sheet-gia.js');
+let n = 0, hong = 0; const ok = (ten, fn) => { try { fn(); n++; } catch (e){ hong++; console.log('✗ ' + ten + '\n   ' + String(e.message || e).slice(0, 900)); } };
+datNow(new Date(2026, 11, 26, 10));
+const EV = (i, o) => Object.assign({ id: i, name: 'Hội thảo ' + i, start: '2027-01-06', end: '2027-01-06', type: 'Hội thảo', follow: 'Có', Owner: 'Mai', target: 70 }, o);
+const H = ['Timestamp', 'Họ và Tên ', 'Số Điện thoại', 'Email', 'Anh chị biết đến sự kiện qua ', 'Tiến trình'], d = k => new Date(2026, 11, k, 9);
+const hang = (k, src, tt) => [d(16 + k % 9), 'Khách ' + k, '09000001' + (10 + k), 'k' + k + '@thu.vn', src, tt];
+const F1 = 'FILETRALOIxxxxxxxxxxxxxx01', TEN = "[HÀ NỘI] - SÁNG BÓNG: ỨNG DỤNG LÂM SÀNG CỦA ĐÁNH BÓNG RĂNG HIỆN ĐẠI - Dr. Hoa (Responses)";
+function moi(o = {}){
+  const w = world(), M = w.run('EH_REG_MASTER'); w.books[M] = w.mk([sheet('Cũ', [['EVENT NAME', 'Timestamp', 'Họ tên', 'Điện thoại']].concat(o.master || []))]);
+  const goc = w.drive.goc('THUMUCDK', 'Đăng ký'), them = (id, ten, tao, rows) => { const f = goc.createFile({ name: ten, mime: 'sheet', data: '' }); f.getId = () => id; f.getDateCreated = () => tao; f.getLastUpdated = () => w.sua || new Date(2026, 11, 25); w.drive.tat[id] = f; if (rows) w.books[id] = w.mk([sheet('Pivot Table 1', [['COUNTA of Họ và Tên', 'Tiến trình'], ['Anh chị biết đến sự kiện qua', 'Done']]), sheet('Form responses 1', rows)]); return f; };
+  goc.getFilesByType = () => goc.getFiles(); them(M, 'Data đăng ký', new Date(2025, 9, 1)); w.themFile = them;
+  them(F1, TEN, new Date(2026, 11, 19), [H].concat(o.rows || [hang(1, 'MANI', 'Done'), hang(2, 'MANI', 'Pending'), hang(3, 'MANI', ''), hang(4, 'Nam Dũng', 'Done'), hang(5, 'Nam Dũng', 'Done'), hang(6, 'Viện đào tạo', '')]));
+  w.them('EVENTS', o.ev || [EV('A', { name: 'Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại (chuỗi hội thảo MANI)', city: 'Hà Nội', speakers: 'TS.BS. Trần Thị Hoa', planFileId: 'P1' }), EV('B', { name: '20270107 Polish_Seminar_Dr. Tran Thi Hoa_Clinical applications of modern polishing_Hanoi', start: '2027-01-07', end: '2027-01-07', city: 'Hanoi' }), EV('C', { name: 'Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại', city: 'TP.HCM', start: '2027-01-20', end: '2027-01-20' })]);
+  w.tick = f => { delete w.cache.ehg_tick; delete w.cache.eha_ds; w.run('ehgRegTick_(' + (f ? 'true' : '') + ')'); return w.goi('ehBoot', {}).reg; }; return w;
+}
+{ const w = moi(), g = w.tick(1);
+  ok('tự nối đúng sự kiện, đếm đủ khách', () => { assert.deepStrictEqual([g.A.reg, g.A.conf, g.A.via, g.A.auto], [6, 3, 'file', 1], JSON.stringify(g.A)); assert.deepStrictEqual(g.A.f.kh.o, { m: [1, 2, 0, 0], n: [2, 0, 0, 0], k: [0, 1, 0, 0], u: [0, 0, 0, 0] }); });
+  ok('đọc đúng tab câu trả lời, không nhầm bảng tổng hợp', () => assert.strictEqual(g.A.f.sheet, 'Form responses 1'));
+  ok('sự kiện khác tên hoặc khác thành phố không bị nối nhầm', () => { assert(!g.B.f && !g.B.auto && !g.B.url, JSON.stringify(g.B)); assert(!g.C.f && !g.C.auto); });
+  ok('không ghi vào ô link dán tay của sự kiện', () => assert(!w.tab('EVENTS')[0].regUrl));
+  ok('ghi nhật ký một lần', () => { w.tick(1); assert.strictEqual(w.tab('LOG').filter(x => x.action === 'Tự nối file đăng ký').length, 1); });
+  ok('không lộ tên, SĐT, email khách trong gói mở app', () => { const s = JSON.stringify(g); ['Khách 1', '09000001', '@thu.vn'].forEach(x => assert(s.indexOf(x) < 0, x)); });
+  const a = w.goi('ehGuests', { eventId: 'A' }); ok('bấm hàng ghế ra đủ danh sách từ file tự nối', () => { assert.strictEqual(a.rows.length, 6); assert(/Tệp đăng ký/.test(a.src) && a.url.indexOf(F1) > 0); assert(!/09000001|@thu/.test(JSON.stringify(a.rows))); });
+  ok('file không đổi thì không đọc lại; có khách mới thì cập nhật', () => { let doc = 0; const b = w.books[F1], g0 = b.getSheets; b.getSheets = () => { doc++; return g0(); }; w.tick(); assert.strictEqual(doc, 0); b.getSheets()[1].rows.push(hang(9, 'Nam Dũng', 'Pending')); w.sua = new Date(2026, 11, 26, 9); assert.strictEqual(w.tick().A.reg, 7); });
+  ok('dán link tay thì dùng link tay', () => { const T = 'FILETAYxxxxxxxxxxxxxxxxxxx9'; w.themFile(T, 'Danh sách tay', new Date(2026, 11, 20), [H, hang(1, 'MANI', 'Done')]); const r = w.ghi('reg.save', { eventId: 'A', regUrl: 'https://docs.google.com/spreadsheets/d/' + T + '/edit' }, 'mai'); assert(r.ok, JSON.stringify(r)); assert.strictEqual(r.reg.f.reg, 1); assert(!r.reg.auto); }); }
+{ const w = moi({ master: [['Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại (chuỗi hội thảo MANI)', d(20), 'Khách a', '0911111111'], ['Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại (chuỗi hội thảo MANI)', d(20), 'Khách b', '0911111112']] }); ok('đã có tab trong file Data đăng ký tổng thì dùng tab đó', () => { const g = w.tick(1); assert(g.A.f.master && g.A.reg === 2 && !g.A.auto); }); }
+{ const w = moi(); delete w.books[F1]; ok('file tự tìm không mở được ⇒ như chưa có nguồn, không báo lỗi', () => { const g = w.tick(1); assert.deepStrictEqual([g.A.reg, g.A.via, g.A.issue, g.A.auto], [0, '', undefined, undefined]); }); }
+{ const w = moi(), D = (ten, tao, e) => w.run(`ehaDiem_(${JSON.stringify({ ten, tao })}, ${JSON.stringify(Object.assign({ name: 'Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại', start: '2027-01-06', city: 'Hà Nội' }, e))})`);
+  ok('file của năm trước, file tạo sau sự kiện ⇒ không nối', () => { assert.strictEqual(D(TEN, '2026-05-01'), 0); assert.strictEqual(D(TEN, '2027-01-12'), 0); assert(D(TEN, '2026-12-19') > .6); });
+  ok('tên chung chung ⇒ không nối', () => { assert.strictEqual(D('Form đăng ký hội thảo (Responses)', '2026-12-19'), 0); assert.strictEqual(D('[HÀ NỘI] - NGHỆ THUẬT PHỤC HÌNH VÙNG RĂNG SAU (Responses)', '2026-12-19'), 0); });
+  ok('nhận nhiều cách ghi thành phố', () => ['Hà Nội', 'HANOI', 'HN'].forEach(x => assert.strictEqual(w.run(`ehaTp_(${JSON.stringify(x)})`), 'hn')) || ['HCM', 'TP.HCM', 'Hồ Chí Minh', 'Ho Chi Minh', 'TP. Hồ Chí Minh'].forEach(x => assert.strictEqual(w.run(`ehaTp_(${JSON.stringify(x)})`), 'hcm', x))); }
+{ const w = moi({ ev: [EV('A1', { name: 'Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại', city: 'Hà Nội' }), EV('A2', { name: 'Hội thảo SÁNG BÓNG – Ứng dụng lâm sàng của đánh bóng hiện đại', city: 'Hà Nội', planFileId: 'P' })] }); ok('hai bản của một sự kiện ⇒ nối vào bản có file kế hoạch', () => { const g = w.tick(1); assert(g.A2.auto && !g.A1.auto); }); }
+console.log(hong ? 'HỎNG ' + hong + ', đạt ' + n : 'ĐẠT ' + n + ' phép kiểm'); process.exit(hong ? 1 : 0);
