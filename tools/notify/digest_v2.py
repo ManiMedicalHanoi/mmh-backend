@@ -11,6 +11,7 @@ Dữ liệu: tender-info botPicDay (MMH_WatchDay.gs). Mã MANI đáp ứng: npp_
 """
 import re, sys, pathlib, datetime
 import mailkit as K
+import lamro as LR         # 26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
 import revsum as RS        # 05/12/2026: thanh doanh số + gói theo giai đoạn của PIC
 import pend_status as PS   # 03/12/2026: tình hình mở thầu (hạng giá, nhà thầu cùng dự) + link thẳng hồ sơ
 
@@ -107,7 +108,7 @@ def pkg_cell(x, when=''):
         tag = '<br>' + K.color('Khách hàng của bạn' + (': ' + x['why'] if x.get('why') else ''), 'info', bold=False)
     meta = ' · '.join(t for t in [x.get('prov') or '', x.get('no') or '', when] if t)
     gp = ('<br>' + K.mute('Giá gói: ') + K.b(mil(x['price']))) if x.get('price') and x.get('stage') in ('kh', 'tb') else ''
-    return '<b>%s</b><br>%s<br>%s%s%s' % (K.link(url, x.get('inv') or '—'), esc((x.get('name') or '')[:140]), K.mute(meta), gp, tag)
+    return '<b>%s</b><br>%s<br>%s%s%s%s' % (K.link(url, x.get('inv') or '—'), esc((x.get('name') or '')[:140]), K.mute(meta), gp, tag, LR.note(x.get('no')))     # LR: yêu cầu làm rõ HSMT
 
 
 def more(n, shown):

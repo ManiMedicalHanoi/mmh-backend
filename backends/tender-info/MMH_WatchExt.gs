@@ -35,6 +35,7 @@ function wtxHello_(p) {
     if (isNaN(ag) || off) {
       H = wtHits_(wtBook_()); ag = 0;
       H.forEach(function (h) { ((h.info || {}).agentFiles || []).forEach(function (a) { if (wtaLeft_(a)) ag++; }); });
+      ag += lrAgentN_();   // tệp yêu cầu làm rõ HSMT
       try { c.put('wtx_ag', String(ag), 300); } catch (e) {}
     }
     q = { n: H ? wtBotEligible_(H).length : wtqiFor_(null, false, '').e.filter(function (e) { return wtqiElig_(e, false, Date.now()); }).length, ag: ag };

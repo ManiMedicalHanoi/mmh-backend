@@ -17,6 +17,7 @@ import json, os, re, sys, base64, subprocess, unicodedata, datetime, html, time,
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'notify'))
 import revsum as RS   # 22/12/2026: bảng doanh số từ thầu đầu thư kết quả
 import brandstd as BS  # 22/12/2026: tên hãng chuẩn hoá (cùng bảng với kho thị trường)
+import lamro as LR   # 26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
 import mailkit as K   # 01/12/2026: khung email thầu chung theo mẫu WG Summary của người dùng
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -864,6 +865,7 @@ def struct_of(lots, rel, ktxt, byPart):
     return {'txt': f'Chia {len(lots)} phần · mỗi phần 1 mặt hàng (chào từng mặt hàng)', 'bundle': [], 'single': True}
 
 def build_mo(pk, hits, line=None, docs=None):
+    LR.load(post, [pk['no']])
     d = os.path.join(WORK, pk['no']); os.makedirs(d, exist_ok=True)
     files = [f for h in hits for f in h.get('files', []) if f.get('id')]
     I = {}
@@ -1173,7 +1175,7 @@ def email_mo(R, stage='mo', who='', fw=''):
     n = 1
     rows.append(K.h(n, 'Thông tin sơ bộ'))
     rows.append(K.kv([
-        ('Chủ đầu tư', lk(R.get('u'), H(R['inv']))), ('Gói thầu', lk(R.get('u'), H(name_or(R['name']))) + f'<br>{K.mute("TBMT " + pk["no"])}'),
+        ('Chủ đầu tư', lk(R.get('u'), H(R['inv']))), ('Gói thầu', lk(R.get('u'), H(name_or(R['name']))) + f'<br>{K.mute("TBMT " + pk["no"])}{LR.note(pk["no"])}'),
         ('Giá gói thầu', f"<b>{ty(R['price'])}</b>"), ('Số phần · cách chọn', f"<b>{len(R['lots'])} phần</b> · chọn nhà thầu <b>{'theo từng phần' if R['byPart'] else 'cả gói'}</b>"),
         ('Cấu trúc gói', ('<b>' + H(R['struct']['txt']) + '</b>') if R.get('struct') else K.mute('—')),
         ('Yêu cầu xuất xứ (HSMT)', (H(', '.join(R['allO'])) + ' — MANI đáp ứng') if R.get('allO') else K.mute('Không thấy yêu cầu xuất xứ' if R['kytxt'] else 'Chưa có HSMT')),
@@ -1464,6 +1466,7 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
     · Hàng MANI trúng = dòng hàng hóa trúng thầu ghi hãng / nhãn hiệu MANI trên muasamcong (botNpp op=rel ▸ rows), BẤT KỂ nhà thầu nào trúng.
     · "NPP / đại lý MMH" CHỈ gọi 6 tên đã đăng ký (NPP_ALL). Nhà thầu khác trúng hàng MANI ⇒ chỉ ghi tên, không gọi là đại lý, không liệt kê phần họ trượt.
     · Phần NPP đã đăng ký dự mà không trúng ⇒ hàng nào trúng, ai trúng, giá, lý do; mã NPP chào chỉ ghi khi file thầu của NPP có dòng khớp giá."""
+    LR.load(post, [pk['no']])
     k = post({'action': 'botNpp', 'op': 'kq', 'no': pk['no']})
     if not k.get('ok') or not k.get('hasKq') or not k.get('lots'): log('  chưa có kết quả'); return False
     dent = line == 'dent'; ln = 'all' if fws else line
@@ -1530,7 +1533,7 @@ def run_kq(pk, hits, st, fws=None, line='surg', solo=False):
         fr = fy_rows(who, dent) if withFy else []
         if fr: n[0] = 1; r += fr
         sec('Thông tin gói thầu')
-        kvp = [('Chủ đầu tư', lk(uh, H(pk['hospital']))), ('Gói thầu', lk(uh, H(pk['tender'] or 'Xem hồ sơ gói thầu')) + f'<br>{K.mute("TBMT " + pk["no"])}')]
+        kvp = [('Chủ đầu tư', lk(uh, H(pk['hospital']))), ('Gói thầu', lk(uh, H(pk['tender'] or 'Xem hồ sơ gói thầu')) + f'<br>{K.mute("TBMT " + pk["no"])}{LR.note(pk["no"])}')]
         if MANI:
             kvp.append(('Hàng MANI trúng', f'<b>{len(MANI)}</b> mặt hàng' + (f' · <b>{vnd(ta)} đ</b> ({usd(ta)})' if ta else '')))
             kvp.append(('Nhà thầu trúng hàng MANI', lk(un, wtxt)))
@@ -1638,6 +1641,7 @@ def main():
     FS = st.get('fstate') or {}
     log(f'Gói Sales tự theo dõi: {len(FP)} · người tích: {sum(len(v["who"]) for v in FP.values())}')
     H = load_hits(set(P) | set(FP) | set(LATE))
+    if MODE != 'plan': LR.load(post, set(P) | set(FP) | set(LATE))
     todo = []
     for no, pk in sorted(list(P.items()) + list(LATE.items())):
         late = no in LATE

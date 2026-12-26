@@ -667,6 +667,8 @@ function wtdPkFiles_(p) {
     ag += (I.agentFiles || []).filter(function (a) { return a && typeof a === 'object' && !a.done; }).length;
     (h.files || []).forEach(function (x) { if (!x || !x.url || seen[x.id || x.url]) return; seen[x.id || x.url] = 1; f.push({ n: wtS_(x.name), u: x.url, s: wtS_(x.sec), d: wtS_(x.kind) }); });
   });
-  return { ok: true, no: no, files: f, url: url, agent: ag, wait: wait };
+  const lr = lrMap_([no])[wtBare_(no)] || null;   // 26/12/2026: thư mục yêu cầu làm rõ HSMT
+  if (lr) f.unshift({ n: LR.TYPE + ' (' + lr[0] + ' yêu cầu, ' + lr[1] + ' đã trả lời)', u: lr[3], s: 'tbmt', d: LR.TYPE });
+  return { ok: true, no: no, files: f, url: url, agent: ag, wait: wait, lr: lr };
 }
 function wtdDocsBust_() { try { CacheService.getScriptCache().remove('wt_docs_ok'); } catch (e) {} }
