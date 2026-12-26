@@ -1204,6 +1204,35 @@ function monthlyTeamHtml_(month, isPlan){
     pics.map(esc_).join(' → ') + '</b></div></div>' + parts + '<div class="foot">MMH CRM — ' + esc_(CFG.TEAM) + ' · exported ' + dmy_(todayIso_()) + '</div></body></html>';
   return { html: html, period: per, pics: pics };
 }
+/* ⭐ 26/12/2026 — tasks of the team for MMH_PlanGap.gs: customer tasks (not TBD), other tasks, presentations, business trips */
+function pgItems_(){
+  var out = [];
+  weeklyRows_().forEach(function(w){ if(!/^tbd\b/i.test(String(w.accName || w.account || ''))) out.push({ pic: w.pic, start: w.start, end: w.finish, status: w.status }); });
+  try{ atRead_().keys.forEach(function(k){ if(/customer\s*visiting/i.test(k.keyTask)) return;
+    ((k.subs || []).length ? k.subs : [k]).forEach(function(x){ out.push({ pic: x.pic || k.pic, start: x.start, end: x.revised || x.planned, status: x.status }); }); }); }catch(e){}
+  try{ presentRows_().forEach(function(r){ out.push({ pic: r.pic, start: r.day, end: r.day, status: '' }); }); }catch(e){}
+  try{ (thtTrips({}, {}).trips || []).forEach(function(t){ out.push({ pic: t.pic, start: t.start, end: t.planned, status: t.approval }); }); }catch(e){}
+  return out;
+}
+/* tasks of this week that still need a result / progress update — MMH_ReportReady.gs */
+function rrItems_(pic, f, t){
+  var it = [];
+  weeklyRows_().forEach(function(w){ if(!picEq_(w.pic, pic) || !w.start || /^tbd\b/i.test(String(w.accName || w.account || '')) || w.start > t || (w.finish || w.start) < f) return;
+    it.push({ k: 'visit', no: w.no, row: w._row, name: w.accName, key: w.typeAction, start: w.start, end: w.finish, status: w.status, result: w.result }); });
+  try{ atRead_().keys.forEach(function(k){ if(/customer\s*visiting/i.test(k.keyTask) || k.vSrc) return; (k.subs || []).forEach(function(x){
+    if(!picEq_(x.pic || k.pic, pic) || x.vSrc) return; var a = x.start || x.planned, b = x.revised || x.planned || a, ac = x.actual || '';
+    if(!a || a > t || (b < f && /complet/i.test(x.status) && !(ac >= f && ac <= t))) return;
+    it.push({ k: 'task', no: x.no, row: x.row, name: x.subTask, key: k.keyTask, start: a, end: b, status: x.status, progress: x.progress, result: x.result }); }); }); }catch(e){}
+  return rrCheck_(it, f, function(){
+    var L = {}; activity_(3000).forEach(function(x){ if((x.tab === TAB_LABEL.alltask || /ALL TASK|OTHERS TASK/.test(x.tab)) && /add|update/.test(x.action) && x.time.slice(0, 10) >= f) L[rrNm_(x.target)] = 1; }); return L;
+  });
+}
+function rptGate_(pic, from, to, plan){ from = iso_(from); return rrJoin_(pgGate_(plan || pgItems_(), pic, from, 'TH'), rrItems_(pic, from, iso_(to) || addDaysIso_(from, 6)), pic, true); }
+/* read only — the app asks before sending the weekly report */
+function pgApi_(user, p){
+  var pic = str_(p.pic) || user.pic, g = rptGate_(pic, p.from, p.to) || { next: [], upd: [], error: '' };
+  return { ok: true, on: true, pic: pic, cur: [], next: g.next, n: g.next.length, upd: g.upd || [], nu: g.nu || 0, message: g.error };
+}
 function sendReport_(user, p, kind){
   var option = p.option || 'self', who = str_(p.toPic) || user.pic;
   /* ⭐ Admin test mode (CRM v30.6): testTo = Admin's company e-mail ⇒ send the test copy only to Admin, no CC, no log */
@@ -1221,6 +1250,13 @@ function sendReport_(user, p, kind){
   var pics = option === 'all' ? TEAM_PICS.slice() : [who];
   if(!isMgr_(user.pic) && !picEq_(who, user.pic)) throw new Error('You can only send your own report.');
   if(option === 'all' && !isMgr_(user.pic)) throw new Error('Only managers can send for the whole team.');
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (test copy + PDF download are not blocked) */
+  var pgSkip = [];
+  if(kind === 'week' && option !== 'self' && option !== 'download'){
+    var pgIt = pgItems_(), pgBad = null;
+    pics = pics.filter(function(x){ var g = rptGate_(x, p.from, p.to, pgIt); if(!g) return true; pgBad = g; pgSkip.push(x); return false; });
+    if(pgBad && !pics.length) return option === 'all' ? { ok: false, code: 'DAY_GAPS_ALL', error: 'No report was sent: tasks of this week need an update or next week has days without a plan for ' + pgSkip.join(', ') + '.' } : pgBad;
+  }
   var files = [], sent = [], cnt = 0, pdfErr = [];
   pics.forEach(function(pic){
     var R = kind === 'week' ? weeklyHtml_(pic, iso_(p.from), iso_(p.to), other) : monthlyHtml_(pic, p.month);
@@ -1240,7 +1276,7 @@ function sendReport_(user, p, kind){
   });
   if(!_tt) log_(user.pic, 'report', 'report', (kind === 'week' ? 'Weekly report ' : 'Monthly report ') + (kind === 'week' ? dmy_(p.from) : p.month), option + ' · ' + pics.join(', '), '');
   if(option === 'download') return { ok: true, download: true, files: files, message: 'PDF created', otherCount: cnt };
-  return { ok: true, message: 'Report sent: ' + sent.join(' · ') + (pdfErr.length ? ' · ⚠️ ' + pdfErr.join(' | ') : ''), otherCount: cnt };
+  return { ok: true, message: 'Report sent: ' + sent.join(' · ') + (pgSkip.length ? ' · not sent, tasks of this week need an update or next week has days without a plan: ' + pgSkip.join(', ') : '') + (pdfErr.length ? ' · ⚠️ ' + pdfErr.join(' | ') : ''), otherCount: cnt };
 }
 /* ══════════════ ROUTER ══════════════ */
 function doGet(e){ return handle_(e, 'GET'); }
@@ -1345,6 +1381,7 @@ function route_(p){
     case 'deleteRow': return deleteRow_(user, p);
     case 'uploadPhoto': case 'deletePhoto': return { ok: false, error: 'Photos are not used by the Thailand CRM.' };
     case 'saveOrders': return { ok: false, error: 'Sales orders are not used by the Thailand CRM.' };
+    case 'dayGaps': return pgApi_(user, p);   /* 26/12/2026 — MMH_PlanGap.gs */
     case 'weeklyReport': return mmhSelfRun_(p, function(){ return sendReport_(user, p, 'week'); });    /* ⭐ 22/11/2026 — selfMail=1 ⇒ the app sends from the user's own Gmail */
     case 'monthlyReport': return mmhSelfRun_(p, function(){ return sendReport_(user, p, 'month'); });
     case 'selfAck': return mmhSelfAck_(p);

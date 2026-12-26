@@ -6,7 +6,7 @@ const ok = (c, t, x) => { n++; if (!c) { fail++; console.log('  ✗ ' + t, x ===
 
 for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical', 'Khang', 'Viet Ha'], ['crm-eyeless', 'Khang', 'Viet Ha']]) {
   console.log(dir);
-  const { c, book, run } = ctx(dir);
+  const { c, book, run } = ctx(dir); run('var _q = 0; Math.random = function(){ return (_q = (_q + 0.0137) % 1); }');   // giờ máy cố định ⇒ mã nghỉ phép trùng nhau khi số ngẫu nhiên trùng (lỗi oan ở CI 26/12/2026)
   Object.assign(c, { ME: { pic: me, level: 'pic', admin: false }, WK: [], TRIPS: [], MAILS: [] });
   run(`tfWho_ = function(){ return ME; }; ss = function(){ return book; }; ssReal_ = ss; readTab = function(k){ return k === 'weekly' ? WK : []; }; stRead_ = function(){ return { keys:[] }; };
        tfTrips = function(){ return { trips:TRIPS }; }; mmhMail_ = function(o){ MAILS.push(o); }; savePdfToDrive_ = function(){ return { ok:true }; }; rplAdd_ = rpMark_ = logAct = function(){}; phcDetect_ = function(){ return { n:0, chains:[] }; }; phcHtml_ = function(){ return ''; };`);
@@ -36,9 +36,14 @@ for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical
   ok(!gaps('2026-12-28', '2027-01-03').length, 'nghỉ cả tuần sau ⇒ không còn ngày trống');
   // ── gửi báo cáo tuần thật qua sendWeeklyReport
   const U = J(c.whoAmI({ pic: me })); const send = (from, to) => { run('_LV = null'); c.MAILS.length = 0; return J(c.sendWeeklyReport(U, { from, to, option: 'team' })); };
-  const gate = dir !== 'crm-eyeless';
+  const gate = dir !== 'crm-eyeless'; run('_TEAM = "' + dir.slice(4) + '"');
   c.WK = ['21', '22', '23'].map((d, i) => ({ _row: 7 + i, pic: me, account: 'BV Thử/Hospital/Hà Nội', typeTask: 'Visiting', typeAction: 'Visiting', start: '2026-12-' + d, finish: '2026-12-' + d, status: 'Completed', result: 'x' }));
   r = send('2026-12-21', '2026-12-27'); if (gate) ok(!r.ok && r.code === 'DAY_GAPS' && r.cur.join() === '2026-12-24,2026-12-25' && !r.next.length && /Nghỉ phép/.test(r.error), 'còn 24, 25/12 trống ⇒ chưa gửi, câu báo có nhắc Nghỉ phép', r);
+  { run('rrToday_ = function(){ return "2026-12-26"; }; var _dc = dgCheck_; dgCheck_ = function(){ return { n:0, cur:[], next:[] }; }; dgGate_ = dgCheck_; readActivity = function(){ return []; }'); const w0 = c.WK, V = o => { c.WK = [{ ...w0[0], ...o }]; const x = send('2026-12-21', '2026-12-27'); return x.ok ? '' : x.code + ':' + x.upd.map(y => y.why).join(); };
+    ok(V({}) === '' && V({ status: 'In Progress' }) === 'NEED_UPDATE:st' && V({ result: '' }) === 'NEED_UPDATE:res' && V({ status: 'Cancel', result: '' }) === '' && V({ account: 'TBD/x', result: '' }) === '' && V({ start: '2026-12-27', finish: '2026-12-27', status: 'Not Started', result: '' }) === '', 'việc tuần này chưa cập nhật ⇒ không gửi');
+    run('var _sr = stRead_; stRead_ = function(){ return { keys:[{ keyTask:"K", pic:"' + me + '", subs:[{ no:"1.1", row:9, subTask:"Việc Y", pic:"' + me + '", start:"2026-12-01", planned:"2026-12-31", status:"In Progress", progress:30, result:"a" }] }] }; }'); ok(V({}) === 'NEED_UPDATE:old', 'Công việc khác dở từ trước, tuần này chưa cập nhật ⇒ không gửi');
+    run('readActivity = function(){ return [{ time:"2026-12-22 08:00:00", tab:"alltask", action:"update", target:"Việc Y" }]; }'); ok(V({}) === '', 'đã cập nhật trong tuần ⇒ gửi được'); run('stRead_ = _sr; dgCheck_ = _dc; dgGate_ = _dc'); c.WK = w0; if (gate) r = send('2026-12-21', '2026-12-27'); }
+  if (!gate) { ok(r.ok, 'Eyeless: tuần này trống ngày vẫn gửi được', r); const L1 = lv('lvList').items[0]; run('var _ld = lvDays_; lvDays_ = function(){ return {}; }'); r = send('2026-12-21', '2026-12-27'); ok(!r.ok && r.code === 'DAY_GAPS' && !r.cur.length && r.next.join() === '2026-12-28,2026-12-29,2026-12-30,2026-12-31', 'Eyeless: tuần sau trống ⇒ chưa gửi', r); run('lvDays_ = _ld'); }
   r = lv('lvSave', { from: '2026-12-24', to: '2026-12-25', note: 'Việc gia đình' }); ok(r.ok, 'thêm nghỉ 24 – 25/12', r);
   r = send('2026-12-21', '2026-12-27'); ok(r.ok && c.MAILS.length === 1, 'đủ ngày nhờ nghỉ phép ⇒ gửi được', r);
   const h = (c.MAILS[0] || {}).htmlBody || '', heads = [...h.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(x => x[1]);

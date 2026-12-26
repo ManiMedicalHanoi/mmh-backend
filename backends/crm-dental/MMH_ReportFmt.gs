@@ -11,7 +11,7 @@
  *   · Họ tên đầy đủ: cột FullName của RH_Users (Training Master), không có ⇒ tên PIC. KHÔNG ghi họ tên vào code (kho công khai).
  * Dùng: rfmtHub_(o, pdf) — Report Hub · rfmtCrm_(o, pdf) — CRM · rfmtName_(pic) · rfmtSubject_ / rfmtFile_.
  * ═══════════════════════════════════════════════════════════════════════ */
-var RFMT = { MASTER:'1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ', NAVY:'#0E2F5F', LINE:'#E3E8F1', MUTE:'#6B778C', RED:'#C0392B',
+var RFMT = { MASTER:'1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ', NAVY:'#08224A', LINE:'#E3E8F1', MUTE:'#566177', RED:'#C0392B',
              W:['5%', '21%', '7.5%', '7.5%', '7%', '43%', '9%'], LONG:16 };
 var RFMT_NAMES = null;
 
@@ -43,8 +43,8 @@ function rfmtD_(d){
   if (d && d.getTime) d = Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
   var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(d || '');
 }
-function rfmtCol_(p){ return p >= 100 ? '#1E7B34' : p >= 50 ? '#3A5CAA' : p > 0 ? '#B86E00' : '#8A97B5'; }
-function rfmtStCol_(s){ s = String(s || ''); return /complet/i.test(s) ? '#1E6B3A' : /progress/i.test(s) ? '#3A5CAA' : /cancel/i.test(s) ? '#8A1C1C' : RFMT.MUTE; }
+function rfmtCol_(p){ return p >= 100 ? '#1E7B34' : p >= 50 ? '#1F3F8A' : p > 0 ? '#B86E00' : '#8A97B5'; }
+function rfmtStCol_(s){ s = String(s || ''); return /complet/i.test(s) ? '#1E6B3A' : /progress/i.test(s) ? '#1F3F8A' : /cancel/i.test(s) ? '#8A1C1C' : RFMT.MUTE; }
 function rfmtPct_(p){ return Math.max(0, Math.min(100, Math.round(Number(p) || 0))); }
 /* nội dung người dùng gõ: giữ nguyên chữ + xuống dòng; **đậm**, "Nhãn:" đầu dòng in đậm, link bấm được */
 function rfmtRich_(t){
@@ -53,11 +53,11 @@ function rfmtRich_(t){
   var L = [];
   t = t.replace(/https?:\/\/[^\s<>"]+/g, function(u){ L.push(u); return '\u0001' + (L.length - 1) + '\u0002'; });
   t = rfmtE_(t).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/^([^\n:<\u0001]{1,38}:)(?=\s|$)/gm, '<b>$1</b>').replace(/\r?\n/g, '<br>');
-  return t.replace(/\u0001(\d+)\u0002/g, function(_, i){ var u = L[+i]; return '<a href="' + rfmtE_(u) + '" style="color:#3A5CAA">' + rfmtE_(u.length > 60 ? u.slice(0, 57) + '…' : u) + '</a>'; });
+  return t.replace(/\u0001(\d+)\u0002/g, function(_, i){ var u = L[+i]; return '<a href="' + rfmtE_(u) + '" style="color:#1F3F8A">' + rfmtE_(u.length > 60 ? u.slice(0, 57) + '…' : u) + '</a>'; });
 }
 function rfmtPhoto_(url){
   var a = String(url || '').split(/\s+/).filter(function(x){ return /^https?:/.test(x); });
-  return a.map(function(u, i){ return ' &nbsp;<a href="' + rfmtE_(u) + '" style="color:#3A5CAA">' + (a.length > 1 ? 'Photo ' + (i + 1) : '1 photo') + '</a>'; }).join('');
+  return a.map(function(u, i){ return ' &nbsp;<a href="' + rfmtE_(u) + '" style="color:#1F3F8A">' + (a.length > 1 ? 'Photo ' + (i + 1) : '1 photo') + '</a>'; }).join('');
 }
 
 /* ───────── khung chung ─────────
@@ -106,7 +106,7 @@ function rfmtBuild_(R, pdf){
     }).join('');
   };
   var table = function(h, b){
-    return '<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;width:100%;table-layout:fixed;font-size:' + (pdf ? '8.5pt;line-height:1.34' : '10.5pt;line-height:1.4') + ';color:#1A2340"><colgroup>' +
+    return '<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;width:100%;table-layout:fixed;font-size:' + (pdf ? '8.5pt;line-height:1.34' : '10.5pt;line-height:1.4') + ';color:#0B1426"><colgroup>' +
       RFMT.W.map(function(w){ return '<col style="width:' + w + '">'; }).join('') + '</colgroup>' + (h ? '<thead>' + h + '</thead>' : '') + b + '</table>';
   };
   if (pdf){
@@ -116,7 +116,7 @@ function rfmtBuild_(R, pdf){
       '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Aptos,Arial,sans-serif}a{text-decoration:none}</style></head><body>' + (R.warn || '') + table(run + head, R.sections.map(body).join('')) + '</body></html>';
   }
   var h3 = function(s){ return '<h3 style="margin:20px 0 7px;font-size:12.5pt;font-weight:700;color:' + (s.red ? RFMT.RED : N) + '">' + s.title + '</h3>'; };
-  return (R.warn || '') + '<div style="font-family:Aptos,Calibri,\'Segoe UI\',Arial,sans-serif;font-size:11pt;color:#1A2340;line-height:1.45">' +
+  return (R.warn || '') + '<div style="font-family:Aptos,Calibri,\'Segoe UI\',Arial,sans-serif;font-size:11pt;color:#0B1426;line-height:1.45">' +
     '<p style="margin:0 0 10px">Dear All,</p><p style="margin:0 0 10px">Please find below my weekly report and the plan for next week.</p>' +
     '<p style="margin:0 0 10px"><b>Report by:</b> ' + E(R.name) + (R.title ? ' (' + E(R.title) + ')' : '') + '</p>' +
     R.sections.map(function(s, i){ return h3(s) + (s.leave ? table('', body(s, i)) : s.keys && s.keys.length ? table(head, body(s, i)) : '<p style="margin:0;color:' + MU + '">' + E(s.empty) + '</p>'); }).join('') +
@@ -178,7 +178,7 @@ function rfmtCrm_(o, pdf){
   var other = function(list, isNext){ return (list || []).map(function(g){
     var fut = function(x){ var s = wkIso_(x.start || x.planned); return isNext && !!s && s > today; };
     var st = function(x){ return fut(x) && /complet/i.test(String(x.status || '')) ? 'Planned' : (x.status || 'To Do'); }, p = function(x){ return fut(x) ? 0 : wrOtherPct_(x); };
-    return { no:'', name:g.keyTask || '—', pct:p(g), st:st(g), noteHtml:rfmtE_(g.type || 'Other') + (!isNext && String(g.result || '').trim() ? '<div style="color:#1A2340">' + rfmtRich_(g.result) + '</div>' : ''),
+    return { no:'', name:g.keyTask || '—', pct:p(g), st:st(g), noteHtml:rfmtE_(g.type || 'Other') + (!isNext && String(g.result || '').trim() ? '<div style="color:#0B1426">' + rfmtRich_(g.result) + '</div>' : ''),
       subs:(g.subs || []).map(function(x){ return { no:x.no || '', name:x.subTask, meta:x.pic ? 'PIC: ' + rfmtPics_(x.pic) : '', a:wkIso_(x.start), b:wkIso_(x.planned), p:p(x), r:isNext ? '' : x.result, st:st(x) }; }) }; }); };
   var lv = function(list){ return list.map(function(x){ return { days:x.from === x.to ? lvLab_(x.from, true) : lvLab_(x.from, true) + ' – ' + lvLab_(x.to, true), n:x.days, note:x.note }; }); };
   var wk = ' (' + rfmtD_(o.from) + ' – ' + rfmtD_(o.to) + ')', nw = ' (' + rfmtD_(o.nf) + ' – ' + rfmtD_(o.nt) + ')';
