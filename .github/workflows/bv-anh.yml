@@ -9,6 +9,8 @@ on:
       of:   { description: 'Số máy chạy song song (1 đến 10)', default: '4' }
       only: { description: 'Mã cơ sở (cách dấu phẩy), trống = cơ sở chưa có ảnh', default: '' }
       gui:  { description: '1 = gửi lên Drive · 0 = chỉ thử', default: '1' }
+      force: { description: '1 = làm lại cả cơ sở đã có ảnh (dùng kèm mã cơ sở; không ra ảnh thì gỡ ảnh cũ)', default: '0' }
+      web:  { description: '1 = tìm web bằng công cụ của Claude cho cơ sở chưa ra ảnh (khoảng 0,01 USD / cơ sở)', default: '0' }
   push:
     branches: ['claude/**']
     paths: ['research/bvanh/run.txt']
@@ -17,22 +19,22 @@ permissions: { contents: read }
 jobs:
   chia:
     runs-on: ubuntu-latest
-    outputs: { m: '${{ steps.m.outputs.m }}', n: '${{ steps.m.outputs.n }}', only: '${{ steps.m.outputs.only }}', of: '${{ steps.m.outputs.of }}', gui: '${{ steps.m.outputs.gui }}' }
+    outputs: { force: '${{ steps.m.outputs.force }}', web: '${{ steps.m.outputs.web }}', m: '${{ steps.m.outputs.m }}', n: '${{ steps.m.outputs.n }}', only: '${{ steps.m.outputs.only }}', of: '${{ steps.m.outputs.of }}', gui: '${{ steps.m.outputs.gui }}' }
     steps:
       - uses: actions/checkout@v4
       - id: m
-        env: { N: '${{ github.event.inputs.n }}', OF: '${{ github.event.inputs.of }}', ONLY: '${{ github.event.inputs.only }}', GUI: '${{ github.event.inputs.gui }}' }
+        env: { N: '${{ github.event.inputs.n }}', OF: '${{ github.event.inputs.of }}', ONLY: '${{ github.event.inputs.only }}', GUI: '${{ github.event.inputs.gui }}', FORCE: '${{ github.event.inputs.force }}', WEB: '${{ github.event.inputs.web }}' }
         run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then get(){ grep -E "^$1=" research/bvanh/run.txt | tail -1 | cut -d= -f2- | tr -cd 'A-Za-z0-9_,-'; }; N=$(get BV_N); OF=$(get BV_OF); ONLY=$(get BV_ONLY); GUI=$(get BV_GUI); fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then get(){ grep -E "^$1=" research/bvanh/run.txt | tail -1 | cut -d= -f2- | tr -cd 'A-Za-z0-9_,-'; }; N=$(get BV_N); OF=$(get BV_OF); ONLY=$(get BV_ONLY); GUI=$(get BV_GUI); FORCE=0; WEB=0; fi
           OF=${OF:-1}; case "$OF" in [1-9]|10) ;; *) OF=1;; esac
           echo "m=$(python3 -c "print(list(range($OF)))")" >> $GITHUB_OUTPUT
-          { echo "n=${N:-0}"; echo "of=$OF"; echo "only=$(echo "$ONLY" | tr -cd 'A-Za-z0-9_,-')"; echo "gui=${GUI:-0}"; } >> $GITHUB_OUTPUT
+          { echo "n=${N:-0}"; echo "of=$OF"; echo "only=$(echo "$ONLY" | tr -cd 'A-Za-z0-9_,-')"; echo "gui=${GUI:-0}"; [ "$FORCE" = 1 ] && echo force=1 || echo force=0; [ "$WEB" = 1 ] && echo web=1 || echo web=0; } >> $GITHUB_OUTPUT
   anh:
     needs: chia
     runs-on: ubuntu-latest
     timeout-minutes: 170
     strategy: { fail-fast: false, matrix: { sh: '${{ fromJSON(needs.chia.outputs.m) }}' } }
-    env: { BV_SHARD: '${{ matrix.sh }}', BV_OF: '${{ needs.chia.outputs.of }}', BV_N: '${{ needs.chia.outputs.n }}', BV_ONLY: '${{ needs.chia.outputs.only }}', BV_GUI: '${{ needs.chia.outputs.gui }}' }
+    env: { BV_SHARD: '${{ matrix.sh }}', BV_OF: '${{ needs.chia.outputs.of }}', BV_N: '${{ needs.chia.outputs.n }}', BV_ONLY: '${{ needs.chia.outputs.only }}', BV_GUI: '${{ needs.chia.outputs.gui }}', BV_WEB: '${{ needs.chia.outputs.web }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,6 +58,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: work/bvanh, pattern: 'bvanh-*' }
       - name: Gửi lên Drive
+        env: { BV_FORCE: '${{ needs.chia.outputs.force }}' }
         run: |
           python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" > /tmp/e; set -a; . /tmp/e; set +a
           python3 tools/bvanh/gui.py

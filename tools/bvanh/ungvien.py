@@ -52,7 +52,7 @@ def names(r): return [r['n']]+[a.strip() for a in re.split('[;|]',r.get('alias')
 P=[]
 for k,a in S.items():
     for u in a:
-        if '/en/' not in u: P.append((k,u,' '+fold(re.sub(r'\.html|-+\d+$|-p\d+$','',u.rstrip('/').split('/')[-1])).replace('tphcm','ho chi minh')+' '))
+        if '/en/' not in u: P.append((k,u,' '+fold(re.sub(r'-+\d{3,}$|-p\d+$' if k not in('youmed','ivie','medpro') else r'-p\d+$|-\d{5,}$','',re.sub(r'\.html?$','',u.rstrip('/').split('/')[-1]))).replace('tphcm','ho chi minh')+' '))
 prov={fold(r['p']) for r in L}|{fold(r['o']) for r in L if r['o']}
 def dirs(r):
     o={}
@@ -69,6 +69,26 @@ def dirs(r):
             aft=sl[m.end():].split()[:3]; s=3-(0 if not x else 1)-(1.0 if len(c.split())==1 and aft and ' '.join(aft[:2]) not in prov else 0)+(1 if k in('youmed','ivie','longchau') else .5 if k in('doco','alo','bcare') else 0)
             o[u]=max(o.get(u,-9),s)
     return sorted(o.items(),key=lambda x:-x[1])[:5]
+# khớp lại theo lõi tên hai phía (bỏ "tp", "tỉnh", "hữu nghị", "trung ương"…) cho cơ sở mà cách khớp trên không ra bài
+EX={'huu','nghi','quoc','gia','trung','uong','ho','chi','minh','hcm','tphcm','viet','nam','so','1','khu','chuyen','khoa','le','truong','tw','co','ha','noi'}
+IDX=[]
+def chi_muc():
+    for k,u,sl in P:
+        m=list(re.finditer('benh vien|trung tam y te|ttyt| bv ',sl))
+        if not m or re.search('goi kham|lich nghi|bac si gioi|tuyen dung|chi phi|vinmec|tam anh|review tien si|thong tin bac si',sl): continue
+        IDX.append((k,u,core(sl[m[-1].start():]).split(),ck(sl),'trung tam y te' in sl or 'ttyt' in sl))
+def d2(r):
+    if not IDX: chi_muc()
+    o={}
+    for n in names(r):
+        c=core(n).split(); k0=ck(fold(n)); tt='trung tam y te' in fold(n)
+        if len(c)<2: continue
+        cs=[x for x in c if x not in('huu','nghi')] or c
+        for k,u,w,kk,t2 in IDX:
+            if kk!=k0 or t2!=tt: continue
+            h=w[:len(c)+4]; ex=[x for x in h[:max([h.index(x) for x in cs if x in h],default=0)+1] if x not in cs]
+            if all(x in h for x in cs) and all(x in EX for x in ex): o[u]=2.5+(1 if k in('youmed','longchau','ttthuoc') else .4)
+    return sorted(o.items(),key=lambda x:-x[1])[:4]
 SKIP=re.compile(r'logo|icon|avatar|banner|zalo|phone|app-?store|google-?play|favicon|sprite|docosan-dat-lich|/doctor/.*bs|default|placeholder|qr|author|BG_[0-9a-f]|Bg_Header|\.svg|\.gif|pixel|facebook|loading',re.I)
 def trang(u,r):
     s,t=g(u)[1:3]
@@ -115,7 +135,8 @@ lock=threading.Lock()
 def mot(r):
     c=[]
     try:
-        for u,s in dirs(r)[:4]:
+        D=dict(dirs(r)); [D.setdefault(u,s) for u,s in d2(r)]
+        for u,s in sorted(D.items(),key=lambda x:-x[1])[:5]:
             for x in trang(u,r): x['s']=round(x['s']+s,1); c.append(x)
     except Exception as e: pass
     try: b=bao(r)
