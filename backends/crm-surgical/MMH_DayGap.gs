@@ -115,6 +115,31 @@ function dgMsg_(r){
   if(r.next && r.next.length) parts.push(L(r.next) + ' (tuần sau)');
   return 'Vui lòng nhập kế hoạch công việc cho các ngày: ' + parts.join(' · ') + '. Mỗi ngày làm việc cần ít nhất 1 task (đi địa bàn, gọi điện, công việc khác, thuyết trình hoặc công tác); ngày nghỉ thì đánh dấu Nghỉ phép.';
 }
+/* ⭐ v1.3 (26/12/2026) — MMH_ReportReady.gs: việc của tuần này (tab 6 trừ TBD + Công việc khác) chưa cập nhật kết quả / tiến độ */
+function dgReady_(pic, from, to, all){
+  if(typeof rrCheck_ !== 'function') return [];
+  var it = [], f = dgIso_(from), t = dgIso_(to);
+  (all || readTab('weekly')).forEach(function(r){
+    if(!dgSame_(r.pic, pic)) return; var acc = dgS_(r.account).split('/')[0], a = dgIso_(r.start), b = dgIso_(r.finish) || a;
+    if(!a || /^tbd\b/i.test(acc) || a > t || b < f) return;
+    it.push({ k:'visit', no:r.no, row:r._row, name:acc, key:dgS_(r.typeAction) || dgS_(r.typeTask), start:a, end:b, status:r.status, result:r.result });
+  });
+  try{ if(typeof stRead_ === 'function') (stRead_().keys || []).forEach(function(k){ (k.subs || []).forEach(function(s){
+    if(!dgSame_(s.pic || k.pic, pic) || s.vSrc) return; var a = dgIso_(s.start) || dgIso_(s.planned), b = dgIso_(s.revised || s.planned) || a, done = /complet/i.test(dgS_(s.status)), ac = dgIso_(s.actual);
+    if(!a || a > t || (b < f && done && !(ac >= f && ac <= t))) return;
+    it.push({ k:'task', no:s.no, row:s.row, name:s.subTask, key:k.keyTask, start:a, end:b, status:s.status, progress:s.progress, result:s.result });
+  }); }); }catch(e){}
+  return rrCheck_(it, f, function(){
+    var L = {}; readActivity(3000).forEach(function(x){ if(x.tab === 'alltask' && /add|update/.test(x.action) && x.time.slice(0, 10) >= f) L[rrNm_(x.target)] = 1; }); return L;
+  });
+}
+/* chỉ số đếm: ?action=dayGaps&diag=1&key=…&from= */
+function dgDiag_(p){
+  var all = readTab('weekly'), o = { ok:true, pics:0, blocked:0, gapDays:0, st:0, res:0, pct:0, old:0 }, f = dgIso_(p.from), t = dgAdd_(f, 6);
+  for(var e in USER_MAP){ if(USER_MAP[e].team !== reportTeamName_()) continue; var g = dgCheck_(USER_MAP[e].pic, f, t, all), L = dgReady_(USER_MAP[e].pic, f, t, all);
+    o.pics++; if(g.n || L.length) o.blocked++; o.gapDays += g.n; L.forEach(function(x){ o[x.why]++; }); }
+  return o;
+}
 /* action dayGaps — chỉ đọc. week=1 ⇒ tuần báo cáo + tuần sau; không ⇒ đúng khoảng from → to */
 function dgApi_(user, p){
   var keyOk = false;
@@ -128,9 +153,11 @@ function dgApi_(user, p){
   if(!pic) return { ok:false, error:'Thiếu PIC' };
   var on = dgOn_(), out = { ok:true, v:DG.VER, on:on, pic:pic, from:dgFrom_() };
   if(!on && !keyOk) { out.cur = []; out.next = []; out.n = 0; return out; }
+  if(keyOk && dgS_(p.diag) === '1') return dgDiag_(p);
   if(dgS_(p.week) === '1'){
     var r = dgCheck_(pic, p.from, p.to);
     out.cur = r.cur; out.next = r.next; out.n = r.n; out.nextFrom = r.nextFrom; out.nextTo = r.nextTo;
+    var up = dgReady_(pic, p.from, p.to); if(up.length){ out.upd = up.slice(0, RR.MAX); out.nu = up.length; }
     if(r.n) out.message = dgMsg_(r);
     else try{ CacheService.getScriptCache().put(dgOkKey_(pic, p.from), '1', 300); }catch(e){}
   } else {

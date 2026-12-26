@@ -258,6 +258,7 @@ function dispatch(action, user, p){
       case 'soList':        out = (typeof soList_==='function') ? soList_() : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;   /* ⭐ 07/12/2026: thứ tự sub-task dùng chung */
       case 'soSet':         out = (typeof soSet_==='function') ? soSet_(user, p) : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;
       case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
+      case 'rrDiag':        out = rrDiag_(p); break;   /* 26/12/2026 — MMH_ReportReady.gs, chỉ số đếm */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
@@ -2274,7 +2275,7 @@ function xsReadWeekly(srcKey){
 
   var last = sh.getLastRow();
   if(last < cfg.dataRow) return [];
-  var rng = sh.getRange(cfg.dataRow, 2, last - cfg.dataRow + 1, 18).getValues();
+  var rng = sh.getRange(cfg.dataRow, 2, last - cfg.dataRow + 1, Math.min(22, Math.max(18, sh.getMaxColumns() - 1))).getValues();
 
   var keys = [], byPrefix = {};
   for(var i=0;i<rng.length;i++){
@@ -2307,6 +2308,7 @@ function xsReadWeekly(srcKey){
       status: st,
       progress: pctv,
       actual: d2s(r[14]),
+      vSrc: String(r[19]||'').trim() || (/^trip/.test(String(r[21]||'')) ? 'trip' : ''),   /* 26/12/2026: dòng đồng bộ tự động */
       __src: cfg.label
     };
     var isKey = no.indexOf('.') < 0;
@@ -2362,6 +2364,48 @@ function pgItems_(keys, pic, p){
     wxTrnList_(p).forEach(function(t){ out.push({ pic:pic, start:t.d, end:t.d, status:t.st }); });
   return out;
 }
+/* ⭐ 26/12/2026 — MMH_ReportReady.gs: việc của tuần này (đúng danh sách in trong báo cáo, bỏ dòng đồng bộ tự động) + nhật ký cập nhật của từng file */
+function rrItems_(keys, pic, from, to){
+  var out = [];
+  filterKeysForPic(keys, pic, from, to, 'thisweek').forEach(function(k){
+    if(/^lịch công tác\s*\d/i.test(String(k.keyTask||''))) return;
+    k.subs.forEach(function(x){ if(x.vSrc) return;
+      out.push({ k:'task', no:x.no, name:x.name || x.subTask || k.keyTask, key:k.keyTask, start:x.start, end:x.revised || x.planned, status:x.status, progress:pct100(x.progress), result:x.result, src:x.__src || k.__src || '' }); });
+  });
+  return out;
+}
+function rrLog_(since){
+  return function(label){
+    var id = '', L = {}; Object.keys(XS_SOURCES).forEach(function(q){ if(q !== SOURCE && XS_SOURCES[q].label === label) id = XS_SOURCES[q].id; });
+    var sh = (id ? SpreadsheetApp.openById(id) : ss()).getSheetByName(ACTIVITY_SHEET); if(!sh) return null;
+    for(var end = sh.getLastRow(), stop = false; end >= 2 && !stop; ){
+      var st = Math.max(2, end - 1499), v = sh.getRange(st, 1, end - st + 1, 6).getValues();
+      for(var i = v.length - 1; i >= 0; i--){
+        var d = v[i][0]; d = Object.prototype.toString.call(d) === '[object Date]' ? Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') : String(d || '').slice(0, 10);
+        if(!d) continue; if(d < since){ stop = true; break; }
+        if(!/update|progress|complete|add/.test(String(v[i][2]))) continue;
+        var m = /"([\s\S]*)"/.exec(String(v[i][3] || '')); if(m) L[rrNm_(m[1])] = 1; if(v[i][4]) L[rrNm_(v[i][4])] = 1;
+      }
+      end = st - 1;
+    }
+    return L;
+  };
+}
+/* kiểm trước khi gửi: null = gửi được */
+function rptGate_(keys, pic, p){
+  var g = typeof pgGate_==='function' ? pgGate_(pgItems_(keys, pic, p), pic, p.from, 'VN') : null;
+  return typeof rrCheck_==='function' ? rrJoin_(g, rrCheck_(rrItems_(keys, pic, p.from, p.to), p.from, rrLog_(p.from)), pic, false) : g;
+}
+/* chỉ số đếm (không tên việc, không tên người): ?action=rrDiag&key=<8 ký tự cuối SS_ID>&from=<thứ Hai> */
+function rrDiag_(p){
+  if(String(p.key||'') !== SS_ID.slice(-8)) return { ok:false, error:'Sai khoá.' };
+  var q = { from:p.from, to:addDaysISO(p.from, 6) }, keys = xsReadWeeklyAll(), lg = rrLog_(p.from), c = {}, o = { ok:true, pics:0, blocked:0, gapOnly:0, tasks:0, res:0, pct:0, old:0, gapDays:0, skipped:XS_SKIPPED.length };
+  var lgc = function(s){ return c[s] || (c[s] = lg(s)); };
+  for(var e in USER_MAP){ var pic = USER_MAP[e].pic, it = rrItems_(keys, pic, q.from, q.to); if(!it.length) continue;
+    var L = rrCheck_(it, q.from, lgc), g = pgGate_(pgItems_(keys, pic, q), pic, q.from, 'VN'); o.pics++; o.tasks += it.length; if(L.length || g) o.blocked++; if(g && !L.length) o.gapOnly++; if(g) o.gapDays += g.next.length;
+    L.forEach(function(x){ o[x.why]++; }); }
+  return o;
+}
 function sendWeeklyReport(user, p){
   var thisFrom = p.from, thisTo = p.to;
   var nextFrom = addDaysISO(p.from, 7), nextTo = addDaysISO(p.to, 7);
@@ -2382,12 +2426,12 @@ function sendWeeklyReport(user, p){
     if(!user.email) return { ok:false, error:'Tài khoản '+user.pic+' chưa có email — không gửi được.' };
     targets.push({ pic:user.pic, email:user.email, title:user.title, test:true });
   }
-  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: kế hoạch tuần sau còn ngày làm việc trống ⇒ không gửi (gửi thử vẫn được) */
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs + MMH_ReportReady.gs: kế hoạch tuần sau còn ngày làm việc trống, hoặc việc tuần này chưa cập nhật kết quả / tiến độ ⇒ không gửi (gửi thử vẫn được) */
   var pgSkip = [];
-  if(option !== 'self' && typeof pgGate_==='function'){
+  if(option !== 'self'){
     var pgBad = null;
-    targets = targets.filter(function(t){ if(t.test) return true; var g = pgGate_(pgItems_(allKeys, t.pic, p), t.pic, thisFrom, 'VN'); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
-    if(pgBad && !targets.length) return option === 'all' ? { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: kế hoạch tuần sau còn ngày trống ở ' + pgSkip.join(', ') + '.' } : pgBad;
+    targets = targets.filter(function(t){ if(t.test) return true; var g = rptGate_(allKeys, t.pic, p); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
+    if(pgBad && !targets.length) return option === 'all' ? { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: việc tuần này chưa cập nhật hoặc kế hoạch tuần sau còn ngày trống ở ' + pgSkip.join(', ') + '.' } : pgBad;
   }
   var sent = [];
   targets.forEach(function(t){
@@ -2422,7 +2466,7 @@ function sendWeeklyReport(user, p){
     sent.push(t.pic);
   });
   return { ok:true, message:
-      option==='all' ? ('Đã gửi báo cáo tuần cho '+sent.length+' PIC' + (pgSkip.length ? ' · chưa gửi vì kế hoạch tuần sau còn ngày trống: '+pgSkip.join(', ') : ''))
+      option==='all' ? ('Đã gửi báo cáo tuần cho '+sent.length+' PIC' + (pgSkip.length ? ' · chưa gửi vì việc tuần này chưa cập nhật hoặc kế hoạch tuần sau còn ngày trống: '+pgSkip.join(', ') : ''))
     : (option==='dept'||option==='team') ? ('Đã gửi báo cáo tuần của '+user.pic+' tới team (CC: Ha, Hoa, Tuyen)')
     : ('Đã gửi báo cáo tuần (thử) tới '+sent[0]) };
 }function subPctGS(s){

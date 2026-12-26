@@ -9,6 +9,7 @@ ok(new Set(ALL.map(d => same(d, 'MMH_ReportFmt.gs'))).size === 1, 'MMH_ReportFmt
 ok(new Set(ALL.slice(0, 3).map(d => same(d, 'MMH_WeeklyExtra.gs'))).size === 1, 'MMH_WeeklyExtra.gs giống hệt ở 3 backend');
 
 ok(new Set([...ALL.slice(0, 3), 'crm-thai', 'crm-thai-dental'].map(d => same(d, 'MMH_PlanGap.gs'))).size === 1, 'MMH_PlanGap.gs giống hệt ở 5 backend');
+ok(new Set(ALL.map(d => same(d, 'MMH_ReportReady.gs'))).size === 1, 'MMH_ReportReady.gs giống hệt ở 8 backend');
 const HEAD = ['No.', null, 'Start date', 'Deadline', 'Progress', 'Plan &amp; result', 'Status'], long = Array.from({ length: 40 }, (_, i) => 'Dòng ' + (i + 1)).join('\n');
 const text = h => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 function look(dir, m, o) {
@@ -37,6 +38,16 @@ for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing T
       { no: '12.3', name: 'Trễ hạn', pic, start: '2026-12-01', planned: '2026-12-10', status: 'In Progress', progress: 0, result: '' }] }];
   run('xsReadWeeklyAll = function(){ return KEYS; }; mmhMail_ = function(o){ MAILS.push(o); }; logActivity = function(){}; rplAdd_ = function(){ LOGS.push(arguments); };'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ', hau: 'Lê Văn Giả' });
   const u = J(c.userByPic(pic)), W = o => J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, ...o })), sv = c.KEYS;
+  // việc tuần này chưa cập nhật (MMH_ReportReady.gs)
+  run('rrToday_ = function(){ return "2026-12-26"; }; var _pg = pgGate_; pgGate_ = function(){ return null; }; rrLog_ = function(){ return function(){ return LOGN; }; }'); c.LOGN = {};
+  const X = (o, sub) => { c.KEYS = [{ no: '20', keyTask: 'Key', pic, __src: 'Back Office', subs: [{ no: '20.1', name: 'Việc X', pic, start: '2026-12-21', planned: '2026-12-31', status: 'In Progress', progress: 50, result: 'ok', ...o }], ...sub }]; const r = W({}); return r.ok ? '' : r.code + ':' + (r.upd || []).map(x => x.why).join(); };
+  ok(X({}) === '', 'đã cập nhật ⇒ gửi được'); ok(X({ result: ' ' }) === 'NEED_UPDATE:res', 'chưa có kết quả ⇒ chặn'); ok(X({ status: 'Completed', progress: 100, result: '' }) === 'NEED_UPDATE:res', 'xong mà không ghi kết quả ⇒ chặn');
+  ok(X({ status: 'To Do', progress: 0, planned: '2026-12-25' }) === 'NEED_UPDATE:pct', 'tới hạn mà To Do 0% ⇒ chặn'); ok(X({ status: 'To Do', progress: 0 }) === '', 'chưa tới hạn, có ghi kết quả ⇒ được');
+  ok(X({ start: '2026-12-10' }) === 'NEED_UPDATE:old', 'việc dở từ tuần trước chưa cập nhật tuần này ⇒ chặn'); c.LOGN = { 'việc x': 1 }; ok(X({ start: '2026-12-10' }) === '', 'có cập nhật trong tuần ⇒ được'); c.LOGN = null; ok(X({ start: '2026-12-10' }) === '', 'không đọc được nhật ký ⇒ không chặn oan');
+  ok(X({ status: 'Cancelled', result: '' }) === '' && X({ name: 'Nghỉ phép 25/12', result: '' }) === '' && X({ start: '2026-12-27', result: '' }) === '' && X({ vSrc: 'E:1', result: '' }) === '' && X({ result: '' }, { keyTask: 'Lịch công tác 122026' }) === '', 'bỏ qua: việc huỷ, nghỉ phép, chưa bắt đầu, dòng đồng bộ, công tác');
+  ok(X({ pic: 'Hau', result: '' }) === '', 'không xét việc người khác'); c.KEYS = [{ no: '20', keyTask: 'Key', pic, subs: [{ no: '20.1', name: 'Việc X', pic, start: '2026-12-21', planned: '2026-12-31', status: 'In Progress', result: '' }] }]; ok(/"Việc X" \(chưa có kết quả\)/.test(W({}).error), 'câu báo nêu tên việc');
+  run('pgGate_ = _pg'); let gg = W({}); ok(gg.code === 'DAY_GAPS' && gg.nu === 1 && gg.next.length && /tuần sau/.test(gg.error) && /Việc X/.test(gg.error), 'thiếu cả hai ⇒ báo cùng lúc', gg); ok(J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'self' })).ok, 'gửi thử không bị chặn');
+  run('rrOn_ = function(){ return false; }'); c.KEYS = sv; c.MAILS.length = c.LOGS.length = 0;
   // kế hoạch tuần sau 28/12 – 03/01: 12.2 dài 9 ngày ⇒ chỉ tính ngày hạn 30/12; 01/01 nghỉ lễ, 02 – 03/01 cuối tuần
   let g = W({}); ok(!g.ok && g.code === 'DAY_GAPS' && g.next.join() === '2026-12-28,2026-12-29,2026-12-31' && !c.MAILS.length && !c.LOGS.length && /Thứ Hai 28\/12, Thứ Ba 29\/12, Thứ Năm 31\/12/.test(g.error), 'thiếu ngày tuần sau ⇒ không gửi, nêu rõ ngày', g);
   const T = (a, b, st, p2) => ({ no: '13.1', name: 'Nghỉ phép', pic: p2 === undefined ? pic : p2, start: '2026-12-' + a, planned: '2026-12-' + b, status: st || 'To Do' }), K = (...subs) => ({ no: '13', keyTask: 'Khác', pic, subs });
@@ -65,10 +76,11 @@ for (const [dir, pic, dept, tag] of [['crm-dental', 'Phuong', 'Dental', 'Dental'
   run('mmhMail_ = function(o){ MAILS.push(o); }; savePdfToDrive_ = function(){ return { ok:true }; }; rplAdd_ = function(){};'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ' });
   let r, title;
   if (th) { run('weeklyRows_ = function(){ return WK; }; menTagged_ = function(){ return []; }; otherFromSheet_ = function(){ return []; }; log_ = function(){}; pdf_ = function(h, n){ return { html:h, n:n + ".pdf", getName: function(){ return this.n; }, getBytes: function(){ return []; } }; };');
-    run('atRead_ = function(){ return { keys: AT }; }; presentRows_ = function(){ return []; }; thtTrips = function(){ return { trips: TR }; };'); c.AT = []; c.TR = [];
+    run('atRead_ = function(){ return { keys: AT }; }; rrToday_ = function(){ return "2026-12-26"; }; presentRows_ = function(){ return []; }; thtTrips = function(){ return { trips: TR }; };'); c.AT = []; c.TR = [];
     const W = o => J(c.sendReport_({ pic }, { from: '2026-12-21', to: '2026-12-27', option: 'team', ...o }, 'week')); let g = W({});
     ok(!g.ok && g.code === 'DAY_GAPS' && g.next[0] === '2026-12-28' && !g.next.includes('2026-12-29') && !c.MAILS.length && /next week has no plan for Mon 28\/12/.test(g.error), 'Thái: thiếu ngày ⇒ không gửi, báo tiếng Anh', g);
-    ok(J(c.pgApi_({ pic }, { from: '2026-12-21' })).n === g.next.length, 'dayGaps cùng kết quả'); ok(W({ option: 'download' }).ok, 'tải PDF không bị chặn'); run('var _im = isMgr_; isMgr_ = function(){ return true; }'); g = W({ option: 'all' }); run('isMgr_ = _im'); ok(g.code === 'DAY_GAPS_ALL', 'gửi cả nhóm: thiếu hết ⇒ không gửi', g);
+    ok(g.nu === 1 && g.upd[0].why === 'st' && g.upd[0].name === 'BV Ba' && /"BV Ba" \(status not updated\)/.test(g.error), 'Thái: lượt đã qua ngày chưa Completed ⇒ báo cùng lúc', g); ok(J(c.pgApi_({ pic }, { from: '2026-12-21', to: '2026-12-27' })).nu === 1, 'dayGaps trả việc chưa cập nhật'); c.WK[2] = { ...c.WK[2], start: '2026-12-22', finish: '2027-01-08' }; ok(!W({}).nu, 'việc còn theo dõi tiếp + có kết quả ⇒ được'); c.WK[2] = { ...c.WK[2], start: '2026-12-23', finish: '2026-12-23' };
+    run('rrOn_ = function(){ return false; }'); ok(J(c.pgApi_({ pic }, { from: '2026-12-21' })).n === g.next.length, 'dayGaps cùng kết quả'); ok(W({ option: 'download' }).ok, 'tải PDF không bị chặn'); run('var _im = isMgr_; isMgr_ = function(){ return true; }'); g = W({ option: 'all' }); run('isMgr_ = _im'); ok(g.code === 'DAY_GAPS_ALL', 'gửi cả nhóm: thiếu hết ⇒ không gửi', g);
     c.TR = [{ pic, start: '2026-12-28', planned: '2026-12-28', approval: 'Not Yet' }]; c.AT = [{ keyTask: 'Others 12/2026', pic, subs: [{ pic, start: '2026-12-30', planned: '2027-01-01', status: 'To Do' }] }]; c.MAILS.length = 0;
     title = c.USERS[pic].title; r = J(c.sendReport_({ pic }, { from: '2026-12-21', to: '2026-12-27', option: 'team', other: other(pic) }, 'week')); }
   else { run('ss = function(){ return BOOK; }; ssReal_ = ss; readTab = function(k){ return k === "weekly" ? WK : []; }; rpMark_ = logAct = function(){}; dgOn_ = function(){ return false; }; _TEAM = "' + dir.slice(4) + '";');

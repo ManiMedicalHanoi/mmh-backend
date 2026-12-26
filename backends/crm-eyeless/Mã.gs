@@ -2698,13 +2698,14 @@ function sendWeeklyReport(user, p){
   /* ⭐ 23/12/2026 — MMH_DayGap.gs: báo cáo tuần của Sales cần MỖI NGÀY LÀM VIỆC (lịch MMH) của tuần này + tuần sau có ít nhất 1 task */
   if ((option === 'team' || option === 'pic') && typeof dgCheck_ === 'function' && dgOn_()){
     var dgPic = option === 'team' ? user.pic : S(p.toPic), dg0 = (typeof dgGate_ === 'function' ? dgGate_ : dgCheck_)(dgPic, thisFrom, thisTo, all);
-    if (dg0.n) return { ok:false, code:'DAY_GAPS', pic:dgPic, cur:dg0.cur, next:dg0.next, error:dgMsg_(dg0) };
+    var dgE = rrJoin_(dg0.n ? { ok:false, code:'DAY_GAPS', pic:dgPic, cur:dg0.cur, next:dg0.next, error:dgMsg_(dg0) } : null, dgReady_(dgPic, thisFrom, thisTo, all), dgPic, false);   /* 26/12/2026 — + việc tuần này chưa cập nhật (MMH_ReportReady.gs) */
+    if (dgE) return dgE;
   }
   /* ⭐ 26/12/2026 — gửi cho cả nhóm: người còn ngày trống thì chưa gửi, nêu tên */
   var dgSkip = [];
   if (option === 'all' && typeof dgCheck_ === 'function' && dgOn_()){
-    targets = targets.filter(function(t){ if (!dgCheck_(t.pic, thisFrom, thisTo, all).n) return true; dgSkip.push(t.pic); return false; });
-    if (!targets.length) return { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: còn ngày làm việc chưa có kế hoạch ở ' + dgSkip.join(', ') + '.' };
+    targets = targets.filter(function(t){ if (!dgCheck_(t.pic, thisFrom, thisTo, all).n && !dgReady_(t.pic, thisFrom, thisTo, all).length) return true; dgSkip.push(t.pic); return false; });
+    if (!targets.length) return { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: việc tuần này chưa cập nhật hoặc còn ngày làm việc chưa có kế hoạch ở ' + dgSkip.join(', ') + '.' };
   }
   var sent = [], pdfErrs = [];
   targets.forEach(function(t){
@@ -2741,7 +2742,7 @@ function sendWeeklyReport(user, p){
 
   var suffix = ' · kèm ' + otherTotal + ' mục Công việc khác' + (pdfErrs.length ? (' · ⚠️ ' + pdfErrs.join(' | ')) : '');
   return { ok:true, otherCount: otherTotal, message:
-      option === 'all'  ? ('Đã gửi báo cáo tuần cho ' + sent.length + ' PIC' + suffix + (dgSkip.length ? ' · chưa gửi vì còn ngày làm việc chưa có kế hoạch: ' + dgSkip.join(', ') : ''))
+      option === 'all'  ? ('Đã gửi báo cáo tuần cho ' + sent.length + ' PIC' + suffix + (dgSkip.length ? ' · chưa gửi vì việc tuần này chưa cập nhật hoặc còn ngày làm việc chưa có kế hoạch: ' + dgSkip.join(', ') : ''))
     : option === 'team' ? ('Đã gửi báo cáo tuần của ' + user.pic + ' tới team (CC: Tuyen, Nguyen Ha, Giang)' + suffix)
     : option === 'pic'  ? ('Đã gửi báo cáo tuần của ' + sent[0] + suffix)
     : ('Đã gửi báo cáo tuần (thử) tới ' + sent[0] + suffix) };
