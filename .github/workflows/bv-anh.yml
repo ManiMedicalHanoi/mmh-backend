@@ -1,11 +1,12 @@
 name: Kho ảnh bệnh viện công lập
-# 26/12/2026: tìm ảnh theo tên từng cơ sở công lập (tools/bvanh/tim.mjs) ⇒ tải, Claude nhìn ảnh chọn ảnh toà nhà / cổng / biển tên (chon.py) ⇒ Training Hub hsAnh ⇒ thư mục Drive + bảng danh mục (gui.py).
+# 26/12/2026: ảnh ứng viên theo tên từng cơ sở (research/bvanh/ungvien.json, dựng bằng tools/bvanh/ungvien.py) ⇒ tải, Claude nhìn ảnh chọn ảnh toà nhà / cổng / biển tên (chon.py)
+# ⇒ Training Hub hsImgPut (RH_HospImg.gs) ⇒ thư mục Drive "Ảnh bệnh viện công lập" + bảng danh mục (gui.py). Cơ sở đã có ảnh thì bỏ qua.
 # Thử trên nhánh claude/**: sửa research/bvanh/run.txt (dòng biến=giá trị: BV_N, BV_OF, BV_ONLY, BV_GUI=1 để gửi lên Drive). Ảnh lấy từ web công khai, dùng nội bộ, luôn ghi trang nguồn.
 on:
   workflow_dispatch:
     inputs:
       n:    { description: 'Số cơ sở / máy (0 = hết)', default: '0' }
-      of:   { description: 'Số máy chạy song song (1 đến 10)', default: '10' }
+      of:   { description: 'Số máy chạy song song (1 đến 10)', default: '4' }
       only: { description: 'Mã cơ sở (cách dấu phẩy), trống = cơ sở chưa có ảnh', default: '' }
       gui:  { description: '1 = gửi lên Drive · 0 = chỉ thử', default: '1' }
   push:
@@ -31,20 +32,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 170
     strategy: { fail-fast: false, matrix: { sh: '${{ fromJSON(needs.chia.outputs.m) }}' } }
-    env: { BV_SHARD: '${{ matrix.sh }}', BV_OF: '${{ needs.chia.outputs.of }}', BV_N: '${{ needs.chia.outputs.n }}', BV_ONLY: '${{ needs.chia.outputs.only }}', BV_GUI: '${{ needs.chia.outputs.gui }}', BV_CH: chrome }
+    env: { BV_SHARD: '${{ matrix.sh }}', BV_OF: '${{ needs.chia.outputs.of }}', BV_N: '${{ needs.chia.outputs.n }}', BV_ONLY: '${{ needs.chia.outputs.only }}', BV_GUI: '${{ needs.chia.outputs.gui }}' }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: npm i --no-save playwright@1 && pip install -q pillow anthropic
-        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1' }
-      - name: Tìm ảnh
-        run: node tools/bvanh/tim.mjs
+      - run: |
+          pip install -q pillow anthropic
+          python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" >> $GITHUB_ENV
       - name: Tải và chọn ảnh
         run: python3 tools/bvanh/chon.py
         env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with: { name: 'bvanh-${{ matrix.sh }}', path: work/bvanh, retention-days: 7 }
+  gui:
+    needs: [chia, anh]
+    if: ${{ !cancelled() && needs.chia.outputs.gui == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: work/bvanh, pattern: 'bvanh-*' }
+      - name: Gửi lên Drive
+        run: |
+          python3 -c "import json;b=json.load(open('backends.json'))['training'];print('TH_URL='+b['url']);print('TH_KEY='+b['scriptId'][-8:])" > /tmp/e; set -a; . /tmp/e; set +a
+          python3 tools/bvanh/gui.py

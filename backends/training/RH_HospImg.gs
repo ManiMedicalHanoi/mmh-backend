@@ -1,0 +1,94 @@
+/* ════════════════════════════════════════════════════════════════════
+   RH_HospImg.gs v1.0 (26/12/2026, HUB v3.92, người dùng yêu cầu) — KHO ẢNH BỆNH VIỆN CÔNG LẬP trên Drive, gắn theo mã + tên cơ sở (danh mục csyt của Tender Map / Working Map / Bản đồ bệnh viện)
+   Thư mục "Ảnh bệnh viện công lập" ▸ <Tỉnh hiện nay> ▸ "<Tên cơ sở> · <mã>.jpg" (ảnh chính), "… · 2.jpg", "… · 3.jpg"
+   + Google Sheet "Danh mục ảnh bệnh viện công lập" ngay trong thư mục: 1 dòng / cơ sở (kể cả cơ sở chưa có ảnh), nguồn ảnh, mức chắc chắn.
+   Ảnh lấy từ web công khai (tools/bvanh/, workflow bv-anh.yml), luôn ghi trang nguồn, dùng nội bộ. Thư mục: ai có link xem được (app hiện ảnh bằng drive.google.com/thumbnail?id=…).
+   Cột "Ảnh bạn chọn (dán link Drive)": người dùng dán link ảnh khác ⇒ app dùng ảnh đó, bot không ghi đè.
+
+   action (tiền tố hs, đi qua hsRoute_):
+     hsImgPut  {key, items: JSON [{id, n, al, p, o, t, lv, ch, bien, ly, a: [{b64, pg, src, loai}]}], force}   bot gửi (≤ ~5 cơ sở / lần; POST)
+     hsImgMap  {key | tk}   ⇒ {ok, map: {mã: [idẢnh1, idẢnh2, …]}, names: {tên đã bỏ dấu: mã}, n, have}   app + bot đọc (đệm 30 phút)
+     hsImgStat {key | tk}   ⇒ số cơ sở, số có ảnh, link thư mục + Sheet
+   ════════════════════════════════════════════════════════════════════ */
+var HI = { DIR: 'Ảnh bệnh viện công lập', BOOK: 'Danh mục ảnh bệnh viện công lập', TAB: 'Danh mục',
+  COLS: ['Mã cơ sở', 'Tên cơ sở', 'Tên khác', 'Tỉnh hiện nay', 'Tỉnh cũ', 'Loại', 'Tuyến', 'Xem nhanh', 'Ảnh chính', 'Ảnh 2', 'Ảnh 3', 'Mức chắc chắn', 'Chữ trên biển tên', 'Trang nguồn', 'Ghi chú của bot', 'Cập nhật', 'Ảnh bạn chọn (dán link Drive)', 'Ghi chú của bạn'],
+  TYPE: { bv: 'Bệnh viện', ttyt: 'Trung tâm y tế', pkkv: 'Phòng khám đa khoa khu vực', dv: 'Đơn vị mua sắm', khac: 'Cơ sở khác' }, SURE: { 3: 'Đọc được biển tên', 2: 'Theo trang nguồn', 1: 'Cần xem lại' } };
+
+function hiAuth_(p) { return hsKey_(p) || !!(p.tk && hsWho_(p)); }
+function hiRoot_() {
+  var P = PropertiesService.getScriptProperties(), id = P.getProperty('HI_DIR');
+  if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  var d = DriveApp.createFolder(HI.DIR); P.setProperty('HI_DIR', d.getId());
+  try { d.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e2) {}
+  return d;
+}
+function hiSheet_() {
+  var P = PropertiesService.getScriptProperties(), id = P.getProperty('HI_BOOK'), ss = null;
+  if (id) { try { if (!DriveApp.getFileById(id).isTrashed()) ss = SpreadsheetApp.openById(id); } catch (e) { throw new Error('Không mở được bảng danh mục ảnh, thử lại sau: ' + e.message); } }
+  if (!ss) { ss = SpreadsheetApp.create(HI.BOOK); DriveApp.getFileById(ss.getId()).moveTo(hiRoot_()); P.setProperty('HI_BOOK', ss.getId()); ss.setSpreadsheetLocale('en_US'); ss.setSpreadsheetTimeZone('Asia/Ho_Chi_Minh'); }   // en_US ⇒ công thức luôn dùng dấu phẩy
+  var sh = ss.getSheetByName(HI.TAB);
+  if (!sh) {
+    sh = ss.getSheets()[0]; sh.setName(HI.TAB); var n = HI.COLS.length;
+    sh.getRange(1, 1, 1, n).setValues([HI.COLS]).setFontWeight('bold').setBackground('#D6E2E9').setFontColor('#2C4A5E').setWrap(true).setVerticalAlignment('middle');
+    sh.setFrozenRows(1); sh.setFrozenColumns(2); [120, 260, 200, 120, 120, 120, 90, 150, 90, 70, 70, 130, 220, 260, 220, 120, 220, 220].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+    sh.getRange(1, 17, 1, 2).setBackground('#FBE9B7');
+  }
+  return sh;
+}
+function hiSub_(root, name, C) { if (C[name]) return C[name]; var it = root.getFoldersByName(name); C[name] = it.hasNext() ? it.next() : root.createFolder(name); return C[name]; }
+function hiFid_(s) { var m = String(s || '').match(/[-\w]{25,}/); return m ? m[0] : ''; }
+function hiClean_(s) { return String(s || '').replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140); }
+function hiFold_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+
+function hsImgPut_(p) {
+  if (!hsKey_(p)) return { ok: false, code: 'KEY', error: 'Sai khoá.' };
+  var L = typeof p.items === 'string' ? JSON.parse(p.items) : (p.items || []); if (!L.length) return { ok: false, error: 'Không có dữ liệu.' };
+  var lock = LockService.getScriptLock(), root = hiRoot_(), C = {}, rows = [], out = [], at = hsNow_();
+  // tạo file trước (lâu), giữ khoá chỉ lúc ghi bảng
+  var sh = hiSheet_(), n = Math.max(0, sh.getLastRow() - 1), old = n ? sh.getRange(2, 1, n, HI.COLS.length).getFormulas() : [], val = n ? sh.getRange(2, 1, n, HI.COLS.length).getValues() : [], ix = {};
+  val.forEach(function (r, i) { ix[String(r[0])] = i; });
+  L.forEach(function (x) {
+    var id = String(x.id || '').replace(/[^\w-]/g, ''); if (!id) return;
+    var i = ix[id], had = i != null && String(old[i][8] || val[i][8] || '') !== '';
+    if (had && !+p.force) { out.push({ id: id, skip: 1 }); return; }
+    var dir = hiSub_(root, hiClean_(x.p) || 'Chưa rõ tỉnh', C), base = hiClean_(x.n) + ' · ' + id, ids = [];
+    if (had) [8, 9, 10].forEach(function (c) { var f = hiFid_(old[i][c]); if (f) try { DriveApp.getFileById(f).setTrashed(true); } catch (e) {} });
+    (x.a || []).slice(0, 3).forEach(function (a, k) {
+      var f = dir.createFile(Utilities.newBlob(Utilities.base64Decode(a.b64), 'image/jpeg', base + (k ? ' · ' + (k + 1) : '') + '.jpg')); f.setDescription('Nguồn: ' + String(a.pg || a.src || '').slice(0, 500)); ids.push(f.getId()); });
+    var link = function (k) { return ids[k] ? '=HYPERLINK("https://drive.google.com/file/d/' + ids[k] + '/view","Mở ảnh")' : ''; };
+    var q = function (s) { s = String(s || ''); return /^[=+\-@]/.test(s) ? "'" + s : s; };
+    rows.push({ id: id, r: [id, q(x.n), q(x.al), q(x.p), q(x.o), HI.TYPE[x.t] || '', q(x.lv), ids[0] ? '=IMAGE("https://drive.google.com/thumbnail?id=' + ids[0] + '&sz=w300")' : '', link(0), link(1), link(2), ids[0] ? (HI.SURE[x.ch] || '') : 'Chưa có ảnh', q(String(x.bien || '').slice(0, 200)), q(((x.a || [])[0] || {}).pg || ''), q(String(x.ly || '').slice(0, 200)), "'" + at] });
+    out.push({ id: id, n: ids.length });
+  });
+  if (rows.length) {
+    lock.waitLock(60000);
+    try {
+      n = Math.max(0, sh.getLastRow() - 1); var now = n ? sh.getRange(2, 1, n, 1).getValues() : [], at2 = {}, add = []; now.forEach(function (r, i) { at2[String(r[0])] = i + 2; });
+      rows.forEach(function (o) { if (at2[o.id]) sh.getRange(at2[o.id], 1, 1, o.r.length).setValues([o.r]); else add.push(o.r); });
+      if (add.length) sh.getRange(n + 2, 1, add.length, add[0].length).setValues(add);
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+    try { CacheService.getScriptCache().remove('hi_map'); } catch (e3) {}
+  }
+  return { ok: true, items: out };
+}
+function hiMap_() {
+  var c = CacheService.getScriptCache(), g = c.get('hi_map'); if (g) { try { return JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(g), 'application/x-gzip')).getDataAsString()); } catch (e) {} }
+  if (!PropertiesService.getScriptProperties().getProperty('HI_BOOK')) return { map: {}, names: {}, n: 0, have: 0 };
+  var sh = hiSheet_(), n = Math.max(0, sh.getLastRow() - 1), o = { map: {}, names: {}, n: n, have: 0 }; if (!n) return o;
+  var rg = sh.getRange(2, 1, n, HI.COLS.length), V = rg.getValues(), F = rg.getFormulas(), dup = {};
+  V.forEach(function (r, i) {
+    var id = String(r[0] || ''); if (!id) return; var own = hiFid_(r[16]), a = [8, 9, 10].map(function (k) { return hiFid_(F[i][k]); }).filter(String); if (own) a.unshift(own);
+    if (a.length) { o.map[id] = a; o.have++; }
+    [r[1]].concat(String(r[2] || '').split(/[;|]/)).forEach(function (t) { var k = hiFold_(t); if (k.length < 9) return; var kp = k + '|' + hiFold_(r[3]); o.names[kp] = id; if (o.names[k] && o.names[k] !== id) dup[k] = 1; else o.names[k] = id; });
+  });
+  Object.keys(dup).forEach(function (k) { delete o.names[k]; });   // tên trùng ở 2 tỉnh ⇒ chỉ tra bằng tên + tỉnh
+  try { var z = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(JSON.stringify(o), 'application/json')).getBytes()); if (z.length < 99000) c.put('hi_map', z, 1800); } catch (e2) {}
+  return o;
+}
+function hsImgMap_(p) { if (!hiAuth_(p)) return { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' }; var o = hiMap_(); o.ok = true; return o; }
+function hsImgStat_(p) {
+  if (!hiAuth_(p)) return { ok: false, code: 'AUTH', error: 'Vui lòng đăng nhập bằng email công ty.' };
+  var P = PropertiesService.getScriptProperties(), o = hiMap_(), d = P.getProperty('HI_DIR'), b = P.getProperty('HI_BOOK');
+  return { ok: true, n: o.n, have: o.have, folder: d ? 'https://drive.google.com/drive/folders/' + d : '', sheet: b ? 'https://docs.google.com/spreadsheets/d/' + b + '/edit' : '' };
+}

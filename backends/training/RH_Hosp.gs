@@ -27,6 +27,9 @@ function hsRoute_(action, p) {
       case 'hsList':   return hsList_(p);
       case 'hsCrawl':  return hsCrawl_(p);
       case 'hsStatus': return hsStatus_(p);
+      case 'hsImgPut': return hsImgPut_(p);     // v1.4 (26/12/2026): kho ảnh bệnh viện công lập — RH_HospImg.gs
+      case 'hsImgMap': return hsImgMap_(p);
+      case 'hsImgStat': return hsImgStat_(p);
     }
     return { ok: false, error: 'Lệnh không hợp lệ: ' + action };
   } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
