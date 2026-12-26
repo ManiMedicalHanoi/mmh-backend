@@ -28,8 +28,8 @@ function ehtMoi_(s, P){
 function ehtMo_(){ return { seen: {}, n: 0, tt: 0, ck: 0 }; }
 function ehtCong_(K, r){   /* r = { ph, ten, src, tt, ck, day } */
   var ph = String(r.ph == null ? '' : r.ph).replace(/\D/g, ''), k = ph.length >= 9 ? 'p' + ph.slice(-9) : r.ten ? 'n' + ehNorm_(r.ten) : ''; if (!k || k === 'n') return 0;
-  var o = K.seen[k], st = ehkTT_(r.tt); if (!o){ K.seen[k] = { s: ehS_(r.src).replace(/\s+/g, ' ').slice(0, 50), t: st, c: ehtCoCk_(r.ck) ? 1 : 0, d: r.day || '' }; K.n++; return 1; }
-  if (st) o.t = st; if (!o.s && r.src) o.s = ehS_(r.src).replace(/\s+/g, ' ').slice(0, 50); if (ehtCoCk_(r.ck)) o.c = 1; return 0;
+  var o = K.seen[k], st = ehkTT_(r.tt); if (!o){ K.seen[k] = { s: ehS_(r.src).replace(/\s+/g, ' ').slice(0, 80), t: st, c: ehtCoCk_(r.ck) ? 1 : 0, d: r.day || '' }; K.n++; return 1; }
+  if (st) o.t = st; if (!o.s && r.src) o.s = ehS_(r.src).replace(/\s+/g, ' ').slice(0, 80); if (ehtCoCk_(r.ck)) o.c = 1; return 0;
 }
 /* ⇒ { reg, conf, cancel, pending, other, days, src: { tên: số khách chưa hủy }, kh } */
 function ehtKet_(K, P){
