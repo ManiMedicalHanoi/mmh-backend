@@ -31,6 +31,7 @@ function mkkTick_() {
    ════════════════════════════════════════════════════════════════════ */
 var THK = { WF: [
   { f: 'tender-sweep.yml', gap: 330, h: [6, 20], inp: { mode: 'run' } },      // quét chủ đầu tư: 3 lượt / ngày
+  { f: 'tender-lamro.yml', gap: 330, h: [5, 21], inp: { mode: 'run' } },      // 26/12/2026: yêu cầu làm rõ HSMT của gói còn mời thầu
   { f: 'market-build.yml', gap: 120, h: [7, 21], inp: { mode: 'run' } },      // kho thị trường (hàng hóa trúng thầu) ⇒ tự gọi kqtt-push
   { f: 'kqtt-push.yml', gap: 45, h: [7, 21], inp: { mode: 'run' } },          // gói dữ liệu app Tender Result: mời thầu, biên bản mở thầu, kế hoạch
   { f: 'tender-absent.yml', gap: 30, h: [7, 20], days: [1, 2, 3, 4, 5, 6], inp: { mode: 'live' } }   // email gói đã mở thầu mà NPP không dự

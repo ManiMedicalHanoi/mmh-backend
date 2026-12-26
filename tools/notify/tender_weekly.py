@@ -20,6 +20,7 @@ except Exception as _e:
     NR = None; print('Không nạp được npp_report (giá MANI → NPP):', _e)
 RATE = 26000
 import mailkit as K  # noqa: E402
+import lamro as LR  # noqa: E402  26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
 import revsum as RS  # noqa: E402  05/12/2026: thanh doanh số + gói theo giai đoạn đầu email  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 B = json.load(open(ROOT / 'backends.json', encoding='utf-8'))
@@ -183,7 +184,7 @@ def spec_key(x):
 
 def pkg_cell(inv, name, no, url, meta='', specs=()):
     """ô Chủ đầu tư · gói: nhãn chuyên khoa · tên bệnh viện · tên gói (chữ thường) · số thông báo (bấm mở hồ sơ) · ngày, giá"""
-    return ((K.tag(*specs) + '<br>') if specs else '') + f"<b>{H(nice(inv))}</b><br>{H(cut(name, 120))}<br>{K.link(url, no)}" + (K.mute(' · ' + meta) if meta else '')
+    return ((K.tag(*specs) + '<br>') if specs else '') + f"<b>{H(nice(inv))}</b><br>{H(cut(name, 120))}<br>{K.link(url, no)}" + (K.mute(' · ' + meta) if meta else '') + LR.note(no)     # LR: "Có n yêu cầu làm rõ HSMT" (26/12/2026)
 
 
 def line_qty(l):
@@ -730,6 +731,7 @@ def main():
     try:
         PH.update(NR.load_hits({NR.bare(n) for n in [g['no'] for g in d['won']] + [x['b'] for x in d.get('part') or []] + [x['no'] for x in (d.get('mo') or []) + (d.get('mo0') or []) + (d.get('kq') or [])]}) if NR else {})
     except Exception as e: print('Không đọc được hồ sơ gói:', e)
+    LR.load(post, [g['no'] for g in d['won']] + [x.get('b') or x['no'] for k in ('part', 'mo', 'mo0', 'kq', 'pkgs') for x in d.get(k) or []])
     with ThreadPoolExecutor(2) as ex: SUM = dict(zip(('surg', 'dent'), ex.map(lambda l: RS.fetch(post, l), ('surg', 'dent'))))     # 26/12/2026: 2 chuyên khoa cùng lúc (126 + 79 giây nếu lần lượt)
     print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
     subj, body, imgs = build(d, PEND, SUM, str(OUT))
