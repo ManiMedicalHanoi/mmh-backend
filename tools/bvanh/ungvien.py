@@ -35,7 +35,8 @@ def so_do():
     with cf.ThreadPoolExecutor(12) as ex:
         for k, A in ex.map(run, root): R[k] = [x for x in A if re.search('benh-vien|trung-tam-y-te|ttyt|/bv-', x)]; print(k, len(R[k]))
     return R
-L = danh_muc(); S = so_do()
+if __name__ == '__main__': L = danh_muc(); S = so_do()
+else: L = []; S = {}
 nf=lambda s:unicodedata.normalize('NFC',html.unescape(str(s or ''))).lower()
 PH=['benh vien','trung tam y te','da khoa','khu vuc','thanh pho','thi xa','huyen','tinh','tp','bvdk','ttyt','bv','cong lap']
 def core(n):
@@ -108,6 +109,8 @@ def bao(r):
         if not any(c and re.search(r'(bệnh viện|trung tâm y tế|ttyt|bvđk|\bbv\b)[^,.:;]{0,34}\b'+re.escape(c)+r'\b',ti) for c in cs): continue
         o[x['thumb']]=dict(u=re.sub(r'/w\d+_r\w+/','/w1000/',x['thumb']),t=re.sub(r'/w\d+_r\w+/','/w700_r1/',x['thumb']),ti=x['title'][:150],pg='https://baomoi.com'+str(x.get('url') or ''),s=2+(1.2 if XD.search(ti) else 0)-(1.6 if XB.search(ti) else 0))
     return sorted(o.values(),key=lambda x:-x['s'])[:5]
+def lien(r,t):
+    t=' '+fold(t)+' '; return any(len(core(n))>1 and ' '+core(n)+' ' in re.sub(' +',' ',t) for n in names(r))
 lock=threading.Lock()
 def mot(r):
     c=[]
