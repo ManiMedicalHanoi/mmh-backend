@@ -8,6 +8,7 @@ const ALL = ['marketing', 'backoffice', 'management', 'crm-dental', 'crm-surgica
 ok(new Set(ALL.map(d => same(d, 'MMH_ReportFmt.gs'))).size === 1, 'MMH_ReportFmt.gs giống hệt ở 8 backend');
 ok(new Set(ALL.slice(0, 3).map(d => same(d, 'MMH_WeeklyExtra.gs'))).size === 1, 'MMH_WeeklyExtra.gs giống hệt ở 3 backend');
 
+ok(new Set([...ALL.slice(0, 3), 'crm-thai', 'crm-thai-dental'].map(d => same(d, 'MMH_PlanGap.gs'))).size === 1, 'MMH_PlanGap.gs giống hệt ở 5 backend');
 const HEAD = ['No.', null, 'Start date', 'Deadline', 'Progress', 'Plan &amp; result', 'Status'], long = Array.from({ length: 40 }, (_, i) => 'Dòng ' + (i + 1)).join('\n');
 const text = h => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 function look(dir, m, o) {
@@ -35,7 +36,16 @@ for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing T
       { no: '12.2', name: 'Đang làm', pic, start: '2026-12-22', planned: '2026-12-30', status: 'In Progress', progress: 40, result: long },
       { no: '12.3', name: 'Trễ hạn', pic, start: '2026-12-01', planned: '2026-12-10', status: 'In Progress', progress: 0, result: '' }] }];
   run('xsReadWeeklyAll = function(){ return KEYS; }; mmhMail_ = function(o){ MAILS.push(o); }; logActivity = function(){}; rplAdd_ = function(){ LOGS.push(arguments); };'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ', hau: 'Lê Văn Giả' });
-  const u = J(c.userByPic(pic)); let r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, trnPic: pic, trn: JSON.stringify([{ d: '2026-12-29', tp: 'Buổi học', ro: 'tr', tm: '09:00', st: 'Plan' }]) }));
+  const u = J(c.userByPic(pic)), W = o => J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, ...o })), sv = c.KEYS;
+  // kế hoạch tuần sau 28/12 – 03/01: 12.2 dài 9 ngày ⇒ chỉ tính ngày hạn 30/12; 01/01 nghỉ lễ, 02 – 03/01 cuối tuần
+  let g = W({}); ok(!g.ok && g.code === 'DAY_GAPS' && g.next.join() === '2026-12-28,2026-12-29,2026-12-31' && !c.MAILS.length && !c.LOGS.length && /Thứ Hai 28\/12, Thứ Ba 29\/12, Thứ Năm 31\/12/.test(g.error), 'thiếu ngày tuần sau ⇒ không gửi, nêu rõ ngày', g);
+  const T = (a, b, st, p2) => ({ no: '13.1', name: 'Nghỉ phép', pic: p2 === undefined ? pic : p2, start: '2026-12-' + a, planned: '2026-12-' + b, status: st || 'To Do' }), K = (...subs) => ({ no: '13', keyTask: 'Khác', pic, subs });
+  c.KEYS = [...sv, K(T('28', '31', 'Cancelled'))]; ok(W({}).next.length === 3, 'việc đã huỷ không tính'); c.KEYS = [...sv, K(T('28', '31', '', 'Hau'))]; ok(W({}).next.length === 3, 'việc của người khác không tính');
+  c.KEYS = [{ no: '14', keyTask: 'Key không sub', pic, start: '2026-12-28', planned: '2026-12-31', status: 'To Do', subs: [] }]; ok(W({}).ok, 'Key task chưa có sub-task cũng tính'); c.MAILS.length = c.LOGS.length = 0;
+  c.KEYS = sv; run('var _pp = pgProp_; pgProp_ = function(k){ return k === "PG_OFF" ? "1" : ""; }'); ok(W({}).ok, 'PG_OFF ⇒ không chặn'); run('pgProp_ = _pp'); ok(J(c.sendWeeklyReport(u, { from: '2026-12-14', to: '2026-12-20', option: 'dept' })).ok, 'tuần cũ không bị chặn');
+  c.MAILS.length = 0; g = W({ option: 'all' }); ok(!g.ok && g.code === 'DAY_GAPS_ALL' && !c.MAILS.length, 'gửi cho mọi người: ai cũng thiếu ⇒ không gửi', g); c.MAILS.length = c.LOGS.length = 0;
+  c.KEYS = [...sv, K(T('28', '28'), T('31', '31', '', ''))];
+  let r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, trnPic: pic, trn: JSON.stringify([{ d: '2026-12-29', tp: 'Buổi học', ro: 'tr', tm: '09:00', st: 'Plan' }]) }));
   ok(r.ok && c.MAILS.length === 1 && c.LOGS.length === 1, 'gửi chính thức ⇒ 1 thư + ghi nhật ký', r);
   const o = { name: 'Trần Thị Đỗ', title, dept, app: 'MMH Report Hub', file: 'MMH_' + tag + '_Weekly_TranThiDo_2026-12-21.pdf',
     heads: ['① This week (21/12/2026 – 27/12/2026)', '② Overdue tasks — past deadline, not completed (1)', '③ Plan for next week (28/12/2026 – 03/01/2027)'],
@@ -43,7 +53,7 @@ for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing T
   look(dir, c.MAILS[0], o); ok(/<b>Ghi chú:<\/b> xong/.test(c.MAILS[0].htmlBody) && /<a href="https:\/\/vi\.du\/a\?b=1&amp;c=2"/.test(c.MAILS[0].htmlBody), 'nhãn in đậm, link bấm được');
   ok(!c.MAILS[0].htmlBody.includes('#fff;border-radius') && c.MAILS[0].attachments[0].html.includes('<tbody><tr>'), 'ô rất dài được ngắt trang');
   c.MAILS.length = c.LOGS.length = 0; r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'self' })); ok(r.ok && c.MAILS[0].to === u.email && !c.MAILS[0].cc && !c.LOGS.length && / \(test\)$/.test(c.MAILS[0].subject), 'gửi thử ⇒ chỉ mình, không ghi nhật ký');
-  c.KEYS = []; c.MAILS.length = 0; r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept' })); ok(r.ok && ['No task recorded for this week.', 'No overdue task.', 'No planned task for next week.'].every(x => c.MAILS[0].htmlBody.includes(x) && c.MAILS[0].attachments[0].html.includes(x)), 'tuần trống vẫn đủ 3 mục');
+  c.KEYS = []; c.MAILS.length = 0; run('pgGate_ = function(){ return null; }'); r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept' })); ok(r.ok && ['No task recorded for this week.', 'No overdue task.', 'No planned task for next week.'].every(x => c.MAILS[0].htmlBody.includes(x) && c.MAILS[0].attachments[0].html.includes(x)), 'tuần trống vẫn đủ 3 mục');
 }
 
 // ── 5 backend CRM
@@ -55,6 +65,11 @@ for (const [dir, pic, dept, tag] of [['crm-dental', 'Phuong', 'Dental', 'Dental'
   run('mmhMail_ = function(o){ MAILS.push(o); }; savePdfToDrive_ = function(){ return { ok:true }; }; rplAdd_ = function(){};'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ' });
   let r, title;
   if (th) { run('weeklyRows_ = function(){ return WK; }; menTagged_ = function(){ return []; }; otherFromSheet_ = function(){ return []; }; log_ = function(){}; pdf_ = function(h, n){ return { html:h, n:n + ".pdf", getName: function(){ return this.n; }, getBytes: function(){ return []; } }; };');
+    run('atRead_ = function(){ return { keys: AT }; }; presentRows_ = function(){ return []; }; thtTrips = function(){ return { trips: TR }; };'); c.AT = []; c.TR = [];
+    const W = o => J(c.sendReport_({ pic }, { from: '2026-12-21', to: '2026-12-27', option: 'team', ...o }, 'week')); let g = W({});
+    ok(!g.ok && g.code === 'DAY_GAPS' && g.next[0] === '2026-12-28' && !g.next.includes('2026-12-29') && !c.MAILS.length && /next week has no plan for Mon 28\/12/.test(g.error), 'Thái: thiếu ngày ⇒ không gửi, báo tiếng Anh', g);
+    ok(J(c.pgApi_({ pic }, { from: '2026-12-21' })).n === g.next.length, 'dayGaps cùng kết quả'); ok(W({ option: 'download' }).ok, 'tải PDF không bị chặn'); run('var _im = isMgr_; isMgr_ = function(){ return true; }'); g = W({ option: 'all' }); run('isMgr_ = _im'); ok(g.code === 'DAY_GAPS_ALL', 'gửi cả nhóm: thiếu hết ⇒ không gửi', g);
+    c.TR = [{ pic, start: '2026-12-28', planned: '2026-12-28', approval: 'Not Yet' }]; c.AT = [{ keyTask: 'Others 12/2026', pic, subs: [{ pic, start: '2026-12-30', planned: '2027-01-01', status: 'To Do' }] }]; c.MAILS.length = 0;
     title = c.USERS[pic].title; r = J(c.sendReport_({ pic }, { from: '2026-12-21', to: '2026-12-27', option: 'team', other: other(pic) }, 'week')); }
   else { run('ss = function(){ return BOOK; }; ssReal_ = ss; readTab = function(k){ return k === "weekly" ? WK : []; }; rpMark_ = logAct = function(){}; dgOn_ = function(){ return false; }; _TEAM = "' + dir.slice(4) + '";');
     title = J(c.userByPic(pic)).title; c.PH = [1]; run('phcDetect_ = function(){ return { n:0, chains:[] }; };'); r = J(c.sendWeeklyReport(J(c.whoAmI({ pic })), { from: '2026-12-21', to: '2026-12-27', option: 'team', other: other(pic) })); }

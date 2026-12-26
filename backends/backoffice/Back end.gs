@@ -2351,6 +2351,17 @@ function xsReadWeeklyAll(){
   return out;
 }
 
+/* ⭐ 26/12/2026 — việc của 1 người cho MMH_PlanGap.gs: sub-task (PIC trống ⇒ người phụ trách key), dòng key có việc riêng, buổi đào tạo app gửi kèm */
+function pgItems_(keys, pic, p){
+  var out = [];
+  (keys || []).forEach(function(k){
+    var subs = k.subs || [], self = String(k.subTask||'').trim() || String(k.result||'').trim() || !subs.length;
+    (self ? [k] : []).concat(subs).forEach(function(s){ out.push({ pic:String(s.pic||'').trim() || k.pic, start:s.start, end:s.revised || s.planned, status:s.status }); });
+  });
+  if(typeof wxTrnList_==='function' && String(p.trnPic || p.pic || '').trim().toLowerCase() === String(pic||'').trim().toLowerCase())
+    wxTrnList_(p).forEach(function(t){ out.push({ pic:pic, start:t.d, end:t.d, status:t.st }); });
+  return out;
+}
 function sendWeeklyReport(user, p){
   var thisFrom = p.from, thisTo = p.to;
   var nextFrom = addDaysISO(p.from, 7), nextTo = addDaysISO(p.to, 7);
@@ -2370,6 +2381,13 @@ function sendWeeklyReport(user, p){
   } else {
     if(!user.email) return { ok:false, error:'Tài khoản '+user.pic+' chưa có email — không gửi được.' };
     targets.push({ pic:user.pic, email:user.email, title:user.title, test:true });
+  }
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: kế hoạch tuần sau còn ngày làm việc trống ⇒ không gửi (gửi thử vẫn được) */
+  var pgSkip = [];
+  if(option !== 'self' && typeof pgGate_==='function'){
+    var pgBad = null;
+    targets = targets.filter(function(t){ if(t.test) return true; var g = pgGate_(pgItems_(allKeys, t.pic, p), t.pic, thisFrom, 'VN'); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
+    if(pgBad && !targets.length) return option === 'all' ? { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: kế hoạch tuần sau còn ngày trống ở ' + pgSkip.join(', ') + '.' } : pgBad;
   }
   var sent = [];
   targets.forEach(function(t){
@@ -2404,7 +2422,7 @@ function sendWeeklyReport(user, p){
     sent.push(t.pic);
   });
   return { ok:true, message:
-      option==='all' ? ('Đã gửi báo cáo tuần cho '+sent.length+' PIC')
+      option==='all' ? ('Đã gửi báo cáo tuần cho '+sent.length+' PIC' + (pgSkip.length ? ' · chưa gửi vì kế hoạch tuần sau còn ngày trống: '+pgSkip.join(', ') : ''))
     : (option==='dept'||option==='team') ? ('Đã gửi báo cáo tuần của '+user.pic+' tới team (CC: Ha, Hoa, Tuyen)')
     : ('Đã gửi báo cáo tuần (thử) tới '+sent[0]) };
 }function subPctGS(s){

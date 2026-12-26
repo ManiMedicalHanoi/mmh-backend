@@ -36,9 +36,10 @@ for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical
   ok(!gaps('2026-12-28', '2027-01-03').length, 'nghỉ cả tuần sau ⇒ không còn ngày trống');
   // ── gửi báo cáo tuần thật qua sendWeeklyReport
   const U = J(c.whoAmI({ pic: me })); const send = (from, to) => { run('_LV = null'); c.MAILS.length = 0; return J(c.sendWeeklyReport(U, { from, to, option: 'team' })); };
-  const gate = dir !== 'crm-eyeless';
+  const gate = dir !== 'crm-eyeless'; run('_TEAM = "' + dir.slice(4) + '"');
   c.WK = ['21', '22', '23'].map((d, i) => ({ _row: 7 + i, pic: me, account: 'BV Thử/Hospital/Hà Nội', typeTask: 'Visiting', typeAction: 'Visiting', start: '2026-12-' + d, finish: '2026-12-' + d, status: 'Completed', result: 'x' }));
   r = send('2026-12-21', '2026-12-27'); if (gate) ok(!r.ok && r.code === 'DAY_GAPS' && r.cur.join() === '2026-12-24,2026-12-25' && !r.next.length && /Nghỉ phép/.test(r.error), 'còn 24, 25/12 trống ⇒ chưa gửi, câu báo có nhắc Nghỉ phép', r);
+  else { ok(r.ok, 'Eyeless: tuần này trống ngày vẫn gửi được', r); const L1 = lv('lvList').items[0]; run('var _ld = lvDays_; lvDays_ = function(){ return {}; }'); r = send('2026-12-21', '2026-12-27'); ok(!r.ok && r.code === 'DAY_GAPS' && !r.cur.length && r.next.join() === '2026-12-28,2026-12-29,2026-12-30,2026-12-31', 'Eyeless: tuần sau trống ⇒ chưa gửi', r); run('lvDays_ = _ld'); }
   r = lv('lvSave', { from: '2026-12-24', to: '2026-12-25', note: 'Việc gia đình' }); ok(r.ok, 'thêm nghỉ 24 – 25/12', r);
   r = send('2026-12-21', '2026-12-27'); ok(r.ok && c.MAILS.length === 1, 'đủ ngày nhờ nghỉ phép ⇒ gửi được', r);
   const h = (c.MAILS[0] || {}).htmlBody || '', heads = [...h.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(x => x[1]);

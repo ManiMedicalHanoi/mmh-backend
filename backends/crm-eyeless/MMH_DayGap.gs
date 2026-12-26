@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
- *  MMH_DayGap.gs v1.2 (23/12/2026, người dùng yêu cầu) — GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi kia)
+ *  MMH_DayGap.gs v1.3 (23/12/2026, người dùng yêu cầu) — GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi kia)
  *  BÁO CÁO TUẦN CỦA SALES: MỖI NGÀY LÀM VIỆC phải có ít nhất 1 task — không được để trống ngày.
  *   · Ngày làm việc = lịch MMH Việt Nam (RPL_CAL của MMH_ReportLog.gs: T2–T6 trừ ngày nghỉ, thứ 7 đi làm theo lịch, CN nghỉ).
  *   · Xét tuần báo cáo (from → to app gửi) + tuần sau (kế hoạch, +7 ngày).
@@ -11,11 +11,11 @@
  *       – NGHỈ PHÉP của PIC (MMH_Leave.gs, v1.2 — 25/12/2026) — mọi ngày nghỉ.
  *   · Thiếu ⇒ sendWeeklyReport (option team / pic) trả { ok:false, code:'DAY_GAPS', cur, next } — KHÔNG gửi.
  *     App CRM đọc trước bằng action dayGaps {pic, from, to, week=1} (chỉ đọc; phiên tk hoặc key = 8 ký tự cuối ID Sheet).
- *   · Bật theo nhóm DG.TEAMS (Dental · Surgical). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
+ *   · Bật theo nhóm DG.TEAMS: 1 = tuần này + tuần sau (Dental · Surgical) · 'next' = chỉ kế hoạch tuần sau (Eyeless, v1.3 — 26/12/2026). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
  *  v1.1 (23/12/2026): kiểm 1 lần ~8–16 giây ⇒ app hỏi dayGaps thấy đủ ngày thì nhớ 5 phút (CacheService dgok|PIC|tuần) ⇒ sendWeeklyReport ngay sau đó không kiểm lại (dgGate_).
  *  Không dùng dịch vụ Google mới (SpreadsheetApp / PropertiesService đã có) ⇒ không phải cấp quyền lại.
  * ═══════════════════════════════════════════════════════════════════════ */
-var DG = { VER:'1.2', TEAMS:{ dental:1, surgical:1 }, SPAN:7, FROM:'2026-12-21' };
+var DG = { VER:'1.3', TEAMS:{ dental:1, surgical:1, eyeless:'next' }, SPAN:7, FROM:'2026-12-21' };
 var DG_DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 function dgS_(v){ return v == null ? '' : String(v).trim(); }
@@ -24,6 +24,7 @@ function dgOn_(){
   var t = ''; try{ t = String(TEAM() || '').toLowerCase(); }catch(e){}
   return !!DG.TEAMS[t] && dgProp_('DG_OFF') !== '1';
 }
+function dgNextOnly_(){ try{ return DG.TEAMS[String(TEAM() || '').toLowerCase()] === 'next'; }catch(e){ return false; } }
 function dgFrom_(){ var f = dgProp_('DG_FROM'); return /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : DG.FROM; }
 function dgIso_(v){
   if(!v) return '';
@@ -96,7 +97,7 @@ function dgCheck_(pic, thisFrom, thisTo, all){
   if(!f || !t || !pic) return out;
   var nf = dgAdd_(f, 7), nt = dgAdd_(t, 7), start = dgFrom_();
   all = all || readTab('weekly');
-  if(f >= start) out.cur = dgGaps_(pic, f, t, all);
+  if(f >= start && !dgNextOnly_()) out.cur = dgGaps_(pic, f, t, all);
   if(nf >= start) out.next = dgGaps_(pic, nf, nt, all);
   out.n = out.cur.length + out.next.length; out.nextFrom = nf; out.nextTo = nt;
   return out;
