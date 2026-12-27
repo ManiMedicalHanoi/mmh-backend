@@ -134,6 +134,12 @@ const pcs = (qty, unit, g, text, price) => {
     const per = gv >= 1 && gv <= 20 ? gv : /long|flow/.test(t) ? 2 : 4, grams = u === 'mg' ? qty / 1000 : u === 'kg' ? qty * 1000 : qty;
     return [Math.max(1, Math.round(grams / per)), (u === 'mg' ? 'mg' : 'gam') + ' ⇒ tuýp ' + per + ' g'];
   }
+  /* 27/12/2026: composite dạng NHỘNG (viên 0,25 g, 30 đến 110 nghìn đồng) trước đây đếm mỗi viên = 1 tuýp ⇒ nhu cầu gấp 8 đến 16 lần (Đa khoa Ninh Thuận, Việt Nam - Cu Ba, Giao thông vận tải Bắc Giang) */
+  if (g === 'NK-COMPOSITE' && /^(nhong|vien|con|capsule|compule)$/.test(fold(unit).trim()) && !(price > 150000)) { const per = /long|flow/.test(fold(text || '')) ? 2 : 4; return [Math.max(1, Math.round(qty * .25 / per)), 'nhộng 0,25 g ⇒ tuýp ' + per + ' g']; }
+  if (g === 'NK-KEO-DAN' && fold(unit).trim() === 'ml') return [Math.max(1, Math.round(qty / 5)), 'ml ⇒ lọ 5 ml'];
+  if (isNK(g)) {   // đơn vị ghi nhiều cách trong 1 ô ("cái/ chiếc/cây", "tube/ ống") ⇒ 1 đơn vị
+    const L = fold(unit).split(/[^a-z]+/).filter(Boolean); if (L.length && !/\d/.test(unit) && (L.every(x => /^(cai|chiec|cay|mui|soi|tep)$/.test(x)) || (/COMPOSITE|TAY-TRANG/.test(g) && L.every(x => /^(tube|tuyp|ong|syringe|xylanh)$/.test(x))))) return [qty, ''];
+  }
   if (isNK(g)) {   // nha khoa: quy đổi vỉ / hộp ⇒ cái theo hồ sơ hoặc catalogue (cùng hàm máy chủ wtpPcs_); không quy đổi được ⇒ giữ SL gốc, ghi rõ
     const l2 = G.wtpL2_(g, text || ''), r = l2 ? G.wtpPcs_(qty, unit, text || '', l2, price) : { pcs: 0 };
     return r.pcs ? [r.pcs, r.how === 'cái' ? '' : r.how] : [qty, qty ? 'chưa quy đổi (' + String(unit || '').toLowerCase() + ')' : ''];
@@ -780,7 +786,7 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
 {
   const nkName = s => fold(s).replace(/[^a-z0-9]+/g, ' ').replace(/^(benh vien|bv)\b/, '').trim();
   const FA2G = { dao: 'MK-DAO', chi: 'MK-CHI', ghim: 'NG-MANIPLER', hook: 'MK-MOC-BE', forcep: 'MK-KEP' };
-  const DM2G = { diaburs: 'NK-MUI-KHOAN', carbide: 'NK-MUI-KHOAN', handfile: 'NK-TRAM-TAY', jizai: 'NK-TRAM-MAY', rotary: 'NK-TRAM-MAY', suture: 'NK-CHI', composite: 'NK-COMPOSITE', bond: 'NK-KEO-DAN', bleach: 'NK-TAY-TRANG' };
+  const DM2G = { diaburs: 'NK-MUI-KHOAN', carbide: 'NK-MUI-KHOAN', handfile: 'NK-TRAM-TAY', jizai: 'NK-TRAM-MAY', rotary: 'NK-TRAM-MAY', obt: 'NK-TRAM-BIT', suture: 'NK-CHI', composite: 'NK-COMPOSITE', bond: 'NK-KEO-DAN', bleach: 'NK-TAY-TRANG' };
   const TIERS = ['won', 'bid', 'exp', 'no'];
   const blank = () => ({ won: 0, nw: 0, bid: 0, exp: 0, no: 0, mkt: 0, rest: 0, g: {} });
   const L = { surg: { tot: blank(), pics: {}, week: { n: 0, exp: 0, q: {}, nHosp: 0 }, weekPics: {} }, dent: { tot: blank(), pics: {}, week: { n: 0, exp: 0, q: {}, nHosp: 0 }, weekPics: {} } };
