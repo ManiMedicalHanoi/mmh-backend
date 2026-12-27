@@ -116,7 +116,7 @@ if (process.env.KQTT_LIVE) {
     sales.fu = fu;
     const dm = await get('crm-dental', { action: 'fuRevSum', key: SK('crm-dental') });
     sales.dent = dm && dm.ok && dm.rows ? dm.rows.map(r => ({ pic: r[1], stage: r[2], usd: r[3], at: r[4], fac: r[7], prov: r[8], lines: r[5] })) : [];
-    { const DK = { diaburs: 'NK-MUI-KHOAN', handfile: 'NK-TRAM-TAY', jizai: 'NK-TRAM-MAY', rotary: 'NK-TRAM-MAY', carbide: 'NK-MUI-KHOAN', suture: 'NK-CHI', composite: 'NK-COMPOSITE', bond: 'NK-KEO-DAN', bleach: 'NK-TAY-TRANG' }, DT = { bleach: 'Tẩy trắng' };
+    { const DK = { diaburs: 'NK-MUI-KHOAN', handfile: 'NK-TRAM-TAY', jizai: 'NK-TRAM-MAY', rotary: 'NK-TRAM-MAY', obt: 'NK-TRAM-BIT', carbide: 'NK-MUI-KHOAN', suture: 'NK-CHI', composite: 'NK-COMPOSITE', bond: 'NK-KEO-DAN', bleach: 'NK-TAY-TRANG' }, DT = { bleach: 'Tẩy trắng' };
       for (const o of sales.dent) { const L = (o.lines || []).filter(l => l[1] > 0), pv = L.map(l => (priceOf(DK[l[0]] || 'NK-TRAM-TAY', DT[l[0]] || '') || 0) * l[1]), pt = pv.reduce((s, v) => s + v, 0);
         if (!L.length) { if (o.usd) sales.det.push(['exp', 'NK-TRAM-TAY', o.fac, o.prov, o.pic, o.usd, o.stage, 0, 'dent', 0]); continue; }
         L.forEach((l, i) => { const v = o.usd ? (pt ? o.usd * pv[i] / pt : o.usd / L.length) : pv[i]; sales.det.push(['exp', DK[l[0]] || 'NK-TRAM-TAY', o.fac, o.prov, o.pic, Math.round(v * 100) / 100, o.stage, l[1], 'dent', 0]); }); } }

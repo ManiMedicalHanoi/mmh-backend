@@ -9,13 +9,15 @@
      fuCrm  = dữ liệu CRM Dental của 1 cơ sở (chép fuCrm_ của crm-surgical)
      fuFcList / fuNews = rỗng (nhóm Nha khoa chưa có Follow up by Account / sổ gói mới theo NPP).
    Mọi phiên email công ty đều xem được dữ liệu của cả nhóm (như Surgical) — app khoá Sales Nha khoa trong địa bàn của mình (Viet Bắc · Vinh Trung · Phuong Nam).
+   v1.1 (27/12/2026, trang Trọng điểm của Tender Result cho nhóm Nha khoa): thêm nhóm "obt" = dụng cụ trám bít ống tủy; fuSave nhận `start` (tháng bắt đầu dự kiến yyyy-MM) + `dur` (thời hạn, tháng)
+     + `src`, cất trong cột Tender Map (JSON) ⇒ fuList trả ở fcStart / fcDur như bên Surgical; nơi không gửi thì giữ giá trị của lần trước.
    Không thêm dịch vụ Google mới (SpreadsheetApp / CacheService / LockService đã dùng) ⇒ không phải cấp quyền lại.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var DM = {
-  VER: '1.0',
+  VER: '1.1',
   XCOL: 19, XHDR: 'Tender Map (JSON)',
-  KINDS: ['diaburs', 'handfile', 'jizai', 'rotary', 'carbide', 'suture', 'composite', 'bond', 'bleach'],
-  KN: { diaburs:'DIA-BURS', handfile:'Trâm tay', jizai:'JIZAI', rotary:'Trâm máy khác', carbide:'Carbide & Surgical burs', suture:'Chỉ khâu nha khoa', composite:'Composite', bond:'Bond', bleach:'Tẩy trắng' },
+  KINDS: ['diaburs', 'handfile', 'jizai', 'rotary', 'obt', 'carbide', 'suture', 'composite', 'bond', 'bleach'],
+  KN: { diaburs:'DIA-BURS', handfile:'Trâm tay', jizai:'JIZAI', rotary:'Trâm máy khác', obt:'Dụng cụ trám bít', carbide:'Carbide & Surgical burs', suture:'Chỉ khâu nha khoa', composite:'Composite', bond:'Bond', bleach:'Tẩy trắng' },
   OPEN: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14],
   COLS: ['at', 'id', 'rev', 'pic', 'mail', 'fid', 'hosp', 'prov', 'addr', 'pkg', 'tbmt', 'ptype', 'itemsTxt', 'qty', 'value',
          'stage', 'stageName', 'due', 'note', 'items', 'rid', 'src', 'll', 'own', 'fcStart', 'fcDur'],
@@ -271,7 +273,7 @@ function dmOut_(o){
   var txt = it.map(function(l){ return l.code + ' ' + l.qty; }).join('; ');
   return [o.at, o.id, o.rev, o.pic, o.mail, tfS_(x.fid), o.acc, o.prov, tfS_(x.addr), tfS_(x.pkg), tfS_(x.tbmt), tfS_(x.ptype), txt, qty,
           Math.round((o.usd || 0) * OPP.RATE.VND), o.stage, STG[o.stage] || o.stageName, o.due, o.note, JSON.stringify(it), o.rid, tfS_(x.src) || 'Working Map / CRM',
-          tfS_(x.ll), tfS_(x.own) || o.pic, '', 0];
+          tfS_(x.ll), tfS_(x.own) || o.pic, tfS_(x.start), +x.dur || 0];
 }
 function dmList_(p){
   var me = fuMe_(p);
@@ -316,7 +318,8 @@ function dmSave_(p){
     if(!id) id = 'OP' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 6).toUpperCase();
     var pic = prev ? prev.pic : me.pic, usd = Math.round(oppUsd_(lines) * 100) / 100;
     var px = prev ? prev.x : {}, x = { fid:tfS_(p.fid).slice(0, 60) || tfS_(px.fid), addr:tfS_(p.addr).slice(0, 300) || tfS_(px.addr), pkg:tfS_(p.pkg).slice(0, 300),
-      tbmt:tfS_(p.tbmt).slice(0, 80), ptype:tfS_(p.ptype).slice(0, 120), ll:tfS_(p.ll).slice(0, 40) || tfS_(px.ll), own:tfS_(p.own).slice(0, 40) || tfS_(px.own), src:'Tender Map' };
+      tbmt:tfS_(p.tbmt).slice(0, 80), ptype:tfS_(p.ptype).slice(0, 120), ll:tfS_(p.ll).slice(0, 40) || tfS_(px.ll), own:tfS_(p.own).slice(0, 40) || tfS_(px.own), src:tfS_(p.src).slice(0, 40) || 'Tender Map',
+      start:/^20\d\d-(0[1-9]|1[0-2])$/.test(tfS_(p.start)) ? tfS_(p.start) : tfS_(px.start), dur:Math.max(0, Math.min(120, parseInt(p.dur, 10) || 0)) || +px.dur || 0 };
     var txt = lines.map(function(l){ return (l.code || DM.KN[l.g]) + ' ' + l.qty; }).join('; ');
     var note = tfS_(p.note);
     if(x.tbmt && note.indexOf(x.tbmt) < 0) note = (note ? note + '\n' : '') + 'TBMT ' + x.tbmt;            /* Theo dõi thầu tự cập nhật (MMH_TenderAuto) đọc số TBMT trong Tình hình */
