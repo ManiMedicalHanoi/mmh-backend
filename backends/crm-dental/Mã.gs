@@ -409,6 +409,13 @@ function reportRecipients(senderPic){
   return { to:toD, cc:ccD };
 }
 
+/* ⭐ 27/12/2026 (người dùng yêu cầu) — người báo cáo (và người bấm gửi thay) luôn nhận 1 bản đúng như email đã gửi; mmhAddr_ đổi sang @mani.inc */
+function rptSelfCc_(rr, mails){
+  var has = rr.to.concat(rr.cc).map(function(e){ return mmhAddr_(S(e)).toLowerCase(); });
+  mails.forEach(function(e){ var k = mmhAddr_(S(e)).toLowerCase(); if (k && has.indexOf(k) < 0){ rr.cc.push(e); has.push(k); } });
+  return rr;
+}
+
 /* ══════════════════════ LƯU PDF BÁO CÁO TUẦN LÊN DRIVE ══════════════════════ */
 function weeklyPdfFolder_(){
   var root = DriveApp.getFolderById(WEEKLY_PDF_FOLDER_ID);
@@ -2684,6 +2691,8 @@ function sendWeeklyReport(user, p){
     targets.push({ pic:user.pic, email:user.email, title:user.title });
   } else if (option === 'download'){
     var who = S(p.toPic) || user.pic;
+    var dgP = typeof dgBlock_ === 'function' ? dgBlock_(who, thisFrom, thisTo, all) : null;   /* 27/12/2026 — báo cáo còn thiếu ⇒ không tải được PDF (người dùng yêu cầu) */
+    if (dgP) return dgP;
     var g1 = weeklyGroups(all, who, thisFrom, thisTo);
     var g2 = weeklyGroups(all, who, nextFrom, nextTo);
     var o1 = otherFor_(otherBag, who, 'cur'), o2 = otherFor_(otherBag, who, 'next');
@@ -2707,9 +2716,8 @@ function sendWeeklyReport(user, p){
                error:'Bạn có ' + phc0.n + ' ảnh cuộc gặp khách hàng cách nhau dưới 15 phút — cần giải trình trước khi gửi báo cáo.' };
   }
   /* ⭐ 23/12/2026 — MMH_DayGap.gs: báo cáo tuần của Sales cần MỖI NGÀY LÀM VIỆC (lịch MMH) của tuần này + tuần sau có ít nhất 1 task */
-  if ((option === 'team' || option === 'pic') && typeof dgCheck_ === 'function' && dgOn_()){
-    var dgPic = option === 'team' ? user.pic : S(p.toPic), dg0 = (typeof dgGate_ === 'function' ? dgGate_ : dgCheck_)(dgPic, thisFrom, thisTo, all);
-    var dgE = rrJoin_(dg0.n ? { ok:false, code:'DAY_GAPS', pic:dgPic, cur:dg0.cur, next:dg0.next, error:dgMsg_(dg0) } : null, dgReady_(dgPic, thisFrom, thisTo, all), dgPic, false);   /* 26/12/2026 — + việc tuần này chưa cập nhật (MMH_ReportReady.gs) */
+  if ((option === 'team' || option === 'pic') && typeof dgBlock_ === 'function'){
+    var dgE = dgBlock_(option === 'team' ? user.pic : S(p.toPic), thisFrom, thisTo, all);   /* 26/12/2026 — + việc tuần này chưa cập nhật (MMH_ReportReady.gs) */
     if (dgE) return dgE;
   }
   /* ⭐ 26/12/2026 — gửi cho cả nhóm: người còn ngày trống thì chưa gửi, nêu tên */
@@ -2737,7 +2745,7 @@ function sendWeeklyReport(user, p){
     var toField, ccField;
     if (t.test){ toField = t.email; ccField = ''; }
     else {
-      var rr = reportRecipients(t.pic);
+      var rr = rptSelfCc_(reportRecipients(t.pic), [t.email, option === 'pic' ? user.email : '']);
       var toArr = rr.to.filter(function(e, i, a){ return e && a.indexOf(e) === i; });
       var ccArr = rr.cc.filter(function(e, i, a){ return e && toArr.indexOf(e) < 0 && a.indexOf(e) === i; });
       toField = toArr.join(','); ccField = ccArr.join(',');
@@ -3000,7 +3008,7 @@ function sendMonthlyReport(user, p){
     var toField, ccField;
     if (t.test){ toField = t.email; ccField = ''; }
     else {
-      var rr = reportRecipients(t.pic);
+      var rr = rptSelfCc_(reportRecipients(t.pic), [t.email, option === 'pic' ? user.email : '']);
       var toArr = rr.to.filter(function(e, i, a){ return e && a.indexOf(e) === i; });
       var ccArr = rr.cc.filter(function(e, i, a){ return e && toArr.indexOf(e) < 0 && a.indexOf(e) === i; });
       toField = toArr.join(','); ccField = ccArr.join(',');
