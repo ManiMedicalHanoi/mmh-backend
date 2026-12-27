@@ -1260,9 +1260,9 @@ function sendReport_(user, p, kind){
   var pics = option === 'all' ? TEAM_PICS.slice() : [who];
   if(!isMgr_(user.pic) && !picEq_(who, user.pic)) throw new Error('You can only send your own report.');
   if(option === 'all' && !isMgr_(user.pic)) throw new Error('Only managers can send for the whole team.');
-  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (27/12/2026: PDF download is blocked too, only the test copy is not) */
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (27/12/2026: PDF download and the test copy are blocked too; only the Admin test mode `_tt` is not) */
   var pgSkip = [];
-  if(kind === 'week' && option !== 'self'){
+  if(kind === 'week' && !_tt){
     var pgIt = pgItems_(), pgBad = null;
     pics = pics.filter(function(x){ var g = rptGate_(x, p.from, p.to, pgIt); if(!g) return true; pgBad = g; pgSkip.push(x); return false; });
     if(pgBad && !pics.length) return option === 'all' ? { ok: false, code: 'DAY_GAPS_ALL', error: 'No report was sent: tasks of this week need an update or next week has days without a plan for ' + pgSkip.join(', ') + '.' } : pgBad;

@@ -2424,11 +2424,11 @@ function sendWeeklyReport(user, p){
     if(!user.email) return { ok:false, error:'Tài khoản '+user.pic+' chưa có email — không gửi được.' };
     targets.push({ pic:user.pic, email:user.email, title:user.title, test:true });
   }
-  /* ⭐ 26/12/2026 — MMH_PlanGap.gs + MMH_ReportReady.gs: kế hoạch tuần sau còn ngày làm việc trống, hoặc việc tuần này chưa cập nhật kết quả / tiến độ ⇒ không gửi (gửi thử vẫn được) */
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs + MMH_ReportReady.gs: kế hoạch tuần sau còn ngày làm việc trống, hoặc việc tuần này chưa cập nhật kết quả / tiến độ ⇒ không gửi (27/12/2026: gửi thử cũng vậy — người dùng yêu cầu) */
   var pgSkip = [];
-  if(option !== 'self'){
+  {
     var pgBad = null;
-    targets = targets.filter(function(t){ if(t.test) return true; var g = rptGate_(allKeys, t.pic, p); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
+    targets = targets.filter(function(t){ var g = rptGate_(allKeys, t.pic, p); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
     if(pgBad && !targets.length) return option === 'all' ? { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: việc tuần này chưa cập nhật hoặc kế hoạch tuần sau còn ngày trống ở ' + pgSkip.join(', ') + '.' } : pgBad;
   }
   var sent = [];
