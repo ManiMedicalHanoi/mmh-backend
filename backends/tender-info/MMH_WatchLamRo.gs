@@ -96,49 +96,39 @@ function lrDoc_(folder, x, L) {
   return 'https://docs.google.com/document/d/' + f.id + '/edit';
 }
 
-/** ghi kết quả đọc được: việc với Drive làm NGOÀI khoá (3 máy chia gói theo số ⇒ không 2 máy cùng 1 gói), chỉ giữ khoá lúc ghi sheet.
-    Quá LR.SEC giây ⇒ trả rest (bot gửi lại phần còn lại) */
+/** ghi kết quả đọc được. Quá LR.SEC giây ⇒ trả rest (bot gửi lại phần còn lại) */
 function lrPut_(p) {
   const T0 = Date.now(), items = (typeof p.items === 'string' ? wtJson_(p.items, []) : p.items) || [], out = { ok: true, n: 0, changed: 0, docs: 0, errs: [], rest: [] };
-  const by = lrRows_().by, W = [], sum = [], now = wtNow_();
-  items.forEach(function (it) {
-    const no = wtBare_(it.no); if (!/^IB\d{8,}$/.test(no)) return;
-    if ((Date.now() - T0) / 1000 > LR.SEC) { out.rest.push(no); return; }
-    const L = (it.L || []).slice().sort(function (a, b) { return wtS_(a.q).localeCompare(wtS_(b.q)) || wtS_(a.id).localeCompare(wtS_(b.id)); });
-    const x = by[no] || (by[no] = { row: 0, no: no, inv: '', name: '', close: '', n: 0, a: 0, last: '', at: '', dir: '', doc: '', files: [], sig: '', pri: 5 });
-    if (it.i) x.inv = wtS_(it.i); if (it.nm) x.name = wtS_(it.nm); if (it.c) x.close = wtS_(it.c).slice(0, 10); if (it.p != null && isFinite(+it.p)) x.pri = +it.p;
-    x.at = now;
-    const sig = L.length ? wtdMd5_(Utilities.newBlob(JSON.stringify(L)).getBytes()) : '';
-    if (L.length && (sig !== x.sig || !x.doc)) {   // trang trả về trống mà trước đã có ⇒ giữ dữ liệu cũ
-      try {
-        x.n = L.length; x.a = L.filter(function (r) { return r.a || r.af || (r.m || []).some(function (m) { return m[2]; }); }).length;
-        x.last = L.reduce(function (s, r) { return [s, wtS_(r.q), wtS_(r.a)].sort().pop(); }, '');
-        const folder = wtSub_(wtdPkgFolder_('tbmt', no, x.inv), LR.DIR); if (!x.dir) sum.push(x);
-        x.dir = folder.getUrl(); x.doc = lrDoc_(folder, x, L); out.docs++;
-        const old = {}; (x.files || []).forEach(function (f) { old[f.fileId] = f; });
-        const F = []; L.forEach(function (r) { ['q', 'a'].forEach(function (k) { const f = k === 'q' ? r.qf : r.af; if (f && f[1]) F.push(old[f[1]] || { name: lrFile_(r, k), fileId: wtS_(f[1]) }); }); });
-        x.files = F; x.sig = sig; out.changed++;
-      } catch (e) { out.errs.push(no + ': ' + e.message); x.sig = ''; }
-    }
-    if (W.indexOf(x) < 0) W.push(x); out.n++;
-  });
-  const lock = LockService.getUserLock(); if (!lock.tryLock(60000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận.' };
+  const lock = LockService.getUserLock(); if (!lock.tryLock(30000)) return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận.' };
   try {
-    const S = lrRows_(), add = [];
-    W.forEach(function (x) {
-      const c = S.by[x.no]; if (!c) { add.push(x); return; }
-      const cf = {}; c.files.forEach(function (f) { cf[f.fileId] = f; }); x.files = (x.files || []).map(function (f) { return cf[f.fileId] || f; });   // tiện ích vừa tải xong tệp trong lúc làm ⇒ giữ dấu xong
-      S.sh.getRange(c.row, 1, 1, LR.HEAD.length).setValues([lrVals_(x)]);
+    const S = lrRows_(), add = [], now = wtNow_();
+    items.forEach(function (it) {
+      const no = wtBare_(it.no); if (!/^IB\d{8,}$/.test(no)) return;
+      if ((Date.now() - T0) / 1000 > LR.SEC) { out.rest.push(no); return; }
+      const L = (it.L || []).slice().sort(function (a, b) { return wtS_(a.q).localeCompare(wtS_(b.q)) || wtS_(a.id).localeCompare(wtS_(b.id)); });
+      const x = S.by[no] || { row: 0, no: no, inv: '', name: '', close: '', n: 0, a: 0, last: '', at: '', dir: '', doc: '', files: [], sig: '', pri: 5 };
+      if (it.i) x.inv = wtS_(it.i); if (it.nm) x.name = wtS_(it.nm); if (it.c) x.close = wtS_(it.c).slice(0, 10); if (it.p != null && isFinite(+it.p)) x.pri = +it.p;
+      x.at = now;
+      const sig = L.length ? wtdMd5_(Utilities.newBlob(JSON.stringify(L)).getBytes()) : '';
+      if (L.length && (sig !== x.sig || !x.doc)) {   // trang trả về trống mà trước đã có ⇒ giữ dữ liệu cũ
+        try {
+          x.n = L.length; x.a = L.filter(function (r) { return r.a || r.af || (r.m || []).some(function (m) { return m[2]; }); }).length;
+          x.last = L.reduce(function (s, r) { return [s, wtS_(r.q), wtS_(r.a)].sort().pop(); }, '');
+          const folder = wtSub_(wtdPkgFolder_('tbmt', no, x.inv), LR.DIR), first = !x.dir;
+          x.dir = folder.getUrl(); x.doc = lrDoc_(folder, x, L); out.docs++;
+          const old = {}; (x.files || []).forEach(function (f) { old[f.fileId] = f; });
+          const F = []; L.forEach(function (r) { ['q', 'a'].forEach(function (k) { const f = k === 'q' ? r.qf : r.af; if (f && f[1]) F.push(old[f[1]] || { name: lrFile_(r, k), fileId: wtS_(f[1]) }); }); });
+          x.files = F; x.sig = sig; out.changed++;
+          if (first) { try { const h = wtHitsNo_(wtBook_(), no).filter(function (y) { return wtBare_(y.no) === no; })[0]; if (h) wtdSumWrite_(h, h.info || {}, [{ sec: 'tbmt', docType: LR.TYPE, name: LR.TYPE, url: x.dir }]); } catch (e) { out.errs.push(no + ' · sheet tổng hợp: ' + e.message); } }
+        } catch (e) { out.errs.push(no + ': ' + e.message); x.sig = ''; }
+      }
+      if (x.row) S.sh.getRange(x.row, 1, 1, LR.HEAD.length).setValues([lrVals_(x)]);
+      else if (!S.by[no]) { add.push(x); S.by[no] = x; }
+      out.n++;
     });
     if (add.length) S.sh.getRange(S.sh.getLastRow() + 1, 1, add.length, LR.HEAD.length).setValues(add.map(lrVals_));
-    SpreadsheetApp.flush();   // ghi xong thật rồi mới nhả khoá (26/12/2026: thiếu bước này ⇒ máy khác đọc số dòng cũ, ghi đè mất 1 đợt 25 gói)
   } finally { lock.releaseLock(); }
   if (out.changed) { try { CacheService.getScriptCache().removeAll(['lr_map', 'wtx_q', 'wtx_ag']); } catch (e) {} }
-  // dòng "Yêu cầu làm rõ HSMT" ở sheet Tổng hợp tài liệu thầu đã tải (~10 giây / gói, chỉ lần đầu, còn giờ mới ghi)
-  sum.forEach(function (x) {
-    if ((Date.now() - T0) / 1000 > LR.SEC + 60) return;
-    try { const h = wtHitsNo_(wtBook_(), x.no)[0]; if (h) wtdSumWrite_(h, h.info || {}, [{ sec: 'tbmt', docType: LR.TYPE, name: LR.TYPE, url: x.dir }]); } catch (e) { out.errs.push(x.no + ' · sheet tổng hợp: ' + e.message); }
-  });
   out.errs = out.errs.slice(0, 10); return out;
 }
 
@@ -189,7 +179,7 @@ function lrAgentPut_(p) {
       const net = WTA_NET_RE.test(wtS_(p.err)); f.tries = (+f.tries || 0) + 1; if (net) { f.netTries = (+f.netTries || 0) + 1; f.net = (+f.net || 0) + 1; } else f.net = 0;
       f.lastErr = wtS_(p.err).slice(0, 160) || 'không có dữ liệu'; f.at = wtNow_();
     });
-    S.sh.getRange(x.row, 11).setValue(JSON.stringify(x.files)); SpreadsheetApp.flush();
+    S.sh.getRange(x.row, 11).setValue(JSON.stringify(x.files));
   } finally { lock.releaseLock(); }
   try { PropertiesService.getScriptProperties().setProperty('WT_AGW_LAST', JSON.stringify({ at: wtNow_(), no: no, name: orig, ok: !!sv, err: sv ? undefined : wtS_(p.err).slice(0, 160) })); } catch (e) {}
   return sv ? { ok: true, name: sv.name, url: sv.url, gsheet: sv.gsheet } : { ok: true, recorded: true };
