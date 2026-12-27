@@ -2408,6 +2408,14 @@ function rrDiag_(p){
     L.forEach(function(x){ o[x.why]++; }); }
   return o;
 }
+/* ⭐ 27/12/2026 (người dùng yêu cầu) — ai gửi báo cáo cũng nhận 1 bản ở @mani.inc của chính mình. Người trong MMH_MAIL_KEEP (chị Hòa) vẫn nhận ở
+   @manimedicalhanoi.com, thêm bản @mani.inc CHỈ cho báo cáo do chính người đó gửi. */
+function rptMail_(o, email){
+  var m = /^([^@\s]+)@/.exec(String(email||''));
+  if(!m || MMH_MAIL_KEEP.indexOf(m[1].toLowerCase()) < 0 || mmhTestOn_()) return mmhMail_(o);
+  o = mmhMailOpts_(o); o.cc = (o.cc ? o.cc + ',' : '') + m[1] + '@' + MMH_MAIL_DOMAIN;
+  return mmhSendObj_(o);
+}
 function sendWeeklyReport(user, p){
   var thisFrom = p.from, thisTo = p.to;
   var nextFrom = addDaysISO(p.from, 7), nextTo = addDaysISO(p.to, 7);
@@ -2458,11 +2466,11 @@ function sendWeeklyReport(user, p){
       toField = toArr.join(','); ccField = ccArr.join(',');
     }
     if(!t.test && t.email && (','+toField+','+ccField+',').indexOf(','+t.email+',')<0) ccField=(ccField?ccField+',':'')+t.email;   /* ⭐ CC chính người báo cáo */
-    mmhMail_({
+    rptMail_({
       to: toField, cc: ccField, subject: subject,
       htmlBody: buildCombinedEmailBody(recipient, thisFrom, thisTo, thisKeys, nextFrom, nextTo, nextKeys, odKeys),
       attachments:[blob], name:rfmtName_(t.pic)+' (MMH Report Hub)', replyTo:t.email||undefined
-    });
+    }, t.test ? '' : t.email);
     logActivity(t.pic,'report','gửi báo cáo tuần '+fmtVN(thisFrom)+'–'+fmtVN(thisTo),'','');
     if(!t.test && typeof rplAdd_==='function') rplAdd_('week', t.pic, thisFrom, { to:thisTo, by:user.pic, opt:option });   /* ⭐ MMH_ReportLog.gs */
     sent.push(t.pic);
@@ -2571,12 +2579,12 @@ function sendMonthlyReport(user, p){
       toField=toArr.join(','); ccField=ccArr.join(',');
     }
     if(!t.test && t.email && (','+toField+','+ccField+',').indexOf(','+t.email+',')<0) ccField=(ccField?ccField+',':'')+t.email;   /* ⭐ CC chính người báo cáo */
-    mmhMail_({
+    rptMail_({
       to:toField, cc:ccField,
       subject:'RE: Monthly Report '+t.pic+' — '+mLabel+' & plan '+nLabel+(t.test?' (test)':''),
       htmlBody: buildMonthlyEmailBody(recipient, mLabel, nLabel, tRows, nRows),
       attachments:[blob], name:t.pic+' (MMH Report Hub)', replyTo:t.email||undefined
-    });
+    }, t.test ? '' : t.email);
     logActivity(t.pic,'report','gửi báo cáo tháng '+mLabel,'','');
     sent.push(t.pic);
   });

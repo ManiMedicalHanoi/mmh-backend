@@ -36,7 +36,7 @@ for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing T
       { no: '12.1', name: 'Đã xong', pic, start: '2026-12-21', planned: '2026-12-23', status: 'Completed', progress: 100, result: '**I. Mục 1**\nGhi chú: xong\nhttps://vi.du/a?b=1&c=2' },
       { no: '12.2', name: 'Đang làm', pic, start: '2026-12-22', planned: '2026-12-30', status: 'In Progress', progress: 40, result: long },
       { no: '12.3', name: 'Trễ hạn', pic, start: '2026-12-01', planned: '2026-12-10', status: 'In Progress', progress: 0, result: '' }] }];
-  run('xsReadWeeklyAll = function(){ return KEYS; }; mmhMail_ = function(o){ MAILS.push(o); }; logActivity = function(){}; rplAdd_ = function(){ LOGS.push(arguments); };'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ', hau: 'Lê Văn Giả' });
+  run('xsReadWeeklyAll = function(){ return KEYS; }; mmhMail_ = mmhSendObj_ = function(o){ MAILS.push(o); }; logActivity = function(){}; rplAdd_ = function(){ LOGS.push(arguments); };'); users(run, { [pic.toLowerCase()]: 'Trần Thị Đỗ', hau: 'Lê Văn Giả' });
   const u = J(c.userByPic(pic)), W = o => J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, ...o })), sv = c.KEYS;
   // việc tuần này chưa cập nhật (MMH_ReportReady.gs)
   run('rrToday_ = function(){ return "2026-12-26"; }; var _pg = pgGate_; pgGate_ = function(){ return null; }; rrLog_ = function(){ return function(){ return LOGN; }; }'); c.LOGN = {};
@@ -61,7 +61,8 @@ for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing T
   c.KEYS = [...sv, K(T('28', '28'), T('31', '31', '', ''))];
   let r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept', pic, trnPic: pic, trn: JSON.stringify([{ d: '2026-12-29', tp: 'Buổi học', ro: 'tr', tm: '09:00', st: 'Plan' }]) }));
   ok(r.ok && c.MAILS.length === 1 && c.LOGS.length === 1, 'gửi chính thức ⇒ 1 thư + ghi nhật ký', r);
-  ok(c.mmhAddr_([c.MAILS[0].to, c.MAILS[0].cc].join(',')).split(',').filter(x => x === c.mmhAddr_(u.email)).length === 1, 'người gửi nhận đúng 1 bản', c.MAILS[0].cc);
+  { const L = [c.MAILS[0].to, c.MAILS[0].cc].join(',').split(','), at = u.email.split('@')[0] + '@mani.inc';   // chị Hòa: thư đi qua mmhMailOpts_ rồi ⇒ có sẵn miền thật
+    ok(pic === 'Hoa' ? L.filter(x => x === at).length === 1 && L.filter(x => x === u.email).length === 1 : L.filter(x => x === u.email).length === 1, 'người gửi nhận đúng 1 bản ở @mani.inc', L); }
   const o = { name: 'Trần Thị Đỗ', title, dept, app: 'MMH Report Hub', file: 'MMH_' + tag + '_Weekly_TranThiDo_2026-12-21.pdf',
     heads: ['① This week (21/12/2026 – 27/12/2026)', '② Overdue tasks — past deadline, not completed (1)', '③ Plan for next week (28/12/2026 – 03/01/2027)'],
     words: ['Back Office · Financial · PIC: Lê Văn Giả', 'Việc &lt;A&gt; &amp; B', 'I. Mục 1', 'Dòng 40', 'OVERDUE', 'Training (Training Hub)', 'Role: Trainer'] };
@@ -69,6 +70,9 @@ for (const [dir, pic, title, dept, tag] of [['marketing', 'Thuong', 'Marketing T
   ok(!c.MAILS[0].htmlBody.includes('#fff;border-radius') && c.MAILS[0].attachments[0].html.includes('<tbody><tr>'), 'ô rất dài được ngắt trang');
   c.MAILS.length = c.LOGS.length = 0; r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'self' })); ok(r.ok && c.MAILS[0].to === u.email && !c.MAILS[0].cc && !c.LOGS.length && / \(test\)$/.test(c.MAILS[0].subject), 'gửi thử ⇒ chỉ mình, không ghi nhật ký');
   c.KEYS = []; c.MAILS.length = 0; run('pgGate_ = function(){ return null; }'); r = J(c.sendWeeklyReport(u, { from: '2026-12-21', to: '2026-12-27', option: 'dept' })); ok(r.ok && ['No task recorded for this week.', 'No overdue task.', 'No planned task for next week.'].every(x => c.MAILS[0].htmlBody.includes(x) && c.MAILS[0].attachments[0].html.includes(x)), 'tuần trống vẫn đủ 3 mục');
+  { c.RAW = []; run('mmhSendObj_ = function(o){ RAW.push(o); }'); c.rptMail_({ to: 'a@manimedicalhanoi.com', cc: 'vtt.hoa@manimedicalhanoi.com' }, 'vtt.hoa@manimedicalhanoi.com');
+    ok(c.RAW.length === 1 && c.RAW[0].to === 'a@mani.inc' && c.RAW[0].cc === 'vtt.hoa@manimedicalhanoi.com,vtt.hoa@mani.inc', 'người giữ địa chỉ cũ tự gửi ⇒ thêm bản @mani.inc', c.RAW);
+    c.MAILS.length = 0; c.rptMail_({ to: 'a' }, 'b@manimedicalhanoi.com'); c.rptMail_({ to: 'a' }, ''); ok(c.MAILS.length === 2 && c.RAW.length === 1, 'người khác / gửi thử ⇒ như cũ'); }
 }
 
 // ── 5 backend CRM
