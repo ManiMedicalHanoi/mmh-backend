@@ -2716,8 +2716,9 @@ function sendWeeklyReport(user, p){
                error:'Bạn có ' + phc0.n + ' ảnh cuộc gặp khách hàng cách nhau dưới 15 phút — cần giải trình trước khi gửi báo cáo.' };
   }
   /* ⭐ 23/12/2026 — MMH_DayGap.gs: báo cáo tuần của Sales cần MỖI NGÀY LÀM VIỆC (lịch MMH) của tuần này + tuần sau có ít nhất 1 task */
-  if ((option === 'team' || option === 'pic') && typeof dgBlock_ === 'function'){
-    var dgE = dgBlock_(option === 'team' ? user.pic : S(p.toPic), thisFrom, thisTo, all);   /* 26/12/2026 — + việc tuần này chưa cập nhật (MMH_ReportReady.gs) */
+  /* 27/12/2026 — gửi thử cũng cần đủ thông tin (người dùng yêu cầu); chỉ chế độ thử của Admin (_tt) không kiểm */
+  if (option !== 'all' && !_tt && typeof dgBlock_ === 'function'){
+    var dgE = dgBlock_(option === 'pic' ? S(p.toPic) : user.pic, thisFrom, thisTo, all);   /* 26/12/2026 — + việc tuần này chưa cập nhật (MMH_ReportReady.gs) */
     if (dgE) return dgE;
   }
   /* ⭐ 26/12/2026 — gửi cho cả nhóm: người còn ngày trống thì chưa gửi, nêu tên */
