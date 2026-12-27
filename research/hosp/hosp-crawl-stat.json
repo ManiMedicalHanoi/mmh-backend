@@ -1,179 +1,182 @@
 {
- "at": "2026-12-26T13:56:38.506Z",
+ "at": "2026-12-26T22:54:40.497Z",
  "stat": [
   {
-   "id": "Q_APGS",
-   "n": "Asia-Pacific Glaucoma Society",
-   "pages": 0,
+   "id": "Q_ESCRS",
+   "n": "ESCRS — European Society of Cataract & Refractive Surgeons",
+   "pages": 9,
    "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
+   "staff": 2
   },
   {
-   "id": "Q_JGS",
-   "n": "Japan Glaucoma Society (日本緑内障学会)",
-   "pages": 1,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_JOS",
-   "n": "Japanese Ophthalmological Society (日本眼科学会)",
-   "pages": 26,
-   "newPosts": 9,
-   "staff": 0
-  },
-  {
-   "id": "Q_EURETINA",
-   "n": "EURETINA — European Society of Retina Specialists",
-   "pages": 12,
+   "id": "Q_APAO",
+   "n": "APAO — Asia-Pacific Academy of Ophthalmology",
+   "pages": 7,
    "newPosts": 0,
    "staff": 0
   },
   {
-   "id": "Q_APVRS",
-   "n": "APVRS — Asia-Pacific Vitreo-retina Society",
-   "pages": 4,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_APSOPRS",
-   "n": "APSOPRS — Asia-Pacific Society of Ophthalmic Plastic & Reconstructive Surgery",
-   "pages": 0,
-   "newPosts": 0,
-   "staff": 0,
-   "err": "chưa tìm được website"
-  },
-  {
-   "id": "Q_ICO",
-   "n": "ICO — World Ophthalmology Congress",
-   "pages": 6,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_FDI",
-   "n": "FDI World Dental Congress",
+   "id": "Q_IDS",
+   "n": "IDS Cologne — International Dental Show",
    "pages": 17,
    "newPosts": 0,
    "staff": 1
   },
   {
-   "id": "Q_AEEDC",
-   "n": "AEEDC Dubai — Dental Conference & Exhibition",
-   "pages": 13,
+   "id": "M_NKSHARK",
+   "n": "Nha khoa Shark",
+   "pages": 6,
    "newPosts": 0,
-   "staff": 11
+   "staff": 8
   },
   {
-   "id": "Q_APDC",
-   "n": "Asia Pacific Dental Congress",
-   "pages": 1,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_ESE",
-   "n": "ESE — European Society of Endodontology",
+   "id": "M_NKNHANTAM",
+   "n": "Nha khoa Nhân Tâm",
    "pages": 17,
    "newPosts": 0,
+   "staff": 18
+  },
+  {
+   "id": "M_NKVIETPHAP",
+   "n": "Nha khoa Quốc tế Việt Pháp",
+   "pages": 21,
+   "newPosts": 4,
    "staff": 0
   },
   {
-   "id": "Q_AAE",
-   "n": "AAE — American Association of Endodontists",
-   "pages": 0,
+   "id": "M_NKWESTWAY",
+   "n": "Nha khoa Westway",
+   "pages": 7,
    "newPosts": 0,
-   "staff": 0,
-   "err": "không vào được website (thử https://www.aae.org)"
+   "staff": 2
   },
   {
-   "id": "Q_APEC",
-   "n": "Asian Pacific Endodontic Confederation",
-   "pages": 1,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_WFO",
-   "n": "World Federation of Orthodontists",
-   "pages": 19,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_APOS",
-   "n": "Asian Pacific Orthodontic Society",
-   "pages": 10,
-   "newPosts": 0,
-   "staff": 0
-  },
-  {
-   "id": "Q_EPA",
-   "n": "European Prosthodontic Association",
+   "id": "M_NKMYDENTIST",
+   "n": "Nha khoa My Dentist",
    "pages": 2,
    "newPosts": 0,
    "staff": 0
   },
   {
-   "id": "Q_APP",
-   "n": "Asian Academy of Prosthodontics",
-   "pages": 12,
+   "id": "M_NKUPDENTAL",
+   "n": "Nha khoa Up Dental",
+   "pages": 5,
    "newPosts": 0,
    "staff": 0
   },
   {
-   "id": "Q_CADCAM",
-   "n": "International CAD/CAM dental congress (digital dentistry)",
+   "id": "M_VIENRHM",
+   "n": "Viện Đào tạo Răng Hàm Mặt – Trường Đại học Y Hà Nội",
+   "pages": 5,
+   "newPosts": 0,
+   "staff": 91
+  },
+  {
+   "id": "Ow986605067",
+   "n": "Bệnh viện Mắt Bắc Ninh",
+   "pages": 9,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "Ow1068719146",
+   "n": "Bệnh viện Mắt Thái Bình",
+   "pages": 10,
+   "newPosts": 0,
+   "staff": 1
+  },
+  {
+   "id": "Ow918137541",
+   "n": "Bệnh viện Mắt Nam Định",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienmatnamdinh.vn)"
+  },
+  {
+   "id": "Ow1282142752",
+   "n": "Bệnh viện Mắt Đắk Lắk",
+   "pages": 11,
+   "newPosts": 0,
+   "staff": 0
+  },
+  {
+   "id": "On11601353636",
+   "n": "Bệnh viện Mắt Kỹ thuật cao Hà Nội",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "không vào được website (thử https://benhvienmatkythuatcao.vn, https://matkythuatcao.vn)"
+  },
+  {
+   "id": "M_JIEH",
+   "n": "Bệnh viện Mắt Quốc tế Nhật Bản",
+   "pages": 4,
+   "newPosts": 0,
+   "staff": 2
+  },
+  {
+   "id": "M_NKTHUYDUC",
+   "n": "Nha khoa Thúy Đức",
+   "pages": 3,
+   "newPosts": 0,
+   "staff": 11
+  },
+  {
+   "id": "Ow995546808",
+   "n": "Bệnh viện Mắt - Tai Mũi Họng - Răng Hàm Mặt An Giang",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
    "err": "chưa tìm được website"
   },
   {
-   "id": "Ow842605269",
-   "n": "Bệnh viện Mắt Trung ương",
-   "pages": 20,
-   "newPosts": 2,
-   "staff": 43
-  },
-  {
-   "id": "Ow225209455",
-   "n": "Bệnh viện Mắt TP. Hồ Chí Minh",
-   "pages": 24,
-   "newPosts": 6,
-   "staff": 60
-  },
-  {
-   "id": "Ow703386658",
-   "n": "Bệnh viện Răng Hàm Mặt Trung ương Hà Nội",
-   "pages": 10,
-   "newPosts": 1,
-   "staff": 52
-  },
-  {
-   "id": "Ow704147393",
-   "n": "Bệnh viện Mắt Hà Nội",
+   "id": "Ow1279555956",
+   "n": "Bệnh viện Mắt - Da liễu tỉnh Cà Mau",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "không vào được website (thử https://benhvienmathanoi.vn, https://mathanoi.vn, https://benhvienmathanoi.com.vn)"
+   "err": "chưa tìm được website"
   },
   {
-   "id": "Ow463034094",
-   "n": "Bệnh viện Răng Hàm Mặt Trung ương TP. Hồ Chí Minh",
+   "id": "Ow1458050619",
+   "n": "Bệnh viện Mắt Sài Gòn Cần Thơ",
    "pages": 0,
    "newPosts": 0,
    "staff": 0,
-   "err": "không vào được website (thử https://benhvienranghammat.vn, http://www.bvrhmtu.org.vn, https://bvrhmtu.vn)"
+   "err": "chưa tìm được website"
   },
   {
-   "id": "Ow1226642040",
-   "n": "Bệnh viện Mắt Huế",
-   "pages": 1,
+   "id": "K8d76832e",
+   "n": "Bệnh viện Tâm thần – Da liễu – Mắt Sóc Trăng",
+   "pages": 0,
    "newPosts": 0,
-   "staff": 6
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "K4b4fc622",
+   "n": "Bệnh viện Mắt Bình Định",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1236021589",
+   "n": "Bệnh viện Mắt tỉnh Gia Lai",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
+  },
+  {
+   "id": "Ow1313139535",
+   "n": "Bệnh viện Mắt Hà Nội (Cơ sở Hà Đông)",
+   "pages": 0,
+   "newPosts": 0,
+   "staff": 0,
+   "err": "chưa tìm được website"
   }
  ]
 }
