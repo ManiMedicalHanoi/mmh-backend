@@ -1942,3 +1942,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Kho thị trường (`tools/market/build.mjs` ▸ `pcs`): composite dạng NHỘNG = 0,25 g / viên ⇒ tuýp (trước đếm 1 viên = 1 tuýp, nhu cầu gấp 8 đến 16 lần); keo dán ghi ml ⇒ lọ 5 ml; đơn vị ghi nhiều cách trong 1 ô ("cái/ chiếc/cây", "tube/ ống") = 1.
   Trang Trọng điểm chỉ tính chỉ khâu nha khoa KHÔNG tiêu (MANI không có chỉ nha khoa tự tiêu); kho thị trường, Tender Map, email vẫn tính cả chỉ tự tiêu (khoảng 3/4 số lượng) — chờ người dùng quyết có bỏ ở mọi nơi không.
   Trang Nhà thầu có nút "Tải Excel lịch sử thầu" (lịch sử thầu của từng nhà thầu, sub-dealer theo hàng MANI, chị Tuyên hỏi); Excel không bao giờ có giá MMH bán nhà phân phối.
+- **27/12/2026 — Báo cáo tuần còn thiếu thì KHÔNG tải được PDF + người gửi luôn nhận 1 bản email (Giám đốc yêu cầu)**: 5 backend CRM — option `download` của báo cáo tuần qua cùng chốt với gửi chính thức
+  (VN: `dgBlock_` trong `MMH_DayGap.gs` v1.4; Thái: `rptGate_`) ⇒ trả `DAY_GAPS` / `NEED_UPDATE`, không có `files`. Báo cáo tháng và Gửi thử không chặn (Report Hub vốn không có nút tải PDF tuần).
+  Người nhận báo cáo tuần + tháng: VN `rptSelfCc_`, Thái trong `sendReport_` ⇒ người báo cáo (và người bấm gửi thay) luôn có trong To / CC, so địa chỉ SAU `mmhAddr_` nên không gửi 2 bản. Trước đó chỉ Miew (Surgical Thái) không nhận bản nào.
