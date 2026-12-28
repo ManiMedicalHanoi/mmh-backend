@@ -91,7 +91,7 @@ function wtaFeed_(opt) {
     ['kq', 'mo', 'tb'].forEach(function (st) {   // v1.1: bỏ Kế hoạch LCNT — chưa có hồ sơ để đọc sản phẩm
       G[st].forEach(function (it) {
         const sc = wtrScope_(p, it); if (!sc) return;
-        const rel = wtaRel_(it, p.line, G.B); if (!rel.hit) return;
+        const rel = wtrGhim_(p, it, sc, wtaRel_(it, p.line, G.B)); if (!rel || !rel.hit) return;
         if (!rel.goodsUrl) { const fh = [].concat.apply([], (it.hits || []).map(function (h) { return h.files || []; })).filter(function (f) { return f && f.url && /hàng hóa|hàng hoá/i.test(wtS_(f.kind) + ' ' + wtS_(f.name)); })[0]; if (fh) rel.goodsUrl = fh.url; }
         // v1.1 (30/11/2026, người dùng): CHỈ gói có bằng chứng trong NỘI DUNG tài liệu (HSMT đã đọc / danh sách hàng hóa) khớp quy tắc nhóm SP MMH
         if (!opt.loose && !wtaEvid_(rel).ok) return;
@@ -196,20 +196,21 @@ function wtaMine_(me) {
 function wtaArea_(me) {
   const P = PropertiesService.getScriptProperties(), m = wtaMine_(me);
   const who = WTR.PEOPLE.filter(function (p) { return p.pic.toLowerCase() === wtS_(me.pic).toLowerCase(); })[0] || null;
-  return { ok: true, v: WTA_F.VER, me: who ? { pic: who.pic, line: who.line, lineName: WTR.LINE[who.line], area: who.area } : null,
+  return { ok: true, v: WTA_F.VER, me: who ? { pic: who.pic, line: who.line, lineName: WTR.LINE[who.line], area: who.line === 'surg' ? terrLb_(who.pic) : who.area } : null,
     provs: m.provs, invs: m.invs, feedOn: P.getProperty('WTA_FEED') !== '0', last: wtJson_(P.getProperty('WTA_FEED_LAST'), null) };
 }
 
 /* ══════════ v1.2 — KHÁCH HÀNG MMH CỦA TỪNG PIC ⇒ chủ đầu tư / nhà thầu trên muasamcong ══════════ */
 function wtcCust_() {
   const c = CacheService.getScriptCache();
-  let hit = null; try { hit = wtBigGet_(c, 'wtc_cust2'); } catch (e) {}
+  let hit = null; try { hit = wtBigGet_(c, 'wtc_cust3'); } catch (e) {}
   if (hit) { try { return JSON.parse(hit); } catch (e) {} }
   const out = { inv: {}, dealer: {} };
   try {
     wnRead_(wtBook_()).rows.forEach(function (x) {
       if (x.src === 'csyt' || !x.pic) return;
-      const pk = x.pic.toLowerCase();
+      // 28/12/2026: khách CRM Surgical theo địa bàn hiện nay (bảng TÊN CHUNG chỉ cập nhật PIC mỗi đêm)
+      const pk = (x.src === 'crm-surgical' && !/distributor|dealer/i.test(x.type || '') ? terrFix_(x.pic, { prov: x.prov, name: x.name }) : x.pic).toLowerCase();
       const dealer = /dealer|distributor|\bnpp\b|đại lý|dai ly|công ty|cong ty|company|co\.,? ?ltd/i.test(x.type + ' ' + x.name);
       if (dealer) { const k = wnKey_(x.name); if (k.length >= 6) (out.dealer[pk] = out.dealer[pk] || {})[k] = x.name; }
       let names = [], near = false;
@@ -218,9 +219,9 @@ function wtcCust_() {
       names.forEach(function (n) { const k = wtNorm_(n); if (k) (out.inv[pk] = out.inv[pk] || {})[k] = [x.name, near ? 1 : 0]; });
     });
   } catch (e) { Logger.log('wtcCust_: ' + e.message); }
-  Object.keys(WTR.MATE).forEach(function (own) { WTR.MATE[own].forEach(function (m) { ['inv', 'dealer'].forEach(function (k) {   // người đi cùng địa bàn: thêm khách của người đứng tên
-    const a = out[k][own.toLowerCase()]; if (a) out[k][m.toLowerCase()] = Object.assign({}, a, out[k][m.toLowerCase()] || {}); }); }); });
-  try { wtBigPut_(c, 'wtc_cust2', JSON.stringify(out), 1800); } catch (e) {}
+  terrMates_(MMH_TERR.VH).slice(1).forEach(function (m) { ['inv', 'dealer'].forEach(function (k) {   // trước 04/01/2027: Thang nhận cùng khách của Viet Ha
+    const a = out[k][MMH_TERR.VH.toLowerCase()]; if (a) out[k][m.toLowerCase()] = Object.assign({}, a, out[k][m.toLowerCase()] || {}); }); });
+  try { wtBigPut_(c, 'wtc_cust3', JSON.stringify(out), 1800); } catch (e) {}
   return out;
 }
 /** tin này là của khách hàng PIC (chủ đầu tư khớp khách CRM, hoặc nhà thầu trúng là đại lý / NPP khách CRM) ⇒ tên khách, '' nếu không */

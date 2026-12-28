@@ -28,7 +28,7 @@ fs.mkdirSync('work', { recursive: true });
 /* ── nạp hàm thuần của máy chủ (giống hệt cách so / chuẩn hoá / lọc) ── */
 const G = { console, wtS_: v => v == null ? '' : String(v).trim(), wtNow_: () => new Date().toISOString(), PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) } };
 vm.createContext(G);
-for (const f of ['backends/crm-surgical/MMH_FcCore.gs', 'backends/tender-info/MMH_WatchNames.gs', 'backends/crm-surgical/MMH_Prices.gs', 'backends/tender-info/MMH_WatchSuspect.gs', 'backends/tender-info/MMH_WatchPrice.gs'])
+for (const f of ['backends/crm-surgical/MMH_FcCore.gs', 'backends/tender-info/MMH_WatchNames.gs', 'backends/crm-surgical/MMH_Prices.gs', 'backends/tender-info/MMH_WatchSuspect.gs', 'backends/tender-info/MMH_WatchPrice.gs', 'backends/tender-info/MMH_Terr.gs'])
   vm.runInContext(fs.readFileSync(f, 'utf8'), G);
 vm.runInContext('WTQS_PCMAX = WTQS.PCMAX', G);
 const VT = JSON.parse(fs.readFileSync('tools/msc/knife-extra.json', 'utf8'));
@@ -191,12 +191,11 @@ function priceOf(g, code, name) {
   return [0, 'chưa có giá'];
 }
 
-/* PIC theo địa bàn (giống Theo dõi thầu: Viet Ha = miền Bắc → hết Đà Nẵng cũ · Khang = từ Quảng Nam cũ; Khang thêm ghim da ở Đà Nẵng cũ) */
+/* PIC theo địa bàn: Nhãn / Ngoại khoa = MMH_Terr.gs (Viet Ha · Thang chia từ 04/01/2027, Khang thêm ghim da Đà Nẵng cũ), Nha khoa theo miền */
 const N_PROV = ['Hà Nội', 'Bắc Ninh', 'Quảng Ninh', 'Hải Phòng', 'Hưng Yên', 'Ninh Bình', 'Cao Bằng', 'Tuyên Quang', 'Lào Cai', 'Thái Nguyên', 'Lạng Sơn', 'Phú Thọ', 'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế'];
-const QNAM = /\b(quang nam|tam ky|hoi an|dien ban|duy xuyen|que son|thang binh|nui thanh|phu ninh|dai loc|nong son|hiep duc|tien phuoc|tra my|phuoc son|nam giang|dong giang|tay giang|chu lai)\b/;
 const REGION = p => !p ? '' : N_PROV.slice(0, 15).includes(p) ? 'Miền Bắc' : ['Thanh Hóa', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Huế', 'Đà Nẵng', 'Quảng Ngãi', 'Gia Lai', 'Đắk Lắk', 'Khánh Hòa', 'Lâm Đồng'].includes(p) ? 'Miền Trung' : 'Miền Nam';
 const DENT_X = { 'Thanh Hóa': 'Viet', 'Nghệ An': 'Viet' };   // nha khoa: tỉnh không theo miền (GIỐNG WTR.DENT_X ở MMH_WatchRoute.gs)
-const picOf = (p, txt, g) => { if (!p) return ''; if (isNK(g)) { if (DENT_X[p]) return DENT_X[p]; const r = REGION(p); return r === 'Miền Bắc' ? 'Viet' : r === 'Miền Trung' ? 'Vinh' : 'Phuong'; } if (p === 'Đà Nẵng') return QNAM.test(' ' + fold(txt) + ' ') ? 'Khang' : (g === 'NG-MANIPLER' ? 'Khang' : 'Viet Ha'); return N_PROV.includes(p) ? 'Viet Ha' : 'Khang'; };
+const picOf = (p, txt, g, nm) => { if (!p) return ''; if (isNK(g)) { if (DENT_X[p]) return DENT_X[p]; const r = REGION(p); return r === 'Miền Bắc' ? 'Viet' : r === 'Miền Trung' ? 'Vinh' : 'Phuong'; } return G.terrWho_({ prov: p, name: nm || txt, addr: txt, kinds: g === 'NG-MANIPLER' ? ['ghim'] : [] }).pic; };
 
 /* ══════════ 1. ĐỌC NGUỒN ══════════ */
 if (!KEY) { console.log('Thiếu WT_BOT_KEY'); process.exit(1); }
@@ -536,7 +535,7 @@ for (const f of Object.values(FG)) {
   /* đối chiếu NPP (file NPP ⇄ biên bản / danh sách nhà thầu ⇄ kết quả muasamcong) của gói gần nhất có NPP */
   const nppPk = pks.find(p => Object.values(p.npp).some(e => e.g.has(f.g)));
   const chk = nppPk ? Object.entries(nppPk.npp).filter(([, e]) => e.g.has(f.g)).map(([n, e]) => n + ': ' + nppCheck(nppPk, f.g, n, e)).join(' · ') : '';
-  FROWS.push({ id: f.id, name: nm, prov, region: REGION(prov), pic: picOf(prov, (F.txt || '') + ' ' + nm, f.g), g: f.g, st, prev, why, type, pr, reason, need: Math.round(need || 0), needSrc,
+  FROWS.push({ id: f.id, name: nm, prov, region: REGION(prov), pic: picOf(prov, (F.txt || '') + ' ' + nm, f.g, nm), g: f.g, st, prev, why, type, pr, reason, need: Math.round(need || 0), needSrc,
     other: Math.round(otherYear), maniYear: Math.round(maniYear), revYear: Math.round(revYear / RATE), oppUsd, needUsd, act: actionOf(st, pr, type), fuAge,
     flag: (pr === PR.P1 || pr === PR.P2) && st !== 'B' && st !== 'M' && !(fuAge !== '' && fuAge <= 30) ? 'Chưa có cập nhật của Sales trong 30 ngày' : '',
     holder, winner, nPk: pks.length, last: last ? last.date : '', lastB: last ? last.b : '', qLast, qAct, qMani, q12, perYear, dur: last ? last.dur : '', end: endMin, left,
@@ -644,7 +643,7 @@ T.items = { head: ['Mã bệnh viện', 'Bệnh viện (tên mới nhất)', 'T�
 for (const p of Object.values(PK)) for (const it of p.items) {
   const nm = showName(FAC[p.id]) || p.name;
   const pr = it.mani ? priceOf(it.g, it.code, it.name)[0] : 0;
-  T.items.rows.push([p.id.startsWith('tên:') ? '' : p.id, nm, p.name, p.prov, REGION(p.prov), picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), SPEC(it.g), g2(it.g), p.b.replace(/^[HKN]\|.*/, ''), p.date, p.dur || '', p.durSrc, p.end, p.end ? monthsLeft(p.end) : '',
+  T.items.rows.push([p.id.startsWith('tên:') ? '' : p.id, nm, p.name, p.prov, REGION(p.prov), picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g, nm), SPEC(it.g), g2(it.g), p.b.replace(/^[HKN]\|.*/, ''), p.date, p.dur || '', p.durSrc, p.end, p.end ? monthsLeft(p.end) : '',
     String(it.name || '').slice(0, 200), String(it.code || '').slice(0, 80), String(it.brand || '').slice(0, 80), it.mani ? 'MANI' : '', String(it.winner || '').slice(0, 120), nppOf(it.winner) || (it.fromNpp ? it.winner : ''), it.unit, it.qty, it.conv, it.price || '', pr ? usd(it.qty * pr) : '', it.src, p.how, String(it.winRaw || it.winner || '').slice(0, 160),
     it.price && it.qty ? Math.round(it.price * (it.q0 || it.qty) / it.qty) : '',
     it.bStd, it.bSrc, slY(p, it), it.price ? usd(it.price * (it.q0 || it.qty || 0) * yrF(p)) : '', pr ? usd(it.qty * pr * yrF(p)) : '', yrHow(p) + (/^chưa/.test(String(it.conv || '')) ? ' · đơn vị chưa quy đổi ⇒ không tính SL' : ''),
@@ -917,7 +916,7 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
       const [pr] = priceOf(it.g, it.code, it.name); if (!pr) continue;
       if (it.price > 0 && pr > it.price * (it.q0 || it.qty) / it.qty * 4) continue;   // giá MMH > 4 lần giá trúng ⇒ đơn vị chưa khớp (cùng luật Tender Result)
       const a = mi(p.date) + 1, sh = fyShare(a, p.dur || 12), v = it.qty * pr / RATE * sh; if (!(v > 0)) continue;
-      const pic = picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), D = DP[p.prov || '—'] = DP[p.prov || '—'] || { won: 0, nw: 0, g: {} };
+      const pic = picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g, showName(FAC[p.id]) || p.name), D = DP[p.prov || '—'] = DP[p.prov || '—'] || { won: 0, nw: 0, g: {} };
       cell('dent', p.prov, pic, it.g, catWon(p.id, it.g, a >= FY0), v, p.name);
       addT('dent', pic, it.g, 'won', v); D.won += v; D.g[it.g] = (D.g[it.g] || 0) + v; nC++;
       if (a >= FY0) { L.dent.tot.nw += v; if (L.dent.pics[pic]) L.dent.pics[pic].nw += v; D.nw += v; }
@@ -1003,7 +1002,7 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
       const dur = p.dur || 12, a = mi(p.date) + 1, b = a + dur - 1; if (b < FY0) continue;
       const ln = lineOf(it.g), npp = nppOf(it.winner) || (it.fromNpp ? it.winner : ''), who = npp || String(it.winRaw || it.winner || '').trim() || 'Chưa rõ nhà thầu', pr0 = priceOf(it.g, it.code, it.name)[0] || 0;
       const bad = /^chưa/i.test(it.conv || '') || (it.price > 0 && pr0 > it.price * (it.q0 || it.qty) / it.qty * 4), v = bad ? 0 : it.qty * pr0 / RATE, fy = v * fyShare(a, dur), live = b >= now;
-      const pic = picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g), nm = showName(FAC[p.id]) || p.name, b0 = p.b.replace(/^[HKN]\|.*/, '');
+      const nm = showName(FAC[p.id]) || p.name, pic = picOf(p.prov, (p.txt || '') + ' ' + p.name, it.g, nm), b0 = p.b.replace(/^[HKN]\|.*/, '');
       RS.push([SPEC(it.g), who.slice(0, 120), npp ? 'Có' : '', nm, p.prov, pic, g2(it.g), String(it.name || '').slice(0, 200), String(it.code || '').slice(0, 80), it.qty, it.unit, it.price || '', it.price ? Math.round(it.price * (it.q0 || it.qty)) : '',
         b0, p.date, p.dur || '', p.dur ? p.durSrc : 'chưa rõ ⇒ tạm tính 12 tháng', ms(a), ms(b), live ? b - now + 1 : 0, live ? 'Đang hiệu lực' : 'Đã hết trong FY' + FY_NOW, Math.round(v) || '', Math.round(fy) || '',
         bad ? 'đơn vị tính chưa khớp ⇒ không tính doanh số' : '', isMani(it.brand) ? 'hồ sơ ghi hãng MANI' : it.fromNpp ? 'file thầu của nhà phân phối' : 'hồ sơ không ghi hãng, nhà thầu là nhà phân phối của MMH', it.src]);

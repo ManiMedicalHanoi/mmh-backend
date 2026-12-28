@@ -188,7 +188,9 @@ function faDerive_(o){
   var t = o.type || fcType_(o.code), pr = faPriceOf_(o.code, t);
   o.type = t; o.kindName = FC_KIND_NAME[fcKind_(t)] || 'Dao';
   o.man = faStr_(o.man);
-  if(!o.pic || o.man.indexOf('pic') < 0) o.pic = fuXtra_(o.prov, o.hosp, '', [fcKind_(t)]) || fuTerrOf_(o.prov, o.hosp, '') || o.pic || '';   /* v1.11: Manipler Đà Nẵng cũ ⇒ Khang */
+  if(!o.pic || o.man.indexOf('pic') < 0) o.pic = fuXtra_(o.prov, '', '', [fcKind_(t)], o.hosp) || fuTerrOf_(o.prov, '', '', o.hosp) || o.pic || '';   /* v1.11: Manipler Đà Nẵng cũ ⇒ Khang */
+  /* 28/12/2026 (người dùng): ghim da ở Đà Nẵng = Khang qua An Tâm (MHI không phụ trách Đà Nẵng) ⇒ dòng dự báo chưa có nhà phân phối thật thì ghi An Tâm */
+  if(fcKind_(t) === 'ghim' && terrKey_(o.prov) === 'danang' && !/^(HV|IC)\b/.test(faStr_(o.src))) o.npp = MMH_TERR.NPP_GHIM_DN;
   var c = fcCalc_(o, pr.per);
   o.end = c.end; o.per = Math.round(c.per * 100) / 100; o.price = pr.per; o.valMonth = Math.round(c.valMonth); o.n = c.n; o.qtyFy = Math.round(c.qtyFy);
   o.valFy = Math.round(c.valFy); o.months = c.months.map(function(x){ return Math.round(x * 10) / 10; });
@@ -500,7 +502,8 @@ function faDel_(p){
 }
 function faSyncApi_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
-  return faSync_({ dry:tfS_(p.dry) === '1' });
+  var tr = tfS_(p.dry) === '1' ? null : terrAuto_();                                /* MMH_TerrFix.gs: tới ngày thì đổi PIC trên danh sách khách, 1 lần */
+  var r = faSync_({ dry:tfS_(p.dry) === '1' }); if(tr) r.terr = tr; return r;
 }
 function faDiag_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
