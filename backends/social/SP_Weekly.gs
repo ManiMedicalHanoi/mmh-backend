@@ -299,9 +299,10 @@ function spWeeklySend_(opt) {
       dg = { headline: cl(o.headline), points: (o.points || []).slice(0, 5).map(function (x) { return { kind: x.kind, title: cl(x.title), text: cl(x.text) }; }), actions: (o.actions || []).slice(0, 3).map(cl) }; }
   }
   let html = spRptHtml_(R, data, dg, null, hist);
-  const subject = 'MMH Social Pulse · Báo cáo ' + (MO ? 'tháng ' + R.from.slice(5, 7) + '/' + R.from.slice(0, 4) : 'tuần ' + spDdmm_(R.from) + ' - ' + spDmy_(R.to));
+  // gửi thử (opt.to) ⇒ tiêu đề + tên file riêng: spArchive thay file cùng tên, không được đè bản lưu của báo cáo đã gửi
+  const subject = (opt.to ? '[Gửi thử] ' : '') + 'MMH Social Pulse · Báo cáo ' + (MO ? 'tháng ' + R.from.slice(5, 7) + '/' + R.from.slice(0, 4) : 'tuần ' + spDdmm_(R.from) + ' - ' + spDmy_(R.to));
   // v1.3: bản PDF (từ chính nội dung email) đính kèm + lưu Drive làm record (Training Hub spArchive)
-  const fname = R.to.replace(/-/g, '') + '_MMH_Social_Pulse_Bao_cao_' + (MO ? 'thang_' + R.from.slice(5, 7) + '-' + R.from.slice(0, 4) : 'tuan_' + spDdmm_(R.from).replace('/', '.') + '-' + spDmy_(R.to).replace(/\//g, '.')) + '.pdf';
+  const fname = R.to.replace(/-/g, '') + '_MMH_Social_Pulse_Bao_cao_' + (MO ? 'thang_' + R.from.slice(5, 7) + '-' + R.from.slice(0, 4) : 'tuan_' + spDdmm_(R.from).replace('/', '.') + '-' + spDmy_(R.to).replace(/\//g, '.')) + (opt.to ? '_GUI_THU' : '') + '.pdf';
   let pdf = null, arch = null, viz = null, vizHtml = '';
   // v1.8: file HTML trực quan; lỗi ⇒ vẫn gửi email như cũ
   try { vizHtml = spRptViz_(R, data, hist, dg); if (!opt.dry) viz = Utilities.newBlob(vizHtml, 'text/html', fname.replace(/\.pdf$/, '.html')); } catch (e) { viz = null; aiErr = (aiErr ? aiErr + ' · ' : '') + 'HTML: ' + spMsg_(e); }

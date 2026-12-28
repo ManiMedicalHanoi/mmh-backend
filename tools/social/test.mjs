@@ -815,7 +815,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const relay = () => { const R = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('_MAIL_RELAY'); return R ? R.data.slice(1).filter((r) => r && r[0]).map((r) => JSON.parse(r.slice(10).map((x) => String(x || '').slice(1)).join(''))) : []; };
   const snaps = () => rows(env, 'DIGESTS').filter((r) => /^SNAP/.test(r[0])).map((r) => r[0]);
   const t1 = env.call({ action: 'spDiag', key: KEY, op: 'weeksend', to: 'Giang' }), m1 = relay()[0];
-  check('S-35j email có 2 file đính kèm HTML + PDF; gửi thử không ghi bản chụp', t1.rpt.ok && m1.att.map((x) => x.type).join() === 'text/html,application/pdf' && /\.html$/.test(m1.att[0].name) && Buffer.from(m1.att[0].b64, 'base64').toString('utf8') === w.viz && snaps().length === 1, JSON.stringify([t1.rpt, m1 && m1.att.map((x) => x.name), snaps()]).slice(0, 500));
+  check('S-35j email có 2 file đính kèm HTML + PDF; gửi thử không ghi bản chụp', t1.rpt.ok && m1.att.map((x) => x.type).join() === 'text/html,application/pdf' && /_GUI_THU\.html$/.test(m1.att[0].name) && /_GUI_THU\.pdf$/.test(m1.att[1].name) && /^\[Gửi thử\]/.test(m1.subject) && Buffer.from(m1.att[0].b64, 'base64').toString('utf8') === w.viz && snaps().length === 1, JSON.stringify([t1.rpt, m1 && m1.att.map((x) => x.name), snaps()]).slice(0, 500));
   V(`spWeeklySend_({ kind: 'week' })`);
   const s1 = rows(env, 'DIGESTS').find((r) => r[0] === 'SNAP|week|2026-12-21');
   up('POSTS', [post('n1', PG, '2026-12-22', 9999, 10)]); V(`spWeeklySend_({ kind: 'week' })`);
