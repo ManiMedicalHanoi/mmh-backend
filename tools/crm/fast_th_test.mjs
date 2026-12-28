@@ -19,6 +19,8 @@ for (const t of ['crm-thai', 'crm-thai-dental'].filter(t => fs.existsSync(ROOT +
   const slow = q => { P.setProperty('THF_OFF', '1'); const r = call(q); P.deleteProperty('THF_OFF'); return r; };
   const Q = [{ action: 'visitFeed', from: '2026-10-01', to: '2026-12-31' }, { action: 'visitFeed', from: '2026-11-01', to: '2026-11-30', pic: 'Dao' }, { action: 'list', tab: 'weekly', fy: 'FY68', pic: 'Dao' }, { action: 'list', tab: 'customer' }, { action: 'multi', tabs: 'weekly,cbc,present' }, { action: 'bundle' }];
   const same = tag => { let n = 0; for (const q of Q) { const a = JSON.stringify(call(q)), b = JSON.stringify(slow(q)); if (a === b && JSON.parse(a).ok) n++; else ok(false, tag + ' · ' + q.action, [a.slice(0, 200), b.slice(0, 200)]); } ok(n === Q.length, tag + ': ' + n + '/' + Q.length + ' giống hệt cách cũ'); };
+  { let n = 0; const U = run('Utilities'), f0 = U.formatDate, g0 = book.getSpreadsheetTimeZone; U.formatDate = (...x) => { n++; return f0(...x); }; book.getSpreadsheetTimeZone = () => { n++; return 'Asia/Bangkok'; };
+    run('_DAYM = {}; _TZM = "";'); m.clear(); call(Q[0]); ok(n < 400, 'danh sách 4.000 lượt thăm: ' + n + ' lần hỏi Google để đổi ngày'); U.formatDate = f0; if (g0) book.getSpreadsheetTimeZone = g0; else delete book.getSpreadsheetTimeZone; run('_DAYM = {}; _TZM = "";'); }
   m.clear(); same('lần đầu'); big = 0; same('lần hai');
   const v = call(Q[0]); ok(v.rows && v.rows.length > 3000 && reads === 0, 'lần hai không đọc Sheet', [v.rows && v.rows.length, reads]);
   slow(Q[0]); ok(reads > 0 || big > 0, 'cách cũ: danh sách lớn luôn phải đọc lại Sheet');
