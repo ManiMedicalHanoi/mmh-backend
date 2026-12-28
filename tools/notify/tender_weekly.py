@@ -741,6 +741,7 @@ def main():
     with ThreadPoolExecutor(2) as ex: SUM = dict(zip(('surg', 'dent'), ex.map(lambda l: RS.fetch(post, l), ('surg', 'dent'))))     # 26/12/2026: 2 chuyên khoa cùng lúc (126 + 79 giây nếu lần lượt)
     print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
     subj, body, imgs = build(d, PEND, SUM, str(OUT))
+    print(JL.dem())
     if MODE == 'send' and d.get('sent'):                 # tuần này đã có email gửi mọi người ⇒ ghi rõ đây là bản cập nhật
         at = re.search(r'(\d{4})-(\d\d)-(\d\d)', str(d['sent'])); ng = f' ngày {at[3]}/{at[2]}/{at[1]}' if at else ''
         a, b = subj.split(' · ', 1); subj = f'{a} (bản cập nhật) · {b}'
