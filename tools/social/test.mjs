@@ -67,7 +67,7 @@ function tokenFor(local, opts = {}) {
 function fmtDate(d, tz, pat) {
   const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
     .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
-  return pat.replace('yyyy', p.year).replace('MM', p.month).replace('dd', p.day).replace('HH', p.hour).replace('mm', p.minute).replace('ss', p.second).replace(/^H$/, String(Number(p.hour)));
+  return pat.replace('yyyy', p.year).replace('MM', p.month).replace('dd', p.day).replace('HH', p.hour).replace('mm', p.minute).replace('ss', p.second).replace(/^H$/, String(Number(p.hour))).replace(/^m$/, String(Number(p.minute)));
 }
 
 function makeEnv(meta) {
@@ -81,7 +81,7 @@ function makeEnv(meta) {
   us.data[2] = ['thuong@manimedicalhanoi.com', 'Thuong', 'staff', false, true, 1, '', '', '', '', 'Marketing', 'Leader'];
   books.set(master.id, master);
   let clock = Date.now();
-  class FDate extends Date { static now() { return clock; } }
+  class FDate extends Date { constructor(...a) { if (a.length) super(...a); else super(clock); } static now() { return clock; } }
   let n = 0;
   const ctx = {
     console, JSON, Math, Object, Array, String, Number, RegExp, Error, isFinite, parseInt, encodeURIComponent, decodeURIComponent,
@@ -115,7 +115,9 @@ function makeEnv(meta) {
       formatDate: fmtDate,
       sleep() {},
       getUuid: () => crypto.randomUUID(),
-      newBlob: (bytes) => ({ getDataAsString: () => Buffer.from(bytes).toString('utf8') }),
+      newBlob: (bytes, type, name) => { const b = Buffer.from(bytes), o = { getDataAsString: () => b.toString('utf8'), getBytes: () => Array.from(b), getContentType: () => type, getName: () => name,
+        getAs: () => ctx.Utilities.newBlob('%PDF giả', 'application/pdf', name), setName: (n) => { name = n; return o; } }; return o; },
+      base64Encode: (b) => Buffer.from(b).toString('base64'),
       base64DecodeWebSafe: (s) => Array.from(Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64')),
       base64EncodeWebSafe: (b) => b64url(Buffer.isBuffer(b) ? b : Buffer.from(Array.isArray(b) ? b : String(b))),
       computeHmacSha256Signature: (data, key) => crypto.createHmac('sha256', key).update(data).digest(),
@@ -126,10 +128,11 @@ function makeEnv(meta) {
   vm.createContext(ctx);
   vm.runInContext(SRC, ctx, { filename: 'social.gs' });
   const call = (p) => ctx.spRoute_(p.action, p);
-  return { ctx, props, cache, triggers, fetched, books, call, book: () => books.get(props.get('SP_BOOK')), tick: (ms) => { clock += ms; } };
+  return { ctx, props, cache, triggers, fetched, books, call, book: () => books.get(props.get('SP_BOOK')), tick: (ms) => { clock += ms; }, setClock: (iso) => { clock = Date.parse(iso); } };
 }
 
 /* ---------------- Meta giả ---------------- */
+const H_VOLD = (Date.now() - Date.parse('2024-06-01T00:00:00Z')) / 3600e3;   // số giờ tính tới 01/06/2024 (luôn cũ hơn mốc tải lại lịch sử 01/09/2024)
 function day(off) { const d = new Date(Date.now() + 7 * 3600e3); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }   // ngày theo giờ VN (máy chủ tính "hôm nay" theo giờ VN)
 function makeMeta(state) {
   return function (p, q) {
@@ -457,6 +460,8 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const env = setup(state);
   env.ctx.spCapQuyen();
   env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
+  /* lượt giờ của thứ Hai từ 08:00 / ngày 01 còn gửi báo cáo tuần, tháng (có gọi Claude) ⇒ đánh dấu đã gửi để phần này chỉ đếm lượt gọi cho tin nhắn */
+  { const m1 = new Date(Date.now() + 7 * 3600e3); m1.setUTCDate(0); env.props.set('SP_WEEK_SENT', day(0)); env.props.set('SP_MONTH_SENT', m1.toISOString().slice(0, 7)); }
   env.ctx.spRun_('hourly', {});
   const R = rows(env, 'MSGS'), r1 = R.find((r) => r[0] === 't_1');
   const sheetAll = JSON.stringify(env.book().sheets.map((s) => s.data));
@@ -641,8 +646,13 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const R = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('_MAIL_RELAY');
   const rr = R ? R.data.slice(1).filter((r) => r && r[0]) : [];
   check('S-31b gửi thử 1 người: email vào hàng chờ mmh.notify (@mani.inc), không gửi MailApp; RH_Notify kind week', s1.rpt.ok && rr.length === 1 && /mmh\.product@mani\.inc/.test(rr[0][8]) && !/thuong/.test(rr[0][8]) && rr[0][2] === 'social-week', JSON.stringify(rr.map((r) => r.slice(0, 10))));
-  const tickNoMon = env.ctx.spWeeklyTick_();
-  check('S-31c tự gửi chỉ thứ Hai từ 08:00, 1 lần / tuần', env.ctx.spDow_(env.ctx.spToday_()) === 1 ? true : tickNoMon === null);
+  /* lịch tự gửi: đặt giờ cố định (giờ VN) để kết quả không phụ thuộc ngày chạy bài kiểm tra */
+  const sent = []; env.ctx.spWeeklySend_ = (o) => { sent.push(o.kind); return { ok: true, sent: 1, subject: 'x' }; };
+  ['SP_WEEK_SENT', 'SP_MONTH_SENT', 'SP_RPT_ONCE'].forEach((k) => env.props.delete(k));
+  const at = (iso) => { env.setClock(iso + ':00+07:00'); sent.length = 0; env.ctx.spWeeklyTick_(); return sent.join(); };
+  const got = ['2026-12-29T10:00', '2027-01-04T07:59', '2027-01-04T08:00', '2027-01-04T11:00', '2027-01-08T09:00', '2027-01-11T08:00',
+    '2027-01-01T08:29', '2027-01-01T08:30', '2027-01-01T12:00', '2027-02-01T09:00'].map(at);
+  check('S-31c tự gửi: tuần chỉ thứ Hai từ 08:00, tháng chỉ ngày 01 từ 08:30, mỗi kỳ 1 lần', got.join('|') === '||week|||week||month||week,month', JSON.stringify(got));
 }
 
 /* ---------------- S-32: khách hàng + lịch sử chăm sóc (v1.0) ---------------- */
@@ -689,7 +699,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const state = { convs: [
     conv('t_1', 1, [{ id: 'm1', message: 'Cho em hỏi giá trâm JIZAI ạ, sđt 0912 345 678', created_time: t(2), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
     conv('t_old', 24 * 400, [{ id: 'm2', message: 'Mua composite ở đâu ạ', created_time: t(24 * 400), from: { id: 'PSID2', name: 'Trần B' } }]),
-    conv('t_vold', 24 * 900, [{ id: 'm3', message: 'Cũ quá', created_time: t(24 * 900), from: { id: 'PSID3', name: 'Lê C' } }])
+    conv('t_vold', H_VOLD, [{ id: 'm3', message: 'Cũ quá', created_time: t(H_VOLD), from: { id: 'PSID3', name: 'Lê C' } }])
   ], ads: [{ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: 'e1', campaign_name: '1.12.2026 - Event - Hội thảo JIZAI', spend: '100000', reach: '1000', impressions: '1500', frequency: '1.5', clicks: '20', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }] } }] };
   state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
   const env = setup(state);
@@ -728,7 +738,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const state = { convs: [
     conv('t_1', 1, [{ id: 'm1', message: 'Cho em hỏi giá trâm JIZAI ạ, sđt 0912 345 678', created_time: t(2), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
     conv('t_old', 24 * 400, [{ id: 'm2', message: 'Mua composite ở đâu ạ', created_time: t(24 * 400), from: { id: 'PSID2', name: 'Trần B' } }]),
-    conv('t_vold', 24 * 900, [{ id: 'm3', message: 'Cũ quá', created_time: t(24 * 900), from: { id: 'PSID3', name: 'Lê C' } }])
+    conv('t_vold', H_VOLD, [{ id: 'm3', message: 'Cũ quá', created_time: t(H_VOLD), from: { id: 'PSID3', name: 'Lê C' } }])
   ], ads: [{ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: 'e1', campaign_name: '1.12.2026 - Event - Hội thảo JIZAI', spend: '100000', reach: '1000', impressions: '1500', frequency: '1.5', clicks: '20', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }] } }] };
   state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
   const env = setup(state);
@@ -768,6 +778,53 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   env.props.set('SP_AI_MODE', 'api');
   const dg4 = env.call({ action: 'spDigest', tk: STAFF_TK, from: day(-6), to: day(0), label: '7 ngày', data });
   check('S-34g SP_AI_MODE = api ⇒ quay về cách cũ (công tắc tắt ⇒ AI_OFF)', dg4.code === 'AI_OFF', JSON.stringify(dg4));
+}
+
+/* ---------------- S-35 (v1.8): báo cáo so cùng độ tuổi bài · đếm tin theo ngày của tin · phân loại đủ · file HTML đính kèm ---------------- */
+{
+  const PG = '713970812079942', OP = '102687952050022';
+  const env = setup({}); env.ctx.spCapQuyen();
+  env.setClock('2026-12-28T08:40:00+07:00');
+  const V = (x) => vm.runInContext(x, env.ctx), up = (tab, rows) => { env.ctx.__r = rows; V(`spUpsert_('${tab}', JSON.parse(JSON.stringify(__r)))`); };
+  const post = (id, pg, d, v, e, m) => { const r = Array(20).fill(''); r[0] = id; r[1] = pg; r[3] = d + ' 09:00'; r[5] = m || 'Bài ' + id; r[8] = v; r[9] = e; r[18] = '{"t":"photo"}'; return r; };
+  up('POSTS', [post('n1', PG, '2026-12-22', 1000, 10, '🎬 HỘI THẢO <b>JIZAI</b> ' + 'chữ dài '.repeat(30)), post('n2', OP, '2026-12-24', 200, 4), post('p1', PG, '2026-12-16', 60000, 150)]
+    .concat([...Array(8)].map((_, i) => post('o' + i, PG, '2026-11-0' + (i + 1), 500 + i * 100, 5))));
+  // chỉ số trang: kỳ này thiếu Chủ nhật 27/12; kỳ trước Chủ nhật 20/12 vọt lên
+  const pd = []; for (let i = 14; i <= 26; i++) { const d = '2026-12-' + i; pd.push([PG + '|' + d, d, PG, 'MANI Dental', 10000, i === 20 ? 90 : 2, 0, 0, i === 20 ? 9000 : 100, 1]); } up('PAGE_DAILY', pd);
+  const msg = (id, ms, o = {}) => { const r = Array(31).fill(''), k = ms.filter((m) => m[0] === 'k'); r[0] = id; r[1] = PG; r[3] = ms[0][1]; r[4] = ms[ms.length - 1][1]; r[5] = ms.length; r[6] = k.length; r[8] = 0; r[10] = ms[ms.length - 1][0] === 'k' ? 'x' : ''; r[11] = 'K' + id; r[12] = JSON.stringify(ms); r[15] = o.tp || ''; r[27] = o.asp || ''; return r; };
+  up('MSGS', [
+    msg('ghost', [['k', '2026-12-01 09:00', 'Giá trâm?'], ['p', '2026-12-01 09:00', 'Dạ'], ['k', '2026-12-23 10:00', 'Mình hỏi tiếp'], ['p', '2026-12-23 10:40', 'Dạ']], { tp: 'gia' }),
+    msg('buy', [['k', '2026-12-22 09:00', 'Em muốn mua 2 hộp JIZAI, giao hàng về Hà Nội'], ['p', '2026-12-22 09:05', 'Dạ']]),
+    msg('old', [['k', '2026-12-15 09:00', 'Bên mình có hội thảo không'], ['p', '2026-12-15 09:10', 'Dạ có']], { tp: 'ev', asp: 'daotao' }),
+    msg('wait', [['k', '2026-12-27 20:00', 'Cho mình đặt hàng composite']]),
+    msg('ponly', [['k', '2026-11-20 09:00', 'Chào'], ['p', '2026-12-24 09:00', 'Tin gửi hàng loạt']], { tp: 'khac' })]);
+  const build = () => V(`(function () { const R = spRptRange_('week'), d = spRptData_(R); return JSON.parse(JSON.stringify({ R: R, d: d, h: spRptHist_(R, d) })); })()`);
+  const a = build(), M = a.d.tin_nhan, B = a.d.bai;
+  check('S-35a tin nhắn đếm theo ngày khách nhắn: khách im lặng tuần trước không bị tính vào tuần trước; tin gửi 1 chiều của nhân viên không tính', M.cuoc.join() === '3,1' && M.tin_khach.join() === '3,1' && M.khach_moi.join() === '2,1', JSON.stringify([M.cuoc, M.tin_khach, M.khach_moi]));
+  check('S-35b cuộc chưa có nhãn Claude vẫn được phân loại (ý định mua, chờ trả lời)', M.quan_tam_mua[0] === 2 && M.dang_cho_tra_loi === 1 && M.cho_quan_tam_mua === 1 && M.chu_de['Muốn mua / đặt hàng'] === 2, JSON.stringify(M));
+  check('S-35c thời gian trả lời tính trong kỳ (40 và 5 phút), không lấy câu trả lời đầu tiên từ tháng trước', M.tra_loi_15p.join() === '50,100' && M.phan_hoi_dau_phut[0] === 23, JSON.stringify([M.tra_loi_15p, M.phan_hoi_dau_phut]));
+  check('S-35d chưa có bản chụp kỳ trước ⇒ lượt xem kỳ trước trống, không so với số đã tích luỹ thêm', B.luot_xem[0] === 1200 && B.luot_xem[1] === null && B.theo_trang[PG].luot_xem[1] === null && B.theo_trang[OP].luot_xem[1] === 0, JSON.stringify(B.luot_xem));
+  check('S-35e Meta chưa trả Chủ nhật ⇒ so cùng 6 ngày ở cả 2 kỳ', a.d.trang_thieu === 1 && a.d.trang_den === '2026-12-26' && a.d.trang[PG].nguoi_xem_tb_ngay.join() === '100,100' && a.d.trang[PG].theo_doi_moi.join() === '12,12', JSON.stringify(a.d.trang[PG]));
+  check('S-35f bài dưới 14 ngày không xếp loại', !Object.keys(B.danh_gia).length && !B.it_thu_hut, JSON.stringify(B.danh_gia));
+  up('DIGESTS', [['SNAP|week|2026-12-14', 'Số đã gửi (để so kỳ sau)', '2026-12-14 đến 2026-12-20', JSON.stringify({ v: 2400, e: 30, pg: { [PG]: [2400, 30], [OP]: [0, 0] } }), '', '2026-12-21 08:45:00']]);
+  const b = build();
+  check('S-35g có bản chụp ⇒ so với số đã gửi (1.200 / 2.400); biểu đồ 4 kỳ, kỳ chưa có bản chụp để trống', b.d.bai.luot_xem.join() === '1200,2400' && b.h.length === 4 && b.h.map((x) => x.nhan).join() === '30/11,07/12,14/12,21/12' && b.h[0].luot_xem === null && b.h[2].luot_xem === 2400 && b.h[3].khach_moi === 2, JSON.stringify(b.h));
+  const w = V(`spWeeklySend_({ kind: 'week', dry: true })`);
+  check('S-35h email: tóm tắt + cần xử lý lên đầu, giảm 50% (không phải 98%), không cột Đánh giá, không nói Claude khi không có', /1\. TÓM TẮT[\s\S]*Cần xử lý[\s\S]*2\. TỔNG QUAN/.test(w.html) && /giảm 50% so với tuần trước/.test(w.html) && /đến 26\/12/.test(w.html) && !/ĐÁNH GIÁ/.test(w.html) && !/Claude/.test(w.html) && !/undefined|NaN|null/.test(w.html), w.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 900));
+  check('S-35i file HTML: có biểu đồ, không script, không tải gì từ mạng, chữ trong bài được thoát', /<svg/.test(w.viz) && !/<script|src="http|url\(/i.test(w.viz) && !/<b>JIZAI/.test(w.viz) && !/undefined|NaN|>null/.test(w.viz) && !w.aiErr, w.aiErr);
+  const relay = () => { const R = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('_MAIL_RELAY'); return R ? R.data.slice(1).filter((r) => r && r[0]).map((r) => JSON.parse(r.slice(10).map((x) => String(x || '').slice(1)).join(''))) : []; };
+  const snaps = () => rows(env, 'DIGESTS').filter((r) => /^SNAP/.test(r[0])).map((r) => r[0]);
+  const t1 = env.call({ action: 'spDiag', key: KEY, op: 'weeksend', to: 'Giang' }), m1 = relay()[0];
+  check('S-35j email có 2 file đính kèm HTML + PDF; gửi thử không ghi bản chụp', t1.rpt.ok && m1.att.map((x) => x.type).join() === 'text/html,application/pdf' && /_GUI_THU\.html$/.test(m1.att[0].name) && /_GUI_THU\.pdf$/.test(m1.att[1].name) && /^\[Gửi thử\]/.test(m1.subject) && Buffer.from(m1.att[0].b64, 'base64').toString('utf8') === w.viz && snaps().length === 1, JSON.stringify([t1.rpt, m1 && m1.att.map((x) => x.name), snaps()]).slice(0, 500));
+  V(`spWeeklySend_({ kind: 'week' })`);
+  const s1 = rows(env, 'DIGESTS').find((r) => r[0] === 'SNAP|week|2026-12-21');
+  up('POSTS', [post('n1', PG, '2026-12-22', 9999, 10)]); V(`spWeeklySend_({ kind: 'week' })`);
+  const s2 = rows(env, 'DIGESTS').find((r) => r[0] === 'SNAP|week|2026-12-21');
+  check('S-35k gửi thật ⇒ ghi bản chụp 1 lần, gửi lại không ghi đè', s1 && JSON.parse(s1[3]).v === 1200 && JSON.parse(s2[3]).v === 1200, JSON.stringify([s1, s2]));
+  const pw = V(`(function (h) { return [h, spRptPdfHtml_(h)]; })(spWeeklySend_({ kind: 'week', dry: true }).html)`), cnt = (s, x) => s.split(x).length - 1;
+  check('S-35m bản PDF: mọi bảng hẹp hơn khung 700 px (không mất viền phải), email giữ nguyên', cnt(pw[0], 'width="700"') > 3 && cnt(pw[1], 'width="700"') === 1 && cnt(pw[1], 'width="694"') === cnt(pw[0], 'width="700"') - 1, cnt(pw[1], 'width="700"'));
+  const mo = V(`spWeeklySend_({ kind: 'month', dry: true })`);
+  check('S-35l báo cáo tháng dựng được cả email và file HTML', mo.ok && !mo.aiErr && /Báo cáo tháng 11\/2026/.test(mo.viz) && mo.hist.map((x) => x.nhan).join() === '08/2026,09/2026,10/2026,11/2026' && !/undefined|NaN/.test(mo.viz + mo.html), mo.aiErr + JSON.stringify(mo.hist));
 }
 
 console.log(`\n${pass} đạt, ${fail} chưa đạt.`);

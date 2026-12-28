@@ -34,10 +34,22 @@ jobs:
         run: node tools/crm/leave_test.mjs
       - name: Test báo cáo tuần cùng 1 kiểu ở 8 backend (dữ liệu giả)
         run: node tools/crm/report_test.mjs
-      - name: Test họp định kỳ (Training Hub + 6 backend, dữ liệu giả)
+      - name: Test họp định kỳ (Training Hub + 5 backend, dữ liệu giả)
         run: node tools/crm/meeting_test.mjs
+      - name: Test gộp Management vào Back Office + việc giao chéo 2 phòng (dữ liệu giả)
+        run: node tools/crm/mgmt_merge_test.mjs
+      - name: Test cập nhật tham dự thầu + doanh số dự kiến (dữ liệu giả)
+        run: node tools/crm/join_test.mjs
+      - name: Test địa bàn Surgical Viet Ha / Thang / Khang (luật chung + đổi PIC trên CRM, dữ liệu giả)
+        run: node tools/terr_test.mjs && node tools/crm/terr_test.mjs && node tools/crm/ten_test.mjs
+      - name: Thử đếm lệnh thiếu đăng nhập (5 máy chủ CRM)
+        run: node tools/crm/access_test.mjs
+      - name: Thử bản lưu tạm nén của máy chủ CRM (dữ liệu giả)
+        run: node tools/crm/fast_test.mjs && node tools/crm/fast_th_test.mjs
       - name: Test yêu cầu làm rõ HSMT (dữ liệu giả)
         run: node tools/msc/test_lamro.mjs
+      - name: Test email thầu không lặp (dữ liệu giả)
+        run: python3 tools/notify/test_sent_log.py
   status:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

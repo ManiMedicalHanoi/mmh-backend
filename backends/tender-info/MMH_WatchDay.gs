@@ -3,7 +3,7 @@
    cần theo thứ tự 1 kết quả · 2 gói đang tham dự chưa có kết quả · 3 gói ra kế hoạch · 4 gói ra hồ sơ có dòng sản phẩm mà MANI có mã đáp ứng,
    bố cục gọn như email mở thầu, có doanh số ước tính cho MMH") — DỮ LIỆU CÓ CẤU TRÚC cho email sáng "Cập nhật thầu" (tools/notify/tender_digest.py v2).
 
-   botPicDay {key, days (mặc định 1; thứ Hai 3), pic (tuỳ chọn)} ⇒ { people: [{ pic, line, mail, kq, pend, kh, tb }] }
+   botPicDay {key, days (mặc định 1; thứ Hai 3), pic (tuỳ chọn), skip: {phần trước @ của email: {kq, tb, kh: [số gói đã gửi]}}} ⇒ { people: [{ pic, line, mail, kq, pend, kh, tb }] }
      kq   = tin KẾT QUẢ mới trong cửa sổ ở phạm vi của PIC (wtrScope_: địa bàn · khách CRM · tỉnh / chủ đầu tư theo dõi thêm) có mặt hàng nhóm SP MMH
             trong Danh sách hàng hóa (wtaEvid_) — mỗi mặt hàng: tên, hãng, SL, đơn giá, nhà thầu trúng, MANI? NPP của MMH? + doanh số ước tính (USD, wtpEst_)
      pend = gói NPP của MMH ĐANG dự, chưa có kết quả (Thông tin thầu MANI ② Kết quả = Pending, cột PIC phụ trách) — TOÀN BỘ danh sách hiện tại, không chỉ tin mới
@@ -12,7 +12,7 @@
    Doanh số ước tính = SL × giá bán TB MMH → NPP theo nhóm Mani cấp 2 (MMH_WatchPrice.gs); SL / đơn vị đọc từ dòng HSMT (cột ĐVT + số lượng), không đọc được ⇒ 0.
    Chỉ đọc, không ghi gì. Máy chủ KHÔNG email — GitHub dựng + gửi từ mmh.notify.
    ════════════════════════════════════════════════════════════════════ */
-const WTDY = { VER: '1.2', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
+const WTDY = { VER: '1.3', MAX: { kq: 15, pend: 30, kh: 12, tb: 20 }, LINES: 8,
   NOT: /\besd\b|nội soi|noi soi|cầm máu|cam mau|endoscop|cắt đốt|cat dot|dao điện|dao dien|dao mổ điện|siêu âm|sieu am|plasma|laser/i,
   UNIT: /^(cái|cai|chiếc|chiec|sợi|soi|tép|tep|cây|cay|mũi|mui|hộp|hop|vỉ|vi|bộ|bo|gói|goi|túi|tui|tuýp|tuyp|lọ|lo|chai|ống|ong|kit|set|pcs?|ea|xilanh|xi lanh|syringe|cuộn|cuon)$/i };
 
@@ -28,14 +28,16 @@ function wtdyAction_(p) {
   const out = { ok: true, v: WTDY.VER, from: fromDay, to: toDay, days: days, total: { kh: G.kh.length, tb: G.tb.length, kq: G.kq.length }, people: [] };
   people.forEach(function (pp) {
     const R = { pic: pp.pic, line: pp.line, mail: pp.mail, kq: [], pend: [], kh: [], tb: [] };
+    const SK = ((typeof p.skip === 'string' ? wtJson_(p.skip, {}) : p.skip) || {})[wtS_(pp.mail).split('@')[0].toLowerCase()] || {};   // 28/12/2026: số gói người này đã nhận ở các email trước (GitHub đọc hộp Đã gửi) ⇒ bỏ TRƯỚC khi cắt theo MAX
     const inPend = {}; PEND.forEach(function (x) { inPend[wtBare_(x.no)] = 1; });
     ['kq', 'kh', 'tb'].forEach(function (st) {
-      const seen = {};
+      const seen = {}; (SK[st] || []).forEach(function (n) { seen[wtBare_(n)] = 1; });
       G[st].forEach(function (it) {
         if (seen[it.bare]) return;
         const sc = wtrScope_(pp, it); if (!sc) return;
         if (st === 'tb') { const od = wtDateOf_(it.open); if (od && od < toDay) return; if (inPend[it.bare]) return; }   // đã đóng thầu / NPP của MMH đã dự (phần 2) ⇒ không vào Hồ sơ mời thầu mới
-        const rel = wtaRel_(it, pp.line, G.B), E = wtaEvid_(rel);
+        const rel = wtrGhim_(pp, it, sc, wtaRel_(it, pp.line, G.B)); if (!rel) return;
+        const E = wtaEvid_(rel);
         E.goods = E.goods.filter(function (g) { return !WTDY.NOT.test(wtS_(g.name)); });
         E.doc = E.doc.filter(function (d) { return !WTDY.NOT.test(wtS_(d.item || d.snip)); });
         if (!E.goods.length && !E.doc.length) return;
@@ -115,8 +117,7 @@ function wtdyQty_(snip) {
 function wtdyPendExt_(raw) {
   const L = Array.isArray(raw) ? raw : (wtJson_(wtS_(raw), []) || []);
   return L.map(function (x) {
-    const prov = wtS_(x.prov), terr = wtrTerr_(prov, wtS_(x.inv) + ' ' + wtS_(x.name));
-    const pics = WTR.PEOPLE.filter(function (q) { return q.line === 'surg' && q.terr === terr; }).map(function (q) { return q.pic.toLowerCase(); });
+    const prov = wtS_(x.prov), pics = wtrSurgTo_(prov, wtS_(x.inv), wtS_(x.name)).map(function (q) { return q.toLowerCase(); });
     return { stage: 'pend', no: wtS_(x.no), inv: wtS_(x.inv), name: wtS_(x.name).slice(0, 200), prov: prov, spec: 'Nhãn khoa', grp: [], pics: pics, npp: [].concat(x.npp || []),
       lots: (x.lots || []).slice(0, WTDY.LINES), bid: +x.bid || 0, usd: +x.usd || 0, dur: +x.dur || 0, first: '', opened: wtS_(x.opened), page: wtS_(x.page), src: 'npp' };
   });
@@ -137,7 +138,7 @@ function wtdyPend_(T) {
       const b = wtBare_(no);
       const P = out[b] = out[b] || { stage: 'pend', no: no, inv: wtS_(r['Chủ đầu tư']), name: wtS_(r['Tên gói thầu']).slice(0, 200), prov: wtS_(r['Tỉnh thành']),
         spec: wtS_(r['Chuyên khoa']), grp: [], pics: [], npp: [], lots: [], bid: 0, usd: 0, first: wtS_(r['Lần đầu thấy']).slice(0, 10), page: wtS_(r['Trang gói']) };
-      wtS_(r['PIC phụ trách']).split(/\s*[,;·]\s*/).forEach(function (x0) { wtrMates_(x0.trim()).forEach(function (x) { x = x.toLowerCase(); if (x && P.pics.indexOf(x) < 0) P.pics.push(x); }); });
+      wtS_(r['PIC phụ trách']).split(/\s*[,;·]\s*/).forEach(function (x0) { wtrToOf_(x0.trim(), wtS_(r['Tỉnh thành']), wtS_(r['Chủ đầu tư']), wtS_(r['Tên gói thầu'])).forEach(function (x) { x = x.toLowerCase(); if (x && P.pics.indexOf(x) < 0) P.pics.push(x); }); });
       const g = wtbkGrpName_(r['Nhóm sản phẩm MMH']); if (g && P.grp.indexOf(g) < 0) P.grp.push(g);
       const n = wtS_(r['NPP của MMH']); if (n && P.npp.indexOf(n) < 0) P.npp.push(n);
       const bid = wtpNum_(r['Giá sau hiệu chỉnh / giảm giá (VND)']) || wtpNum_(r['Giá dự thầu (VND)']);

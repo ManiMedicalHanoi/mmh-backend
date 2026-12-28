@@ -12,6 +12,7 @@ Dữ liệu: tender-info botPicDay (MMH_WatchDay.gs). Mã MANI đáp ứng: npp_
 import re, sys, pathlib, datetime
 import mailkit as K
 import lamro as LR         # 26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
+import joinlink as JL      # 28/12/2026: link "Cập nhật tham dự" ở gói kế hoạch + đang mời thầu
 import revsum as RS        # 05/12/2026: thanh doanh số + gói theo giai đoạn của PIC
 import pend_status as PS   # 03/12/2026: tình hình mở thầu (hạng giá, nhà thầu cùng dự) + link thẳng hồ sơ
 
@@ -108,7 +109,8 @@ def pkg_cell(x, when=''):
         tag = '<br>' + K.color('Khách hàng của bạn' + (': ' + x['why'] if x.get('why') else ''), 'info', bold=False)
     meta = ' · '.join(t for t in [x.get('prov') or '', x.get('no') or '', when] if t)
     gp = ('<br>' + K.mute('Giá gói: ') + K.b(mil(x['price']))) if x.get('price') and x.get('stage') in ('kh', 'tb') else ''
-    return '<b>%s</b><br>%s<br>%s%s%s%s' % (K.link(url, x.get('inv') or '—'), esc((x.get('name') or '')[:140]), K.mute(meta), gp, tag, LR.note(x.get('no')))     # LR: yêu cầu làm rõ HSMT
+    jl = JL.link(x.get('no'), x.get('inv'), x.get('prov'), [l.get('code') or l.get('grp') for l in x.get('lines') or []], x.get('open'), x.get('name')) if x.get('stage') in ('kh', 'tb') else ''
+    return '<b>%s</b><br>%s<br>%s%s%s%s%s' % (K.link(url, x.get('inv') or '—'), esc((x.get('name') or '')[:140]), K.mute(meta), gp, tag, LR.note(x.get('no')), jl)     # LR: yêu cầu làm rõ HSMT
 
 
 def more(n, shown):
@@ -246,7 +248,9 @@ def sec_doc(L, kind):
 
 def build(P, other, day, fr, to, SUM=None):
     """P = 1 người của botPicDay; other = thông báo RH_Notify khác (Theo dõi thầu: nhắc mốc, tự cập nhật…)"""
-    kq, pend, kh, tb = P.get('kq') or [], P.get('pend') or [], P.get('kh') or [], P.get('tb') or []
+    kq, moi, kh, tb = P.get('kq') or [], P.get('pend') or [], P.get('kh') or [], P.get('tb') or []
+    bo = P.get('bo')                                      # 28/12/2026: có sổ đã gửi ⇒ phần 2 chỉ liệt kê gói mới dự / tình hình đổi; tổng số vẫn tính đủ
+    pend = P['pend_all'] if bo is not None else moi
     s_kq = sum(x.get('usdMmh') or 0 for x in kq); s_kqm = sum(x.get('usd') or 0 for x in kq)
     s_pd = sum(x.get('usd') or 0 for x in pend); s_kh = sum(x.get('usd') or 0 for x in kh); s_tb = sum(x.get('usd') or 0 for x in tb)
     tb_html, n_tb = sec_doc(tb, 'tb') if tb else ('', 0)
@@ -258,8 +262,9 @@ def build(P, other, day, fr, to, SUM=None):
     f_tb = sum(fy_part(x.get('usd') or 0, x, 'tb') for x in tb); f_kh = sum(fy_part(x.get('usd') or 0, x, 'kh') for x in kh)
     def code_note(n): return ('<br>' + K.color('%d gói có mã MANI đáp ứng' % n, 'ok', bold=False)) if n else ''
     rows = [K.p('Dear %s,' % esc(P['pic'])),
-            K.p('Hệ thống Theo dõi thầu tổng hợp tình hình thầu trong phạm vi của bạn (địa bàn, khách hàng CRM, chủ đầu tư bạn theo dõi) từ <b>%s</b> đến <b>%s</b>, '
-                'chỉ gồm gói có mặt hàng nhóm sản phẩm MMH đọc được trong hồ sơ:' % (dmy(fr), dmy(to))),
+            K.p('Hệ thống Theo dõi thầu tổng hợp tình hình thầu trong phạm vi của bạn (địa bàn, khách hàng CRM, chủ đầu tư bạn theo dõi) %s, '
+                'chỉ gồm gói có mặt hàng nhóm sản phẩm MMH đọc được trong hồ sơ:' % (
+                    'từ <b>%s</b> đến <b>%s</b>' % (dmy(fr), dmy(to)) if bo is None else 'ngày <b>%s</b>. Email chỉ gồm tin mới hoặc có thay đổi so với các email trước' % day)),
             K.table(['Giai đoạn', 'Số gói', 'Giá trị', 'Doanh số MMH ước tính (USD)', 'Ước tính FY%d (USD)' % FY], [
                 ['1. Kết quả trúng thầu mới', str(len(kq)), (usd(v_kq / RATE) + ' USD<br>' + K.mute('giá trúng')) if v_kq else '—',
                  (K.color(usd(s_kq), 'ok') + ' MMH trúng') if s_kq else '—', usd(f_kq)],
@@ -284,8 +289,14 @@ def build(P, other, day, fr, to, SUM=None):
                                  title='Số liệu %s %s của bạn' % (RS.LINE_NAME.get(S.get('line'), ''), S.get('fy', '')))
     rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
     rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
-    rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, chưa có kết quả · %d gói' % len(pend)))
-    rows.append(sec_pend(pend_order(pend)) if pend else K.p(K.mute('Không có gói nào đang chờ kết quả.')))
+    if bo is None:
+        rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, chưa có kết quả · %d gói' % len(pend)))
+        rows.append(sec_pend(pend_order(pend)) if pend else K.p(K.mute('Không có gói nào đang chờ kết quả.')))
+    else:
+        rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, mới hoặc có thay đổi · %d gói' % len(moi)))
+        if moi: rows.append(sec_pend(pend_order(moi)))
+        cu = len(pend) - len(moi)
+        rows.append(K.p(K.mute('%d gói đang dự khác không có thay đổi hoặc đã có thư riêng.' % cu if cu else '' if moi else 'Không có gói nào đang chờ kết quả.')) if cu or not moi else '')
     rows.append(K.h(3, 'Hồ sơ mời thầu mới · %d gói' % len(tb)))
     rows.append(tb_html if tb else K.p(K.mute('Không có hồ sơ mời thầu mới có mặt hàng nhóm SP MMH.')))
     rows.append(K.h(4, 'Kế hoạch lựa chọn nhà thầu mới · %d gói' % len(kh)))
@@ -296,7 +307,7 @@ def build(P, other, day, fr, to, SUM=None):
     rows.append(K.p('Tender Map: ' + K.link(MAP + '?v=fu', 'xem toàn bộ trên bản đồ')))
     rows.append(K.sign())
     n = len(kq) + len(kh) + len(tb)
-    subj = '[Cập nhật thầu] %s · %d kết quả · %d đang dự · %d mời thầu · %d kế hoạch' % (day, len(kq), len(pend), len(tb), len(kh))
+    subj = '[Cập nhật thầu] %s · %d kết quả · %d đang dự%s · %d mời thầu · %d kế hoạch' % (day, len(kq), len(moi), ' có thay đổi' if bo is not None else '', len(tb), len(kh))
     text = 'Dear %s,\n\nHệ thống Theo dõi thầu: %d kết quả, %d gói đang dự, %d hồ sơ mời thầu, %d kế hoạch mới. Xem email ở chế độ HTML hoặc mở %s' % (
         P['pic'], len(kq), len(pend), len(tb), len(kh), MAP)
     return subj, K.doc(rows), text, n

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * MMH_Meeting.gs — v1.0 (26/12/2026, Giám đốc yêu cầu) — GIỐNG HỆT ở marketing · backoffice · management · crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi khác)
+ * MMH_Meeting.gs — v1.0 (26/12/2026, Giám đốc yêu cầu) — GIỐNG HỆT ở marketing · backoffice · crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi khác)
  * HỌP ĐỊNH KỲ (Meeting 1 giữa tháng · Meeting 2 cuối tháng của từng nhóm, MMH Monthly Meeting đầu tháng) vào BÁO CÁO TUẦN của MỌI người tham dự.
  *   · Dữ liệu do Training Hub ghi (RH_Meeting.gs, sheet RH_Meetings của Training Master) — ở đây CHỈ ĐỌC, không chép vào sheet WEEKLY / ALL TASK.
  *   · mtgKeys_(): Key task ảo, 1 sub-task / người tham dự (cùng dạng readWeekly / stRead_) ⇒ có trong email + PDF báo cáo tuần, ngày họp tính là đã có việc (MMH_PlanGap / MMH_DayGap).

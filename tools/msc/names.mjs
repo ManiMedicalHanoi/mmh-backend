@@ -4,13 +4,17 @@
 // Chạy trong workflow "Theo dõi gói thầu — đối chiếu tên" (WT_BOT_KEY). NAMES_MODE=report ⇒ chỉ in báo cáo, không ghi.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { withSvc } from '../lib/svc.mjs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const KEY = process.env.WT_BOT_KEY, MODE = process.env.NAMES_MODE || 'sync';
 const W = { console };
 vm.createContext(W);
 vm.runInContext(fs.readFileSync('backends/tender-info/MMH_WatchNames.gs', 'utf8'), W);
-try { vm.runInContext(fs.readFileSync('backends/crm-surgical/MMH_AccNames.gs', 'utf8'), W); } catch (e) { console.log('Không đọc được tên chuẩn Surgical:', e.message); }
+try { for (const f of ['MMH_AccNames', 'MMH_NameFix']) vm.runInContext(fs.readFileSync('backends/crm-surgical/' + f + '.gs', 'utf8'), W); } catch (e) { console.log('Không đọc được tên chuẩn Surgical:', e.message); }
 const STD = W.VM_STD || {};
+// "Trung tâm Y tế Thành Sen (ĐK thành phố Hà Tĩnh cũ)" ⇒ so cả tên mới lẫn tên cũ; tên có "cơ sở …" chỉ so tên cũ (không nhầm sang bệnh viện chính)
+const stdAlt = (n) => { const m = String(n || '').match(/^(.*?)\s*\((.*?)\s*cũ\)$/); if (!m) return [n];
+  const cu = m[2].replace(/^ĐK\s+/, 'Bệnh viện Đa khoa '); return /cơ sở/i.test(m[1]) ? [cu] : [m[1], cu]; };
 const get = async (u) => { const r = await fetch(u, { redirect: 'follow' }); return r.text(); };
 const post = async (u, b) => { const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), redirect: 'follow' }); return JSON.parse(await r.text()); };
 
@@ -46,9 +50,9 @@ FAC.forEach(f => add('csyt', { code: f.id, name: f.n, alt: f.alias, prov: f.o ||
 for (const team of ['surgical', 'dental', 'eyeless']) {
   const k = 'crm-' + team; if (!B[k] || !B[k].url) continue;
   let L = [];
-  try { const j = JSON.parse(await get(B[k].url + '?action=customerIndex')); L = j.rows || []; } catch (e) { console.log(k, 'lỗi đọc customerIndex:', e.message); continue; }
+  try { const j = JSON.parse(await get(B[k].url + '?' + new URLSearchParams(await withSvc(k, { action: 'customerIndex' })))); L = j.rows || []; } catch (e) { console.log(k, 'lỗi đọc customerIndex:', e.message); continue; }
   L.filter(c => c.code && c.name).forEach(c => {
-    const alt = []; if (team === 'surgical' && STD[c.code]) alt.push(STD[c.code][0]);
+    const alt = []; if (team === 'surgical' && STD[c.code]) alt.push(...stdAlt(STD[c.code][0])); if (team === 'surgical' && W.nmfAlt_) alt.push(...W.nmfAlt_(c.code, c.name).filter(x => !alt.includes(x)));
     const f = facOf([c.name, ...alt], c.province); if (f) alt.push(f.n, ...f.alias);
     add(k, { code: c.code, name: c.name, alt, prov: c.province, type: c.type, pic: c.pic }, f ? { csyt: f.id, csytName: f.n } : {});
   });

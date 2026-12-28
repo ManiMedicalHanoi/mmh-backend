@@ -188,7 +188,9 @@ function faDerive_(o){
   var t = o.type || fcType_(o.code), pr = faPriceOf_(o.code, t);
   o.type = t; o.kindName = FC_KIND_NAME[fcKind_(t)] || 'Dao';
   o.man = faStr_(o.man);
-  if(!o.pic || o.man.indexOf('pic') < 0) o.pic = fuXtra_(o.prov, o.hosp, '', [fcKind_(t)]) || fuTerrOf_(o.prov, o.hosp, '') || o.pic || '';   /* v1.11: Manipler Đà Nẵng cũ ⇒ Khang */
+  if(!o.pic || o.man.indexOf('pic') < 0) o.pic = fuXtra_(o.prov, '', '', [fcKind_(t)], o.hosp) || fuTerrOf_(o.prov, '', '', o.hosp) || o.pic || '';   /* v1.11: Manipler Đà Nẵng cũ ⇒ Khang */
+  /* 28/12/2026 (người dùng): ghim da ở Đà Nẵng = Khang qua An Tâm (MHI không phụ trách Đà Nẵng) ⇒ dòng dự báo chưa có nhà phân phối thật thì ghi An Tâm */
+  if(fcKind_(t) === 'ghim' && terrKey_(o.prov) === 'danang' && !/^(HV|IC)\b/.test(faStr_(o.src))) o.npp = MMH_TERR.NPP_GHIM_DN;
   var c = fcCalc_(o, pr.per);
   o.end = c.end; o.per = Math.round(c.per * 100) / 100; o.price = pr.per; o.valMonth = Math.round(c.valMonth); o.n = c.n; o.qtyFy = Math.round(c.qtyFy);
   o.valFy = Math.round(c.valFy); o.months = c.months.map(function(x){ return Math.round(x * 10) / 10; });
@@ -264,6 +266,40 @@ function faGrpFill_(rows){
   var mani = {}; rows.forEach(function(r){ if(r.grp === FC.GRP.E || r.grp === FC.GRP.D) mani[faHk_(r)] = 1; });
   rows.forEach(function(r){ if(!r.grp) r.grp = r.kenh === 'Tư nhân' ? FC.GRP.P : (mani[faHk_(r)] ? FC.GRP.D : FC.GRP.M); });
 }
+/* ── 28/12/2026 (người dùng): Sales chọn Có thể tham dự / Không tham dự (Theo dõi thầu ▸ join, why) ⇒ dòng ② Duy trì / ③ Mở mới cùng bệnh viện + nhóm sản phẩm:
+   Không tham dự ⇒ Giai đoạn "Không tham dự" (không tính vào dự báo); đầu Ghi chú "[Tham dự] … | "; cột Sales đã sửa có chữ "join" để lượt sau biết đường gỡ.
+   Áp dụng cho kỳ thầu của lần đánh giá: tháng bắt đầu của dòng ≤ tháng đánh giá + 11 (có hợp đồng mới ⇒ kỳ sau, không áp dụng nữa). Sales tự sửa Giai đoạn ở dòng đó SAU lần đánh giá ⇒ giữ của Sales. */
+var FA_JOIN_RE = /^\[Tham dự\][^|]*(\|\s*|$)/;                       /* faStr_ gộp xuống dòng ⇒ ngăn với ghi chú của Sales bằng " | " */
+function faJoinMap_(){
+  var m = {};
+  fuCases_().forEach(function(c){
+    if(!c.join || c.stage >= 11 || /^TEST/i.test(c.pic) || (!c.jraw && /^Hệ thống/.test(c.pic))) return;   /* bước 10 do hệ thống tự ghi (NPP không có tên lúc mở thầu) mà Sales chưa đánh giá ⇒ không áp dụng */
+    var hk = fcHk_(c.hosp, fcProv_(c.prov)), at = String(c.at || '');
+    fuKindsOf_(c).forEach(function(k){ var key = hk + '|' + k; if(!m[key] || at > m[key].at) m[key] = { no:c.join === FU.JOIN.no, join:c.join, why:c.why, stage:c.stageName, at:at, by:c.pic, no0:c.jno || c.tbmt || '' }; });
+  });
+  return m;
+}
+/* 1 dòng ⇒ true nếu có đổi. Không tham dự ⇒ Giai đoạn đổi, giai đoạn cũ nhớ trong chữ "join<n>" (n = vị trí trong FC.STAGES) để trả lại khi Sales đổi ý;
+   Có thể tham dự ⇒ chỉ ghi vào Ghi chú (giai đoạn của Sales giữ nguyên, doanh số vẫn là kỳ vọng) */
+function faJoinRow_(r, m){
+  if(!faAuto_(r.id) || (r.grp !== FC.GRP.D && r.grp !== FC.GRP.M)) return false;
+  var man = faStr_(r.man).split(',').filter(String), jt = man.filter(function(x){ return /^join\d*$/.test(x); })[0] || '', sig = r.stage + '|' + r.note + '|' + r.man;
+  var J = m[faHk_(r) + '|' + fcKind_(r.type || fcType_(r.code))];
+  if(J && +r.start > fcMonth_(J.at) + 11) J = null;                              /* đã có hợp đồng mới ⇒ kỳ thầu sau */
+  if(J && man.indexOf('stage') >= 0 && faAt_(r.at) > J.at.slice(0, 16)) J = null;  /* Sales tự sửa dòng này sau lần đánh giá */
+  if(jt){ var ov = man.indexOf('stage') >= 0 && r.stage !== FU.JOIN.no; if(!ov && r.stage === FU.JOIN.no) r.stage = jt.length > 4 ? FC.STAGES[+jt.slice(4)] || '' : '';
+    man = man.filter(function(x){ return x !== jt; }); r.note = faStr_(r.note).replace(FA_JOIN_RE, ''); r.man = man.join(','); }
+  if(J){
+    var i0 = FC.STAGES.indexOf(r.stage), tag = 'join';
+    if(J.no){ if(i0 >= 0 && r.stage !== FU.JOIN.no) tag += i0; r.stage = FU.JOIN.no; }
+    r.man = man.concat(tag).join(',');
+    r.note = ('[Tham dự] ' + J.join + (J.why ? ': ' + J.why.replace(/\|/g, '/') : '') + ' (' + [J.by, fuD2_(J.at), J.no0].filter(String).join(', ') + ') | ' + faStr_(r.note)).replace(/ \| $/, '');
+    if(!faAt_(r.at) || faAt_(r.at) < J.at.slice(0, 16)){ r.at = J.at.slice(0, 16); r.by = J.by; }
+  }
+  return sig !== r.stage + '|' + r.note + '|' + r.man;
+}
+function faAt_(v){ return v instanceof Date ? (isNaN(v) ? '' : Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm')) : faStr_(v).slice(0, 16); }
+function faJoinApply_(rows){ try{ var m = faJoinMap_(); rows.forEach(function(r){ faJoinRow_(r, m); }); }catch(e){ Logger.log('faJoinApply_: ' + e.message); } }
 /* lưu 1 gói ở "Theo dõi thầu" ⇒ cập nhật ngay các dòng S|<mã theo dõi>|… (không chờ lượt đồng bộ) */
 function faCaseUpsert_(caseId){
   faFy_();
@@ -283,6 +319,10 @@ function faCaseUpsert_(caseId){
       var row = faRowOut_(c);
       if(idx >= 0) sh.getRange(idx + 2, 1, 1, row.length).setValues([row]); else sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
     });
+    /* dòng ② ③ của đúng bệnh viện: ghi ngay trạng thái tham dự (hoặc gỡ khi gói chuyển bước khác) */
+    var cs = fuCases_().filter(function(c){ return c.id === caseId; })[0];
+    if(cs){ var hk = fcHk_(cs.hosp, fcProv_(cs.prov)), jm = faJoinMap_();
+      faRead_(sh).forEach(function(r, i){ if(faHk_(r) !== hk || !faJoinRow_(r, jm)) return; faDerive_(r); var o = faRowOut_(r); sh.getRange(i + 2, 1, 1, o.length).setValues([o]); }); }
     return mine.length;
   } finally { lock.releaseLock(); }
 }
@@ -331,6 +371,7 @@ function faSync_(opt){
     Object.keys(sales).forEach(function(id){ var o = sales[id]; if(o.kenh !== 'Tư nhân' && fuNum_(o.qty) > 0 && +o.start > 0 && !FC.OUT_STAGES[o.stage]) cover[faHk_(o) + '|' + (o.type || fcType_(o.code))] = 1; });
     out.forEach(function(r){ if((r.grp === FC.GRP.D || r.grp === FC.GRP.M) && cover[faHk_(r) + '|' + r.type]) r.stale = 'Thay bằng gói Sales đang theo dõi'; });
     /* dòng tự động cũ không còn trong dữ liệu: giữ nếu Sales đã sửa / ghi chú, còn lại bỏ */
+    faJoinApply_(out);                                                          /* 28/12/2026: Sales đã chọn Có thể / Không tham dự ⇒ ghi vào dòng ② ③ */
     old.forEach(function(o){
       if(!faAuto_(o.id) || seen[o.id]) return;
       if(o.man || o.note || o.prog || o.cfg || o.chance || (o.stage && o.stage !== 'Đã trúng thầu' && o.stage !== 'Đang dự thầu')){ o.stale = 'Gói đã thay (dữ liệu thầu mới)'; out.push(o); }
@@ -461,7 +502,9 @@ function faDel_(p){
 }
 function faSyncApi_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
-  return faSync_({ dry:tfS_(p.dry) === '1' });
+  var tr = tfS_(p.dry) === '1' ? null : terrAuto_();                                /* MMH_TerrFix.gs: tới ngày thì đổi PIC trên danh sách khách, 1 lần */
+  var nf = tfS_(p.dry) === '1' ? null : nmfHeal_();                                /* MMH_NameFix.gs: dòng còn ghi tên khách cũ */
+  var r = faSync_({ dry:tfS_(p.dry) === '1' }); if(tr) r.terr = tr; if(nf) r.ten = nf; return r;
 }
 function faDiag_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }

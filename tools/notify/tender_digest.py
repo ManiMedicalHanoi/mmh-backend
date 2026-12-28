@@ -20,6 +20,7 @@ import mailkit as K  # noqa: E402  01/12/2026: khung email thầu chung (mẫu W
 sys.path.insert(0, str(HERE.parent))
 import digest_v2 as V2  # noqa: E402  03/12/2026: email sáng v2 — 4 giai đoạn + doanh số ước tính
 import pend_status as PS  # noqa: E402  03/12/2026: tình hình mở thầu gói đang dự + link thẳng hồ sơ
+import sent_log as SL  # noqa: E402  28/12/2026: không nhắc lại gói / thông báo người nhận đã có trong email trước
 
 TH = json.load(open(ROOT / 'backends.json', encoding='utf-8'))['training']
 URL, KEY = TH['url'], TH['scriptId'][-8:]
@@ -320,7 +321,15 @@ def main_v2():
     L = call(q)
     if L.get('skip') and MODE == 'live':
         print('Máy chủ:', L['skip']); return 0
-    D = ti_post({'action': 'botPicDay', 'days': days, 'pic': ONLY, 'pend': npp_pend()})
+    # 28/12/2026 (người dùng: "đảm bảo không lặp"): sổ đã gửi = hộp Đã gửi thật. Có sổ ⇒ lấy tin rộng từ lần gửi trước (không sót ngày bị lỗi), rồi bỏ những gì từng người đã nhận
+    H = None
+    for i in range(0 if FORCE else 2):       # force = cố ý gửi lại cả thư ⇒ không lọc
+        try: H = SL.load(); break
+        except Exception as e: print('::warning::Không đọc được sổ đã gửi (lần %d): %s' % (i + 1, type(e).__name__)); time.sleep(10)
+    if H and H['last'] and not DAYS.isdigit():
+        days = max(2, min(5, (now.date() - datetime.date.fromisoformat(H['last'])).days + 1))
+    skip = {w: {k: sorted(b[k]) for k in ('kq', 'tb', 'kh')} for w, b in H['by'].items()} if H else {}
+    D = ti_post({'action': 'botPicDay', 'days': days, 'pic': ONLY, 'pend': npp_pend(), 'skip': skip})
     print('botPicDay: %s → %s · %d người · %s ms' % (D.get('from'), D.get('to'), len(D.get('people') or []), D.get('ms')))
     enrich_all(D, L)
     if MODE in ('pend', 'pendry'):
@@ -336,31 +345,40 @@ def main_v2():
         nt = notes.get(P['pic'].lower()) or {}
         other = [x for x in (nt.get('items') or []) if x.get('app') in OTHER_KINDS or x.get('kind') in ('files', 'stage')]
         if not (P.get('kq') or P.get('kh') or P.get('tb') or P.get('pend') or other): continue
+        hdr = {}
+        if H:
+            P0 = P; P, other, bo = SL.fresh(P0, other, H, P0.get('mail') or nt.get('email'))
+            P['pend_all'], P['bo'] = P0.get('pend') or [], bo
+            hdr = {SL.HDR: SL.pack(P0, other)}
+            print('·', P['pic'], '· mới: %d kết quả, %d đang dự, %d mời thầu, %d kế hoạch, %d thông báo · không nhắc lại: %d gói đang dự không đổi, %d đã có thư riêng, %d đã báo' % (
+                len(P.get('kq') or []), len(P['pend']), len(P.get('tb') or []), len(P.get('kh') or []), len(other), bo['pend'], bo['thu'], bo['cu']))
+            if MODE == 'live' and not (P.get('kq') or P.get('kh') or P.get('tb') or P['pend'] or other): continue
         # 04/12/2026 (người dùng: "không có gói nào thì đừng gửi như ngày thứ Hai"): chỉ còn danh sách gói NPP đang dự (không có tin mới) ⇒ không gửi, kể cả thứ Hai
-        if not (P.get('kq') or P.get('kh') or P.get('tb') or other) and MODE == 'live': continue
+        if not H and not (P.get('kq') or P.get('kh') or P.get('tb') or other) and MODE == 'live': continue
         subj, body, text, n = V2.build(P, other, day, D.get('from'), D.get('to'), SUM)
-        jobs.append((P, nt, subj, body, text))
+        jobs.append((P, nt, subj, body, text, hdr))
     OUT.mkdir(exist_ok=True)
-    for P, nt, subj, body, text in jobs:
+    for P, nt, subj, body, text, hdr in jobs:
         (OUT / ('v2_%s.html' % P['pic'].replace(' ', '_'))).write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
         print('·', P['pic'], '·', subj)
     (OUT / 'picday.json').write_text(json.dumps(D, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(V2.JL.dem())
     if MODE == 'dry': return 0
     if not notify_mail.ready():
         print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
     if MODE == 'test':
         t = L.get('test') or {}
         if not t.get('email'): print('::error::Không tìm thấy email của', TEST_TO); return 1
-        for P, nt, subj, body, text in jobs[:6]:
+        for P, nt, subj, body, text, hdr in jobs[:6]:
             notify_mail.send([addr(t['email'])], [], '[Thử] ' + subj + ' (' + P['pic'] + ')', body, text)
             print('Đã gửi thử', P['pic'], '⇒', t['pic'])
         return 0
     sent, fail = [], []
-    for P, nt, subj, body, text in jobs:
+    for P, nt, subj, body, text, hdr in jobs:
         em = addr(P.get('mail') or nt.get('email'))
         if not em: fail.append(P['pic']); continue
         try:
-            notify_mail.send([em], [], subj, body, text); sent.append(P['pic']); print('Đã gửi', P['pic'])
+            notify_mail.send([em], [], subj, body, text, headers=hdr, key='' if FORCE else 'sang|%s|%s' % (now.strftime('%Y-%m-%d'), SL.who(em))); sent.append(P['pic']); print('Đã gửi', P['pic'])
         except Exception as e:
             fail.append(P['pic']); print('::warning::Không gửi được', P['pic'], ':', str(e)[:200])
             if 'Authentication' in type(e).__name__: break

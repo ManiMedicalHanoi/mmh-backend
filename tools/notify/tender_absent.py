@@ -145,13 +145,20 @@ def main():
     if not d.get('ok'): print('::error::' + str(d.get('error') or d)[:200]); return 1
     LR.load(NR.post, [x['b'] for x in d['pkgs']])
     send, mark, cnt = {}, [], {}
+    LT, rieng = {}, 0                                       # 28/12/2026: Sales tích "Theo dõi gói này" đã nhận thư mở thầu riêng của gói ⇒ không báo lại ở đây
+    if MODE == 'live':
+        try: import sent_log as SL; LT = SL.load(45)['let']
+        except Exception as e: print('::warning::Không đọc được hộp Đã gửi:', type(e).__name__)
     for x in d['pkgs']:
         for spec, pics in x['pics'].items():
             res, hit = judge(x, spec, NR); cnt[res] = cnt.get(res, 0) + 1
             row = [x['no'], spec, ', '.join(pics), '', x['inv'], x['prov'], x['close']]
             if res == 'du': row[3] = 'NPP có dự'; mark.append(row)
             else:
-                for pic in pics: send.setdefault((pic, spec), []).append((x, res, hit, row))
+                can = [pic for pic in pics if x['b'] not in LT.get(str(d['mails'].get(pic) or '').split('@')[0].lower(), {})]
+                rieng += len(pics) - len(can)
+                if not can: row[3] = 'Đã có thư mở thầu riêng'; mark.append(row)
+                for pic in can: send.setdefault((pic, spec), []).append((x, res, hit, row))
     print('Gói đã mở thầu có sản phẩm MMH:', len(d['pkgs']), '· người CC:', len(d.get('cc') or []), '· chưa có biên bản:', d.get('wait'), '· chưa rõ tỉnh:', d.get('noProv'), '· kết quả xét:', cnt, '· email cần gửi:', len(send), '·', d.get('ms'), 'ms')
     if MODE == 'live' and not d.get('on'): print('Chưa bật gửi thật (mode = on).'); return 0
     if MODE == 'dry':
@@ -169,11 +176,13 @@ def main():
             part = L[i:i + 12]; subj, html = build(pic, spec, [z[:3] for z in part], NR)
             to = [d['mails'].get(pic)] if MODE == 'live' else tests
             if not any(to): print('Không tra được email người nhận'); bad += 1; continue
-            try: notify_mail.send(to, [m for m in cc if m not in to], ('[Thử] ' if MODE == 'test' else '') + subj, html, name='(Mở thầu, NPP không dự) Theo dõi thầu')
+            try: notify_mail.send(to, [m for m in cc if m not in to], ('[Thử] ' if MODE == 'test' else '') + subj, html, name='(Mở thầu, NPP không dự) Theo dõi thầu',
+                                      key='khongdu|%s|%s|%s' % (pic, spec, ','.join(sorted(z[0]['b'] for z in part))) if MODE == 'live' and not NO else '')
             except Exception as e: print('Gửi lỗi:', type(e).__name__); bad += 1; continue
             if MODE == 'live':
                 for z in part: z[3][3] = 'Đã báo Sales · ' + {'vang': 'NPP không dự', 'khongro': 'NPP không dự, chưa ghép được phần', 'phankhac': 'NPP dự phần khác, chưa ghép được phần'}[z[1]]
                 NR.post({'action': 'botAbsent', 'op': 'mark', 'rows': [z[3] for z in part]})
+    if rieng: print('Đã có thư mở thầu riêng, không báo lại:', rieng)
     if MODE == 'live' and mark: NR.post({'action': 'botAbsent', 'op': 'mark', 'rows': mark})
     print('Xong.', 'Lỗi gửi: %d' % bad if bad else '')
     return 1 if bad else 0

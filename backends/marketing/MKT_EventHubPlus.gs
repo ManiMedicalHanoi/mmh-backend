@@ -260,7 +260,7 @@ function ehSave2_(ss, me, op, d, events, evBy, now){
     var M = ehRead_(ss, 'MEETINGS'), nt, old6 = '';
     if (op === 'note.update'){
       nt = M.filter(function(x){ return ehS_(x.id) === ehS_(d.id); })[0]; if (!nt) return { ok:false, error:'Không thấy biên bản (có thể đã bị xoá).' };
-      if (ehS_(nt.by) !== me.pic && !ehCanEv_(me, ev6)) return { ok:false, code:'PERM', error:'Chỉ người ghi, Owner hoặc quản lý được sửa biên bản.' };
+      if (ehS_(nt.by) !== me.pic && !ehCanEv_(me, ev6)) return { ok:false, code:'PERM', error:'Chỉ người ghi, phụ trách chính hoặc quản lý được sửa biên bản.' };
       old6 = ehS_(nt.content) + ' ' + ehS_(nt.actions);
     } else nt = { id: /^tmp-/.test(ehS_(d.id)) || !ehS_(d.id) ? ehId_('M') : ehS_(d.id), eventId: ev6.id, by: me.pic, at: now, sample: ehS_(ev6.sample) ? 'x' : '' };
     nt.date = dt; nt.title = ehS_(d.title).slice(0, 200) || 'Họp ' + dt.slice(8) + '/' + dt.slice(5, 7); nt.attendees = ehS_(d.attendees).slice(0, 500);
@@ -274,7 +274,7 @@ function ehSave2_(ss, me, op, d, events, evBy, now){
   }
   if (op === 'note.delete'){
     var M2 = ehRead_(ss, 'MEETINGS'), nx = M2.filter(function(x){ return ehS_(x.id) === ehS_(d.id); })[0]; if (!nx) return { ok:true };
-    if (ehS_(nx.by) !== me.pic && !ehCanEv_(me, evBy[ehS_(nx.eventId)])) return { ok:false, code:'PERM', error:'Chỉ người ghi, Owner hoặc quản lý được xoá biên bản.' };
+    if (ehS_(nx.by) !== me.pic && !ehCanEv_(me, evBy[ehS_(nx.eventId)])) return { ok:false, code:'PERM', error:'Chỉ người ghi, phụ trách chính hoặc quản lý được xoá biên bản.' };
     ss.getSheetByName('MEETINGS').deleteRow(nx._r);
     ehLog_(ss, me, 'Xoá biên bản họp', nx.eventId, '', ehS_(nx.title) + ' · ' + ehS_(nx.date));
     return { ok:true, deleted: nx.id };
@@ -290,7 +290,7 @@ function ehSave2_(ss, me, op, d, events, evBy, now){
     if (op === 'task.remind'){
       var t1 = T.filter(function(t){ return ehS_(t.id) === ehS_(d.id); })[0]; if (!t1) return { ok:false, error:'Không thấy việc.' };
       var e1 = evBy[ehS_(t1.eventId)];
-      if (!ehCanEv_(me, e1)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc Owner của sự kiện được gửi nhắc.' };
+      if (!ehCanEv_(me, e1)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc phụ trách chính của sự kiện được gửi nhắc.' };
       if (!ehS_(t1.pic)) return { ok:false, error:'Việc chưa có người phụ trách.' };
       var ck = 'ehr_' + t1.id, last = cache.get(ck); if (last && !ehS_(e1.sample)) return { ok:false, error:'Đã nhắc việc này lúc ' + last + ' — chờ 20 phút rồi nhắc lại.' };
       cache.put(ck, Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm'), 1200);
@@ -299,7 +299,7 @@ function ehSave2_(ss, me, op, d, events, evBy, now){
       return { ok:true, reminded: [ehS_(t1.pic)] };
     }
     var e2 = evBy[ehS_(d.eventId)]; if (!e2) return { ok:false, error:'Không thấy sự kiện.' };
-    if (!ehCanEv_(me, e2)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc Owner của sự kiện được gửi nhắc.' };
+    if (!ehCanEv_(me, e2)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc phụ trách chính của sự kiện được gửi nhắc.' };
     var ck2 = 'ehre_' + e2.id; if (cache.get(ck2) && !ehS_(e2.sample)) return { ok:false, error:'Vừa nhắc cả đội sự kiện này — chờ 20 phút rồi nhắc lại.' };
     var lim = ehIso_(new Date(Date.now() + (parseInt(d.days, 10) || 7) * 864e5)), par = {}, who = {};
     T.forEach(function(t){ if (ehS_(t.parentId)) par[t.parentId] = 1; });
@@ -389,20 +389,20 @@ function ehDaily_(opt){
   who.forEach(function(pic){
     var mine = (per[pic] || []).sort(byDue), mo = own[pic] || [], wt = (wait[pic] || []).sort(byDue), bk = blk[pic] || [], cks = ck[pic] || [], paras = [];
     var late = mine.filter(function(x){ return x.late; }), soon = mine.filter(function(x){ return !x.late; }), ex = mgrs.indexOf(pic) >= 0 ? esc.sort(byDue) : [];
-    if (late.length) paras.push(ehList_('<b>' + late.length + ' việc quá hạn</b> — hoàn thành, hoặc chuyển “Pending” trên app nếu cần Owner hỗ trợ:', late, true));
+    if (late.length) paras.push(ehList_('<b>' + late.length + ' việc quá hạn</b>. Vui lòng hoàn thành, hoặc chọn “Đang vướng” trên app nếu cần phụ trách chính hỗ trợ:', late, true));
     if (soon.length) paras.push(ehList_('<b>' + soon.length + ' việc đến hạn</b> ' + (cfg.before ? 'trong ' + cfg.before + ' ngày tới' : 'hôm nay') + ':', soon, true));
     if (wt.length) paras.push(ehList_('<b>' + wt.length + ' việc đã nộp, chờ bạn duyệt</b> (người làm không bị nhắc nữa — việc đang nằm ở bạn):', wt, true));
-    if (bk.length) paras.push(ehList_('<b>' + bk.length + ' việc Pending</b>, người làm cần bạn hỗ trợ:', bk.map(function(x){ var t = {}; for (var k in x.task) t[k] = x.task[k]; t.note = 'Lý do Pending: ' + ehS_(x.task.block); return { task: t, ev: x.ev }; }), true));
+    if (bk.length) paras.push(ehList_('<b>' + bk.length + ' việc đang vướng</b>, người làm cần bạn hỗ trợ:', bk.map(function(x){ var t = {}; for (var k in x.task) t[k] = x.task[k]; t.note = 'Lý do vướng: ' + ehS_(x.task.block); return { task: t, ev: x.ev }; }), true));
     if (mo.length) paras.push(ehList_('Sự kiện bạn điều phối có <b>' + mo.filter(function(x){ return x.late; }).length + ' việc trễ</b> của người khác' +
                                       (mo.some(function(x){ return !ehS_(x.task.pic); }) ? ' và việc <b>chưa giao</b>' : '') + ':', mo.slice(0, 25), true));
     if (cks.length) paras.push({ html: '<p><b>Cập nhật tình hình tuần</b> (1 phút / sự kiện: Xanh · Vàng · Đỏ, đã làm gì, vấn đề tồn đọng):</p><ul style="padding-left:20px;margin:0 0 12px">' +
                                        cks.map(function(e){ return '<li><a href="' + EH.APP_URL + '#ev-' + encodeURIComponent(e.id) + '/week">' + ehH_(ehEvLine_(e)) + '</a></li>'; }).join('') + '</ul>',
                                  text: 'Cập nhật tình hình tuần:\n' + cks.map(function(e){ return '- ' + ehEvLine_(e) + '\n  ' + EH.APP_URL + '#ev-' + e.id + '/week'; }).join('\n') });
-    if (ex.length) paras.push(ehList_('<b>' + ex.length + ' việc trễ từ ' + escD + ' ngày / Pending từ 2 ngày</b> ở các sự kiện (bạn nhận vì là quản lý):', ex.slice(0, 30).map(function(x){ var t = {}; for (var k in x.task) t[k] = x.task[k]; t.note = (ehS_(t.pic) ? 'Người làm: ' + t.pic : 'Chưa giao người') + (ehS_(t.block) ? ' · Lý do Pending: ' + t.block : ''); return { task: t, ev: x.ev }; }), true));
+    if (ex.length) paras.push(ehList_('<b>' + ex.length + ' việc trễ từ ' + escD + ' ngày hoặc đang vướng từ 2 ngày</b> ở các sự kiện (bạn nhận vì là quản lý):', ex.slice(0, 30).map(function(x){ var t = {}; for (var k in x.task) t[k] = x.task[k]; t.note = (ehS_(t.pic) ? 'Người làm: ' + t.pic : 'Chưa giao người') + (ehS_(t.block) ? ' · Lý do vướng: ' + t.block : ''); return { task: t, ev: x.ev }; }), true));
     if (weekly && mgrs.indexOf(pic) >= 0){ paras.push(ehWeekly_(events, live, today, CK)); try { var gw = ehgWeekly_(events, T, today); if (gw.html) paras.push(gw); } catch(e){} }   /* v1.8 */
     if (!paras.length) return;
     var subj = '[Sự kiện MKT] Việc cần làm ' + Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'dd/MM') + ': ' +
-               [late.length ? late.length + ' quá hạn' : '', soon.length ? soon.length + ' sắp đến hạn' : '', wt.length ? wt.length + ' chờ bạn duyệt' : '', bk.length ? bk.length + ' Pending' : '',
+               [late.length ? late.length + ' quá hạn' : '', soon.length ? soon.length + ' sắp đến hạn' : '', wt.length ? wt.length + ' chờ bạn duyệt' : '', bk.length ? bk.length + ' đang vướng' : '',
                 mo.length ? mo.length + ' cần theo dõi' : '', cks.length ? 'cập nhật tuần' : '', ex.length ? ex.length + ' trễ lâu' : '', weekly && mgrs.indexOf(pic) >= 0 ? 'tổng hợp tuần' : ''].filter(String).join(' · ');
     var L = ehLetter_(pic, paras), u = U[pic], row = { at: ehNow_(), to: pic, kind: 'daily', eventId: '', taskId: '', subject: subj, ok: '', by: 'Hệ thống' };
     if (!u || !u.email) row.ok = 'Không có email';
@@ -433,12 +433,12 @@ function ehWeekly_(events, live, today, CK){
   if (!rows.length) return { html: '<p>Tổng hợp tuần: không có sự kiện nào đang theo dõi.</p>', text: 'Tổng hợp tuần: không có sự kiện nào đang theo dõi.' };
   var td = 'padding:6px 10px;border-bottom:1px solid #E6EAEF;text-align:left;vertical-align:top', col = { 'Xanh': '#2E7D4F', 'Vàng': '#B26B00', 'Đỏ': '#B83A2E' };
   var tw = ehWeekOf_(today), ckTxt = function(r){ var c = r.c; if (!c) return 'Chưa cập nhật'; return (ehS_(c.week) === tw ? '' : '(tuần ' + ehD2_(c.week).slice(0, 5) + ') ') + c.rag + (ehS_(c.block) ? ' · Tồn đọng: ' + ehS_(c.block) : '') + (ehS_(c.help) ? ' · Cần hỗ trợ: ' + ehS_(c.help) : ''); };
-  return { html: '<p><b>Tổng hợp tuần — sự kiện đang theo dõi</b> (30 ngày tới + đã diễn ra chưa đóng)</p><table style="border-collapse:collapse;font-size:13.5px;margin:0 0 12px"><tr><th style="' + td + '">Sự kiện</th><th style="' + td + '">Ngày</th><th style="' + td + '">Xong</th><th style="' + td + '">Trễ</th><th style="' + td + '">Pending</th><th style="' + td + '">Chưa giao</th><th style="' + td + '">Owner cập nhật tuần</th></tr>' +
+  return { html: '<p><b>Tổng hợp tuần — sự kiện đang theo dõi</b> (30 ngày tới + đã diễn ra chưa đóng)</p><table style="border-collapse:collapse;font-size:13.5px;margin:0 0 12px"><tr><th style="' + td + '">Sự kiện</th><th style="' + td + '">Ngày</th><th style="' + td + '">Xong</th><th style="' + td + '">Trễ</th><th style="' + td + '">Đang vướng</th><th style="' + td + '">Chưa giao</th><th style="' + td + '">Phụ trách chính cập nhật tuần</th></tr>' +
                    rows.map(function(r){ var c = r.c;
                      return '<tr><td style="' + td + '"><a href="' + EH.APP_URL + '#ev-' + encodeURIComponent(r.e.id) + '">' + ehH_(r.e.name) + '</a>' + (r.after ? '<br><span style="color:#B26B00">Đã diễn ra · chưa đóng</span>' : '') + '</td><td style="' + td + '">' + ehD2_(r.e.start) + '</td><td style="' + td + '">' + r.pct +
                        '%</td><td style="' + td + (r.late ? ';color:#B83A2E;font-weight:600' : '') + '">' + r.late + '</td><td style="' + td + (r.blk ? ';color:#B26B00;font-weight:600' : '') + '">' + r.blk + '</td><td style="' + td + '">' + r.none +
                        '</td><td style="' + td + (c ? ';color:' + (col[c.rag] || '#333') : ';color:#888') + '">' + ehH_(ckTxt(r)) + '</td></tr>'; }).join('') + '</table>',
-           text: 'Tổng hợp tuần — sự kiện đang theo dõi:\n' + rows.map(function(r){ return '- ' + r.e.name + ' · ' + ehD2_(r.e.start) + (r.after ? ' · đã diễn ra, chưa đóng' : '') + ' · xong ' + r.pct + '% · trễ ' + r.late + ' · Pending ' + r.blk + ' · chưa giao ' + r.none + ' · ' + ckTxt(r); }).join('\n') };
+           text: 'Tổng hợp tuần — sự kiện đang theo dõi:\n' + rows.map(function(r){ return '- ' + r.e.name + ' · ' + ehD2_(r.e.start) + (r.after ? ' · đã diễn ra, chưa đóng' : '') + ' · xong ' + r.pct + '% · trễ ' + r.late + ' · đang vướng ' + r.blk + ' · chưa giao ' + r.none + ' · ' + ckTxt(r); }).join('\n') };
 }
 
 /* ══════════ ④ DỮ LIỆU MẪU ══════════ */

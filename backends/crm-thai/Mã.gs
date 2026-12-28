@@ -149,12 +149,15 @@ function sh_(name){
   if(!s) throw new Error('Sheet "' + name + '" not found in ' + ss_().getName());
   return (_SH[name] = s);
 }
-function tz_(){ try{ return ss_().getSpreadsheetTimeZone() || 'Asia/Bangkok'; }catch(e){ return 'Asia/Bangkok'; } }
+/* 28/12/2026 — date cells: every Utilities / Spreadsheet call is a round trip to Google (~0.5 ms), 3 per date cell before. Remembered per date value during one run; same result. */
+var _TZM = '', _DAYM = {};
+function tz_(){ if(_TZM) return _TZM; try{ return (_TZM = ss_().getSpreadsheetTimeZone() || 'Asia/Bangkok'); }catch(e){ return 'Asia/Bangkok'; } }
+function dayM_(v){ var tz = tz_(), k = tz + v.getTime(); return _DAYM[k] || (_DAYM[k] = Utilities.formatDate(v, tz, 'yyyy-MM-dd')); }
 function str_(v){ return v == null ? '' : String(v).trim(); }
 function num_(v){ if(v === '' || v == null) return 0; if(typeof v === 'number') return isFinite(v) ? v : 0;
   var x = parseFloat(String(v).replace(/[^\d.\-]/g, '')); return isNaN(x) ? 0 : x; }
 function iso_(v){
-  if(v instanceof Date && !isNaN(v)) return Utilities.formatDate(v, tz_(), 'yyyy-MM-dd');
+  if(v instanceof Date && !isNaN(v)) return dayM_(v);
   var s = str_(v), m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
   if(m) return m[0];
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
@@ -189,6 +192,7 @@ function vers_(){
   return o;
 }
 function bump_(keys){
+  try{ SpreadsheetApp.flush(); }catch(e){}                                /* 28/12/2026 — write first, then change the version: nobody caches old rows under the new version */
   var now = String(Date.now()), m = {};
   (keys || VER_KEYS).forEach(function(k){ m['ver_' + k] = now + Math.floor(Math.random() * 1000); });
   try{ props_().setProperties(m); }catch(e){}
@@ -215,6 +219,10 @@ function cGet_(key){
 }
 /* read-through cache keyed by the versions of the tabs the answer depends on */
 function cached_(name, deps, fn){
+  if(typeof thfGet_ === 'function' && !thfOff_() && !(typeof tmOn_ === 'function' && tmOn_())){   /* 28/12/2026 — TH_Fast.gs */
+    var _v = verOf_(deps), _h = thfGet_(name, _v); if(_h) return _h;
+    var _o = fn(); thfPut_(name, _v, _o); return _o;
+  }
   var ver = verOf_(deps), key = 'c_' + name + '_' + Utilities.base64EncodeWebSafe(ver).slice(0, 60);
   var hit = cGet_(key); if(hit) return hit;
   var out = fn(); cPut_(key, out); return out;
@@ -1260,9 +1268,9 @@ function sendReport_(user, p, kind){
   var pics = option === 'all' ? TEAM_PICS.slice() : [who];
   if(!isMgr_(user.pic) && !picEq_(who, user.pic)) throw new Error('You can only send your own report.');
   if(option === 'all' && !isMgr_(user.pic)) throw new Error('Only managers can send for the whole team.');
-  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (test copy + PDF download are not blocked) */
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (27/12/2026: PDF download and the test copy are blocked too; only the Admin test mode `_tt` is not) */
   var pgSkip = [];
-  if(kind === 'week' && option !== 'self' && option !== 'download'){
+  if(kind === 'week' && !_tt){
     var pgIt = pgItems_(), pgBad = null;
     pics = pics.filter(function(x){ var g = rptGate_(x, p.from, p.to, pgIt); if(!g) return true; pgBad = g; pgSkip.push(x); return false; });
     if(pgBad && !pics.length) return option === 'all' ? { ok: false, code: 'DAY_GAPS_ALL', error: 'No report was sent: tasks of this week need an update or next week has days without a plan for ' + pgSkip.join(', ') + '.' } : pgBad;
@@ -1277,7 +1285,10 @@ function sendReport_(user, p, kind){
     if(option !== 'self' && kind === 'week'){ var sv = savePdfToDrive_(blob); if(!sv.ok) pdfErr.push(pic + ': ' + sv.error); }   /* ⭐ v1.1 */
     var to, cc = [];
     if(option === 'self'){ to = [_tt || (USERS[user.pic] || {}).email].filter(Boolean); }
-    else { var r = mailRule_(pic); to = r.to; cc = r.cc.filter(function(e){ return to.indexOf(e) < 0; }); }
+    else { var r = mailRule_(pic); to = r.to;
+      /* 27/12/2026 (user request) — the reporter, and whoever sends on his / her behalf, always gets a copy of the e-mail */
+      var seen = {}; to.forEach(function(e){ seen[mmhAddr_(e)] = 1; });
+      cc = r.cc.concat([(USERS[pic] || {}).email, option === 'pic' ? (USERS[user.pic] || {}).email : '']).filter(function(e){ var k = mmhAddr_(e || ''); if(!k || seen[k]) return false; return seen[k] = 1; }); }
     if(!to.length) throw new Error('No e-mail address for ' + user.pic);
     mmhMail_({ to: to.join(','), cc: cc.join(','), replyTo: (USERS[pic] || {}).email || '', subject: R.subject,
       htmlBody: R.mail || R.html, attachments: [blob], name: R.from || 'MMH CRM — ' + CFG.TEAM });
@@ -1289,8 +1300,8 @@ function sendReport_(user, p, kind){
   return { ok: true, message: 'Report sent: ' + sent.join(' · ') + (pgSkip.length ? ' · not sent, tasks of this week need an update or next week has days without a plan: ' + pgSkip.join(', ') : '') + (pdfErr.length ? ' · ⚠️ ' + pdfErr.join(' | ') : ''), otherCount: cnt };
 }
 /* ══════════════ ROUTER ══════════════ */
-function doGet(e){ return handle_(e, 'GET'); }
-function doPost(e){ return handle_(e, 'POST'); }
+function doGet(e){ return typeof acRun_ === 'function' ? acRun_(e, 'GET', handle_) : handle_(e, 'GET'); }     /* 28/12/2026 — MMH_Access.gs: request timing + count of requests without a session */
+function doPost(e){ return typeof acRun_ === 'function' ? acRun_(e, 'POST', handle_) : handle_(e, 'POST'); }
 function handle_(e, method){
   var p = {};
   try{
@@ -1300,9 +1311,11 @@ function handle_(e, method){
     }
   }catch(x){}
   var out, act = String(p.action || ''), rid = str_(p.rid), hit = null;
+  if(typeof acGate_ === 'function') acGate_(p, e);                        /* 28/12/2026 — MMH_Access.gs: counts only, blocks nobody */
   /* ⭐ 13/10/2026 — MMH_TestMode.gs: Admin TEST mode (tm=1 / PIC "TEST") — admin session check, e-mails only to the Admin, TEST rows hidden from others */
   var tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
   if(!tmErr && /^tm[A-Z]/.test(act) && typeof tmRoute_ === 'function') tmErr = tmRoute_(act, p);
+  if(!tmErr && act === 'acStat' && typeof acStat_ === 'function') tmErr = acStat_(p);
   /* v1.9 — same request id seen before ⇒ give back the first answer, write nothing */
   if(!tmErr && rid && WRITE_ACTIONS[act]) hit = idemBegin_(rid);
   if(tmErr) out = tmErr;
@@ -4077,7 +4090,7 @@ function crmDateFix_(){
     if (Utilities.formatDate(now, tzOld, 'Z') !== Utilities.formatDate(now, tzNew, 'Z')){ force = true; st.notes.push('múi giờ file ' + tzOld + ' → ' + tzNew); }
     var loc = ''; try { loc = book.getSpreadsheetLocale(); } catch(e){}
     if (/^en_US$/i.test(loc)){ try { book.setSpreadsheetLocale('en_GB'); st.notes.push('vùng ' + loc + ' → en_GB (gõ ngày dd/mm/yyyy)'); } catch(e){ st.notes.push('không đổi được vùng ' + loc); } }
-    if (force){ try { book.setSpreadsheetTimeZone(tzNew); } catch(e){ force = false; tzNew = tzOld; st.notes.push('không đổi được múi giờ'); } }
+    if (force){ try { book.setSpreadsheetTimeZone(tzNew); _TZM = ''; } catch(e){ force = false; tzNew = tzOld; st.notes.push('không đổi được múi giờ'); } }
     var cI = function(t, f){ return 2 + TABS[t].f.indexOf(f); }, tab = function(n){ try { return sh_(n); } catch(e){ return null; } };
     dfFixTab_(tab(CFG.SH_WK), CFG.DATA, [{ c:cI('weekly', 'start'), swap:true }, { c:cI('weekly', 'finish'), pairOf:cI('weekly', 'start') }], cI('weekly', 'month'), tzOld, tzNew, force, st);
     dfFixTab_(tab(CFG.SH_PRES), CFG.DATA, [{ c:cI('present', 'day'), swap:true }], cI('present', 'month'), tzOld, tzNew, force, st);

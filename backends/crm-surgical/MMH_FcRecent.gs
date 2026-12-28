@@ -54,7 +54,7 @@ function fuRecent_(p){
 
   if(part === 'fu'){
     out.fu = page(fuRows().map(function(o){
-      return [o[0].slice(5, 16), o[3], o[23] || fuTerrOf_(o[7], o[8], o[22]), frCut_(o[6], 48), o[7], o[2], o[16], frCut_(o[12], 60), frCut_(o[18], 110), o[17], o[24]];
+      return [o[0].slice(5, 16), o[3], fuTerrOf_(o[7], o[8], o[22], o[6]) || o[23], frCut_(o[6], 48), o[7], o[2], o[16], frCut_(o[12], 60), frCut_(o[18], 110), o[17], o[24]];
     }));
     out.cols = ['lúc', 'người cập nhật', 'PIC địa bàn', 'cơ sở', 'tỉnh', 'lần', 'giai đoạn', 'sản phẩm · SL', 'ghi chú', 'mốc', 'bắt đầu'];
     return out;

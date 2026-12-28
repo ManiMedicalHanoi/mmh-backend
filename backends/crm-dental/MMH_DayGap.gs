@@ -10,7 +10,7 @@
  *       – chuyến công tác của PIC (file Business Trip, trừ bị từ chối) — mọi ngày của chuyến;
  *       – NGHỈ PHÉP của PIC (MMH_Leave.gs, v1.2 — 25/12/2026) — mọi ngày nghỉ;
  *       – họp định kỳ của nhóm / công ty (MMH_Meeting.gs, v1.4 — 26/12/2026) — ngày họp.
- *   · Thiếu ⇒ sendWeeklyReport (option team / pic) trả { ok:false, code:'DAY_GAPS', cur, next } — KHÔNG gửi.
+ *   · Thiếu ⇒ sendWeeklyReport (option team / pic / download — tải PDF cũng chặn, v1.4 27/12/2026) trả { ok:false, code:'DAY_GAPS', cur, next } — KHÔNG gửi.
  *     App CRM đọc trước bằng action dayGaps {pic, from, to, week=1} (chỉ đọc; phiên tk hoặc key = 8 ký tự cuối ID Sheet).
  *   · Bật theo nhóm DG.TEAMS: 1 = tuần này + tuần sau (Dental · Surgical) · 'next' = chỉ kế hoạch tuần sau (Eyeless, v1.3 — 26/12/2026). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
  *  v1.1 (23/12/2026): kiểm 1 lần ~8–16 giây ⇒ app hỏi dayGaps thấy đủ ngày thì nhớ 5 phút (CacheService dgok|PIC|tuần) ⇒ sendWeeklyReport ngay sau đó không kiểm lại (dgGate_).
@@ -108,6 +108,12 @@ function dgOkKey_(pic, from){ return 'dgok|' + dgS_(pic).toLowerCase() + '|' + d
 function dgGate_(pic, thisFrom, thisTo, all){
   try{ if(CacheService.getScriptCache().get(dgOkKey_(pic, thisFrom))) return { cur:[], next:[], n:0, cached:true }; }catch(e){}
   return dgCheck_(pic, thisFrom, thisTo, all);
+}
+/* 27/12/2026 — chốt chung cho gửi chính thức + tải PDF: null = được, không thì { ok:false, code, cur, next, upd, error } */
+function dgBlock_(pic, thisFrom, thisTo, all){
+  if(!dgOn_()) return null;
+  var g = dgGate_(pic, thisFrom, thisTo, all);
+  return rrJoin_(g.n ? { ok:false, code:'DAY_GAPS', pic:pic, cur:g.cur, next:g.next, error:dgMsg_(g) } : null, dgReady_(pic, thisFrom, thisTo, all), pic, false);
 }
 function dgMsg_(r){
   var L = function(a){ return a.map(dgLabel_).join(', '); };

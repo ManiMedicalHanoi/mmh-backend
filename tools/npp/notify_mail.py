@@ -2,7 +2,7 @@
 (đỡ quá tải hạn mức email của mmh.product). Biến môi trường: NOTIFY_SMTP_USER (địa chỉ) · NOTIFY_SMTP_PASS (mật khẩu ứng dụng,
 GitHub secret — KHÔNG ghi vào repo). Chưa có ⇒ ready() = False ⇒ KHÔNG gửi (v1.3: email thầu chỉ gửi bằng mmh.notify).
 """
-import os, smtplib, mimetypes, time
+import hashlib, imaplib, os, re, smtplib, mimetypes, time
 from email.message import EmailMessage
 from email.utils import make_msgid, formataddr
 
@@ -28,15 +28,40 @@ def late_cron(lo, hi, days=None):
     return ''
 
 
-def send(to, cc, subject, html, text='Vui lòng xem email ở chế độ HTML.', inline=(), attach=(), reply_id='', name=''):
+def key_id(key):
+    return '<mmh.%s@%s>' % (hashlib.sha1(key.encode()).hexdigest()[:28], USER.split('@')[-1] or 'gmail.com')
+
+
+def in_sent(mid):
+    """thư có Message-ID này đã nằm trong hộp Đã gửi chưa (không đọc được hộp thư ⇒ False, vẫn gửi)"""
+    try:
+        with imaplib.IMAP4_SSL('imap.gmail.com', timeout=60) as im:
+            im.login(USER, PASS)
+            for x in im.list()[1] or []:
+                x = x.decode('utf-8', 'replace')
+                if '\\Sent' in x:
+                    im.select(re.search(r'("[^"]*"|\S+)$', x).group(1), readonly=True)
+                    return bool(im.search(None, 'HEADER', 'Message-ID', '"%s"' % mid)[1][0].split())
+    except Exception as e:
+        print('::warning::Không kiểm được hộp Đã gửi:', type(e).__name__)
+    return False
+
+
+def send(to, cc, subject, html, text='Vui lòng xem email ở chế độ HTML.', inline=(), attach=(), reply_id='', name='', key='', headers=None):
     """to / cc: danh sách email · inline: [(cid, đường dẫn ảnh)] · attach: [đường dẫn] · reply_id: Message-ID thư gốc (trả lời cùng luồng).
-    Trả Message-ID của thư vừa gửi."""
+    key (28/12/2026): dấu cố định của thư (vd. "npp|<số gói>|mo") ⇒ Message-ID cố định; thư đó đã có trong hộp Đã gửi ⇒ KHÔNG gửi lại
+    (máy chủ bận không ghi được "đã gửi", lượt bị ngắt giữa chừng, 2 lượt chạy chồng). Gửi lại có chủ ý ⇒ để trống key.
+    headers: tiêu đề ẩn thêm vào thư. Trả Message-ID của thư vừa gửi."""
+    if key and in_sent(key_id(key)):
+        print('Thư này đã có trong hộp Đã gửi, không gửi lại.'); return key_id(key)
     m = EmailMessage()
     m['From'] = formataddr((name or NAME, USER))   # tên người gửi = bước thầu, vd. "(Biên bản mở thầu) BV Mắt Trung ương"
     m['To'] = ', '.join(to)
     if cc: m['Cc'] = ', '.join(cc)
     m['Subject'] = subject
-    mid = make_msgid(domain=USER.split('@')[-1] or 'gmail.com')
+    mid = key_id(key) if key else make_msgid(domain=USER.split('@')[-1] or 'gmail.com')
+    for k, v in (headers or {}).items():
+        if v: m[k] = v
     m['Message-ID'] = mid
     if reply_id:
         m['In-Reply-To'] = reply_id

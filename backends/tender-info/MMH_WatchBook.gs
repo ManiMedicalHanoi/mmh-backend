@@ -18,7 +18,7 @@
      ④ Đang mời thầu · có hàng MANI — TBMT có hàng nhóm SP MMH (HSMT đã đọc hoặc tên gói), hạn đóng thầu, cột Dự / Không dự
    Hiệu lực hợp đồng: muasamcong thường không đăng ngày ký ⇒ ƯỚC TÍNH = ngày phê duyệt kết quả (không có ⇒ ngày tin kết quả) + thời gian thực hiện.
    Thông báo (v1.0): dòng MỚI ở ①②④ (② cả khi đổi kết quả) ⇒ RH_Notify (nút "Nhắc tôi" của Report Hub / CRM, App "Thông tin thầu MANI") tới
-     PIC theo chuyên khoa + địa bàn (WTR.PEOPLE: Nha khoa Viet · Vinh · Phuong theo miền; Nhãn / Ngoại khoa Viet Ha · Khang, Khang thêm Manipler Đà Nẵng cũ)
+     PIC theo chuyên khoa + địa bàn (WTR.PEOPLE: Nha khoa Viet · Vinh · Phuong theo miền; Nhãn / Ngoại khoa Viet Ha · Thang · Khang theo MMH_Terr.gs)
      + mọi người đang theo dõi chủ đầu tư đó trên app Theo dõi gói thầu. Lượt đầu = gốc, không báo. Theo dõi thầu (crm-surgical) / cơ hội thầu (crm-dental) đọc 2 tab ② ④ của file này để tự cập nhật tiến độ (MMH_TenderAuto.gs). Email: chưa (mmh.notify — bước sau).
    Chạy: trigger wtbkTick 30 phút (wtEnsureTrig_), chỉ dựng lại khi nguồn đổi. Lệnh: botBook {key, op: status|run|dry|base} · wBook (app, phiên email).
    ════════════════════════════════════════════════════════════════════ */
@@ -141,14 +141,12 @@ function wtbkPkgs_() {
 }
 
 /* ══════════ NGƯỜI NHẬN ══════════ */
-/** PIC phụ trách theo chuyên khoa + tỉnh (+ Khang: Manipler Đà Nẵng cũ, như Theo dõi thầu CRM Surgical FU.XTRA) */
+/** PIC phụ trách theo chuyên khoa + tỉnh (Nhãn / Ngoại khoa: MMH_Terr.gs, ghim da ở Đà Nẵng cũ = Khang). text = "chủ đầu tư\ntên gói" (Hà Nội chia theo tên chủ đầu tư) */
 function wtbkPic_(spec, prov, text, grp) {
-  const pr = wtrProv_(prov, text, ''), region = pr[1];
+  const pr = wtrProv_(prov, text, ''), region = pr[1], t = String(text || '').split('\n');
   if (spec === 'Nha khoa') return wtrDentPic_(pr[0] || prov, region);
   if (!spec) return '';
-  const t = wtrTerr_(pr[0] || prov, text);
-  if (t === 'N' && /NG-MANIPLER/.test(grp || '') && wtrPk_(pr[0] || prov) === 'danang') return 'Khang';
-  return t === 'N' ? 'Viet Ha' : t === 'S' ? 'Khang' : '';
+  return terrWho_({ prov: pr[0] || prov, name: t[0], addr: t.slice(1).join(' '), kinds: /NG-MANIPLER/.test(grp || '') ? ['ghim'] : [] }).pic;
 }
 
 /* ══════════ DỰNG SỔ ══════════ */
@@ -191,7 +189,7 @@ function wtbkBuild_(opt) {
       const est = PT ? wtpEst_(PT, rule || grp, r[Q.item], r[Q.code], r[Q.unit], r[Q.qty], Q.cfg >= 0 ? r[Q.cfg] : '', r[Q.price]) : { pcs: 0, usd: 0, l2: '' };
       if (est.usd) { lotUsd[lk] = (lotUsd[lk] || 0) + est.usd; pkgUsd[b] = (pkgUsd[b] || 0) + est.usd; stat.est = (stat.est || 0) + 1; } else if (est.l2) stat.noEst = (stat.noEst || 0) + 1;
       rows[tab].push({ key: k, spec: spec, grp: wtbkGrpName_(grp) || (mani ? 'Hàng MANI' : ''), reg: wtS_(r[Q.reg]), prov: wtS_(r[Q.prov]),
-        pic: wtbkPic_(spec, wtS_(r[Q.prov]) || g.prov, wtS_(r[Q.inv]) + ' ' + wtS_(r[Q.pkg]), rule), inv: wtS_(r[Q.inv]) || g.inv, pkg: wtS_(r[Q.pkg]) || g.name, no: wtS_(r[Q.no]) || b, b: b,
+        pic: wtbkPic_(spec, wtS_(r[Q.prov]) || g.prov, (wtS_(r[Q.inv]) || g.inv) + '\n' + wtS_(r[Q.pkg]), rule), inv: wtS_(r[Q.inv]) || g.inv, pkg: wtS_(r[Q.pkg]) || g.name, no: wtS_(r[Q.no]) || b, b: b,
         v: [g.form || '', g.nv || '', g.lhd || '', g.price || '', wtbkVn_(g.tbDate), wtbkVn_(g.appr || g.kqDate), g.dec || '',
           r[Q.lot], r[Q.lotN], r[Q.item], r[Q.code], r[Q.brand], r[Q.maker], r[Q.origin], r[Q.unit], r[Q.qty], r[Q.price], r[Q.amt],
           r[Q.win], npp, mani ? 'Có' : '', g.dur || '', wtbkVn_(start), wtbkVn_(end), end ? (end >= today ? 'Còn' : 'Hết') : 'Chưa rõ',
@@ -241,7 +239,7 @@ function wtbkBuild_(opt) {
         const prov = wtS_(gv(r, J.prov)) || g.prov, inv = wtS_(gv(r, J.inv)) || g.inv, pkg = wtS_(gv(r, J.pkg)) || g.name;
         const others = (lotWin[m.lk] || []).filter(function (x) { return !wtbkNpp_(x) || wtbkNpp_(x) !== m.npp; });
         rows.npp.push({ key: m.b + '|' + wtS_(gv(r, J.lot)).toUpperCase() + '|' + m.npp, res: res, spec: spec, grp: wtbkGrpName_(grp), reg: wtS_(gv(r, J.reg)), prov: prov,
-          pic: wtbkPic_(spec, prov, inv + ' ' + pkg, grp), inv: inv, pkg: pkg, no: wtS_(gv(r, J.no)) || m.b, b: m.b, npp: m.npp,
+          pic: wtbkPic_(spec, prov, inv + '\n' + pkg, grp), inv: inv, pkg: pkg, no: wtS_(gv(r, J.no)) || m.b, b: m.b, npp: m.npp,
           v: [gv(r, J.lot), gv(r, J.lotN), m.npp, gv(r, J.bid), gv(r, J.adj), res, gv(r, J.win), wn ? m.npp : others.join('; '),
             wtS_(gv(r, J.why)) || (res === 'Fail' ? kqTxt : ''), wtS_(gv(r, J.dur)) || wtS_(gv(r, J.dur2)) || (g.dur ? g.dur + ' tháng' : ''),
             wtbkVn_(g.appr || g.kqDate), (lotGrp[m.lk] || []).slice(0, 4).join('\n'), g.url || '',
@@ -270,7 +268,7 @@ function wtbkBuild_(opt) {
     const left = g.closeIso ? Math.round((new Date(g.closeIso + 'T00:00:00+07:00') - new Date(today + 'T00:00:00+07:00')) / 864e5) : '';
     const dl = docs.filter(function (d) { return d.url && (d.hits || []).length; })[0];
     if (dl) snip = 'Hồ sơ: ' + dl.name + ' — ' + dl.url + '\n' + snip;
-    rows.open.push({ key: b, strong: !!strong.length, spec: spec, grp: grp, reg: '', prov: g.prov || '', pic: wtbkPic_(spec, g.prov, g.inv + ' ' + g.name, ''),
+    rows.open.push({ key: b, strong: !!strong.length, spec: spec, grp: grp, reg: '', prov: g.prov || '', pic: wtbkPic_(spec, g.prov, g.inv + '\n' + g.name, ''),
       inv: g.inv, pkg: g.name, no: b, b: b,
       v: [g.form || '', g.price || '', wtbkVn_(g.tbDate), g.close || '', left, basis, String(snip || '').slice(0, 900), read ? 'Đã đọc' : ag ? 'Chờ máy Agent tải' : 'Chưa có file',
         Object.keys(nppBy[b] || {}).join(', '), g.docTxt || '', g.url || ''] });
@@ -368,7 +366,7 @@ function wtbkNotify_(events, url) {
     const line = e.k === 'win' ? 'Trúng thầu MANI · ' + x.inv + ' · ' + String(v[9] || '').slice(0, 60) + (v[15] ? ' × ' + v[15] : '') + (v[18] ? ' — ' + String(v[18]).slice(0, 40) : '')
       : e.k === 'npp' ? x.npp + ' ' + (x.res === 'Win' ? 'TRÚNG' : x.res === 'Fail' ? 'không trúng' : 'dự thầu') + ' · ' + x.inv + ' · ' + x.no + (v[0] ? ' phần ' + v[0] : '') + (v[1] ? ' · ' + String(v[1]).replace(/\s+/g, ' ').slice(0, 60) : '')
       : 'Mời thầu có ' + (x.grp || 'hàng MANI') + ' · ' + x.inv + ' · đóng thầu ' + (v[3] || '?');
-    const own = wtrMates_(x.pic); own.forEach(function (q) { add(q, { k: e.k, t: line }); });
+    const own = wtrToOf_(x.pic, x.prov, x.inv, x.pkg || ''); own.forEach(function (q) { add(q, { k: e.k, t: line }); });
     let ik = ''; try { ik = wtNorm_(_normalizeInvestor(x.inv)); } catch (er) { ik = wtNorm_(x.inv); }
     W.forEach(function (w) { if (w.invKey && w.invKey === ik && w.pic && own.indexOf(w.pic) < 0) add(w.pic, { k: e.k, t: line }); });
   });

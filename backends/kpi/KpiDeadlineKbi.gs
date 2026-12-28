@@ -3,7 +3,7 @@
      · Từ 04/12/2026 việc quá hạn trên Report Hub được tự động ghi nhận vào Key Behaviour.
      · Mỗi DÒNG VIỆC trễ hạn (Key task / Sub-task) trừ 1 điểm, ghi vào file "Key Behavioral Indicators Report"
        ▸ sheet Detail report, đúng dòng PIC + tháng, cột Minus + lý do ở Detail minus.
-   Nguồn: sổ ẨN _DEADLINE_MISS của 3 file Report Hub (Marketing · Back office · Management) — Training Hub
+   Nguồn: sổ ẨN _DEADLINE_MISS của 2 file Report Hub (Marketing · Back office — Management đã gộp vào Back office 28/12/2026) — Training Hub
      RH_TaskKick.gs ghi mỗi sáng 07:00 (T2–T7): mọi việc chưa xong mà đã qua hạn ⇒ 1 dòng / việc / hạn (Last seen = lần thấy gần nhất).
    Luật tính (KDK):
      · Việc còn quá hạn ở 1 lần kiểm từ ngày 04/12/2026 trở đi (Last seen ≥ KDK.FROM). Việc cũ quá hạn từ trước mà vẫn chưa
@@ -30,7 +30,7 @@ var KDK = {
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
     { k: 'backoffice', lb: 'Back office', id: '1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA' },
-    { k: 'management', lb: 'Management',  id: '1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ' },
+    /* 28/12/2026: Management đã gộp vào Back office — sổ miss + yêu cầu gia hạn đã chép sang file Back office (MMH_MgmtMerge.gs) */
     /* v1.1 (11/12/2026): việc CRM chưa cập nhật — sổ _DEADLINE_MISS trong file CRM (MMH_CrmMiss.gs, ghi lúc 7:00 qua Training Hub) */
     { k: 'crm-dental',   lb: 'CRM Dental',   id: '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0', crm: 1 },
     { k: 'crm-surgical', lb: 'CRM Surgical', id: '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM', crm: 1 },

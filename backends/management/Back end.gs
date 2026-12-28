@@ -177,6 +177,14 @@ function runWrite(action, p, fn){
   return out;
 }
 
+var MG_STOP_MSG = 'Phần Management đã gộp vào Back Office. Tải lại trang (Ctrl + F5) rồi làm tiếp ở Back Office.';
+function mgStopped_(action, p){
+  if(action === 'ping') return { ok:true, pong:true, source:SOURCE, merged:'backoffice' };
+  if(action === 'tkfData') return { ok:true, src:SOURCE, merged:'backoffice', today:todayISO(), people:{}, items:[], pendDl:[], miss:[] };
+  if(action === 'myTasks') return { ok:true, source:SOURCE, tasks:[] };
+  if(action === 'tripSync') return { ok:true, message:MG_STOP_MSG };
+  return { ok:false, merged:'backoffice', error:MG_STOP_MSG };
+}
 function handle(e, method){
   var p = {};
   try {
@@ -190,7 +198,9 @@ function handle(e, method){
     /* ⭐ 13/10/2026 — MMH_TestMode.gs: Chế độ TEST của Admin (tm=1 / PIC "TEST") — kiểm phiên Admin, email chỉ về Admin, ẩn dữ liệu TEST */
     var _tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
     if(_tmErr) return reply(_tmErr, callback);
-    if(/^tm[A-Z]/.test(String(action)) && typeof tmRoute_ === 'function'){ var _tmr = tmRoute_(String(action), p); if(_tmr) return reply(_tmr, callback); }
+    /* ⭐ 28/12/2026 — ĐÃ GỘP VÀO BACK OFFICE (backoffice ▸ MMH_MgmtMerge.gs, Giám đốc yêu cầu): không đọc / ghi TASK TRACKER nữa.
+       Chỉ giữ ao* (mang tài sản ra ngoài) cho máy còn mở bản app cũ, tkfData trả rỗng. Nhật ký gửi báo cáo đã chép sang file Back Office. */
+    if(!/^ao[A-Z]/.test(String(action))) return reply(mgStopped_(String(action), p), callback);
     var user = whoAmI(p);
     /* ⭐ 01/12/2026: MMH_TaskFlow.gs — xin gia hạn deadline (có duyệt), xin duyệt nội dung, dữ liệu email quá hạn 7h / tổng hợp tuần HOD */
     if(/^tkf[A-Z]/.test(String(action)) && typeof tkfRoute_ === 'function') return reply(tkfRoute_(String(action), user, p), callback);
@@ -700,6 +710,7 @@ function installSpeedTrigger(){
   return 'Đã cài trigger tăng tốc (làm ấm bộ nhớ đệm mỗi 10 phút) cho ' + SOURCE;
 }
 function warmCache(force){
+  return;   /* 28/12/2026: đã gộp vào Back Office — trigger cũ không làm gì */
   var tz = Session.getScriptTimeZone() || 'Asia/Ho_Chi_Minh';
   var h = +Utilities.formatDate(new Date(), tz, 'H');
   var props = PropertiesService.getScriptProperties();
@@ -2235,7 +2246,7 @@ function rptKeySelf_(k){
 /* ═══════════════════════════════════════════════════════════════════════════
  * ⭐ v7.2 — WEEKLY REPORT ĐA NGUỒN
  * Nguyên lý: báo cáo tuần của một PIC phải gom TOÀN BỘ job của người đó ở
- * cả 3 bảng tính (Marketing / Back Office / Management), không chỉ bảng
+ * cả 2 bảng tính (Marketing / Back Office — Management đã gộp vào Back Office 28/12/2026), không chỉ bảng
  * tính đang gắn với script này.
  *
  * ⚠ YÊU CẦU QUYỀN: tài khoản chạy script (người bấm "Gửi báo cáo") phải có
@@ -2244,8 +2255,8 @@ function rptKeySelf_(k){
  * ═══════════════════════════════════════════════════════════════════════ */
 var XS_SOURCES = {
   marketing:  { id:'14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8', sheet:'WEEKYLY new',  dataRow:7, label:'Marketing'   },
-  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' },
-  management: { id:'1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ', sheet:'TASK TRACKER', dataRow:5, label:'Management'  }
+  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' }
+  /* 28/12/2026: phần Management đã gộp vào Back Office (MMH_MgmtMerge.gs) */
 };
 var XS_SKIPPED = [];   // nguồn không đọc được (thiếu quyền / đổi tên sheet)
 
@@ -2340,7 +2351,6 @@ function xsReadWeeklyAll(){
     if(key === SOURCE) return;
     xsReadWeekly(key).forEach(function(k){ out.push(k); });
   });
-  if(typeof mtgKeys_==='function') mtgKeys_().forEach(function(k){ out.push(k); });   /* ⭐ 26/12/2026: họp định kỳ của mọi người tham dự (MMH_Meeting.gs) */
   return out;
 }
 
@@ -2397,6 +2407,14 @@ function rrDiag_(p){
     L.forEach(function(x){ o[x.why]++; }); }
   return o;
 }
+/* ⭐ 27/12/2026 (người dùng yêu cầu) — ai gửi báo cáo cũng nhận 1 bản ở @mani.inc của chính mình. Người trong MMH_MAIL_KEEP (chị Hòa) vẫn nhận ở
+   @manimedicalhanoi.com, thêm bản @mani.inc CHỈ cho báo cáo do chính người đó gửi. */
+function rptMail_(o, email){
+  var m = /^([^@\s]+)@/.exec(String(email||''));
+  if(!m || MMH_MAIL_KEEP.indexOf(m[1].toLowerCase()) < 0 || mmhTestOn_()) return mmhMail_(o);
+  o = mmhMailOpts_(o); o.cc = (o.cc ? o.cc + ',' : '') + m[1] + '@' + MMH_MAIL_DOMAIN;
+  return mmhSendObj_(o);
+}
 function sendWeeklyReport(user, p){
   var thisFrom = p.from, thisTo = p.to;
   var nextFrom = addDaysISO(p.from, 7), nextTo = addDaysISO(p.to, 7);
@@ -2417,11 +2435,11 @@ function sendWeeklyReport(user, p){
     if(!user.email) return { ok:false, error:'Tài khoản '+user.pic+' chưa có email — không gửi được.' };
     targets.push({ pic:user.pic, email:user.email, title:user.title, test:true });
   }
-  /* ⭐ 26/12/2026 — MMH_PlanGap.gs + MMH_ReportReady.gs: kế hoạch tuần sau còn ngày làm việc trống, hoặc việc tuần này chưa cập nhật kết quả / tiến độ ⇒ không gửi (gửi thử vẫn được) */
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs + MMH_ReportReady.gs: kế hoạch tuần sau còn ngày làm việc trống, hoặc việc tuần này chưa cập nhật kết quả / tiến độ ⇒ không gửi (27/12/2026: gửi thử cũng vậy — người dùng yêu cầu) */
   var pgSkip = [];
-  if(option !== 'self'){
+  {
     var pgBad = null;
-    targets = targets.filter(function(t){ if(t.test) return true; var g = rptGate_(allKeys, t.pic, p); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
+    targets = targets.filter(function(t){ var g = rptGate_(allKeys, t.pic, p); if(!g) return true; pgBad = g; pgSkip.push(t.pic); return false; });
     if(pgBad && !targets.length) return option === 'all' ? { ok:false, code:'DAY_GAPS_ALL', error:'Chưa gửi báo cáo nào: việc tuần này chưa cập nhật hoặc kế hoạch tuần sau còn ngày trống ở ' + pgSkip.join(', ') + '.' } : pgBad;
   }
   var sent = [];
@@ -2447,11 +2465,11 @@ function sendWeeklyReport(user, p){
       toField = toArr.join(','); ccField = ccArr.join(',');
     }
     if(!t.test && t.email && (','+toField+','+ccField+',').indexOf(','+t.email+',')<0) ccField=(ccField?ccField+',':'')+t.email;   /* ⭐ CC chính người báo cáo */
-    mmhMail_({
+    rptMail_({
       to: toField, cc: ccField, subject: subject,
       htmlBody: buildCombinedEmailBody(recipient, thisFrom, thisTo, thisKeys, nextFrom, nextTo, nextKeys, odKeys),
       attachments:[blob], name:rfmtName_(t.pic)+' (MMH Report Hub)', replyTo:t.email||undefined
-    });
+    }, t.test ? '' : t.email);
     logActivity(t.pic,'report','gửi báo cáo tuần '+fmtVN(thisFrom)+'–'+fmtVN(thisTo),'','');
     if(!t.test && typeof rplAdd_==='function') rplAdd_('week', t.pic, thisFrom, { to:thisTo, by:user.pic, opt:option });   /* ⭐ MMH_ReportLog.gs */
     sent.push(t.pic);
@@ -2565,12 +2583,12 @@ function sendMonthlyReport(user, p){
       toField=toArr.join(','); ccField=ccArr.join(',');
     }
     if(!t.test && t.email && (','+toField+','+ccField+',').indexOf(','+t.email+',')<0) ccField=(ccField?ccField+',':'')+t.email;   /* ⭐ CC chính người báo cáo */
-    mmhMail_({
+    rptMail_({
       to:toField, cc:ccField,
       subject:'RE: Monthly Report (Back Office) '+t.pic+' — '+mLabel+' & plan '+nLabel+(t.test?' (test)':''),
       htmlBody: buildMonthlyEmailBody(recipient, mLabel, nLabel, thisData, nextData),   // ⭐ v5.3: full data
       attachments:[blobThisMail, blobNextMail], name:t.pic+' (MMH Report Hub)', replyTo:t.email||undefined
-    });
+    }, t.test ? '' : t.email);
     logActivity(t.pic,'report','gửi báo cáo tháng '+mLabel,'','');
     sent.push(t.pic);
   });

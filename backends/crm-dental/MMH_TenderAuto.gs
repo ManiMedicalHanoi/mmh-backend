@@ -26,7 +26,7 @@
    Chạy: Training Hub (RH_FuKick.gs, trigger hwWarm) gọi mỗi giờ sau lượt đồng bộ ⇒ action tauRun {key = 8 ký tự cuối ID Sheet CRM, dry=1 xem trước}. Lượt cuối: Script Property TAU_LAST.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var TAU = {
-  VER: '1.4',
+  VER: '1.5',
   BOOK_ID: '1_g48VJyZRDvOoXVSNH5zt2pwZyok1RRcLEhb5lQY6m0',      // tender-info ▸ "Thông tin thầu MANI" (Script Property WTBK_ID của tender-info)
   TAB_NPP: 'NPP của MMH dự thầu', TAB_OPEN: 'Đang mời thầu · có hàng MANI',
   NPP: { surg: ['Hùng Vĩ', 'I-Care'], dent: ['Meci', 'S.P.I', 'Nam Dũng', 'Việt Thái'] },
@@ -197,7 +197,10 @@ function tauRun_(p){
   items.filter(function(it){ return it.open || (it.stage === 10 && it.tbmt && X); }).forEach(function(it){
     var b = it.tbmt, newLink = false, was10 = !it.open;
     if(was10){   // v1.2 — gói đã ở 10 Không tham dự DO HỆ THỐNG ghi (mở thầu không thấy tên NPP): có kết quả ⇒ ghi thêm (NPP thật ra dự trong liên danh và có tên trong kết quả ⇒ sửa sang 7 / 8); đã ghi 10 (log có chữ ký nobid)
-      var g10 = P[b], s10 = g10 && tauStat_(g10);   // (gói ở 10 do hệ thống ghi từ chính hồ sơ đã tải ⇒ cùng gói, không cần lọc ngày) if(!s10 || (s10.k !== 'nokq' && s10.k !== 'win' && s10.k !== 'fail') || !/\|nobid/.test(log[it.id] || '')) return;
+      /* v1.5 (28/12/2026): điều kiện này trước đây nằm trong chú thích nên không chạy ⇒ gói Sales chọn "Không tham dự" mà còn đang mời thầu bị đổi lại thành "Đang dự thầu".
+         Nay gói ở bước 10 chỉ đổi khi có KẾT QUẢ, hoặc biên bản mở thầu có tên NPP của MMH (thực tế NPP đã dự). (gói ở 10 ⇒ cùng gói, không cần lọc ngày) */
+      var g10 = P[b], s10 = g10 && tauStat_(g10);
+      if(!s10 || !(/^(nokq|nowin|win|fail)$/.test(s10.k) || (s10.k === 'bid' && s10.mo))) return;
     }
     if(!b){
       var cand = Object.keys(P).filter(function(k){
@@ -279,7 +282,7 @@ function tauWriteFu_(ev, made, notes){
   made.forEach(function(m){
     var items = m.g.items.slice(0, FU.MAX_ITEMS).map(function(it){ return { code:tauS_(it.code).slice(0, 40), qty:+it.qty || 0, kind:typeof fcKind_ === 'function' ? fcKind_(it.type) : 'dao', name:'' }; });
     var kinds = items.map(function(it){ return it.kind; }); if(!kinds.length) kinds = Object.keys(m.g.kinds);
-    var own = fuXtra_(m.g.prov, m.g.addr, '', kinds) || fuTerrOf_(m.g.prov, m.g.addr, '') || '';
+    var own = fuXtra_(m.g.prov, m.g.addr, '', kinds, m.g.inv) || fuTerrOf_(m.g.prov, m.g.addr, '', m.g.inv) || '';
     var id = 'FU' + Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-A' + Math.random().toString(36).slice(2, 5).toUpperCase();
     m.id = id;
     var ptype = { dao:'Dao phẫu thuật nhãn khoa', chi:'Chỉ khâu', ghim:'Ghim da (Manipler)', hook:'Móc mở vùng bè', forcep:'Kìm vi phẫu' };
@@ -290,6 +293,7 @@ function tauWriteFu_(ev, made, notes){
     notes.push({ id:id, to:own, name:m.g.inv, prov:m.g.prov, line:m.g.inv + ' — gói mới ' + m.b + ' (đang dự thầu) đã tự thêm vào Theo dõi thầu',
       url:FU.MAP_URL + '?v=fu#' + encodeURIComponent(m.g.prov) + '/' + encodeURIComponent(m.g.inv) });
   });
+  add.forEach(function(r){ while(r.length < FU.HDR.length) r.push(''); });      // v1.16 của Theo dõi thầu thêm 4 cột tham dự ở cuối
   if(add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, FU.HDR.length).setValues(add);
 }
 /* crm-dental: dòng mới ở sheet CƠ HỘI THẦU · MUA SẮM (MMH_Opp.gs) */
@@ -313,7 +317,7 @@ function tauWriteOpp_(ev, made, notes){
 }
 /** 1 thông báo / người (nút "Nhắc tôi" của Report Hub / CRM) */
 function tauNotify_(notes){
-  if(typeof fuMateX_ === 'function') notes = fuMateX_(notes);   /* người đi cùng địa bàn (crm-surgical FU.MATE) */
+  if(typeof fuMateX_ === 'function') notes = fuMateX_(notes);   /* crm-surgical: trước 04/01/2027 Viet Ha + Thang nhận cùng tin (MMH_Terr.gs) */
   var by = {}; notes.forEach(function(n){ if(n.to) (by[n.to] = by[n.to] || []).push(n); });
   var rows = Object.keys(by).map(function(to){
     var L = by[to];
