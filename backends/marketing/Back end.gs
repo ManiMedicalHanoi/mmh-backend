@@ -62,7 +62,8 @@ var USER_MAP = {
   'mmh.backoffice@manimedicalhanoi.com': { pic:'Dam Ha',    initials:'DH', role:'pic',     level:'lead',     title:'Stock Team Leader',           dept:'Back-office', team:'Stock Team', canAssign:false },
   'mmh.backoffice1@manimedicalhanoi.com':{ pic:'Hau',       initials:'HU', role:'pic',     level:'pic',      title:'Stock PIC',                   dept:'Back-office', team:'Stock Team', canAssign:false },
   'mmh.hanoi1@manimedicalhanoi.com'    : { pic:'Ngoc',      initials:'NG', role:'pic',     level:'pic',      title:'Accounting & Import-Export',  dept:'Back-office', team:'Accounting', canAssign:false },
-  'mmh.order@manimedicalhanoi.com'     : { pic:'Dam Viet',  initials:'DV', role:'pic',     level:'pic',      title:'Purchasing & Sales Support',  dept:'Back-office', team:'Purchasing', canAssign:false }
+  'mmh.order@manimedicalhanoi.com'     : { pic:'Dam Viet',  initials:'DV', role:'pic',     level:'pic',      title:'Purchasing & Sales Support',  dept:'Back-office', team:'Purchasing', canAssign:false },
+  'mmh.account@manimedicalhanoi.com'   : { pic:'Mai',       initials:'MA', role:'pic',     level:'pic',      title:'Accounting PIC',              dept:'Back-office', team:'Accounting', canAssign:false }   /* 28/12/2026: việc Sales & Marketing giao cho Mai hiện ở Back Office */
 };
 var PIC_EMAIL = (function(){ var m={}; for(var e in USER_MAP){ m[USER_MAP[e].pic]=e; } return m; })();
 
@@ -252,6 +253,7 @@ function dispatch(action, user, p){
       case 'soList':        out = (typeof soList_==='function') ? soList_() : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;   /* ⭐ 07/12/2026: thứ tự sub-task dùng chung */
       case 'soSet':         out = (typeof soSet_==='function') ? soSet_(user, p) : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;
       case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
+      case 'crossTasks':    out = (typeof crossTasks_==='function') ? crossTasks_(p) : { ok:false, error:'Thiếu MMH_CrossTask.gs' }; break;   /* ⭐ 28/12/2026: việc phòng này giao cho người phòng kia */
       case 'rrDiag':        out = rrDiag_(p); break;   /* 26/12/2026 — MMH_ReportReady.gs, chỉ số đếm */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
@@ -2144,7 +2146,7 @@ function rptKeySelf_(k){
 /* ═══════════════════════════════════════════════════════════════════════════
  * ⭐ v7.2 — WEEKLY REPORT ĐA NGUỒN
  * Nguyên lý: báo cáo tuần của một PIC phải gom TOÀN BỘ job của người đó ở
- * cả 3 bảng tính (Marketing / Back Office / Management), không chỉ bảng
+ * cả 2 bảng tính (Marketing / Back Office — Management đã gộp vào Back Office 28/12/2026), không chỉ bảng
  * tính đang gắn với script này.
  *
  * ⚠ YÊU CẦU QUYỀN: tài khoản chạy script (người bấm "Gửi báo cáo") phải có
@@ -2163,8 +2165,8 @@ function xsSrcLabel(k, fallback){
 
 var XS_SOURCES = {
   marketing:  { id:'14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8', sheet:'WEEKYLY new',  dataRow:7, label:'Marketing'   },
-  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' },
-  management: { id:'1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ', sheet:'TASK TRACKER', dataRow:5, label:'Management'  }
+  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' }
+  /* 28/12/2026: phần Management đã gộp vào Back Office (MMH_MgmtMerge.gs) */
 };
 var XS_SKIPPED = [];   // nguồn không đọc được (thiếu quyền / đổi tên sheet)
 

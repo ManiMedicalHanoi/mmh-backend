@@ -5,7 +5,7 @@
  *   v2.0 (người dùng yêu cầu 13/10/2026) — CHỈ còn:
  *   ① Họp nội bộ hằng tháng của 3 nhóm (backend marketing = file Sales & Marketing):
  *        "Internal Meeting MMYYYY · Dental Sales" · "… · Surgical Sales" · "… · Marketing"
- *   ② "MMH Monthly Meeting FYxx" (backend management): 1 KEY TASK CHO CẢ KỲ (01/09 → 31/08),
+ *   ② "MMH Monthly Meeting FYxx" (backend backoffice): 1 KEY TASK CHO CẢ KỲ (01/09 → 31/08),
  *        mỗi tháng 1 SUB-TASK đặt tên theo tháng: 202609, 202610, …
  *   Các key tự tạo kiểu cũ (Product Team, Back Office, Sales & Marketing VN, MMH (toàn công ty)) chưa có sub-task ⇒ tự xoá 1 lần;
  *   key cũ đã có sub-task ⇒ giữ nguyên (không mất dữ liệu).
@@ -18,7 +18,7 @@ var MK_TEAMS = {
   backoffice: [],
   management: []
 };
-var MK_FY = { management: { prefix:'MMH Monthly Meeting ', pic:'Nguyen Ha' } };
+var MK_FY = { backoffice: { prefix:'MMH Monthly Meeting ', pic:'Nguyen Ha' } };   /* 28/12/2026: Management đã gộp vào Back Office; chỉ chạy sau khi dữ liệu đã chuyển (mgMerged_) */
 var MK_OLD_LABELS = ['Sales & Marketing VN', 'Marketing Team', 'Product Team', 'Back Office', 'MMH (toàn công ty)'];
 function mkYm_(d){ return ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear(); }    // MMYYYY
 function mkYm6_(d){ return String(d.getFullYear()) + ('0' + (d.getMonth() + 1)).slice(-2); }   // yyyyMM (tên sub-task của MMH Monthly Meeting)
@@ -67,7 +67,7 @@ function mkEnsureMonthly_(force){
   try {
     if (!force && typeof throttleOk === 'function' && !throttleOk('mk_month', 3600)) return { ok:true, skipped:true };
     var src = (typeof SOURCE !== 'undefined') ? SOURCE : '';
-    var teams = MK_TEAMS[src] || [], fyk = MK_FY[src] || null;
+    var teams = MK_TEAMS[src] || [], fyk = (typeof mgMerged_ === 'function' && mgMerged_()) ? (MK_FY[src] || null) : null;
     var now = new Date(), months = [new Date(now.getFullYear(), now.getMonth(), 1)];
     if (now.getDate() >= 25) months.push(new Date(now.getFullYear(), now.getMonth() + 1, 1));
     var sh = shWeekly(); if (!sh) return { ok:false };

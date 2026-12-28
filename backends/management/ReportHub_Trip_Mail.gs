@@ -45,18 +45,18 @@ var RHX = {
 
 /* PIC nào hiện ở backend nào (theo title / phòng ban trong USER_MAP của project này)
    · Marketing & Sales : phòng Sales & Marketing VN (trừ Director)
-   · Back Office       : phòng Back-office
-   · Management        : Director                                                           */
+   · Back Office       : phòng Back-office + Director (Management đã gộp 28/12/2026)                                                           */
 function rhxInScope(hubPic){
   var u = null;
   for(var e in USER_MAP){ if(String(USER_MAP[e].pic).toLowerCase() === String(hubPic).toLowerCase()){ u = USER_MAP[e]; break; } }
   if(!u) return false;
   var src = (typeof SOURCE !== 'undefined') ? SOURCE : '';
   if(src === 'marketing')  return /sales\s*&\s*marketing/i.test(u.dept) && u.level !== 'director';
-  if(src === 'backoffice') return /back.?office/i.test(u.dept);
-  if(src === 'management') return u.level === 'director';
+  if(src === 'backoffice') return /back.?office/i.test(u.dept) || (u.level === 'director' && rhxMerged_());   /* 28/12/2026: Management đã gộp vào Back Office */
   return false;
 }
+var _RHX_MG = null;
+function rhxMerged_(){ if(_RHX_MG === null) _RHX_MG = (typeof mgMerged_ === 'function') && !!mgMerged_(); return _RHX_MG; }
 function rhxHubName(tripPic){ var p = String(tripPic||'').trim(); return RHX.NAME_TO_HUB[p] || p; }
 function rhxTripName(hubPic){ var p = String(hubPic||'').trim(); return RHX.NAME_TO_TRIP[p] || p; }
 
@@ -244,6 +244,7 @@ function rhxSubStatus(t){
    Mỗi tháng 1 KEY TASK "Lịch công tác MMYYYY", mỗi chuyến đi của PIC thuộc phòng ban này
    là 1 SUB TASK. Thêm mới / cập nhật / xoá theo đúng file Business Trip.                */
 function rhxTripSync(fromTrigger){
+  if(typeof SOURCE !== 'undefined' && SOURCE === 'management') return { ok:true, message:'Phần Management đã gộp vào Back Office.' };   /* 28/12/2026 */
   try{ if(typeof rhxEnsurePeople_ === 'function') rhxEnsurePeople_(); }catch(e){}   /* ⭐ 19/11/2026: chạy cả ở trigger đồng bộ ⇒ Master có Mai ngay sau deploy */
   if(typeof shWeekly !== 'function') return { ok:false, error:'Thiếu hàm shWeekly trong Code.gs' };
   var lock = LockService.getScriptLock();
@@ -362,7 +363,6 @@ function rhxKeyPic(){   /* PIC của key "Lịch công tác": trưởng phòng c
     var u = USER_MAP[e];
     if(src === 'marketing'  && u.level === 'hod' && /sales/i.test(u.dept)) return u.pic;
     if(src === 'backoffice' && u.level === 'hod' && /back/i.test(u.dept))  return u.pic;
-    if(src === 'management' && u.level === 'director') return u.pic;
   }
   return '';
 }
