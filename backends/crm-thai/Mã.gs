@@ -189,6 +189,7 @@ function vers_(){
   return o;
 }
 function bump_(keys){
+  try{ SpreadsheetApp.flush(); }catch(e){}                                /* 28/12/2026 — write first, then change the version: nobody caches old rows under the new version */
   var now = String(Date.now()), m = {};
   (keys || VER_KEYS).forEach(function(k){ m['ver_' + k] = now + Math.floor(Math.random() * 1000); });
   try{ props_().setProperties(m); }catch(e){}
@@ -215,6 +216,10 @@ function cGet_(key){
 }
 /* read-through cache keyed by the versions of the tabs the answer depends on */
 function cached_(name, deps, fn){
+  if(typeof thfGet_ === 'function' && !thfOff_() && !(typeof tmOn_ === 'function' && tmOn_())){   /* 28/12/2026 — TH_Fast.gs */
+    var _v = verOf_(deps), _h = thfGet_(name, _v); if(_h) return _h;
+    var _o = fn(); thfPut_(name, _v, _o); return _o;
+  }
   var ver = verOf_(deps), key = 'c_' + name + '_' + Utilities.base64EncodeWebSafe(ver).slice(0, 60);
   var hit = cGet_(key); if(hit) return hit;
   var out = fn(); cPut_(key, out); return out;

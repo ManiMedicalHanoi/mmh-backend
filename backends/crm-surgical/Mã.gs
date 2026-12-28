@@ -461,9 +461,10 @@ function handle(e, method){
     var _tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
     if (_tmErr) return reply(_tmErr, callback);
     if (/^tm[A-Z]/.test(String(action)) && typeof tmRoute_ === 'function'){ var _tmr = tmRoute_(String(action), p); if (_tmr) return reply(_tmr, callback); }
+    if (typeof afRoute_ === 'function'){ var _af = afRoute_(String(action), p); if (_af) return reply(_af, callback); }   /* 28/12/2026 — MMH_Fast.gs */
     var user = whoAmI(p);
     try { ordX_(); } catch(eX){}                                      /* ⭐ v10.11 — cột mới của 3. SALE ORDER */
-    if (/^(ping|boot|bundle|version)$/.test(String(action))) { try { crmMigrateMaybe_(); } catch(eM){} try { dfMaybe_(); } catch(eD){} try { k68VisitPatch_(); } catch(eK){} try { ordNoHeal_(); } catch(eO){} }   /* ⭐ v10.19 — gộp đơn bị tách · ⭐ v10.11 — bố cục 1 lần · v10.12 — chuẩn hoá ngày */
+    if (typeof afMaint_ === 'function' ? afMaint_(String(action)) : /^(ping|boot|bundle|version)$/.test(String(action))) { try { crmMigrateMaybe_(); } catch(eM){} try { dfMaybe_(); } catch(eD){} try { k68VisitPatch_(); } catch(eK){} try { ordNoHeal_(); } catch(eO){} }   /* ⭐ v10.19 — gộp đơn bị tách · ⭐ v10.11 — bố cục 1 lần · v10.12 — chuẩn hoá ngày */
 
     /* TRẢ LỜI RỖNG KHI DỮ LIỆU CHƯA ĐỔI (app gửi kèm cv = phiên bản nó đang giữ) */
     var _cv = (typeof tmOn_ === 'function' && tmOn_()) ? '' : S(p.cv);
@@ -708,11 +709,13 @@ function lastColOf(key){
 /* Đọc toàn bộ vùng dữ liệu của 1 tab → mảng mảng (index 0 = cột A) */
 function rawValues(key){
   if (_RAW[key]) return _RAW[key];
+  var _hit = typeof afRawGet_ === 'function' ? afRawGet_(key) : null; if (_hit) return (_RAW[key] = _hit);   /* 28/12/2026 — chỉ lệnh chỉ xem */
   var s  = sh(key);
   var lr = s.getLastRow();
   if (lr < DATA_ROW) { _RAW[key] = []; return _RAW[key]; }
   var lc = Math.min(lastColOf(key), s.getMaxColumns());
   _RAW[key] = s.getRange(DATA_ROW, 1, lr - DATA_ROW + 1, lc).getValues();
+  if (typeof afRawPut_ === 'function') afRawPut_(key, _RAW[key]);
   return _RAW[key];
 }
 /* Đọc ĐÚNG MỘT CỘT của 1 tab */
@@ -3077,7 +3080,9 @@ function tabVersion(tabs){
 }
 /* Ghi xong thì gọi bumpVersion(['order']) — không truyền gì thì làm mới toàn bộ */
 function bumpVersion(tabs){
-  var o = verAll_(), v = String(Date.now());
+  try { SpreadsheetApp.flush(); } catch(eF){}                          /* 28/12/2026 — ghi xong hẳn rồi mới đổi phiên bản: máy khác không cất nhầm nội dung cũ dưới phiên bản mới */
+  _VER = null;                                                          /* đọc lại bảng phiên bản: 2 người lưu cùng lúc không ghi đè số phiên bản của nhau */
+  var o = verAll_(), v = String(Math.max(Date.now(), (Number(o._all) || 0) + 1));   /* luôn tăng, kể cả khi đồng hồ 2 máy chủ Google lệch nhau */
   o._all = v;
   if (tabs && tabs.length) tabs.forEach(function(t){ if (t) o[t] = v; });
   else for (var k in TABS) o[k] = v;
@@ -3121,6 +3126,12 @@ function cached_(name, fn){
 }
 /* cache theo ĐÚNG các tab mà kết quả phụ thuộc vào */
 function cachedFor_(name, tabs, fn){
+  if (typeof afCacheOn_ === 'function' && afCacheOn_()){                /* 28/12/2026 — MMH_Fast.gs: bản lưu tạm nén */
+    var _tv = tabVersion(tabs), _h = afCacheGet_(name, _tv);
+    if (_h) { _h._cache = true; return _h; }
+    var _val = fn(); _val._ver = _tv; afCachePut_(name, _tv, _val);
+    return _val;
+  }
   var key = 'D3|' + tabVersion(tabs) + '|' + name + ((typeof sbOn_ === 'function' && sbOn_()) ? '|SB' : (typeof tmOn_ === 'function' && tmOn_()) ? '|TEST' : '');
   var hit = cacheGet_(key);
   if (hit) { hit._cache = true; return hit; }
@@ -3405,7 +3416,7 @@ function visitFeed(p){
 function bundle(user, p){
   var fy  = S(p.fy) || currentFY();
   var pic = S(p.pic);
-  var key = 'BUNDLE|' + fy + '|' + pic;
+  var key = 'BUNDLE|' + fy;                                             /* 28/12/2026 — phần chung không phụ thuộc người mở */
 
   var core = cachedFor_(key, depsOf('bundle'), function(){
     return {
@@ -3437,7 +3448,7 @@ function bundle(user, p){
     kpi      : core.kpi,
     stats    : core.stats,
     driveFolder: core.driveFolder,
-    activity : readActivity(60),
+    activity : typeof afActivity_ === 'function' ? afActivity_(60) : readActivity(60),
     ver      : dataVersion(),
     vers     : verAll_(),
     _ver     : tabVersion(depsOf('bundle')),
@@ -3450,7 +3461,7 @@ function multiTabs(p){
   var tabs = S(p.tabs).split(',').map(function(x){ return x.trim(); }).filter(Boolean);
   if (!tabs.length) return { ok:false, error:'Thiếu tabs' };
   var fy = S(p.fy), pic = S(p.pic);
-  return cachedFor_('MULTI|' + tabs.join(',') + '|' + fy + '|' + pic, tabs, function(){
+  var _mt = cachedFor_('MULTI|' + tabs.join(',') + '|' + fy + '|' + pic + (S(p.lean) === '1' || p.lean === true ? '|lean' : ''), tabs, function(){
     var out = { ok:true, tabs:{} };
     var NO_FY = { cbc:1, npp:1 };
     var lean = (S(p.lean) === '1' || p.lean === 1 || p.lean === true) ? 1 : '';
@@ -3461,6 +3472,8 @@ function multiTabs(p){
     out.ver = dataVersion();
     return out;
   });
+  if (_mt && _mt.ok) _mt.ver = dataVersion();                            /* bản lưu tạm không được trả số phiên bản cũ */
+  return _mt;
 }
 
 /* ══════════════════════ MENU TIỆN ÍCH TRONG GOOGLE SHEET ══════════════════════ */
