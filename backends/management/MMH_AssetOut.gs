@@ -1,5 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════
    MMH_AssetOut.gs v1.0 (02/12/2026) — MANG TÀI SẢN RA KHỎI CÔNG TY từ Report Hub (người dùng yêu cầu)
+   28/12/2026: app gọi backend backoffice (management đã gộp vào Back Office; bản ở management chỉ phục vụ máy còn mở app cũ) — 2 file GIỐNG HỆT.
    File gốc: "MMH Hanoi office equipment-assets Approval" (AO.SHEET_ID, tab "Equipment-assets approval", dữ liệu từ dòng 4:
      B No · C Month · D Proposal ID · E From date · F To date · G MMH PIC · H Equipment-assets · I Qty · J Purpose type · K Approval Status · L Note).
    Luồng GIỐNG HỆT script gắn file (backend asset-out, menu "📋 Equipment Approval"):
