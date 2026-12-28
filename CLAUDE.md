@@ -1962,3 +1962,4 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Tin lấy từ lần gửi trước + 1 ngày (≤ 5) ⇒ ngày bị lỗi không mất tin; `botPicDay skip` (MMH_WatchDay v1.3) bỏ gói đã gửi TRƯỚC khi cắt theo số tối đa. Không đọc được hộp thư ⇒ gửi kiểu cũ.
   `notify_mail.send(key=…)`: Message-ID cố định theo khoá, thư đã có trong hộp Đã gửi ⇒ không gửi lần 2 (máy chủ không ghi được "đã gửi", lượt bị ngắt giữa chừng). **Email tự động mới ⇒ truyền `key`**; cố ý gửi lại 1 gói ⇒ dùng `force` (chỉ `op=reset` không đủ).
   Thư "Mở thầu, NPP không dự" bỏ người đã nhận thư mở thầu riêng của gói. Đo lại: workflow **Thầu — đo email lặp** (chỉ số đếm). Thử: `python3 tools/notify/test_sent_log.py` (chạy cả ở PR).
+  Email tổng hợp NPP thứ Hai (`npp_weekly.py`): thân email bỏ gói đang chờ kết quả + bảng nhà phân phối đang cung cấp (trùng email thứ Sáu, người dùng yêu cầu); gói chờ kết quả vẫn ở PDF đính kèm.

@@ -321,11 +321,12 @@ def kpi_html(K):
     return ('<table class="kp"><tr>' + ''.join(f'<td><div class="kv">{H(v)}</div><div class="kl">{H(k)}</div></td>' for k, v in K) + '</tr></table>' +
             ('<p><b>Đang cung cấp:</b> ' + ' · '.join(H(k.split('· ')[-1].split(' (')[0]) + ' <b>' + H(v) + '</b> ' + H(k.split('(')[-1].rstrip(')')) for k, v in sl) + '</p>' if sl else ''))
 
-def notes(npp, T, n=6):
+def notes(npp, T, n=6, pend=True):
+    """pend=False: bỏ gói đang chờ kết quả (thân email — đã có ở email thứ Sáu, 28/12/2026 người dùng yêu cầu bỏ phần trùng)"""
     out = []
     for x in T['new']:
         p = x['p']; out.append(f'<b>{H(p["hospital"][:60])}</b>: có kết quả, trúng <b>{len(p["win"])}/{len(p["rows"])}</b> mã' + (f' · ước tính FY{FYC} <b>{usd(x["fy"])}</b>' if x['fy'] else ''))
-    for x in T['pend']:
+    for x in T['pend'] if pend else []:
         if x['first']: out.append(f'<b>{H(x["p"]["hospital"][:60])}</b>: đã mở thầu, giá thấp nhất {x["first"]} phần' + (f' · ước tính nếu trúng <b>{usd(x["mmh"])}</b>' if x['mmh'] else ''))
     for a in T['exp'][:4]:
         out.append(f'<b>{H(a["p"]["hospital"][:60])}</b>: hết hạn <b>{m2(N.add_month(a["p"]["end"], -1))}</b>' + (f' · ước tính {usd(a["mmh"] / a["p"]["dur"])}/tháng' if a['mmh'] else ''))
@@ -381,12 +382,7 @@ def email_body(parts, rows, tot, hl):
     k = 1
     if bh: k += 1; rr += [K_.h(k, 'Mã bán chạy nhất (đang cung cấp, 2 NPP)'), K_.raw(K_.from_html(bh.replace('<p><b></b></p>', '')))]
     if hl: k += 1; rr += [K_.h(k, 'Cần chú ý'), K_.ul(hl)]
-    # 22/12/2026 (người dùng): hợp đồng đang cung cấp theo nhà phân phối, tên nhà phân phối = link Google Sheet nguồn (chỉ trong thân email)
-    try:
-        import revsum as RS
-        S = RS.fetch(lambda b: N.post(b, tries=2), 'surg'); sp = RS.supply(S, k + 1)
-        rr += sp
-    except Exception as e: log('nguồn dữ liệu:', e)
+    # 28/12/2026 (người dùng): bỏ bảng hợp đồng đang cung cấp theo nhà phân phối, đại lý — đã có ở email tổng hợp thứ Sáu (tender_weekly.py, RS.supply_all)
     rr.append(K_.sign())
     return K_.doc(rr)
 
@@ -439,7 +435,7 @@ def main():
         sm = usd(tot['fy']) if i == 0 else vnd(sum(num(v) for v in vals))
         rows.append([f'<b>{H(lab)}</b>' if i == 0 else H(lab)] + [(f'<b>{v}</b>' if i == 0 else v,) for v in vals] + [(f'<b>{sm}</b>',)])
     hl = []
-    for npp, T in parts: hl += [f'{H(npp)} · {x}' for x in notes(npp, T, 6)]
+    for npp, T in parts: hl += [f'{H(npp)} · {x}' for x in notes(npp, T, 6, pend=False)]
     body = email_body(parts, rows, tot, hl)
     open(os.path.join(OUTD, f'weekly {WK} - email.html'), 'w', encoding='utf-8').write(body)
     subj = f'[Thầu] Tổng hợp tuần gói thầu NPP Hùng Vĩ, iCare – {WSTART.strftime("%d/%m")} – {d2(WEND)}'
