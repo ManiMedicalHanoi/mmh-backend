@@ -443,8 +443,8 @@ function pdfSafeName_(s, fallback){
 }
 
 /* ══════════════════════ ROUTER ══════════════════════ */
-function doGet(e)  { return handle(e, 'GET'); }
-function doPost(e) { return handle(e, 'POST'); }
+function doGet(e)  { return typeof acRun_ === 'function' ? acRun_(e, 'GET', handle) : handle(e, 'GET'); }     /* 28/12/2026 — MMH_Access.gs: đo thời gian + đếm lệnh thiếu đăng nhập */
+function doPost(e) { return typeof acRun_ === 'function' ? acRun_(e, 'POST', handle) : handle(e, 'POST'); }
 
 function handle(e, method){
   var p = {};
@@ -456,6 +456,7 @@ function handle(e, method){
   var out = { ok:false };
   try {
     var action = p.action || 'boot';
+    if (typeof acGate_ === 'function'){ acGate_(p, e); if (action === 'acStat') return reply(acStat_(p), callback); }   /* 28/12/2026 — MMH_Access.gs: chỉ đếm, không chặn */
     /* ⭐ 13/10/2026 — MMH_TestMode.gs: Chế độ TEST của Admin (tm=1 / PIC "TEST") — kiểm phiên Admin, email chỉ về Admin, ẩn dữ liệu TEST */
     var _tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
     if (_tmErr) return reply(_tmErr, callback);
