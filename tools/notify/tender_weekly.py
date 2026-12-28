@@ -773,7 +773,7 @@ def main():
         to, cc, d['toNames'], d['ccNames'] = [m for x in L for m in x], [], N, []
     if not to: print('::error::Không tra được email người nhận', d.get('toNames')); return 1
     notify_mail.send(to, cc, ('[Thử] ' if MODE == 'test' else '') + subj, body, 'Vui lòng xem email ở chế độ HTML.', inline=imgs, attach=[xl] if xl else [],
-                     name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI')
+                     name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI', key='tuan6|' + str(d['to']) if MODE == 'live' and not FORCE else '')
     mask = lambda e: re.sub(r'^(.{2})[^@]*', r'\1***', e)
     print('Đã gửi tới', ', '.join(d.get('toNames') or []), '(' + ', '.join(mask(x) for x in to) + ') · CC', ', '.join(d.get('ccNames') or []), '(' + ', '.join(mask(x) for x in cc) + ')')
     if MODE == 'live' or (MODE == 'send' and full): post({'action': 'botWeek', 'op': 'mark', 'to': d['to'], 'nos': build.nos})

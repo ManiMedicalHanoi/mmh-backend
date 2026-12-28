@@ -2,7 +2,7 @@
 """28/12/2026 (người dùng: "các bot này có bị lặp nội dung không, đảm bảo không lặp") — ĐO SỐ LẦN LẶP trong email thầu đã gửi.
 Đọc hộp Đã gửi của mmh.notify (CHỈ ĐỌC, không gửi, không đổi gì) DA_DAYS ngày gần nhất; bỏ thư [Thử] / [Xem trước].
 Kho công khai ⇒ chỉ in số đếm: không địa chỉ email, không tên bệnh viện, không số gói. Người nhận ghi N1, N2…
-Đo: ① thư giống hệt (cùng người nhận + tiêu đề) ② gói lặp lại giữa các email sáng, theo từng phần ③ gói vừa có thư riêng vừa nằm trong email sáng ④ gói nằm ở cả 2 email tuần."""
+Đo: ① thư giống hệt (cùng người nhận + tiêu đề) ② gói lặp lại giữa các email sáng, theo từng phần ③ gói vừa có thư riêng vừa nằm trong email sáng"""
 import os, sys, re, imaplib, email, datetime, collections, html as _html
 from email.header import decode_header, make_header
 from email.utils import getaddresses, parsedate_to_datetime
@@ -10,7 +10,7 @@ H0 = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [H0, os.path.join(H0, '..', 'npp')]
 
 NO = re.compile(r'\b((?:IB|PL|DC)\d{8,12})')
-SECS = [('kq', r'kết quả trúng thầu mới · \d+'), ('pend', r'gói npp của mmh đang tham dự[^·]*· \d+'), ('tb', r'hồ sơ mời thầu mới · \d+'),
+SECS = [('kq', r'kết quả trúng thầu mới · \d+'), ('pend', r'gói npp của mmh đang tham dự, (?:chưa có kết quả|mới hoặc có thay đổi) · \d+'), ('tb', r'hồ sơ mời thầu mới · \d+'),
         ('kh', r'kế hoạch lựa chọn nhà thầu mới · \d+'), ('khac', r'thông báo khác · \d+')]
 TYPES = [('sang', r'^\[Cập nhật thầu\]'), ('ngay', r'^\[Theo dõi thầu\] Tình hình'), ('khongdu', r'^\[Thầu\] Mở thầu, '), ('tuan6', r'^\[Thầu\] Tổng hợp tuần \d'),
          ('tuan2', r'^\[Thầu\] Tổng hợp tuần gói thầu NPP'), ('ketqua', r'^\[Thầu\] Kết quả gói thầu'), ('mothau', r'^\[Thầu\] Mở thầu gói thầu')]
@@ -80,12 +80,6 @@ def report(L):
                     letters[a][n] = x['ty']
     p('   Cộng:', ' · '.join('%s %d/%d (%d%%)' % (k, v[0], v[1], round(100 * v[1] / max(1, v[0]))) for k, v in tot.items()))
     p('③ Gói đã có thư riêng tới cùng người mà vẫn vào email sáng / thư khác:', dict(cross))
-    wk = collections.defaultdict(dict)
-    for x in L:
-        if x['ty'] in ('tuan6', 'tuan2'):
-            for a in x['to']: wk[a].setdefault(x['ty'], []).append(set(NO.findall(x['t'])))
-    for a, w in wk.items():
-        if len(w) == 2: p('④', who(a), '2 email tuần gần nhất: thứ Sáu', len(w['tuan6'][-1]), 'gói · thứ Hai', len(w['tuan2'][-1]), 'gói · trùng', len(w['tuan6'][-1] & w['tuan2'][-1]))
     return out
 
 
@@ -93,3 +87,6 @@ if __name__ == '__main__':
     import notify_mail as NM
     if not NM.ready(): sys.exit('Thiếu mật khẩu mmh.notify')
     print('\n'.join(report(load(int(os.environ.get('DA_DAYS') or 14)))))
+    import sent_log as SL                       # khoá chống gửi trùng có dùng được không: tìm lại 1 thư thật theo Message-ID
+    im = SL.box(); ids = im.search(None, 'ALL')[1][0].split(); mid = email.message_from_bytes(im.fetch(ids[-1], '(BODY.PEEK[HEADER])')[1][0][1])['Message-ID'].strip(); im.logout()
+    print('Khoá chống gửi trùng:', 'tìm lại được thư đã gửi' if NM.in_sent(mid) else 'KHÔNG tìm được thư đã gửi', '· mã lạ:', 'không nhầm' if not NM.in_sent(NM.key_id('khong-co')) else 'NHẦM')

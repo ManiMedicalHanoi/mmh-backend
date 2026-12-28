@@ -38,6 +38,8 @@ jobs:
         run: node tools/crm/join_test.mjs
       - name: Test yêu cầu làm rõ HSMT (dữ liệu giả)
         run: node tools/msc/test_lamro.mjs
+      - name: Test email thầu không lặp (dữ liệu giả)
+        run: python3 tools/notify/test_sent_log.py
   status:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
