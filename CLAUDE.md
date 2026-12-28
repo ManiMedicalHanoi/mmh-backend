@@ -2006,3 +2006,5 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Đã bỏ nguồn Management ở `RH_TaskKick.gs`, `KpiDeadlineKbi.gs`, `RH_NewMember.gs`, XS_SOURCES; "MMH Monthly Meeting FYxx" do backoffice tạo.
   ② `MMH_CrossTask.gs` (GIỐNG HỆT marketing + backoffice): `crossTasks {home}` = việc của file này do người phòng `home` phụ trách (Giám đốc thuộc Back Office); app Report Hub v25.0 hiện trong phần của họ và ghi thẳng về file gốc ⇒ không có bản sao.
   Thử: `node tools/crm/mgmt_merge_test.mjs` (Sheet giả; chạy cả ở PR).
+- **29/12/2026 — Việc giao sau họp = KEY TASK của người phụ trách ở Report Hub (người dùng yêu cầu)**: training `RH_MeetFollow.gs` v1.1 (cột cuối `Subs` = sub-task người phụ trách tự chia, JSON [{n, d, s}], `mtgAct` nhận `subs`, app cũ không gửi thì giữ nguyên) ·
+  `MMH_Meeting.gs` v1.1 (GIỐNG HỆT 5 nơi): Report Hub (marketing · backoffice) `mtgKeys_()` trả mỗi việc thành Key task riêng, loại = tên cuộc họp; CRM (có `stRead_`) giữ sub-task dưới cuộc họp. Không ghi vào sheet WEEKLY. Thử: `node tools/crm/meeting_test.mjs`.
