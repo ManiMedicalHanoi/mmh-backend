@@ -452,6 +452,7 @@ function handle(e, method){
     p = (method === 'POST' && e && e.postData) ? JSON.parse(e.postData.contents) : ((e && e.parameter) || {});
   } catch(_) { p = (e && e.parameter) || {}; }
 
+  if (typeof nmfIn_ === 'function') nmfIn_(p);                         /* 28/12/2026 — MMH_NameFix.gs: máy còn giữ tên khách cũ ⇒ đổi sang tên mới */
   var callback = p.callback || '';
   var out = { ok:false };
   try {

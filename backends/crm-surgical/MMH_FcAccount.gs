@@ -503,7 +503,8 @@ function faDel_(p){
 function faSyncApi_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
   var tr = tfS_(p.dry) === '1' ? null : terrAuto_();                                /* MMH_TerrFix.gs: tới ngày thì đổi PIC trên danh sách khách, 1 lần */
-  var r = faSync_({ dry:tfS_(p.dry) === '1' }); if(tr) r.terr = tr; return r;
+  var nf = tfS_(p.dry) === '1' ? null : nmfHeal_();                                /* MMH_NameFix.gs: dòng còn ghi tên khách cũ */
+  var r = faSync_({ dry:tfS_(p.dry) === '1' }); if(tr) r.terr = tr; if(nf) r.ten = nf; return r;
 }
 function faDiag_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
