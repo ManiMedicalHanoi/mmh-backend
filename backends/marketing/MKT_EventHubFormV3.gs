@@ -40,7 +40,7 @@ function ehV3Vers_(M){ return Object.keys(M).map(Number).filter(function(v){ ret
 
 /* ── đọc ── */
 function ehV3Tpl_(src, force){
-  var ck = 'eh_v3_' + src.v + '_' + src.id.slice(-6), hit = !force && ehBigGet_(ck); if (hit) return hit;
+  var ck = 'eh_v3_' + src.v + '_' + src.id.slice(-6), hit = !force && (ehBigGet_(ck) || ehBigGet_(ck + '_ok')); if (hit) return hit;   /* v3.0: bản đã đọc trong 6 giờ dùng ngay, ehMauTick_ đọc lại 30 phút / lần */
   try {
     var book = SpreadsheetApp.openById(src.id), M = ehV3Tabs_(book), T = M[src.v];
     if (!T) return { ok:false, error:'File mẫu việc không còn 3 tab "Master v' + src.v + '" — mở Nguồn mẫu để chọn lại.' };

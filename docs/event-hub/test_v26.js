@@ -45,7 +45,7 @@ const mo = x => x && x.c ? x.r.map(r => Object.fromEntries(x.c.map((c, i) => [c,
 /* ⑦ cổng */
 { const w = world(); const e = EV('A', { start: '2026-12-15', end: '2026-12-15', planUrl: 'https://docs/p', target: 60, speakers: 'BS A', Trade: 'Hoa' }), T = [VIEC('1', 'A', { title: 'Hop dong KOL' }), VIEC('2', 'A', { role: 'Design', due: '2026-12-01' })];
   w.ctx.__a = [e, T, { reg: 61, via: 'file' }, [], '2026-12-24', { link: { A: { off: { aPart: 37, review: 'tốt', kol: 'BS A' }, designs: [{ st: 'Completed', dl: '2026-12-01' }] } }, plan: { A: { checklist: [{ item: 'Bàn', status: 'Đã chuẩn bị' }, { item: 'Ghế', status: '' }] } } }]; const G = Object.fromEntries(JSON.parse(JSON.stringify(w.run('ehgGates_.apply(null, __a)'))).map(g => [g.k, g]));
-  ok('việc theo mẫu không làm cổng tắc; bằng chứng mở cổng', () => { assert(G.G2.state === 'pass' && G.G3.state === 'pass' && G.G4.state === 'pass', JSON.stringify(G)); assert.deepStrictEqual(G.G5.miss, ['Owner đóng sự kiện']); });
+  ok('việc theo mẫu không làm cổng tắc; bằng chứng mở cổng', () => { assert(G.G2.state === 'pass' && G.G3.state === 'pass' && G.G4.state === 'pass', JSON.stringify(G)); assert.deepStrictEqual(G.G5.miss, ['Phụ trách chính đóng sự kiện']); });
   ok('chưa có bằng chứng ⇒ cổng không tự qua', () => { w.ctx.__a = [EV('A', { start: '2026-12-26', end: '2026-12-26' }), [], null, [], '2026-12-24', {}]; const H = JSON.parse(JSON.stringify(w.run('ehgGates_.apply(null, __a)'))); assert(H.every(g => g.state !== 'pass'), JSON.stringify(H.map(g => [g.k, g.state, g.miss]))); }); }
 /* ⑧ sự kiện đã qua ⇒ việc coi như hoàn thành (chỉ tính khi đọc; ghi Xong thật lúc đóng) */
 { const w = world(); w.ctx.EH_QUA_TU = '2026-12-20T00:00:00'; const D = { start: '2026-12-15', end: '2026-12-16' };

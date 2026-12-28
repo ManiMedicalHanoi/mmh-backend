@@ -21,7 +21,7 @@ function ehFormOff_(s){
   return m[1] ? +m[1] : 0;
 }
 /* v2.5: đã đặt nguồn "Master v…" (MKT_EventHubFormV3.gs) ⇒ đọc nguồn đó, chưa đặt ⇒ sheet Event form_Task như cũ */
-function ehFormTpl_(force){ var src = ehV3Src_(); return src ? ehV3Tpl_(src, force) : ehFormTplOld_(force); }
+function ehFormTpl_(force){ var src = ehV3Src_(); if (src) return ehV3Tpl_(src, force); var c = CacheService.getScriptCache(); if (!force && c.get('eh_form_ban')) return ehFormTplBan_(); var F = ehFormTplOld_(force); return F.ok ? F : ehFormTplBan_(force); }   /* v3.0: không còn sheet mẫu ⇒ mẫu có sẵn ở tab TEMPLATE (MKT_EventHubSua.gs) */
 /* đọc sheet Event form_Task ⇒ { forms: { EXHIBITION: { label, phases:[{ no, name, tasks:[{ no, title, pic, s, e, sText, eText, key }] }] } } } */
 function ehFormTplOld_(force){
   var c = CacheService.getScriptCache(), hit = !force && c.get('eh_form');
@@ -77,6 +77,7 @@ function ehFormDue_(e, off, end){
 /* picks = [{ key, title?, pic?, s?, e? }] (app gửi mục đã tick, có thể đã đổi PIC) ⇒ việc mới (bỏ việc trùng tên trong cùng phase đã có) */
 function ehFormTasks_(e, picks, me, existing){
   var F = ehFormTpl_(); if (!F.ok) throw new Error(F.error);
+  if (F.ban) return ehBanTasks_(F, e, picks, me, existing);
   var fk = ehFormKeyOf_(e.type), form = F.forms[fk] || F.forms.SEMINAR; if (!form) throw new Error('Không có mẫu cho loại sự kiện này.');
   var want = {}; (picks || []).forEach(function(p){ if (p && p.key) want[String(p.key)] = p; });
   var out = [], order = 0, have = {}, haveT = {}, parents = {}, smp = ehS_(e.sample) ? 'x' : '';
@@ -114,7 +115,7 @@ function ehFormTasks_(e, picks, me, existing){
 /* ehSave op event.pick: thêm việc theo mẫu cho sự kiện có sẵn (Owner / quản lý) */
 function ehFormPickOp_(ss, me, d, evBy){
   var e = evBy[ehS_(d.eventId)]; if (!e) return { ok:false, error:'Không thấy sự kiện.' };
-  if (!ehCanEv_(me, e)) return { ok:false, code:'PERM', error:'Chỉ Owner sự kiện hoặc quản lý được thêm việc theo mẫu.' };
+  if (!ehCanEv_(me, e)) return { ok:false, code:'PERM', error:'Chỉ phụ trách chính của sự kiện hoặc quản lý được thêm việc theo mẫu.' };
   var tasks = ehFormTasks_(e, d.picks, me, ehRead_(ss, 'TASKS'));
   if ((d.picks || []).length && !tasks.length) return { ok:false, code:'STALE', error:'Mẫu việc vừa được sửa hoặc các việc này đã có — bấm "đọc lại" rồi chọn lại.' };
   if (d.late === 'nen'){   /* v2.5: hạn mẫu đã qua ⇒ dồn từ hôm nay (cùng luật lập kế hoạch muộn) */
@@ -192,7 +193,7 @@ function ehFormTrashFiles_(ss, me, tk, why){
    Phiên email (ehMe_) hoặc key = 8 ký tự cuối EH.ROOT (workflow Kiểm tra). */
 function ehFormApi_(p){
   var op = String(p.op || 'tpl'), force = String(p.force || '') === '1', me = null;
-  if (String(p.key || '') !== ehKey_()){ me = ehMe_(p, ehBook_()); if (me.err) return { ok:false, code:'AUTH', error: me.err }; }
+  if (String(p.key || '') !== ehKey_()){ me = ehMeNhanh_(p); if (me.err) return { ok:false, code:'AUTH', error: me.err }; }
   if (op === 'src') return ehV3SrcApi_(p, me);   /* v2.5: đặt nguồn mẫu việc (chỉ phiên quản lý, không nhận khoá) */
   if (op === 'reg'){
     var M = ehRegMaster_(force); if (M._err) return { ok:false, error: M._err };
@@ -206,7 +207,7 @@ function ehFormApi_(p){
   if (F.v3) return me ? ehV3Out_(F, me) : ehV3Count_(F);   /* gọi bằng khoá ⇒ chỉ số đếm (nhật ký workflow công khai) */
   if (String(p.brief || '') === '1'){   /* chẩn đoán gọn */
     var b = {}; Object.keys(F.forms).forEach(function(k){ b[k] = F.forms[k].phases.map(function(ph){ return ph.no + ' ' + ph.name + ' (' + ph.tasks.length + ')'; }); });
-    return { ok:true, sheet: F.sheet, forms: b, sample: (F.forms.SEMINAR || F.forms[Object.keys(F.forms)[0]] || { phases: [{ tasks: [] }] }).phases[0].tasks.slice(0, 4) };
+    return { ok:true, sheet: F.sheet, ban: F.ban || 0, forms: b, sample: (F.forms.SEMINAR || F.forms[Object.keys(F.forms)[0]] || { phases: [{ tasks: [] }] }).phases[0].tasks.slice(0, 4) };
   }
   return F;
 }

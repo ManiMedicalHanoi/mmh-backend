@@ -88,7 +88,7 @@ function ehLinkTick_(force){
   c.put('ehl_tick', '1', EHL.EVERY);
   var sig = '';
   try { sig = [EVS_OFF_ID, EVS_ON_ID].map(function(id){ return +DriveApp.getFileById(id).getLastUpdated(); }).join('|'); } catch(e){}
-  try { var ss = ehBook_(); sig += '|' + ehRead_(ss, 'EVENTS').map(function(e){ return ehS_(e.id) + ehS_(e.offlineName) + ehS_(e.name); }).join('').length; } catch(e){}
+  try { var ss = ehBook_(); sig += '|' + ehHash_(ehRead_(ss, 'EVENTS').map(function(e){ return ehS_(e.id) + ehS_(e.offlineName) + ehS_(e.name); }).join('|')).slice(0, 12); } catch(e){}   /* v3.0: dấu nội dung — trước đây chỉ so độ dài nên đổi chéo 2 tên không được nhận ra */
   var pr = PropertiesService.getScriptProperties();
   if (!force && sig && pr.getProperty('EHL_SIG') === sig) return { ok: true, skipped: true };
   var r = ehLinkSync_();
