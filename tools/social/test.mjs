@@ -457,6 +457,8 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const env = setup(state);
   env.ctx.spCapQuyen();
   env.props.set('SP_CLAUDE_KEY', 'sk-ant-api03-SECRETclaudeKEY1234567890'); env.props.set('SP_AI_ON', '1');
+  /* lượt giờ của thứ Hai từ 08:00 / ngày 01 còn gửi báo cáo tuần, tháng (có gọi Claude) ⇒ đánh dấu đã gửi để phần này chỉ đếm lượt gọi cho tin nhắn */
+  { const m1 = new Date(Date.now() + 7 * 3600e3); m1.setUTCDate(0); env.props.set('SP_WEEK_SENT', day(0)); env.props.set('SP_MONTH_SENT', m1.toISOString().slice(0, 7)); }
   env.ctx.spRun_('hourly', {});
   const R = rows(env, 'MSGS'), r1 = R.find((r) => r[0] === 't_1');
   const sheetAll = JSON.stringify(env.book().sheets.map((s) => s.data));

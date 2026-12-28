@@ -856,6 +856,17 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
       for (const m of String(r.sig || '').matchAll(/TBMT ((?:IB|DC)\d+)\S* · (\d\d)\/(\d\d)\/(\d{4}) · ([^\n]*)/g)) { const b = bare(m[1]), d = m[4] + '-' + m[3] + '-' + m[2]; if (d < lim || hasKq(b)) continue; if (PD_NOT(fold(m[5]))) { nPd++; continue; } const bd = BIDN[b]; putPen(k, mk(bd && ![...bd].some(n => nppOf(n)) ? 'px' : 'pd', b, cl8((PKI[b] || {}).close), d)); } }
     log('Pending Tender: gói đọc được hàng MMH, chưa có kết quả:', nP, '(đã có kết quả', nR + ', quá hạn / chưa rõ ngày ' + nO + ' · chưa rõ danh mục, bỏ vì HĐ còn quá FY hoặc gói mảng khác ' + nPd + ') · dòng bệnh viện × nhóm SP:', PEN.size, JSON.stringify([...PEN.values()].reduce((m, x) => (m[x.cat] = (m[x.cat] || 0) + 1, m), {})));
   } catch (e) { log('Pending Tender lỗi', e.message); }
+  /* 28/12/2026 (người dùng): Sales chọn Có thể tham dự / Không tham dự trên Tender Map (link trong email thầu) ⇒ gói "Không tham dự" ra khỏi Đã ra hồ sơ / Chưa ra hồ sơ (loại out, không cộng).
+     NPP của MMH có tên trong biên bản / file thầu (npp) thì theo thực tế, không theo lựa chọn này. */
+  const JD = new Map(), JOUT = [];   // bệnh viện | nhóm ⇒ mọi lần đánh giá, mới nhất trước
+  for (const [app, q, MAP] of [['crm-surgical', { part: 'join' }, FA2G], ['crm-dental', {}, DM2G]]) try {
+    const d = await get(app, { action: 'fuRevSum', key: SK(app), ...q }), L0 = app === 'crm-dental' ? d.join : d.rows; if (!d.ok || !Array.isArray(L0)) { log('Đánh giá tham dự', app, 'chưa đọc được', d.error || ''); continue; }
+    if (app === 'crm-surgical' && !(d.cols || []).includes('join')) continue;
+    for (const [no, hosp, prov, kind, jn, why, pic, at] of L0) { const g = MAP[kind]; if (!g) continue; const id = idOf(hosp, prov, no) || (FROWS.find(r => nkName(r.name) === nkName(hosp)) || {}).id; if (!id) continue; const k = id + '|' + g; JD.set(k, [...(JD.get(k) || []), { no: bare(no), jn, at }].sort((a, b) => a.at < b.at ? 1 : -1)); }
+  } catch (e) { log('Đánh giá tham dự', app, 'lỗi', e.message); }
+  const joinNo = (k, w) => { const L1 = JD.get(k) || []; const m = w && w.b ? L1.find(x => x.no === w.b) || L1.find(x => /^PL/.test(x.no) && x.at >= addM(w.close || TODAY, -8)) : L1[0]; return m && m.jn === 'no' ? m : null; };
+  for (const [k, w] of PEN) if (['po', 'pu', 'pd'].includes(w.cat) && joinNo(k, w)) { PEN.delete(k); JOUT.push(w); }
+  log('Sales đã đánh giá tham dự:', JD.size, 'bệnh viện × nhóm SP · gói đang mở Sales chọn không tham dự:', JOUT.length);
   /* bước của 1 gói: đóng thầu từ hôm nay trở đi ⇒ m; đã đóng ⇒ c. NPP đã dự mà không rõ ngày đóng ⇒ c; chưa rõ danh mục mà không rõ ngày đóng ⇒ c khi đăng quá 1 tháng */
   const stepW = w => w.close ? (w.close >= TODAY ? 'm' : 'c') : w.cat === 'pd' ? (w.d && w.d < addM(TODAY, -1) ? 'c' : 'm') : STEP0[w.cat] || 'c';
   const stepBid = (hosp, prov, g) => { const id = idOf(hosp, prov), o = PEN.get((id || '-') + '|' + g); if (o && o.close) return stepW(o);
@@ -942,13 +953,15 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
   /* nha khoa · Not Yet Updated: hợp đồng hàng nha khoa (mọi hãng) đã hết hoặc hết hạn trong FY mà chưa có gói mới, Sales chưa cập nhật ⇒ nhu cầu từ sau khi hết hạn tới hết FY × giá MMH
      (nhãn khoa đã có trong Follow up by Account ▸ tầng no) */
   { const now = mi(TODAY), done = new Set([...CELL.dent.values()].filter(o => ['bid', 'exp', 'po', 'pu', 'pd'].includes(o.k[3])).flatMap(o => [...o.h].map(h => h + '|' + o.k[2])));
-    for (const r of FROWS) { if (!isNK(r.g) || !(r.needUsd > 0) || !r.end || done.has(nkName(r.name) + '|' + r.g)) continue; { const w = PEN.get(r.id + '|' + r.g); if (w) continue; } const e = mi(r.end); if (e > FY1) continue; const n = FY1 - Math.max(e, now) ; if (n <= 0) continue; const v = r.needUsd * Math.min(12, n) / 12; cell('dent', r.prov, r.pic, r.g, 'no', v, r.name); addT('dent', r.pic, r.g, 'no', v); } }
+    for (const r of FROWS) { if (!isNK(r.g) || !(r.needUsd > 0) || !r.end || done.has(nkName(r.name) + '|' + r.g)) continue; { const w = PEN.get(r.id + '|' + r.g); if (w) continue; } const e = mi(r.end); if (e > FY1) continue; { const j = joinNo(r.id + '|' + r.g); if (j && e <= mi(j.at) + 11) { JOUT.push({ g: r.g, prov: r.prov, pic: r.pic, name: r.name, v: r.needUsd }); continue; } } const n = FY1 - Math.max(e, now) ; if (n <= 0) continue; const v = r.needUsd * Math.min(12, n) / 12; cell('dent', r.prov, r.pic, r.g, 'no', v, r.name); addT('dent', r.pic, r.g, 'no', v); } }
   for (const w of PEN.values()) if (!w.done && w.cat !== 'npp') { const ln = lineOf(w.g), v = w.v || w.mv || 0; cell(ln, w.prov, w.pic, w.g, w.cat, v, w.name, stepW(w)); if (w.cat !== 'px') { addT(ln, w.pic, w.g, 'bid', v); if (ln === 'dent') dentRN(w.pic, w.name, 'bid', v); } }
   /* Ngoại khoa & Nhãn khoa (22/12/2026, rà độ phủ: 325 dòng hết hạn trong FY mà Follow up by Account không có dòng dự báo — chỉ khâu, ghim da, kìm… hãng khác giữ) ⇒ nx = Not Yet Updated lấy từ kho
      (bản đồ cộng nx vào tầng no trực tiếp từ Follow up; email gộp nx vào no) */
   { const now = mi(TODAY); let n = 0; for (const r of FROWS) { if (isNK(r.g) || !(r.needUsd > 0) || !r.end || PEN.has(r.id + '|' + r.g)) continue; const e = mi(r.end); if (e > FY1) continue;
       const k1 = r.id + '|' + r.g + '|', k2 = nkName(r.name) + '|' + r.g + '|'; if (['cf', 'nc', 'nr', 'nf', 'bid', 'exp', 'no', 'out'].some(c => SEENH.has(k1 + c) || SEENH.has(k2 + c))) continue;
+      { const j = joinNo(r.id + '|' + r.g); if (j && e <= mi(j.at) + 11) { JOUT.push({ g: r.g, prov: r.prov, pic: r.pic, name: r.name, v: r.needUsd }); continue; } }
       const m = FY1 - Math.max(e, now); if (m <= 0) continue; const v = r.needUsd * Math.min(12, m) / 12; cell('surg', r.prov, r.pic, r.g, 'nx', v, r.name); addT('surg', r.pic, r.g, 'no', v); n++; } log('Not Yet Updated bổ sung từ kho (nhãn khoa):', n, 'dòng'); }
+  for (const w of JOUT) if (!SEENH.has((idOf(w.name, w.prov) || nkName(w.name)) + '|' + w.g + '|out')) cell(lineOf(w.g), w.prov, w.pic, w.g, 'out', w.v || 0, w.name);
   /* gói NPP của MMH dự mà Follow up by Account / ② chưa có dòng ⇒ thêm vào bid */
   for (const w of PEN.values()) if (!w.done && w.cat === 'npp' && ![...CELL[lineOf(w.g)].values()].some(o => o.k[3] === 'bid' && o.k[2] === w.g && o.h.has(nkName(w.name)))) { const ln = lineOf(w.g), v = w.v || 0; cell(ln, w.prov, w.pic, w.g, 'bid', v, w.name, stepW(w)); addT(ln, w.pic, w.g, 'bid', v); if (ln === 'dent') dentRN(w.pic, w.name, 'bid', v); }
   const fin = o => { for (const f of ['won', 'nw', 'bid', 'exp', 'no', 'mkt']) o[f] = Math.round(o[f]); if (o.sg) for (const k of Object.keys(o.sg)) o.sg[k] = Math.round(o.sg[k]); o.rest = Math.max(0, o.mkt - o.won - o.bid - o.exp - o.no);

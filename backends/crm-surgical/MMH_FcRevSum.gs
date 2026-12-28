@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_FcRevSum.gs v1.3 (05/12/2026, người dùng: "email tổng hợp lúc nào cũng phải ra phần số: doanh số chắc chắn · đang tham dự · kỳ vọng do Sales cập nhật
+   MMH_FcRevSum.gs v1.4 (05/12/2026, người dùng: "email tổng hợp lúc nào cũng phải ra phần số: doanh số chắc chắn · đang tham dự · kỳ vọng do Sales cập nhật
    · dung lượng thị trường còn lại — 1 thanh ngang nhiều màu; tuần này Sales đã cập nhật bao nhiêu doanh số kỳ vọng, sản phẩm gì, số lượng bao nhiêu")
    action fuRevSum {key = 8 ký tự cuối ID Sheet CRM Surgical | phiên Admin} — CHỈ ĐỌC sheet "Follow up by Account", CÙNG LUẬT với Tender Map (app ▸ FA.split, v36 / v43):
      won  = ① Existing trong FY (nw = phần hợp đồng bắt đầu trong FY)  ·  bid = gói NPP đang dự thầu (nếu trúng)
@@ -8,14 +8,22 @@
    + week = dòng Sales sửa trong 7 ngày (cột Lúc sửa / người sửa): số dòng, doanh số kỳ vọng, SL theo nhóm sản phẩm.
    Tiền: VND (giá MANI → NPP). Không ghi gì.
    ════════════════════════════════════════════════════════════════════ */
-var FRS = { VER:'1.3', OUT:{ 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1, 'Không thành công':1, 'Dừng theo dõi':1 } };
+var FRS = { VER:'1.4', OUT:{ 'Trượt thầu':1, 'Không tham dự':1, 'Tạm dừng theo dõi':1, 'Không thành công':1, 'Dừng theo dõi':1 }, JCOLS:['no', 'hosp', 'prov', 'kind', 'join', 'why', 'pic', 'at'] };
+/* part=join (28/12/2026): gói Sales đã đánh giá tham dự trong 12 tháng ⇒ bộ dựng kho thị trường bỏ gói "Không tham dự" khỏi nhóm Đã ra hồ sơ / Chưa ra hồ sơ */
+function faJoinList_(){
+  var cut = Utilities.formatDate(new Date(Date.now() - 365 * 864e5), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'), out = [];
+  fuCases_().forEach(function(c){ if(!c.join || String(c.at) < cut || /^TEST/i.test(c.pic) || /^Hệ thống/.test(c.pic)) return;
+    fuKindsOf_(c).forEach(function(k, i, a){ if(a.indexOf(k) === i) out.push([c.jno || c.tbmt || '', c.hosp, c.prov, k, c.stage === 10 ? 'no' : 'yes', c.why, c.pic, String(c.at).slice(0, 10)]); }); });
+  return out;
+}
 
 function faRevSum_(p){
   if(!faKeyOk_(p)){ var me = fuMe_(p); if(me.err || !me.admin) return { ok:false, code:'AUTH', error:'Cần khoá file hoặc phiên Admin.' }; }
+  if(tfS_(p.part) === 'join') return { ok:true, v:FRS.VER, cols:FRS.JCOLS, rows:faJoinList_() };
   var fy = faFy_(), sh = faSheet_(), rows = faRead_(sh).map(faDerive_);
   /* cơ sở có gói Theo dõi thầu đang mở (bước 1–4 kênh thầu · 11–14 tư nhân) */
   var H = {};
-  try{ fuCases_().forEach(function(c){ if((c.stage >= 1 && c.stage <= 4) || (c.stage >= 11 && c.stage <= 14)) H[fuNk_(c.hosp)] = 1; }); }catch(e){}
+  try{ fuCases_().forEach(function(c){ if((c.stage >= 1 && c.stage <= 4) || (c.stage === 5 && c.join) || (c.stage >= 11 && c.stage <= 14)) H[fuNk_(c.hosp)] = 1; }); }catch(e){}
   var since = Date.now() - 7 * 864e5;
   var blank = function(){ return { won:0, nw:0, bid:0, exp:0, no:0, nExp:0, nNo:0, k:{}, q:{}, week:{ n:0, exp:0, q:{}, hosp:{} } }; };
   var all = blank(), pics = {};
@@ -28,9 +36,10 @@ function faRevSum_(p){
   rows.forEach(function(r){
     var kind = fcKind_(r.type), inc = /^Có/.test(faStr_(r.inFc)), stage = faStr_(r.stage);
     var g = r.kenh === 'Tư nhân' ? 'tn' : (stage === 'Đang dự thầu' && String(r.grp).charAt(0) !== '①') ? 'bid' : String(r.grp).charAt(0);
-    if(stage && stage !== 'Đang dự thầu' && /file FY68/.test(faStr_(r.src)) && (',' + faStr_(r.man) + ',').indexOf(',stage,') < 0) stage = '';   /* giai đoạn điền sẵn từ file kế hoạch NPP — không tính */
+    if(stage && stage !== 'Đang dự thầu' && /file FY68/.test(faStr_(r.src)) && !/,(stage|join\d*),/.test(',' + faStr_(r.man) + ',')) stage = '';   /* giai đoạn điền sẵn từ file kế hoạch NPP — không tính */
     var targets = [all, pics[r.pic || '—'] = pics[r.pic || '—'] || blank()];
-    var expV = r.qty > 0 ? (inc ? (+r.valFy || 0) : 0) : (r.others && r.dur && r.n && r.price ? r.others / r.dur * r.n * r.price : 0);
+    /* 28/12/2026: dòng đã thay bằng gói Sales đang theo dõi / gói đã có dữ liệu thầu mới (stale) không cộng nữa — dòng ③ chỉ có SL hãng khác trước đây vẫn cộng ⇒ tính 2 lần */
+    var expV = r.stale ? 0 : r.qty > 0 ? (inc ? (+r.valFy || 0) : 0) : (r.others && r.dur && r.n && r.price ? r.others / r.dur * r.n * r.price : 0);
     var tier = '';
     if(g === '①'){ if(inc) tier = 'won'; }
     else if(g === 'bid'){ if(+r.valFy) tier = 'bid'; }
@@ -40,7 +49,7 @@ function faRevSum_(p){
     if(tier && tier !== 'won'){ var dv = tier === 'bid' ? (+r.valFy || 0) : expV; if(dv) det.push([tier, kind, faStr_(r.hosp), faStr_(r.prov), faStr_(r.pic), Math.round(dv), stage, Math.round(r.qty > 0 ? (r.qtyFy || r.qty) : (r.others || 0)), r.kenh === 'Tư nhân' ? 1 : 0]); }
     var cell = function(v){ return [kind, faStr_(r.hosp), faStr_(r.prov), faStr_(r.pic), Math.round(v), fy.m0 && r.start && r.start >= fy.m0 ? 1 : 0, faStr_(r.tbmt), r.start ? fcMs_(r.start) : '', r.end ? fcMs_(r.end) : '', stage]; };
     if(tier === 'won') wonL.push(cell(+r.valFy || 0));
-    else if(!tier && g !== '①' && FRS.OUT[stage] && expV) outL.push(cell(expV));
+    else if(!tier && g !== '①' && FRS.OUT[stage]){ var oV = expV || (stage === 'Không tham dự' && !r.stale && r.qty > 0 ? +r.valFy || 0 : 0); if(oV) outL.push(cell(oV)); }
     targets.forEach(function(o){
       if(tier === 'won'){ add(o, kind, 'won', +r.valFy || 0); if(fy.m0 && r.start && r.start >= fy.m0) o.nw += +r.valFy || 0; }
       else if(tier === 'bid') add(o, kind, 'bid', +r.valFy || 0);

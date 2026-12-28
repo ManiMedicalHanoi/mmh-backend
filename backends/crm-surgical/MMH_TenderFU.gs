@@ -51,9 +51,13 @@
      email sáng "Cập nhật thầu" (Training Hub RH_NotifyMail.gs + workflow tender-digest.yml, hộp thư mmh.notify) và nút "Nhắc tôi".
    · fuCrm — chi tiết cơ sở trên Tender Map hiện dữ liệu CRM Surgical: mã / PIC địa bàn, lượt gặp 12 tháng, người liên hệ (CBC, không SĐT), đơn hàng 12 tháng.
      Cần phiên email công ty như fuList.
+   v1.16 (28/12/2026, người dùng: Sales nhận email KHLCNT / mời thầu thì cập nhật được Có thể tham dự · Không tham dự + nguyên nhân ngắn, link mở Tender Map trong Tender Result):
+     fuSave nhận join = yes | no · why (nguyên nhân) · jno (số KHLCNT / TBMT được đánh giá) · jk (nhóm sản phẩm: dao,chi,ghim,hook,forcep) — KHÔNG cần mã sản phẩm, chép lại mọi thông tin
+     cũ của gói (fuJoinRow_); no ⇒ bước 10 (được cả khi gói đang ở bước 5), yes ⇒ giữ bước 1–5. 4 cột mới ở cuối sheet. MMH_FcAccount.gs đưa trạng thái vào dòng ② ③ của bệnh viện (faJoinApply_)
+     ⇒ Không tham dự được trừ khỏi doanh số dự kiến.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FU = {
-  VER: '1.15',
+  VER: '1.16',
   KINDS: ['dao', 'chi', 'ghim', 'hook', 'forcep'],      /* v1.8 — loại sản phẩm của 1 dòng: dao · chỉ khâu · ghim da · Hook · Micro Forceps */
   MAP_URL: 'https://manimedicalhanoi.github.io/Tender-Result/map/',
   SOON_DAYS: 3, STALE_DAYS: 30, TRIG_V: 'fu1',
@@ -62,9 +66,10 @@ var FU = {
   HDR: ['Thời gian cập nhật', 'Mã theo dõi', 'Lần', 'PIC', 'Email', 'Mã cơ sở', 'Cơ sở y tế', 'Tỉnh / thành', 'Địa chỉ',
         'Tên gói thầu', 'Số TBMT', 'Loại sản phẩm', 'Sản phẩm · SL ước tính', 'Tổng SL', 'Giá trị ước tính (VND)',
         'Bước', 'Giai đoạn', 'Ngày dự kiến', 'Tình hình (ghi chú)', 'Sản phẩm (JSON)', 'Mã yêu cầu', 'Nguồn', 'Toạ độ', 'PIC phụ trách địa bàn',
-        'Bắt đầu dự kiến (tháng)', 'Hiệu lực (tháng)'],
+        'Bắt đầu dự kiến (tháng)', 'Hiệu lực (tháng)', 'Tham dự', 'Nguyên nhân', 'Số gói đánh giá', 'Nhóm sản phẩm đánh giá'],
   COLS: ['at', 'id', 'rev', 'pic', 'mail', 'fid', 'hosp', 'prov', 'addr', 'pkg', 'tbmt', 'ptype', 'itemsTxt', 'qty', 'value',
-         'stage', 'stageName', 'due', 'note', 'items', 'rid', 'src', 'll', 'own', 'fcStart', 'fcDur'],
+         'stage', 'stageName', 'due', 'note', 'items', 'rid', 'src', 'll', 'own', 'fcStart', 'fcDur', 'join', 'why', 'jno', 'jk'],
+  JOIN: { yes:'Có thể tham dự', no:'Không tham dự' },
   STAGES: ['', 'Chưa tiếp cận', 'Đã giới thiệu tới chuyên môn', 'Đang xây cấu hình', 'Đã gửi báo giá', 'Đang dự thầu', 'Duy trì sau trúng thầu',
            'Đã trúng thầu', 'Trượt thầu', 'Tạm dừng theo dõi', 'Không tham dự',
            /* v1.5 — cơ sở TƯ NHÂN (mua sắm, không qua thầu): 11–15 đang tiến hành → thành công, 18 không thành công, 19 dừng */
@@ -108,7 +113,16 @@ function fuMateX_(L, key){
 FU.XTRA = [{ pic:'Khang', prov:'danang', terr:'Viet Ha', kind:'ghim' }];
 function fuKindsOf_(c){
   var it = c && c.itemsJson; try{ if(typeof it === 'string') it = JSON.parse(it || '[]'); }catch(e){ it = []; }
-  return (Array.isArray(it) ? it : []).map(function(x){ return (x && x.kind) || 'dao'; });
+  it = (Array.isArray(it) ? it : []).map(function(x){ return (x && x.kind) || 'dao'; });
+  return it.length || !(c && c.jk) ? it : fuJk_(c.jk);                       /* v1.16: gói chỉ có đánh giá tham dự (chưa nhập mã) ⇒ nhóm sản phẩm của gói thầu */
+}
+/* v1.16 (28/12/2026, người dùng: Sales nhận email KHLCNT / mời thầu ⇒ chọn Có thể tham dự · Không tham dự + nguyên nhân ngắn, không cần mã sản phẩm)
+   join chỉ có nghĩa khi khớp bước: bước 10 = Không tham dự · bước 1–5 = Có thể tham dự · bước khác ⇒ trống (đã có kết quả) */
+function fuJk_(v){ return tfS_(v).toLowerCase().split(/[^a-z]+/).filter(function(k, i, a){ return FU.KINDS.indexOf(k) >= 0 && a.indexOf(k) === i; }); }
+function fuJoin_(stage, join, why){
+  if(stage === 10) return [FU.JOIN.no, join === FU.JOIN.yes ? '' : tfS_(why)];
+  if(stage >= 1 && stage <= 5 && join === FU.JOIN.yes) return [join, tfS_(why)];
+  return ['', ''];
 }
 function fuXtra_(prov, addr, ll, kinds){
   if(!kinds || !kinds.length) return '';
@@ -189,6 +203,7 @@ function fuSheet_(){
     sh.getRange(1, 1, 1, FU.HDR.length).setValues([FU.HDR]).setFontWeight('bold').setBackground('#CFE2F3');
     sh.setFrozenRows(1);
   } else {
+    if(sh.getMaxColumns() < FU.HDR.length) sh.insertColumnsAfter(sh.getMaxColumns(), FU.HDR.length - sh.getMaxColumns());   /* v1.16: 30 cột, tab cũ chỉ có 26 */
     var h = sh.getRange(1, 1, 1, FU.HDR.length).getValues()[0];
     if(h.some(function(x, i){ return tfS_(x) !== FU.HDR[i]; })) sh.getRange(1, 1, 1, FU.HDR.length).setValues([FU.HDR]).setFontWeight('bold');
   }
@@ -205,7 +220,7 @@ function fuRowOut_(r){
   var fs = r[24] instanceof Date && !isNaN(r[24]) ? Utilities.formatDate(r[24], 'Asia/Ho_Chi_Minh', 'yyyy-MM') : tfS_(r[24]);
   return [at, tfS_(r[1]), +r[2] || 1, tfS_(r[3]), tfS_(r[4]), tfS_(r[5]), tfS_(r[6]), tfS_(r[7]), tfS_(r[8]), tfS_(r[9]), tfS_(r[10]),
           tfS_(r[11]), tfS_(r[12]), +r[13] || 0, +r[14] || 0, stg, nm, due, tfS_(r[18]), tfS_(r[19]), tfS_(r[20]),
-          tfS_(r[21]), tfS_(r[22]), tfS_(r[23]), fs, +r[25] || 0];
+          tfS_(r[21]), tfS_(r[22]), tfS_(r[23]), fs, +r[25] || 0].concat(fuJoin_(stg, tfS_(r[26]), r[27]), [tfS_(r[28]), tfS_(r[29])]);
 }
 
 function fuList_(p){
@@ -233,8 +248,10 @@ var FU_AUTO_ST = [5, 7, 8];   // v1.14: giai đoạn chỉ hệ thống ghi (MMH
 function fuSave_(p){
   var me = fuMe_(p);
   if(me.err) return { ok:false, code:'AUTH', error:me.err };
-  var hosp = tfS_(p.hosp), stage = parseInt(p.stage, 10) || 0;
+  var hosp = tfS_(p.hosp), stage = parseInt(p.stage, 10) || 0, jn = FU.JOIN[tfS_(p.join)] ? tfS_(p.join) : '';
   if(!hosp) return { ok:false, error:'Chưa chọn cơ sở y tế.' };
+  if(jn === 'no' && !tfS_(p.why) && !tfS_(p.note)) return { ok:false, error:'Chọn nguyên nhân không tham dự.' };
+  if(jn) stage = jn === 'no' ? 10 : (stage >= 1 && stage <= 5 ? stage : 1);
   if(!(stage >= 1 && stage < FU.STAGES.length && FU.STAGES[stage])) return { ok:false, error:'Chưa chọn giai đoạn của gói thầu.' };
   var items = p.items;
   if(typeof items === 'string'){ try{ items = JSON.parse(items); }catch(e){ items = []; } }
@@ -244,18 +261,20 @@ function fuSave_(p){
   var due = tfIso_(p.due);
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try{
-    var sh = fuSheet_(), last = sh.getLastRow(), id = tfS_(p['case']), rev = 1, prevSt = 0;
+    var sh = fuSheet_(), last = sh.getLastRow(), id = tfS_(p['case']), rev = 1, prevSt = 0, pv = null;
     var rid = tfS_(p.rid).slice(0, 80);
     if(last >= 2){
       var V = sh.getRange(2, 1, last - 1, FU.HDR.length).getValues();
+      if(jn && !id) id = fuSameNo_(V, p);                                      /* v1.16: gói này đã có đánh giá / đang theo dõi ⇒ ghi tiếp vào đúng gói đó */
       for(var i = 0; i < V.length; i++){
         if(rid && tfS_(V[i][20]) === rid) return { ok:true, dup:true, rec:fuRowOut_(V[i]), cols:FU.COLS };   /* gửi lại cùng mã yêu cầu */
-        if(id && tfS_(V[i][1]) === id && (+V[i][2] || 1) + 1 > rev){ rev = (+V[i][2] || 1) + 1; prevSt = +V[i][15] || 0; }
+        if(id && tfS_(V[i][1]) === id && (+V[i][2] || 1) + 1 > rev){ rev = (+V[i][2] || 1) + 1; prevSt = +V[i][15] || 0; pv = V[i]; }
       }
       if(id && rev === 1) return { ok:false, error:'Không tìm thấy gói đang theo dõi ' + id + '.' };
       /* v1.10 (11/11/2026, người dùng: chống lưu trùng dữ liệu) — gói MỚI ở cơ sở đã có gói cùng số TBMT, hoặc gói đang theo dõi cùng loại sản phẩm
          ⇒ DUP (app hỏi: gộp vào gói có sẵn / vẫn tạo gói mới — force=1). App đã báo ngay khi chọn cơ sở; đây là lưới chặn khi 2 người nhập cùng lúc. */
-      if(!id && String(p.force || '') !== '1'){ var dp = fuDupOf_(V, p, hosp, items); if(dp) return dp; }
+      if(jn === 'yes' && !(parseInt(p.stage, 10) > 0) && prevSt >= 1 && prevSt <= 5) stage = prevSt;
+      if(!id && !jn && String(p.force || '') !== '1'){ var dp = fuDupOf_(V, p, hosp, items); if(dp) return dp; }
     } else if(id) return { ok:false, error:'Không tìm thấy gói đang theo dõi ' + id + '.' };
     /* v1.14 (01/12/2026, người dùng: "bỏ phần Sales tự nhập tiến độ từ giao hồ sơ / mở thầu / kết quả — hệ thống tự đọc và cập nhật"):
        Đang dự thầu (5) · Đã trúng (7) · Trượt (8) CHỈ do Theo dõi thầu tự cập nhật (MMH_TenderAuto.gs). Sales giữ nguyên giai đoạn đó khi cập nhật ghi chú được. */
@@ -266,16 +285,45 @@ function fuSave_(p){
     if(stage === 6 && prevSt >= 1 && prevSt <= 5)
       return { ok:false, code:'KEEP_STAGE', error:'Bước "Duy trì" mở sau khi gói có kết quả trúng thầu. Gói này đang ở bước "' + FU.STAGES[prevSt] + '".' };
     if(!id) id = 'FU' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var jo = fuJoin_(stage, jn ? FU.JOIN[jn] : tfS_(pv && pv[26]), jn ? p.why : pv && pv[27]);
+    var jx = [fuTxt_(jo[0], 40), fuTxt_(jo[1], 200), fuTxt_(tfS_(jn && p.jno) || tfS_(pv && pv[28]), 40), fuJk_(jn && p.jk ? p.jk : pv && pv[29]).join(',')];
+    if(jn){
+      if(prevSt >= 6 && prevSt <= 8) return { ok:false, code:'HAS_RESULT', error:'Gói này đã có kết quả ("' + FU.STAGES[prevSt] + '"), không cập nhật tham dự được nữa.' };
+      return fuJoinRow_(sh, me, p, pv, { id:id, rev:rev, stage:stage, rid:rid, hosp:hosp, jx:jx });
+    }
     var qty = items.reduce(function(a, it){ return a + it.qty; }, 0);
     var txt = items.map(function(it){ return it.code + ' × ' + (it.qty || '?'); }).join('; ');
     var row = [new Date(), id, rev, fuTxt_(me.pic, 60), me.local, fuTxt_(p.fid, 40), fuTxt_(hosp, 200), fuTxt_(p.prov, 60), fuTxt_(p.addr, 300),
       fuTxt_(p.pkg, 300), fuTxt_(p.tbmt, 60), fuTxt_(p.ptype, 120), fuTxt_(txt, 2000), qty, fuNum_(p.value), stage, FU.STAGES[stage],
       due, fuTxt_(p.note, 3000), JSON.stringify(items), rid, fuTxt_(p.src || 'Tender Map', 40), fuTxt_(p.ll, 40),
       fuTxt_(fuXtra_(p.prov, p.addr, p.ll, items.map(function(it){ return it.kind || 'dao'; })) || ((p.own === FU.TERR_N || p.own === FU.TERR_S) ? p.own : fuTerrOf_(p.prov, p.addr, p.ll)), 40),
-      (/^\d{4}-\d{2}/.test(tfS_(p.start)) ? tfS_(p.start).slice(0, 7) : ''), Math.max(0, Math.min(60, parseInt(p.dur, 10) || 0))];
+      (/^\d{4}-\d{2}/.test(tfS_(p.start)) ? tfS_(p.start).slice(0, 7) : ''), Math.max(0, Math.min(60, parseInt(p.dur, 10) || 0))].concat(jx);
     sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
     return { ok:true, rec:fuRowOut_(row), cols:FU.COLS };
   } finally { lock.releaseLock(); }
+}
+/* v1.16 — 1 lần cập nhật tham dự: chép lần trước của gói (sản phẩm, mốc, giá trị, ghi chú giữ nguyên), chỉ đổi bước + tham dự + nguyên nhân; ghi chú mới đứng trước ghi chú cũ */
+function fuJoinRow_(sh, me, p, pv, o){
+  pv = pv ? fuRowOut_(pv) : null;                                             /* ngày ⇒ chữ yyyy-MM-dd / yyyy-MM (không ghi lại đối tượng Date) */
+  var keep = function(i, v){ var x = pv ? tfS_(pv[i]) : ''; return x ? fuTxt_(x) : (v == null ? '' : v); };
+  var ib = /^IB\d{8,}/i.exec(tfS_(p.tbmt).replace(/\s+/g, '')), kd = fuJk_(o.jx[3]), nt = tfS_(p.note).slice(0, 1000), old = tfS_(pv && pv[18]);
+  var own = fuXtra_(p.prov, p.addr, p.ll, kd) || ((p.own === FU.TERR_N || p.own === FU.TERR_S) ? p.own : fuTerrOf_(p.prov, p.addr, p.ll));
+  var id = o.id || 'FU' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  var row = [new Date(), id, o.rev, fuTxt_(me.pic, 60), me.local, keep(5, fuTxt_(p.fid, 40)), keep(6, fuTxt_(o.hosp, 200)), keep(7, fuTxt_(p.prov, 60)), keep(8, fuTxt_(p.addr, 300)),
+    fuTxt_(tfS_(p.pkg) || tfS_(pv && pv[9]), 300), ib ? ib[0].toUpperCase() : keep(10), keep(11, fuTxt_(p.ptype, 120)), keep(12), pv ? +pv[13] || 0 : 0, pv ? +pv[14] || 0 : 0, o.stage, FU.STAGES[o.stage],
+    keep(17, tfIso_(p.due)), fuTxt_([nt, old].filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join(' | '), 3000), tfS_(pv && pv[19]) || '[]', o.rid, fuTxt_(p.src || 'Tender Map', 40), keep(22, fuTxt_(p.ll, 40)),
+    keep(23, fuTxt_(own, 40)), keep(24), pv ? +pv[25] || 0 : 0].concat(o.jx);
+  sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
+  return { ok:true, rec:fuRowOut_(row), cols:FU.COLS };
+}
+/* gói theo dõi có cùng số (TBMT hoặc số KHLCNT đã đánh giá) ⇒ mã theo dõi; cùng số mà khác cơ sở ⇒ không nhận */
+function fuSameNo_(V, p){
+  var no = tfS_(p.jno || p.tbmt).replace(/\s+/g, '').toUpperCase().replace(/-\d{1,2}$/, ''), last = {}, hit = '', hk = fuNk_(p.hosp);
+  if(!/^[A-Z]{2}\d{8,}$/.test(no)) return '';
+  V.forEach(function(r){ var c = tfS_(r[1]); if(c && (!last[c] || (+r[2] || 1) >= (+last[c][2] || 1))) last[c] = r; });
+  Object.keys(last).forEach(function(c){ var r = last[c], n = function(v){ return tfS_(v).replace(/\s+/g, '').toUpperCase().replace(/-\d{1,2}$/, ''); };
+    if(!/^TEST/i.test(tfS_(r[3])) && (n(r[10]) === no || n(r[28]) === no) && ((tfS_(p.fid) && tfS_(r[5]) === tfS_(p.fid)) || fuNk_(r[6]) === hk)) hit = c; });
+  return hit;
 }
 
 /* gói có sẵn trùng với gói mới: cùng cơ sở (mã danh mục fid, hoặc tên chuẩn hoá + tỉnh) và (cùng số TBMT, hoặc đang theo dõi cùng loại sản phẩm) */
@@ -290,6 +338,7 @@ function fuDupOf_(V, p, hosp, items){
     var same = (fid && tfS_(r[5]) === fid) || (fuNk_(r[6]) === hk && (!pk || fuPk_(r[7]) === pk)); if(!same) return;
     var rtb = tfS_(r[10]).replace(/\s+/g, '').toUpperCase(), rk = {};
     try{ (JSON.parse(tfS_(r[19]) || '[]') || []).forEach(function(it){ rk[(it && it.kind) || 'dao'] = 1; }); }catch(e){}
+    if(!Object.keys(rk).length) fuJk_(r[29]).forEach(function(k){ rk[k] = 1; });
     if(!Object.keys(rk).length) rk.dao = 1;
     var ov = Object.keys(kinds).some(function(k){ return rk[k]; });
     if((tb && rtb === tb) || (ov && fuOpen_(+r[15] || 0))) hit = r;
@@ -314,12 +363,12 @@ function fuCases_(){
   var by = {}, order = [];
   sh.getRange(2, 1, last - 1, FU.HDR.length).getValues().forEach(function(r){
     var o = fuRowOut_(r), id = o[1]; if(!id) return;
-    var c = by[id]; if(!c){ c = by[id] = { first:o, last:o, raw:tfS_(r[16]) }; order.push(id); }
-    if((+o[2] || 1) >= (+c.last[2] || 1)){ c.last = o; c.raw = tfS_(r[16]); }
+    var c = by[id]; if(!c){ c = by[id] = { first:o, last:o, raw:tfS_(r[16]), jraw:tfS_(r[26]) }; order.push(id); }
+    if((+o[2] || 1) >= (+c.last[2] || 1)){ c.last = o; c.raw = tfS_(r[16]); c.jraw = tfS_(r[26]); }
   });
   return order.map(function(id){ var L = by[id].last;
     return { id:id, at:L[0], first:by[id].first[0], pic:L[3], fid:L[5], hosp:L[6], prov:L[7], addr:L[8], pkg:L[9], tbmt:L[10], stage:+L[15] || 0, stageName:L[16], due:L[17], note:L[18], items:L[12], itemsJson:L[19], ll:L[22], own:L[23],
-      start:L[24] || '', dur:+L[25] || 0, stageNameRaw:by[id].raw }; });
+      start:L[24] || '', dur:+L[25] || 0, stageNameRaw:by[id].raw, join:L[26] || '', why:L[27] || '', jno:L[28] || '', jk:L[29] || '', jraw:by[id].jraw }; });
 }
 function fuLink_(c){ return FU.MAP_URL + '?v=fu#' + encodeURIComponent(c.prov) + '/' + encodeURIComponent(c.hosp); }
 function fuMgrs_(){ try{ return (typeof ORDER_APPROVERS !== 'undefined' && ORDER_APPROVERS.surgical) ? ORDER_APPROVERS.surgical.slice() : []; }catch(e){ return []; } }
