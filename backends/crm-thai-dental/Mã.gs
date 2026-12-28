@@ -1390,8 +1390,8 @@ function sendReport_(user, p, kind){
   return { ok: true, message: 'Report sent: ' + sent.join(' · ') + (pgSkip.length ? ' · not sent, tasks of this week need an update or next week has days without a plan: ' + pgSkip.join(', ') : '') + (pdfErr.length ? ' · ⚠️ ' + pdfErr.join(' | ') : ''), otherCount: cnt };
 }
 /* ══════════════ ROUTER ══════════════ */
-function doGet(e){ return handle_(e, 'GET'); }
-function doPost(e){ return handle_(e, 'POST'); }
+function doGet(e){ return typeof acRun_ === 'function' ? acRun_(e, 'GET', handle_) : handle_(e, 'GET'); }     /* 28/12/2026 — MMH_Access.gs: request timing + count of requests without a session */
+function doPost(e){ return typeof acRun_ === 'function' ? acRun_(e, 'POST', handle_) : handle_(e, 'POST'); }
 function handle_(e, method){
   var p = {};
   try{
@@ -1401,9 +1401,11 @@ function handle_(e, method){
     }
   }catch(x){}
   var out, act = String(p.action || ''), rid = str_(p.rid), hit = null;
+  if(typeof acGate_ === 'function') acGate_(p, e);                        /* 28/12/2026 — MMH_Access.gs: counts only, blocks nobody */
   /* ⭐ 13/10/2026 — MMH_TestMode.gs: Admin TEST mode (tm=1 / PIC "TEST") — admin session check, e-mails only to the Admin, TEST rows hidden from others */
   var tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
   if(!tmErr && /^tm[A-Z]/.test(act) && typeof tmRoute_ === 'function') tmErr = tmRoute_(act, p);
+  if(!tmErr && act === 'acStat' && typeof acStat_ === 'function') tmErr = acStat_(p);
   /* v1.9 — same request id seen before ⇒ give back the first answer, write nothing */
   if(!tmErr && rid && WRITE_ACTIONS[act]) hit = idemBegin_(rid);
   if(tmErr) out = tmErr;

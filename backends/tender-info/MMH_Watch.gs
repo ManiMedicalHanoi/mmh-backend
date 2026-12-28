@@ -84,6 +84,7 @@ function wtDo_(a, p) {
       p._ext = ext;
     }
     if (a === 'botHello') return wtxHello_(p);
+    if (a === 'botSvc') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtSvc_(); }   // MMH_WatchSvc.gs (28/12/2026): vé cho bot gọi máy chủ CRM
     if (a === 'botSaveTo') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtsSaveTo_(p); }   // MMH_WatchSave.gs
     if (a === 'botSheetRead') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtbSheetRead_(p); }   // MMH_WatchBulk.gs (26/11/2026, chỉ đọc)
     if (a === 'botSheetPkg') { if (p._ext) return { ok: false, code: 'KEY', error: 'Cần khoá bot.' }; return wtiSheetPkg_(p); }   // MMH_WatchInc.gs (15/12/2026, đọc file tổng theo gói, chỉ đọc)

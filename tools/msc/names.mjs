@@ -4,6 +4,7 @@
 // Chạy trong workflow "Theo dõi gói thầu — đối chiếu tên" (WT_BOT_KEY). NAMES_MODE=report ⇒ chỉ in báo cáo, không ghi.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { withSvc } from '../lib/svc.mjs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const KEY = process.env.WT_BOT_KEY, MODE = process.env.NAMES_MODE || 'sync';
 const W = { console };
@@ -46,7 +47,7 @@ FAC.forEach(f => add('csyt', { code: f.id, name: f.n, alt: f.alias, prov: f.o ||
 for (const team of ['surgical', 'dental', 'eyeless']) {
   const k = 'crm-' + team; if (!B[k] || !B[k].url) continue;
   let L = [];
-  try { const j = JSON.parse(await get(B[k].url + '?action=customerIndex')); L = j.rows || []; } catch (e) { console.log(k, 'lỗi đọc customerIndex:', e.message); continue; }
+  try { const j = JSON.parse(await get(B[k].url + '?' + new URLSearchParams(await withSvc(k, { action: 'customerIndex' })))); L = j.rows || []; } catch (e) { console.log(k, 'lỗi đọc customerIndex:', e.message); continue; }
   L.filter(c => c.code && c.name).forEach(c => {
     const alt = []; if (team === 'surgical' && STD[c.code]) alt.push(STD[c.code][0]);
     const f = facOf([c.name, ...alt], c.province); if (f) alt.push(f.n, ...f.alias);

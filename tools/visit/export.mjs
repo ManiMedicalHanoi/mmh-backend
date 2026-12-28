@@ -3,6 +3,7 @@
 // fuRecent = cập nhật Tender Map của Sales) + tender-info botMarket read (kho Thị trường thầu: Bệnh viện × sản phẩm, mức ưu tiên)
 // ⇒ work/*.json ⇒ workflow MÃ HOÁ bằng research/visit/pub.pem rồi commit lên nhánh phiên Claude. Không lệnh nào ghi dữ liệu.
 import fs from 'node:fs';
+import { withSvc } from '../lib/svc.mjs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const BB = B.backends || B;
 const KEY = process.env.WT_BOT_KEY || '';
@@ -15,7 +16,7 @@ const FROM = process.env.VB_FROM || arg('from', '2026-09-01'), TO = process.env.
 fs.mkdirSync('work', { recursive: true });
 const log = [];
 const get = async (k, q, tries = 3) => {
-  const url = U(k) + '?' + new URLSearchParams(q).toString();
+  const url = U(k) + '?' + new URLSearchParams(await withSvc(k, q)).toString();
   for (let i = 0; i < tries; i++) {
     const t0 = Date.now();
     try {

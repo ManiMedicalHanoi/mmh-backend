@@ -4,6 +4,7 @@
 // training (fuKick / rhNotifyMail op=status) ⇒ work/*.json ⇒ workflow MÃ HOÁ bằng research/market/pub.pem rồi commit lên nhánh phiên Claude.
 // Không lệnh nào ghi dữ liệu (tauRun luôn dry=1).
 import fs from 'node:fs';
+import { withSvc } from '../lib/svc.mjs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const KEY = process.env.WT_BOT_KEY || '';
 const U = k => B[k].url || ('https://script.google.com/macros/s/' + B[k].deploymentId + '/exec');
@@ -11,7 +12,7 @@ const SK = k => String(B[k].sheetId || '').slice(-8), CK = k => String(B[k].scri
 fs.mkdirSync('work', { recursive: true });
 const log = [];
 const get = async (k, q, tries = 3) => {
-  const url = U(k) + '?' + new URLSearchParams(q).toString();
+  const url = U(k) + '?' + new URLSearchParams(await withSvc(k, q)).toString();
   for (let i = 0; i < tries; i++) {
     const t0 = Date.now();
     try {

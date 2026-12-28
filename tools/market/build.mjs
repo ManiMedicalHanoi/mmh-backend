@@ -14,6 +14,7 @@
 // MARKET_MODE=dry ⇒ chỉ dựng + in tóm tắt + ghi work/market-*.json · run ⇒ ghi file Sheet qua tender-info botMarket (MMH_WatchMarket.gs) + gửi báo trước.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { withSvc } from '../lib/svc.mjs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const KEY = process.env.WT_BOT_KEY || '', MODE = process.env.MARKET_MODE || 'dry';
 const U = k => B[k].url || ('https://script.google.com/macros/s/' + B[k].deploymentId + '/exec');
@@ -39,7 +40,7 @@ const prov34 = s => G.wnProv_(s) || '';
 /* ── gọi máy chủ ── */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(k, q, tries = 4) {
-  const url = U(k) + '?' + new URLSearchParams(q).toString();
+  const url = U(k) + '?' + new URLSearchParams(await withSvc(k, q)).toString();
   for (let i = 0; i < tries; i++) {
     try { const t = await (await fetch(url, { redirect: 'follow' })).text(); return JSON.parse(t); } catch (e) { log(k, q.action, 'lỗi', e.message); }
     await sleep(8000 * (i + 1));
