@@ -1,45 +1,46 @@
 /**
  * ============================================================================
- *  RH_MeetFollow.gs — v1.0 (26/12/2026, người dùng yêu cầu) — VIỆC CẦN FOLLOW SAU HỌP của họp định kỳ (RH_Meeting.gs)
+ *  RH_MeetFollow.gs — v1.1 (29/12/2026, người dùng yêu cầu) — VIỆC CẦN FOLLOW SAU HỌP của họp định kỳ (RH_Meeting.gs)
  * ============================================================================
  *  Như GIAO VIỆC: người ghi meeting note chọn người phụ trách + ghi tên công việc (kèm đoạn meeting note liên quan nếu có; 1 người có thể có nhiều việc)
- *  ⇒ sub-task được TẠO LUÔN cho người đó dưới Key task cuộc họp (To Do, CHƯA có deadline) — sheet RH_MeetActions. Người phụ trách không tạo gì thêm, chỉ điền deadline, tiến độ, kết quả.
+ *  ⇒ việc được TẠO LUÔN cho người đó (To Do, CHƯA có deadline) — sheet RH_MeetActions. Người phụ trách không tạo gì thêm, chỉ điền deadline, tiến độ, kết quả.
+ *  v1.1: Report Hub hiện mỗi việc là 1 KEY TASK của người phụ trách (CRM: sub-task dưới cuộc họp); người phụ trách chia được sub-task (cột cuối Subs, JSON [{n tên, d hạn, s 1 = xong}], ≤ 30).
  *    open  chưa có deadline · plan  đã có deadline · done  hoàn thành (cần kết quả)
  *  Email (đều có đoạn meeting note + số việc đã xong / chưa xong):
  *    · người ghi bấm "Gửi email cho người phụ trách" (mtgMail) ⇒ 1 email To mọi người phụ trách · CC trưởng phòng, Giám đốc, kế toán (MF.ACC), người ghi
  *    · người phụ trách điền deadline / lùi deadline (cần lý do) / hoàn thành ⇒ email cả nhóm họp
  *    · mỗi sáng làm việc: việc chưa có deadline, đến hạn, quá hạn ⇒ 1 email / cuộc họp, người nhận như email của người ghi, tới khi cập nhật xong (hàng chờ mmh.notify)
- *  API: mtgSave nhận thêm acts [{id?, pic, task, work}] (không gửi acts ⇒ giữ nguyên) · mtgAct {id, op: upd|done|reopen, due, pct, result, reason, rid} · mtgMail {id, rid}
+ *  API: mtgSave nhận thêm acts [{id?, pic, task, work}] (không gửi acts ⇒ giữ nguyên) · mtgAct {id, op: upd|done|reopen, due, pct, result, reason, subs?, rid} · mtgMail {id, rid}
  *       mtgFollow {key, op: dry|run} (key = 8 ký tự cuối Script ID): xem trước / chạy email sáng, chỉ trả số đếm. Tắt email sáng: Script Property MF_OFF = 1.
  * ============================================================================
  */
 var MF = {
   SHEET: 'RH_MeetActions', MAX: 40, ACC: 'Hoa', NAME: { MKT: 'Marketing', DENTAL: 'Dental Sales', SURG: 'Surgical Sales', BO: 'Back Office' },
-  H: ['Id', 'MeetId', 'Slot', 'Pic', 'By', 'Work', 'Task', 'Start', 'Due', 'Status', 'Pct', 'Result', 'Moves', 'CreatedAt', 'PlannedAt', 'DoneAt', 'UpdatedAt', 'UpdatedBy', 'Ver'],
+  H: ['Id', 'MeetId', 'Slot', 'Pic', 'By', 'Work', 'Task', 'Start', 'Due', 'Status', 'Pct', 'Result', 'Moves', 'CreatedAt', 'PlannedAt', 'DoneAt', 'UpdatedAt', 'UpdatedBy', 'Ver', 'Subs'],
   RH: 'https://manimedicalhanoi.github.io/MMH-Report/', CRM: 'https://manimedicalhanoi.github.io/MMH-CRM/'
 };
 var MF_OUT = [];
 function mfSh_() {
-  var sh = hubSS().getSheetByName(MF.SHEET); if (sh) return sh;
+  var sh = hubSS().getSheetByName(MF.SHEET); if (sh) return hubEnsureHeader(sh, MF.H);
   return hubEnsureHeader(hubSheet(MF.SHEET, true), MF.H);
 }
 function mfRows_() {
   if (MTG_MEM.a) return MTG_MEM.a;
   var sh = hubSS().getSheetByName(MF.SHEET), last = sh ? sh.getLastRow() : 0, out = [];
   if (last > 1) sh.getRange(2, 1, last - 1, MF.H.length).getValues().forEach(function (r, i) {
-    if (!hubNorm(r[0])) return; var mv = []; try { mv = r[12] ? JSON.parse(r[12]) : []; } catch (e) {}
+    if (!hubNorm(r[0])) return; var mv = [], sb = []; try { mv = r[12] ? JSON.parse(r[12]) : []; } catch (e) {} try { sb = r[19] ? JSON.parse(r[19]) : []; } catch (e) {}
     out.push({ row: i + 2, id: hubNorm(r[0]), mid: hubNorm(r[1]), slot: hubNorm(r[2]), pic: hubNorm(r[3]), by: hubNorm(r[4]), work: String(r[5] == null ? '' : r[5]).trim(), task: hubNorm(r[6]), start: mtgS_(r[7]).slice(0, 10), due: mtgS_(r[8]).slice(0, 10),
-               st: hubNorm(r[9]) || 'open', pct: +r[10] || 0, res: String(r[11] == null ? '' : r[11]).trim(), moves: mv, at: mtgS_(r[13]), planAt: mtgS_(r[14]), doneAt: mtgS_(r[15]), upAt: mtgS_(r[16]), upBy: hubNorm(r[17]), ver: +r[18] || 1 });
+               st: hubNorm(r[9]) || 'open', pct: +r[10] || 0, res: String(r[11] == null ? '' : r[11]).trim(), moves: mv, at: mtgS_(r[13]), planAt: mtgS_(r[14]), doneAt: mtgS_(r[15]), upAt: mtgS_(r[16]), upBy: hubNorm(r[17]), ver: +r[18] || 1, subs: sb });
   });
   return (MTG_MEM.a = out);
 }
 function mfOf_(mid) { return mfRows_().filter(function (a) { return a.mid === mid && a.st !== 'cancel'; }); }
-function mfOut_(a) { return { id: a.id, pic: a.pic, work: a.work, task: a.task, start: a.start, due: a.due, st: a.st, pct: a.pct, res: a.res, moves: a.moves, at: a.at, doneAt: a.doneAt, ver: a.ver }; }
+function mfOut_(a) { return { id: a.id, pic: a.pic, work: a.work, task: a.task, start: a.start, due: a.due, st: a.st, pct: a.pct, res: a.res, moves: a.moves, at: a.at, doneAt: a.doneAt, ver: a.ver, subs: a.subs || [] }; }
 function mfWrite_(a) {
   var sh = mfSh_(), txt = function (s) { s = String(s == null ? '' : s); return /^[=+]/.test(s) ? ' ' + s : s; };
   if (!a.row) a.row = Math.max(2, sh.getLastRow() + 1);
   var rg = sh.getRange(a.row, 1, 1, MF.H.length); rg.setNumberFormat('@');
-  rg.setValues([[a.id, a.mid, a.slot, a.pic, a.by, txt(a.work), txt(a.task), a.start, a.due, a.st, String(a.pct || 0), txt(a.res), JSON.stringify(a.moves || []), a.at, a.planAt || '', a.doneAt || '', a.upAt, a.upBy, String(a.ver)]]);
+  rg.setValues([[a.id, a.mid, a.slot, a.pic, a.by, txt(a.work), txt(a.task), a.start, a.due, a.st, String(a.pct || 0), txt(a.res), JSON.stringify(a.moves || []), a.at, a.planAt || '', a.doneAt || '', a.upAt, a.upBy, String(a.ver), (a.subs || []).length ? JSON.stringify(a.subs) : '']]);
 }
 function mfKeyName_(x) { var m = x.ym.slice(4) + '/' + x.ym.slice(0, 4); return x.team === 'MMH' ? 'MMH Monthly Meeting · ' + m + ' (đầu tháng)' : MF.NAME[x.team] + ' Meeting ' + x.n + ' · ' + m + (x.n === 1 ? ' (giữa tháng)' : ' (cuối tháng)'); }
 
@@ -55,7 +56,7 @@ function mfSync_(x, raw, me) {
     L.forEach(function (o) {
       var a = cur.filter(function (b) { return b.id === o.id; })[0];
       if (a) { keep[a.id] = 1; if (a.st === 'done' || (a.work === o.work && a.task === o.task && mtgSame_(a.pic, o.pic))) return;
-        if (!mtgSame_(a.pic, o.pic)) { a.pic = o.pic; a.st = 'open'; a.due = a.planAt = a.res = ''; a.pct = 0; a.moves = []; a.upBy = me.pic; mfBell_(a, x, 'Việc cần follow: ' + o.task); }
+        if (!mtgSame_(a.pic, o.pic)) { a.pic = o.pic; a.st = 'open'; a.due = a.planAt = a.res = ''; a.pct = 0; a.moves = []; a.subs = []; a.upBy = me.pic; mfBell_(a, x, 'Việc cần follow: ' + o.task); }
         a.work = o.work; a.task = o.task; a.ver++; a.upAt = now; a.upBy = me.pic; mfWrite_(a); return; }
       a = { id: 'MA' + Utilities.getUuid().replace(/-/g, '').slice(0, 10), mid: x.id, slot: x.slot, pic: o.pic, by: me.pic, work: o.work, task: o.task, start: x.date, due: '', st: 'open', pct: 0, res: '', moves: [], at: now, upAt: now, upBy: me.pic, ver: 1 };
       keep[a.id] = 1; mfWrite_(a); mfBell_(a, x, 'Việc cần follow: ' + a.task);
@@ -71,7 +72,14 @@ function mfStamp_(old, res, start) {
   if (!start || start >= mon || res.indexOf(tag.trim()) >= 0) return res;
   return old && res.indexOf(old) === 0 ? old + '\n' + tag + res.slice(old.length).trim() : tag + res;
 }
-/* người phụ trách: deadline, tiến độ, kết quả · hoàn thành · mở lại */
+/* sub-task của 1 việc: [{n tên, d hạn, s 1 = xong}]; trả chữ = lỗi */
+function mfSubs_(v) {
+  if (typeof v === 'string') { try { v = JSON.parse(v || '[]'); } catch (e) { return 'Danh sách sub-task không đọc được.'; } } if (!Array.isArray(v)) return 'Danh sách sub-task không đọc được.';
+  v = v.map(function (o) { return { n: hubNorm(o && o.n).slice(0, 200), d: hubNorm(o && o.d).slice(0, 10), s: o && +o.s ? 1 : 0 }; }).filter(function (o) { return o.n; });
+  if (v.length > 30) return 'Tối đa 30 sub-task cho một việc.';
+  return v.some(function (o) { return o.d && (!/^\d{4}-\d{2}-\d{2}$/.test(o.d) || mtgShift_(o.d, 0) !== o.d); }) ? 'Deadline của sub-task không đúng.' : v;
+}
+/* người phụ trách: deadline, tiến độ, kết quả, sub-task · hoàn thành · mở lại */
 function mfAct_(p, me) {
   var op = hubNorm(p.op), out = hubWithLock(function () {
     MTG_MEM = {}; var a = mfRows_().filter(function (z) { return z.id === hubNorm(p.id); })[0], x = a && mtgFind_(a.mid);
@@ -80,13 +88,14 @@ function mfAct_(p, me) {
     var due = p.due == null ? a.due : hubNorm(p.due).slice(0, 10), today = mtgToday_(), why = hubNorm(p.reason).slice(0, 500), first = !a.planAt, moved = '';
     if (!/^(upd|done|reopen)$/.test(op)) return { ok: false, code: 'INPUT', error: 'Lệnh không hợp lệ.' };
     if (op !== 'reopen') {
+      var sb = p.subs == null ? null : mfSubs_(p.subs); if (typeof sb === 'string') return { ok: false, code: 'INPUT', error: sb };
       if (op === 'done' && !due) due = today;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || mtgShift_(due, 0) !== due) return { ok: false, code: 'INPUT', error: 'Điền deadline.' };
       if (due !== a.due && due < today) return { ok: false, code: 'INPUT', error: 'Deadline phải từ hôm nay trở đi.' };
       if (a.due && due > a.due) { if (!why) return { ok: false, code: 'INPUT', error: 'Ghi lý do lùi deadline để cả nhóm biết.' }; moved = a.due; a.moves = a.moves.concat([{ from: a.due, to: due, why: why, at: mtgNow_() }]).slice(-20); }
       if (p.result != null) a.res = mfStamp_(a.res, p.result, a.start);
       if (op === 'done' && !a.res) return { ok: false, code: 'INPUT', error: 'Ghi kết quả trước khi hoàn thành.' };
-      a.due = due; if (first) a.planAt = mtgNow_();
+      a.due = due; if (sb) a.subs = sb; if (first) a.planAt = mtgNow_();
       if (p.pct != null) a.pct = Math.max(0, Math.min(100, Math.round(+p.pct) || 0));
     }
     if (op === 'done') { a.st = 'done'; a.pct = 100; a.doneAt = mtgNow_(); } else { if (op === 'reopen') a.pct = 90; a.st = 'plan'; a.doneAt = ''; if (a.pct >= 100) a.pct = 90; }
