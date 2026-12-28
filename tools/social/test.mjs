@@ -821,6 +821,8 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   up('POSTS', [post('n1', PG, '2026-12-22', 9999, 10)]); V(`spWeeklySend_({ kind: 'week' })`);
   const s2 = rows(env, 'DIGESTS').find((r) => r[0] === 'SNAP|week|2026-12-21');
   check('S-35k gửi thật ⇒ ghi bản chụp 1 lần, gửi lại không ghi đè', s1 && JSON.parse(s1[3]).v === 1200 && JSON.parse(s2[3]).v === 1200, JSON.stringify([s1, s2]));
+  const pw = V(`(function (h) { return [h, spRptPdfHtml_(h)]; })(spWeeklySend_({ kind: 'week', dry: true }).html)`), cnt = (s, x) => s.split(x).length - 1;
+  check('S-35m bản PDF: mọi bảng hẹp hơn khung 700 px (không mất viền phải), email giữ nguyên', cnt(pw[0], 'width="700"') > 3 && cnt(pw[1], 'width="700"') === 1 && cnt(pw[1], 'width="694"') === cnt(pw[0], 'width="700"') - 1, cnt(pw[1], 'width="700"'));
   const mo = V(`spWeeklySend_({ kind: 'month', dry: true })`);
   check('S-35l báo cáo tháng dựng được cả email và file HTML', mo.ok && !mo.aiErr && /Báo cáo tháng 11\/2026/.test(mo.viz) && mo.hist.map((x) => x.nhan).join() === '08/2026,09/2026,10/2026,11/2026' && !/undefined|NaN/.test(mo.viz + mo.html), mo.aiErr + JSON.stringify(mo.hist));
 }
