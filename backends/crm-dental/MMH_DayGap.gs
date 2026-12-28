@@ -8,7 +8,8 @@
  *       – sub-task Công việc khác (ALL TASK) của PIC, không Cancel — ngày bắt đầu → hạn (≤ 7 ngày; dài hơn ⇒ chỉ ngày bắt đầu + ngày hạn);
  *       – buổi Thuyết trình sản phẩm (tab 7) của PIC;
  *       – chuyến công tác của PIC (file Business Trip, trừ bị từ chối) — mọi ngày của chuyến;
- *       – NGHỈ PHÉP của PIC (MMH_Leave.gs, v1.2 — 25/12/2026) — mọi ngày nghỉ.
+ *       – NGHỈ PHÉP của PIC (MMH_Leave.gs, v1.2 — 25/12/2026) — mọi ngày nghỉ;
+ *       – họp định kỳ của nhóm / công ty (MMH_Meeting.gs, v1.4 — 26/12/2026) — ngày họp.
  *   · Thiếu ⇒ sendWeeklyReport (option team / pic / download — tải PDF cũng chặn, v1.4 27/12/2026) trả { ok:false, code:'DAY_GAPS', cur, next } — KHÔNG gửi.
  *     App CRM đọc trước bằng action dayGaps {pic, from, to, week=1} (chỉ đọc; phiên tk hoặc key = 8 ký tự cuối ID Sheet).
  *   · Bật theo nhóm DG.TEAMS: 1 = tuần này + tuần sau (Dental · Surgical) · 'next' = chỉ kế hoạch tuần sau (Eyeless, v1.3 — 26/12/2026). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
@@ -61,7 +62,7 @@ function dgCover_(pic, from, to, all){
     });
   }catch(e){}
   try{
-    if(typeof stRead_ === 'function') (stRead_().keys || []).forEach(function(k){
+    if(typeof stRead_ === 'function') (stRead_().keys || []).concat(typeof mtgKeys_ === 'function' ? mtgKeys_() : []).forEach(function(k){
       (k.subs || []).forEach(function(s){
         if(!dgSame_(s.pic || k.pic, pic) || /cancel|h[uủ]y/i.test(dgS_(s.status))) return;
         mark(s.start || s.planned, s.revised || s.planned || s.start, 'o');
@@ -130,7 +131,7 @@ function dgReady_(pic, from, to, all){
     if(!a || /^tbd\b/i.test(acc) || a > t || b < f) return;
     it.push({ k:'visit', no:r.no, row:r._row, name:acc, key:dgS_(r.typeAction) || dgS_(r.typeTask), start:a, end:b, status:r.status, result:r.result });
   });
-  try{ if(typeof stRead_ === 'function') (stRead_().keys || []).forEach(function(k){ (k.subs || []).forEach(function(s){
+  try{ if(typeof stRead_ === 'function') (stRead_().keys || []).concat(typeof mtgKeys_ === 'function' ? mtgKeys_() : []).forEach(function(k){ (k.subs || []).forEach(function(s){
     if(!dgSame_(s.pic || k.pic, pic) || s.vSrc) return; var a = dgIso_(s.start) || dgIso_(s.planned), b = dgIso_(s.revised || s.planned) || a, done = /complet/i.test(dgS_(s.status)), ac = dgIso_(s.actual);
     if(!a || a > t || (b < f && done && !(ac >= f && ac <= t))) return;
     it.push({ k:'task', no:s.no, row:s.row, name:s.subTask, key:k.keyTask, start:a, end:b, status:s.status, progress:s.progress, result:s.result });
