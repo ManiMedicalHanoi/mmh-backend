@@ -1,0 +1,21 @@
+name: Thầu — đo email lặp
+# 28/12/2026: đọc hộp Đã gửi của mmh.notify (chỉ đọc) ⇒ đếm gói lặp giữa các email thầu. Nhật ký chỉ có số đếm.
+on:
+  workflow_dispatch:
+    inputs:
+      days: { description: 'Số ngày gần nhất', default: '14' }
+concurrency: { group: tender-dup, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  dup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NOTIFY_SMTP_USER: mmh.notify@gmail.com
+      NOTIFY_SMTP_PASS: ${{ secrets.NOTIFY_SMTP_PASS }}
+      DA_DAYS: ${{ inputs.days }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 tools/notify/dup_audit.py
