@@ -70,11 +70,12 @@
  * v1.7 · 22/12/2026 (người dùng cần số người tiếp cận từng bài): cột POSTS "Người xem" trước luôn = 0 vì Meta trả post_total_media_view_unique 2 dòng (lifetime + day),
  *        máy chủ lấy dòng day ⇒ nay lấy lifetime. spBoot: posts[].rc và base[16] = NGƯỜI tiếp cận (không trùng); posts[].v, base[4], báo cáo, cảnh báo = LƯỢT xem như cũ
  *        (spPostViews_) — không trộn 2 loại số. Điền lại bài cũ: spRun {op: posts, from: 2025-01-01}.
+ * v1.8 · 28/12/2026: báo cáo tuần / tháng so đúng kỳ (SP_Weekly.gs) + file HTML trực quan đính kèm (SP_WeeklyViz.gs).
  * Lần đầu: chủ script (mmh.product) mở trình soạn ▸ chạy spCapQuyen ▸ Allow ⇒ tạo Sheet + cài lịch chạy.
  */
 
 const SP = {
-  VERSION: '1.7 · 22/12/2026',
+  VERSION: '1.8 · 28/12/2026',
   MASTER_ID: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',     // Training Master (RH_Users + RH_Secret) — kiểm phiên đăng nhập
   BOOK_NAME: 'MMH Social Pulse',
   TZ: 'Asia/Ho_Chi_Minh',

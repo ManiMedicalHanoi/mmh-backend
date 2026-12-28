@@ -36,7 +36,8 @@ function wtdyAction_(p) {
         if (seen[it.bare]) return;
         const sc = wtrScope_(pp, it); if (!sc) return;
         if (st === 'tb') { const od = wtDateOf_(it.open); if (od && od < toDay) return; if (inPend[it.bare]) return; }   // đã đóng thầu / NPP của MMH đã dự (phần 2) ⇒ không vào Hồ sơ mời thầu mới
-        const rel = wtaRel_(it, pp.line, G.B), E = wtaEvid_(rel);
+        const rel = wtrGhim_(pp, it, sc, wtaRel_(it, pp.line, G.B)); if (!rel) return;
+        const E = wtaEvid_(rel);
         E.goods = E.goods.filter(function (g) { return !WTDY.NOT.test(wtS_(g.name)); });
         E.doc = E.doc.filter(function (d) { return !WTDY.NOT.test(wtS_(d.item || d.snip)); });
         if (!E.goods.length && !E.doc.length) return;
@@ -116,8 +117,7 @@ function wtdyQty_(snip) {
 function wtdyPendExt_(raw) {
   const L = Array.isArray(raw) ? raw : (wtJson_(wtS_(raw), []) || []);
   return L.map(function (x) {
-    const prov = wtS_(x.prov), terr = wtrTerr_(prov, wtS_(x.inv) + ' ' + wtS_(x.name));
-    const pics = WTR.PEOPLE.filter(function (q) { return q.line === 'surg' && q.terr === terr; }).map(function (q) { return q.pic.toLowerCase(); });
+    const prov = wtS_(x.prov), pics = wtrSurgTo_(prov, wtS_(x.inv), wtS_(x.name)).map(function (q) { return q.toLowerCase(); });
     return { stage: 'pend', no: wtS_(x.no), inv: wtS_(x.inv), name: wtS_(x.name).slice(0, 200), prov: prov, spec: 'Nhãn khoa', grp: [], pics: pics, npp: [].concat(x.npp || []),
       lots: (x.lots || []).slice(0, WTDY.LINES), bid: +x.bid || 0, usd: +x.usd || 0, dur: +x.dur || 0, first: '', opened: wtS_(x.opened), page: wtS_(x.page), src: 'npp' };
   });
@@ -138,7 +138,7 @@ function wtdyPend_(T) {
       const b = wtBare_(no);
       const P = out[b] = out[b] || { stage: 'pend', no: no, inv: wtS_(r['Chủ đầu tư']), name: wtS_(r['Tên gói thầu']).slice(0, 200), prov: wtS_(r['Tỉnh thành']),
         spec: wtS_(r['Chuyên khoa']), grp: [], pics: [], npp: [], lots: [], bid: 0, usd: 0, first: wtS_(r['Lần đầu thấy']).slice(0, 10), page: wtS_(r['Trang gói']) };
-      wtS_(r['PIC phụ trách']).split(/\s*[,;·]\s*/).forEach(function (x0) { wtrMates_(x0.trim()).forEach(function (x) { x = x.toLowerCase(); if (x && P.pics.indexOf(x) < 0) P.pics.push(x); }); });
+      wtS_(r['PIC phụ trách']).split(/\s*[,;·]\s*/).forEach(function (x0) { wtrToOf_(x0.trim(), wtS_(r['Tỉnh thành']), wtS_(r['Chủ đầu tư']), wtS_(r['Tên gói thầu'])).forEach(function (x) { x = x.toLowerCase(); if (x && P.pics.indexOf(x) < 0) P.pics.push(x); }); });
       const g = wtbkGrpName_(r['Nhóm sản phẩm MMH']); if (g && P.grp.indexOf(g) < 0) P.grp.push(g);
       const n = wtS_(r['NPP của MMH']); if (n && P.npp.indexOf(n) < 0) P.npp.push(n);
       const bid = wtpNum_(r['Giá sau hiệu chỉnh / giảm giá (VND)']) || wtpNum_(r['Giá dự thầu (VND)']);

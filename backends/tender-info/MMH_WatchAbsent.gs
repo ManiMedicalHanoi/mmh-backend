@@ -78,8 +78,8 @@ function wtabAction_(p) {
     ['surg', 'dent'].forEach(function (s) {
       const G0 = x.lines.filter(function (l) { return l.spec === s; }); if (!G0.length) return;
       const allGhim = G0.every(function (l) { return /NG-MANIPLER/.test(l.code); });
-      const pic = pr[0] ? wtbkPic_(s === 'dent' ? 'Nha khoa' : 'Nhãn khoa', pr[0], x.inv + ' ' + x.name, allGhim ? 'NG-MANIPLER' : '') : '';
-      x.pics[s] = pic ? wtrMates_(pic) : WTR.PEOPLE.filter(function (p) { return p.line === s; }).map(function (p) { return p.pic; });
+      const pic = pr[0] ? wtbkPic_(s === 'dent' ? 'Nha khoa' : 'Nhãn khoa', pr[0], x.inv + '\n' + x.name, allGhim ? 'NG-MANIPLER' : '') : '';
+      x.pics[s] = pic ? wtrToOf_(pic, pr[0], x.inv, x.name) : WTR.PEOPLE.filter(function (p) { return p.line === s; }).map(function (p) { return p.pic; });
       if (!pic) { x.noProv = 1; noProv++; }
       x.pics[s].forEach(function (q) { if (!(q in mails)) { let m = ''; try { m = nppmMails_([q])[0] || ''; if (m) m = mmhAddr_(m); } catch (e) {} mails[q] = m; } });
     });

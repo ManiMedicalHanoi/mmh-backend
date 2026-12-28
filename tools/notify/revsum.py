@@ -11,13 +11,15 @@ Nguồn: tender-info botSum (MMH_WatchSum.gs) — bộ dựng kho thị trườn
 """
 import mailkit as K
 
-# 25/12/2026: người đi cùng địa bàn (chưa chia lại) ⇒ email dùng số của người đứng tên. GIỐNG tender-info WTR.MATE
-MATE = {'Thang': 'Viet Ha'}
+# 28/12/2026: Thang nhận địa bàn riêng từ 04/01/2027 (tools/terr.py); trước đó email của Thang dùng số của Viet Ha
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import terr as TR
 
 
 def own(pic):
     p = str(pic or '').split(',')[0].strip()
-    return MATE.get(p, p)
+    return TR.VH if p == TR.T and not TR.on() else p
 
 # màu = map/v71.css ▸ .z-c .z-w .z-p .f-exp .z-n (Tender Map), sửa 1 nơi chép nơi kia
 def tiers(fy):

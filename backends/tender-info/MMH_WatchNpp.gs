@@ -13,7 +13,7 @@
  * Gói có số TBMT trong file thầu của NPP (Hùng Vĩ · iCare, backend tender-hungvi / tender-icare ▸ winMap) còn "Pending"
  * ⇒ khi hệ thống đã tải biên bản mở thầu + HSMT ⇒ workflow "Gói thầu NPP — báo cáo mở thầu / kết quả" (tools/npp/npp_report.py)
  * phân tích, cắt ảnh bằng chứng, dựng email + PDF ⇒ gọi botNpp op=send ⇒ email gửi từ tài khoản chạy máy chủ:
- *   To = PIC địa bàn (Viet Ha: miền Bắc → hết Đà Nẵng cũ · Khang: từ Quảng Nam cũ, cùng luật Theo dõi thầu) · CC = Tuyen, Nguyen Ha, Giang.
+ *   To = PIC địa bàn (Viet Ha · Thang · Khang theo MMH_Terr.gs, cùng luật Theo dõi thầu) · CC = Tuyen, Nguyen Ha, Giang.
  * Lần 2 (gói có kết quả) ⇒ op=send stage=kq trả lời TIẾP trong cùng luồng thư (GmailApp replyAll trên thư lần 1).
  *
  *   botNpp {key, op:'state'}                               ⇒ {state:{bare:{mo:{at,thread,subject,to}, kq:{at}}}, on}
@@ -32,7 +32,7 @@
  *   (thử: NPPFT_…). op=state trả thêm fstate. op=est {rows:[[tên hàng, đơn vị, SL]]} ⇒ doanh số MMH ước tính USD theo giá bán TB MMH → NPP (MMH_WatchPrice.gs).
  * Trạng thái: Script Property NPPM_<số TBMT> (JSON), tuần: NPPM_W<thứ Bảy đầu tuần>, dấu kết quả: NPPMW_SEEN_<n>. Chỉ khoá bot (không cho tiện ích dùng phiên email).
  **************************************************************************************************/
-const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], TO: { N: 'Viet Ha', S: 'Khang' }, MAX_B64: 24 * 1048576
+const NPPM = { VER: '1.10', CC: ['Tuyen', 'Nguyen Ha', 'Giang'], MAX_B64: 24 * 1048576
   // v1.8 (03/12/2026, người dùng: "gói có cả dòng sp nha khoa thì vẫn phải gửi tới PIC sales nha khoa"): line = 'dent' ⇒ thư riêng phần nha khoa của gói,
   // To PIC nha khoa theo miền (Viet Bắc · Vinh Trung · Phuong Nam, miền theo WTD_REGION), trạng thái NPPD_<số> (thử: NPPDT_)
   // PIC: wtrDentPic_ (theo miền + ngoại lệ WTR.DENT_X, vd. Thanh Hóa = Viet)
@@ -152,10 +152,11 @@ function nppmWho_(p) {
     let pv = wtdProvince_(wtS_(p.prov)); if (!pv[1]) pv = wtdProvince_(wtS_(p.text));
     return { terr: pv[1], to: [wtrDentPic_(pv[0], pv[1]) || 'Vinh'], cc: NPPM.CC.slice() };
   }
-  if (wtS_(p.stage) === 'wk') return { terr: 'NS', to: wtrMates_(NPPM.TO.N).concat(wtrMates_(NPPM.TO.S)),   /* 25/12/2026: + người đi cùng địa bàn (Thang) */
+  if (wtS_(p.stage) === 'wk') return { terr: 'NS', to: [MMH_TERR.VH, MMH_TERR.T, MMH_TERR.K],
     cc: NPPM.CC.slice() };
-  const terr = wtrTerr_(wtS_(p.prov), wtS_(p.text)) || (/khang/i.test(wtS_(p.force)) ? 'S' : 'N');
-  return { terr: terr, to: wtrMates_(NPPM.TO[terr] || NPPM.TO.N), cc: NPPM.CC.slice() };
+  // địa bàn theo MMH_Terr.gs; không rõ tỉnh ⇒ theo nhà phân phối (force có "khang" = iCare), miền Bắc thì gửi cả Viet Ha + Thang
+  const o = { prov: wtS_(p.prov), name: wtS_(p.text) }, to = terrTo_(o), k = /khang/i.test(wtS_(p.force));
+  return { terr: terrWho_(o).zone || (k ? 'S' : 'N'), to: to.length ? to : k ? [MMH_TERR.K] : [MMH_TERR.VH, MMH_TERR.T], cc: NPPM.CC.slice() };
 }
 function nppmMails_(pics) {
   const out = [];

@@ -282,7 +282,7 @@ function tauWriteFu_(ev, made, notes){
   made.forEach(function(m){
     var items = m.g.items.slice(0, FU.MAX_ITEMS).map(function(it){ return { code:tauS_(it.code).slice(0, 40), qty:+it.qty || 0, kind:typeof fcKind_ === 'function' ? fcKind_(it.type) : 'dao', name:'' }; });
     var kinds = items.map(function(it){ return it.kind; }); if(!kinds.length) kinds = Object.keys(m.g.kinds);
-    var own = fuXtra_(m.g.prov, m.g.addr, '', kinds) || fuTerrOf_(m.g.prov, m.g.addr, '') || '';
+    var own = fuXtra_(m.g.prov, m.g.addr, '', kinds, m.g.inv) || fuTerrOf_(m.g.prov, m.g.addr, '', m.g.inv) || '';
     var id = 'FU' + Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-A' + Math.random().toString(36).slice(2, 5).toUpperCase();
     m.id = id;
     var ptype = { dao:'Dao phẫu thuật nhãn khoa', chi:'Chỉ khâu', ghim:'Ghim da (Manipler)', hook:'Móc mở vùng bè', forcep:'Kìm vi phẫu' };
@@ -317,7 +317,7 @@ function tauWriteOpp_(ev, made, notes){
 }
 /** 1 thông báo / người (nút "Nhắc tôi" của Report Hub / CRM) */
 function tauNotify_(notes){
-  if(typeof fuMateX_ === 'function') notes = fuMateX_(notes);   /* người đi cùng địa bàn (crm-surgical FU.MATE) */
+  if(typeof fuMateX_ === 'function') notes = fuMateX_(notes);   /* crm-surgical: trước 04/01/2027 Viet Ha + Thang nhận cùng tin (MMH_Terr.gs) */
   var by = {}; notes.forEach(function(n){ if(n.to) (by[n.to] = by[n.to] || []).push(n); });
   var rows = Object.keys(by).map(function(to){
     var L = by[to];

@@ -36,7 +36,7 @@ function fnRead_(sh){
   var last = sh.getLastRow(); if(last < 2) return [];
   return sh.getRange(2, 1, last - 1, FN.HDR.length).getValues().map(function(r){
     return { seen:r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm') : tfS_(r[0]), key:tfS_(r[1]), src:tfS_(r[2]), res:tfS_(r[3]),
-      hosp:tfS_(r[4]), prov:tfS_(r[5]), tbmt:tfS_(r[6]).replace(/^'/, ''), mon:tfS_(r[7]).replace(/^'/, ''), sum:tfS_(r[8]), mani:tfS_(r[9]), pic:tfS_(r[10]),
+      hosp:tfS_(r[4]), prov:tfS_(r[5]), tbmt:tfS_(r[6]).replace(/^'/, ''), mon:tfS_(r[7]).replace(/^'/, ''), sum:tfS_(r[8]), mani:tfS_(r[9]), pic:fuTerrOf_(tfS_(r[5]), tfS_(r[14]), '', tfS_(r[4])) || tfS_(r[10]),
       chg:r[11] instanceof Date ? Utilities.formatDate(r[11], 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm') : tfS_(r[11]), prev:tfS_(r[12]), told:tfS_(r[13]), addr:tfS_(r[14]) };
   }).filter(function(o){ return o.key; });
 }
@@ -65,11 +65,11 @@ function fnMerge_(pkgs){
 /* cơ sở / số TBMT đang theo dõi: gói Theo dõi thầu đang chạy + dòng Follow up by Account (② ③ / Đang dự thầu / Sales) có giai đoạn chưa dừng */
 function fnFollowed_(){
   var hk = {}, tb = {};
-  try{ fuCases_().forEach(function(c){ if(!fuOpen_(c.stage) || /^TEST/i.test(c.pic)) return; var k = fcHk_(c.hosp, fcProv_(c.prov)); (hk[k] = hk[k] || []).push({ who:c.pic, what:c.stageName, id:c.id });
+  try{ fuCases_().forEach(function(c){ if(!fuOpen_(c.stage) || /^TEST/i.test(c.pic)) return; var k = fcHk_(c.hosp, fcProv_(c.prov)); (hk[k] = hk[k] || []).push({ who:fuWho_(c.pic, c.prov, c.hosp, c.addr), what:c.stageName, id:c.id });
     if(c.tbmt) tb[fnTb_(c.tbmt)] = hk[k]; }); }catch(e){}
   try{ faRead_(faSheet_()).forEach(function(o){
     if(o.grp === FC.GRP.E || !o.stage || FC.OUT_STAGES[o.stage] || o.stage === 'Đã trúng thầu') return;
-    var k = faHk_(o); (hk[k] = hk[k] || []).push({ who:o.by || o.pic, what:o.stage, id:o.id }); }); }catch(e){}
+    var k = faHk_(o); (hk[k] = hk[k] || []).push({ who:fuWho_(o.by || o.pic, o.prov, o.hosp, ''), what:o.stage, id:o.id }); }); }catch(e){}
   return { hk:hk, tb:tb };
 }
 function fnLink_(o){ return FU.MAP_URL + '?new=1#' + encodeURIComponent(o.prov) + '/' + encodeURIComponent(o.hosp); }
@@ -98,7 +98,7 @@ function faNewsTrack_(pkgs){
     var o = byK[g.key];
     if(!o){
       o = { seen:base ? 'gốc ' + now.slice(0, 10) : now, key:g.key, src:g.src, res:g.resTxt, hosp:g.hosp, prov:g.prov, tbmt:g.tbmt, mon:g.mon, sum:g.sum,
-            mani:g.mani ? 'x' : '', pic:fuTerrOf_(g.prov, g.addr, ''), chg:'', prev:'', told:'', addr:g.addr };
+            mani:g.mani ? 'x' : '', pic:fuTerrOf_(g.prov, g.addr, '', g.hosp), chg:'', prev:'', told:'', addr:g.addr };
       var copy = g.tbmt && tbSeen[g.tbmt];                     /* cùng TBMT đã có ở nguồn khác ⇒ không tính là mới */
       if(copy) o.seen = 'trùng ' + now.slice(0, 10);
       add.push(o); byK[g.key] = o; if(g.tbmt) tbSeen[g.tbmt] = 1;
