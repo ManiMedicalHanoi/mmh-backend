@@ -75,6 +75,14 @@ function afRawVer_(key){ return tabVersion([key]) + '|' + lastColOf(key); }
 function afRawOn_(key){ return AF.on && AF.TABS.indexOf(key) >= 0 && afPlain_() && !afOff_(); }
 function afRawGet_(key){ if (!afRawOn_(key)) return null; try { var s = afGet_('RAW|' + key, afRawVer_(key)); return s ? afDec_(s) : null; } catch (x) { return null; } }
 function afRawPut_(key, vals){ if (!afRawOn_(key)) return; try { var e = afEnc_(vals); afPut_('RAW|' + key, afRawVer_(key), e, 0, afMd5_(e)); } catch (x) {} }
+/* lệnh lưu cần xem trạng thái cũ của 1 dòng: đọc đúng dòng đó trên Sheet (trước đây đọc cả tab). Kết quả giống readTab(key) lọc theo dòng. */
+function afRow_(key, row){
+  if (afOff_() || _RAW[key]) return readTab(key).filter(function(x){ return x._row === row; })[0] || null;
+  var s = sh(key); if (row < DATA_ROW || row > s.getLastRow()) return null;
+  var v = s.getRange(row, 1, 1, Math.min(lastColOf(key), s.getMaxColumns())).getValues()[0]; if (!rowHasData_(v, presenceCols_(key))) return null;
+  var o = toObj(v, COL[key], row); if (typeof tmKeep_ === 'function' && !tmKeep_(o)) return null;
+  fixDerived_(key, [o]); return o;
+}
 /* nhật ký hoạt động 60 dòng trong gói mở app: đệm 90 giây (trước đây mỗi lần mở đều phải mở file Sheet) */
 function afActivity_(n){
   if (!afCacheOn_()) return readActivity(n);

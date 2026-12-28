@@ -1729,7 +1729,7 @@ function saveWeekly(user, p){
 
   /* ⭐ v10.8 — chưa tới ngày ⇒ không Completed · Completed sớm ⇒ Finish date = hôm nay */
   var _prev = null, _r = parseInt(data._row || 0, 10);
-  if (_r){ try { _prev = readTab('weekly').filter(function(x){ return x._row === _r; })[0] || null; } catch(e){} }
+  if (_r){ try { _prev = typeof afRow_ === 'function' ? afRow_('weekly', _r) : (readTab('weekly').filter(function(x){ return x._row === _r; })[0] || null); } catch(e){} }
   var _err = wkApplyRule_(data, _prev, 'vi');
   if (_err) return { ok:false, error:_err };
 

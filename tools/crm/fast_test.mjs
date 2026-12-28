@@ -69,6 +69,13 @@ for (const t of list) {
   { fresh(); const h = JSON.parse(C.get('RAW|weekly|H')); const kk = 'RAW|weekly|' + h.g + '|0'; const o = C.get(kk); C.put(kk, o.slice(0, 500) + 'AAAA' + o.slice(504), 999); [...m.keys()].filter(x => x.startsWith('D4|')).forEach(x => m.delete(x)); same('bản cất bị hỏng'); }
   /* lệnh ghi không dùng bản cất */
   { fresh(); run('afRoute_("saveWeekly", {})'); reads = 0; run('rawValues("weekly")'); ok(reads === 1, 'lệnh ghi luôn đọc thẳng Sheet', reads); }
+  /* lưu task đã có: chỉ đọc đúng dòng đó, kết quả và nội dung ghi giống hệt cách đọc cả tab */
+  { const acc = i => W.d[i][COL.weekly.account], no = i => W.d[i][COL.weekly.no]; let n = 0, max = 0;
+    const cases = [[20, { status: 'Completed', result: 'Đã gặp', feedback: 'Quan tâm', nextAction: 'Gửi mẫu' }], [21, { plan: 'Đổi kế hoạch' }], [22, { status: 'Completed', result: '' }], [23, { start: '2027-03-01', finish: '2027-03-01', status: 'Completed', result: 'x', feedback: 'y', nextAction: 'z' }], [24, { status: 'Planned' }]];
+    W.d[24][COL.weekly.start] = ''; W.d[24][COL.weekly.finish] = '';
+    for (const [r, d] of cases) { const q = off => { const keep = W.d[r].slice(); run('props_()')[off ? 'setProperty' : 'deleteProperty']('AF_OFF', '1'); const o = call({ action: 'saveWeekly', push: '0', pic: 'Khang', data: JSON.stringify({ _row: r, _no: String(no(r)), _acc: acc(r), account: acc(r), pic: W.d[r][COL.weekly.pic], ...d }) }), after = JSON.stringify(W.d[r]); W.d[r] = keep; run('props_()').deleteProperty('AF_OFF'); return [JSON.stringify(o), after, reads]; };
+      const A = q(0), B = q(1); if (A[0] === B[0] && A[1] === B[1]) n++; else ok(false, 'lưu dòng ' + r, [A, B]); max = Math.max(max, A[2]); if (r === 20) ok(JSON.parse(A[0]).ok && B[2] > A[2], 'lưu 1 task: đọc ' + A[2] + ' lần cả cột / tab (trước: ' + B[2] + ')', A[0]); }
+    ok(n === cases.length, 'lưu task: ' + n + '/' + cases.length + ' trường hợp giống hệt cách cũ'); }
   ok([...m.keys()].length < 200, 'số khoá trong bộ nhớ tạm: ' + m.size); ok(big === 0, 'không khoá nào vượt 100 KB', big);
 }
 console.log(bad ? '\nSAI ' + bad : '\nĐẠT'); process.exit(bad ? 1 : 0);
