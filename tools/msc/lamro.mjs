@@ -40,7 +40,7 @@ function parse(j) {
 
 const b = await chromium.launch();
 const clean = pg => pg.evaluate(() => { [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); return c.position === 'fixed' && e.offsetWidth > innerWidth * 0.6 && e.offsetHeight > innerHeight * 0.6 && +c.zIndex >= 50; }).forEach(e => e.remove()); document.body.style.overflow = 'auto'; }).catch(() => {});
-/** 1 tab ⇒ hàm ask(it): mở trang gói (link đã lưu, chưa có ⇒ tìm theo số), bấm tab "Làm rõ HSMT", đọc phản hồi trang nhận được. null = không đọc được, [] = không có yêu cầu nào */
+/** 1 tab ⇒ hàm ask(it): mở trang gói (link đã lưu, chưa có ⇒ tìm theo số), bấm tab "Làm rõ HSMT", đọc phản hồi trang nhận được. null = không đọc được, [] = không có yêu cầu nào, 'none' = muasamcong không có số này (tìm không ra) */
 async function mkTab(k) {
   const ctx = await b.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 }, userAgent: UA }), pg = await ctx.newPage();
   await pg.route(/^https?:\/\/(localhost|127\.0\.0\.1):1234\//, r => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
@@ -67,7 +67,7 @@ async function mkTab(k) {
     for (let i = 0; i < 3; i++) {
       try {
         if (!u || i === 2) u = await find(it.no);
-        if (u === 'none') return null;
+        if (u === 'none') { say(`[${k}] ${it.no}: tìm trên muasamcong không ra`); return 'none'; }
         await pg.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 });
         const t = pg.locator(TAB).first();
         // trang kết quả nhập ngoài hệ thống / chào giá rút gọn: không có mục Làm rõ
@@ -94,7 +94,7 @@ else {
   if (!L.ok) { console.error('::error::' + (L.error || 'botLr list lỗi')); process.exit(1); }
   Q = L.items || []; say(`Máy chủ giao ${Q.length} gói cần xem yêu cầu làm rõ (còn hạn đóng thầu ${L.open}, đến lượt ${L.due})`);
 }
-const total = { pk: 0, has: 0, req: 0, ans: 0, err: 0, files: 0 }, RES = []; let BUF = [], PUT = Promise.resolve();
+const total = { pk: 0, has: 0, req: 0, ans: 0, err: 0, none: 0, files: 0 }, RES = []; let BUF = [], PUT = Promise.resolve();
 /** gửi máy chủ từng đợt (lần lượt); máy chủ hết giờ ⇒ trả rest ⇒ gửi lại phần đó */
 function flush(force) {
   if (MODE !== 'run' || !BUF.length || (!force && BUF.length < 25)) return PUT;
@@ -113,6 +113,7 @@ await Promise.all(Array.from({ length: Math.min(PAR, Math.max(1, Math.ceil(Q.len
   await sleep(k * 3000); const ask = await mkTab(k);
   while (Q.length && Date.now() - T0 < MAX_MS) {
     const it = Q.shift(), L = await ask(it); total.pk++;
+    if (L === 'none') { total.none++; continue; }
     if (!L) { total.err++; continue; }
     const na = L.filter(x => x.a || x.af || x.m.some(m => m[2])).length, nf = L.reduce((s, x) => s + (x.qf ? 1 : 0) + (x.af ? 1 : 0), 0);
     if (L.length) { total.has++; total.req += L.length; total.ans += na; total.files += nf; say(`[${k}] ${it.no}: ${L.length} yêu cầu · ${na} đã trả lời · ${nf} tệp`); }
@@ -122,4 +123,5 @@ await Promise.all(Array.from({ length: Math.min(PAR, Math.max(1, Math.ceil(Q.len
 await flush(true);
 if (OUT) fs.writeFileSync(OUT, JSON.stringify({ total, RES }));
 say('XONG', JSON.stringify(total), Math.round((Date.now() - T0) / 1000) + ' giây'); await b.close();
-if (total.pk && total.err >= total.pk) process.exit(1);
+// 1 đến 2 gói tìm không ra là chuyện của gói đó, không phải bot hỏng (28/12/2026: lượt chỉ còn đúng gói này ⇒ báo lỗi oan); từ 5 gói trở lên mà không gói nào ra ⇒ trang tìm kiếm đổi
+if (total.pk && (total.err >= total.pk || (total.none >= total.pk && total.none >= 5))) process.exit(1);
