@@ -128,6 +128,7 @@ function fuRoute_(action, p){
     if(action === 'fuNews') return fuNews_(p);                    /* MMH_FcNews.gs — gói thầu mới / có kết quả (mục Mới cập nhật) */
     if(action === 'fuRecent') return fuRecent_(p);               /* MMH_FcRecent.gs — cập nhật gần đây (chỉ đọc, khoá file / Admin) */
     if(action === 'fuCrm') return fuCrm_(p);
+    if(action === 'fuTen') return nmfApi_(p);                                     /* MMH_NameFix.gs — đổi tên khách theo file chia địa bàn */
     if(action === 'fuTerr') return terrApi_(p);                                   /* MMH_TerrFix.gs — chia lại địa bàn Viet Ha / Thang */
     if(action === 'fuRemind') return fuRemindApi_(p);
     if(action === 'fuVisits') return fuVisits_(p);                /* MMH_VisitMap.gs — bản đồ hoạt động Sales */
@@ -495,8 +496,10 @@ function fuCrm_(p){
   var ck = 'fucrm|' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, key + '|' + provs.join(','))).slice(0, 22), C = CacheService.getScriptCache();
   try{ var hit = C.get(ck); if(hit) return JSON.parse(hit); }catch(e){}
   var okProv = function(pv){ var k = fuPk_(pv); return !k || provs.indexOf(k) >= 0; };
-  var cand = customerIndex().map(function(c){ var k = fuNk_(c.name), sc = 0;
-      if(k === key) sc = 3; else if(k.length >= 10 && key.length >= 10 && (k.indexOf(key) >= 0 || key.indexOf(k) >= 0) && Math.min(k.length, key.length) / Math.max(k.length, key.length) >= 0.75) sc = 2;
+  var cand = customerIndex().map(function(c){ var sc = 0;
+      [c.name].concat(nmfAlt_(c.code, c.name)).forEach(function(nm){ var k = fuNk_(nm), s = 0;      /* + tên trước khi đổi / tên cũ trong ngoặc */
+        if(k === key) s = 3; else if(k.length >= 10 && key.length >= 10 && (k.indexOf(key) >= 0 || key.indexOf(k) >= 0) && Math.min(k.length, key.length) / Math.max(k.length, key.length) >= 0.75) s = 2;
+        if(s > sc) sc = s; });
       return { c:c, sc:sc + (fuPk_(c.province) && provs.indexOf(fuPk_(c.province)) >= 0 ? 0.5 : 0) }; })
     .filter(function(x){ return x.sc >= 2 && okProv(x.c.province); }).sort(function(a, b){ return b.sc - a.sc; });
   /* v1.4 — mã KH đã được gắn với cơ sở này trên Tender Map (sheet TENDER MAP · VỊ TRÍ ĐỊA BÀN) ⇒ ưu tiên tuyệt đối */
