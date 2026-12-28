@@ -2,7 +2,9 @@
 Đo 14 ngày trước khi sửa: 85% gói "đang dự" trong email sáng là gói đã báo; tin thứ Sáu, thứ Bảy lặp lại vào thứ Hai (tools/notify/dup_audit.py).
 Mỗi email sáng mang tiêu đề ẩn X-MMH-Items = "kq:IB… tb:IB… kh:PL… pend:IB…=<dấu tình hình> o:<dấu thông báo>" ⇒ lần sau chỉ đọc tiêu đề thư.
 Thư cũ chưa có tiêu đề này ⇒ đọc số gói theo từng phần trong thân thư (dup_audit.sections).
-  L = load(days) ⇒ {'last': ngày gửi email sáng gần nhất, 'by': {người: {'kq': {số gói}, 'tb', 'kh', 'pend': {số gói: dấu | None}, 'o': {dấu: ngày}, 'khac': {số gói}, 'at': ngày}}, 'let': {người: {số gói: {'mo', 'kq'}}}}
+28/12/2026 (chiều): email tổng hợp thứ Sáu cũng mang tiêu đề ẩn (kh · tb · kq = gói đã in trong thân thư, khong = gói NPP không dự) ⇒ email sáng thứ Bảy, thứ Hai không báo lại các gói đó;
+người nhận CC thư kết quả / mở thầu cũng tính là đã nhận.
+  L = load(days) ⇒ {'week': {số gói NPP không dự: ngày email thứ Sáu ĐẦU TIÊN nêu gói đó}, 'last': ngày gửi email sáng gần nhất, 'by': {người: {'kq': {số gói}, 'tb', 'kh', 'pend': {số gói: dấu | None}, 'o': {dấu: ngày}, 'khac': {số gói}, 'at': ngày}}, 'let': {người: {số gói: {'mo', 'kq'}}}}
 người = phần trước @ của email (1 người có thể nhận ở 2 tên miền)."""
 import datetime, email, hashlib, imaplib, re
 from email.header import decode_header, make_header
@@ -43,7 +45,10 @@ def pack(P, other):
 def _new(): return {'kq': set(), 'tb': set(), 'kh': set(), 'pend': {}, 'o': {}, 'khac': set(), 'at': ''}
 
 
-def feed(L, to, sub, frm, at, items=None, body=None):
+WEEK = re.compile(r'\[Thầu\] Tổng hợp tuần \d')      # email thứ Sáu (email thứ Hai: "… tuần gói thầu NPP")
+
+
+def feed(L, to, sub, frm, at, items=None, body=None, cc=()):
     """ghi 1 thư đã gửi vào sổ L (hàm thuần, dùng cho cả bài thử)"""
     day = at.strftime('%Y-%m-%d'); core = re.sub(r'^Re: ', '', sub)
     if re.match(r'\[(Thử|Xem trước)\]', core): return
@@ -63,10 +68,23 @@ def feed(L, to, sub, frm, at, items=None, body=None):
             for v in S['pend']:
                 n, _, sg = v.partition('='); b['pend'][n] = sg or None
             for v in S['o']: b['o'][v] = max(b['o'].get(v, ''), day)
+    elif WEEK.match(core):
+        S = {'kh': [], 'tb': [], 'kq': [], 'khong': []}
+        if items:
+            for t in items.split():
+                k, _, v = t.partition(':')
+                if k in S and v: S[k].append(v)
+        elif body is not None:                                # thư trước 28/12/2026: chỉ lấy nhóm "không dự" (các nhóm kia email sáng đã báo sau đó)
+            import dup_audit
+            S['khong'] = sorted(dup_audit.sections(dup_audit.text_of(body), dup_audit.WSECS).get('khong') or [])
+        for n in S['khong']: L['week'][n] = min(L['week'].get(n, day), day)
+        for w in {*to, *cc}:
+            b = L['by'].setdefault(w, _new())
+            for k in ('kh', 'tb', 'kq'): b[k].update(S[k])
     elif core.startswith(('[Thầu] Kết quả gói thầu', '[Thầu] Mở thầu gói thầu')):
         st = 'kq' if core.startswith('[Thầu] Kết quả') or 'kết quả' in frm.lower() else 'mo'
         for n in NO.findall(core):
-            for w in to: L['let'].setdefault(w, {}).setdefault(n, set()).add(st)
+            for w in {*to, *cc}: L['let'].setdefault(w, {}).setdefault(n, set()).add(st)
 
 
 def dec(s): return re.sub(r'\s+', ' ', str(make_header(decode_header(s or '')))).strip()
@@ -82,25 +100,26 @@ def box():
 
 
 def load(days=45):
-    L = {'last': '', 'by': {}, 'let': {}}
+    L = {'last': '', 'by': {}, 'let': {}, 'week': {}}
     im = box()
     try:
         since = (datetime.date.today() - datetime.timedelta(days=days)).strftime('%d-%b-%Y')
         ids = im.search(None, 'SINCE', since)[1][0].split(); M = []
         for a in range(0, len(ids), 200):          # chỉ tiêu đề, 200 thư / lần ⇒ vài giây
-            for r in im.fetch(b','.join(ids[a:a + 200]), '(BODY.PEEK[HEADER.FIELDS (SUBJECT TO FROM DATE X-MMH-ITEMS)])')[1]:
+            for r in im.fetch(b','.join(ids[a:a + 200]), '(BODY.PEEK[HEADER.FIELDS (SUBJECT TO CC FROM DATE X-MMH-ITEMS)])')[1]:
                 if not isinstance(r, tuple): continue
                 h = email.message_from_bytes(r[1])
                 try: at = parsedate_to_datetime(h['Date']).astimezone(VN)
                 except Exception: continue
-                M.append((at, r[0].split()[0], dec(h.get('Subject')), dec(h.get('From')), sorted({who(x) for _, x in getaddresses(h.get_all('To') or [])}), re.sub(r'\s+', ' ', h.get(HDR) or '').strip()))
+                ng = lambda k: sorted({who(x) for _, x in getaddresses(h.get_all(k) or [])})
+                M.append((at, r[0].split()[0], dec(h.get('Subject')), dec(h.get('From')), ng('To'), re.sub(r'\s+', ' ', h.get(HDR) or '').strip(), ng('Cc')))
         old = 0
-        for at, i, sub, frm, to, items in sorted(M, key=lambda x: x[0]):
+        for at, i, sub, frm, to, items, cc in sorted(M, key=lambda x: x[0]):
             body = None
-            if sub.startswith('[Cập nhật thầu]') and not items and (datetime.datetime.now(VN) - at).days <= 14:
+            if (sub.startswith('[Cập nhật thầu]') or WEEK.match(sub)) and not items and (datetime.datetime.now(VN) - at).days <= 14:
                 import rev_fix
                 body = rev_fix.body_html(email.message_from_bytes(im.fetch(i, '(BODY.PEEK[])')[1][0][1])); old += 1
-            feed(L, to, sub, frm, at, items, body)
+            feed(L, to, sub, frm, at, items, body, cc)
         print('Sổ đã gửi: %d thư trong %d ngày · email sáng gần nhất %s · đọc thân thư cũ %d' % (len(M), days, L['last'] or '—', old))
     finally:
         try: im.logout()

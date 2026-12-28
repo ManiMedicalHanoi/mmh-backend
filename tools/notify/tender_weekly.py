@@ -390,12 +390,12 @@ def bid_npp(x):
 def in_week(x, d): return bool(x.get('close') and d['from'][:10] <= x['close'][:10] <= d['to'][:10])
 
 
-def banded(wk, old, cells, cap_old=0):
+def banded(wk, old, cells, cap_old=0, t_old='Đóng thầu trước đó, vẫn chưa có kết quả'):
     """2 dải trong cùng 1 bảng: đóng thầu trong tuần · đóng thầu trước đó (người dùng 25/12/2026)"""
     out = []
     if wk: out += [{'band': f'<b>Đóng thầu trong tuần · {len(wk)} gói</b>'}] + [cells(x) for x in wk]
     if old:
-        out += [{'band': f'<b>Đóng thầu trước đó, vẫn chưa có kết quả · {len(old)} gói</b>'}] + [cells(x) for x in (old[:cap_old] if cap_old else old)]
+        out += [{'band': f'<b>{t_old} · {len(old)} gói</b>'}] + [cells(x) for x in (old[:cap_old] if cap_old else old)]
         if cap_old and len(old) > cap_old: out.append({'band': K.mute(f'và {len(old) - cap_old} gói khác trong file Excel đính kèm (gói giá trị ước tính lớn xếp trước)')})
     return out
 
@@ -495,9 +495,10 @@ def won_table(P, cap=14, KQ=None):
                    hl=lambda r: r[1] == 'MANI')
 
 
-def build(d, PEND=None, SUM=None, outdir=''):
+def build(d, PEND=None, SUM=None, outdir='', DANEU=()):
     """25/12/2026 (người dùng): 1 kế hoạch lựa chọn nhà thầu mới trong tuần ⇒ 2 hồ sơ mời thầu mới ⇒ 3 đã đóng thầu, chờ kết quả (đóng trong tuần · đóng trước đó; nhà phân phối có dự · không dự) ⇒ 4 có kết quả trong tuần, theo từng gói
     ⇒ 5 doanh số (thanh ngang tổng dung lượng, 2 biểu đồ tròn, theo Sales, theo nhóm sản phẩm) ⇒ 6 nhà phân phối đang cung cấp. Trả (tiêu đề, HTML, [(cid, ảnh)]).
+    28/12/2026 (người dùng: bỏ bớt nội dung lặp): DANEU = gói NPP không dự đã nêu ở email thứ Sáu trước ⇒ chỉ đếm, danh sách ở file Excel; bảng tổng vẫn tính đủ. Gói NPP CÓ dự vẫn liệt kê hết mỗi tuần.
     04/12/2026 vẫn giữ: chỉ gói ĐÃ đọc được dữ liệu (kế hoạch / hồ sơ mời thầu có dòng danh mục · đã đóng thầu có bảng nhà thầu · NPP dự có mặt hàng)."""
     PEND = PEND or {}
     bare = lambda no: re.sub(r'-\d+$', '', str(no or '').upper())
@@ -523,6 +524,7 @@ def build(d, PEND=None, SUM=None, outdir=''):
     WP = [(no, G) for no, G in won_pkgs(ALLW) if any(g['mani'] for g in G)] if NR else []
     OT = [x for x in KQ if x['b'] not in {no for no, _ in WP} and not x.get('nodata')]
     ND = [x for x in KQ if x.get('nodata')]
+    OTK = lambda x: (0 if x.get('npp') else 1, -(x.get('usd') or 0))
     KH.sort(key=lambda x: (x.get('late') or 0, spec_key(x), -int((x.get('day') or '0').replace('-', '')), x['inv']))
     TB.sort(key=lambda x: (0 if bare(x['no']) in PEND else 1, x.get('late') or 0, spec_key(x), x.get('close') or '9'))
     NO.sort(key=lambda x: (0, spec_key(x), x.get('close') or '') if in_week(x, d) else (1, -est_of(x), x.get('close') or ''))
@@ -536,6 +538,8 @@ def build(d, PEND=None, SUM=None, outdir=''):
     totn, totk = len(KH) + len(TB) + len(WAIT) + len(KQ), has(KH) + has(TB) + has(WAIT) + has(KQ)
     build.nos = {'kh': [x['no'] for x in KH], 'tb': [x['no'] for x in d['pkgs'] if x['type'] == 'tbmt' and x.get('hits')], 'kq': [x['b'] for x in KQ if not x.get('nodata')]}
 
+    # 28/12/2026: gói IN trong thân thư ⇒ tiêu đề ẩn X-MMH-Items (sent_log.py) ⇒ email sáng thứ Bảy, thứ Hai không báo lại
+    build.hdr = ' '.join(dict.fromkeys(f'{k}:{bare(x)}' for k, L in (('kh', [x['no'] for x in KH[:40]]), ('tb', [x['no'] for x in TB[:60]]), ('kq', [no for no, _ in WP] + [x['b'] for x in sorted(OT, key=OTK)[:20]]), ('khong', [x['no'] for x in NO])) for x in L))
     pl = lambda L: sum(plan_of(r.get('x') or r) for r in L)
     np_ = lambda L: sum(1 for r in L if plan_of(r.get('x') or r))
     note = lambda L, t='': '\n'.join(z for z in ('giá kế hoạch ' + money(pl(L)) + (f' ({np_(L)} gói có giá)' if np_(L) < len(L) else '') if pl(L) else '', t) if z)
@@ -579,15 +583,18 @@ def build(d, PEND=None, SUM=None, outdir=''):
             m += 1
             cells = lambda x: [pkg_cell(x['inv'], x['name'], x['no'], pu(x['no'], 'mo') or (x.get('src') or {}).get('page') or x['link'], 'đóng thầu ' + dd(x['close']), specs_of(x.get('lines'))),
                                goods_cell(x.get('lines'), 4) + ('<br>' + money_cell(x) if plan_of(x) or est_of(x) else ''), bidders_txt(x) + (f"<br>{K.mute(', '.join(oth[bare(x['no'])]) + ' dự phần hàng khác')}" if oth.get(bare(x['no'])) else '')]
-            rows += [K.sub(f'{n}.{m} Nhà phân phối của MMH không dự · {len(NO)} gói', 'warn'),
-                     K.table(['Chủ đầu tư · gói', 'Mặt hàng cùng nhóm sản phẩm MMH', 'Nhà thầu tham dự'], banded(wkn(NO)[:40], [x for x in NO if not in_week(x, d)], cells, 15), widths=[280, 240, 180], first_bold=False, right=set())]
+            old = [x for x in NO if not in_week(x, d)]; moi = [x for x in old if bare(x['no']) not in DANEU]; cu = len(old) - len(moi)
+            rows.append(K.sub(f'{n}.{m} Nhà phân phối của MMH không dự · {len(NO)} gói', 'warn'))
+            if wkn(NO) or moi:
+                rows.append(K.table(['Chủ đầu tư · gói', 'Mặt hàng cùng nhóm sản phẩm MMH', 'Nhà thầu tham dự'], banded(wkn(NO)[:40], moi, cells, 15, 'Đóng thầu trước đó, nay mới có biên bản' if cu else 'Đóng thầu trước đó, vẫn chưa có kết quả'), widths=[280, 240, 180], first_bold=False, right=set()))
+            if cu: rows.append(K.p(K.mute(f'{cu} gói đóng thầu trước đó đã nêu ở email các tuần trước, chưa có kết quả: xem sheet "Chờ kết quả" trong file Excel đính kèm.')))
         if NB: rows.append(K.p(K.mute(f'{len(NB)} gói chưa có biên bản mở thầu: xem danh sách trong file Excel, hệ thống tự cập nhật khi biên bản được đăng.')))
     if KQ:
         n += 1
         rows.append(K.h(n, f'Có kết quả · {len(KQ)} gói' if nl else f'Có kết quả trong tuần · {len(KQ)} gói'))
         if WP: rows += [K.sub(f'Hàng MANI trúng · {len(WP)} gói'), K.p(K.mute('Chỉ các loại hàng cùng nhóm sản phẩm MMH. Dòng tô vàng là hàng MANI.')), won_table(WP, KQ=KQb)]
         if OT:
-            OT.sort(key=lambda x: (0 if x.get('npp') else 1, -(x.get('usd') or 0))); RL = {}
+            OT.sort(key=OTK); RL = {}
             for g in ALLW: RL.setdefault(g['no'], []).append(g)
             rows += [K.sub(f'Hãng khác trúng · {len(OT)} gói', 'warn'), oth_table(OT, RL)]
         if ND: rows.append(K.p(f'{len(ND)} gói nhà phân phối của MMH dự vừa đăng kết quả, hệ thống đang tải danh sách hàng trúng: ' + ', '.join(f"{H(nice(x['inv']))} {K.link(x.get('page') or x['link'], x['no'])}" for x in ND[:8]) + '.'))
@@ -740,7 +747,12 @@ def main():
     LR.load(post, [g['no'] for g in d['won']] + [x.get('b') or x['no'] for k in ('part', 'mo', 'mo0', 'kq', 'pkgs') for x in d.get(k) or []])
     with ThreadPoolExecutor(2) as ex: SUM = dict(zip(('surg', 'dent'), ex.map(lambda l: RS.fetch(post, l), ('surg', 'dent'))))     # 26/12/2026: 2 chuyên khoa cùng lúc (126 + 79 giây nếu lần lượt)
     print('botSum:', {l: (bool(v and v.get('rev')), (v or {}).get('stagesErr')) for l, v in SUM.items()})
-    subj, body, imgs = build(d, PEND, SUM, str(OUT))
+    DANEU = set()
+    if notify_mail.ready():
+        try: import sent_log as SL; DANEU = {n for n, day in SL.load(130)['week'].items() if day < d['to'][:10]}      # chỉ email của các tuần TRƯỚC (bản cập nhật cùng tuần vẫn đủ gói)
+        except Exception as e: print('::warning::Không đọc được sổ đã gửi, liệt kê đủ gói như cũ:', type(e).__name__)
+    subj, body, imgs = build(d, PEND, SUM, str(OUT), DANEU)
+    print('Gói NPP không dự đã nêu ở email thứ Sáu trước (chỉ đếm, không liệt kê lại):', len(DANEU))
     print(JL.dem())
     if MODE == 'send' and d.get('sent'):                 # tuần này đã có email gửi mọi người ⇒ ghi rõ đây là bản cập nhật
         at = re.search(r'(\d{4})-(\d\d)-(\d\d)', str(d['sent'])); ng = f' ngày {at[3]}/{at[2]}/{at[1]}' if at else ''
@@ -754,13 +766,10 @@ def main():
     print('Email:', len(body) // 1024, 'KB ·', len(imgs), 'biểu đồ')
     if MODE == 'dry':
         import collections
-        print('dry:', subj)
+        print('dry:', subj)      # kho công khai: chỉ in số đếm (28/12/2026: bỏ danh sách gói + bệnh viện khách hàng), xem mẫu bằng mode=test
         print('HSMT (gói mời thầu có khớp):', dict(collections.Counter(x.get('hsmt') for x in d['pkgs'] if x['type'] == 'tbmt')),
               '· nhóm CĐT:', dict(collections.Counter(x['tag'] for x in d['pkgs'])), '· mức:', dict(collections.Counter(x['lv'] for x in d['pkgs'])))
-        for x in d['pkgs'][:60]:
-            print(' -', TAG[x['tag']], '|', x['stage'], '|', x['lv'], '|', x['inv'][:45], '|', x['name'][:110], '|', '; '.join(f"{h['spec']}/{h['grp']}/{h.get('kw','')}" for h in x['hits'][:3]))
         print('Vật tư KH MANI chưa đọc HSMT:', dict(collections.Counter(x.get('hsmt') for x in d.get('vt') or [])))
-        for x in (d.get('vt') or [])[:15]: print(' *', x['inv'][:45], '|', x['name'][:100], '|', x.get('hsmt'))
         try: print('Đọc chữ tài liệu (botText):', json.dumps(post({'action': 'botText', 'op': 'errs'}), ensure_ascii=False)[:3000])
         except Exception as e: print('botText lỗi', e)
         return 0
@@ -773,7 +782,8 @@ def main():
         to, cc, d['toNames'], d['ccNames'] = [m for x in L for m in x], [], N, []
     if not to: print('::error::Không tra được email người nhận', d.get('toNames')); return 1
     notify_mail.send(to, cc, ('[Thử] ' if MODE == 'test' else '') + subj, body, 'Vui lòng xem email ở chế độ HTML.', inline=imgs, attach=[xl] if xl else [],
-                     name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI', key='tuan6|' + str(d['to']) if MODE == 'live' and not FORCE else '')
+                     name='(Tổng hợp tuần) Gói thầu có thể có sản phẩm MANI', key='tuan6|' + str(d['to']) if MODE == 'live' and not FORCE else '',
+                     headers={'X-MMH-Items': build.hdr} if MODE != 'test' else None)
     mask = lambda e: re.sub(r'^(.{2})[^@]*', r'\1***', e)
     print('Đã gửi tới', ', '.join(d.get('toNames') or []), '(' + ', '.join(mask(x) for x in to) + ') · CC', ', '.join(d.get('ccNames') or []), '(' + ', '.join(mask(x) for x in cc) + ')')
     if MODE == 'live' or (MODE == 'send' and full): post({'action': 'botWeek', 'op': 'mark', 'to': d['to'], 'nos': build.nos})
