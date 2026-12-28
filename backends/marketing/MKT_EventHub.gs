@@ -27,7 +27,7 @@
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '2.9.2',
+  VER: '3.0',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -384,7 +384,7 @@ function ehPlanFiles_(){
 }
 
 /* ══════════════ ĐỒNG BỘ ══════════════ */
-function ehSyncTick_(){ var c = CacheService.getScriptCache(); if (c.get('eh_tick')) return; c.put('eh_tick', '1', 240); try { ehTeamFix_(); } catch(e){} try { ehFlowMigrate_(); } catch(e){} try { ehSync_({}); } catch(e){} try { ehTrig_(); } catch(e){} try { ehLinkTick_(); } catch(e){} try { ehgRegTick_(); } catch(e){} try { ehkTick_(); } catch(e){} try { ehBootWarm_(); } catch(e){} }   /* v1.8: + số tuyển sinh */   /* v1.6: + giữ đệm nóng */   /* v1.2: + file MKT Offline / Digital (MKT_EventHubLink.gs) */
+function ehSyncTick_(){ var c = CacheService.getScriptCache(); if (c.get('eh_tick')) return; c.put('eh_tick', '1', 240); try { ehTeamFix_(); } catch(e){} try { ehFlowMigrate_(); } catch(e){} try { ehSync_({}); } catch(e){} try { ehTrig_(); } catch(e){} try { ehLinkTick_(); } catch(e){} try { ehgRegTick_(); } catch(e){} try { ehkTick_(); } catch(e){} try { ehMauTick_(); } catch(e){} try { ehBootWarm_(); } catch(e){} }   /* v1.8: + số tuyển sinh */   /* v1.6: + giữ đệm nóng */   /* v1.2: + file MKT Offline / Digital (MKT_EventHubLink.gs) */
 function ehSync_(opt){
   opt = opt || {};
   /* ⭐ 17/11/2026 (TĂNG TỐC Report Hub — chung khoá ghi với backend Marketing): quét thư mục Event FY68 + đọc file MKT Offline
@@ -456,6 +456,9 @@ function ehSync_(opt){
 
     /* ② sự kiện ở file MKT Offline (PLAN_EVENT / REPORT_EVENT) chưa có file kế hoạch */
     var off = preOff || [], inFile = {}; off.forEach(function(o){ inFile[o.nk] = 1; }); if (preOffErr) rep.issues.push('File MKT Offline: ' + preOffErr);
+    ehCheo_(events).forEach(function(c){   /* v3.0: hai sự kiện cùng ngày nối nhầm dòng của nhau (MKT_EventHubSua.gs) */
+      c.forEach(function(x){ dirty.ev[x.id] = 1; }); rep.uncross = (rep.uncross || 0) + 1;
+      ehLog_(ss, null, 'Nối lại đúng dòng MKT Offline', c[0].id, '', ehS_(c[0].name) + ' ⇒ ' + ehS_(c[0].offlineName) + ' · ' + ehS_(c[1].name) + ' ⇒ ' + ehS_(c[1].offlineName)); });
     off.forEach(function(o){
       if (o.approx || o.nameDate /* 08/12/2026: ngày lấy từ tên (ô Date trống) ⇒ vẫn không tự tạo sự kiện như trước */ || o.start < EH.FY_FROM || o.start > EH.FY_TO) return;
       var ev = events.filter(function(e){ return ehS_(e.offlineName) && evsNorm_(e.offlineName) === o.nk; })[0];
@@ -463,6 +466,7 @@ function ehSync_(opt){
         var cand = events.filter(function(e){ return !ehS_(e.offlineName) && !ehS_(e.sample) && !ehS_(e.mergedTo) && ehS_(e.start) === o.start; });
         if (cand.length > 1){ var w = ehWords_(o.name + ' ' + o.place); cand.sort(function(a, b){ return ehOverlap_(w, b) - ehOverlap_(w, a); });
           if (ehOverlap_(w, cand[0]) === ehOverlap_(w, cand[1])) cand = [];   /* v2.4.1: hoà điểm ⇒ không ghép chéo (lỗi 09/10: Văn Lang ↔ HUBT) */ }
+        else if (cand.length === 1 && ehHopHon_(cand[0], off.filter(function(x){ return x !== o && x.start === o.start && !x.approx && !events.some(function(e){ return evsNorm_(ehS_(e.offlineName)) === x.nk; }); }), o)) cand = [];   /* v3.0: dòng khác cùng ngày khớp rõ hơn ⇒ để dành cho dòng đó */
         ev = cand[0];
       }
       if (!ev && (ev = ehRenamed_(events, inFile, o))){   /* v2.6: đổi tên / đổi ngày ⇒ vẫn là sự kiện cũ */
@@ -683,7 +687,7 @@ function ehSave_(p){
   var x4 = ehSave4_(ss, me, op, d, events, evBy, now); if (x4) return x4;   /* v1.8 — MKT_EventHubGate.gs: đối tác · luật · nguồn đăng ký · thông báo */   /* v1.5 — MKT_EventHubFlow.gs: event.close / event.reopen / checkin.save */
   if (op === 'event.update'){
     var ev = evBy[ehS_(d.id)]; if (!ev) return { ok:false, error:'Không thấy sự kiện.' };
-    if (!ehCanEv_(me, ev)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc Owner của sự kiện được sửa.' };
+    if (!ehCanEv_(me, ev)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc phụ trách chính của sự kiện được sửa.' };
     var allow = ['state', 'follow', 'note', 'Owner', 'Digital', 'Design', 'Trade', 'Sales', 'name', 'start', 'end', 'type', 'city', 'venue', 'organizer',
                  'purpose', 'audience', 'scale', 'products', 'cover', 'target', 'actual', 'budgetPlan', 'budgetActual', 'kpi', 'speakers', 'npp'], ch = [], old = {};
     EH.ROLES.forEach(function(r){ old[r] = ehS_(ev[r]); });
@@ -716,7 +720,7 @@ function ehSave_(p){
   if (op === 'task.add'){
     var ev2 = evBy[ehS_(d.eventId)]; if (!ev2) return { ok:false, error:'Không thấy sự kiện.' };
     var par = d.parentId ? tBy[ehS_(d.parentId)] : null;
-    if (!ehCanEv_(me, ev2) && !(par && ehS_(par.pic) === me.pic)) return { ok:false, code:'PERM', error:'Chỉ quản lý, Owner hoặc người phụ trách task lớn được thêm việc.' };
+    if (!ehCanEv_(me, ev2) && !(par && ehS_(par.pic) === me.pic)) return { ok:false, code:'PERM', error:'Chỉ quản lý, phụ trách chính hoặc người phụ trách hạng mục được thêm việc.' };
     if (!ehS_(d.title)) return { ok:false, error:'Cần tên việc.' };
     var t = { id: ehS_(d.id) || ehId_('T'), eventId: ev2.id, parentId: par ? par.id : '', group: par ? ehS_(par.group) : ehS_(d.group || d.title), title: ehS_(d.title),
               role: ehS_(d.role || (par && par.role)), pic: ehS_(d.pic), due: ehS_(d.due), offset: '', unit: '', dueManual: ehS_(d.due) ? 'x' : '', status: 'Chưa làm',
@@ -734,7 +738,7 @@ function ehSave_(p){
     if (!tk) return { ok:false, error:'Không thấy việc (có thể đã bị xoá).' };
     var ev3 = evBy[ehS_(tk.eventId)], boss = ehCanEv_(me, ev3), mine = ehMine_(tk, me.pic);   /* v2.5: + người cùng làm */
     if (op === 'task.delete'){
-      if (!boss) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc Owner được xoá việc.' };
+      if (!boss) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc phụ trách chính được xoá việc.' };
       var dels = tasks2.filter(function(t){ return t.id === tk.id || ehS_(t.parentId) === tk.id; }).map(function(t){ return t._r; }).sort(function(a, b){ return b - a; });
       dels.forEach(function(r){ ss.getSheetByName('TASKS').deleteRow(r); });
       ehLog_(ss, me, 'Xoá việc', tk.eventId, tk.id, tk.title);
@@ -746,11 +750,11 @@ function ehSave_(p){
     if ('due' in d && ch2.indexOf('due') >= 0) tk.dueManual = 'x';
     if (ehS_(tk.status) === 'Vướng') tk.status = 'Pending';   /* app bản cũ còn gửi "Vướng" */
     /* v1.5: "Pending" phải có lý do; rời "Pending" ⇒ xoá lý do */
-    if (ehS_(tk.status) === 'Pending' && !ehS_(tk.block)) return { ok:false, code:'BLOCK', error:'Ghi rõ lý do Pending (cần ai hỗ trợ) để Owner biết.' };
+    if (ehS_(tk.status) === 'Pending' && !ehS_(tk.block)) return { ok:false, code:'BLOCK', error:'Vui lòng ghi rõ đang vướng gì, cần ai hỗ trợ để phụ trách chính biết.' };
     if (ehS_(tk.status) !== 'Pending' && ehS_(tk.block)){ tk.block = ''; if (ch2.indexOf('block') < 0) ch2.push('block'); }
     ['fuTotal', 'fuDone', 'fuOrder'].forEach(function(k){ if (ch2.indexOf(k) >= 0 && tk[k] !== '' && !(+tk[k] >= 0)) tk[k] = ''; });
     if (ch2.indexOf('status') >= 0 && st0 === 'Chờ duyệt' && tk.status === 'Xong' && !boss)   /* v1.9: chỉ Owner / quản lý duyệt việc chờ duyệt */
-      return { ok:false, code:'PERM', error:'Việc đang chờ duyệt — Owner sự kiện hoặc quản lý duyệt.' };
+      return { ok:false, code:'PERM', error:'Việc đang chờ phụ trách chính của sự kiện hoặc quản lý duyệt.' };
     if (ch2.indexOf('status') >= 0){
       if (tk.status === 'Xong'){
         var need = ehS_(tk.proof);
@@ -792,7 +796,7 @@ function ehSave_(p){
   if (op === 'file.delete'){
     var files = ehRead_(ss, 'FILES'), fx = files.filter(function(x){ return ehS_(x.id) === ehS_(d.id); })[0]; if (!fx) return { ok:true };
     var ev5 = evBy[ehS_(fx.eventId)];
-    if (!ehCanEv_(me, ev5) && ehS_(fx.by) !== me.pic) return { ok:false, code:'PERM', error:'Chỉ người tải lên, Owner hoặc quản lý được xoá.' };
+    if (!ehCanEv_(me, ev5) && ehS_(fx.by) !== me.pic) return { ok:false, code:'PERM', error:'Chỉ người tải lên, phụ trách chính hoặc quản lý được xoá.' };
     ss.getSheetByName('FILES').deleteRow(fx._r);
     if (ehS_(fx.driveId)){ try { DriveApp.getFileById(fx.driveId).setTrashed(true); } catch(e){} }
     ehLog_(ss, me, 'Xoá tệp', fx.eventId, fx.taskId, fx.name);

@@ -193,7 +193,7 @@ function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): b�
   var npp = ehS_(e.npp), nP = (partners || []).filter(function(p){ return ehS_(p.eventId) === ehS_(e.id); }).length, web = /webinar|online|zoom/.test(ehNorm_(ehS_(e.type) + ' ' + ehS_(e.format)));
   var EV = ehEvid_(e, L, X, R, st, today);
   var C = {
-    G1: [{ t: 'Đủ đội sự kiện (Owner + ≥ 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, { t: 'Có mục tiêu số khách', ok: st.target > 0 },
+    G1: [{ t: 'Đủ đội sự kiện (phụ trách chính và ít nhất 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, { t: 'Có mục tiêu số khách', ok: st.target > 0 },
          task('File kế hoạch tổng quan', /ke hoach tong quan|file ke hoach/, /^hop duyet ke hoach/, 'Họp duyệt kế hoạch tổng thể'),
          task('Chốt KOL (hợp đồng, lịch di chuyển)', /hop dong kol/), task('Phân công công việc', /phan cong cong viec|chia viec/, /^phan cong nhan su|^phan chia nhiem vu|^thong nhat phuong an/, 'Phân công nhân sự, chia việc với đối tác'),
          task('Form đăng ký (khảo sát trước, đồng ý dữ liệu)', /form dang ky/), ehgExpo_(e) ? null : { t: 'Kết nối file đăng ký (ghi rõ nguồn từng khách)', ok: !!(R && R.via === 'file') },
@@ -204,7 +204,7 @@ function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): b�
     G4: [task(web ? 'Báo cáo người tham dự Zoom' : 'Check-in có chữ ký', /check in|check-in/, /^check in|^thu lead/, ehgExpo_(e) ? 'Thu lead có đồng ý dữ liệu' : ''), task('Khảo sát sau sự kiện', /khao sat/, /^khao sat|khach lam khao sat/), { t: 'Có số khách tham dự', ok: (+e.actual || 0) > 0 || st.conf > 0 }],
     G5: [task('Đối chiếu dữ liệu khách', /doi chieu du lieu/), task('Báo cáo sự kiện', /bao cao su kien/, /^lap bao cao/), task('Email báo cáo toàn MMH', /email bao cao/),
          L.some(function(t){ return /follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)); }) ? { t: 'Số follow-up khách đã nhập', ok: L.some(function(t){ return ehgNum_(t.fuTotal) > 0; }) || (EV.past && L.every(function(t){ return !/follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)) || ehS_(t.status) === 'Xong'; })) } : null,
-         { t: 'Owner đóng sự kiện', ok: !!ehS_(e.closedAt) }]
+         { t: 'Phụ trách chính đóng sự kiện', ok: !!ehS_(e.closedAt) }]
   };
   var prev = true;
   return EHG_GATES.map(function(g){
@@ -231,7 +231,7 @@ function ehSave4_(ss, me, op, d, events, evBy, now){
     if (n) ev = evBy[ehS_(n.eventId)];
   }
   if (!ev) return { ok:false, error:'Không thấy sự kiện.' };
-  if (!ehCanEv_(me, ev)) return { ok:false, code:'PERM', error:'Chỉ Owner của sự kiện hoặc quản lý được làm việc này.' };
+  if (!ehCanEv_(me, ev)) return { ok:false, code:'PERM', error:'Chỉ phụ trách chính của sự kiện hoặc quản lý được làm việc này.' };
   var P = ehRead_(ss, 'PARTNERS');
   if (op === 'partner.save'){
     var name = ehS_(d.name); if (!name) return { ok:false, error:'Cần tên đối tác.' };
