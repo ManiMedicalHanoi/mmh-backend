@@ -1314,7 +1314,8 @@ def notify_send(body, inl, att):
     rep = pr.get('reply') or {}
     if rep.get('subject'): subj = 'Re: ' + rep['subject']
     try:
-        mid = NM.send(pr['to'], pr.get('cc') or [], subj, body['html'], inline=inl, attach=att, reply_id=rep.get('msgId') or '', name=from_name(body))
+        mid = NM.send(pr['to'], pr.get('cc') or [], subj, body['html'], inline=inl, attach=att, reply_id=rep.get('msgId') or '', name=from_name(body),
+                      key='' if pr.get('preview') or pr.get('test') or body.get('force') else '|'.join(['npp', str(body.get('no') or body.get('wk')), str(body.get('stage')), str(body.get('line') or ''), str(body.get('fw') or '')]))
     except Exception as e:
         r = {'ok': False, 'via': 'mmh.notify', 'error': 'SMTP mmh.notify lỗi: ' + str(e)[:300]}
         log('  gửi:', json.dumps(r, ensure_ascii=False)); FAIL.append(body.get('no') or body.get('wk')); return r
