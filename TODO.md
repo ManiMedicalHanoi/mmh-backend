@@ -140,3 +140,9 @@
 - ⏳ Bản chạy thử đã gửi người dùng (file HTML có dữ liệu thật, KHÔNG đưa vào kho). Khung + cách chọn: `tools/focus/` (doc_kho.py, crm3.py đọc file kho thị trường + 2 file CRM ⇒ chon.mjs chọn 20 bệnh viện / Sales ⇒ dulieu.mjs ⇒ mau.html).
   Cách chọn: bệnh viện × nhóm SP đến kỳ (có gói mới, NPP đang dự, hợp đồng còn ≤ 6 tháng hoặc đã hết ≤ 12 tháng), xếp theo giá trị / năm = phần hãng khác giữ + doanh số MANI sắp hết hạn.
 - Chờ người dùng duyệt rồi mới làm thật: danh sách chốt theo quý (trưởng nhóm), 1 form cập nhật (bước · vừa làm · việc tiếp theo · hạn), Họp nhóm CRM chạy theo danh sách, email sáng thứ Hai từng Sales, màn toàn cảnh cho Giám đốc.
+
+## CRM: tăng tốc máy chủ + chặn lệnh thiếu đăng nhập (28/12/2026)
+- ✅ Đếm lệnh thiếu đăng nhập + đo giây từng lệnh (5 máy chủ CRM, `MMH_Access.gs`); tăng tốc (`MMH_Fast.gs`, `TH_Fast.gs`); app CRM v41.7 giữ hàng chờ khi hết phiên.
+- ⏳ `tender-info` chưa lên được bản có `botSvc` (vé cho bot): script đủ 200 phiên bản, chủ script phải xoá bớt rồi chạy lại Deploy (input `tender-info`). Tới lúc đó bot vẫn chạy, chỉ bị đếm là thiếu đăng nhập.
+- ⏳ Sau khoảng 1 tuần: đọc `acStat` 5 máy chủ, báo người dùng còn mấy máy thiếu phiên, HỎI LẠI rồi mới chặn (trả `code:'AUTH', crm:1`). Khi chặn phải KIỂM CHỮ KÝ phiên và vé, không chỉ xem hạn; khoá `key` 8 ký tự nằm trong kho công khai nên không đủ để đọc danh sách khách.
+- ⏳ So giây lưu (`saveWeekly`, `saveOrders`, `uploadPhoto`) và xuất (`weeklyReport`) trong `acStat` sau vài ngày dùng thật.

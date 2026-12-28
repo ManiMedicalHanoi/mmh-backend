@@ -149,12 +149,15 @@ function sh_(name){
   if(!s) throw new Error('Sheet "' + name + '" not found in ' + ss_().getName());
   return (_SH[name] = s);
 }
-function tz_(){ try{ return ss_().getSpreadsheetTimeZone() || 'Asia/Bangkok'; }catch(e){ return 'Asia/Bangkok'; } }
+/* 28/12/2026 — date cells: every Utilities / Spreadsheet call is a round trip to Google (~0.5 ms), 3 per date cell before. Remembered per date value during one run; same result. */
+var _TZM = '', _DAYM = {};
+function tz_(){ if(_TZM) return _TZM; try{ return (_TZM = ss_().getSpreadsheetTimeZone() || 'Asia/Bangkok'); }catch(e){ return 'Asia/Bangkok'; } }
+function dayM_(v){ var tz = tz_(), k = tz + v.getTime(); return _DAYM[k] || (_DAYM[k] = Utilities.formatDate(v, tz, 'yyyy-MM-dd')); }
 function str_(v){ return v == null ? '' : String(v).trim(); }
 function num_(v){ if(v === '' || v == null) return 0; if(typeof v === 'number') return isFinite(v) ? v : 0;
   var x = parseFloat(String(v).replace(/[^\d.\-]/g, '')); return isNaN(x) ? 0 : x; }
 function iso_(v){
-  if(v instanceof Date && !isNaN(v)) return Utilities.formatDate(v, tz_(), 'yyyy-MM-dd');
+  if(v instanceof Date && !isNaN(v)) return dayM_(v);
   var s = str_(v), m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
   if(m) return m[0];
   m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
@@ -4087,7 +4090,7 @@ function crmDateFix_(){
     if (Utilities.formatDate(now, tzOld, 'Z') !== Utilities.formatDate(now, tzNew, 'Z')){ force = true; st.notes.push('múi giờ file ' + tzOld + ' → ' + tzNew); }
     var loc = ''; try { loc = book.getSpreadsheetLocale(); } catch(e){}
     if (/^en_US$/i.test(loc)){ try { book.setSpreadsheetLocale('en_GB'); st.notes.push('vùng ' + loc + ' → en_GB (gõ ngày dd/mm/yyyy)'); } catch(e){ st.notes.push('không đổi được vùng ' + loc); } }
-    if (force){ try { book.setSpreadsheetTimeZone(tzNew); } catch(e){ force = false; tzNew = tzOld; st.notes.push('không đổi được múi giờ'); } }
+    if (force){ try { book.setSpreadsheetTimeZone(tzNew); _TZM = ''; } catch(e){ force = false; tzNew = tzOld; st.notes.push('không đổi được múi giờ'); } }
     var cI = function(t, f){ return 2 + TABS[t].f.indexOf(f); }, tab = function(n){ try { return sh_(n); } catch(e){ return null; } };
     dfFixTab_(tab(CFG.SH_WK), CFG.DATA, [{ c:cI('weekly', 'start'), swap:true }, { c:cI('weekly', 'finish'), pairOf:cI('weekly', 'start') }], cI('weekly', 'month'), tzOld, tzNew, force, st);
     dfFixTab_(tab(CFG.SH_PRES), CFG.DATA, [{ c:cI('present', 'day'), swap:true }], cI('present', 'month'), tzOld, tzNew, force, st);

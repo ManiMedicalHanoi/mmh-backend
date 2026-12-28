@@ -37,6 +37,8 @@ for (const t of list) {
     { action: 'multi', tabs: 'order,weekly', fy: 'FY68', pic: 'Khang' }, { action: 'customerIndex' }, { action: 'bundle', pic: 'Khang', fy: 'FY68' }, { action: 'dashboard', pic: '', fy: 'FY68' }, { action: 'customerDetail', name: 'Bệnh viện Thử số 7', code: 'KH7' }];
   const same = tag => { let n = 0; for (const q of Q) { const a = call(q), b = slow(q); if (strip(a) === strip(b) && a.ok) n++; else ok(false, tag + ' · ' + q.action + ' khác cách cũ', [strip(a).slice(0, 120), strip(b).slice(0, 120)]); } ok(n === Q.length, tag + ': ' + n + '/' + Q.length + ' lệnh giống hệt đọc thẳng Sheet'); };
   slow({ action: 'bundle', fy: 'FY68' });                              /* các bước tự thêm danh mục chỉ chạy 1 lần (vd. tên nhân sự mới) — máy thật đã chạy xong */
+  { let n = 0; const U = run('Utilities'), f0 = U.formatDate, S0 = run('Session'), t0 = S0.getScriptTimeZone; U.formatDate = (...x) => { n++; return f0(...x); }; S0.getScriptTimeZone = () => { n++; return t0(); };
+    run('_DAYM = {}; _TZM = "";'); m.clear(); call(Q[0]); ok(n < 400, 'danh sách 6.000 lượt thăm: ' + n + ' lần hỏi Google để đổi ngày (trước: hơn 24.000)'); U.formatDate = f0; S0.getScriptTimeZone = t0; m.clear(); }
   same('lần đầu, chưa có bản lưu');
   same('lần hai, từ bản lưu');
   call(Q[0]); ok(reads === 0, 'lần hai không đọc Sheet', reads);

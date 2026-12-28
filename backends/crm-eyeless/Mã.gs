@@ -730,10 +730,16 @@ function cell(v){
   if (typeof v === 'string' && ERR_RE.test(v.trim())) return '';
   return v;
 }
+/* 28/12/2026 — đổi ô ngày ra chữ: mỗi lần gọi Utilities / Session là 1 lần hỏi máy chủ Google (~0,5 ms). Dental có ~7.000 lượt thăm x 2 ô ngày ⇒ danh sách lượt thăm mất 12 đến 17 giây dù không đọc Sheet.
+   Nhớ theo giá trị ngày trong 1 lượt chạy ⇒ còn vài trăm lần gọi. Kết quả y hệt. */
+var _DAYM = {}, _TZM = '';
+function tzM_(){ return _TZM || (_TZM = Session.getScriptTimeZone()); }
+function dayM_(v, tz){ var k = tz + v.getTime(); return _DAYM[k] || (_DAYM[k] = Utilities.formatDate(v, tz, 'yyyy-MM-dd')); }
+function nowM_(tz){ var k = tz + 'n' + Math.floor(Date.now() / 60000); return _DAYM[k] || (_DAYM[k] = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd')); }
 function d2s(v){
   if (!v) return '';
   if (Object.prototype.toString.call(v) === '[object Date]'){
-    return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+    return dayM_(v, tzM_());
   }
   var s = String(v).trim();
   var m = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(s);
@@ -2542,7 +2548,7 @@ function dashboard(p){
  * gom nhóm theo "Type task". */
 
 function fmtVN(iso){ if (!iso) return ''; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso)); return m ? (m[3] + '/' + m[2] + '/' + m[1]) : String(iso); }
-function addDaysISO(iso, n){ var d = s2d(iso); if (!(d instanceof Date)) return iso; d.setDate(d.getDate() + n); return Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
+function addDaysISO(iso, n){ var d = s2d(iso); if (!(d instanceof Date)) return iso; d.setDate(d.getDate() + n); return dayM_(d, tzM_()); }
 function progColor(p){
   p = Math.max(0, Math.min(100, Math.round(p || 0)));
   if (p >= 100) return '#1E9E5A';
@@ -3813,7 +3819,7 @@ function mondayOfIso_(iso){
   if (!(d instanceof Date)) return iso;
   var w = (d.getDay() + 6) % 7;
   d.setDate(d.getDate() - w);
-  return Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  return dayM_(d, tzM_());
 }
 function colA1_(n){ var s = ''; while (n > 0){ var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; } return s; }
 function dateFn_(iso){
@@ -6238,10 +6244,10 @@ function krBust_(){
    ════════════════════════════════════════════════════════════════════════════════════════════════ */
 
 /* ═════════════ ⑤ WK — RULE TRẠNG THÁI / NGÀY KẾT THÚC ═════════════ */
-function wkToday_(){ return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
+function wkToday_(){ return nowM_('Asia/Ho_Chi_Minh'); }
 function wkIso_(v){
   if(!v) return '';
-  if(Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+  if(Object.prototype.toString.call(v) === '[object Date]') return dayM_(v, 'Asia/Ho_Chi_Minh');
   var s = String(v).trim(), m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
   return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : s.slice(0, 10);
 }
