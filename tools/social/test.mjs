@@ -67,7 +67,7 @@ function tokenFor(local, opts = {}) {
 function fmtDate(d, tz, pat) {
   const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
     .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
-  return pat.replace('yyyy', p.year).replace('MM', p.month).replace('dd', p.day).replace('HH', p.hour).replace('mm', p.minute).replace('ss', p.second).replace(/^H$/, String(Number(p.hour)));
+  return pat.replace('yyyy', p.year).replace('MM', p.month).replace('dd', p.day).replace('HH', p.hour).replace('mm', p.minute).replace('ss', p.second).replace(/^H$/, String(Number(p.hour))).replace(/^m$/, String(Number(p.minute)));
 }
 
 function makeEnv(meta) {
@@ -130,6 +130,7 @@ function makeEnv(meta) {
 }
 
 /* ---------------- Meta giả ---------------- */
+const VOLD = (Date.now() - Date.parse('2024-08-15T12:00:00+07:00')) / 3600000;   // số giờ từ 15/08/2024 (cố định, cũ hơn mốc lấy tin nhắn 01/09/2024) tới lúc chạy
 function day(off) { const d = new Date(Date.now() + 7 * 3600e3); d.setUTCDate(d.getUTCDate() + off); return d.toISOString().slice(0, 10); }   // ngày theo giờ VN (máy chủ tính "hôm nay" theo giờ VN)
 function makeMeta(state) {
   return function (p, q) {
@@ -643,8 +644,12 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const R = env.books.get('1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ').getSheetByName('_MAIL_RELAY');
   const rr = R ? R.data.slice(1).filter((r) => r && r[0]) : [];
   check('S-31b gửi thử 1 người: email vào hàng chờ mmh.notify (@mani.inc), không gửi MailApp; RH_Notify kind week', s1.rpt.ok && rr.length === 1 && /mmh\.product@mani\.inc/.test(rr[0][8]) && !/thuong/.test(rr[0][8]) && rr[0][2] === 'social-week', JSON.stringify(rr.map((r) => r.slice(0, 10))));
-  const tickNoMon = env.ctx.spWeeklyTick_();
-  check('S-31c tự gửi chỉ thứ Hai từ 08:00, 1 lần / tuần', env.ctx.spDow_(env.ctx.spToday_()) === 1 ? true : tickNoMon === null);
+  /* đặt giờ máy chủ cố định ⇒ kết quả không phụ thuộc ngày giờ chạy test (trước đây: thứ Hai bỏ qua, ngày 01 từ 08:30 thì đỏ vì báo cáo tháng được gửi) */
+  const tickAt = (vn) => { const ms = Date.parse(vn + ':00+07:00'); env.ctx.Date = class extends Date { constructor(...x) { if (x.length) super(...x); else super(ms); } static now() { return ms; } }; const r = env.ctx.spWeeklyTick_(); return r ? (r.ok ? r.subject.replace(/^.*Báo cáo /, '') : 'LỖI ' + r.error) : ''; };
+  const wk = ['2027-01-03T12:00', '2027-01-04T07:59', '2027-01-04T08:00', '2027-01-04T09:00', '2027-01-05T09:00', '2027-01-11T08:00'].map(tickAt);
+  check('S-31c tự gửi chỉ thứ Hai từ 08:00, 1 lần / tuần', wk.join('|') === '||tuần 28/12 - 03/01/2027|||tuần 04/01 - 10/01/2027', JSON.stringify(wk));
+  const mo = ['2027-01-31T12:00', '2027-02-02T09:00', '2027-04-01T08:29', '2027-04-01T08:30', '2027-04-01T12:00', '2027-04-02T09:00'].map(tickAt);
+  check('S-31e báo cáo tháng chỉ ngày 01 từ 08:30, 1 lần / tháng', mo.join('|') === '|||tháng 03/2027||', JSON.stringify(mo));
 }
 
 /* ---------------- S-32: khách hàng + lịch sử chăm sóc (v1.0) ---------------- */
@@ -691,7 +696,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const state = { convs: [
     conv('t_1', 1, [{ id: 'm1', message: 'Cho em hỏi giá trâm JIZAI ạ, sđt 0912 345 678', created_time: t(2), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
     conv('t_old', 24 * 400, [{ id: 'm2', message: 'Mua composite ở đâu ạ', created_time: t(24 * 400), from: { id: 'PSID2', name: 'Trần B' } }]),
-    conv('t_vold', 24 * 900, [{ id: 'm3', message: 'Cũ quá', created_time: t(24 * 900), from: { id: 'PSID3', name: 'Lê C' } }])
+    conv('t_vold', VOLD, [{ id: 'm3', message: 'Cũ quá', created_time: t(VOLD), from: { id: 'PSID3', name: 'Lê C' } }])
   ], ads: [{ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: 'e1', campaign_name: '1.12.2026 - Event - Hội thảo JIZAI', spend: '100000', reach: '1000', impressions: '1500', frequency: '1.5', clicks: '20', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }] } }] };
   state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
   const env = setup(state);
@@ -730,7 +735,7 @@ function rows(env, tab) { const sh = env.book().getSheetByName(tab); return sh.d
   const state = { convs: [
     conv('t_1', 1, [{ id: 'm1', message: 'Cho em hỏi giá trâm JIZAI ạ, sđt 0912 345 678', created_time: t(2), from: { id: 'PSID1', name: 'Nguyễn Thị Lan' } }]),
     conv('t_old', 24 * 400, [{ id: 'm2', message: 'Mua composite ở đâu ạ', created_time: t(24 * 400), from: { id: 'PSID2', name: 'Trần B' } }]),
-    conv('t_vold', 24 * 900, [{ id: 'm3', message: 'Cũ quá', created_time: t(24 * 900), from: { id: 'PSID3', name: 'Lê C' } }])
+    conv('t_vold', VOLD, [{ id: 'm3', message: 'Cũ quá', created_time: t(VOLD), from: { id: 'PSID3', name: 'Lê C' } }])
   ], ads: [{ acct: '815578757969266', obj: { date_start: day(-1), date_stop: day(-1), campaign_id: 'e1', campaign_name: '1.12.2026 - Event - Hội thảo JIZAI', spend: '100000', reach: '1000', impressions: '1500', frequency: '1.5', clicks: '20', account_currency: 'VND', actions: [{ action_type: 'link_click', value: '20' }] } }] };
   state.convs.forEach((c) => { const u = c.obj.messages.data.find((m) => m.from.id !== PG); c.obj.participants = { data: [{ id: u.from.id, name: u.from.name }, { id: PG, name: 'MANI Dental' }] }; });
   const env = setup(state);
