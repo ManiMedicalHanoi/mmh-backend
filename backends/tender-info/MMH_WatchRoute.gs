@@ -3,7 +3,7 @@
 
    ① NGƯỜI NHẬN = PIC phụ trách địa bàn, theo NHÓM SẢN PHẨM (WTR.PEOPLE):
       Nha khoa — Viet: Miền Bắc · Vinh: Miền Trung · Phuong: Miền Nam (miền theo WTD_REGION).
-      Ngoại khoa & Nhãn khoa — Viet Ha: miền Bắc → hết Đà Nẵng cũ · Khang: từ Quảng Nam cũ trở vào (như Theo dõi thầu của CRM Surgical).
+      Ngoại khoa & Nhãn khoa — Viet Ha · Thang · Khang: luật địa bàn ở MMH_Terr.gs (như Theo dõi thầu của CRM Surgical).
       Mỗi người nhận MỌI chủ đầu tư trong địa bàn (bệnh viện, trung tâm y tế, sở y tế… — chia theo TỈNH của tin thầu, không cần khớp tên)
       + chủ đầu tư ngoài địa bàn mà chính họ thêm trong app Theo dõi gói thầu (mục theo dõi = "add-on"). Email tra RH_Users theo tên PIC
       (đổi người / email: Script Property WTR_TO = {"Viet":"…@…"}). Chỉ báo sản phẩm thuộc nhóm của người đó.
@@ -21,21 +21,15 @@ const WTR = {
     { pic: 'Viet', line: 'dent', region: 'Miền Bắc', area: 'Miền Bắc, Thanh Hóa, Nghệ An' },
     { pic: 'Vinh', line: 'dent', region: 'Miền Trung', area: 'Miền Trung (trừ Thanh Hóa, Nghệ An)' },
     { pic: 'Phuong', line: 'dent', region: 'Miền Nam', area: 'Miền Nam' },
-    { pic: 'Viet Ha', line: 'surg', terr: 'N', area: 'Miền Bắc đến hết Đà Nẵng cũ' },
-    { pic: 'Khang', line: 'surg', terr: 'S', area: 'Từ Quảng Nam cũ đến miền Nam' },
-    { pic: 'Thang', line: 'surg', terr: 'N', area: 'Miền Bắc đến hết Đà Nẵng cũ' }
+    { pic: 'Viet Ha', line: 'surg' },
+    { pic: 'Khang', line: 'surg' },
+    { pic: 'Thang', line: 'surg' }
   ],
-  // 25/12/2026 (người dùng): Thang phụ trách CHUNG địa bàn với Viet Ha, sẽ chia lại sau. Người đứng tên địa bàn (cột PIC phụ trách, doanh số) vẫn là Viet Ha ⇒ số liệu không cộng 2 lần;
-  // MATE = người đi cùng nhận cùng tin / email. Chia lại địa bàn ⇒ sửa MATE + dòng Thang ở PEOPLE, FU.MATE (crm-surgical), PIC_SHARE (app CRM), TERR (Tender Map), revsum.py ▸ MATE.
-  MATE: { 'Viet Ha': ['Thang'] },
+  // 28/12/2026 (người dùng gửi file chia địa bàn): Ngoại khoa & Nhãn khoa theo MMH_Terr.gs — Viet Ha / Thang chia theo tỉnh, Hà Nội theo từng bệnh viện, có hiệu lực từ 04/01/2027
+  // (trước đó Viet Ha đứng tên, Thang nhận cùng tin); Khang = từ Quảng Nam cũ + ghim da ở Đà Nẵng cũ (NPP An Tâm). Chia lại ⇒ chỉ sửa MMH_Terr.gs rồi chép các bản sao.
   // Nha khoa: tỉnh không theo miền (22/12/2026, người dùng: Thanh Hóa, Nghệ An là địa bàn của Viet). GIỐNG tools/market/build.mjs ▸ DENT_X và Tender Map ▸ DENT_X
   DENT_X: { thanhhoa: 'Viet', nghean: 'Viet' },
   LINE: { dent: 'Nha khoa', surg: 'Ngoại khoa & Nhãn khoa' },
-  // Theo dõi thầu CRM Surgical (FU.TERR_N_PROV): tỉnh của Viet Ha; Đà Nẵng mới = Đà Nẵng cũ (Viet Ha) + Quảng Nam cũ (Khang)
-  TERR_N_PROV: ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
-    'Cao Bằng', 'Tuyên Quang', 'Hà Giang', 'Lào Cai', 'Yên Bái', 'Thái Nguyên', 'Bắc Kạn', 'Lạng Sơn', 'Phú Thọ', 'Vĩnh Phúc', 'Hòa Bình', 'Hoà Bình',
-    'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Thanh Hoá', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Quảng Bình', 'Huế', 'Thừa Thiên Huế', 'Đà Nẵng'],
-  QNAM_RE: /\b(quang nam|tam ky|hoi an|dien ban|duy xuyen|que son|thang binh|nui thanh|phu ninh|dai loc|nong son|hiep duc|tien phuoc|tra my|phuoc son|nam giang|dong giang|tay giang|chu lai)\b/,
   // NPP của MMH (so tên nhà thầu đã bỏ dấu)
   NPP: [['Hùng Vĩ', /hung vi/], ['I-Care', /\bi ?-? ?care\b/], ['Meci', /\bmeci\b/], ['S.P.I', /\bs ?\.? ?p ?\.? ?i\b/], ['Nam Dũng', /nam dung/], ['Việt Thái', /viet thai/]],
   ATT_MAX: 5,   // số PDF phân tích gói tối đa / email
@@ -76,13 +70,10 @@ function wtrProvX_(r, M) {
   let p = wtrProv_(r.prov, r.inv, r.name); if (p[0] || !M) return p;
   return M.no[wtBare_(r.no)] || M.inv[r.invKey] || M.inv[wtNorm_(r.inv)] || p;
 }
-/** 'N' (Viet Ha) · 'S' (Khang) · '' */
-function wtrTerr_(prov, text) {
-  const k = wtrPk_(prov); if (!k) return '';
-  if (k === 'quangnam') return 'S';
-  if (k === 'danang') return WTR.QNAM_RE.test(wtrBare_(text)) ? 'S' : 'N';
-  if (!WTR._tn) { WTR._tn = {}; WTR.TERR_N_PROV.forEach(function (x) { WTR._tn[wtrPk_(x)] = 1; }); }
-  return WTR._tn[k] ? 'N' : 'S';
+/** Sales Ngoại khoa & Nhãn khoa nhận tin của 1 gói (MMH_Terr.gs). grps = mã nhóm sản phẩm của gói (mọi mã là ghim da ⇒ Khang ở Đà Nẵng) */
+function wtrSurgTo_(prov, inv, text, grps) {
+  const g = (grps || []).filter(String);
+  return terrTo_({ prov: prov, name: inv, addr: text, kinds: g.length ? g.map(function (x) { return /NG-MANIPLER/.test(x) ? 'ghim' : 'x'; }) : [] });
 }
 /** người nhận + email (RH_Users theo PIC; WTR_TO ghi đè) + mục theo dõi thêm (add-on) */
 function wtrPeople_(opt) {
@@ -101,7 +92,7 @@ function wtrPeople_(opt) {
   const mk = function (p, mail) {
     const add = {}, prov = {};
     W.forEach(function (w) { if (!w.active || !mail || w.mail !== mail.toLowerCase()) return; if (/^tinh:/.test(w.invKey)) Object.assign(prov, provsOf(w)); else add[w.invKey] = w.investor; });
-    return Object.assign({}, p, { mail: mail, addon: add, addProv: prov, cust: CU ? { inv: CU.inv[p.pic.toLowerCase()] || {}, dealer: CU.dealer[p.pic.toLowerCase()] || {} } : null });
+    return Object.assign({}, p, { area: p.line === 'surg' ? terrLb_(p.pic) : p.area, mail: mail, addon: add, addProv: prov, cust: CU ? { inv: CU.inv[p.pic.toLowerCase()] || {}, dealer: CU.dealer[p.pic.toLowerCase()] || {} } : null });
   };
   // 01/12/2026 (MMH_WatchArea v1.2): khách hàng CRM của từng PIC ⇒ nhận tin dù ngoài địa bàn / chưa bấm theo dõi
   let CU = null; if (opt && opt.extra) { try { CU = wtcCust_(); } catch (e) { Logger.log('wtcCust_: ' + e.message); } }
@@ -128,8 +119,24 @@ function wtrMailOf_(pic) {
   } catch (e) {}
   return /@/.test(wtS_(pic)) ? wtS_(pic) : '';
 }
-/** người đứng tên địa bàn + người đi cùng */
-function wtrMates_(pic) { return pic ? [pic].concat(WTR.MATE[pic] || []) : []; }
+/** chỉ biết tên PIC: trước 04/01/2027 Viet Ha ⇒ thêm Thang (MMH_Terr.gs) */
+function wtrMates_(pic) { return terrMates_(pic); }
+/** PIC đã ghi + tên cơ sở ⇒ người nhận tin: Viet Ha / Thang tính lại theo địa bàn hiện nay (Hà Nội chưa rõ bệnh viện ⇒ cả hai) */
+function wtrToOf_(pic, prov, inv, text) {
+  if (pic !== MMH_TERR.VH && pic !== MMH_TERR.T) return pic ? [pic] : [];
+  const o = { prov: prov, name: inv, addr: text }, w = terrWho_(o);
+  return w.zone === 'N' && w.pic !== MMH_TERR.K ? terrTo_(o) : terrMates_(pic);
+}
+/** ghim da ở Đà Nẵng cũ là phần của Khang (người dùng 14/11 + 28/12/2026: qua An Tâm, MHI không phụ trách Đà Nẵng) ⇒ lọc dòng hồ sơ theo người nhận; không còn dòng nào ⇒ null */
+function wtrGhim_(p, it, sc, rel) {
+  if (!it.dn || (sc !== 'ghim' && p.pic !== MMH_TERR.VH && p.pic !== MMH_TERR.T)) return rel;
+  const isG = function (x) { return /NG-MANIPLER|ghim|đính da|manipler|stapler/i.test([typeof x.high === 'string' ? x.high : '', wtS_(x.grp), wtS_(x.code)].join(' ')); }, keep = function (x) { return isG(x) === (sc === 'ghim'); };
+  const r = Object.assign({}, rel, { doc: (rel.doc || []).filter(keep), goods: (rel.goods || []).filter(keep) }), had = (rel.doc || []).length + (rel.goods || []).length;
+  if (sc === 'ghim') { r.kw = []; r.rule = []; }
+  if ((had || sc === 'ghim') && !r.doc.length && !r.goods.length) return null;
+  r.hit = !!((r.kw || []).length || (r.rule || []).length || r.doc.length || r.goods.length);
+  return r;
+}
 /** PIC nha khoa của 1 tỉnh: ngoại lệ WTR.DENT_X trước, rồi theo miền */
 function wtrDentPic_(prov, region) {
   const x = WTR.DENT_X[wtrPk_(prov)];
@@ -144,7 +151,9 @@ function wtrScope_(p, it) {
   if (p.addProv && p.addProv[wtrPk_(it.prov)]) return 'addon';
   if (!p.line || p.line === 'all') return '';
   if (p.line === 'dent') return wtrDentPic_(it.prov, it.region) === p.pic ? 'area' : '';
-  return it.terr === p.terr ? 'area' : '';
+  if ((it.terr || []).indexOf(p.pic) >= 0) return 'area';
+  // ghim da (Manipler) ở Đà Nẵng cũ = Khang (NPP An Tâm): Khang nhận gói Đà Nẵng, nơi gọi lọc tiếp bằng wtrGhim_
+  return p.pic === MMH_TERR.K && it.dn ? 'ghim' : '';
 }
 
 /* ══════════ TỪ KHOÁ + TÔ VÀNG ══════════ */
@@ -314,7 +323,7 @@ function wtrGather_(fromDay, toDay, fromAt) {
   const mk = function (stage, r, extra) {
     const b = wtBare_(r.no), pr = wtrProvX_(r, PM);
     return Object.assign({ stage: stage, bare: b, no: r.no, inv: r.inv, invKey: r.invKey || wtNorm_(r.inv), name: r.name, proj: r.proj || '', price: wtrNum_(r.price),
-      form: r.form || '', day: r.upd || r.date, prov: pr[0] || r.prov, region: pr[1], terr: wtrTerr_(pr[0] || r.prov, r.inv + ' ' + r.name),
+      form: r.form || '', day: r.upd || r.date, prov: pr[0] || r.prov, region: pr[1], terr: wtrSurgTo_(pr[0] || r.prov, r.inv, r.name), dn: terrKey_(pr[0] || r.prov) === 'danang' && terrWho_({ prov: pr[0] || r.prov, name: r.inv, addr: r.name }).zone === 'N',
       targets: wttLabels_(T, r.inv), hits: hb[b] || [], docs: DOC[b] || [] }, extra || {});
   };
   const out = { kh: [], tb: [], mo: [], kq: [], B: B, L: L, ctx: { ss: ss, H: H, data: data, B: B, L: L, DOC: DOC } };
@@ -580,7 +589,7 @@ function wtrKqHtml_(list, line, S, pdf, L) {
 function wtrPersonReport_(p, G, range) {
   const S = wtrCss_(false), SP = wtrCss_(true), line = p.line;
   const pick = function (arr) {
-    return arr.map(function (it) { const sc = wtrScope_(p, it); if (!sc) return null; return Object.assign({}, it, { scope: sc, rel: wtrRelOf_(it, line, G.B) }); }).filter(Boolean)
+    return arr.map(function (it) { const sc = wtrScope_(p, it); if (!sc) return null; const rel = wtrGhim_(p, it, sc, wtrRelOf_(it, line, G.B)); return rel ? Object.assign({}, it, { scope: sc, rel: rel }) : null; }).filter(Boolean)
       .sort(function (a, b) { return (b.rel.high ? 2 : b.rel.hit ? 1 : 0) - (a.rel.high ? 2 : a.rel.hit ? 1 : 0) || String(b.day).localeCompare(String(a.day)); });
   };
   const kh = pick(G.kh), tb = pick(G.tb), kq = pick(G.kq);

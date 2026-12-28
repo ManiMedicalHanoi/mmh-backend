@@ -194,7 +194,9 @@ function areaOf_(province, learned){
   if (!p) return '';
   return (learned && learned[p]) || PROVINCE_AREA_MAP[p] || '';
 }
-function picOf_(srcKey, area){
+function picOf_(srcKey, area, province, name){
+  /* 04/01/2027: miền Bắc nhãn khoa chia Viet Ha / Thang theo tỉnh, Hà Nội theo bệnh viện (MMH_Terr.gs) */
+  if (srcKey === 'ophthalmic' && province && terrOn_()){ var w = terrWho_({ prov:province, name:name }); if (w.zone === 'N') return w.pic; }
   var t = PIC_BY_AREA[srcKey] || PIC_BY_AREA.dental;
   return S_(t[S_(area)]) || '';
 }
@@ -528,7 +530,7 @@ function syncOneTeam_(srcKey, limit){
         /* dòng đồng bộ trước có thể còn TRỐNG Area/PIC ⇒ điền bù */
         var accH  = e.workplace ? accs.byName[key_(e.workplace)] : null;
         var areaH = (accH && S_(accH.area)) || areaOf_(e.province, learned) || AREA_FALLBACK;
-        var picH  = (accH && S_(accH.pic))  || picOf_(e.src, areaH);
+        var picH  = (accH && S_(accH.pic))  || picOf_(e.src, areaH, e.province, e.workplace);
         if (!S_(hit.area) && areaH){ stampFix.push({ row:hit.row, col:CBC_COL.area, val:areaH }); fixed++; }
         if (!S_(hit.pic)  && picH ){ stampFix.push({ row:hit.row, col:CBC_COL.pic,  val:picH  }); fixed++; }
         continue;
@@ -540,7 +542,7 @@ function syncOneTeam_(srcKey, limit){
       if (!acc && e.workplace) noAccount++;
 
       var area = (acc && S_(acc.area)) || areaOf_(e.province, learned) || AREA_FALLBACK;
-      var pic  = (acc && S_(acc.pic)) || picOf_(e.src, area);
+      var pic  = (acc && S_(acc.pic)) || picOf_(e.src, area, e.province, e.workplace);
       if (!pic) noPic++;
 
       var codeKey = acc ? acc.code : key_(e.workplace);
@@ -902,7 +904,7 @@ function backfillEventPic(srcKey){
       var src  = srcByPhone[phoneKey_(v[i][CBC_COL.phone - 1])] || srcKey;
 
       var wantArea = area || (acc && S_(acc.area)) || areaOf_(prov, learned) || AREA_FALLBACK;
-      var wantPic  = pic  || (acc && S_(acc.pic))  || picOf_(src, wantArea);
+      var wantPic  = pic  || (acc && S_(acc.pic))  || picOf_(src, wantArea, prov, accName);
       if (!area && wantArea){ cells.push({ row:row, col:CBC_COL.area, val:wantArea }); fixed++; }
       if (!pic  && wantPic ){ cells.push({ row:row, col:CBC_COL.pic,  val:wantPic  }); fixed++; }
       if (!wantPic) noPic++;

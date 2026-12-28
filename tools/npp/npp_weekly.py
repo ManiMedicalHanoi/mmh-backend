@@ -3,7 +3,7 @@
 
 Mỗi NPP 1 file PDF (Hùng Vĩ · iCare — 2 NPP có file thầu, backend tender-hungvi / tender-icare ▸ winMap):
   1 Tóm tắt doanh số MMH (hợp đồng còn hiệu lực: phần FY hiện tại · phần còn lại từ tháng này · FY kế)
-  2 Hợp đồng còn hiệu lực theo địa bàn (Viet Ha: miền Bắc → hết Đà Nẵng cũ · Khang: từ Quảng Nam cũ)
+  2 Hợp đồng còn hiệu lực theo địa bàn (Viet Ha · Thang · Khang theo tools/terr.py)
   3 Hợp đồng hết hạn trong 6 tháng tới (chuẩn bị gói kế tiếp)
   4 Gói đang chờ kết quả (đã / chưa mở thầu, xếp hạng giá của NPP nếu đã có biên bản)
   5 Kết quả mới trong tuần (ngày phê duyệt trong tuần hoặc kết quả đổi so với tuần trước): từng mã trúng / trượt + lý do
@@ -63,28 +63,28 @@ def pieces(qty, unit, pr):
     if pr and re.search(r'hop|box|vi\b', nk(unit)): return qty * pr['pack']
     return qty
 
-# ───────────── địa bàn (giống wtrTerr_ của tender-info)
-TERR_N = ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
+# ───────────── địa bàn: người phụ trách theo tools/terr.py (cùng luật MMH_Terr.gs của tender-info)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import terr as TR
+PROV_N = ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
           'Cao Bằng', 'Tuyên Quang', 'Hà Giang', 'Lào Cai', 'Yên Bái', 'Thái Nguyên', 'Bắc Kạn', 'Lạng Sơn', 'Phú Thọ', 'Vĩnh Phúc', 'Hòa Bình', 'Hoà Bình',
           'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Thanh Hoá', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Quảng Bình', 'Huế', 'Thừa Thiên Huế', 'Đà Nẵng']
 def pk_(s):
     s = re.sub(r'[^a-z0-9]', '', nk(s))
     s = re.sub(r'^(thanhpho|tp|tinh)', '', s)
     return 'hochiminh' if s in ('hcm', 'tphcm', 'saigon') else s
-TN = {pk_(x) for x in TERR_N}
-QNAM = re.compile(r'\b(quang nam|tam ky|hoi an|dien ban|duy xuyen|que son|thang binh|nui thanh|phu ninh|dai loc|nong son|hiep duc|tien phuoc|tra my|phuoc son|nam giang|dong giang|tay giang|chu lai)\b')
-PROV_IN = [(pk_(x), x) for x in TERR_N + ['Hồ Chí Minh', 'Cần Thơ', 'Đồng Nai', 'Bình Dương', 'Khánh Hòa', 'Quảng Ngãi', 'Bình Định', 'Gia Lai', 'Đắk Lắk', 'Lâm Đồng', 'An Giang', 'Kiên Giang', 'Long An', 'Tiền Giang', 'Vĩnh Long', 'Đồng Tháp', 'Bến Tre', 'Cà Mau', 'Bạc Liêu', 'Sóc Trăng', 'Trà Vinh', 'Hậu Giang', 'Tây Ninh', 'Bình Phước', 'Bà Rịa', 'Vũng Tàu', 'Ninh Thuận', 'Bình Thuận', 'Phú Yên', 'Kon Tum', 'Đắk Nông', 'Quảng Nam']]
-def terr(city, text=''):
-    k = pk_(city)
+PROV_IN = [(pk_(x), x) for x in PROV_N + ['Hồ Chí Minh', 'Cần Thơ', 'Đồng Nai', 'Bình Dương', 'Khánh Hòa', 'Quảng Ngãi', 'Bình Định', 'Gia Lai', 'Đắk Lắk', 'Lâm Đồng', 'An Giang', 'Kiên Giang', 'Long An', 'Tiền Giang', 'Vĩnh Long', 'Đồng Tháp', 'Bến Tre', 'Cà Mau', 'Bạc Liêu', 'Sóc Trăng', 'Trà Vinh', 'Hậu Giang', 'Tây Ninh', 'Bình Phước', 'Bà Rịa', 'Vũng Tàu', 'Ninh Thuận', 'Bình Thuận', 'Phú Yên', 'Kon Tum', 'Đắk Nông', 'Quảng Nam']]
+TERRS = (TR.VH, TR.T, TR.K, '?')
+def terr(city, hosp='', text=''):
+    k, name = pk_(city), city
     if not k:
-        t = re.sub(r'[^a-z0-9]', '', nk(text))
-        for kk, _ in PROV_IN:
-            if kk and kk in t: k = kk; break
-    if not k: return '?'
-    if k == 'quangnam': return 'S'
-    if k == 'danang': return 'S' if QNAM.search(' ' + nk(text) + ' ') else 'N'
-    return 'N' if k in TN else 'S'
-TNAME = {'N': 'Viet Ha · miền Bắc → hết Đà Nẵng cũ', 'S': 'Khang · từ Quảng Nam cũ trở vào', '?': 'Chưa rõ tỉnh'}
+        t = re.sub(r'[^a-z0-9]', '', nk(hosp + ' ' + text))
+        for kk, x in PROV_IN:
+            if kk and kk in t: k, name = kk, x; break
+    return (TR.who(name, hosp, text)[0] or '?') if k else '?'
+_ON = TR.on()
+TNAME = {TR.VH: 'Viet Ha · ' + ('Hà Nội (một phần), Hưng Yên, Bắc Ninh, Thanh Hóa, Nghệ An, Hà Tĩnh' if _ON else 'miền Bắc → hết Đà Nẵng cũ'),
+         TR.T: 'Thang · Hà Nội (một phần), các tỉnh miền Bắc còn lại, Quảng Trị, Huế, Đà Nẵng cũ', TR.K: 'Khang · từ Quảng Nam cũ trở vào', '?': 'Chưa rõ tỉnh'}
 
 # ───────────── thời gian / năm tài chính (FY bắt đầu tháng 9; FYxx = năm bắt đầu − 1958)
 def mi(d): return d.year * 12 + d.month - 1
@@ -132,7 +132,7 @@ def pkgs_of(rows):
                           'pcs': pcs, 'g': pr['kind'] if pr else {'Dao nhãn khoa': 'dao', 'Chỉ khâu': 'chi'}.get(kind_guess(r.get('pcode')), '')})
     P = {k: v for k, v in P.items() if v['rows']}
     for p in P.values():
-        p['terr'] = terr(p['city'], p['hospital'] + ' ' + p['tender'])
+        p['terr'] = terr(p['city'], p['hospital'], p['tender'])
         p['win'] = [x for x in p['rows'] if x['res'] == 'Win']
         p['fail'] = [x for x in p['rows'] if x['res'] in ('Fail', 'Cancel')]
         p['pend'] = [x for x in p['rows'] if x['res'] in ('', 'Pending')]
@@ -337,7 +337,7 @@ def html_npp(npp, T, for_pdf=False):
     nt = notes(npp, T, 10)
     if nt: b.append('<p><b>Cần chú ý</b></p><ul>' + ''.join(f'<li>{x}</li>' for x in nt) + '</ul>')
     b.append(f'<h3>1. Hợp đồng còn hiệu lực · doanh số ước tính FY{FYC} theo hiệu lực hợp đồng</h3>')
-    for t in ('N', 'S', '?'):
+    for t in TERRS:
         L = [a for a in T['act'] if a['p']['terr'] == t]
         if not L: continue
         rows = [[pname(a['p']), H(a['p']['city']), ctxt(a['p']['win']), f"{m2(a['p']['start'])} – <b>{m2(N.add_month(a['p']['end'], -1))}</b>", R_(a['fy'])] for a in L]

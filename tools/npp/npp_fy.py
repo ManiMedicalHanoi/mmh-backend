@@ -80,7 +80,7 @@ def main():
     b.append(qhtml)
     # 1. còn hiệu lực
     b.append(f'<h3>1. Hợp đồng còn hiệu lực</h3>')
-    for t in ('N', 'S', '?'):
+    for t in W.TERRS:
         L = sorted([(n, a) for n in NPPS for a in T[n]['act'] if a['p']['terr'] == t], key=lambda x: -x[1]['fy'])
         if not L: continue
         b.append(f'<p><b>{H(W.TNAME[t])}</b> · {len(L)} gói · <b>{usd(sum(a["fy"] for _, a in L))}</b></p>')

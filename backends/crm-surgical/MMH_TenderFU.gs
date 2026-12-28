@@ -74,33 +74,14 @@ var FU = {
            'Đã trúng thầu', 'Trượt thầu', 'Tạm dừng theo dõi', 'Không tham dự',
            /* v1.5 — cơ sở TƯ NHÂN (mua sắm, không qua thầu): 11–15 đang tiến hành → thành công, 18 không thành công, 19 dừng */
            'Giới thiệu', 'Demo', 'Đề xuất từ chuyên môn', 'Ký hợp đồng mua sắm', 'Sử dụng hàng', '', '', 'Không thành công', 'Dừng theo dõi'],
-  MAX_ITEMS: 40,
-  /* v1.6 — địa bàn phụ trách theo tỉnh (34 tỉnh mới + tên cũ); tỉnh không thuộc danh sách Viet Ha ⇒ Khang */
-  TERR_N: 'Viet Ha', TERR_S: 'Khang',
-  /* 25/12/2026 — người đi cùng địa bàn (chưa chia lại): nhận cùng thông báo; cột PIC phụ trách địa bàn vẫn ghi người đứng tên. GIỐNG tender-info WTR.MATE */
-  MATE: { 'Viet Ha': ['Thang'] },
-  TERR_N_PROV: ['Hà Nội', 'Bắc Ninh', 'Bắc Giang', 'Quảng Ninh', 'Hải Phòng', 'Hải Dương', 'Hưng Yên', 'Thái Bình', 'Ninh Bình', 'Nam Định', 'Hà Nam',
-    'Cao Bằng', 'Tuyên Quang', 'Hà Giang', 'Lào Cai', 'Yên Bái', 'Thái Nguyên', 'Bắc Kạn', 'Lạng Sơn', 'Phú Thọ', 'Vĩnh Phúc', 'Hòa Bình', 'Hoà Bình',
-    'Điện Biên', 'Lai Châu', 'Sơn La', 'Thanh Hóa', 'Thanh Hoá', 'Nghệ An', 'Hà Tĩnh', 'Quảng Trị', 'Quảng Bình', 'Huế', 'Thừa Thiên Huế', 'Đà Nẵng'],
-  /* v1.7 — tỉnh Đà Nẵng mới = Đà Nẵng cũ (Viet Ha) + Quảng Nam cũ (Khang): nhận Quảng Nam cũ qua tên huyện / thị trong địa chỉ hoặc toạ độ */
-  QNAM_RE: /\b(quang nam|tam ky|hoi an|dien ban|duy xuyen|que son|thang binh|nui thanh|phu ninh|dai loc|nong son|hiep duc|tien phuoc|tra my|phuoc son|nam giang|dong giang|tay giang|chu lai)\b/,
-  QNAM_LAT: 15.955
+  MAX_ITEMS: 40
 };
-/* PIC phụ trách địa bàn ('' nếu không rõ tỉnh). addr / ll chỉ dùng để tách tỉnh Đà Nẵng mới (Đà Nẵng cũ ⇄ Quảng Nam cũ) */
-function fuTerrOf_(prov, addr, ll){
-  var k = fuPk_(prov); if(!k) return '';
-  if(k === 'quangnam') return FU.TERR_S;
-  if(k === 'danang'){
-    var a = ' ' + String(addr || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ') + ' ';
-    if(FU.QNAM_RE.test(a)) return FU.TERR_S;
-    var m = /(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/.exec(String(ll || ''));
-    if(m && +m[1] > 8 && +m[1] < FU.QNAM_LAT) return FU.TERR_S;
-    return FU.TERR_N;
-  }
-  if(!FU._tn){ FU._tn = {}; FU.TERR_N_PROV.forEach(function(x){ FU._tn[fuPk_(x)] = 1; }); }
-  return FU._tn[k] ? FU.TERR_N : FU.TERR_S;
-}
-function fuMates_(pic){ return pic ? [pic].concat((FU.MATE || {})[pic] || []) : []; }
+/* ĐỊA BÀN PHỤ TRÁCH — luật ở MMH_Terr.gs (28/12/2026: Viet Ha / Thang chia theo tỉnh, Hà Nội theo từng bệnh viện, từ 04/01/2027; Khang = từ Quảng Nam cũ + ghim da Đà Nẵng).
+   PIC phụ trách của 1 cơ sở ('' nếu không rõ tỉnh); name = tên cơ sở (cần cho Hà Nội) */
+function fuTerrOf_(prov, addr, ll, name){ return terrWho_({ prov:prov, addr:addr, ll:ll, name:name }).pic; }
+function fuMates_(pic){ return terrMates_(pic); }
+/* người đang ghi trên dữ liệu cũ (Viet Ha / Thang) ⇒ người phụ trách hiện nay của cơ sở; tên khác (quản lý, Khang…) giữ nguyên */
+function fuWho_(pic, prov, name, addr){ return pic === MMH_TERR.VH || pic === MMH_TERR.T ? terrFix_(pic, { prov:prov, name:name, addr:addr }) : pic; }
 /* nhân bản thông báo {to,…} cho người đi cùng địa bàn (bỏ trùng) */
 function fuMateX_(L, key){
   var seen = {}, out = [];
@@ -108,9 +89,7 @@ function fuMateX_(L, key){
     var o = {}; for(var i in x) o[i] = x[i]; o.to = p; out.push(o); }); });
   return out;
 }
-/* người nhận nhắc việc của 1 gói = PIC phụ trách địa bàn (app ghi sẵn ở cột "PIC phụ trách địa bàn"); không có ⇒ đoán theo tỉnh; không rõ tỉnh ⇒ người cập nhật cuối */
-/* v1.11 — phụ trách thêm theo loại sản phẩm: Khang = ghim da (Manipler) ở Đà Nẵng cũ. kinds = mảng loại SP của gói. Trả PIC hoặc '' */
-FU.XTRA = [{ pic:'Khang', prov:'danang', terr:'Viet Ha', kind:'ghim' }];
+/* người nhận nhắc việc của 1 gói = PIC phụ trách địa bàn; Hà Nội chưa rõ bệnh viện ⇒ cột "PIC phụ trách địa bàn" đã ghi; không rõ tỉnh ⇒ người cập nhật cuối */
 function fuKindsOf_(c){
   var it = c && c.itemsJson; try{ if(typeof it === 'string') it = JSON.parse(it || '[]'); }catch(e){ it = []; }
   it = (Array.isArray(it) ? it : []).map(function(x){ return (x && x.kind) || 'dao'; });
@@ -124,14 +103,15 @@ function fuJoin_(stage, join, why){
   if(stage >= 1 && stage <= 5 && join === FU.JOIN.yes) return [join, tfS_(why)];
   return ['', ''];
 }
-function fuXtra_(prov, addr, ll, kinds){
-  if(!kinds || !kinds.length) return '';
-  var k = fuPk_(prov), t = fuTerrOf_(prov, addr, ll);
-  for(var i = 0; i < FU.XTRA.length; i++){ var x = FU.XTRA[i];
-    if(k === x.prov && t === x.terr && kinds.every(function(y){ return y === x.kind; })) return x.pic; }
-  return '';
+/* Khang = ghim da (Manipler, NPP An Tâm) ở Đà Nẵng cũ. kinds = mảng loại SP của gói. Trả PIC hoặc '' */
+function fuXtra_(prov, addr, ll, kinds, name){ var w = terrWho_({ prov:prov, addr:addr, ll:ll, name:name, kinds:kinds }); return w.zone === 'N' && w.pic === MMH_TERR.K ? w.pic : ''; }
+function fuOwner_(c){
+  var w = terrWho_({ prov:c.prov, name:c.hosp, addr:c.addr, ll:c.ll, kinds:fuKindsOf_(c) });
+  if(!w.pic) return tfS_(c.own) || c.pic;
+  return !w.sure && terrOn_() && (c.own === MMH_TERR.VH || c.own === MMH_TERR.T) ? c.own : w.pic;
 }
-function fuOwner_(c){ return fuXtra_(c.prov, c.addr, c.ll, fuKindsOf_(c)) || (c.own && (c.own === FU.TERR_N || c.own === FU.TERR_S) ? c.own : '') || fuTerrOf_(c.prov, c.addr, c.ll) || c.pic; }
+/* PIC phụ trách ghi vào dòng mới (máy chủ tự tính, không theo app cũ) */
+function fuOwnNew_(p, hosp, kinds){ return fuOwner_({ prov:p.prov, hosp:hosp, addr:p.addr, ll:p.ll, own:tfS_(p.own), itemsJson:(kinds || []).map(function(k){ return { kind:k }; }), pic:'' }); }
 
 function fuRoute_(action, p){
   try{
@@ -148,6 +128,7 @@ function fuRoute_(action, p){
     if(action === 'fuNews') return fuNews_(p);                    /* MMH_FcNews.gs — gói thầu mới / có kết quả (mục Mới cập nhật) */
     if(action === 'fuRecent') return fuRecent_(p);               /* MMH_FcRecent.gs — cập nhật gần đây (chỉ đọc, khoá file / Admin) */
     if(action === 'fuCrm') return fuCrm_(p);
+    if(action === 'fuTerr') return terrApi_(p);                                   /* MMH_TerrFix.gs — chia lại địa bàn Viet Ha / Thang */
     if(action === 'fuRemind') return fuRemindApi_(p);
     if(action === 'fuVisits') return fuVisits_(p);                /* MMH_VisitMap.gs — bản đồ hoạt động Sales */
     if(action === 'fuVisitLog') return fuVisitLog_(p);
@@ -229,7 +210,10 @@ function fuList_(p){
   fuTick_(); if(typeof faTick_ === 'function') faTick_();   /* trigger đồng bộ Follow up by Account mỗi giờ (tự tạo lại nếu mất) */
   var sh = fuSheet_(), last = sh.getLastRow(), rows = [];
   if(last >= 2){
-    sh.getRange(2, 1, last - 1, FU.HDR.length).getValues().forEach(function(r){ if(tfS_(r[1])) rows.push(fuRowOut_(r)); });
+    sh.getRange(2, 1, last - 1, FU.HDR.length).getValues().forEach(function(r){
+      if(!tfS_(r[1])) return;
+      var o = fuRowOut_(r); o[23] = fuOwner_({ prov:o[7], hosp:o[6], addr:o[8], ll:o[22], own:tfS_(o[23]), itemsJson:o[19], jk:o[29], pic:o[3] }); rows.push(o);   /* 28/12/2026: người phụ trách theo địa bàn hiện nay (dòng cũ trên sheet giữ nguyên) */
+    });
   }
   return { ok:true, v:FU.VER, me:{ pic:me.pic, local:me.local, level:me.level, admin:!!me.admin, tk:me.tk }, people:fuPeople_(), stages:FU.STAGES, cols:FU.COLS, rows:rows };
 }
@@ -296,7 +280,7 @@ function fuSave_(p){
     var row = [new Date(), id, rev, fuTxt_(me.pic, 60), me.local, fuTxt_(p.fid, 40), fuTxt_(hosp, 200), fuTxt_(p.prov, 60), fuTxt_(p.addr, 300),
       fuTxt_(p.pkg, 300), fuTxt_(p.tbmt, 60), fuTxt_(p.ptype, 120), fuTxt_(txt, 2000), qty, fuNum_(p.value), stage, FU.STAGES[stage],
       due, fuTxt_(p.note, 3000), JSON.stringify(items), rid, fuTxt_(p.src || 'Tender Map', 40), fuTxt_(p.ll, 40),
-      fuTxt_(fuXtra_(p.prov, p.addr, p.ll, items.map(function(it){ return it.kind || 'dao'; })) || ((p.own === FU.TERR_N || p.own === FU.TERR_S) ? p.own : fuTerrOf_(p.prov, p.addr, p.ll)), 40),
+      fuTxt_(fuOwnNew_(p, hosp, items.map(function(it){ return it.kind || 'dao'; })), 40),
       (/^\d{4}-\d{2}/.test(tfS_(p.start)) ? tfS_(p.start).slice(0, 7) : ''), Math.max(0, Math.min(60, parseInt(p.dur, 10) || 0))].concat(jx);
     sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
     return { ok:true, rec:fuRowOut_(row), cols:FU.COLS };
@@ -307,7 +291,7 @@ function fuJoinRow_(sh, me, p, pv, o){
   pv = pv ? fuRowOut_(pv) : null;                                             /* ngày ⇒ chữ yyyy-MM-dd / yyyy-MM (không ghi lại đối tượng Date) */
   var keep = function(i, v){ var x = pv ? tfS_(pv[i]) : ''; return x ? fuTxt_(x) : (v == null ? '' : v); };
   var ib = /^IB\d{8,}/i.exec(tfS_(p.tbmt).replace(/\s+/g, '')), kd = fuJk_(o.jx[3]), nt = tfS_(p.note).slice(0, 1000), old = tfS_(pv && pv[18]);
-  var own = fuXtra_(p.prov, p.addr, p.ll, kd) || ((p.own === FU.TERR_N || p.own === FU.TERR_S) ? p.own : fuTerrOf_(p.prov, p.addr, p.ll));
+  var own = fuOwnNew_(p, o.hosp, kd);
   var id = o.id || 'FU' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMdd') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   var row = [new Date(), id, o.rev, fuTxt_(me.pic, 60), me.local, keep(5, fuTxt_(p.fid, 40)), keep(6, fuTxt_(o.hosp, 200)), keep(7, fuTxt_(p.prov, 60)), keep(8, fuTxt_(p.addr, 300)),
     fuTxt_(tfS_(p.pkg) || tfS_(pv && pv[9]), 300), ib ? ib[0].toUpperCase() : keep(10), keep(11, fuTxt_(p.ptype, 120)), keep(12), pv ? +pv[13] || 0 : 0, pv ? +pv[14] || 0 : 0, o.stage, FU.STAGES[o.stage],
@@ -490,7 +474,7 @@ function fuRemindApi_(p){
   if(op === 'tick'){ PropertiesService.getScriptProperties().deleteProperty('FU_TRIG'); fuTick_(); return { ok:true, trigger:PropertiesService.getScriptProperties().getProperty('FU_TRIG') }; }
   if(op === 'week') return { ok:true, weekly:fuWeekly_(tfS_(p.mail) === '0') };
   /* v1.12 (29/11/2026) — máy chủ này không có quyền tạo lịch ⇒ Training Hub (RH_FuKick.gs, trigger hwWarm) gọi op=daily 1 lần / ngày ~08:00 thay cho trigger fuDaily */
-  if(op === 'daily'){ var r0 = fuDaily(); return { ok:true, op:op, daily:r0 || null, last:PropertiesService.getScriptProperties().getProperty('FU_LAST') || '' }; }
+  if(op === 'daily'){ terrAuto_(); var r0 = fuDaily(); return { ok:true, op:op, daily:r0 || null, last:PropertiesService.getScriptProperties().getProperty('FU_LAST') || '' }; }
   var n = fuNotify_(plan), log = fuLogGet_(), t = fuToday_(); plan.forEach(function(x){ log[x.key] = t; }); fuLogPut_(log);
   return { ok:true, op:op, notified:n };
 }
