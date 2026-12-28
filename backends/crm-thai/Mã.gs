@@ -1260,9 +1260,9 @@ function sendReport_(user, p, kind){
   var pics = option === 'all' ? TEAM_PICS.slice() : [who];
   if(!isMgr_(user.pic) && !picEq_(who, user.pic)) throw new Error('You can only send your own report.');
   if(option === 'all' && !isMgr_(user.pic)) throw new Error('Only managers can send for the whole team.');
-  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (test copy + PDF download are not blocked) */
+  /* ⭐ 26/12/2026 — MMH_PlanGap.gs: next week must have a task on every working day (27/12/2026: PDF download and the test copy are blocked too; only the Admin test mode `_tt` is not) */
   var pgSkip = [];
-  if(kind === 'week' && option !== 'self' && option !== 'download'){
+  if(kind === 'week' && !_tt){
     var pgIt = pgItems_(), pgBad = null;
     pics = pics.filter(function(x){ var g = rptGate_(x, p.from, p.to, pgIt); if(!g) return true; pgBad = g; pgSkip.push(x); return false; });
     if(pgBad && !pics.length) return option === 'all' ? { ok: false, code: 'DAY_GAPS_ALL', error: 'No report was sent: tasks of this week need an update or next week has days without a plan for ' + pgSkip.join(', ') + '.' } : pgBad;
@@ -1277,7 +1277,10 @@ function sendReport_(user, p, kind){
     if(option !== 'self' && kind === 'week'){ var sv = savePdfToDrive_(blob); if(!sv.ok) pdfErr.push(pic + ': ' + sv.error); }   /* ⭐ v1.1 */
     var to, cc = [];
     if(option === 'self'){ to = [_tt || (USERS[user.pic] || {}).email].filter(Boolean); }
-    else { var r = mailRule_(pic); to = r.to; cc = r.cc.filter(function(e){ return to.indexOf(e) < 0; }); }
+    else { var r = mailRule_(pic); to = r.to;
+      /* 27/12/2026 (user request) — the reporter, and whoever sends on his / her behalf, always gets a copy of the e-mail */
+      var seen = {}; to.forEach(function(e){ seen[mmhAddr_(e)] = 1; });
+      cc = r.cc.concat([(USERS[pic] || {}).email, option === 'pic' ? (USERS[user.pic] || {}).email : '']).filter(function(e){ var k = mmhAddr_(e || ''); if(!k || seen[k]) return false; return seen[k] = 1; }); }
     if(!to.length) throw new Error('No e-mail address for ' + user.pic);
     mmhMail_({ to: to.join(','), cc: cc.join(','), replyTo: (USERS[pic] || {}).email || '', subject: R.subject,
       htmlBody: R.mail || R.html, attachments: [blob], name: R.from || 'MMH CRM — ' + CFG.TEAM });

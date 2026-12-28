@@ -127,7 +127,7 @@ def pkgs_of(rows):
         qty = num(r.get('wonQty')) if res == 'Win' and num(r.get('wonQty')) else num(r.get('qty'))
         bidv = num(r.get('total')) if res == 'Win' and num(r.get('total')) else qty * (num(r.get('wonPrice')) if res == 'Win' and num(r.get('wonPrice')) else num(r.get('price')))
         pcs = pieces(qty, r.get('unit') or '', pr)
-        p['rows'].append({'code': str(r.get('pcode') or '').strip(), 'res': res, 'name': pr['name'] if pr else '', 'qty': qty, 'unit': r.get('unit') or '', 'price': num(r.get('price')),
+        p['rows'].append({'code': str(r.get('pcode') or '').strip(), 'res': res, 'name': (pr or {}).get('name', ''), 'qty': qty, 'unit': r.get('unit') or '', 'price': num(r.get('price')),
                           'bid': bidv, 'mmh': pcs * pr['unit'] if pr else 0, 'kind': KIND.get(pr['kind']) if pr else kind_guess(r.get('pcode')), 'note': r.get('note') or '',
                           'pcs': pcs, 'g': pr['kind'] if pr else {'Dao nhãn khoa': 'dao', 'Chỉ khâu': 'chi'}.get(kind_guess(r.get('pcode')), '')})
     P = {k: v for k, v in P.items() if v['rows']}
