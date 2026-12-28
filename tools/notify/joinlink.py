@@ -10,6 +10,10 @@ NAMES = [('MK-DAO', r'dao'), ('NK-CHI', r'chỉ khâu nha khoa|chỉ.*nha khoa')
          ('NK-TRAM-BIT', r'trám bít|trâm bít'), ('NK-TRAM-MAY', r'trâm máy|jizai|niti'), ('NK-TRAM-TAY', r'trâm|nội nha'), ('NK-MUI-KHOAN', r'mũi khoan|mài kẽ'), ('NK-COMPOSITE', r'composite'),
          ('NK-KEO-DAN', r'keo dán|bond'), ('NK-TAY-TRANG', r'tẩy trắng')]
 OK = {c for c, _ in NAMES}
+N = {'link': 0, 'trong_tinh': 0, 'khong_nhom': 0, 'bo': 0}      # số đếm in ra nhật ký (kho công khai: chỉ số, không tên)
+
+
+def dem(): return 'Link cập nhật tham dự: %(link)d gói (trống tỉnh %(trong_tinh)d, chưa rõ nhóm hàng %(khong_nhom)d), bỏ qua %(bo)d gói' % N
 
 
 def codes(groups):
@@ -34,6 +38,7 @@ def link(no, inv, prov='', groups=(), close='', name='', br=True):
     C = codes(groups); nk = [c for c in C if c.startswith('NK')]; mk = [c for c in C if not c.startswith('NK')]
     parts = [('Cập nhật tham dự: nhãn khoa, ngoại khoa', mk), ('nha khoa', nk)] if nk and mk else [('Cập nhật tham dự', C)]
     A = [(t, url(no, inv, prov, c, close, name)) for t, c in parts]
-    if not all(u for _, u in A): return ''
+    if not all(u for _, u in A): N['bo'] += 1; return ''
+    N['link'] += 1; N['trong_tinh'] += not str(prov or '').strip(); N['khong_nhom'] += not C
     st = 'color:#1F4E79;font-weight:600'
     return ('<br>' if br else '') + ' · '.join(f'<a href="{html.escape(u, quote=True)}" style="{st}">{t}</a>' for t, u in A)

@@ -345,6 +345,7 @@ def main_v2():
         (OUT / ('v2_%s.html' % P['pic'].replace(' ', '_'))).write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
         print('·', P['pic'], '·', subj)
     (OUT / 'picday.json').write_text(json.dumps(D, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(V2.JL.dem())
     if MODE == 'dry': return 0
     if not notify_mail.ready():
         print('::error::Chưa có mật khẩu ứng dụng mmh.notify (secret NOTIFY_SMTP_PASS) — không gửi.'); return 1
