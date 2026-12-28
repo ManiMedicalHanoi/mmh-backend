@@ -21,6 +21,7 @@ except Exception as _e:
 RATE = 26000
 import mailkit as K  # noqa: E402
 import lamro as LR  # noqa: E402  26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
+import joinlink as JL  # noqa: E402  28/12/2026: link "Cập nhật tham dự" ở gói kế hoạch + hồ sơ mời thầu mới
 import revsum as RS  # noqa: E402  05/12/2026: thanh doanh số + gói theo giai đoạn đầu email  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 B = json.load(open(ROOT / 'backends.json', encoding='utf-8'))
@@ -180,6 +181,11 @@ def spec_key(x):
     """xếp gói: chỉ nhãn khoa / ngoại khoa ⇒ có cả hai ⇒ chỉ nha khoa"""
     o = x if isinstance(x, list) else specs_of(x.get('hits') or x.get('lines'))
     return 1 if 'Nha khoa' in o and len(o) > 1 else 2 if o == ['Nha khoa'] else 0
+
+
+def jl_of(x):
+    """link Cập nhật tham dự (mở Tender Map trong app Tender Result) của 1 gói kế hoạch / đang mời thầu"""
+    return JL.link(x['no'], x['inv'], x.get('prov'), [h.get('grp') for h in x.get('hits') or []], x.get('close'), x.get('name'))
 
 
 def pkg_cell(inv, name, no, url, meta='', specs=()):
@@ -543,7 +549,7 @@ def build(d, PEND=None, SUM=None, outdir=''):
         n += 1
         rows += [K.h(n, f'Kế hoạch lựa chọn nhà thầu mới trong tuần · {len(KH)} gói'),
                  K.table(['Chủ đầu tư · gói', 'Sản phẩm trong kế hoạch', 'Giá trị'],
-                         [[pkg_cell(x['inv'], x['name'], x['no'], main_url(x), dd(x['day']) + (' · giá gói ' + money(x['price']) if x.get('price') else '') + (', nay mới đọc được hồ sơ' if x.get('late') else ''), specs_of(x['hits'])), goods_cell(x['hits'], 8), money_cell(x)] for x in KH[:40]],
+                         [[pkg_cell(x['inv'], x['name'], x['no'], main_url(x), dd(x['day']) + (' · giá gói ' + money(x['price']) if x.get('price') else '') + (', nay mới đọc được hồ sơ' if x.get('late') else ''), specs_of(x['hits'])) + jl_of(x), goods_cell(x['hits'], 8), money_cell(x)] for x in KH[:40]],
                          widths=[290, 285, 125], first_bold=False, right=set())]
         if len(KH) > 40: rows.append(K.p(K.mute(f'và {len(KH) - 40} gói khác trong file Excel đính kèm.')))
     if TB or PRo:
@@ -551,7 +557,7 @@ def build(d, PEND=None, SUM=None, outdir=''):
         rows.append(K.h(n, f'Hồ sơ mời thầu mới trong tuần · {len(TB)} gói'))
         if TB:
             rows.append(K.table(['Chủ đầu tư · gói', 'Mặt hàng · số lượng', 'Cấu hình', 'Nhà phân phối của MMH'],
-                [[pkg_cell(x['inv'], x['name'], x['no'], main_url(x), ' · '.join(t for t in ('đóng thầu ' + dd(x['close']) if x.get('close') else '', 'giá gói ' + money(x['price']) if x.get('price') else '', 'đăng ' + dd(x['day']) + ', nay mới đọc được hồ sơ' if x.get('late') else '') if t), specs_of(x['hits'])),
+                [[pkg_cell(x['inv'], x['name'], x['no'], main_url(x), ' · '.join(t for t in ('đóng thầu ' + dd(x['close']) if x.get('close') else '', 'giá gói ' + money(x['price']) if x.get('price') else '', 'đăng ' + dd(x['day']) + ', nay mới đọc được hồ sơ' if x.get('late') else '') if t), specs_of(x['hits'])) + jl_of(x),
                   goods_cell(x['hits'], 6) + ('<br>' + money_cell(x) if plan_of(x) or est_of(x) else ''), ev_txt(x['hits']), npp_pre(x, PEND)] for x in TB[:60]], widths=[240, 200, 150, 110], first_bold=False, right=set()))
             if len(TB) > 60: rows.append(K.p(K.mute(f'và {len(TB) - 60} gói khác trong file Excel đính kèm.')))
         if PRo: rows += [K.sub(f'Ra hồ sơ từ trước, nhà phân phối của MMH đang dự, chưa đóng thầu · {len(PRo)} gói'), part_table(PRo)]
