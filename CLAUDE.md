@@ -4,6 +4,7 @@ Kho chứa code Apps Script (⚠ kho đang CÔNG KHAI — mọi file, commit, lo
 `backends.json` ▸ `apps` ghi app nào dùng backend nào). Quy trình đầy đủ: skill `gh-webapp-upgrader` ▸ `references/backend-deploy.md`.
 Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — **trả lời bằng tiếng Việt**.
 
+- **BẮT BUỘC: chữ và cách trình bày do ChatGPT viết.** Việc nào làm ra chữ cho người khác đọc (app, slide, email, bài đăng, báo cáo, thông báo) ⇒ dùng skill `gpt-soat-chu` trước khi dựng và sau khi dựng, không đợi người dùng nhắc.
 - Sửa backend = sửa file trong `backends/<key>/` → PR → squash merge `main` ⇒ workflow **Deploy backend** tự deploy
   (cập nhật deployment cũ, URL không đổi). Không gửi file `.gs` cho người dùng dán tay nữa.
 - Trước khi sửa: đảm bảo `backends/<key>/` là bản mới nhất. Deploy báo "sửa trực tiếp" ⇒ chạy workflow **Kéo code về**
@@ -2041,3 +2042,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
 - **29/12/2026 — Đổi tên + chuyển thư mục tài liệu sản phẩm trên Shared Drive (training `RH_ProdMove.gs`, người dùng yêu cầu: Claude làm luôn, không dán mã chạy tay)**: việc cần làm = các dòng tick cột "Duyệt" trong file danh mục (`PM.BOOK`, tab Danh mục + Cần duyệt).
   Lệnh đặt ở ô B1 tab **Điều khiển** của file đó: KIỂM TRA (chỉ đọc quyền) · CHẠY · HOÀN TÁC · trống = dừng; rồi workflow Kiểm tra ▸ ping `training?action=pmMove&key=<8 ký tự cuối Script ID>&full=1` để khởi động ⇒ trigger `pmTick` chạy nền từng lượt ≤ 4,5 phút tới khi hết, tiến độ ở B2.
   Làm thử 5 tệp trước, có tệp không được ⇒ dừng. Đổi tên + chuyển trong cùng 1 lệnh Drive API, giữ ngày sửa, không xoá tệp; tên và folder cũ ghi ở tab "Nhật ký". Log công khai ⇒ chỉ trả số đếm, không tên tài liệu. Đợt sau: tick thêm dòng rồi đặt lại lệnh CHẠY.
+- **29/12/2026 — ChatGPT viết chữ cho MỌI việc (`.claude/skills/gpt-soat-chu/`, người dùng yêu cầu)**: chạy bằng Codex CLI ngay trong phiên Claude, dùng gói ChatGPT của người dùng (mỗi phiên mới nhập mã 1 lần: `gpt.py noi`), không khoá API.
+  `bo-cuc` (trước khi dựng: thứ tự nội dung, câu chữ, cách trình bày) · `soat` (từng câu, `--che-so` che con số) · `xem` (ChatGPT nhìn ảnh màn hình, slide). App đang có người dùng ⇒ người dùng duyệt bảng trước / sau rồi mới đưa vào.
+  Không gửi giá, doanh số, KPI, tên khách hàng sang ChatGPT. Sửa skill ⇒ lưu lại cả bản trong tài khoản Claude.
