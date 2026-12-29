@@ -91,7 +91,7 @@ function ehSave6_(ss, me, op, d, events, evBy, now){
     if (!me.manager) return { ok:false, code:'PERM', error:'Chỉ quản lý được gộp bản ghi sự kiện.' };
     var to = evBy[ehS_(d.to)], from = (d.from || []).map(function(i){ return evBy[ehS_(i)]; }).filter(function(e){ return e && to && e.id !== to.id && !ehS_(e.mergedTo); });
     if (!to || ehS_(to.mergedTo) || !from.length) return { ok:false, error:'Không thấy bản ghi cần gộp (có thể đã được gộp).' };
-    var T = ehRead_(ss, 'TASKS'), have = {}, FILL = ['planFileId', 'planUrl', 'folderId', 'folderUrl', 'offlineName', 'regUrl', 'target', 'actual', 'cover', 'venue', 'city', 'organizer', 'speakers', 'products', 'note', 'Owner', 'Digital', 'Design', 'Trade', 'Sales'], nMove = 0;
+    var T = ehRead_(ss, 'TASKS'), have = {}, FILL = ['planFileId', 'planUrl', 'folderId', 'folderUrl', 'offlineName', 'regUrl', 'regLoc', 'regOn', 'target', 'actual', 'cover', 'venue', 'city', 'organizer', 'speakers', 'products', 'note', 'Owner', 'Digital', 'Design', 'Trade', 'Sales'], nMove = 0;
     T.forEach(function(t){ if (ehS_(t.eventId) === to.id) have[ehNorm_(t.title)] = 1; });
     from.forEach(function(e){
       var info = { at: now, by: me.pic, fill: {}, tasks: [], rows: {} };
@@ -159,17 +159,17 @@ function ehEvid_(e, L, X, R, st, today){   /* L = việc lá đang tính của s
   if (past) ds.forEach(function(x){ if (!x.d || x.d < today) x.ok = true; });   /* v2.6.1: sự kiện đã qua ⇒ hạng mục ở file nguồn coi như xong */
   var web = /webinar|online|zoom|truc tuyen/.test(ehNorm_([e.type, e.format, off.form].map(ehS_).join(' '))), ck = (PL.checklist || []).filter(function(c){ return c.item; }).map(function(c){ return { ok: past || EH_OKRE.test(ehNorm_(c.status)) }; }).concat(T.logi), nCk = ck.filter(function(c){ return c.ok; }).length;
   return { purl: ehS_(e.planUrl), kol: ehS_(off.kol) || ehS_((PL.info || {}).speakers) || ehS_(e.speakers), reg: st.reg, regLate: T.reg.some(function(t){ return !t.ok && t.due && t.due < today; }), pre: ds.filter(function(d){ return !d.d || !ehS_(e.start) || d.d <= ehS_(e.start); }),
-           logiN: nCk, logiM: ck.length, logiOk: ck.length > 0 && nCk === ck.length, web: web, fair: ehgExpo_(e), left: left, past: past, act: (+e.actual || 0) || (+off.aPart || 0) || (past ? +((k.cust || {}).conf) || 0 : 0), rv: ehS_(off.review).trim() };
+           logiN: nCk, logiM: ck.length, logiOk: ck.length > 0 && nCk === ck.length, web: web, fair: ehgExpo_(e), can: ehrCan_(e), left: left, past: past, act: (+e.actual || 0) || (+off.aPart || 0) || (past ? +((k.cust || {}).conf) || 0 : 0), rv: ehS_(off.review).trim() };
 }
 function ehGateEvid_(k, crit, P, L){   /* bổ sung / thay điều kiện của 1 cổng theo bằng chứng */
   var has = function(s){ return L.some(function(t){ return ehStm_(t) === s; }); };
   var ev = function(t, ok){ var i = crit.map(function(c){ return c.t; }).indexOf(t); if (i >= 0){ if (ok) crit[i].ok = true; } else crit.push({ t: t, ok: !!ok }); };
   if (k === 'G1'){ crit = crit.filter(function(c){ return !/^File kế hoạch|^Kết nối file đăng ký|^Form đăng ký|^Chốt KOL/.test(c.t) || c.ok; });
-    ev('Có file kế hoạch', !!P.purl); if (!P.fair){ ev('Đã có báo cáo viên', !!P.kol); ev('Đã mở đăng ký', P.reg > 0); } }
+    ev('Có file kế hoạch', !!P.purl); if (!P.fair) ev('Đã có báo cáo viên', !!P.kol); if (P.can) ev('Đã mở đăng ký', P.reg > 0); }
   if (k === 'G2'){ crit = crit.filter(function(c){ return !/^\d* ?[Vv]iệc (ấn phẩm|hậu cần)/.test(c.t) || has(/ấn phẩm/.test(c.t) ? 'art' : 'logi'); });
     var d = P.pre.filter(function(x){ return x.ok; }).length; ev(P.pre.length ? 'Ấn phẩm ' + d + '/' + P.pre.length : 'Có đơn ấn phẩm', P.pre.length > 0 && d === P.pre.length);
     if (!P.web) ev(P.logiM ? 'Hậu cần ' + P.logiN + '/' + P.logiM : 'Có checklist hậu cần', P.logiOk || (P.past && P.logiN > 0)); }
-  if (k === 'G3'){ crit = crit.filter(function(c){ return !/^\d* ?[Vv]iệc chuẩn bị/.test(c.t) || L.length; }); if (!P.fair) ev('Có danh sách khách đăng ký', P.reg > 0); if (!crit.length) crit.push({ t: 'Đã qua các mốc chuẩn bị', ok: P.past || P.left <= 0 }); }
+  if (k === 'G3'){ crit = crit.filter(function(c){ return !/^\d* ?[Vv]iệc chuẩn bị/.test(c.t) || L.length; }); if (P.can) ev('Có danh sách khách đăng ký', P.reg > 0); if (!crit.length) crit.push({ t: 'Đã qua các mốc chuẩn bị', ok: P.past || P.left <= 0 }); }
   if (k === 'G4') crit.forEach(function(c){ if (/^Có số khách tham dự/.test(c.t)) c.ok = P.act > 0; });
   if (k === 'G5') ev('Đã ghi báo cáo, đánh giá', !!P.rv);
   return crit;

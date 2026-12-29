@@ -129,55 +129,7 @@ function ehFormPickOp_(ss, me, d, evBy){
   return { ok:true, tasks: tasks, event: ehClean2_(e) };
 }
 
-/* ③ tuyển sinh từ file Data đăng ký tổng ⇒ { <tên chuẩn hoá>: { name, n, done, cancel, pending, other, mani, npp, unk, days } } (đệm 10 phút) */
-function ehRegMaster_(force){
-  var c = CacheService.getScriptCache(), hit = !force && c.get('eh_regm2');
-  if (hit){ try { return JSON.parse(hit); } catch(e){} }
-  var out = {}, book;
-  try { book = SpreadsheetApp.openById(EH_REG_MASTER); } catch(e){ return { _err: 'Chưa mở được file Data đăng ký tổng.' }; }
-  book.getSheets().forEach(function(sh){
-    var lr = sh.getLastRow(), lc = Math.min(45, sh.getLastColumn()); if (lr < 2 || lc < 2) return;
-    var H = sh.getRange(1, 1, 1, lc).getValues()[0].map(function(x){ return ehNorm_(x); });
-    var cE = H.indexOf('event name'); if (cE < 0) return;
-    var cT = -1, cS = -1, cTime = -1, cP = -1, cN = -1, cK = -1;
-    H.forEach(function(h, j){ if (cT < 0 && /^tien trinh/.test(h)) cT = j; if (cS < 0 && /biet den su kien/.test(h)) cS = j; if (cTime < 0 && /^(timestamp|dau thoi gian)/.test(h)) cTime = j;
-      if (cP < 0 && /^(so dien thoai|sdt|dien thoai)/.test(h)) cP = j; if (cN < 0 && /^(ho ten|ho va ten)\b/.test(h)) cN = j; if (cK < 0 && ehtLaCk_(h)) cK = j; });
-    sh.getRange(2, 1, lr - 1, lc).getValues().forEach(function(r, i){
-      var en = String(r[cE] || '').trim(); if (!en) return;
-      var k = ehNorm_(en), o = out[k] = out[k] || { name: en, n: 0, tabs: {}, K: ehtMo_() };
-      o.n++; o.tabs[sh.getName()] = 1; if (cT >= 0) o.K.tt = 1; if (cK >= 0) o.K.ck = 1;
-      /* v2.8: mỗi khách tính một lần (theo SĐT), kèm người mời và tình trạng hoàn tất */
-      ehtCong_(o.K, { ph: cP >= 0 ? r[cP] : '', ten: cN >= 0 ? ehS_(r[cN]) : cP < 0 ? 'dong ' + sh.getSheetId() + ' ' + i : '', src: cS >= 0 ? r[cS] : '', tt: cT >= 0 ? r[cT] : '', ck: cK >= 0 ? r[cK] : '', day: cTime >= 0 && r[cTime] instanceof Date ? ehIso_(r[cTime]) : '' });
-    });
-  });
-  Object.keys(out).forEach(function(k){ out[k].g = ehtGon_(out[k].K); delete out[k].K; });
-  Object.keys(out).forEach(function(k){ out[k].tabs = Object.keys(out[k].tabs); });
-  try { var js = JSON.stringify(out); if (js.length < 90000) c.put('eh_regm2', js, 600); } catch(e){}
-  return out;
-}
-/* khớp sự kiện ⇒ số đếm (tên trùng hoặc chứa nhau, ≥ 12 ký tự) */
-function ehRegMasterFor_(e, M, P){
-  if (!M || M._err) return null;
-  var names = [ehNorm_(e.name), ehNorm_(e.offlineName)].filter(function(x){ return x && x.length >= 8; }), best = null;
-  Object.keys(M).forEach(function(k){
-    names.forEach(function(nm){
-      var ok = k === nm || (k.length >= 12 && nm.indexOf(k) >= 0) || (nm.length >= 12 && k.indexOf(nm) >= 0);
-      if (ok && (!best || M[k].n > best.n)) best = M[k];
-    });
-    /* tên dạng "20260724 Jizai_Seminar_Dr. …" ⇒ cùng ngày bắt đầu + chung ≥ 1 từ có nghĩa */
-    var dm = /^(\d{4})(\d{2})(\d{2})\b/.exec(k);
-    if (!best && dm && String(e.start || '').slice(0, 10) === dm[1] + '-' + dm[2] + '-' + dm[3]){
-      var STOP = { dr: 1, the: 1, va: 1, cho: 1, su: 1, kien: 1, hoi: 1, thao: 1, mmh: 1, mani: 1, ha: 1, noi: 1, hanoi: 1 };
-      var W = function(x){ return String(x).split(' ').filter(function(w){ return w.length > 2 && !STOP[w] && !/^\d+$/.test(w); }); };
-      var kw = W(k), ew = W(ehNorm_(e.name) + ' ' + ehNorm_(e.offlineName));
-      if (kw.some(function(w){ return ew.indexOf(w) >= 0; })) best = M[k];
-    }
-  });
-  if (!best) return null;
-  var E = ehtKet_(ehtNo_(best.g), P), so = function(k){ return E.kh.o[k][0] + E.kh.o[k][1]; };
-  return { name: best.name, n: best.n, act: E.reg, done: E.conf, cancel: E.cancel, pending: E.pending, other: E.other, src: E.src, kh: E.kh,
-           mani: so('m'), npp: so('n'), khac: so('k'), unk: so('u'), days: E.days, tabs: best.tabs };
-}
+/* ③ file Data đăng ký tổng: v3.1 đọc qua MKT_EventHubDangKy.gs (ehrDoc_, ehrKhop_), dùng chung cho số đếm, danh sách khách và chẩn đoán op=reg */
 
 /* ④ Owner trả lại việc chờ duyệt ⇒ file đã nộp vào Thùng rác Drive */
 function ehFormTrashFiles_(ss, me, tk, why){
@@ -196,11 +148,10 @@ function ehFormApi_(p){
   if (String(p.key || '') !== ehKey_()){ me = ehMeNhanh_(p); if (me.err) return { ok:false, code:'AUTH', error: me.err }; }
   if (op === 'src') return ehV3SrcApi_(p, me);   /* v2.5: đặt nguồn mẫu việc (chỉ phiên quản lý, không nhận khoá) */
   if (op === 'reg'){
-    var M = ehRegMaster_(force); if (M._err) return { ok:false, error: M._err };
-    var ev = ehRead_(ehBook_(), 'EVENTS'), hit = [], miss = [];
-    ev.forEach(function(e){ var x = ehRegMasterFor_(e, M); if (x) hit.push({ id: e.id, name: e.name, start: e.start, reg: x.act, done: x.done, cancel: x.cancel, pending: x.pending, mani: x.mani, npp: x.npp, file: x.name }); });
-    var used = {}; hit.forEach(function(h){ used[ehNorm_(h.file)] = 1; });
-    Object.keys(M).forEach(function(k){ if (!used[k]) miss.push({ name: M[k].name, n: M[k].n, tabs: M[k].tabs }); });
+    var uT = ehrTongUrl_(), D = ehrDoc_(EH_REG_MASTER, force); if (D.issue) return { ok:false, error: 'Chưa mở được file Data đăng ký tổng.' };
+    var ev = ehRead_(ehBook_(), 'EVENTS'), N = ehrTenFile_(D), hit = [], miss = [], used = {};
+    ev.forEach(function(e){ if (ehS_(e.mergedTo) || ehS_(e.sample)) return; var x = ehrDem_(e, uT, null, ev); if (x.issue || !x.loc.ten) return; used[ehNorm_(x.loc.ten)] = 1; hit.push({ id: e.id, name: e.name, start: e.start, reg: x.reg, done: x.conf, cancel: x.cancel, pending: x.pending, mani: x.mani, npp: x.npp, file: x.loc.ten, cach: x.loc.cach, dong: x.loc.dong, tab: x.sheet }); });
+    Object.keys(N).forEach(function(k){ if (!used[k]) miss.push({ name: N[k].ten, n: N[k].n, tabs: N[k].tabs }); });
     return { ok:true, events: hit, unmatched: miss };
   }
   var F = ehFormTpl_(force); if (!F.ok) return F;

@@ -64,58 +64,34 @@ var EHG_TT_ = /^(tien trinh|trang thai|tinh trang)\b/, EHG_COL = {
   conf: /(xac nhan tham du|^xac nhan|check ?in|confirm|^tham du)/,
   tt: EHG_TT_
 };
-/* đọc file đăng ký (Google Sheet) ⇒ số đếm. Chỉ trả SỐ, không trả tên / SĐT. */
-function ehgRegRead_(url, P){
-  var m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(String(url || '')); if (!m) return { issue: 'Link chưa đúng — dán link Google Sheet câu trả lời của Form đăng ký.' };
-  if (/\/forms\//.test(url)) return { issue: 'Đây là link Form — mở Form ▸ Câu trả lời ▸ Liên kết với Trang tính, rồi dán link file Sheet đó.' };
-  var ss; try { ss = SpreadsheetApp.openById(m[1]); } catch(e){ return { issue: 'Chưa mở được file — chia sẻ quyền xem file cho tài khoản hệ thống mmh.product.' }; }
-  var best = null;
-  ss.getSheets().slice(0, 8).forEach(function(sh){
-    var lr = sh.getLastRow(), lc = Math.min(40, sh.getLastColumn()); if (lr < 2 || lc < 2) return;
-    var top = sh.getRange(1, 1, Math.min(10, lr), lc).getValues(), hr = -1, hs = 0, col = {};
-    top.forEach(function(r, i){
-      var c = {}, sc = 0;
-      r.forEach(function(h, j){ var k = ehNorm_(h); if (!k) return; if (!('ck' in c) && ehtLaCk_(k)) c.ck = j; if (k.length > 60) return; for (var t in EHG_COL) if (!(t in c) && EHG_COL[t].test(k)){ c[t] = j; sc++; } });
-      if (sc > hs && ('phone' in c || 'name' in c)){ hs = sc; hr = i; col = c; }
-    });
-    if (hr < 0) return;
-    var n = lr - hr - 1; if (!best || hs > best.hs || (hs === best.hs && n > best.n)) best = { sh: sh, hr: hr, col: col, hs: hs, n: n, lc: lc };
-  });
-  if (!best) return { issue: 'Không thấy cột Họ tên / Số điện thoại trong file.' };
-  var V = best.n > 0 ? best.sh.getRange(best.hr + 2, 1, best.n, best.lc).getValues() : [], C = best.col, K = ehtMo_(), out = { reg: 0, conf: 0, days: {}, src: {}, cols: Object.keys(C), sheet: best.sh.getName(), file: ss.getName() };
-  var cT = 'tt' in C ? C.tt : 'conf' in C ? C.conf : -1; K.tt = cT >= 0 ? 1 : 0; K.ck = 'ck' in C ? 1 : 0;
-  V.forEach(function(r){
-    var d = ''; if ('time' in C){ var t = r[C.time], q = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(t)); d = t instanceof Date ? ehIso_(t) : q ? q[3] + '-' + ('0' + q[2]).slice(-2) + '-' + ('0' + q[1]).slice(-2) : ''; }
-    ehtCong_(K, { ph: 'phone' in C ? r[C.phone] : '', ten: 'name' in C ? ehS_(r[C.name]) : '', src: 'src' in C ? r[C.src] : '', tt: cT >= 0 ? r[cT] : '', ck: 'ck' in C ? r[C.ck] : '', day: d });
-  });
-  var E = ehtKet_(K, P); out.reg = E.reg; out.days = E.days; out.src = E.src; out.kh = E.kh; if (cT >= 0) out.conf = E.conf; else delete out.conf;   /* v2.8: khách hủy không tính vào số đăng ký */
-  var keys = Object.keys(out.src); if (keys.length > 40){ var top2 = keys.sort(function(a, b){ return out.src[b] - out.src[a]; }), o2 = {}; top2.slice(0, 39).forEach(function(k){ o2[k] = out.src[k]; }); o2['Khác'] = top2.slice(39).reduce(function(a, k){ return a + out.src[k]; }, 0); out.src = o2; }
-  return out;
-}
-function ehgRegTick_(force){
-  var c = CacheService.getScriptCache(); if (!force && c.get('ehg_tick')) return null; c.put('ehg_tick', '1', EHG.EVERY);
+/* đọc file đăng ký (Google Sheet) ⇒ số đếm. Chỉ trả SỐ, không trả tên / SĐT. v3.1: lọc theo EVENT NAME, khoảng ngày (MKT_EventHubDangKy.gs) */
+function ehgRegRead_(url, P, e, events, force){ return ehrDem_(e || {}, url, P, events, force); }
+function ehgRegTick_(force, only){   /* only = chỉ đọc lại một sự kiện (vừa đổi nguồn), sự kiện khác giữ số cũ */
+  var c = CacheService.getScriptCache(); if (!force && c.get('ehg_tick')) return null; if (!only) c.put('ehg_tick', '1', EHG.EVERY); EHR_NHO = {};
   var ss = ehBook_(), today = ehIso_(new Date()), events = ehRead_(ss, 'EVENTS'), link = {}, old = {}, rows = [], rep = { read: 0, kept: 0, issues: 0 };
   try { link = ehLinkGet_(ss); } catch(e){}
-  var M = null, AU = null, PP = {}; ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
+  var AU = null, dau = ehrDau_(events), modT = '', PP = {}; try { modT = String(+DriveApp.getFileById(EH_REG_MASTER).getLastUpdated()); } catch(e){}
+  ehRead_(ss, 'PARTNERS').forEach(function(p){ if (ehS_(p.active) !== 'Không') (PP[ehS_(p.eventId)] = PP[ehS_(p.eventId)] || []).push(p); });
   ehRead_(ss, 'REG').forEach(function(r){ try { old[ehS_(r.eventId)] = JSON.parse(r.json); } catch(e){} });
   events.forEach(function(e){
     var id = ehS_(e.id), o = old[id] || {}, x = { hist: o.hist || {} }, url = ehS_(e.regUrl), tim = null, cu = (link[id] || {}).cust, en = ehS_(e.end || e.start);
     var live = ehS_(e.start) && ehDays_(today, ehS_(e.start)) <= 150 && (!en || ehDays_(en, today) <= 30) && ehS_(e.state) !== 'Huỷ';
+    if (only && id !== only){ if (old[id]) rows.push({ eventId: id, readAt: o.at || '', json: JSON.stringify(o) }); return; }
     if (!live && !old[id]) return;
     if (!live){ rows.push({ eventId: id, readAt: o.at || '', json: JSON.stringify(o) }); rep.kept++; return; }
+    if (ehrTat_(e)){ rows.push({ eventId: id, readAt: ehNow_(), json: JSON.stringify({ hist: o.hist || {}, off: 1, reg: 0, conf: 0, via: '', at: ehNow_() }) }); return; }   /* v3.1: sự kiện không cần tuyển sinh */
+    var lk = [EHR.VER, dau, ehS_(e.regLoc)].join('|');
     var docFile = function(){
       var mod = ''; try { var fm = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url); if (fm) mod = String(+DriveApp.getFileById(fm[1]).getLastUpdated()); } catch(er){}
-      if (!force && o.url === url && mod && o.mod === mod && o.f && o.f.kh){ x.f = o.f; ehtLai_(x.f.kh, PP[id]); }
-      else { var r = ehgRegRead_(url, PP[id]); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
-      x.url = url; x.mod = mod;
+      if (!force && o.url === url && mod && o.mod === mod && o.lk === lk && o.f && o.f.kh){ x.f = o.f; ehtLai_(x.f.kh, PP[id]); }
+      else { var r = ehgRegRead_(url, PP[id], e, events); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
+      x.url = url; x.mod = mod; x.lk = lk;
     };
     if (url) docFile();
     if (!url && !ehS_(e.sample)){   /* v1.9: chưa dán link riêng ⇒ file Data đăng ký tổng (MKT_EventHubForm.gs), chỉ số đếm */
-      if (M === null){ try { M = ehRegMaster_(force); } catch(er){ M = {}; } }
-      var mm = ehRegMasterFor_(e, M, PP[id]);
-      if (mm){
-        x.f = { reg: mm.act, conf: mm.done, days: mm.days, src: mm.src, kh: mm.kh, cols: ['time', 'phone', 'name', 'src', 'conf'], file: 'Data đăng ký sự kiện (tổng)', sheet: mm.tabs.join(', ').slice(0, 200), master: 1,
-                cancel: mm.cancel, pending: mm.pending, other: mm.other, mani: mm.mani, npp: mm.npp, khac: mm.khac }; rep.master = (rep.master || 0) + 1; }
+      var mm = null; if (!force && modT && o.mt === modT && o.lk === lk && (!o.f || o.auto || (o.f.master && o.f.kh))){ if (o.f && o.f.master){ mm = o.f; ehtLai_(mm.kh, PP[id]); } }   /* file tổng và tên sự kiện không đổi ⇒ giữ số đã đọc */
+      else try { var lt = ehrLoc_(e.regLoc); if (lt.e === '*') lt.e = ''; mm = ehrDem_(e, ehrTongUrl_(), PP[id], events, false, lt); } catch(er){}
+      x.mt = modT; x.lk = lk; if (mm && !mm.issue && mm.loc.ten){ mm.master = 1; mm.file = 'Data đăng ký sự kiện (tổng)'; x.f = mm; rep.master = (rep.master || 0) + 1; }
     }
     if (!url && !x.f && !ehS_(e.sample)){   /* v2.9: file câu trả lời của Form tự tìm theo tên sự kiện (MKT_EventHubTuTim.gs) */
       if (AU === null) AU = ehaTim_(events, today, force); tim = AU[id];
@@ -137,7 +113,7 @@ function ehgRegTick_(force){
 }
 function ehgRegGet_(ss){
   var hit = ehBigGet_('eh_reg'); if (hit) return hit;
-  var out = {}; try { ehRead_(ss || ehBook_(), 'REG').forEach(function(r){ try { var x = JSON.parse(r.json); delete x.mod; out[ehS_(r.eventId)] = x; } catch(e){} }); } catch(e){}
+  var out = {}; try { ehRead_(ss || ehBook_(), 'REG').forEach(function(r){ try { var x = JSON.parse(r.json); delete x.mod; delete x.lk; delete x.mt; out[ehS_(r.eventId)] = x; } catch(e){} }); } catch(e){}
   ehBigPut_('eh_reg', out, 1200); return out;
 }
 /* số mẫu cho sự kiện mẫu (cột sample = x): đăng ký rải theo ngày, 3 NPP */
@@ -191,16 +167,16 @@ function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): b�
   var before = function(n, role){ if (!dS) return 0; var lim = ehIso_(new Date(dS.getTime() - n * 864e5)); return L.filter(function(t){ return ehS_(t.due) && ehS_(t.due) <= lim && ehS_(t.status) !== 'Xong' && (!role || ehS_(t.role) === role); }).length; };
   var left = function(n, role, lab){ var k = before(n, role); return { t: k ? k + ' việc ' + lab + ' (hạn ≤ D−' + n + ') chưa xong' : 'Việc ' + lab + ' đến D−' + n + ' đã xong', ok: !k }; };
   var npp = ehS_(e.npp), nP = (partners || []).filter(function(p){ return ehS_(p.eventId) === ehS_(e.id); }).length, web = /webinar|online|zoom/.test(ehNorm_(ehS_(e.type) + ' ' + ehS_(e.format)));
-  var EV = ehEvid_(e, L, X, R, st, today);
+  var EV = ehEvid_(e, L, X, R, st, today), can = ehrCan_(e);   /* v3.1: sự kiện không cần tuyển sinh ⇒ bỏ các điều kiện về đăng ký */
   var C = {
-    G1: [{ t: 'Đủ đội sự kiện (phụ trách chính và ít nhất 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, { t: 'Có mục tiêu số khách', ok: st.target > 0 },
+    G1: [{ t: 'Đủ đội sự kiện (phụ trách chính và ít nhất 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, can ? { t: 'Có mục tiêu số khách', ok: st.target > 0 } : null,
          task('File kế hoạch tổng quan', /ke hoach tong quan|file ke hoach/, /^hop duyet ke hoach/, 'Họp duyệt kế hoạch tổng thể'),
          task('Chốt KOL (hợp đồng, lịch di chuyển)', /hop dong kol/), task('Phân công công việc', /phan cong cong viec|chia viec/, /^phan cong nhan su|^phan chia nhiem vu|^thong nhat phuong an/, 'Phân công nhân sự, chia việc với đối tác'),
-         task('Form đăng ký (khảo sát trước, đồng ý dữ liệu)', /form dang ky/), ehgExpo_(e) ? null : { t: 'Kết nối file đăng ký (ghi rõ nguồn từng khách)', ok: !!(R && R.via === 'file') },
+         can ? task('Form đăng ký (khảo sát trước, đồng ý dữ liệu)', /form dang ky/) : null, !can ? null : { t: 'Kết nối file đăng ký (ghi rõ nguồn từng khách)', ok: !!(R && R.via === 'file') },
          npp || nP ? { t: 'Khai báo đối tác / NPP nhận thông báo', ok: nP > 0 } : null],
     G2: [left(7, 'Design', 'ấn phẩm & in ấn'), web ? null : left(7, 'Trade', 'hậu cần (địa điểm, đồ MKT, gửi đồ)')],
     G3: [task('Họp với NPP (muộn nhất D−3)', /hop voi npp/), task('Rà soát dữ liệu khách', /ra soat danh sach|ra soat du lieu/),
-         st.target && R && R.via === 'file' ? { t: 'Đăng ký ≥ 80% mục tiêu (' + st.reg + '/' + st.target + ')', ok: st.reg >= st.target * .8 } : null, left(3, '', 'chuẩn bị')],
+         can && st.target && R && R.via === 'file' ? { t: 'Đăng ký ≥ 80% mục tiêu (' + st.reg + '/' + st.target + ')', ok: st.reg >= st.target * .8 } : null, left(3, '', 'chuẩn bị')],
     G4: [task(web ? 'Báo cáo người tham dự Zoom' : 'Check-in có chữ ký', /check in|check-in/, /^check in|^thu lead/, ehgExpo_(e) ? 'Thu lead có đồng ý dữ liệu' : ''), task('Khảo sát sau sự kiện', /khao sat/, /^khao sat|khach lam khao sat/), { t: 'Có số khách tham dự', ok: (+e.actual || 0) > 0 || st.conf > 0 }],
     G5: [task('Đối chiếu dữ liệu khách', /doi chieu du lieu/), task('Báo cáo sự kiện', /bao cao su kien/, /^lap bao cao/), task('Email báo cáo toàn MMH', /email bao cao/),
          L.some(function(t){ return /follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)); }) ? { t: 'Số follow-up khách đã nhập', ok: L.some(function(t){ return ehgNum_(t.fuTotal) > 0; }) || (EV.past && L.every(function(t){ return !/follow|chuyen doi|lien he lan dau/.test(ehNorm_(t.title)) || ehS_(t.status) === 'Xong'; })) } : null,
@@ -263,11 +239,12 @@ function ehSave4_(ss, me, op, d, events, evBy, now){
     var ch = [];
     if ('regUrl' in d && ehS_(d.regUrl) !== ehS_(ev.regUrl)){ ev.regUrl = ehS_(d.regUrl); ch.push('Nguồn đăng ký'); }
     if ('target' in d && ehgNum_(d.target) !== ehgNum_(ev.target)){ ev.target = ehgNum_(d.target) || ''; ch.push('Mục tiêu ' + ev.target); }
-    var chk = ev.regUrl ? ehgRegRead_(ev.regUrl, P) : null;
+    if ('regOn' in d && /^(Có|Không|)$/.test(ehS_(d.regOn)) && ehS_(d.regOn) !== ehS_(ev.regOn)){ ev.regOn = ehS_(d.regOn); ch.push(ev.regOn === 'Không' ? 'Không cần tuyển sinh' : 'Có tuyển sinh'); }
+    if ('regLoc' in d){ var lm = ehrChu_(ehrLoc_(d.regLoc)); if (lm !== ehrChu_(ehrLoc_(ev.regLoc))){ ev.regLoc = lm; var lo = ehrLoc_(lm); ch.push('Lọc đăng ký: ' + (lo.e === '*' ? 'cả tab' : lo.e || 'tự khớp tên') + (lo.t ? ', từ ' + ehD2_(lo.t) : '') + (lo.d ? ', đến ' + ehD2_(lo.d) : '')); } }
     if (ch.length){ ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev); ehLog_(ss, me, 'Tuyển sinh', ev.id, '', ch.join(' · ')); }
-    try { CacheService.getScriptCache().remove('ehg_tick'); ehgRegTick_(true); } catch(e){}
-    var R = ehgRegGet_(ss)[ev.id] || null;
-    return { ok:true, event: ehClean2_(ev), reg: R, check: chk ? { issue: chk.issue || '', reg: chk.reg, cols: chk.cols, file: chk.file, sheet: chk.sheet } : null };
+    EHR_NHO = {}; try { ehgRegTick_(true, ehS_(ev.id)); } catch(e){} CacheService.getScriptCache().remove('ehg_' + ehS_(ev.id));
+    var R = ehgRegGet_(ss)[ev.id] || null, uD = ehS_(ev.regUrl) || (ehrLoc_(ev.regLoc).e ? ehrTongUrl_() : ''), chk = uD && !ehrTat_(ev) ? ehrTra_(ehrDem_(ev, uD, P.filter(function(q){ return ehS_(q.eventId) === ehS_(ev.id) && ehS_(q.active) !== 'Không'; }), events), uD) : null;
+    return { ok:true, event: ehClean2_(ev), reg: R, check: chk };
   }
   /* ── thông báo ── */
   if (op === 'notice.many') return ehtGui_(ss, me, d, ev, now);   /* v2.8 — MKT_EventHubTuyen.gs */
@@ -358,7 +335,7 @@ function ehgDaily_(opt){
     var RU = ehgRules_(e); if (!RU.on) return;
     var st = ehgStats_(e, REG[e.id], P, today), pace = ehgPace_(e, today);
     RU.list.forEach(function(r){
-      if (!r.on) return;
+      if (!r.on || (r.id !== 'final' && !ehrCan_(e) && !st.reg)) return;   /* v3.1: không tuyển sinh ⇒ chỉ còn thông báo lịch */
       var hit = String(r.at).split(',').some(function(a){ return a === 'weekly' ? (dow === 1 && dl <= 35 && dl > 1) : ('D-' + dl) === a; }); if (!hit) return;
       if (r.to === 'internal'){
         if (st.target && st.via === 'file' && st.reg < st.target * pace * .9) internal.push({ e: e, st: st });   /* CUSTOMER LIST thường chỉ đủ sau sự kiện ⇒ không kết luận chậm */
@@ -429,8 +406,8 @@ function ehgWeekly_(events, T, today){
   if (!rows.length) return { html: '', text: '' };
   var td = 'padding:6px 10px;border-bottom:1px solid #E3EAF2;text-align:left;vertical-align:top';
   return { html: '<p><b>Tuyển sinh & cổng kiểm soát</b> (sự kiện 45 ngày tới)</p><table style="border-collapse:collapse;font-size:13.5px;margin:0 0 12px"><tr><th style="' + td + '">Sự kiện</th><th style="' + td + '">Đăng ký / mục tiêu</th><th style="' + td + '">Nhịp cần đạt</th><th style="' + td + '">Giai đoạn</th><th style="' + td + '">Đang tắc</th></tr>' +
-    rows.map(function(r){ var low = r.st.target && r.st.via === 'file' && r.st.reg < r.st.paceN * .9;
-      return '<tr><td style="' + td + '"><a href="' + EH.APP_URL + '#ev-' + encodeURIComponent(r.e.id) + '/reg">' + ehH_(r.e.name) + '</a><br><span style="color:#4F5B68">' + ehD2_(r.e.start) + '</span></td><td style="' + td + (low ? ';color:#B83A2E;font-weight:600' : '') + '">' + r.st.reg + (r.st.target ? ' / ' + r.st.target + ' (' + r.st.pct + '%)' : '') + '</td><td style="' + td + '">' + (r.st.target ? '≈ ' + r.st.paceN : '—') +
+    rows.map(function(r){ var low = !ehrTat_(r.e) && r.st.target && r.st.via === 'file' && r.st.reg < r.st.paceN * .9;
+      return '<tr><td style="' + td + '"><a href="' + EH.APP_URL + '#ev-' + encodeURIComponent(r.e.id) + '/reg">' + ehH_(r.e.name) + '</a><br><span style="color:#4F5B68">' + ehD2_(r.e.start) + '</span></td><td style="' + td + (low ? ';color:#B83A2E;font-weight:600' : '') + '">' + (ehrTat_(r.e) ? 'Không cần tuyển sinh' : r.st.reg + (r.st.target ? ' / ' + r.st.target + ' (' + r.st.pct + '%)' : '')) + '</td><td style="' + td + '">' + (r.st.target && !ehrTat_(r.e) ? '≈ ' + r.st.paceN : '—') +
         '</td><td style="' + td + '">' + (r.cur ? ehH_(r.cur.k + ' · ' + r.cur.name) : 'Đã qua mọi cổng') + '</td><td style="' + td + (r.sk ? ';color:#B83A2E' : ';color:#888') + '">' + (r.sk ? ehH_(r.sk.miss.join('; ')) : '—') + '</td></tr>'; }).join('') + '</table>',
     text: 'Tuyển sinh & cổng kiểm soát:\n' + rows.map(function(r){ return '- ' + r.e.name + ' · ' + r.st.reg + (r.st.target ? '/' + r.st.target : '') + (r.sk ? ' · tắc ' + r.sk.k + ': ' + r.sk.miss.join('; ') : ''); }).join('\n') };
 }
@@ -445,7 +422,7 @@ function ehPartner_(p){
   var today = ehIso_(new Date()), R = ehgRegGet_(ss)[ev.id] || {}, st = ehgStats_(ev, R, P, today), mine = st.byP.filter(function(x){ return x.id === ehS_(pt.id); })[0] || {};
   var days = {}; if (R.f && R.f.days && Object.keys(R.f.days).length) days = R.f.days; else { var prev = 0; Object.keys(R.hist || {}).sort().forEach(function(d){ days[d] = Math.max(0, R.hist[d] - prev); prev = R.hist[d]; }); }
   var out = { ok: true, partner: { name: ehS_(pt.name), quota: mine.quota || 0, n: mine.n }, event: { name: ehS_(ev.name), start: ehS_(ev.start), end: ehS_(ev.end || ev.start), city: ehS_(ev.city), venue: ehS_(ev.venue), type: ehS_(ev.type), format: ehS_(ev.format) },
-    target: st.target, reg: st.reg, conf: st.conf, pct: st.pct, paceN: st.paceN, dleft: st.dleft, days: days, at: R.at || '', owner: ehS_(ev.Owner), sample: !!ehS_(ev.sample) };
+    can: ehrTat_(ev) ? 0 : 1, target: st.target, reg: st.reg, conf: st.conf, pct: st.pct, paceN: st.paceN, dleft: st.dleft, days: days, at: R.at || '', owner: ehS_(ev.Owner), sample: !!ehS_(ev.sample) };
   try { c.put('ehp_' + k, JSON.stringify(out), 600); } catch(e){}
   return out;
 }
