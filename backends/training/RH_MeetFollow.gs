@@ -85,20 +85,20 @@ function mfAct_(p, me) {
     MTG_MEM = {}; var a = mfRows_().filter(function (z) { return z.id === hubNorm(p.id); })[0], x = a && mtgFind_(a.mid);
     if (!a || a.st === 'cancel' || !x) return { ok: false, code: 'STALE', error: 'Việc này đã được người ghi meeting note bỏ.' };
     if (!mtgSame_(a.pic, me.pic) && !me.admin) return { ok: false, code: 'PERM', error: 'Chỉ ' + a.pic + ' được cập nhật việc này.' };
-    var due = p.due == null ? a.due : hubNorm(p.due).slice(0, 10), today = mtgToday_(), why = hubNorm(p.reason).slice(0, 500), first = !a.planAt, moved = '';
+    var due = p.due == null ? a.due : hubNorm(p.due).slice(0, 10), today = mtgToday_(), why = hubNorm(p.reason).slice(0, 500), first = !a.planAt, moved = '';   /* 29/12/2026: chưa đặt deadline vẫn cập nhật được tiến độ, kết quả; đã có deadline thì không bỏ trống được */
     if (!/^(upd|done|reopen)$/.test(op)) return { ok: false, code: 'INPUT', error: 'Lệnh không hợp lệ.' };
     if (op !== 'reopen') {
       var sb = p.subs == null ? null : mfSubs_(p.subs); if (typeof sb === 'string') return { ok: false, code: 'INPUT', error: sb };
       if (op === 'done' && !due) due = today;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || mtgShift_(due, 0) !== due) return { ok: false, code: 'INPUT', error: 'Điền deadline.' };
-      if (due !== a.due && due < today) return { ok: false, code: 'INPUT', error: 'Deadline phải từ hôm nay trở đi.' };
+      if (!due && a.due) due = a.due; if (due && (!/^\d{4}-\d{2}-\d{2}$/.test(due) || mtgShift_(due, 0) !== due)) return { ok: false, code: 'INPUT', error: 'Deadline không đúng.' };
+      if (!due) first = false; if (due !== a.due && due < today) return { ok: false, code: 'INPUT', error: 'Deadline phải từ hôm nay trở đi.' };
       if (a.due && due > a.due) { if (!why) return { ok: false, code: 'INPUT', error: 'Ghi lý do lùi deadline để cả nhóm biết.' }; moved = a.due; a.moves = a.moves.concat([{ from: a.due, to: due, why: why, at: mtgNow_() }]).slice(-20); }
       if (p.result != null) a.res = mfStamp_(a.res, p.result, a.start);
       if (op === 'done' && !a.res) return { ok: false, code: 'INPUT', error: 'Ghi kết quả trước khi hoàn thành.' };
       a.due = due; if (sb) a.subs = sb; if (first) a.planAt = mtgNow_();
       if (p.pct != null) a.pct = Math.max(0, Math.min(100, Math.round(+p.pct) || 0));
     }
-    if (op === 'done') { a.st = 'done'; a.pct = 100; a.doneAt = mtgNow_(); } else { if (op === 'reopen') a.pct = 90; a.st = 'plan'; a.doneAt = ''; if (a.pct >= 100) a.pct = 90; }
+    if (op === 'done') { a.st = 'done'; a.pct = 100; a.doneAt = mtgNow_(); } else { if (op === 'reopen') a.pct = 90; a.st = a.due ? 'plan' : 'open'; a.doneAt = ''; if (a.pct >= 100) a.pct = 90; }
     a.ver++; a.upAt = mtgNow_(); a.upBy = me.pic; mfWrite_(a); mtgBust_();
     if (op === 'done') MF_OUT.push(['done', x, a]); else if (first) MF_OUT.push(['plan', x, a]); else if (moved) MF_OUT.push(['move', x, a, moved, why]);
     return { ok: true, item: mtgOut_(mtgFind_(x.id), me), aid: a.id };
