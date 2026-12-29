@@ -8,5 +8,5 @@ export function server(o = {}) {
   if (o.today) run('mtgToday_ = function(){ return "' + o.today + '"; }; mtgNow_ = function(){ return "' + o.today + ' 09:00"; };');
   const f = (pic, action, p) => JSON.parse(JSON.stringify(c.mtgRoute_(action, { ...p, tk: pic })));
   f.assign = (pic, op, p) => { try { return JSON.parse(JSON.stringify(c.apiCrmAssign({ ...p, op, tk: pic }))); } catch (e) { return { ok: false, error: e.message }; } }; f.mails = c.MAILS; f.user = (pic, level, dept) => { c.USERS.push({ pic, level, admin: false, active: true, dept, local: pic.toLowerCase() }); };
-  return f;
+  f.book = book; f.run = run; return f;
 }

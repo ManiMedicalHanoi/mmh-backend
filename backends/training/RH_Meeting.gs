@@ -30,7 +30,9 @@ var MTG = {
     ['SURG', 'Surgical Sales', '', 'Giang, Viet Ha, Khang, Thang, Tuyen'],
     ['BO', 'Back Office', '', 'Hoa, Dam Ha, Hau, Ngoc, Dam Viet, Mai'],
     ['MMH', 'MMH', 'Trang', 'Nguyen Ha']
-  ], MAX_NOTE: 20000
+  ], MAX_NOTE: 20000,
+  /* danh sách mặc định cũ đã ghi sẵn vào sheet mà chưa ai phân công lại ⇒ dùng mặc định mới (29/12/2026: nhóm MKT thêm Giang) */
+  OLD: { MKT: 'Thuong, Minh Trang, Duc Anh, Trang, Tuyen' }
 };
 var MTG_MEM = {};
 function mtgTz_() { return 'Asia/Ho_Chi_Minh'; }
@@ -59,7 +61,7 @@ function mtgSh_(k) {
 function mtgTeams_() {
   if (MTG_MEM.t) return MTG_MEM.t;
   var sh = mtgSh_('t'), last = sh.getLastRow(), by = {};
-  if (last > 1) sh.getRange(2, 1, last - 1, 4).getValues().forEach(function (r) { by[hubNorm(r[0]).toUpperCase()] = { note: mtgList_(r[2]), members: mtgList_(r[3]) }; });
+  if (last > 1) sh.getRange(2, 1, last - 1, 5).getValues().forEach(function (r) { var k = hubNorm(r[0]).toUpperCase(); if (!hubNorm(r[4]) && MTG.OLD[k] && hubNorm(r[3]) === MTG.OLD[k]) r[3] = MTG.TEAMS.filter(function (d) { return d[0] === k; })[0][3]; by[hubNorm(r[0]).toUpperCase()] = { note: mtgList_(r[2]), members: mtgList_(r[3]) }; });
   var all = [], out = MTG.TEAMS.map(function (d) {
     var x = by[d[0]] || { note: mtgList_(d[2]), members: mtgList_(d[3]) };
     var t = { id: d[0], name: d[1], note: x.note, members: x.members };
@@ -129,7 +131,7 @@ function mtgRid_(p, fn) {
 }
 function mtgPeople_() { return rhUsers().filter(function (u) { return u.active && !/^test/i.test(u.pic) && !/thai|\bTH\b/i.test(u.dept || '') && !/^manithailand/i.test(u.local || '') && !/^owen/i.test(u.local || ''); }).map(function (u) { return u.pic; }); }
 function mtgBoot_(p, me) {
-  var gen = mtgGen_(), key = gen + '|' + mtgToday_().slice(0, 7) + '|' + (me.boss ? 1 : 0) + (me.admin ? 1 : 0);
+  var gen = mtgGen_(), key = 'v2|' + gen + '|' + mtgToday_().slice(0, 7) + '|' + (me.boss ? 1 : 0) + (me.admin ? 1 : 0);
   if (hubNorm(p.since) && hubNorm(p.since) === key) return { ok: true, same: true, gen: key };
   var items = mtgRows_().filter(function (x) { return !x.del; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 140).map(function (x) { return mtgOut_(x, me); });
   var out = { ok: true, gen: key, from: MTG.FROM, today: mtgToday_(), me: me, items: items,
