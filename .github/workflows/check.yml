@@ -46,6 +46,8 @@ jobs:
         run: node tools/crm/join_test.mjs
       - name: Test địa bàn Surgical Viet Ha / Thang / Khang (luật chung + đổi PIC trên CRM, dữ liệu giả)
         run: node tools/terr_test.mjs && node tools/crm/terr_test.mjs && node tools/crm/ten_test.mjs
+      - name: Test lịch sử chăm sóc của case Mở mới (5 máy chủ CRM, dữ liệu giả)
+        run: node tools/crm/nacare_test.mjs
       - name: Thử đếm lệnh thiếu đăng nhập (5 máy chủ CRM)
         run: node tools/crm/access_test.mjs
       - name: Thử bản lưu tạm nén của máy chủ CRM (dữ liệu giả)
