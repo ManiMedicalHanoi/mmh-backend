@@ -700,7 +700,7 @@ function ehSave_(p){
     if (!me.manager) allow = allow.filter(function(k){ return k !== 'Owner'; });
     allow.forEach(function(k){ if (k in d && ehS_(d[k]) !== ehS_(ev[k])){ ch.push(k + ': ' + ehS_(ev[k]) + ' → ' + ehS_(d[k])); ev[k] = ehS_(d[k]); } });
     if (!ch.length) return { ok:true, event: ehClean2_(ev) };
-    ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev); if ('regOn' in d) try { CacheService.getScriptCache().remove('ehg_tick'); } catch(x){}   /* bật, tắt tuyển sinh ⇒ lượt đồng bộ kế đọc lại số đăng ký */
+    ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev); if ('regOn' in d) ehrBoCho_(ss, ev, me, now); if ('regOn' in d) try { CacheService.getScriptCache().remove('ehg_tick'); } catch(x){}   /* bật, tắt tuyển sinh ⇒ lượt đồng bộ kế đọc lại số đăng ký */
     try { ehPlanFill_(ev, allow.filter(function(k){ return k in d; })); } catch(x){}   /* v2.1: sửa trên app ⇒ ghi vào file tổng do hệ thống tạo */
     /* đổi đội ⇒ việc chưa giao tay (người = người cũ của vai trò) đổi theo */
     var tasks = ehRead_(ss, 'TASKS'), moved = [];

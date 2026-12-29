@@ -239,7 +239,7 @@ function ehSave4_(ss, me, op, d, events, evBy, now){
     var ch = [];
     if ('regUrl' in d && ehS_(d.regUrl) !== ehS_(ev.regUrl)){ ev.regUrl = ehS_(d.regUrl); ch.push('Nguồn đăng ký'); }
     if ('target' in d && ehgNum_(d.target) !== ehgNum_(ev.target)){ ev.target = ehgNum_(d.target) || ''; ch.push('Mục tiêu ' + ev.target); }
-    if ('regOn' in d && /^(Có|Không|)$/.test(ehS_(d.regOn)) && ehS_(d.regOn) !== ehS_(ev.regOn)){ ev.regOn = ehS_(d.regOn); ch.push(ev.regOn === 'Không' ? 'Không cần tuyển sinh' : 'Có tuyển sinh'); }
+    if ('regOn' in d && /^(Có|Không|)$/.test(ehS_(d.regOn)) && ehS_(d.regOn) !== ehS_(ev.regOn)){ ev.regOn = ehS_(d.regOn); ch.push(ev.regOn === 'Không' ? 'Không cần tuyển sinh' : 'Có tuyển sinh'); ehrBoCho_(ss, ev, me, now); }
     if ('regLoc' in d){ var lm = ehrChu_(ehrLoc_(d.regLoc)); if (lm !== ehrChu_(ehrLoc_(ev.regLoc))){ ev.regLoc = lm; var lo = ehrLoc_(lm); ch.push('Lọc đăng ký: ' + (lo.e === '*' ? 'cả tab' : lo.e || 'tự khớp tên') + (lo.t ? ', từ ' + ehD2_(lo.t) : '') + (lo.d ? ', đến ' + ehD2_(lo.d) : '')); } }
     if (ch.length){ ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev); ehLog_(ss, me, 'Tuyển sinh', ev.id, '', ch.join(' · ')); }
     EHR_NHO = {}; try { ehgRegTick_(true, ehS_(ev.id)); } catch(e){} CacheService.getScriptCache().remove('ehg_' + ehS_(ev.id));
@@ -287,7 +287,8 @@ function ehgMail_(ev, pt, rule, st, intro, R){
   var rows = [];
   rows.push(['Sự kiện', ehS_(ev.name)], ['Thời gian', when + (st.dleft != null && st.dleft >= 0 ? ' (còn ' + st.dleft + ' ngày)' : '')]);
   if (where) rows.push(['Địa điểm', where]);
-  rows = rows.concat(ehtDong_(ev, pt, st, R));   /* v2.8: hoàn tất / chưa hoàn tất, MMH mời / nhà phân phối mời, còn thiếu */
+  var tat = ehrTat_(ev); if (!tat) rows = rows.concat(ehtDong_(ev, pt, st, R));   /* v3.1: sự kiện không cần tuyển sinh ⇒ thư chỉ báo lịch, không có số khách */
+    /* v2.8: hoàn tất / chưa hoàn tất, MMH mời / nhà phân phối mời, còn thiếu */
   var lead = intro ? String(intro) :
     rule === 'final' ? (st.dleft === 1 ? 'MANI Medical Hanoi xin thông báo sự kiện diễn ra vào ngày mai, thông tin chi tiết như sau:' : 'MANI Medical Hanoi xin thông báo lịch sự kiện, thông tin chi tiết như sau:') :
     rule === 'thieu' ? 'MANI Medical Hanoi xin thông báo số khách đăng ký hiện chưa đạt mục tiêu của sự kiện, thông tin chi tiết như sau:' :
@@ -297,10 +298,10 @@ function ehgMail_(ev, pt, rule, st, intro, R){
   var html = '<div style="font-family:Aptos,Calibri,Arial,sans-serif;font-size:14px;line-height:1.55;color:#232C36">' +
     '<p>Kính gửi Quý đối tác ' + ehH_(ehS_(pt.name)) + (ehS_(pt.contact) ? ' (' + ehH_(pt.contact) + ')' : '') + ',</p><p>' + ehH_(lead).replace(/\n/g, '<br>') + '</p>' +
     '<table style="border-collapse:collapse;margin:4px 0 14px">' + rows.map(function(r){ return '<tr><td style="' + td + ';color:#4F5B68">' + ehH_(r[0]) + '</td><td style="' + td + ';font-weight:600">' + ehH_(r[1]) + '</td></tr>'; }).join('') + '</table>' +
-    '<p>Quý đối tác có thể xem số đăng ký cập nhật hằng ngày tại: <a href="' + link + '">' + link + '</a></p>' +
+    (tat ? '' : '<p>Quý đối tác có thể xem số đăng ký cập nhật hằng ngày tại: <a href="' + link + '">' + link + '</a></p>') +
     '<p>Mọi trao đổi xin vui lòng phản hồi email này.</p><p>Trân trọng,<br><b>' + ehH_(ow) + '</b><br>' + ehH_(title) + ' · MANI Medical Hanoi</p></div>';
   var text = 'Kính gửi Quý đối tác ' + ehS_(pt.name) + ',\n\n' + lead + '\n\n' + rows.map(function(r){ return '- ' + r[0] + ': ' + r[1]; }).join('\n') +
-    '\n\nXem số đăng ký cập nhật hằng ngày: ' + link + '\n\nTrân trọng,\n' + ow + '\n' + title + ' · MANI Medical Hanoi';
+    (tat ? '' : '\n\nXem số đăng ký cập nhật hằng ngày: ' + link) + '\n\nTrân trọng,\n' + ow + '\n' + title + ' · MANI Medical Hanoi';
   var subj = (rule === 'final' ? 'Thông báo lịch sự kiện' : rule === 'thieu' || rule === 'low' ? 'Thông báo số khách còn thiếu' : 'Cập nhật tuyển sinh') + ': ' + ehS_(ev.name) + ' (' + when + ')';
   var cc = [ehS_(pt.cc), owMail].filter(String).join(',');
   return { to: ehS_(pt.email), cc: cc, subject: subj, html: html, text: text, from: ow };
