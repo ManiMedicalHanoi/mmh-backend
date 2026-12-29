@@ -28,7 +28,7 @@
    v1.6 (29/12/2026, người dùng yêu cầu): số No. của việc đổi khi có việc mới chèn vào ⇒ sổ có thêm dòng cho CÙNG một việc và trước đây bị trừ 2 điểm.
      Nay gộp bằng kdkMerge_ (cùng PIC + tên việc + Key task + hạn, thời gian quá hạn không chồng nhau) ⇒ 1 điểm. Hai dòng cùng quá hạn trong cùng một ngày
      là hai việc thật ⇒ vẫn 2 điểm. Lượt đi khách trên CRM (số W…) cố định ⇒ không gộp. Yêu cầu gia hạn đã duyệt cũng khớp theo tên việc + hạn.
-   Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
+   Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&brief=1 chỉ số đếm][&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
   VER: '1.6',
   FROM: '2026-12-04',
@@ -239,11 +239,20 @@ function kdkTick_() {
   if (today < kdkFrom_() || hm < '0730' || hm > '2200') return;
   var last = +(P.getProperty('KDK_AT') || 0); if (Date.now() - last < KDK.EVERY_MIN * 60000) return;
   P.setProperty('KDK_AT', String(Date.now()));
-  kdkApply_(true);
+  try { kdkApply_(true); P.deleteProperty('KDK_ERR'); } catch (e) { P.setProperty('KDK_ERR', new Date().toISOString() + ' ' + String(e).slice(0, 300)); throw e; }
 }
 
 /* ⑤ API: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run */
 function kdkApi_(p) {
+  var out = kdkApi0_(p);
+  if (kdkS_(p.brief) !== '1' || !out || !out.ok) return out;
+  /* brief=1: chỉ số đếm, không tên người / tên việc (nhật ký GitHub công khai) */
+  var P = PropertiesService.getScriptProperties(), g = out.groups || [];
+  return { ok: true, ver: out.ver, misses: out.misses, skip: out.skip, err: (out.err || []).length, writes: out.writes || 0, noRow: (out.noRow || []).length,
+    changed: g.filter(function (x) { return x.change; }).length, given: g.reduce(function (a, x) { return a + (x.change ? x.prev - x.n : 0); }, 0),
+    last: P.getProperty('KDK_LAST'), tick: P.getProperty('KDK_AT') ? new Date(+P.getProperty('KDK_AT')).toISOString() : null, tickErr: P.getProperty('KDK_ERR') || null };
+}
+function kdkApi0_(p) {
   var KEY = '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0';
   if (kdkS_(p.key) !== KEY.slice(-8)) return { ok: false, error: 'key' };
   var op = kdkS_(p.op) || 'status';
