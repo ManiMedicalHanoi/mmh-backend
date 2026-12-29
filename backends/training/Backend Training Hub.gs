@@ -171,7 +171,7 @@
 
 var HUB = {
 
-  VERSION: '3.94',   // ★ 28/12/2026 — v3.94 họp định kỳ (RH_Meeting.gs: mtgBoot / mtgSave / mtgDel / mtgTeam), việc cần follow sau họp (RH_MeetFollow.gs: mtgAct / mtgFollow, email sáng mfTick_), mọi người giao việc cho nhau + đề xuất lại hạn (RH_CrmAssign.gs v2.0); trước: v3.93 kho ảnh bệnh viện: ảnh mô phỏng + nạp ảnh đi địa bàn (RH_HospImg.gs v1.1: hsImgTake); v3.92 kho ảnh bệnh viện công lập; v3.91 rhFullName: họ tên đầy đủ (cột FullName của RH_Users) cho báo cáo tuần (RH_FullName.gs); trước: v3.90 thêm Thang (Surgical Sales) + nmTeam (RH_NewMember.gs); trước: v3.89 vbkTick_: đánh thức bot BÁO CÁO HOẠT ĐỘNG NGÀY của Sales VN (visit-daily.yml, RH_VisitKick.gs v1.2); trước: v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
+  VERSION: '3.95',   // ★ 29/12/2026 — v3.95 rhSaveSession nhận summary, không cần gửi lại chủ đề; rhSessions trả summary cho trainer; họp định kỳ từ 01/2027, không nhắc việc chưa có deadline; trước: ★ 28/12/2026 — v3.94 họp định kỳ (RH_Meeting.gs: mtgBoot / mtgSave / mtgDel / mtgTeam), việc cần follow sau họp (RH_MeetFollow.gs: mtgAct / mtgFollow, email sáng mfTick_), mọi người giao việc cho nhau + đề xuất lại hạn (RH_CrmAssign.gs v2.0); trước: v3.93 kho ảnh bệnh viện: ảnh mô phỏng + nạp ảnh đi địa bàn (RH_HospImg.gs v1.1: hsImgTake); v3.92 kho ảnh bệnh viện công lập; v3.91 rhFullName: họ tên đầy đủ (cột FullName của RH_Users) cho báo cáo tuần (RH_FullName.gs); trước: v3.90 thêm Thang (Surgical Sales) + nmTeam (RH_NewMember.gs); trước: v3.89 vbkTick_: đánh thức bot BÁO CÁO HOẠT ĐỘNG NGÀY của Sales VN (visit-daily.yml, RH_VisitKick.gs v1.2); trước: v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
   // VERSION: '3.88',   // ★ 23/12/2026 — v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
   // VERSION: '3.87',   // ★ 22/12/2026 — v3.87 quiz mở đầu bài đào tạo Quản lý khách hàng trọng điểm (RH_KeyAcc.gs: kaMeta / kaStart / kaDone / kaBoard / kaDiag, hwWarm ▸ kaTick_, MMH_NameMatch.gs); trước: ★ 19/12/2026 — v3.86 Claim theo MMH-SOP-008 bản chốt: 4.1 khiếu nại giao hàng ⇒ MMH Sale Support, 4.2 chất lượng ⇒ PTL (RH_Claim.gs v1.2); v3.85 Claim theo MMHSOP_008 R7 bản 19/12: 5 bước, nhánh MMHSOP_002 ⇒ Purchasing & Sales Support Executive (RH_Claim.gs v1.1); v3.84 Google Form CCF ⇒ hồ sơ Claim (RH_ClaimForm.gs: clmForm, hwWarm ▸ clfTick_); v3.83 hệ thống Claim MMHSOP_008 (RH_Claim.gs: clmBoot / clmGet / clmCreate / clmAct / clmUpload / clmMonth / clmSetup, hwWarm ▸ clmTick_); trước: ★ 13/12/2026 — v3.82 Giám sát hệ thống (RH_Monitor.gs: monState / monSnap / monPut / monData / monSave, hwWarm ▸ monTick_); trước: ★ 12/12/2026 — v3.81 kho thông số kỹ thuật đối thủ dao + chỉ khâu nhãn khoa (RH_SpecStore.gs: tsGet / tsPutBrand / tsNew / tsReq, hsPut kind=ts); trước: ★ 11/12/2026 — v3.78 kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs: mcList / mcReq / mcGet / mcStep / mcFile / mcPut); trước: ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
                      // 3.29 — claimCert: nút Nhận chứng chỉ (tạo / gửi lại chứng chỉ qua email)
@@ -5456,10 +5456,17 @@ function apiRhSaveSession(p) {
   return hubRhOnce(p, function(){
     var q = {};
     ['sid','topic','purpose','date','timeFrom','timeTo','category','type','trainer','audience','meetingLink','assessment','assessmentResult'].forEach(function(k){ if (p[k] !== undefined) q[k] = p[k]; });
+    // ★ v3.95 (29/12/2026) — cập nhật nhanh từ Report Hub (đổi trạng thái, ghi kết quả): không cần gửi lại chủ đề, ngày; kết quả vào cột Summary
+    var s0 = hubNorm(p.sid) ? hubFindSession(hubNorm(p.sid)) : null;
+    if (s0 && p.topic === undefined) q.topic = s0.topic;
+    if (s0 && p.summary !== undefined) {
+      var sm1 = hubNorm(p.summary), sm0 = hubNorm(s0.summary);   // sum0 = nội dung app đang hiện; khác nội dung trên Sheet (vừa có người ghi) ⇒ giữ cả hai
+      q.summary = !sm0 || sm0 === hubNorm(p.sum0) || sm1.indexOf(sm0) >= 0 ? sm1 : sm1 && sm0.indexOf(sm1) < 0 ? sm0 + '\n' + sm1 : sm0;
+    }
     if (!hubNorm(p.sid)) q.status = 'Plan';
     else if (hubNorm(p.status)) q.status = p.status;
     q.createFolder = '0';
-    if (!hubNorm(q.date)) return {ok:false, error:'Vui lòng chọn ngày đào tạo.'};
+    if (!s0 && !hubNorm(q.date)) return {ok:false, error:'Vui lòng chọn ngày đào tạo.'};
     var lead = hubCopy(u); lead.role = 'admin';          // Leader tạo được buổi cho trainer khác
     var r = apiSaveSession(q, lead);
     if (r && r.ok) {
@@ -5579,6 +5586,7 @@ function apiRhSessions(p) {
   hubRhKeyOk(p);
   var actor = null;
   try { if (hubNorm(p.actor)) actor = hubRhActor(p, false); } catch (e) {}
+  var signed = !!actor && !!hubNorm(p.tk) && !!rhCheck(p.tk).u;
   var from = hubNorm(p.from), to = hubNorm(p.to);
   var nameOf = {};
   hubReadUsers().forEach(function(u){ nameOf[hubPrefix(u.email)] = u.name; });
@@ -5592,7 +5600,8 @@ function apiRhSessions(p) {
               category:s.category, type:s.type, trainer:s.trainer, audience:s.audience, status:s.status,
               folderUrl:s.folderUrl, meetingLink:s.meetingLink, recordLink:s.recordLink, invited:s.preSent,
               quizStatus:s.quizStatus, completion:s.completion, people:hubUniq(people),
-              canEdit:actor ? hubRhCanSession(actor, s) : false});
+              canEdit:actor ? hubRhCanSession(actor, s) : false,
+              summary:signed && hubRhCanSession(actor, s) ? hubNorm(s.summary) : undefined});   // ★ v3.95 — chỉ người phụ trách buổi, có phiên đăng nhập
   });
   out.sort(function(a, b){ return (a.date + (a.timeFrom || '')).localeCompare(b.date + (b.timeFrom || '')); });
   return {ok:true, sessions:out, appUrl:hubAppUrl()};

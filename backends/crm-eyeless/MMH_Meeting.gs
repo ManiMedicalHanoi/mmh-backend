@@ -1,14 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * MMH_Meeting.gs — v1.1 (29/12/2026, Giám đốc yêu cầu) — GIỐNG HỆT ở marketing · backoffice · crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi khác)
+ * MMH_Meeting.gs — v1.2 (29/12/2026, Giám đốc yêu cầu) — GIỐNG HỆT ở marketing · backoffice · crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi khác)
  * HỌP ĐỊNH KỲ (Meeting 1 giữa tháng · Meeting 2 cuối tháng của từng nhóm, MMH Monthly Meeting đầu tháng) vào BÁO CÁO TUẦN của MỌI người tham dự.
  *   · Dữ liệu do Training Hub ghi (RH_Meeting.gs, sheet RH_Meetings của Training Master) — ở đây CHỈ ĐỌC, không chép vào sheet WEEKLY / ALL TASK.
  *   · mtgKeys_(): Key task ảo, 1 sub-task / người tham dự (cùng dạng readWeekly / stRead_) ⇒ có trong email + PDF báo cáo tuần, ngày họp tính là đã có việc (MMH_PlanGap / MMH_DayGap).
  *   · Việc cần follow sau họp (sheet RH_MeetActions, RH_MeetFollow.gs): việc của đúng người phụ trách, như việc thường (cần cập nhật kết quả, tính quá hạn).
  *     Report Hub (marketing · backoffice): mỗi việc = 1 KEY TASK riêng của người phụ trách; CRM: sub-task dưới cuộc họp (Sales chỉ có Key task cố định). Sub-task người phụ trách tự chia (cột Subs) in kèm kết quả.
- *   · Chưa có meeting note mà đã tới ngày họp ⇒ chỉ NGƯỜI GHI bị nhắc cập nhật (MMH_ReportReady.gs), người tham dự không bị chặn, không tính quá hạn.
+ *   · v1.2 (người dùng yêu cầu): meeting note KHÔNG tính hạn. Chưa có note thì không ai bị nhắc, bị chặn gửi báo cáo tuần hay tính quá hạn, kể cả người ghi.
  * Lỗi đọc ⇒ trả rỗng, báo cáo vẫn gửi. Tắt khẩn cấp: Script Property MTG_OFF = 1. Không thêm dịch vụ Google mới.
  * ═══════════════════════════════════════════════════════════════════════ */
-var MTGV = { VER:'1.1', MASTER:'1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ', SHEET:'RH_Meetings', ACTS:'RH_MeetActions', SRC:'Họp định kỳ', NAME:{ MKT:'Marketing', DENTAL:'Dental Sales', SURG:'Surgical Sales', BO:'Back Office' } };
+var MTGV = { VER:'1.2', MASTER:'1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ', SHEET:'RH_Meetings', ACTS:'RH_MeetActions', SRC:'Họp định kỳ', NAME:{ MKT:'Marketing', DENTAL:'Dental Sales', SURG:'Surgical Sales', BO:'Back Office' } };
 var MTGV_MEM = null;
 function mtgV_(v){
   if (Object.prototype.toString.call(v) === '[object Date]') return isNaN(v.getTime()) ? '' : Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', v.getFullYear() < 1905 ? 'HH:mm' : 'yyyy-MM-dd');
@@ -50,9 +50,9 @@ function mtgKeys_(){
     var k = { no:'M', row:0, keyTask:key, name:key, subTask:'', type:'Meeting', pic:x.by, result:'', start:x.date, planned:x.date, revised:'', actual:done ? x.date : '', status:done ? 'Completed' : 'To Do', progress:done ? 100 : 0, vSrc:'meet', __src:MTGV.SRC };
     var acts = [];
     k.subs = all.map(function(p){
-      var me = lo(p) === lo(x.by), st = done || (!me && x.date < today) ? 'Completed' : 'To Do';
+      var st = done || x.date < today ? 'Completed' : 'To Do';
       return { no:'M', row:0, parentNo:'M', name:nm, subTask:nm, type:'Meeting', pic:p, start:x.date, planned:x.date, revised:'', actual:st === 'Completed' ? x.date : '', status:st, progress:st === 'Completed' ? 100 : 0,
-        result:done ? x.note : me ? '' : 'Meeting note: ' + x.by + ' sẽ cập nhật.', vSrc:me ? '' : 'meet', __noOd:!me, __src:MTGV.SRC };
+        result:done ? x.note : 'Meeting note: ' + x.by + ' sẽ cập nhật.', vSrc:'meet', __noOd:true, __src:MTGV.SRC };
     });
     (x.acts || []).forEach(function(a){
       var list = a.res ? (a.subs || []).map(function(z){ return '- ' + z.n + (a.st === 'done' || z.s ? ': xong' : z.d ? ' (hạn ' + z.d.slice(8, 10) + '/' + z.d.slice(5, 7) + ')' : ''); }) : [];

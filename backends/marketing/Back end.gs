@@ -464,9 +464,16 @@ function canAssignUser(user){
   for(var e in USER_MAP){ if(USER_MAP[e].pic===user.pic) return !!USER_MAP[e].canAssign; }
   return false;
 }
+/* ⭐ 29/12/2026 (người dùng yêu cầu): MỖI NGƯỜI CHỈ SỬA ĐƯỢC VIỆC CỦA MÌNH, kể cả trưởng nhóm, HOD, Giám đốc. Xem việc người khác, giao việc (addKey / addSub cho người khác),
+   nhắc việc, duyệt gia hạn / nội dung (MMH_TaskFlow.gs) vẫn như cũ. Ô PIC ghi nhiều người ⇒ từng người trong đó sửa được.
+   Ô PIC trống hoặc không phải nhân sự đang làm (USER_MAP) ⇒ người có canAssign sửa, để dòng không bị bỏ quên. Trước đây canAssign sửa được mọi việc. */
+function picList_(pic){ return String(pic == null ? '' : pic).split(/[,;\/&+\n]/).map(function(x){ return x.trim().toLowerCase(); }).filter(String); }
+function picKnown_(p){ for(var e in USER_MAP){ if(String(USER_MAP[e].pic).trim().toLowerCase() === p) return true; } return false; }
 function canEditPic(user, pic){
-  if(canAssignUser(user)) return true;
-  return String(pic||'').trim().toLowerCase() === String(user.pic||'').trim().toLowerCase();
+  if(!user || !user.pic) return false;
+  var L = picList_(pic);
+  if(L.indexOf(String(user.pic).trim().toLowerCase()) >= 0) return true;
+  return !L.some(picKnown_) && canAssignUser(user);
 }
 
 /* ══════════════ ACTIVITY LOG ══════════════ */
@@ -1232,7 +1239,7 @@ function updateWeeklyRow(user, p){
   var pic = String(sh.getRange(row, 8).getValue()||'');
   if(_vsLocked(sh, row)) return { ok:false, error:_vsMsg() };   /* ⭐ v9 */
   var _evKey = (typeof evsIsEventKeyRow==='function') && evsIsEventKeyRow(sh, row);   /* ⭐ 13/10/2026: key sự kiện — giữ tên / loại */
-  if(!canEditPic(user, pic) && !(_evKey && canAssignUser(user))) return { ok:false, error:'Bạn chỉ được sửa task của mình ('+pic+' không phải bạn).' };
+  if(!canEditPic(user, pic)) return { ok:false, error:'Bạn chỉ được sửa task của mình ('+pic+' không phải bạn).' };
   var _oldRes = String(sh.getRange(row,9).getValue()||'');   /* 26/12/2026 — MMH_ReportReady.gs: nhật ký ghi rõ lần đổi kết quả */
   var _prevSt = String(sh.getRange(row,14).getValue()||'');   /* ⭐ v12.4: trạng thái TRƯỚC khi sửa */
   var u = p.updates;

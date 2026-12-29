@@ -472,9 +472,16 @@ function canAssignUser(user){
   for(var e in USER_MAP){ if(USER_MAP[e].pic===user.pic) return !!USER_MAP[e].canAssign; }
   return false;
 }
+/* ⭐ 29/12/2026 (người dùng yêu cầu): MỖI NGƯỜI CHỈ SỬA ĐƯỢC VIỆC CỦA MÌNH, kể cả trưởng nhóm, HOD, Giám đốc. Xem việc người khác, giao việc (addKey / addSub cho người khác),
+   nhắc việc, duyệt gia hạn / nội dung (MMH_TaskFlow.gs) vẫn như cũ. Ô PIC ghi nhiều người ⇒ từng người trong đó sửa được.
+   Ô PIC trống hoặc không phải nhân sự đang làm (USER_MAP) ⇒ người có canAssign sửa, để dòng không bị bỏ quên. Trước đây canAssign sửa được mọi việc. */
+function picList_(pic){ return String(pic == null ? '' : pic).split(/[,;\/&+\n]/).map(function(x){ return x.trim().toLowerCase(); }).filter(String); }
+function picKnown_(p){ for(var e in USER_MAP){ if(String(USER_MAP[e].pic).trim().toLowerCase() === p) return true; } return false; }
 function canEditPic(user, pic){
-  if(canAssignUser(user)) return true;
-  return String(pic||'').trim().toLowerCase() === String(user.pic||'').trim().toLowerCase();
+  if(!user || !user.pic) return false;
+  var L = picList_(pic);
+  if(L.indexOf(String(user.pic).trim().toLowerCase()) >= 0) return true;
+  return !L.some(picKnown_) && canAssignUser(user);
 }
 
 /* ══════════════ ACTIVITY LOG ══════════════ */
@@ -1223,10 +1230,7 @@ function picListHas(cell, pic){
   var tp = String(pic||'').trim().toLowerCase(); if(!tp) return false;
   return splitPics(cell).some(function(x){ return x.toLowerCase() === tp; });
 }
-function canEditMonthPic(user, cell){
-  if(canAssignUser(user)) return true;
-  return picListHas(cell, user && user.pic);
-}
+function canEditMonthPic(user, cell){ return canEditPic(user, cell); }   /* 29/12/2026: mỗi người chỉ sửa mục của mình (ô ghi nhiều người ⇒ từng người) */
 /* ghi 1 ô an toàn: ô có danh sách chọn từ chối giá trị lạ thì bỏ qua, KHÔNG làm hỏng cả lệnh lưu */
 function setCellSafe(sh, row, col, val){
   try{ sh.getRange(row, col).setValue(val); return true; }catch(e){ return false; }
