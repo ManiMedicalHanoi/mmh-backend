@@ -1,5 +1,5 @@
 /*************************************************************************************************
- * MMH — MKT_EventHubGhiDanh.gs   (Event Hub v3.2 · 29/12/2026) — LINK ĐĂNG KÝ SỰ KIỆN DÙNG CHUNG (nhóm Marketing đề xuất)
+ * MMH — MKT_EventHubGhiDanh.gs   (Event Hub v3.2.1 · 29/12/2026) — LINK ĐĂNG KÝ SỰ KIỆN DÙNG CHUNG (nhóm Marketing đề xuất)
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  *  Trước đây mỗi sự kiện một Google Form, câu hỏi mỗi nơi một thứ tự, cột EVENT NAME phải điền tay ⇒ app đếm sai. Nay một trang đăng ký chung (kho app ▸ dang-ky/),
  *  câu hỏi chia phần cố định, hai mẫu: CÓ cấp CME và KHÔNG cấp CME. Khách gửi là có ngay 1 dòng trong file Data đăng ký kèm đúng EVENT NAME và mã sự kiện.
@@ -11,17 +11,19 @@
  *     appendRow (Google bảo đảm không đè nhau) giữ chỗ trước, rồi mới điền đủ dòng ⇒ không cần khoá ghi chung, không làm chậm Report Hub. Gửi lại cùng `rid` ⇒ không thêm dòng.
  *     Cùng số điện thoại đăng ký lại ⇒ thêm dòng mới, giữ tình trạng Done của dòng trước (không ai mất tình trạng đã xác nhận).
  *  ④ Tệp khách gửi (ảnh chuyển khoản, bằng cấp, CCCD, chứng chỉ) vào thư mục "Đăng ký chung · Tệp khách gửi" cạnh file Data đăng ký: quyền xem theo thư mục đó, KHÔNG mở link công khai.
+ *  ⑥ v3.2.1 (người dùng yêu cầu: có phần cho phép sử dụng thông tin, trang giống khảo sát MMH): đồng ý xử lý dữ liệu cá nhân là bắt buộc; đồng ý nhận thông tin từ MMH là tuỳ chọn, ghi ở cột riêng
+ *     (tab tạo trước bản này: cột mới tự thêm ở cuối, ehxDauCot_).
  *  ⑤ Sự kiện mẫu (cột sample) ghi vào sổ Event Hub, không vào file thật.
  *  Đếm: ehrDem_ / ehrKhach_ nhận dòng của hai tab này theo "Mã sự kiện" (MKT_EventHubDangKy.gs). Không thêm quyền Google. Kho CÔNG KHAI: không ghi tên khách, số tài khoản, link file.
  *************************************************************************************************/
-var EHX = { VER: '3.2', TAB: { c: 'ĐĂNG KÝ · CME', k: 'ĐĂNG KÝ · KHÔNG CME' }, P: 'EHX_E_', DIR: 'Đăng ký chung · Tệp khách gửi', MB: 9, SOTEP: 8, PHUT: 40, NGAY: 12,
+var EHX = { VER: '3.2.1', TAB: { c: 'ĐĂNG KÝ · CME', k: 'ĐĂNG KÝ · KHÔNG CME' }, P: 'EHX_E_', DIR: 'Đăng ký chung · Tệp khách gửi', MB: 9, SOTEP: 8, PHUT: 40, NGAY: 12,
   LOAI: { ck: ['Ảnh chụp chuyển khoản', 'Chuyen khoan'], bang: ['Bằng cấp', 'Bang cap'], cccd: ['Ảnh căn cước công dân', 'CCCD'], cchn: ['Chứng chỉ hành nghề', 'Chung chi hanh nghe'] },
   KS: ['composite', 'tram', 'khoan', 'tay'], MO: 'Pending' };
 /* thứ tự cột của hai tab. k = khoá câu trả lời app gửi */
 var EHX_DAU = [['EVENT NAME', '_en'], ['Timestamp', '_gio'], ['Mã đăng ký', '_ma'], ['Họ và tên', 'ten'], ['Số điện thoại', 'sdt'], ['Email', 'em'], ['Chức danh', 'cd'], ['Đơn vị công tác', 'dv'], ['Tỉnh thành', 'tinh'], ['Hình thức tham dự', '_goi'], ['Anh chị biết đến sự kiện qua', 'ng']],
     EHX_CME = [['Đăng ký nhận CME', 'cme'], ['Giới tính', 'gt'], ['Ngày sinh', 'ns'], ['Nơi sinh', 'noi'], ['Số căn cước công dân', 'cccd'], ['Đơn vị ghi trên chứng nhận', 'dvcn'], ['Địa chỉ nhận chứng nhận CME', 'dccn'], ['Bằng cấp', '_t_bang'], ['Ảnh căn cước công dân', '_t_cccd'], ['Chứng chỉ hành nghề', '_t_cchn']],
     EHX_CUOI = [['Chuyên môn', 'cm'], ['Số ca trung bình', 'k_ca'], ['Sản phẩm đang dùng', 'k_sp'], ['Sản phẩm dùng thêm', 'k_sp2'], ['Điều hài lòng', 'k_hl'], ['Điều chưa hài lòng', 'k_chl'], ['Yếu tố quyết định khi mua', 'k_qd'], ['Câu trả lời khác', 'k_kh'],
-      ['Học phí', '_phi'], ['Ảnh chụp chuyển khoản', '_t_ck'], ['Hóa đơn: mã số thuế', 'v_mst'], ['Hóa đơn: tên', 'v_ten'], ['Hóa đơn: địa chỉ', 'v_dc'], ['Đồng ý xử lý dữ liệu cá nhân', '_dy'], ['Tiến trình', '_tt'], ['Note', '_note'], ['Mã sự kiện', '_id']];
+      ['Học phí', '_phi'], ['Ảnh chụp chuyển khoản', '_t_ck'], ['Hóa đơn: mã số thuế', 'v_mst'], ['Hóa đơn: tên', 'v_ten'], ['Hóa đơn: địa chỉ', 'v_dc'], ['Đồng ý xử lý dữ liệu cá nhân', '_dy'], ['Đồng ý nhận thông tin từ MMH', '_nt'], ['Tiến trình', '_tt'], ['Note', '_note'], ['Mã sự kiện', '_id']];
 function ehxCot_(cme){ return EHX_DAU.concat(cme ? EHX_CME : [], EHX_CUOI); }
 function ehxLaTab_(t){ return t === EHX.TAB.c || t === EHX.TAB.k; }
 
@@ -99,7 +101,7 @@ function ehxKiem_(t, A){
   if (o.ks){ can('cm', 90, 'Chuyên môn'); can('k_ca', 60, 'Số ca trung bình'); can('k_sp', 300, 'Sản phẩm đang dùng'); ['k_sp2', 'k_hl', 'k_chl', 'k_qd'].forEach(function(k){ lay(k, 400); }); lay('k_kh', 900); }
   if (o.vat && ehS_(A.vat) === '1'){ can('v_mst', 20, 'Mã số thuế'); can('v_ten', 200, 'Tên trên hóa đơn'); can('v_dc', 300, 'Địa chỉ trên hóa đơn'); if (x.v_mst && !/^\d{10}(-?\d{3})?$|^\d{12}$/.test(x.v_mst.replace(/\s/g, ''))) return { loi: 'Mã số thuế gồm 10, 12 hoặc 13 số.', o: 'v_mst' }; }
   if (String(A.dy) !== '1') return { loi: 'Cần xác nhận đồng ý xử lý dữ liệu cá nhân để gửi đăng ký.', o: 'dy' }; if (thieu.length) return { loi: 'Còn thiếu: ' + thieu.join(', ') + '.', o: '' };
-  var phi = (g ? g.p : 0) + (x.cme === 'Có' ? o.pc : 0); x._phi = phi || ''; x._dy = 'Đồng ý'; return { x: x, phi: phi };
+  var phi = (g ? g.p : 0) + (x.cme === 'Có' ? o.pc : 0); x._phi = phi || ''; x._dy = 'Đồng ý'; x._nt = String(A.nt) === '1' ? 'Đồng ý' : ''; return { x: x, phi: phi };
 }
 /* sổ, tab ghi vào. Sự kiện mẫu ghi vào sổ Event Hub */
 function ehxSo_(t){ return t.mau ? ehBook_() : SpreadsheetApp.openById(EH_REG_MASTER); }
