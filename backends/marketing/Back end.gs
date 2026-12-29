@@ -153,6 +153,7 @@ function runWrite(action, p, fn){
     var _g = tripGuard(action, p); if(_g) return _g;                                        /* ⭐ v11 */
     out = fn();
     try{ if(typeof wktAfter_==='function') wktAfter_(action, p, out); }catch(_wt){ if(out) out.tmErr = String(_wt && _wt.message || _wt); }   /* ⭐ 07/12/2026: giờ làm */
+    try{ if(typeof wkkAfter_==='function') wkkAfter_(action, p, out); }catch(_wk){ if(out) out.wkErr = String(_wk && _wk.message || _wk); }   /* ⭐ 29/12/2026: loại việc con */
     SpreadsheetApp.flush();
   } finally { try{ lock.releaseLock(); }catch(e){} }
   if(out && out.ok){ touchVersion(); out.v = dataVersion().v; }
@@ -256,6 +257,7 @@ function dispatch(action, user, p){
       case 'crossTasks':    out = (typeof crossTasks_==='function') ? crossTasks_(p) : { ok:false, error:'Thiếu MMH_CrossTask.gs' }; break;   /* ⭐ 28/12/2026: việc phòng này giao cho người phòng kia */
       case 'rrDiag':        out = rrDiag_(p); break;   /* 26/12/2026 — MMH_ReportReady.gs, chỉ số đếm */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
+      case 'wkkDiag':       out = (typeof wkkDiag_==='function') ? wkkDiag_(p) : { ok:false, error:'Thiếu MMH_WkKind.gs' }; break;   /* ⭐ 29/12/2026: cột loại việc con */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
       case 'updateResult':  out = updateResultOnly(user, p); break;
@@ -991,6 +993,7 @@ function readWeeklyRaw(){
      phải vá hàng loạt dòng ⇒ quá 30 giây). Dòng thiếu số No chỉ được vá khi THÊM MỚI,
      hoặc chạy tay hàm healMissingNo trong Apps Script. */
   try{ if(typeof wktAttach_==='function') wktAttach_(sh, keys); }catch(_wt){}   /* ⭐ 07/12/2026: giờ làm (MMH_WkTime.gs) */
+  try{ if(typeof wkkAttach_==='function') wkkAttach_(sh, keys); }catch(_wk){}   /* ⭐ 29/12/2026: loại việc con (MMH_WkKind.gs) */
   return keys;
 }
 /* ⭐ v10.2: đọc qua BỘ NHỚ ĐỆM — dữ liệu chỉ đọc lại từ sheet khi "vân tay" thay đổi
@@ -1064,6 +1067,7 @@ function readRowObj(sh, row){
   var o = rowToObj(r, row, normNo(r[0]), _vk, _vm);
   if(o.no.indexOf('.')>0){ o.parentNo=o.no.split('.')[0]; o.name=o.subTask; } else { o.subs=[]; }
   try{ if(typeof wktAttach_==='function') wktAttach_(sh, [o]); }catch(_wt){}   /* ⭐ 07/12/2026 */
+  try{ if(typeof wkkAttach_==='function') wkkAttach_(sh, [o]); }catch(_wk){}   /* ⭐ 29/12/2026 */
   return o;
 }
 
@@ -1547,6 +1551,7 @@ function moveSubTask(user, p){
   var wantSub = targetNo + '.' + (info.maxSub + 1);
   ensureRowNo(sh, newRow, wantSub);
   try{ var _wc=(typeof wktCol_==='function')?wktCol_(sh,false):0; if(_wc){ var _tv=sh.getRange(srcRow,_wc).getValue(); if(_tv!==''&&_tv!==null) sh.getRange(newRow,_wc).setNumberFormat('@').setValue(wktNorm_(_tv)||String(_tv)); } }catch(_wt){}   /* ⭐ 07/12/2026: giữ giờ làm */
+  try{ if(typeof wkkCopy_==='function') wkkCopy_(sh, srcRow, newRow); }catch(_wk){}   /* ⭐ 29/12/2026: giữ loại việc con */
 
   /* ── 3) xoá dòng cũ ── */
   sh.deleteRow(srcRow);
