@@ -44,8 +44,8 @@ function soSet_(user, p){
   var pi = 6; try{ if(typeof weeklyPicIdx === 'function') pi = weeklyPicIdx(); }catch(e){}
   var kname = String(kv[4] || '').trim(), kpic = String(kv[pi] || '').trim();
   if(!kname) return { ok: false, error: 'Dòng không phải Key task' };
-  if(!canAssignUser(user) && kpic.toLowerCase() !== String(user.pic).toLowerCase())
-    return { ok: false, denied: true, error: 'Chỉ người phụ trách Key task hoặc trưởng nhóm sắp xếp chung được.' };
+  if(!canEditPic(user, kpic))   /* 29/12/2026: chỉ người phụ trách Key task */
+    return { ok: false, denied: true, error: 'Chỉ người phụ trách Key task (' + kpic + ') sắp xếp chung được.' };
   var lock = LockService.getScriptLock();
   if(!lock.tryLock(15000)) return { ok: false, busy: true, error: 'Máy chủ đang bận, thử lại sau.' };
   try{

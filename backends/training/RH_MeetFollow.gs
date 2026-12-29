@@ -160,7 +160,7 @@ function mfTick_(o) {
   if (!o.force && !o.dry) P.setProperty('MF_DAY', today);
   MTG_MEM = {}; var out = { day: today, meetings: 0, people: 0, open: 0, today: 0, late: 0, sent: 0 };
   mtgRows_().filter(function (x) { return !x.del; }).forEach(function (x) {
-    var need = mfOf_(x.id).filter(function (a) { return a.st === 'open' ? a.at.slice(0, 10) < today : a.st === 'plan' && a.due <= today; }); if (!need.length) return;
+    var need = mfOf_(x.id).filter(function (a) { return a.st === 'plan' && a.due <= today; });   /* 29/12/2026: việc chưa đặt deadline không nhắc */ if (!need.length) return;
     var pics = mtgList_(need.map(function (a) { return a.pic; })), to = mfMails_(pics), cc = mfMails_(mfBoss_(x)).filter(function (e) { return to.indexOf(e) < 0; }), key = mfKeyName_(x);
     var cnt = function (fn) { return need.filter(fn).length; }, no = cnt(function (a) { return a.st === 'open'; }), nt = cnt(function (a) { return a.st === 'plan' && a.due === today; }), nl = need.length - no - nt;
     out.meetings++; out.people += pics.length; out.open += no; out.today += nt; out.late += nl; if (o.dry) return;

@@ -116,7 +116,7 @@ function tkfApprover_(t, req){
   return tkfHodOf_(t.pic || req);                                     /* HOD phòng ban của PIC; task của HOD ⇒ Giám đốc */
 }
 function tkfCanEdit_(me, t){
-  if(tkfSame_(me.pic, t.pic) || tkfSame_(me.pic, t.keyPic)) return true;
+  if(tkfSame_(me.pic, t.pic)) return true;   /* 29/12/2026: chỉ việc của chính mình */
   try{ return typeof canEditPic === 'function' && canEditPic(whoAmI({ actor:me.pic }), t.pic); }catch(e){ return false; }
 }
 function tkfPend_(){ return tkfRows_(TKF.DL_SHEET, TKF.DL_HDR).rows.filter(function(r){ return tkfS_(r.Status) === 'Pending'; }); }

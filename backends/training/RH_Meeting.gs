@@ -21,7 +21,7 @@
  * ============================================================================
  */
 var MTG = {
-  FROM: '202612', T: { m: 'RH_Meetings', t: 'RH_MeetingTeams' },
+  FROM: '202701', /* 29/12/2026 — người dùng chốt: áp dụng từ họp công ty đầu tháng 01/2027 */ T: { m: 'RH_Meetings', t: 'RH_MeetingTeams' },
   H: ['Id', 'Slot', 'Month', 'Team', 'Date', 'From', 'To', 'NoteTaker', 'Attendees', 'Note', 'CreatedAt', 'UpdatedAt', 'UpdatedBy', 'Ver', 'Deleted', 'MailAt'],
   HT: ['Team', 'Name', 'NoteTaker', 'Members', 'UpdatedAt', 'UpdatedBy'],
   TEAMS: [
