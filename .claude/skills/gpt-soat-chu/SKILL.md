@@ -37,7 +37,7 @@ python3 $G xem man-hinh.png slide-3.png --boi-canh boi-canh.md                  
 ```
 - `boi-canh.md`: app làm gì, ai dùng, nghĩa từng khái niệm, từ người dùng đã chốt hoặc cấm. Thiếu tệp này ChatGPT đoán sai nghĩa.
 - Sửa mọi mục "nặng", mục "vừa" nếu hợp lý, rồi xem lại một lần. Tối đa hai vòng.
-- Claude đọc lại từng câu: câu nào **đổi nghĩa, sai số liệu, trái từ người dùng đã chốt** thì giữ câu cũ và nói rõ lý do. Từ người dùng đã duyệt luôn thắng đề xuất mới của ChatGPT.
+- Claude đọc lại từng câu: câu nào **đổi nghĩa, sai số liệu, trái từ người dùng đã chốt** thì giữ câu cũ và nói rõ lý do. Từ người dùng đã duyệt luôn thắng đề xuất mới của ChatGPT. Ngược lại, từ do Claude tự đặt thì không được ghi vào bối cảnh là "đã chốt".
 - Xuất chữ từ app Tender Result, Tender Map: `tools/i18n/lib.cjs ▸ scan`, bỏ chuỗi có `/*vi*/` đứng trước và chuỗi không dấu dùng để so khớp (đổi là hỏng dữ liệu).
 
 ## 4. Đưa vào sản phẩm
