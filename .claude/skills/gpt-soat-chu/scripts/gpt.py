@@ -20,7 +20,7 @@ import sys, os, re, json, shutil, subprocess, tempfile, time
 NHAT_KY = os.path.join(tempfile.gettempdir(), 'codex_dang_nhap.txt')
 _pc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'references', 'phong-cach.md')
 PHONG_CACH = open(_pc, encoding='utf-8').read().strip() if os.path.exists(_pc) else ''      # quy tắc diễn đạt người dùng đã chốt, luôn gửi kèm
-CAM = ['trọng điểm', 'tốt nhất', 'số một', 'hàng đầu', 'hoàn hảo', 'tuyệt đối', 'đột phá', 'vượt trội', 'không chỉ']
+CAM = ['trọng điểm', 'tốt nhất', 'số một', 'hàng đầu', 'hoàn hảo', 'tuyệt đối', 'đột phá', 'vượt trội', 'không chỉ', 'giữ khách']
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['thuat_ngu', 'cau'], 'properties': {
     'thuat_ngu': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['khai_niem', 'dung', 'khong_dung'], 'properties': {'khai_niem': {'type': 'string'}, 'dung': {'type': 'string'}, 'khong_dung': {'type': 'string'}}}},
     'cau': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['id', 'moi', 'ly_do'], 'properties': {'id': {'type': 'string'}, 'moi': {'type': 'string'}, 'ly_do': {'type': 'string'}}}}}}

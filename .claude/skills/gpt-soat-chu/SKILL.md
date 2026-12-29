@@ -37,7 +37,7 @@ python3 $G xem man-hinh.png slide-3.png --boi-canh boi-canh.md                  
 ```
 - `boi-canh.md`: app làm gì, ai dùng, nghĩa từng khái niệm, từ người dùng đã chốt hoặc cấm. Thiếu tệp này ChatGPT đoán sai nghĩa.
 - Sửa mọi mục "nặng", mục "vừa" nếu hợp lý, rồi xem lại một lần. Tối đa hai vòng.
-- Claude đọc lại từng câu: câu nào **đổi nghĩa, sai số liệu, trái từ người dùng đã chốt** thì giữ câu cũ và nói rõ lý do. Từ người dùng đã duyệt luôn thắng đề xuất mới của ChatGPT.
+- Claude đọc lại từng câu: câu nào **đổi nghĩa, sai số liệu, trái từ người dùng đã chốt** thì giữ câu cũ và nói rõ lý do. Từ người dùng đã duyệt luôn thắng đề xuất mới của ChatGPT. Ngược lại, từ do Claude tự đặt thì không được ghi vào bối cảnh là "đã chốt".
 - Xuất chữ từ app Tender Result, Tender Map: `tools/i18n/lib.cjs ▸ scan`, bỏ chuỗi có `/*vi*/` đứng trước và chuỗi không dấu dùng để so khớp (đổi là hỏng dữ liệu).
 
 ## 4. Đưa vào sản phẩm
@@ -52,4 +52,4 @@ Không ghi phiên đăng nhập (`~/.codex/auth.json`) hay câu trả lời có 
 ## 6. Không nối được
 `python3 $G de-bai chu.xlsx --boi-canh boi-canh.md` in đề bài để người dùng dán vào ChatGPT, dán câu trả lời về tệp rồi `python3 $G nhan chu.xlsx tra-loi.txt`.
 
-Bản gốc của skill: kho `mmh-backend` ▸ `.claude/skills/gpt-soat-chu/`. Sửa ở đó, rồi lưu lại bản trong tài khoản Claude.
+Bản gốc của skill: kho `mmh-backend` ▸ `.claude/skills/gpt-soat-chu/`. Sửa ở đó, tăng `version` trong `dong-goi/plugin.json`, chạy `bash dong-goi/dong-goi.sh <thư mục ra>`, gửi tệp `.plugin` cho người dùng bấm Save plugin.
