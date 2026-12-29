@@ -52,4 +52,4 @@ Không ghi phiên đăng nhập (`~/.codex/auth.json`) hay câu trả lời có 
 ## 6. Không nối được
 `python3 $G de-bai chu.xlsx --boi-canh boi-canh.md` in đề bài để người dùng dán vào ChatGPT, dán câu trả lời về tệp rồi `python3 $G nhan chu.xlsx tra-loi.txt`.
 
-Bản gốc của skill: kho `mmh-backend` ▸ `.claude/skills/gpt-soat-chu/`. Sửa ở đó, rồi lưu lại bản trong tài khoản Claude.
+Bản gốc của skill: kho `mmh-backend` ▸ `.claude/skills/gpt-soat-chu/`. Sửa ở đó, tăng `version` trong `dong-goi/plugin.json`, chạy `bash dong-goi/dong-goi.sh <thư mục ra>`, gửi tệp `.plugin` cho người dùng bấm Save plugin.

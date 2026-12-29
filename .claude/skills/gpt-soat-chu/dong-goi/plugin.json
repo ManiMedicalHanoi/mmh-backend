@@ -1,0 +1,5 @@
+{
+  "name": "gpt-soat-chu",
+  "version": "2.1.0",
+  "description": "ChatGPT đề xuất bố cục và viết câu chữ cho mọi app, slide, email, bài đăng; Claude dựng và kiểm. Tự nhắc ở đầu mỗi phiên. Dùng gói ChatGPT của bạn, không cần khoá API."
+}
