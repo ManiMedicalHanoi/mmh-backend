@@ -19,6 +19,8 @@ var EHR = { VER: '3.1', TAB: 40, TEN: 60, EV: /^(event name|ten su kien|ten chuo
 /* sự kiện có cần tuyển sinh không */
 function ehrCan_(e){ var v = ehS_(e.regOn); return v === 'Có' || (v !== 'Không' && !ehgExpo_(e)); }
 function ehrTat_(e){ return ehS_(e.regOn) === 'Không'; }
+/* tắt tuyển sinh ⇒ thư cập nhật số khách đang chờ gửi chuyển sang Bỏ qua (thư báo lịch vẫn giữ) */
+function ehrBoCho_(ss, ev, me, now){ if (!ehrTat_(ev)) return; ehRead_(ss, 'PNOTICE').forEach(function(n){ if (ehS_(n.eventId) !== ehS_(ev.id) || ehS_(n.status) !== 'Chờ gửi' || ehS_(n.ruleId) === 'final') return; n.status = 'Bỏ qua'; n.note = 'Sự kiện không cần tuyển sinh'; n.sentAt = now; n.by = me.pic; ehPut_(ss, 'PNOTICE', EH.COLS.PNOTICE, n); }); }
 function ehrNgay_(v){
   if (v && typeof v.getTime === 'function') return isNaN(v.getTime()) ? '' : ehIso_(v); var s = String(v == null ? '' : v).trim(), m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\b/.exec(s); if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
   m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return m ? m[0] : '';
