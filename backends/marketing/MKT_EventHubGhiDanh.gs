@@ -1,5 +1,5 @@
 /*************************************************************************************************
- * MMH — MKT_EventHubGhiDanh.gs   (Event Hub v3.2.1 · 29/12/2026) — LINK ĐĂNG KÝ SỰ KIỆN DÙNG CHUNG (nhóm Marketing đề xuất)
+ * MMH — MKT_EventHubGhiDanh.gs   (Event Hub v3.2.2 · 29/12/2026) — LINK ĐĂNG KÝ SỰ KIỆN DÙNG CHUNG (nhóm Marketing đề xuất)
  * ─────────────────────────────────────────────────────────────────────────────────────────────
  *  Trước đây mỗi sự kiện một Google Form, câu hỏi mỗi nơi một thứ tự, cột EVENT NAME phải điền tay ⇒ app đếm sai. Nay một trang đăng ký chung (kho app ▸ dang-ky/),
  *  câu hỏi chia phần cố định, hai mẫu: CÓ cấp CME và KHÔNG cấp CME. Khách gửi là có ngay 1 dòng trong file Data đăng ký kèm đúng EVENT NAME và mã sự kiện.
@@ -13,17 +13,19 @@
  *  ④ Tệp khách gửi (ảnh chuyển khoản, bằng cấp, CCCD, chứng chỉ) vào thư mục "Đăng ký chung · Tệp khách gửi" cạnh file Data đăng ký: quyền xem theo thư mục đó, KHÔNG mở link công khai.
  *  ⑥ v3.2.1 (người dùng yêu cầu: có phần cho phép sử dụng thông tin, trang giống khảo sát MMH): đồng ý xử lý dữ liệu cá nhân là bắt buộc; đồng ý nhận thông tin từ MMH là tuỳ chọn, ghi ở cột riêng
  *     (tab tạo trước bản này: cột mới tự thêm ở cuối, ehxDauCot_).
+ *  ⑦ v3.2.2 (người dùng yêu cầu, như khảo sát MMH): trang cảm ơn mời theo dõi trang Facebook MANI Dental (nha khoa) hoặc MANI Ophthalmic (nhãn khoa); khách bấm thì op fb ghi cột "Theo dõi trang Facebook".
+ *     Facebook không cho kiểm chứng nên chỉ là khách tự xác nhận. Tắt theo từng sự kiện: dk.fb = 0 (cấu hình cũ chưa có fb = đang bật). KHÔNG hứa quà ở lời mời này.
  *  ⑤ Sự kiện mẫu (cột sample) ghi vào sổ Event Hub, không vào file thật.
  *  Đếm: ehrDem_ / ehrKhach_ nhận dòng của hai tab này theo "Mã sự kiện" (MKT_EventHubDangKy.gs). Không thêm quyền Google. Kho CÔNG KHAI: không ghi tên khách, số tài khoản, link file.
  *************************************************************************************************/
-var EHX = { VER: '3.2.1', TAB: { c: 'ĐĂNG KÝ · CME', k: 'ĐĂNG KÝ · KHÔNG CME' }, P: 'EHX_E_', DIR: 'Đăng ký chung · Tệp khách gửi', MB: 9, SOTEP: 8, PHUT: 40, NGAY: 12,
+var EHX = { VER: '3.2.2', TAB: { c: 'ĐĂNG KÝ · CME', k: 'ĐĂNG KÝ · KHÔNG CME' }, P: 'EHX_E_', DIR: 'Đăng ký chung · Tệp khách gửi', MB: 9, SOTEP: 8, PHUT: 40, NGAY: 12,
   LOAI: { ck: ['Ảnh chụp chuyển khoản', 'Chuyen khoan'], bang: ['Bằng cấp', 'Bang cap'], cccd: ['Ảnh căn cước công dân', 'CCCD'], cchn: ['Chứng chỉ hành nghề', 'Chung chi hanh nghe'] },
   KS: ['composite', 'tram', 'khoan', 'tay'], MO: 'Pending' };
 /* thứ tự cột của hai tab. k = khoá câu trả lời app gửi */
 var EHX_DAU = [['EVENT NAME', '_en'], ['Timestamp', '_gio'], ['Mã đăng ký', '_ma'], ['Họ và tên', 'ten'], ['Số điện thoại', 'sdt'], ['Email', 'em'], ['Chức danh', 'cd'], ['Đơn vị công tác', 'dv'], ['Tỉnh thành', 'tinh'], ['Hình thức tham dự', '_goi'], ['Anh chị biết đến sự kiện qua', 'ng']],
     EHX_CME = [['Đăng ký nhận CME', 'cme'], ['Giới tính', 'gt'], ['Ngày sinh', 'ns'], ['Nơi sinh', 'noi'], ['Số căn cước công dân', 'cccd'], ['Đơn vị ghi trên chứng nhận', 'dvcn'], ['Địa chỉ nhận chứng nhận CME', 'dccn'], ['Bằng cấp', '_t_bang'], ['Ảnh căn cước công dân', '_t_cccd'], ['Chứng chỉ hành nghề', '_t_cchn']],
     EHX_CUOI = [['Chuyên môn', 'cm'], ['Số ca trung bình', 'k_ca'], ['Sản phẩm đang dùng', 'k_sp'], ['Sản phẩm dùng thêm', 'k_sp2'], ['Điều hài lòng', 'k_hl'], ['Điều chưa hài lòng', 'k_chl'], ['Yếu tố quyết định khi mua', 'k_qd'], ['Câu trả lời khác', 'k_kh'],
-      ['Học phí', '_phi'], ['Ảnh chụp chuyển khoản', '_t_ck'], ['Hóa đơn: mã số thuế', 'v_mst'], ['Hóa đơn: tên', 'v_ten'], ['Hóa đơn: địa chỉ', 'v_dc'], ['Đồng ý xử lý dữ liệu cá nhân', '_dy'], ['Đồng ý nhận thông tin từ MMH', '_nt'], ['Tiến trình', '_tt'], ['Note', '_note'], ['Mã sự kiện', '_id']];
+      ['Học phí', '_phi'], ['Ảnh chụp chuyển khoản', '_t_ck'], ['Hóa đơn: mã số thuế', 'v_mst'], ['Hóa đơn: tên', 'v_ten'], ['Hóa đơn: địa chỉ', 'v_dc'], ['Đồng ý xử lý dữ liệu cá nhân', '_dy'], ['Đồng ý nhận thông tin từ MMH', '_nt'], ['Theo dõi trang Facebook', '_fb'], ['Tiến trình', '_tt'], ['Note', '_note'], ['Mã sự kiện', '_id']];
 function ehxCot_(cme){ return EHX_DAU.concat(cme ? EHX_CME : [], EHX_CUOI); }
 function ehxLaTab_(t){ return t === EHX.TAB.c || t === EHX.TAB.k; }
 
@@ -37,7 +39,7 @@ function ehxNgay_(v){ v = ehS_(v).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.tes
 function ehxSach_(x){   /* chỉ giữ trường biết, cắt độ dài */
   x = x || {}; var c = x.ck || {}, o = { on: x.on ? 1 : 0, cme: x.cme ? 1 : 0, ng: x.ng === 'mat' ? 'mat' : 'rhm', ten: ehxChu_(x.ten, 160), gio: ehxChu_(x.gio, 60), bcv: ehxChu_(x.bcv, 200), tiet: ehxChu_(x.tiet, 80), mt: ehxChu_(x.mt, 1500), uu: ehxChu_(x.uu, 600),
     goi: (Array.isArray(x.goi) ? x.goi : []).map(function(g){ return { t: ehxChu_(g && g.t, 120), p: ehxTien_(g && g.p) }; }).filter(function(g){ return g.t; }).slice(0, 6), pc: x.cme ? ehxTien_(x.pc) : 0,
-    ck: { nh: /^\d{6}$/.test(ehS_(c.nh)) ? ehS_(c.nh) : '', ten: ehxChu_(c.ten, 80), chu: ehxChu_(c.chu, 120), stk: ehS_(c.stk).replace(/[^0-9A-Za-z]/g, '').slice(0, 24), nd: ehxChu_(c.nd, 60) }, anh: [0, 1, 2].indexOf(+x.anh) >= 0 ? +x.anh : 0, vat: x.vat ? 1 : 0,
+    ck: { nh: /^\d{6}$/.test(ehS_(c.nh)) ? ehS_(c.nh) : '', ten: ehxChu_(c.ten, 80), chu: ehxChu_(c.chu, 120), stk: ehS_(c.stk).replace(/[^0-9A-Za-z]/g, '').slice(0, 24), nd: ehxChu_(c.nd, 60) }, anh: [0, 1, 2].indexOf(+x.anh) >= 0 ? +x.anh : 0, vat: x.vat ? 1 : 0, fb: x.fb == null || +x.fb ? 1 : 0,
     tep: x.cme ? (Array.isArray(x.tep) ? x.tep : []).filter(function(t){ return /^(bang|cccd|cchn)$/.test(t); }).slice(0, 3) : [], ks: EHX.KS.indexOf(x.ks) >= 0 ? x.ks : '', nguon: (Array.isArray(x.nguon) ? x.nguon : []).map(function(t){ return ehxChu_(t, 80); }).filter(Boolean).slice(0, 12),
     max: Math.max(0, Math.min(5000, Math.round(+x.max || 0))), han: ehxNgay_(x.han), lh: ehxChu_(x.lh, 160), mo: ehxNgay_(x.mo) };
   return o;
@@ -73,7 +75,7 @@ function ehxMa_(rid){ var h = ehxKy_('m|' + rid).toUpperCase().replace(/[^A-Z0-9
 /* ══════════ TRANG CÔNG KHAI ══════════ */
 function ehDk_(p){
   var op = String(p.op || 'xem'); if (op === 'ds') return ehxDs_(p); var t = ehxLay_(p.s); if (!t) return { ok:false, code:'KHONG', error:'Link đăng ký không đúng hoặc sự kiện đã kết thúc.' };
-  if (op === 'xem') return ehxXem_(t, p); if (op === 'gui') return ehxGui_(t, p); if (op === 'tep') return ehxTep_(t, p); if (op === 'dem') return ehxDem_(t); return { ok:false, error:'Không rõ yêu cầu.' };
+  if (op === 'xem') return ehxXem_(t, p); if (op === 'gui') return ehxGui_(t, p); if (op === 'tep') return ehxTep_(t, p); if (op === 'fb') return ehxFb_(t, p); if (op === 'dem') return ehxDem_(t); return { ok:false, error:'Không rõ yêu cầu.' };
 }
 function ehxDs_(p){
   var c = CacheService.getScriptCache(), h = c.get('ehx_ds'), L; if (h) try { L = JSON.parse(h); } catch(er){}
@@ -82,7 +84,7 @@ function ehxDs_(p){
   return { ok:true, ds: L.filter(function(x){ return !x.mau || String(p.thu || '') === '1'; }) };
 }
 function ehxXem_(t, p){
-  var tt = ehxTT_(t), o = t.o, moi = t.moi.filter(function(m){ return m[0] === String(p.n || ''); })[0], r = { ok:true, s: t.s, tt: tt, ten: t.ten, start: t.start, end: t.end, city: t.city, venue: t.venue, bcv: t.bcv, loai: t.loai, mau: t.mau, cme: o.cme, ng: o.ng, gio: o.gio, tiet: o.tiet, mt: o.mt, uu: o.uu, lh: o.lh };
+  var tt = ehxTT_(t), o = t.o, moi = t.moi.filter(function(m){ return m[0] === String(p.n || ''); })[0], r = { ok:true, s: t.s, tt: tt, ten: t.ten, start: t.start, end: t.end, city: t.city, venue: t.venue, bcv: t.bcv, loai: t.loai, mau: t.mau, cme: o.cme, ng: o.ng, gio: o.gio, tiet: o.tiet, mt: o.mt, uu: o.uu, lh: o.lh, fb: o.fb === 0 ? 0 : 1 };
   if (tt !== 'mo' && !ehxTokOk_(p.ma, p.tok)) return r; r.goi = o.goi; r.pc = o.pc; r.ck = o.ck.stk ? o.ck : null; r.anh = o.anh; r.vat = o.vat; r.tep = o.tep; r.ks = o.ks; r.nguon = t.nguon; r.moi = moi ? moi[1] : ''; r.han = o.han; r.v = ehxVe_(t.s); return r;
 }
 function ehxTok_(ma){ return ehxKy_('t|' + ma); }
@@ -152,6 +154,12 @@ function ehxTep_(t, p){
   var B = Utilities.base64Decode(b64), dau = B.slice(0, 5).map(function(x){ return (x + 256) % 256; }), that = duoi === 'jpg' ? dau[0] === 255 && dau[1] === 216 : duoi === 'png' ? dau[0] === 137 && dau[1] === 80 : duoi === 'pdf' ? dau[0] === 37 && dau[1] === 80 : true; if (!that) return { ok:false, error:'Tệp không đúng định dạng ảnh hoặc PDF.' };
   var ten = ma + ' - ' + l[1] + (so ? ' ' + (so + 1) : '') + ' - ' + ehS_(sh.getRange(r, M.ten).getValue()).replace(/[\\\/:*?"<>|]+/g, ' ').slice(0, 60) + '.' + duoi, f = ehxDir_(t).createFile(Utilities.newBlob(B, mime, ten)), o = sh.getRange(r, M['_t_' + p.k]), cu = ehS_(o.getValue());
   o.setValues([[(cu ? cu + '\n' : '') + f.getUrl()]]); SpreadsheetApp.flush(); c.put(nk, String(so + 1), 21600); if (p.rid) c.put(rk, '1', 21600); return { ok:true, ma: ma };
+}
+/* trang cảm ơn: khách mở trang Facebook rồi quay lại (opened), hoặc báo đã theo dõi từ trước (before) ⇒ ghi đúng dòng của đăng ký đó */
+function ehxFb_(t, p){
+  var ma = String(p.ma || ''), st = String(p.st || ''), c = CacheService.getScriptCache(), k = 'ehx_f_' + ma; if (!ehxTokOk_(ma, p.tok)) return { ok:false, code:'VE', error:'Mã đăng ký không đúng.' }; if (st !== 'opened' && st !== 'before') return { ok:false, error:'Thiếu thông tin.' }; if (c.get(k)) return { ok:true, lai: 1 };
+  var sh = ehxTab_(ehxSo_(t), t.o.cme), M = sh && ehxDauCot_(sh, t.o.cme), r = sh ? ehxDong_(sh, M._ma, ma) : 0; if (!r || ehS_(sh.getRange(r, M._id).getValue()) !== t.s) return { ok:false, error:'Không thấy đăng ký này trong danh sách.' };
+  sh.getRange(r, M._fb).setValues([[st === 'opened' ? 'Đã mở trang và xác nhận theo dõi (' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'HH:mm dd/MM') + ')' : 'Xác nhận đã theo dõi từ trước']]); SpreadsheetApp.flush(); c.put(k, '1', 21600); return { ok:true };
 }
 /* có người vừa đăng ký ⇒ đếm lại riêng sự kiện đó (trang gọi sau khi đã báo khách xong). Không trả số ra ngoài */
 function ehxDem_(t){ var c = CacheService.getScriptCache(), k = 'ehx_d_' + t.s; if (t.mau || c.get(k)) return { ok:true }; c.put(k, '1', 20); try { ehgRegTick_(true, t.s); c.remove('ehg_' + t.s); } catch(e){} return { ok:true }; }
