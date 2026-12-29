@@ -27,7 +27,7 @@
      đổi khi có việc mới chèn vào ⇒ sổ ghi thêm dòng mới chưa có lý do, trước đây điểm trừ quay lại.
    v1.6 (29/12/2026, người dùng yêu cầu): số No. của việc đổi khi có việc mới chèn vào ⇒ sổ có thêm dòng cho CÙNG một việc và trước đây bị trừ 2 điểm.
      Nay gộp bằng kdkMerge_ (cùng PIC + tên việc + Key task + hạn, thời gian quá hạn không chồng nhau) ⇒ 1 điểm. Hai dòng cùng quá hạn trong cùng một ngày
-     là hai việc thật ⇒ vẫn 2 điểm. Lượt đi khách trên CRM (số W…) cố định ⇒ không gộp. Yêu cầu gia hạn đã duyệt cũng khớp theo tên việc + hạn.
+     là hai việc thật ⇒ vẫn 2 điểm (trừ khi cùng vị trí trong Key task cùng tên: số Key task đổi đi rồi đổi lại). Lượt đi khách trên CRM (số W…) cố định ⇒ không gộp. Yêu cầu gia hạn đã duyệt cũng khớp theo tên việc + hạn.
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&brief=1 chỉ số đếm][&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
   VER: '1.6',
@@ -127,7 +127,8 @@ function kdkMerge_(all) {
       if (move && g.every(function (y) {
         return nk(y.pic) === nk(x.pic) && nk(y.key) === nk(x.key)
           && (y.due === x.due || (tail(x.no) && tail(x.no) === tail(y.no)))                   /* đổi cả hạn lẫn số ⇒ phải cùng vị trí trong Key task */
-          && (y.last < x.first || x.last < y.first);                                          /* cùng quá hạn một ngày ⇒ là hai việc khác nhau */
+          && ((y.due === x.due && tail(x.no) && tail(x.no) === tail(y.no))                    /* chỉ số Key task đổi (có khi đổi đi rồi đổi lại) ⇒ cùng việc */
+            || y.last < x.first || x.last < y.first);                                         /* cùng quá hạn một ngày ⇒ là hai việc khác nhau */
       })) hit = g;
     });
     if (hit) { hit.push(x); return; }
