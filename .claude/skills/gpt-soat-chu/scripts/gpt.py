@@ -18,6 +18,8 @@ Máy KHÔNG gửi gì ngoài câu chữ và tệp bối cảnh bạn chỉ đị
 import sys, os, re, json, shutil, subprocess, tempfile, time
 
 NHAT_KY = os.path.join(tempfile.gettempdir(), 'codex_dang_nhap.txt')
+_pc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'references', 'phong-cach.md')
+PHONG_CACH = open(_pc, encoding='utf-8').read().strip() if os.path.exists(_pc) else ''      # quy tắc diễn đạt người dùng đã chốt, luôn gửi kèm
 CAM = ['trọng điểm', 'tốt nhất', 'số một', 'hàng đầu', 'hoàn hảo', 'tuyệt đối', 'đột phá', 'vượt trội', 'không chỉ']
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['thuat_ngu', 'cau'], 'properties': {
     'thuat_ngu': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['khai_niem', 'dung', 'khong_dung'], 'properties': {'khai_niem': {'type': 'string'}, 'dung': {'type': 'string'}, 'khong_dung': {'type': 'string'}}}},
@@ -33,7 +35,7 @@ XEM = {'type': 'object', 'additionalProperties': False, 'required': ['tom_tat', 
     'trinh_bay': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['o_dau', 'van_de', 'sua', 'muc'], 'properties': {'o_dau': {'type': 'string'}, 'van_de': {'type': 'string'}, 'sua': {'type': 'string'}, 'muc': {'type': 'string', 'enum': ['nặng', 'vừa', 'nhẹ']}}}},
     'cau_chu': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['cu', 'moi', 'ly_do'], 'properties': {'cu': {'type': 'string'}, 'moi': {'type': 'string'}, 'ly_do': {'type': 'string'}}}}}}
 LOAI = {
-    'app': 'Màn hình ứng dụng nội bộ, đa số xem trên điện thoại. Mỗi "khoi" là một vùng trên màn hình, theo thứ tự từ trên xuống. Con số quan trọng nhất ở trên cùng, chi tiết chỉ hiện khi bấm. Nút tối đa 4 từ, tiêu đề tối đa 7 từ.',
+    'app': 'Màn hình ứng dụng nội bộ, đa số xem trên điện thoại. Mỗi "khoi" là một vùng trên màn hình, theo thứ tự từ trên xuống. Con số quan trọng nhất ở trên cùng, chi tiết chỉ hiện khi bấm. Nút tối đa 4 từ, tiêu đề tối đa 5 từ.',
     'slide': 'Bài trình bày. Mỗi "khoi" là một slide. Mỗi slide một ý; tiêu đề là câu kết luận đọc lên hiểu ngay, tối đa 14 từ; tối đa 4 dòng chữ, mỗi dòng tối đa 14 từ. "trinh_bay" nói rõ dùng hình gì: con số lớn, biểu đồ loại nào, bảng, ảnh sản phẩm, sơ đồ.',
     'email': 'Email công việc. Mỗi "khoi" là một đoạn hoặc một bảng. Câu đầu nói ngay việc chính và việc cần người nhận làm. Trang trọng, ngắn, không khách sáo dài.',
     'bai-dang': 'Bài đăng mạng xã hội cho bác sĩ. Văn phong học thuật, không quảng cáo, không thúc giục, không hứa hẹn kết quả điều trị. Mỗi "khoi" là một đoạn; đoạn đầu phải khiến bác sĩ muốn đọc tiếp.',
@@ -96,9 +98,11 @@ BỐI CẢNH
 {boi.strip() or 'Người dùng là nhân viên kinh doanh phụ trách bệnh viện, đa số dùng điện thoại, không rành kỹ thuật.'}
 {('GÓP Ý CỦA NGƯỜI ĐẶT HÀNG: ' + dan) if dan else ''}
 
+{PHONG_CACH}
+
 QUY TẮC
 - Một khái niệm chỉ dùng một từ ở mọi câu.{' Thuật ngữ đã chốt ở dưới, phải dùng đúng.' if tn else ' Chốt bảng thuật ngữ trước rồi áp dụng.'}
-- Ngắn, rõ, trang trọng. Nút tối đa 4 từ, tiêu đề tối đa 7 từ. Câu mới không dài hơn câu cũ quá 30 phần trăm.
+- Ngắn, rõ, trang trọng. Nút tối đa 4 từ, tiêu đề tối đa 5 từ. Câu mới không dài hơn câu cũ quá 30 phần trăm.
 - Giữ nguyên số lượng ký hiệu {{1}}, {{2}}, {{3}} trong từng câu: ứng dụng điền số hoặc tên vào đó. Được đổi vị trí.
 - Giữ nguyên tên riêng: MANI, MMH, MMG, Sales, Tender Map, PDF, Excel, USD, VNĐ và chữ viết hoa hay viết thường ở đầu câu.
 - Không đổi ý nghĩa, không thêm con số hay cam kết. Không quảng cáo, không biểu tượng cảm xúc, không dấu gạch dài. Không dùng: {', '.join(CAM)}.
@@ -121,6 +125,8 @@ LOẠI SẢN PHẨM
 {de.strip()}
 {('GÓP Ý CỦA NGƯỜI ĐẶT HÀNG: ' + dan) if dan else ''}
 
+{PHONG_CACH}
+
 CÁCH LÀM
 - Xác định người đọc cần biết gì đầu tiên và phải làm gì sau khi đọc. "thong_dip" là một câu nói đúng điều đó.
 - Sắp xếp lại cho hợp lý, không bê nguyên thứ tự của đề bài. Gộp phần trùng ý, bỏ phần không giúp người đọc quyết định (ghi vào "nen_bo").
@@ -136,6 +142,8 @@ def de_xem(boi='', dan=''):
 BỐI CẢNH
 {boi.strip() or 'Người dùng là nhân sự một công ty phân phối thiết bị y tế, không rành kỹ thuật.'}
 {('GÓP Ý CỦA NGƯỜI ĐẶT HÀNG: ' + dan) if dan else ''}
+
+{PHONG_CACH}
 
 CẦN TRẢ LỜI
 - "tom_tat": trong 5 giây đầu người xem hiểu được gì, chưa hiểu gì. Tối đa 40 từ.

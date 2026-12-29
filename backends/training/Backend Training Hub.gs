@@ -634,6 +634,7 @@ var HUB_ROUTES = {
   'rhFolderMk'      : {fn:'apiRhFolderMk',      auth:0},
   'rhKamInvite'     : {fn:'apiRhKamInvite',     auth:0},   // ★ 29/12/2026 — đổi ngày giờ + thư mời 1 buổi đào tạo key account, chỉ trong ngày 29/12 (RH_KamInvite.gs, cần key)
   'nmTeam'          : {fn:'apiNmTeam',          auth:0},   // ★ 25/12/2026 — thêm nhân sự mới vào danh sách chọn + quyền file (RH_NewMember.gs, cần key)
+  'pmMove'          : {fn:'apiPmMove',          auth:0},   // ★ 29/12/2026 — đổi tên + chuyển thư mục tài liệu sản phẩm theo file danh mục (RH_ProdMove.gs, cần key, lệnh ở ô B1 tab Điều khiển)
   'rhFullName'      : {fn:'apiRhFullName',      auth:0},   // ★ 26/12/2026 — họ tên đầy đủ cho báo cáo tuần (RH_FullName.gs, cần key)
   'rhExtTrain2'     : {fn:'apiRhExtTrain2',     auth:0},   // ★ 03/12/2026 — ghi buổi đào tạo đại lý NPP S.P.I 21/11/2026 (RH_ExtTrain2.gs, cần key)   // ★ 03/12/2026 — tạo thư mục buổi đào tạo theo ngày / chủ đề (RH_FolderMk.gs, cần key)
   'rhMonthTrain'    : {fn:'apiRhMonthTrain',    auth:0},   // ★ v3.63 (04/12/2026) — tổng hợp đào tạo theo tháng cho báo cáo tháng Report Hub (RH_MonthTrain.gs, rhKey hoặc key)

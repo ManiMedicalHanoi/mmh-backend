@@ -10,6 +10,8 @@ Chia việc: **ChatGPT** đề xuất thứ tự nội dung, cách trình bày, 
 
 `G=<thư mục của skill này>/scripts/gpt.py`
 
+**Phong cách người dùng đã chốt** nằm ở `references/phong-cach.md`, script tự gửi kèm mọi đề bài. Người dùng góp ý thêm về cách diễn đạt ⇒ ghi thêm vào tệp đó, không để góp ý trôi mất.
+
 ## Không cần gọi
 Sửa lỗi kỹ thuật không đổi chữ, sửa một lỗi chính tả, câu trả lời trong khung chat, hoặc người dùng nói "khỏi cần GPT".
 
@@ -40,7 +42,7 @@ python3 $G xem man-hinh.png slide-3.png --boi-canh boi-canh.md                  
 
 ## 4. Đưa vào sản phẩm
 - Làm mới (slide, email, trang mới): dùng luôn chữ của ChatGPT, gửi bản dựng cho người dùng xem.
-- App đang có người dùng: gửi bảng chữ cũ, chữ mới để duyệt, duyệt rồi mới đưa vào.
+- App đang có người dùng: gửi bảng chữ cũ, chữ mới để duyệt, duyệt rồi mới đưa vào. Người dùng bảo "sửa luôn trên app" thì đưa thẳng vào, gửi ảnh trước và sau.
 - Báo cáo cuối việc một dòng: ChatGPT viết phần nào, câu nào giữ chữ cũ và vì sao.
 
 ## 5. Không gửi sang ChatGPT
