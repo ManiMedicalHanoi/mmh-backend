@@ -25,7 +25,7 @@ var MTG = {
   H: ['Id', 'Slot', 'Month', 'Team', 'Date', 'From', 'To', 'NoteTaker', 'Attendees', 'Note', 'CreatedAt', 'UpdatedAt', 'UpdatedBy', 'Ver', 'Deleted', 'MailAt'],
   HT: ['Team', 'Name', 'NoteTaker', 'Members', 'UpdatedAt', 'UpdatedBy'],
   TEAMS: [
-    ['MKT', 'Marketing', '', 'Thuong, Minh Trang, Duc Anh, Trang, Tuyen'],
+    ['MKT', 'Marketing', '', 'Thuong, Minh Trang, Duc Anh, Trang, Giang, Tuyen'],
     ['DENTAL', 'Dental Sales', '', 'Viet, Vinh, Phuong, Tuyen'],
     ['SURG', 'Surgical Sales', '', 'Giang, Viet Ha, Khang, Thang, Tuyen'],
     ['BO', 'Back Office', '', 'Hoa, Dam Ha, Hau, Ngoc, Dam Viet, Mai'],
