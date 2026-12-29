@@ -8,6 +8,8 @@ Workflow "Đi địa bàn — bot tổng hợp tuần / tháng" (visit-bot.yml):
   4. Ghi nhật ký (crm-* vbSave) ⇒ app CRM ▸ KPI & Mục tiêu ▸ "Tổng hợp đi địa bàn" đọc lại (vbList).
 Chế độ (VB_MODE): auto = theo config.json "live" (true ⇒ gửi thật, false ⇒ chỉ gửi bản xem trước cho Giang) · preview · live · dry (không gửi, không ghi; HTML ở out/).
 Kỳ đã "Đã gửi" ⇒ bỏ qua (cron + lượt đánh thức không gửi trùng); VB_FORCE=1 gửi lại.
+29/12/2026 (người dùng yêu cầu): chế độ auto đang chỉ gửi bản xem trước cũng bỏ qua kỳ đã "Xem trước" (trước đây cron trễ + lượt đánh thức ⇒ gọi Claude 2 lần, 2 email giống nhau mỗi kỳ).
+Bấm tay mode=preview vẫn làm lại như cũ.
 """
 import json, os, re, subprocess, sys, datetime as DT, urllib.request
 
@@ -140,6 +142,12 @@ def pic_block(n, pic, a):
     return R
 
 
+def bo_qua(mode, live, force):
+    """trạng thái nhật ký nào coi như kỳ đã làm xong ⇒ bỏ qua; () = luôn làm"""
+    if force or mode in ('dry', 'preview'): return ()
+    return ('Đã gửi',) if live else ('Đã gửi', 'Xem trước')
+
+
 def main():
     t = today_vn()
     kinds = [x.strip() for x in (os.environ.get('VB_KINDS') or '').split(',') if x.strip()] or None
@@ -162,16 +170,16 @@ def main():
     for tk in teams:
         T = CFG['teams'][tk]; crm = T['crm']
         people = F.load(W, tk + '_vb').get('people') or {}
-        done = {}
-        if live and send and not FORCE:
+        done, pref = {}, bo_qua(MODE, live, FORCE)
+        if pref:
             r = post(crm, {'action': 'vbSave', 'key': skey(crm), 'op': 'keys'})
             for ln in r.get('keys') or []:
                 k, _, st = ln.partition('\t'); done[k] = st
         for p in P:
             d0, d1 = str(p['from']), str(p['to'])
             pk = lambda pic: '|'.join([p['kind'], d0, d1, T['team'], pic])
-            if live and all(done.get(pk(pic), '').startswith('Đã gửi') for pic in T['pics']):
-                log(f"Bỏ qua nhóm {tk} {p['kind']}: đã gửi"); continue
+            if pref and all(done.get(pk(pic), '').startswith(pref) for pic in T['pics']):
+                log(f"Bỏ qua nhóm {tk} {p['kind']}: đã gửi" + ('' if live else ' (bản xem trước)')); continue
             mt = p['kind'] == 'họp'
             fx = F.build(W, tk, T['pics'], d0, d1, str(p['p0']) if mt else None, str(p['p1']) if mt else None)
             txt = json.dumps(fx, ensure_ascii=False, default=F.json_default)
