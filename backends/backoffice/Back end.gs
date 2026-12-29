@@ -170,6 +170,7 @@ function runWrite(action, p, fn){
     var _g = tripGuard(action, p); if(_g) return _g;                                        /* ⭐ v11 */
     out = fn();
     try{ if(typeof wktAfter_==='function') wktAfter_(action, p, out); }catch(_wt){ if(out) out.tmErr = String(_wt && _wt.message || _wt); }   /* ⭐ 07/12/2026: giờ làm */
+    try{ if(typeof wkkAfter_==='function') wkkAfter_(action, p, out); }catch(_wk){ if(out) out.wkErr = String(_wk && _wk.message || _wk); }   /* ⭐ 29/12/2026: loại việc con */
     SpreadsheetApp.flush();
   } finally { try{ lock.releaseLock(); }catch(e){} }
   if(out && out.ok){ touchVersion(); out.v = dataVersion().v; }
@@ -202,6 +203,8 @@ function handle(e, method){
     var user = whoAmI(p);
     /* ⭐ 01/12/2026: MMH_TaskFlow.gs — xin gia hạn deadline (có duyệt), xin duyệt nội dung, dữ liệu email quá hạn 7h / tổng hợp tuần HOD */
     if(/^tkf[A-Z]/.test(String(action)) && typeof tkfRoute_ === 'function') return reply(tkfRoute_(String(action), user, p), callback);
+    /* ⭐ 28/12/2026: MMH_AssetOut.gs (mang tài sản ra khỏi công ty) chuyển từ management sang */
+    if(/^ao[A-Z]/.test(String(action)) && typeof aoRoute_ === 'function') return reply(aoRoute_(String(action), user, p), callback);
     if((action === 'updateSub' || action === 'updateKey') && typeof tkfDueGuard_ === 'function'){ var _dg = tkfDueGuard_(action, user, p); if(_dg) return reply(_dg, callback); }
     if(MM_POST[action]){                              /* ⭐ v13.4: biên bản họp — lưu / xoá / gửi email */
       return reply(mmOnce(p, function(){ return dispatch(action, user, p); }), callback);
@@ -258,8 +261,12 @@ function dispatch(action, user, p){
       case 'soList':        out = (typeof soList_==='function') ? soList_() : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;   /* ⭐ 07/12/2026: thứ tự sub-task dùng chung */
       case 'soSet':         out = (typeof soSet_==='function') ? soSet_(user, p) : { ok:false, error:'Thiếu MMH_SubOrder.gs' }; break;
       case 'wkNo':          out = (typeof wknApi_==='function') ? wknApi_(p) : { ok:false, error:'Thiếu MMH_WkNo.gs' }; break;   /* ⭐ 07/12/2026: số No. trùng (key = 8 ký tự cuối SS_ID) */
+      case 'crossTasks':    out = (typeof crossTasks_==='function') ? crossTasks_(p) : { ok:false, error:'Thiếu MMH_CrossTask.gs' }; break;   /* ⭐ 28/12/2026: việc phòng này giao cho người phòng kia */
+      case 'mgMove':        out = mgMove_(p); break;   /* ⭐ 28/12/2026: gộp Management vào Back Office (MMH_MgmtMerge.gs, khoá = 8 ký tự cuối SS_ID) */
+      case 'mgMap':         out = mgMap_(); break;
       case 'rrDiag':        out = rrDiag_(p); break;   /* 26/12/2026 — MMH_ReportReady.gs, chỉ số đếm */
       case 'wktDiag':       out = (typeof wktDiag_==='function') ? wktDiag_(p) : { ok:false, error:'Thiếu MMH_WkTime.gs' }; break;   /* ⭐ 07/12/2026: cột giờ làm */
+      case 'wkkDiag':       out = (typeof wkkDiag_==='function') ? wkkDiag_(p) : { ok:false, error:'Thiếu MMH_WkKind.gs' }; break;   /* ⭐ 29/12/2026: cột loại việc con */
       case 'updateSub':     out = updateWeeklyRow(user, p); break;
       case 'updateKey':     out = updateWeeklyRow(user, p); break;
       case 'updateResult':  out = updateResultOnly(user, p); break;
@@ -1005,6 +1012,7 @@ function readWeeklyRaw(){
      phải vá hàng loạt dòng ⇒ quá 30 giây). Dòng thiếu số No chỉ được vá khi THÊM MỚI,
      hoặc chạy tay hàm healMissingNo trong Apps Script. */
   try{ if(typeof wktAttach_==='function') wktAttach_(sh, keys); }catch(_wt){}   /* ⭐ 07/12/2026: giờ làm (MMH_WkTime.gs) */
+  try{ if(typeof wkkAttach_==='function') wkkAttach_(sh, keys); }catch(_wk){}   /* ⭐ 29/12/2026: loại việc con (MMH_WkKind.gs) */
   return keys;
 }
 /* ⭐ v10.2: đọc qua BỘ NHỚ ĐỆM — dữ liệu chỉ đọc lại từ sheet khi "vân tay" thay đổi
@@ -1078,6 +1086,7 @@ function readRowObj(sh, row){
   var o = rowToObj(r, row, normNo(r[0]), _vk, _vm);
   if(o.no.indexOf('.')>0){ o.parentNo=o.no.split('.')[0]; o.name=o.subTask; } else { o.subs=[]; }
   try{ if(typeof wktAttach_==='function') wktAttach_(sh, [o]); }catch(_wt){}   /* ⭐ 07/12/2026 */
+  try{ if(typeof wkkAttach_==='function') wkkAttach_(sh, [o]); }catch(_wk){}   /* ⭐ 29/12/2026 */
   return o;
 }
 
@@ -1593,6 +1602,7 @@ function moveSubTask(user, p){
   var wantSub = targetNo + '.' + (info.maxSub + 1);
   ensureRowNo(sh, newRow, wantSub);
   try{ var _wc=(typeof wktCol_==='function')?wktCol_(sh,false):0; if(_wc){ var _tv=sh.getRange(srcRow,_wc).getValue(); if(_tv!==''&&_tv!==null) sh.getRange(newRow,_wc).setNumberFormat('@').setValue(wktNorm_(_tv)||String(_tv)); } }catch(_wt){}   /* ⭐ 07/12/2026: giữ giờ làm */
+  try{ if(typeof wkkCopy_==='function') wkkCopy_(sh, srcRow, newRow); }catch(_wk){}   /* ⭐ 29/12/2026: giữ loại việc con */
 
   /* ── 3) xoá dòng cũ ── */
   sh.deleteRow(srcRow);
@@ -2236,7 +2246,7 @@ function rptKeySelf_(k){
 /* ═══════════════════════════════════════════════════════════════════════════
  * ⭐ v7.2 — WEEKLY REPORT ĐA NGUỒN
  * Nguyên lý: báo cáo tuần của một PIC phải gom TOÀN BỘ job của người đó ở
- * cả 3 bảng tính (Marketing / Back Office / Management), không chỉ bảng
+ * cả 2 bảng tính (Marketing / Back Office — Management đã gộp vào Back Office 28/12/2026), không chỉ bảng
  * tính đang gắn với script này.
  *
  * ⚠ YÊU CẦU QUYỀN: tài khoản chạy script (người bấm "Gửi báo cáo") phải có
@@ -2255,8 +2265,8 @@ function xsSrcLabel(k, fallback){
 
 var XS_SOURCES = {
   marketing:  { id:'14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8', sheet:'WEEKYLY new',  dataRow:7, label:'Marketing'   },
-  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' },
-  management: { id:'1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ', sheet:'TASK TRACKER', dataRow:5, label:'Management'  }
+  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' }
+  /* 28/12/2026: phần Management đã gộp vào Back Office (MMH_MgmtMerge.gs) */
 };
 var XS_SKIPPED = [];   // nguồn không đọc được (thiếu quyền / đổi tên sheet)
 
@@ -2352,6 +2362,7 @@ function xsReadWeeklyAll(){
     if(key === SOURCE) return;
     xsReadWeekly(key).forEach(function(k){ out.push(k); });
   });
+  if(typeof mtgKeys_==='function') mtgKeys_().forEach(function(k){ out.push(k); });   /* ⭐ 26/12/2026: họp định kỳ của mọi người tham dự (MMH_Meeting.gs) */
   return out;
 }
 

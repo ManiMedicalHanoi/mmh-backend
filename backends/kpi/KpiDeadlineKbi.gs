@@ -3,7 +3,7 @@
      · Từ 04/12/2026 việc quá hạn trên Report Hub được tự động ghi nhận vào Key Behaviour.
      · Mỗi DÒNG VIỆC trễ hạn (Key task / Sub-task) trừ 1 điểm, ghi vào file "Key Behavioral Indicators Report"
        ▸ sheet Detail report, đúng dòng PIC + tháng, cột Minus + lý do ở Detail minus.
-   Nguồn: sổ ẨN _DEADLINE_MISS của 3 file Report Hub (Marketing · Back office · Management) — Training Hub
+   Nguồn: sổ ẨN _DEADLINE_MISS của 2 file Report Hub (Marketing · Back office — Management đã gộp vào Back office 28/12/2026) — Training Hub
      RH_TaskKick.gs ghi mỗi sáng 07:00 (T2–T7): mọi việc chưa xong mà đã qua hạn ⇒ 1 dòng / việc / hạn (Last seen = lần thấy gần nhất).
    Luật tính (KDK):
      · Việc còn quá hạn ở 1 lần kiểm từ ngày 04/12/2026 trở đi (Last seen ≥ KDK.FROM). Việc cũ quá hạn từ trước mà vẫn chưa
@@ -23,14 +23,16 @@
    v1.3 (25/12/2026, người dùng yêu cầu): việc REPORT HUB có HẠN trước KDK.RH_DUE_FROM cũng KHÔNG trừ điểm (skip.rhOld), mọi nhân sự,
      dòng tự động đã ghi cho các việc đó được lượt chạy kế tiếp tự gỡ / ghi lại. Không xoá task, không xoá sổ _DEADLINE_MISS.
    v1.4 (25/12/2026, người dùng đính chính): mốc Report Hub = 04/12/2026 (ngày luật bắt đầu), KHÔNG phải 15/12; CRM giữ mốc 15/12/2026.
+   v1.5 (29/12/2026): lý do miễn trừ ở cột K áp dụng cho CẢ các dòng khác của cùng việc Report Hub (cùng PIC + tên việc + hạn): số No. của việc
+     đổi khi có việc mới chèn vào ⇒ sổ ghi thêm dòng mới chưa có lý do, trước đây điểm trừ quay lại.
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
-  VER: '1.4',
+  VER: '1.5',
   FROM: '2026-12-04',
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
     { k: 'backoffice', lb: 'Back office', id: '1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA' },
-    { k: 'management', lb: 'Management',  id: '1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ' },
+    /* 28/12/2026: Management đã gộp vào Back office — sổ miss + yêu cầu gia hạn đã chép sang file Back office (MMH_MgmtMerge.gs) */
     /* v1.1 (11/12/2026): việc CRM chưa cập nhật — sổ _DEADLINE_MISS trong file CRM (MMH_CrmMiss.gs, ghi lúc 7:00 qua Training Hub) */
     { k: 'crm-dental',   lb: 'CRM Dental',   id: '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0', crm: 1 },
     { k: 'crm-surgical', lb: 'CRM Surgical', id: '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM', crm: 1 },
@@ -85,6 +87,10 @@ function kdkCollect_() {
       if (st === 'Approved') req[k] = 'ok';
       else if (st === 'Pending' && req[k] !== 'ok') req[k] = 'wait';
     });
+    var exT = {}, exK = function (pic, task, due) { return pic.toLowerCase() + '|' + task.toLowerCase().replace(/\s+/g, ' ') + '|' + due; };
+    if (exI >= 0 && !s.crm) M.rows.forEach(function (r) {                /* v1.5: miễn trừ theo việc, không theo số No. */
+      if (kdkS_(r._r[exI]) && kdkS_(r.Task)) exT[exK(kdkS_(r.PIC), kdkS_(r.Task), kdkIso_(r.Due))] = 1;
+    });
     M.rows.forEach(function (r) {
       var no = kdkS_(r.No), pic = kdkS_(r.PIC), due = kdkIso_(r.Due), last = kdkIso_(r['Last seen']), task = kdkS_(r.Task);
       if (!pic || !due) return;
@@ -92,7 +98,7 @@ function kdkCollect_() {
       if (!last || last < from) { skip.early++; return; }
       if (s.crm && due < from) { skip.crmOld++; return; }                /* v1.2: việc CRM có hạn trước ngày áp dụng luật */
       if (!s.crm && due < rhDue) { skip.rhOld++; return; }               /* v1.4: việc Report Hub có hạn trước 04/12/2026 */
-      if (exI >= 0 && kdkS_(r._r[exI])) { skip.excl++; return; }
+      if ((exI >= 0 && kdkS_(r._r[exI])) || exT[exK(pic, task, due)]) { skip.excl++; return; }
       var rq = req[no + '|' + due];
       if (rq === 'ok') { skip.req++; return; }
       if (rq === 'wait') { skip.pend++; return; }

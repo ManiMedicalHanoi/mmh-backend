@@ -452,6 +452,7 @@ function handle(e, method){
     p = (method === 'POST' && e && e.postData) ? JSON.parse(e.postData.contents) : ((e && e.parameter) || {});
   } catch(_) { p = (e && e.parameter) || {}; }
 
+  if (typeof nmfIn_ === 'function') nmfIn_(p);                         /* 28/12/2026 — MMH_NameFix.gs: máy còn giữ tên khách cũ ⇒ đổi sang tên mới */
   var callback = p.callback || '';
   var out = { ok:false };
   try {
@@ -2705,7 +2706,7 @@ function sendWeeklyReport(user, p){
     if (dgP) return dgP;
     var g1 = weeklyGroups(all, who, thisFrom, thisTo);
     var g2 = weeklyGroups(all, who, nextFrom, nextTo);
-    var o1 = otherFor_(otherBag, who, 'cur'), o2 = otherFor_(otherBag, who, 'next');
+    var o1 = mtgOther_(otherFor_(otherBag, who, 'cur'), who, thisFrom, thisTo), o2 = mtgOther_(otherFor_(otherBag, who, 'next'), who, nextFrom, nextTo);
     var ph1 = phcHtml_(phcDetect_(all, who, thisFrom, thisTo), phcNote_(who, thisFrom));   /* ⭐ 17/11/2026 */
     var html = rfmtCrm_(rptData_({ pic:who, title:(userByPic(who) || user).title }, thisFrom, thisTo, g1, nextFrom, nextTo, g2, o1, o2, ph1), true);
     var b = HtmlService.createHtmlOutput(html).getBlob().getAs('application/pdf')
@@ -2743,8 +2744,8 @@ function sendWeeklyReport(user, p){
     var recipient = { pic:t.pic, email:t.email, title:t.title };
     var tKeys = weeklyGroups(all, t.pic, thisFrom, thisTo);
     var nKeys = weeklyGroups(all, t.pic, nextFrom, nextTo);
-    var oCur  = otherFor_(otherBag, t.pic, 'cur');
-    var oNext = otherFor_(otherBag, t.pic, 'next');
+    var oCur  = mtgOther_(otherFor_(otherBag, t.pic, 'cur'), t.pic, thisFrom, thisTo);
+    var oNext = mtgOther_(otherFor_(otherBag, t.pic, 'next'), t.pic, nextFrom, nextTo);
     otherTotal += otherCount_(oCur);
     /* ⭐ v10.8 — PDF đính kèm cùng nội dung / bố cục với email */
     var data = rptData_(recipient, thisFrom, thisTo, tKeys, nextFrom, nextTo, nKeys, oCur, oNext, phHtml), html = rfmtCrm_(data, true);

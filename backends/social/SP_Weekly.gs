@@ -307,7 +307,7 @@ function spWeeklySend_(opt) {
   // v1.8: file HTML trực quan; lỗi ⇒ vẫn gửi email như cũ
   try { vizHtml = spRptViz_(R, data, hist, dg); if (!opt.dry) viz = Utilities.newBlob(vizHtml, 'text/html', fname.replace(/\.pdf$/, '.html')); } catch (e) { viz = null; aiErr = (aiErr ? aiErr + ' · ' : '') + 'HTML: ' + spMsg_(e); }
   if (!opt.dry || opt.pdf) {
-    try { pdf = Utilities.newBlob(html, 'text/html', fname.replace(/\.pdf$/, '.html')).getAs('application/pdf').setName(fname); } catch (e) { pdf = null; aiErr = (aiErr ? aiErr + ' · ' : '') + 'PDF: ' + spMsg_(e); }
+    try { pdf = Utilities.newBlob(spRptPdfHtml_(html), 'text/html', fname.replace(/\.pdf$/, '.html')).getAs('application/pdf').setName(fname); } catch (e) { pdf = null; aiErr = (aiErr ? aiErr + ' · ' : '') + 'PDF: ' + spMsg_(e); }
   }
   if (opt.dry) return { ok: true, sent: 0, subject: subject, html: html, viz: vizHtml, dg: dg, aiErr: aiErr, data: data, hist: hist, pdfKb: pdf ? Math.round(pdf.getBytes().length / 1024) : 0 };
   if (pdf) arch = spRptArchive_(R.kind, pdf);
@@ -421,6 +421,9 @@ function spRptHtml_(R, data, dg, arch, hist) {
     mstSign_('Hệ thống MMH Social Pulse', 'Email tự động gửi ' + (MO ? 'sáng ngày 01 hằng tháng' : 'sáng thứ Hai hằng tuần') + '. Số liệu lấy từ Meta. Lượt xem và tương tác với bài của kỳ trước là số tại thời điểm gửi báo cáo kỳ trước.' + (dg.headline || dg.points.length ? ' Phần ý chính do Claude tổng hợp từ bảng số.' : '') + ' Vui lòng không trả lời trực tiếp email này.'));
   return mstDoc_(blocks, 'MMH Social Pulse · Báo cáo ' + R.label);
 }
+
+/** v1.8: bảng trong bản PDF hẹp hơn khung 6 px — bằng nhau thì nét viền phải rơi đúng mép vùng in và bị cắt. Email giữ nguyên. */
+function spRptPdfHtml_(html) { return html.split(' width="' + MST.W + '" style="border-collapse:collapse;"').join(' width="' + (MST.W - 6) + '" style="border-collapse:collapse;"'); }
 
 /** v1.8: câu tóm tắt ghép từ số (không cần Claude) — dùng chung email + file HTML. */
 function spRptLead_(R, data, hist) {

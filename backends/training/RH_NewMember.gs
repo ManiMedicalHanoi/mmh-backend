@@ -25,7 +25,7 @@ var NM = {
   WHO: { pic: 'Thang', local: 'mmh.hanoi3', like: [['Viet Ha', 'mmh.hanoi2'], ['Khang', 'mmh.saigon1']] },
   DOM: 'manimedicalhanoi.com',
   FILES: {
-    marketing: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8', management: '1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ',
+    marketing: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8',
     backoffice: '1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', training: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ',
     trip: '15dAQYOG1aJRX-jByVmRFeSFOIPRtdVW7wDvwC_nxJUA', 'mkt-online': '1JbuvmdfJAX2f8fl49tpcJhgepyGLm81GOS4xXiEKSfc',
     'mkt-offline': '16vIDYRhm6Cj9DN4C26rvbBPW1hF3vAnZ7lgl6Bd02w8', kpi: '1m3F8NEI1QuvzFnpHVrvQ903R1lNQvm_qRkgSI5mBkx0',
@@ -47,7 +47,7 @@ var NM = {
     'Danh mục đăng ký Bộ Y tế': '1iE4hqqzWA3sR_CGD_kuNE4CiiYlrJ4SBxhgaEKnh2O0',
     'Nghiên cứu đối thủ (thư mục)': '@MC_ROOT', 'Kho thông số đối thủ': '@TS_BOOK', 'Danh mục nghiên cứu': '@MC_BOOK'
   },
-  WRITE: ['marketing', 'management', 'backoffice', 'training', 'mkt-online', 'mkt-offline', 'crm-surgical', 'cust-data', 'asset-out'],
+  WRITE: ['marketing', 'backoffice', 'training', 'mkt-online', 'mkt-offline', 'crm-surgical', 'cust-data', 'asset-out'],
   LOG: '_NHÂN SỰ MỚI',
   RANK: { reader: 1, commenter: 2, writer: 3, fileOrganizer: 4, organizer: 5 }
 };

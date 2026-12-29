@@ -1,6 +1,6 @@
 // ============================================================
 // EQUIPMENT - ASSETS APPROVAL SYSTEM v4.1 (02/12/2026: + Mai, Minh Trang; Khang = saigon1; đăng nhập @mani.inc;
-//   Giám đốc thấy cả đề xuất của người không có HOD). Report Hub đề xuất / duyệt qua backend management ▸ MMH_AssetOut.gs
+//   Giám đốc thấy cả đề xuất của người không có HOD). Report Hub đề xuất / duyệt qua backend backoffice ▸ MMH_AssetOut.gs
 //   (AO.PEOPLE ở đó phải khớp EMAIL_MAP / HOD_TEAMS ở đây).
 // Flow: PIC → HOD → Director
 // ============================================================

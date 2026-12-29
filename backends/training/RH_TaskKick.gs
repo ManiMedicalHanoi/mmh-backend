@@ -2,7 +2,7 @@
    RH_TaskKick.gs (01/12/2026, HUB v3.58) — EMAIL CẢNH BÁO QUÁ HẠN 7:00 + TỔNG HỢP TUẦN CHO HOD (Report Hub v21.0, người dùng yêu cầu)
    Trigger hwWarm (5 phút / lần, chạy đúng giờ) gọi tkkTick_:
      · 07:00–09:59 giờ VN, thứ Hai → thứ Bảy, 1 lần / ngày (TKK_DAY): đọc tkfData (log=1) của 3 backend Report Hub
-       (marketing · backoffice · management — MMH_TaskFlow.gs, khoá = 8 ký tự cuối ID bảng tính) ⇒ gộp ⇒ mỗi PIC có việc QUÁ HẠN 1 email:
+       (marketing · backoffice — MMH_TaskFlow.gs, khoá = 8 ký tự cuối ID bảng tính) ⇒ gộp ⇒ mỗi PIC có việc QUÁ HẠN 1 email:
        To PIC · CC Team leader + HOD phòng ban CỦA PIC đó, gửi mỗi ngày tới khi việc Completed (hoặc được duyệt gia hạn).
        Việc tính quá hạn: sub-task của chính PIC; Key task chỉ tính cho Owner của Key task khi hạn của chính Key task đã qua.
        03/12/2026 (Giám đốc yêu cầu — nhận quá nhiều email cảnh báo): Giám đốc + Kế toán KHÔNG còn trong CC từng email cá nhân;
@@ -21,7 +21,7 @@ var TKK = {
   SRC: [
     { src:'marketing',  url:'https://script.google.com/macros/s/AKfycbzn-5chMgO7lQPKmot8P7UkP9C40MdCPtiTTa4H1gcKepVsnr1IYfcB7sSdK1_jrZYY/exec', key:'uSW0rrw8' },
     { src:'backoffice', url:'https://script.google.com/macros/s/AKfycbxWT_M07dwPD77zgzouJpJn4R64n6T6l57sVvsU3I2RgtN6JZcMrRR9eoovKE_DuFuN_g/exec', key:'t_z8yspA' },
-    { src:'management', url:'https://script.google.com/macros/s/AKfycbzKQYH154xD3JQSiNQCNJuReFB2VjH3W1_r6zOqnmkV9cP7__mi0ukTn_hDWxX_WHgs/exec', key:'RS9L4OVQ' },
+    /* 28/12/2026: management đã gộp vào backoffice */
     /* 11/12/2026 — việc CRM chưa cập nhật (MMH_CrmMiss.gs ở 3 backend CRM VN, khoá = 8 ký tự cuối ID file CRM): lượt đi địa bàn quá ngày + Công việc khác quá hạn */
     { src:'crm-dental',   crm:1, url:'https://script.google.com/macros/s/AKfycbyzmhECZZfbOZUyXOK5O70ukwTgQ9DHp70MN-HUAL0wMpOptdTTbaGcvMEmcnCrCji6/exec', key:'A0BJJJj0' },
     { src:'crm-surgical', crm:1, url:'https://script.google.com/macros/s/AKfycbxxckrqwkfhE0fszm1XVdpYyEHU_PCKQWMKE_2wBnMTgoJCZ-1nRZ_fhOCPXXsVfEE/exec', key:'Lo5LoauM' },

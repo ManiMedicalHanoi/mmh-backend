@@ -177,6 +177,14 @@ function runWrite(action, p, fn){
   return out;
 }
 
+var MG_STOP_MSG = 'Phần Management đã gộp vào Back Office. Tải lại trang (Ctrl + F5) rồi làm tiếp ở Back Office.';
+function mgStopped_(action, p){
+  if(action === 'ping') return { ok:true, pong:true, source:SOURCE, merged:'backoffice' };
+  if(action === 'tkfData') return { ok:true, src:SOURCE, merged:'backoffice', today:todayISO(), people:{}, items:[], pendDl:[], miss:[] };
+  if(action === 'myTasks') return { ok:true, source:SOURCE, tasks:[] };
+  if(action === 'tripSync') return { ok:true, message:MG_STOP_MSG };
+  return { ok:false, merged:'backoffice', error:MG_STOP_MSG };
+}
 function handle(e, method){
   var p = {};
   try {
@@ -190,7 +198,9 @@ function handle(e, method){
     /* ⭐ 13/10/2026 — MMH_TestMode.gs: Chế độ TEST của Admin (tm=1 / PIC "TEST") — kiểm phiên Admin, email chỉ về Admin, ẩn dữ liệu TEST */
     var _tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
     if(_tmErr) return reply(_tmErr, callback);
-    if(/^tm[A-Z]/.test(String(action)) && typeof tmRoute_ === 'function'){ var _tmr = tmRoute_(String(action), p); if(_tmr) return reply(_tmr, callback); }
+    /* ⭐ 28/12/2026 — ĐÃ GỘP VÀO BACK OFFICE (backoffice ▸ MMH_MgmtMerge.gs, Giám đốc yêu cầu): không đọc / ghi TASK TRACKER nữa.
+       Chỉ giữ ao* (mang tài sản ra ngoài) cho máy còn mở bản app cũ, tkfData trả rỗng. Nhật ký gửi báo cáo đã chép sang file Back Office. */
+    if(!/^ao[A-Z]/.test(String(action))) return reply(mgStopped_(String(action), p), callback);
     var user = whoAmI(p);
     /* ⭐ 01/12/2026: MMH_TaskFlow.gs — xin gia hạn deadline (có duyệt), xin duyệt nội dung, dữ liệu email quá hạn 7h / tổng hợp tuần HOD */
     if(/^tkf[A-Z]/.test(String(action)) && typeof tkfRoute_ === 'function') return reply(tkfRoute_(String(action), user, p), callback);
@@ -700,6 +710,7 @@ function installSpeedTrigger(){
   return 'Đã cài trigger tăng tốc (làm ấm bộ nhớ đệm mỗi 10 phút) cho ' + SOURCE;
 }
 function warmCache(force){
+  return;   /* 28/12/2026: đã gộp vào Back Office — trigger cũ không làm gì */
   var tz = Session.getScriptTimeZone() || 'Asia/Ho_Chi_Minh';
   var h = +Utilities.formatDate(new Date(), tz, 'H');
   var props = PropertiesService.getScriptProperties();
@@ -2235,7 +2246,7 @@ function rptKeySelf_(k){
 /* ═══════════════════════════════════════════════════════════════════════════
  * ⭐ v7.2 — WEEKLY REPORT ĐA NGUỒN
  * Nguyên lý: báo cáo tuần của một PIC phải gom TOÀN BỘ job của người đó ở
- * cả 3 bảng tính (Marketing / Back Office / Management), không chỉ bảng
+ * cả 2 bảng tính (Marketing / Back Office — Management đã gộp vào Back Office 28/12/2026), không chỉ bảng
  * tính đang gắn với script này.
  *
  * ⚠ YÊU CẦU QUYỀN: tài khoản chạy script (người bấm "Gửi báo cáo") phải có
@@ -2244,8 +2255,8 @@ function rptKeySelf_(k){
  * ═══════════════════════════════════════════════════════════════════════ */
 var XS_SOURCES = {
   marketing:  { id:'14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8', sheet:'WEEKYLY new',  dataRow:7, label:'Marketing'   },
-  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' },
-  management: { id:'1bcclUW00gFGHiAu8A5y2PiiEhvv66dEbI0URS9L4OVQ', sheet:'TASK TRACKER', dataRow:5, label:'Management'  }
+  backoffice: { id:'1ciXlWLsoP0iYJkv1At84Cj90T4C1CCeHYcAt_z8yspA', sheet:'WEEKY new',    dataRow:7, label:'Back Office' }
+  /* 28/12/2026: phần Management đã gộp vào Back Office (MMH_MgmtMerge.gs) */
 };
 var XS_SKIPPED = [];   // nguồn không đọc được (thiếu quyền / đổi tên sheet)
 

@@ -171,7 +171,7 @@
 
 var HUB = {
 
-  VERSION: '3.93',   // ★ 26/12/2026 — v3.93 kho ảnh bệnh viện: ảnh mô phỏng + nạp ảnh đi địa bàn (RH_HospImg.gs v1.1: hsImgTake); v3.92 kho ảnh bệnh viện công lập; v3.91 rhFullName: họ tên đầy đủ (cột FullName của RH_Users) cho báo cáo tuần (RH_FullName.gs); trước: v3.90 thêm Thang (Surgical Sales) + nmTeam (RH_NewMember.gs); trước: v3.89 vbkTick_: đánh thức bot BÁO CÁO HOẠT ĐỘNG NGÀY của Sales VN (visit-daily.yml, RH_VisitKick.gs v1.2); trước: v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
+  VERSION: '3.94',   // ★ 28/12/2026 — v3.94 họp định kỳ (RH_Meeting.gs: mtgBoot / mtgSave / mtgDel / mtgTeam), việc cần follow sau họp (RH_MeetFollow.gs: mtgAct / mtgFollow, email sáng mfTick_), mọi người giao việc cho nhau + đề xuất lại hạn (RH_CrmAssign.gs v2.0); trước: v3.93 kho ảnh bệnh viện: ảnh mô phỏng + nạp ảnh đi địa bàn (RH_HospImg.gs v1.1: hsImgTake); v3.92 kho ảnh bệnh viện công lập; v3.91 rhFullName: họ tên đầy đủ (cột FullName của RH_Users) cho báo cáo tuần (RH_FullName.gs); trước: v3.90 thêm Thang (Surgical Sales) + nmTeam (RH_NewMember.gs); trước: v3.89 vbkTick_: đánh thức bot BÁO CÁO HOẠT ĐỘNG NGÀY của Sales VN (visit-daily.yml, RH_VisitKick.gs v1.2); trước: v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
   // VERSION: '3.88',   // ★ 23/12/2026 — v3.88 nhịp luồng thầu gần thời gian thực (RH_MkKick.gs ▸ thkTick_)
   // VERSION: '3.87',   // ★ 22/12/2026 — v3.87 quiz mở đầu bài đào tạo Quản lý khách hàng trọng điểm (RH_KeyAcc.gs: kaMeta / kaStart / kaDone / kaBoard / kaDiag, hwWarm ▸ kaTick_, MMH_NameMatch.gs); trước: ★ 19/12/2026 — v3.86 Claim theo MMH-SOP-008 bản chốt: 4.1 khiếu nại giao hàng ⇒ MMH Sale Support, 4.2 chất lượng ⇒ PTL (RH_Claim.gs v1.2); v3.85 Claim theo MMHSOP_008 R7 bản 19/12: 5 bước, nhánh MMHSOP_002 ⇒ Purchasing & Sales Support Executive (RH_Claim.gs v1.1); v3.84 Google Form CCF ⇒ hồ sơ Claim (RH_ClaimForm.gs: clmForm, hwWarm ▸ clfTick_); v3.83 hệ thống Claim MMHSOP_008 (RH_Claim.gs: clmBoot / clmGet / clmCreate / clmAct / clmUpload / clmMonth / clmSetup, hwWarm ▸ clmTick_); trước: ★ 13/12/2026 — v3.82 Giám sát hệ thống (RH_Monitor.gs: monState / monSnap / monPut / monData / monSave, hwWarm ▸ monTick_); trước: ★ 12/12/2026 — v3.81 kho thông số kỹ thuật đối thủ dao + chỉ khâu nhãn khoa (RH_SpecStore.gs: tsGet / tsPutBrand / tsNew / tsReq, hsPut kind=ts); trước: ★ 11/12/2026 — v3.78 kho nghiên cứu đối thủ Market Competition (RH_MarketComp.gs: mcList / mcReq / mcGet / mcStep / mcFile / mcPut); trước: ★ 11/12/2026 — v3.77 Sổ việc Claude (RH_Worklog.gs: wlPut / wlData / wlSave); trước: ★ 11/12/2026 — v3.76 rhnmWkTick_: gọi đúng giờ 2 email thầu tuần (thứ Hai NPP · thứ Sáu gói có SP MANI); trước: ★ 11/12/2026 — v3.75 vbkTick_: đánh thức bot tổng hợp đi địa bàn 16:00 thứ Bảy (RH_VisitKick.gs) · email 7:00 gộp việc CRM chưa cập nhật (RH_TaskKick.gs) · v3.74 crmAssign: quản lý giao / nhắc việc ch
                      // 3.29 — claimCert: nút Nhận chứng chỉ (tạo / gửi lại chứng chỉ qua email)
@@ -456,6 +456,7 @@ function doGet(e) {
     if (/^wl[A-Z]/.test(String(p.action || '')) && typeof wlRoute_ === 'function') return hubReply(wlRoute_(String(p.action), p), p.callback);   // ★ v3.77 — Sổ việc Claude (RH_Worklog.gs)
     if (/^mon[A-Z]/.test(String(p.action || '')) && typeof monRoute_ === 'function') return hubReply(monRoute_(String(p.action), p), p.callback);   // ★ v3.82 — Giám sát hệ thống (RH_Monitor.gs)
     if (/^clm[A-Z]/.test(String(p.action || '')) && typeof clmRoute_ === 'function') return hubReply(clmRoute_(String(p.action), p), p.callback);   // ★ v3.83 — hệ thống Claim MMHSOP_008 (RH_Claim.gs)
+    if (/^mtg[A-Z]/.test(String(p.action || '')) && typeof mtgRoute_ === 'function') return hubReply(mtgRoute_(String(p.action), p), p.callback);   // ★ v3.94 — họp định kỳ (RH_Meeting.gs)
     if (/^ka[A-Z]/.test(String(p.action || '')) && typeof kaRoute_ === 'function') return hubReply(kaRoute_(String(p.action), p), p.callback);   // ★ v3.87 — quiz Quản lý khách hàng trọng điểm (RH_KeyAcc.gs)
     var out = hubDispatch(p.action || 'ping', p);
     return hubReply(out, p.callback);
@@ -493,6 +494,7 @@ function doPost(e) {
     if (/^wl[A-Z]/.test(String(p.action || '')) && typeof wlRoute_ === 'function') return hubReply(wlRoute_(String(p.action), p), p.callback);   // ★ v3.77 — Sổ việc Claude (RH_Worklog.gs)
     if (/^mon[A-Z]/.test(String(p.action || '')) && typeof monRoute_ === 'function') return hubReply(monRoute_(String(p.action), p), p.callback);   // ★ v3.82 — Giám sát hệ thống (RH_Monitor.gs)
     if (/^clm[A-Z]/.test(String(p.action || '')) && typeof clmRoute_ === 'function') return hubReply(clmRoute_(String(p.action), p), p.callback);   // ★ v3.83 — hệ thống Claim MMHSOP_008 (RH_Claim.gs)
+    if (/^mtg[A-Z]/.test(String(p.action || '')) && typeof mtgRoute_ === 'function') return hubReply(mtgRoute_(String(p.action), p), p.callback);   // ★ v3.94 — họp định kỳ (RH_Meeting.gs)
     if (/^ka[A-Z]/.test(String(p.action || '')) && typeof kaRoute_ === 'function') return hubReply(kaRoute_(String(p.action), p), p.callback);   // ★ v3.87 — quiz Quản lý khách hàng trọng điểm (RH_KeyAcc.gs)
     var out = hubDispatch(p.action || 'ping', p);
     return hubReply(out, p.callback);
@@ -630,6 +632,7 @@ var HUB_ROUTES = {
   'rhUsersDiag'     : {fn:'apiRhUsersDiag',     auth:0},   // ★ v3.42 — rà soát RH_Users + cấp lại quyền nhóm Thái (RH_UsersFix.gs, cần key)
   'teDiag'          : {fn:'apiTeDiag',          auth:0},
   'rhFolderMk'      : {fn:'apiRhFolderMk',      auth:0},
+  'rhKamInvite'     : {fn:'apiRhKamInvite',     auth:0},   // ★ 29/12/2026 — đổi ngày giờ + thư mời 1 buổi đào tạo key account, chỉ trong ngày 29/12 (RH_KamInvite.gs, cần key)
   'nmTeam'          : {fn:'apiNmTeam',          auth:0},   // ★ 25/12/2026 — thêm nhân sự mới vào danh sách chọn + quyền file (RH_NewMember.gs, cần key)
   'rhFullName'      : {fn:'apiRhFullName',      auth:0},   // ★ 26/12/2026 — họ tên đầy đủ cho báo cáo tuần (RH_FullName.gs, cần key)
   'rhExtTrain2'     : {fn:'apiRhExtTrain2',     auth:0},   // ★ 03/12/2026 — ghi buổi đào tạo đại lý NPP S.P.I 21/11/2026 (RH_ExtTrain2.gs, cần key)   // ★ 03/12/2026 — tạo thư mục buổi đào tạo theo ngày / chủ đề (RH_FolderMk.gs, cần key)
