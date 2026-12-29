@@ -1,7 +1,7 @@
 // TÊN CHUNG (v2, 18/11/2026): đối chiếu tên chủ đầu tư (Báo Đấu Thầu / muasamcong) ⇄ khách CRM Surgical / Dental / Eyeless VN ⇄ danh mục cơ sở y tế
 // (csyt.js của Tender Map = Working Map). KHÔNG sửa tên ở nguồn nào — kết quả ghi bảng riêng "TÊN CHUNG · ĐỐI CHIẾU" của tender-info (botNameSync).
 // Bộ so tên = CHÍNH các hàm wn* của backends/tender-info/MMH_WatchNames.gs (nạp bằng vm) ⇒ giống hệt máy chủ.
-// Chạy trong workflow "Theo dõi gói thầu — đối chiếu tên" (WT_BOT_KEY). NAMES_MODE=report ⇒ chỉ in báo cáo, không ghi.
+// Chạy trong workflow "Theo dõi gói thầu — đối chiếu tên" (WT_BOT_KEY). NAMES_MODE=report ⇒ chỉ in số đếm, không ghi.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { withSvc } from '../lib/svc.mjs';
@@ -60,11 +60,10 @@ for (const team of ['surgical', 'dental', 'eyeless']) {
 console.log('\nKết quả đối chiếu (tự khớp · cần xác nhận · chưa thấy):');
 for (const s in stat) console.log(' ', s.padEnd(13), JSON.stringify(stat[s]));
 const ask = rows.filter(r => r.st === 'ask' && r.src !== 'csyt');
-console.log('\n— Khách CRM cần xác nhận (' + ask.length + '):');
-ask.slice(0, 80).forEach(r => console.log('  ' + r.src.replace('crm-', '') + ' · ' + r.code + ' · ' + r.name + ' (' + r.prov + ')  ⇒  ' + r.cands.map(c => c[0] + ' [' + c[1] + ']').join('  |  ')));
-console.log('\n— Ví dụ tự khớp:');
-rows.filter(r => r.st === 'auto' && r.src !== 'csyt' && r.how !== 'tên trùng').slice(0, 40).forEach(r => console.log('  ' + r.src.replace('crm-', '') + ' · ' + r.name + ' (' + r.prov + ')  ⇒  ' + r.inv + '  · ' + r.how));
-fs.writeFileSync('names-report.json', JSON.stringify({ at: new Date().toISOString(), stat, ask, rows: rows.filter(r => r.src !== 'csyt') }, null, 1));
+// 29/12/2026 (người dùng yêu cầu): kho CÔNG KHAI, nhật ký ai cũng đọc được ⇒ chỉ in số đếm. Xem từng tên ở sheet "TÊN CHUNG · ĐỐI CHIẾU" (tender-info) hoặc Tender Map.
+// Cần danh sách khi chạy trên máy mình: NAMES_OUT=<tệp .json> (không đặt trong workflow).
+console.log('\nKhách CRM cần xác nhận:', ask.length, '· tự khớp không trùng tên hoàn toàn:', rows.filter(r => r.st === 'auto' && r.src !== 'csyt' && r.how !== 'tên trùng').length);
+if (process.env.NAMES_OUT) fs.writeFileSync(process.env.NAMES_OUT, JSON.stringify({ at: new Date().toISOString(), stat, ask, rows: rows.filter(r => r.src !== 'csyt') }, null, 1));
 
 if (MODE !== 'sync') { console.log('\n(NAMES_MODE=' + MODE + ' — không ghi)'); process.exit(0); }
 let n = 0, last = null;
