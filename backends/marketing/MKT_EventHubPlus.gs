@@ -37,6 +37,7 @@ function ehTrig_(force){
 function ehSaveN_(p){
   EH_N = [];
   var out = ehSave_(p);
+  if (out && out.ok && /^(event|partner|reg)\./.test(String(p.op || ''))) try { ehxSau_(p); } catch(e){}   /* v3.2: tên, ngày, đối tác đổi ⇒ trang đăng ký công khai đổi theo */
   if (out && out.ok && EH_N.length){
     try { var ss = ehBook_(), me = ehMe_(p, ss); out.mailed = ehNotify_(ss, me, EH_N, {}); } catch(e){ out.mailErr = String(e && e.message || e); }
   }

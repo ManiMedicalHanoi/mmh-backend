@@ -80,9 +80,9 @@ function ehgRegTick_(force, only){   /* only = chỉ đọc lại một sự ki�
     if (!live && !old[id]) return;
     if (!live){ rows.push({ eventId: id, readAt: o.at || '', json: JSON.stringify(o) }); rep.kept++; return; }
     if (ehrTat_(e)){ rows.push({ eventId: id, readAt: ehNow_(), json: JSON.stringify({ hist: o.hist || {}, off: 1, reg: 0, conf: 0, via: '', at: ehNow_() }) }); return; }   /* v3.1: sự kiện không cần tuyển sinh */
-    var lk = [EHR.VER, dau, ehS_(e.regLoc)].join('|');
+    var coDk = ehxCo_(e), lk = [EHR.VER, dau, ehS_(e.regLoc), coDk ? 1 : 0].join('|');
     var docFile = function(){
-      var mod = ''; try { var fm = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url); if (fm) mod = String(+DriveApp.getFileById(fm[1]).getLastUpdated()); } catch(er){}
+      var mod = ''; try { var fm = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url); if (fm) mod = String(+DriveApp.getFileById(fm[1]).getLastUpdated()); } catch(er){} if (mod && coDk && url.indexOf(EH_REG_MASTER) < 0) mod += '|' + modT;   /* v3.2: có link đăng ký chung ⇒ file tổng đổi cũng đọc lại */
       if (!force && o.url === url && mod && o.mod === mod && o.lk === lk && o.f && o.f.kh){ x.f = o.f; ehtLai_(x.f.kh, PP[id]); }
       else { var r = ehgRegRead_(url, PP[id], e, events); rep.read++; if (r.issue){ x.issue = r.issue; rep.issues++; if (o.f && o.url === url) x.f = o.f; } else x.f = r; }
       x.url = url; x.mod = mod; x.lk = lk;
@@ -91,7 +91,7 @@ function ehgRegTick_(force, only){   /* only = chỉ đọc lại một sự ki�
     if (!url && !ehS_(e.sample)){   /* v1.9: chưa dán link riêng ⇒ file Data đăng ký tổng (MKT_EventHubForm.gs), chỉ số đếm */
       var mm = null; if (!force && modT && o.mt === modT && o.lk === lk && (!o.f || o.auto || (o.f.master && o.f.kh))){ if (o.f && o.f.master){ mm = o.f; ehtLai_(mm.kh, PP[id]); } }   /* file tổng và tên sự kiện không đổi ⇒ giữ số đã đọc */
       else try { var lt = ehrLoc_(e.regLoc); if (lt.e === '*') lt.e = ''; mm = ehrDem_(e, ehrTongUrl_(), PP[id], events, false, lt); } catch(er){}
-      x.mt = modT; x.lk = lk; if (mm && !mm.issue && mm.loc.ten){ mm.master = 1; mm.file = 'Data đăng ký sự kiện (tổng)'; x.f = mm; rep.master = (rep.master || 0) + 1; }
+      x.mt = modT; x.lk = lk; if (mm && !mm.issue && (mm.loc.ten || mm.loc.dk || coDk)){ mm.master = 1; mm.file = 'Data đăng ký sự kiện (tổng)'; x.f = mm; rep.master = (rep.master || 0) + 1; }
     }
     if (!url && !x.f && !ehS_(e.sample)){   /* v2.9: file câu trả lời của Form tự tìm theo tên sự kiện (MKT_EventHubTuTim.gs) */
       if (AU === null) AU = ehaTim_(events, today, force); tim = AU[id];
@@ -106,7 +106,9 @@ function ehgRegTick_(force, only){   /* only = chỉ đọc lại một sự ki�
     x.at = ehNow_();
     rows.push({ eventId: id, readAt: x.at, json: JSON.stringify(x).slice(0, 48000) });
   });
-  ehRewrite_(ss, 'REG', EH.COLS.REG, rows);
+  if (only){ var rO = rows.filter(function(r){ return r.eventId === only; })[0], rC = rO && ehRead_(ss, 'REG').filter(function(r){ return ehS_(r.eventId) === only; })[0]; if (rO && rC){ rO._r = rC._r; ehPut_(ss, 'REG', EH.COLS.REG, rO); } else if (rO) ehAppend_(ss, 'REG', EH.COLS.REG, [rO]); }   /* v3.2: đếm lại một sự kiện thì chỉ ghi dòng của nó */
+  else ehRewrite_(ss, 'REG', EH.COLS.REG, rows);
+  try { var rM = {}; rows.forEach(function(r){ if (!only || r.eventId === only) try { rM[r.eventId] = JSON.parse(r.json); } catch(er){} }); ehxLam_(only ? events.filter(function(e){ return ehS_(e.id) === only; }) : events, ehRead_(ss, 'PARTNERS'), rM); } catch(er){}
   CacheService.getScriptCache().remove('eh_reg'); ehBust_();
   rep.events = rows.length; PropertiesService.getScriptProperties().setProperty('EHG_LAST', JSON.stringify({ at: ehNow_(), rep: rep }));
   return rep;
@@ -172,7 +174,7 @@ function ehgGates_(e, tasks, R, partners, today, X){   /* X = ehEvidCtx_(ss): b�
     G1: [{ t: 'Đủ đội sự kiện (phụ trách chính và ít nhất 2 vai trò)', ok: !!ehS_(e.Owner) && roles >= 3 }, can ? { t: 'Có mục tiêu số khách', ok: st.target > 0 } : null,
          task('File kế hoạch tổng quan', /ke hoach tong quan|file ke hoach/, /^hop duyet ke hoach/, 'Họp duyệt kế hoạch tổng thể'),
          task('Chốt KOL (hợp đồng, lịch di chuyển)', /hop dong kol/), task('Phân công công việc', /phan cong cong viec|chia viec/, /^phan cong nhan su|^phan chia nhiem vu|^thong nhat phuong an/, 'Phân công nhân sự, chia việc với đối tác'),
-         can ? task('Form đăng ký (khảo sát trước, đồng ý dữ liệu)', /form dang ky/) : null, !can ? null : { t: 'Kết nối file đăng ký (ghi rõ nguồn từng khách)', ok: !!(R && R.via === 'file') },
+         can ? (ehxMoRoi_(e) ? { t: 'Form đăng ký (khảo sát trước, đồng ý dữ liệu)', ok: true } : task('Form đăng ký (khảo sát trước, đồng ý dữ liệu)', /form dang ky/)) : null, !can ? null : { t: 'Kết nối file đăng ký (ghi rõ nguồn từng khách)', ok: !!(R && R.via === 'file') || ehxMoRoi_(e) },
          npp || nP ? { t: 'Khai báo đối tác / NPP nhận thông báo', ok: nP > 0 } : null],
     G2: [left(7, 'Design', 'ấn phẩm & in ấn'), web ? null : left(7, 'Trade', 'hậu cần (địa điểm, đồ MKT, gửi đồ)')],
     G3: [task('Họp với NPP (muộn nhất D−3)', /hop voi npp/), task('Rà soát dữ liệu khách', /ra soat danh sach|ra soat du lieu/),
@@ -198,7 +200,7 @@ function ehgStuck_(G){ return G.filter(function(g){ return g.state === 'late'; }
 /* ══════════ ②③ LƯU: đối tác · luật · nguồn đăng ký · thông báo ══════════ */
 function ehgTok_(){ return Utilities.getUuid().replace(/-/g, '').slice(0, 16); }
 function ehSave4_(ss, me, op, d, events, evBy, now){
-  if (!/^(partner|rules|reg|notice)\./.test(op)) return null;
+  if (!/^(partner|rules|reg|notice|dk)\./.test(op)) return null;
   var ensure = function(n){ if (!ss.getSheetByName(n)){ var sh = ss.insertSheet(n); sh.getRange(1, 1, 1, EH.COLS[n].length).setValues([EH.COLS[n]]).setFontWeight('bold').setBackground('#2C4A5E').setFontColor('#FFFFFF'); sh.setFrozenRows(1); } };
   ['PARTNERS', 'PNOTICE', 'REG'].forEach(ensure);
   var ev = evBy[ehS_(d.eventId || d.id)];
@@ -208,6 +210,7 @@ function ehSave4_(ss, me, op, d, events, evBy, now){
   }
   if (!ev) return { ok:false, error:'Không thấy sự kiện.' };
   if (!ehCanEv_(me, ev)) return { ok:false, code:'PERM', error:'Chỉ phụ trách chính của sự kiện hoặc quản lý được làm việc này.' };
+  if (op === 'dk.save') return ehxSave_(ss, me, d, ev, now);   /* v3.2 — link đăng ký dùng chung (MKT_EventHubGhiDanh.gs) */
   var P = ehRead_(ss, 'PARTNERS');
   if (op === 'partner.save'){
     var name = ehS_(d.name); if (!name) return { ok:false, error:'Cần tên đối tác.' };
