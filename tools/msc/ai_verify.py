@@ -45,6 +45,7 @@ STAT = {'docs': 0, 'rows': 0, 'yes': 0, 'none': 0, 'low': 0, 'err': 0, 'usd': 0.
 LK = threading.Lock()
 PROST = {'model': '', 'on': False}
 SEEN = set()
+IDLE_MAX = int(os.environ.get('AI_IDLE') or 6)   # 28/12/2026: AI_FOLLOW hỏi 6 lần liền (≈ 12 phút) không có tài liệu ⇒ dừng (trước: hỏi đủ 35 phút dù không có gì đọc); bước "Claude xác minh" cuối job read vẫn vét phần đọc sau đó
 
 
 def post(body, tries=3, timeout=330):
@@ -141,6 +142,7 @@ def main():
     import anthropic
     client = CA.client()
     if PRO not in ('', '0'): PROST['model'] = CA.pick(client, PRO)
+    idle = 0
     while time.time() - T0 < MINUTES * 60:
         q = post({'action': 'botText', 'op': 'aiq', 'n': N})
         if not q.get('ok'): print('::error::aiq', q.get('error')); return 1
@@ -151,8 +153,10 @@ def main():
         if not L and q.get('busy'): time.sleep(20); continue   # luồng khác đang giữ khoá
         L = [x for x in L if x['id'] not in SEEN]; SEEN.update(x['id'] for x in L)   # bộ nhớ đệm máy chủ chỉ giữ ~1.000 chỗ ⇒ có thể trả lại tài liệu vừa hỏi: mỗi lượt chỉ xét 1 lần
         if not L:
-            if FOLLOW and MINUTES * 60 - (time.time() - T0) > 120: time.sleep(100); continue   # bước đọc chữ đang chạy ⇒ chờ tài liệu mới
+            idle += 1
+            if FOLLOW and idle < IDLE_MAX and MINUTES * 60 - (time.time() - T0) > 120: time.sleep(100); continue   # bước đọc chữ đang chạy ⇒ chờ tài liệu mới
             break
+        idle = 0
         PROST['on'] = bool(PROST['model']) and use.get('usd', 0) < (use.get('cap') or 0) - PRO_KEEP
         stop = []
 

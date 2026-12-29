@@ -287,20 +287,17 @@ def build(P, other, day, fr, to, SUM=None):
             else:
                 rows += RS.block(S, None, pic=P['pic'], groups=False, pend=(len(pend), hi, s_pd),
                                  title='Số liệu %s %s của bạn' % (RS.LINE_NAME.get(S.get('line'), ''), S.get('fy', '')))
-    rows.append(K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)))
-    rows.append(sec_kq(kq) if kq else K.p(K.mute('Không có kết quả mới.')))
+    # 28/12/2026 (người dùng: "xóa bớt"): mục không có gói nào ⇒ không in (số 0 đã có ở bảng Giai đoạn phía trên); số thứ tự mục vẫn theo bảng đó
+    if kq: rows += [K.h(1, 'Kết quả trúng thầu mới · %d gói' % len(kq)), sec_kq(kq)]
     if bo is None:
         rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, chưa có kết quả · %d gói' % len(pend)))
         rows.append(sec_pend(pend_order(pend)) if pend else K.p(K.mute('Không có gói nào đang chờ kết quả.')))
     else:
-        rows.append(K.h(2, 'Gói NPP của MMH đang tham dự, mới hoặc có thay đổi · %d gói' % len(moi)))
-        if moi: rows.append(sec_pend(pend_order(moi)))
+        if moi: rows += [K.h(2, 'Gói NPP của MMH đang tham dự, mới hoặc có thay đổi · %d gói' % len(moi)), sec_pend(pend_order(moi))]
         cu = len(pend) - len(moi)
-        rows.append(K.p(K.mute('%d gói đang dự khác không có thay đổi hoặc đã có thư riêng.' % cu if cu else '' if moi else 'Không có gói nào đang chờ kết quả.')) if cu or not moi else '')
-    rows.append(K.h(3, 'Hồ sơ mời thầu mới · %d gói' % len(tb)))
-    rows.append(tb_html if tb else K.p(K.mute('Không có hồ sơ mời thầu mới có mặt hàng nhóm SP MMH.')))
-    rows.append(K.h(4, 'Kế hoạch lựa chọn nhà thầu mới · %d gói' % len(kh)))
-    rows.append(kh_html if kh else K.p(K.mute('Không có kế hoạch mới có mặt hàng nhóm SP MMH.')))
+        if cu: rows.append(K.p(K.mute('%d gói đang dự khác không có thay đổi hoặc đã có thư riêng.' % cu if moi else '%d gói NPP của MMH đang dự không có thay đổi hoặc đã có thư riêng.' % cu)))
+    if tb: rows += [K.h(3, 'Hồ sơ mời thầu mới · %d gói' % len(tb)), tb_html]
+    if kh: rows += [K.h(4, 'Kế hoạch lựa chọn nhà thầu mới · %d gói' % len(kh)), kh_html]
     if other:
         rows.append(K.h(5, 'Thông báo khác · %d' % len(other)))
         rows.append(K.ul(['%s%s' % (K.link(o.get('url') or MAP + '?v=fu', (o.get('title') or '')[:150]), (' — ' + K.mute((str(o.get('text') or '').split('\n')[0])[:140])) if o.get('text') else '') for o in other[:12]]))
