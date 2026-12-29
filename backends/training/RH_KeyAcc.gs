@@ -2,6 +2,9 @@
    RH_KeyAcc.gs v1.0 (22/12/2026, HUB v3.87, người dùng yêu cầu) — QUIZ MỞ ĐẦU bài đào tạo "Quản lý khách hàng trọng điểm" cho MMH Sales
    Quét QR ⇒ chọn nhóm (Dental / Surgical) ⇒ chọn tên ⇒ 3 câu, 10 giây / câu ⇒ đối chiếu câu trả lời với dữ liệu thật.
      Câu 1 số địa bàn phụ trách · Câu 2 nhóm khách hàng chính · Câu 3 ba khách hàng mang lại doanh số lớn nhất cho MMH.
+     v1.1 (29/12/2026, người dùng yêu cầu): Câu 4 khách hàng chính cần chăm sóc là ai — câu gợi mở, KHÔNG có đáp án đúng, chỉ lưu lựa chọn + số giây ở 2 cột cuối tab KẾT QUẢ QUIZ.
+       Thang: chưa có địa bàn riêng trên CRM ⇒ đối chiếu theo địa bàn đang đi chung (KA.SHARE); CRM có dòng PIC Thang thì tự dùng địa bàn của Thang.
+       Trang (Eyeless): CRM chỉ có vài khách, đều là NPP ⇒ câu 1 đến 3 không áp dụng, nhóm `solo` chỉ làm câu 4.
 
    DỮ LIỆU: Google Sheet riêng "MMH · Khách hàng trọng điểm" (Script Property KA_BOOK) do kaBuild_ dựng lại mỗi sáng (hwWarm ▸ kaTick_ ⇒ trigger 1 lần kaBuildJob):
      CRM Dental / Surgical (CHỈ ĐỌC: 1. CUSTOMER CODE · 6. WEEKLY REPORT · 3. SALE ORDER) + kho Thị trường thầu · MMH (CHỈ ĐỌC: Bệnh viện × sản phẩm · Mã bệnh viện · Mặt hàng).
@@ -16,17 +19,20 @@
    LỆNH (GET hoặc POST payload JSON) — mọi lệnh của trang quiz cần `k` = khoá trong mã QR (Script Property KA_KEY, chỉ hiện trong Sheet):
      kaMeta {k}                                   ⇒ nhóm, tên sales, số giây mỗi câu
      kaStart {k, pic}                             ⇒ danh sách khách hàng của sales đó cho câu 3 (12 ô gợi ý + tất cả)
-     kaDone {k, pic, a1, a2, a3, ms, rid, thu}    ⇒ kết quả đối chiếu; ghi tab KẾT QUẢ QUIZ (thu=1 ⇒ không ghi)
+     kaDone {k, pic, a1, a2, a3, ms, a4, ms4, rid, thu} ⇒ kết quả đối chiếu; ghi tab KẾT QUẢ QUIZ (thu=1 ⇒ không ghi)
      kaBoard {k}                                  ⇒ màn chiếu: ai đã xong hôm nay
      kaDiag {key, op: status | build | test}      ⇒ key = 8 ký tự cuối Script ID; CHỈ trả số đếm (log GitHub công khai), không tên khách, không khoá QR
    ════════════════════════════════════════════════════════════════════ */
 var KA = {
-  VER: '1.0', BOOK: 'MMH · Khách hàng trọng điểm (quiz đào tạo)', BOOK_ID: '1aDNxU4zgH5Jl96eTqtsbc53A61Feu3tkb5ecm20yD4A', PAGE: 'https://manimedicalhanoi.github.io/MMH-Survey/training-quiz/kam/',
+  VER: '1.1', BOOK: 'MMH · Khách hàng trọng điểm (quiz đào tạo)', BOOK_ID: '1aDNxU4zgH5Jl96eTqtsbc53A61Feu3tkb5ecm20yD4A', PAGE: 'https://manimedicalhanoi.github.io/MMH-Survey/training-quiz/kam/',
   SRC: { dent: '13aLqhO4H7he4LeHWNCdwNRhGXcIzieuNtFcA0BJJJj0', surg: '16ke8ZRvmbG6TUte-oDLFSGzKbW9_PA98EJnLo5LoauM', mk: '14zTCHbzld_d1nCshYJnMERFbx1myk20Rx148oOV6Txo' },
   TEAMS: { dent: { n: 'Dental Sales', sub: 'Nha khoa', spec: 'nha khoa', pics: ['Viet', 'Vinh', 'Phuong'] },
-           surg: { n: 'Surgical Sales', sub: 'Nhãn khoa', spec: 'nhãn khoa', pics: ['Viet Ha', 'Khang'] } },
+           surg: { n: 'Surgical Sales', sub: 'Nhãn khoa', spec: 'nhãn khoa', pics: ['Viet Ha', 'Thang', 'Khang'] },
+           eye: { n: 'Eyeless Sales', sub: 'Kim Eyeless', spec: '', pics: ['Trang'], solo: 1 } },
+  SHARE: { 'Thang': 'Viet Ha' },
   GRP: { cl: 'Bệnh viện công lập', tn: 'Bệnh viện tư nhân', pk: 'Phòng khám', dh: 'Trường Đại học', dl: 'Đại lý', kh: 'Khác' },
   BANDS: [['100-200', 0, 200], ['200-500', 201, 500], ['500-800', 501, 800], ['>800', 801, 1e9]],   // 22/12/2026: người dùng chia lại khoảng (trang quiz tự đọc theo kaMeta)
+  WHO: ['Bác sĩ chuyên môn', 'Giám đốc', 'Tùy từng địa bàn'],   // câu 4: giống hệt chữ trên trang quiz
   SEC: [10, 10, 10], USD: 26000, TILES: 12,
   TAB: { set: 'HƯỚNG DẪN & CÀI ĐẶT', sum: 'TỔNG HỢP THEO SALES', acc: 'ĐỊA BÀN', bid: 'THẦU THEO BỆNH VIỆN', miss: 'BỆNH VIỆN CHƯA CÓ TRÊN CRM', res: 'KẾT QUẢ QUIZ' },
   C: { navy: '#2C4A5E', soft: '#EAF2F8', line: '#BCD4E6', cream: '#FBE9B7' },
@@ -241,7 +247,7 @@ function kaJudge_(P, a) {
   var vr = P.ent.filter(function (e) { return e.v > 0; }).sort(function (x, y) { return y.v - x.v; });
   var out = function (e) { return { c: e.c, n: e.n, g: e.g, p: e.p, v: e.v, vr: e.v ? vr.filter(function (x) { return x.v > e.v; }).length + 1 : 0, last: e.last, needV: e.needV, bid: e.bid, ord: e.ord, tot: e.tot, rank: e.rank || 0, end: e.end, need: e.need, share: e.share, hit: ids.indexOf(e.c) >= 0 ? 1 : 0 }; };
   var sumv = function (L, k) { return L.reduce(function (s, e) { return s + (+e[k] || 0); }, 0); };
-  return { pic: P.pic, team: P.team, spec: P.spec, fy: P.fy, at: P.at,
+  return { pic: P.pic, own: P.own || '', team: P.team, spec: P.spec, fy: P.fy, at: P.at,
     q1: { pick: a.a1 || '', band: band, ok: a.a1 === band ? 1 : 0, total: tot, seen: seen, groups: g2 },
     q2: { pick: pickG, ok: gv && pickG === gv[0] ? 1 : 0, byVisit: gv ? gv[0] : '', byRev: gr ? gr[0] : '', okRev: gr && pickG === gr[0] ? 1 : 0, visits: vis, groups: g2 },
     q3: { picks: picks.map(out), top: top.map(out), hit: picks.filter(function (e) { return ids.indexOf(e.c) >= 0; }).length, n: P.ent.length, ranked: P.ent.filter(function (e) { return e.rank; }).length,
@@ -257,7 +263,7 @@ function kaTiles_(ent) {
 /** tab ĐỊA BÀN + TỔNG HỢP (đọc từ Sheet) ⇒ dữ liệu 1 sales cho quiz */
 function kaPic_(accRows, sumRows, pic, meta) {
   var T = null; Object.keys(KA.TEAMS).forEach(function (k) { if (KA.TEAMS[k].pics.indexOf(pic) >= 0) T = KA.TEAMS[k]; }); if (!T) return null;
-  var A = accRows.filter(function (r) { return kaS_(r['Sales']) === pic; }); if (!A.length) return null;
+  var of = function (p) { return accRows.filter(function (r) { return kaS_(r['Sales']) === p; }); }, me = pic, A = of(pic); if (!A.length && KA.SHARE[pic]) { pic = KA.SHARE[pic]; A = of(pic); } if (!A.length) return null;
   var ent = [], fix = {};
   A.forEach(function (r) { var g = kaS_(r['Nhóm khách hàng (sửa tay)']), ok = ''; Object.keys(KA.GRP).forEach(function (k) { if (g && kaN_(KA.GRP[k]) === kaN_(g)) ok = KA.GRP[k]; }); r._g = ok || kaS_(r['Nhóm khách hàng']); if (ok && ok !== kaS_(r['Nhóm khách hàng'])) fix[pic] = 1;
     if (kaS_(r['Gộp vào mã KH'])) return; var j = {}; try { j = JSON.parse(kaS_(r['Dữ liệu (JSON)']) || '{}'); } catch (e) {}
@@ -267,7 +273,7 @@ function kaPic_(accRows, sumRows, pic, meta) {
     var own = function (c) { return G.reduce(function (t, r) { return t + kaNum_(r[c]); }, 0); };
     return [KA.GRP[k], G.length, G.filter(function (r) { return kaNum_(r['Lượt đi địa bàn FY']) > 0; }).length, fix[pic] ? own('Lượt đi địa bàn FY') : (s ? kaNum_(s['Lượt đi địa bàn FY']) : own('Lượt đi địa bàn FY')), own('Doanh số MMH 1 năm (USD)')]; })
     .filter(function (r) { return r[1] || r[3]; });
-  return { pic: pic, team: T.n, spec: T.spec, fy: meta.fy, at: meta.at, grp: grp, ent: ent };
+  return { pic: me, own: pic === me ? '' : pic, team: T.n, spec: T.spec, fy: meta.fy, at: meta.at, grp: grp, ent: ent };
 }
 
 /* ══════════ GOOGLE SHEET ══════════ */
@@ -277,7 +283,7 @@ var KA_HEAD = {
   bid: ['Nhóm', 'Sales', 'Mã KH', 'Khách hàng', 'Nhóm khách hàng', 'Bệnh viện trong dữ liệu thầu', 'Tỉnh / thành', 'Mã bệnh viện thầu', 'Loại sản phẩm', 'Nhu cầu / năm', 'Đơn vị', 'Nhu cầu / năm (USD)', 'Doanh số MMH đang có / năm (USD)', 'SL các gói còn hiệu lực', 'Trong đó MANI', 'Hãng đang giữ (gói gần nhất)', 'Hợp đồng hết hạn', 'Tình trạng', 'Số TBMT gần nhất', 'Kế hoạch / mời thầu mới'],
   miss: ['Nhóm', 'Sales theo địa bàn', 'Bệnh viện', 'Tỉnh / thành', 'Loại chủ đầu tư', 'Nhu cầu / năm theo loại sản phẩm', 'Nhu cầu / năm (USD)', 'Doanh số MMH đang có / năm (USD)', 'Mã bệnh viện thầu'],
   sum: ['Nhóm', 'Sales', 'Nhóm khách hàng', 'Số địa bàn', 'Địa bàn đã ghé trong FY', 'Lượt đi địa bàn FY', '% lượt đi', 'Nhu cầu / năm (USD)', 'Doanh số MMH 1 năm (USD)', '% doanh số'],
-  res: ['Thời gian', 'Nhóm', 'Sales', 'Câu 1 · chọn', 'Câu 1 · thực tế', 'Câu 1', 'Câu 2 · chọn', 'Câu 2 · nhóm được ghé nhiều nhất', 'Câu 2 · nhóm doanh số lớn nhất', 'Câu 2', 'Câu 3 · chọn', 'Câu 3 · ba khách hàng doanh số lớn nhất', 'Câu 3 · số đúng', 'Lượt đi tới 3 khách lớn nhất', 'Tổng lượt đi FY', 'Giây trả lời (câu 1 · 2 · 3)', 'Mã lượt']
+  res: ['Thời gian', 'Nhóm', 'Sales', 'Câu 1 · chọn', 'Câu 1 · thực tế', 'Câu 1', 'Câu 2 · chọn', 'Câu 2 · nhóm được ghé nhiều nhất', 'Câu 2 · nhóm doanh số lớn nhất', 'Câu 2', 'Câu 3 · chọn', 'Câu 3 · ba khách hàng doanh số lớn nhất', 'Câu 3 · số đúng', 'Lượt đi tới 3 khách lớn nhất', 'Tổng lượt đi FY', 'Giây trả lời (câu 1 · 2 · 3)', 'Mã lượt', 'Câu 4 · chọn', 'Câu 4 · giây trả lời']
 };
 function kaBook_() {
   var P = PropertiesService.getScriptProperties(), id = P.getProperty('KA_BOOK') || KA.BOOK_ID, ss = null;
@@ -373,8 +379,12 @@ function kaBuild_() {
     return L;
   } catch (e) { P.setProperty('KA_ERR', JSON.stringify({ at: new Date().toISOString(), step: step, error: String(e && e.message || e).slice(0, 300) })); throw e; }
 }
-function kaResTab_(ss) { var sh = ss.getSheetByName(KA.TAB.res); if (!sh || !sh.getLastRow()) { sh = kaTab_(ss, KA.TAB.res); sh.getRange(1, 1, 1, KA_HEAD.res.length).setValues([KA_HEAD.res]).setFontWeight('bold').setBackground(KA.C.navy).setFontColor('#FFFFFF').setWrap(true); sh.setFrozenRows(1); } return sh; }
-function kaBust_() { var c = CacheService.getScriptCache(), k = ['ka_set']; ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang'].forEach(function (p) { k.push('ka_p_' + kaN_(p)); }); c.removeAll(k); }
+function kaResTab_(ss) {   // thiếu cột mới ⇒ thêm tiêu đề ở cuối, giữ nguyên các dòng đã có
+  var H = KA_HEAD.res, sh = ss.getSheetByName(KA.TAB.res), n = sh && sh.getLastRow() ? sh.getLastColumn() : 0; if (!n) sh = kaTab_(ss, KA.TAB.res);
+  if (n < H.length) { if (sh.getMaxColumns() < H.length) sh.insertColumnsAfter(sh.getMaxColumns(), H.length - sh.getMaxColumns()); sh.getRange(1, n + 1, 1, H.length - n).setValues([H.slice(n)]).setFontWeight('bold').setBackground(KA.C.navy).setFontColor('#FFFFFF').setWrap(true); sh.setFrozenRows(1); }
+  return sh;
+}
+function kaBust_() { var c = CacheService.getScriptCache(), k = ['ka_set']; Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (p) { k.push('ka_p_' + kaN_(p)); }); }); c.removeAll(k); }
 function kaBuildJob() {
   try { ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'kaBuildJob') ScriptApp.deleteTrigger(t); }); } catch (e) {}
   return kaBuild_();
@@ -409,22 +419,25 @@ function kaGate_(p) {
 function kaMeta_(p) {
   var g = kaGate_(p); if (g) return g; var s = kaSettings_();
   return { ok: true, v: KA.VER, fy: s.fy, at: s.at, sec: s.sec, bands: KA.BANDS.map(function (b) { return b[0]; }), groups: ['cl', 'tn', 'pk', 'dh', 'dl'].map(function (k) { return [k, KA.GRP[k]]; }),
-    teams: Object.keys(KA.TEAMS).map(function (t) { return { k: t, n: KA.TEAMS[t].n, sub: KA.TEAMS[t].sub, pics: KA.TEAMS[t].pics }; }) };
+    teams: Object.keys(KA.TEAMS).map(function (t) { return { k: t, n: KA.TEAMS[t].n, sub: KA.TEAMS[t].sub, pics: KA.TEAMS[t].pics, solo: KA.TEAMS[t].solo || 0 }; }) };
 }
+/** nhóm chỉ làm câu 4 (không có số liệu để đối chiếu) */
+function kaSolo_(pic) { var o = null; Object.keys(KA.TEAMS).forEach(function (t) { if (KA.TEAMS[t].solo && KA.TEAMS[t].pics.indexOf(kaS_(pic)) >= 0) o = KA.TEAMS[t]; }); return o; }
 function kaStart_(p) {
-  var g = kaGate_(p); if (g) return g; var P = kaLoad_(kaS_(p.pic)); if (!P) return { ok: false, code: 'PIC', error: 'Chưa có dữ liệu của sales này.' };
+  var g = kaGate_(p); if (g) return g; if (kaSolo_(p.pic)) return { ok: true, pic: kaS_(p.pic), sec: kaSettings_().sec, grp: [], acc: [], tiles: [] }; var P = kaLoad_(kaS_(p.pic)); if (!P) return { ok: false, code: 'PIC', error: 'Chưa có dữ liệu của sales này.' };
   var G = {}, gi = []; var L = P.ent.filter(function (e) { return !e.npp; }).map(function (e) { if (!(e.g in G)) { G[e.g] = gi.length; gi.push(e.g); } return [e.c, e.n, e.p, G[e.g]]; }).sort(function (x, y) { return kaF_(x[1]) < kaF_(y[1]) ? -1 : 1; });
   return { ok: true, pic: P.pic, sec: kaSettings_().sec, grp: gi, acc: L, tiles: kaTiles_(P.ent) };
 }
 function kaDone_(p) {
-  var g = kaGate_(p); if (g) return g; var P = kaLoad_(kaS_(p.pic)); if (!P) return { ok: false, code: 'PIC', error: 'Chưa có dữ liệu của sales này.' };
+  var g = kaGate_(p); if (g) return g; var solo = kaSolo_(p.pic), P = solo ? null : kaLoad_(kaS_(p.pic)); if (!solo && !P) return { ok: false, code: 'PIC', error: 'Chưa có dữ liệu của sales này.' };
   var a3 = p.a3; if (typeof a3 === 'string') { try { a3 = JSON.parse(a3); } catch (e) { a3 = a3.split(','); } } a3 = (Array.isArray(a3) ? a3 : []).map(kaS_).filter(function (x, i, A) { return x && A.indexOf(x) === i; }).slice(0, 3);
   var ms = p.ms; if (typeof ms === 'string') { try { ms = JSON.parse(ms); } catch (e) { ms = []; } } ms = (Array.isArray(ms) ? ms : []).slice(0, 3).map(function (x) { return Math.round(Math.min(600000, +x || 0) / 100) / 10; });
-  var R = kaJudge_(P, { a1: kaS_(p.a1), a2: kaS_(p.a2), a3: a3 }), rid = kaS_(p.rid).replace(/[^\w-]/g, '').slice(0, 40);
+  var R = solo ? { pic: kaS_(p.pic), team: solo.n, fy: kaSettings_().fy, at: kaSettings_().at, solo: 1 } : kaJudge_(P, { a1: kaS_(p.a1), a2: kaS_(p.a2), a3: a3 }), rid = kaS_(p.rid).replace(/[^\w-]/g, '').slice(0, 40);
+  var a4 = KA.WHO.indexOf(kaS_(p.a4)) >= 0 ? kaS_(p.a4) : p.a4 === undefined ? '' : '(hết giờ)', s4 = p.ms4 === undefined ? '' : Math.round(Math.min(600000, +p.ms4 || 0) / 100) / 10;   // trang cũ không gửi a4 ⇒ để trống
   if (String(p.thu) !== '1' && rid) {
     var lock = LockService.getScriptLock(), c = CacheService.getScriptCache(); try { lock.waitLock(15000); } catch (e) { return { ok: false, code: 'BUSY', error: 'Máy chủ đang bận.' }; }
     try { if (!c.get('ka_r_' + rid)) { var nm = function (L) { return L.map(function (e) { return e.n; }).join(' · '); };
-      kaResTab_(kaBook_()).appendRow([new Date(), R.team, R.pic, R.q1.pick ? "'" + R.q1.pick : '(hết giờ)', R.q1.total, R.q1.ok ? 'Đúng' : 'Chưa đúng', R.q2.pick || '(hết giờ)', R.q2.byVisit, R.q2.byRev, R.q2.ok ? 'Khớp' : 'Chưa khớp', nm(R.q3.picks) || '(hết giờ)', nm(R.q3.top), R.q3.hit, R.q3.topV, R.q3.visits, ms.join(' · '), rid]);
+      kaResTab_(kaBook_()).appendRow((solo ? [new Date(), R.team, R.pic, '', '', '', '', '', '', '', '', '', '', '', '', ''] : [new Date(), R.team, R.pic, R.q1.pick ? "'" + R.q1.pick : '(hết giờ)', R.q1.total, R.q1.ok ? 'Đúng' : 'Chưa đúng', R.q2.pick || '(hết giờ)', R.q2.byVisit, R.q2.byRev, R.q2.ok ? 'Khớp' : 'Chưa khớp', nm(R.q3.picks) || '(hết giờ)', nm(R.q3.top), R.q3.hit, R.q3.topV, R.q3.visits, ms.join(' · ')]).concat([rid, a4, s4]));
       c.put('ka_r_' + rid, '1', 21600); c.remove('ka_board'); } } finally { lock.releaseLock(); }
   }
   return { ok: true, r: R };
@@ -433,8 +446,8 @@ function kaBoard_(p) {
   var g = kaGate_(p); if (g) return g; var c = CacheService.getScriptCache(), h = c.get('ka_board'); if (h) return JSON.parse(h);
   var d = kaToday_(), M = {}, V = kaRead_(kaBook_().getSheetByName(KA.TAB.res), 'Mã lượt');
   V.forEach(function (r) { if (kaIso_(r['Thời gian']) !== d) return; var s = kaS_(r['Sales']); M[s] = { pic: s, team: kaS_(r['Nhóm']), a1: kaS_(r['Câu 1 · chọn']), t1: kaNum_(r['Câu 1 · thực tế']), ok1: kaS_(r['Câu 1']) === 'Đúng' ? 1 : 0, a2: kaS_(r['Câu 2 · chọn']), t2: kaS_(r['Câu 2 · nhóm được ghé nhiều nhất']), r2: kaS_(r['Câu 2 · nhóm doanh số lớn nhất']),
-    ok2: kaS_(r['Câu 2']) === 'Khớp' ? 1 : 0, a3: kaS_(r['Câu 3 · chọn']), t3: kaS_(r['Câu 3 · ba khách hàng doanh số lớn nhất']), hit: kaNum_(r['Câu 3 · số đúng']), topV: kaNum_(r['Lượt đi tới 3 khách lớn nhất']), v: kaNum_(r['Tổng lượt đi FY']) }; });
-  var o = { ok: true, day: d, fy: kaSettings_().fy, n: KA.TEAMS.dent.pics.length + KA.TEAMS.surg.pics.length, rows: Object.keys(M).map(function (k) { return M[k]; }) };
+    ok2: kaS_(r['Câu 2']) === 'Khớp' ? 1 : 0, a3: kaS_(r['Câu 3 · chọn']), t3: kaS_(r['Câu 3 · ba khách hàng doanh số lớn nhất']), hit: kaNum_(r['Câu 3 · số đúng']), topV: kaNum_(r['Lượt đi tới 3 khách lớn nhất']), v: kaNum_(r['Tổng lượt đi FY']), a4: kaS_(r['Câu 4 · chọn']), solo: kaSolo_(s) ? 1 : 0 }; });
+  var o = { ok: true, day: d, fy: kaSettings_().fy, n: Object.keys(KA.TEAMS).reduce(function (s, t) { return s + KA.TEAMS[t].pics.length; }, 0), rows: Object.keys(M).map(function (k) { return M[k]; }) };
   c.put('ka_board', JSON.stringify(o), 8); return o;
 }
 /** chẩn đoán qua workflow Kiểm tra — log công khai ⇒ chỉ số đếm */
@@ -442,7 +455,7 @@ function kaDiag_(p) {
   if (kaS_(p.key) !== ScriptApp.getScriptId().slice(-8)) return { ok: false, code: 'KEY', error: 'Sai khoá.' };
   var P = PropertiesService.getScriptProperties();
   if (p.op === 'build') { kaBook_(); kaKey_(); return { ok: true, build: kaSoon_(3), last: kaJ_('KA_LAST'), err: kaJ_('KA_ERR') }; }
-  if (p.op === 'test') { var out = []; Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (pic) { var t0 = Date.now(), D = kaLoad_(pic); if (!D) { out.push([pic, 'không có dữ liệu']); return; }
+  if (p.op === 'test') { var out = []; Object.keys(KA.TEAMS).forEach(function (t) { KA.TEAMS[t].pics.forEach(function (pic) { if (KA.TEAMS[t].solo) return; var t0 = Date.now(), D = kaLoad_(pic); if (!D) { out.push([pic, 'không có dữ liệu']); return; }
     var s = kaStart_({ k: kaKey_(), pic: pic }), r = kaDone_({ k: kaKey_(), pic: pic, a1: KA.BANDS[0][0], a2: 'cl', a3: s.tiles.slice(0, 3), ms: [1000, 2000, 3000], thu: '1' });
     out.push({ ok: s.ok && r.ok, tiles: s.tiles.length, acc: s.acc.length, total: r.r.q1.total, visits: r.r.q2.visits, top: r.r.q3.top.length, ranked: r.r.q3.ranked, ms: Date.now() - t0 }); }); }); return { ok: true, test: out, board: kaBoard_({ k: kaKey_() }).ok }; }
   return { ok: true, v: KA.VER, last: kaJ_('KA_LAST'), err: kaJ_('KA_ERR'), set: kaSettings_(null, true) };
