@@ -36,6 +36,8 @@ jobs:
         run: node tools/crm/report_test.mjs
       - name: Test họp định kỳ (Training Hub + 5 backend, dữ liệu giả)
         run: node tools/crm/meeting_test.mjs
+      - name: Test trừ điểm KBI theo việc trễ hạn (dữ liệu giả)
+        run: node tools/kpi/kbi_test.mjs
       - name: Test gộp Management vào Back Office + việc giao chéo 2 phòng (dữ liệu giả)
         run: node tools/crm/mgmt_merge_test.mjs
       - name: Test loại việc con của Report Hub (dữ liệu giả)

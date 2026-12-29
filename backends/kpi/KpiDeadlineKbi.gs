@@ -25,9 +25,12 @@
    v1.4 (25/12/2026, người dùng đính chính): mốc Report Hub = 04/12/2026 (ngày luật bắt đầu), KHÔNG phải 15/12; CRM giữ mốc 15/12/2026.
    v1.5 (29/12/2026): lý do miễn trừ ở cột K áp dụng cho CẢ các dòng khác của cùng việc Report Hub (cùng PIC + tên việc + hạn): số No. của việc
      đổi khi có việc mới chèn vào ⇒ sổ ghi thêm dòng mới chưa có lý do, trước đây điểm trừ quay lại.
+   v1.6 (29/12/2026, người dùng yêu cầu): số No. của việc đổi khi có việc mới chèn vào ⇒ sổ có thêm dòng cho CÙNG một việc và trước đây bị trừ 2 điểm.
+     Nay gộp bằng kdkMerge_ (cùng PIC + tên việc + Key task + hạn, thời gian quá hạn không chồng nhau) ⇒ 1 điểm. Hai dòng cùng quá hạn trong cùng một ngày
+     là hai việc thật ⇒ vẫn 2 điểm. Lượt đi khách trên CRM (số W…) cố định ⇒ không gộp. Yêu cầu gia hạn đã duyệt cũng khớp theo tên việc + hạn.
    Thử / chạy tay: ?action=kbiMiss&key=<8 ký tự cuối ID file KPI>&op=status|dry|run[&full=1] (status = cấu trúc + 30 dòng miss gần nhất). */
 var KDK = {
-  VER: '1.5',
+  VER: '1.6',
   FROM: '2026-12-04',
   SRC: [
     { k: 'marketing',  lb: 'Marketing',   id: '14xyRkzhpTLy0IbTzgFx2pobzgNN9TdYUGtOuSW0rrw8' },
@@ -79,41 +82,58 @@ function kdkCollect_() {
       exI = 0; M.hd.forEach(function (h, i) { if (h) exI = i + 1; });
       try { M.sh.getRange(1, exI + 1).setValue(KDK.EXCL_HDR).setFontWeight('bold'); } catch (eH) {}
     }
-    var req = {};
+    var req = {}, rk = function (task, od) { return 't|' + kdkS_(task).toLowerCase().replace(/\s+/g, ' ') + '|' + od; };
     R.rows.forEach(function (r) {
       var no = kdkS_(r.No), od = kdkIso_(r['Old due']), at = kdkIso_(r.At), st = kdkS_(r.Status);
       if (!no || !od || !at || at > od) return;                       /* chỉ yêu cầu gửi trước / đúng ngày hạn cũ */
-      var k = no + '|' + od;
-      if (st === 'Approved') req[k] = 'ok';
-      else if (st === 'Pending' && req[k] !== 'ok') req[k] = 'wait';
+      [no + '|' + od].concat(kdkS_(r.Task) ? [rk(kdkS_(r.PIC) + '|' + kdkS_(r.Task), od)] : []).forEach(function (k) {
+        if (st === 'Approved') req[k] = 'ok';
+        else if (st === 'Pending' && req[k] !== 'ok') req[k] = 'wait';
+      });
     });
     var exT = {}, exK = function (pic, task, due) { return pic.toLowerCase() + '|' + task.toLowerCase().replace(/\s+/g, ' ') + '|' + due; };
     if (exI >= 0 && !s.crm) M.rows.forEach(function (r) {                /* v1.5: miễn trừ theo việc, không theo số No. */
       if (kdkS_(r._r[exI]) && kdkS_(r.Task)) exT[exK(kdkS_(r.PIC), kdkS_(r.Task), kdkIso_(r.Due))] = 1;
     });
     M.rows.forEach(function (r) {
-      var no = kdkS_(r.No), pic = kdkS_(r.PIC), due = kdkIso_(r.Due), last = kdkIso_(r['Last seen']), task = kdkS_(r.Task);
+      var no = kdkS_(r.No), pic = kdkS_(r.PIC), due = kdkIso_(r.Due), last = kdkIso_(r['Last seen']), fst = kdkIso_(r['First seen']) || last, task = kdkS_(r.Task);
       if (!pic || !due) return;
       if (/^test/i.test(pic)) { skip.test++; return; }
       if (!last || last < from) { skip.early++; return; }
       if (s.crm && due < from) { skip.crmOld++; return; }                /* v1.2: việc CRM có hạn trước ngày áp dụng luật */
       if (!s.crm && due < rhDue) { skip.rhOld++; return; }               /* v1.4: việc Report Hub có hạn trước 04/12/2026 */
       if ((exI >= 0 && kdkS_(r._r[exI])) || exT[exK(pic, task, due)]) { skip.excl++; return; }
-      var rq = req[no + '|' + due];
+      var rq = req[no + '|' + due] || req[rk(pic + '|' + task, due)];
       if (rq === 'ok') { skip.req++; return; }
       if (rq === 'wait') { skip.pend++; return; }
       var ym = +((due < from ? from : due).slice(0, 7).replace('-', ''));
       if (ym < fromYm) ym = fromYm;
-      all.push({ src: s.k, lb: s.lb, crm: !!s.crm, no: no, task: task, key: kdkS_(r['Key task']), pic: pic, due: due, last: last, days: +r['Days late'] || 0, ym: ym });
+      all.push({ src: s.k, lb: s.lb, crm: !!s.crm, no: no, task: task, key: kdkS_(r['Key task']), pic: pic, due: due, first: fst, last: last, days: +r['Days late'] || 0, ym: ym });
     });
   });
-  /* 1 dòng việc ⇒ 1 điểm / tháng */
-  var seen = {}, list = [];
-  all.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; }).forEach(function (x) {
-    var k = x.src + '|' + x.no + '|' + x.task.toLowerCase() + '|' + x.ym;
-    if (seen[k]) return; seen[k] = 1; list.push(x);
-  });
+  var list = kdkMerge_(all);
   return { from: from0, crmFrom: kdkCrmFrom_(), rhDueFrom: rhDue, list: list, err: err, skip: skip };
+}
+
+/* 1 việc ⇒ 1 điểm / tháng, kể cả khi số No. của việc đổi giữa hai lần kiểm (v1.6) */
+function kdkMerge_(all) {
+  var by = {}, list = [], nk = function (t) { return t.toLowerCase().replace(/\s+/g, ' '); }, tail = function (no) { var i = no.indexOf('.'); return i < 0 ? '' : no.slice(i + 1); };
+  all.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.first < b.first ? -1 : a.first > b.first ? 1 : 0; }).forEach(function (x) {
+    var k = x.src + '|' + nk(x.task) + '|' + x.ym, G = by[k] = by[k] || [], hit = null;
+    var move = !(x.crm && /^W/i.test(x.no));                              /* lượt đi khách CRM: số cố định, không gộp theo tên */
+    G.forEach(function (g) {
+      if (hit) return;
+      if (g.some(function (y) { return y.no === x.no; })) { hit = g; return; }                /* luật cũ: cùng số, đổi hạn rồi lại trễ */
+      if (move && g.every(function (y) {
+        return nk(y.pic) === nk(x.pic) && nk(y.key) === nk(x.key)
+          && (y.due === x.due || (tail(x.no) && tail(x.no) === tail(y.no)))                   /* đổi cả hạn lẫn số ⇒ phải cùng vị trí trong Key task */
+          && (y.last < x.first || x.last < y.first);                                          /* cùng quá hạn một ngày ⇒ là hai việc khác nhau */
+      })) hit = g;
+    });
+    if (hit) { hit.push(x); return; }
+    G.push([x]); list.push(x);
+  });
+  return list;
 }
 
 /* ② gom theo PIC + tháng ⇒ số điểm trừ + dòng lý do */
