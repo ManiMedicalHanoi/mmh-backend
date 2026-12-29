@@ -1,41 +1,53 @@
 ---
 name: gpt-soat-chu
-description: Nhờ ChatGPT viết lại, soát câu chữ, thuật ngữ, bố cục nội dung tiếng Việt cho app, email, bài đăng, tài liệu MMH, chạy ngay trong phiên Claude trên web hoặc điện thoại bằng gói ChatGPT của người dùng (Codex CLI), không cần mở máy tính, không cần khoá API. Dùng khi người dùng nói "GPT soát chữ", "nhờ ChatGPT viết lại câu chữ", "đừng dùng chữ của Claude", "đổi thuật ngữ", "câu chữ chưa hay", "nối ChatGPT".
+description: BẮT BUỘC, không đợi người dùng nhắc, với MỌI việc làm ra chữ cho người khác đọc (app, slide, email, bài đăng, báo cáo, tài liệu, thông báo, khảo sát, ấn phẩm) - ChatGPT đề xuất bố cục và viết câu chữ, Claude dựng và kiểm. Gọi trước khi dựng, soát lại sau khi dựng. Chạy ngay trong phiên Claude trên web, điện thoại bằng gói ChatGPT của người dùng, không cần khoá API. Cũng dùng khi người dùng nói "GPT soát chữ", "nhờ ChatGPT viết lại", "câu chữ dở", "trình bày xấu", "đổi thuật ngữ", "nối ChatGPT".
 ---
 
-# GPT soát chữ
+# ChatGPT viết chữ, Claude dựng
 
-Chia việc: **ChatGPT viết câu chữ**, **Claude lo phần còn lại** (xuất chữ ra khỏi app, kiểm từng câu, đưa chữ mới vào mã, thử app, đẩy lên GitHub). ChatGPT không đụng vào mã và không có quyền GitHub.
-Kho này công khai: không ghi mã đăng nhập, không chép tệp `~/.codex/auth.json`, không lưu câu trả lời có số liệu nội bộ.
+Người dùng yêu cầu (29/12/2026): mỗi lần dựng app, slide hay bất cứ thứ gì có chữ thì gọi ChatGPT để gợi ý bố cục và câu chữ, vì chữ và cách trình bày do Claude tự nghĩ không đạt.
+Chia việc: **ChatGPT** đề xuất thứ tự nội dung, cách trình bày, viết câu chữ. **Claude** chuẩn bị đề bài, dựng, kiểm số liệu và nghĩa, chạy thử, đẩy GitHub. ChatGPT không đụng vào mã.
 
-## 1. Nối ChatGPT (một lần mỗi phiên mới, khoảng 1 phút)
-```
-G=.claude/skills/gpt-soat-chu/scripts/gpt.py
-python3 $G kiem      # đã nối thì bỏ qua bước này
-python3 $G noi       # in đường dẫn + mã; gửi người dùng, họ mở trên điện thoại cũng được, mã sống 15 phút
-```
+`G=<thư mục của skill này>/scripts/gpt.py`
+
+## Không cần gọi
+Sửa lỗi kỹ thuật không đổi chữ, sửa một lỗi chính tả, câu trả lời trong khung chat, hoặc người dùng nói "khỏi cần GPT".
+
+## 1. Đầu việc: nối ChatGPT (một lần mỗi phiên mới, khoảng 1 phút)
+`python3 $G kiem`. Chưa nối ⇒ `python3 $G noi`, **gửi ngay đường dẫn và mã cho người dùng** (mở trên điện thoại cũng được, mã sống 15 phút), rồi làm tiếp phần không cần chữ trong lúc chờ.
 - Dùng gói ChatGPT của người dùng (Plus trở lên). Không hỏi mật khẩu, không xin khoá API.
-- Mạng của phiên phải mở `auth.openai.com`, `chatgpt.com`, `api.openai.com` (môi trường Default của người dùng đã mở 29/12/2026). Bị chặn ⇒ `update_environment` thêm 3 địa chỉ này. Các dòng báo chặn `ab.chatgpt.com`, `*.oaiusercontent.com` không ảnh hưởng.
-- Trang đăng nhập báo chưa cho phép mã thiết bị ⇒ nhờ người dùng bật trong ChatGPT ▸ Settings ▸ Security.
-- Phiên đám mây bị xoá sau một thời gian nên lần đăng nhập không giữ lâu dài. Không cất phiên đăng nhập vào GitHub.
+- Tới lúc cần chữ mà vẫn chưa nối: làm bằng chữ của Claude, ghi rõ "câu chữ chưa qua ChatGPT", nối được thì soát lại. Không được nói là ChatGPT viết khi chưa gọi.
+- Bị chặn mạng ⇒ xin mở `auth.openai.com`, `chatgpt.com`, `api.openai.com` cho môi trường. Dòng báo chặn `ab.chatgpt.com`, `*.oaiusercontent.com` không ảnh hưởng.
+- Trang đăng nhập báo chưa cho phép mã thiết bị ⇒ người dùng bật trong ChatGPT ▸ Settings ▸ Security.
 
-## 2. Soát chữ của một app
-1. **Xuất chữ** ra `.xlsx` (cột Mã · Nằm ở · Chữ hiện tại) hoặc `.json` `[{id, o, chu}]`. Câu thuật ngữ đặt `o` = "Thuật ngữ chung": lô đầu chốt thuật ngữ, các lô sau dùng theo.
-   Tender Result, Tender Map: lấy bằng `tools/i18n/lib.cjs ▸ scan`, bỏ chuỗi có `/*vi*/` đứng trước (chữ gửi máy chủ, dùng so khớp, đổi là hỏng dữ liệu).
-2. **Tệp bối cảnh** `boi-canh.md`: app làm gì, ai dùng, nghĩa của từng khái niệm, từ người dùng đã chốt hoặc cấm. Thiếu tệp này ChatGPT đoán sai nghĩa.
-3. Chạy (đề dài thì chạy nền):
+## 2. Trước khi dựng: bố cục và chữ
+Viết `de-bai.md`: ai đọc, đọc ở đâu (điện thoại, máy chiếu), đọc xong phải làm gì, mọi nội dung đang có, từ đã chốt, điều không được đổi. Rồi:
 ```
-python3 $G soat chu.xlsx --boi-canh boi-canh.md [--dan "góp ý của người dùng"] [--loc "Tổng quan"] --ra ket-qua
+python3 $G bo-cuc de-bai.md --loai slide|app|email|bai-dang|bao-cao [--dan "góp ý của người dùng"] --ra bo-cuc
 ```
-4. Máy tự loại câu hỏng: thiếu câu, mất ký hiệu `{1}`, dài quá, mất tên riêng, đổi con số, có từ cấm. Claude đọc lại các câu còn lại: câu nào **đổi nghĩa** thì giữ câu cũ và nói rõ. Không tự sửa thành văn của mình rồi vẫn nói là ChatGPT viết.
-5. Gửi người dùng bảng trước, sau (`ket-qua.xlsx`) để duyệt. **Chưa duyệt thì chưa đưa vào app.**
-6. Đưa vào mã, dựng lại bản tiếng Anh, chạy bài thử của kho đó, chụp ảnh, PR theo luật của từng kho.
+Trả về thông điệp chính, từng phần (tiêu đề, chữ hoàn chỉnh, cách trình bày, lý do), phần nên bỏ, câu cần hỏi lại. **Dựng theo kết quả này**: giữ thứ tự và câu chữ, không tự viết lại theo ý Claude. Chỗ `{{cần bổ sung}}` thì tra nguồn hoặc hỏi người dùng, không tự điền.
+Màu, font, khuôn mẫu vẫn theo quy chuẩn MMH của việc đó (mmh-brand, mmh-ppt-layout, quy tắc từng app).
 
-## 3. Bố cục nội dung, email, bài đăng
-Viết đề bài vào tệp `.md` (mục tiêu, người đọc, các khối đang có theo thứ tự, điều không được đổi) rồi `python3 $G hoi de-bai.md --ra tra-loi.md`. ChatGPT chỉ đề xuất, Claude kiểm với nguồn và làm.
+## 3. Sau khi dựng: soát chữ và nhìn ảnh
+```
+python3 $G soat chu.xlsx --boi-canh boi-canh.md [--che-so] [--loc "Tổng quan"] --ra ket-qua     # .xlsx, .json hoặc .txt
+python3 $G xem man-hinh.png slide-3.png --boi-canh boi-canh.md                                  # ảnh chụp thật, cả khổ điện thoại
+```
+- `boi-canh.md`: app làm gì, ai dùng, nghĩa từng khái niệm, từ người dùng đã chốt hoặc cấm. Thiếu tệp này ChatGPT đoán sai nghĩa.
+- Sửa mọi mục "nặng", mục "vừa" nếu hợp lý, rồi xem lại một lần. Tối đa hai vòng.
+- Claude đọc lại từng câu: câu nào **đổi nghĩa, sai số liệu, trái từ người dùng đã chốt** thì giữ câu cũ và nói rõ lý do. Từ người dùng đã duyệt luôn thắng đề xuất mới của ChatGPT.
+- Xuất chữ từ app Tender Result, Tender Map: `tools/i18n/lib.cjs ▸ scan`, bỏ chuỗi có `/*vi*/` đứng trước và chuỗi không dấu dùng để so khớp (đổi là hỏng dữ liệu).
 
-## 4. Không gửi sang ChatGPT
-Giá MMH bán nhà phân phối, doanh số, KPI, tên và số điện thoại khách hàng, email nhân sự, tài liệu `Confidential/`. Chỉ gửi câu chữ và mô tả khái niệm.
+## 4. Đưa vào sản phẩm
+- Làm mới (slide, email, trang mới): dùng luôn chữ của ChatGPT, gửi bản dựng cho người dùng xem.
+- App đang có người dùng: gửi bảng chữ cũ, chữ mới để duyệt, duyệt rồi mới đưa vào.
+- Báo cáo cuối việc một dòng: ChatGPT viết phần nào, câu nào giữ chữ cũ và vì sao.
 
-## 5. Không nối được
-`python3 $G de-bai chu.xlsx --boi-canh boi-canh.md` in đề bài để người dùng dán vào ChatGPT, dán câu trả lời về tệp rồi `python3 $G nhan chu.xlsx tra-loi.txt`. Hoặc làm tiếp bằng chữ của Claude và nói rõ câu chữ chưa qua ChatGPT.
+## 5. Không gửi sang ChatGPT
+Giá MMH bán nhà phân phối, doanh số, KPI, tên và số điện thoại khách hàng, email nhân sự, tài liệu `Confidential/`. Chữ có số nội bộ ⇒ `--che-so` (số được thay bằng ký hiệu, nhận về tự điền lại); tên khách, tên người ⇒ thay bằng "Bệnh viện A", "Sales B" trong đề bài. Ảnh gửi đi phải chụp bằng dữ liệu giả.
+Không ghi phiên đăng nhập (`~/.codex/auth.json`) hay câu trả lời có số nội bộ vào GitHub: kho này công khai.
+
+## 6. Không nối được
+`python3 $G de-bai chu.xlsx --boi-canh boi-canh.md` in đề bài để người dùng dán vào ChatGPT, dán câu trả lời về tệp rồi `python3 $G nhan chu.xlsx tra-loi.txt`.
+
+Bản gốc của skill: kho `mmh-backend` ▸ `.claude/skills/gpt-soat-chu/`. Sửa ở đó, rồi lưu lại bản trong tài khoản Claude.

@@ -4,6 +4,7 @@ Kho chứa code Apps Script (⚠ kho đang CÔNG KHAI — mọi file, commit, lo
 `backends.json` ▸ `apps` ghi app nào dùng backend nào). Quy trình đầy đủ: skill `gh-webapp-upgrader` ▸ `references/backend-deploy.md`.
 Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — **trả lời bằng tiếng Việt**.
 
+- **BẮT BUỘC: chữ và cách trình bày do ChatGPT viết.** Việc nào làm ra chữ cho người khác đọc (app, slide, email, bài đăng, báo cáo, thông báo) ⇒ dùng skill `gpt-soat-chu` trước khi dựng và sau khi dựng, không đợi người dùng nhắc.
 - Sửa backend = sửa file trong `backends/<key>/` → PR → squash merge `main` ⇒ workflow **Deploy backend** tự deploy
   (cập nhật deployment cũ, URL không đổi). Không gửi file `.gs` cho người dùng dán tay nữa.
 - Trước khi sửa: đảm bảo `backends/<key>/` là bản mới nhất. Deploy báo "sửa trực tiếp" ⇒ chạy workflow **Kéo code về**
@@ -2038,5 +2039,6 @@ Người dùng là nhân sự MANI Medical Hanoi, không rành kỹ thuật — 
   Áp dụng cho sửa, đổi trạng thái, tiến độ, kết quả, chuyển, xoá, thêm file, thứ tự sub-task, báo cáo tháng. Giao việc (addKey / addSub cho người khác), nhắc việc, duyệt gia hạn / nội dung giữ nguyên. `MMH_KeyDelete.gs` v2.0: xoá Key task chỉ người phụ trách, còn việc của người khác thì không xoá được. Thử: `node tools/crm/quyen_test.mjs`.
   **Họp định kỳ**: áp dụng từ 01/2027 (`MTG.FROM` 202701, bắt đầu bằng họp công ty đầu tháng), meeting note KHÔNG tính hạn, không ai bị nhắc hay bị chặn báo cáo tuần vì chưa có note (`MMH_Meeting.gs` v1.2, GIỐNG HỆT 5 nơi); việc sau họp chưa đặt deadline thì không nhắc, người phụ trách đã đặt thì nhắc như việc thường.
   **Training Hub v3.95**: `rhSaveSession {sid, status, summary, sum0}` cập nhật nhanh (không cần gửi lại chủ đề, ngày), `rhSessions` trả `summary` cho người phụ trách buổi có phiên đăng nhập ⇒ Report Hub v26.1 hoàn thành được buổi đào tạo ngay trên thẻ.
-- **29/12/2026 — GPT soát chữ lưu trên GitHub (`.claude/skills/gpt-soat-chu/`, người dùng yêu cầu: không phải mở máy tính)**: ChatGPT viết lại câu chữ, thuật ngữ, bố cục nội dung ngay trong phiên Claude trên web / điện thoại qua Codex CLI, dùng gói ChatGPT của người dùng (mỗi phiên mới nhập mã 1 lần: `gpt.py noi`), không khoá API.
-  ChatGPT chỉ viết chữ; Claude xuất chữ, kiểm, đưa vào mã, đẩy GitHub. Người dùng duyệt bảng trước / sau rồi mới đưa vào app. Không gửi giá, doanh số, tên khách hàng sang ChatGPT.
+- **29/12/2026 — ChatGPT viết chữ cho MỌI việc (`.claude/skills/gpt-soat-chu/`, người dùng yêu cầu)**: chạy bằng Codex CLI ngay trong phiên Claude, dùng gói ChatGPT của người dùng (mỗi phiên mới nhập mã 1 lần: `gpt.py noi`), không khoá API.
+  `bo-cuc` (trước khi dựng: thứ tự nội dung, câu chữ, cách trình bày) · `soat` (từng câu, `--che-so` che con số) · `xem` (ChatGPT nhìn ảnh màn hình, slide). App đang có người dùng ⇒ người dùng duyệt bảng trước / sau rồi mới đưa vào.
+  Không gửi giá, doanh số, KPI, tên khách hàng sang ChatGPT. Sửa skill ⇒ lưu lại cả bản trong tài khoản Claude.
