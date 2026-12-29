@@ -6,7 +6,7 @@ Lấy thư: Training Hub action mailRelay op=take ⇒ gửi SMTP (smtp.gmail.com
 Thư lỗi ⇒ máy chủ để "wait" thử lại (≤ 3 lần); quá 30 phút chưa gửi ⇒ Training Hub gửi thay bằng mmh.product.
 Biến môi trường: NOTIFY_SMTP_USER · NOTIFY_SMTP_PASS · MR_MAX_MIN (phút chạy tối đa, mặc định 12).
 """
-import os, sys, json, time, base64, smtplib, pathlib, urllib.request, urllib.parse
+import os, re, sys, json, time, base64, smtplib, pathlib, urllib.request, urllib.parse
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid, getaddresses
 
@@ -52,7 +52,20 @@ def build(m):
     if m.get('replyTo'):
         msg['Reply-To'] = m['replyTo']
     msg['Subject'] = m.get('subject') or ''
-    msg['Message-ID'] = make_msgid(domain=USER.split('@')[-1] or 'gmail.com')
+    mid, refs = '', []   # 29/12/2026: <!--mmh-thread {"id","refs"}--> ở đầu thư ⇒ nối vào luồng thư trước (meeting note, RH_MeetFollow.gs)
+    k = re.match(r'\s*<!--mmh-thread (\{.*?\})-->', m.get('htmlBody') or '', re.S)
+    if k:
+        m = dict(m, htmlBody=m['htmlBody'][k.end():])
+        try:
+            j, ok = json.loads(k.group(1)), re.compile(r'<[^<>\s@]+@[^<>\s@]+>')
+            mid = j['id'] if ok.fullmatch(str(j.get('id') or '')) else ''
+            refs = [x for x in (j.get('refs') or []) if ok.fullmatch(str(x))]
+        except (ValueError, TypeError, AttributeError):
+            pass
+    msg['Message-ID'] = mid or make_msgid(domain=USER.split('@')[-1] or 'gmail.com')
+    if refs:
+        msg['In-Reply-To'] = refs[-1]
+        msg['References'] = ' '.join(refs)
     msg.set_content(m.get('body') or 'Vui lòng xem email ở chế độ HTML.')
     if m.get('htmlBody'):
         msg.add_alternative(m['htmlBody'], subtype='html')
