@@ -109,6 +109,8 @@ function mfAct_(p, me) {
 /* ------------------------------------------------------------------ email + chuông */
 function mfD_(d) { return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; }
 function mfUrl_(app, x) { return app + '#hdk=H' + x.slot.replace(/\|/g, '-'); }
+/* cột Work: "[<mục của meeting note>] <ghi thêm>" (app hopdk.js v1.3) ⇒ chữ dễ đọc trong email */
+function mfWk_(w) { return String(w || '').replace(/^\[([^\]]+)\]\s*/, function (m, n) { return n + ': '; }).replace(/: $/, ''); }
 function mfNl_(s) { return hubEsc(s).replace(/\n/g, '<br>'); }
 /* Sales mở CRM, người khác mở Report Hub */
 function mfCrm_(pic) { var T = mtgTeams_(), inT = function (id) { var t = T.filter(function (z) { return z.id === id; })[0]; return !!t && mtgHas_(t.members, pic); }; return (inT('DENTAL') || inT('SURG')) && !inT('MKT'); }
@@ -130,7 +132,7 @@ function mfFlush_() {
     try {
       var k = z[0], x = z[1], a = z[2], mine = mfMails_([a.pic]), all = mfMails_(mfAll_(x)).filter(function (e) { return mine.indexOf(e) < 0; }); if (!all.length) return;
       var act = k === 'done' ? mstC_('đã hoàn thành', 'good') : k === 'plan' ? mstC_('đã điền deadline', 'good')+' cho' : mstC_('đã lùi deadline', 'warn')+' của';
-      var rows = [['Cuộc họp', hubEsc(mfKeyName_(x)) + ', ngày ' + mfD_(x.date)], ['Công việc', '<b>' + hubEsc(a.task) + '</b>'], a.work ? ['Đoạn meeting note', mfNl_(a.work)] : null, ['Người phụ trách', hubEsc(a.pic)],
+      var rows = [['Cuộc họp', hubEsc(mfKeyName_(x)) + ', ngày ' + mfD_(x.date)], ['Công việc', '<b>' + hubEsc(a.task) + '</b>'], a.work ? ['Mục trong meeting note', mfNl_(mfWk_(a.work))] : null, ['Người phụ trách', hubEsc(a.pic)],
                   ['Deadline', (k === 'move' ? mfD_(z[3]) + ' ⇒ ' : '') + '<b>' + mfD_(a.due) + '</b>'], k === 'move' ? ['Lý do', mfNl_(z[4])] : null, k === 'done' ? ['Hoàn thành lúc', hubEsc(a.doneAt)] : null, a.res ? ['Kết quả', mfNl_(a.res)] : null];
       mfSend_({ to: all.join(','), cc: mine.join(',') || undefined, replyTo: mine[0] || undefined,
         subject: (k === 'done' ? '[Họp] Đã hoàn thành: ' : k === 'plan' ? '[Họp] Đã có deadline: ' : '[Họp] Lùi deadline: ') + a.task + ' (' + a.pic + ', ' + (k === 'done' ? 'hạn ' : 'deadline ') + mfD_(a.due) + ')',
@@ -140,7 +142,7 @@ function mfFlush_() {
   });
 }
 function mfStt_(a, today) { return a.st === 'done' ? mstC_('Đã hoàn thành', 'good') : a.st === 'open' ? mstC_('Chưa có deadline', 'warn') : a.due < today ? mstC_('Quá hạn', 'bad') : a.due === today ? mstC_('Đến hạn hôm nay', 'warn') : 'Chưa hoàn thành' + (a.pct ? ' (' + a.pct + '%)' : ''); }
-function mfTable_(L, today) { return mstTable_(['Người phụ trách', 'Công việc', 'Đoạn meeting note', 'Deadline', 'Tình trạng'], L.map(function (a) { return [hubEsc(a.pic), '<b>' + hubEsc(a.task) + '</b>' + (a.res ? '<br><span style="color:#555">' + mfNl_(a.res) + '</span>' : ''), mfNl_(a.work), a.due ? mfD_(a.due) : '', mfStt_(a, today)]; }), { w: [100, 200, 200, 80, 120] }); }
+function mfTable_(L, today) { return mstTable_(['Người phụ trách', 'Công việc', 'Mục trong meeting note', 'Deadline', 'Tình trạng'], L.map(function (a) { return [hubEsc(a.pic), '<b>' + hubEsc(a.task) + '</b>' + (a.res ? '<br><span style="color:#555">' + mfNl_(a.res) + '</span>' : ''), mfNl_(mfWk_(a.work)), a.due ? mfD_(a.due) : '', mfStt_(a, today)]; }), { w: [100, 200, 200, 80, 120] }); }
 function mfTodo_(x) { return mstUl_([mfLinks_(x), 'Điền <b>deadline</b> và cập nhật <b>tiến độ</b> cho từng việc. Làm xong thì ghi kết quả rồi bấm <b>Hoàn thành</b>.', 'Cần thêm thời gian: chọn deadline mới và ghi lý do, cả nhóm nhận được email.']); }
 /* người ghi bấm "Gửi email cho người phụ trách" */
 function mfMail_(p, me) {
