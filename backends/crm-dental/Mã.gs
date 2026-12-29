@@ -456,7 +456,7 @@ function handle(e, method){
   var out = { ok:false };
   try {
     var action = p.action || 'boot';
-    if (typeof acGate_ === 'function'){ acGate_(p, e); if (action === 'acStat') return reply(acStat_(p), callback); }   /* 28/12/2026 — MMH_Access.gs: chỉ đếm, không chặn */
+    if (typeof acGate_ === 'function'){ acGate_(p, e); if (action === 'acStat') return reply(acStat_(p), callback); if (action === 'naCareDiag') return reply(naCareDiag_(p), callback); }   /* 28/12/2026 — MMH_Access.gs: chỉ đếm, không chặn */
     /* ⭐ 13/10/2026 — MMH_TestMode.gs: Chế độ TEST của Admin (tm=1 / PIC "TEST") — kiểm phiên Admin, email chỉ về Admin, ẩn dữ liệu TEST */
     var _tmErr = (typeof tmBegin_ === 'function') ? tmBegin_(p, e) : null;
     if (_tmErr) return reply(_tmErr, callback);
@@ -5448,27 +5448,7 @@ function naDecorate_(user, o){
   return o;
 }
 
-/* lịch sử chăm sóc trên báo cáo tuần (tới ngày đơn đầu tiên) */
-function naWeeklyProof_(pic, account, until){
-  var key = naNorm_(account), rows = [];
-  if(!key) return { n:0, last:'', list:[] };
-  try{
-    NA_ENV.weekly().forEach(function(w){
-      if(naNorm_(w.pic) !== naNorm_(pic)) return;
-      if(naNorm_(w.acc) !== key) return;
-      if(/cancel/i.test(w.status)) return;
-      var d = naIso_(w.start); if(!d) return;
-      if(until && d > until) return;
-      rows.push({ d:d, a:w.action || '', s:w.status || '', r:String(w.result || '').slice(0, 140) });
-    });
-  }catch(e){}
-  rows.sort(function(a, b){ return a.d < b.d ? 1 : -1; });
-  return { n:rows.length, last:rows.length ? rows[0].d : '', list:rows.slice(0, 8) };
-}
-function naWeeklyText_(w){
-  if(!w || !w.n) return naL_('Chưa có lượt nào trên báo cáo tuần', 'No visit in the weekly report yet');
-  return naL_(w.n + ' lượt trên báo cáo tuần · gần nhất ', w.n + ' visit(s) in the weekly report · last ') + w.last;
-}
+/* lịch sử chăm sóc trên báo cáo tuần: naWeeklyProof_ / naWeeklyText_ ⇒ MMH_NaCare.gs (29/12/2026, tính mọi loại hoạt động) */
 
 /* lịch sử đơn hàng (chỉ VN — file Thái không có Sales order) */
 function naOrderHistory_(account, beforeYm){
@@ -5674,7 +5654,7 @@ function naCheck_(o){
   var needOrd = naNeedOrder_();
   if(!o.orderDate) miss.push(needOrd ? naL_('Ngày đơn đầu tiên', 'First order date') : naL_('Ngày NPP xác nhận mở mới', 'Distributor confirmation date'));
   /* nhóm không cần đơn hàng (Surgical / Eyeless / Thái): bắt buộc có lịch sử chăm sóc trên báo cáo tuần */
-  if(!needOrd && o.account){ var wk0 = naWeeklyProof_(o.pic, o.account, o.orderDate); if(!wk0.n) miss.push(naL_('Lịch sử chăm sóc account trên Báo cáo tuần (chưa có lượt nào tới ngày ghi nhận)', 'Care history in the weekly report (no visit up to the date)')); }
+  if(!needOrd && o.account){ var wk0 = naWeeklyProof_(o.pic, o.account, o.orderDate); if(!wk0.n) miss.push(naCareMiss_(wk0)); }
   if(o.type === 'new_sku' && !o.sku) miss.push(naL_('Mã SKU mới', 'New SKU code'));
   var fs = o.files || [];
   if(!fs.length) miss.push(naL_('Chứng từ đính kèm', 'Evidence file'));
@@ -5845,7 +5825,7 @@ function naMailHtmlEn_(o, kind, user, wk, imgs){
   t.push(row('Distributor', e(naShort_(o.npp, 80)) + (o.orderDate ? ' (confirmed ' + e(o.orderDate) + ')' : '') + (o.orderNo ? ' · ' + e(o.orderNo) : '')));
   if(o.sku || o.ptype) t.push(row('Products', e(naShort_((o.ptype ? o.ptype + ' · ' : '') + naSkuView_(o.sku), 160))));
   if(o.qty || o.amount) t.push(row('Qty / amount', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US') : '—')));
-  if(kind === 'submit' && o.weekly) t.push(row('Visit history', e(naShort_(o.weekly, 120))));
+  if(kind === 'submit' && o.weekly) t.push(row('Care history', e(naShort_(o.weekly, 120))));
   if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Note', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
