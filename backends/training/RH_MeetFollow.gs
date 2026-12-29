@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- *  RH_MeetFollow.gs — v1.1 (29/12/2026, người dùng yêu cầu) — VIỆC CẦN FOLLOW SAU HỌP của họp định kỳ (RH_Meeting.gs)
+ *  RH_MeetFollow.gs — v1.2 (29/12/2026, người dùng yêu cầu) — VIỆC CẦN FOLLOW SAU HỌP của họp định kỳ (RH_Meeting.gs)
  * ============================================================================
  *  Như GIAO VIỆC: người ghi meeting note chọn người phụ trách + ghi tên công việc (kèm đoạn meeting note liên quan nếu có; 1 người có thể có nhiều việc)
  *  ⇒ việc được TẠO LUÔN cho người đó (To Do, CHƯA có deadline) — sheet RH_MeetActions. Người phụ trách không tạo gì thêm, chỉ điền deadline, tiến độ, kết quả.
  *  v1.1: Report Hub hiện mỗi việc là 1 KEY TASK của người phụ trách (CRM: sub-task dưới cuộc họp); người phụ trách chia được sub-task (cột cuối Subs, JSON [{n tên, d hạn, s 1 = xong}], ≤ 30).
  *    open  chưa có deadline · plan  đã có deadline · done  hoàn thành (cần kết quả)
  *  Email (đều có đoạn meeting note + số việc đã xong / chưa xong):
- *    · người ghi bấm "Gửi email cho người phụ trách" (mtgMail) ⇒ 1 email To mọi người phụ trách · CC trưởng phòng, Giám đốc, kế toán (MF.ACC), người ghi
+ *    · người ghi bấm "Gửi meeting note" (mtgMail) ⇒ 1 email To mọi người tham dự · CC trưởng phòng, Giám đốc; các lần sau của nhóm trong tháng nối vào thư đầu (xem mfMail_)
  *    · người phụ trách điền deadline / lùi deadline (cần lý do) / hoàn thành ⇒ email cả nhóm họp
  *    · mỗi sáng làm việc: việc chưa có deadline, đến hạn, quá hạn ⇒ 1 email / cuộc họp, người nhận như email của người ghi, tới khi cập nhật xong (hàng chờ mmh.notify)
  *  API: mtgSave nhận thêm acts [{id?, pic, task, work}] (không gửi acts ⇒ giữ nguyên) · mtgAct {id, op: upd|done|reopen, due, pct, result, reason, subs?, rid} · mtgMail {id, rid}
@@ -144,16 +144,56 @@ function mfFlush_() {
 function mfStt_(a, today) { return a.st === 'done' ? mstC_('Đã hoàn thành', 'good') : a.st === 'open' ? mstC_('Chưa có deadline', 'warn') : a.due < today ? mstC_('Quá hạn', 'bad') : a.due === today ? mstC_('Đến hạn hôm nay', 'warn') : 'Chưa hoàn thành' + (a.pct ? ' (' + a.pct + '%)' : ''); }
 function mfTable_(L, today) { return mstTable_(['Người phụ trách', 'Công việc', 'Mục trong meeting note', 'Deadline', 'Tình trạng'], L.map(function (a) { return [hubEsc(a.pic), '<b>' + hubEsc(a.task) + '</b>' + (a.res ? '<br><span style="color:#555">' + mfNl_(a.res) + '</span>' : ''), mfNl_(mfWk_(a.work)), a.due ? mfD_(a.due) : '', mfStt_(a, today)]; }), { w: [100, 200, 200, 80, 120] }); }
 function mfTodo_(x) { return mstUl_([mfLinks_(x), 'Điền <b>deadline</b> và cập nhật <b>tiến độ</b> cho từng việc. Làm xong thì ghi kết quả rồi bấm <b>Hoàn thành</b>.', 'Cần thêm thời gian: chọn deadline mới và ghi lý do, cả nhóm nhận được email.']); }
-/* người ghi bấm "Gửi email cho người phụ trách" */
+/* v1.2 (29/12/2026, người dùng chốt): thư ký lưu xong bấm Gửi meeting note ⇒ 1 email To mọi người tham dự (và người có việc) · CC trưởng phòng của nhóm + Giám đốc, trả lời về thư ký.
+   Chủ đề tiếng Anh, chung cho mọi cuộc họp của nhóm trong tháng: "[Meeting Note] Marketing Team - January 2027"; nội dung tiếng Việt trang trọng, theo đúng các mục của meeting note.
+   Cuộc họp lần 2 của nhóm trong tháng, hoặc gửi lại sau khi sửa note ⇒ "Re: …" nối vào thư trước (In-Reply-To, References): hộp thư mmh.notify gửi qua hàng chờ (MMH_MailRelay.gs), tools/notify/relay.py đọc dấu
+   <!--mmh-thread {id, refs}--> ở đầu thư. Mã thư đã gửi: cột MailAt = "giờ gửi | số người nhận | <mã thư>,<mã thư>". */
+function mfTo_(x) {
+  var T = (mtgTeam_(x.team) || {}).members || [], cc = rhUsers().filter(function (u) { return u.active && (u.level === 'director' || (u.level === 'hod' && (mtgHas_(T, u.pic) || mtgHas_(x.pics, u.pic)))); }).map(function (u) { return u.pic; });
+  var to = mfAll_(x); mfOf_(x.id).forEach(function (a) { if (!mtgHas_(to, a.pic)) to.push(a.pic); }); to = to.filter(function (p) { return !mtgHas_(cc, p); });
+  var t = mfMails_(to), c = mfMails_(cc).filter(function (e) { return t.indexOf(e) < 0; }); return t.length ? { to: t, cc: c } : { to: c, cc: [] };
+}
+function mfMids_(m) { return String(m || '').split('|')[2] ? String(m).split('|')[2].split(',').filter(Boolean) : []; }
+/* mã các thư meeting note đã gửi của nhóm trong tháng, cũ trước (kể cả cuộc họp đã xoá: thư vẫn nằm trong hộp thư) */
+function mfThread_(x) {
+  var L = []; mtgRows_().forEach(function (y) { if (y.team === x.team && y.ym === x.ym) L = L.concat(mfMids_(y.mail)); });
+  var at = function (s) { return +(/\.(\d{10,})@/.exec(s) || [0, 0])[1]; }; return L.sort(function (a, b) { return at(a) - at(b); }).slice(-12);
+}
+function mfSubj_(x) { return '[Meeting Note] ' + (x.team === 'MMH' ? 'MMH Monthly Meeting' : MF.NAME[x.team] + ' Team') + ' - ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+x.ym.slice(4) - 1] + ' ' + x.ym.slice(0, 4); }
+/* note + việc cần làm ⇒ từng mục đánh số, đúng thứ tự người ghi */
+function mfSecs_(x, acts) {
+  var S = [], at = function (n) { var z = S.filter(function (s) { return mtgSame_(s.n, n); })[0]; if (!z) { z = { n: n, t: [], a: [] }; S.push(z); } return z; }, cur = 'Nội dung chung';
+  String(x.note || '').split('\n').forEach(function (l) { var m = /^\s*■\s*(.+?)\s*$/.exec(l); if (m) cur = m[1]; else if (l.trim()) at(cur).t.push(l.trim()); });
+  acts.forEach(function (a) { var m = /^\[([^\]]+)\]/.exec(a.work); at(m ? m[1] : 'Nội dung chung').a.push(a); });
+  return S.filter(function (z) { return z.t.length || z.a.length; });
+}
+/* họ tên đầy đủ (cột FullName của RH_Users, chưa có ⇒ tên PIC) */
+function mfFull_(p) {
+  if (!HUB_MEM.mfFull) { var o = HUB_MEM.mfFull = {}; try { var v = rhUsersSheet().getDataRange().getValues(), h = v[0].map(hubNorm), a = h.indexOf('Pic'), b = h.indexOf('FullName'); if (a >= 0 && b >= 0) v.slice(1).forEach(function (r) { if (hubNorm(r[b])) o[hubNorm(r[a]).toLowerCase()] = hubNorm(r[b]); }); } catch (e) {} }
+  return HUB_MEM.mfFull[hubNorm(p).toLowerCase()] || hubNorm(p);
+}
+function mfNote_(x, me, again) {
+  var acts = mfOf_(x.id), S = mfSecs_(x, acts), k = x.team === 'MMH' ? 'họp toàn công ty' : 'họp ' + (x.n === 1 ? 'giữa tháng' : 'cuối tháng'), mm = x.ym.slice(4) + '/' + x.ym.slice(0, 4), who = x.team === 'MMH' ? 'Thư ký cuộc họp' : 'Team ' + MF.NAME[x.team];
+  var B = [mstP_('Dear các sếp và anh chị,'), mstP_(hubEsc(who) + ' xin gửi ' + (again ? 'bản cập nhật ' : '') + '<b>meeting note</b> của cuộc <b>' + k + ' ' + mm + '</b>' + (x.team === 'MMH' ? '' : ' (họp lần ' + x.n + ')') + ', tổ chức ngày ' + mfD_(x.date) + (x.from ? ', ' + hubEsc(x.from) + (x.to ? ' – ' + hubEsc(x.to) : '') : '') + '. Các phần việc cụ thể như sau:')];
+  S.forEach(function (z, i) {
+    B.push(mstH_((i + 1) + '. ' + z.n.toUpperCase()));
+    if (z.t.length === 1) B.push(mstP_(hubEsc(z.t[0].replace(/^[-•*+]\s*/, '')))); else if (z.t.length) B.push(mstUl_(z.t.map(function (l) { return hubEsc(l.replace(/^[-•*+]\s*/, '')); })));
+    if (z.a.length) B.push(mstTable_(['Việc cần làm', 'Phụ trách', 'Deadline'], z.a.map(function (a) { var w = mfWk_(a.work).replace(/^[^:]*(: )?/, ''); return ['<b>' + hubEsc(a.task) + '</b>' + (w ? '<br><span style="color:#555">' + mfNl_(w) + '</span>' : ''), hubEsc(mfFull_(a.pic)), a.st === 'done' ? mstC_('Đã hoàn thành', 'good') : a.due ? mfD_(a.due) : 'Chờ cập nhật']; }), { w: [410, 160, 130] }));
+  });
+  var open = acts.some(function (a) { return a.st !== 'done'; });
+  B.push(mstP_('<br>' + (open ? 'Anh chị phụ trách vui lòng cập nhật deadline và tiến độ trên ' : 'Meeting note được lưu trên ') + mstA_('Report Hub', mfUrl_(MF.RH, x)) + (x.team === 'MKT' || x.team === 'BO' ? '' : ' hoặc ' + mstA_('MMH CRM', mfUrl_(MF.CRM, x)) + ' (Sales)') + '.'));
+  if (x.pics.length) B.push(mstP_('Thành phần tham dự: ' + hubEsc(x.pics.map(mfFull_).join(', ')) + '.'));
+  B.push(mstP_('Trân trọng,<br><b>' + hubEsc(mfFull_(me.pic)) + '</b><br>' + (x.team === 'MMH' ? 'Thư ký cuộc họp' : 'Team ' + MF.NAME[x.team]))); return mstDoc_(B);
+}
 function mfMail_(p, me) {
   MTG_MEM = {}; var x = mtgFind_(p.id); if (!x) return { ok: false, code: 'STALE', error: 'Cuộc họp này đã được xoá.' };
   if (!mtgEdit_(me, x)) return { ok: false, code: 'PERM', error: 'Chỉ người ghi meeting note (' + x.by + ') gửi được email này.' };
-  var L = mfOf_(x.id).filter(function (a) { return a.st !== 'done'; }), today = mtgToday_(), key = mfKeyName_(x); if (!L.length) return { ok: false, code: 'INPUT', error: 'Cuộc họp này chưa có việc cần follow, hoặc mọi việc đã xong.' };
-  var pics = mtgList_(L.map(function (a) { return a.pic; })), to = mfMails_(pics), cc = mfMails_(mfBoss_(x)).filter(function (e) { return to.indexOf(e) < 0; }), from = rhaEmailOf(me.pic); if (!to.length) return { ok: false, code: 'INPUT', error: 'Chưa có email của người phụ trách.' };
-  mmhMail_({ to: to.join(','), cc: cc.join(',') || undefined, replyTo: from || undefined, name: me.pic + ' (MMH Meeting)', subject: '[Họp] Việc cần follow sau ' + key + ' (' + L.length + ' việc)',
-    htmlBody: mstDoc_([mstP_('Dear ' + hubEsc(pics.join(', ')) + ','), mstP_('Dưới đây là các công việc được giao cho bạn tại <b>' + hubEsc(key) + '</b>, ngày ' + mfD_(x.date) + '. Vui lòng cập nhật deadline và tiến độ.'),
-      mstH_('1. CÔNG VIỆC ĐƯỢC GIAO'), mfTable_(L, today), mstH_('2. VIỆC CẦN LÀM'), mfTodo_(x), mstSign_(me.pic, 'Trả lời email này để trao đổi với ' + me.pic + '.')]) });
-  return hubWithLock(function () { MTG_MEM = {}; var y = mtgFind_(p.id), sh = mtgSh_('m'); if (y) sh.getRange(y.row, MTG.H.indexOf('MailAt') + 1).setNumberFormat('@').setValue(mtgNow_() + '|' + L.length); mtgBust_(); return { ok: true, sent: to.length, item: y ? mtgOut_(mtgFind_(p.id), me) : null }; });
+  if (!x.note && !mfOf_(x.id).length) return { ok: false, code: 'INPUT', error: 'Meeting note chưa có nội dung.' };
+  var R = mfTo_(x), refs = mfThread_(x), mine = mfMids_(x.mail), from = rhaEmailOf(me.pic); if (!R.to.length) return { ok: false, code: 'INPUT', error: 'Chưa có email của người nhận.' };
+  var mid = '<mmh.meet.' + x.team.toLowerCase() + x.ym + '.' + x.n + '.' + Date.now() + '@gmail.com>';
+  mmhAutoMail_({ to: R.to.join(','), cc: R.cc.join(',') || undefined, replyTo: from || undefined, name: (x.team === 'MMH' ? 'MMH' : MF.NAME[x.team] + ' Team') + ' (Meeting Note)', subject: (refs.length ? 'Re: ' : '') + mfSubj_(x),
+    htmlBody: '<!--mmh-thread ' + JSON.stringify({ id: mid, refs: refs }) + '-->' + mfNote_(x, me, mine.length > 0) }, 'mtgNote');
+  return hubWithLock(function () { MTG_MEM = {}; var y = mtgFind_(p.id), sh = mtgSh_('m'), n = R.to.length + R.cc.length; if (y) sh.getRange(y.row, MTG.H.indexOf('MailAt') + 1).setNumberFormat('@').setValue(mtgNow_() + '|' + n + '|' + mfMids_(y.mail).concat([mid]).slice(-8).join(',')); mtgBust_(); return { ok: true, sent: n, item: y ? mtgOut_(mtgFind_(p.id), me) : null }; });
 }
 /* mỗi sáng làm việc 07:30–10:00: việc chưa có deadline + việc đến hạn / quá hạn ⇒ 1 email / cuộc họp */
 function mfTick_(o) {
