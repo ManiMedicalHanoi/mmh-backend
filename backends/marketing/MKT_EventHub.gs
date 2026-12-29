@@ -27,7 +27,7 @@
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '3.1',
+  VER: '3.2',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -44,7 +44,8 @@ var EH = {
              'cover', 'target', 'actual', 'budgetPlan', 'budgetActual', 'sample', 'closedAt', 'closedBy', 'closeNote', 'latePlan',   /* v1.5: đóng sự kiện, lập kế hoạch muộn */
              'regUrl', 'rules',   /* v1.8: nguồn số đăng ký + luật thông báo đối tác (MKT_EventHubGate.gs) */
              'mergedTo', 'mergedInfo',   /* v2.6: bản ghi trùng đã gộp vào sự kiện khác (MKT_EventHubV6.gs) */
-             'regOn', 'regLoc'],   /* v3.1: có cần tuyển sinh không; lọc khách theo EVENT NAME, ngày đăng ký (MKT_EventHubDangKy.gs) */
+             'regOn', 'regLoc',   /* v3.1: có cần tuyển sinh không; lọc khách theo EVENT NAME, ngày đăng ký (MKT_EventHubDangKy.gs) */
+             'dk'],   /* v3.2: link đăng ký dùng chung, cấu hình JSON (MKT_EventHubGhiDanh.gs) */
     TASKS: ['id', 'eventId', 'parentId', 'group', 'title', 'role', 'pic', 'due', 'offset', 'unit', 'dueManual', 'status', 'proof', 'hint', 'note', 'order',
             'doneAt', 'updatedAt', 'updatedBy', 'createdBy', 'priority', 'sample', 'block', 'milestone', 'noteId', 'fuTotal', 'fuDone', 'fuOrder',   /* v1.5 */
             'result',    /* v1.7: kết quả bằng chữ — thay được file / link khi chuyển Xong */
@@ -623,6 +624,8 @@ function ehRoute_(action, user, p){
     if (action === 'ehForm') return ehFormApi_(p);
     if (action === 'ehEvDiag') return ehEvDiagApi_(p);   /* v2.4 — chẩn đoán sự kiện + nguồn (MKT_EventHubFY.gs) */
     if (action === 'ehFolders') return ehFoldersApi_(p);   /* v2.0 — folder sự kiện / báo cáo viên / file mẫu (MKT_EventHubFolder.gs) */   /* v1.9 — mẫu việc Event form_Task + số đăng ký file tổng (MKT_EventHubForm.gs) */
+    if (action === 'ehDk') return ehDk_(p);   /* v3.2 — trang đăng ký công khai (MKT_EventHubGhiDanh.gs) */
+    if (action === 'ehDkInfo') return ehxApi_(p);
     if (action === 'ehPartner') return ehPartner_(p);   /* v1.8 — trang đối tác (không đăng nhập, chỉ số đếm) */
     if (action === 'ehGate') return ehGateApi_(p);   /* 17/11/2026 — rà Drive (chỉ đọc), MKT_EventHubDiag.gs */
     if (action === 'ehAnh') return ehAnh_(p);   /* v2.7 — ảnh thu nhỏ (MKT_EventHubKho.gs) */
