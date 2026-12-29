@@ -2,7 +2,7 @@
    Tính MỌI loại hoạt động trên báo cáo tuần (Visiting, Telephone, Email, Message, Event… theo cột Type action), không riêng Visiting.
    Luật giữ nguyên: hoạt động của chính PIC của case, đúng account, chưa huỷ, ngày bắt đầu ≤ ngày ghi nhận (đơn đầu tiên / NPP xác nhận).
    Trả thêm: by = số lượt từng loại · after = số hoạt động ghi SAU ngày ghi nhận (không tính, nhưng phải nói rõ cho Sales biết lý do).
-   App CRM (khối v426-js) dùng cùng luật — sửa 1 nơi xem nơi kia. */
+   App CRM (khối v427-js) dùng cùng luật — sửa 1 nơi xem nơi kia. */
 function naWeeklyProof_(pic, account, until, src){
   var key = naNorm_(account), me = naNorm_(pic), rows = [], out = { n:0, last:'', list:[], by:{}, after:0, until:until || '' };
   if(!key) return out;
