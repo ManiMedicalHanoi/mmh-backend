@@ -206,7 +206,7 @@ function ehSave2_(ss, me, op, d, events, evBy, now){
     var e = { id: 'EV' + st.replace(/-/g, '').slice(2) + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 4).toUpperCase(), name: name, start: st, end: en,
               type: ehS_(d.type) || 'Hội thảo', city: ehS_(d.city), venue: ehS_(d.venue), organizer: ehS_(d.organizer) || 'MMH', purpose: ehS_(d.purpose), audience: ehS_(d.audience),
               scale: ehS_(d.scale), products: ehS_(d.products), kpi: ehS_(d.kpi), note: ehS_(d.note), cover: ehS_(d.cover), target: ehS_(d.target), budgetPlan: ehS_(d.budgetPlan),
-              state: ehS_(d.state), follow: 'Có', src: 'APP', updatedAt: now, updatedBy: me.pic };
+              state: ehS_(d.state), follow: 'Có', src: 'APP', updatedAt: now, updatedBy: me.pic, regOn: /^(Có|Không)$/.test(ehS_(d.regOn)) ? ehS_(d.regOn) : '' };
     EH.ROLES.forEach(function(r){ e[r] = (r in d) ? ehS_(d[r]) : ehTeamDefault_(ss, r); });
     var tasks = d.picks ? ehFormTasks_(e, d.picks, me, []) :                                                 /* v1.9: việc đã tick từ mẫu Event form_Task */
                 d.template === false || d.template === '0' || EH_FORM_ON ? [] : ehTasksFor_(e, ehRead_(ss, 'TEMPLATE'));   /* v1.5: hạn mẫu đã qua ⇒ dồn hạn (ehCompress_) */

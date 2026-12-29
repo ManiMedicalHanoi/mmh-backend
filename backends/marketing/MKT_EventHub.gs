@@ -27,7 +27,7 @@
  *       người phụ trách tự ghi) — không bắt buộc tải file khi chỉ cần chữ. Việc app KHÔNG còn đẩy sang Report Hub (Event_Sync.gs v2.3).
  *************************************************************************************************/
 var EH = {
-  VER: '3.0',
+  VER: '3.1',
   ROOT: '1maHn2DD34aJBaNnH4q9Di0YH2wMurYuZ',     /* thư mục Drive "Event FY68" */
   BOOK_NAME: 'MMH · Event Hub FY68 (dữ liệu app Sự kiện MKT)',
   FILES_NAME: 'Event Hub · Tệp tải lên',
@@ -43,7 +43,8 @@ var EH = {
              'folderId', 'folderUrl', 'src', 'offlineName', 'dateWarn', 'note', 'updatedAt', 'updatedBy',
              'cover', 'target', 'actual', 'budgetPlan', 'budgetActual', 'sample', 'closedAt', 'closedBy', 'closeNote', 'latePlan',   /* v1.5: đóng sự kiện, lập kế hoạch muộn */
              'regUrl', 'rules',   /* v1.8: nguồn số đăng ký + luật thông báo đối tác (MKT_EventHubGate.gs) */
-             'mergedTo', 'mergedInfo'],   /* v2.6: bản ghi trùng đã gộp vào sự kiện khác (MKT_EventHubV6.gs) */
+             'mergedTo', 'mergedInfo',   /* v2.6: bản ghi trùng đã gộp vào sự kiện khác (MKT_EventHubV6.gs) */
+             'regOn', 'regLoc'],   /* v3.1: có cần tuyển sinh không; lọc khách theo EVENT NAME, ngày đăng ký (MKT_EventHubDangKy.gs) */
     TASKS: ['id', 'eventId', 'parentId', 'group', 'title', 'role', 'pic', 'due', 'offset', 'unit', 'dueManual', 'status', 'proof', 'hint', 'note', 'order',
             'doneAt', 'updatedAt', 'updatedBy', 'createdBy', 'priority', 'sample', 'block', 'milestone', 'noteId', 'fuTotal', 'fuDone', 'fuOrder',   /* v1.5 */
             'result',    /* v1.7: kết quả bằng chữ — thay được file / link khi chuyển Xong */
@@ -627,6 +628,7 @@ function ehRoute_(action, user, p){
     if (action === 'ehAnh') return ehAnh_(p);   /* v2.7 — ảnh thu nhỏ (MKT_EventHubKho.gs) */
     if (action === 'ehAnhGoc') return ehAnhGoc_(p);   /* v2.7.1 — tệp in khổ lớn: gửi từng khúc để app tự thu nhỏ */
     if (action === 'ehAnhThu') return ehAnhThu_(p);
+    if (action === 'ehRegXem') return ehRegXem_(p);   /* v3.1 — đọc thử nguồn đăng ký, không lưu (MKT_EventHubDangKy.gs) */
     if (action === 'ehGuests') return ehGuests_(p);   /* v2.7 — danh sách khách khi bấm khu ghế */
     if (action === 'ehNotice') return ehNotice_(p);   /* v2.8 — nội dung một thư đã gửi đối tác (MKT_EventHubTuyen.gs) */
     if (action === 'ehKho') return ehKhoApi_(p);   /* v2.7 — chẩn đoán kho ảnh, chỉ số đếm */
@@ -689,7 +691,8 @@ function ehSave_(p){
     var ev = evBy[ehS_(d.id)]; if (!ev) return { ok:false, error:'Không thấy sự kiện.' };
     if (!ehCanEv_(me, ev)) return { ok:false, code:'PERM', error:'Chỉ quản lý hoặc phụ trách chính của sự kiện được sửa.' };
     var allow = ['state', 'follow', 'note', 'Owner', 'Digital', 'Design', 'Trade', 'Sales', 'name', 'start', 'end', 'type', 'city', 'venue', 'organizer',
-                 'purpose', 'audience', 'scale', 'products', 'cover', 'target', 'actual', 'budgetPlan', 'budgetActual', 'kpi', 'speakers', 'npp'], ch = [], old = {};
+                 'purpose', 'audience', 'scale', 'products', 'cover', 'target', 'actual', 'budgetPlan', 'budgetActual', 'kpi', 'speakers', 'npp', 'regOn'], ch = [], old = {};
+    if ('regOn' in d && !/^(Có|Không|)$/.test(ehS_(d.regOn))) delete d.regOn;
     EH.ROLES.forEach(function(r){ old[r] = ehS_(ev[r]); });
     var oldStart = ehS_(ev.start), oldEnd = ehS_(ev.end);
     if ('start' in d && !/^\d{4}-\d{2}-\d{2}$/.test(ehS_(d.start))) return { ok:false, error:'Ngày bắt đầu không hợp lệ.' };
@@ -697,7 +700,7 @@ function ehSave_(p){
     if (!me.manager) allow = allow.filter(function(k){ return k !== 'Owner'; });
     allow.forEach(function(k){ if (k in d && ehS_(d[k]) !== ehS_(ev[k])){ ch.push(k + ': ' + ehS_(ev[k]) + ' → ' + ehS_(d[k])); ev[k] = ehS_(d[k]); } });
     if (!ch.length) return { ok:true, event: ehClean2_(ev) };
-    ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev);
+    ev.updatedAt = now; ev.updatedBy = me.pic; ehPut_(ss, 'EVENTS', EH.COLS.EVENTS, ev); if ('regOn' in d) try { CacheService.getScriptCache().remove('ehg_tick'); } catch(x){}   /* bật, tắt tuyển sinh ⇒ lượt đồng bộ kế đọc lại số đăng ký */
     try { ehPlanFill_(ev, allow.filter(function(k){ return k in d; })); } catch(x){}   /* v2.1: sửa trên app ⇒ ghi vào file tổng do hệ thống tạo */
     /* đổi đội ⇒ việc chưa giao tay (người = người cũ của vai trò) đổi theo */
     var tasks = ehRead_(ss, 'TASKS'), moved = [];
