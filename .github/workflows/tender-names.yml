@@ -1,6 +1,6 @@
 name: Theo dõi gói thầu — đối chiếu tên
 # TÊN CHUNG: so tên chủ đầu tư (Báo Đấu Thầu / muasamcong) với khách CRM Surgical / Dental / Eyeless VN + danh mục cơ sở y tế (Tender Map / Working Map)
-# ⇒ ghi bảng đối chiếu "TÊN CHUNG · ĐỐI CHIẾU" của tender-info (tools/msc/names.mjs). Không sửa tên ở nguồn nào. mode=report ⇒ chỉ in, không ghi.
+# ⇒ ghi bảng đối chiếu "TÊN CHUNG · ĐỐI CHIẾU" của tender-info (tools/msc/names.mjs). Không sửa tên ở nguồn nào. mode=report ⇒ chỉ in số đếm, không ghi.
 on:
   workflow_dispatch:
     inputs:
@@ -15,10 +15,8 @@ jobs:
     env: { WT_BOT_KEY: '${{ secrets.WT_BOT_KEY }}', NAMES_MODE: '${{ inputs.mode || ''sync'' }}' }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "backends.json\ntools/msc\nbackends/tender-info/MMH_WatchNames.gs\nbackends/crm-surgical/MMH_AccNames.gs", sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: "backends.json\ntools/msc\ntools/lib\nbackends/tender-info/MMH_WatchNames.gs\nbackends/crm-surgical/MMH_AccNames.gs\nbackends/crm-surgical/MMH_NameFix.gs", sparse-checkout-cone-mode: false }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      # 29/12/2026 (người dùng yêu cầu): kho công khai ⇒ không đính kèm names-report.json, không in tên khách hàng ra nhật ký (chỉ số đếm)
       - run: node tools/msc/names.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: names-report, path: names-report.json, retention-days: 7, if-no-files-found: ignore }
