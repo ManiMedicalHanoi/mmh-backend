@@ -38,6 +38,8 @@ jobs:
         run: node tools/crm/meeting_test.mjs
       - name: Test gộp Management vào Back Office + việc giao chéo 2 phòng (dữ liệu giả)
         run: node tools/crm/mgmt_merge_test.mjs
+      - name: Test loại việc con của Report Hub (dữ liệu giả)
+        run: node tools/crm/wkkind_test.mjs
       - name: Test cập nhật tham dự thầu + doanh số dự kiến (dữ liệu giả)
         run: node tools/crm/join_test.mjs
       - name: Test địa bàn Surgical Viet Ha / Thang / Khang (luật chung + đổi PIC trên CRM, dữ liệu giả)
