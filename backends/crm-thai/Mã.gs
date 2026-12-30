@@ -569,7 +569,9 @@ function checkRow_(k, row){
   if(!hit) throw new Error('Row ' + row + ' no longer exists in ' + TABS[k].sh + ' — reload the app and try again.');
   return hit;
 }
-function canEdit_(user, pic){ return isMgr_(user.pic) || !str_(pic) || picEq_(pic, user.pic); }
+/* 30/12/2026 (MMH_Own.gs) — everyone edits only their own work. Accounts / contacts are shared data: the PIC or a manager (canEditAcc_). */
+function canEdit_(user, pic){ return ownCan_(user, pic); }
+function canEditAcc_(user, pic){ return isMgr_(user.pic) || !str_(pic) || picEq_(pic, user.pic); }
 
 /* ── 6. CUSTOMER VISITING ── */
 function saveWeekly_(user, p){
@@ -578,7 +580,7 @@ function saveWeekly_(user, p){
   var L = lock_();
   try{
     var cur = null;
-    if(!isNew){ cur = checkRow_('weekly', row); if(!canEdit_(user, cur.pic)) throw new Error('Only ' + cur.pic + ' (or a manager) can edit this task.'); }
+    if(!isNew){ cur = checkRow_('weekly', row); if(!canEdit_(user, cur.pic)) throw new Error(ownErr_(cur.pic)); }
     var start = iso_(d.start || (cur && cur.start) || '');
     if(isNew){
       if(!str_(d.account)) throw new Error('Account is required');
@@ -686,7 +688,7 @@ function saveSimple_(user, k, d, prep){
   var row = parseInt(d._row, 10) || 0, isNew = !row;
   var L = lock_();
   try{
-    if(!isNew){ var cur = checkRow_(k, row); if(!canEdit_(user, cur.pic)) throw new Error('Only ' + cur.pic + ' (or a manager) can edit this row.'); }
+    if(!isNew){ var cur = checkRow_(k, row); if(!canEdit_(user, cur.pic)) throw new Error(ownErr_(cur.pic)); }
     else { row = firstFree_(k); d.no = nextNo_(k); if(!str_(d.pic)) d.pic = user.pic; }
     if(prep) prep(d, isNew);
     delete d._row;
@@ -737,7 +739,7 @@ function deleteRow_(user, p){
   var L = lock_(), hit;
   try{
     hit = checkRow_(tab, row);
-    if(!canEdit_(user, hit.pic)) throw new Error('Only ' + hit.pic + ' (or a manager) can delete this row.');
+    if(!(tab === 'customer' || tab === 'cbc' ? canEditAcc_ : canEdit_)(user, hit.pic)) throw new Error(ownErr_(hit.pic, true));
     delRowsSafe_(sh_(TABS[tab].sh), [row]); delete _TAB[tab];   /* ⭐ 19/11/2026: dòng bị bộ lọc ẩn vẫn xoá được */
     if(tab === 'customer' || tab === 'cbc') custLog_(user.pic, 'delete', tab, hit, [], row, str_(p.reason));   /* v1.5 */
     SpreadsheetApp.flush();
@@ -849,7 +851,7 @@ function atStatusFix_(st, pg, curSt){
 }
 function atCanEdit_(user, t){
   if(t.vSrc) throw new Error('This task is synced automatically from sheet 6. CUSTOMER VISITING — edit the visit there.');
-  if(!canEdit_(user, t.pic)) throw new Error('Only ' + t.pic + ' (or a manager) can edit this task.');
+  if(!canEdit_(user, t.pic)) throw new Error(ownErr_(t.pic));
 }
 function atResp_(msg, row){ _AT = null; bump_(['alltask']); var t = row ? atRead_().all.filter(function(x){ return x.row === row; })[0] : null;
   return { ok: true, message: msg, no: t ? t.no : '', row: row || 0, task: t, keyTasks: atRead_().keys, v: vers_().alltask }; }
@@ -966,7 +968,8 @@ function atDelete_(user, p, isKey){
     t = atFind_(p.no); if(!t) throw new Error('Task ' + p.no + ' not found — reload and try again.');
     atCanEdit_(user, t);
     var s = sh_(CFG.SH_ALL);
-    if(isKey && t.subs){ (t.subs || []).forEach(function(x){ if(x.vSrc) throw new Error('This key task contains synced visits.'); });
+    if(isKey && t.subs){ (t.subs || []).forEach(function(x){ if(x.vSrc) throw new Error('This key task contains synced visits.');
+        if(!canEdit_(user, x.pic)) throw new Error('This key task still has work of ' + x.pic + ', so it cannot be deleted.'); });
       var end = atKeyEnd_(t); s.deleteRows(t.row, end - t.row + 1); }
     else { s.deleteRow(t.row); if(t.parentNo) atRollup_(t.parentNo); }
     SpreadsheetApp.flush();
@@ -2759,7 +2762,7 @@ function deleteAccount_(user, p){
   var cus = customers_().filter(function(c){ return c._row === row; })[0];
   if(!cus) throw new Error('This account no longer exists in 1. CUSTOMER CODE — reload the app and try again.');
   if(str_(p.name) && picKey_(p.name) !== picKey_(cus.name)) throw new Error('The sheet changed (row ' + row + ' is now “' + cus.name + '”) — reload the app and try again.');
-  if(!canEdit_(user, cus.pic)) throw new Error('Only ' + (cus.pic || 'the PIC') + ' (or a manager) can delete this account.');
+  if(!canEditAcc_(user, cus.pic)) throw new Error('Only ' + (cus.pic || 'the PIC') + ' (or a manager) can delete this account.');
   var nm = picKey_(cus.name);
   var cbc = cbcRows_().filter(function(b){ return picKey_(b.name) === nm; });
   var visits = weeklyRows_().filter(function(w){ return picKey_(parseAcc_(w.account).name) === nm; }).length;
@@ -2995,8 +2998,8 @@ function naCanDecide_(user, o){
 }
 function naCanEdit_(user, o){
   var me = naS_(user && user.pic);
-  if(naIsAdmin_(user)) return true;
-  return o.pic === me && o.status !== NA_ST.approved;
+  if(!ownCan_(user, o.pic)) return false;                          /* ⭐ 30/12/2026 — MMH_Own.gs: phiếu của ai người đó sửa (Admin, người duyệt chỉ duyệt) */
+  return (o.pic === me || ownMgr_(me)) && o.status !== NA_ST.approved;
 }
 function naDecorate_(user, o){
   o.canDecide = naCanDecide_(user, o);
@@ -3016,15 +3019,29 @@ function naWeeklyProof_(pic, account, until){
       if(/cancel/i.test(w.status)) return;
       var d = naIso_(w.start); if(!d) return;
       if(until && d > until) return;
-      rows.push({ d:d, a:w.action || '', s:w.status || '', r:String(w.result || '').slice(0, 140) });
+      rows.push({ d:d, a:w.action || '', s:w.status || '', r:naCareNote_(w.result).slice(0, 140) });
     });
   }catch(e){}
   rows.sort(function(a, b){ return a.d < b.d ? 1 : -1; });
-  return { n:rows.length, last:rows.length ? rows[0].d : '', list:rows.slice(0, 8) };
+  return { n:rows.length, last:rows.length ? rows[0].d : '', list:rows.slice(0, 8), all:rows.map(function(x){ return { a:x.a }; }) };
+}
+/* 30/12/2026 (Viet Ha đề nghị) — người duyệt thấy khách được chăm sóc bằng cách nào: gặp trực tiếp, gọi điện, tin nhắn (Messenger, Zalo)… + nội dung lần gần nhất.
+   Mọi loại hoạt động trên Báo cáo tuần đều tính là lịch sử chăm sóc (trừ lượt đã huỷ, lượt sau ngày ghi nhận). */
+function naCareNote_(r){
+  var t = String(r || '').trim(), m = /1\.\s*Actions Taken\s*:\s*([^\n]*)/i.exec(t);
+  return (m && m[1].trim() ? m[1] : t.replace(/^(Người gặp|Person met)\s*:[^\n]*\n?/i, '')).replace(/\s+/g, ' ').trim();
+}
+function naCareKind_(a){
+  var s = naNorm_(a);
+  return /visit/.test(s) ? naL_('gặp trực tiếp', 'visit') : /message|messenger|zalo|chat|\bline\b/.test(s) ? naL_('tin nhắn', 'message') : /phone|call/.test(s) ? naL_('gọi điện', 'phone call')
+    : /mail/.test(s) ? naL_('email', 'e-mail') : /online|meeting/.test(s) ? naL_('họp online', 'online meeting') : naL_('hình thức khác', 'other');
 }
 function naWeeklyText_(w){
   if(!w || !w.n) return naL_('Chưa có lượt nào trên báo cáo tuần', 'No visit in the weekly report yet');
-  return naL_(w.n + ' lượt trên báo cáo tuần · gần nhất ', w.n + ' visit(s) in the weekly report · last ') + w.last;
+  var c = {}, ks = [], x = (w.list || [])[0] || {};
+  (w.all || w.list || []).forEach(function(r){ var k = naCareKind_(r.a); if(!c[k]) ks.push(k); c[k] = (c[k] || 0) + 1; });
+  return naL_(w.n + ' lượt trên báo cáo tuần (', w.n + ' in the weekly report (') + ks.map(function(k){ return c[k] + ' ' + k; }).join(', ') + ')' +
+    naL_('. Gần nhất ', '. Last ') + String(w.last || '').split('-').reverse().join('/') + (x.r ? ': ' + x.r : '');
 }
 
 /* lịch sử đơn hàng (chỉ VN — file Thái không có Sales order) */
@@ -3215,7 +3232,7 @@ function naDelete(user, p){
   try{
     var o = naFind_(naS_(p.id));
     if(!o) return { ok:true, message:'Not found' };
-    if(!(naIsAdmin_(user) || (o.pic === naS_(user.pic) && o.status !== NA_ST.approved)))
+    if(!(naCanEdit_(user, o) || (naIsAdmin_(user) && o.status === NA_ST.approved)))   /* phiếu đã duyệt: chỉ Admin xoá */
       return { ok:false, error:naL_('Không xoá được case này.', 'You cannot delete this case.') };
     (o.files || []).forEach(function(f){ try{ DriveApp.getFileById(f.id).setTrashed(true); }catch(e){} });
     naSheet_().deleteRow(o._row); naBump_();
@@ -3248,7 +3265,7 @@ function naSubmit(user, p){
   try{
     o = naFind_(naS_(p.id));
     if(!o) return { ok:false, error:naL_('Không tìm thấy case — lưu case trước.', 'Case not found — save it first.') };
-    if(!(o.pic === naS_(user.pic) || naIsAdmin_(user))) return { ok:false, error:naL_('Chỉ PIC của case mới gửi được.', 'Only the case owner can submit.') };
+    if(!ownCan_(user, o.pic)) return { ok:false, error:naL_('Chỉ PIC của case mới gửi được.', 'Only the case owner can submit.') };
     if(o.status === NA_ST.approved) return { ok:false, error:naL_('Case đã được duyệt.', 'The case is already approved.') };
     if(o.status === NA_ST.pending && o.subAt && !p.force){
       var t = new Date(String(o.subAt).replace(' ', 'T') + ':00');
@@ -3402,7 +3419,7 @@ function naMailHtmlEn_(o, kind, user, wk, imgs){
   t.push(row('Distributor', e(naShort_(o.npp, 80)) + (o.orderDate ? ' (confirmed ' + e(o.orderDate) + ')' : '') + (o.orderNo ? ' · ' + e(o.orderNo) : '')));
   if(o.sku || o.ptype) t.push(row('Products', e(naShort_((o.ptype ? o.ptype + ' · ' : '') + naSkuView_(o.sku), 160))));
   if(o.qty || o.amount) t.push(row('Qty / amount', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US') : '—')));
-  if(kind === 'submit' && o.weekly) t.push(row('Visit history', e(naShort_(o.weekly, 120))));
+  if(kind === 'submit' && o.weekly) t.push(row('Care history', e(naShort_(o.weekly, 260))));
   if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Note', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
@@ -3459,7 +3476,7 @@ function naMailHtmlVi_(o, kind, user, wk, imgs){
   if(o.sku || o.ptype) t.push(row('Sản phẩm', e(naShort_((o.ptype ? o.ptype + ' · ' : '') + naSkuView_(o.sku), 160))));
   if((o.lines || []).length) t.push(row('Chi tiết đơn', e(naShort_((o.lines || []).map(function(x){ return (x.ptype || '') + ' × ' + (x.qty || ''); }).join(', '), 160))));
   if(o.qty || o.amount) t.push(row('SL / giá trị', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US').replace(/,/g, '.') + ' VND' : '—')));
-  if(kind === 'submit' && o.weekly) t.push(row('Lịch sử chăm sóc', e(naShort_(o.weekly, 120))));
+  if(kind === 'submit' && o.weekly) t.push(row('Lịch sử chăm sóc', e(naShort_(o.weekly, 260))));
   if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Ghi chú', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
@@ -3485,7 +3502,7 @@ function naSubjVi_(o, kind){
   var head = kind === 'submit' ? 'Xin xác nhận' : kind === 'approve' ? 'Đã xác nhận' : kind === 'return' ? 'Yêu cầu chỉnh sửa' : 'Không xác nhận';
   return '[MMH CRM] ' + head + ': ' + t + ' – ' + a + ' (' + o.pic + ')';
 }
-function naKindLabel_(k){ return k === 'dist' ? naL_('Xác nhận NPP', 'Distributor confirmation') : k === 'order' ? naL_('Chứng từ đơn hàng', 'Order document') : k === 'tender' ? naL_('Thông báo trúng thầu', 'Tender award') : naL_('Khác', 'Other'); }
+function naKindLabel_(k){ return k === 'dist' ? naL_('Xác nhận NPP', 'Distributor confirmation') : k === 'order' ? naL_('Chứng từ đơn hàng', 'Order document') : k === 'tender' ? naL_('Thông báo trúng thầu', 'Tender award') : k === 'care' ? naL_('Tin nhắn với khách', 'Chat with the customer') : naL_('Khác', 'Other'); }
 function naSendMail_(o, kind, user, to, cc, wk){
   var out = { ok:false };
   try{

@@ -1210,6 +1210,7 @@ function saveRow(user, p, tab){
 
     var lock_ = FORMULA_FIELDS[tab] || {};
     var _old = cur.slice();
+    if (!isNew && OWN.TABS[tab] && map.pic){ var _no = ownDeny_(user, cur[map.pic - 1], p); if (_no) return _no; }   /* ⭐ 30/12/2026 — MMH_Own.gs: chỉ sửa được việc của mình */
     if (tab === 'order') ordGuard_(data);                               /* ⭐ v10.11 */
     for (var f in map){
       if (!(f in data)) continue;
@@ -1279,6 +1280,10 @@ function saveOrders(user, p){
       if (prev.length) return { ok:true, dup:true, rows:prev, count:prev.length, orderNo:S(list[0] && list[0].orderNo),
                                 message:'Đơn đã được lưu trước đó (' + prev.length + ' dòng) — không ghi trùng' };
     }
+    /* ⭐ 30/12/2026 (MMH_Own.gs) — đơn của ai người đó sửa; người duyệt vẫn Xác nhận / Yêu cầu chỉnh sửa / Từ chối như cũ */
+    var _nOwn = null;
+    list.some(function(d){ var r = parseInt(d && d._row || 0, 10); if (r > 0) _nOwn = ownDeny_(user, s.getRange(r, map.pic).getValue(), p); return !!_nOwn; });
+    if (_nOwn) return _nOwn;
     var keep = list.filter(function(d){ return d && !d._del; });
     if (!keep.length) return { ok:false, error:'Đơn hàng phải còn ít nhất một dòng sản phẩm — muốn bỏ cả đơn thì bấm Xoá đơn.' };
 
@@ -1289,7 +1294,6 @@ function saveOrders(user, p){
       var v = s.getRange(row, 1, 1, lastCol).getValues()[0], g = function(f){ return S(v[map[f] - 1]); };
       if (S(d._no) !== g('orderNo') || normName_(d._nm || d.name) !== normName_(g('name')) || !normName_(g('name'))){ skipped.push(row); return; }   /* v10.25 — không bao giờ bỏ dòng trống tên */
       if (d._sg != null && S(d._sg) !== ordSig_(g('ptype'), g('qty'), g('price'))){ skipped.push(row); return; }   /* ⭐ v10.25 — đúng DÒNG SẢN PHẨM, không chỉ đúng đơn */
-      if (!isManager(user) && g('pic') && normName_(g('pic')) !== normName_(user && user.pic)){ skipped.push(row); return; }
       dels.push(row);
     });
     /* ⭐ v10.25 (05/11/2026) — dòng đang sửa phải đúng dòng app đang thấy (_no / _nm = Order No. + account lúc mở form).
@@ -1749,7 +1753,7 @@ function saveWeekly(user, p){
   }
   if (!data.finish && S(data.start)) data.finish = data.start;
 
-  var out = saveRow(user, { data:data }, 'weekly');
+  var out = saveRow(user, { data:data, by:p.by }, 'weekly');
   /* ⭐ v10.11 — kiểm lại: ô Start date phải là ngày. Không phải ⇒ ghi lại E / F + ghi nhật ký 'anomaly' */
   if (out && out.ok && out.row){
     try {
@@ -1777,7 +1781,7 @@ function saveWeekly(user, p){
         b64: ph.b64, mime: ph.mime || 'image/jpeg', row: out.row,
         account: data.account, date: S(data.start).slice(0, 10),
         pic: S(data.pic) || S(user && user.pic), replace: 1,
-        lat: ph.lat, lng: ph.lng, acc: ph.acc, shot: ph.shot
+        lat: ph.lat, lng: ph.lng, acc: ph.acc, shot: ph.shot, by: S(p.by) || S(user && user.pic)
       });
       out.photo = up;
       if (up && up.ok) out.message = (out.message || 'Đã lưu') + ' · đã tải ảnh lên Drive';
@@ -1808,10 +1812,12 @@ function deleteRow(user, p){
       row = _rs.row;
     }
   }
-  /* ⭐ v9.3 — quản lý xoá mọi dòng; sales xoá được task / account / CBC do CHÍNH MÌNH phụ trách */
-  if (!isManager(user)){
+  /* ⭐ 30/12/2026 (MMH_Own.gs) — việc của ai người đó xoá (đi địa bàn, kế hoạch tháng, thuyết trình, ADP, đơn hàng). Account / CBC: quản lý, hoặc PIC phụ trách (v9.3) */
+  if (OWN.TABS[tab] && !(tab === 'order' && !isManager(user))){
+    var _no = ownDeny_(user, sh(tab).getRange(row, COL[tab].pic).getValue(), p, true); if (_no) return _no;
+  } else if (!isManager(user)){
     if (tab === 'order') return { ok:false, code:'USE_DELETE_ORDER', error:'Bấm Tải lại (cập nhật app) rồi xoá đơn lại — đơn hàng nay xoá cả đơn bằng lệnh mới.' };   /* ⭐ v10.24 */
-    if (['weekly','cbc','customer'].indexOf(tab) < 0) return { ok:false, error:'Chỉ quản lý mới được xoá dòng ở tab này.' };
+    if (['cbc','customer'].indexOf(tab) < 0) return { ok:false, error:'Chỉ quản lý mới được xoá dòng ở tab này.' };
     var ownerPic = S(sh(tab).getRange(row, COL[tab].pic).getValue());
     if (ownerPic && ownerPic.toLowerCase() !== S(user.pic).toLowerCase())
       return { ok:false, error:'Bạn chỉ được xoá dữ liệu do mình phụ trách (dòng này của ' + ownerPic + ').' };
@@ -1990,6 +1996,7 @@ function uploadPhoto(user, p){
 
   var row = parseInt(p.row || 0, 10);
   if (row){ var _rs = wkResolve_(row, wkHints_(p)); if (_rs.stale) return _rs; row = _rs.row; }   /* ⭐ v10.11 — đúng dòng */
+  if (row){ var _no = ownDeny_(user, sh('weekly').getRange(row, COL.weekly.pic).getValue(), p); if (_no) return _no; }   /* ⭐ 30/12/2026 — MMH_Own.gs */
 
   var folder = DriveApp.getFolderById(photoFolderId_());
   /* TÊN ẢNH: <PIC>_<YYYYMMDD>_<Khách hàng>_<STT ảnh trong tháng> */
@@ -2156,8 +2163,7 @@ function deletePhoto(user, p){
   if (!cur) return { ok:true, message:'Dòng này chưa có ảnh' };
 
   var owner = S(s.getRange(row, COL.weekly.pic).getValue());
-  if (!isManager(user) && owner.toLowerCase() !== S(user.pic).toLowerCase())
-    return { ok:false, error:'Bạn chỉ được xoá ảnh của task do mình phụ trách.' };
+  var _no = ownDeny_(user, owner, p, true); if (_no) return _no;                /* ⭐ 30/12/2026 — MMH_Own.gs */
 
   var n = 0;
   photoObjs(cur).forEach(function(o){
@@ -5427,8 +5433,8 @@ function naCanDecide_(user, o){
 }
 function naCanEdit_(user, o){
   var me = naS_(user && user.pic);
-  if(naIsAdmin_(user)) return true;
-  return o.pic === me && o.status !== NA_ST.approved;
+  if(!ownCan_(user, o.pic)) return false;                          /* ⭐ 30/12/2026 — MMH_Own.gs: phiếu của ai người đó sửa (Admin, người duyệt chỉ duyệt) */
+  return (o.pic === me || ownMgr_(me)) && o.status !== NA_ST.approved;
 }
 function naDecorate_(user, o){
   o.canDecide = naCanDecide_(user, o);
@@ -5448,15 +5454,29 @@ function naWeeklyProof_(pic, account, until){
       if(/cancel/i.test(w.status)) return;
       var d = naIso_(w.start); if(!d) return;
       if(until && d > until) return;
-      rows.push({ d:d, a:w.action || '', s:w.status || '', r:String(w.result || '').slice(0, 140) });
+      rows.push({ d:d, a:w.action || '', s:w.status || '', r:naCareNote_(w.result).slice(0, 140) });
     });
   }catch(e){}
   rows.sort(function(a, b){ return a.d < b.d ? 1 : -1; });
-  return { n:rows.length, last:rows.length ? rows[0].d : '', list:rows.slice(0, 8) };
+  return { n:rows.length, last:rows.length ? rows[0].d : '', list:rows.slice(0, 8), all:rows.map(function(x){ return { a:x.a }; }) };
+}
+/* 30/12/2026 (Viet Ha đề nghị) — người duyệt thấy khách được chăm sóc bằng cách nào: gặp trực tiếp, gọi điện, tin nhắn (Messenger, Zalo)… + nội dung lần gần nhất.
+   Mọi loại hoạt động trên Báo cáo tuần đều tính là lịch sử chăm sóc (trừ lượt đã huỷ, lượt sau ngày ghi nhận). */
+function naCareNote_(r){
+  var t = String(r || '').trim(), m = /1\.\s*Actions Taken\s*:\s*([^\n]*)/i.exec(t);
+  return (m && m[1].trim() ? m[1] : t.replace(/^(Người gặp|Person met)\s*:[^\n]*\n?/i, '')).replace(/\s+/g, ' ').trim();
+}
+function naCareKind_(a){
+  var s = naNorm_(a);
+  return /visit/.test(s) ? naL_('gặp trực tiếp', 'visit') : /message|messenger|zalo|chat|\bline\b/.test(s) ? naL_('tin nhắn', 'message') : /phone|call/.test(s) ? naL_('gọi điện', 'phone call')
+    : /mail/.test(s) ? naL_('email', 'e-mail') : /online|meeting/.test(s) ? naL_('họp online', 'online meeting') : naL_('hình thức khác', 'other');
 }
 function naWeeklyText_(w){
   if(!w || !w.n) return naL_('Chưa có lượt nào trên báo cáo tuần', 'No visit in the weekly report yet');
-  return naL_(w.n + ' lượt trên báo cáo tuần · gần nhất ', w.n + ' visit(s) in the weekly report · last ') + w.last;
+  var c = {}, ks = [], x = (w.list || [])[0] || {};
+  (w.all || w.list || []).forEach(function(r){ var k = naCareKind_(r.a); if(!c[k]) ks.push(k); c[k] = (c[k] || 0) + 1; });
+  return naL_(w.n + ' lượt trên báo cáo tuần (', w.n + ' in the weekly report (') + ks.map(function(k){ return c[k] + ' ' + k; }).join(', ') + ')' +
+    naL_('. Gần nhất ', '. Last ') + String(w.last || '').split('-').reverse().join('/') + (x.r ? ': ' + x.r : '');
 }
 
 /* lịch sử đơn hàng (chỉ VN — file Thái không có Sales order) */
@@ -5647,7 +5667,7 @@ function naDelete(user, p){
   try{
     var o = naFind_(naS_(p.id));
     if(!o) return { ok:true, message:'Not found' };
-    if(!(naIsAdmin_(user) || (o.pic === naS_(user.pic) && o.status !== NA_ST.approved)))
+    if(!(naCanEdit_(user, o) || (naIsAdmin_(user) && o.status === NA_ST.approved)))   /* phiếu đã duyệt: chỉ Admin xoá */
       return { ok:false, error:naL_('Không xoá được case này.', 'You cannot delete this case.') };
     (o.files || []).forEach(function(f){ try{ DriveApp.getFileById(f.id).setTrashed(true); }catch(e){} });
     delRowsSafe_(naSheet_(), [o._row]); naBump_();
@@ -5680,7 +5700,7 @@ function naSubmit(user, p){
   try{
     o = naFind_(naS_(p.id));
     if(!o) return { ok:false, error:naL_('Không tìm thấy case — lưu case trước.', 'Case not found — save it first.') };
-    if(!(o.pic === naS_(user.pic) || naIsAdmin_(user))) return { ok:false, error:naL_('Chỉ PIC của case mới gửi được.', 'Only the case owner can submit.') };
+    if(!ownCan_(user, o.pic)) return { ok:false, error:naL_('Chỉ PIC của case mới gửi được.', 'Only the case owner can submit.') };
     if(o.status === NA_ST.approved) return { ok:false, error:naL_('Case đã được duyệt.', 'The case is already approved.') };
     if(o.status === NA_ST.pending && o.subAt && !p.force){
       var t = new Date(String(o.subAt).replace(' ', 'T') + ':00');
@@ -5834,7 +5854,7 @@ function naMailHtmlEn_(o, kind, user, wk, imgs){
   t.push(row('Distributor', e(naShort_(o.npp, 80)) + (o.orderDate ? ' (confirmed ' + e(o.orderDate) + ')' : '') + (o.orderNo ? ' · ' + e(o.orderNo) : '')));
   if(o.sku || o.ptype) t.push(row('Products', e(naShort_((o.ptype ? o.ptype + ' · ' : '') + naSkuView_(o.sku), 160))));
   if(o.qty || o.amount) t.push(row('Qty / amount', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US') : '—')));
-  if(kind === 'submit' && o.weekly) t.push(row('Visit history', e(naShort_(o.weekly, 120))));
+  if(kind === 'submit' && o.weekly) t.push(row('Care history', e(naShort_(o.weekly, 260))));
   if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Note', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
@@ -5891,7 +5911,7 @@ function naMailHtmlVi_(o, kind, user, wk, imgs){
   if(o.sku || o.ptype) t.push(row('Sản phẩm', e(naShort_((o.ptype ? o.ptype + ' · ' : '') + naSkuView_(o.sku), 160))));
   if((o.lines || []).length) t.push(row('Chi tiết đơn', e(naShort_((o.lines || []).map(function(x){ return (x.ptype || '') + ' × ' + (x.qty || ''); }).join(', '), 160))));
   if(o.qty || o.amount) t.push(row('SL / giá trị', (o.qty ? e(o.qty) : '—') + ' / ' + (o.amount ? Number(o.amount).toLocaleString('en-US').replace(/,/g, '.') + ' VND' : '—')));
-  if(kind === 'submit' && o.weekly) t.push(row('Lịch sử chăm sóc', e(naShort_(o.weekly, 120))));
+  if(kind === 'submit' && o.weekly) t.push(row('Lịch sử chăm sóc', e(naShort_(o.weekly, 260))));
   if(typeof naEffRows_ === 'function') naEffRows_(o).forEach(function(r){ t.push(row(e(r[0]), e(naShort_(r[1], 400)))); });
   var nt = naShort_(naNoteClean_(o.note), 300); if(nt) t.push(row('Ghi chú', e(nt)));
   h.push('<table style="border-collapse:collapse;margin:0 0 14px;font-size:14px">' + t.join('') + '</table>');
@@ -5917,7 +5937,7 @@ function naSubjVi_(o, kind){
   var head = kind === 'submit' ? 'Xin xác nhận' : kind === 'approve' ? 'Đã xác nhận' : kind === 'return' ? 'Yêu cầu chỉnh sửa' : 'Không xác nhận';
   return '[MMH CRM] ' + head + ': ' + t + ' – ' + a + ' (' + o.pic + ')';
 }
-function naKindLabel_(k){ return k === 'dist' ? naL_('Xác nhận NPP', 'Distributor confirmation') : k === 'order' ? naL_('Chứng từ đơn hàng', 'Order document') : k === 'tender' ? naL_('Thông báo trúng thầu', 'Tender award') : naL_('Khác', 'Other'); }
+function naKindLabel_(k){ return k === 'dist' ? naL_('Xác nhận NPP', 'Distributor confirmation') : k === 'order' ? naL_('Chứng từ đơn hàng', 'Order document') : k === 'tender' ? naL_('Thông báo trúng thầu', 'Tender award') : k === 'care' ? naL_('Tin nhắn với khách', 'Chat with the customer') : naL_('Khác', 'Other'); }
 function naSendMail_(o, kind, user, to, cc, wk){
   var out = { ok:false };
   try{
@@ -6541,7 +6561,7 @@ function presCheckSave_(user, p){
   if (!(num(d.actual) > 0)) return { ok:false, code:'PRES_ACTUAL', error:'Actual participant (số người tham dự thực tế) bắt buộc và phải lớn hơn 0.' };
   var miss = presTplMissing_(d.review);
   if (miss.length) return { ok:false, code:'PRES_REVIEW', miss:miss, error:'Event review phải theo mẫu và điền đủ nội dung — còn thiếu: ' + miss.join(' · ') };
-  return saveRow(user, { data:d, flush:p.flush }, 'present');
+  return saveRow(user, { data:d, flush:p.flush, by:p.by }, 'present');
 }
 
 /* ───────── ② ĐƠN HÀNG: LOẠI ĐƠN + CHỨNG TỪ + DUYỆT ─────────

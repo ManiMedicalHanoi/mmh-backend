@@ -120,8 +120,8 @@ function stFix_(st, pg){
 function stMe_(p){ try{ return whoAmI({ pic:stS_(p.actor) || stS_(p.pic) }); }catch(e){ return { pic:stS_(p.actor || p.pic), role:'pic' }; } }
 function stCanEdit_(me, pic){
   if(!stS_(pic) || stNorm_(pic) === stNorm_(me.pic)) return true;
-  if(me.role === 'manager' || /lead|director|hod/i.test(String(me.level || '') + ' ' + String(me.title || ''))) return true;
-  throw new Error('Chỉ ' + pic + ' (hoặc quản lý) được sửa việc này.');
+  if(ownCan_(me, pic)) return true;                                  /* ⭐ 30/12/2026 — MMH_Own.gs: chỉ sửa được việc của mình */
+  throw new Error(ownErr_(pic));
 }
 function stLock_(){ var l = LockService.getScriptLock(); if(!l.tryLock(25000)) throw new Error('Hệ thống đang bận, thử lại sau vài giây.'); return l; }
 function stLog_(me, act, target, detail, row){ try{ if(typeof logAct === 'function') logAct(me, act, 'alltask', target, detail, row); }catch(e){} }
@@ -230,6 +230,8 @@ function stDelete_(me, p, isKey){
     try { t = stFind_(p.no, p.expect, p.expectPic); } catch(eF){ if(eF && eF.stale) t = null; else throw eF; }
     if(!t){ if(stS_(p.expect)) return { ok:true, gone:true, message:'Việc đã được xoá trước đó', keyTasks:stRead_().keys, source:'crm' }; throw new Error('Không tìm thấy task ' + p.no + ' — tải lại rồi thử lại.'); }
     stCanEdit_(me, t.pic);
+    if(isKey && t.subs){ var _oth = t.subs.filter(function(x){ return !ownCan_(me, x.pic); })[0];   /* còn việc của người khác thì không xoá cả Key task */
+      if(_oth) throw new Error('Key task này còn việc của ' + _oth.pic + ' nên chưa xoá được.'); }
     var sh = stSheet_();
     if(isKey && t.subs){ sh.deleteRows(t.row, stKeyEnd_(t) - t.row + 1); }
     else { sh.deleteRow(t.row); _ST = null; if(t.parentNo) stRollup_(t.parentNo); }

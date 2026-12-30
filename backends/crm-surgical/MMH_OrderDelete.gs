@@ -20,8 +20,7 @@ function deleteOrder(user, p){
   if (!items.length) return { ok:false, error:'Thiếu dòng đơn hàng cần xoá' };
   var me = ordMe_(user, p);
   if (me.err) return { ok:false, code:'AUTH', error:me.err };
-  var boss = isManager(user) || ordIsApprover_(me);
-  var myPic = normName_(me.pic || (user && user.pic));
+  var boss = ordIsApprover_(me);                                     /* v1.3 (30/12/2026): đơn đã duyệt chỉ người duyệt xoá được; đơn chưa duyệt chỉ PIC (MMH_Own.gs) */
 
   var lock = LockService.getScriptLock();
   try { lock.waitLock(25000); } catch(e){ return { ok:false, error:'Hệ thống đang bận, thử lại sau vài giây.' }; }
@@ -63,11 +62,12 @@ function deleteOrder(user, p){
     var list = rows.map(function(r){ return set[r]; });
 
     /* ③ quyền */
-    if (!boss){
-      var other = list.filter(function(o){ return S(o.pic) && normName_(o.pic) !== myPic; })[0];
+    var okAll = list.every(function(o){ return ordAppr_(o.appr) === 'ok'; });
+    if (!(boss && okAll)){
+      var other = list.filter(function(o){ return !ownCan_({ pic:me.pic || (user && user.pic) }, o.pic); })[0];
       if (other) return { ok:false, code:'PERM', error:'Bạn chỉ xoá được đơn hàng do mình phụ trách (đơn này của ' + S(other.pic) + ').' };
       if (list.some(function(o){ return ordAppr_(o.appr) === 'ok'; }))
-        return { ok:false, code:'APPROVED', error:'Đơn đã được duyệt (đã tính KPI) — nhờ người duyệt đơn hoặc quản lý xoá giúp.' };
+        return { ok:false, code:'APPROVED', error:'Đơn đã được duyệt (đã tính KPI) — nhờ người duyệt đơn xoá giúp.' };
     }
 
     var s = sh('order');

@@ -44,6 +44,8 @@ jobs:
         run: node tools/crm/wkkind_test.mjs
       - name: Thử quyền sửa việc trên Report Hub (mỗi người chỉ sửa việc của mình)
         run: node tools/crm/quyen_test.mjs
+      - name: Thử quyền sửa việc trên 5 CRM + phiếu mở mới chăm sóc qua tin nhắn (dữ liệu giả)
+        run: node tools/crm/own_test.mjs
       - name: Test cập nhật tham dự thầu + doanh số dự kiến (dữ liệu giả)
         run: node tools/crm/join_test.mjs
       - name: Test địa bàn Surgical Viet Ha / Thang / Khang (luật chung + đổi PIC trên CRM, dữ liệu giả)
