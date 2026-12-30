@@ -57,7 +57,7 @@ async function mkTab(k) {
   pg.on('response', async r => { const u = r.url(), f = u.split('/').pop().split('?')[0]; if (process.env.LR_DBG && /\/services\//.test(u)) PV.log.push(f); if (r.request().method() !== 'POST') return;
     // đấu thầu, chào hàng: lcnt_tbmt_ttc_* + lcnt_tbmt_hsmt · chào giá trực tuyến rút gọn: online-reoffer/detail + lcnt_tbmcgtt_hsmt
     const kd = /lcnt_(tbmt|tbmcgtt)_hsmt/.test(u) ? 'hsmt' : /lcnt_tbmt_ttc/.test(u) || /online-reoffer\/detail/.test(u) ? 'ttc' : ''; if (!kd) return;
-    try { const j = await r.json(); PV[kd] = kd === 'ttc' && /reoffer/.test(u) ? tuChaoGia(j) : j; } catch (e) {} });
+    try { const j = await r.json(); fs.mkdirSync('/tmp/sk', { recursive: true }); fs.writeFileSync('/tmp/sk/' + (process.env.LR_NOS || '').slice(0, 12) + '-' + kd + '.json', JSON.stringify(j)); PV[kd] = kd === 'ttc' && /reoffer/.test(u) ? tuChaoGia(j) : j; } catch (e) {} });
   /** phạm vi cung cấp của gói đang mở; null = chưa đọc được (lượt sau đọc lại) */
   async function hang(it) {
     const cho = async (f, ms) => { for (const t = Date.now(); Date.now() - t < ms;) { if (f()) return true; await sleep(300); } return !!f(); };
