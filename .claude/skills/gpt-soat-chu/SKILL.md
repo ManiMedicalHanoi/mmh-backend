@@ -16,7 +16,9 @@ Chia việc: **ChatGPT** đề xuất thứ tự nội dung, cách trình bày, 
 Sửa lỗi kỹ thuật không đổi chữ, sửa một lỗi chính tả, câu trả lời trong khung chat, hoặc người dùng nói "khỏi cần GPT".
 
 ## 1. Đầu việc: nối ChatGPT (một lần mỗi phiên mới, khoảng 1 phút)
-`python3 $G kiem`. Chưa nối ⇒ `python3 $G noi`, **gửi ngay đường dẫn và mã cho người dùng** (mở trên điện thoại cũng được, mã sống 15 phút), rồi làm tiếp phần không cần chữ trong lúc chờ.
+`python3 $G kiem`. Chưa nối ⇒ `python3 $G noi`, **gửi ngay đường dẫn, mã và giờ hết hạn cho người dùng** (mở trên điện thoại cũng được), chạy nền `python3 $G doi` để được báo ngay lúc nối xong, rồi làm tiếp phần không cần chữ trong lúc chờ.
+- `noi` gọi lại khi mã còn hạn thì in lại đúng mã đó, không làm hỏng mã người dùng đang nhập; `--moi` mới bỏ mã cũ. **Không tự chạy `codex login --device-auth`**: lệnh đó gặp một nhịp mạng chập chờn (504) là thoát, người dùng nhập xong không còn ai nhận (đã xảy ra 30/12/2026).
+- Người dùng bảo đã nhập mà chưa nối ⇒ xem `kiem` trước khi kết luận họ chưa nhập; hỏi trang đăng nhập hiện chữ gì.
 - Dùng gói ChatGPT của người dùng (Plus trở lên). Không hỏi mật khẩu, không xin khoá API.
 - Tới lúc cần chữ mà vẫn chưa nối: làm bằng chữ của Claude, ghi rõ "câu chữ chưa qua ChatGPT", nối được thì soát lại. Không được nói là ChatGPT viết khi chưa gọi.
 - Bị chặn mạng ⇒ xin mở `auth.openai.com`, `chatgpt.com`, `api.openai.com` cho môi trường. Dòng báo chặn `ab.chatgpt.com`, `*.oaiusercontent.com` không ảnh hưởng.

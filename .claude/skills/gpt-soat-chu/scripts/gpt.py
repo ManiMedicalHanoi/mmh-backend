@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Nhờ ChatGPT viết câu chữ và đề xuất cách trình bày, chạy ngay trong phiên Claude (cloud hoặc máy tính), dùng gói ChatGPT của người dùng qua Codex CLI. Không cần khoá API.
 
-  gpt.py kiem                       đã cài, đã đăng nhập ChatGPT chưa
-  gpt.py noi                        cài Codex CLI nếu thiếu, xin mã đăng nhập, in đường dẫn + mã (hạn 15 phút), tiến trình chờ chạy ngầm
+  gpt.py kiem                       đã nối ChatGPT chưa; đang chờ mã thì báo mã nào, dùng được tới mấy giờ
+  gpt.py noi [--moi]                cài Codex CLI nếu thiếu, xin mã, in đường dẫn + mã + giờ hết hạn, phần chờ chạy ngầm (mã cũ còn hạn thì in lại, --moi: bỏ mã cũ)
+  gpt.py doi                        đứng chờ tới khi nối xong hoặc mã hết hạn (chạy nền để được báo ngay)
   gpt.py bo-cuc <đề-bài.md> [--loai app|slide|email|bai-dang|bao-cao] [--ra tệp] [--dan "góp ý"]
                                     TRƯỚC khi dựng: thông điệp chính, thứ tự các phần, chữ của từng phần, cách trình bày; ghi <ra>.json và <ra>.md
   gpt.py xem <ảnh.png> [ảnh2.png …] [--boi-canh tệp.md] [--dan "góp ý"] [--ra tệp]
@@ -15,9 +16,10 @@
   gpt.py de-bai <vào> …             chỉ in đề bài để dán tay vào ChatGPT;  gpt.py nhan <vào> <trả-lời.txt>: nhận câu trả lời đã dán về
 
 Máy KHÔNG gửi gì ngoài câu chữ và tệp bối cảnh bạn chỉ định. Không gửi giá, doanh số, tên khách hàng, tài liệu mật."""
-import sys, os, re, json, shutil, subprocess, tempfile, time
+import sys, os, re, json, shutil, subprocess, tempfile, time, base64, datetime, urllib.request, urllib.error, urllib.parse
 
-NHAT_KY = os.path.join(tempfile.gettempdir(), 'codex_dang_nhap.txt')
+CHO = os.path.join(tempfile.gettempdir(), 'gpt_soat_chu_cho_ma.json')      # mã đang chờ; chỉ chủ máy đọc được
+ISS = os.environ.get('GPT_ISS', 'https://auth.openai.com'); UNG_DUNG = 'app_EMoamEEZ73f0CkXaXp7hrann'      # mã ứng dụng công khai của Codex CLI
 _pc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'references', 'phong-cach.md')
 PHONG_CACH = open(_pc, encoding='utf-8').read().strip() if os.path.exists(_pc) else ''      # quy tắc diễn đạt người dùng đã chốt, luôn gửi kèm
 CAM = ['trọng điểm', 'tốt nhất', 'số một', 'hàng đầu', 'hoàn hảo', 'tuyệt đối', 'đột phá', 'vượt trội', 'không chỉ', 'giữ khách']
@@ -48,19 +50,95 @@ def sach(s): return re.sub(r'\x1b\[[0-9;]*m', '', s)
 def kiem():
     if not shutil.which('codex'): return 'Chưa cài Codex CLI. Chạy: gpt.py noi'
     r = subprocess.run(['codex', 'login', 'status'], capture_output=True, text=True)
-    return None if sach(r.stdout + r.stderr).strip().lower().startswith('logged in') else 'Chưa đăng nhập ChatGPT. Chạy: gpt.py noi'
+    if re.search(r'^\s*logged in\b', sach(r.stdout + '\n' + r.stderr), re.I | re.M): return None      # có thể có dòng cảnh báo đứng trước
+    d = doc_cho(); t = d.get('tt')
+    if t == 'cho' and con_cho(d): return f"Đang chờ người dùng nhập mã {d['ma']} (dùng được tới {gio(d['het'])} giờ Việt Nam)."
+    if t: return {'cho': 'Mã đã hết hạn, chưa ai nhập' if d.get('het', 0) <= time.time() else 'Phần chờ mã đã tắt giữa chừng', 'het_han': 'Mã đã hết hạn, chưa ai nhập'}.get(t, 'Đăng nhập không xong: ' + str(d.get('loi', ''))) + '. Chạy: gpt.py noi'
+    return 'Chưa đăng nhập ChatGPT. Chạy: gpt.py noi'
 
 
-def noi():
-    if kiem() is None: print('Đã nối ChatGPT.'); return
+# ---- Nối ChatGPT bằng mã thiết bị. Tự chờ mã thay cho `codex login --device-auth`: lệnh đó gặp một nhịp mạng chập chờn (504, rớt kết nối) là thoát,
+# người dùng nhập mã xong không còn ai nhận (30/12/2026). Ở đây lỗi tạm thời thì thử tiếp tới hết hạn. Lưu phiên đúng chỗ, đúng dạng Codex CLI đọc.
+gio = lambda t: (datetime.datetime.fromtimestamp(t, datetime.timezone.utc) + datetime.timedelta(hours=7)).strftime('%H:%M')
+
+
+def doc_cho():
+    try: return json.load(open(CHO, encoding='utf-8'))
+    except (OSError, ValueError): return {}
+
+
+def ghi_kin(p, d):      # ghi trọn rồi mới thay, quyền 600
+    os.makedirs(os.path.dirname(p), exist_ok=True); fd, t = tempfile.mkstemp(dir=os.path.dirname(p))      # mkstemp: 600
+    with os.fdopen(fd, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, indent=2)
+    os.replace(t, p)
+
+
+def con_cho(d):
+    try: os.kill(int(d.get('pid', 0)) or -1, 0); return d['het'] > time.time()
+    except (OSError, ValueError, KeyError): return False
+
+
+def gui(duong, du_lieu, bieu_mau=False):      # => (mã trả lời, nội dung json hoặc None, chữ lỗi). Mã 0: không tới được máy chủ
+    b = urllib.parse.urlencode(du_lieu).encode() if bieu_mau else json.dumps(du_lieu).encode()
+    q = urllib.request.Request(ISS + duong, b, {'Content-Type': 'application/x-www-form-urlencoded' if bieu_mau else 'application/json', 'Accept': 'application/json', 'User-Agent': 'gpt-soat-chu/2.2'})
+    try:
+        with urllib.request.urlopen(q, timeout=25) as r: m, x = r.status, r.read().decode('utf-8', 'ignore')
+    except urllib.error.HTTPError as e: m, x = e.code, e.read().decode('utf-8', 'ignore')
+    except Exception as e: return 0, None, f'{type(e).__name__}: {e}'[:200]
+    try: return m, json.loads(x), ''
+    except ValueError: return m, None, f'HTTP {m}: ' + re.sub(r'<[^>]+>|\s+', ' ', x)[:120]
+
+
+def noi(moi=False):
+    k = kiem()
+    if k is None: print('Đã nối ChatGPT.'); return
     if not shutil.which('codex'):
         r = subprocess.run(['npm', 'install', '-g', '@openai/codex'], capture_output=True, text=True)
         if r.returncode: sys.exit('Không cài được Codex CLI: ' + (r.stderr or r.stdout)[-600:])
-    with open(NHAT_KY, 'w') as f: subprocess.Popen(['codex', 'login', '--device-auth'], stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
-    for _ in range(30):
-        time.sleep(1); t = sach(open(NHAT_KY, encoding='utf-8', errors='ignore').read()); u, m = re.search(r'https://\S+', t), re.search(r'\b[A-Z0-9]{4}-[A-Z0-9]{4,6}\b', t)
-        if u and m: print(f'Mở {u.group(0)}\nĐăng nhập ChatGPT rồi nhập mã: {m.group(0)}\nMã hết hạn sau 15 phút. Nhập xong chạy: gpt.py kiem'); return
-    sys.exit('Chưa lấy được mã. Mạng của phiên có thể chặn auth.openai.com, chatgpt.com, api.openai.com.\n' + sach(open(NHAT_KY, errors='ignore').read())[-600:])
+    d = doc_cho()
+    if moi or not con_cho(d) or d.get('tt') != 'cho' or d['het'] - time.time() < 240:
+        if con_cho(d): os.kill(int(d['pid']), 15)
+        for i in range(6):
+            m, x, loi = gui('/api/accounts/deviceauth/usercode', {'client_id': UNG_DUNG})
+            if m == 200 and x: break
+            time.sleep(2 + i)
+        else: sys.exit(f'Chưa lấy được mã ({loi or m}). Mạng của phiên có thể chặn auth.openai.com, chatgpt.com, api.openai.com.')
+        d = {'tt': 'cho', 'ma': x.get('user_code') or x.get('usercode'), 'id': x['device_auth_id'], 'nhip': max(3, int(x.get('interval') or 5)), 'het': int(time.time()) + 895, 'pid': 0}; ghi_kin(CHO, d)
+        d['pid'] = subprocess.Popen([sys.executable, os.path.abspath(__file__), 'cho-ma', d['ma']], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, start_new_session=True).pid
+        if doc_cho().get('tt') == 'cho': ghi_kin(CHO, d)
+    print(f"Mở {ISS}/codex/device\nĐăng nhập ChatGPT rồi nhập mã: {d['ma']}\nMã dùng được tới {gio(d['het'])} (giờ Việt Nam). Nhập xong: gpt.py kiem, hoặc chạy nền gpt.py doi để được báo ngay.")
+
+
+def cho_ma(ma):      # chạy ngầm
+    d = doc_cho(); ket = lambda **k: ghi_kin(CHO, {**d, 'pid': os.getpid(), **k}); loi = ''; hong = 0
+    if d.get('ma') != ma: return
+    while time.time() < d['het']:
+        if doc_cho().get('ma') != ma: return      # đã xin mã khác
+        m, x, e = gui('/api/accounts/deviceauth/token', {'device_auth_id': d['id'], 'user_code': ma})
+        if m == 200 and x and x.get('authorization_code'): break
+        if x is not None and m in (403, 404): hong = 0; time.sleep(d['nhip']); continue      # chưa ai nhập
+        if x is not None and m in (400, 401, 410): return ket(tt='loi', loi=f'máy chủ ChatGPT từ chối mã ({m})')
+        hong += 1; loi = e or f'HTTP {m}'; time.sleep(min(20, d['nhip'] + hong * 2))      # 5xx, 429, rớt mạng, trang chặn: thử lại
+    else: return ket(tt='het_han', loi=loi)
+    for i in range(4):
+        m, t, e = gui('/oauth/token', {'grant_type': 'authorization_code', 'code': x['authorization_code'], 'redirect_uri': ISS + '/deviceauth/callback', 'client_id': UNG_DUNG, 'code_verifier': x['code_verifier']}, True)
+        if m == 200 and t and t.get('access_token'): break
+        if m in (400, 401, 403) and t is not None: return ket(tt='loi', loi=f'đổi mã lấy phiên bị từ chối ({m})')
+        time.sleep(2 + i * 2)
+    else: return ket(tt='loi', loi=f'đổi mã lấy phiên không xong ({e or m})')
+    try: p = t['id_token'].split('.')[1]; tk = json.loads(base64.urlsafe_b64decode(p + '=' * (-len(p) % 4))).get('https://api.openai.com/auth', {}).get('chatgpt_account_id')
+    except (ValueError, KeyError, IndexError): tk = None
+    ghi_kin(os.path.join(os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex'), 'auth.json'), {'auth_mode': 'chatgpt', 'OPENAI_API_KEY': None, 'tokens': {'id_token': t['id_token'], 'access_token': t['access_token'], 'refresh_token': t['refresh_token'], 'account_id': tk},
+        'last_refresh': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%fZ')})
+    ghi_kin(CHO, {'tt': 'xong', 'ma': ma, 'pid': 0, 'het': 0})
+
+
+def doi():
+    while True:
+        k = kiem()
+        if k is None: print('Đã nối ChatGPT.'); return
+        if not k.startswith('Đang chờ'): print(k); return
+        time.sleep(4)
 
 
 def goi(de, schema=None, anh=()):
@@ -224,7 +302,9 @@ def ghi_md(d, ra):
 def main():
     A = sys.argv[1:]; v = lambda n, m='': A[A.index(n) + 1] if n in A else m; c = A[0] if A else 'kiem'
     if c == 'kiem': print(kiem() or 'Đã nối ChatGPT.'); return
-    if c == 'noi': noi(); return
+    if c == 'noi': noi('--moi' in A); return
+    if c == 'cho-ma': cho_ma(A[1]); return
+    if c == 'doi': doi(); return
     if c == 'hoi':
         x = goi(open(A[1], encoding='utf-8').read())
         if v('--ra'): open(v('--ra'), 'w', encoding='utf-8').write(x)
