@@ -1,14 +1,16 @@
 /* ════════════════════════════════════════════════════════════════════
-   MMH_WatchDocL.gs v1.0 (13/12/2026, người dùng: "gói chưa có kết quả thì trích ra bảng những phần có thể có sản phẩm MANI và số lượng bao nhiêu";
+   MMH_WatchDocL.gs v1.1 (13/12/2026, người dùng: "gói chưa có kết quả thì trích ra bảng những phần có thể có sản phẩm MANI và số lượng bao nhiêu";
    "giá trúng ghi nhỏ dưới là giảm bao nhiêu % so với giá kế hoạch")
    botMarket op=docl ⇒ mọi gói có dòng danh mục hàng hóa Claude đã xác nhận trong hồ sơ (HSMT, QĐ phê duyệt KHLCNT — wteHitsBy_):
      ix[số gói] = [[nhóm SP, chuyên khoa, mặt hàng, ĐVT, SL, đơn giá kế hoạch, thành tiền, đánh giá cấu hình (ok|no|gen|''), mã MANI đáp ứng, tiêu đề phần / lô, loại tài liệu], …]
+     rd = [số gói] đã đọc được chữ của tài liệu có danh mục hàng (KHLCNT, phạm vi cung cấp, yêu cầu kỹ thuật…) mà KHÔNG có hàng nhóm MMH (v1.1, 30/12/2026, người dùng:
+          "một số gói bản chất không có dao, chỉ khâu nhưng hệ thống vẫn show ra") ⇒ app ẩn các gói này, gói chưa đọc được để riêng.
    Chỉ đọc. Bộ dựng app Tender Result (tools/kqtt/build3.mjs) gắn vào gói dữ liệu ⇒ app hiện bảng "Phần có thể có hàng MANI" + % giá trúng so giá kế hoạch.
    ════════════════════════════════════════════════════════════════════ */
-const WTDL = { VER: '1.0', LINES: 40 };
+const WTDL = { VER: '1.1', LINES: 40 };
 
 function wtdlOut_(p) {
-  const H = wteHitsBy_(), ix = {}; let nPk = 0, nL = 0;
+  const H = wteHitsBy_(), ix = {}, rd = []; let nPk = 0, nL = 0;
   Object.keys(H).forEach(function (b) {
     const L = [];
     H[b].forEach(function (d) {
@@ -21,8 +23,9 @@ function wtdlOut_(p) {
       });
     });
     if (L.length) { ix[b] = L; nPk++; nL += L.length; }
+    else if (H[b].some(function (d) { const k = d.kind + ' ' + d.name; return d.len >= 600 && /^(Không có từ khoá|Claude: không phải)/.test(d.status) && WTI.KEEP_RE.test(k) && !(d.rev || []).length; }) && !H[b].some(function (d) { return (d.rev || []).length; })) rd.push(b);
   });
-  const out = { ok: true, v: WTDL.VER, n: nPk, lines: nL, ix: ix };
+  const out = { ok: true, v: WTDL.VER, n: nPk, lines: nL, ix: ix, rd: rd };
   if (wtTrue_(p && p.all)) out.ia = wtiAll_(+p.maxR || 80);   // 14/12/2026: toàn bộ danh mục hàng hóa (MMH_WatchItems.gs)
   return out;
 }
