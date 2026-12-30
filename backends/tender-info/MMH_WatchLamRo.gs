@@ -61,7 +61,9 @@ function lrList_(p) {
     const r = S.by[o.no]; o.at = r ? r.at : ''; const open = !o.close || o.close >= today; o.open = open;
     let hs = 0; for (let i = 0; i < o.no.length; i++) hs = (hs * 31 + o.no.charCodeAt(i)) >>> 0;
     o.g = PV[o.no] ? 0 : 1; o.lr = o.cu && !only.length ? 0 : 1;
-    o.due = hs % of !== shard ? false : o.lr === 0 ? !!o.g : (o.g && open) || only.length || !o.at || (open ? lrHours_(o.at) >= LR.EVERY_H : o.at.slice(0, 10) <= o.close);
+    const xem = !!(only.length || !o.at || (open ? lrHours_(o.at) >= LR.EVERY_H : o.at.slice(0, 10) <= o.close));   // đến lượt xem mục Làm rõ
+    if (o.lr && o.g && !xem && !open) o.lr = 0;   // 31/12/2026: vừa đóng thầu, đã xem xong Làm rõ nhưng chưa đọc phạm vi cung cấp (gói đang chờ kết quả bị bỏ sót tới khi quá 45 ngày)
+    o.due = hs % of !== shard ? false : o.lr === 0 ? !!o.g : xem || !!(o.g && open);
   });
   const due = L.filter(function (o) { return o.due; }).sort(function (a, b) { return (b.lr - a.lr) || (b.open ? 1 : 0) - (a.open ? 1 : 0) || (a.open ? wtS_(a.close || '9').localeCompare(b.close || '9') : wtS_(b.close).localeCompare(a.close)) || a.pri - b.pri; });
   return { ok: true, all: L.length, open: L.filter(function (o) { return o.open; }).length, due: due.length, pv: L.filter(function (o) { return o.g; }).length,
