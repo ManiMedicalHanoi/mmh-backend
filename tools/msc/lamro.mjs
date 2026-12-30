@@ -53,12 +53,15 @@ async function mkTab(k) {
     try { const j = JSON.parse(body); (Array.isArray(j) ? j : [j]).forEach(q => (q.query || []).forEach(x => { x.filters = (x.filters || []).filter(f => f.fieldName !== 'caseKHKQ'); })); body = JSON.stringify(j); } catch (e) {}
     await route.continue({ postData: body });
   });
-  const TAB = ':is(a,button,li,span):text-is("Làm rõ HSMT"):visible', PV = { ttc: null, hsmt: null };
-  pg.on('response', async r => { const u = r.url(); if (!/lcnt_tbmt_(ttc|hsmt)/.test(u) || r.request().method() !== 'POST') return; try { PV[/hsmt/.test(u) ? 'hsmt' : 'ttc'] = await r.json(); } catch (e) {} });
+  const TAB = ':is(a,button,li,span):text-is("Làm rõ HSMT"):visible', PV = { ttc: null, hsmt: null, log: [] };
+  pg.on('response', async r => { const u = r.url(); if (process.env.LR_DBG && /\/services\//.test(u)) PV.log.push(u.split('/').pop().split('?')[0]); if (!/lcnt_tbmt_(ttc|hsmt)/.test(u) || r.request().method() !== 'POST') return; try { PV[/hsmt/.test(u) ? 'hsmt' : 'ttc'] = await r.json(); } catch (e) {} });
   /** phạm vi cung cấp của gói đang mở; null = chưa đọc được (lượt sau đọc lại) */
   async function hang(it) {
     const cho = async (f, ms) => { for (const t = Date.now(); Date.now() - t < ms;) { if (f()) return true; await sleep(300); } return !!f(); };
-    if (!PV.ttc) await cho(() => PV.ttc, 6000);
+    // gói đã có kết quả: trang mở sẵn tab Kết quả ⇒ phải bấm "Thông báo mời thầu" thì trang mới gọi thông tin chung và hiện tab "Hồ sơ mời thầu" (30/12/2026)
+    const TB = ':is(a,button,li,span):text-is("Thông báo mời thầu"):visible';
+    if (!PV.ttc) { if (it.lr === 0) await pg.locator(TB).first().waitFor({ timeout: 15000 }).catch(() => {}); await clean(pg); await pg.locator(TB).last().click({ timeout: 4000 }).catch(() => {}); await cho(() => PV.ttc, 9000); }
+    if (process.env.LR_DBG) say('  [dò] ' + it.no + ' ttc ' + !!PV.ttc + ' · tab: ' + (await pg.evaluate(() => [...document.querySelectorAll('a,button,li,span')].filter(e => e.offsetParent && !e.children.length && /^(Thông báo mời thầu|Hồ sơ mời thầu|Làm rõ|Biên bản|Kết quả|Thông tin chung)/.test((e.innerText || '').trim())).map(e => e.tagName + ':' + e.innerText.trim().slice(0, 40)).slice(0, 14).join(' | ')).catch(() => '')) + ' · gọi: ' + [...new Set(PV.log)].join(' '));
     if (!PV.hsmt) for (let i = 0; i < 2 && !PV.hsmt; i++) { await clean(pg); await pg.locator(':is(a,button,li,span):text-is("Hồ sơ mời thầu"):visible').last().click({ timeout: 4000 }).catch(() => {}); await cho(() => PV.hsmt, 9000); }
     if (!PV.ttc && !PV.hsmt) return null;
     const g = docGoi(PV.ttc, PV.hsmt), D = dongMayChu(g, { inv: it.i || '', name: it.nm || '' }, 250);
@@ -80,10 +83,10 @@ async function mkTab(k) {
       try {
         if (!u || i === 2) u = await find(it.no);
         if (u === 'none') { say(`[${k}] ${it.no}: tìm trên muasamcong không ra`); return 'none'; }
-        PV.ttc = null; PV.hsmt = null;
+        PV.ttc = null; PV.hsmt = null; PV.log.length = 0;
         await pg.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 });
         const t = pg.locator(TAB).first();
-        if (it.lr === 0) { await pg.locator(':is(a,button,li,span):text-is("Hồ sơ mời thầu"):visible').first().waitFor({ timeout: 30000 }).catch(() => {}); it.pv = await hang(it).catch(() => null); if (it.pv) return []; why = 'chưa đọc được phạm vi cung cấp'; continue; }
+        if (it.lr === 0) { it.pv = await hang(it).catch(() => null); if (it.pv) return []; why = 'chưa đọc được phạm vi cung cấp'; if (i) break; continue; }
         // trang kết quả nhập ngoài hệ thống / chào giá rút gọn: không có mục Làm rõ
         const has = await Promise.race([t.waitFor({ timeout: 30000 }).then(() => 1, () => 0), pg.waitForFunction(() => /Thông tin chung/.test(document.body.innerText) && !/Làm rõ HSMT/.test(document.body.innerText) && document.querySelectorAll('.infomation__content').length > 5, null, { timeout: 30000, polling: 1500 }).then(() => sleep(4000)).then(() => 2, () => 0)]);
         if (has === 2 && !(await t.count())) return [];
@@ -102,7 +105,7 @@ async function mkTab(k) {
 }
 
 let Q = [];
-if (MODE === 'local') Q = (process.env.LR_NOS || '').split(/[ ,]+/).filter(Boolean).map(no => ({ no, g: 1 }));
+if (MODE === 'local') Q = (process.env.LR_NOS || '').split(/[ ,]+/).filter(Boolean).map(no => no.endsWith(':0') ? { no: no.slice(0, -2), g: 1, lr: 0 } : { no, g: 1 });   // "IB…:0" = gói cũ, chỉ đọc phạm vi cung cấp
 else {
   if (!URL0 || !KEY) { console.error('Thiếu WT_URL / WT_BOT_KEY'); process.exit(1); }
   const L = await api({ op: 'list', n: +process.env.LR_N || 400, only: process.env.LR_NOS || '', shard: SH, of: OF });
