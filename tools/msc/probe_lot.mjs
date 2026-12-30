@@ -26,13 +26,17 @@ async function one(no) {
   L.length = 0; await pg.goto(href.startsWith('/') ? 'https://muasamcong.mof.gov.vn' + href : href, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
   await pg.waitForTimeout(12000); await noPop(pg);
   const bang = () => pg.evaluate(() => [...document.querySelectorAll('table')].filter(t => t.offsetParent && /phần|lô|giá|bảo đảm|dự toán/i.test(t.innerText)).map(t => t.innerText.replace(/[ \t]+/g, ' ').slice(0, 1800)).slice(0, 6));
-  for (const t of ['', 'Thông báo mời thầu', 'Hồ sơ mời thầu', 'Thông tin chung', 'Danh sách phần/lô']) {
+  if (!process.env.PROBE_API) for (const t of ['', 'Thông báo mời thầu', 'Hồ sơ mời thầu', 'Thông tin chung', 'Danh sách phần/lô']) {
     if (t) { const l = pg.locator(`:is(a,button,li,span,div,[role=tab]):text-is("${t}"):visible`).last(); if (!(await l.count())) continue; await l.click({ timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(3500); await noPop(pg); }
     const B = await bang(); say(no, 'BẢNG', JSON.stringify(t), B.length, JSON.stringify(B).slice(0, 5200));
   }
   const btn = await pg.evaluate(() => [...new Set([...document.querySelectorAll('a,button,span,div')].filter(e => e.offsetParent && e.children.length <= 1 && /phần|lô\b|chi tiết|xem/i.test(e.innerText || '') && (e.innerText || '').trim().length < 70).map(e => e.tagName + ' ' + e.innerText.trim().replace(/\s+/g, ' ')))].slice(0, 40));
   say(no, 'NÚT', JSON.stringify(btn));
-  for (const x of L) { let j = null; try { j = JSON.parse(x.t); } catch (e) {} if (!j) continue; const o = []; khoa(j, '', o); say(no, 'API', x.u.slice(0, 160), x.q.slice(0, 160), x.t.length, o.slice(0, 70).join(' | ').slice(0, 3800)); }
+  if (plan) for (const x of L) { let j = null; try { j = JSON.parse(x.t); } catch (e) {} if (!j) continue; const o = []; khoa(j, '', o); say(no, 'API', x.u.slice(0, 160), x.q.slice(0, 160), x.t.length, o.slice(0, 70).join(' | ').slice(0, 3800)); }
+  // in hẳn cấu trúc phần (lô) + webform phạm vi cung cấp (dữ liệu công khai trên trang gói)
+  for (const x of L) { let j = null; try { j = JSON.parse(x.t); } catch (e) {} if (!j) continue;
+    if (/lcnt_tbmt_ttc/.test(x.u)) { const N1 = ((j.bidNoContractorResponse || {}).bidNotification) || {}, LL = N1.lotDTOList || []; say(no, 'LÔ', LL.length); LL.slice(0, 3).forEach(l => say('   ', JSON.stringify(Object.fromEntries(Object.entries(l).filter(([k, v]) => v != null))).slice(0, 900))); }
+    if (/lcnt_tbmt_hsmt/.test(x.u)) for (const d of j.bidoInvBiddingDTO || []) say(no, 'MẪU', JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k, v]) => v != null).map(([k, v]) => [k, String(typeof v === 'string' ? v : JSON.stringify(v)).slice(0, /form|content|value|json|data/i.test(k) ? 1500 : 90)]))).slice(0, 2600)); }
   fs.writeFileSync(`${OUT}/${bare}_api.json`, JSON.stringify(L.map(x => ({ ...x, t: x.t.slice(0, 200000) })), null, 1));
   await pg.screenshot({ path: `${OUT}/${bare}.png`, fullPage: true }).catch(() => {});
   await pg.close();
