@@ -54,7 +54,7 @@ async function mkTab(k) {
     await route.continue({ postData: body });
   });
   const TAB = ':is(a,button,li,span):text-is("Làm rõ HSMT"):visible', PV = { ttc: null, hsmt: null, log: [] };
-  pg.on('response', async r => { const u = r.url(); if (process.env.LR_DBG && /\/services\//.test(u)) PV.log.push(u.split('/').pop().split('?')[0]); if (!/lcnt_tbmt_(ttc|hsmt)/.test(u) || r.request().method() !== 'POST') return; try { PV[/hsmt/.test(u) ? 'hsmt' : 'ttc'] = await r.json(); } catch (e) {} });
+  pg.on('response', async r => { const u = r.url(); if (process.env.LR_DBG && /\/services\//.test(u)) { const f = u.split('/').pop().split('?')[0]; PV.log.push(f); if (process.env.PROBE_OUT && /^(detail|lcnt_)/.test(f)) { const n = PV.no, t = await r.text().catch(() => ''); fs.mkdirSync(process.env.PROBE_OUT, { recursive: true }); fs.writeFileSync(process.env.PROBE_OUT + '/' + n + '-' + f + '-' + t.length + '.json', t); fs.writeFileSync(process.env.PROBE_OUT + '/' + n + '-' + f + '.req.json', u + '\n' + (r.request().postData() || '')); } } if (!/lcnt_tbmt_(ttc|hsmt)/.test(u) || r.request().method() !== 'POST') return; try { PV[/hsmt/.test(u) ? 'hsmt' : 'ttc'] = await r.json(); } catch (e) {} });
   /** phạm vi cung cấp của gói đang mở; null = chưa đọc được (lượt sau đọc lại) */
   async function hang(it) {
     const cho = async (f, ms) => { for (const t = Date.now(); Date.now() - t < ms;) { if (f()) return true; await sleep(300); } return !!f(); };
@@ -83,7 +83,7 @@ async function mkTab(k) {
       try {
         if (!u || i === 2) u = await find(it.no);
         if (u === 'none') { say(`[${k}] ${it.no}: tìm trên muasamcong không ra`); return 'none'; }
-        PV.ttc = null; PV.hsmt = null; PV.log.length = 0;
+        PV.ttc = null; PV.hsmt = null; PV.log.length = 0; PV.no = it.no;
         await pg.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 });
         const t = pg.locator(TAB).first();
         if (it.lr === 0) { it.pv = await hang(it).catch(() => null); if (it.pv) return []; why = 'chưa đọc được phạm vi cung cấp'; if (i) break; continue; }
