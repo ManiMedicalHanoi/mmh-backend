@@ -48,6 +48,7 @@ def tram_may(t):
     if re.search(r'gate', t): return kq('ok', ['Gates Drills'], B)
     if re.search(r'pees+o|largo', t): return kq('ok', ['Peeso Reamers'], B)
     if re.search(r'endo ?-?z', t): return kq('ok', ['M15EZ'], B)
+    if re.search(r'^mui\b.*(loi vao|lay chat tram|mo rong|hinh tru)', t): return kq('gen', ['Gates Drills', 'Peeso Reamers'], B, 'Hồ sơ chưa nêu Gates hay Peeso')
     if re.search(r'len nhiet|\bguta|gutta', t): return kq('no', [], B, 'MANI không có loại này')
     m = HANG.search(t)
     if m: return kq('gen', ['JIZAI'], B, 'Hồ sơ nêu tên thương mại ' + m.group(1))

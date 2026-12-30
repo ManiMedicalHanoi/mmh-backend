@@ -896,6 +896,7 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
     for (const x of R0.sort((a, b) => b.r.needUsd - a.r.needUsd || String(a.date || '9').localeCompare(String(b.date || '9')))) { const r = x.r, T1 = tomGoi((P.get(x.no) || []).filter(o => o.g === r.g)), pu = r.need > 0 && r.needUsd > 0 ? r.needUsd / r.need : priceOf(r.g, '', '')[0] / RATE;
       FOLLOW[lineOf(r.g)].push([r.id, r.g, GRP[r.g], DV[r.g] || 'cái', r.name, r.prov, r.pic, x.tt, x.date, r.need, r.needUsd, Math.round(pu * 1e4) / 1e4, r.holder ? r.holder.split(', ').filter(b => b !== '?').slice(0, 4) : [], x.mani, x.no, nppCua(x), T1.f, T1.mc, T1.gk, T1.gt, T1.mw]); dem[x.tt] = (dem[x.tt] || 0) + 1; }
     log('Bảng follow up:', JSON.stringify({ surg: FOLLOW.surg.length, dent: FOLLOW.dent.length, tinhTrang: dem, goiCoHoSo: P.size, dongHang: ch.n, giaMau: Object.keys(ch.ref || {}).length }));
+    if (process.env.MARKET_LOCAL) fs.writeFileSync(process.env.MARKET_LOCAL + '/follow.json', JSON.stringify(FOLLOW));   // chỉ khi thử trên máy
   } catch (e) { FOLLOW = null; log('::warning::Bảng follow up lỗi', String(e.message).slice(0, 300)); }
   /* 22/12/2026 (MMH_FcMuasam.gs): hợp đồng hàng MANI nhãn khoa / ngoại khoa trúng trên muasamcong mà file thầu của NPP chưa ghi ⇒ gửi sang CRM Surgical trước khi đọc Follow up by Account
      (trước đó Tender Map / email thiếu các hợp đồng này so với trang Hợp đồng đang cung cấp của Tender Result) */

@@ -16,6 +16,10 @@ from mani_dental import dent_match, f as fold   # noqa: E402
 LOAI = {'MST': 'dao thẳng MST', 'MSL': 'dao rạch MSL', 'MCU': 'dao lưỡi liềm MCU', 'MVR': 'dao MVR'}
 FAM = {'thang': 'MST', 'rach': 'MSL', 'rachT': 'MSL', 'rachR': 'MSL', 'liem': 'MCU', 'cung': 'MCU', 'mvr': 'MVR'}
 
+def dau(t):   # chữ mô tả yêu cầu lấy từ bộ so mã (không dấu) ⇒ có dấu
+    for a, b in (('tam giac', 'tam giác'), ('kim tron', 'kim tròn'), ('kim chich', 'kim chích')): t = t.replace(a, b)
+    return t
+
 def dao_fam(name, spec='', typ=''):
     m = re.search(r'\bM(ST|SL|SS|RS|CU|CD|CS|CB|GL|VR|PK)\d{2}', (name + ' ' + spec).upper())
     if m: return {'ST': 'MST', 'SL': 'MSL', 'SS': 'MSL', 'RS': 'MSL', 'VR': 'MVR', 'PK': 'MVR'}.get(m.group(1), 'MCU')
@@ -105,18 +109,18 @@ def dao(name, sp):
     if R['fam'] and (R['mm'] or R['deg'] or R['g']):
         L = [(k['code'], N.knife_fit(k, R)[1]) for k in N.KNIFE]; g = [c for c, w in L if w in ('nắp an toàn', 'lưỡi cong', 'đầu ngắn')]
         if g: return 'gan', g[:8], 'Khác ' + next(w for c, w in L if c == g[0])
-        return 'no', [], 'Không có mã khớp ' + ', '.join(N.knife_basis(R))
+        return 'no', [], 'Không có mã khớp: ' + dau(', '.join(N.knife_basis(R)))
     return 'gen', [k['code'] for k in N.KNIFE if fam and FAM.get(k['fam']) == fam][:6], 'Hồ sơ chưa nêu cỡ dao'
 def chi(name, sp):
     R = N.sut_req(name, sp)
     if R['size'] and not R['mat']:
         t = fold(name + ' ' + sp); mats = ['pga'] if re.search(r'(tu tieu|\btan\b|\btieu\b)', t) and not re.search(r'khong (tu )?(tieu|tan)', t) else ['nylon', 'polypropylene', 'polyester', 'silk']
         c = [r['Mã đặt hàng'] for m in mats for r in N.SUT if N.sut_fit(r, dict(R, mat=m))[0]]
-        return ('gen', c[:8], 'Hồ sơ chưa nêu chất liệu chỉ') if c else ('no', [], 'Không có mã khớp ' + ', '.join(N.sut_basis(R)))
+        return ('gen', c[:8], 'Hồ sơ chưa nêu chất liệu chỉ') if c else ('no', [], 'Không có mã khớp: ' + dau(', '.join(N.sut_basis(R))))
     if not R['size'] or not R['mat']: return 'gen', [], 'Hồ sơ chưa nêu đủ chất liệu, cỡ chỉ'
     L = [(r['Mã đặt hàng'], N.sut_fit(r, R)[1]) for r in N.SUT]; g = [c for c, w in L if w in ('chiều dài kim', 'đường kính kim', 'chiều dài chỉ')]
     if g: return 'gan', g[:8], 'Khác ' + ', '.join(dict.fromkeys(w for c, w in L if c in g[:8]))
-    return 'no', [], 'Không có mã khớp ' + ', '.join(N.sut_basis(R))
+    return 'no', [], 'Không có mã khớp: ' + dau(', '.join(N.sut_basis(R)))
 def main():
     J = json.load(sys.stdin); out = []; C = {}
     for g, name, spec, lot in J.get('lines') or []:
