@@ -73,12 +73,12 @@ function thoSave_(user, p){
   if(!lines.length) return { ok: false, error: 'Add at least one product.' };
   for(var i = 0; i < lines.length; i++) if(!(num_(lines[i].qty) > 0)) return { ok: false, error: 'Quantity is missing on line ' + (i + 1) + '.' };
   var day = iso_(o.date) || todayIso_(), pic = str_(o.pic) || user.pic;
-  if(!canEdit_(user, pic)) return { ok: false, error: 'Only ' + pic + ' (or a manager) can save this order.' };
+  if(!canEditAcc_(user, pic)) return { ok: false, error: 'Only ' + pic + ' (or a manager) can add this order.' };   /* a new order for a teammate; editing one: its PIC only (below) */
   var L = lock_(), out = {};
   try{
     var s = thoSheet_(), c = thoCols_(s), rows = thoRead_(s, c), no = str_(o.no), old = [];
     if(no){ old = rows.filter(function(r){ return r.orderNo === no && picKey_(parseAcc_(r.account).name) === picKey_(parseAcc_(str_(o.oldAccount) || str_(o.account)).name); });
-      if(old.length && !canEdit_(user, old[0].pic)) return { ok: false, error: 'Only ' + old[0].pic + ' (or a manager) can edit this order.' }; }
+      if(old.length && !canEdit_(user, old[0].pic)) return ownDeny_(user, old[0].pic); }
     else no = thoNextNo_(rows);
     var seq = 0;
     try{ var nv = s.getRange(THO.DATA, c.no || 2, Math.max(1, s.getLastRow() - THO.DATA + 1), 1).getValues(); nv.forEach(function(x){ seq = Math.max(seq, num_(x[0])); }); }catch(e){}
@@ -105,7 +105,7 @@ function thoDelete_(user, p){
   try{
     var s = thoSheet_(), c = thoCols_(s), rows = thoRead_(s, c).filter(function(r){ return r.orderNo === no && (!acc || picKey_(parseAcc_(r.account).name) === picKey_(parseAcc_(acc).name)); });
     if(!rows.length) return { ok: true, n: 0, message: 'Already deleted' };
-    if(!canEdit_(user, rows[0].pic)) return { ok: false, error: 'Only ' + rows[0].pic + ' (or a manager) can delete this order.' };
+    if(!canEdit_(user, rows[0].pic)) return ownDeny_(user, rows[0].pic, null, true);
     rows.forEach(function(r){ thoClear_(s, c, r._row); n++; });
     SpreadsheetApp.flush();
   } finally { L.releaseLock(); }

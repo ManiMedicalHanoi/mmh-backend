@@ -207,9 +207,14 @@ function hubTeRows_(sh) {
             folder:s.folderUrl || '', row:s.row};
   });
 }
+/* 30/12/2026 (người dùng yêu cầu) — buổi của ai người đó sửa / huỷ, kể cả Admin, Giám đốc, HOD, trưởng nhóm (vẫn xem cả nhóm, vẫn thêm buổi mới cho người khác).
+   Người phụ trách trống hoặc đã nghỉ (không còn tài khoản đang hoạt động ở RH_Users) ⇒ quản lý sửa được. Cùng luật MMH_Own.gs của CRM. */
 function hubTeCanEdit_(w, s) {
-  if (w.all || w.lead || tmOn_()) return true;
-  return hubKeyV(s.trainer) === hubKeyV(w.pic);
+  if (tmOn_()) return true;
+  var k = hubKeyV(s.trainer);
+  if (k && k === hubKeyV(w.pic)) return true;
+  if (!w.all && !w.lead) return false;
+  return !k || !rhUsers().some(function(u){ return u.active && hubKeyV(u.pic) === k; });
 }
 
 function apiRhCustTrain(p) {
