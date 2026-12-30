@@ -33,6 +33,7 @@ function fuToday_(){ return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh',
 function fuAddDays_(iso, n){ var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return Utilities.formatDate(d, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd'); }
 function fuTxt_(v, max){ var s = tfS_(v).replace(/\r\n?/g, '\n'); if(max && s.length > max) s = s.slice(0, max); return /^[=+\-@]/.test(s) ? "'" + s : s; }
 function fuMe_(p){
+  if(typeof FLW_ME_ !== 'undefined' && FLW_ME_) return FLW_ME_;   /* 30/12/2026: ô Sales gõ trên Google Sheet Follow up (MMH_FollowList.gs) */
   var AUTH = 'Tender Map chỉ dành cho tài khoản email công ty (@manimedicalhanoi.com hoặc @mani.inc) — đăng nhập để xem.';
   if(!tfS_(p && p.tk)) return { err:AUTH };
   var me = null; try{ me = tfWho_(p); }catch(e){ me = { err:String(e && e.message || e) }; }
@@ -369,7 +370,8 @@ function dmSameNo_(R, p){
 function dmRoute_(a, p){
   try{
     if(a === 'fuList') return dmList_(p);
-    if(a === 'fuSave') return dmSave_(p);
+    if(a === 'fuSave'){ var sv = dmSave_(p); if(sv && sv.ok && !sv.dup && sv.rec && typeof flwTouch_ === 'function'){ try{ flwTouch_(sv.rec); }catch(e){} } return sv; }
+    if(/^fuFlw/.test(a)) return flwRoute_(a, p);   /* MMH_FollowList.gs — bảng Follow up thầu (Google Sheet) */
     if(a === 'fuVisits') return fuVisits_(p);
     if(a === 'fuVisitLog') return fuVisitLog_(p);
     if(a === 'fuLocSave') return fuLocSave_(p);

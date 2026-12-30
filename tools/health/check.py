@@ -241,6 +241,11 @@ try:
     if m.get('daDongThau'):
         add('kq:bids', 'Gói đã đóng thầu có nhà thầu tham dự trên app', 'warn' if m['daDongThau'] >= 20 and m.get('daDongCoNhaThau', 0) / m['daDongThau'] < 0.5 else 'ok',
             '%d / %d gói' % (m.get('daDongCoNhaThau', 0), m['daDongThau']), 'Xuất dữ liệu')
+    h = cv.get('giaKeHoach') or {}   # 30/12/2026: gói đang mời thầu có hàng MMH phải có giá kế hoạch (tools/kqtt/hang.mjs)
+    if h.get('goiMoiThau'):
+        ex = ', '.join(x for x in (h.get('thieuGia') or [])[:6] if x)
+        add('kq:gia', 'Gói đang mời thầu có hàng MMH đã có giá kế hoạch', 'warn' if h['goiMoiThau'] >= 10 and h.get('goiMoiThauCoGia', 0) / h['goiMoiThau'] < 0.6 else 'ok',
+            '%d / %d gói%s' % (h.get('goiMoiThauCoGia', 0), h['goiMoiThau'], ' · thiếu: ' + ex if ex else ''), 'Đọc hồ sơ')
 except Exception:  # noqa: BLE001
     pass
 

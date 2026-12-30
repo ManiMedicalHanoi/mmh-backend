@@ -12,6 +12,7 @@
 //  · Báo trước: bệnh viện có nhu cầu vừa có KẾ HOẠCH LCNT / TBMT mới (mọi gói Báo Đấu Thầu, kể cả bot chưa tải) + đổi nhóm khách hàng ⇒ RH_Notify ⇒ email sáng mmh.notify.
 // Khoá bệnh viện = mã định danh chủ đầu tư muasamcong (vn + MST). Hiệu lực hợp đồng CHỈ theo số thật — không có ⇒ để trống (người dùng chốt 02/12/2026).
 // MARKET_MODE=dry ⇒ chỉ dựng + in tóm tắt + ghi work/market-*.json · run ⇒ ghi file Sheet qua tender-info botMarket (MMH_WatchMarket.gs) + gửi báo trước.
+import { ghep, chamHet, tomGoi } from '../kqtt/hang.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { withSvc } from '../lib/svc.mjs';
@@ -471,7 +472,7 @@ function actionOf(st, pr, type) {
 }
 const DAY = 864e5, fuDate = s => { const m = /^(\d{2})-(\d{2})/.exec(String(s || '')); if (!m) return ''; const y = +TODAY.slice(0, 4); let d = y + '-' + m[1] + '-' + m[2]; if (d > TODAY) d = (y - 1) + '-' + m[1] + '-' + m[2]; return d; };
 const qOf = (p, g, f) => p.items.filter(i => i.g === g && (!f || f(i))).reduce((s, i) => s + i.qty, 0);
-const FROWS = [];
+const FROWS = []; let FOLLOW = null;
 for (const f of Object.values(FG)) {
   const pks = [...new Set(f.pk)].sort((a, b) => (b.date || '') < (a.date || '') ? -1 : 1);
   const itemPk = pks.filter(p => hasG(p, f.g));
@@ -823,9 +824,10 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
   for (const r of FROWS) { const [pr] = priceOf(r.g, '', ''); if (!pr || !r.need) continue; addT(lineOf(r.g), r.pic, r.g, 'mkt', r.need * pr / RATE); }
   const isoOf = v => { const m = /(\d{4})-(\d\d)-(\d\d)/.exec(String(v || '')); if (m) return m[0]; const q = /(\d\d)\/(\d\d)\/(\d{4})/.exec(String(v || '')); return q ? q[3] + '-' + q[2] + '-' + q[1] : ''; };
   const closeOf = b => { const I = PKI[b] || {}; return isoOf(I.close) || isoOf(I.open); };
+  let DOCL = null, BIDX = {};
   const PEN = new Map();   // bệnh viện | nhóm ⇒ gói đang mở / đang chấm mà chưa thấy NPP của MMH
   try {
-    const dl = await post({ action: 'botMarket', op: 'docl' }), BIDN = {};
+    const dl = await post({ action: 'botMarket', op: 'docl' }), BIDN = {}; DOCL = dl; BIDX = BIDN;
     try { const mp = await pages(off => post({ action: 'botSheetRead', file: 'mo', cols: JSON.stringify(['Số TBMT', 'Tên nhà thầu']), off, n: 20000 })), h = mp[0].head || mp[0].cols || [], i0 = h.indexOf('Số TBMT'), i1 = h.indexOf('Tên nhà thầu');
       for (const x of mp) for (const rw of x.rows || []) { const b = bare(rw[i0]); if (b && rw[i1]) (BIDN[b] = BIDN[b] || new Set()).add(String(rw[i1])); } } catch (e) { log('bảng mở thầu lỗi', e.message); }
     const byName = {}; for (const [c, n] of Object.entries(GRP)) byName[fold(n)] = c;
@@ -872,6 +874,29 @@ const REVSUM = { at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16
   const stepBid = (hosp, prov, g) => { const id = idOf(hosp, prov), o = PEN.get((id || '-') + '|' + g); if (o && o.close) return stepW(o);
     const L0 = id ? Object.values(PK).filter(p => p.id === id && Object.values(p.npp || {}).some(e => e.res === 'Pending')).map(p => closeOf(p.b)).filter(Boolean) : []; return L0.length && L0.every(c => c >= TODAY) ? 'm' : 'c'; };
   const penOf = (hosp, prov, g) => { const o = PEN.get((idOf(hosp, prov) || '-') + '|' + g); return o && o.cat !== 'npp' ? o : null; };
+  /* 30/12/2026 (người dùng yêu cầu): BẢNG FOLLOW UP THẦU — bệnh viện × nhóm hàng có hợp đồng còn ≤ 6 tháng (kể cả hàng MANI đang cung cấp) hoặc đã hết ≤ 12 tháng, gói đang mời thầu,
+     chờ kết quả, kế hoạch mới ⇒ Google Sheet "Follow up thầu MMH" (MMH_FollowList.gs ở crm-surgical, crm-dental). Gói đã có hồ sơ ⇒ mức đáp ứng (tools/kqtt/hang.mjs, cùng số với app Tender Result) + NPP đã dự chưa. */
+  try {
+    const MG = new Set(Object.keys(GRP)), da = await post({ action: 'botMarket', op: 'docl', all: '1', maxR: 300 }), IA = (da && da.ia) || {}, IX = (DOCL && DOCL.ix) || {}, HP = new Map();
+    const hangGoi = b => { if (!b) return null; if (!HP.has(b)) { const docs = (IA[b] || []).map(d => Object.assign({}, d, { r: (d.r || []).map(x => { const y = x.slice(); if (y[6]) { let w = ''; try { w = G.wtqStrict_(y[6], String(y[0] || ''), { buyer: (PKI[b] || {}).inv || '', cfg: '', price: +y[4] || 0, pc: /^(cái|chiếc|cây|con|sợi|tép|liếp)$/i.test(String(y[2] || '').trim()) ? +y[4] || 0 : 0 }); } catch (e) {} if (w) y[6] = ''; } return y; }) }));
+        const pn = String((docs.find(d => d.pn) || {}).pn || '').toUpperCase(); HP.set(b, ghep(docs, IX[b], pn ? IA[pn] : null, MG)); } return HP.get(b); };
+    const ref = [], c2 = addM(TODAY, -24); for (const p of Object.values(PK)) if (p.date && p.date >= c2) for (const it of p.items) if (it.mani && it.g && it.price > 0 && it.qty > 0 && !it.fromNpp && !/^chưa/i.test(it.conv || '')) ref.push([it.g, [it.name, it.code].filter(Boolean).join(' '), '', Math.round(it.price * (it.q0 || it.qty) / it.qty), it.qty]);
+    const DV = { 'MK-CHI': 'sợi', 'NK-CHI': 'sợi', 'NK-COMPOSITE': 'tuýp', 'NK-KEO-DAN': 'lọ', 'NK-TAY-TRANG': 'bộ' }, hi = addM(TODAY, 6), lo = addM(TODAY, -12), R0 = [];
+    for (const r of FROWS) { const k = r.id + '|' + r.g, w = PEN.get(k), mani = (r.maniYear > 0 && r.end && r.end >= TODAY) || (r.st === 'A') ? 1 : 0; let tt = '', no = '', date = '';
+      if (w) { tt = stepW(w) === 'm' ? 'mt' : 'cho'; no = w.b; date = w.close || ''; }
+      else if (r.pend) { no = bare(r.pend.split(', ')[0]); date = closeOf(no); tt = date && date >= TODAY ? 'mt' : 'cho'; }
+      else { const end = r.end || (r.last ? addM(r.last, 12) : ''), kh = r.sig0 && r.sig0.type === 'khmt' && r.sig0.date >= addM(TODAY, -6) ? r.sig0 : null;
+        if (kh) { tt = 'kh'; no = kh.no; date = r.end || ''; } else if (end && end <= hi && end >= lo) { tt = end < TODAY ? 'ht' : mani ? 'ma' : 'hk'; date = end; } else continue; }
+      if (!(r.need > 0) && !no) continue; R0.push({ r, tt, no: bare(no), date, mani }); }
+    const P = new Map(); for (const x of R0) if (x.no && !P.has(x.no)) { const L1 = hangGoi(x.no); if (L1 && L1.length) P.set(x.no, L1); }
+    const ch = chamHet(P, ref, G, log);
+    const nppCua = x => { if (!x.no || x.tt === 'kh') return x.no ? 'Chưa có thông tin' : ''; const p = PK[x.no], bd = BIDX[x.no], N = new Set([...(p ? Object.entries(p.npp).filter(([, e]) => e.g.has(x.r.g) || e.res === 'Pending').map(e => e[0]) : []), ...(bd ? [...bd].map(nppOf).filter(Boolean) : [])]);
+      if (N.size) return 'Đã dự: ' + [...N].join(', '); if (!bd) return 'Chưa có thông tin'; return isNK(x.r.g) || [...bd].some(n => /lien danh/.test(fold(n))) ? 'Chưa xác định' : 'Chưa tham dự'; };
+    FOLLOW = { surg: [], dent: [] }; const dem = {};
+    for (const x of R0.sort((a, b) => b.r.needUsd - a.r.needUsd || String(a.date || '9').localeCompare(String(b.date || '9')))) { const r = x.r, T1 = tomGoi((P.get(x.no) || []).filter(o => o.g === r.g)), pu = r.need > 0 && r.needUsd > 0 ? r.needUsd / r.need : priceOf(r.g, '', '')[0] / RATE;
+      FOLLOW[lineOf(r.g)].push([r.id, r.g, GRP[r.g], DV[r.g] || 'cái', r.name, r.prov, r.pic, x.tt, x.date, r.need, r.needUsd, Math.round(pu * 1e4) / 1e4, r.holder ? r.holder.split(', ').filter(b => b !== '?').slice(0, 4) : [], x.mani, x.no, nppCua(x), T1.f, T1.mc, T1.gk, T1.gt, T1.mw]); dem[x.tt] = (dem[x.tt] || 0) + 1; }
+    log('Bảng follow up:', JSON.stringify({ surg: FOLLOW.surg.length, dent: FOLLOW.dent.length, tinhTrang: dem, goiCoHoSo: P.size, dongHang: ch.n, giaMau: Object.keys(ch.ref || {}).length }));
+  } catch (e) { FOLLOW = null; log('::warning::Bảng follow up lỗi', String(e.message).slice(0, 300)); }
   /* 22/12/2026 (MMH_FcMuasam.gs): hợp đồng hàng MANI nhãn khoa / ngoại khoa trúng trên muasamcong mà file thầu của NPP chưa ghi ⇒ gửi sang CRM Surgical trước khi đọc Follow up by Account
      (trước đó Tender Map / email thiếu các hợp đồng này so với trang Hợp đồng đang cung cấp của Tender Result) */
   if (MODE === 'run') try {
@@ -1057,6 +1082,13 @@ if (MODE === 'run') {
   }
   if (FAURL) LINKS['Follow up by Account'] = FAURL;
   { const r = await post({ action: 'botMarket', op: 'revput', data: REVSUM }); log('Doanh số 4 tầng ⇒ máy chủ:', r.ok ? r.n + ' mảnh' : 'lỗi ' + r.error); }
+  if (FOLLOW) {   // Google Sheet "Follow up thầu MMH": lượt đêm (trước 6h) xếp lại bảng, lượt ban ngày cập nhật tại chỗ
+    const olds = Object.fromEntries((G.WN_PROV || []).map(p => [p[0], p[1].filter(o => o !== p[0])])), sort = new Date(Date.now() + 7 * 3600e3).getUTCHours() < 6 ? 1 : 0; let book = '';
+    for (const [app, ln] of [['crm-surgical', 'surg'], ['crm-dental', 'dent']]) try {
+      let j = null; for (let t = 0; t < 3; t++) { j = await (await fetch(U(app), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'fuFlwPut', key: SK(app), rows: FOLLOW[ln], olds, sort, book }), redirect: 'follow', signal: AbortSignal.timeout(330000) })).json(); if (j.ok || j.code !== 'BUSY') break; await new Promise(z => setTimeout(z, 30000)); }
+      if (j.ok) { book = j.book || book; LINKS['Follow up thầu'] = LINKS['Follow up thầu'] || j.url; } log('Follow up thầu', ln + ':', j.ok ? JSON.stringify({ n: j.n, tuGoogleSheet: j.commit, trangThai: j.state, chiaSe: j.share || 'được', loiTong: j.sumErr || '' }) : 'lỗi ' + j.error);
+    } catch (e) { log('Follow up thầu', ln, 'lỗi', e.message); }
+  }
   { const r = await post({ action: 'botMarket', op: 'dash' }); log('Dashboard:', r.ok ? 'đã dựng' : 'lỗi ' + r.error); }   // tab Dashboard theo bộ lọc (MMH_WatchMarketDash.gs)
   if (NOTE.length) { const r = await post({ action: 'botMarket', op: 'notify', items: NOTE.slice(0, 150) }); log('báo trước / đổi nhóm ⇒ RH_Notify:', r.sent, r.error || ''); }
   for (let t = 0; t < 3; t++) {   // tự theo dõi: dùng chung khoá ghi với các luồng tải ⇒ bận thì thử lại

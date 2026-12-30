@@ -117,7 +117,8 @@ function fuRoute_(action, p){
   try{
     if(action === 'fuMeta') return { ok:true, v:FU.VER, stages:FU.STAGES };
     if(action === 'fuList') return fuList_(p);
-    if(action === 'fuSave'){ var sv = fuSave_(p); if(sv && sv.ok && !sv.dup && sv.rec && typeof faCaseUpsert_ === 'function'){ try{ faCaseUpsert_(sv.rec[1]); }catch(e){ sv.faErr = String(e && e.message || e); } } return sv; }
+    if(action === 'fuSave'){ var sv = fuSave_(p); if(sv && sv.ok && !sv.dup && sv.rec && typeof faCaseUpsert_ === 'function'){ try{ faCaseUpsert_(sv.rec[1]); }catch(e){ sv.faErr = String(e && e.message || e); } } if(sv && sv.ok && !sv.dup && sv.rec && typeof flwTouch_ === 'function'){ try{ flwTouch_(sv.rec); }catch(e){} } return sv; }
+    if(/^fuFlw/.test(action)) return flwRoute_(action, p);         /* MMH_FollowList.gs — bảng Follow up thầu (Google Sheet) */
     if(action === 'fuFcList') return faList_(p);                  /* MMH_FcAccount.gs — Follow up by Account (dự báo doanh số theo mã) */
     if(action === 'fuFcSave') return faSave_(p);
     if(action === 'fuFcDel') return faDel_(p);
@@ -146,6 +147,7 @@ function fuMail_(tk){   /* email trong phiên (phần dữ liệu của tk; ch�
   try{ var d = tfS_(tk), dot = d.indexOf('.'); return tfS_(JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(d.substring(0, dot))).getDataAsString()).e).toLowerCase(); }catch(e){ return ''; }
 }
 function fuMe_(p){
+  if(typeof FLW_ME_ !== 'undefined' && FLW_ME_) return FLW_ME_;   /* 30/12/2026: ô Sales gõ trên Google Sheet Follow up (MMH_FollowList.gs) */
   var AUTH = 'Theo dõi thầu chỉ dành cho tài khoản email công ty (@manimedicalhanoi.com hoặc @mani.inc) — đăng nhập để xem.';
   if(!tfS_(p && p.tk)) return { err:AUTH };
   var me = null; try{ me = tfWho_(p); }catch(e){ me = { err:String(e && e.message || e) }; }
@@ -352,7 +354,7 @@ function fuCases_(){
     if((+o[2] || 1) >= (+c.last[2] || 1)){ c.last = o; c.raw = tfS_(r[16]); c.jraw = tfS_(r[26]); }
   });
   return order.map(function(id){ var L = by[id].last;
-    return { id:id, at:L[0], first:by[id].first[0], pic:L[3], fid:L[5], hosp:L[6], prov:L[7], addr:L[8], pkg:L[9], tbmt:L[10], stage:+L[15] || 0, stageName:L[16], due:L[17], note:L[18], items:L[12], itemsJson:L[19], ll:L[22], own:L[23],
+    return { id:id, at:L[0], first:by[id].first[0], pic:L[3], fid:L[5], hosp:L[6], prov:L[7], addr:L[8], pkg:L[9], tbmt:L[10], stage:+L[15] || 0, stageName:L[16], due:L[17], note:L[18], items:L[12], itemsJson:L[19], ll:L[22], own:L[23], src:L[21] || '',
       start:L[24] || '', dur:+L[25] || 0, stageNameRaw:by[id].raw, join:L[26] || '', why:L[27] || '', jno:L[28] || '', jk:L[29] || '', jraw:by[id].jraw }; });
 }
 function fuLink_(c){ return FU.MAP_URL + '?v=fu#' + encodeURIComponent(c.prov) + '/' + encodeURIComponent(c.hosp); }

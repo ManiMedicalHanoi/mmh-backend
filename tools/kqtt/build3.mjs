@@ -10,7 +10,7 @@ const H = loc(), NM = loc(), PV = loc(), RATE = 26000;
 // Giá bán trung bình MMH → NPP (USD / cái) theo nhóm Mani cấp 2: KHÔNG ghi trong kho này (kho công khai) — lấy lúc chạy từ máy chủ tender-info (botBook op=price, cần WT_BOT_KEY),
 // nhóm thầu · loại ⇒ mã cấp 2 bằng chính wtpL2_ / wtpPrice_ của MMH_WatchPrice.gs. Không lấy được bảng giá ⇒ dòng ghi -1 (chưa có giá), app không tính giá trị.
 // Bước sau: Hùng Vĩ · I-Care tính theo từng mã khi gói v3 được dựng từ kho thị trường.
-import vm from 'node:vm';
+import vm from 'node:vm'; import { ghep, chamHet, matGoi, gonHang } from './hang.mjs';
 const WP = { console, wtS_: v => v == null ? '' : String(v).trim(), PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) } }; vm.createContext(WP);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'backends/tender-info/MMH_WatchPrice.gs'), 'utf8'), WP);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'backends/tender-info/MMH_WatchSuspect.gs'), 'utf8'), WP);   // wtqStrict_: lọc chặt dao, chỉ khâu nhãn khoa
@@ -142,7 +142,7 @@ if (process.env.KQTT_LIVE) {
   if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, wrote: r.wrote, pending: r.pending, have: r.have, busy: r.busy, tried: r.tried, st: r.st, nodur: r.nodur, err: r.error }) : 'không gọi được'); }
   if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
 /* dòng danh mục hàng hóa đọc được trong HSMT / QĐ KHLCNT (Claude đã xác nhận) — tender-info ▸ MMH_WatchDocL.gs: gói chưa có kết quả ⇒ app hiện "Phần có thể có hàng MANI"; gói có kết quả ⇒ % giá trúng so giá kế hoạch */
-const dl = {}, rd = []; let dlAll = null, iaAll = null;   // 20/12/2026: giữ danh sách số gói máy chủ trả về để đo độ phủ hiển thị (cuối file)
+const dl = {}, rd = []; let dlAll = null, iaAll = null, IAX = {};   // 20/12/2026: giữ danh sách số gói máy chủ trả về để đo độ phủ hiển thị (cuối file)
 if (process.env.KQTT_LIVE && KEY) { const r = await tiPost({ action: 'botMarket', op: 'docl' });
   if (r && r.ok) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
     const used = new Set([...packs.map(p => p[11]), ...rows.map(r => r[9])]); let n = 0;
@@ -162,7 +162,7 @@ if (process.env.KQTT_LIVE && KEY) {
   if (r && r.ok && r.ia) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
     const use = new Set(open.map(p => p[11])); let n = 0, it = 0;
     for (const [b, docs] of Object.entries(r.ia)) { const i = PI.get(String(b).toUpperCase()); if (i == null || !use.has(i)) continue; ia[i] = docs; n++; it += docs.reduce((t, d) => t + d.r.length, 0); }
-    iaAll = Object.keys(r.ia);
+    iaAll = Object.keys(r.ia); IAX = r.ia;
     console.log('Danh mục hàng hóa đầy đủ:', JSON.stringify({ server: Object.keys(r.ia).length, inBundle: n, items: it })); } else console.log('docl all lỗi', r && (r.error || r.code)); }
 /* 30/12/2026 (người dùng: "một số gói bản chất không có dao, chỉ khâu nhưng hệ thống vẫn show ra"): dòng danh mục trong hồ sơ qua cùng bộ lọc chặt với kết quả trúng thầu, email thầu
    (wtqStrict_): chỉ khâu ngoại khoa thường (5/0, chỉ tơ, catgut…) không phải chỉ nhãn khoa, lưỡi dao mổ số 10 đến 24 không phải dao nhãn khoa ⇒ bỏ nhãn nhóm hàng, dòng vẫn còn trong danh mục của gói */
@@ -186,8 +186,22 @@ const pe = {}; { const MG = new Set(D.groups.filter(g => g.mmh).map(g => g.id));
     else for (const l of dl[ki] || []) if (MG.has(l[11])) add(l[11], uoc(l[11], l[2], l[3], +l[4] || 0, +l[5] || 0));
     if (!o.size) continue; n++; const L = [...o.values()].map(z => [z[0], Math.round(z[1]), z[2], z[3]]), t = L.reduce((x, z) => x + z[1], 0); pe[ki] = L; if (t > 0) du++; else no++; tot += t; }
   console.log('Giá trị ước tính từng gói:', JSON.stringify({ goiCoHangMMH: n, tinhDuoc: du, chuaCoSoLuong: no })); }
+/* HÀNG NHÓM MMH TỪNG GÓI: giá kế hoạch, thông số, mã MANI đáp ứng, mức đáp ứng (30/12/2026, tools/kqtt/hang.mjs) ⇒ hg[chỉ số gói] = [dòng gonHang(), …], gm = giá trúng trung bình của MANI theo loại */
+const hg = {}; let gm = {}, HGS = null; try {
+  const MG = new Set(D.groups.filter(g => g.mmh).map(g => g.id)), P = new Map(), noI = i => { const m = /(IB|PL)\d{8,}/i.exec(String(D.pkgs[i] || '')); return m ? m[0].toUpperCase() : ''; };
+  const loc2 = ki => (ia[ki] || []).map(d => Object.assign({}, d, { r: (d.r || []).slice() }));   // đã qua bộ lọc chặt wtqStrict_
+  for (const ki of new Set(packs.filter(p => p[0] !== 2).map(p => p[11]))) { const docs = loc2(ki), pn = String((docs.find(d => d.pn) || {}).pn || '').toUpperCase(); const L = ghep(docs, dl[ki], pn ? IAX[pn] : null, MG); if (L.length) P.set(ki, L); }
+  const c2 = ymdBack(730), ref = D.rows.filter(a => a[0] >= c2 && D.brands[a[3]] === 'MANI' && a[6] > 0 && a[5] > 0 && MG.has(D.groups[a[1]].id)).map(a => [D.groups[a[1]].id, D.names[a[14]] || '', D.types[a[2]] || '', a[6], a[5]]);
+  gm = chamHet(P, ref, WP, console.log).ref; let n = 0, gia = 0, ts = 0, sl = 0; const src = {}, thieu = { moi: 0, moiGia: 0 };
+  const han = new Map(packs.filter(p => p[0] === 1).map(p => [p[11], p[12]])), nay = ymdBack(0);
+  for (const [ki, L] of P) { hg[ki] = L.map(gonHang); for (const o of L) { n++; if (o.pu) gia++; if (o.spec) ts++; if (o.qty) sl++; src[o.src || '-'] = (src[o.src || '-'] || 0) + 1; } if (han.has(ki) && !(han.get(ki) && han.get(ki) < nay)) { thieu.moi++; if (L.some(o => o.pu)) thieu.moiGia++; } }
+  HGS = { goi: P.size, dong: n, coGia: gia, coThongSo: ts, coSL: sl, nguonGia: src, goiMoiThau: thieu.moi, goiMoiThauCoGia: thieu.moiGia, thieuGia: [...P].filter(([ki, L]) => han.has(ki) && !L.some(o => o.pu)).map(([ki]) => noI(ki)).slice(0, 12) };
+  console.log('Giá kế hoạch, thông số hàng MMH:', JSON.stringify(HGS));
+} catch (e) { console.log('::warning::hang.mjs lỗi, gói dữ liệu không có mức đáp ứng: ' + e.message.slice(0, 300)); }
+for (const ki in ia) for (const d of ia[ki]) { d.r = (d.r || []).map(r => r.slice(0, 8)); delete d.pn; }   // cột thông số đã nằm ở hg
+for (const ki in dl) dl[ki] = dl[ki].map(l => l.slice(0, 12));
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
-  groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, ia, pe, rd, days: DAYS, forms: D.forms, sales,
+  groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, ia, pe, hg, gm, rd, days: DAYS, forms: D.forms, sales,
   brands: D.brands.map(b => /humanoptic/i.test(b) ? 'HumanOptics' : b), types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
 /* 20/12/2026 — ĐỘ PHỦ HIỂN THỊ (chỉ số đếm, in ra nhật ký): dữ liệu đã tải + đã phân tích có lên màn hình Tiến độ thầu không.
    Gói trong app = D.packs (build2: có mặt hàng nhóm SP / Tổng hợp gói thầu ghi chuyên khoa / chủ đầu tư là BV mắt · RHM / tên gói có chữ nhãn khoa · nha khoa), cửa sổ 12 tháng. */
@@ -209,10 +223,12 @@ try {
     moiThau: { coSo: cnt(TB, p => noOf(p[11])), danhMucDayDu: cnt(TB, p => ia[p[11]]), dongSPMMH: cnt(TB, p => dl[p[11]]), daDongThau: closed.length, daDongCoNhaThau: cnt(closed, p => p[16] > 0), conHan: TB.length - closed.length, conHanCoDanhMuc: cnt(TB.filter(p => !(p[12] && p[12] < today)), p => ia[p[11]]) },
     ketQua: { coHangHoaTrongApp: cnt(KQ, p => rowPk.has(p[11])), coNhaThauThamDu: cnt(KQ, p => p[16] > 0), coGiaTrung: cnt(KQ, p => p[6] > 0), coDongHSMT: cnt(KQ, p => dl[p[11]]) },
     dongHSMTdaXacNhan: split(dlAll), danhMucDayDu: split(iaAll) };
+  COV.giaKeHoach = HGS;
   // cảnh báo (workflow "Thầu — kiểm tra sức khoẻ" đọc cover.json): gói đã xác nhận có SP MMH mà không lên app · gói đã đóng thầu thiếu nhà thầu
   const W = [], d = COV.dongHSMTdaXacNhan, m = COV.moiThau;
   if (d && d.server >= 20 && d.notInApp / d.server > 0.15) W.push(`${d.notInApp}/${d.server} gói đã xác nhận có sản phẩm MMH trong hồ sơ không có trên app`);
   if (m.daDongThau >= 20 && m.daDongCoNhaThau / m.daDongThau < 0.5) W.push(`chỉ ${m.daDongCoNhaThau}/${m.daDongThau} gói đã đóng thầu có danh sách nhà thầu trên app`);
+  if (HGS && HGS.goiMoiThau >= 10 && HGS.goiMoiThauCoGia / HGS.goiMoiThau < 0.6) W.push(`chỉ ${HGS.goiMoiThauCoGia}/${HGS.goiMoiThau} gói đang mời thầu có hàng MMH đã có giá kế hoạch`);
   COV.warn = W; COV.at = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
   console.log('ĐỘ PHỦ HIỂN THỊ:', JSON.stringify(COV));
   for (const w of W) console.log('::warning::Độ phủ hiển thị Tender Result: ' + w);

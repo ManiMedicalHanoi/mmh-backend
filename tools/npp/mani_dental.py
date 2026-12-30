@@ -36,54 +36,60 @@ def tram_tay(t):
     if re.search(r'tram tron|smooth broach', t): return kq('ok', ['Smooth Broaches'], B)
     if re.search(r'c ?\+ ?file|\bc ?-? ?(pilot|file)|voi hoa|tham do|glide|pathfinder', t): return ok('D Finders', [8, 10, 12, 15], [21, 25])
     if re.search(r'flex|r-?t ?file|deo|linh hoat', t): return ok('RT Files', [x for x in iso if 15 <= x <= 80], [21, 25, 28, 31])
-    if re.search(r'\bh ?-? ?files?\b|hedstr|dua h\b|tram h\b', t): return ok('H-Files', iso[1:], [21, 25, 28, 31])
+    if re.search(r'\bh ?-? ?files?\b|hedstr|\b(dua|tram|file|cay) h\b', t): return ok('H-Files', iso[1:], [21, 25, 28, 31])
     if re.search(r'reamer|tram r\b|nong tuy|cay nong', t): return ok('Reamers', [x for x in iso if x <= 140], [21, 25, 28, 31])
-    if re.search(r'\bk ?-? ?files?\b|\bk ?-? ?reamer|tram k\b|dua k\b|trung gian', t): return ok('K-Files', iso + [12, 17, 22, 27, 32, 37], [18, 21, 25, 28, 31])
+    if re.search(r'\bk ?-? ?files?\b|\bk ?-? ?reamer|tram k\b|dua k\b|trung gian|\bfile k\b|\bcay k\b', t): return ok('K-Files', iso + [12, 17, 22, 27, 32, 37], [18, 21, 25, 28, 31])
     if s or l: return ok('K-Files', iso, [18, 21, 25, 28, 31])
     return kq('gen', ['K-Files', 'H-Files', 'Reamers'], B, 'Hồ sơ chưa nêu loại trâm, cỡ, chiều dài')
 def tram_may(t):
-    s, l, d = so(t), dai(t), don(t); B = (['số ' + ', '.join(map(str, sorted(s)))] if s else []) + (['độ thuôn ' + ', '.join('%d%%' % x for x in sorted(d))] if d else []) + (['%d mm' % x for x in sorted(l)] if l else [])
+    s, l, d = so(t), dai(t), don(t)
+    for a, b in re.findall(r'\b(\d{2})\s*[./]\s*\.?(0[2-9]|14)\b', t): s.add(int(a)); d.add(int(b))
+    B = (['số ' + ', '.join(map(str, sorted(s)))] if s else []) + (['độ thuôn ' + ', '.join('%d%%' % x for x in sorted(d))] if d else []) + (['%d mm' % x for x in sorted(l)] if l else [])
     if re.search(r'gate', t): return kq('ok', ['Gates Drills'], B)
     if re.search(r'pees+o|largo', t): return kq('ok', ['Peeso Reamers'], B)
     if re.search(r'endo ?-?z', t): return kq('ok', ['M15EZ'], B)
+    if re.search(r'len nhiet|\bguta|gutta', t): return kq('no', [], B, 'MANI không có loại này')
     m = HANG.search(t)
     if m: return kq('gen', ['JIZAI'], B, 'Hồ sơ nêu tên thương mại ' + m.group(1))
     if d and not d & {4, 6, 14}: return kq('no', [], B, 'JIZAI có độ thuôn 4%, 6%, 14%')
     bad = [x for x in s if x not in (13, 20, 25, 30, 35, 40, 45, 50)]
     if s and len(bad) == len(s): return kq('no', [], B, 'JIZAI không có cỡ ' + ', '.join(map(str, bad)))
     if l and not l & {18, 21, 25, 28, 31}: return kq('no', [], B, 'JIZAI dài 21, 25, 28, 31 mm')
+    if re.search(r'mo (mieng|duong|tuy)|orifice|opener', t): return kq('ok', ['JIZAI Orifice Opener'], B)
     return kq('ok', ['JIZAI'], B) if (s or d or re.search(r'ni-?ti|nickel|niken|tram may|xoay', t)) else kq('gen', ['JIZAI'], B, 'Hồ sơ chưa nêu cỡ, độ thuôn')
 def tram_bit(t):
     s, l = so(t), dai(t); B = (['số ' + ', '.join(map(str, sorted(s)))] if s else []) + (['%d mm' % x for x in sorted(l)] if l else [])
-    if re.search(r'lentul|paste|dua (chat|thuoc|ximang|xi mang)|xoan', t):
+    if re.search(r'len?t?l?ul+o|lent|letu|paste|(dua|dat) (chat|thuoc|vat lieu|ximang|xi mang)|xoan', t):
         bad = [x for x in s if x not in (25, 30, 35, 40)]
         return kq('no', [], B, 'Paste Carriers có số 25, 30, 35, 40') if s and len(bad) == len(s) else kq('ok', ['Paste Carriers'], B)
+    if re.search(r'nhiet|gutta|guta', t): return kq('no', [], B, 'MANI không có dụng cụ lèn nhiệt')
     if re.search(r'plug|nhoi|len doc|len tay|finger', t): return kq('ok', ['Finger Pluggers'], B)
     if re.search(r'spread|len ngang|cay len|lèn', t): return kq('ok', ['Finger Spreaders'], B)
     return kq('gen', ['Paste Carriers', 'Finger Spreaders'], B, 'Hồ sơ chưa nêu loại dụng cụ')
-HINH = [(r'tron(?! dau)|round|cau|bi\b', 'BR'), (r'ngon lua|bup|flame', 'FO'), (r'thuon dau tron|tru thuon|dau tron', 'TR'), (r'thuon dau (bang|phang)', 'TF'), (r'tru (thang )?dau (bang|phang)', 'SF'), (r'tru dau tron', 'SR'), (r'chop nguoc|non nguoc|inverted', 'SI'), (r'banh xe|wheel|dia\b', 'WR'), (r'dau nhon|kim\b|needle', 'TC'), (r'qua tram|egg|football|trai xoan', 'EX')]
+HINH = [(r'(?<!dau )tron(?! dau)|round|hinh cau|\bbi\b|nao (?:nga|sau)', 'BR'), (r'ngon lua|bup|flame', 'FO'), (r'thuon dau tron|tru thuon|dau tron|duoi chuot', 'TR'), (r'thuon dau (bang|phang)', 'TF'), (r'tru (thang )?dau (bang|phang)', 'SF'), (r'tru dau tron', 'SR'), (r'chop nguoc|non nguoc|inverted', 'SI'), (r'banh xe|wheel|dia\b', 'WR'), (r'dau nhon|kim\b|needle', 'TC'), (r'qua tram|egg|football|trai xoan', 'EX')]
 def khoan(t, raw):
     U = raw.upper(); c1 = [c for c in re.findall(r'\b([A-Z]{2,3}-?\s?S?\d{2,3})(?:[A-Z]{1,2})?\b', U)]; c1 = [re.sub(r'\s', '', c) if '-' in c else re.sub(r'([A-Z]+)\s?(S?\d+)', r'\1-\2', c) for c in c1]; hit = [c for c in c1 if c in DIA0]
     if hit: return kq('ok', dict.fromkeys(hit), ['mã ' + ', '.join(dict.fromkeys(hit))])
     n = [x for x in re.findall(r'(?<![\d.,/])(169L|170L?|171|172|699|700|701[LX]?|702|703|245|33[0-2]|55[7-9]|560|115[789]|155[789]|195[78]|790[123]|7408)(?![\d.,]|\s*(?:mm|%))', U) if x in CAR]
     if n: return kq('ok', dict.fromkeys(n), ['số ' + ', '.join(dict.fromkeys(n))])
     if re.search(r'endo ?-?z', t): return kq('ok', ['M15EZ'])
+    if re.search(r'nham ke|mai ke|\bipr\b|strip', t): return kq('ok', ['IPR-01EF'])
     if re.search(r'gate', t): return kq('ok', ['Gates Drills'])
     if re.search(r'pees+o|largo', t): return kq('ok', ['Peeso Reamers'])
     if re.search(r'implant|cay ghep|xuong ham|chinh hinh|cam chot|dat chot|\bchot\b|danh bong|silicon|cao su|da mai|mai nhua|nhua tu cung|arkansas|dia cat|mai su ngoai', t): return kq('no', [], [], 'MANI không có loại này')
-    cb = re.search(r'carbide|tungsten|thep|hop kim|cat xuong|rang 8|rang khon|phau thuat|cat rang', t); kc = re.search(r'kim cuong|diamond|tr|mai (cui|kim)|zirconia|su\b', t) if not cb else None
+    cb = re.search(r'carbide|tungsten|thep|hop kim|xuong|rang (?:so )?8|rang khon|phau thuat|cat rang|nao (?:nga|sau)', t); kc = re.search(r'kim cuong|diamond|tr|mai (cui|kim)|zirconia|su\b', t) if not cb else None
     h = next((k for r, k in HINH if re.search(r, t)), '')
-    if cb and re.search(r'cat xuong|rang 8|rang khon|phau thuat|28 ?mm|25 ?mm', t): return kq('ok', ['Surgical Burs 1557', '1559'], ['mũi khoan phẫu thuật'])
+    if cb and re.search(r'xuong|rang (?:so )?8|rang khon|phau thuat|28 ?mm|25 ?mm', t): return kq('ok', ['Surgical Burs 1557', '1559'], ['mũi khoan phẫu thuật'])
     if cb: return kq('ok' if h else 'gen', ['Carbide Burs' + (' ' + {'BR': 'Round', 'SI': 'Inverted Cone', 'SF': 'Straight Fissure', 'TF': 'Taper Fissure', 'TR': 'Taper Fissure', 'FO': 'Finishing'}.get(h, '') if h else '')], [h] if h else [], '' if h else 'Hồ sơ chưa nêu hình dạng, cỡ')
     if h: return kq('ok', [c for c in DIA if c.startswith(h + '-')][:6], ['DIA-BURS dạng ' + h])
     if re.search(r'kim cuong|diamond', t): return kq('gen', ['DIA-BURS'], ['kim cương'], 'Hồ sơ chưa nêu hình dạng, mã')
     return kq('gen', ['DIA-BURS', 'Carbide Burs'], [], 'Hồ sơ chưa nêu loại mũi khoan')
 def composite(t):
     m = HANG.search(t); long = re.search(r'long\b|flow|loang', t); mau = re.findall(r'\b(o?[abcd] ?[1-4](?:[.,]5)?)\b', t); B = (['lỏng'] if long else ['đặc'] if re.search(r'dac\b', t) else []) + ([', '.join(dict.fromkeys(x.upper().replace(' ', '') for x in mau))] if mau else [])
-    if re.search(r'che mau|nhuom|\btint|tao mau|bit ho ranh|sealant|gia ma tam|phuc hinh tam|lam cui|core', t) and not long: return kq('no', [], B, 'MMG không có loại này')
+    if re.search(r'gold label|ionomer|\bgic\b|fuji|che mau|nhuom|\btint|tao mau|bit ho ranh|sealant|gia ma tam|phuc hinh tam|lam cui|core', t) and not long: return kq('no', [], B, 'MMG không có loại này')
     codes = ['MANI Flo-V', 'MANI Flo'] if long else ['MANI Bulk'] if re.search(r'bulk|khoi|mot lop', t) else ['MANI Nano', 'MANI Micro Hybrid', 'MANI Hybrid Ease']
     if m: return kq('gen', codes, B, 'Hồ sơ nêu tên thương mại ' + m.group(1))
-    xa = [x for x in dict.fromkeys(y.upper().replace(' ', '').replace(',', '.') for y in mau) if x not in ('A1', 'A2', 'A3', 'A3.5', 'B1', 'C2', 'OA2', 'OB2', 'A4' if False else 'A1')]
+    xa = [x for x in dict.fromkeys(y.upper().replace(' ', '').replace(',', '.') for y in mau) if x not in ('A1', 'A2', 'A3', 'A3.5', 'B1', 'C2', 'OA2', 'OB2')]
     if mau and len(xa) == len(set(x.upper().replace(' ', '').replace(',', '.') for x in mau)): return kq('no', [], B, 'MMG không có màu ' + ', '.join(xa))
     return kq('ok', codes, B)
 def bond(t):

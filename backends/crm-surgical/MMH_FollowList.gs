@@ -8,6 +8,8 @@
      Tender Map · CRM ⇒ fuFlwSave · gõ thẳng cột nền vàng trên Google Sheet ⇒ lượt đọc kế tiếp (fuFlwList / fuFlwPut) nhận ra ô đã đổi (so cột ẩn "Đã ghi") rồi ghi vào sổ.
      Google không cho biết ai gõ trên Sheet ⇒ người cập nhật = Sales phụ trách của dòng, nguồn "Google Sheet".
    ĐÃ CẬP NHẬT = có loại sản phẩm + số lượng một năm + tháng gói tới có hiệu lực (chưa qua), trong 6 tháng gần nhất; hoặc Không tham dự kèm lý do. Quá 6 tháng ⇒ phải cập nhật lại.
+   MỨC ĐÁP ỨNG (gói đã có KHLCNT / HSMT): bộ dựng kho so thông số từng mặt hàng với toàn bộ mã MANI + đơn giá kế hoạch với giá trúng thầu trung bình của MANI
+     (tools/kqtt/hang.mjs, cùng số với app Tender Result) ⇒ biểu tượng mặt cười / bình thường / buồn, mã đáp ứng, chênh lệch giá, NPP đã dự chưa.
    DOANH SỐ KỲ VỌNG = số lượng một năm × giá MMH bán (theo mã khi có trong bảng giá, không thì đơn giá của dòng do kho thị trường tính). Không trả bảng giá về app.
 
      GET  fuFlwList {tk}                    ⇒ { ok, url, at, cols, rows, me }          (mọi phiên email công ty, như fuList)
@@ -22,17 +24,19 @@ var FLW = {
   /* cột: [khoá, tiêu đề, rộng, nhóm] — nhóm s = Sales điền */
   COL: [['n', 'STT', 46], ['up', 'Sales cập nhật', 128], ['pic', 'Sales', 82], ['gn', 'Nhóm sản phẩm', 132], ['name', 'Bệnh viện', 270], ['prov', 'Tỉnh', 104],
     ['tt', 'Tình trạng', 158], ['date', 'Ngày', 88], ['left', 'Còn lại (tháng)', 76], ['need', 'Nhu cầu/năm', 84], ['u', 'Đơn vị', 58], ['usd', 'Dung lượng/năm (USD)', 100],
-    ['br', 'Hãng đang cung cấp', 170], ['no', 'Số gói thầu', 112], ['npp', 'NPP dự thầu', 104],
+    ['br', 'Hãng đang cung cấp', 170], ['no', 'Số gói thầu', 112], ['npp', 'NPP dự thầu', 118],
+    ['f', 'Biểu tượng', 62], ['mv', 'Mức đáp ứng', 110], ['mc', 'Mã MANI đáp ứng', 180], ['gk', 'Giá kế hoạch (VND)', 96], ['gt', 'Giá trúng TB MANI (VND)', 104], ['gp', 'Chênh lệch giá (%)', 76], ['mw', 'Kết luận', 220],
     ['n6', 'Số lần gặp (6 tháng)', 78], ['ld', 'Lần gặp gần nhất', 90], ['lt', 'Nội dung gần nhất', 260],
     ['stage', 'Bước tiếp cận', 176, 's'], ['join', 'Tham dự gói tới', 116, 's'], ['code', 'Mã sản phẩm', 120, 's'], ['qty', 'Số lượng/năm', 86, 's'], ['start', 'Hiệu lực từ (tháng/năm)', 96, 's'], ['note', 'Kế hoạch, lý do', 260, 's'],
     ['exp', 'Kỳ vọng/năm (USD)', 100], ['by', 'Người cập nhật', 96], ['at', 'Cập nhật lúc', 112], ['val', 'Doanh số tính (USD)', 100], ['k', 'Khoá', 60], ['snap', 'Đã ghi', 60]],
   STATUS: { ok: 'Đã cập nhật', no: 'Không tham dự', old: 'Cần cập nhật lại', part: 'Thiếu số lượng, tháng', '': 'Chưa cập nhật' },
   TT: { mt: 'Đang mời thầu', cho: 'Đã đóng thầu, chờ kết quả', kh: 'Có kế hoạch mới', ma: 'MANI đang cung cấp', hk: 'Hãng khác đang cung cấp', ht: 'Hợp đồng đã hết' },
   JOIN: { yes: 'Có', no: 'Không' },
+  MUC: { '2': 'Dự được', '1': 'Cần xem lại', '-1': 'Khó dự' }, IMG: 'https://manimedicalhanoi.github.io/Tender-Result/kqtt/moi/mat/',
   KIND: { 'MK-DAO': ['dao'], 'MK-CHI': ['chi'], 'NG-MANIPLER': ['ghim'], 'MK-MOC-BE': ['hook'], 'MK-KEP': ['forcep'],
     'NK-MUI-KHOAN': ['diaburs', 'carbide'], 'NK-TRAM-TAY': ['handfile'], 'NK-TRAM-MAY': ['jizai', 'rotary'], 'NK-TRAM-BIT': ['obt'], 'NK-CHI': ['suture'], 'NK-COMPOSITE': ['composite'], 'NK-KEO-DAN': ['bond'], 'NK-TAY-TRANG': ['bleach'] },
   PT: { dao: 'Dao', chi: 'Chỉ khâu', ghim: 'Ghim da', hook: 'Hook', forcep: 'Micro Forceps' },
-  OUT: ['k', 'id', 'g', 'name', 'prov', 'pic', 'tt', 'date', 'need', 'usd', 'mani', 'no', 'n6', 'last', 'up', 'case', 'stage', 'join', 'why', 'code', 'qty', 'start', 'dur', 'note', 'exp', 'by', 'at', 'src']
+  OUT: ['k', 'id', 'g', 'name', 'prov', 'pic', 'tt', 'date', 'need', 'usd', 'mani', 'no', 'npp', 'f', 'mc', 'gk', 'gt', 'mw', 'n6', 'last', 'up', 'case', 'stage', 'join', 'why', 'code', 'qty', 'start', 'dur', 'note', 'exp', 'by', 'at', 'src']
 };
 function flwTeam_(){ return typeof fuCases_ === 'function' && typeof FU !== 'undefined' ? 'surg' : 'dent'; }
 function flwSt_(){ return flwTeam_() === 'surg' ? FU.STAGES : OPP.STG_VI; }
@@ -68,15 +72,16 @@ function flwSheet_(book, make){
   sh.setRowHeight(H, 38); sh.setFrozenRows(H); sh.setFrozenColumns(flwIx_('name') + 1);
   var body = function(k){ return sh.getRange(H + 1, flwIx_(k) + 1, max - H, 1); };
   sh.getRange(H + 1, a, max - H, z - a + 1).setBackground('#FFF8E1').setNumberFormat('@');
-  ['need', 'usd', 'exp', 'val', 'n6'].forEach(function(k){ body(k).setNumberFormat('#,##0'); }); ['date', 'ld'].forEach(function(k){ body(k).setNumberFormat('dd/MM/yyyy').setHorizontalAlignment('center'); });
-  body('left').setNumberFormat('0.0'); body('at').setNumberFormat('dd/MM/yyyy HH:mm'); body('lt').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP); body('note').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP); body('n').setHorizontalAlignment('center');
+  ['need', 'usd', 'exp', 'val', 'n6', 'gk', 'gt'].forEach(function(k){ body(k).setNumberFormat('#,##0'); }); ['date', 'ld'].forEach(function(k){ body(k).setNumberFormat('dd/MM/yyyy').setHorizontalAlignment('center'); });
+  body('gp').setNumberFormat('+0%;-0%;0%'); body('mc').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP); body('mw').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP); body('f').setHorizontalAlignment('center'); body('left').setNumberFormat('0.0'); body('at').setNumberFormat('dd/MM/yyyy HH:mm'); body('lt').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP); body('note').setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP); body('n').setHorizontalAlignment('center');
   var S = flwSt_(), dv = function(L){ return SpreadsheetApp.newDataValidation().requireValueInList(L, true).setAllowInvalid(false).build(); };
   body('stage').setDataValidation(dv([1, 2, 3, 4, 6].map(function(i){ return S[i]; }).filter(String))); body('join').setDataValidation(dv([FLW.JOIN.yes, FLW.JOIN.no]));
   /* màu trạng thái: đã cập nhật xanh nhạt, cần cập nhật lại cam nhạt, chưa cập nhật xám */
   var rg = [sh.getRange(H + 1, flwIx_('up') + 1, max - H, 1), sh.getRange(H + 1, flwIx_('exp') + 1, max - H, 1)], U = flwLetter_(flwIx_('up')), R0 = H + 1;
   var rule = function(t, bg, fg){ return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$' + U + R0 + '="' + t + '"').setBackground(bg).setFontColor(fg).setRanges(rg).build(); };
   var L = flwLetter_(flwIx_('left'));
-  sh.setConditionalFormatRules([rule(FLW.STATUS.ok, '#D9F0E1', '#1E6B3A'), rule(FLW.STATUS.old, '#FCE4CC', '#8A4B08'), rule(FLW.STATUS.part, '#FCE4CC', '#8A4B08'), rule(FLW.STATUS.no, '#E8EAED', '#5F6368'), rule(FLW.STATUS[''], '#F6D5D5', '#9B1C1C'),
+  var M = flwLetter_(flwIx_('mv')), rgM = [sh.getRange(H + 1, flwIx_('mv') + 1, max - H, 1)], ruleM = function(t, bg, fg){ return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$' + M + R0 + '="' + t + '"').setBackground(bg).setFontColor(fg).setRanges(rgM).build(); };
+  sh.setConditionalFormatRules([ruleM(FLW.MUC['2'], '#D9F0E1', '#1E6B3A'), ruleM(FLW.MUC['1'], '#FCE9C8', '#8A4B08'), ruleM(FLW.MUC['-1'], '#F6D5D5', '#9B1C1C'), rule(FLW.STATUS.ok, '#D9F0E1', '#1E6B3A'), rule(FLW.STATUS.old, '#FCE4CC', '#8A4B08'), rule(FLW.STATUS.part, '#FCE4CC', '#8A4B08'), rule(FLW.STATUS.no, '#E8EAED', '#5F6368'), rule(FLW.STATUS[''], '#F6D5D5', '#9B1C1C'),
     SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=AND(ISNUMBER($' + L + R0 + '),$' + L + R0 + '<=1)').setFontColor('#B42318').setBold(true).setRanges([sh.getRange(H + 1, flwIx_('left') + 1, max - H, 1)]).build()]);
   sh.hideColumns(flwIx_('val') + 1, 3);
   sh.getRange(H, 1, max - H + 1, n).createFilter();
@@ -96,7 +101,7 @@ function flwLogSh_(book){
 
 /* ───────── sổ Sales cập nhật (chung 2 backend) ───────── */
 function flwCases_(){
-  if(flwTeam_() === 'surg') return fuCases_().map(function(c){ var it = []; try{ it = JSON.parse(c.itemsJson || '[]') || []; }catch(e){} return { id:c.id, at:c.at, pic:c.pic, hosp:c.hosp, prov:c.prov, fid:c.fid, addr:c.addr, ll:c.ll, own:c.own, pkg:c.pkg, tbmt:c.tbmt, stage:c.stage, stageName:c.stageName, due:c.due, note:c.note, items:it, start:c.start, dur:c.dur, join:c.join, why:c.why, jk:c.jk, ptype:'', src:'' }; });
+  if(flwTeam_() === 'surg') return fuCases_().map(function(c){ var it = []; try{ it = JSON.parse(c.itemsJson || '[]') || []; }catch(e){} return { id:c.id, at:c.at, pic:c.pic, hosp:c.hosp, prov:c.prov, fid:c.fid, addr:c.addr, ll:c.ll, own:c.own, pkg:c.pkg, tbmt:c.tbmt, stage:c.stage, stageName:c.stageName, due:c.due, note:c.note, items:it, start:c.start, dur:c.dur, join:c.join, why:c.why, jk:c.jk, ptype:'', src:c.src || '' }; });
   var cur = {}, dead = {}; dmRows_().forEach(function(o){ if(o.del) dead[o.id] = 1; if(!cur[o.id] || o.rev >= cur[o.id].rev) cur[o.id] = o; });
   return Object.keys(cur).filter(function(id){ return !dead[id]; }).map(function(id){ var L = dmOut_(cur[id]), it = []; try{ it = JSON.parse(L[19] || '[]') || []; }catch(e){}
     return { id:id, at:L[0], pic:L[3], hosp:L[6], prov:L[7], fid:L[5], addr:L[8], ll:L[22], own:L[23], pkg:L[9], tbmt:L[10], ptype:L[11], stage:+L[15] || 0, stageName:L[16], due:L[17], note:L[18], items:it, src:L[21], start:L[24], dur:+L[25] || 0, join:L[26], why:L[27], jk:L[29] }; });
@@ -160,13 +165,13 @@ function flwRead_(sh){
   }).filter(function(o){ return o.k && o.d; });
 }
 /* dữ liệu gốc của dòng (bộ dựng kho gửi) ⇒ đối tượng */
-function flwRowOf_(d){ return { id:d[0], g:d[1], gn:d[2], u:d[3], name:d[4], prov:d[5], pic:d[6], tt:d[7], date:d[8], need:+d[9] || 0, usd:+d[10] || 0, pu:+d[11] || 0, br:d[12] || [], mani:d[13] ? 1 : 0, no:d[14] || '', npp:d[15] || '' }; }
-function flwDump_(o){ return [o.id, o.g, o.gn, o.u, o.name, o.prov, o.pic, o.tt, o.date, o.need, o.usd, o.pu, o.br, o.mani, o.no, o.npp]; }
+function flwRowOf_(d){ return { id:d[0], g:d[1], gn:d[2], u:d[3], name:d[4], prov:d[5], pic:d[6], tt:d[7], date:d[8], need:+d[9] || 0, usd:+d[10] || 0, pu:+d[11] || 0, br:d[12] || [], mani:d[13] ? 1 : 0, no:d[14] || '', npp:d[15] || '', f:+d[16] || 0, mc:d[17] || '', gk:+d[18] || 0, gt:+d[19] || 0, mw:d[20] || '' }; }
+function flwDump_(o){ return [o.id, o.g, o.gn, o.u, o.name, o.prov, o.pic, o.tt, o.date, o.need, o.usd, o.pu, o.br, o.mani, o.no, o.npp, o.f, o.mc, o.gk, o.gt, o.mw]; }
 function flwK_(o){ return (o.id || fuNk_(o.name) + '~' + fuPk_(o.prov)) + '|' + o.g; }
 function flwLeft_(d){ var t = Date.parse(d + 'T00:00:00+07:00'); return isNaN(t) ? '' : Math.round((t - Date.now()) / 864e5 / 30.4 * 10) / 10; }
 function flwLine_(o, st, ca, n){
   var S = flwSt_(), sg = st.stage >= 1 && st.stage !== 10 ? tfS_(S[st.stage]) : '', okStage = [1, 2, 3, 4, 6].indexOf(st.stage) >= 0 ? sg : '', note = st.join === 'no' ? [st.why, st.note].filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join('. ') : tfS_(st.note);
-  var v = { n:n || '', up:FLW.STATUS[st.up || ''], pic:o.pic, gn:o.gn, name:o.name, prov:o.prov, tt:FLW.TT[o.tt] || '', date:o.date || '', left:o.date ? flwLeft_(o.date) : '', need:o.need || '', u:o.u, usd:Math.round(o.usd) || '', br:(o.br || []).slice(0, 4).join(', '), no:o.no, npp:o.npp,
+  var v = { n:n || '', up:FLW.STATUS[st.up || ''], pic:o.pic, gn:o.gn, name:o.name, prov:o.prov, tt:FLW.TT[o.tt] || '', date:o.date || '', left:o.date ? flwLeft_(o.date) : '', need:o.need || '', u:o.u, usd:Math.round(o.usd) || '', br:(o.br || []).slice(0, 4).join(', '), no:o.no, npp:o.npp, f:o.f ? '=IMAGE("' + FLW.IMG + (o.f === 2 ? 'cuoi' : o.f === 1 ? 'thuong' : 'buon') + '.png")' : '', mv:FLW.MUC[o.f] || '', mc:o.mc, gk:o.gk || '', gt:o.gt || '', gp:o.gk && o.gt ? o.gk / o.gt - 1 : '', mw:o.mw,
     n6:ca.n6 || 0, ld:ca.last ? ca.last[0] : '', lt:ca.last ? fuTxt_([ca.last[1], ca.last[3]].filter(String).join(': '), 300) : '',
     stage:okStage, join:st.join ? FLW.JOIN[st.join] : '', code:fuTxt_(st.code || '', 200), qty:st.qty ? String(st.qty) : '', start:st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', note:fuTxt_(note, 1000),
     exp:st.up === 'ok' || st.up === 'old' || st.up === 'no' ? st.exp || 0 : '', by:st.by || '', at:st.at || '', val:st.up === 'ok' || st.up === 'no' ? st.exp || 0 : Math.round(o.usd) || 0, k:flwK_(o), snap:'' };
@@ -229,7 +234,7 @@ function flwTouch_(rec){
 }
 
 /* ───────── lệnh ───────── */
-function flwOut_(row, st, ca, k){ var v = { k:k, id:row.id, g:row.g, name:row.name, prov:row.prov, pic:row.pic, tt:row.tt, date:row.date, need:row.need, usd:Math.round(row.usd), mani:row.mani, no:row.no, n6:ca.n6, last:ca.last, up:st.up || '', 'case':st['case'] || '', stage:st.stage || 0, join:st.join || '', why:st.why || '', code:st.code || '', qty:st.qty || 0, start:st.start || '', dur:st.dur || 12, note:st.note || '', exp:st.exp || 0, by:st.by || '', at:st.at || '', src:st.src || '' };
+function flwOut_(row, st, ca, k){ var v = { k:k, id:row.id, g:row.g, name:row.name, prov:row.prov, pic:row.pic, tt:row.tt, date:row.date, need:row.need, usd:Math.round(row.usd), mani:row.mani, no:row.no, npp:row.npp, f:row.f, mc:row.mc, gk:row.gk, gt:row.gt, mw:row.mw, n6:ca.n6, last:ca.last, up:st.up || '', 'case':st['case'] || '', stage:st.stage || 0, join:st.join || '', why:st.why || '', code:st.code || '', qty:st.qty || 0, start:st.start || '', dur:st.dur || 12, note:st.note || '', exp:st.exp || 0, by:st.by || '', at:st.at || '', src:st.src || '' };
   return FLW.OUT.map(function(c){ return v[c]; }); }
 function flwList_(p){
   var me = fuMe_(p); if(me.err) return { ok:false, code:'AUTH', error:me.err };
