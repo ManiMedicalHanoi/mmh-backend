@@ -78,5 +78,7 @@ r = G.lrAction_({}); assert.equal(r.has, 1); assert.equal(r.files, 4); assert.eq
   assert.equal(g.price, 5000000); assert.equal(g.plan, 'PL2699999999'); assert.equal(r.price, 100000); assert.equal(r.g, 'MK-DAO'); assert.match(r.spec, /2\.2 mm/); assert.match(r.spec, /Hãng Thử, ABC22/); assert.equal(r.origin, 'Nhật Bản');
   g = docGoi(d, bang([hang({ name: 'Dao mổ phaco 2.2mm', uom: 'Cái', qty: 50, code: 'Không có', brand: 'Không yêu cầu' }), hang({ id: 2, pos: 2, name: 'Khăn trải', uom: 'Cái', qty: 10 })]));
   r = dongMayChu(g, {}, 250).rows; assert.equal(r.length, 2); assert.equal(r[0].price, 0); assert(!/Hãng/.test(r[0].spec));   // 2 mặt hàng chung 1 giá gói ⇒ không chia đơn giá
+  g = docGoi(d, bang([{ id: 2699000001, lotNo: 'PP2699000001', lotName: 'Dao mổ phaco 2.8mm', lotPrice: 3000000 }, hang({ id: 77, tempParent: 2699000001, name: 'Dao mổ phaco 2.8mm', uom: 'Cái', qty: 20 }), { id: 2699000002, lotNo: 'PP2699000002', lotName: 'Dịch nhầy', lotPrice: 2000000 }, hang({ id: 78, tempParent: 2699000002, name: 'Dịch nhầy phẫu thuật', uom: 'Ống', qty: 10 })]));
+  r = dongMayChu(g, {}, 250).rows; assert.equal(g.lots.length, 2); assert.equal(r[0].price, 150000); assert.equal(r[0].lot, 'PP2699000001');   // chia phần: giá phần ÷ số lượng
   assert.equal(tuChaoGia({}), null); assert.equal(tuChaoGia(null), null); }
 console.log('Yêu cầu làm rõ HSMT: mọi phép thử đạt.');

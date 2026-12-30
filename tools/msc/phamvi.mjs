@@ -43,6 +43,7 @@ export function docGoi(ttc, hsmt) {
     for (const r of tay) {
       const q = num(r.qty), nm = txt(r.name, 160); if (!q || !nm) continue;
       let c = r, g = 0; while (c && !c.lotNo && g++ < 6) c = id[c.parent] || id[c.tempParent]; const so = 'PP' + String(r.tempParent || r.parent || ''), o = c && c.lotNo ? lot(c.lotNo, txt(c.lotName, 160)) : by[so] ? by[so] : khai.length === 1 ? khai[0] : lot('', '');
+      if (c && c.lotNo && !o.price) { o.price = num(c.lotPrice) || num(c.lotEstimatePrice); o.sec = o.sec || num(c.lotGuaranteeValue); }   // chào giá trực tuyến: giá từng phần nằm ngay trong bảng hàng hóa
       if (r.isGroup) continue; const s = txt(r.description || r.specification, 600), bo = v => txt(v, 90).replace(/^(không (yêu cầu|có|áp dụng)|theo |n\/?a\b|-|\.).*$/i, '');
       const ma = [bo(r.brand) || bo(r.manufacture), bo(r.code)].filter(Boolean).join(', ');   // chào giá trực tuyến ghi sẵn hãng, mã tham chiếu
       o.items.push({ n: txt(r.pos || r.currentItemIndex, 10), name: nm, unit: txt(r.uom, 20), qty: q, spec: [RONG.test(s) ? '' : s, r.specification && ma ? 'Hãng, mã tham chiếu: ' + ma : ''].filter(Boolean).join('. ').slice(0, 600), org: bo(r.reqLabel || r.goodsOrigin), code: txt(r.code, 40), pu: num(r.pricePlan) });
