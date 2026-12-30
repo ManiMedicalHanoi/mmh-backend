@@ -17,7 +17,7 @@ const ROOT = new Fold('TBMT'), ALLF = {}; const mkF = (fo, title, mime, body) =>
 const walk = (fo, id) => fo.id === id ? fo : Object.values(fo.s).map(x => walk(x, id)).find(Boolean);
 const cache = {}, prop = {};
 const G = { console, Logger: { log: m => { throw new Error('Logger: ' + m); } }, JSON, Date, Math, String, Object, Array, RegExp, isFinite, parseInt, isNaN,
-  WT: { MAX_FILE: 35e6, SH_H: 'H', HH: Array(17).fill('x') }, wtBook_: () => ss,
+  WT: { MAX_FILE: 35e6, SH_H: 'H', HH: Array(17).fill('x'), ST: { DONE: 'Đã tải' } }, wtBook_: () => ss,
   Utilities: { formatDate: (d, tz, f) => { const x = new Date(d.getTime() + 7 * 36e5).toISOString(); return f === 'yyyy-MM-dd' ? x.slice(0, 10) : x.slice(0, 19).replace('T', ' '); },
     DigestAlgorithm: { MD5: 1 }, computeDigest: (a, b) => [...crypto.createHash('md5').update(Buffer.from(b)).digest()].map(v => v > 127 ? v - 256 : v), newBlob: (b, m, n) => ({ b, m, n, getBytes: () => Buffer.from(b) }), base64Decode: s => Buffer.from(s, 'base64') },
   FL: 0, SpreadsheetApp: { flush() { G.FL++; } }, LockService: { getUserLock: () => ({ tryLock: () => { G.FL = 0; return true; }, releaseLock() { assert(G.FL > 0, 'phải flush trước khi nhả khoá'); } }) }, MimeType: { GOOGLE_DOCS: 'gdoc' },
@@ -71,6 +71,12 @@ G.lrAction_({ op: 'put', items: J([it('IB2600000001', [])]) }); assert.equal(G.l
 G.HITS = [h('IB2600000003-00', vn(-10))]; assert.equal(G.lrAction_({ op: 'list' }).due, 1); G.lrAction_({ op: 'put', items: J([Object.assign(it('IB2600000001', []), { no: 'IB2600000003', c: day(-10) })]) }); assert.equal(G.lrAction_({ op: 'list' }).due, 0);
 /* 7b. vừa đóng thầu, đã xem Làm rõ nhưng CHƯA đọc phạm vi cung cấp ⇒ vẫn giao, chỉ đọc phạm vi (lr = 0) */
 { const w0 = G.WF; G.WF = {}; const q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 1); assert.equal(q.items[0].no, 'IB2600000003'); assert.equal(q.items[0].lr, 0); assert.equal(q.items[0].g, 1); G.WF = w0; assert.equal(G.lrAction_({ op: 'list' }).due, 0); }
+/* 7c. gói chỉ có dòng Kết quả (kqdt) đã tải ⇒ chỉ đọc phạm vi cung cấp; chưa tải hoặc đã đọc ⇒ không giao; gói có cả TBMT còn hạn ⇒ vẫn xem Làm rõ như thường */
+{ const w0 = G.WF, h0 = G.HITS, k = (no, dt, st) => ({ type: 'kqdt', no, date: dt, investor: 'BV thử', name: 'Mua sắm vật tư', status: st, info: {} });
+  G.WF = { IB2600000012: 1 }; G.HITS = [k('IB2600000011-00', day(-20), 'Đã tải'), k('IB2600000012-00', day(-20), 'Đã tải'), k('IB2600000013-00', day(-20), 'Không tải'), k('IB2600000014-00', day(-200), 'Đã tải')];
+  let q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 1); assert.equal(q.open, 0); assert.equal(q.items[0].no, 'IB2600000011'); assert.equal(q.items[0].lr, 0);
+  G.HITS = [h('IB2600000015-00', vn(3)), k('IB2600000015-00', day(-1), 'Đã tải')]; q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 1); assert.equal(q.items[0].lr, 1); assert.equal(q.open, 1);
+  G.WF = w0; G.HITS = h0; }
 r = G.lrAction_({}); assert.equal(r.has, 1); assert.equal(r.files, 4); assert.equal(r.filesDone, 1);
 /* 8. phạm vi cung cấp của gói chào giá trực tuyến rút gọn (30/12/2026): giá gói ở detail, hàng hóa kèm hãng, mã, xuất xứ, thông số ở lcnt_tbmcgtt_hsmt */
 { const { luat, docGoi, dongMayChu, tuChaoGia } = await import('./phamvi.mjs'); luat(new URL('../../backends/tender-info', import.meta.url).pathname);
