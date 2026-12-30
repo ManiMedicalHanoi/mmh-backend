@@ -30,13 +30,21 @@ async function one(no) {
     if (t) { const l = pg.locator(`:is(a,button,li,span,div,[role=tab]):text-is("${t}"):visible`).last(); if (!(await l.count())) continue; await l.click({ timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(3500); await noPop(pg); }
     const B = await bang(); say(no, 'BẢNG', JSON.stringify(t), B.length, JSON.stringify(B).slice(0, 5200));
   }
+  if (plan) {   // KHLCNT: chờ bảng gói thầu, bấm tên gói đầu tiên xem trang trả về danh sách phần (lô) + giá không
+    await pg.waitForFunction(() => /Giá gói thầu|Danh sách gói thầu/i.test(document.body.innerText), null, { timeout: 40000 }).catch(() => {}); await pg.waitForTimeout(2500); await noPop(pg);
+    say(no, 'CHỮ', JSON.stringify(await pg.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 2500))));
+    for (const q of ['Xem chi tiết', 'Chi tiết']) { const l = pg.locator(`:is(a,button,span,div):text-is("${q}"):visible`).first(); if (await l.count()) { await l.click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(6000); } }
+    const t0 = await pg.evaluate(() => { const T = [...document.querySelectorAll('table')].find(t => t.offsetParent && /Giá gói thầu/i.test(t.innerText)); if (!T) return ''; const C = [...T.querySelectorAll('tbody a, tbody span, tbody button, tbody td')].filter(e => (e.innerText || '').trim().length > 15); if (!C.length) return ''; const e = C.find(x => /^(A|BUTTON|SPAN)$/.test(x.tagName)) || C[0]; e.setAttribute('data-plk', '1'); return e.tagName + ' ' + e.innerText.slice(0, 80); });
+    say(no, 'BẤM GÓI', t0); if (t0) { await pg.locator('[data-plk]').first().click({ timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(8000); say(no, 'CHỮ SAU', JSON.stringify(await pg.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 3000)))); }
+  }
   const btn = await pg.evaluate(() => [...new Set([...document.querySelectorAll('a,button,span,div')].filter(e => e.offsetParent && e.children.length <= 1 && /phần|lô\b|chi tiết|xem/i.test(e.innerText || '') && (e.innerText || '').trim().length < 70).map(e => e.tagName + ' ' + e.innerText.trim().replace(/\s+/g, ' ')))].slice(0, 40));
   say(no, 'NÚT', JSON.stringify(btn));
   if (plan) for (const x of L) { let j = null; try { j = JSON.parse(x.t); } catch (e) {} if (!j) continue; const o = []; khoa(j, '', o); say(no, 'API', x.u.slice(0, 160), x.q.slice(0, 160), x.t.length, o.slice(0, 70).join(' | ').slice(0, 3800)); }
   // in hẳn cấu trúc phần (lô) + webform phạm vi cung cấp (dữ liệu công khai trên trang gói)
   for (const x of L) { let j = null; try { j = JSON.parse(x.t); } catch (e) {} if (!j) continue;
-    if (/lcnt_tbmt_ttc/.test(x.u)) { const N1 = ((j.bidNoContractorResponse || {}).bidNotification) || {}, LL = N1.lotDTOList || []; say(no, 'LÔ', LL.length); LL.slice(0, 3).forEach(l => say('   ', JSON.stringify(Object.fromEntries(Object.entries(l).filter(([k, v]) => v != null))).slice(0, 900))); }
-    if (/lcnt_tbmt_hsmt/.test(x.u)) for (const d of j.bidoInvBiddingDTO || []) say(no, 'MẪU', JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k, v]) => v != null).map(([k, v]) => [k, String(typeof v === 'string' ? v : JSON.stringify(v)).slice(0, /form|content|value|json|data/i.test(k) ? 1500 : 90)]))).slice(0, 2600)); }
+    if (/lcnt_tbmt_ttc/.test(x.u)) { const N1 = ((j.bidNoContractorResponse || {}).bidNotification) || {}, LL = N1.lotDTOList || []; say(no, 'LÔ', LL.length); LL.slice(0, 3).forEach(l => say('   ', JSON.stringify(Object.fromEntries(Object.entries(l).filter(([k, v]) => v != null))).slice(0, 700))); }
+    if (/lcnt_tbmt_hsmt/.test(x.u)) for (const d of j.bidoInvBiddingDTO || []) { let v = {}; try { v = JSON.parse(d.formValue || '{}'); } catch (e) {} const T = (v.Table || []).filter(r => r && (r.qty || r.quantity)); if (T.length) say(no, 'HÀNG', d.formCode, T.length, 'dòng đầu', JSON.stringify(Object.fromEntries(Object.entries(T[0]).filter(([k, x]) => x != null && x !== ''))).slice(0, 700), '| dòng cuối', JSON.stringify(Object.fromEntries(Object.entries(T[T.length - 1]).filter(([k, x]) => x != null && x !== ''))).slice(0, 500), '| dòng lô', (v.Table || []).filter(r => r && r.lotNo).length); }
+    if (process.env.PROBE_FULL && /lcnt_tbmt_hsmt/.test(x.u)) for (const d of j.bidoInvBiddingDTO || []) say(no, 'MẪU', JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k, v]) => v != null).map(([k, v]) => [k, String(typeof v === 'string' ? v : JSON.stringify(v)).slice(0, /form|content|value|json|data/i.test(k) ? 1500 : 90)]))).slice(0, 2600)); }
   fs.writeFileSync(`${OUT}/${bare}_api.json`, JSON.stringify(L.map(x => ({ ...x, t: x.t.slice(0, 200000) })), null, 1));
   await pg.screenshot({ path: `${OUT}/${bare}.png`, fullPage: true }).catch(() => {});
   await pg.close();
