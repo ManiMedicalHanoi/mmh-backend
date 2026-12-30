@@ -36,7 +36,7 @@ var FLW = {
   KIND: { 'MK-DAO': ['dao'], 'MK-CHI': ['chi'], 'NG-MANIPLER': ['ghim'], 'MK-MOC-BE': ['hook'], 'MK-KEP': ['forcep'],
     'NK-MUI-KHOAN': ['diaburs', 'carbide'], 'NK-TRAM-TAY': ['handfile'], 'NK-TRAM-MAY': ['jizai', 'rotary'], 'NK-TRAM-BIT': ['obt'], 'NK-CHI': ['suture'], 'NK-COMPOSITE': ['composite'], 'NK-KEO-DAN': ['bond'], 'NK-TAY-TRANG': ['bleach'] },
   PT: { dao: 'Dao', chi: 'Chỉ khâu', ghim: 'Ghim da', hook: 'Hook', forcep: 'Micro Forceps' },
-  OUT: ['k', 'id', 'g', 'name', 'prov', 'pic', 'tt', 'date', 'need', 'usd', 'mani', 'no', 'npp', 'f', 'mc', 'gk', 'gt', 'mw', 'n6', 'last', 'up', 'case', 'stage', 'join', 'why', 'code', 'qty', 'start', 'dur', 'note', 'exp', 'by', 'at', 'src']
+  OUT: ['k', 'id', 'g', 'name', 'prov', 'pic', 'tt', 'date', 'need', 'usd', 'mani', 'no', 'npp', 'f', 'mc', 'gk', 'gt', 'mw', 'n6', 'last', 'up', 'case', 'stage', 'join', 'why', 'code', 'qty', 'start', 'dur', 'note', 'exp', 'by', 'at', 'src', 'br']
 };
 function flwTeam_(){ return typeof fuCases_ === 'function' && typeof FU !== 'undefined' ? 'surg' : 'dent'; }
 function flwSt_(){ return flwTeam_() === 'surg' ? FU.STAGES : OPP.STG_VI; }
@@ -234,7 +234,7 @@ function flwTouch_(rec){
 }
 
 /* ───────── lệnh ───────── */
-function flwOut_(row, st, ca, k){ var v = { k:k, id:row.id, g:row.g, name:row.name, prov:row.prov, pic:row.pic, tt:row.tt, date:row.date, need:row.need, usd:Math.round(row.usd), mani:row.mani, no:row.no, npp:row.npp, f:row.f, mc:row.mc, gk:row.gk, gt:row.gt, mw:row.mw, n6:ca.n6, last:ca.last, up:st.up || '', 'case':st['case'] || '', stage:st.stage || 0, join:st.join || '', why:st.why || '', code:st.code || '', qty:st.qty || 0, start:st.start || '', dur:st.dur || 12, note:st.note || '', exp:st.exp || 0, by:st.by || '', at:st.at || '', src:st.src || '' };
+function flwOut_(row, st, ca, k){ var v = { k:k, id:row.id, g:row.g, name:row.name, prov:row.prov, pic:row.pic, tt:row.tt, date:row.date, need:row.need, usd:Math.round(row.usd), mani:row.mani, no:row.no, npp:row.npp, f:row.f, mc:row.mc, gk:row.gk, gt:row.gt, mw:row.mw, n6:ca.n6, last:ca.last, up:st.up || '', 'case':st['case'] || '', stage:st.stage || 0, join:st.join || '', why:st.why || '', code:st.code || '', qty:st.qty || 0, start:st.start || '', dur:st.dur || 12, note:st.note || '', exp:st.exp || 0, by:st.by || '', at:st.at || '', src:st.src || '', br:(row.br || []).slice(0, 4) };
   return FLW.OUT.map(function(c){ return v[c]; }); }
 function flwList_(p){
   var me = fuMe_(p); if(me.err) return { ok:false, code:'AUTH', error:me.err };

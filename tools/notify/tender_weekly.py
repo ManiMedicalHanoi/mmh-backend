@@ -22,6 +22,7 @@ RATE = 26000
 import mailkit as K  # noqa: E402
 import lamro as LR  # noqa: E402  26/12/2026: nhãn "Có n yêu cầu làm rõ HSMT"
 import joinlink as JL  # noqa: E402  28/12/2026: link "Cập nhật tham dự" ở gói kế hoạch + hồ sơ mời thầu mới
+import followup as FL  # noqa: E402  30/12/2026: mục Follow up thầu (Sales đã cập nhật, chưa cập nhật)
 import revsum as RS  # noqa: E402  05/12/2026: thanh doanh số + gói theo giai đoạn đầu email  01/12/2026: khung email thầu chung (mẫu WG Summary của người dùng)
 
 B = json.load(open(ROOT / 'backends.json', encoding='utf-8'))
@@ -495,9 +496,9 @@ def won_table(P, cap=14, KQ=None):
                    hl=lambda r: r[1] == 'MANI')
 
 
-def build(d, PEND=None, SUM=None, outdir='', DANEU=()):
+def build(d, PEND=None, SUM=None, outdir='', DANEU=(), FUP=None):
     """25/12/2026 (người dùng): 1 kế hoạch lựa chọn nhà thầu mới trong tuần ⇒ 2 hồ sơ mời thầu mới ⇒ 3 đã đóng thầu, chờ kết quả (đóng trong tuần · đóng trước đó; nhà phân phối có dự · không dự) ⇒ 4 có kết quả trong tuần, theo từng gói
-    ⇒ 5 doanh số (thanh ngang tổng dung lượng, 2 biểu đồ tròn, theo Sales, theo nhóm sản phẩm) ⇒ 6 nhà phân phối đang cung cấp. Trả (tiêu đề, HTML, [(cid, ảnh)]).
+    ⇒ 5 follow up thầu (30/12/2026: Sales cập nhật trong tuần, chưa cập nhật) ⇒ doanh số (thanh ngang tổng dung lượng, 2 biểu đồ tròn, theo Sales, theo nhóm sản phẩm) ⇒ 6 nhà phân phối đang cung cấp. Trả (tiêu đề, HTML, [(cid, ảnh)]).
     28/12/2026 (người dùng: bỏ bớt nội dung lặp): DANEU = gói NPP không dự đã nêu ở email thứ Sáu trước ⇒ chỉ đếm, danh sách ở file Excel; bảng tổng vẫn tính đủ. Gói NPP CÓ dự vẫn liệt kê hết mỗi tuần.
     04/12/2026 vẫn giữ: chỉ gói ĐÃ đọc được dữ liệu (kế hoạch / hồ sơ mời thầu có dòng danh mục · đã đóng thầu có bảng nhà thầu · NPP dự có mặt hàng)."""
     PEND = PEND or {}
@@ -598,6 +599,9 @@ def build(d, PEND=None, SUM=None, outdir='', DANEU=()):
             for g in ALLW: RL.setdefault(g['no'], []).append(g)
             rows += [K.sub(f'Hãng khác trúng · {len(OT)} gói', 'warn'), oth_table(OT, RL)]
         if ND: rows.append(K.p(f'{len(ND)} gói nhà phân phối của MMH dự vừa đăng kết quả, hệ thống đang tải danh sách hàng trúng: ' + ', '.join(f"{H(nice(x['inv']))} {K.link(x.get('page') or x['link'], x['no'])}" for x in ND[:8]) + '.'))
+    if FUP:
+        fr = FL.section(FUP, d, n + 1)
+        if fr: n += 1; rows += fr
     OV, imgs = RS.overview(SUM, n + 1, outdir)
     if OV:
         n += 1
@@ -610,7 +614,7 @@ def build(d, PEND=None, SUM=None, outdir='', DANEU=()):
     return subj, K.doc(rows), imgs
 
 
-def excel(d, path, SUM=None, PEND=None):
+def excel(d, path, SUM=None, PEND=None, FUP=None):
     PEND = PEND or {}
     try:
         from openpyxl import Workbook
@@ -670,9 +674,10 @@ def excel(d, path, SUM=None, PEND=None):
         w7.append(['Chuyên khoa', 'Nhà phân phối, nhà thầu', 'Nhà phân phối của MMH', 'Gói đang hiệu lực', 'Bệnh viện', 'Doanh số MMH trong ' + str(L[0][1].get('fy', '')) + ' (USD)', 'Gói hết hạn ≤ 6 tháng'])
         for l, S in L:
             for x in S['rev'].get('sup') or []: w7.append([RS.LINE_NAME[l], x[0], 'x' if x[1] else '', x[6], x[3], round(x[4]), x[5]])
+    if FUP: FL.excel(wb, FUP)
     for w in wb.worksheets:
         for c in w[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = PatternFill('solid', fgColor='2C4A5E')
-        for i, c in enumerate(w[1], 1): w.column_dimensions[c.column_letter].width = 44 if re.search(r'Tên gói|Mặt hàng|Từ khoá|Chủ đầu tư|Nhà thầu trúng|nhà thầu$', str(c.value)) else 18
+        for i, c in enumerate(w[1], 1): w.column_dimensions[c.column_letter].width = 44 if re.search(r'Tên gói|Mặt hàng|Từ khoá|Chủ đầu tư|Nhà thầu trúng|nhà thầu$|^Bệnh viện$|Nội dung gần nhất|Kế hoạch, lý do|Kết luận', str(c.value)) else 18
         w.freeze_panes = 'A2'; w.auto_filter.ref = w.dimensions
     wb.save(path); return path
 
@@ -751,7 +756,9 @@ def main():
     if notify_mail.ready():
         try: import sent_log as SL; DANEU = {n for n, day in SL.load(130)['week'].items() if day < d['to'][:10]}      # chỉ email của các tuần TRƯỚC (bản cập nhật cùng tuần vẫn đủ gói)
         except Exception as e: print('::warning::Không đọc được sổ đã gửi, liệt kê đủ gói như cũ:', type(e).__name__)
-    subj, body, imgs = build(d, PEND, SUM, str(OUT), DANEU)
+    try: FUP = FL.fetch()
+    except Exception as e: FUP = {}; print('::warning::Follow up thầu lỗi:', type(e).__name__)
+    subj, body, imgs = build(d, PEND, SUM, str(OUT), DANEU, FUP)
     print('Gói NPP không dự đã nêu ở email thứ Sáu trước (chỉ đếm, không liệt kê lại):', len(DANEU))
     print(JL.dem())
     if MODE == 'send' and d.get('sent'):                 # tuần này đã có email gửi mọi người ⇒ ghi rõ đây là bản cập nhật
@@ -762,7 +769,7 @@ def main():
         print('Không còn gói nào đã đọc được dữ liệu — không gửi.'); return 0
     (OUT / 'weekly.html').write_text('<!-- %s -->\n%s' % (subj, body), encoding='utf-8')
     (OUT / 'data.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
-    xl = excel(d, str(OUT / f"Tong_hop_thau_{d['from']}_{d['to']}.xlsx"), SUM, PEND)
+    xl = excel(d, str(OUT / f"Tong_hop_thau_{d['from']}_{d['to']}.xlsx"), SUM, PEND, FUP)
     print('Email:', len(body) // 1024, 'KB ·', len(imgs), 'biểu đồ')
     if MODE == 'dry':
         import collections
