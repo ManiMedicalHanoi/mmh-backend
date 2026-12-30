@@ -58,7 +58,7 @@ def khoa(g, name, spec='', typ=''):
     k.append((g, 'cả nhóm'))
     return k
 def gia(ref):
-    """giá trúng trung bình của MANI theo khoá: bình quân gia quyền theo số lượng, bỏ dòng lệch quá 3 lần mức giữa (thường sai đơn vị)"""
+    """giá trúng thầu trung bình của MANI theo khoá: bình quân gia quyền theo số lượng, bỏ dòng lệch quá 3 lần mức giữa (thường sai đơn vị)"""
     B = {}
     for g, name, typ, p, q in ref:
         if not (p > 0 and q > 0): continue
@@ -117,7 +117,7 @@ def chi(name, sp):
         t = fold(name + ' ' + sp); mats = ['pga'] if re.search(r'(tu tieu|\btan\b|\btieu\b)', t) and not re.search(r'khong (tu )?(tieu|tan)', t) else ['nylon', 'polypropylene', 'polyester', 'silk']
         c = [r['Mã đặt hàng'] for m in mats for r in N.SUT if N.sut_fit(r, dict(R, mat=m))[0]]
         return ('gen', c[:8], 'Hồ sơ chưa nêu chất liệu chỉ') if c else ('no', [], 'Không có mã khớp: ' + dau(', '.join(N.sut_basis(R))))
-    if not R['size'] or not R['mat']: return 'gen', [], 'Hồ sơ chưa nêu đủ chất liệu, cỡ chỉ'
+    if not R['size'] or not R['mat']: return 'gen', [], 'Hồ sơ chưa nêu đủ chất liệu và cỡ chỉ'
     L = [(r['Mã đặt hàng'], N.sut_fit(r, R)[1]) for r in N.SUT]; g = [c for c, w in L if w in ('chiều dài kim', 'đường kính kim', 'chiều dài chỉ')]
     if g: return 'gan', g[:8], 'Khác ' + ', '.join(dict.fromkeys(w for c, w in L if c in g[:8]))
     return 'no', [], 'Không có mã khớp: ' + dau(', '.join(N.sut_basis(R)))

@@ -3,7 +3,7 @@
 // Dùng chung: tools/kqtt/build3.mjs (app Tender Result ▸ hg) và tools/market/build.mjs (Google Sheet Follow up thầu MMH).
 // Nguồn từng dòng, tốt trước: Phạm vi cung cấp (trang mời thầu) · HSMT · QĐ phê duyệt KHLCNT của chính gói (nối bằng Mã KHLCNT) · dòng hồ sơ đã xác nhận.
 // ĐƠN GIÁ KẾ HOẠCH: ghi trong hồ sơ (hs) ⇒ cùng mặt hàng trong KHLCNT (kh) ⇒ giá phần ÷ số lượng khi phần có 1 mặt hàng (lo) ⇒ giá phần suy từ bảo đảm dự thầu (bd)
-//   ⇒ phần nhiều mặt hàng đều là hàng MMH: chia giá phần theo tỉ lệ giá trúng trung bình của MANI (pb, ước tính).
+//   ⇒ phần nhiều mặt hàng đều là hàng MMH: chia giá phần theo tỉ lệ giá trúng thầu trung bình của MANI (pb, ước tính).
 // MỨC ĐÁP ỨNG: 2 = phù hợp (thông số khớp, giá kế hoạch từ 95% giá trúng TB của MANI) · 1 = cần xem lại (giá 80–95%, hoặc thông số chưa đủ / lệch nhỏ)
 //   · -1 = khó dự (không mã nào khớp, hoặc giá dưới 80%) · 0 = chưa đủ dữ liệu (thông số chưa đọc được và chưa có giá).
 import { execFileSync } from 'node:child_process';
@@ -71,12 +71,12 @@ export function mat(o) {
 /** mức của cả gói: có phần phù hợp ⇒ 2; không thì mức tốt nhất của các phần */
 export function matGoi(L) { const f = L.map(o => o.f); return f.includes(2) ? 2 : f.includes(1) ? 1 : f.includes(-1) ? (f.includes(0) ? 0 : -1) : 0; }
 /** kết luận 1 dòng (chữ do ChatGPT viết 30/12/2026) */
-const cauGia = (tl, lech) => { const pt = tl ? Math.round(Math.abs(1 - tl) * 100) : 0; return !tl ? lech ? 'Giá kế hoạch chưa khớp đơn vị tính.' : 'Chưa có giá kế hoạch.' : pt < 1 ? 'Giá kế hoạch bằng giá trúng trung bình của MANI.' : `Giá kế hoạch ${tl > 1 ? 'cao' : 'thấp'} hơn giá trúng trung bình của MANI ${pt}%.`; };
+const cauGia = (tl, lech) => { const pt = tl ? Math.round(Math.abs(1 - tl) * 100) : 0; return !tl ? lech ? 'Đơn vị tính của giá kế hoạch chưa khớp.' : 'Chưa có giá kế hoạch.' : pt < 1 ? 'Giá kế hoạch bằng giá trúng thầu trung bình của MANI.' : `Giá kế hoạch ${tl > 1 ? 'cao' : 'thấp'} hơn giá trúng thầu trung bình của MANI ${pt}%.`; };
 export function ketLuan(o) {
   if (o.v === 'no') return (o.why ? /^Không có mã/.test(o.why) ? o.why : 'Không có mã khớp. ' + o.why : 'Không có mã khớp') + '.'; const c = o.v === 'ok' ? 'MANI có mã khớp.' : o.v === 'gan' ? (o.why ? 'MANI có mã khớp cỡ. ' + o.why + '.' : 'MANI có mã khớp cỡ.') : (o.why || 'Hồ sơ chưa nêu đủ thông số') + '.';
   return c + ' ' + cauGia(o.tl, o.lech);
 }
-/** cả nhóm hàng của 1 gói ⇒ { f mức, mc mã đáp ứng, gk giá kế hoạch / cái, gt giá trúng TB MANI, mw kết luận } */
+/** cả nhóm sản phẩm của 1 gói ⇒ { f mức, mc mã đáp ứng, gk giá kế hoạch / cái, gt giá trúng TB MANI, mw kết luận } */
 export function tomGoi(L) {
   if (!L || !L.length) return { f: 0, mc: '', gk: 0, gt: 0, mw: '' }; const f = matGoi(L), tot = L.slice().sort((a, b) => b.f - a.f || (b.qty || 0) * (b.pc || 0) - (a.qty || 0) * (a.pc || 0))[0], KH = L.filter(o => o.v === 'ok' || o.v === 'gan'), G = (KH.length ? KH : L).filter(o => o.tl > 0), w = o => o.qty || 1, S = G.reduce((s, o) => s + w(o), 0);
   const ma = [...new Set([].concat(...L.filter(o => o.v === 'ok' || o.v === 'gan').map(o => o.codes || [])))];

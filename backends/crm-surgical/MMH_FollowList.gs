@@ -29,8 +29,8 @@ var FLW = {
     ['n6', 'Số lần gặp (6 tháng)', 78], ['ld', 'Lần gặp gần nhất', 90], ['lt', 'Nội dung gần nhất', 260],
     ['stage', 'Bước tiếp cận', 176, 's'], ['join', 'Tham dự gói tới', 116, 's'], ['code', 'Mã sản phẩm', 120, 's'], ['qty', 'Số lượng/năm', 86, 's'], ['start', 'Hiệu lực từ (tháng/năm)', 96, 's'], ['note', 'Kế hoạch, lý do', 260, 's'],
     ['exp', 'Kỳ vọng/năm (USD)', 100], ['by', 'Người cập nhật', 96], ['at', 'Cập nhật lúc', 112], ['val', 'Doanh số tính (USD)', 100], ['k', 'Khoá', 60], ['snap', 'Đã ghi', 60]],
-  STATUS: { ok: 'Đã cập nhật', no: 'Không tham dự', old: 'Cần cập nhật lại', part: 'Thiếu số lượng, tháng', '': 'Chưa cập nhật' },
-  TT: { mt: 'Đang mời thầu', cho: 'Đã đóng thầu, chờ kết quả', kh: 'Có kế hoạch mới', ma: 'MANI đang cung cấp', hk: 'Hãng khác đang cung cấp', ht: 'Hợp đồng đã hết' },
+  STATUS: { ok: 'Đã cập nhật', no: 'Không tham dự', old: 'Cần cập nhật lại', part: 'Thiếu SL, tháng hiệu lực', '': 'Chưa cập nhật' },
+  TT: { mt: 'Đang mời thầu', cho: 'Đã đóng thầu, chờ kết quả', kh: 'Có kế hoạch mới', ma: 'MANI đang cung cấp', hk: 'Hãng khác đang cung cấp', ht: 'Hợp đồng đã hết hạn' },
   JOIN: { yes: 'Có', no: 'Không' },
   MUC: { '2': 'Dự được', '1': 'Cần xem lại', '-1': 'Khó dự' }, IMG: 'https://manimedicalhanoi.github.io/Tender-Result/kqtt/moi/mat/',
   KIND: { 'MK-DAO': ['dao'], 'MK-CHI': ['chi'], 'NG-MANIPLER': ['ghim'], 'MK-MOC-BE': ['hook'], 'MK-KEP': ['forcep'],
@@ -250,7 +250,7 @@ function flwSave_(p){
   if(x) row = flwRowOf_(x.d); else row = { id:'', g:tfS_(p.g), gn:tfS_(p.gn).slice(0, 60), u:'', name:tfS_(p.name).slice(0, 200), prov:tfS_(p.prov).slice(0, 60), pic:tfS_(p.pic).slice(0, 40), tt:'', date:'', need:flwNum_(p.need), usd:+p.usd || 0, pu:0, br:[], mani:tfS_(p.mani) === '1' ? 1 : 0, no:tfS_(p.no).slice(0, 40), npp:'' };   /* bệnh viện ngoài bảng (hợp đồng còn dài) vẫn cập nhật được */
   if(!row.name || !flwKinds_(row.g).length) return { ok:false, error:'Chưa rõ bệnh viện hoặc nhóm sản phẩm.' };
   var v = { stage:p.stage, join:tfS_(p.join), why:p.why, code:p.code, qty:p.qty, start:p.start, dur:p.dur, note:p.note, kind:p.kind };
-  if(v.join !== 'no'){ if(!(flwNum_(v.qty) > 0)) return { ok:false, code:'QTY', error:'Nhập số lượng một năm.' }; if(!flwMon_(v.start)) return { ok:false, code:'START', error:'Chọn tháng gói tới có hiệu lực.' }; }
+  if(v.join !== 'no'){ if(!(flwNum_(v.qty) > 0)) return { ok:false, code:'QTY', error:'Nhập số lượng một năm.' }; if(!flwMon_(v.start)) return { ok:false, code:'START', error:'Chọn tháng gói thầu tới có hiệu lực.' }; }
   var r = flwApply_(row, v, p, tfS_(p.src).slice(0, 40) || 'Tender Map', tfS_(p.rid).slice(0, 80)); if(!r || !r.ok) return r || { ok:false, error:'Chưa ghi được.' };
   var st = flwState_(row, flwIndex_(flwCases_(), function(c){ return [c.hosp]; }, function(c){ return c.prov; })), ca = { n6:0, last:null }; try{ ca = flwCare_()(row); }catch(e){}
   if(x){ try{ flwPutRow_(sh, x, st, ca); }catch(e){ r.shErr = String(e && e.message || e); } } if(book && !r.dup) flwLog_(book, row, st);

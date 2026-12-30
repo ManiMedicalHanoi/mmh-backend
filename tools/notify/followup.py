@@ -10,8 +10,8 @@ APP = {'surg': 'crm-surgical', 'dent': 'crm-dental'}
 MAP = 'https://manimedicalhanoi.github.io/Tender-Result/kqtt/'
 GN = {'MK-DAO': 'Dao nhãn khoa', 'MK-CHI': 'Chỉ khâu nhãn khoa', 'NG-MANIPLER': 'Kìm đính da', 'MK-MOC-BE': 'Móc mở vùng bè', 'MK-KEP': 'Kìm vi phẫu', 'NK-MUI-KHOAN': 'Mũi khoan nha khoa', 'NK-TRAM-TAY': 'Trâm tay',
       'NK-TRAM-MAY': 'Trâm máy', 'NK-TRAM-BIT': 'Dụng cụ trám bít', 'NK-CHI': 'Chỉ khâu nha khoa', 'NK-COMPOSITE': 'Composite', 'NK-KEO-DAN': 'Keo dán', 'NK-TAY-TRANG': 'Tẩy trắng'}
-TT = {'mt': 'Đang mời thầu', 'cho': 'Chờ kết quả', 'kh': 'Có kế hoạch mới', 'ma': 'MANI đang cung cấp', 'hk': 'Hãng khác đang cung cấp', 'ht': 'Hợp đồng đã hết'}
-UP = {'ok': 'Đã cập nhật', 'no': 'Không tham dự', 'old': 'Cần cập nhật lại', 'part': 'Thiếu số lượng, tháng', '': 'Chưa cập nhật'}
+TT = {'mt': 'Đang mời thầu', 'cho': 'Chờ kết quả', 'kh': 'Có kế hoạch mới', 'ma': 'MANI đang cung cấp', 'hk': 'Hãng khác đang cung cấp', 'ht': 'Hợp đồng đã hết hạn'}
+UP = {'ok': 'Đã cập nhật', 'no': 'Không tham dự', 'old': 'Cần cập nhật lại', 'part': 'Thiếu SL, tháng hiệu lực', '': 'Chưa cập nhật'}
 MUC = {2: ('Dự được', 'ok'), 1: ('Cần xem lại', 'warn'), -1: ('Khó dự', 'bad')}
 
 usd = lambda v: '$' + f'{float(v or 0):,.0f}'.replace(',', '.')
@@ -77,13 +77,13 @@ def section(F, d, n, cap=10):
                     [[K.esc(p), so(o['n']), so(o['ok']), so(o['old']), so(o['chua']), usd(o['sl']), usd(o['ht']), f"<b>{usd(o['sl'] + o['ht'])}</b>"] for p, o in sorted(S.items(), key=lambda x: -(x[1]['sl'] + x[1]['ht']))]
                     + [['<b>Cộng</b>'] + [f'<b>{x}</b>' for x in (so(T['n']), so(T['ok']), so(T['old']), so(T['chua']), usd(T['sl']), usd(T['ht']), usd(T['sl'] + T['ht']))]],
                     widths=[120, 70, 75, 80, 75, 90, 100, 90], right={1, 2, 3, 4, 5, 6, 7}),
-            K.foot('Một nhu cầu là một nhóm sản phẩm tại một bệnh viện: gói đang mời thầu, chờ kết quả, kế hoạch mới, hợp đồng còn từ 6 tháng trở xuống hoặc đã hết trong 12 tháng qua. Doanh số tính theo giá bán của MMH.')]
+            K.foot('Một nhu cầu là một nhóm sản phẩm tại một bệnh viện đang có gói thầu, có kế hoạch mới, có hợp đồng còn từ 6 tháng trở xuống hoặc đã hết hạn trong 12 tháng qua. Doanh số tính theo giá bán của MMH.')]
     if wk:
         def ex(r):
             if r['up'] == 'no': return K.color('Không tham dự', 'mute')
             return f"<b>{usd(r['exp'])}</b>" if r.get('exp') else K.mute('chưa có số lượng')
         rows += [K.sub(f'Sales cập nhật trong tuần · {len(wk)} nhu cầu', 'ok'),
-                 K.table(['Bệnh viện, sản phẩm', 'Số lượng/năm', 'Hiệu lực từ', 'Kỳ vọng/năm', 'Kế hoạch', 'Sales'],
+                 K.table(['Bệnh viện, sản phẩm', 'Số lượng/năm', 'Tháng hiệu lực', 'Kỳ vọng/năm', 'Kế hoạch', 'Sales'],
                          [[_hosp(r), so(r['qty']) if r.get('qty') else '—', mon(r.get('start')) or '—', ex(r), K.esc(str((r.get('why') if r['up'] == 'no' else r.get('note')) or '')[:220]), f"{K.esc(r['by'])}<br>{K.mute(str(r['at'])[11:16] + ' ' + dm(str(r['at'])))}"] for r in wk[:30]],
                          widths=[210, 75, 75, 85, 165, 90], first_bold=False, right={1})] + _cap(wk, 30, 'lần cập nhật')
     L = [r for r in A if r['up'] in ('', 'part', 'old')]; L.sort(key=lambda r: (-float(r.get('usd') or 0), str(r.get('date') or '9')))
@@ -91,15 +91,15 @@ def section(F, d, n, cap=10):
     if M:
         def muc(r):
             m = MUC.get(int(r.get('f') or 0)); return (K.color(m[0], m[1]) + (f"<br>{K.mute(r['mw'])}" if r.get('mw') else '')) if m else K.mute('chưa đủ dữ liệu')
-        rows += [K.sub(f'Gói thầu Sales chưa cập nhật · {len(M)} nhu cầu', 'warn'),
+        rows += [K.sub(f'Gói thầu chưa cập nhật · {len(M)} nhu cầu', 'warn'),
                  K.table(['Bệnh viện, sản phẩm', 'Tình trạng', 'Nhu cầu/năm', 'Mức đáp ứng MANI', 'NPP dự thầu', 'Sales'],
                          [[_hosp(r, r.get('no') or ''), K.esc(TT[r['tt']]) + (f"<br>{K.mute(dm(r['date']))}" if r.get('date') else ''), _need(r), muc(r), K.esc(r.get('npp') or 'Chưa có thông tin'), K.esc(r.get('pic') or '')] for r in M[:cap]],
                          widths=[210, 105, 85, 140, 95, 65], first_bold=False, right={2})] + _cap(M, cap, 'nhu cầu khác')
     if C:
         def gap(r):
             la = r.get('last') or None; return (f"{int(r.get('n6') or 0)} lần<br>{K.mute('gần nhất ' + dm(la[0]))}" if la else K.mute('chưa gặp'))
-        rows += [K.sub(f'Hợp đồng sắp hết hạn, đã hết, Sales chưa cập nhật · {len(C)} nhu cầu', 'warn'),
-                 K.table(['Bệnh viện, sản phẩm', 'Hãng đang cung cấp', 'Hết hạn', 'Nhu cầu/năm', 'Gặp trong 6 tháng', 'Sales'],
+        rows += [K.sub(f'Hợp đồng sắp hết hạn, đã hết hạn chưa cập nhật · {len(C)} nhu cầu', 'warn'),
+                 K.table(['Bệnh viện, sản phẩm', 'Hãng đang cung cấp', 'Hết hạn', 'Nhu cầu/năm', 'Số lần gặp/6 tháng', 'Sales'],
                          [[_hosp(r), K.esc(', '.join(r.get('br') or []) or ('MANI' if r.get('mani') else 'Chưa rõ hãng')), dm(r.get('date')) or '—', _need(r), gap(r), K.esc(r.get('pic') or '')] for r in C[:cap]],
                          widths=[225, 135, 80, 90, 105, 65], first_bold=False, right={3}, hl=lambda x: False)] + _cap(C, cap, 'nhu cầu khác')
     rows.append(K.p(K.links([('Mở Tender Map', MAP)] + [('Google Sheet ' + ('Nhãn khoa, ngoại khoa' if l == 'surg' else 'Nha khoa'), v['url']) for l, v in F.items() if v.get('url')])))
@@ -110,8 +110,8 @@ def excel(wb, F):
     A = [r for v in F.values() for r in v['rows']]
     if not A: return
     ws = wb.create_sheet('Follow up thầu')
-    ws.append(['Sales', 'Sales cập nhật', 'Nhóm sản phẩm', 'Bệnh viện', 'Tỉnh', 'Tình trạng', 'Ngày đóng thầu, hết hạn', 'Nhu cầu/năm', 'Dung lượng/năm (USD)', 'Hãng đang cung cấp', 'Số gói thầu', 'NPP dự thầu', 'Mức đáp ứng MANI', 'Mã MANI đáp ứng', 'Giá kế hoạch (đ)', 'Giá trúng TB MANI (đ)', 'Kết luận',
-               'Số lần gặp 6 tháng', 'Lần gặp gần nhất', 'Nội dung gần nhất', 'Số lượng dự kiến/năm', 'Hiệu lực từ', 'Mã sản phẩm', 'Kế hoạch, lý do', 'Kỳ vọng/năm (USD)', 'Người cập nhật', 'Cập nhật lúc'])
+    ws.append(['Sales', 'Sales cập nhật', 'Nhóm sản phẩm', 'Bệnh viện', 'Tỉnh', 'Tình trạng', 'Ngày đóng thầu, hết hạn', 'Nhu cầu/năm', 'Dung lượng/năm (USD)', 'Hãng đang cung cấp', 'Số gói thầu', 'NPP dự thầu', 'Mức đáp ứng MANI', 'Mã MANI đáp ứng', 'Giá kế hoạch (đ)', 'Giá trúng thầu TB MANI (đ)', 'Kết luận',
+               'Số lần gặp trong 6 tháng', 'Lần gặp gần nhất', 'Nội dung gần nhất', 'Số lượng/năm Sales nhập', 'Tháng hiệu lực', 'Mã sản phẩm', 'Kế hoạch, lý do', 'Kỳ vọng/năm (USD)', 'Người cập nhật', 'Cập nhật lúc'])
     for r in sorted(A, key=lambda r: (-float(r.get('usd') or 0), str(r.get('date') or '9'))):
         la = r.get('last') or ['', '', '', '']
         ws.append([r.get('pic'), UP.get(r['up'], ''), GN.get(r['g'], r['g']), r['name'], r['prov'], TT.get(r['tt'], ''), dm(r.get('date')), r.get('need') or None, round(float(r.get('usd') or 0)) or None, ', '.join(r.get('br') or []), r.get('no'), r.get('npp'), (MUC.get(int(r.get('f') or 0)) or ('',))[0],
