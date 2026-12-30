@@ -266,17 +266,17 @@ def knife_req(lot_name, spec):
     both = re.sub(r'(đánh dấu|danh dau|vạch|vach)(?:(?!\.\s|;|\n).){0,90}', ' ', both, flags=re.I)
     t = nk(both); tl = both.lower().replace(',', '.'); tn = nk(lot_name)
     # tên phần quyết định trước (vd. "Dao mổ phaco 2.8 mm" = dao rạch dù thông số có số độ), rồi mới đến thông số
-    if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g\b', tn): fam = 'mvr'
+    if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g(a|auge)?\b', tn): fam = 'mvr'
     elif re.search(r'luoi liem|crescent', tn): fam = 'liem'
     elif re.search(r'phaco|slit|keratome|\brach\b', tn) and re.search(r'\d[.,]\d{1,2} ?mm', str(lot_name).lower() + ' ' + tl): fam = 'rach'
     elif re.search(r'(15|22[.,]?5|30|45) ?(do|°)|stab|luoi thang|chich', tn): fam = 'thang'
     else:
-        fam = ('mvr' if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g\b', t) else 'liem' if re.search(r'luoi liem|crescent', t) else 'cung' if re.search(r'cung mac', t) and not re.search(r'giac mac', t) else
+        fam = ('mvr' if re.search(r'\bmvr\b|\b(19|20|21|23|24|25|27) ?g(a|auge)?\b', t) else 'liem' if re.search(r'luoi liem|crescent', t) else 'cung' if re.search(r'cung mac', t) and not re.search(r'giac mac', t) else
                'thang' if re.search(r'(15|22[.,]?5|30|45) ?(do|°)|stab|luoi thang|chich', t) and not re.search(r'\brach\b.*\d[.,]\d+ ?mm', t) else 'rach' if re.search(r'\brach\b|slit|keratome|giac mac|phaco', t) else '')
     if fam == 'rach' and re.search(r'luoi thang', t): fam = 'rachT'
     R = {'fam': fam, 'mm': sorted({_f(x) for x in re.findall(r'(\d[.]\d{1,2})\s*mm', tl) if 0.7 <= _f(x) <= 6}),
          'deg': sorted({_f(x) for x in re.findall(r'(\d{1,2}(?:\.\d)?)\s*(?:°|độ|do\b)', tl) if _f(x) in (0, 15, 22.5, 22, 30, 45)}),
-         'g': sorted({int(x) for x in re.findall(r'\b(19|20|21|23|24|25|27)\s?g\b', t)}),
+         'g': sorted({int(x) for x in re.findall(r'\b(19|20|21|23|24|25|27)\s?g(?:a|auge)?\b', t)}),
          'safe': bool(re.search(r'an toan|nap (chan|bao ve)', t)), 'curve': bool(re.search(r'luoi (dao )?cong|dao cong|\bcong (len|xuong)|bevel', t) and fam == 'rach'), 'short': bool(re.search(r'dau ngan', t))}
     R['deg'] = [22.5 if d == 22 else d for d in R['deg']]
     return R
