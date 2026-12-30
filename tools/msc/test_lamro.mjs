@@ -69,6 +69,8 @@ x = G.lrRows_().by.IB2600000001; assert.equal(w.changed, 1); assert.equal(x.a, 2
 G.lrAction_({ op: 'put', items: J([it('IB2600000001', [])]) }); assert.equal(G.lrRows_().by.IB2600000001.n, 2);
 /* 7. đã đóng thầu: xem lại 1 lần sau giờ đóng rồi thôi */
 G.HITS = [h('IB2600000003-00', vn(-10))]; assert.equal(G.lrAction_({ op: 'list' }).due, 1); G.lrAction_({ op: 'put', items: J([Object.assign(it('IB2600000001', []), { no: 'IB2600000003', c: day(-10) })]) }); assert.equal(G.lrAction_({ op: 'list' }).due, 0);
+/* 7b. vừa đóng thầu, đã xem Làm rõ nhưng CHƯA đọc phạm vi cung cấp ⇒ vẫn giao, chỉ đọc phạm vi (lr = 0) */
+{ const w0 = G.WF; G.WF = {}; const q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 1); assert.equal(q.items[0].no, 'IB2600000003'); assert.equal(q.items[0].lr, 0); assert.equal(q.items[0].g, 1); G.WF = w0; assert.equal(G.lrAction_({ op: 'list' }).due, 0); }
 r = G.lrAction_({}); assert.equal(r.has, 1); assert.equal(r.files, 4); assert.equal(r.filesDone, 1);
 /* 8. phạm vi cung cấp của gói chào giá trực tuyến rút gọn (30/12/2026): giá gói ở detail, hàng hóa kèm hãng, mã, xuất xứ, thông số ở lcnt_tbmcgtt_hsmt */
 { const { luat, docGoi, dongMayChu, tuChaoGia } = await import('./phamvi.mjs'); luat(new URL('../../backends/tender-info', import.meta.url).pathname);
