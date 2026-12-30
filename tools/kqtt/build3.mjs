@@ -13,6 +13,7 @@ const H = loc(), NM = loc(), PV = loc(), RATE = 26000;
 import vm from 'node:vm';
 const WP = { console, wtS_: v => v == null ? '' : String(v).trim(), PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) } }; vm.createContext(WP);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'backends/tender-info/MMH_WatchPrice.gs'), 'utf8'), WP);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'backends/tender-info/MMH_WatchSuspect.gs'), 'utf8'), WP);   // wtqStrict_: lọc chặt dao, chỉ khâu nhãn khoa
 const PT = { rows: {} }, PC = new Map();
 const priceOf = (g, t) => { t = t || ''; if (g === 'NK-KEO-DAN' && /Acid/.test(t)) return 0; if (g === 'NK-TAY-TRANG' && !/Tẩy trắng/.test(t)) return 0;
   const k = g + '|' + t; if (!PC.has(k)) { const l2 = WP.wtpL2_(g, t), u = l2 ? WP.wtpPrice_(PT, l2) : null; PC.set(k, u ? u.usd : 0); } return PC.get(k); };
@@ -91,11 +92,20 @@ const viaOf = a => { const w = a[9]; if (w === HV || w === IC) return -1; const 
 const rows = []; let nVia = 0; for (const a of D.rows) { if (!a[0]) continue; const via = HV >= 0 || IC >= 0 ? viaOf(a) : -1; if (via >= 0) nVia++; rows.push([a[0], a[1], a[2], a[3], a[5], a[6], a[7], hRef(D.hosps[a[8]]), a[9], a[10], a[13], NM.i(D.names[a[14]]), est(a), via]); }
 console.log('Hàng qua đại lý ủy quyền (Hùng Vĩ / I-Care):', nVia, 'dòng');
 { let s = 0, n = 0, no = 0, un = 0; for (const r of rows) { const e = r[12]; if (e > 0) { s += e; n++; } else if (e === -1) no++; else if (e === -2) un++; } console.log('Giá trị theo giá MMH (mọi hãng):', n, 'dòng · tổng', Math.round(s), 'USD · chưa có giá', no, '· đơn vị chưa khớp', un); }
-const CUT = (() => { const d = new Date(Date.now() + 7 * 3600e3 - 118 * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();   // gói trong ~4 tháng gần nhất cho màn hình Tiến độ thầu
-const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT || (p[3] === 5 && p[0] === 1)).map(p => { const q = p.slice(); q[4] = hRef(D.hosps[p[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[p[10]]); return q; });
-const pkSet = new Set(packs.filter(p => p[0] !== 0).map(p => p[11])), bm = new Map();
-for (const b of D.bids || []) { if (!pkSet.has(b[0])) continue; const k = b[0] + '|' + b[2]; let o = bm.get(k); if (!o) bm.set(k, o = [b[0], 0, b[2], 0, 0]); o[3] += b[3] || 0; if (b[4]) o[4] = 1; }
-const kqk = (D.packs || []).filter(p => p[0] === 2 && !(p[1] >= CUT || p[12] >= CUT)).map(p => p[11]);
+/* CỬA SỔ GÓI THẦU (30/12/2026, người dùng: xem gói thầu theo thời gian rộng hơn): 12 tháng gần nhất, trước đây ~4 tháng (118 ngày).
+   Gói cũ hơn 118 ngày chỉ giữ khi có hàng nhóm MMH (mặt hàng trúng thầu, dòng danh mục đọc trong hồ sơ, hoặc NPP của MMH đang dự) để gói dữ liệu không phình ra — lọc ở `gonGoi()` sau khi có dl / ia. */
+const DAYS = 366, NEAR = 118, ymdBack = n => { const d = new Date(Date.now() + 7 * 3600e3 - n * 864e5); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
+const CUT = ymdBack(DAYS), CUTN = ymdBack(NEAR), gan = p => p[1] >= CUTN || p[12] >= CUTN || (p[3] === 5 && p[0] === 1);
+const packs = (D.packs || []).filter(p => p[1] >= CUT || p[12] >= CUT || (p[3] === 5 && p[0] === 1)).map(p => p.slice());
+let bm = new Map(), kqk = [];
+function gonGoi() { const MG = new Set(D.groups.filter(g => g.mmh).map(g => g.id)), MR = new Set(rows.filter(r => D.groups[r[1]].mmh).map(r => r[9])), n0 = packs.length;
+  const co = p => p[0] === 2 ? MR.has(p[11]) : (dl[p[11]] || []).some(l => MG.has(l[11])) || (ia[p[11]] || []).some(d => (d.r || []).some(r => MG.has(r[6])));
+  for (let i = packs.length - 1; i >= 0; i--) if (!gan(packs[i]) && !co(packs[i])) packs.splice(i, 1);
+  for (const q of packs) { q[4] = hRef(D.hosps[q[4]] || ['', '', 0, '', '']); q[10] = NM.i(D.names[q[10]]); }
+  const pkSet = new Set(packs.filter(p => p[0] !== 0).map(p => p[11])), kq = new Set(packs.filter(p => p[0] === 2).map(p => p[11]));
+  for (const b of D.bids || []) { if (!pkSet.has(b[0])) continue; const k = b[0] + '|' + b[2]; let o = bm.get(k); if (!o) bm.set(k, o = [b[0], 0, b[2], 0, 0]); o[3] += b[3] || 0; if (b[4]) o[4] = 1; }
+  kqk = [...new Set((D.packs || []).filter(p => p[0] === 2 && !kq.has(p[11])).map(p => p[11]))];
+  console.log('Gói thầu 12 tháng:', n0, '⇒ giữ', packs.length, '(trong', NEAR, 'ngày:', packs.filter(gan).length + ')'); }
 
 /* Cập nhật bởi Sales (Tender Map): Follow up by Account + Theo dõi thầu của CRM Surgical, cơ hội của CRM Dental */
 let sales = null;
@@ -132,20 +142,21 @@ if (process.env.KQTT_LIVE) {
   if (process.env.KQTT_LIVE && KEY && nos.length) { const r = await tiPost({ action: 'botMarket', op: 'durq', nos: nos.slice(0, 3000), cap: +process.env.KQTT_DURCAP || 600, run: '1' }); console.log('Xếp đọc thời hạn hợp đồng:', r ? JSON.stringify({ waiting: r.waiting, added: (r.added || []).length, wrote: r.wrote, pending: r.pending, have: r.have, busy: r.busy, tried: r.tried, st: r.st, nodur: r.nodur, err: r.error }) : 'không gọi được'); }
   if (process.env.KQTT_LIVE && KEY) { const t = await tiPost({ action: 'botMarket', op: 'durtab' }); console.log('Tab Hiệu lực hợp đồng:', t ? JSON.stringify({ n: t.n, err: t.error }) : 'không gọi được'); } }
 /* dòng danh mục hàng hóa đọc được trong HSMT / QĐ KHLCNT (Claude đã xác nhận) — tender-info ▸ MMH_WatchDocL.gs: gói chưa có kết quả ⇒ app hiện "Phần có thể có hàng MANI"; gói có kết quả ⇒ % giá trúng so giá kế hoạch */
-const dl = {}; let dlAll = null, iaAll = null;   // 20/12/2026: giữ danh sách số gói máy chủ trả về để đo độ phủ hiển thị (cuối file)
+const dl = {}, rd = []; let dlAll = null, iaAll = null;   // 20/12/2026: giữ danh sách số gói máy chủ trả về để đo độ phủ hiển thị (cuối file)
 if (process.env.KQTT_LIVE && KEY) { const r = await tiPost({ action: 'botMarket', op: 'docl' });
   if (r && r.ok) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
     const used = new Set([...packs.map(p => p[11]), ...rows.map(r => r[9])]); let n = 0;
     for (const [b, L] of Object.entries(r.ix || {})) { const i = PI.get(String(b).toUpperCase()); if (i == null || !used.has(i)) continue; dl[i] = L; n++; }
     dlAll = Object.keys(r.ix || {});
-    console.log('Dòng danh mục HSMT / KHLCNT:', JSON.stringify({ server: r.n, lines: r.lines, inBundle: n })); } else console.log('docl lỗi', r && (r.error || r.code)); }
+    { const inW = new Set(packs.filter(p => p[0] !== 2).map(p => p[11])); for (const b of r.rd || []) { const i = PI.get(String(b).toUpperCase()); if (i != null && inW.has(i)) rd.push(i); } }   // đã đọc hồ sơ, không có hàng nhóm MMH ⇒ app ẩn
+    console.log('Dòng danh mục HSMT / KHLCNT:', JSON.stringify({ server: r.n, lines: r.lines, inBundle: n, daDocKhongCo: (r.rd || []).length, trongApp: rd.length })); } else console.log('docl lỗi', r && (r.error || r.code)); }
 /* 14/12/2026 (người dùng: "bấm thông báo kế hoạch mà không thấy trong đó có sản phẩm nào"): TOÀN BỘ danh mục hàng hóa đọc được trong QĐ phê duyệt KHLCNT / HSMT
    (tender-info MMH_WatchItems.gs, Claude dựng lại bảng) ⇒ ia[chỉ số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}]
    — chỉ gói chưa có kết quả (kế hoạch / mời thầu) của app. Đồng thời báo máy chủ các gói này để dựng danh mục trước (op=itwant). */
 const ia = {};
 if (process.env.KQTT_LIVE && KEY) {
   const open = packs.filter(p => p[0] !== 2).sort((x, y) => (y[1] || 0) - (x[1] || 0)), want = [];
-  for (const p of open) { const m = /(IB|PL)\d{8,}/i.exec(String(D.pkgs[p[11]] || '')); if (m) want.push(m[0].toUpperCase()); }
+  for (const p of open) { if (!gan(p)) continue; const m = /(IB|PL)\d{8,}/i.exec(String(D.pkgs[p[11]] || '')); if (m) want.push(m[0].toUpperCase()); }   // chỉ gói gần đây: dựng danh mục tốn phí Claude
   const w = await tiPost({ action: 'botText', op: 'itwant', nos: want.slice(0, 3000) }); console.log('Gói cần dựng danh mục hàng hóa:', want.length, w && w.ok ? 'đã báo máy chủ' : 'lỗi ' + (w && w.error));
   const r = await tiPost({ action: 'botMarket', op: 'docl', all: '1', maxR: 80 });
   if (r && r.ok && r.ia) { const PI = new Map(); D.pkgs.forEach((k, i) => { const m = /(IB|PL)\d{8,}/i.exec(String(k || '')); if (m && !PI.has(m[0].toUpperCase())) PI.set(m[0].toUpperCase(), i); });
@@ -153,18 +164,40 @@ if (process.env.KQTT_LIVE && KEY) {
     for (const [b, docs] of Object.entries(r.ia)) { const i = PI.get(String(b).toUpperCase()); if (i == null || !use.has(i)) continue; ia[i] = docs; n++; it += docs.reduce((t, d) => t + d.r.length, 0); }
     iaAll = Object.keys(r.ia);
     console.log('Danh mục hàng hóa đầy đủ:', JSON.stringify({ server: Object.keys(r.ia).length, inBundle: n, items: it })); } else console.log('docl all lỗi', r && (r.error || r.code)); }
+/* 30/12/2026 (người dùng: "một số gói bản chất không có dao, chỉ khâu nhưng hệ thống vẫn show ra"): dòng danh mục trong hồ sơ qua cùng bộ lọc chặt với kết quả trúng thầu, email thầu
+   (wtqStrict_): chỉ khâu ngoại khoa thường (5/0, chỉ tơ, catgut…) không phải chỉ nhãn khoa, lưỡi dao mổ số 10 đến 24 không phải dao nhãn khoa ⇒ bỏ nhãn nhóm hàng, dòng vẫn còn trong danh mục của gói */
+{ const HN = new Map(packs.map(p => [p[11], (D.hosps[p[4]] || [])[1] || ''])), le = u => /^(cái|chiếc|cây|con|sợi|tép|liếp)$/i.test(String(u || '').trim()), bo = {}; let n = 0;
+  const loai = (g, ten, dvt, gia, ki) => { if (!g) return false; let w = ''; try { w = WP.wtqStrict_(g, String(ten || ''), { buyer: HN.get(ki) || '', cfg: '', price: gia, pc: le(dvt) ? gia : 0 }); } catch (e) { return false; } if (w) { n++; bo[g] = (bo[g] || 0) + 1; } return !!w; };
+  for (const ki in ia) for (const d of ia[ki]) for (const r of d.r || []) if (r[6] && loai(r[6], r[0], r[2], +r[4] || 0, +ki)) r[6] = '';
+  for (const ki in dl) if (HN.has(+ki)) for (const l of dl[ki]) if (l[11] && loai(l[11], l[2], l[3], +l[5] || 0, +ki)) l[11] = '';
+  console.log('Lọc chặt dòng danh mục trong hồ sơ, bỏ nhãn nhóm hàng:', n, JSON.stringify(bo)); }
+gonGoi();
+/* GIÁ TRỊ ƯỚC TÍNH CỦA TỪNG GÓI (30/12/2026, người dùng: "sorting theo giá trị ước tính, theo các mặt hàng mà MMH có thể tham dự, thay vì giá gói thầu"):
+   pe[chỉ số gói] = [[mã nhóm SP, USD, số mặt hàng, số mặt hàng chưa tính được], …] — chỉ gói chưa có kết quả.
+   Mặt hàng = dòng danh mục đầy đủ (ia) thuộc nhóm hàng MMH; gói chưa dựng danh mục đầy đủ ⇒ dòng Claude đã xác nhận trong hồ sơ (dl).
+   USD = số lượng quy ra cái × giá bán TB MMH → NPP (wtpEst_, cùng cách tính với email thầu). Thiếu số lượng, đơn vị không quy đổi được, hoặc giá MMH > 4 lần giá kế hoạch
+   (đơn vị chưa khớp) ⇒ không tính, đếm vào cột cuối. Chỉ mang con số đã nhân, KHÔNG mang giá bán. */
+const pe = {}; { const MG = new Set(D.groups.filter(g => g.mmh).map(g => g.id)); let n = 0, du = 0, no = 0, tot = 0;
+  const uoc = (g, ten, dvt, sl, gia) => { const e = WP.wtpEst_(PT, g, ten, '', dvt, sl, '', gia); return !(e.usd > 0) || (gia > 0 && e.usd / sl * RATE > 4 * gia) ? 0 : e.usd; };
+  for (const ki of new Set(packs.filter(p => p[0] !== 2).map(p => p[11]))) { const o = new Map(), add = (g, v) => { let z = o.get(g); if (!z) o.set(g, z = [g, 0, 0, 0]); z[1] += v; z[2]++; if (!v) z[3]++; };
+    const A = (ia[ki] || []).slice().sort((x, y) => (y.r || []).length - (x.r || []).length).map(d => (d.r || []).filter(r => MG.has(r[6]))).filter(l => l.length);
+    /* nhiều tài liệu của cùng gói (QĐ KHLCNT + HSMT) lặp danh mục ⇒ mỗi nhóm lấy tài liệu có giá trị lớn nhất, không cộng dồn */
+    if (A.length) { const best = new Map(); for (const l of A) { const t = new Map(); for (const r of l) { const v = uoc(r[6], r[0], r[2], +r[3] || 0, +r[4] || 0); let z = t.get(r[6]); if (!z) t.set(r[6], z = [r[6], 0, 0, 0]); z[1] += v; z[2]++; if (!v) z[3]++; } for (const [g, z] of t) { const b = best.get(g); if (!b || z[1] > b[1] || (z[1] === b[1] && z[2] > b[2])) best.set(g, z); } } for (const [g, z] of best) o.set(g, z); }
+    else for (const l of dl[ki] || []) if (MG.has(l[11])) add(l[11], uoc(l[11], l[2], l[3], +l[4] || 0, +l[5] || 0));
+    if (!o.size) continue; n++; const L = [...o.values()].map(z => [z[0], Math.round(z[1]), z[2], z[3]]), t = L.reduce((x, z) => x + z[1], 0); pe[ki] = L; if (t > 0) du++; else no++; tot += t; }
+  console.log('Giá trị ước tính từng gói:', JSON.stringify({ goiCoHangMMH: n, tinhDuoc: du, chuaCoSoLuong: no })); }
 const data = { v: 3, built: D.built, at: new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), spec: D.spec,
-  groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, ia, forms: D.forms, sales,
+  groups: D.groups.map(g => ({ id: g.id, sp: g.sp, name: g.name, short: g.short, unit: g.unit, glyph: g.glyph, mmh: g.mmh })), rows, packs, bids: [...bm.values()], kqk, dl, ia, pe, rd, days: DAYS, forms: D.forms, sales,
   brands: D.brands.map(b => /humanoptic/i.test(b) ? 'HumanOptics' : b), types: D.types, hosps: H.a.map(s => JSON.parse(s)), wins: D.wins, winNpp: D.winNpp, pkgs: D.pkgs, names: NM.a, provs: PV.a, img: JSON.parse(fs.readFileSync(path.join(HERE, 'thumbs.json'), 'utf8')) };
 /* 20/12/2026 — ĐỘ PHỦ HIỂN THỊ (chỉ số đếm, in ra nhật ký): dữ liệu đã tải + đã phân tích có lên màn hình Tiến độ thầu không.
-   Gói trong app = D.packs (build2: có mặt hàng nhóm SP / Tổng hợp gói thầu ghi chuyên khoa / chủ đầu tư là BV mắt · RHM / tên gói có chữ nhãn khoa · nha khoa), cửa sổ ~4 tháng. */
+   Gói trong app = D.packs (build2: có mặt hàng nhóm SP / Tổng hợp gói thầu ghi chuyên khoa / chủ đầu tư là BV mắt · RHM / tên gói có chữ nhãn khoa · nha khoa), cửa sổ 12 tháng. */
 try {
   const today = (() => { const d = new Date(Date.now() + 7 * 3600e3); return d.getUTCFullYear() * 1e4 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); })();
   const noOf = i => { const m = /(IB|PL)\d{8,}/i.exec(String(D.pkgs[i] || '')); return m ? m[0].toUpperCase() : ''; };
   const allNo = new Map(); for (const p of D.packs || []) { const n = noOf(p[11]); if (n && !allNo.has(n)) allNo.set(n, p); }
   const winNo = new Set(packs.map(p => noOf(p[11])).filter(Boolean)), rowPk = new Set(rows.map(r => r[9]));
   const st = i => packs.filter(p => p[0] === i), cnt = (L, f) => L.filter(f).length;
-  const KH = st(0), TB = st(1), KQ = st(2), closed = TB.filter(p => p[12] && p[12] < today);
+  const KH = st(0).filter(gan), TB = st(1).filter(gan), KQ = st(2).filter(gan), closed = TB.filter(p => p[12] && p[12] < today);
   const split = L => { if (!L) return null; const o = { server: L.length, inApp: 0, old: 0, notInApp: 0, notPL: 0, notIB: 0 };
     for (const b of L) { const k = String(b).toUpperCase(); if (winNo.has(k)) o.inApp++; else if (allNo.has(k)) o.old++; else { o.notInApp++; if (/^PL/.test(k)) o.notPL++; else o.notIB++; } } return o; };
   const newest = i => (D.packs || []).filter(p => p[0] === i).reduce((m, p) => Math.max(m, p[1] || 0), 0);
