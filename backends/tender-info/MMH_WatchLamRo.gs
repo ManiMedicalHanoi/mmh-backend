@@ -12,7 +12,7 @@
    Không phân tích nội dung (người dùng tự phân tích sau). Sheet ẩn THEO DÕI · LÀM RÕ HSMT: 1 dòng / số TBMT.
    Khoá ghi: getUserLock (web app chạy bằng 1 tài khoản) — không tranh khoá chung với bot tải hồ sơ.
    ════════════════════════════════════════════════════════════════════ */
-const LR = { SH: 'THEO DÕI · LÀM RÕ HSMT', DIR: 'Yêu cầu làm rõ HSMT', TYPE: 'Yêu cầu làm rõ HSMT', EVERY_H: 5, BACK: 45, MAX_TRY: 4, SLOT: 12, SEC: 210,
+const LR = { SH: 'THEO DÕI · LÀM RÕ HSMT', DIR: 'Yêu cầu làm rõ HSMT', TYPE: 'Yêu cầu làm rõ HSMT', EVERY_H: 5, BACK: 45, PV_BACK: 150, MAX_TRY: 4, SLOT: 12, SEC: 210,
   HEAD: ['Số TBMT', 'Chủ đầu tư', 'Tên gói', 'Đóng thầu', 'Số yêu cầu', 'Đã trả lời', 'Mới nhất', 'Kiểm lúc', 'Thư mục', 'Bản tổng hợp', 'Tệp (JSON)', 'Dấu', 'Ưu tiên'] };
 
 function lrAction_(p) {
@@ -41,14 +41,15 @@ function lrLeft_(f) { return wtaLeft_(f); }   // cùng luật thử lại với 
 
 /** gói TBMT cần xem mục Làm rõ: còn hạn đóng thầu (mỗi EVERY_H giờ) · đã đóng ≤ BACK ngày mà chưa xem lại sau giờ đóng thầu */
 function lrList_(p) {
-  const of = Math.max(1, +p.of || 1), shard = (+p.shard || 0) % of, S = lrRows_(), today = wtaDaysAgo_(0), back = wtaDaysAgo_(LR.BACK), fresh = wtaDaysAgo_(25), P = {}, only = wtS_(p.only).toUpperCase().split(/[ ,;]+/).map(wtBare_).filter(String);
+  const of = Math.max(1, +p.of || 1), shard = (+p.shard || 0) % of, S = lrRows_(), today = wtaDaysAgo_(0), back = wtaDaysAgo_(LR.BACK), fresh = wtaDaysAgo_(25), P = {}, PV = wtiWf_(), pvB = wtaDaysAgo_(LR.PV_BACK), only = wtS_(p.only).toUpperCase().split(/[ ,;]+/).map(wtBare_).filter(String);
   wtHits_(wtBook_()).forEach(function (h) {
     if (h.type !== 'tbmt') return;
     const b = wtBare_(h.no), I = h.info || {}; if (!/^IB\d{8,}$/.test(b)) return;
     if (only.length && only.indexOf(b) < 0) return;
     const c = wtpiDay_(I.close || I.open || (I.fields || {})['Thời điểm đóng thầu'] || ''), d = wtS_(h.date).slice(0, 10);
-    if (!only.length && (c ? c < back : d < fresh)) return;
-    const o = P[b] || (P[b] = { no: b, inv: '', name: '', close: '', pri: 9, u: '' });
+    const cu = c ? c < back : d < fresh;   // quá lượt xem làm rõ ⇒ chỉ còn cần đọc phạm vi cung cấp (30/12/2026)
+    if (!only.length && cu && (PV[b] || (c || d) < pvB)) return;
+    const o = P[b] || (P[b] = { no: b, inv: '', name: '', close: '', pri: 9, u: '', cu: 1 }); if (!cu) o.cu = 0;
     if (/render=detail/.test(wtS_(I.url))) o.u = wtS_(I.url);
     if (c > o.close) o.close = c;   // gói gia hạn: lấy giờ đóng thầu muộn nhất
     if (!o.inv && h.investor && h.investor !== '(đang tra)') o.inv = h.investor;
@@ -59,11 +60,12 @@ function lrList_(p) {
   L.forEach(function (o) {
     const r = S.by[o.no]; o.at = r ? r.at : ''; const open = !o.close || o.close >= today; o.open = open;
     let hs = 0; for (let i = 0; i < o.no.length; i++) hs = (hs * 31 + o.no.charCodeAt(i)) >>> 0;
-    o.due = hs % of !== shard ? false : only.length || !o.at || (open ? lrHours_(o.at) >= LR.EVERY_H : o.at.slice(0, 10) <= o.close);
+    o.g = PV[o.no] ? 0 : 1; o.lr = o.cu && !only.length ? 0 : 1;
+    o.due = hs % of !== shard ? false : o.lr === 0 ? !!o.g : (o.g && open) || only.length || !o.at || (open ? lrHours_(o.at) >= LR.EVERY_H : o.at.slice(0, 10) <= o.close);
   });
-  const due = L.filter(function (o) { return o.due; }).sort(function (a, b) { return (b.open ? 1 : 0) - (a.open ? 1 : 0) || (a.open ? wtS_(a.close || '9').localeCompare(b.close || '9') : wtS_(b.close).localeCompare(a.close)) || a.pri - b.pri; });
-  return { ok: true, all: L.length, open: L.filter(function (o) { return o.open; }).length, due: due.length,
-    items: due.slice(0, Math.min(+p.n || 300, 800)).map(function (o) { return { no: o.no, u: o.u, c: o.close, i: o.inv, nm: wtS_(o.name).slice(0, 300), p: o.pri }; }) };
+  const due = L.filter(function (o) { return o.due; }).sort(function (a, b) { return (b.lr - a.lr) || (b.open ? 1 : 0) - (a.open ? 1 : 0) || (a.open ? wtS_(a.close || '9').localeCompare(b.close || '9') : wtS_(b.close).localeCompare(a.close)) || a.pri - b.pri; });
+  return { ok: true, all: L.length, open: L.filter(function (o) { return o.open; }).length, due: due.length, pv: L.filter(function (o) { return o.g; }).length,
+    items: due.slice(0, Math.min(+p.n || 300, 800)).map(function (o) { return { no: o.no, u: o.u, c: o.close, i: o.inv, nm: wtS_(o.name).slice(0, 300), p: o.pri, g: o.g, lr: o.lr }; }) };
 }
 
 function lrEsc_(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>'); }

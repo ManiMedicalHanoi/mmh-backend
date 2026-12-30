@@ -7,12 +7,14 @@
 // Kho công khai ⇒ nhật ký chỉ in số TBMT + số đếm, không in nội dung hỏi đáp.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
+import { luat, docGoi, dongMayChu } from './phamvi.mjs';   // 30/12/2026: đọc luôn phạm vi cung cấp + giá từng phần của gói (trang trả sẵn, không cần Agent)
 const MODE = process.env.LR_MODE || 'run', URL0 = process.env.WT_URL || '', KEY = process.env.WT_BOT_KEY || '';
 const MAX_MS = (+process.env.LR_MIN || 25) * 60e3, T0 = Date.now(), PAR = Math.max(1, Math.min(+process.env.LR_PAR || 3, 4)), OUT = process.env.LR_OUT || '';
 const HOME = 'https://muasamcong.mof.gov.vn/', SH = +process.env.LR_SHARD || 0, OF = Math.max(1, +process.env.LR_SHARDS || 1);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const say = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a), sleep = ms => new Promise(r => setTimeout(r, ms));
 
+try { luat(process.env.LR_LUAT || '.'); } catch (e) { say('chưa nạp được quy tắc nhóm sản phẩm:', e.message.slice(0, 100)); }
 async function api(body) {
   for (let i = 0, busy = 0; i < 4 && busy < 12; i++) {
     try {
@@ -51,7 +53,17 @@ async function mkTab(k) {
     try { const j = JSON.parse(body); (Array.isArray(j) ? j : [j]).forEach(q => (q.query || []).forEach(x => { x.filters = (x.filters || []).filter(f => f.fieldName !== 'caseKHKQ'); })); body = JSON.stringify(j); } catch (e) {}
     await route.continue({ postData: body });
   });
-  const TAB = ':is(a,button,li,span):text-is("Làm rõ HSMT"):visible';
+  const TAB = ':is(a,button,li,span):text-is("Làm rõ HSMT"):visible', PV = { ttc: null, hsmt: null };
+  pg.on('response', async r => { const u = r.url(); if (!/lcnt_tbmt_(ttc|hsmt)/.test(u) || r.request().method() !== 'POST') return; try { PV[/hsmt/.test(u) ? 'hsmt' : 'ttc'] = await r.json(); } catch (e) {} });
+  /** phạm vi cung cấp của gói đang mở; null = chưa đọc được (lượt sau đọc lại) */
+  async function hang(it) {
+    const cho = async (f, ms) => { for (const t = Date.now(); Date.now() - t < ms;) { if (f()) return true; await sleep(300); } return !!f(); };
+    if (!PV.ttc) await cho(() => PV.ttc, 6000);
+    if (!PV.hsmt) for (let i = 0; i < 2 && !PV.hsmt; i++) { await clean(pg); await pg.locator(':is(a,button,li,span):text-is("Hồ sơ mời thầu"):visible').last().click({ timeout: 4000 }).catch(() => {}); await cho(() => PV.hsmt, 9000); }
+    if (!PV.ttc && !PV.hsmt) return null;
+    const g = docGoi(PV.ttc, PV.hsmt), D = dongMayChu(g, { inv: it.i || '', name: it.nm || '' }, 250);
+    return { ok: PV.hsmt ? 1 : 0, all: D.all, co: D.co, rows: D.rows, price: g.price, sec: g.sec, lots: g.lots.length, plan: g.plan };
+  }
   async function find(no) {
     await pg.goto(HOME, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await pg.waitForSelector('input[placeholder*="IB000202"]:visible', { timeout: 40000 }); await sleep(2000); await clean(pg);
@@ -68,8 +80,10 @@ async function mkTab(k) {
       try {
         if (!u || i === 2) u = await find(it.no);
         if (u === 'none') { say(`[${k}] ${it.no}: tìm trên muasamcong không ra`); return 'none'; }
+        PV.ttc = null; PV.hsmt = null;
         await pg.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 });
         const t = pg.locator(TAB).first();
+        if (it.lr === 0) { await pg.locator(':is(a,button,li,span):text-is("Hồ sơ mời thầu"):visible').first().waitFor({ timeout: 30000 }).catch(() => {}); it.pv = await hang(it).catch(() => null); if (it.pv) return []; why = 'chưa đọc được phạm vi cung cấp'; continue; }
         // trang kết quả nhập ngoài hệ thống / chào giá rút gọn: không có mục Làm rõ
         const has = await Promise.race([t.waitFor({ timeout: 30000 }).then(() => 1, () => 0), pg.waitForFunction(() => /Thông tin chung/.test(document.body.innerText) && !/Làm rõ HSMT/.test(document.body.innerText) && document.querySelectorAll('.infomation__content').length > 5, null, { timeout: 30000, polling: 1500 }).then(() => sleep(4000)).then(() => 2, () => 0)]);
         if (has === 2 && !(await t.count())) return [];
@@ -78,7 +92,8 @@ async function mkTab(k) {
         for (let c = 0; c < 3; c++) { await clean(pg); await t.click({ timeout: 4000 }).catch(() => {}); const w = await Promise.race([wait, sleep(3500).then(() => 0)]); if (w) break; }
         const r = await wait; if (!r || r.status() !== 200) { why = r ? 'HTTP ' + r.status() : 'không có phản hồi'; continue; }
         if (!(r.request().postData() || '').includes(it.no)) { why = 'link mở ra gói khác'; u = ''; continue; }
-        return parse(await r.json());
+        const L = parse(await r.json()); if (it.g) it.pv = await hang(it).catch(() => null);
+        return L;
       } catch (e) { why = e.message.split('\n')[0].slice(0, 90); }
       await sleep(1500 * (i + 1));
     }
@@ -87,14 +102,14 @@ async function mkTab(k) {
 }
 
 let Q = [];
-if (MODE === 'local') Q = (process.env.LR_NOS || '').split(/[ ,]+/).filter(Boolean).map(no => ({ no }));
+if (MODE === 'local') Q = (process.env.LR_NOS || '').split(/[ ,]+/).filter(Boolean).map(no => ({ no, g: 1 }));
 else {
   if (!URL0 || !KEY) { console.error('Thiếu WT_URL / WT_BOT_KEY'); process.exit(1); }
   const L = await api({ op: 'list', n: +process.env.LR_N || 400, only: process.env.LR_NOS || '', shard: SH, of: OF });
   if (!L.ok) { console.error('::error::' + (L.error || 'botLr list lỗi')); process.exit(1); }
-  Q = L.items || []; say(`Máy chủ giao ${Q.length} gói cần xem yêu cầu làm rõ (còn hạn đóng thầu ${L.open}, đến lượt ${L.due})`);
+  Q = L.items || []; if (L.pv != null) say(`Gói chưa đọc phạm vi cung cấp: ${L.pv}`); say(`Máy chủ giao ${Q.length} gói cần xem yêu cầu làm rõ (còn hạn đóng thầu ${L.open}, đến lượt ${L.due})`);
 }
-const total = { pk: 0, has: 0, req: 0, ans: 0, err: 0, none: 0, files: 0 }, RES = []; let BUF = [], PUT = Promise.resolve();
+const total = { pk: 0, has: 0, req: 0, ans: 0, err: 0, none: 0, files: 0, pv: 0, pvMmh: 0, pvGia: 0, pvErr: 0 }, RES = []; let BUF = [], PUT = Promise.resolve();
 /** gửi máy chủ từng đợt (lần lượt); máy chủ hết giờ ⇒ trả rest ⇒ gửi lại phần đó */
 function flush(force) {
   if (MODE !== 'run' || !BUF.length || (!force && BUF.length < 25)) return PUT;
@@ -113,6 +128,10 @@ await Promise.all(Array.from({ length: Math.min(PAR, Math.max(1, Math.ceil(Q.len
   await sleep(k * 3000); const ask = await mkTab(k);
   while (Q.length && Date.now() - T0 < MAX_MS) {
     const it = Q.shift(), L = await ask(it); total.pk++;
+    if (it.pv) { const co = it.pv.rows.filter(r => r.g); total.pv++; if (co.length) total.pvMmh++; if (co.some(r => r.price)) total.pvGia++; if (MODE !== 'run' || co.length) say(`[${k}] ${it.no}: phạm vi cung cấp ${it.pv.lots} phần · ${it.pv.all} mặt hàng · nhóm MMH ${co.length}, có đơn giá ${co.filter(r => r.price).length}, có thông số ${co.filter(r => r.spec).length}`);
+      if (MODE === 'run') { const r = await api({ action: 'botText', op: 'itput', id: 'wf:' + it.no, bare: it.no, sec: 'tbmt', kind: 'Phạm vi cung cấp', name: 'Phạm vi cung cấp (trang mời thầu)', url: it.u || '', items: it.pv.rows, all: it.pv.all, total: it.pv.price, plan: it.pv.plan, model: 'muasamcong' }); if (!r.ok) { total.pvErr++; say('  ghi phạm vi cung cấp lỗi: ' + String(r.error || '').slice(0, 120)); } } }
+    else if (it.g) total.pvErr++;
+    if (it.lr === 0) continue;
     if (L === 'none') { total.none++; continue; }
     if (!L) { total.err++; continue; }
     const na = L.filter(x => x.a || x.af || x.m.some(m => m[2])).length, nf = L.reduce((s, x) => s + (x.qf ? 1 : 0) + (x.af ? 1 : 0), 0);
