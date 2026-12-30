@@ -246,7 +246,7 @@ function flwList_(p){
 }
 function flwSave_(p){
   var me = fuMe_(p); if(me.err) return { ok:false, code:'AUTH', error:me.err };
-  var book = flwBook_(), sh = book && flwSheet_(book), x = null, row = null; if(sh) x = flwRead_(sh).filter(function(o){ return o.k === tfS_(p.k); })[0] || null;
+  var book = flwBook_(), sh = book && flwSheet_(book), x = null, row = null, pv = flwProv_(); if(sh) x = flwRead_(sh).filter(function(o){ return tfS_(p.k) ? o.k === tfS_(p.k) : o.d[1] === tfS_(p.g) && fuNk_(o.d[4]) === fuNk_(p.name) && pv(o.d[5]) === pv(p.prov); })[0] || null;   /* app chưa tải xong bảng ⇒ tìm theo tên, tỉnh, nhóm hàng */
   if(x) row = flwRowOf_(x.d); else row = { id:'', g:tfS_(p.g), gn:tfS_(p.gn).slice(0, 60), u:'', name:tfS_(p.name).slice(0, 200), prov:tfS_(p.prov).slice(0, 60), pic:tfS_(p.pic).slice(0, 40), tt:'', date:'', need:flwNum_(p.need), usd:+p.usd || 0, pu:0, br:[], mani:tfS_(p.mani) === '1' ? 1 : 0, no:tfS_(p.no).slice(0, 40), npp:'' };   /* bệnh viện ngoài bảng (hợp đồng còn dài) vẫn cập nhật được */
   if(!row.name || !flwKinds_(row.g).length) return { ok:false, error:'Chưa rõ bệnh viện hoặc nhóm sản phẩm.' };
   var v = { stage:p.stage, join:tfS_(p.join), why:p.why, code:p.code, qty:p.qty, start:p.start, dur:p.dur, note:p.note, kind:p.kind };
