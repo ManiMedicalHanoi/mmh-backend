@@ -18,6 +18,13 @@ export function luat(dir) {
 }
 export function nhom(name, ctx, pu) { if (!G) return ''; try { return (G.wtqClassify_(name, ctx, Object.assign({ cfg: ctx }, pu ? { pc: pu } : {})) || [])[0] || ''; } catch (e) { return ''; } }
 
+/** gói CHÀO GIÁ TRỰC TUYẾN RÚT GỌN (30/12/2026): trang gọi online-reoffer/detail (giá gói ở bidDetail.bidPrice / priceInit) + lcnt_tbmcgtt_hsmt (cùng dạng bảng, mẫu 02A / 02B, có sẵn hãng, mã, xuất xứ, thông số).
+    ⇒ đổi phản hồi detail về dạng ttc để docGoi đọc chung */
+export function tuChaoGia(d) {
+  if (!d || typeof d !== 'object' || !(d.reofferNo || d.priceInit || d.bidDetail)) return null;
+  const B = d.bidDetail || {}, L = [d.lotDTOList, d.bidLotList, B.lotDTOList].find(x => Array.isArray(x) && x.length) || [];
+  return { bidoNotifyContractorM: { bidPrice: B.bidPrice || d.priceInit || 0, planNo: d.planNo || B.planNo || '', lotDTOList: L } };
+}
 /** ttc = phản hồi lcnt_tbmt_ttc_*, hsmt = phản hồi lcnt_tbmt_hsmt ⇒ { price, sec, dur, lots: [{no, name, price, sec, items: [{n, name, unit, qty, spec}]}] } */
 export function docGoi(ttc, hsmt) {
   const N = ((ttc && ttc.bidNoContractorResponse) || {}).bidNotification || (ttc && ttc.bidoNotifyContractorM) || {}, M = (ttc && ttc.bidoNotifyContractorM) || {}, P = (ttc && ttc.bidpPlanDetail) || {};
@@ -36,7 +43,10 @@ export function docGoi(ttc, hsmt) {
     for (const r of tay) {
       const q = num(r.qty), nm = txt(r.name, 160); if (!q || !nm) continue;
       let c = r, g = 0; while (c && !c.lotNo && g++ < 6) c = id[c.parent] || id[c.tempParent]; const so = 'PP' + String(r.tempParent || r.parent || ''), o = c && c.lotNo ? lot(c.lotNo, txt(c.lotName, 160)) : by[so] ? by[so] : khai.length === 1 ? khai[0] : lot('', '');
-      if (r.isGroup) continue; const s = txt(r.description, 600); o.items.push({ n: txt(r.pos || r.currentItemIndex, 10), name: nm, unit: txt(r.uom, 20), qty: q, spec: RONG.test(s) ? '' : s, org: txt(r.reqLabel, 90).replace(/^không yêu cầu.*$/i, ''), code: txt(r.code, 40), pu: num(r.pricePlan) });
+      if (c && c.lotNo && !o.price) { o.price = num(c.lotPrice) || num(c.lotEstimatePrice); o.sec = o.sec || num(c.lotGuaranteeValue); }   // chào giá trực tuyến: giá từng phần nằm ngay trong bảng hàng hóa
+      if (r.isGroup) continue; const s = txt(r.description || r.specification, 600), bo = v => txt(v, 90).replace(/^(không (yêu cầu|có|áp dụng)|theo |n\/?a\b|-|\.).*$/i, '');
+      const ma = [bo(r.brand) || bo(r.manufacture), bo(r.code)].filter(Boolean).join(', ');   // chào giá trực tuyến ghi sẵn hãng, mã tham chiếu
+      o.items.push({ n: txt(r.pos || r.currentItemIndex, 10), name: nm, unit: txt(r.uom, 20), qty: q, spec: [RONG.test(s) ? '' : s, r.specification && ma ? 'Hãng, mã tham chiếu: ' + ma : ''].filter(Boolean).join('. ').slice(0, 600), org: bo(r.reqLabel || r.goodsOrigin), code: txt(r.code, 40), pu: num(r.pricePlan) });
     }
   }
   const k = sec && price ? sec / price : 0; if (k >= 0.005 && k <= 0.035) out.lots.forEach(l => { if (!l.price && l.sec) { l.price = Math.round(l.sec / k); l.src = 'bd'; } });

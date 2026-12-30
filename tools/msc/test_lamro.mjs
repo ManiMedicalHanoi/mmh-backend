@@ -70,4 +70,15 @@ G.lrAction_({ op: 'put', items: J([it('IB2600000001', [])]) }); assert.equal(G.l
 /* 7. đã đóng thầu: xem lại 1 lần sau giờ đóng rồi thôi */
 G.HITS = [h('IB2600000003-00', vn(-10))]; assert.equal(G.lrAction_({ op: 'list' }).due, 1); G.lrAction_({ op: 'put', items: J([Object.assign(it('IB2600000001', []), { no: 'IB2600000003', c: day(-10) })]) }); assert.equal(G.lrAction_({ op: 'list' }).due, 0);
 r = G.lrAction_({}); assert.equal(r.has, 1); assert.equal(r.files, 4); assert.equal(r.filesDone, 1);
+/* 8. phạm vi cung cấp của gói chào giá trực tuyến rút gọn (30/12/2026): giá gói ở detail, hàng hóa kèm hãng, mã, xuất xứ, thông số ở lcnt_tbmcgtt_hsmt */
+{ const { luat, docGoi, dongMayChu, tuChaoGia } = await import('./phamvi.mjs'); luat(new URL('../../backends/tender-info', import.meta.url).pathname);
+  const bang = T => ({ bidoInvBiddingDTO: [{ formCode: 'BD.DT.02.1957', formValue: JSON.stringify({ Table: T }) }] }), hang = (o) => Object.assign({ id: 1, pos: 1, children: [], parent: 0, isGroup: 0, manufactureYear: 'Không yêu cầu' }, o);
+  const d = tuChaoGia({ reofferNo: 'IB2699999999', planNo: 'PL2699999999', priceInit: 5000000, bidDetail: { bidPrice: 5000000 } });
+  let g = docGoi(d, bang([hang({ name: 'Dao mổ phaco 2.2mm', uom: 'Cái', qty: 50, code: 'ABC22', brand: 'Hãng Thử', goodsOrigin: 'Nhật Bản', specification: 'Lưỡi dao thép không gỉ, vát kép, 2.2 mm' })])), r = dongMayChu(g, { inv: 'Bệnh viện Mắt thử', name: 'Mua sắm dao mổ' }, 250).rows[0];
+  assert.equal(g.price, 5000000); assert.equal(g.plan, 'PL2699999999'); assert.equal(r.price, 100000); assert.equal(r.g, 'MK-DAO'); assert.match(r.spec, /2\.2 mm/); assert.match(r.spec, /Hãng Thử, ABC22/); assert.equal(r.origin, 'Nhật Bản');
+  g = docGoi(d, bang([hang({ name: 'Dao mổ phaco 2.2mm', uom: 'Cái', qty: 50, code: 'Không có', brand: 'Không yêu cầu' }), hang({ id: 2, pos: 2, name: 'Khăn trải', uom: 'Cái', qty: 10 })]));
+  r = dongMayChu(g, {}, 250).rows; assert.equal(r.length, 2); assert.equal(r[0].price, 0); assert(!/Hãng/.test(r[0].spec));   // 2 mặt hàng chung 1 giá gói ⇒ không chia đơn giá
+  g = docGoi(d, bang([{ id: 2699000001, lotNo: 'PP2699000001', lotName: 'Dao mổ phaco 2.8mm', lotPrice: 3000000 }, hang({ id: 77, tempParent: 2699000001, name: 'Dao mổ phaco 2.8mm', uom: 'Cái', qty: 20 }), { id: 2699000002, lotNo: 'PP2699000002', lotName: 'Dịch nhầy', lotPrice: 2000000 }, hang({ id: 78, tempParent: 2699000002, name: 'Dịch nhầy phẫu thuật', uom: 'Ống', qty: 10 })]));
+  r = dongMayChu(g, {}, 250).rows; assert.equal(g.lots.length, 2); assert.equal(r[0].price, 150000); assert.equal(r[0].lot, 'PP2699000001');   // chia phần: giá phần ÷ số lượng
+  assert.equal(tuChaoGia({}), null); assert.equal(tuChaoGia(null), null); }
 console.log('Yêu cầu làm rõ HSMT: mọi phép thử đạt.');
