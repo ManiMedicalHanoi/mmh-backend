@@ -71,6 +71,7 @@ jobs:
       - name: Dựng gói v3 (4 màn hình) + số Sales cập nhật trên Tender Map
         run: node tools/kqtt/build3.mjs "${{ steps.pick.outputs.data }}" /tmp/kq3.json
         env: { KQTT_LIVE: '1', KQTT_DURQ: "${{ github.event.inputs.mode == 'durq' && '1' || '' }}", KQTT_CHECK: "${{ github.event.inputs.check }}" }
+      - run: node tools/kqtt/diag.mjs /tmp/kq3.json
       - name: Gửi gói dữ liệu ⇒ Training Hub
         run: node tools/kqtt/push.mjs /tmp/kq3.json
         env: { KQTT_DRY: "${{ github.event.inputs.mode == 'dry' && '1' || '' }}" }
