@@ -6,10 +6,12 @@
      ⇒ op=itput ⇒ sheet ẩn "THEO DÕI · DANH MỤC HÀNG HÓA" (1 dòng / tài liệu). Chi phí cộng vào WTE_AI_USE (cùng hạn mức WTE_AI_CAP).
    · Tài liệu được dựng: QĐ phê duyệt KHLCNT (phần kh) + HSMT / chương yêu cầu kỹ thuật / phạm vi cung cấp / danh mục hàng (phần tbmt) của gói tìm thấy từ WTI.FROM;
      gói build3 (app Tender Result) cần trước — op=itwant {nos} (giữ 8 giờ).
-   · botMarket op=docl&all=1 ⇒ thêm ia[số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô]]}].
+   · botMarket op=docl&all=1 ⇒ thêm ia[số gói] = [{k: loại tài liệu, u: link, n: số mặt hàng, t: tổng tiền, r: [[tên, hãng, ĐVT, SL, đơn giá, thành tiền, nhóm SP MMH, phần / lô, thông số, xuất xứ, giá phần, số hàng trong phần]]}].
+   v1.4 (30/12/2026, người dùng: "nhiều gói thiếu giá kế hoạch", "hiện thông số kỹ thuật bên cạnh giá"): thêm nguồn "Phạm vi cung cấp" đọc thẳng từ trang mời thầu
+     (File ID = wf:<số TBMT>, bot tools/msc/lamro.mjs + phamvi.mjs): mọi gói TBMT có tên hàng, số lượng, giá từng phần dù HSMT chưa tải được. Trả kèm pn = số KHLCNT của gói.
    ════════════════════════════════════════════════════════════════════ */
 const WTI = {
-  VER: '1.3', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
+  VER: '1.4', SH: 'THEO DÕI · DANH MỤC HÀNG HÓA', CELL: 48000, FROM: '2026-11-01', HOLD_S: 7200, WANT_S: 28800,
   HEAD: ['File ID', 'Số gói', 'Phần', 'Loại tài liệu', 'Tên file', 'Dựng lúc', 'Trạng thái', 'Số mặt hàng', 'Có SP MMH', 'Tổng tiền (đ)', 'Danh mục (JSON)', 'Link', 'Chi phí (USD)', 'Mô hình'],
   DOC_RE: /quyết định phê duyệt khlcnt|kế hoạch lựa chọn|khlcnt|hồ sơ mời thầu|hsmt|chương\s*v\b|yêu cầu.{0,12}kỹ thuật|phạm vi cung cấp|danh mục hàng|dự toán/i,
   NOT_RE: /biên bản|báo cáo đánh giá|kết quả|thông báo mời thầu|e-?tbmt|tbmt\.pdf|hợp đồng mẫu|chỉ dẫn nhà thầu|bảng dữ liệu|tiêu chuẩn đánh giá/i,
@@ -20,6 +22,8 @@ const WTI = {
   SKIP_RE: /tiêu chuẩn đánh giá|biểu mẫu|mẫu hợp đồng|điều kiện (chung|cụ thể)|chỉ dẫn nhà thầu|bảng dữ liệu|thông báo mời thầu|tư cách hợp lệ|yêu cầu về (năng lực|kinh nghiệm|tài chính|bảo đảm|nhân sự)|e-?hsdt\b(?!.*kỹ thuật)|quyết định phê duyệt (e-?)?hsmt|phê duyệt hồ sơ mời thầu/i,   // v1.2: QĐ phê duyệt HSMT — đo 13–20/12: 41 / 41 file không có danh mục
   KEEP_RE: /phạm vi cung cấp|danh mục|hàng hóa|yêu cầu (về )?kỹ thuật|chương\s*v\b|dự toán|khlcnt|kế hoạch lựa chọn/i
 };
+/** các gói TBMT đã có phạm vi cung cấp đọc từ trang mời thầu ⇒ {số: 1} (chỉ đọc cột File ID) */
+function wtiWf_() { const sh = wtiSheet_(), n = sh.getLastRow() - 1, o = {}; if (n > 0) sh.getRange(2, 1, n, 1).getValues().forEach(function (r) { const k = wtS_(r[0]); if (k.slice(0, 3) === 'wf:') o[k.slice(3)] = 1; }); return o; }
 function wtiSheet_(ss) { return wtSheet_(ss || wtBook_(), WTI.SH, WTI.HEAD); }
 function wtiDocOk_(sec, kind, name) {
   const t = wtS_(kind) + ' ' + wtS_(name);
@@ -111,20 +115,21 @@ function wtiPut_(p) {
   const id = wtS_(p.id); if (!id) return { ok: false, error: 'thiếu id' };
   const ss = wtBook_(), sh = wtiSheet_(ss), G = wtqGroups_();
   const f = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).createTextFinder(id).matchEntireCell(true).findNext(), rowN = f && f.getRow() > 1 ? f.getRow() : 0;
-  let row;
+  let row; const wf = /^wf:/.test(id);   // 30/12/2026: phạm vi cung cấp đọc từ trang mời thầu
   if (wtS_(p.err)) {
     const old = rowN ? wtS_(sh.getRange(rowN, 7).getValue()) : '', t = (+((old.match(/lần (\d+)/) || [])[1]) || 0) + 1;
     row = [id, wtBare_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), 'Lỗi lần ' + t + ': ' + wtS_(p.err).slice(0, 180), 0, '', 0, '', wtS_(p.url), +p.usd || 0, wtS_(p.model).slice(0, 40)];
   } else {
-    const items = wtJson_(typeof p.items === 'string' ? p.items : JSON.stringify(p.items || []), []);
+    const items = wtJson_(typeof p.items === 'string' ? p.items : JSON.stringify(p.items || []), []).filter(function (x) { return x && wtS_(x.name); });
     let R = items.filter(function (x) { return x && wtS_(x.name); }).map(function (x) {
       const g = G[wtS_(x.g)] ? wtS_(x.g) : '';
       return [wtS_(x.n).slice(0, 10), wtS_(x.name).slice(0, 160), wtS_(x.spec).slice(0, 160), wtS_(x.brand).slice(0, 70), wtS_(x.origin).slice(0, 40), wtS_(x.unit).slice(0, 20),
-        wtiNum_(x.qty), wtiNum_(x.price), wtiNum_(x.amount), wtS_(x.lot).slice(0, 90), g, /^(high|medium|low)$/.test(wtS_(x.c)) ? wtS_(x.c) : ''];
+        wtiNum_(x.qty), wtiNum_(x.price), wtiNum_(x.amount), wtS_(x.lot).slice(0, 90), g, /^(high|medium|low)$/.test(wtS_(x.c)) ? wtS_(x.c) : ''].concat(wf ? [wtiNum_(x.lp), +x.ln || 0, x.bd ? 1 : 0] : []);
     });
-    const all = R.length, tot = wtiNum_(p.total) || R.reduce(function (s, r) { return s + (r[8] || 0); }, 0);
-    const o = { v: 1, t: tot, r: R }; let s = JSON.stringify(o);
-    if (s.length > WTI.CELL) { R.forEach(function (r) { r[2] = r[2].slice(0, 50); r[1] = r[1].slice(0, 110); }); s = JSON.stringify(o); }
+    if (wf) R.forEach(function (r, i) { if (r[10]) r[2] = wtS_(items[i] && items[i].spec).slice(0, 600); });   // hàng nhóm MMH giữ đủ thông số
+    const all = wf ? Math.max(R.length, +p.all || 0) : R.length, tot = wtiNum_(p.total) || R.reduce(function (s, r) { return s + (r[8] || 0); }, 0);
+    const o = { v: 1, t: tot, r: R }; if (wf && wtBare_(p.plan)) o.pn = wtBare_(p.plan); let s = JSON.stringify(o);
+    if (s.length > WTI.CELL) { R.forEach(function (r) { r[2] = r[2].slice(0, r[10] ? 160 : 50); r[1] = r[1].slice(0, 110); }); s = JSON.stringify(o); }
     // 25/12/2026: ô Sheet tối đa 50.000 ký tự ⇒ bỏ dòng KHÔNG thuộc nhóm SP MMH trước (từ cuối lên) — trước đây cắt thẳng từ cuối nên mất dòng dao ở STT 378, 379 của danh mục 400 dòng
     while (s.length > WTI.CELL && o.r.length > 1) {
       let k = Math.max(1, Math.ceil(o.r.length * 0.04)); o.cut = all;
@@ -133,11 +138,11 @@ function wtiPut_(p) {
       s = JSON.stringify(o);
     }
     const mmh = R.filter(function (r) { return r[10] && r[11] !== 'low'; }).map(function (r) { return r[10]; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
-    row = [id, wtBare_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), all ? 'Có danh mục' : 'Không có danh mục', all, mmh.join(', '), tot, s, wtS_(p.url), +p.usd || 0, wtS_(p.model).slice(0, 40)];
+    row = [id, wtBare_(p.bare), wtS_(p.sec), wtS_(p.kind), wtS_(p.name), wtNow_(), all || R.length ? 'Có danh mục' : 'Không có danh mục', all, mmh.join(', '), tot, s, wtS_(p.url), +p.usd || 0, wtS_(p.model).slice(0, 40)];
   }
   if (rowN) sh.getRange(rowN, 1, 1, WTI.HEAD.length).setValues([row]); else sh.appendRow(row);
   CacheService.getScriptCache().remove('wtiX:' + id);
-  wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: 0, in: +p.tin || 0, out: +p.tout || 0 });
+  if (!wf) wteAiUse_({ usd: +p.usd || 0, docs: 1, rows: 0, in: +p.tin || 0, out: +p.tout || 0 });
   return { ok: true, id: id, status: row[6], n: row[7], mmh: row[8] };
 }
 /** ≤ maxR dòng: mọi dòng nhóm SP MMH + các dòng đầu tiên còn lại, giữ thứ tự tài liệu (trước đây chỉ lấy maxR dòng đầu ⇒ mất hàng nằm cuối danh mục dài) */
@@ -152,15 +157,17 @@ function wtiAll_(maxR) {
   wtRows_(wtiSheet_(), WTI.HEAD.length).forEach(function (r) {
     const b = wtS_(r[1]); if (!b || !/^Có danh mục|^Không có danh mục/.test(wtS_(r[6]))) return;
     const j = wtJson_(wtS_(r[10]), null); if (!j) return;
-    (ix[b] = ix[b] || []).push({ k: wtS_(r[3]) || wtS_(r[4]), s: wtS_(r[2]), u: wtS_(r[11]), n: +r[7] || 0, t: +j.t || 0, at: wtTs_(r[5]).slice(0, 10),
-      r: wtiPick_(j.r || [], maxR).map(function (x) { return [x[1].slice(0, 100), x[3], x[5], x[6], x[7], x[8], x[11] === 'low' ? '' : x[10], x[9].slice(0, 60)]; }) });
+    (ix[b] = ix[b] || []).push({ k: wtS_(r[3]) || wtS_(r[4]), s: wtS_(r[2]), u: wtS_(r[11]), n: +r[7] || 0, t: +j.t || 0, at: wtTs_(r[5]).slice(0, 10), pn: j.pn || undefined,
+      r: wtiPick_(j.r || [], maxR).map(function (x) { const g = x[11] === 'low' ? '' : x[10], o = [x[1].slice(0, 100), x[3], x[5], x[6], x[7], x[8], g, x[9].slice(0, 60)]; if (g) o.push(wtS_(x[2]), wtS_(x[4]), +x[12] || 0, +x[13] || 0, +x[14] || 0); return o; }) });
   });
   return ix;
 }
 function wtiStat_() {
   const st = {}, er = {}, n = { docs: 0, items: 0, mmh: 0 };
   wtRows_(wtiSheet_(), WTI.HEAD.length).forEach(function (r) { const k = wtS_(r[6]).split(':')[0].replace(/ lần \d+/, ''); st[k] = (st[k] || 0) + 1; if (/^Lỗi/.test(k)) { const e = wtS_(r[6]).replace(/^Lỗi lần \d+: /, '').slice(0, 60); er[e] = (er[e] || 0) + 1; } n.docs++; n.items += +r[7] || 0; if (wtS_(r[8])) n.mmh++; });
-  return { ok: true, v: WTI.VER, status: st, errs: er, n: n, queue: wtiQ_({ peek: 1 }), use: wteAiUse_() };
+  /* độ phủ phạm vi cung cấp: gói TBMT có hàng nhóm MMH ⇒ bao nhiêu dòng có đơn giá, có thông số */
+  const pv = { goi: 0, coMMH: 0, dong: 0, coGia: 0, coThongSo: 0 }, IA = wtiAll_(300); Object.keys(IA).forEach(function (b) { const d = IA[b].filter(function (x) { return x.k === 'Phạm vi cung cấp'; })[0]; if (!d) return; pv.goi++; const L = d.r.filter(function (x) { return x[6]; }); if (L.length) pv.coMMH++; L.forEach(function (x) { pv.dong++; if (x[4]) pv.coGia++; if (x[8]) pv.coThongSo++; }); });
+  return { ok: true, v: WTI.VER, status: st, errs: er, n: n, pv: pv, queue: wtiQ_({ peek: 1 }), use: wteAiUse_() };
 }
 function wtiAction_(p, op) {
   if (op === 'itq') return wtiQ_(p);

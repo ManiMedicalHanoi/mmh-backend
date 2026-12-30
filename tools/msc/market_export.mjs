@@ -52,6 +52,18 @@ if (KEY && /goods/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileS
   save('goods_main', out);
   fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
 }
+// 30/12/2026: run.txt có chữ "followkh" ⇒ CHỈ xuất phần rà giá kế hoạch + thông số + danh sách cần follow (chỉ đọc).
+if (KEY && /followkh/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '')) {
+  save('docl', await post({ action: 'botMarket', op: 'docl', all: '1', maxR: 200 }));
+  save('itstat', await post({ action: 'botText', op: 'itstat' })); save('text', await post({ action: 'botText', op: 'status' }));
+  const hits = []; let off = 0;
+  for (;;) { const r = await post({ action: 'botTT57', op: 'hits', off, n: 3000 }); if (!r.ok) { hits.push({ err: r.error }); break; } hits.push(...(r.rows || r.hits || [])); if (!(r.next > 0) || !(r.rows || r.hits || []).length) break; off = r.next; }
+  save('hits', hits);
+  for (const t of ['Bệnh viện × sản phẩm']) { const out = { head: null, rows: [] }; let o = 0; for (;;) { const r = await post({ action: 'botMarket', op: 'read', tab: t, off: o, n: 4000 }); if (!r.ok) { out.err = r.error; break; } out.head = out.head || r.head || r.cols; out.rows.push(...(r.rows || [])); if (!(r.next > 0)) break; o = r.next; } save('fac', out); }
+  const fu = []; for (let o = 0; o < 3000; o += 80) { const r = await get('crm-surgical', { action: 'fuRecent', key: SK('crm-surgical'), part: 'fu', days: '400', off: String(o), n: '80' }); if (!r.ok || !r.fu) break; fu.push(...r.fu.rows); if (o + 80 >= r.fu.total) break; }
+  save('fu', fu);
+  fs.writeFileSync('work/log.txt', log.join('\n')); console.log(log.join('\n')); process.exit(0);
+}
 // 0. Đầu vào bộ dựng kho Thị trường thầu (để chạy thử tools/market/build.mjs cục bộ). run.txt có chữ "market" ⇒ chỉ xuất phần này.
 const ONLY_MARKET = /market/i.test(fs.existsSync('research/market/run.txt') ? fs.readFileSync('research/market/run.txt', 'utf8') : '');
 if (KEY) {

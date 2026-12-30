@@ -26,6 +26,7 @@ const G = { console, Logger: { log: m => { throw new Error('Logger: ' + m); } },
   Drive: { Files: { insert: (m, b) => mkF(walk(ROOT, m.parents[0].id), m.title, 'gdoc', b.b), update: (m, id, b) => { ALLF[id].body = b.b; ALLF[id].up = (ALLF[id].up || 0) + 1; return { id }; } } },
   wtdPkgFolder_: (sec, no, inv) => { const n = no + (inv ? ' - ' + inv : ''); return ROOT.s[n] || ROOT.createFolder(n); }, SUM: [], wtHitsNo_: () => [{ no: 'IB2600000001-00', info: {} }], HITS: [], wtHits_: () => G.HITS,
   wtdSave_: (fo, name, bytes) => { const o = mkF(fo, name, 'bin', bytes); return { id: o.id, url: 'https://file/' + o.id, name }; } };
+G.WF = Object.fromEntries([1, 2, 3, 4, 5].map(k => ['IB260000000' + k, 1])); G.wtiWf_ = () => G.WF;   // gói đã đọc phạm vi cung cấp
 G.wtdSumWrite_ = (h, i, d) => { G.SUM.push(d[0]); return 1; };
 vm.createContext(G);
 const pick = (f, names) => names.map(n => { const s = src(f), i = s.indexOf('function ' + n + '('); assert(i >= 0, n); let d = 0, j = s.indexOf('{', i); for (; ; j++) { if (s[j] === '{') d++; if (s[j] === '}' && !--d) break; } return s.slice(i, j + 1); }).join('\n');
@@ -39,6 +40,9 @@ let r = G.lrAction_({ op: 'list' });
 assert.deepEqual(J(r.items.map(x => x.no)), ['IB2600000002', 'IB2600000001', 'IB2600000005', 'IB2600000003'], 'thứ tự: còn hạn (đóng sớm trước) rồi đã đóng; quá 45 ngày bỏ');
 assert.equal(r.items[1].c, day(9), 'gói gia hạn lấy giờ đóng thầu muộn'); assert.equal(r.items[1].u, 'https://m/?render=detail&id=1'); assert.equal(r.open, 3);
 const parts = [0, 1].map(k => J(G.lrAction_({ op: 'list', shard: k, of: 2 }).items.map(x => x.no))); assert.equal(parts[0].length + parts[1].length, 4, 'chia 2 máy không trùng, không sót');
+/* 1b. gói chưa đọc phạm vi cung cấp (giá, số lượng từng phần): đóng thầu tới 150 ngày trước vẫn vào danh sách, xếp sau, chỉ đọc phạm vi (lr = 0) */
+{ const cu = G.WF, giu = G.HITS; G.WF = { IB2600000001: 1, IB2600000002: 1, IB2600000003: 1, IB2600000005: 1 }; G.HITS = giu.concat([h('IB2600000006-00', vn(-170))]);
+  const z = G.lrAction_({ op: 'list' }), y = z.items[z.items.length - 1]; assert.equal(z.items.length, 5); assert.equal(y.no, 'IB2600000004'); assert.equal(y.lr, 0); assert.equal(y.g, 1); assert.equal(z.items[0].g, 0); assert.equal(z.pv, 1); G.WF = cu; G.HITS = giu; }
 /* 2. ghi: có yêu cầu / không có */
 const Q = (id, q, a, af) => ({ id, v: '00', t: 'Làm rõ <kỹ thuật>', q, a, m: [['Yêu cầu về kỹ thuật', 'Câu hỏi ' + id, a ? 'Trả lời ' + id : '']], qf: ['CV hỏi.PDF', 'fq' + id], af: af ? ['CV trả lời.pdf', 'fa' + id] : null, ex: '' });
 const it = (no, L) => Object.assign({}, r.items.find(x => x.no === no), { nm: 'Gói ' + no, i: 'BV A', L });
