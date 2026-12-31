@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   MMH_FollowList.gs v1.1 (30/12/2026, người dùng yêu cầu) — BẢNG FOLLOW UP THẦU: 1 Google Sheet cho mọi gói thầu, hợp đồng cần follow.
+   MMH_FollowList.gs v1.2 (30/12/2026, người dùng yêu cầu) — BẢNG FOLLOW UP THẦU: 1 Google Sheet cho mọi gói thầu, hợp đồng cần follow.
    GIỐNG HỆT ở crm-surgical và crm-dental (sửa 1 nơi chép sang nơi kia).
 
    AI NẰM TRONG BẢNG: bệnh viện × nhóm sản phẩm có hợp đồng còn ≤ 6 tháng hoặc đã hết (kể cả hợp đồng MANI đang cung cấp), đang mời thầu, chờ kết quả, có kế hoạch mới.
@@ -19,10 +19,12 @@
      GET  fuFlwDon  {key, op: dry | run}    ⇒ dọn dòng lịch sử, dòng sổ do hệ thống ghi lặp (v1.1)
    v1.1 (31/12/2026): kế hoạch bắt đầu bằng "-" hoặc "+" bị thêm dấu nháy khi ghi lên Sheet (cột dạng văn bản nên dấu nháy hiện thành chữ) ⇒ lượt sau tưởng Sales vừa sửa ⇒ ghi lặp mỗi lượt.
      Nay so chữ đã chuẩn hoá (flwVet_), một thay đổi chỉ ghi 1 lần (dấu g trong cột Đã ghi), ô mã / kế hoạch không đổi thì giữ nguyên bản đầy đủ trong sổ.
+   v1.2 (31/12/2026): dòng Không tham dự chỉ hiện lý do ở cột Kế hoạch, lý do (flwLyDo_). Trước đó ô = lý do + ghi chú, ghi lại thì lý do mới = cả ô ⇒ chữ bị nối dài thêm mỗi lần.
+     fuFlwDon nhận ra những lần ghi như vậy (so với đúng lần liền trước), bỏ khỏi sổ + lịch sử rồi trả chữ gốc về bảng.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FLW_ME_ = null;   /* danh tính khi hệ thống ghi thay (ô gõ trên Google Sheet) — chỉ đặt trong flwCommit_, không nhận từ bên ngoài */
 var FLW = {
-  VER: '1.1', TITLE: 'Follow up thầu MMH', PROP: 'FLW_BOOK', OLDS: 'FLW_OLDS', DAYS: 183, HEAD: 3,
+  VER: '1.2', TITLE: 'Follow up thầu MMH', PROP: 'FLW_BOOK', OLDS: 'FLW_OLDS', DAYS: 183, HEAD: 3,
   TAB: { surg: 'Nhãn khoa, ngoại khoa', dent: 'Nha khoa' }, LOG: 'Lịch sử cập nhật', SUM: 'Tổng hợp',
   /* cột: [khoá, tiêu đề, rộng, nhóm] — nhóm s = Sales điền */
   COL: [['n', 'STT', 46], ['up', 'Sales cập nhật', 128], ['pic', 'Sales', 82], ['gn', 'Nhóm sản phẩm', 132], ['name', 'Bệnh viện', 270], ['prov', 'Tỉnh', 104],
@@ -165,6 +167,8 @@ function flwVet_(a){ return JSON.stringify((a || []).map(function(x, i){ return 
 function flwSig_(a, b){ return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, a + '|' + b)).slice(0, 14); }
 /* Sales đã sửa ô ở dòng này mà chưa ghi vào sổ? (đúng thay đổi này đã ghi rồi ⇒ thôi) */
 function flwKhac_(x){ if(!x.was) return false; var a = flwVet_(x.was), b = flwVet_(x.cells); return a !== b && x.g !== flwSig_(a, b); }
+/* chữ ở cột Kế hoạch, lý do. Không tham dự ⇒ chỉ lý do (như app, email): kế hoạch cũ vẫn nằm trong sổ, không nối vào ô, nếu không lần sửa sau sẽ chép chữ cũ thêm một lần nữa. Lý do dài hơn 200 chữ ⇒ bản đầy đủ là đoạn đầu ghi chú */
+function flwLyDo_(st){ var w = flwChu_(st.why, 200), t = flwChu_(st.note, 3000), d = t.split(' | ')[0]; if(st.join !== 'no' || !w) return t; return w.length >= 190 && d.length > w.length && d.indexOf(w) === 0 ? d : w; }
 /* phần Sales điền của 1 dòng, dạng chuẩn để so */
 function flwCells_(r){ var g = function(k){ return r[flwIx_(k)]; }; return [tfS_(g('stage')), tfS_(g('join')), flwChu_(g('code'), 200), flwNum_(g('qty')) || '', flwMon_(g('start')), flwChu_(g('note'), 1000)]; }
 function flwRead_(sh){
@@ -180,7 +184,7 @@ function flwDump_(o){ return [o.id, o.g, o.gn, o.u, o.name, o.prov, o.pic, o.tt,
 function flwK_(o){ return (o.id || fuNk_(o.name) + '~' + fuPk_(o.prov)) + '|' + o.g; }
 function flwLeft_(d){ var t = Date.parse(d + 'T00:00:00+07:00'); return isNaN(t) ? '' : Math.round((t - Date.now()) / 864e5 / 30.4 * 10) / 10; }
 function flwLine_(o, st, ca, n, g){
-  var S = flwSt_(), sg = st.stage >= 1 && st.stage !== 10 ? tfS_(S[st.stage]) : '', okStage = [1, 2, 3, 4, 6].indexOf(st.stage) >= 0 ? sg : '', note = st.join === 'no' ? [st.why, st.note].filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join('. ') : tfS_(st.note);
+  var S = flwSt_(), sg = st.stage >= 1 && st.stage !== 10 ? tfS_(S[st.stage]) : '', okStage = [1, 2, 3, 4, 6].indexOf(st.stage) >= 0 ? sg : '', note = flwLyDo_(st);
   var v = { n:n || '', up:FLW.STATUS[st.up || ''], pic:o.pic, gn:o.gn, name:o.name, prov:o.prov, tt:FLW.TT[o.tt] || '', date:o.date || '', left:o.date ? flwLeft_(o.date) : '', need:o.need || '', u:o.u, usd:Math.round(o.usd) || '', br:(o.br || []).slice(0, 4).join(', '), no:o.no, npp:o.npp, f:o.f ? '=IMAGE("' + FLW.IMG + (o.f === 2 ? 'cuoi' : o.f === 1 ? 'thuong' : 'buon') + '.png")' : '', mv:FLW.MUC[o.f] || '', mc:o.mc, gk:o.gk || '', gt:o.gt || '', gp:o.gk && o.gt ? o.gk / o.gt - 1 : '', mw:o.mw,
     n6:ca.n6 || 0, ld:ca.last ? ca.last[0] : '', lt:ca.last ? fuTxt_([ca.last[1], ca.last[3]].filter(String).join(': '), 300) : '',
     stage:okStage, join:st.join ? FLW.JOIN[st.join] : '', code:flwO_(st.code, 200), qty:st.qty ? String(st.qty) : '', start:st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', note:flwO_(note, 1000),
@@ -215,7 +219,7 @@ function flwApply_(row, v, p, src, rid){
   var pt = [cu ? cu.ptype : '', FLW.PT[kd] || ''].filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join(', ');
   return save(add(base, { items:rest.concat(items), stage:sg, start:flwMon_(v.start) || (cu && cu.start) || '', dur:dur, note:note || (cu && cu.note) || '', due:(cu && cu.due) || '', ptype:pt, pkg:(cu && cu.pkg) || ('Gói ' + (row.gn || '').toLowerCase()), tbmt:(cu && cu.tbmt) || (no && /^IB/i.test(no[0]) ? no[0] : ''), force:cu ? '' : '1' }));
 }
-function flwLog_(book, row, st){ try{ var sh = flwLogSh_(book); sh.getRange(sh.getLastRow() + 1, 1, 1, 13).setValues([[st.at || flwNow_(), st.by || '', FLW.TAB[flwTeam_()], row.name, row.prov, row.gn, tfS_(flwSt_()[st.stage]), st.join ? FLW.JOIN[st.join] : '', fuTxt_(st.code || '', 200), st.qty || '', st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', st.exp || 0, fuTxt_([st.why, st.note].filter(String).join('. '), 1000)]]); }catch(e){} }
+function flwLog_(book, row, st){ try{ var sh = flwLogSh_(book); sh.getRange(sh.getLastRow() + 1, 1, 1, 13).setValues([[st.at || flwNow_(), st.by || '', FLW.TAB[flwTeam_()], row.name, row.prov, row.gn, tfS_(flwSt_()[st.stage]), st.join ? FLW.JOIN[st.join] : '', fuTxt_(st.code || '', 200), st.qty || '', st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', st.exp || 0, fuTxt_(st.join === 'no' ? flwLyDo_(st) : [st.why, st.note].filter(String).join('. '), 1000)]]); }catch(e){} }
 /* ô Sales gõ thẳng trên Google Sheet ⇒ ghi vào sổ. Trả số dòng đã ghi; dòng lỗi ghi lý do vào ghi chú của ô "Sales cập nhật" */
 function flwCommit_(book, sh, L){
   var S = flwSt_(), n = 0, ed = L.filter(flwKhac_).slice(0, 25); if(!ed.length) return 0;
@@ -223,7 +227,7 @@ function flwCommit_(book, sh, L){
   try{
     ed.forEach(function(x){
       var row = flwRowOf_(x.d), c = x.cells, w = JSON.parse(flwVet_(x.was)), stg = S.indexOf(c[0]), cell = sh.getRange(x.ri, flwIx_('up') + 1);
-      var v = { stage:stg > 0 ? stg : 0, join:c[1] === FLW.JOIN.no ? 'no' : '', why:c[1] === FLW.JOIN.no ? c[5] : '', code:c[2], giuMa:c[2] === w[2], qty:c[3], start:c[4], note:c[1] !== FLW.JOIN.no && c[5] === w[5] ? '' : c[5] };   /* ô không đổi ⇒ giữ bản đầy đủ trong sổ (ô trên Sheet có thể đã cắt bớt) */
+      var v = { stage:stg > 0 ? stg : 0, join:c[1] === FLW.JOIN.no ? 'no' : '', why:c[1] === FLW.JOIN.no ? c[5] : '', code:c[2], giuMa:c[2] === w[2], qty:c[3], start:c[4], note:c[1] === FLW.JOIN.no ? (c[5].length > 200 && c[5] !== w[5] ? c[5] : '') : c[5] === w[5] ? '' : c[5] };   /* ô không đổi ⇒ giữ bản đầy đủ trong sổ (ô trên Sheet có thể đã cắt bớt) */
       if(v.join === 'no' && !v.why){ cell.setNote('Cần ghi lý do không tham dự ở cột Kế hoạch, lý do.'); return; }
       var raw = tfS_(x.r[flwIx_('start')]); if(raw && !v.start){ cell.setNote('Cột Hiệu lực từ cần ghi dạng tháng/năm, ví dụ 03/2027.'); return; }
       var r = null; FLW_ME_ = { pic:row.pic || 'Google Sheet', local:'', level:'', admin:false, tk:true, mail:'' };
@@ -321,30 +325,37 @@ function flwDon_(p){
   var txt = function(v){ return v instanceof Date ? String(v.getTime()) : tfS_(v); };
   var U = LockService.getUserLock(); if(!U.tryLock(20000)) return { ok:false, code:'BUSY', error:'Máy chủ đang bận.' };
   try{
-    var bo2 = [], sd = null, luc = {}, phut = function(v){ return v instanceof Date && !isNaN(v) ? Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm') : tfS_(v).slice(0, 16); };   /* luc = giờ + người của lần ghi lặp ⇒ bỏ cả dòng lịch sử đi kèm */
+    var bo2 = [], sd = null, luc = {}, goi = {}, phut = function(v){ return v instanceof Date && !isNaN(v) ? Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm') : tfS_(v).slice(0, 16); };   /* luc = giờ + người của lần ghi lặp ⇒ bỏ cả dòng lịch sử đi kèm · goi = gói có lần ghi lặp */
     if(flwTeam_() === 'dent'){
-      sd = dmSheet_(); var m = sd.getLastRow() - 1, V = m > 0 ? sd.getRange(2, 1, m, DM.XCOL).getValues() : [], truoc = {}, sach = function(t){ return tfS_(t).split(' | ').map(function(z){ return flwChu_(z, 2000); }).join(' | '); };
+      sd = dmSheet_(); var m = sd.getLastRow() - 1, V = m > 0 ? sd.getRange(2, 1, m, DM.XCOL).getValues() : [], truoc = {};
+      /* v1.0 tự ghi lại ô không ai sửa: chữ mới = chữ đang hiện ở ô (lý do + ghi chú của lần liền trước) chép thêm một lần. So với đúng lần liền trước; có ý nào chưa từng có ⇒ người dùng sửa thật, giữ */
+      var sach = function(t){ return tfS_(t).replace(/(^|\. |\| |\n)'+/g, '$1').replace(/\s+/g, ' ').trim(); }, o0 = function(x){ return sach([x.why, x.note].filter(function(z, i, q){ return z && q.indexOf(z) === i; }).join('. ')).slice(0, 1000); };
+      var tuGhi = function(o, t){
+        if(['stage', 'lines', 'start', 'dur'].some(function(k){ return o[k] !== t[k]; })) return false; if(o.stage !== '10') return o.join === t.join && o.note === t.note && o.why === t.why;
+        var a = o0(t), h = Math.min(a.length, o.why.length, 180), het = a + ' | ' + t.note + ' | ' + t.why; if(o.why.slice(0, h) !== a.slice(0, h) || (a.length < 190 ? Math.abs(a.length - o.why.length) > 3 : o.why.length < 180)) return false;
+        return o.note.split(/ \| |\. /).every(function(z){ return het.indexOf(z.trim()) >= 0; });
+      };
       V.forEach(function(r, i){
         var id = tfS_(r[1]); if(!id) return; var x = {}; try{ x = JSON.parse(tfS_(r[18]) || '{}') || {}; }catch(e){}
-        var o = { stage:String(r[9]), lines:tfS_(r[15]), start:tfS_(x.start), dur:String(x.dur || ''), join:tfS_(x.join), note:sach(r[14]), why:flwChu_(x.why, 200) }, t = truoc[id];
-        if(/^gs\|/.test(tfS_(r[16])) && t){
-          var d = ['stage', 'lines', 'start', 'dur', 'join', 'note', 'why'].filter(function(k){ return o[k] !== t[k]; }), lap = !d.length || (d.length === 1 && d[0] === 'why' && !!t.why && o.why.indexOf(t.why) === 0);
-          out.xem.push((lap ? 'lặp' : 'khác: ' + d.join('+')) + ' · bước ' + o.stage);
-          if(lap){ bo2.push(i + 2); luc[phut(r[0]) + '|' + tfS_(r[3])] = 1; luu.push(['so', i + 2, JSON.stringify(r.map(txt))]); return; }
-        }
-        truoc[id] = o;
+        var o = { stage:String(r[9]), lines:tfS_(r[15]), start:tfS_(x.start), dur:String(x.dur || ''), join:tfS_(x.join), note:sach(r[14]), why:sach(x.why) }, t = truoc[id]; truoc[id] = o;
+        if(!/^gs\|/.test(tfS_(r[16])) || !t) return;
+        if(tuGhi(o, t)){ out.xem.push('lặp · bước ' + o.stage); bo2.push(i + 2); var lk = phut(r[0]) + '|' + tfS_(r[3]); (luc[lk] = luc[lk] || []).push(fuNk_(r[6])); luu.push(['so', i + 2, JSON.stringify(r.map(txt))]); goi[id] = goi[id] || { lan:0, goc:o0(t).length }; goi[id].lan++; goi[id].cuoi = o0(o).length; }
+        else out.xem.push('khác: ' + ['stage', 'lines', 'start', 'dur', 'join', 'note', 'why'].filter(function(k){ return o[k] !== t[k]; }).join('+') + ' · bước ' + o.stage);
       });
-      out.so = bo2.length;
+      out.so = bo2.length; out.goi = Object.keys(goi).map(function(k){ return [goi[k].lan, goi[k].goc, goi[k].cuoi]; });   /* số lần lặp · độ dài chữ gốc · độ dài chữ hiện nay (chỉ số đếm: nhật ký công khai) */
     }
     var bo = [], seen = {}, n = lg ? lg.getLastRow() - 1 : 0;
-    if(n > 0) lg.getRange(2, 1, n, 13).getValues().forEach(function(r, i){ if(tfS_(r[2]) !== FLW.TAB[flwTeam_()]) return; var k = r.map(txt).join('¦'); if(seen[k] || luc[phut(r[0]) + '|' + tfS_(r[1])]){ bo.push(i + 2); luu.push([FLW.LOG, i + 2, JSON.stringify(r.map(txt))]); } else seen[k] = 1; });
+    if(n > 0) lg.getRange(2, 1, n, 13).getValues().forEach(function(r, i){ if(tfS_(r[2]) !== FLW.TAB[flwTeam_()]) return; var k = r.map(txt).join('¦'), h = luc[phut(r[0]) + '|' + tfS_(r[1])], ten = fuNk_(r[3]); if(seen[k] || (h && h.some(function(z){ return z.indexOf(ten) >= 0 || ten.indexOf(z) >= 0; }))){ bo.push(i + 2); luu.push([FLW.LOG, i + 2, JSON.stringify(r.map(txt))]); } else seen[k] = 1; });
     out.lichSu = bo.length;
     if(run && luu.length){
       var b = book.getSheetByName('_FLW_DON') || book.insertSheet('_FLW_DON', book.getNumSheets()); b.getRange(b.getLastRow() + 1, 1, luu.length, 4).setValues(luu.map(function(z){ return [flwNow_(), z[0], z[1], z[2]]; })); try{ b.hideSheet(); }catch(e){}
       SpreadsheetApp.flush();
       var xoa = function(s, L){ if(!L.length) return; if(typeof delRowsSafe_ === 'function') delRowsSafe_(s, L); else L.slice().sort(function(a, c){ return c - a; }).forEach(function(q){ s.deleteRow(q); }); };
       xoa(lg, bo); if(sd) xoa(sd, bo2);
-      SpreadsheetApp.flush(); out.conLai = { lichSu:lg ? lg.getLastRow() - 1 : 0, so:sd ? sd.getLastRow() - 1 : 0 };
+      SpreadsheetApp.flush(); out.traLai = 0;
+      /* trả chữ gốc về bảng ngay, không chờ lượt dựng kho; ô người dùng đang sửa dở thì để nguyên */
+      var tab = book.getSheetByName(FLW.TAB[flwTeam_()]); if(tab && Object.keys(goi).length){ var tim = flwIndex_(flwCases_(), function(c){ return [c.hosp]; }, function(c){ return c.prov; }), care = flwCare_(); flwRead_(tab).forEach(function(x){ if(flwKhac_(x)) return; var row = flwRowOf_(x.d), st = flwState_(row, tim); if(goi[st['case']]){ flwPutRow_(tab, x, st, care(row)); out.traLai++; } }); SpreadsheetApp.flush(); }
+      out.conLai = { lichSu:lg ? lg.getLastRow() - 1 : 0, so:sd ? sd.getLastRow() - 1 : 0 };
     }
     return out;
   } finally { U.releaseLock(); }
