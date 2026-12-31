@@ -50,8 +50,8 @@ function rrCheck_(items, since, logOf){
 }
 function rrMsg_(L, en){
   var t = L.slice(0, 6).map(function(x){ return '"' + x.name.slice(0, 60) + '" (' + RR_WHY[x.why][en ? 1 : 0] + ')'; }).join('; ') + (L.length > 6 ? (en ? '; and ' : '; và ') + (L.length - 6) + (en ? ' more' : ' việc khác') : '');
-  return en ? 'Your report cannot be sent yet: ' + L.length + ' task(s) of this week need an update of result and progress: ' + t + '.'
-            : 'Chưa gửi được báo cáo: ' + L.length + ' việc của tuần này chưa cập nhật kết quả, tiến độ: ' + t + '.';
+  return en ? 'Your report cannot be sent yet: ' + L.length + ' task(s) need an update of result and progress: ' + t + '.'
+            : 'Chưa gửi được báo cáo: ' + L.length + ' việc chưa cập nhật kết quả, tiến độ: ' + t + '.';
 }
 /* gộp với kết quả kiểm ngày trống (gap = null | { code:'DAY_GAPS', cur, next, error… }) ⇒ null khi đủ cả hai */
 function rrJoin_(gap, L, pic, en){
