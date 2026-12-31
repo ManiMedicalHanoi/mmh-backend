@@ -760,7 +760,9 @@ function doneStampOnEdit(e){
     /* không biết trạng thái cũ → không đóng dấu "hoàn thành hôm nay", nhưng vẫn chặn ngày tương lai */
     if(before !== undefined && stampDone(sh, row, before)){
       if(pct100(sh.getRange(row,15).getValue()) < 100 && !FORMULA_COLS[15]) sh.getRange(row, 15).setValue(pctToCell(100));
-      try{ syncKeyRollup(sh, String(sh.getRange(row,2).getValue()||'')); }catch(err){}
+      /* ⭐ 31/12/2026: chọn Completed ngay trên dòng KEY TASK ở Sheet ⇒ giữ đúng lựa chọn (cùng luật updateWeeklyRow 03/12), chỉ dòng sub-task mới tính lại key */
+      var _eno = String(sh.getRange(row,2).getValue()||'').trim().replace(/\.0$/,'');
+      if(_eno.indexOf('.') > 0){ try{ syncKeyRollup(sh, _eno); }catch(err){} }
     }
     clampDoneFuture(sh, row);                                  /* ⭐ v13 */
   }
@@ -1294,7 +1296,9 @@ function updateResultOnly(user, p){
        % key = trung bình % của các sub-task chưa bị Cancelled
        (Completed = 100%, To Do = 0%, In Progress tối thiểu 25%)
    Ví dụ 4 sub: 100 + 25 + 25 + 0 = 150 / 4 = 37.5 → 38%.
-   Toàn bộ sub Completed ⇒ key = 100% và trạng thái Completed.                    */
+   Toàn bộ sub Completed ⇒ key = 100% và trạng thái Completed.
+   ⭐ 31/12/2026: key đang Completed mà các sub còn mở ĐỀU là bài đăng / việc sự kiện tự chèn (Sync key E: · H:, PIC khác phụ trách)
+   ⇒ giữ Completed 100% — bài đăng chưa tới ngày không kéo Key task đã xong của người khác về To Do (vd. "Tết dương lịch"). */
 function syncKeyRollup(sh, anyNo){
   try{
     var no = String(anyNo||'').trim().replace(/\.0$/,'');
@@ -1305,7 +1309,9 @@ function syncKeyRollup(sh, anyNo){
     if(/cancel/i.test(String(sh.getRange(keyRow,14).getValue()||''))) return null;   /* ⭐ 03/12/2026: Key task đã huỷ (chọn tay) ⇒ giữ nguyên */
     var last = sh.getLastRow();
     if(last < WEEKLY_DATA_ROW) return null;
+    var keyDone = /complet/i.test(String(sh.getRange(keyRow,14).getValue()||'')), openOwn = 0;
     var vals = sh.getRange(WEEKLY_DATA_ROW, 2, last - WEEKLY_DATA_ROW + 1, 14).getValues(); // B..O
+    var srcs = keyDone ? sh.getRange(WEEKLY_DATA_ROW, _vsColKey(), vals.length, 1).getValues() : null;   // cột Sync key
     var pcts = [], sts = [];
     for(var i=0;i<vals.length;i++){
       var n = String(vals[i][0]==null?'':vals[i][0]).trim().replace(/\.0$/,'');
@@ -1316,9 +1322,15 @@ function syncKeyRollup(sh, anyNo){
       var pc = /complet/i.test(st) ? 100 : pct100(vals[i][13]);
       if(/progress/i.test(st) && pc < 25) pc = 25;
       if(pc < 0) pc = 0; if(pc > 100) pc = 100;
+      if(!/complet/i.test(st) && !(srcs && /^(E|H):/.test(String(srcs[i][0]||'').trim()))) openOwn++;
       pcts.push(pc); sts.push(st);
     }
     if(!pcts.length) return null;                      // key không có sub → giữ nguyên
+    if(keyDone && !openOwn){                           // key đã xong, chỉ còn bài đăng / việc sự kiện tự chèn ⇒ giữ
+      if(!FORMULA_COLS[15] && pct100(sh.getRange(keyRow,15).getValue()) < 100) sh.getRange(keyRow, 15).setValue(pctToCell(100));
+      clampDoneFuture(sh, keyRow);
+      return { keyNo:keyNo, progress:100, status:'Completed' };
+    }
     var sum = 0; pcts.forEach(function(v){ sum += v; });
     var avg = Math.round(sum / pcts.length);
     var allDone = sts.every(function(x){ return /complet/i.test(x); });
@@ -1375,7 +1387,7 @@ function updateStatusQuick(user, p){
   var nm=String(sh.getRange(row,7).getValue()||sh.getRange(row,6).getValue()||'');
   var sno=String(sh.getRange(row,2).getValue()||'');
   logActivity(user.pic, /complet/i.test(st)?'complete':'update', (/complet/i.test(st)?'hoàn thành':'đổi trạng thái → '+st)+' — "'+nm+'"', '', sno);
-  var _roll = syncKeyRollup(sh, sno);   /* ⭐ v8.1 */
+  var _roll = sno.trim().replace(/\.0$/,'').indexOf('.') < 0 ? null : syncKeyRollup(sh, sno);   /* ⭐ v8.1 · 31/12/2026: chọn trên dòng key ⇒ giữ (như updateWeeklyRow) */
   return { ok:true, message:'Đã đổi trạng thái', status:st, progress:newPct, keyRollup:_roll };
 }
 

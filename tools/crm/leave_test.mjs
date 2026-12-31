@@ -34,6 +34,13 @@ for (const [dir, me, other] of [['crm-dental', 'Phuong', 'Vinh'], ['crm-surgical
   r = lv('lvSave', { id, was: '2026-12-01|2026-12-02', from: '2026-12-29', to: '2026-12-31' }); ok(!r.ok && r.code === 'STALE', 'đã đổi ở nơi khác ⇒ STALE', r);
   r = lv('lvSave', { id, was: '2026-12-29|2027-01-05', from: '2026-12-28', to: '2026-12-31', note: 'Đổi' }); ok(r.ok && r.item.id === id && lv('lvList').items.length === 1, 'sửa tại chỗ', r);
   ok(!gaps('2026-12-28', '2027-01-03').length, 'nghỉ cả tuần sau ⇒ không còn ngày trống');
+  // ── v1.5: có task là đủ, không cần đi địa bàn — việc khác (sub-task), Key task tự đặt chưa có sub; Key cố định của tháng chỉ là nhóm chứa việc
+  { const L = k => { c.KS = k; run('var _s0 = stRead_; stRead_ = function(){ return { keys: KS }; }'); const g = J(c.dgGaps_(me, '2027-01-04', '2027-01-10')); run('stRead_ = _s0'); return g.join(); }, K = (keyTask, start, planned, subs, st) => ({ no: '1', keyTask, pic: me, start, planned, revised: '', status: st || 'To Do', subs: subs || [] });
+    const all = '2027-01-04,2027-01-05,2027-01-06,2027-01-07,2027-01-08,2027-01-09';
+    ok(L([]) === all, 'chưa có việc nào: thiếu cả tuần, gồm thứ Bảy đi làm 09/01', L([])); const fx = 'Báo cáo và kế hoạch T01.2027';
+    ok(L([K(fx, '2027-01-01', '2027-01-31', [{ no: '1.1', subTask: 'Làm báo cáo tuần', pic: me, start: '2027-01-09', planned: '2027-01-09', status: 'To Do' }])]) === all.slice(0, -11), 'việc khác "Làm báo cáo tuần" thứ Bảy: đủ ngày đó');
+    ok(L([K('Họp công ty', '2027-01-09', '2027-01-09')]) === all.slice(0, -11), 'Key task tự đặt chưa có sub: tính'); ok(L([K('Họp công ty', '2027-01-09', '2027-01-09', [], 'Cancelled')]) === all, 'đã huỷ: không tính');
+    ok(L([K(fx, '2027-01-04', '2027-01-08')]) === all, 'Key cố định của tháng, chưa có việc con: không tính'); ok(L([{ ...K('Việc người khác', '2027-01-09', '2027-01-09'), pic: 'Người Khác' }]) === all, 'việc của người khác: không tính'); }
   // ── gửi báo cáo tuần thật qua sendWeeklyReport
   const U = J(c.whoAmI({ pic: me })); const send = (from, to) => { run('_LV = null'); c.MAILS.length = 0; return J(c.sendWeeklyReport(U, { from, to, option: 'team' })); };
   const gate = dir !== 'crm-eyeless'; run('_TEAM = "' + dir.slice(4) + '"');

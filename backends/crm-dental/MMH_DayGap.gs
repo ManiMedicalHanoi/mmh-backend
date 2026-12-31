@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
- *  MMH_DayGap.gs v1.4 (23/12/2026, người dùng yêu cầu) — GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi kia)
+ *  MMH_DayGap.gs v1.5 (23/12/2026, người dùng yêu cầu) — GIỐNG HỆT ở crm-dental · crm-surgical · crm-eyeless (sửa 1 nơi chép sang nơi kia)
  *  BÁO CÁO TUẦN CỦA SALES: MỖI NGÀY LÀM VIỆC phải có ít nhất 1 task — không được để trống ngày.
  *   · Ngày làm việc = lịch MMH Việt Nam (RPL_CAL của MMH_ReportLog.gs: T2–T6 trừ ngày nghỉ, thứ 7 đi làm theo lịch, CN nghỉ).
  *   · Xét tuần báo cáo (from → to app gửi) + tuần sau (kế hoạch, +7 ngày).
@@ -14,9 +14,11 @@
  *     App CRM đọc trước bằng action dayGaps {pic, from, to, week=1} (chỉ đọc; phiên tk hoặc key = 8 ký tự cuối ID Sheet).
  *   · Bật theo nhóm DG.TEAMS: 1 = tuần này + tuần sau (Dental · Surgical) · 'next' = chỉ kế hoạch tuần sau (Eyeless, v1.3 — 26/12/2026). Tắt khẩn cấp: Script Property DG_OFF = 1. Đổi tuần bắt đầu áp dụng: DG_FROM (yyyy-mm-dd, thứ Hai).
  *  v1.1 (23/12/2026): kiểm 1 lần ~8–16 giây ⇒ app hỏi dayGaps thấy đủ ngày thì nhớ 5 phút (CacheService dgok|PIC|tuần) ⇒ sendWeeklyReport ngay sau đó không kiểm lại (dgGate_).
+ *  v1.5 (31/12/2026, người dùng chốt: "chỉ cần có task là được, không nhất thiết phải đi địa bàn"): Key task tự đặt CHƯA CÓ sub-task cũng tính là 1 task
+ *    (4 Key task cố định theo tháng của MMH_SalesTasks.gs chỉ là nhóm chứa việc ⇒ không tính). App bỏ luôn chốt "phải có kế hoạch đi địa bàn / TBD tuần sau" (CRM v43.1).
  *  Không dùng dịch vụ Google mới (SpreadsheetApp / PropertiesService đã có) ⇒ không phải cấp quyền lại.
  * ═══════════════════════════════════════════════════════════════════════ */
-var DG = { VER:'1.4', TEAMS:{ dental:1, surgical:1, eyeless:'next' }, SPAN:7, FROM:'2026-12-21' };
+var DG = { VER:'1.5', TEAMS:{ dental:1, surgical:1, eyeless:'next' }, SPAN:7, FROM:'2026-12-21' };
 var DG_DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 function dgS_(v){ return v == null ? '' : String(v).trim(); }
@@ -67,6 +69,8 @@ function dgCover_(pic, from, to, all){
         if(!dgSame_(s.pic || k.pic, pic) || /cancel|h[uủ]y/i.test(dgS_(s.status))) return;
         mark(s.start || s.planned, s.revised || s.planned || s.start, 'o');
       });
+      if(!(k.subs || []).length && dgSame_(k.pic, pic) && !/cancel|h[uủ]y/i.test(dgS_(k.status)) && !(typeof stFixedOf_ === 'function' && stFixedOf_(k.keyTask)))
+        mark(k.start || k.planned, k.revised || k.planned || k.start, 'o');   /* v1.5 */
     });
   }catch(e){}
   try{
@@ -120,7 +124,7 @@ function dgMsg_(r){
   var parts = [];
   if(r.cur && r.cur.length) parts.push(L(r.cur) + ' (tuần này)');
   if(r.next && r.next.length) parts.push(L(r.next) + ' (tuần sau)');
-  return 'Vui lòng nhập kế hoạch công việc cho các ngày: ' + parts.join(' · ') + '. Mỗi ngày làm việc cần ít nhất 1 task (đi địa bàn, gọi điện, công việc khác, thuyết trình hoặc công tác); ngày nghỉ thì đánh dấu Nghỉ phép.';
+  return 'Vui lòng nhập kế hoạch công việc cho các ngày: ' + parts.join(' · ') + '. Mỗi ngày làm việc chỉ cần có 1 task, không bắt buộc đi địa bàn (công việc khác, gọi điện, nhắn tin, thuyết trình, công tác đều được tính); ngày nghỉ thì đánh dấu Nghỉ phép.';
 }
 /* ⭐ v1.3 (26/12/2026) — MMH_ReportReady.gs: việc của tuần này (tab 6 trừ TBD + Công việc khác) chưa cập nhật kết quả / tiến độ */
 function dgReady_(pic, from, to, all){
