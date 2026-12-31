@@ -50,6 +50,7 @@ function lrList_(p) {
     const cu = c ? c < back : d < fresh;   // quá lượt xem làm rõ ⇒ chỉ còn cần đọc phạm vi cung cấp (30/12/2026)
     if (!only.length && (cu || kq) && (PV[b] || (c || d) < pvB)) return;
     if (kq && !only.length && wtS_(h.status) !== WT.ST.DONE) return;
+    if (kq && !only.length && /input-result-other/.test(wtS_(I.url))) return;   // chỉ định thầu ngoài mạng: muasamcong chỉ đăng kết quả, không có hồ sơ mời thầu ⇒ không có phạm vi cung cấp để đọc
     const o = P[b] || (P[b] = { no: b, inv: '', name: '', close: '', pri: 9, u: '', cu: 1, kq: 0, tb: 0 }); if (kq) o.kq = 1; else { o.tb = 1; if (!cu) o.cu = 0; }
     if (/render=detail/.test(wtS_(I.url))) o.u = wtS_(I.url);
     if (c > o.close) o.close = c;   // gói gia hạn: lấy giờ đóng thầu muộn nhất
