@@ -48,7 +48,7 @@ function rfmtStCol_(s){ s = String(s || ''); return /complet/i.test(s) ? '#1E6B3
 function rfmtPct_(p){ return Math.max(0, Math.min(100, Math.round(Number(p) || 0))); }
 /* nội dung người dùng gõ: giữ nguyên chữ + xuống dòng; **đậm**, "Nhãn:" đầu dòng in đậm, link bấm được */
 function rfmtRich_(t){
-  t = String(t == null ? '' : t).trim();
+  t = (typeof rrHint_ === 'function' ? rrHint_(t) : String(t == null ? '' : t)).trim();
   if (!t) return '<span style="color:#B0B8C8">–</span>';
   var L = [];
   t = t.replace(/https?:\/\/[^\s<>"]+/g, function(u){ L.push(u); return '\u0001' + (L.length - 1) + '\u0002'; });
