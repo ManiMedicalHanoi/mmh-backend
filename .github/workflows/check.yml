@@ -60,6 +60,8 @@ jobs:
         run: node tools/msc/test_lamro.mjs
       - name: Test ghi file Thị trường thầu tự thử lại (dữ liệu giả)
         run: node tools/market/test_write_tab.mjs
+      - name: Test thư hết hạn mức đi bằng mmh.product (dữ liệu giả)
+        run: node tools/notify/relay_test.mjs
       - name: Test email thầu không lặp (dữ liệu giả)
         run: python3 tools/notify/test_sent_log.py
   status:
