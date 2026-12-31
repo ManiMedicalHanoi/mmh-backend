@@ -192,10 +192,10 @@ const hg = {}; let gm = {}, HGS = null; try {
   const loc2 = ki => (ia[ki] || []).map(d => Object.assign({}, d, { r: (d.r || []).slice() }));   // đã qua bộ lọc chặt wtqStrict_
   for (const ki of new Set(packs.filter(p => p[0] !== 2).map(p => p[11]))) { const docs = loc2(ki), pn = String((docs.find(d => d.pn) || {}).pn || '').toUpperCase(); const L = ghep(docs, dl[ki], pn ? IAX[pn] : null, MG); if (L.length) P.set(ki, L); }
   const c2 = ymdBack(730), ref = D.rows.filter(a => a[0] >= c2 && D.brands[a[3]] === 'MANI' && a[6] > 0 && a[5] > 0 && MG.has(D.groups[a[1]].id)).map(a => [D.groups[a[1]].id, D.names[a[14]] || '', D.types[a[2]] || '', a[6], a[5]]);
-  gm = chamHet(P, ref, WP, console.log).ref; let n = 0, gia = 0, ts = 0, sl = 0; const src = {}, thieu = { moi: 0, moiGia: 0 };
+  gm = chamHet(P, ref, WP, console.log).ref; let n = 0, gia = 0, ts = 0, sl = 0, phan = 0; const src = {}, thieu = { moi: 0, moiGia: 0, moiPhan: 0 };
   const han = new Map(packs.filter(p => p[0] === 1).map(p => [p[11], p[12]])), nay = ymdBack(0);
-  for (const [ki, L] of P) { hg[ki] = L.map(gonHang); for (const o of L) { n++; if (o.pu) gia++; if (o.spec) ts++; if (o.qty) sl++; src[o.src || '-'] = (src[o.src || '-'] || 0) + 1; } if (han.has(ki) && !(han.get(ki) && han.get(ki) < nay)) { thieu.moi++; if (L.some(o => o.pu)) thieu.moiGia++; } }
-  HGS = { goi: P.size, dong: n, coGia: gia, coThongSo: ts, coSL: sl, nguonGia: src, goiMoiThau: thieu.moi, goiMoiThauCoGia: thieu.moiGia, thieuGia: [...P].filter(([ki, L]) => han.has(ki) && !L.some(o => o.pu)).map(([ki]) => noI(ki)).slice(0, 12) };
+  for (const [ki, L] of P) { hg[ki] = L.map(gonHang); for (const o of L) { n++; if (o.pu) gia++; else if (o.lp) phan++; if (o.spec) ts++; if (o.qty) sl++; src[o.src || '-'] = (src[o.src || '-'] || 0) + 1; } if (han.has(ki) && !(han.get(ki) && han.get(ki) < nay)) { thieu.moi++; if (L.some(o => o.pu)) thieu.moiGia++; else if (L.some(o => o.lp)) thieu.moiPhan++; } }
+  HGS = { goi: P.size, dong: n, coGia: gia, chiCoGiaPhan: phan, coThongSo: ts, coSL: sl, nguonGia: src, goiMoiThau: thieu.moi, goiMoiThauCoGia: thieu.moiGia, goiMoiThauChiCoGiaPhan: thieu.moiPhan, thieuGia: [...P].filter(([ki, L]) => han.has(ki) && !L.some(o => o.pu || o.lp)).map(([ki]) => noI(ki)).slice(0, 12) };
   console.log('Giá kế hoạch, thông số hàng MMH:', JSON.stringify(HGS));
 } catch (e) { console.log('::warning::hang.mjs lỗi, gói dữ liệu không có mức đáp ứng: ' + e.message.slice(0, 300)); }
 for (const ki in ia) for (const d of ia[ki]) { d.r = (d.r || []).map(r => r.slice(0, 8)); delete d.pn; }   // cột thông số đã nằm ở hg
