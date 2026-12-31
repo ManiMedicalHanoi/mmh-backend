@@ -16,6 +16,7 @@ import { ghep, chamHet, tomGoi } from '../kqtt/hang.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { withSvc } from '../lib/svc.mjs';
+import { writeTab } from './write_tab.mjs';
 const B = JSON.parse(fs.readFileSync('backends.json', 'utf8'));
 const KEY = process.env.WT_BOT_KEY || '', MODE = process.env.MARKET_MODE || 'dry';
 const U = k => B[k].url || ('https://script.google.com/macros/s/' + B[k].deploymentId + '/exec');
@@ -1077,20 +1078,15 @@ if (MODE === 'run') {
     'Mã bệnh viện': [T.ids, {}] };
   const LINKS = REVSUM.links = {};   // 22/12/2026: link từng tab nguồn ⇒ email ghi "Nguồn dữ liệu" (botSum ▸ links); không ghi ID file vào kho công khai
   for (const [tab, [t, o]] of Object.entries(W)) {
-    const CH = 3000; let part = 0;
-    for (let i = 0; i === 0 || i < t.rows.length; i += CH) {
-      const last = i + CH >= t.rows.length;
-      const r = await post(Object.assign({ action: 'botMarket', op: 'write', tab, head: t.head, rows: t.rows.slice(i, i + CH), part: part++, last: last ? 1 : 0 }, last ? o : {}));
-      if (!r.ok) throw new Error('Ghi ' + tab + ' lỗi: ' + r.error);
-      if (last) { log('ghi', tab, r.rows, 'dòng'); if (r.url) LINKS[tab] = r.url; }
-    }
+    const r = await writeTab((b) => post(b), tab, t, o, { sleep, log });
+    log('ghi', tab, r.rows, 'dòng'); if (r.url) LINKS[tab] = r.url;
   }
   if (FAURL) LINKS['Follow up by Account'] = FAURL;
   { const r = await post({ action: 'botMarket', op: 'revput', data: REVSUM }); log('Doanh số 4 tầng ⇒ máy chủ:', r.ok ? r.n + ' mảnh' : 'lỗi ' + r.error); }
   if (FOLLOW) {   // Google Sheet "Follow up thầu MMH": lượt đêm (trước 6h) xếp lại bảng, lượt ban ngày cập nhật tại chỗ
     const olds = Object.fromEntries((G.WN_PROV || []).map(p => [p[0], p[1].filter(o => o !== p[0])])), sort = new Date(Date.now() + 7 * 3600e3).getUTCHours() < 6 ? 1 : 0; let book = '';
     for (const [app, ln] of [['crm-surgical', 'surg'], ['crm-dental', 'dent']]) try {
-      let j = null; for (let t = 0; t < 3; t++) { j = await (await fetch(U(app), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'fuFlwPut', key: SK(app), rows: FOLLOW[ln], olds, sort, book }), redirect: 'follow', signal: AbortSignal.timeout(330000) })).json(); if (j.ok || j.code !== 'BUSY') break; await new Promise(z => setTimeout(z, 30000)); }
+      let j = null; for (let t = 0; t < 4; t++) { try { j = await (await fetch(U(app), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'fuFlwPut', key: SK(app), rows: FOLLOW[ln], olds, sort, book }), redirect: 'follow', signal: AbortSignal.timeout(330000) })).json(); } catch (e) { j = { ok: false, error: e.message }; } if (j.ok || j.code === 'KEY') break; await sleep(30000); }   // ghi lại nhiều lần không trùng dòng ⇒ lỗi nào cũng thử lại
       if (j.ok) { book = j.book || book; LINKS['Follow up thầu'] = LINKS['Follow up thầu'] || j.url; } log('Follow up thầu', ln + ':', j.ok ? JSON.stringify({ n: j.n, tuGoogleSheet: j.commit, trangThai: j.state, chiaSe: j.share || 'được', loiTong: j.sumErr || '' }) : 'lỗi ' + j.error);
     } catch (e) { log('Follow up thầu', ln, 'lỗi', e.message); }
   }

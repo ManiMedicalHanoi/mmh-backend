@@ -76,6 +76,9 @@ G.HITS = [h('IB2600000003-00', vn(-10))]; assert.equal(G.lrAction_({ op: 'list' 
   G.WF = { IB2600000012: 1 }; G.HITS = [k('IB2600000011-00', day(-20), 'Đã tải'), k('IB2600000012-00', day(-20), 'Đã tải'), k('IB2600000013-00', day(-20), 'Không tải'), k('IB2600000014-00', day(-200), 'Đã tải')];
   let q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 1); assert.equal(q.open, 0); assert.equal(q.items[0].no, 'IB2600000011'); assert.equal(q.items[0].lr, 0);
   G.HITS = [h('IB2600000015-00', vn(3)), k('IB2600000015-00', day(-1), 'Đã tải')]; q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 1); assert.equal(q.items[0].lr, 1); assert.equal(q.open, 1);
+  /* chỉ định thầu ngoài mạng: muasamcong chỉ đăng kết quả ⇒ không có phạm vi cung cấp, không giao (31/12/2026) */
+  const kn = k('IB2600000016-00', day(-3), 'Đã tải'); kn.info = { url: 'https://muasamcong.mof.gov.vn/x?_render=detail-v2&type=es-bide-contractor-input-result-other&isInternet=0' };
+  G.HITS = [kn]; q = G.lrAction_({ op: 'list' }); assert.equal(q.due, 0); assert.equal(q.pv, 0); assert.equal(G.lrAction_({ op: 'list', only: 'IB2600000016' }).due, 1);
   G.WF = w0; G.HITS = h0; }
 r = G.lrAction_({}); assert.equal(r.has, 1); assert.equal(r.files, 4); assert.equal(r.filesDone, 1);
 /* 8. phạm vi cung cấp của gói chào giá trực tuyến rút gọn (30/12/2026): giá gói ở detail, hàng hóa kèm hãng, mã, xuất xứ, thông số ở lcnt_tbmcgtt_hsmt */

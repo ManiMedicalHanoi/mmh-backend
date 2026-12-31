@@ -58,6 +58,8 @@ jobs:
         run: node tools/crm/fast_test.mjs && node tools/crm/fast_th_test.mjs
       - name: Test yêu cầu làm rõ HSMT (dữ liệu giả)
         run: node tools/msc/test_lamro.mjs
+      - name: Test ghi file Thị trường thầu tự thử lại (dữ liệu giả)
+        run: node tools/market/test_write_tab.mjs
       - name: Test email thầu không lặp (dữ liệu giả)
         run: python3 tools/notify/test_sent_log.py
   status:
