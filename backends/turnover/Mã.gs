@@ -77,6 +77,8 @@
 
 
 /* ════════════════════════════════════════════════════════════════════
+   v6.4 — (31/12/2026) SEGMENT-COUNTRY-DISTRIBUTOR 1.6: thêm ô chọn SEGMENT (1 hoặc nhiều, trống = tất cả).
+          Lọc ở _YQ_Key!C; dropdown chọn nhiều chép từ tab ẩn _YQ_Tpl!B2 (đừng xoá tab này).
    v6.3 — (26/11/2026) EXPLANATION theo khung MANI HQ (MMH_ExplSave.gs + MMH_ExplFormat.gs):
           dòng "… Total" (Single, Ver ≥ 20261127) luôn ■ Results / Key Factors / Market and
           Competitor situation / Outlook and Actions Going Forward / Requests to Other Departments,
@@ -4509,6 +4511,7 @@ const YQ = {
   LISTS : "_YQ_Lists",
   KEY   : "_YQ_Key",
   EXPL  : "_YQ_Expl",
+  TPL   : "_YQ_Tpl",                            // ⭐ v6.4 — hidden tab, B2 = multi-select SEGMENT dropdown (never rebuilt)
   CHART : "_YQ_Chart",                          // old helper tab (v5.6) — removed by the builder
   MARK  : "«MMH-AUTO-YQ · built by script — edit only the cream dropdown cells»",
   MIN_ROWS : 6000,
@@ -4807,7 +4810,9 @@ function yqReadKeep_(sh, name) {
       k.type = sh.getRange("E6").getDisplayValue();
       k.bud = yqFirstIn_([sh.getRange("K6").getDisplayValue(), sh.getRange("N6").getDisplayValue()], YQ.BUDGETS);
       var r = parseInt(PropertiesService.getScriptProperties().getProperty("YQ_QM_EXROW") || "0", 10);
-      if (r > 0) { k.dim = sh.getRange(r, 3).getDisplayValue(); k.item = sh.getRange(r, 4).getDisplayValue(); }
+      if (r > 0) { k.dim = sh.getRange(r, 3).getDisplayValue(); k.item = sh.getRange(r, 4).getDisplayValue();
+        // ⭐ v6.4 — SEGMENT (multi-select). Before v6.4 this cell was always empty.
+        k.segs = sh.getRange(r, 8).getDisplayValue(); }
     }
   } catch (e) {}
   return k;
@@ -4943,9 +4948,11 @@ function yqBuildKey_(sh, X) {
 function yqFinishKey_(sh, X, y, q) {
   var n = X.N, R = function(c){ return c + "6:" + c + n; };
   var S = yqQ_(CONFIG.SHEET_NAME) + X.col.fa + "6:" + X.col.fa + n;
-  var dim = yqQ_(YQ.QM) + "$Z$10";
-  sh.getRange("C6").setFormula("=ARRAYFORMULA(IF(" + R("D") + "=\"\",\"\",IF(" + dim + "=1," + R("D") + ",IF(" + dim + "=2," + R("E") +
-    ",IF(" + dim + "=3," + R("G") + ",IF(" + dim + "=4," + R("A") + "," + R("B") + "))))))");
+  var dim = yqQ_(YQ.QM) + "$Z$10", seg = yqQ_(YQ.QM) + "$H$" + q.exSel;
+  // ⭐ v6.4 — only rows of the segment(s) picked in 1.6 keep a key (blank = all segments)
+  sh.getRange("C6").setFormula("=ARRAYFORMULA(IF(" + R("D") + "=\"\",\"\",IF(IF(" + seg + "=\"\",TRUE,ISNUMBER(MATCH(" + R("D") +
+    ",TRIM(SPLIT(" + seg + ",\",\")),0))),IF(" + dim + "=1," + R("D") + ",IF(" + dim + "=2," + R("E") +
+    ",IF(" + dim + "=3," + R("G") + ",IF(" + dim + "=4," + R("A") + "," + R("B") + ")))),\"\")))");
   // ⭐ v6.0 — one fixed F/A rule (column K: Actual if entered and month due, else Forecast) for both reports
   sh.getRange("L6").setFormula("=ARRAYFORMULA(" + R("K") + ")");
   sh.getRange("M6").setFormula("=ARRAYFORMULA(" + R("K") + ")");
@@ -4971,6 +4978,18 @@ function yqStyleLabel_(rg) { rg.setFontSize(9).setFontWeight("bold").setFontColo
 function yqValidate_(rg, srcRange, allowInvalid) {
   rg.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInRange(srcRange, true)
     .setAllowInvalid(!!allowInvalid).setHelpText("Pick a value from the list").build());
+}
+// ⭐ v6.4 — Apps Script cannot create a multi-select dropdown, but copying one keeps the setting:
+//   the template sits in _YQ_Tpl!B2. Template missing → normal dropdown (one segment only).
+function yqMultiSelect_(ss, rg, srcRange) {
+  try {
+    var t = ss.getSheetByName(YQ.TPL);
+    if (t) {
+      t.getRange("B2").copyTo(rg, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+      if (rg.getDataValidation()) return;
+    }
+  } catch (e) { Logger.log("yqMultiSelect_: " + e); }
+  yqValidate_(rg, srcRange, true);
 }
 function yqSection_(sh, r, num, title, lastCol) {
   sh.getRange(r, 2).setValue(num).setBackground(YQ.C.band).setFontColor(YQ.C.white)
@@ -5458,7 +5477,8 @@ function yqBuildQM_(sh, X) {
   // ═ 1.6 EXPLORER ═
   rows.s16 = r;
   yqSection_(sh, r, "1.6", "LOOKUP BY ITEM  ·  Quarter / Month turnover of the item you choose", LAST); r++;
-  sh.getRange(r, 3).setValue("VIEW BY  ▾"); sh.getRange(r, 4).setValue("ITEM  ▾"); yqStyleLabel_(sh.getRange(r, 3, 1, 2)); r++;
+  sh.getRange(r, 3).setValue("VIEW BY  ▾"); sh.getRange(r, 4).setValue("ITEM  ▾"); yqStyleLabel_(sh.getRange(r, 3, 1, 2));
+  sh.getRange(r, 8, 1, 4).merge(); sh.getRange(r, 8).setValue("SEGMENT  ▾  (pick 1 or more · blank = all)"); yqStyleLabel_(sh.getRange(r, 8, 1, 4)); r++;
   var exSel = r;
   PropertiesService.getScriptProperties().setProperty("YQ_QM_EXROW", String(exSel));
   var dim0  = yqPick_(K.dim, YQ.DIMS, "Segment × Country");
@@ -5471,16 +5491,29 @@ function yqBuildQM_(sh, X) {
   yqStyleSelect_(sh.getRange(r, 3)); yqStyleSelect_(sh.getRange(r, 4, 1, 4));
   yqValidate_(sh.getRange(r, 3), LS.getRange("X4:AB4"));
   yqValidate_(sh.getRange(r, 4), LS.getRange("AD5:AD300"), true);
-  sh.getRange(r, 9).setFormula('=IF(COUNTIF(' + LST + '$AD$5:$AD$300,$D$' + r + ')=0,"⚠ This item does not belong to the chosen view — pick the item again","")')
+  // ⭐ v6.4 — SEGMENT: pick one or more (chips), blank = all. The filter itself is in _YQ_Key!C (yqFinishKey_).
+  sh.getRange(r, 8, 1, 4).merge();
+  sh.getRange(r, 8).setValue(String(K.segs || "").split(",").map(function(v){ return v.trim(); })
+    .filter(function(v, i, a){ return X.segs.indexOf(v) >= 0 && a.indexOf(v) === i; }).join(", "));
+  yqStyleSelect_(sh.getRange(r, 8, 1, 4)); sh.getRange(r, 8, 1, 4).setFontSize(10);
+  yqMultiSelect_(X.ss, sh.getRange(r, 8), LS.getRange("X5:X300"));
+  // line above the warning: segments that have data for the chosen item (this FY or LY)
+  var itemKey = "CHOOSE($Z$10," + ["D","E","G","A","B"].map(function(c){ return yqK_(X, c); }).join(",") + ")";
+  sh.getRange(r - 1, 12).setFormula('=IFERROR("Segments of this item: "&TEXTJOIN(" · ",TRUE,SORT(UNIQUE(FILTER(' + yqK_(X, "D") +
+    ',(' + itemKey + '=$Z$9)+(' + itemKey + '=$Z$18)>0,' + yqK_(X, "X") + '=$E$6,(' + yqK_(X, "J") + '=$C$6)+(' + yqK_(X, "J") + '=$G$6)>0,(' +
+    yqK_(X, FA) + '<>0)+(' + yqK_(X, BUD) + '<>0)>0)))),"No data for this item in "&$C$6&" / "&$G$6)')
+    .setFontSize(9).setFontStyle("italic").setFontColor(C.note);
+  sh.getRange(r, 12).setFormula('=IF(COUNTIF(' + LST + '$AD$5:$AD$300,$D$' + r + ')=0,"⚠ This item does not belong to the chosen view — pick the item again",' +
+    'IF($H$' + r + '="","",IF(SUMPRODUCT(--ISNUMBER(SEARCH(TRIM(SPLIT($H$' + r + ',",")),$L$' + (r - 1) + ')))=0,"⚠ This item has no data in the chosen segment","")))')
     .setFontWeight("bold").setFontColor(C.neg);
   sh.setRowHeight(r, 26); r++;
   // Z9 / Z10 / Z18 — explorer parameters
   sh.getRange("Z9").setFormula('=IF($Z$10=4,LEFT($D$' + exSel + ',2),$D$' + exSel + ')');
   sh.getRange("Z10").setFormula('=IFERROR(MATCH($C$' + exSel + ',' + LST + '$X$4:$AB$4,0),4)');
   sh.getRange("Z18").setFormula('=IF($Z$10=3,IF(ISNUMBER(SEARCH("thai",$D$' + exSel + ')),$Z$13,$Z$14),$Z$9)');
-  yqNote_(sh, r, 3, "▸ Choose the view first, then the item. Cream row = the period chosen in cell D6. " +
+  yqNote_(sh, r, 3, "▸ Choose the view first, then the item, then the segment(s) if needed. Cream row = the period chosen in cell D6. " +
     "Each row: SINGLE = that quarter / month · CUMULATIVE = FY start → end of that row."); r++;
-  band(r, '="SINGLE (each row\'s quarter / month)  ·  "&$C$6', "CUMULATIVE (FY start → end of each row's period)"); r++;
+  band(r, '="SINGLE (each row\'s quarter / month)  ·  "&$C$6&"  ·  "&IF($H$' + exSel + '="","All segments",$H$' + exSel + ')', "CUMULATIVE (FY start → end of each row's period)"); r++;
   colHead(r, ""); sh.getRange(r, 3).setFormula('="Period  ·  "&$D$' + exSel); var exHdr = r; r++;
   var exCrit = [["C", "$Z$9"]], exLy = [["C", "$Z$18"]];
   var exRows = [];
@@ -5525,6 +5558,8 @@ function yqBuildQM_(sh, X) {
   ["D","E","F","G","H","J","K","N","O","P","Q","R","T","U"].forEach(function(c){ sh.getRange(c + hdr11 + ":" + c + lastRow).setNumberFormat(YQ.NUM); });
   ["I","L","S","V"].forEach(function(c){ sh.getRange(c + hdr11 + ":" + c + lastRow).setNumberFormat(YQ.PCT); });
   sh.getRange("D" + hdr11 + ":V" + lastRow).setHorizontalAlignment("right");
+  sh.getRange(exSel - 1, 8, 2, 4).setHorizontalAlignment("center");               // ⭐ v6.4 — SEGMENT selector of 1.6
+  sh.getRange(exSel - 1, 12, 2, 1).setHorizontalAlignment("left").setVerticalAlignment("middle");
   sh.getRange("B" + hdr11 + ":B" + lastRow).setHorizontalAlignment("center").setFontColor(C.band).setFontWeight("bold");
   yqSignRules_(sh, ["H" + hdr11 + ":I" + lastRow, "K" + hdr11 + ":L" + lastRow, "R" + hdr11 + ":S" + lastRow, "U" + hdr11 + ":V" + lastRow,
                     "H11:I11", "J11:L11", "R11:S11", "T11:V11", "X11"]);
