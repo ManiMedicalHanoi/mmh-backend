@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════════════════════
-   MMH_FollowList.gs v1.0 (30/12/2026, người dùng yêu cầu) — BẢNG FOLLOW UP THẦU: 1 Google Sheet cho mọi gói thầu, hợp đồng cần follow.
+   MMH_FollowList.gs v1.1 (30/12/2026, người dùng yêu cầu) — BẢNG FOLLOW UP THẦU: 1 Google Sheet cho mọi gói thầu, hợp đồng cần follow.
    GIỐNG HỆT ở crm-surgical và crm-dental (sửa 1 nơi chép sang nơi kia).
 
    AI NẰM TRONG BẢNG: bệnh viện × nhóm sản phẩm có hợp đồng còn ≤ 6 tháng hoặc đã hết (kể cả hợp đồng MANI đang cung cấp), đang mời thầu, chờ kết quả, có kế hoạch mới.
@@ -16,10 +16,13 @@
      POST fuFlwSave {tk, k, stage, join, why, code, qty, start, dur, note, src, rid}   ⇒ { ok, row, rec, cols }
      POST fuFlwPut  {key, rows, olds, sort} ⇒ ghi lại danh sách (bộ dựng kho)          key = 8 ký tự cuối ID Sheet CRM
      GET  fuFlwStat {key [, week=1]}        ⇒ số liệu cho email cuối tuần (chỉ đọc)
+     GET  fuFlwDon  {key, op: dry | run}    ⇒ dọn dòng lịch sử, dòng sổ do hệ thống ghi lặp (v1.1)
+   v1.1 (31/12/2026): kế hoạch bắt đầu bằng "-" hoặc "+" bị thêm dấu nháy khi ghi lên Sheet (cột dạng văn bản nên dấu nháy hiện thành chữ) ⇒ lượt sau tưởng Sales vừa sửa ⇒ ghi lặp mỗi lượt.
+     Nay so chữ đã chuẩn hoá (flwVet_), một thay đổi chỉ ghi 1 lần (dấu g trong cột Đã ghi), ô mã / kế hoạch không đổi thì giữ nguyên bản đầy đủ trong sổ.
    ════════════════════════════════════════════════════════════════════════════════════════ */
 var FLW_ME_ = null;   /* danh tính khi hệ thống ghi thay (ô gõ trên Google Sheet) — chỉ đặt trong flwCommit_, không nhận từ bên ngoài */
 var FLW = {
-  VER: '1.0', TITLE: 'Follow up thầu MMH', PROP: 'FLW_BOOK', OLDS: 'FLW_OLDS', DAYS: 183, HEAD: 3,
+  VER: '1.1', TITLE: 'Follow up thầu MMH', PROP: 'FLW_BOOK', OLDS: 'FLW_OLDS', DAYS: 183, HEAD: 3,
   TAB: { surg: 'Nhãn khoa, ngoại khoa', dent: 'Nha khoa' }, LOG: 'Lịch sử cập nhật', SUM: 'Tổng hợp',
   /* cột: [khoá, tiêu đề, rộng, nhóm] — nhóm s = Sales điền */
   COL: [['n', 'STT', 46], ['up', 'Sales cập nhật', 128], ['pic', 'Sales', 82], ['gn', 'Nhóm sản phẩm', 132], ['name', 'Bệnh viện', 270], ['prov', 'Tỉnh', 104],
@@ -155,13 +158,20 @@ function flwCare_(){
 function flwNum_(v){ if(typeof v === 'number') return isFinite(v) ? Math.round(v) : 0; var s = tfS_(v).replace(/[^\d]/g, ''); return s ? +s : 0; }
 function flwMon_(v){ if(v instanceof Date && !isNaN(v)) return Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM'); var s = tfS_(v), m = /^(20\d\d)[-\/.](\d{1,2})/.exec(s) || null; if(m) return m[1] + '-' + ('0' + m[2]).slice(-2); m = /(?:^|\D)(\d{1,2})[-\/.](20\d\d)$/.exec(s); return m && +m[1] >= 1 && +m[1] <= 12 ? m[2] + '-' + ('0' + m[1]).slice(-2) : ''; }
 function flwIso_(v){ return v instanceof Date && !isNaN(v) ? Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') : tfS_(v).slice(0, 10); }
+/* chữ ở cột Sales điền: bỏ dấu nháy đầu ô, một kiểu xuống dòng, cắt đúng độ dài ghi lên Sheet */
+function flwChu_(v, n){ return tfS_(tfS_(v).replace(/\r\n?/g, '\n').replace(/^'+/, '').slice(0, n)); }
+function flwO_(v, n){ var s = flwChu_(v, n); return s.charAt(0) === '=' ? "'" + s : s; }   /* cột dạng văn bản: chỉ "=" mới cần dấu nháy */
+function flwVet_(a){ return JSON.stringify((a || []).map(function(x, i){ return i === 2 ? flwChu_(x, 200) : i === 5 ? flwChu_(x, 1000) : String(x == null ? '' : x); })); }
+function flwSig_(a, b){ return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, a + '|' + b)).slice(0, 14); }
+/* Sales đã sửa ô ở dòng này mà chưa ghi vào sổ? (đúng thay đổi này đã ghi rồi ⇒ thôi) */
+function flwKhac_(x){ if(!x.was) return false; var a = flwVet_(x.was), b = flwVet_(x.cells); return a !== b && x.g !== flwSig_(a, b); }
 /* phần Sales điền của 1 dòng, dạng chuẩn để so */
-function flwCells_(r){ var g = function(k){ return r[flwIx_(k)]; }; return [tfS_(g('stage')), tfS_(g('join')), tfS_(g('code')), flwNum_(g('qty')) || '', flwMon_(g('start')), tfS_(g('note'))]; }
+function flwCells_(r){ var g = function(k){ return r[flwIx_(k)]; }; return [tfS_(g('stage')), tfS_(g('join')), flwChu_(g('code'), 200), flwNum_(g('qty')) || '', flwMon_(g('start')), flwChu_(g('note'), 1000)]; }
 function flwRead_(sh){
   var H = FLW.HEAD, n = sh.getLastRow() - H; if(n < 1) return [];
   return sh.getRange(H + 1, 1, n, FLW.COL.length).getValues().map(function(r, i){
     var x = {}; try{ x = JSON.parse(tfS_(r[flwIx_('snap')]) || '{}') || {}; }catch(e){}
-    return { ri:H + 1 + i, r:r, k:tfS_(r[flwIx_('k')]), cells:flwCells_(r), was:x.c || null, d:x.d || null };
+    return { ri:H + 1 + i, r:r, k:tfS_(r[flwIx_('k')]), cells:flwCells_(r), was:x.c || null, d:x.d || null, g:x.g || '' };
   }).filter(function(o){ return o.k && o.d; });
 }
 /* dữ liệu gốc của dòng (bộ dựng kho gửi) ⇒ đối tượng */
@@ -169,17 +179,17 @@ function flwRowOf_(d){ return { id:d[0], g:d[1], gn:d[2], u:d[3], name:d[4], pro
 function flwDump_(o){ return [o.id, o.g, o.gn, o.u, o.name, o.prov, o.pic, o.tt, o.date, o.need, o.usd, o.pu, o.br, o.mani, o.no, o.npp, o.f, o.mc, o.gk, o.gt, o.mw]; }
 function flwK_(o){ return (o.id || fuNk_(o.name) + '~' + fuPk_(o.prov)) + '|' + o.g; }
 function flwLeft_(d){ var t = Date.parse(d + 'T00:00:00+07:00'); return isNaN(t) ? '' : Math.round((t - Date.now()) / 864e5 / 30.4 * 10) / 10; }
-function flwLine_(o, st, ca, n){
+function flwLine_(o, st, ca, n, g){
   var S = flwSt_(), sg = st.stage >= 1 && st.stage !== 10 ? tfS_(S[st.stage]) : '', okStage = [1, 2, 3, 4, 6].indexOf(st.stage) >= 0 ? sg : '', note = st.join === 'no' ? [st.why, st.note].filter(function(x, i, a){ return x && a.indexOf(x) === i; }).join('. ') : tfS_(st.note);
   var v = { n:n || '', up:FLW.STATUS[st.up || ''], pic:o.pic, gn:o.gn, name:o.name, prov:o.prov, tt:FLW.TT[o.tt] || '', date:o.date || '', left:o.date ? flwLeft_(o.date) : '', need:o.need || '', u:o.u, usd:Math.round(o.usd) || '', br:(o.br || []).slice(0, 4).join(', '), no:o.no, npp:o.npp, f:o.f ? '=IMAGE("' + FLW.IMG + (o.f === 2 ? 'cuoi' : o.f === 1 ? 'thuong' : 'buon') + '.png")' : '', mv:FLW.MUC[o.f] || '', mc:o.mc, gk:o.gk || '', gt:o.gt || '', gp:o.gk && o.gt ? o.gk / o.gt - 1 : '', mw:o.mw,
     n6:ca.n6 || 0, ld:ca.last ? ca.last[0] : '', lt:ca.last ? fuTxt_([ca.last[1], ca.last[3]].filter(String).join(': '), 300) : '',
-    stage:okStage, join:st.join ? FLW.JOIN[st.join] : '', code:fuTxt_(st.code || '', 200), qty:st.qty ? String(st.qty) : '', start:st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', note:fuTxt_(note, 1000),
+    stage:okStage, join:st.join ? FLW.JOIN[st.join] : '', code:flwO_(st.code, 200), qty:st.qty ? String(st.qty) : '', start:st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', note:flwO_(note, 1000),
     exp:st.up === 'ok' || st.up === 'old' || st.up === 'no' ? st.exp || 0 : '', by:st.by || '', at:st.at || '', val:st.up === 'ok' || st.up === 'no' ? st.exp || 0 : Math.round(o.usd) || 0, k:flwK_(o), snap:'' };
-  var r = FLW.COL.map(function(c){ return v[c[0]] == null ? '' : v[c[0]]; }), cells = [v.stage, v.join, tfS_(st.code || ''), st.qty || '', st.start || '', tfS_(note).slice(0, 1000)];
-  r[flwIx_('snap')] = JSON.stringify({ c:cells, d:flwDump_(o) }); return r;
+  var r = FLW.COL.map(function(c){ return v[c[0]] == null ? '' : v[c[0]]; }), cells = [v.stage, v.join, flwChu_(st.code, 200), st.qty || '', st.start || '', flwChu_(note, 1000)], sn = { c:cells, d:flwDump_(o) }; if(g) sn.g = g;
+  r[flwIx_('snap')] = JSON.stringify(sn); return r;
 }
 /* ghi 1 dòng (sau khi Sales lưu) */
-function flwPutRow_(sh, x, st, ca){ var line = flwLine_(flwRowOf_(x.d), st, ca, x.r[0]); sh.getRange(x.ri, 1, 1, line.length).setValues([line]); }
+function flwPutRow_(sh, x, st, ca, g){ var line = flwLine_(flwRowOf_(x.d), st, ca, x.r[0], g); sh.getRange(x.ri, 1, 1, line.length).setValues([line]); }
 
 /* ───────── ghi vào sổ ───────── */
 /* v = {stage (số), join yes|no|'', why, code, qty (một năm), start yyyy-MM, dur, note} ⇒ gộp vào gói đang theo dõi của bệnh viện (nhóm sản phẩm khác giữ nguyên) */
@@ -193,7 +203,7 @@ function flwApply_(row, v, p, src, rid){
   var save = function(q){ return flwTeam_() === 'surg' ? (function(){ var r = fuSave_(q); if(r && r.ok && !r.dup && r.rec && typeof faCaseUpsert_ === 'function') try{ faCaseUpsert_(r.rec[1]); }catch(e){ r.faErr = String(e && e.message || e); } return r; })() : dmSave_(q); };
   var add = function(a, b){ for(var k in b) a[k] = b[k]; return a; }, note = tfS_(v.note), no = /^(IB|PL|DC)\d{8,}/i.exec(tfS_(row.no));
   if(v.join === 'no') return save(add(base, { join:'no', why:tfS_(v.why) || note, note:tfS_(v.why) ? note : '', jk:ks.join(','), jno:no ? no[0] : '' }));
-  var qy = flwNum_(v.qty), dur = Math.max(0, Math.min(60, parseInt(v.dur, 10) || (cu && cu.dur) || 12)), code = tfS_(v.code), mine = cu ? cu.items.filter(function(i){ return ks.indexOf(i.kind) >= 0; }) : [], rest = cu ? cu.items.filter(function(i){ return ks.indexOf(i.kind) < 0; }) : [];
+  var qy = flwNum_(v.qty), dur = Math.max(0, Math.min(60, parseInt(v.dur, 10) || (cu && cu.dur) || 12)), code = v.giuMa ? tfS_(st.code) : tfS_(v.code), mine = cu ? cu.items.filter(function(i){ return ks.indexOf(i.kind) >= 0; }) : [], rest = cu ? cu.items.filter(function(i){ return ks.indexOf(i.kind) < 0; }) : [];
   var tot = Math.round(qy * Math.max(12, dur) / 12), items = mine;
   if(code !== tfS_(st.code) || qy !== (st.qty || 0) || (cu && dur !== cu.dur)){
     if(mine.length > 1 && code === tfS_(st.code) && st.qty > 0) items = mine.map(function(i){ var o = {}; for(var k in i) o[k] = i[k]; o.qty = Math.round((+i.qty || 0) * qy / st.qty); return o; });   /* nhiều mã, chỉ đổi tổng số ⇒ chia theo tỉ lệ cũ */
@@ -208,20 +218,20 @@ function flwApply_(row, v, p, src, rid){
 function flwLog_(book, row, st){ try{ var sh = flwLogSh_(book); sh.getRange(sh.getLastRow() + 1, 1, 1, 13).setValues([[st.at || flwNow_(), st.by || '', FLW.TAB[flwTeam_()], row.name, row.prov, row.gn, tfS_(flwSt_()[st.stage]), st.join ? FLW.JOIN[st.join] : '', fuTxt_(st.code || '', 200), st.qty || '', st.start ? st.start.slice(5) + '/' + st.start.slice(0, 4) : '', st.exp || 0, fuTxt_([st.why, st.note].filter(String).join('. '), 1000)]]); }catch(e){} }
 /* ô Sales gõ thẳng trên Google Sheet ⇒ ghi vào sổ. Trả số dòng đã ghi; dòng lỗi ghi lý do vào ghi chú của ô "Sales cập nhật" */
 function flwCommit_(book, sh, L){
-  var S = flwSt_(), n = 0, ed = L.filter(function(x){ return x.was && JSON.stringify(x.was.map(String)) !== JSON.stringify(x.cells.map(String)); }).slice(0, 25); if(!ed.length) return 0;
+  var S = flwSt_(), n = 0, ed = L.filter(flwKhac_).slice(0, 25); if(!ed.length) return 0;
   var U = LockService.getUserLock(); if(!U.tryLock(4000)) return 0;
   try{
     ed.forEach(function(x){
-      var row = flwRowOf_(x.d), c = x.cells, stg = S.indexOf(c[0]), cell = sh.getRange(x.ri, flwIx_('up') + 1);
-      var v = { stage:stg > 0 ? stg : 0, join:c[1] === FLW.JOIN.no ? 'no' : '', why:c[1] === FLW.JOIN.no ? c[5] : '', code:c[2], qty:c[3], start:c[4], note:c[5] };
+      var row = flwRowOf_(x.d), c = x.cells, w = JSON.parse(flwVet_(x.was)), stg = S.indexOf(c[0]), cell = sh.getRange(x.ri, flwIx_('up') + 1);
+      var v = { stage:stg > 0 ? stg : 0, join:c[1] === FLW.JOIN.no ? 'no' : '', why:c[1] === FLW.JOIN.no ? c[5] : '', code:c[2], giuMa:c[2] === w[2], qty:c[3], start:c[4], note:c[1] !== FLW.JOIN.no && c[5] === w[5] ? '' : c[5] };   /* ô không đổi ⇒ giữ bản đầy đủ trong sổ (ô trên Sheet có thể đã cắt bớt) */
       if(v.join === 'no' && !v.why){ cell.setNote('Cần ghi lý do không tham dự ở cột Kế hoạch, lý do.'); return; }
       var raw = tfS_(x.r[flwIx_('start')]); if(raw && !v.start){ cell.setNote('Cột Hiệu lực từ cần ghi dạng tháng/năm, ví dụ 03/2027.'); return; }
       var r = null; FLW_ME_ = { pic:row.pic || 'Google Sheet', local:'', level:'', admin:false, tk:true, mail:'' };
-      try{ r = flwApply_(row, v, {}, 'Google Sheet', 'gs|' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, x.k + JSON.stringify(c))).slice(0, 20) + '|' + fuToday_()); }catch(e){ r = { ok:false, error:String(e && e.message || e) }; } finally { FLW_ME_ = null; }
-      if(r && r.ok){ n++; x.moi = 1; cell.clearNote(); } else cell.setNote('Chưa ghi được: ' + ((r && r.error) || 'lỗi').slice(0, 300));
+      try{ r = flwApply_(row, v, {}, 'Google Sheet', 'gs|' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, x.k + JSON.stringify(w) + JSON.stringify(c) + String(x.r[flwIx_('at')]))).slice(0, 20) + '|' + fuToday_()); }catch(e){ r = { ok:false, error:String(e && e.message || e) }; } finally { FLW_ME_ = null; }
+      if(r && r.ok){ n++; x.moi = 1; x.lap = r.dup ? 1 : 0; cell.clearNote(); } else cell.setNote('Chưa ghi được: ' + ((r && r.error) || 'lỗi').slice(0, 300));
     });
   } finally { U.releaseLock(); }
-  if(n){ SpreadsheetApp.flush(); var find = flwIndex_(flwCases_(), function(c){ return [c.hosp]; }, function(c){ return c.prov; }), care = flwCare_(); ed.forEach(function(x){ if(!x.moi) return; var row = flwRowOf_(x.d), st = flwState_(row, find); flwPutRow_(sh, x, st, care(row)); flwLog_(book, row, st); }); }
+  if(n){ SpreadsheetApp.flush(); var find = flwIndex_(flwCases_(), function(c){ return [c.hosp]; }, function(c){ return c.prov; }), care = flwCare_(); ed.forEach(function(x){ if(!x.moi) return; var row = flwRowOf_(x.d), st = flwState_(row, find); flwPutRow_(sh, x, st, care(row), flwSig_(flwVet_(x.was), flwVet_(x.cells))); if(!x.lap) flwLog_(book, row, st); }); }
   return n;
 }
 /* sau MỌI lần lưu ở sổ (Tender Map cũ, trang Trọng điểm, email Cập nhật tham dự…) ⇒ cập nhật đúng dòng của bệnh viện đó trên Google Sheet */
@@ -266,10 +276,11 @@ function flwPut_(p){
   try{
     var L = n ? flwRead_(sh) : L0, find = flwIndex_(flwCases_(), function(c){ return [c.hosp]; }, function(c){ return c.prov; }), care = flwCare_(), sort = tfS_(p.sort) === '1' || !L.length, H = FLW.HEAD, W = FLW.COL.length, T = {}, out = [], st0 = { ok:0, no:0, old:0, part:0, none:0 };
     var rows = R.map(flwRowOf_), by = {}; rows.forEach(function(o){ by[flwK_(o)] = o; });
-    var mk = function(o, i){ var st = flwState_(o, find); st0[st.up || 'none']++; return flwLine_(o, st, care(o), i + 1); };
+    var gCu = {}; L.forEach(function(x){ if(x.g) gCu[x.k] = x; });
+    var mk = function(o, i){ var st = flwState_(o, find), ca = care(o), z = gCu[flwK_(o)]; st0[st.up || 'none']++; var line = flwLine_(o, st, ca, i + 1); if(z && flwVet_(JSON.parse(line[flwIx_('snap')]).c) === flwVet_(z.was)) line = flwLine_(o, st, ca, i + 1, z.g); return line; };
     var seq = rows; if(!sort){ var used = {}; seq = L.map(function(x){ used[x.k] = 1; return by[x.k] || null; }).concat(rows.filter(function(o){ return !used[flwK_(o)]; })); }
     /* ban ngày: ô Sales vừa sửa mà chưa ghi được (thiếu lý do, sai tháng) ⇒ giữ nguyên chữ đang gõ */
-    var keep = {}; L.forEach(function(x){ if(x.was && JSON.stringify(x.was.map(String)) !== JSON.stringify(x.cells.map(String))) keep[x.k] = x; });
+    var keep = {}; L.forEach(function(x){ if(flwKhac_(x)) keep[x.k] = x; });
     seq.forEach(function(o, i){ if(!o){ out.push(FLW.COL.map(function(){ return ''; })); return; } var line = mk(o, i), z = keep[flwK_(o)]; if(z) for(var c = flwIx_('stage'); c <= flwIx_('note'); c++) line[c] = z.r[c]; out.push(line); });
     if(!sort) for(var i = out.length - 1; i >= 0 && !out[i][flwIx_('k')]; i--) out.pop();
     if(sh.getMaxRows() < H + out.length) sh.insertRowsAfter(sh.getMaxRows(), H + out.length - sh.getMaxRows());
@@ -299,10 +310,47 @@ function flwStat_(p){
   var book = flwBook_(), sh = book && flwSheet_(book); if(!sh) return { ok:true, url:'', cols:FLW.OUT, rows:[] };
   var L = flwRead_(sh); if(tfS_(p.commit) === '1') try{ if(flwCommit_(book, sh, L)) L = flwRead_(sh); }catch(e){}
   var find = flwIndex_(flwCases_(), function(c){ return [c.hosp]; }, function(c){ return c.prov; }), care = flwCare_(), S = flwSt_();
-  if(tfS_(p.brief) === '1'){ var n = {}, m = { n:0, gap:0, coKhachCrm:0 }; L.forEach(function(x){ var row = flwRowOf_(x.d), u = flwState_(row, find).up || 'none', ca = care(row); n[u] = (n[u] || 0) + 1; m.n++; if(ca.n6) m.gap++; if(ca.last) m.coKhachCrm++; }); return { ok:true, v:FLW.VER, team:flwTeam_(), at:tfS_(PropertiesService.getScriptProperties().getProperty('FLW_AT')), state:n, care:m }; }   /* chỉ số đếm (nhật ký công khai) */
+  if(tfS_(p.brief) === '1'){ var n = {}, m = { n:0, gap:0, coKhachCrm:0 }, lech = []; L.forEach(function(x){ if(!x.was) return; var a = JSON.parse(flwVet_(x.was)), b = JSON.parse(flwVet_(x.cells)), k = a.map(function(z, i){ return z === b[i] ? '' : ['stage', 'join', 'code', 'qty', 'start', 'note'][i]; }).filter(String); if(k.length) lech.push(k.join('+') + (flwKhac_(x) ? '' : ' (đã ghi)')); }); L.forEach(function(x){ var row = flwRowOf_(x.d), u = flwState_(row, find).up || 'none', ca = care(row); n[u] = (n[u] || 0) + 1; m.n++; if(ca.n6) m.gap++; if(ca.last) m.coKhachCrm++; }); return { ok:true, v:FLW.VER, team:flwTeam_(), at:tfS_(PropertiesService.getScriptProperties().getProperty('FLW_AT')), state:n, care:m, lech:lech }; }   /* chỉ số đếm (nhật ký công khai) */
   return { ok:true, v:FLW.VER, team:flwTeam_(), url:book.getUrl() + '#gid=' + sh.getSheetId(), stages:S, status:FLW.STATUS, tt:FLW.TT, cols:FLW.OUT, rows:L.map(function(x){ var row = flwRowOf_(x.d); return flwOut_(row, flwState_(row, find), care(row), x.k); }) };
 }
+/* 31/12/2026: dọn dòng do lỗi v1.0 ghi lặp. ① Lịch sử cập nhật: dòng giống hệt dòng đã có ⇒ bỏ. ② Sổ Cơ hội thầu (Dental): lần cập nhật nguồn Google Sheet mà nội dung y như lần trước ⇒ bỏ
+   (nếu không, email cuối tuần kể đây là Sales mới cập nhật). Dòng bỏ chép sang tab ẩn _FLW_DON trước khi xoá. op=dry chỉ đếm. */
+function flwDon_(p){
+  if(!flwKey_(p)) return { ok:false, code:'KEY', error:'Sai khoá.' };
+  var run = tfS_(p.op) === 'run', book = flwBook_(), lg = book && book.getSheetByName(FLW.LOG), out = { ok:true, v:FLW.VER, op:run ? 'run' : 'dry', team:flwTeam_(), lichSu:0, so:0, xem:[] }, luu = [];
+  var txt = function(v){ return v instanceof Date ? String(v.getTime()) : tfS_(v); };
+  var U = LockService.getUserLock(); if(!U.tryLock(20000)) return { ok:false, code:'BUSY', error:'Máy chủ đang bận.' };
+  try{
+    var bo2 = [], sd = null, luc = {}, phut = function(v){ return v instanceof Date && !isNaN(v) ? Utilities.formatDate(v, 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd HH:mm') : tfS_(v).slice(0, 16); };   /* luc = giờ + người của lần ghi lặp ⇒ bỏ cả dòng lịch sử đi kèm */
+    if(flwTeam_() === 'dent'){
+      sd = dmSheet_(); var m = sd.getLastRow() - 1, V = m > 0 ? sd.getRange(2, 1, m, DM.XCOL).getValues() : [], truoc = {}, sach = function(t){ return tfS_(t).split(' | ').map(function(z){ return flwChu_(z, 2000); }).join(' | '); };
+      V.forEach(function(r, i){
+        var id = tfS_(r[1]); if(!id) return; var x = {}; try{ x = JSON.parse(tfS_(r[18]) || '{}') || {}; }catch(e){}
+        var o = { stage:String(r[9]), lines:tfS_(r[15]), start:tfS_(x.start), dur:String(x.dur || ''), join:tfS_(x.join), note:sach(r[14]), why:flwChu_(x.why, 200) }, t = truoc[id];
+        if(/^gs\|/.test(tfS_(r[16])) && t){
+          var d = ['stage', 'lines', 'start', 'dur', 'join', 'note', 'why'].filter(function(k){ return o[k] !== t[k]; }), lap = !d.length || (d.length === 1 && d[0] === 'why' && !!t.why && o.why.indexOf(t.why) === 0);
+          out.xem.push((lap ? 'lặp' : 'khác: ' + d.join('+')) + ' · bước ' + o.stage);
+          if(lap){ bo2.push(i + 2); luc[phut(r[0]) + '|' + tfS_(r[3])] = 1; luu.push(['so', i + 2, JSON.stringify(r.map(txt))]); return; }
+        }
+        truoc[id] = o;
+      });
+      out.so = bo2.length;
+    }
+    var bo = [], seen = {}, n = lg ? lg.getLastRow() - 1 : 0;
+    if(n > 0) lg.getRange(2, 1, n, 13).getValues().forEach(function(r, i){ if(tfS_(r[2]) !== FLW.TAB[flwTeam_()]) return; var k = r.map(txt).join('¦'); if(seen[k] || luc[phut(r[0]) + '|' + tfS_(r[1])]){ bo.push(i + 2); luu.push([FLW.LOG, i + 2, JSON.stringify(r.map(txt))]); } else seen[k] = 1; });
+    out.lichSu = bo.length;
+    if(run && luu.length){
+      var b = book.getSheetByName('_FLW_DON') || book.insertSheet('_FLW_DON', book.getNumSheets()); b.getRange(b.getLastRow() + 1, 1, luu.length, 4).setValues(luu.map(function(z){ return [flwNow_(), z[0], z[1], z[2]]; })); try{ b.hideSheet(); }catch(e){}
+      SpreadsheetApp.flush();
+      var xoa = function(s, L){ if(!L.length) return; if(typeof delRowsSafe_ === 'function') delRowsSafe_(s, L); else L.slice().sort(function(a, c){ return c - a; }).forEach(function(q){ s.deleteRow(q); }); };
+      xoa(lg, bo); if(sd) xoa(sd, bo2);
+      SpreadsheetApp.flush(); out.conLai = { lichSu:lg ? lg.getLastRow() - 1 : 0, so:sd ? sd.getLastRow() - 1 : 0 };
+    }
+    return out;
+  } finally { U.releaseLock(); }
+}
 function flwRoute_(a, p){
+  if(a === 'fuFlwDon') return flwDon_(p);
   if(a === 'fuFlwList') return flwList_(p);
   if(a === 'fuFlwSave') return flwSave_(p);
   if(a === 'fuFlwPut') return flwPut_(p);
