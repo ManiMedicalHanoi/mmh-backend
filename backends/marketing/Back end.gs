@@ -1872,10 +1872,32 @@ function monthRowByNo(no){
   var sh=shMonthly(); if(!sh) return 0;
   var last=sh.getLastRow(); if(last<MONTHLY_DATA_ROW) return 0;
   var vals=sh.getRange(MONTHLY_DATA_ROW,2,last-MONTHLY_DATA_ROW+1,1).getValues();
-  var target=String(no||'').trim();
-  for(var i=0;i<vals.length;i++){ if(String(vals[i][0]==null?'':vals[i][0]).trim()===target) return MONTHLY_DATA_ROW+i; }
-  return 0;
+  var target=String(no||'').trim(), hit=0, n=0;
+  if(!target) return 0;                    /* 31/12/2026: No trống ⇒ trước đây khớp nhầm dòng No trống đầu tiên */
+  for(var i=0;i<vals.length;i++){ if(String(vals[i][0]==null?'':vals[i][0]).trim()===target){ hit=MONTHLY_DATA_ROW+i; n++; } }
+  return n===1 ? hit : 0;
 }
+/* 31/12/2026: xác định dòng như Back Office — theo ROW app gửi, kiểm lại bằng TÊN mục (expect) + THÁNG;
+   lệch (có người chèn / xóa dòng) ⇒ dò lại theo tên + tháng. App cũ không gửi expect ⇒ như trước. */
+function _mNorm(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().toLowerCase(); }
+function _mMon(v){ return String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,6); }
+function monthResolveRow(p){
+  var sh=shMonthly(); if(!sh) return 0;
+  var last=sh.getLastRow(), row=parseInt(p.row,10)||0, expect=_mNorm(p.expect), mon=_mMon(p.month);
+  if(!expect) return (row>=MONTHLY_DATA_ROW && row<=last) ? row : monthRowByNo(p.no);
+  if(last<MONTHLY_DATA_ROW) return 0;
+  var v=sh.getRange(MONTHLY_DATA_ROW,4,last-MONTHLY_DATA_ROW+1,3).getValues(), cand=[];   /* D..F */
+  for(var i=0;i<v.length;i++){
+    if(_mNorm(v[i][2])!==expect && !(!String(v[i][2]||'').trim() && _mNorm(v[i][1])===expect)) continue;
+    if(mon && _mMon(v[i][0])!==mon) continue;
+    if(MONTHLY_DATA_ROW+i===row) return row;
+    cand.push(MONTHLY_DATA_ROW+i);
+  }
+  if(cand.length>1 && row) cand.sort(function(a,b){ return Math.abs(a-row)-Math.abs(b-row); });
+  return cand.length===1 || (cand.length && row) ? cand[0] : 0;
+}
+/* FY theo tháng (năm tài chính bắt đầu tháng 9): 202612 ⇒ FY68 */
+function monthFy_(m){ m=_mMon(m); if(m.length<6) return ''; return 'FY'+(+m.slice(0,4)-1958-(+m.slice(4)>=9?0:1)); }
 function updateMonthlyRow(user, p){
   var row=parseInt(p.row,10);
   if(!row) return { ok:false, error:'Thiếu row' };
@@ -1895,7 +1917,7 @@ function addMonthlyRow(user, p){
   var row=sh.getLastRow()+1;
   if(row < MONTHLY_DATA_ROW) row = MONTHLY_DATA_ROW;
   sh.getRange(row,2).setValue(p.no||'');
-  sh.getRange(row,3).setValue(p.fy||'FY67');
+  sh.getRange(row,3).setValue(p.fy||monthFy_(p.month));
   sh.getRange(row,4).setValue(p.month||'');
   sh.getRange(row,5).setValue(p.typeTask||p.type||'');
   sh.getRange(row,6).setValue(p.keyTask||p.title||'');
@@ -1906,8 +1928,8 @@ function addMonthlyRow(user, p){
 }
 function updateMonthlyByNo(user, p){
   var sh=shMonthly();
-  var row=parseInt(p.row,10) || monthRowByNo(p.no);
-  if(!row) return { ok:false, error:'Không tìm thấy mục cần sửa' };
+  var row=monthResolveRow(p);
+  if(!row) return { ok:false, error:'Mục này vừa được đổi tên hoặc xóa trên Sheet. Vui lòng tải lại rồi sửa.' };
   var pic=String(sh.getRange(row,8).getValue()||'');
   if(!canEditPic(user,pic)) return { ok:false, error:'Bạn chỉ sửa báo cáo của mình.' };
   if(p.content!=null||p.text!=null) sh.getRange(row,7).setValue(p.content!=null?p.content:p.text);
@@ -1918,8 +1940,8 @@ function updateMonthlyByNo(user, p){
 }
 function deleteMonthlyByNo(user, p){
   var sh=shMonthly();
-  var row=parseInt(p.row,10) || monthRowByNo(p.no);
-  if(!row) return { ok:false, error:'Không tìm thấy mục cần xóa' };
+  var row=monthResolveRow(p);
+  if(!row) return { ok:false, error:'Mục này vừa được đổi tên hoặc xóa trên Sheet. Vui lòng tải lại.' };
   var pic=String(sh.getRange(row,8).getValue()||'');
   if(!canEditPic(user,pic)) return { ok:false, error:'Bạn chỉ xóa báo cáo của mình.' };
   var nm=String(sh.getRange(row,6).getValue()||'');
