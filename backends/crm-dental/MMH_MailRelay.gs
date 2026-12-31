@@ -1,9 +1,10 @@
 /* ════════════════════════════════════════════════════════════════════
    MMH_MailRelay.gs — HÀNG CHỜ EMAIL TỰ ĐỘNG gửi bằng hộp thư hệ thống mmh.notify (03/12/2026, người dùng yêu cầu:
-   email tự động không gửi từ mmh.product). GIỐNG HỆT ở training · marketing · crm-dental · crm-surgical (sửa 1 nơi chép sang nơi kia).
+   email tự động không gửi từ mmh.product). GIỐNG HỆT ở training · marketing · backoffice · crm-dental · crm-surgical · crm-eyeless · tender-info · social (sửa 1 nơi chép sang nơi kia).
    mmhAutoRun_ / mmhAutoMail_ (MMH_MailDomain.gs) ⇒ mmhRelayPut_ ghi thư vào sheet ẨN _MAIL_RELAY của Training Master
    (1 dòng / thư; JSON thư + ảnh nhúng + đính kèm base64 chia khúc 45.000 ký tự từ cột K) ⇒ Training Hub (RH_MailRelay.gs, trigger hwWarm)
    gọi workflow mail-relay.yml ⇒ tools/notify/relay.py gửi bằng mmh.notify (SMTP) ⇒ đánh dấu đã gửi.
+   ⭐ 31/12/2026: nguồn bắt đầu bằng 'P:' (thư người bấm gửi, MailApp của mmh.product hết hạn mức) ⇒ Training Hub tự gửi bằng Gmail API của mmh.product, relay.py không lấy.
    Quá 30 phút chưa gửi ⇒ Training Hub gửi thay bằng mmh.product (không mất email). Lỗi ghi hàng chờ ⇒ trả false ⇒ gửi như cũ.
    ════════════════════════════════════════════════════════════════════ */
 var MR = { VER: '1.0', MASTER: '1byCL6NjhqBuEcd-K5pxYRrQj2XXs6GMIvR79x45mHRQ', SHEET: '_MAIL_RELAY', CHUNK: 45000, MAX: 2000000, COL0: 11,
@@ -42,8 +43,7 @@ function mmhRelayPut_(o, src) {
     for (var i = 0; i < js.length; i += MR.CHUNK) parts.push('~' + js.slice(i, i + MR.CHUNK));   /* '~': ô không bị hiểu là công thức / số */
     var id = 'M' + Utilities.getUuid().replace(/-/g, '').slice(0, 14);
     var row = [id, Date.now(), String(src || 'auto'), 'wait', 0, '', '', '', '~' + String(o.to || '').slice(0, 300), '~' + String(o.subject || '').slice(0, 200)].concat(parts);
-    var sh = mrSheet_(), r = sh.getLastRow() + 1;
-    sh.getRange(r, 1, 1, row.length).setValues([row]);
+    mrSheet_().appendRow(row);   /* 31/12/2026: appendRow ghi trọn 1 dòng ⇒ nhiều máy chủ xếp thư cùng lúc không đè lên nhau */
     if (typeof mrKick_ === 'function') { try { mrKick_(); } catch (e2) {} }
     return true;
   } catch (e) { Logger.log('mmhRelayPut_: ' + (e && e.message || e)); return false; }

@@ -29,17 +29,23 @@ function mmhMailObj_(a, b, c, d) {
 }
 /* ⭐ 17/10/2026 — HẠN MỨC EMAIL: Apps Script giới hạn số NGƯỜI NHẬN / ngày cho mỗi tài khoản chạy script (dùng chung mọi dự án).
    Hết hạn mức ⇒ "Service invoked too many times for one day: email". Backend nào có file MMH_MailFallback.gs (hàm mmhMailApi_)
-   sẽ tự gửi lại qua Gmail API của cùng tài khoản (hạn mức riêng của Gmail). Không có ⇒ báo câu dễ hiểu. */
-function mmhQuotaErr_(e) { return /too many times|quota|Service invoked|Dịch vụ được gọi quá nhiều/i.test(String((e && e.message) || e || '')); }
+   sẽ tự gửi lại qua Gmail API của cùng tài khoản (hạn mức riêng của Gmail). Không có ⇒ báo câu dễ hiểu.
+   ⭐ 31/12/2026 (Khang không gửi được báo cáo tuần: "Dịch vụ bị gọi quá nhiều lần trong một ngày: email"): backend không có mmhMailApi_ nhưng có
+   MMH_MailRelay.gs ⇒ xếp thư vào hàng chờ, nguồn mang dấu 'P:' ⇒ Training Hub (≤ 5 phút / lượt) gửi bằng Gmail API của mmh.product, KHÔNG phải mmh.notify. */
+function mmhQuotaErr_(e) { return /too many times|quota|Service invoked|Dịch vụ (được|bị) gọi quá nhiều|quá nhiều lần trong một ngày/i.test(String((e && e.message) || e || '')); }
+function mmhViaHub_(o) { if (typeof mmhRelayPut_ !== 'function') return false; try { return !!mmhRelayPut_(o, 'P:hết hạn mức'); } catch (e) { return false; } }
 function mmhRcpt_(o) { var n = 0; ['to', 'cc', 'bcc'].forEach(function (k) { if (o && o[k]) n += String(o[k]).split(',').filter(function (x) { return x.trim(); }).length; }); return n; }
 function mmhFriendly_() { return new Error('Hệ thống đã gửi hết số email Google cho phép trong 24 giờ qua — email này chưa được gửi. Hạn mức tự phục hồi dần trong vòng 24 giờ; vui lòng thử lại sau hoặc báo Admin.'); }
 function mmhSendObj_(o) {
-  var api = (typeof mmhMailApi_ === 'function');
-  if (api) { try { if (MailApp.getRemainingDailyQuota() < Math.max(1, mmhRcpt_(o))) return mmhMailApi_(o); } catch (_q) {} }
+  var api = (typeof mmhMailApi_ === 'function'), low = false;
+  try { low = MailApp.getRemainingDailyQuota() < Math.max(1, mmhRcpt_(o)); } catch (_q) {}
+  if (low && api) return mmhMailApi_(o);
+  if (low && mmhViaHub_(o)) return;
   try { return MailApp.sendEmail(o); }
   catch (e) {
     if (!mmhQuotaErr_(e)) throw e;
     if (api) return mmhMailApi_(o);
+    if (mmhViaHub_(o)) return;
     throw mmhFriendly_();
   }
 }
@@ -76,6 +82,7 @@ function mmhGmail_(a, b, c, d) {
   catch (e) {
     if (!mmhQuotaErr_(e)) throw e;
     if (typeof mmhMailApi_ === 'function') return mmhMailApi_(o);
+    if (mmhViaHub_(o)) return;
     throw mmhFriendly_();
   }
 }
