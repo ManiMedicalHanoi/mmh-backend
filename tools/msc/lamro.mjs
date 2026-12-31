@@ -68,7 +68,7 @@ async function mkTab(k) {
     if (process.env.LR_DBG) say('  [dò] ' + it.no + ' ttc ' + !!PV.ttc + ' · tab: ' + (await pg.evaluate(() => [...document.querySelectorAll('a,button,li,span')].filter(e => e.offsetParent && !e.children.length && /^(Thông báo mời thầu|Hồ sơ mời thầu|Làm rõ|Biên bản|Kết quả|Thông tin chung)/.test((e.innerText || '').trim())).map(e => e.tagName + ':' + e.innerText.trim().slice(0, 40)).slice(0, 14).join(' | ')).catch(() => '')) + ' · gọi: ' + [...new Set(PV.log)].join(' '));
     if (!PV.hsmt) for (let i = 0; i < 2 && !PV.hsmt; i++) { await clean(pg); await pg.locator(':is(a,button,li,span):text-is("Hồ sơ mời thầu"):visible').last().click({ timeout: 4000 }).catch(() => {}); await cho(() => PV.hsmt, 9000); }
     if (!PV.ttc && !PV.hsmt) return null;
-    const g = docGoi(PV.ttc, PV.hsmt), D = dongMayChu(g, { inv: it.i || '', name: it.nm || '' }, 250);
+    const g = docGoi(PV.ttc, PV.hsmt), D = dongMayChu(g, { inv: it.i || '', name: it.nm || '' }, it.lr === 0 ? 80 : 250);   // đọc bù gói cũ: đủ hàng nhóm MMH + 80 dòng khác (app hiện tối đa 80), kho danh mục không phình
     return { ok: PV.hsmt ? 1 : 0, all: D.all, co: D.co, rows: D.rows, price: g.price, sec: g.sec, lots: g.lots.length, plan: g.plan };
   }
   async function find(no) {

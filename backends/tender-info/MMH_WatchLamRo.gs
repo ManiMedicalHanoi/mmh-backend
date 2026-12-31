@@ -43,13 +43,14 @@ function lrLeft_(f) { return wtaLeft_(f); }   // cùng luật thử lại với 
 function lrList_(p) {
   const of = Math.max(1, +p.of || 1), shard = (+p.shard || 0) % of, S = lrRows_(), today = wtaDaysAgo_(0), back = wtaDaysAgo_(LR.BACK), fresh = wtaDaysAgo_(25), P = {}, PV = wtiWf_(), pvB = wtaDaysAgo_(LR.PV_BACK), only = wtS_(p.only).toUpperCase().split(/[ ,;]+/).map(wtBare_).filter(String);
   wtHits_(wtBook_()).forEach(function (h) {
-    if (h.type !== 'tbmt') return;
+    const kq = h.type === 'kqdt'; if (!kq && h.type !== 'tbmt') return;   // 31/12/2026: gói đã có kết quả (đã tải hồ sơ) cũng cần giá kế hoạch, số lượng để so với giá trúng ⇒ chỉ đọc phạm vi cung cấp
     const b = wtBare_(h.no), I = h.info || {}; if (!/^IB\d{8,}$/.test(b)) return;
     if (only.length && only.indexOf(b) < 0) return;
     const c = wtpiDay_(I.close || I.open || (I.fields || {})['Thời điểm đóng thầu'] || ''), d = wtS_(h.date).slice(0, 10);
     const cu = c ? c < back : d < fresh;   // quá lượt xem làm rõ ⇒ chỉ còn cần đọc phạm vi cung cấp (30/12/2026)
-    if (!only.length && cu && (PV[b] || (c || d) < pvB)) return;
-    const o = P[b] || (P[b] = { no: b, inv: '', name: '', close: '', pri: 9, u: '', cu: 1 }); if (!cu) o.cu = 0;
+    if (!only.length && (cu || kq) && (PV[b] || (c || d) < pvB)) return;
+    if (kq && !only.length && wtS_(h.status) !== WT.ST.DONE) return;
+    const o = P[b] || (P[b] = { no: b, inv: '', name: '', close: '', pri: 9, u: '', cu: 1, kq: 0, tb: 0 }); if (kq) o.kq = 1; else { o.tb = 1; if (!cu) o.cu = 0; }
     if (/render=detail/.test(wtS_(I.url))) o.u = wtS_(I.url);
     if (c > o.close) o.close = c;   // gói gia hạn: lấy giờ đóng thầu muộn nhất
     if (!o.inv && h.investor && h.investor !== '(đang tra)') o.inv = h.investor;
@@ -58,7 +59,7 @@ function lrList_(p) {
   });
   const L = Object.keys(P).map(function (k) { return P[k]; });
   L.forEach(function (o) {
-    const r = S.by[o.no]; o.at = r ? r.at : ''; const open = !o.close || o.close >= today; o.open = open;
+    const r = S.by[o.no]; o.at = r ? r.at : ''; const open = !(o.kq && !o.tb) && (!o.close || o.close >= today); o.open = open;
     let hs = 0; for (let i = 0; i < o.no.length; i++) hs = (hs * 31 + o.no.charCodeAt(i)) >>> 0;
     o.g = PV[o.no] ? 0 : 1; o.lr = o.cu && !only.length ? 0 : 1;
     const xem = !!(only.length || !o.at || (open ? lrHours_(o.at) >= LR.EVERY_H : o.at.slice(0, 10) <= o.close));   // đến lượt xem mục Làm rõ
